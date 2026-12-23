@@ -1,0 +1,852 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Altimètre et variomètre : principes, erreurs et pannes",
+    "chapter_title_en": "Altimeter and vertical speed indicator: principles, errors and failures",
+    "learning_objective": "Lire et corriger une altitude, choisir la bonne référence, et reconnaître un altimètre ou un variomètre trompé par sa prise statique.",
+    "learning_objective_en": "Read and correct an altitude, choose the right reference, and recognise an altimeter or vertical speed indicator misled by its static source.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 4,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "OACI — Doc 8168, volume III : procédures d’exploitation (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "AESA — Air Operations, Part-SPA : opérations avec agrément particulier",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-104.svg",
+      "alt": "Coupe d’un altimètre et d’un variomètre reliés à la même prise statique",
+      "alt_en": "Section of an altimeter and a vertical speed indicator connected to the same static port",
+      "title": "Deux instruments, une seule pression",
+      "title_en": "Two instruments, one pressure",
+      "subtitle": "L’altimètre mesure, le variomètre compare",
+      "subtitle_en": "The altimeter measures, the VSI compares"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_104_C01",
+      "title": "Hauteurs, altitudes et calages",
+      "title_en": "Heights, altitudes and settings",
+      "content": "![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)\n\nUn altimètre donne un nombre. Ce nombre n’a de sens que si l’on sait depuis quel niveau il est compté, et dans quelle unité.\n\n### Les unités\n**1 m = 3,28 ft** et 1 ft = 0,3048 m. Exemple : 8 100 m × 3,28 ≈ 26 570 ft.\n\n### Les définitions\n- **Hauteur** : distance verticale au-dessus d’un point de référence, souvent l’aérodrome.\n- **Altitude** : distance verticale au-dessus du niveau moyen de la mer.\n- **Altitude indiquée** : altitude lue, altimètre calé sur le QNH.\n- **Altitude vraie** : altitude réelle, celle qui compte face au relief.\n- **Altitude-pression** : altitude lue avec le calage 1 013,25 hPa ; divisée par 100, elle donne le niveau de vol.\n- **Altitude-densité** : altitude de l’atmosphère type où l’air a la même masse volumique. Elle sert aux performances. Règle : **120 ft par °C** d’écart avec l’atmosphère type, en plus si l’air est plus chaud.\n\n### Les trois calages\n- **QNH** : pression ramenée au niveau de la mer selon l’atmosphère type. Au sol, on lit l’altitude de l’aérodrome.\n- **QFE** : pression au niveau de l’aérodrome. Au sol, on lit zéro.\n- **1 013,25 hPa** (calage standard) : référence commune des niveaux de vol.\n\nPrès du sol, 1 hPa vaut environ **30 ft**. Augmenter le calage augmente l’altitude lue.\n\n### Exemple\nAltitude-pression 3 000 ft, température +19 °C. Température type : 15 − 3 × 2 = 9 °C. L’air est plus chaud de 10 °C : altitude-densité = 3 000 + 10 × 120 = 4 200 ft.\nAérodrome à 500 ft, QNH 1 008 : au sol, avec 1 013, on lit 500 + 5 × 30 = 650 ft.\n\n**À retenir**\n\n- QNH : altitude ; QFE : hauteur ; 1 013,25 : niveau de vol.\n- Calage plus grand, altitude lue plus grande : 30 ft par hPa.\n- Air plus chaud que le type : altitude-densité plus grande que l’altitude-pression.",
+      "content_en": "![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)\n\nAn altimeter gives a number. That number has no meaning unless you know from which level it is counted, and in which unit.\n\n### Units\n**1 m = 3.28 ft** and 1 ft = 0.3048 m. Example: 8,100 m × 3.28 ≈ 26,570 ft.\n\n### Definitions\n- **Height**: vertical distance above a reference point, often the aerodrome.\n- **Altitude**: vertical distance above mean sea level.\n- **Indicated altitude**: altitude read with the altimeter set to QNH.\n- **True altitude**: actual altitude, the one that matters for terrain.\n- **Pressure altitude**: altitude read with 1,013.25 hPa set; divided by 100, it gives the flight level.\n- **Density altitude**: altitude in the standard atmosphere where the air has the same density. It is used for performance. Rule: **120 ft per °C** of difference from the standard atmosphere, added if the air is warmer.\n\n### The three settings\n- **QNH**: pressure reduced to sea level according to the standard atmosphere. On the ground, you read the aerodrome elevation.\n- **QFE**: pressure at aerodrome level. On the ground, you read zero.\n- **1,013.25 hPa** (standard setting): common reference for flight levels.\n\nNear the ground, 1 hPa is worth about **30 ft**. Increasing the setting increases the altitude read.\n\n### Example\nPressure altitude 3,000 ft, temperature +19 °C. Standard temperature: 15 − 3 × 2 = 9 °C. The air is 10 °C warmer: density altitude = 3,000 + 10 × 120 = 4,200 ft.\nAerodrome at 500 ft, QNH 1,008: on the ground, with 1,013 set, you read 500 + 5 × 30 = 650 ft.\n\n**Key points**\n\n- QNH: altitude; QFE: height; 1,013.25: flight level.\n- Higher setting, higher altitude read: 30 ft per hPa.\n- Air warmer than standard: density altitude greater than pressure altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.04.01.01",
+        "022.02.04.01.02",
+        "022.02.04.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.01, 022.02.04.01.02, 022.02.04.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_104_C02",
+      "title": "Principe, types et affichages de l’altimètre",
+      "title_en": "Altimeter principle, types and displays",
+      "content": "L’altimètre est un baromètre gradué en altitude. Sa construction décide de sa précision, donc de l’espace où l’on peut voler.\n\n### Le principe\nUne **capsule anéroïde** est une boîte métallique plissée, étanche et presque vide d’air. Elle est placée dans un boîtier relié à la **pression statique**. Quand l’avion monte, la pression baisse **dans le boîtier** : la capsule, moins comprimée, se dilate. Un mécanisme transforme ce mouvement en rotation des aiguilles. Le bouton de calage décale l’origine, visible dans une petite fenêtre.\n\n### Trois types\n- **Simple** : une seule capsule, peu de mouvement, peu de précision.\n- **Sensible** : plusieurs capsules empilées. Les mouvements s’ajoutent, la lecture est plus fine.\n- **Asservi** : les capsules ne tirent plus le mécanisme. Un capteur électrique mesure leur position, un amplificateur commande un moteur qui entraîne l’affichage. Presque aucun frottement, peu de retard.\n\nPourquoi l’asservir ? Au niveau de la mer, 1 000 ft valent environ 36 hPa ; au FL 370, environ 10 hPa. En haut, la capsule bouge donc très peu pour un même écart d’altitude, et le frottement compte davantage.\n\nOr l’espace **RVSM** (minimum de séparation verticale réduit), entre les FL 290 et 410, sépare les avions de 1 000 ft seulement. Il exige deux systèmes de mesure d’altitude indépendants, une alerte d’altitude, un maintien automatique et un transpondeur donnant l’altitude. Avant d’y entrer, deux altimètres principaux doivent concorder à 200 ft près. Seul un altimètre asservi ou une centrale aérodynamique tient cette précision.\n\n### Les affichages\n- **Aiguille unique et tambour** : le tambour donne les milliers, l’aiguille les centaines.\n- **Trois aiguilles** : la longue donne les centaines, la courte les milliers, la troisième, très fine, les dizaines de milliers. On lit d’abord la plus lente. L’erreur classique est de se tromper de 10 000 ft. En transport commercial IFR, ce modèle n’est admis que sur un avion non pressurisé volant sous 10 000 ft.\n- **Échelle verticale** : bandeau à droite de l’écran principal, avec valeur en chiffres.\n\nExemple de lecture : fine un peu après 1, courte entre 0 et 1, longue sur 4,8 : 10 480 ft.\n\n**À retenir**\n\n- La pression statique est dans le boîtier ; la capsule se dilate en montée.\n- Le servomécanisme supprime le frottement, gênant surtout en altitude.\n- Trois aiguilles : commencer par celle des dizaines de milliers.\n\n![Altimètre et variomètre à aiguilles](/illustrations/pro-022-104-f2.svg)",
+      "content_en": "The altimeter is a barometer graduated in altitude. Its construction decides its accuracy, and hence the airspace in which you may fly.\n\n### The principle\nAn **aneroid capsule** is a corrugated metal box, sealed and almost empty of air. It is placed in a case connected to **static pressure**. When the aeroplane climbs, the pressure falls **in the case**: the capsule, less compressed, expands. A mechanism turns this movement into rotation of the pointers. The setting knob shifts the datum, shown in a small window.\n\n### Three types\n- **Simple**: a single capsule, little movement, little accuracy.\n- **Sensitive**: several stacked capsules. The movements add up, the reading is finer.\n- **Servo-assisted**: the capsules no longer pull the mechanism. An electrical pick-off measures their position, an amplifier controls a motor that drives the display. Almost no friction, little lag.\n\nWhy a servo? At sea level, 1,000 ft are worth about 36 hPa; at FL 370, about 10 hPa. High up, the capsule therefore moves very little for the same altitude difference, and friction matters more.\n\nNow **RVSM** airspace (reduced vertical separation minimum), between FL 290 and 410, separates aeroplanes by only 1,000 ft. It requires two independent altitude measurement systems, an altitude alert, automatic altitude hold and a transponder reporting altitude. Before entering it, two primary altimeters must agree within 200 ft. Only a servo-assisted altimeter or an air-data computer achieves this accuracy.\n\n### The displays\n- **Single pointer and drum**: the drum gives thousands, the pointer hundreds.\n- **Three pointers**: the long one gives hundreds, the short one thousands, the third, very thin, tens of thousands. Read the slowest first. The classic mistake is an error of 10,000 ft. In commercial IFR transport, this model is accepted only on an unpressurised aeroplane flying below 10,000 ft.\n- **Vertical scale**: tape on the right of the primary display, with a digital value.\n\nReading example: thin one just past 1, short one between 0 and 1, long one on 4.8: 10,480 ft.\n\n**Key points**\n\n- Static pressure is in the case; the capsule expands in a climb.\n- The servo removes friction, a nuisance mainly at altitude.\n- Three pointers: start with the tens of thousands.\n\n![Pointer-type altimeter and vertical speed indicator](/illustrations/en/pro-022-104-f2.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.04.01.04",
+        "022.02.04.01.05",
+        "022.02.04.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.04, 022.02.04.01.05, 022.02.04.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_104_C03",
+      "title": "Erreurs de l’altimètre et tables de correction",
+      "title_en": "Altimeter errors and correction tables",
+      "content": "Une approche par grand froid, avec un QNH exact, peut faire passer trop près du relief. Le pilote doit savoir corriger.\n\n### Cinq erreurs\n- **Erreur de statique** (position) : la pression captée n’est pas la vraie. Elle dépend de la vitesse et de la configuration.\n- **Erreur d’instrument** : fabrication, frottement, usure. On la contrôle au sol, avion arrêté, QNH affiché : un altimètre essayé de 0 à 30 000 ft doit donner l’altitude du lieu à **60 ft** près (80 ft s’il est essayé jusqu’à 50 000 ft).\n- **Erreur barométrique** : le calage n’est pas la pression du lieu. Vers une pression plus basse sans recaler, l’avion est plus bas que l’altitude lue.\n- **Erreur de température** : dans un air plus froid que l’atmosphère type, les surfaces de pression se resserrent. L’avion est **plus bas** que l’altitude lue. L’erreur est proportionnelle à la hauteur au-dessus de la station qui donne le QNH : au sol, à la station, elle est nulle.\n- **Retard** : l’aiguille suit avec du retard. En descente rapide, l’avion est plus bas que l’indication.\n\n### Table de température\nRègle rapide : **4 % de la hauteur par 10 °C** d’écart avec l’atmosphère type. Par grand froid, on emploie une table. Extrait en pieds, calculé avec la formule du Doc 8168 de l’OACI, aérodrome au niveau de la mer :\n\n| Température au sol | 500 ft | 1 000 ft | 1 500 ft | 2 000 ft |\n|---|---|---|---|---|\n| 0 °C | 30 | 60 | 90 | 120 |\n| −10 °C | 50 | 100 | 150 | 200 |\n| −30 °C | 100 | 190 | 280 | 380 |\n\nOn y entre avec la **hauteur au-dessus de l’aérodrome** et la température **de l’aérodrome**, puis on **ajoute** la correction à l’altitude publiée.\n\nExemple : aérodrome à 400 ft, −30 °C, altitude minimale publiée 1 400 ft. Hauteur 1 000 ft, correction 190 ft : le pilote tient 1 590 ft indiqués.\n\n### Table d’erreur de position\nLe manuel de vol donne la correction à **ajouter à l’altitude lue** pour obtenir la bonne. Exemple : la table donne +40 ft ; on lit 2 000 ft, on est à 2 040 ft. À l’inverse, pour être à 2 000 ft, il faut lire 1 960 ft : on **retranche** alors la correction. Attention à la ligne (volets, train) et à la colonne (vitesse).\n\n**À retenir**\n\n- Froid ou pression plus basse : plus bas que l’altitude lue.\n- Table de température : entrer avec une hauteur, ajouter à l’altitude minimale.\n- Table de position : de la lecture vers le vrai on ajoute ; du vrai vers la lecture on retranche.",
+      "content_en": "An approach in severe cold, with a correct QNH, may bring you too close to terrain. The pilot must know how to correct.\n\n### Five errors\n- **Static error** (position): the sensed pressure is not the true one. It depends on speed and configuration.\n- **Instrument error**: manufacture, friction, wear. It is checked on the ground, aeroplane stationary, QNH set: an altimeter tested from 0 to 30,000 ft must give the elevation of the place within **60 ft** (80 ft if tested up to 50,000 ft).\n- **Barometric error**: the setting is not the local pressure. Towards lower pressure without resetting, the aeroplane is lower than the altitude read.\n- **Temperature error**: in air colder than the standard atmosphere, pressure surfaces move closer together. The aeroplane is **lower** than the altitude read. The error is proportional to the height above the station that gives the QNH: on the ground, at the station, it is zero.\n- **Lag**: the pointer follows with a delay. In a rapid descent, the aeroplane is lower than the indication.\n\n### Temperature table\nQuick rule: **4 % of height per 10 °C** of difference from the standard atmosphere. In severe cold, a table is used. Extract in feet, calculated with the formula of ICAO Doc 8168, aerodrome at sea level:\n\n| Ground temperature | 500 ft | 1,000 ft | 1,500 ft | 2,000 ft |\n|---|---|---|---|---|\n| 0 °C | 30 | 60 | 90 | 120 |\n| −10 °C | 50 | 100 | 150 | 200 |\n| −30 °C | 100 | 190 | 280 | 380 |\n\nEnter it with the **height above the aerodrome** and the **aerodrome** temperature, then **add** the correction to the published altitude.\n\nExample: aerodrome at 400 ft, −30 °C, published minimum altitude 1,400 ft. Height 1,000 ft, correction 190 ft: the pilot holds 1,590 ft indicated.\n\n### Position error table\nThe flight manual gives the correction to be **added to the altitude read** to obtain the right one. Example: the table gives +40 ft; you read 2,000 ft, you are at 2,040 ft. Conversely, to be at 2,000 ft, you must read 1,960 ft: the correction is then **subtracted**. Watch the row (flaps, gear) and the column (speed).\n\n**Key points**\n\n- Cold or lower pressure: lower than the altitude read.\n- Temperature table: enter with a height, add to the minimum altitude.\n- Position table: from reading to true, add; from true to reading, subtract.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.04.01.07",
+        "022.02.04.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.07, 022.02.04.01.08"
+    },
+    {
+      "concept_id": "ATPL_022_104_C04",
+      "title": "Blocage, fuite et contrôle par le GPS",
+      "title_en": "Blockage, leak and cross-check with GPS",
+      "content": "Un altimètre trompé par sa prise statique ne montre aucun drapeau : il continue d’afficher une valeur crédible.\n\n### Prise ou conduite bouchée\nLa pression reste emprisonnée dans le boîtier : l’altimètre se **fige** sur l’altitude du blocage. Un avion qui descend alors ne le voit pas. Le variomètre reste sur zéro et l’anémomètre devient faux.\n\n### Fuite de la conduite statique\nLe boîtier prend peu à peu la pression du lieu où se trouve la fuite.\n- **Avion pressurisé**, fuite dans la cabine : la pression y est bien plus forte que dehors. L’altimètre **descend vers l’altitude cabine** et l’anémomètre **sous-indique**, car Pt − Ps diminue.\n- **Avion non pressurisé** : la pression de la cabine est un peu plus faible que dehors. Les deux instruments surindiquent légèrement.\n\nExemple : au FL 310, altitude cabine 6 500 ft, conduite débranchée en cabine. L’altimètre concerné tombe vers 6 500 ft, alors que l’avion n’a pas bougé.\n\n### L’altitude GPS\nLe GPS mesure une altitude **géométrique**, calculée par rapport à un modèle de la Terre (WGS-84), puis ramenée au niveau moyen de la mer. Elle n’utilise ni la pression ni la prise statique : c’est un contrôle vraiment indépendant, qui révèle une **erreur grossière**.\n\nSes limites :\n- elle est moins précise verticalement qu’horizontalement ;\n- elle peut disparaître ou être brouillée ;\n- elle ne sert **pas** à tenir un niveau ni à respecter une séparation : tous les autres avions volent en altitude barométrique ;\n- elle s’écarte normalement de l’altitude barométrique dès que l’air n’est pas dans les conditions types.\n\nExemple : FL 300, QNH 1 013, air plus chaud que le type de 15 °C. Avec 4 % par 10 °C, l’écart est de 6 %, soit 1 800 ft : le GPS affiche environ 31 800 ft, sans aucune panne. Par air froid, il afficherait moins que l’altimètre.\n\n**À retenir**\n\n- Statique bouchée : altitude figée. Fuite en cabine pressurisée : vers l’altitude cabine.\n- Le GPS révèle une erreur grossière, il ne remplace pas l’altimètre.\n- Air chaud : GPS au-dessus de l’altimètre ; air froid : au-dessous.",
+      "content_en": "An altimeter misled by its static source shows no flag: it goes on displaying a credible value.\n\n### Blocked port or line\nThe pressure is trapped in the case: the altimeter **freezes** at the altitude of the blockage. An aeroplane that then descends does not show it. The vertical speed indicator stays at zero and the airspeed indicator becomes wrong.\n\n### Leak in the static line\nThe case gradually takes the pressure of the place where the leak is.\n- **Pressurised aeroplane**, leak in the cabin: the pressure there is much higher than outside. The altimeter **moves down towards the cabin altitude** and the airspeed indicator **under-reads**, because Pt − Ps decreases.\n- **Unpressurised aeroplane**: cabin pressure is slightly lower than outside. Both instruments over-read slightly.\n\nExample: at FL 310, cabin altitude 6,500 ft, line disconnected in the cabin. The altimeter concerned falls towards 6,500 ft, although the aeroplane has not moved.\n\n### GPS altitude\nGPS measures a **geometric** altitude, calculated relative to a model of the Earth (WGS-84), then referred to mean sea level. It uses neither pressure nor the static port: it is a truly independent check, which reveals a **gross error**.\n\nIts limitations:\n- it is less accurate vertically than horizontally;\n- it may be lost or jammed;\n- it is **not** used to hold a level or to respect a separation: all other aeroplanes fly on barometric altitude;\n- it normally differs from barometric altitude as soon as the air is not in standard conditions.\n\nExample: FL 300, QNH 1,013, air 15 °C warmer than standard. With 4 % per 10 °C, the difference is 6 %, that is 1,800 ft: GPS shows about 31,800 ft, without any failure. In cold air, it would show less than the altimeter.\n\n**Key points**\n\n- Static blocked: altitude frozen. Leak in a pressurised cabin: towards cabin altitude.\n- GPS reveals a gross error, it does not replace the altimeter.\n- Warm air: GPS above the altimeter; cold air: below.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.04.01.09",
+        "022.02.04.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.09, 022.02.04.01.10"
+    },
+    {
+      "concept_id": "ATPL_022_104_C05",
+      "title": "Variomètre : principe et types",
+      "title_en": "Vertical speed indicator: principle and types",
+      "content": "Le **variomètre** (VSI) donne la vitesse verticale. Bien compris, il annonce une dérive d’altitude avant l’altimètre.\n\n### Les unités\nOn l’exprime en pieds par minute ou en mètres par seconde : **1 m/s ≈ 200 ft/min** (197 exactement). Exemple : 5 m/s ≈ 1 000 ft/min.\n\n### Le variomètre barométrique\nIl compare deux pressions statiques. L’intérieur d’une **capsule** est relié directement à la prise statique ; le **boîtier** l’est à travers une **fuite calibrée**, très étroite.\n- **En palier** : pressions égales, aiguille à zéro.\n- **En descente** : la pression monte aussitôt dans la capsule, avec retard dans le boîtier. La capsule se dilate : descente.\n- **En montée** : la pression baisse aussitôt dans la capsule, avec retard dans le boîtier. La capsule se contracte : montée.\n\nL’écart de pression se stabilise au bout de quelques secondes (6 à 9 s) : c’est le **retard**. Le sens du mouvement est juste tout de suite, la valeur seulement après.\n\n### Le variomètre instantané (IVSI)\nOn ajoute de petites masses, sensibles à l’**accélération verticale**, qui agissent comme des pompes. Au début d’une montée, leur inertie crée aussitôt un écart de pression ; quand il disparaît, l’écart barométrique a pris le relais. Le retard est presque supprimé.\n\n### Le variomètre inertiel\nUne centrale de référence inertielle mesure l’accélération verticale et la combine à l’altitude barométrique. L’indication est immédiate, stable, et n’a pas les défauts mécaniques de l’IVSI ; elle dépend du bon fonctionnement de la centrale.\n\n### Les affichages\nCadran avec le zéro à gauche, montée vers le haut et descente vers le bas ; ou échelle verticale à droite de l’écran principal, avec valeur en chiffres. L’échelle est souvent dilatée près de zéro, là où la lecture doit être fine.\n\n**À retenir**\n\n- Capsule : pression directe ; boîtier : pression retardée par une fuite calibrée.\n- IVSI : masses sensibles à l’accélération ; inertiel : centrale inertielle.\n- 1 m/s ≈ 200 ft/min.",
+      "content_en": "The **vertical speed indicator** (VSI) gives the rate of climb or descent. Well understood, it announces an altitude deviation before the altimeter does.\n\n### Units\nIt is expressed in feet per minute or in metres per second: **1 m/s ≈ 200 ft/min** (197 exactly). Example: 5 m/s ≈ 1,000 ft/min.\n\n### The barometric VSI\nIt compares two static pressures. The inside of a **capsule** is connected directly to the static port; the **case** is connected through a very narrow **calibrated leak**.\n- **In level flight**: equal pressures, pointer at zero.\n- **In a descent**: the pressure rises at once in the capsule, with a delay in the case. The capsule expands: descent.\n- **In a climb**: the pressure falls at once in the capsule, with a delay in the case. The capsule contracts: climb.\n\nThe pressure difference settles after a few seconds (6 to 9 s): this is the **lag**. The direction of movement is right immediately, the value only later.\n\n### The instantaneous VSI (IVSI)\nSmall masses are added, sensitive to **vertical acceleration**, which act as pumps. At the start of a climb, their inertia creates a pressure difference at once; when it disappears, the barometric difference has taken over. The lag is almost eliminated.\n\n### The inertial VSI\nAn inertial reference unit measures vertical acceleration and combines it with barometric altitude. The indication is immediate, steady, and free of the mechanical defects of the IVSI; it depends on the unit working properly.\n\n### The displays\nA dial with zero on the left, climb upwards and descent downwards; or a vertical scale on the right of the primary display, with a digital value. The scale is often expanded near zero, where fine reading is needed.\n\n**Key points**\n\n- Capsule: direct pressure; case: pressure delayed by a calibrated leak.\n- IVSI: masses sensitive to acceleration; inertial: inertial unit.\n- 1 m/s ≈ 200 ft/min.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.05.01.01",
+        "022.02.05.01.02",
+        "022.02.05.01.03",
+        "022.02.05.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.01, 022.02.05.01.02, 022.02.05.01.03, 022.02.05.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_104_C06",
+      "title": "Variomètre : erreurs, blocage et technique",
+      "title_en": "Vertical speed indicator: errors, blockage and technique",
+      "content": "Poursuivre l’aiguille du variomètre est la meilleure façon d’osciller autour de son altitude. La technique dépend du type d’appareil.\n\n### Les erreurs\n- **Erreur de statique** : une manœuvre ou un changement de configuration modifie la pression captée et fait bouger l’aiguille sans vraie variation d’altitude.\n- **Erreur d’instrument** : au sol, l’aiguille doit être à zéro ; sinon, la valeur lue sert de nouveau zéro.\n- **Retard** : propre au variomètre classique. Après la mise en palier, il montre encore la montée quelques secondes.\n- **Propre à l’IVSI** : ses masses sentent toute accélération. À l’entrée d’un virage serré, le facteur de charge augmente : il montre une **montée** fictive ; à la sortie, une **descente** fictive.\n\n### Conduite bouchée ou fuite\n- **Bouchage** : plus aucune différence entre capsule et boîtier, l’aiguille revient à **zéro** et y reste, même en montée. Un IVSI réagit encore un court instant au début de la manœuvre, grâce à ses masses, puis revient à zéro : cette réaction ne prouve pas qu’il fonctionne.\n- **Fuite en cabine pressurisée** : l’appareil suit la pression de la **cabine**, donc le taux de variation de l’altitude cabine, souvent proche de zéro.\n\n### Turbulence et manœuvres\nEn turbulence, le variomètre classique amortit une partie des secousses mais les montre en retard ; l’IVSI s’agite davantage, car il sent chaque accélération. Dans les deux cas : tenir l’**assiette** et la puissance, lire une valeur moyenne, ne pas corriger chaque écart.\n\nEn manœuvre :\n- **classique** : changer l’assiette, attendre que l’aiguille se stabilise, puis ajuster ;\n- **IVSI** : l’effet d’un changement d’assiette se voit aussitôt, on ajuste plus tôt ; en virage serré, contrôler avec l’altimètre.\n\n**À retenir**\n\n- Statique bouchée : zéro, après un bref sursaut sur un IVSI.\n- IVSI en virage serré : montée fictive à l’entrée, descente fictive à la sortie.\n- On pilote l’assiette, on ne poursuit pas l’aiguille.",
+      "content_en": "Chasing the pointer of the vertical speed indicator is the best way to oscillate about your altitude. The technique depends on the type of instrument.\n\n### Errors\n- **Static error**: a manoeuvre or a change of configuration alters the sensed pressure and moves the pointer without any real change of altitude.\n- **Instrument error**: on the ground, the pointer must be at zero; if not, the value read is used as the new zero.\n- **Lag**: specific to the conventional VSI. After levelling off, it still shows the climb for a few seconds.\n- **Specific to the IVSI**: its masses feel any acceleration. On entering a steep turn, the load factor increases: it shows a false **climb**; on leaving it, a false **descent**.\n\n### Blocked line or leak\n- **Blockage**: no more difference between capsule and case, the pointer returns to **zero** and stays there, even in a climb. An IVSI still reacts for a short moment at the start of the manoeuvre, thanks to its masses, then returns to zero: this reaction does not prove that it works.\n- **Leak in a pressurised cabin**: the instrument follows **cabin** pressure, hence the rate of change of cabin altitude, often close to zero.\n\n### Turbulence and manoeuvring\nIn turbulence, the conventional VSI damps part of the jolts but shows them late; the IVSI is more agitated, because it feels each acceleration. In both cases: hold the **attitude** and power, read an average value, do not correct every deviation.\n\nWhen manoeuvring:\n- **conventional**: change the attitude, wait for the pointer to settle, then adjust;\n- **IVSI**: the effect of a change of attitude is visible at once, so you adjust earlier; in a steep turn, check with the altimeter.\n\n**Key points**\n\n- Static blocked: zero, after a brief kick on an IVSI.\n- IVSI in a steep turn: false climb on entry, false descent on exit.\n- Fly the attitude, do not chase the pointer.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.05.01.04",
+        "022.02.05.01.05",
+        "022.02.05.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.04, 022.02.05.01.05, 022.02.05.01.07"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_104_C01",
+      "concept_title": "Hauteurs, altitudes et calages",
+      "level": 1,
+      "question": "Dans un pays où les niveaux de vol sont exprimés en mètres, un avion est autorisé à 9 500 m. Cette valeur correspond à environ :",
+      "question_en": "In a country where flight levels are expressed in metres, an aeroplane is cleared to 9,500 m. This value corresponds to about:",
+      "options": [
+        "31 200 ft",
+        "34 200 ft",
+        "28 500 ft",
+        "17 600 ft"
+      ],
+      "options_en": [
+        "31,200 ft",
+        "34,200 ft",
+        "28,500 ft",
+        "17,600 ft"
+      ],
+      "correct_answer": "31 200 ft",
+      "explanation": "Un mètre vaut 3,28 ft : 9 500 × 3,28 ≈ 31 200 ft. Compter 3 ft par mètre donne 28 500 ft, soit 2 700 ft d’erreur. Utiliser 3,6, facteur qui convertit les m/s en km/h, donne 34 200 ft. Multiplier par 1,852, facteur des milles marins, donne 17 600 ft.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "One metre is 3.28 ft: 9,500 × 3.28 ≈ 31,200 ft. Counting 3 ft per metre gives 28,500 ft, an error of 2,700 ft. Using 3.6, the factor that converts m/s to km/h, gives 34,200 ft. Multiplying by 1.852, the nautical mile factor, gives 17,600 ft.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "9500*3.28",
+        "value": 31200,
+        "tol": 60
+      }
+    },
+    {
+      "concept_id": "ATPL_022_104_C01",
+      "concept_title": "Hauteurs, altitudes et calages",
+      "level": 2,
+      "question": "Sur un aérodrome, l’altitude-pression est de 4 000 ft et la température de +27 °C. Avec 2 °C par 1 000 ft pour l’atmosphère type et 120 ft par °C d’écart, l’altitude-densité est de :",
+      "question_en": "At an aerodrome, the pressure altitude is 4,000 ft and the temperature +27 °C. Using 2 °C per 1,000 ft for the standard atmosphere and 120 ft per °C of difference, the density altitude is:",
+      "options": [
+        "6 400 ft",
+        "5 440 ft",
+        "1 600 ft",
+        "7 240 ft"
+      ],
+      "options_en": [
+        "6,400 ft",
+        "5,440 ft",
+        "1,600 ft",
+        "7,240 ft"
+      ],
+      "correct_answer": "6 400 ft",
+      "explanation": "La température type à 4 000 ft est 15 − 8 = 7 °C : l’air est plus chaud de 20 °C. L’altitude-densité vaut 4 000 + 20 × 120 = 6 400 ft. Retrancher la correction donne 1 600 ft : on oublie qu’un air chaud est moins dense. Comparer à 15 °C, valeur du niveau de la mer, donne 5 440 ft ; prendre les 27 °C comme écart donne 7 240 ft.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The standard temperature at 4,000 ft is 15 − 8 = 7 °C: the air is 20 °C warmer. Density altitude is 4,000 + 20 × 120 = 6,400 ft. Subtracting the correction gives 1,600 ft: this forgets that warm air is less dense. Comparing with 15 °C, the sea level value, gives 5,440 ft; taking the 27 °C as the difference gives 7,240 ft.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "4000+(27-(15-8))*120",
+        "value": 6400,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_022_104_C01",
+      "concept_title": "Hauteurs, altitudes et calages",
+      "level": 2,
+      "question": "Un avion est au parking d’un aérodrome situé à 900 ft d’altitude. Le QNH est de 1 003 hPa. Avec 30 ft par hPa, l’altimètre calé sur 1 013 hPa indique environ :",
+      "question_en": "An aeroplane is parked at an aerodrome whose elevation is 900 ft. The QNH is 1,003 hPa. Using 30 ft per hPa, the altimeter set to 1,013 hPa reads about:",
+      "options": [
+        "600 ft",
+        "900 ft",
+        "300 ft",
+        "1 200 ft"
+      ],
+      "options_en": [
+        "600 ft",
+        "900 ft",
+        "300 ft",
+        "1,200 ft"
+      ],
+      "correct_answer": "1 200 ft",
+      "explanation": "Calé sur le QNH, l’altimètre lirait 900 ft. Passer de 1 003 à 1 013 hPa augmente le calage de 10 hPa, donc la lecture de 300 ft : 1 200 ft. Retrancher donne 600 ft, erreur de sens classique. Lire 900 ft oublie le changement de calage ; 300 ft est la correction seule, sans l’altitude du terrain.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "Set to QNH, the altimeter would read 900 ft. Going from 1,003 to 1,013 hPa increases the setting by 10 hPa, hence the reading by 300 ft: 1,200 ft. Subtracting gives 600 ft, the classic error of direction. Reading 900 ft ignores the change of setting; 300 ft is the correction alone, without the aerodrome elevation.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "900+(1013-1003)*30",
+        "value": 1200,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_022_104_C02",
+      "concept_title": "Principe, types et affichages de l’altimètre",
+      "level": 1,
+      "question": "Que se passe-t-il à l’intérieur d’un altimètre barométrique pendant une montée ?",
+      "question_en": "What happens inside a barometric altimeter during a climb?",
+      "options": [
+        "la pression monte dans les capsules et elles se dilatent",
+        "la pression baisse dans le boîtier et les capsules se contractent",
+        "la pression baisse dans les capsules et elles se contractent",
+        "la pression baisse dans le boîtier et les capsules se dilatent"
+      ],
+      "options_en": [
+        "the pressure rises in the capsules and they expand",
+        "the pressure falls in the case and the capsules contract",
+        "the pressure falls in the capsules and they contract",
+        "the pressure falls in the case and the capsules expand"
+      ],
+      "correct_answer": "la pression baisse dans le boîtier et les capsules se dilatent",
+      "explanation": "Le boîtier est relié à la prise statique : sa pression baisse avec celle de l’air. Les capsules, étanches et presque vides, sont alors moins comprimées et se dilatent. Les faire se contracter inverse l’effet. Placer la variation de pression dans les capsules confond l’altimètre avec le variomètre ou l’anémomètre, dont la capsule est reliée à une prise.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The case is connected to the static port: its pressure falls with that of the air. The capsules, sealed and almost empty, are then less compressed and expand. Making them contract reverses the effect. Placing the pressure change in the capsules confuses the altimeter with the vertical speed indicator or the airspeed indicator, whose capsule is connected to a source.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C02",
+      "concept_title": "Principe, types et affichages de l’altimètre",
+      "level": 2,
+      "question": "Pourquoi un altimètre asservi est-il préféré à un altimètre à mécanisme simple dans l’espace RVSM, entre les FL 290 et 410 ?",
+      "question_en": "Why is a servo-assisted altimeter preferred to one with a simple mechanism in RVSM airspace, between FL 290 and 410?",
+      "options": [
+        "à ces niveaux, la capsule bouge beaucoup pour 1 000 ft, et l’asservissement freine l’aiguille",
+        "à ces niveaux, l’erreur de position est forte, et l’asservissement la mesure et l’annule",
+        "à ces niveaux, la capsule bouge peu pour 1 000 ft, et l’asservissement évite l’effet du frottement",
+        "à ces niveaux, l’air est très froid, et l’asservissement corrige l’erreur de température"
+      ],
+      "options_en": [
+        "at these levels, the capsule moves a lot for 1,000 ft, and the servo slows down the pointer",
+        "at these levels, position error is large, and the servo measures and cancels it",
+        "at these levels, the capsule moves little for 1,000 ft, and the servo avoids the effect of friction",
+        "at these levels, the air is very cold, and the servo corrects the temperature error"
+      ],
+      "correct_answer": "à ces niveaux, la capsule bouge peu pour 1 000 ft, et l’asservissement évite l’effet du frottement",
+      "explanation": "Vers le FL 370, 1 000 ft ne valent plus qu’environ 10 hPa, contre 36 hPa au niveau de la mer : la capsule bouge peu et le frottement d’un mécanisme fausserait la lecture. Le servomécanisme lit sa position sans la charger. Il ne connaît ni la température de l’air ni l’erreur de position : la première ne gêne pas la séparation en niveaux de vol, la seconde est corrigée par un calcul séparé.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "Around FL 370, 1,000 ft are worth only about 10 hPa, against 36 hPa at sea level: the capsule moves little and the friction of a mechanism would distort the reading. The servo reads its position without loading it. It knows neither the air temperature nor the position error: the former does not affect separation in flight levels, the latter is corrected by a separate computation.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C02",
+      "concept_title": "Principe, types et affichages de l’altimètre",
+      "level": 2,
+      "question": "L’altimètre à trois aiguilles présenté en annexe est calé sur 1 013 hPa. Il indique :\n\n![Annexe : altimètre à trois aiguilles](/illustrations/quiz-pro-022-104-f1.svg)",
+      "question_en": "The three-pointer altimeter shown in the appendix is set to 1,013 hPa. It reads:\n\n![Appendix: three-pointer altimeter](/illustrations/en/quiz-pro-022-104-f1.svg)",
+      "options": [
+        "17 600 ft",
+        "11 760 ft",
+        "1 760 ft",
+        "12 760 ft"
+      ],
+      "options_en": [
+        "17,600 ft",
+        "11,760 ft",
+        "1,760 ft",
+        "12,760 ft"
+      ],
+      "correct_answer": "11 760 ft",
+      "explanation": "L’aiguille fine, celle des dizaines de milliers, a dépassé 1 : plus de 10 000 ft. La courte est entre 1 et 2 : 1 000 ft de plus. La longue donne 760 ft. Total : 11 760 ft. Négliger l’aiguille fine donne 1 760 ft, l’erreur la plus dangereuse. Arrondir la courte au chiffre 2 donne 12 760 ft ; lire la courte en dizaines de milliers donne 17 600 ft.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The thin pointer, that of the tens of thousands, has passed 1: more than 10,000 ft. The short one is between 1 and 2: 1,000 ft more. The long one gives 760 ft. Total: 11,760 ft. Ignoring the thin pointer gives 1,760 ft, the most dangerous mistake. Rounding the short one up to 2 gives 12,760 ft; reading the short one in tens of thousands gives 17,600 ft.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C03",
+      "concept_title": "Erreurs de l’altimètre et tables de correction",
+      "level": 2,
+      "question": "Un aérodrome est situé à 600 ft d’altitude ; la température au sol y est de −20 °C. L’altitude minimale publiée au repère d’approche finale est de 2 100 ft. D’après le tableau, qui donne la correction en pieds selon la hauteur au-dessus de l’aérodrome, quelle altitude indiquée le pilote doit-il tenir au repère ?\n\n| Température au sol | 500 ft | 1 000 ft | 1 500 ft | 2 000 ft |\n|---|---|---|---|---|\n| −10 °C | 50 | 100 | 150 | 200 |\n| −20 °C | 70 | 140 | 210 | 280 |",
+      "question_en": "An aerodrome has an elevation of 600 ft; the ground temperature is −20 °C. The published minimum altitude at the final approach fix is 2,100 ft. According to the table, which gives the correction in feet against height above the aerodrome, what indicated altitude must the pilot hold at the fix?\n\n| Ground temperature | 500 ft | 1,000 ft | 1,500 ft | 2,000 ft |\n|---|---|---|---|---|\n| −10 °C | 50 | 100 | 150 | 200 |\n| −20 °C | 70 | 140 | 210 | 280 |",
+      "options": [
+        "2 390 ft",
+        "2 310 ft",
+        "2 250 ft",
+        "1 890 ft"
+      ],
+      "options_en": [
+        "2,390 ft",
+        "2,310 ft",
+        "2,250 ft",
+        "1,890 ft"
+      ],
+      "correct_answer": "2 310 ft",
+      "explanation": "La hauteur au-dessus de l’aérodrome est 2 100 − 600 = 1 500 ft. À −20 °C, la correction est de 210 ft, à ajouter : 2 310 ft. Entrer avec l’altitude de 2 100 ft au lieu de la hauteur donne environ 290 ft, soit 2 390 ft. Retrancher la correction donne 1 890 ft, ce qui rapproche l’avion du relief. Lire la ligne de −10 °C donne 2 250 ft.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The height above the aerodrome is 2,100 − 600 = 1,500 ft. At −20 °C, the correction is 210 ft, to be added: 2,310 ft. Entering with the altitude of 2,100 ft instead of the height gives about 290 ft, that is 2,390 ft. Subtracting the correction gives 1,890 ft, which brings the aeroplane closer to terrain. Reading the −10 °C row gives 2,250 ft.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.08",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. III, section 2, chapitre 4, 4.3",
+      "check": {
+        "expr": "2100+210",
+        "value": 2310,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_104_C03",
+      "concept_title": "Erreurs de l’altimètre et tables de correction",
+      "level": 3,
+      "question": "Le tableau d’un manuel de vol donne la correction d’erreur de position, en pieds, à ajouter à l’altitude lue. En finale, pleins volets, à 130 kt, le pilote veut passer un repère à 1 500 ft exactement au QNH. Quelle altitude doit-il lire ?\n\n| Configuration | 110 kt | 130 kt | 150 kt |\n|---|---|---|---|\n| Volets rentrés | +10 | +20 | +30 |\n| Pleins volets | −40 | −50 | −60 |",
+      "question_en": "The table in a flight manual gives the position error correction, in feet, to be added to the altitude read. On final, with full flaps, at 130 kt, the pilot wants to cross a fix at exactly 1,500 ft on QNH. What altitude must be read?\n\n| Configuration | 110 kt | 130 kt | 150 kt |\n|---|---|---|---|\n| Flaps up | +10 | +20 | +30 |\n| Full flaps | −40 | −50 | −60 |",
+      "options": [
+        "1 480 ft",
+        "1 550 ft",
+        "1 450 ft",
+        "1 520 ft"
+      ],
+      "options_en": [
+        "1,480 ft",
+        "1,550 ft",
+        "1,450 ft",
+        "1,520 ft"
+      ],
+      "correct_answer": "1 550 ft",
+      "explanation": "Pleins volets à 130 kt, la correction est de −50 ft : altitude exacte = altitude lue − 50. Pour obtenir 1 500 ft, il faut donc lire 1 550 ft. Appliquer la correction directement à 1 500 ft donne 1 450 ft : l’avion passerait 100 ft trop bas. Utiliser la ligne des volets rentrés mène à 1 480 ft ou à 1 520 ft selon le sens choisi.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "With full flaps at 130 kt, the correction is −50 ft: correct altitude = altitude read − 50. To obtain 1,500 ft, you must therefore read 1,550 ft. Applying the correction directly to 1,500 ft gives 1,450 ft: the aeroplane would cross 100 ft too low. Using the flaps up row leads to 1,480 ft or 1,520 ft depending on the direction chosen.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1500-(-50)",
+        "value": 1550,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_104_C03",
+      "concept_title": "Erreurs de l’altimètre et tables de correction",
+      "level": 2,
+      "question": "Un avion est à l’arrêt sur un aérodrome dont l’altitude est de 1 240 ft, par une chaude journée. Le QNH local, exact, est affiché. L’altimètre, essayé de 0 à 30 000 ft, indique 1 320 ft. Quelle est l’erreur en cause ?",
+      "question_en": "An aeroplane is stationary at an aerodrome whose elevation is 1,240 ft, on a hot day. The local QNH, which is correct, is set. The altimeter, tested from 0 to 30,000 ft, reads 1,320 ft. Which error is involved?",
+      "options": [
+        "une erreur d’instrument, dans la tolérance admise",
+        "une erreur d’instrument, hors de la tolérance admise",
+        "une erreur de position, normale à cet endroit",
+        "une erreur de température, normale par temps chaud"
+      ],
+      "options_en": [
+        "an instrument error, within the accepted tolerance",
+        "an instrument error, outside the accepted tolerance",
+        "a position error, normal at this place",
+        "a temperature error, normal in hot weather"
+      ],
+      "correct_answer": "une erreur d’instrument, hors de la tolérance admise",
+      "explanation": "L’écart est de 80 ft, alors que la tolérance au sol est de 60 ft pour un altimètre essayé jusqu’à 30 000 ft : l’instrument est à faire vérifier. L’erreur de température est proportionnelle à la hauteur au-dessus de la station qui donne le QNH : elle est nulle au sol. L’erreur de position vient de l’écoulement de l’air autour de l’avion : à l’arrêt, il n’y en a pas.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The difference is 80 ft, whereas the ground tolerance is 60 ft for an altimeter tested up to 30,000 ft: the instrument must be checked. Temperature error is proportional to the height above the station that gives the QNH: it is zero on the ground. Position error comes from the airflow around the aeroplane: when stationary, there is none.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. III, section 2, chapitre 3, 3.2"
+    },
+    {
+      "concept_id": "ATPL_022_104_C04",
+      "concept_title": "Blocage, fuite et contrôle par le GPS",
+      "level": 3,
+      "question": "Un avion pressurisé croise au FL 330, avec une altitude cabine de 7 000 ft. La conduite statique qui alimente l’altimètre et l’anémomètre du commandant se débranche dans la cabine. Que montrent ces deux instruments ?",
+      "question_en": "A pressurised aeroplane cruises at FL 330, with a cabin altitude of 7,000 ft. The static line feeding the captain’s altimeter and airspeed indicator becomes disconnected in the cabin. What do these two instruments show?",
+      "options": [
+        "l’altimètre baisse vers 7 000 ft et l’anémomètre sous-indique",
+        "l’altimètre baisse vers 7 000 ft et l’anémomètre surindique",
+        "l’altimètre se fige à 33 000 ft et l’anémomètre sous-indique",
+        "l’altimètre se fige à 33 000 ft et l’anémomètre surindique"
+      ],
+      "options_en": [
+        "the altimeter falls towards 7,000 ft and the airspeed indicator under-reads",
+        "the altimeter falls towards 7,000 ft and the airspeed indicator over-reads",
+        "the altimeter freezes at 33,000 ft and the airspeed indicator under-reads",
+        "the altimeter freezes at 33,000 ft and the airspeed indicator over-reads"
+      ],
+      "correct_answer": "l’altimètre baisse vers 7 000 ft et l’anémomètre sous-indique",
+      "explanation": "La conduite ouverte prend la pression de la cabine, bien plus forte que la pression extérieure : l’altimètre lit l’altitude cabine. L’anémomètre reçoit une pression statique trop forte, l’écart avec la pression totale diminue et il sous-indique. Figer l’altimètre décrit une conduite bouchée, pas une fuite. Faire surindiquer l’anémomètre est le cas d’une cabine non pressurisée, où la pression est plus faible que dehors.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The open line takes cabin pressure, much higher than outside pressure: the altimeter reads the cabin altitude. The airspeed indicator receives a static pressure that is too high, the difference from total pressure decreases and it under-reads. Freezing the altimeter describes a blocked line, not a leak. An over-reading airspeed indicator is the case of an unpressurised cabin, where the pressure is lower than outside.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C04",
+      "concept_title": "Blocage, fuite et contrôle par le GPS",
+      "level": 3,
+      "question": "Un avion croise au FL 340. Le QNH est de 1 013 hPa et l’air est partout 10 °C plus chaud que l’atmosphère type. Le GPS affiche 35 400 ft. Que faut-il en conclure, avec 4 % par 10 °C ?",
+      "question_en": "An aeroplane cruises at FL 340. The QNH is 1,013 hPa and the air is 10 °C warmer than the standard atmosphere throughout. The GPS shows 35,400 ft. What should be concluded, using 4 % per 10 °C?",
+      "options": [
+        "l’écart est normal : dans l’air chaud, l’avion est plus haut que l’altitude-pression",
+        "l’écart est normal : le GPS mesure la hauteur au-dessus du relief survolé",
+        "l’écart est anormal : le GPS se trompe, car dans l’air chaud il devrait afficher moins de 34 000 ft",
+        "l’écart est anormal : la prise statique est bouchée et l’avion est monté"
+      ],
+      "options_en": [
+        "the difference is normal: in warm air, the aeroplane is higher than its pressure altitude",
+        "the difference is normal: the GPS measures the height above the terrain overflown",
+        "the difference is abnormal: the GPS is wrong, as in warm air it should show less than 34,000 ft",
+        "the difference is abnormal: the static port is blocked and the aeroplane has climbed"
+      ],
+      "correct_answer": "l’écart est normal : dans l’air chaud, l’avion est plus haut que l’altitude-pression",
+      "explanation": "Dans un air plus chaud, les surfaces de pression s’écartent : l’altitude vraie est 34 000 × 1,04 ≈ 35 400 ft, ce que mesure le GPS. Rien n’est en panne, et le pilote garde le FL 340 à l’altimètre. Attendre moins de 34 000 ft inverse le sens de la correction. Le GPS donne une altitude au-dessus du niveau moyen de la mer, pas une hauteur au-dessus du relief.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "In warmer air, pressure surfaces move apart: true altitude is 34,000 × 1.04 ≈ 35,400 ft, which is what the GPS measures. Nothing has failed, and the pilot keeps FL 340 on the altimeter. Expecting less than 34,000 ft reverses the direction of the correction. GPS gives an altitude above mean sea level, not a height above terrain.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.04.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.04.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C05",
+      "concept_title": "Variomètre : principe et types",
+      "level": 1,
+      "question": "Quand un avion commence à descendre, que se passe-t-il dans son variomètre barométrique classique ?",
+      "question_en": "When an aeroplane starts to descend, what happens in its conventional barometric vertical speed indicator?",
+      "options": [
+        "la pression baisse aussitôt dans le boîtier et avec retard dans la capsule",
+        "la pression baisse aussitôt dans la capsule et avec retard dans le boîtier",
+        "la pression monte aussitôt dans la capsule et avec retard dans le boîtier",
+        "la pression monte aussitôt dans le boîtier et avec retard dans la capsule"
+      ],
+      "options_en": [
+        "the pressure falls at once in the case and with a delay in the capsule",
+        "the pressure falls at once in the capsule and with a delay in the case",
+        "the pressure rises at once in the capsule and with a delay in the case",
+        "the pressure rises at once in the case and with a delay in the capsule"
+      ],
+      "correct_answer": "la pression monte aussitôt dans la capsule et avec retard dans le boîtier",
+      "explanation": "En descente, la pression statique augmente. La capsule y est reliée directement ; le boîtier l’est par une fuite calibrée, donc sa pression suit avec retard. La capsule se dilate et l’aiguille descend. Placer la fuite calibrée du côté de la capsule inverserait l’indication ; faire baisser la pression décrit une montée.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "In a descent, static pressure increases. The capsule is connected to it directly; the case is connected through a calibrated leak, so its pressure follows with a delay. The capsule expands and the pointer moves down. Placing the calibrated leak on the capsule side would reverse the indication; making the pressure fall describes a climb.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.05.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C05",
+      "concept_title": "Variomètre : principe et types",
+      "level": 1,
+      "question": "Grâce à quoi un variomètre instantané (IVSI) à mécanisme barométrique supprime-t-il presque le retard d’un variomètre classique ?",
+      "question_en": "What allows an instantaneous vertical speed indicator (IVSI) of the barometric type to eliminate almost all the lag of a conventional one?",
+      "options": [
+        "à une fuite calibrée plus large, qui égalise plus vite les deux pressions",
+        "à une capsule étanche, qui réagit directement à la pression de l’altitude",
+        "à des masses sensibles à l’accélération, qui créent aussitôt un écart de pression",
+        "à une centrale inertielle, qui calcule la vitesse verticale à la place des capsules"
+      ],
+      "options_en": [
+        "a wider calibrated leak, which equalises the two pressures more quickly",
+        "a sealed capsule, which reacts directly to the pressure at that altitude",
+        "masses sensitive to acceleration, which create a pressure difference at once",
+        "an inertial unit, which calculates vertical speed instead of the capsules"
+      ],
+      "correct_answer": "à des masses sensibles à l’accélération, qui créent aussitôt un écart de pression",
+      "explanation": "De petites masses, par leur inertie, agissent comme des pompes dès le début de la manœuvre ; l’écart de pression barométrique prend ensuite le relais. Élargir la fuite réduirait le retard, mais aussi l’écart mesuré : l’appareil deviendrait peu sensible. La centrale inertielle est le principe d’un troisième type, le variomètre inertiel. Une capsule étanche est celle d’un altimètre.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "Small masses, by their inertia, act as pumps from the very start of the manoeuvre; the barometric pressure difference then takes over. Widening the leak would reduce the lag, but also the measured difference: the instrument would become insensitive. The inertial unit is the principle of a third type, the inertial vertical speed indicator. A sealed capsule is that of an altimeter.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.05.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C06",
+      "concept_title": "Variomètre : erreurs, blocage et technique",
+      "level": 2,
+      "question": "Deux avions identiques traversent la même zone de turbulence en palier. L’un a un variomètre classique, l’autre un variomètre instantané (IVSI). Lequel s’agite le plus, et quelle est la bonne technique ?",
+      "question_en": "Two identical aeroplanes cross the same area of turbulence in level flight. One has a conventional vertical speed indicator, the other an instantaneous one (IVSI). Which is more agitated, and what is the correct technique?",
+      "options": [
+        "le classique ; corriger chaque écart dès qu’il apparaît",
+        "l’IVSI ; corriger chaque écart dès qu’il apparaît",
+        "le classique ; tenir l’assiette et lire une valeur moyenne",
+        "l’IVSI ; tenir l’assiette et lire une valeur moyenne"
+      ],
+      "options_en": [
+        "the conventional one; correct each deviation as soon as it appears",
+        "the IVSI; correct each deviation as soon as it appears",
+        "the conventional one; hold the attitude and read an average value",
+        "the IVSI; hold the attitude and read an average value"
+      ],
+      "correct_answer": "l’IVSI ; tenir l’assiette et lire une valeur moyenne",
+      "explanation": "L’IVSI contient des masses sensibles à l’accélération : chaque secousse les fait bouger, donc son aiguille s’agite davantage. Le classique amortit une partie des secousses et les montre en retard. Dans les deux cas, on tient l’assiette et on lit une moyenne. Corriger chaque écart, même vu sans retard, entretient les oscillations autour de l’altitude.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The IVSI contains masses sensitive to acceleration: each jolt moves them, so its pointer is more agitated. The conventional one damps part of the jolts and shows them late. In both cases, hold the attitude and read an average. Correcting each deviation, even when seen without lag, sustains the oscillations about the altitude.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.05.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_104_C06",
+      "concept_title": "Variomètre : erreurs, blocage et technique",
+      "level": 2,
+      "question": "La prise statique d’un avion équipé d’un variomètre instantané (IVSI) à masses est entièrement bouchée. Le pilote, en palier, cabre l’avion et stabilise une montée. Comment se comporte l’IVSI ?",
+      "question_en": "The static port of an aeroplane fitted with an instantaneous vertical speed indicator (IVSI) of the mass type is completely blocked. The pilot, in level flight, pitches up and establishes a steady climb. How does the IVSI behave?",
+      "options": [
+        "il montre la montée réelle, puis garde cette valeur",
+        "il reste à zéro au début, puis montre une descente",
+        "il montre brièvement une montée, puis revient à zéro",
+        "il montre brièvement une descente, puis la montée réelle"
+      ],
+      "options_en": [
+        "it shows the actual climb, then keeps that value",
+        "it stays at zero at first, then shows a descent",
+        "it briefly shows a climb, then returns to zero",
+        "it briefly shows a descent, then the actual climb"
+      ],
+      "correct_answer": "il montre brièvement une montée, puis revient à zéro",
+      "explanation": "Les masses sentent l’accélération du début de la montée et font bouger l’aiguille un court instant. Une fois la montée stabilisée, il n’y a plus d’accélération, et la pression statique emprisonnée ne varie pas : l’aiguille revient à zéro. Croire que la valeur se maintient oublie que les masses ne remplacent pas la mesure de pression, elles ne font que l’anticiper.\n\n![Coupe d’un altimètre et d’un variomètre reliés à la même prise statique](/illustrations/pro-022-104.svg)",
+      "explanation_en": "The masses feel the acceleration at the start of the climb and move the pointer for a short moment. Once the climb is steady, there is no more acceleration, and the trapped static pressure does not change: the pointer returns to zero. Believing that the value is maintained forgets that the masses do not replace the pressure measurement, they only anticipate it.\n\n![Section of an altimeter and a vertical speed indicator connected to the same static port](/illustrations/en/pro-022-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.05.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.05.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-104-f1.svg",
+      "alt": "Annexe : altimètre à trois aiguilles",
+      "alt_en": "Appendix: three-pointer altimeter",
+      "kind": "altimeter",
+      "params": {
+        "ft": 11760,
+        "hpa": 1013
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-104-f2.svg",
+      "alt": "Altimètre et variomètre à aiguilles",
+      "alt_en": "Pointer-type altimeter and vertical speed indicator",
+      "kind": "panel",
+      "params": {
+        "items": [
+          {
+            "kind": "altimeter",
+            "params": {
+              "ft": 10480,
+              "hpa": 1013
+            },
+            "caption": "Altimètre à trois aiguilles : 10 480 ft",
+            "caption_en": "Three-pointer altimeter: 10,480 ft"
+          },
+          {
+            "kind": "vsi",
+            "params": {
+              "fpm": -700
+            },
+            "caption": "Variomètre : descente de 700 ft/min",
+            "caption_en": "Vertical speed indicator: 700 ft/min descent"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -67,7 +67,7 @@ class MassAndBalanceQuality(unittest.TestCase):
         final_mass = 10000-1000
         final_moment = 10000*5 + 200*(3-7) - 1000*6
         shifted = final_moment/final_mass
-        balanced = (10000*5 - 500*6 - 500*4)/(10000-500-500)
+        balanced = (10000*4.9 - 500*5 - 500*3)/(10000-500-500)
         for number, value in [(10, shifted), (11, balanced)]:
             self.assert_bilingual_answer('ATPL_031_001', number,
                                          f'{value:.3f}'.replace('.', ',')+' m', f'{value:.3f} m')

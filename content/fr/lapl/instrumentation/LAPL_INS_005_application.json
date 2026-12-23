@@ -1,0 +1,875 @@
+{
+  "metadata": {
+    "module_id": "LAPL_INS_005",
+    "program": "LAPL",
+    "subject": "Instrumentation",
+    "chapter_title": "Altimètre, variomètre et anémomètre : erreurs et blocages",
+    "chapter_title_en": "Altimeter, VSI and airspeed indicator: errors and blockages",
+    "learning_objective": "Prévoir le sens et l’ordre de grandeur de l’erreur de chaque instrument à pression, en atmosphère non standard comme en cas de prise bouchée.",
+    "learning_objective_en": "Predict the direction and order of magnitude of the error of each pressure instrument, in a non-standard atmosphere as well as with a blocked port.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "instrumentation"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-ins-005.svg",
+      "alt": "Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre",
+      "alt_en": "Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear",
+      "title": "En montée : trois blocages, trois lectures",
+      "title_en": "In a climb: three blockages, three readings",
+      "subtitle": "La vitesse réelle reste de 90 kt ; seule l’ouverture bouchée change la lecture.",
+      "subtitle_en": "The real speed stays at 90 kt; only the blocked opening changes the reading."
+    },
+    "exam_subject": "aircraft_general",
+    "coverage_status": "partial",
+    "teaching_order": 2,
+    "derived_from": "PPL_INS_005",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "title": "Altimètre : références et défauts de l’instrument",
+      "title_en": "Altimeter: references and instrument errors",
+      "content": "![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)\n\nL’altimètre mesure une pression et la traduit en altitude, en supposant un calage exact et une atmosphère type. Connaître ses erreurs évite de se croire plus haut qu’on ne l’est.\n\n### De quelle altitude parle-t-on ?\n\n| Terme | Au-dessus de quoi ? | Obtention |\n|---|---|---|\n| Hauteur | un point du sol, souvent l’aérodrome | calage QFE |\n| Altitude | niveau moyen de la mer | calage QNH |\n| Altitude-pression | surface 1 013,25 hPa | calage 1 013,25 hPa |\n| Altitude vraie | niveau moyen de la mer, distance réelle | altitude corrigée de la température |\n| Altitude-densité | aucun repère réel : sert aux performances | altitude-pression corrigée de la température |\n\nPour juger la marge au-dessus d’un sommet coté sur la carte, c’est l’**altitude vraie** qui compte.\n\n### QFE, QNH et 1 013,25 hPa\n\nLe **QFE** est la pression mesurée sur l’aérodrome. Le **QNH** est cette pression ramenée au niveau moyen de la mer. Au parking, l’altimètre indique donc 0 ft au QFE, l’altitude de l’aérodrome au QNH, et son altitude-pression à 1 013,25 hPa. En vol, l’altitude-pression, en centaines de pieds, donne le **niveau de vol** (FL) : 6 500 ft correspondent au FL 065.\n\nPour passer de l’un à l’autre, on compte environ 28 ft par hPa. Certains énoncés arrondissent à 27 ou à 30 : prendre leur valeur.\n\n- **QNH = QFE + altitude de l’aérodrome ÷ 28**\n- **altitude-pression = altitude + (1 013 − QNH) × 28**\n\nExemple : aérodrome à 840 ft, QNH 1 003 hPa. QFE = 1 003 − 840 ÷ 28 = 973 hPa. Altitude-pression = 840 + 10 × 28 = 1 120 ft. Quand le QNH est inférieur à 1 013, l’altitude-pression dépasse l’altitude.\n\n### Erreur de calage\n\nUn calage trop fort fait lire trop haut : environ 28 ft par hPa près du niveau de la mer, ou 1 000 ft par inHg. Exemple : QNH 29,80 inHg, calage 29,95 inHg. 0,15 × 1 000 = 150 ft de trop : l’avion est plus bas qu’indiqué. Piège : 0,15 inHg ne vaut pas 15 hPa, mais environ 5 hPa, car 1 inHg ≈ 34 hPa. Repère : 1 013,25 hPa = 29,92 inHg.\n\n### Contrôle avant le départ\n\nAu parking, QNH affiché, l’altimètre doit indiquer l’altitude du lieu à **60 ft** près. Dans cette tolérance, on garde le QNH reçu, sans retoucher le calage ; au-delà, l’instrument est à faire contrôler.\n\n### Retard et hystérésis\n\n- Le **retard** est le temps de réponse de la capsule et du mécanisme. En descente, l’aiguille montre une altitude déjà quittée : l’avion est **plus bas** qu’indiqué. En montée, il est plus haut. L’écart croît avec la vitesse verticale et disparaît en palier.\n- L’**hystérésis** vient de l’élasticité imparfaite de la capsule. À la même pression, aiguille stabilisée, la lecture diffère un peu selon qu’on y arrive en montant ou en descendant.\n\n**À retenir**\n- Calage trop fort = lecture trop forte.\n- Descente rapide : l’avion est plus bas que la lecture.\n- Le retard dépend de la vitesse verticale, l’hystérésis du sens d’arrivée.\n- Au sol : QFE, 0 ft ; QNH, altitude de l’aérodrome ; 1 013,25 hPa, altitude-pression.",
+      "content_en": "![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)\n\nThe altimeter measures a pressure and converts it into altitude, assuming a correct setting and a standard atmosphere. Knowing its errors avoids believing oneself higher than one is.\n\n### Which altitude are we talking about?\n\n| Term | Above what? | How it is obtained |\n|---|---|---|\n| Height | a point on the ground, often the aerodrome | QFE setting |\n| Altitude | mean sea level | QNH setting |\n| Pressure altitude | the 1,013.25 hPa surface | 1,013.25 hPa setting |\n| True altitude | mean sea level, real distance | altitude corrected for temperature |\n| Density altitude | no real reference: used for performance | pressure altitude corrected for temperature |\n\nTo judge the margin above a summit marked on the chart, it is **true altitude** that counts.\n\n### QFE, QNH and 1,013.25 hPa\n\n**QFE** is the pressure measured at the aerodrome. **QNH** is that pressure reduced to mean sea level. On the apron, the altimeter therefore shows 0 ft on QFE, the aerodrome elevation on QNH, and its pressure altitude on 1,013.25 hPa. In flight, the pressure altitude, in hundreds of feet, gives the **flight level** (FL): 6,500 ft is FL 065.\n\nTo go from one to another, count about 28 ft per hPa. Some questions round to 27 or to 30: use their value.\n\n- **QNH = QFE + aerodrome elevation ÷ 28**\n- **pressure altitude = altitude + (1,013 − QNH) × 28**\n\nExample: aerodrome at 840 ft, QNH 1,003 hPa. QFE = 1,003 − 840 ÷ 28 = 973 hPa. Pressure altitude = 840 + 10 × 28 = 1,120 ft. When QNH is below 1,013, pressure altitude is greater than altitude.\n\n### Setting error\n\nA setting that is too high gives a reading that is too high: about 28 ft per hPa near sea level, or 1,000 ft per inHg. Example: QNH 29.80 inHg, setting 29.95 inHg. 0.15 × 1,000 = 150 ft too much: the aeroplane is lower than indicated. Trap: 0.15 inHg is not 15 hPa but about 5 hPa, because 1 inHg ≈ 34 hPa. Reference: 1,013.25 hPa = 29.92 inHg.\n\n### Check before departure\n\nOn the apron, with QNH set, the altimeter must show the elevation of the place to within **60 ft**. Within this tolerance, keep the QNH received, without adjusting the setting; beyond it, the instrument must be checked.\n\n### Lag and hysteresis\n\n- **Lag** is the response time of the capsule and the mechanism. In a descent, the needle shows an altitude already left: the aeroplane is **lower** than indicated. In a climb, it is higher. The difference grows with vertical speed and disappears in level flight.\n- **Hysteresis** comes from the imperfect elasticity of the capsule. At the same pressure, with the needle steady, the reading differs slightly depending on whether that pressure was reached climbing or descending.\n\n**Key points**\n- Setting too high = reading too high.\n- Rapid descent: the aeroplane is lower than the reading.\n- Lag depends on vertical speed, hysteresis on the direction of arrival.\n- On the ground: QFE, 0 ft; QNH, aerodrome elevation; 1,013.25 hPa, pressure altitude.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Altimètre : références et défauts de l’instrument",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C02",
+      "title": "Altimètre et atmosphère réelle",
+      "title_en": "The altimeter and the real atmosphere",
+      "content": "Même bien calé, l’altimètre se trompe quand l’air n’a pas la température ou la pression supposée. Près du relief, l’erreur devient un danger.\n\n### Air froid : avion plus bas qu’indiqué\n\nL’altimètre suppose l’**atmosphère type** (ISA) : 1 013,25 hPa et 15 °C au niveau de la mer, puis 2 °C de moins par 1 000 ft (6,5 °C par km), jusqu’à −56,5 °C vers 36 000 ft. Un air plus froid est plus dense : les surfaces de pression s’abaissent. L’avion, qui suit l’une d’elles, est donc plus bas que ne le dit son altimètre. En air plus chaud, il est plus haut.\n\nRègle pratique : **environ 4 % de la hauteur par 10 °C d’écart** avec la température type. Cette hauteur se compte depuis la station qui donne le QNH, car à son niveau la lecture est exacte. L’erreur est donc nulle à l’altitude de la station et grandit en montant.\n\nExemple : aérodrome à 1 000 ft, altitude lue 6 000 ft, air 20 °C plus froid que l’atmosphère type. Hauteur lue : 5 000 ft. Correction : 8 % de 5 000 = 400 ft. Altitude vraie ≈ 5 600 ft. Prendre 8 % de 6 000 ft compterait à tort la tranche située sous l’aérodrome.\n\n### Pression qui baisse en route\n\nÀ indication constante, l’avion suit une surface de même pression. Si la pression au niveau de la mer diminue le long de la route, cette surface s’abaisse : l’avion descend sans que l’aiguille bouge, et l’altimètre surindique de plus en plus. Le remède est d’afficher le QNH local.\n\nLa formule à connaître : « du haut vers le bas, attention en bas ». Elle vaut pour une pression qui baisse comme pour un air qui se refroidit.\n\nUn vent fort qui franchit une crête y fait aussi baisser la pression : l’altimètre surindique, même au bon QNH, là où les rabattants sont à craindre.\n\n### Altitude-densité : ce que ressent l’avion\n\n**Altitude-densité ≈ altitude-pression + 120 ft par °C** au-dessus de la température type à cette altitude. Exemple : altitude-pression 2 000 ft, 26 °C. Température type : 15 − 2 × 2 = 11 °C. Écart : 15 °C, soit 15 × 120 = 1 800 ft. Altitude-densité : 3 800 ft. L’altimètre ne la montre pas, mais l’aile, l’hélice et le moteur travaillent comme à 3 800 ft : la distance de décollage s’allonge.\n\n**À retenir**\n- Air froid ou pression en baisse : l’avion est plus bas qu’indiqué.\n- 4 % de la hauteur au-dessus de la station, par 10 °C d’écart.\n- Une aiguille immobile ne prouve pas que l’altitude est tenue.\n- Altitude-densité ≈ altitude-pression + 120 ft par °C au-dessus de la température type.",
+      "content_en": "Even when correctly set, the altimeter is wrong when the air does not have the assumed temperature or pressure. Near high ground, the error becomes a danger.\n\n### Cold air: aeroplane lower than indicated\n\nThe altimeter assumes the **standard atmosphere** (ISA): 1,013.25 hPa and 15 °C at sea level, then 2 °C less per 1,000 ft (6.5 °C per km), down to −56.5 °C near 36,000 ft. Colder air is denser: the pressure surfaces sink. The aeroplane, which follows one of them, is therefore lower than its altimeter says. In warmer air, it is higher.\n\nRule of thumb: **about 4% of the height per 10 °C of deviation** from standard temperature. This height is counted from the station giving the QNH, because at its level the reading is correct. The error is therefore zero at the elevation of the station and grows with height.\n\nExample: aerodrome at 1,000 ft, altitude read 6,000 ft, air 20 °C colder than the standard atmosphere. Height read: 5,000 ft. Correction: 8% of 5,000 = 400 ft. True altitude ≈ 5,600 ft. Taking 8% of 6,000 ft would wrongly count the layer below the aerodrome.\n\n### Pressure falling along the route\n\nAt a constant reading, the aeroplane follows a surface of equal pressure. If sea-level pressure decreases along the route, this surface sinks: the aeroplane descends without the needle moving, and the altimeter over-reads more and more. The remedy is to set the local QNH.\n\nThe phrase to know: “from high to low, look out below”. It applies to falling pressure as well as to air that gets colder.\n\nA strong wind crossing a ridge also lowers the pressure there: the altimeter over-reads, even on the right QNH, just where downdraughts are to be feared.\n\n### Density altitude: what the aeroplane feels\n\n**Density altitude ≈ pressure altitude + 120 ft per °C** above the standard temperature at that altitude. Example: pressure altitude 2,000 ft, 26 °C. Standard temperature: 15 − 2 × 2 = 11 °C. Deviation: 15 °C, so 15 × 120 = 1,800 ft. Density altitude: 3,800 ft. The altimeter does not show it, but the wing, the propeller and the engine work as they would at 3,800 ft: the take-off distance increases.\n\n**Key points**\n- Cold air or falling pressure: the aeroplane is lower than indicated.\n- 4% of the height above the station, per 10 °C of deviation.\n- A needle that does not move does not prove that altitude is being held.\n- Density altitude ≈ pressure altitude + 120 ft per °C above standard temperature.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Altimètre et atmosphère réelle",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C03",
+      "title": "Variomètre et thermomètre extérieur",
+      "title_en": "Vertical speed indicator and outside thermometer",
+      "content": "Ces deux instruments trompent surtout par leur délai et par leur emplacement.\n\n### Le retard du variomètre\n\nL’air traverse lentement le capillaire du variomètre. L’aiguille montre vite le sens de la variation, mais il lui faut plusieurs secondes pour donner la bonne valeur. Après une mise en palier, elle indique encore une montée ou une descente, qui décroît jusqu’à zéro. La méthode est donc de fixer l’assiette, d’attendre, puis de lire. Poursuivre l’aiguille fait osciller l’avion.\n\nLe **variomètre instantané (IVSI)** contient de petites masses sensibles aux accélérations verticales, qui créent aussitôt un écart de pression. Il répond presque sans délai.\n\nAu sol, l’aiguille doit être à zéro. Sinon, on tient compte de cet écart en vol.\n\n### Le thermomètre extérieur\n\nLa sonde de **température extérieure (OAT)** sert à prévoir le givrage et à calculer la vitesse propre et l’altitude-densité. Elle a tendance à indiquer **trop chaud** :\n\n- le soleil ou le moteur proche la chauffent ;\n- l’air freiné contre elle se comprime et s’échauffe, d’environ 1 °C à 100 kt.\n\nLe vent relatif ne la refroidit pas au-dessous de la température de l’air. Une sonde qui indique +2 °C peut donc cacher un air à 0 °C ou moins, et un risque de givrage dans un nuage ou une précipitation.\n\n**À retenir**\n- Variomètre classique : le sens d’abord, la valeur après quelques secondes.\n- Sonde extérieure : erreur vers le chaud, dangereuse près de 0 °C.",
+      "content_en": "These two instruments mislead mainly through their delay and their location.\n\n### The lag of the vertical speed indicator\n\nAir passes slowly through the capillary of the vertical speed indicator (VSI). The needle quickly shows the direction of the change, but needs several seconds to give the right value. After levelling off, it still shows a climb or a descent, which decreases to zero. The method is therefore to set the attitude, wait, then read. Chasing the needle makes the aeroplane oscillate.\n\nThe **instantaneous vertical speed indicator (IVSI)** contains small masses sensitive to vertical accelerations, which create a pressure difference at once. It responds almost without delay.\n\nOn the ground, the needle should be at zero. If not, this difference is taken into account in flight.\n\n### The outside thermometer\n\nThe **outside air temperature (OAT)** probe is used to anticipate icing and to work out true airspeed and density altitude. It tends to read **too warm**:\n\n- the sun or the nearby engine heats it;\n- the air slowed down against it is compressed and warms up, by about 1 °C at 100 kt.\n\nThe relative airflow does not cool it below the temperature of the air. A probe showing +2 °C can therefore hide air at 0 °C or less, and a risk of icing in cloud or precipitation.\n\n**Key points**\n- Conventional VSI: direction first, value after a few seconds.\n- Outside probe: error towards the warm side, dangerous near 0 °C.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Variomètre et thermomètre extérieur",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C04",
+      "title": "Prise statique bouchée",
+      "title_en": "Blocked static port",
+      "content": "Du givre, de l’eau, un insecte ou un adhésif oublié après un lavage peuvent boucher les orifices statiques. Tout se déduit d’un fait : la pression enfermée reste celle de l’endroit où le blocage a eu lieu.\n\n### Trois instruments, trois effets\n\nOn suppose un blocage total, sans fuite ni prise de secours ouverte.\n\n- Altimètre : figé sur l’altitude du blocage.\n- Variomètre : revient à zéro et y reste.\n- Anémomètre : juste à l’altitude du blocage seulement.\n\n| Après le blocage | Statique piégée | Anémomètre | Risque |\n|---|---|---|---|\n| l’avion monte | trop forte | sous-indique | voler trop vite |\n| l’avion descend | trop faible | surindique | voler trop lentement, décrocher |\n\nLe risque vient du pilote qui se fie à la lecture : en descente, elle paraît trop élevée, il ralentit, et la vitesse réelle tombe. Dans ce chapitre, « vitesse réelle » désigne la vitesse qu’afficherait un anémomètre en bon état, et non la vitesse propre.\n\n### Calculer l’erreur\n\nL’anémomètre mesure : pression du Pitot − pression piégée. Exemple : blocage à 2 000 ft (942 hPa). L’avion redescend à 1 500 ft (960 hPa) et sa vitesse crée une pression dynamique de 13 hPa. Le Pitot reçoit 960 + 13 = 973 hPa. L’écart mesuré est de 973 − 942 = 31 hPa, au lieu de 13. L’anémomètre affiche environ 138 kt au lieu de 90 kt.\n\nCinq cents pieds suffisent : la pression change d’environ 1 hPa tous les 28 ft, alors que toute la pression dynamique d’un avion léger ne vaut que 10 à 20 hPa.\n\n**À retenir**\n- Altimètre figé et variomètre à zéro alors que l’avion monte ou descend : prise statique bouchée.\n- Montée : sous-indication. Descente : surindication.\n- Méthode : quelle pression est piégée ? L’autre augmente-t-elle ou diminue-t-elle ?",
+      "content_en": "Ice, water, an insect or tape forgotten after washing can block the static ports. Everything follows from one fact: the trapped pressure stays that of the place where the blockage occurred.\n\n### Three instruments, three effects\n\nA total blockage is assumed, with no leak and no alternate source open.\n\n- Altimeter: frozen at the altitude of the blockage.\n- Vertical speed indicator: returns to zero and stays there.\n- Airspeed indicator: correct only at the altitude of the blockage.\n\n| After the blockage | Trapped static | Airspeed indicator | Risk |\n|---|---|---|---|\n| the aeroplane climbs | too high | under-reads | flying too fast |\n| the aeroplane descends | too low | over-reads | flying too slowly, stalling |\n\nThe risk comes from the pilot who trusts the reading: in a descent it seems too high, the pilot slows down, and the real speed falls. In this chapter, “real speed” means the speed that a healthy airspeed indicator would show, not true airspeed.\n\n### Calculating the error\n\nThe airspeed indicator measures: pitot pressure − trapped pressure. Example: blockage at 2,000 ft (942 hPa). The aeroplane goes back down to 1,500 ft (960 hPa) and its speed creates a dynamic pressure of 13 hPa. The pitot tube senses 960 + 13 = 973 hPa. The measured difference is 973 − 942 = 31 hPa, instead of 13. The airspeed indicator shows about 138 kt instead of 90 kt.\n\nFive hundred feet are enough: pressure changes by about 1 hPa every 28 ft, while the whole dynamic pressure of a light aeroplane is only 10 to 20 hPa.\n\n**Key points**\n- Altimeter frozen and vertical speed indicator at zero while the aeroplane climbs or descends: static port blocked.\n- Climb: under-reading. Descent: over-reading.\n- Method: which pressure is trapped? Is the other one increasing or decreasing?",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Prise statique bouchée",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C05",
+      "title": "Tube de Pitot bouché, et remèdes",
+      "title_en": "Blocked pitot tube, and remedies",
+      "content": "Le tube de Pitot a deux ouvertures : l’entrée, face au vent relatif, et un petit **trou de drainage (drain)** qui évacue l’eau. L’effet dépend de ce qui est bouché. L’altimètre et le variomètre, eux, restent justes.\n\n| Bouché | Dans la capsule | Anémomètre |\n|---|---|---|\n| entrée seule, drain libre | la pression s’échappe et rejoint la statique | retombe vers zéro |\n| entrée et drain | pression totale piégée | réagit comme un altimètre |\n\n« Comme un altimètre » : la capsule garde sa pression, donc l’écart ne dépend plus que de la statique. Il augmente en montée, diminue en descente, et ne bouge plus en palier, même si la vitesse réelle change. Le graphique montre la vitesse affichée quand la vitesse réelle est de 90 kt : 300 ft plus haut, elle passe à 120 kt. Le pilote qui tire pour « ralentir » va vers le décrochage.\n\nSi le givre bouche à la fois le Pitot, son drain et les prises statiques, les deux pressions sont piégées : anémomètre, altimètre et variomètre restent **tous figés**, le dernier à zéro, quoi que fasse l’avion.\n\n### Prévenir\n\nAvant le vol : cache-Pitot retiré, entrée et drain du Pitot dégagés, orifices statiques propres et sans adhésif. Ne jamais souffler dans ces ouvertures : la pression peut abîmer les instruments. Une prise bouchée est l’affaire du mécanicien. En vol : **réchauffage Pitot** en marche avant d’entrer dans l’humidité visible par température négative ou proche de zéro.\n\n### Remédier à une prise statique bouchée\n\n- **Prise statique de secours** : elle prend l’air de la cabine, où la pression est en général un peu plus faible que dehors. L’altimètre et l’anémomètre indiquent donc **un peu trop**. Le variomètre montre une brève montée, puis redevient utilisable.\n- **Sans prise de secours, cabine non pressurisée, en dernier recours** : briser la vitre du variomètre. L’air de la cabine gagne le circuit statique à travers le capillaire et alimente de nouveau l’altimètre et l’anémomètre. Le variomètre est sacrifié.\n\n**À retenir**\n- Drain libre : zéro. Drain bouché aussi : comme un altimètre.\n- Prise statique bouchée, ou Pitot et drain bouchés : effets opposés sur l’anémomètre.\n- Statique de secours en cabine : altitude et vitesse un peu trop fortes.\n\n![Graphique : vitesse affichée après un blocage total, en montée et en descente, pour une vitesse réelle de 90 kt](/illustrations/ppl-ins-005-f4.svg)\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The pitot tube has two openings: the inlet, facing the relative airflow, and a small **drain hole** that lets water out. The effect depends on what is blocked. The altimeter and the vertical speed indicator remain correct.\n\n| Blocked | In the capsule | Airspeed indicator |\n|---|---|---|\n| inlet only, drain clear | pressure escapes and falls to static | drops towards zero |\n| inlet and drain | trapped total pressure | behaves like an altimeter |\n\n“Like an altimeter”: the capsule keeps its pressure, so the difference depends only on static pressure. It increases in a climb, decreases in a descent, and no longer moves in level flight, even if the real speed changes. The graph shows the displayed speed when the real speed is 90 kt: 300 ft higher, it becomes 120 kt. The pilot who pulls up to “slow down” heads for the stall.\n\nIf ice blocks the pitot tube, its drain and the static ports all together, both pressures are trapped: the airspeed indicator, the altimeter and the vertical speed indicator **all stay frozen**, the last one at zero, whatever the aeroplane does.\n\n### Preventing\n\nBefore the flight: pitot cover removed, pitot inlet and drain clear, static ports clean and free of tape. Never blow into these openings: the pressure can damage the instruments. A blocked port is a job for the mechanic. In flight: **pitot heat** on before entering visible moisture at temperatures below or close to zero.\n\n### Remedying a blocked static port\n\n- **Alternate static source**: it takes air from the cabin, where pressure is generally slightly lower than outside. The altimeter and the airspeed indicator therefore read **slightly too high**. The vertical speed indicator shows a brief climb, then becomes usable again.\n- **Without an alternate source, unpressurised cabin, as a last resort**: break the glass of the vertical speed indicator. Cabin air reaches the static line through the capillary and feeds the altimeter and the airspeed indicator again. The vertical speed indicator is sacrificed.\n\n**Key points**\n- Drain clear: zero. Drain blocked too: like an altimeter.\n- Static port blocked, or pitot tube and drain blocked: opposite effects on the airspeed indicator.\n- Alternate static in the cabin: altitude and speed slightly too high.\n\n![Graph: speed displayed after a total blockage, in a climb and in a descent, for a real speed of 90 kt](/illustrations/en/ppl-ins-005-f4.svg)\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Tube de Pitot bouché, et remèdes",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "concept_title": "Altimètre : références et défauts de l’instrument",
+      "level": 2,
+      "question": "Pendant une descente rapide, le retard de l’altimètre fait que l’avion se trouve :",
+      "question_en": "During a rapid descent, altimeter lag means that the aeroplane is:",
+      "options": [
+        "plus bas que l’altitude lue, d’un écart identique à toute vitesse de descente",
+        "plus haut que l’altitude lue, d’un écart qui croît avec la vitesse de descente",
+        "plus haut que l’altitude lue, d’un écart identique à toute vitesse de descente",
+        "plus bas que l’altitude lue, d’un écart qui croît avec la vitesse de descente"
+      ],
+      "options_en": [
+        "lower than the altitude read, by an amount that is the same at any rate of descent",
+        "higher than the altitude read, by an amount that grows with the rate of descent",
+        "higher than the altitude read, by an amount that is the same at any rate of descent",
+        "lower than the altitude read, by an amount that grows with the rate of descent"
+      ],
+      "correct_answer": "plus bas que l’altitude lue, d’un écart qui croît avec la vitesse de descente",
+      "explanation": "En descente, la capsule et le mécanisme suivent la pression avec un léger délai : l’aiguille montre une altitude que l’avion a déjà quittée, donc trop élevée. Plus la descente est rapide, plus l’avion perd d’altitude pendant ce délai, et plus l’écart est grand. En montée, l’effet s’inverse et l’avion est plus haut qu’indiqué.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "In a descent, the capsule and the mechanism follow the pressure with a slight delay: the needle shows an altitude the aeroplane has already left, so it reads too high. The faster the descent, the more altitude the aeroplane loses during this delay, and the greater the difference. In a climb the effect is reversed and the aeroplane is higher than indicated.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "concept_title": "Altimètre : références et défauts de l’instrument",
+      "level": 1,
+      "question": "À la même pression, l’aiguille stabilisée d’un altimètre n’indique pas tout à fait la même altitude selon que cette pression a été atteinte en montée ou en descente. Cette erreur, due à l’élasticité imparfaite de la capsule, est :",
+      "question_en": "At the same pressure, the steady needle of an altimeter does not show quite the same altitude depending on whether that pressure was reached climbing or descending. This error, due to the imperfect elasticity of the capsule, is:",
+      "options": [
+        "l’erreur de position",
+        "le retard",
+        "l’hystérésis",
+        "l’erreur de température"
+      ],
+      "options_en": [
+        "position error",
+        "lag",
+        "hysteresis",
+        "temperature error"
+      ],
+      "correct_answer": "l’hystérésis",
+      "explanation": "L’hystérésis tient à la matière de la capsule : déformée puis relâchée, elle ne reprend pas exactement la même forme, et la lecture dépend du sens dans lequel la pression a été atteinte. Le retard disparaît une fois l’aiguille stabilisée. L’erreur de position vient de l’écoulement autour des prises, et l’erreur de température de l’atmosphère, pas de l’instrument.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "Hysteresis is a property of the capsule material: once deformed and released, it does not return to exactly the same shape, and the reading depends on the direction in which the pressure was reached. Lag disappears once the needle is steady. Position error comes from the flow around the ports, and temperature error from the atmosphere, not from the instrument.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "concept_title": "Altimètre : références et défauts de l’instrument",
+      "level": 2,
+      "question": "Le QNH est de 29,92 inHg, mais le pilote affiche 30,12 inHg. En comptant 1 000 ft par inHg, l’altimètre indique, par rapport à l’altitude au QNH :",
+      "question_en": "The QNH is 29.92 inHg, but the pilot sets 30.12 inHg. Using 1,000 ft per inHg, the altimeter shows, compared with the altitude on QNH:",
+      "options": [
+        "200 ft de moins",
+        "560 ft de moins",
+        "200 ft de plus",
+        "560 ft de plus"
+      ],
+      "options_en": [
+        "200 ft less",
+        "560 ft less",
+        "200 ft more",
+        "560 ft more"
+      ],
+      "correct_answer": "200 ft de plus",
+      "explanation": "Un calage trop fort fait lire trop haut : 30,12 − 29,92 = 0,20 inHg, soit 0,20 × 1 000 = 200 ft de plus. L’avion est donc plus bas que le pilote ne le croit ; inverser le sens fait conclure le contraire. Traiter 0,20 inHg comme 20 hPa, à 28 ft par hPa, conduit à 560 ft, alors que cet écart ne vaut qu’environ 7 hPa.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "A setting that is too high gives a reading that is too high: 30.12 − 29.92 = 0.20 inHg, or 0.20 × 1,000 = 200 ft more. The aeroplane is therefore lower than the pilot believes; reversing the direction leads to the opposite conclusion. Treating 0.20 inHg as 20 hPa, at 28 ft per hPa, leads to 560 ft, although this difference is only about 7 hPa.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(30.12-29.92)*1000",
+        "value": 200,
+        "tol": 10
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C02",
+      "concept_title": "Altimètre et atmosphère réelle",
+      "level": 3,
+      "question": "Un avion passe à la verticale d’un aérodrome situé à 2 800 ft d’altitude. Son altimètre, présenté en annexe, est calé sur le QNH de cet aérodrome. L’air est 15 °C plus froid que l’atmosphère type. En comptant 4 % de la hauteur par 10 °C d’écart, l’altitude vraie de l’avion est proche de :\n\n![Annexe : altimètre à trois aiguilles](/illustrations/quiz-ppl-ins-005-f1.svg)",
+      "question_en": "An aeroplane passes overhead an aerodrome whose elevation is 2,800 ft. Its altimeter, shown in the appendix, is set to the QNH of this aerodrome. The air is 15 °C colder than the standard atmosphere. Using 4% of the height per 10 °C of deviation, the true altitude of the aeroplane is close to:\n\n![Appendix: three-pointer altimeter](/illustrations/en/quiz-ppl-ins-005-f1.svg)",
+      "options": [
+        "7 500 ft",
+        "6 390 ft",
+        "6 560 ft",
+        "7 040 ft"
+      ],
+      "options_en": [
+        "7,500 ft",
+        "6,390 ft",
+        "6,560 ft",
+        "7,040 ft"
+      ],
+      "correct_answer": "6 560 ft",
+      "explanation": "L’altimètre indique 6 800 ft : la hauteur lue est de 6 800 − 2 800 = 4 000 ft. Pour 15 °C d’écart, la correction est de 6 %, soit 240 ft, et l’air froid place l’avion plus bas : 6 800 − 240 = 6 560 ft. Appliquer 6 % à toute l’altitude donne 6 390 ft, alors que l’erreur est nulle au niveau de l’aérodrome. Ajouter la correction donne 7 040 ft ; lire 7 800 ft, en arrondissant l’aiguille courte, conduit à 7 500 ft.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The altimeter shows 6,800 ft: the height read is 6,800 − 2,800 = 4,000 ft. For a 15 °C deviation the correction is 6%, or 240 ft, and cold air puts the aeroplane lower: 6,800 − 240 = 6,560 ft. Applying 6% to the whole altitude gives 6,390 ft, although the error is zero at aerodrome level. Adding the correction gives 7,040 ft; reading 7,800 ft, by rounding the short needle, leads to 7,500 ft.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "GM8 CAT.OP.MPA.110",
+      "check": {
+        "expr": "6800-(6800-2800)*0.04*1.5",
+        "value": 6560,
+        "tol": 30
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C02",
+      "concept_title": "Altimètre et atmosphère réelle",
+      "level": 1,
+      "question": "La carte donne l’altitude d’un sommet au-dessus du niveau moyen de la mer. Pour juger la marge au-dessus de ce sommet, il faut lui comparer :",
+      "question_en": "The chart gives the elevation of a summit above mean sea level. To judge the margin above this summit, it must be compared with:",
+      "options": [
+        "l’altitude-densité de l’avion",
+        "la hauteur de l’avion au QFE",
+        "l’altitude-pression de l’avion",
+        "l’altitude vraie de l’avion"
+      ],
+      "options_en": [
+        "the density altitude of the aeroplane",
+        "the height of the aeroplane on QFE",
+        "the pressure altitude of the aeroplane",
+        "the true altitude of the aeroplane"
+      ],
+      "correct_answer": "l’altitude vraie de l’avion",
+      "explanation": "Il faut comparer deux distances réelles comptées depuis le même niveau : le sommet et l’avion au-dessus du niveau moyen de la mer. C’est la définition de l’altitude vraie. L’altitude-pression part de la surface 1 013,25 hPa, qui se déplace avec la météo ; l’altitude-densité sert aux performances ; la hauteur au QFE part d’un aérodrome, dont l’altitude n’est pas zéro en général.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "Two real distances counted from the same level must be compared: the summit and the aeroplane above mean sea level. This is the definition of true altitude. Pressure altitude starts from the 1,013.25 hPa surface, which moves with the weather; density altitude is used for performance; height on QFE starts from an aerodrome, whose elevation is generally not zero.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C02",
+      "concept_title": "Altimètre et atmosphère réelle",
+      "level": 2,
+      "question": "Un avion vole longtemps à une indication constante de 3 000 ft, sans modifier son calage. Le long de la route, la pression au niveau de la mer diminue peu à peu. En réalité, l’avion :",
+      "question_en": "An aeroplane flies for a long time at a constant reading of 3,000 ft, without changing its altimeter setting. Along the route, sea-level pressure decreases gradually. In reality, the aeroplane:",
+      "options": [
+        "monte, car une pression plus faible signifie une altitude plus grande",
+        "garde son altitude, car l’indication de l’altimètre ne change pas",
+        "descend, car la surface de pression qu’il suit s’abaisse",
+        "descend, car son altimètre sous-indique de plus en plus"
+      ],
+      "options_en": [
+        "climbs, because a lower pressure means a higher altitude",
+        "holds its altitude, because the altimeter reading does not change",
+        "descends, because the pressure surface it follows is sinking",
+        "descends, because its altimeter under-reads more and more"
+      ],
+      "correct_answer": "descend, car la surface de pression qu’il suit s’abaisse",
+      "explanation": "À indication constante, l’avion suit une surface de même pression. Quand la pression au niveau de la mer diminue, cette surface s’abaisse et l’avion descend avec elle, sans que l’aiguille bouge. L’altimètre affiche alors plus que l’altitude réelle : il surindique. Prendre l’aiguille immobile pour preuve que l’altitude est tenue est l’erreur que vise la formule « du haut vers le bas, attention en bas ».\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "At a constant reading, the aeroplane follows a surface of equal pressure. When sea-level pressure decreases, this surface sinks and the aeroplane descends with it, without the needle moving. The altimeter then shows more than the real altitude: it over-reads. Taking the motionless needle as proof that altitude is being held is the error targeted by the phrase “from high to low, look out below”.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C03",
+      "concept_title": "Variomètre et thermomètre extérieur",
+      "level": 1,
+      "question": "Un avion en montée stabilisée à 700 ft/min vient de se mettre en palier. Dans les secondes qui suivent, un variomètre classique indique :",
+      "question_en": "An aeroplane in a steady climb at 700 ft/min has just levelled off. During the next few seconds, a conventional vertical speed indicator shows:",
+      "options": [
+        "encore une montée, qui décroît jusqu’à zéro",
+        "encore 700 ft/min, puis zéro d’un seul coup",
+        "une descente, qui décroît jusqu’à zéro",
+        "zéro, dès que l’avion est en palier"
+      ],
+      "options_en": [
+        "still a climb, which decreases to zero",
+        "still 700 ft/min, then zero all at once",
+        "a descent, which decreases to zero",
+        "zero, as soon as the aeroplane is level"
+      ],
+      "correct_answer": "encore une montée, qui décroît jusqu’à zéro",
+      "explanation": "L’air du boîtier met quelques secondes à rejoindre la pression de la capsule à travers le capillaire : l’aiguille indique encore une montée, de plus en plus faible, jusqu’à zéro. Une réponse immédiate est celle d’un variomètre instantané. L’aiguille ne passe pas par une descente, car la pression du boîtier rejoint celle de la capsule sans la dépasser.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The air in the case takes a few seconds to reach capsule pressure through the capillary: the needle still shows a climb, weaker and weaker, down to zero. An immediate response is that of an instantaneous vertical speed indicator. The needle does not go through a descent, because case pressure reaches capsule pressure without going past it.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C03",
+      "concept_title": "Variomètre et thermomètre extérieur",
+      "level": 2,
+      "question": "En vol à 100 kt en plein soleil, la sonde de température extérieure d’un avion léger indique +2 °C. La température réelle de l’air est plutôt :",
+      "question_en": "In flight at 100 kt in full sunshine, the outside air temperature probe of a light aeroplane shows +2 °C. The real temperature of the air is more likely to be:",
+      "options": [
+        "plus basse, car le soleil et la compression de l’air chauffent la sonde",
+        "plus haute, car le vent relatif refroidit la sonde comme la peau",
+        "identique, car le vent relatif emporte la chaleur reçue du soleil",
+        "plus haute, car l’air se détend et se refroidit autour de la sonde"
+      ],
+      "options_en": [
+        "lower, because the sun and the compression of the air heat the probe",
+        "higher, because the relative airflow cools the probe as it cools skin",
+        "identical, because the relative airflow carries away the heat from the sun",
+        "higher, because the air expands and cools around the probe"
+      ],
+      "correct_answer": "plus basse, car le soleil et la compression de l’air chauffent la sonde",
+      "explanation": "Une sonde exposée reçoit le rayonnement solaire, et l’air freiné contre elle se comprime et s’échauffe, d’environ 1 °C à 100 kt. L’air réel est donc un peu plus froid que l’indication, et +2 °C affichés peuvent cacher un risque de givrage. Le vent refroidit la peau parce qu’elle est plus chaude que l’air et humide ; il n’amène pas une sonde sèche au-dessous de la température de l’air.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "An exposed probe receives solar radiation, and the air slowed down against it is compressed and warms up, by about 1 °C at 100 kt. The real air is therefore slightly colder than indicated, and a reading of +2 °C can hide a risk of icing. Wind cools skin because skin is warmer than the air and moist; it does not bring a dry probe below the temperature of the air.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C04",
+      "concept_title": "Prise statique bouchée",
+      "level": 2,
+      "question": "La prise statique d’un avion se bouche totalement pendant une descente ; le tube de Pitot reste libre. Pendant la suite de la descente, l’anémomètre :",
+      "question_en": "The static port of an aeroplane becomes totally blocked during a descent; the pitot tube stays clear. During the rest of the descent, the airspeed indicator:",
+      "options": [
+        "sous-indique, et s’y fier conduit à voler trop lentement",
+        "surindique, et s’y fier conduit à voler trop vite",
+        "sous-indique, et s’y fier conduit à voler trop vite",
+        "surindique, et s’y fier conduit à voler trop lentement"
+      ],
+      "options_en": [
+        "under-reads, and trusting it leads to flying too slowly",
+        "over-reads, and trusting it leads to flying too fast",
+        "under-reads, and trusting it leads to flying too fast",
+        "over-reads, and trusting it leads to flying too slowly"
+      ],
+      "correct_answer": "surindique, et s’y fier conduit à voler trop lentement",
+      "explanation": "La pression piégée dans le boîtier est celle de l’altitude du blocage, plus faible que la pression rencontrée plus bas. La pression totale, elle, augmente normalement : l’écart mesuré est trop grand et l’anémomètre surindique. Le pilote qui tient la vitesse lue vole donc en réalité plus lentement, vers le décrochage. La sous-indication, avec risque de survitesse, correspond à une montée.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The pressure trapped in the case is that of the altitude of the blockage, lower than the pressure met further down. Total pressure increases normally: the measured difference is too large and the airspeed indicator over-reads. The pilot who holds the speed read is therefore really flying slower, towards the stall. Under-reading, with a risk of overspeed, corresponds to a climb.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C04",
+      "concept_title": "Prise statique bouchée",
+      "level": 2,
+      "question": "La prise statique d’un avion se bouche totalement au moment où l’altimètre donne l’indication présentée en annexe. L’avion descend ensuite à 500 ft/min pendant 3 min, sans prise statique de secours. L’altimètre indique alors :\n\n![Annexe : altimètre à trois aiguilles](/illustrations/quiz-ppl-ins-005-f2.svg)",
+      "question_en": "The static port of an aeroplane becomes totally blocked at the moment when the altimeter gives the reading shown in the appendix. The aeroplane then descends at 500 ft/min for 3 min, with no alternate static source. The altimeter then shows:\n\n![Appendix: three-pointer altimeter](/illustrations/en/quiz-ppl-ins-005-f2.svg)",
+      "options": [
+        "4 100 ft",
+        "4 600 ft",
+        "3 100 ft",
+        "5 600 ft"
+      ],
+      "options_en": [
+        "4,100 ft",
+        "4,600 ft",
+        "3,100 ft",
+        "5,600 ft"
+      ],
+      "correct_answer": "4 600 ft",
+      "explanation": "L’altimètre ne reçoit plus que la pression piégée au moment du blocage : il reste figé sur 4 600 ft, et le variomètre revient à zéro. L’avion se trouve pourtant 1 500 ft plus bas, à 3 100 ft : c’est le danger de cette panne. L’aiguille courte est entre le 4 et le 5 ; l’arrondir à 5 fait lire 5 600 ft, ou 4 100 ft une fois la descente retranchée.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The altimeter now senses only the pressure trapped at the moment of the blockage: it stays frozen at 4,600 ft, and the vertical speed indicator returns to zero. Yet the aeroplane is 1,500 ft lower, at 3,100 ft: this is the danger of the failure. The short needle is between the 4 and the 5; rounding it to 5 gives a reading of 5,600 ft, or 4,100 ft once the descent is subtracted.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "4000+600",
+        "value": 4600,
+        "tol": 30
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C04",
+      "concept_title": "Prise statique bouchée",
+      "level": 3,
+      "question": "La prise statique d’un avion s’est bouchée totalement à 3 000 ft, où la pression est de 908 hPa. L’avion est maintenant à 1 000 ft, où la pression est de 977 hPa, et sa vitesse crée une pression dynamique de 13 hPa. Le tube de Pitot est libre. L’écart de pression mesuré par l’anémomètre est de :",
+      "question_en": "The static port of an aeroplane became totally blocked at 3,000 ft, where the pressure is 908 hPa. The aeroplane is now at 1,000 ft, where the pressure is 977 hPa, and its speed creates a dynamic pressure of 13 hPa. The pitot tube is clear. The pressure difference measured by the airspeed indicator is:",
+      "options": [
+        "82 hPa",
+        "56 hPa",
+        "69 hPa",
+        "13 hPa"
+      ],
+      "options_en": [
+        "82 hPa",
+        "56 hPa",
+        "69 hPa",
+        "13 hPa"
+      ],
+      "correct_answer": "82 hPa",
+      "explanation": "Le Pitot libre reçoit la pression réelle plus la pression dynamique : 977 + 13 = 990 hPa. Le boîtier garde la pression du blocage, 908 hPa. L’écart mesuré est de 990 − 908 = 82 hPa, bien plus que les 13 hPa dus à la vitesse : l’anémomètre surindique fortement. Trouver 69 hPa oublie la pression dynamique, et 56 hPa la retranche au lieu de l’ajouter.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The clear pitot tube senses the real pressure plus the dynamic pressure: 977 + 13 = 990 hPa. The case keeps the pressure of the blockage, 908 hPa. The measured difference is 990 − 908 = 82 hPa, far more than the 13 hPa due to speed: the airspeed indicator over-reads strongly. Finding 69 hPa leaves out dynamic pressure, and 56 hPa subtracts it instead of adding it.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "977+13-908",
+        "value": 82,
+        "tol": 3
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C05",
+      "concept_title": "Tube de Pitot bouché, et remèdes",
+      "level": 1,
+      "question": "Réchauffage coupé, du givre bouche totalement l’entrée du tube de Pitot. Le trou de drainage et la prise statique restent libres. L’anémomètre :",
+      "question_en": "With pitot heat off, ice totally blocks the inlet of the pitot tube. The drain hole and the static port stay clear. The airspeed indicator:",
+      "options": [
+        "indique un peu trop, même si l’avion change de vitesse",
+        "retombe vers zéro, même si l’avion garde sa vitesse",
+        "augmente en montée, même si l’avion garde sa vitesse",
+        "reste figé, même si l’avion change de vitesse"
+      ],
+      "options_en": [
+        "reads slightly too high, even if the aeroplane changes speed",
+        "drops towards zero, even if the aeroplane keeps its speed",
+        "increases in a climb, even if the aeroplane keeps its speed",
+        "stays frozen, even if the aeroplane changes speed"
+      ],
+      "correct_answer": "retombe vers zéro, même si l’avion garde sa vitesse",
+      "explanation": "La pression dynamique n’entre plus, et l’air de la capsule s’échappe par le trou de drainage jusqu’à la pression statique : l’écart devient nul et l’aiguille retombe vers zéro. Une indication figée en palier, ou qui augmente en montée, suppose que le trou de drainage soit bouché lui aussi. Une légère surindication est l’effet d’une prise statique de secours ouverte dans la cabine.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "Dynamic pressure no longer enters, and the air in the capsule escapes through the drain hole down to static pressure: the difference becomes zero and the needle drops towards zero. A reading that is frozen in level flight, or that increases in a climb, requires the drain hole to be blocked as well. A slight over-reading is the effect of an alternate static source open in the cabin.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C05",
+      "concept_title": "Tube de Pitot bouché, et remèdes",
+      "level": 3,
+      "question": "À 3 000 ft, l’anémomètre présenté en annexe indique 100 kt quand l’entrée du tube de Pitot et son trou de drainage se bouchent totalement. La prise statique reste libre. L’avion monte alors de 300 ft sans changer de vitesse. L’aiguille va vers :\n\n![Annexe : anémomètre avec quatre repères lettrés](/illustrations/quiz-ppl-ins-005-f3.svg)",
+      "question_en": "At 3,000 ft, the airspeed indicator shown in the appendix reads 100 kt when the inlet of the pitot tube and its drain hole become totally blocked. The static port stays clear. The aeroplane then climbs 300 ft without changing speed. The needle moves to:\n\n![Appendix: airspeed indicator with four lettered marks](/illustrations/en/quiz-ppl-ins-005-f3.svg)",
+      "options": [
+        "le repère S",
+        "le repère P",
+        "le repère Q",
+        "le repère R"
+      ],
+      "options_en": [
+        "mark S",
+        "mark P",
+        "mark Q",
+        "mark R"
+      ],
+      "correct_answer": "le repère P",
+      "explanation": "La capsule garde la pression totale du moment du blocage. En montant de 300 ft, la pression statique qui l’entoure diminue d’environ 10 hPa : l’écart grandit et l’aiguille monte vers 127 kt, au repère P. La baisse vers le repère R serait l’effet d’une prise statique bouchée, et la chute vers le repère Q celui d’un drain resté libre. Rester au repère S n’est possible qu’en palier.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The capsule keeps the total pressure of the moment of the blockage. When the aeroplane climbs 300 ft, the static pressure around it falls by about 10 hPa: the difference grows and the needle rises to 127 kt, at mark P. A fall to mark R would be the effect of a blocked static port, and a drop to mark Q that of a drain left clear. Staying at mark S is possible only in level flight.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C05",
+      "concept_title": "Tube de Pitot bouché, et remèdes",
+      "level": 2,
+      "question": "Sur un avion à cabine non pressurisée, le pilote ouvre la prise statique de secours. Elle capte l’air de la cabine, où la pression est un peu plus faible qu’à l’extérieur. Il en résulte de légères erreurs :",
+      "question_en": "On an aeroplane with an unpressurised cabin, the pilot opens the alternate static source. It takes cabin air, where the pressure is slightly lower than outside. This causes slight errors:",
+      "options": [
+        "l’altimètre surindique et l’anémomètre sous-indique",
+        "l’altimètre surindique et l’anémomètre surindique aussi",
+        "l’altimètre sous-indique et l’anémomètre surindique",
+        "l’altimètre sous-indique et l’anémomètre sous-indique aussi"
+      ],
+      "options_en": [
+        "the altimeter over-reads and the airspeed indicator under-reads",
+        "the altimeter over-reads and the airspeed indicator over-reads too",
+        "the altimeter under-reads and the airspeed indicator over-reads",
+        "the altimeter under-reads and the airspeed indicator under-reads too"
+      ],
+      "correct_answer": "l’altimètre surindique et l’anémomètre surindique aussi",
+      "explanation": "La pression plus faible trompe les deux instruments dans le même sens. L’altimètre l’interprète comme une altitude plus grande. L’anémomètre retranche cette statique trop faible de la pression totale : l’écart est trop grand et la vitesse lue trop forte. Croire que les deux erreurs s’opposent vient de l’idée fausse que la statique s’ajoute à la vitesse.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "The lower pressure misleads both instruments in the same direction. The altimeter interprets it as a higher altitude. The airspeed indicator subtracts this excessively low static pressure from total pressure: the difference is too large and the speed read is too high. Believing that the two errors are opposite comes from the false idea that static pressure adds to speed.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C05",
+      "concept_title": "Tube de Pitot bouché, et remèdes",
+      "level": 1,
+      "question": "Prise statique bouchée, cabine non pressurisée et pas de prise de secours : en dernier recours, le pilote brise la vitre du variomètre. Quels instruments cherche-t-il à rendre de nouveau utilisables ?",
+      "question_en": "Static port blocked, unpressurised cabin and no alternate source: as a last resort, the pilot breaks the glass of the vertical speed indicator. Which instruments is the pilot trying to make usable again?",
+      "options": [
+        "l’altimètre et l’anémomètre, mais pas le variomètre",
+        "l’altimètre, l’anémomètre et le variomètre",
+        "l’altimètre, mais ni l’anémomètre ni le variomètre",
+        "l’altimètre et le variomètre, mais pas l’anémomètre"
+      ],
+      "options_en": [
+        "the altimeter and the airspeed indicator, but not the vertical speed indicator",
+        "the altimeter, the airspeed indicator and the vertical speed indicator",
+        "the altimeter, but neither the airspeed indicator nor the vertical speed indicator",
+        "the altimeter and the vertical speed indicator, but not the airspeed indicator"
+      ],
+      "correct_answer": "l’altimètre et l’anémomètre, mais pas le variomètre",
+      "explanation": "L’air de la cabine entre par la vitre brisée, gagne le circuit statique à travers le capillaire et alimente de nouveau l’altimètre et l’anémomètre, avec de légères erreurs. Le variomètre est sacrifié : son boîtier ouvert reçoit maintenant la pression avant sa capsule, et l’aiguille peut indiquer à l’envers. Écarter l’anémomètre revient à croire qu’il ne dépend que du Pitot, alors qu’il retranche la pression statique de la pression totale.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "Cabin air enters through the broken glass, reaches the static line through the capillary and feeds the altimeter and the airspeed indicator again, with slight errors. The vertical speed indicator is sacrificed: its open case now receives the pressure before its capsule, and the needle can read backwards. Ruling out the airspeed indicator amounts to believing that it depends on the pitot tube alone, although it subtracts static pressure from total pressure.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "concept_title": "Altimètre : références et défauts de l’instrument",
+      "level": 1,
+      "question": "Quelle opération donne directement l’altitude-pression à bord ?",
+      "question_en": "Which operation gives pressure altitude directly on board?",
+      "options": [
+        "afficher le QFE et ajouter l’altitude de l’aérodrome",
+        "afficher 1 013,25 hPa et corriger la lecture de la température",
+        "afficher le QNH du lieu et lire l’altimètre",
+        "afficher 1 013,25 hPa et lire l’altimètre"
+      ],
+      "options_en": [
+        "set QFE and add the aerodrome elevation",
+        "set 1,013.25 hPa and correct the reading for temperature",
+        "set the local QNH and read the altimeter",
+        "set 1,013.25 hPa and read the altimeter"
+      ],
+      "correct_answer": "afficher 1 013,25 hPa et lire l’altimètre",
+      "explanation": "L’altitude-pression est la distance verticale au-dessus de la surface 1 013,25 hPa : ce calage affiché, l’altimètre l’indique sans calcul. Avec le QNH, il indique une altitude, et le QFE augmenté de l’altitude de l’aérodrome revient au même. Corriger ensuite l’altitude-pression de la température donne l’altitude-densité, qui sert aux performances.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "Pressure altitude is the vertical distance above the 1,013.25 hPa surface: with that setting, the altimeter shows it without any calculation. On QNH, it shows an altitude, and QFE plus the aerodrome elevation comes to the same thing. Correcting pressure altitude for temperature then gives density altitude, which is used for performance.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C01",
+      "concept_title": "Altimètre : références et défauts de l’instrument",
+      "level": 2,
+      "question": "Sur un aérodrome situé à 1 680 ft d’altitude, l’altimètre indique 0 ft quand son calage est de 958 hPa. En comptant 28 ft par hPa, quel est le QNH ?",
+      "question_en": "On an aerodrome at an elevation of 1,680 ft, the altimeter shows 0 ft when it is set to 958 hPa. Using 28 ft per hPa, what is the QNH?",
+      "options": [
+        "898 hPa",
+        "1 018 hPa",
+        "975 hPa",
+        "1 013 hPa"
+      ],
+      "options_en": [
+        "898 hPa",
+        "1,018 hPa",
+        "975 hPa",
+        "1,013 hPa"
+      ],
+      "correct_answer": "1 018 hPa",
+      "explanation": "Un altimètre qui indique 0 ft au sol est calé au QFE : 958 hPa. La pression augmente quand on descend vers la mer : 1 680 ÷ 28 = 60 hPa à ajouter, soit 1 018 hPa. Les retrancher donne 898 hPa. Compter 100 ft par hPa conduit à 975 hPa, et 1 013 hPa n’est que la pression type, sans lien avec celle du jour.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "An altimeter that shows 0 ft on the ground is set to QFE: 958 hPa. Pressure increases on the way down to the sea: 1,680 ÷ 28 = 60 hPa to add, giving 1,018 hPa. Subtracting them gives 898 hPa. Counting 100 ft per hPa leads to 975 hPa, and 1,013 hPa is only the standard pressure, unrelated to that of the day.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "958+1680/28",
+        "value": 1018,
+        "tol": 0.5
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_005_C02",
+      "concept_title": "Altimètre et atmosphère réelle",
+      "level": 3,
+      "question": "Calé sur 1 013,25 hPa, un altimètre indique 4 000 ft. La température extérieure est de 22 °C. En comptant 2 °C de moins par 1 000 ft et 120 ft par degré d’écart, l’altitude-densité est proche de :",
+      "question_en": "Set to 1,013.25 hPa, an altimeter shows 4,000 ft. The outside temperature is 22 °C. Using 2 °C less per 1,000 ft and 120 ft per degree of deviation, the density altitude is close to:",
+      "options": [
+        "5 800 ft",
+        "4 840 ft",
+        "6 640 ft",
+        "2 200 ft"
+      ],
+      "options_en": [
+        "5,800 ft",
+        "4,840 ft",
+        "6,640 ft",
+        "2,200 ft"
+      ],
+      "correct_answer": "5 800 ft",
+      "explanation": "À 4 000 ft, la température type vaut 15 − 4 × 2 = 7 °C. L’air est donc 15 °C plus chaud : 15 × 120 = 1 800 ft à ajouter, soit 5 800 ft. Comparer 22 °C aux 15 °C du niveau de la mer donne 4 840 ft, et multiplier 120 par 22 donne 6 640 ft. Retrancher la correction conduit à 2 200 ft : un air chaud, moins dense, augmente au contraire l’altitude-densité.\n\n![Trois anémomètres pendant une montée de 300 ft : prise statique bouchée, Pitot et drain bouchés, Pitot bouché avec drain libre](/illustrations/lapl-ins-005.svg)",
+      "explanation_en": "At 4,000 ft, standard temperature is 15 − 4 × 2 = 7 °C. The air is therefore 15 °C warmer: 15 × 120 = 1,800 ft to add, giving 5,800 ft. Comparing 22 °C with the sea-level 15 °C gives 4,840 ft, and multiplying 120 by 22 gives 6,640 ft. Subtracting the correction leads to 2,200 ft: warm air, being less dense, increases density altitude instead.\n\n![Three airspeed indicators during a 300 ft climb: static port blocked, pitot and drain blocked, pitot blocked with drain clear](/illustrations/en/lapl-ins-005.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "4000+120*(22-(15-2*4))",
+        "value": 5800,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    }
+  ]
+}

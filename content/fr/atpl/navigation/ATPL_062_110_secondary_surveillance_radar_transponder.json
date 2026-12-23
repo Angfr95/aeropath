@@ -1,0 +1,1141 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_110",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Radar secondaire et transpondeur",
+    "chapter_title_en": "Secondary surveillance radar and transponder",
+    "learning_objective": "Expliquer la technique des impulsions, distinguer radar primaire et radar secondaire, décrire les modes A, C et S et utiliser correctement le boîtier du transpondeur.",
+    "learning_objective_en": "Explain the pulse technique, distinguish primary from secondary radar, describe Modes A, C and S and use the transponder control unit correctly.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 24,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume IV : surveillance et anticollision",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-110.svg",
+      "alt": "Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.",
+      "alt_en": "A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.",
+      "title": "Une question, une réponse",
+      "title_en": "One question, one reply",
+      "subtitle": "Radar primaire et radar secondaire face au même avion",
+      "subtitle_en": "Primary and secondary radar facing the same aircraft"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_110_C01",
+      "title": "La technique des impulsions",
+      "title_en": "The pulse technique",
+      "content": "![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)\n\nTous les radars de l’aviation partagent la même idée : envoyer une impulsion, écouter, mesurer un temps. Comprendre ce temps explique la portée et les limites de chaque appareil.\n\n### À quoi servent les radars ?\n- **Contrôle de la circulation aérienne (ATC)** : surveillance en route et en approche, guidage, surveillance des mouvements au sol.\n- **Observation météorologique** : radars au sol qui mesurent les précipitations.\n- **Radar météorologique de bord (AWR)** : détection des orages et cartographie depuis l’avion.\n\n### Impulsion et écho\nUn **radar primaire** émet une impulsion très brève et très puissante, puis se tait et écoute. La cible réfléchit une petite partie de l’énergie : c’est l’**écho**. La cible est passive.\n\ndistance = vitesse de la lumière × temps ÷ 2.\n\nEn pratique, **12,36 µs** (microsecondes) d’aller-retour valent **1 NM**. Exemple : écho reçu après 618 µs, donc 618 ÷ 12,36 = 50 NM.\n\n### Ce qui fixe la portée\n- **Fréquence de répétition des impulsions** (PRF, pulse repetition frequency) : nombre d’impulsions par seconde. L’écho doit revenir **avant** l’impulsion suivante. Portée maximale théorique = 300 000 ÷ PRF ÷ 2, en km. Avec 1 000 impulsions par seconde : 150 km, soit 81 NM. **PRF plus basse = portée plus grande.**\n- **Durée d’impulsion** : une impulsion longue porte plus d’énergie, donc plus loin. Mais le radar est sourd pendant qu’il émet, et deux cibles proches se confondent.\n- **Puissance** : l’énergie s’étale à l’aller, puis au retour. Pour doubler la portée d’un radar primaire, il faut environ 16 fois plus de puissance.\n- **Hauteur de l’avion et de l’antenne** : l’onde va en ligne droite. Un avion bas passe sous l’horizon du radar.\n- **Fréquence** : une fréquence très élevée est davantage absorbée par la pluie.\n\n**À retenir**\n- Distance = moitié de l’aller-retour ; 12,36 µs par NM.\n- PRF basse et impulsion longue : portée plus grande.\n- Le radar primaire n’a pas besoin de l’aide de la cible.",
+      "content_en": "![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)\n\nAll aviation radars share the same idea: send a pulse, listen, measure a time. Understanding this time explains the range and the limits of each device.\n\n### What are radars used for?\n- **Air traffic control (ATC)**: en-route and approach surveillance, vectoring, surveillance of ground movements.\n- **Weather observation**: ground radars that measure precipitation.\n- **Airborne weather radar (AWR)**: detection of thunderstorms and mapping from the aircraft.\n\n### Pulse and echo\nA **primary radar** transmits a very short, very powerful pulse, then goes silent and listens. The target reflects a small part of the energy: this is the **echo**. The target is passive.\n\ndistance = speed of light × time ÷ 2.\n\nIn practice, **12.36 µs** (microseconds) out and back are worth **1 NM**. Example: echo received after 618 µs, hence 618 ÷ 12.36 = 50 NM.\n\n### What sets the range\n- **Pulse repetition frequency** (PRF): number of pulses per second. The echo must come back **before** the next pulse. Theoretical maximum range = 300,000 ÷ PRF ÷ 2, in km. With 1,000 pulses per second: 150 km, or 81 NM. **Lower PRF = greater range.**\n- **Pulse length**: a long pulse carries more energy, hence further. But the radar is deaf while it transmits, and two targets close together merge.\n- **Power**: the energy spreads out on the way out, then again on the way back. To double the range of a primary radar, about 16 times more power is needed.\n- **Height of the aircraft and of the antenna**: the wave travels in a straight line. A low aircraft passes below the radar horizon.\n- **Frequency**: a very high frequency is absorbed more by rain.\n\n**Key points**\n- Distance = half the out-and-back trip; 12.36 µs per NM.\n- Low PRF and long pulse: greater range.\n- Primary radar does not need help from the target.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.01.01.01",
+        "062.03.01.01.02",
+        "062.03.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.01.01.01, 062.03.01.01.02, 062.03.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_062_110_C02",
+      "title": "Le radar secondaire : une question, une réponse",
+      "title_en": "Secondary radar: a question, a reply",
+      "content": "Un écho ne dit pas qui vous êtes. Le contrôle a besoin de votre identité et de votre altitude : il doit donc poser la question.\n\n### Le principe\nLe **radar secondaire de surveillance** (SSR, secondary surveillance radar) est un **interrogateur** au sol. Il émet une question codée. Le **transpondeur** de l’avion la reçoit et **répond** par ses propres impulsions codées. L’avion participe activement : sans transpondeur en marche, il n’existe pas pour le radar secondaire.\n\nDeux sortes d’appareils interrogent un transpondeur :\n- les radars secondaires au sol ;\n- les avions équipés d’un **système d’anticollision embarqué** (TCAS, traffic alert and collision avoidance system).\n\n### Deux fréquences\n- Interrogation : **1 030 MHz**.\n- Réponse : **1 090 MHz**.\n\nLes fréquences étant différentes, le radar au sol n’écoute pas sur sa propre fréquence d’émission. Les échos du relief et de la pluie, renvoyés à 1 030 MHz, ne le gênent pas.\n\n### Comparer les deux radars\n\n| | Radar primaire | Radar secondaire |\n|---|---|---|\n| Rôle de l’avion | passif, il réfléchit | actif, il répond |\n| Trajet de l’onde émise | aller et retour | aller ; le retour a son propre émetteur |\n| Puissance pour une même portée | très grande | bien plus faible |\n| Informations | relèvement, distance | relèvement, distance, **code, altitude-pression**, et plus en mode S |\n| Taille de l’avion | compte | ne compte pas |\n| Avion sans transpondeur | vu | **non vu** |\n\nÀ puissance égale, le radar secondaire porte donc plus loin. Les deux restent limités par la portée optique.\n\n**À retenir**\n- Le SSR interroge, le transpondeur répond ; le TCAS interroge aussi.\n- 1 030 MHz pour la question, 1 090 MHz pour la réponse.\n- Avantages : portée, identité, altitude. Limite : il faut un transpondeur.",
+      "content_en": "An echo does not say who you are. Air traffic control needs your identity and your altitude: so it has to ask the question.\n\n### The principle\nThe **secondary surveillance radar** (SSR) is an **interrogator** on the ground. It transmits a coded question. The aircraft’s **transponder** receives it and **replies** with its own coded pulses. The aircraft takes an active part: without an operating transponder, it does not exist for the secondary radar.\n\nTwo kinds of equipment interrogate a transponder:\n- secondary radars on the ground;\n- aircraft equipped with a **traffic alert and collision avoidance system** (TCAS).\n\n### Two frequencies\n- Interrogation: **1,030 MHz**.\n- Reply: **1,090 MHz**.\n\nBecause the frequencies are different, the ground radar does not listen on its own transmission frequency. Echoes from terrain and rain, returned at 1,030 MHz, do not disturb it.\n\n### Comparing the two radars\n\n| | Primary radar | Secondary radar |\n|---|---|---|\n| Role of the aircraft | passive, it reflects | active, it replies |\n| Path of the transmitted wave | out and back | out; the return has its own transmitter |\n| Power for the same range | very high | much lower |\n| Information | bearing, distance | bearing, distance, **code, pressure altitude**, and more in Mode S |\n| Size of the aircraft | matters | does not matter |\n| Aircraft without transponder | seen | **not seen** |\n\nFor the same power, secondary radar therefore reaches further. Both remain limited by line of sight.\n\n**Key points**\n- The SSR interrogates, the transponder replies; TCAS interrogates too.\n- 1,030 MHz for the question, 1,090 MHz for the reply.\n- Advantages: range, identity, altitude. Limit: a transponder is needed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.04.01.01",
+        "062.03.04.01.02",
+        "062.03.04.01.03",
+        "062.03.04.01.04",
+        "062.03.04.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.01.01, 062.03.04.01.02, 062.03.04.01.03, 062.03.04.01.04, 062.03.04.02.03"
+    },
+    {
+      "concept_id": "ATPL_062_110_C03",
+      "title": "Modes A et C : le code et l’altitude",
+      "title_en": "Modes A and C: code and altitude",
+      "content": "« Transpondez 4521 », puis « vérifiez votre altitude » : le contrôleur utilise deux questions différentes, que votre appareil reconnaît à leur rythme.\n\n### Des paires d’impulsions\nL’interrogateur émet des séries de **paires d’impulsions**, appelées P1 et P3. Le transpondeur mesure l’**intervalle** qui les sépare et en déduit la question :\n\n| Intervalle P1–P3 | Mode | Réponse |\n|---|---|---|\n| 8 µs | **A** | le code affiché |\n| 21 µs | **C** | l’altitude-pression |\n\nUne troisième impulsion, P2, suit P1 de 2 µs. Elle est de faible amplitude dans le faisceau principal. Si elle est aussi forte que P1, l’avion est dans un lobe secondaire de l’antenne : le transpondeur ne répond pas.\n\nLe troisième mode, le **mode S**, est étudié plus loin.\n\n### Mode A : quatre chiffres\nLe code est une suite de **quatre chiffres**, choisis à la main, chacun de **0 à 7**. Il y a donc 8 × 8 × 8 × 8 = **4 096 codes**. Le code 4581 n’existe pas : le chiffre 8 n’est pas disponible.\n\n### Mode C : l’altitude-pression\nLa réponse donne l’**altitude-pression**, c’est-à-dire l’altitude au calage **1 013,25 hPa**, par pas de **100 ft**. Elle vient d’un codeur, pas de la fenêtre de calage du pilote. Changer le QNH sur l’altimètre ne modifie donc pas la valeur transmise.\n\nExemple : un avion vole à 3 000 ft au QNH 1 003 hPa. Avec 30 ft par hPa, l’altitude-pression est 3 000 + (1 013 − 1 003) × 30 = 3 300 ft. Le transpondeur envoie 3 300 ft ; le système au sol peut ensuite la corriger du QNH pour l’affichage.\n\n### L’impulsion d’identification\nSur le bouton **IDENT**, le pilote ajoute à la réponse une impulsion spéciale, le **SPI** (special position identification). Le symbole de l’avion ressort alors sur l’écran du contrôleur pendant 15 à 30 s.\n- Elle n’est émise que par une **action manuelle** du pilote.\n- Le pilote n’appuie que **sur demande** du contrôle.\n\n**À retenir**\n- 8 µs : mode A, code. 21 µs : mode C, altitude.\n- 4 096 codes, chiffres de 0 à 7.\n- Mode C : altitude-pression par pas de 100 ft, sans effet du calage du pilote.",
+      "content_en": "\"Squawk 4521\", then \"confirm your altitude\": the controller uses two different questions, which your equipment recognises by their rhythm.\n\n### Pairs of pulses\nThe interrogator transmits series of **pulse pairs**, called P1 and P3. The transponder measures the **interval** between them and deduces the question:\n\n| P1–P3 interval | Mode | Reply |\n|---|---|---|\n| 8 µs | **A** | the selected code |\n| 21 µs | **C** | the pressure altitude |\n\nA third pulse, P2, follows P1 by 2 µs. It has a low amplitude in the main beam. If it is as strong as P1, the aircraft is in a side lobe of the antenna: the transponder does not reply.\n\nThe third mode, **Mode S**, is covered further on.\n\n### Mode A: four digits\nThe code is a sequence of **four digits**, selected by hand, each from **0 to 7**. There are therefore 8 × 8 × 8 × 8 = **4,096 codes**. Code 4581 does not exist: the digit 8 is not available.\n\n### Mode C: pressure altitude\nThe reply gives the **pressure altitude**, that is the altitude with the setting **1,013.25 hPa**, in steps of **100 ft**. It comes from an encoder, not from the pilot’s setting window. Changing the QNH on the altimeter therefore does not change the transmitted value.\n\nExample: an aircraft is flying at 3,000 ft on QNH 1,003 hPa. With 30 ft per hPa, the pressure altitude is 3,000 + (1,013 − 1,003) × 30 = 3,300 ft. The transponder sends 3,300 ft; the ground system can then correct it for QNH before display.\n\n### The identification pulse\nWith the **IDENT** button, the pilot adds a special pulse to the reply, the **SPI** (special position identification). The aircraft symbol then stands out on the controller’s screen for 15 to 30 s.\n- It is transmitted only by a **manual action** of the pilot.\n- The pilot presses it only **on request** from ATC.\n\n**Key points**\n- 8 µs: Mode A, code. 21 µs: Mode C, altitude.\n- 4,096 codes, digits from 0 to 7.\n- Mode C: pressure altitude in 100 ft steps, unaffected by the pilot’s setting.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.04.02.01",
+        "062.03.04.02.02",
+        "062.03.04.02.04",
+        "062.03.04.02.05",
+        "062.03.04.02.06",
+        "062.03.04.02.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.01, 062.03.04.02.02, 062.03.04.02.04, 062.03.04.02.05, 062.03.04.02.06, 062.03.04.02.07"
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "title": "Mode S : interroger un seul avion",
+      "title_en": "Mode S: interrogating a single aircraft",
+      "content": "En mode A ou C, tous les avions du faisceau répondent à la fois et leurs réponses se chevauchent. Le **mode S** (S pour sélectif) appelle les avions un par un.\n\n### L’adresse à 24 bits\nChaque aéronef reçoit de son État d’immatriculation une **adresse OACI** unique (Organisation de l’aviation civile internationale), longue de **24 bits**, soit plus de 16 millions de combinaisons. Elle est **programmée dans l’appareil** lors de l’installation : le pilote ne la change pas en vol.\n\nToutes les transmissions du mode S utilisent cette adresse. Deux sortes d’interrogation :\n- **appel général** (all-call) : l’adresse d’appel général demande aux transpondeurs mode S encore inconnus de se signaler ;\n- **appel sélectif** : l’adresse d’un seul avion ; **lui seul répond**.\n\nNe confondez pas :\n- l’**adresse** à 24 bits, fixe, liée à l’avion ;\n- l’**identification d’aéronef**, saisie par l’équipage : celle du plan de vol, ou l’immatriculation sans plan de vol ;\n- le **code** mode A, donné par le contrôle.\n\n### Compatible avec l’ancien\nDes radars et des transpondeurs A/C existent encore. Un transpondeur mode S **répond donc aussi** aux interrogations des modes A et C, et un radar mode S sait interroger un transpondeur A/C. Les fréquences sont les mêmes.\n\n### Qui interroge en mode S ?\nLes stations SSR au sol **et** les TCAS des autres avions. Deux avions équipés échangent aussi par mode S pour coordonner leurs manœuvres d’évitement.\n\n### Une altitude plus fine\nLe mode S peut transmettre l’altitude par pas de **25 ft**, au lieu de 100 ft, si la source de bord est assez précise. Le suivi vertical s’améliore : une montée ou une descente se voit plus tôt, au sol comme pour le TCAS.\n\nExemple : un avion quitte 9 000 ft en descente. Au bout de 50 ft, le mode S l’a déjà montré par deux pas de 25 ft ; le mode C peut encore indiquer la même valeur.\n\n### L’ADS-B\nL’**ADS-B** (automatic dependent surveillance — broadcast) utilise le transpondeur mode S pour **diffuser** la position, l’altitude, la vitesse et l’identification, environ une fois par seconde ou plus, sur 1 090 MHz.\n- **Automatique** : sans interrogation ni action du pilote.\n- **Dépendante** : la position vient de la navigation de bord, en général la navigation par satellite.\n- **Diffusion** : tout récepteur à portée peut l’utiliser, au sol ou en vol.\n\n**À retenir**\n- 24 bits, une adresse par avion, fixée à l’installation.\n- Appel général ou sélectif ; compatible avec les modes A et C.\n- Pas de 25 ft ; ADS-B sans interrogation.",
+      "content_en": "In Mode A or C, all the aircraft in the beam reply at once and their replies overlap. **Mode S** (S for select) calls aircraft one by one.\n\n### The 24-bit address\nEach aircraft receives from its State of Registry a unique **ICAO address** (International Civil Aviation Organization), **24 bits** long, that is more than 16 million combinations. It is **programmed into the equipment** at installation: the pilot does not change it in flight.\n\nAll Mode S transmissions use this address. There are two kinds of interrogation:\n- **all-call**: the all-call address asks Mode S transponders that are still unknown to report;\n- **selective call**: the address of a single aircraft; **it alone replies**.\n\nDo not confuse:\n- the 24-bit **address**, fixed, linked to the aircraft;\n- the **aircraft identification**, entered by the crew: the one in the flight plan, or the registration if there is no flight plan;\n- the Mode A **code**, given by ATC.\n\n### Compatible with the old system\nA/C radars and transponders still exist. A Mode S transponder therefore **also replies** to Mode A and C interrogations, and a Mode S radar can interrogate an A/C transponder. The frequencies are the same.\n\n### Who interrogates in Mode S?\nSSR ground stations **and** the TCAS of other aircraft. Two equipped aircraft also exchange data through Mode S to coordinate their avoidance manoeuvres.\n\n### A finer altitude\nMode S can transmit altitude in steps of **25 ft**, instead of 100 ft, if the on-board source is accurate enough. Vertical tracking improves: a climb or descent is seen earlier, both on the ground and by TCAS.\n\nExample: an aircraft leaves 9,000 ft in descent. After 50 ft, Mode S has already shown it by two 25 ft steps; Mode C may still indicate the same value.\n\n### ADS-B\n**ADS-B** (automatic dependent surveillance — broadcast) uses the Mode S transponder to **broadcast** position, altitude, speed and identification, about once per second or more often, on 1,090 MHz.\n- **Automatic**: without interrogation or pilot action.\n- **Dependent**: the position comes from on-board navigation, generally satellite navigation.\n- **Broadcast**: any receiver within range can use it, on the ground or in flight.\n\n**Key points**\n- 24 bits, one address per aircraft, fixed at installation.\n- All-call or selective call; compatible with Modes A and C.\n- 25 ft steps; ADS-B without interrogation.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.04.02.08",
+        "062.03.04.02.09",
+        "062.03.04.02.10",
+        "062.03.04.02.11",
+        "062.03.04.02.12",
+        "062.03.04.02.13",
+        "062.03.04.02.14",
+        "062.03.04.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.08, 062.03.04.02.09, 062.03.04.02.10, 062.03.04.02.11, 062.03.04.02.12, 062.03.04.02.13, 062.03.04.02.14, 062.03.04.02.06"
+    },
+    {
+      "concept_id": "ATPL_062_110_C05",
+      "title": "L’étiquette du contrôleur et le boîtier du pilote",
+      "title_en": "The controller’s label and the pilot’s control unit",
+      "content": "Une seule position du sélecteur suffit à faire disparaître votre altitude, ou votre avion, de l’écran du contrôle et des TCAS voisins.\n\n### Ce que montre l’écran ATC\nUn avion s’identifie par un **code unique** : un code mode A attribué à lui seul dans la zone, ou son identification mode S. Le système relie ce code au plan de vol et affiche une étiquette. On peut y lire :\n- l’**altitude-pression** ou le **niveau de vol** ;\n- le **numéro de vol** ou l’**immatriculation** ;\n- la **vitesse sol** (GS, ground speed), calculée d’après les positions successives ou transmise par l’avion.\n\n### Le sélecteur\n\n| Position | Effet |\n|---|---|\n| **OFF** | appareil éteint |\n| **STBY** (standby, attente) | sous tension et chaud, mais **ne répond pas** |\n| **ON** | répond avec le **code** (mode A), **sans altitude** |\n| **ALT** | répond avec le code et l’**altitude** : modes A, C et S |\n| **TEST** | vérifie le fonctionnement interne de l’appareil |\n\nEn vol, la position normale est **ALT**. En STBY, l’avion est invisible pour les radars secondaires et pour les TCAS ; seul un radar primaire le détecte encore. En ON, un TCAS voisin le voit sans altitude : il ne peut pas calculer d’évitement vertical.\n\n### Le voyant de réponse\nLe **voyant de réponse** (reply lamp) s’allume brièvement à chaque réponse envoyée. Il clignote donc quand un radar ou un TCAS interroge l’appareil. S’il reste éteint loin de tout radar, ce n’est pas forcément une panne : personne n’interroge. Il s’allume aussi pendant un test réussi.\n\n**À retenir**\n- Étiquette : altitude ou niveau, vol ou immatriculation, vitesse sol.\n- STBY : aucune réponse. ON : code sans altitude. ALT : position normale en vol.\n- Voyant qui clignote : le transpondeur répond.",
+      "content_en": "A single position of the selector is enough to make your altitude, or your aircraft, disappear from the ATC screen and from neighbouring TCAS.\n\n### What the ATC screen shows\nAn aircraft is identified by a **unique code**: a Mode A code assigned to it alone in the area, or its Mode S identification. The system links this code to the flight plan and displays a label. It can show:\n- the **pressure altitude** or the **flight level**;\n- the **flight number** or the **aircraft registration**;\n- the **ground speed** (GS), computed from successive positions or transmitted by the aircraft.\n\n### The selector\n\n| Position | Effect |\n|---|---|\n| **OFF** | equipment switched off |\n| **STBY** (standby) | powered and warm, but **does not reply** |\n| **ON** | replies with the **code** (Mode A), **without altitude** |\n| **ALT** | replies with the code and the **altitude**: Modes A, C and S |\n| **TEST** | checks the internal operation of the equipment |\n\nIn flight, the normal position is **ALT**. In STBY, the aircraft is invisible to secondary radars and to TCAS; only a primary radar can still detect it. In ON, a neighbouring TCAS sees it without altitude: it cannot compute a vertical avoidance manoeuvre.\n\n### The reply lamp\nThe **reply lamp** comes on briefly each time a reply is sent. It therefore flashes when a radar or a TCAS interrogates the equipment. If it stays off far from any radar, this is not necessarily a failure: nobody is interrogating. It also comes on during a successful test.\n\n**Key points**\n- Label: altitude or level, flight or registration, ground speed.\n- STBY: no reply. ON: code without altitude. ALT: normal position in flight.\n- Flashing lamp: the transponder is replying.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.04.03.01",
+        "062.03.04.03.02",
+        "062.03.04.03.03",
+        "062.03.04.02.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.03.01, 062.03.04.03.02, 062.03.04.03.03, 062.03.04.02.09"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_110_C01",
+      "concept_title": "La technique des impulsions",
+      "level": 2,
+      "question": "L’annexe montre l’impulsion émise par un radar primaire et les échos de deux avions, X et Y. L’onde parcourt 1 NM aller et retour en 12,36 µs. À quelle distance du radar se trouve l’avion Y ?\n\n![Annexe : impulsion émise par un radar et deux échos, en fonction du temps](/illustrations/quiz-pro-062-110-f1.svg)",
+      "question_en": "The appendix shows the pulse transmitted by a primary radar and the echoes from two aircraft, X and Y. The wave travels 1 NM out and back in 12.36 µs. How far from the radar is aircraft Y?\n\n![Appendix: pulse transmitted by a radar and two echoes, against time](/illustrations/en/quiz-pro-062-110-f1.svg)",
+      "options": [
+        "32 NM",
+        "65 NM",
+        "20 NM",
+        "40 NM"
+      ],
+      "options_en": [
+        "32 NM",
+        "65 NM",
+        "20 NM",
+        "40 NM"
+      ],
+      "correct_answer": "32 NM",
+      "explanation": "L’écho de Y arrive 400 µs après l’émission : 400 ÷ 12,36 = 32 NM. Traiter ce temps comme un aller simple double la distance : 65 NM. Partir de l’écho de X, à 150 µs, ne laisse que 250 µs : on trouve alors 20 NM, l’écart entre les deux avions, ou 40 NM si l’on oublie aussi le retour.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The echo from Y arrives 400 µs after transmission: 400 ÷ 12.36 = 32 NM. Treating this time as a one-way trip doubles the distance: 65 NM. Starting from the echo from X, at 150 µs, leaves only 250 µs: this gives 20 NM, the spacing between the two aircraft, or 40 NM if the return trip is also forgotten.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "400/12.36",
+        "value": 32,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_110_C01",
+      "concept_title": "La technique des impulsions",
+      "level": 3,
+      "question": "Un radar primaire émet 500 impulsions par seconde, et chaque écho doit revenir avant l’impulsion suivante. Avec c = 300 000 km/s et 1 NM = 1,852 km, en négligeant la durée de l’impulsion, quelle est sa portée maximale théorique ?",
+      "question_en": "A primary radar transmits 500 pulses per second, and each echo must return before the next pulse. Using c = 300,000 km/s and 1 NM = 1.852 km, and ignoring the pulse length, what is its theoretical maximum range?",
+      "options": [
+        "324 NM",
+        "162 NM",
+        "300 NM",
+        "600 NM"
+      ],
+      "options_en": [
+        "324 NM",
+        "162 NM",
+        "300 NM",
+        "600 NM"
+      ],
+      "correct_answer": "162 NM",
+      "explanation": "Il s’écoule 1 ÷ 500 = 0,002 s entre deux impulsions. L’onde parcourt 600 km pendant ce temps, soit un aller-retour vers une cible à 300 km, donc 162 NM. Oublier le retour donne 324 NM. Lire des kilomètres comme des milles marins donne 300 NM, ou 600 NM si l’on oublie en plus le retour.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "There is 1 ÷ 500 = 0.002 s between two pulses. The wave travels 600 km in this time, that is out and back to a target at 300 km, hence 162 NM. Forgetting the return trip gives 324 NM. Reading kilometres as nautical miles gives 300 NM, or 600 NM if the return trip is also forgotten.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "300000/500/2/1.852",
+        "value": 162,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_110_C01",
+      "concept_title": "La technique des impulsions",
+      "level": 2,
+      "question": "Toutes choses égales par ailleurs, quelle modification des impulsions augmente la portée d’un radar primaire ?",
+      "question_en": "All other things being equal, which change to the pulses increases the range of a primary radar?",
+      "options": [
+        "Fréquence de répétition plus basse, impulsions plus courtes",
+        "Fréquence de répétition plus haute, impulsions plus courtes",
+        "Fréquence de répétition plus basse, impulsions plus longues",
+        "Fréquence de répétition plus haute, impulsions plus longues"
+      ],
+      "options_en": [
+        "Lower repetition frequency, shorter pulses",
+        "Higher repetition frequency, shorter pulses",
+        "Lower repetition frequency, longer pulses",
+        "Higher repetition frequency, longer pulses"
+      ],
+      "correct_answer": "Fréquence de répétition plus basse, impulsions plus longues",
+      "explanation": "Une fréquence de répétition plus basse laisse plus de temps à l’écho lointain pour revenir. Une impulsion plus longue contient plus d’énergie, donc un écho lointain reste détectable. Des impulsions courtes et rapprochées servent l’inverse : séparer deux cibles proches et actualiser vite l’image, à courte distance.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "A lower repetition frequency leaves more time for a distant echo to return. A longer pulse contains more energy, so a distant echo remains detectable. Short, closely spaced pulses serve the opposite purpose: separating two close targets and refreshing the picture quickly, at short range.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C01",
+      "concept_title": "La technique des impulsions",
+      "level": 1,
+      "question": "Parmi ces équipements, lequel fonctionne grâce au seul écho de la cible, sans aucune réponse d’un transpondeur ?",
+      "question_en": "Among these pieces of equipment, which one works by means of the target’s echo alone, without any reply from a transponder?",
+      "options": [
+        "Le DME associé à une station VOR",
+        "Le système d’anticollision TCAS",
+        "Le radar météorologique de bord",
+        "Le radar secondaire du contrôle"
+      ],
+      "options_en": [
+        "The DME paired with a VOR station",
+        "The TCAS anti-collision system",
+        "The airborne weather radar",
+        "The ATC secondary radar"
+      ],
+      "correct_answer": "Le radar météorologique de bord",
+      "explanation": "Le radar météorologique est un radar primaire : il écoute l’onde réfléchie par les précipitations ou le sol. Le radar secondaire et le TCAS interrogent le transpondeur des avions. Le DME interroge le transpondeur d’une station au sol. Ces trois systèmes mesurent bien un temps, mais sur une réponse et non sur un écho.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The weather radar is a primary radar: it listens for the wave reflected by precipitation or the ground. Secondary radar and TCAS interrogate the transponders of aircraft. The DME interrogates the transponder of a ground station. These three systems do measure a time, but on a reply and not on an echo.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.01.01.01",
+        "062.03.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.01.01.01, 062.03.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C02",
+      "concept_title": "Le radar secondaire : une question, une réponse",
+      "level": 1,
+      "question": "Quels équipements déclenchent les réponses du transpondeur d’un avion en vol ?",
+      "question_en": "Which equipment triggers the replies of the transponder of an aircraft in flight?",
+      "options": [
+        "Les radars secondaires au sol et les TCAS des autres avions",
+        "Les radars secondaires au sol et les stations DME",
+        "Les radars primaires au sol et les stations DME",
+        "Les radars primaires au sol et les TCAS des autres avions"
+      ],
+      "options_en": [
+        "Ground secondary radars and the TCAS of other aircraft",
+        "Ground secondary radars and DME stations",
+        "Ground primary radars and DME stations",
+        "Ground primary radars and the TCAS of other aircraft"
+      ],
+      "correct_answer": "Les radars secondaires au sol et les TCAS des autres avions",
+      "explanation": "Un transpondeur répond à une interrogation codée : elle vient d’un radar secondaire au sol ou du TCAS d’un autre avion. Un radar primaire ne pose pas de question, il attend un écho. Avec le DME, les rôles sont inversés : c’est l’avion qui interroge et la station au sol qui répond.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "A transponder replies to a coded interrogation: this comes from a ground secondary radar or from the TCAS of another aircraft. A primary radar asks no question, it waits for an echo. With DME, the roles are reversed: the aircraft interrogates and the ground station replies.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.01.01",
+        "062.03.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.01.01, 062.03.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C02",
+      "concept_title": "Le radar secondaire : une question, une réponse",
+      "level": 2,
+      "question": "Pour une même portée, un radar secondaire a besoin de bien moins de puissance qu’un radar primaire. Pourquoi ?",
+      "question_en": "For the same range, a secondary radar needs much less power than a primary radar. Why?",
+      "options": [
+        "L’onde est émise en continu et non par impulsions",
+        "L’avion réfléchit mieux l’onde grâce à son antenne",
+        "Le signal suit la courbure de la Terre à cette fréquence",
+        "L’avion renvoie une réponse avec son propre émetteur"
+      ],
+      "options_en": [
+        "The wave is transmitted continuously and not in pulses",
+        "The aircraft reflects the wave better thanks to its antenna",
+        "The signal follows the curvature of the Earth at this frequency",
+        "The aircraft sends back a reply with its own transmitter"
+      ],
+      "correct_answer": "L’avion renvoie une réponse avec son propre émetteur",
+      "explanation": "Le signal n’a qu’un aller à faire : le transpondeur émet ensuite une réponse neuve. Dans un radar primaire, l’énergie s’affaiblit à l’aller, puis encore au retour après réflexion. Rien n’est réfléchi en radar secondaire. L’onde se propage en ligne droite dans les deux cas, et les deux systèmes travaillent par impulsions.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The signal has only one way to travel: the transponder then transmits a fresh reply. In a primary radar, the energy weakens on the way out, then again on the way back after reflection. Nothing is reflected in secondary radar. The wave travels in a straight line in both cases, and both systems work with pulses.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C02",
+      "concept_title": "Le radar secondaire : une question, une réponse",
+      "level": 1,
+      "question": "Quelles fréquences le radar secondaire de surveillance et les transpondeurs utilisent-ils ?",
+      "question_en": "Which frequencies do secondary surveillance radar and transponders use?",
+      "options": [
+        "1 090 MHz pour l’interrogation, 1 090 MHz pour la réponse",
+        "1 030 MHz pour l’interrogation, 1 090 MHz pour la réponse",
+        "1 030 MHz pour l’interrogation, 1 030 MHz pour la réponse",
+        "1 090 MHz pour l’interrogation, 1 030 MHz pour la réponse"
+      ],
+      "options_en": [
+        "1,090 MHz for the interrogation, 1,090 MHz for the reply",
+        "1,030 MHz for the interrogation, 1,090 MHz for the reply",
+        "1,030 MHz for the interrogation, 1,030 MHz for the reply",
+        "1,090 MHz for the interrogation, 1,030 MHz for the reply"
+      ],
+      "correct_answer": "1 030 MHz pour l’interrogation, 1 090 MHz pour la réponse",
+      "explanation": "Le sol interroge sur 1 030 MHz et l’avion répond sur 1 090 MHz. Avec deux fréquences, le récepteur au sol ignore les échos de sa propre émission, dus au relief ou à la pluie. L’ADS-B, envoyée par l’avion, utilise elle aussi la fréquence de réponse. Une fréquence unique décrirait un radar primaire.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The ground interrogates on 1,030 MHz and the aircraft replies on 1,090 MHz. With two frequencies, the ground receiver ignores the echoes of its own transmission, caused by terrain or rain. ADS-B, sent by the aircraft, also uses the reply frequency. A single frequency would describe a primary radar.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 3.1.1.1 et 3.1.1.2"
+    },
+    {
+      "concept_id": "ATPL_062_110_C02",
+      "concept_title": "Le radar secondaire : une question, une réponse",
+      "level": 1,
+      "question": "Quelles informations sur un avion un radar secondaire peut-il obtenir, alors qu’un radar primaire de surveillance ne le peut pas ?",
+      "question_en": "Which information about an aircraft can a secondary radar obtain, whereas a primary surveillance radar cannot?",
+      "options": [
+        "Sa distance et son relèvement",
+        "Sa distance et son altitude-pression",
+        "Son code et son altitude-pression",
+        "Son code et son relèvement"
+      ],
+      "options_en": [
+        "Its distance and its bearing",
+        "Its distance and its pressure altitude",
+        "Its code and its pressure altitude",
+        "Its code and its bearing"
+      ],
+      "correct_answer": "Son code et son altitude-pression",
+      "explanation": "Le code et l’altitude-pression sont contenus dans la réponse du transpondeur : un écho ne peut pas les transporter. Le relèvement et la distance sont fournis par les deux radars, par la direction de l’antenne et par la mesure du temps. Les options qui les citent mélangent donc une information propre au radar secondaire et une information commune.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The code and the pressure altitude are contained in the transponder’s reply: an echo cannot carry them. Bearing and distance are provided by both radars, through the direction of the antenna and the measurement of time. The options that quote them therefore mix information specific to secondary radar with information common to both.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.01.02",
+        "062.03.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.01.02, 062.03.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C03",
+      "concept_title": "Modes A et C : le code et l’altitude",
+      "level": 3,
+      "question": "L’annexe montre les impulsions d’une interrogation reçue par un transpondeur en fonctionnement normal, dans le faisceau principal d’un radar secondaire. Que contient sa réponse ?\n\n![Annexe : impulsions P1, P2 et P3 d’une interrogation, en fonction du temps](/illustrations/quiz-pro-062-110-f2.svg)",
+      "question_en": "The appendix shows the pulses of an interrogation received by a normally operating transponder in the main beam of a secondary radar. What does its reply contain?\n\n![Appendix: pulses P1, P2 and P3 of an interrogation, against time](/illustrations/en/quiz-pro-062-110-f2.svg)",
+      "options": [
+        "L’altitude-pression de l’avion",
+        "L’adresse à 24 bits de l’avion",
+        "Le code à quatre chiffres",
+        "La vitesse sol de l’avion"
+      ],
+      "options_en": [
+        "The aircraft’s pressure altitude",
+        "The aircraft’s 24-bit address",
+        "The four-digit code",
+        "The aircraft’s ground speed"
+      ],
+      "correct_answer": "L’altitude-pression de l’avion",
+      "explanation": "P1 arrive à 2 µs et P3 à 23 µs : l’intervalle est de 21 µs, celui du mode C. Le transpondeur répond donc par l’altitude-pression. Un intervalle de 8 µs demanderait le code du mode A. P2, faible, sert à écarter les lobes secondaires et ne définit pas le mode. L’adresse à 24 bits appartient au mode S.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "P1 arrives at 2 µs and P3 at 23 µs: the interval is 21 µs, that of Mode C. The transponder therefore replies with the pressure altitude. An interval of 8 µs would request the Mode A code. P2, which is weak, serves to reject side lobes and does not define the mode. The 24-bit address belongs to Mode S.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.01",
+        "062.03.04.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.01, 062.03.04.02.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 3.1.1.4"
+    },
+    {
+      "concept_id": "ATPL_062_110_C03",
+      "concept_title": "Modes A et C : le code et l’altitude",
+      "level": 2,
+      "question": "Lequel de ces codes peut être affiché sur un transpondeur ?",
+      "question_en": "Which of these codes can be selected on a transponder?",
+      "options": [
+        "8427",
+        "6427",
+        "6428",
+        "6927"
+      ],
+      "options_en": [
+        "8427",
+        "6427",
+        "6428",
+        "6927"
+      ],
+      "correct_answer": "6427",
+      "explanation": "Chaque chiffre du code va de 0 à 7, ce qui donne 8 × 8 × 8 × 8 = 4 096 codes. Seul 6427 respecte cette règle. Les autres contiennent un 8 ou un 9, qui n’existent pas dans ce système. L’erreur vient de l’idée que quatre chiffres offrent 10 000 combinaisons.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "Each digit of the code runs from 0 to 7, which gives 8 × 8 × 8 × 8 = 4,096 codes. Only 6427 follows this rule. The others contain an 8 or a 9, which do not exist in this system. The mistake comes from the idea that four digits offer 10,000 combinations.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.05",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 3.1.1.7.12.1"
+    },
+    {
+      "concept_id": "ATPL_062_110_C03",
+      "concept_title": "Modes A et C : le code et l’altitude",
+      "level": 3,
+      "question": "Un avion vole à 5 000 ft, altimètre réglé au QNH de 993 hPa. Avec 30 ft par hPa et un calage standard arrondi à 1 013 hPa, quelle altitude son transpondeur transmet-il en mode C ?",
+      "question_en": "An aircraft is flying at 5,000 ft, altimeter set to a QNH of 993 hPa. Using 30 ft per hPa and a standard setting rounded to 1,013 hPa, what altitude does its transponder transmit in Mode C?",
+      "options": [
+        "4 400 ft",
+        "5 600 ft",
+        "5 000 ft",
+        "6 200 ft"
+      ],
+      "options_en": [
+        "4,400 ft",
+        "5,600 ft",
+        "5,000 ft",
+        "6,200 ft"
+      ],
+      "correct_answer": "5 600 ft",
+      "explanation": "Le mode C transmet l’altitude-pression, au calage standard, quel que soit le calage du pilote. Ici : 5 000 + (1 013 − 993) × 30 = 5 600 ft. Répondre 5 000 ft suppose que le transpondeur suit l’altimètre. Inverser le signe donne 4 400 ft ; appliquer deux fois la correction donne 6 200 ft.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "Mode C transmits the pressure altitude, on the standard setting, whatever the pilot’s setting. Here: 5,000 + (1,013 − 993) × 30 = 5,600 ft. Answering 5,000 ft assumes that the transponder follows the altimeter. Reversing the sign gives 4,400 ft; applying the correction twice gives 6,200 ft.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 3.1.1.7.12.2",
+      "check": {
+        "expr": "5000+(1013-993)*30",
+        "value": 5600,
+        "tol": 20
+      }
+    },
+    {
+      "concept_id": "ATPL_062_110_C03",
+      "concept_title": "Modes A et C : le code et l’altitude",
+      "level": 1,
+      "question": "Comment et quand l’impulsion spéciale d’identification de position (SPI) est-elle émise ?",
+      "question_en": "How and when is the special position identification (SPI) pulse transmitted?",
+      "options": [
+        "Par action du pilote, à la demande du contrôle",
+        "Par action du pilote, à chaque changement de code",
+        "Automatiquement, à la demande du radar au sol",
+        "Automatiquement, à chaque changement de code"
+      ],
+      "options_en": [
+        "By pilot action, at the request of ATC",
+        "By pilot action, at each change of code",
+        "Automatically, at the request of the ground radar",
+        "Automatically, at each change of code"
+      ],
+      "correct_answer": "Par action du pilote, à la demande du contrôle",
+      "explanation": "Le SPI est ajouté à la réponse seulement quand le pilote appuie sur IDENT, et le pilote le fait quand le contrôle le demande. Aucune interrogation ne peut le déclencher seule. L’utiliser à chaque changement de code ferait ressortir plusieurs avions à la fois et pourrait provoquer une erreur d’identification.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The SPI is added to the reply only when the pilot presses IDENT, and the pilot does so when ATC requests it. No interrogation can trigger it alone. Using it at each change of code would make several aircraft stand out at once and could cause an identification error.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.13001 b) ; Annexe 10, vol. IV, 3.1.1.6.3"
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "concept_title": "Mode S : interroger un seul avion",
+      "level": 2,
+      "question": "Un avion équipé d’un transpondeur mode S entre dans la zone d’un ancien radar secondaire, limité aux modes A et C. Que reçoit ce radar ?",
+      "question_en": "An aircraft equipped with a Mode S transponder enters the area of an old secondary radar limited to Modes A and C. What does this radar receive?",
+      "options": [
+        "Le code et l’adresse à 24 bits, mais pas l’altitude-pression",
+        "Le code et l’altitude-pression, mais pas l’adresse à 24 bits",
+        "Aucune réponse, car le mode S utilise d’autres fréquences",
+        "Un simple écho primaire, car le mode S ne répond qu’au mode S"
+      ],
+      "options_en": [
+        "The code and the 24-bit address, but not the pressure altitude",
+        "The code and the pressure altitude, but not the 24-bit address",
+        "No reply, because Mode S uses other frequencies",
+        "A simple primary echo, because Mode S replies only to Mode S"
+      ],
+      "correct_answer": "Le code et l’altitude-pression, mais pas l’adresse à 24 bits",
+      "explanation": "Le mode S a été conçu pour cohabiter avec les équipements existants : mêmes fréquences, et réponse aux interrogations des modes A et C. L’ancien radar obtient donc code et altitude-pression. L’adresse à 24 bits ne circule que dans les échanges en mode S. Croire les systèmes incompatibles supposerait de changer tous les radars en même temps.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "Mode S was designed to coexist with existing equipment: same frequencies, and replies to Mode A and C interrogations. The old radar therefore obtains the code and the pressure altitude. The 24-bit address travels only in Mode S exchanges. Believing the systems incompatible would mean changing all radars at the same time.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "concept_title": "Mode S : interroger un seul avion",
+      "level": 2,
+      "question": "Trois avions équipés du mode S sont dans le même faisceau radar. La station émet une interrogation sélective. Quels avions répondent ?",
+      "question_en": "Three aircraft equipped with Mode S are in the same radar beam. The station transmits a selective interrogation. Which aircraft reply?",
+      "options": [
+        "Les trois, chacun avec son code à quatre chiffres",
+        "Celui dont le code à quatre chiffres figure dans l’interrogation",
+        "Les trois, chacun avec sa propre adresse à 24 bits",
+        "Celui dont l’adresse à 24 bits figure dans l’interrogation"
+      ],
+      "options_en": [
+        "All three, each with its four-digit code",
+        "The one whose four-digit code is contained in the interrogation",
+        "All three, each with its own 24-bit address",
+        "The one whose 24-bit address is contained in the interrogation"
+      ],
+      "correct_answer": "Celui dont l’adresse à 24 bits figure dans l’interrogation",
+      "explanation": "Une interrogation sélective contient l’adresse à 24 bits d’un seul avion : lui seul répond, et les réponses ne se chevauchent plus. Le code à quatre chiffres peut être partagé et ne sert pas d’adresse. Une réponse de tous les avions correspond à l’appel général, qui sert à découvrir les nouveaux venus, ou aux modes A et C.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "A selective interrogation contains the 24-bit address of a single aircraft: it alone replies, and replies no longer overlap. The four-digit code may be shared and is not used as an address. A reply from all aircraft corresponds to the all-call, used to discover newcomers, or to Modes A and C.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.10",
+        "062.03.04.02.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.10, 062.03.04.02.12",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 2.1.2.1"
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "concept_title": "Mode S : interroger un seul avion",
+      "level": 2,
+      "question": "Le même avion de ligne effectue deux vols dans la journée, avec deux numéros de vol différents. Que doit faire l’équipage du second vol pour que le mode S transmette des données correctes ?",
+      "question_en": "The same airliner operates two flights during the day, with two different flight numbers. What must the crew of the second flight do so that Mode S transmits correct data?",
+      "options": [
+        "Saisir la nouvelle identification ; l’adresse à 24 bits ne change pas",
+        "Saisir la nouvelle adresse à 24 bits ; l’identification ne change pas",
+        "Saisir l’identification et l’adresse à 24 bits propres à ce vol",
+        "Ne rien saisir ; l’identification et l’adresse suivent l’avion"
+      ],
+      "options_en": [
+        "Enter the new identification; the 24-bit address does not change",
+        "Enter the new 24-bit address; the identification does not change",
+        "Enter the identification and the 24-bit address specific to this flight",
+        "Enter nothing; the identification and the address follow the aircraft"
+      ],
+      "correct_answer": "Saisir la nouvelle identification ; l’adresse à 24 bits ne change pas",
+      "explanation": "L’adresse à 24 bits est attribuée à l’avion et programmée dans l’appareil : elle reste la même à chaque vol. L’identification d’aéronef est celle du plan de vol : l’équipage la saisit de nouveau. Confondre les deux conduit à garder l’ancien numéro de vol sur l’écran du contrôle.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The 24-bit address is allocated to the aircraft and programmed into the equipment: it stays the same on every flight. The aircraft identification is the one in the flight plan: the crew enters it again. Confusing the two leaves the old flight number on the ATC screen.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.13015 a)"
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "concept_title": "Mode S : interroger un seul avion",
+      "level": 2,
+      "question": "Deux avions commencent une descente à la même vitesse verticale, l’un avec un transpondeur A/C, l’autre avec un mode S relié à une source d’altitude précise. Pourquoi le contrôle voit-il plus tôt la descente du second ?",
+      "question_en": "Two aircraft begin a descent at the same vertical speed, one with an A/C transponder, the other with a Mode S connected to an accurate altitude source. Why does ATC see the descent of the second one earlier?",
+      "options": [
+        "Son altitude est transmise par pas de 100 ft au lieu de 25 ft",
+        "Son altitude est transmise au QNH au lieu du calage standard",
+        "Son altitude est transmise par pas de 25 ft au lieu de 100 ft",
+        "Son altitude est mesurée par le radar et non par l’avion"
+      ],
+      "options_en": [
+        "Its altitude is transmitted in steps of 100 ft instead of 25 ft",
+        "Its altitude is transmitted on QNH instead of the standard setting",
+        "Its altitude is transmitted in steps of 25 ft instead of 100 ft",
+        "Its altitude is measured by the radar and not by the aircraft"
+      ],
+      "correct_answer": "Son altitude est transmise par pas de 25 ft au lieu de 100 ft",
+      "explanation": "Avec des pas de 25 ft, la valeur change dès les premiers mètres de descente ; avec des pas de 100 ft, elle peut rester inchangée plus longtemps. Inverser les deux pas est la confusion classique. Dans les deux cas, l’altitude est une altitude-pression, au calage standard, mesurée à bord : le radar ne la mesure pas.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "With 25 ft steps, the value changes as soon as the descent begins; with 100 ft steps, it may stay unchanged for longer. Reversing the two steps is the classic confusion. In both cases, the altitude is a pressure altitude, on the standard setting, measured on board: the radar does not measure it.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.13",
+        "062.03.04.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.13, 062.03.04.02.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. IV, 2.1.3.2.2"
+    },
+    {
+      "concept_id": "ATPL_062_110_C04",
+      "concept_title": "Mode S : interroger un seul avion",
+      "level": 2,
+      "question": "Qu’est-ce qui distingue l’ADS-B, émise par un transpondeur mode S, d’une réponse à un radar secondaire ?",
+      "question_en": "What distinguishes ADS-B, transmitted by a Mode S transponder, from a reply to a secondary radar?",
+      "options": [
+        "Elle suit une interrogation, et la position vient de la navigation de bord",
+        "Elle suit une interrogation, et la position est calculée par le radar",
+        "Elle part sans interrogation, et la position vient de la navigation de bord",
+        "Elle part sans interrogation, et la position est calculée par le radar"
+      ],
+      "options_en": [
+        "It follows an interrogation, and the position comes from on-board navigation",
+        "It follows an interrogation, and the position is computed by the radar",
+        "It is sent without interrogation, and the position comes from on-board navigation",
+        "It is sent without interrogation, and the position is computed by the radar"
+      ],
+      "correct_answer": "Elle part sans interrogation, et la position vient de la navigation de bord",
+      "explanation": "L’ADS-B est une diffusion : l’avion émet de lui-même, à intervalles réguliers. Elle est dépendante : la position est celle que calcule la navigation de bord, en général par satellite. Avec le radar secondaire, c’est l’inverse : il faut une interrogation, et le sol mesure relèvement et distance.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "ADS-B is a broadcast: the aircraft transmits by itself, at regular intervals. It is dependent: the position is the one computed by on-board navigation, generally by satellite. With secondary radar it is the opposite: an interrogation is needed, and the ground measures bearing and distance.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.02.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.02.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C05",
+      "concept_title": "L’étiquette du contrôleur et le boîtier du pilote",
+      "level": 3,
+      "question": "Après le décollage, un équipage laisse par erreur le transpondeur mode S sur STBY. Qui peut encore détecter l’avion ?",
+      "question_en": "After take-off, a crew mistakenly leaves the Mode S transponder on STBY. Who can still detect the aircraft?",
+      "options": [
+        "Un radar secondaire et un TCAS, mais sans altitude",
+        "Un TCAS, mais ni radar primaire ni radar secondaire",
+        "Un radar primaire et un TCAS, mais sans identité",
+        "Un radar primaire, mais ni radar secondaire ni TCAS"
+      ],
+      "options_en": [
+        "A secondary radar and a TCAS, but without altitude",
+        "A TCAS, but neither primary nor secondary radar",
+        "A primary radar and a TCAS, but without identity",
+        "A primary radar, but neither secondary radar nor TCAS"
+      ],
+      "correct_answer": "Un radar primaire, mais ni radar secondaire ni TCAS",
+      "explanation": "En STBY, l’appareil est sous tension mais n’envoie aucune réponse. Le radar secondaire et le TCAS des autres avions dépendent de ces réponses : tous deux perdent l’avion. Le radar primaire reçoit encore son écho. Une détection sans altitude correspondrait à la position ON.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "In STBY, the equipment is powered but sends no reply. Secondary radar and the TCAS of other aircraft depend on these replies: both lose the aircraft. Primary radar still receives its echo. Detection without altitude would correspond to the ON position.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.03.03",
+        "062.03.04.02.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.03.03, 062.03.04.02.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C05",
+      "concept_title": "L’étiquette du contrôleur et le boîtier du pilote",
+      "level": 2,
+      "question": "Le contrôleur reçoit le code d’un avion, mais aucune altitude. Le voyant de réponse du transpondeur clignote. Quelle est la cause la plus probable ?",
+      "question_en": "The controller receives an aircraft’s code, but no altitude. The transponder’s reply lamp is flashing. What is the most likely cause?",
+      "options": [
+        "Le sélecteur est sur TEST au lieu de STBY",
+        "Le sélecteur est sur STBY au lieu d’ON",
+        "Le sélecteur est sur ALT au lieu d’ON",
+        "Le sélecteur est sur ON au lieu d’ALT"
+      ],
+      "options_en": [
+        "The selector is on TEST instead of STBY",
+        "The selector is on STBY instead of ON",
+        "The selector is on ALT instead of ON",
+        "The selector is on ON instead of ALT"
+      ],
+      "correct_answer": "Le sélecteur est sur ON au lieu d’ALT",
+      "explanation": "Le voyant clignote à chaque réponse : le transpondeur répond donc aux interrogations. Sur ON, il ne donne que le code du mode A ; l’altitude demande la position ALT. Sur STBY, aucune réponse ne partirait et le contrôleur n’aurait pas de code. TEST contrôle l’appareil et n’est pas une position d’exploitation.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The lamp flashes with each reply: the transponder is therefore replying to interrogations. On ON, it gives only the Mode A code; altitude requires the ALT position. On STBY, no reply would be sent and the controller would have no code. TEST checks the equipment and is not an operating position.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_110_C05",
+      "concept_title": "L’étiquette du contrôleur et le boîtier du pilote",
+      "level": 1,
+      "question": "Un avion est identifié par son code unique. Quelles données peuvent figurer dans son étiquette sur l’écran du contrôleur ?",
+      "question_en": "An aircraft is identified by its unique code. Which data can appear in its label on the controller’s screen?",
+      "options": [
+        "Carburant restant, immatriculation et masse actuelle",
+        "Niveau de vol, numéro de vol et masse actuelle",
+        "Carburant restant, numéro de vol et vitesse sol",
+        "Niveau de vol, numéro de vol et vitesse sol"
+      ],
+      "options_en": [
+        "Fuel remaining, registration and current mass",
+        "Flight level, flight number and current mass",
+        "Fuel remaining, flight number and ground speed",
+        "Flight level, flight number and ground speed"
+      ],
+      "correct_answer": "Niveau de vol, numéro de vol et vitesse sol",
+      "explanation": "L’étiquette peut donner l’altitude-pression ou le niveau de vol, le numéro de vol ou l’immatriculation, et la vitesse sol. La masse et le carburant restant ne sont pas affichés : le contrôleur doit les demander par radio s’il en a besoin. Le code relie la position radar au plan de vol, d’où le numéro de vol.\n\n![Une antenne radar au sol et un avion, avec l’écho du radar primaire et l’échange codé du radar secondaire.](/illustrations/pro-062-110.svg)",
+      "explanation_en": "The label can give the pressure altitude or flight level, the flight number or registration, and the ground speed. Mass and fuel remaining are not displayed: the controller must ask for them by radio if needed. The code links the radar position to the flight plan, hence the flight number.\n\n![A ground radar antenna and an aircraft, with the primary radar echo and the coded exchange of the secondary radar.](/illustrations/en/pro-062-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.04.03.02",
+        "062.03.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.04.03.02, 062.03.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-110-f1.svg",
+      "alt": "Annexe : impulsion émise par un radar et deux échos, en fonction du temps",
+      "alt_en": "Appendix: pulse transmitted by a radar and two echoes, against time",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps depuis l’émission (µs)",
+          "label_en": "Time since transmission (µs)",
+          "min": 0,
+          "max": 500,
+          "step": 50
+        },
+        "y": {
+          "label": "Puissance (unités relatives)",
+          "label_en": "Power (relative units)",
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "curves": [
+          {
+            "label": "Émission",
+            "label_en": "Pulse sent",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                9
+              ]
+            ]
+          },
+          {
+            "label": "Écho de X",
+            "label_en": "Echo from X",
+            "pts": [
+              [
+                150,
+                0
+              ],
+              [
+                150,
+                5
+              ]
+            ]
+          },
+          {
+            "label": "Écho de Y",
+            "label_en": "Echo from Y",
+            "pts": [
+              [
+                400,
+                0
+              ],
+              [
+                400,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-110-f2.svg",
+      "alt": "Annexe : impulsions P1, P2 et P3 d’une interrogation, en fonction du temps",
+      "alt_en": "Appendix: pulses P1, P2 and P3 of an interrogation, against time",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps (µs)",
+          "label_en": "Time (µs)",
+          "min": 0,
+          "max": 24,
+          "step": 2
+        },
+        "y": {
+          "label": "Amplitude (unités relatives)",
+          "label_en": "Amplitude (relative units)",
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "curves": [
+          {
+            "label": "Impulsion P1",
+            "label_en": "Pulse P1",
+            "pts": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "label": "Impulsion P2",
+            "label_en": "Pulse P2",
+            "pts": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                2
+              ]
+            ]
+          },
+          {
+            "label": "Impulsion P3",
+            "label_en": "Pulse P3",
+            "pts": [
+              [
+                23,
+                0
+              ],
+              [
+                23,
+                8
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

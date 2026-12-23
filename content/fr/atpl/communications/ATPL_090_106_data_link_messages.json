@@ -1,0 +1,767 @@
+{
+  "metadata": {
+    "module_id": "ATPL_090_106",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "communications",
+    "chapter_title": "Messages par liaison de données",
+    "chapter_title_en": "Data link messages",
+    "learning_objective": "Reconnaître les messages CPDLC, y répondre, réussir le LOG ON et employer les expressions prévues quand un message ou la liaison fait défaut.",
+    "learning_objective_en": "Recognise CPDLC messages, reply to them, complete the LOG ON and use the phrases provided when a message or the link fails.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "090",
+    "teaching_order": 6,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 090",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-090-106.svg",
+      "alt": "Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.",
+      "alt_en": "An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.",
+      "title": "Du LOG ON au dialogue écrit",
+      "title_en": "From LOG ON to written dialogue",
+      "subtitle": "Se présenter, se connecter, échanger",
+      "subtitle_en": "Notify, connect, exchange"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_090_106_C01",
+      "title": "Ce que la liaison de données change",
+      "title_en": "What data link changes",
+      "content": "![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)\n\nSur une fréquence saturée, un message écrit libère la voix et évite un collationnement mal entendu.\n\n### Une définition\nLes **CPDLC** (controller–pilot data link communications, communications contrôleur-pilote par liaison de données) sont un échange de **messages écrits normalisés** entre le contrôleur et l’équipage. Chaque message s’affiche dans le poste de pilotage et sur l’écran du contrôleur.\n\nLes CPDLC ne sont pas le seul usage de la liaison de données. D’autres messages empruntent la même voie :\n\n- **DCL** (departure clearance) : la clairance de départ, reçue au poste ;\n- **D-ATIS** : l’information d’aérodrome, sous forme de texte ;\n- **ADS-C** : des comptes rendus de position automatiques ;\n- la clairance océanique.\n\n### La voix reste ouverte\nLa **veille radio vocale est obligatoire en permanence**, même quand la liaison CPDLC fonctionne. Trois raisons l’expliquent :\n\n- un message écrit demande un temps de lecture et de réponse ;\n- les instructions **urgentes** passent à la **voix** ;\n- la liaison peut tomber.\n\nExemple : le contrôleur doit tourner un avion tout de suite pour éviter un autre trafic. Il parle. Un message écrit attendrait que l’équipage le remarque.\n\nUn piège : croire que l’écrit est réservé aux textes sans importance. Une clairance CPDLC a la **même valeur** qu’une clairance vocale.\n\n**À retenir**\n\n- CPDLC : dialogue écrit et normalisé entre contrôleur et pilote.\n- La veille vocale ne s’arrête pas.\n- Urgent : à la voix.",
+      "content_en": "![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)\n\nOn a saturated frequency, a written message frees the voice channel and avoids a misheard read-back.\n\n### A definition\n**CPDLC** (controller–pilot data link communications) is an exchange of **standard written messages** between the controller and the crew. Each message is displayed in the cockpit and on the controller’s screen.\n\nCPDLC is not the only use of data link. Other messages travel the same way:\n\n- **DCL** (departure clearance): the departure clearance, received on stand;\n- **D-ATIS**: the aerodrome information, as text;\n- **ADS-C**: automatic position reports;\n- the oceanic clearance.\n\n### The voice channel stays open\nA **continuous voice watch is mandatory at all times**, even when the CPDLC link is working. There are three reasons:\n\n- a written message takes time to read and answer;\n- **urgent** instructions are given by **voice**;\n- the link can fail.\n\nExample: the controller must turn an aircraft at once to avoid other traffic. The controller speaks. A written message would wait until the crew noticed it.\n\nOne trap: believing that text is reserved for unimportant messages. A CPDLC clearance has the **same value** as a voice clearance.\n\n**Key points**\n\n- CPDLC: a standard written dialogue between controller and pilot.\n- The voice watch does not stop.\n- Urgent: by voice.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01"
+    },
+    {
+      "concept_id": "ATPL_090_106_C02",
+      "title": "Les types de messages",
+      "title_en": "The types of messages",
+      "content": "Reconnaître le type d’un message, c’est savoir ce qu’il attend de vous.\n\n### Deux sens\n- Un message **montant** (uplink) va du **sol vers l’avion**.\n- Un message **descendant** (downlink) va de l’**avion vers le sol**.\n\nLe sens ne dépend pas de l’évolution de l’avion. CLIMB TO FL 340 et DESCEND TO FL 200 sont tous deux des messages montants.\n\n### Les catégories\n\n| Catégorie | Exemple |\n|---|---|\n| Route | PROCEED DIRECT TO (position) |\n| Écart latéral, cap | FLY HEADING (degrés) ; REQUEST WEATHER DEVIATION |\n| Niveau | CLIMB TO (niveau) ; REQUEST DESCENT TO (niveau) |\n| Contrainte de franchissement | CROSS (position) AT (niveau) |\n| Vitesse | MAINTAIN (vitesse) |\n| Espacement | consigne d’écart avec un autre avion |\n| Avis de circulation | SQUAWK (code) ; réception de l’ATIS |\n| Communication vocale | CONTACT, MONITOR (organisme) (fréquence) ; CHECK STUCK MICROPHONE |\n| Urgence et détresse | PAN PAN PAN ; MAYDAY MAYDAY MAYDAY ; CANCEL EMERGENCY |\n| Réponses normalisées | WILCO, UNABLE, ROGER, STANDBY |\n| Supplément | DUE TO (motif) ; EXPEDITE |\n| Texte libre | une phrase hors modèle, à éviter |\n| Gestion du système | ERROR ; NEXT DATA AUTHORITY |\n\nUne demande commence par **REQUEST** : elle vient du pilote. Les messages d’urgence sont eux aussi **descendants** : c’est l’équipage qui signale sa situation. **CHECK STUCK MICROPHONE** (vérifiez que l’alternat n’est pas bloqué) est montant : le contrôleur l’écrit quand la fréquence vocale est occupée par un émetteur coincé.\n\n**À retenir**\n\n- Montant : du contrôleur. Descendant : du pilote.\n- La catégorie dit le sujet : route, niveau, vitesse, communication, urgence.\n- Le texte libre s’évite.",
+      "content_en": "Recognising the type of a message tells you what it expects from you.\n\n### Two directions\n- An **uplink** message goes from the **ground to the aircraft**.\n- A **downlink** message goes from the **aircraft to the ground**.\n\nThe direction does not depend on what the aircraft is doing. CLIMB TO FL 340 and DESCEND TO FL 200 are both uplink messages.\n\n### The categories\n\n| Category | Example |\n|---|---|\n| Route | PROCEED DIRECT TO (position) |\n| Lateral deviation, heading | FLY HEADING (degrees); REQUEST WEATHER DEVIATION |\n| Level | CLIMB TO (level); REQUEST DESCENT TO (level) |\n| Crossing constraint | CROSS (position) AT (level) |\n| Speed | MAINTAIN (speed) |\n| Spacing | spacing instruction relative to another aircraft |\n| Air traffic advisory | SQUAWK (code); receipt of the ATIS |\n| Voice communication | CONTACT, MONITOR (unit) (frequency); CHECK STUCK MICROPHONE |\n| Urgency and distress | PAN PAN PAN; MAYDAY MAYDAY MAYDAY; CANCEL EMERGENCY |\n| Standard responses | WILCO, UNABLE, ROGER, STANDBY |\n| Supplemental | DUE TO (reason); EXPEDITE |\n| Free text | a sentence outside the standard set, to be avoided |\n| System management | ERROR; NEXT DATA AUTHORITY |\n\nA request starts with **REQUEST**: it comes from the pilot. Emergency messages are **downlink** too: the crew reports its situation. **CHECK STUCK MICROPHONE** is an uplink message: the controller writes it when the voice frequency is occupied by a stuck transmitter.\n\n**Key points**\n\n- Uplink: from the controller. Downlink: from the pilot.\n- The category gives the subject: route, level, speed, communication, emergency.\n- Free text is to be avoided.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01"
+    },
+    {
+      "concept_id": "ATPL_090_106_C03",
+      "title": "Répondre à un message",
+      "title_en": "Replying to a message",
+      "content": "Une réponse mal choisie laisse le contrôleur croire que vous exécutez une clairance que vous refusez.\n\n### La réponse dépend de la question\n\n| Message reçu | Réponses possibles |\n|---|---|\n| Une **instruction** ou une clairance : DESCEND TO FL 240 | **WILCO** (j’exécute), UNABLE, STANDBY |\n| Une **question** : CAN YOU ACCEPT FL 380 AT LUMAN | **AFFIRM**, NEGATIVE, STANDBY |\n| Une **information** : EXPECT HIGHER AT LUMAN | **ROGER** (bien reçu), UNABLE, STANDBY |\n\nEn français, WILCO se dit « wilco », ROGER « roger », AFFIRM « affirme », NEGATIVE « négatif » et UNABLE « impossible ».\n\n### Une seule réponse pour tout le message\nUn message peut réunir plusieurs éléments : au plus **cinq**, dont deux au plus avec une clairance de route. La réponse porte sur l’**ensemble**. Si **un seul** élément est impossible, la réponse est **UNABLE** pour tout le message.\n\nExemple résolu : vous lisez CLIMB TO FL 390, puis MAINTAIN MACH .80. La vitesse convient, mais l’avion est trop lourd pour le FL 390. Vous envoyez UNABLE, puis vous demandez ce qui est possible. Vous n’appliquez pas la moitié acceptable.\n\n### Même moyen, sans doublon\n- À un message CPDLC, on répond par **CPDLC**. À un message vocal, on répond à la **voix**.\n- Un message CPDLC **ne se collationne pas à la voix**, sauf règle locale contraire. L’écran montre déjà le texte exact.\n\n**À retenir**\n\n- WILCO pour exécuter, ROGER pour avoir reçu, AFFIRM pour dire oui.\n- Un élément impossible : UNABLE pour tout.\n- Pas de collationnement vocal d’un message écrit.",
+      "content_en": "A badly chosen reply lets the controller believe that you are complying with a clearance you are refusing.\n\n### The reply depends on the message\n\n| Message received | Possible replies |\n|---|---|\n| An **instruction** or a clearance: DESCEND TO FL 240 | **WILCO** (I will comply), UNABLE, STANDBY |\n| A **question**: CAN YOU ACCEPT FL 380 AT LUMAN | **AFFIRM**, NEGATIVE, STANDBY |\n| **Information**: EXPECT HIGHER AT LUMAN | **ROGER** (received), UNABLE, STANDBY |\n\nThe French equivalents are « wilco », « roger », « affirme », « négatif » and « impossible ».\n\n### One reply for the whole message\nA message may combine several elements: at most **five**, of which no more than two with a route clearance. The reply covers the **whole**. If **one** element is impossible, the reply is **UNABLE** for the complete message.\n\nWorked example: you read CLIMB TO FL 390, then MAINTAIN MACH .80. The speed is fine, but the aircraft is too heavy for FL 390. You send UNABLE, then you request what is possible. You do not apply the acceptable half.\n\n### Same means, no duplication\n- A CPDLC message is answered by **CPDLC**. A voice message is answered by **voice**.\n- A CPDLC message is **not read back by voice**, unless a local rule requires it. The screen already shows the exact text.\n\n**Key points**\n\n- WILCO to comply, ROGER for received, AFFIRM to say yes.\n- One impossible element: UNABLE for everything.\n- No voice read-back of a written message.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01"
+    },
+    {
+      "concept_id": "ATPL_090_106_C04",
+      "title": "La notification : LOG ON",
+      "title_en": "Notification: LOG ON",
+      "content": "Sans LOG ON réussi avant l’entrée dans l’espace, aucun message ne pourra être échangé.\n\n### À quoi elle sert\nLa **notification** (LOG ON) est la phase où l’avion **se présente** au système sol. Elle permet à l’organisme de contrôle de :\n\n- savoir que l’avion est équipé et quelles applications il possède ;\n- **rapprocher** l’avion de son **plan de vol** ;\n- pouvoir ensuite ouvrir la liaison CPDLC.\n\nLe LOG ON n’est pas une clairance : il ne permet ni d’entrer ni de changer de niveau.\n\n### Le déroulement\n- **Avant l’entrée** dans l’espace, l’équipage (ou le système de bord) envoie sa demande à l’**adresse de connexion** (logon address) de l’organisme. Elle est publiée dans l’**AIP**.\n- La demande porte l’**identification** de l’avion. Elle doit être **exactement** celle de la **case 7 du plan de vol**.\n- Le système sol compare avec le plan de vol. S’il y a correspondance, l’organisme **établit la connexion** CPDLC.\n- Au changement de centre, les organismes se transmettent en général l’adresse de l’avion : l’équipage ne refait rien.\n\nL’équipage n’obéit qu’au centre avec lequel il est **aussi en contact vocal**.\n\n### Quand le LOG ON échoue\nExemple résolu : le plan de vol porte KLR7. L’équipage saisit KLR007. Les deux textes diffèrent : le système ne trouve aucun plan de vol, et le LOG ON échoue. Même effet avec le code à deux lettres de la compagnie. L’équipage vérifie l’**identification**, puis l’**adresse** de l’organisme, corrige et recommence. En cas d’impossibilité, il annonce **UNABLE CPDLC** à la voix et continue ainsi.\n\n**À retenir**\n\n- LOG ON : l’avion se présente et le sol l’associe à son plan de vol.\n- L’adresse de l’organisme est dans l’AIP.\n- Identification identique à la case 7, sans zéro ajouté.",
+      "content_en": "Without a successful LOG ON before entering the airspace, no message can be exchanged.\n\n### What it is for\n**Notification** (LOG ON) is the phase in which the aircraft **introduces itself** to the ground system. It allows the control unit to:\n\n- know that the aircraft is equipped and which applications it has;\n- **match** the aircraft with its **flight plan**;\n- be able to open the CPDLC link afterwards.\n\nLOG ON is not a clearance: it permits neither entry nor a change of level.\n\n### The sequence\n- **Before entering** the airspace, the crew (or the on-board system) sends its request to the **logon address** of the unit. It is published in the **AIP**.\n- The request carries the aircraft **identification**. It must be **exactly** that in **item 7 of the flight plan**.\n- The ground system compares it with the flight plan. If they match, the unit **establishes the CPDLC connection**.\n- When changing centre, the units generally pass on the address of the aircraft: the crew does nothing more.\n\nThe crew obeys only the centre with which it is **also in voice contact**.\n\n### When LOG ON fails\nWorked example: the flight plan shows KLR7. The crew enters KLR007. The two texts differ: the system finds no flight plan and the LOG ON fails. The two-letter code of the airline has the same effect. The crew checks the **identification**, then the **address** of the unit, corrects and starts again. If it cannot be done, the crew reports **UNABLE CPDLC** by voice and continues that way.\n\n**Key points**\n\n- LOG ON: the aircraft introduces itself and the ground links it to its flight plan.\n- The address of the unit is in the AIP.\n- Identification identical to item 7, with no added zero.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.02.01.13.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.02"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "title": "Corriger, constater la panne, revenir à la voix",
+      "title_en": "Correcting, recognising failure, reverting to voice",
+      "content": "Quand l’écrit et la voix se contredisent, une expression précise dit lequel des deux compte.\n\n### Quatre situations, quatre expressions\n\n| Situation | Expression anglaise | Équivalent français |\n|---|---|---|\n| Corriger à la voix un message CPDLC | **DISREGARD CPDLC** (type) **MESSAGE, BREAK**, puis la clairance correcte | IGNOREZ MESSAGE CPDLC (type) |\n| **Un seul** message n’est pas passé | **CPDLC MESSAGE FAILURE**, puis la clairance ou la demande correcte | ÉCHEC MESSAGE CPDLC |\n| La liaison d’un avion est en panne, retour à la voix | **CPDLC FAILURE**, puis le message | PANNE CPDLC |\n| Tout le système sol est en panne | **ALL STATIONS, CPDLC FAILURE**, puis l’indicatif de la station | TOUTES LES STATIONS, PANNE CPDLC |\n\n### Corriger\nLe contrôleur a écrit CLIMB TO FL 290 par erreur et l’équipage n’a pas encore répondu. Il dit : KLR7, DISREGARD CPDLC CLIMB CLEARANCE MESSAGE, BREAK, CLIMB TO FL 270. La correction vocale **remplace** l’écrit. Elle se **collationne à la voix**.\n\n### Revenir à la voix\nAprès une panne, chaque message resté **sans réponse** est tenu pour **non remis**. Le dialogue reprend **depuis le début, à la voix**. Une demande de montée envoyée avant la panne est donc à **refaire**.\n\nL’appel **ALL STATIONS** s’adresse à tous : personne n’y répond individuellement, pour ne pas bloquer la fréquence.\n\n### Suspendre les demandes\n**STOP SENDING CPDLC REQUESTS** (CESSEZ ENVOI DEMANDES CPDLC) interdit les **demandes** des équipages, par exemple en surcharge. Vous continuez à **répondre** aux messages reçus. La fin est annoncée par **RESUME NORMAL CPDLC OPERATIONS** (REPRENEZ OPÉRATIONS CPDLC NORMALES).\n\n**À retenir**\n\n- DISREGARD : le message est faux. MESSAGE FAILURE : un message est perdu. CPDLC FAILURE : la liaison est perdue.\n- Sans réponse avant la panne : non remis, à refaire à la voix.\n- Appel général : on écoute, on ne répond pas.",
+      "content_en": "When text and voice contradict each other, a precise phrase says which of the two counts.\n\n### Four situations, four phrases\n\n| Situation | English phrase | French equivalent |\n|---|---|---|\n| Correcting a CPDLC message by voice | **DISREGARD CPDLC** (type) **MESSAGE, BREAK**, then the correct clearance | IGNOREZ MESSAGE CPDLC (type) |\n| **One single** message did not get through | **CPDLC MESSAGE FAILURE**, then the correct clearance or request | ÉCHEC MESSAGE CPDLC |\n| The link of one aircraft has failed, back to voice | **CPDLC FAILURE**, then the message | PANNE CPDLC |\n| The whole ground system has failed | **ALL STATIONS, CPDLC FAILURE**, then the station call sign | TOUTES LES STATIONS, PANNE CPDLC |\n\n### Correcting\nThe controller wrote CLIMB TO FL 290 by mistake and the crew has not yet replied. The controller says: KLR7, DISREGARD CPDLC CLIMB CLEARANCE MESSAGE, BREAK, CLIMB TO FL 270. The voice correction **replaces** the text. It is **read back by voice**.\n\n### Reverting to voice\nAfter a failure, each message left **without a reply** is considered **not delivered**. The dialogue restarts **from the beginning, by voice**. A climb request sent before the failure must therefore be **made again**.\n\nThe **ALL STATIONS** call is addressed to everyone: nobody answers it individually, so as not to block the frequency.\n\n### Suspending requests\n**STOP SENDING CPDLC REQUESTS** (CESSEZ ENVOI DEMANDES CPDLC) forbids **requests** from crews, for example during overload. You keep **answering** the messages received. The end is announced by **RESUME NORMAL CPDLC OPERATIONS** (REPRENEZ OPÉRATIONS CPDLC NORMALES).\n\n**Key points**\n\n- DISREGARD: the message is wrong. MESSAGE FAILURE: one message is lost. CPDLC FAILURE: the link is lost.\n- No reply before the failure: not delivered, to be made again by voice.\n- General call: listen, do not answer.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_090_106_C01",
+      "concept_title": "Ce que la liaison de données change",
+      "level": 1,
+      "question": "La connexion CPDLC avec le centre de contrôle est établie et fonctionne. Que devient la veille sur la fréquence vocale ?",
+      "question_en": "The CPDLC connection with the control centre is established and working. What happens to the watch on the voice frequency?",
+      "options": [
+        "Elle reste obligatoire en permanence",
+        "Elle devient facultative en croisière",
+        "Elle reprend si la liaison tombe",
+        "Elle passe sur la fréquence 121,500"
+      ],
+      "options_en": [
+        "It remains mandatory at all times",
+        "It becomes optional in the cruise",
+        "It resumes if the link fails",
+        "It moves to the frequency 121.500"
+      ],
+      "correct_answer": "Elle reste obligatoire en permanence",
+      "explanation": "La liaison écrite s’ajoute à la voix sans la remplacer : les instructions urgentes arrivent encore à la radio. Attendre la panne pour écouter serait trop tard, car elle est annoncée à la voix. La fréquence 121,500 est celle des urgences, pas celle du secteur.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The written link is added to voice without replacing it: urgent instructions still arrive by radio. Waiting for a failure before listening would be too late, because it is announced by voice. The frequency 121.500 is the emergency frequency, not that of the sector.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.8035 a)"
+    },
+    {
+      "concept_id": "ATPL_090_106_C01",
+      "concept_title": "Ce que la liaison de données change",
+      "level": 2,
+      "question": "Deux avions se rapprochent. Le contrôleur doit en faire tourner un sans délai. Par quel moyen transmet-il le cap, et pourquoi ?",
+      "question_en": "Two aircraft are converging. The controller must turn one of them without delay. By what means is the heading sent, and why?",
+      "options": [
+        "À la voix, car aucun message écrit ne permet de donner un cap",
+        "Par CPDLC, car une instruction de cap doit laisser une trace écrite",
+        "À la voix, car un message écrit est lu et traité plus lentement",
+        "Par CPDLC, car un message écrit s’affiche avant la fin d’un appel"
+      ],
+      "options_en": [
+        "By voice, because no written message can be used to give a heading",
+        "By CPDLC, because a heading instruction must leave a written trace",
+        "By voice, because a written message is read and handled more slowly",
+        "By CPDLC, because a written message is displayed before a call ends"
+      ],
+      "correct_answer": "À la voix, car un message écrit est lu et traité plus lentement",
+      "explanation": "Un message écrit attend que l’équipage le remarque, le lise et réponde. Une instruction urgente se donne donc à la radio. Le cap existe pourtant en CPDLC, avec FLY HEADING : c’est le délai qui l’écarte ici, pas une limite du système.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "A written message waits until the crew notices it, reads it and replies. An urgent instruction is therefore given by radio. A heading does exist in CPDLC, with FLY HEADING: it is the delay that rules it out here, not a limit of the system.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 3.4"
+    },
+    {
+      "concept_id": "ATPL_090_106_C02",
+      "concept_title": "Les types de messages",
+      "level": 1,
+      "question": "Comment classe-t-on le message CPDLC « REQUEST CLIMB TO FL 350 » ?",
+      "question_en": "How is the CPDLC message “REQUEST CLIMB TO FL 350” classified?",
+      "options": [
+        "Message montant, catégorie niveau",
+        "Message descendant, catégorie niveau",
+        "Message montant, catégorie route",
+        "Message descendant, catégorie route"
+      ],
+      "options_en": [
+        "Uplink message, level category",
+        "Downlink message, level category",
+        "Uplink message, route category",
+        "Downlink message, route category"
+      ],
+      "correct_answer": "Message descendant, catégorie niveau",
+      "explanation": "Le sens se juge entre l’avion et le sol : une demande du pilote va vers le bas, elle est donc descendante. L’erreur habituelle est de la dire montante parce que l’avion veut monter. Son sujet est un niveau, non un changement d’itinéraire.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The direction is judged between aircraft and ground: a request from the pilot goes down, so it is a downlink. The usual error is to call it an uplink because the aircraft wants to climb. Its subject is a level, not a change of routing.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Appendice 5"
+    },
+    {
+      "concept_id": "ATPL_090_106_C02",
+      "concept_title": "Les types de messages",
+      "level": 2,
+      "question": "Voici quatre messages CPDLC :\n1. CLIMB TO FL 360\n2. REQUEST DIRECT TO LUMAN\n3. CHECK STUCK MICROPHONE\n4. MAYDAY MAYDAY MAYDAY\nLesquels sont montants (uplink) ?",
+      "question_en": "Here are four CPDLC messages:\n1. CLIMB TO FL 360\n2. REQUEST DIRECT TO LUMAN\n3. CHECK STUCK MICROPHONE\n4. MAYDAY MAYDAY MAYDAY\nWhich ones are uplink messages?",
+      "options": [
+        "1 et 3",
+        "2 et 4",
+        "2 et 3",
+        "1 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "2 and 4",
+        "2 and 3",
+        "1 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Un message montant part du sol. Le contrôleur donne la clairance de montée et demande de vérifier un alternat bloqué. La demande de route directe et le message de détresse viennent de l’équipage : ils descendent vers le sol.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "An uplink message starts from the ground. The controller gives the climb clearance and asks for a stuck microphone to be checked. The direct routing request and the distress message come from the crew: they go down to the ground.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Appendice 5"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "concept_title": "Corriger, constater la panne, revenir à la voix",
+      "level": 2,
+      "question": "En croisière, vous entendez à la radio : « ALL STATIONS, CPDLC FAILURE, REIMS CONTROL ». Que faites-vous ?",
+      "question_en": "In the cruise, you hear on the radio: “ALL STATIONS, CPDLC FAILURE, REIMS CONTROL”. What do you do?",
+      "options": [
+        "Vous refaites un LOG ON, après avoir accusé réception",
+        "Vous passez à la voix, sans répondre à cet appel",
+        "Vous refaites un LOG ON, sans répondre à cet appel",
+        "Vous passez à la voix, après avoir accusé réception"
+      ],
+      "options_en": [
+        "You log on again, after acknowledging this call",
+        "You change to voice, without answering this call",
+        "You log on again, without answering this call",
+        "You change to voice, after acknowledging this call"
+      ],
+      "correct_answer": "Vous passez à la voix, sans répondre à cet appel",
+      "explanation": "Le système du centre est en panne pour tous les avions : le dialogue continue à la radio. Un appel général n’attend pas de réponse individuelle, sinon tous les équipages bloqueraient la fréquence. Se reconnecter à un système sol en panne ne sert à rien.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The system of the centre has failed for all aircraft: the dialogue continues by radio. A general call expects no individual reply, otherwise all the crews would block the frequency. Logging on again to a failed ground system is useless.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15030 ; GM2 SERA.14001"
+    },
+    {
+      "concept_id": "ATPL_090_106_C03",
+      "concept_title": "Répondre à un message",
+      "level": 3,
+      "question": "Vous recevez trois messages CPDLC, que vous pouvez tous accepter :\n1. DESCEND TO FL 240\n2. CAN YOU ACCEPT FL 380 AT TOSCA\n3. EXPECT HIGHER AT TOSCA\nQuelles réponses envoyez-vous, dans cet ordre ?",
+      "question_en": "You receive three CPDLC messages, all of which are acceptable:\n1. DESCEND TO FL 240\n2. CAN YOU ACCEPT FL 380 AT TOSCA\n3. EXPECT HIGHER AT TOSCA\nWhich replies do you send, in this order?",
+      "options": [
+        "ROGER, WILCO, AFFIRM",
+        "WILCO, WILCO, ROGER",
+        "WILCO, AFFIRM, ROGER",
+        "ROGER, AFFIRM, WILCO"
+      ],
+      "options_en": [
+        "ROGER, WILCO, AFFIRM",
+        "WILCO, WILCO, ROGER",
+        "WILCO, AFFIRM, ROGER",
+        "ROGER, AFFIRM, WILCO"
+      ],
+      "correct_answer": "WILCO, AFFIRM, ROGER",
+      "explanation": "Le premier message est une clairance : WILCO annonce l’exécution. Le deuxième est une question, qui attend AFFIRM ou NEGATIVE. Le troisième informe seulement : ROGER dit qu’il est reçu. Répondre ROGER à la clairance laisserait un doute sur son exécution ; répondre WILCO à la question promettrait une montée non autorisée.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The first message is a clearance: WILCO announces compliance. The second is a question, which expects AFFIRM or NEGATIVE. The third only informs: ROGER says it has been received. Answering ROGER to the clearance would leave doubt about compliance; answering WILCO to the question would promise a climb that is not cleared.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Appendice 5"
+    },
+    {
+      "concept_id": "ATPL_090_106_C03",
+      "concept_title": "Répondre à un message",
+      "level": 2,
+      "question": "Un seul message CPDLC contient une montée, que l’avion peut faire, et une vitesse, qu’il ne peut pas tenir. Quelle est la conduite correcte ?",
+      "question_en": "A single CPDLC message contains a climb, which the aircraft can make, and a speed, which it cannot hold. What is the correct action?",
+      "options": [
+        "Envoyer UNABLE, sans entamer la montée",
+        "Envoyer ROGER, sans tenir compte de la vitesse",
+        "Envoyer WILCO, puis refuser la vitesse à la voix",
+        "Envoyer UNABLE, puis entamer la montée"
+      ],
+      "options_en": [
+        "Send UNABLE, without starting the climb",
+        "Send ROGER, without regard to the speed",
+        "Send WILCO, then refuse the speed by voice",
+        "Send UNABLE, then start the climb"
+      ],
+      "correct_answer": "Envoyer UNABLE, sans entamer la montée",
+      "explanation": "Une réponse unique vaut pour tout le message. Un élément impossible impose donc UNABLE pour l’ensemble, et aucune partie ne s’exécute. WILCO promettrait aussi la vitesse. ROGER signifie seulement que le texte est reçu, sans rien refuser.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "A single reply applies to the whole message. One impossible element therefore requires UNABLE for everything, and no part is carried out. WILCO would also promise the speed. ROGER only means that the text has been received, without refusing anything.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15015"
+    },
+    {
+      "concept_id": "ATPL_090_106_C03",
+      "concept_title": "Répondre à un message",
+      "level": 2,
+      "question": "Vous avez répondu WILCO par CPDLC à la clairance écrite « CLIMB TO FL 340 ». Que faites-vous sur la fréquence vocale ?",
+      "question_en": "You replied WILCO by CPDLC to the written clearance “CLIMB TO FL 340”. What do you do on the voice frequency?",
+      "options": [
+        "Vous attendez la confirmation orale avant de monter",
+        "Vous ne dites rien de plus, sauf règle locale contraire",
+        "Vous collationnez le niveau, comme pour toute clairance",
+        "Vous annoncez seulement que le message est bien arrivé"
+      ],
+      "options_en": [
+        "You wait for oral confirmation before climbing",
+        "You say nothing more, unless a local rule requires it",
+        "You read back the level, as for any clearance",
+        "You only report that the message has arrived"
+      ],
+      "correct_answer": "Vous ne dites rien de plus, sauf règle locale contraire",
+      "explanation": "Le contrôleur a déjà votre WILCO à l’écran et le texte n’a pas pu être mal entendu. Le collationnement vocal ferait double emploi et chargerait la fréquence. La clairance écrite a la même valeur que la voix : elle s’exécute sans confirmation.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The controller already has your WILCO on the screen and the text cannot have been misheard. A voice read-back would duplicate it and load the frequency. A written clearance has the same value as voice: it is carried out without confirmation.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15020 a) ; SERA.8015 e) 4)"
+    },
+    {
+      "concept_id": "ATPL_090_106_C04",
+      "concept_title": "La notification : LOG ON",
+      "level": 1,
+      "question": "À quoi sert la phase de notification (LOG ON) ?",
+      "question_en": "What is the notification phase (LOG ON) for?",
+      "options": [
+        "À modifier le plan de vol déposé avant d’entrer dans l’espace",
+        "À obtenir du sol la clairance d’entrée dans l’espace desservi",
+        "À identifier l’avion auprès du sol et à le relier à son plan de vol",
+        "À remplacer le premier appel vocal au centre de contrôle"
+      ],
+      "options_en": [
+        "To change the filed flight plan before entering the airspace",
+        "To obtain from the ground the clearance to enter the airspace served",
+        "To identify the aircraft to the ground and link it to its flight plan",
+        "To replace the first voice call to the control centre"
+      ],
+      "correct_answer": "À identifier l’avion auprès du sol et à le relier à son plan de vol",
+      "explanation": "Le système sol compare l’identification reçue avec les plans de vol, puis l’organisme peut ouvrir la connexion CPDLC. Le LOG ON ne donne aucune clairance et ne change pas le plan de vol. Le contact vocal reste nécessaire.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The ground system compares the identification received with the flight plans, then the unit can open the CPDLC connection. LOG ON gives no clearance and does not change the flight plan. Voice contact remains necessary.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15001"
+    },
+    {
+      "concept_id": "ATPL_090_106_C04",
+      "concept_title": "La notification : LOG ON",
+      "level": 2,
+      "question": "Avant le vol, où l’équipage trouve-t-il l’adresse de connexion CPDLC à saisir pour le centre de contrôle ?",
+      "question_en": "Before the flight, where does the crew find the CPDLC logon address to enter for the control centre?",
+      "options": [
+        "Dans la case 18 du plan de vol, après CODE/",
+        "Dans le bulletin ATIS de l’aérodrome de départ",
+        "Dans la case 7 du plan de vol, identification",
+        "Dans l’AIP, à la rubrique des communications"
+      ],
+      "options_en": [
+        "In item 18 of the flight plan, after CODE/",
+        "In the ATIS bulletin of the departure aerodrome",
+        "In item 7 of the flight plan, identification",
+        "In the AIP, in the communications section"
+      ],
+      "correct_answer": "Dans l’AIP, à la rubrique des communications",
+      "explanation": "L’adresse désigne l’organisme au sol, et l’État la publie dans son AIP. Les deux cases du plan de vol décrivent l’avion : son adresse de 24 bits et son identification. Les confondre revient à se connecter à soi-même.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The address designates the ground unit, and the State publishes it in its AIP. The two flight plan items describe the aircraft: its 24-bit address and its identification. Confusing them amounts to logging on to yourself.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15001"
+    },
+    {
+      "concept_id": "ATPL_090_106_C04",
+      "concept_title": "La notification : LOG ON",
+      "level": 3,
+      "question": "La case 7 du plan de vol porte BJT52. L’équipage envoie un LOG ON sous l’identification BJT052, avec la bonne adresse de centre. Que va-t-il se passer ?",
+      "question_en": "Item 7 of the flight plan shows BJT52. The crew sends a LOG ON with the identification BJT052 and the correct centre address. What will happen?",
+      "options": [
+        "Le LOG ON réussit ; l’indicatif radio devient BJT052",
+        "Le LOG ON échoue ; il faut le refaire avec BJT52",
+        "Le LOG ON échoue ; il faut le refaire avec l’immatriculation",
+        "Le LOG ON réussit ; le système sol ignore le zéro"
+      ],
+      "options_en": [
+        "The LOG ON succeeds; the radio call sign becomes BJT052",
+        "The LOG ON fails; it must be repeated with BJT52",
+        "The LOG ON fails; it must be repeated with the registration",
+        "The LOG ON succeeds; the ground system ignores the zero"
+      ],
+      "correct_answer": "Le LOG ON échoue ; il faut le refaire avec BJT52",
+      "explanation": "Le système compare deux textes : un zéro de plus suffit pour qu’aucun plan de vol ne corresponde. Il ne corrige pas la saisie, même si un humain comprendrait. L’immatriculation échouerait aussi, puisque la case 7 contient BJT52.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The system compares two texts: one extra zero is enough for no flight plan to match. It does not correct the entry, even if a human would understand. The registration would fail too, since item 7 contains BJT52.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.02",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 3.4"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "concept_title": "Corriger, constater la panne, revenir à la voix",
+      "level": 1,
+      "question": "Une demande envoyée par CPDLC n’est pas passée, mais la liaison reste bonne pour tout le reste. Vous la refaites à la voix. Par quels mots commencez-vous ?",
+      "question_en": "A request sent by CPDLC did not get through, but the link remains good for everything else. You repeat it by voice. With which words do you start?",
+      "options": [
+        "CPDLC FAILURE",
+        "ALL STATIONS, CPDLC FAILURE",
+        "DISREGARD CPDLC MESSAGE",
+        "CPDLC MESSAGE FAILURE"
+      ],
+      "options_en": [
+        "CPDLC FAILURE",
+        "ALL STATIONS, CPDLC FAILURE",
+        "DISREGARD CPDLC MESSAGE",
+        "CPDLC MESSAGE FAILURE"
+      ],
+      "correct_answer": "CPDLC MESSAGE FAILURE",
+      "explanation": "Le mot MESSAGE limite l’échec à un envoi isolé. Sans ce mot, CPDLC FAILURE annonce que toute la liaison est perdue et que l’échange revient à la voix. L’appel à toutes les stations annonce la panne complète du système sol. DISREGARD annule un message erroné mais bien arrivé.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The word MESSAGE limits the failure to one isolated transmission. Without that word, CPDLC FAILURE announces that the whole link is lost and that the exchange reverts to voice. The call to all stations announces complete failure of the ground system. DISREGARD cancels a message that is wrong but did arrive.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15030"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "concept_title": "Corriger, constater la panne, revenir à la voix",
+      "level": 3,
+      "question": "Par CPDLC, un contrôleur a envoyé à BLUEJET 52 une montée au FL 370, au lieu du FL 330. L’équipage n’a pas répondu. Que dit le contrôleur à la voix ?",
+      "question_en": "By CPDLC, a controller sent BLUEJET 52 a climb to FL 370 instead of FL 330. The crew has not replied. What does the controller say by voice?",
+      "options": [
+        "BLUEJET 52, CPDLC MESSAGE FAILURE, BREAK, DISREGARD FL 370, CLIMB TO FL 330",
+        "BLUEJET 52, STOP SENDING CPDLC REQUESTS, BREAK, CLIMB TO FL 330",
+        "BLUEJET 52, CPDLC FAILURE, BREAK, CORRECTION, CLIMB TO FL 330, NOT FL 370",
+        "BLUEJET 52, DISREGARD CPDLC CLIMB CLEARANCE MESSAGE, BREAK, CLIMB TO FL 330"
+      ],
+      "options_en": [
+        "BLUEJET 52, CPDLC MESSAGE FAILURE, BREAK, DISREGARD FL 370, CLIMB TO FL 330",
+        "BLUEJET 52, STOP SENDING CPDLC REQUESTS, BREAK, CLIMB TO FL 330",
+        "BLUEJET 52, CPDLC FAILURE, BREAK, CORRECTION, CLIMB TO FL 330, NOT FL 370",
+        "BLUEJET 52, DISREGARD CPDLC CLIMB CLEARANCE MESSAGE, BREAK, CLIMB TO FL 330"
+      ],
+      "correct_answer": "BLUEJET 52, DISREGARD CPDLC CLIMB CLEARANCE MESSAGE, BREAK, CLIMB TO FL 330",
+      "explanation": "Le message est arrivé mais son contenu est faux : on demande de l’ignorer, en citant son type, puis on donne la bonne clairance. MESSAGE FAILURE et CPDLC FAILURE décrivent une transmission perdue, ce qui n’est pas le cas. Répéter le niveau erroné ajoute un risque de confusion.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The message arrived but its content is wrong: the crew is told to disregard it, with its type, then given the correct clearance. MESSAGE FAILURE and CPDLC FAILURE describe a lost transmission, which is not the case. Repeating the wrong level adds a risk of confusion.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15025"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "concept_title": "Corriger, constater la panne, revenir à la voix",
+      "level": 2,
+      "question": "Votre demande de FL 390, envoyée par CPDLC, est encore sans réponse quand la liaison tombe. Que faites-vous ?",
+      "question_en": "Your request for FL 390, sent by CPDLC, still has no reply when the link fails. What do you do?",
+      "options": [
+        "Vous refaites la demande à la voix, depuis le début",
+        "Vous attendez à la voix la réponse du contrôleur",
+        "Vous demandez à la voix si le message est lu",
+        "Vous montez, puis vous le signalez à la voix"
+      ],
+      "options_en": [
+        "You start again from the beginning, by voice",
+        "You wait for the controller’s reply by voice",
+        "You ask by voice whether the message was read",
+        "You climb, then you report it by voice"
+      ],
+      "correct_answer": "Vous refaites la demande à la voix, depuis le début",
+      "explanation": "Un message sans réponse au moment de la panne est tenu pour non remis. Le dialogue entier recommence donc à la radio, après les mots CPDLC FAILURE. Attendre suppose que le contrôleur a lu la demande, ce que rien ne prouve. Une demande n’autorise jamais à monter.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "A message without a reply at the time of the failure is considered not delivered. The whole dialogue therefore restarts by radio, after the words CPDLC FAILURE. Waiting assumes that the controller has read the request, which nothing proves. A request never authorises a climb.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15030"
+    },
+    {
+      "concept_id": "ATPL_090_106_C05",
+      "concept_title": "Corriger, constater la panne, revenir à la voix",
+      "level": 2,
+      "question": "Le contrôleur annonce : « STOP SENDING CPDLC REQUESTS ». Une clairance CPDLC s’affiche ensuite sur votre écran. Que faites-vous ?",
+      "question_en": "The controller announces: “STOP SENDING CPDLC REQUESTS”. A CPDLC clearance then appears on your screen. What do you do?",
+      "options": [
+        "Vous coupez la liaison, puis vous appelez",
+        "Vous répondez à la voix, au lieu du CPDLC",
+        "Vous répondez par CPDLC, normalement",
+        "Vous l’ignorez jusqu’à la reprise annoncée"
+      ],
+      "options_en": [
+        "You close the link, then you call",
+        "You reply by voice, instead of CPDLC",
+        "You reply by CPDLC, as normal",
+        "You ignore it until normal operation resumes"
+      ],
+      "correct_answer": "Vous répondez par CPDLC, normalement",
+      "explanation": "L’instruction arrête les nouvelles demandes des équipages, pas les réponses. La liaison fonctionne et le contrôleur continue à s’en servir : il attend WILCO ou UNABLE. Ignorer la clairance le laisserait sans réponse. RESUME NORMAL CPDLC OPERATIONS lèvera la restriction.\n\n![Un avion et un centre de contrôle reliés par trois étapes successives : notification, connexion, échange de messages, avec une radio toujours ouverte.](/illustrations/pro-090-106.svg)",
+      "explanation_en": "The instruction stops new requests from crews, not replies. The link works and the controller continues to use it, expecting WILCO or UNABLE. Ignoring the clearance would leave it unanswered. RESUME NORMAL CPDLC OPERATIONS will lift the restriction.\n\n![An aircraft and a control centre linked by three successive steps: notification, connection, message exchange, with a radio always open.](/illustrations/en/pro-090-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.02.01.13.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.02.01.13.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15040"
+    }
+  ]
+}

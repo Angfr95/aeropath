@@ -3,12 +3,11 @@
     "module_id": "PPL_MET_003",
     "program": "PPL",
     "subject": "Meteorology",
-    "chapter_title": "Température et humidité",
-    "chapter_title_en": "Temperature and Humidity",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : humidité et saturation; refroidissement et condensation; exemple d'interprétation.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: humidity and saturation; cooling and condensation; an interpretation example.",
+    "chapter_title": "Température, humidité et changements d’état",
+    "chapter_title_en": "Temperature, humidity and changes of state",
+    "learning_objective": "Expliquer comment l’air se réchauffe et se sature, et utiliser la température et le point de rosée pour estimer une base de cumulus, un risque de brouillard, de givre au sol ou d’eau dans le carburant.",
+    "learning_objective_en": "Explain how air warms up and becomes saturated, and use temperature and dew point to estimate a cumulus base and the risk of fog, of frost on the ground or of water in the fuel.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_001"
     ],
@@ -18,561 +17,744 @@
       "dew point",
       "lapse rate"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "Météo-France — Guide aviation",
-        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
-      },
-      {
         "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-met-003.svg",
-      "alt": "Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré."
+      "alt": "Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.",
+      "alt_en": "24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.",
+      "title": "Une journée de température et d’humidité",
+      "title_en": "A day of temperature and humidity",
+      "subtitle": "Même quantité d’eau dans l’air : quand la température monte, l’humidité relative baisse",
+      "subtitle_en": "Same amount of water in the air: when temperature rises, relative humidity falls"
     },
     "exam_subject": "meteorology",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 2
   },
   "concepts": [
     {
       "concept_id": "PPL_MET_003_C01",
-      "title": "Humidité et saturation",
-      "title_en": "Humidity and saturation",
-      "content": "![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)\n\nL'air contient une quantité variable de vapeur d'eau. L'humidité relative compare la quantité présente à la saturation à la même température. Le point de rosée est la température à laquelle l'air devient saturé si on le refroidit à pression sensiblement constante sans changer sa teneur en vapeur. Une petite différence température-point de rosée signale une proximité de la saturation.",
-      "content_en": "![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)\n\nAir contains a variable quantity of water vapour. Relative humidity compares the amount present with saturation at the same temperature. Dew point is the temperature at which air becomes saturated if cooled at approximately constant pressure without changing its water vapour content. A small temperature–dew point spread indicates proximity to saturation.",
+      "title": "Température de l’air et transferts de chaleur",
+      "title_en": "Air temperature and heat transfer",
+      "content": "![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)\n\nLa température du terrain change la longueur de piste nécessaire, déclenche les ascendances de l’après-midi et prépare le brouillard du matin. Pour la prévoir, il faut savoir d’où vient la chaleur.\n\n### Mesurer\nLa température d’un METAR est celle de l’air **sous abri** ventilé, à 1,5 m environ du sol. Le revêtement de la piste au soleil peut être bien plus chaud ; l’herbe ou une aile, la nuit, bien plus froides.\n\nTrois échelles : le degré Celsius, le kelvin (**K = °C + 273**, donc 15 °C = 288 K) et le degré Fahrenheit (°F = 1,8 × °C + 32, donc 15 °C = 59 °F).\n\n### Quatre façons de transporter la chaleur\n- **Rayonnement** : la chaleur voyage sans matière. Le Soleil chauffe ainsi le sol ; la nuit, le sol perd sa chaleur vers le ciel.\n- **Conduction** : elle passe par contact. L’air conduit mal : seuls les premiers mètres sont touchés.\n- **Convection** : elle est transportée par un mouvement **vertical** de l’air. C’est l’ascendance thermique.\n- **Advection** : elle est transportée par un mouvement **horizontal**. Un vent de sud-ouest qui amène de l’air océanique doux est une advection chaude.\n\nL’air laisse passer la plus grande partie du rayonnement solaire. C’est le sol qui l’absorbe, puis qui chauffe l’air : l’atmosphère est **chauffée par le bas**, d’où la baisse moyenne de la température avec l’altitude.\n\n### Estimer la température plus haut\nSans mesure en altitude, on retranche **2 °C par 1 000 ft** à la température du terrain, soit 1 °C par 500 ft. On trouve ainsi l’**isotherme 0 °C**, le niveau où il fait 0 °C : au-dessus, un nuage peut givrer l’avion.\n\n**Isotherme 0 °C ≈ altitude du terrain + température × 500 ft**\n\nExemple : terrain à 1 400 ft, 9 °C. 1 400 + 9 × 500 = 5 900 ft. Deux pièges : oublier l’altitude du terrain, ou faire ce calcul à l’aube, quand l’air est parfois plus froid au sol qu’au-dessus. Une carte ou une mesure vaut mieux que cette estimation.\n\n### Le cycle du jour et des saisons\n- **Maximum vers 14 à 15 h, heure solaire** : après midi, le sol reçoit encore plus de chaleur qu’il n’en perd.\n- **Minimum peu après le lever du soleil** : le sol se refroidit toute la nuit, et les premiers rayons ne compensent pas tout de suite cette perte.\n\nPiège : la température n’est ni minimale à minuit, ni maximale à midi. Le même retard existe dans l’année : juillet et août sont plus chauds que juin, où le Soleil est pourtant le plus haut. Près de la mer, dont la température change peu, l’été et l’hiver diffèrent moins que loin dans les terres.\n\nCe qui réduit l’écart entre jour et nuit :\n- les **nuages** : ils arrêtent le Soleil le jour et renvoient la chaleur du sol la nuit ;\n- le **vent** : il mélange l’air proche du sol avec les couches voisines ;\n- la **surface** : l’eau change à peine de température (environ 1 °C en mer), un sol humide peu, un sol sec beaucoup. Sable, roche et béton chauffent et se refroidissent vite ; une forêt, lentement.\n\n**À retenir**\n\n- Le Soleil chauffe le sol, le sol chauffe l’air. En moyenne, 2 °C de moins par 1 000 ft, soit 500 ft par degré jusqu’à l’isotherme 0 °C.\n- Convection : vertical. Advection : horizontal.\n- Minimum peu après le lever, maximum vers 14 à 15 h solaires.\n- Écart maximal : sol sec, ciel clair, vent faible.",
+      "content_en": "![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)\n\nThe temperature at the aerodrome changes the runway length needed, triggers afternoon thermals and prepares the morning fog. To predict it, you need to know where the heat comes from.\n\n### Measuring\nThe temperature in a METAR is that of the air in a ventilated **screen**, about 1.5 m above the ground. A runway surface in the sun can be much hotter; grass or a wing, at night, much colder.\n\nThree scales: degrees Celsius, the kelvin (**K = °C + 273**, so 15 °C = 288 K) and degrees Fahrenheit (°F = 1.8 × °C + 32, so 15 °C = 59 °F).\n\n### Four ways of carrying heat\n- **Radiation**: heat travels without matter. This is how the Sun heats the ground; at night, the ground loses its heat to the sky.\n- **Conduction**: it passes by contact. Air is a poor conductor: only the first few metres are affected.\n- **Convection**: it is carried by a **vertical** movement of the air. This is the thermal.\n- **Advection**: it is carried by a **horizontal** movement. A south-westerly wind bringing mild oceanic air is a warm advection.\n\nAir lets most of the solar radiation through. It is the ground that absorbs it, then heats the air: the atmosphere is **heated from below**, hence the average fall in temperature with altitude.\n\n### Estimating the temperature higher up\nWithout a measurement aloft, subtract **2 °C per 1,000 ft** from the temperature at the aerodrome, or 1 °C per 500 ft. This gives the **0 °C isotherm**, the level where the temperature is 0 °C: above it, cloud can ice up the aeroplane.\n\n**0 °C isotherm ≈ aerodrome elevation + temperature × 500 ft**\n\nExample: aerodrome at 1,400 ft, 9 °C. 1,400 + 9 × 500 = 5,900 ft. Two traps: forgetting the aerodrome elevation, or doing this calculation at dawn, when the air is sometimes colder at the ground than above. A chart or a measurement is better than this estimate.\n\n### The daily and seasonal cycle\n- **Maximum around 14 to 15 h, solar time**: after noon, the ground still receives more heat than it loses.\n- **Minimum shortly after sunrise**: the ground cools all night, and the first rays do not make up for that loss at once.\n\nTrap: temperature is neither lowest at midnight nor highest at noon. The same lag exists over the year: July and August are warmer than June, even though the Sun is highest then. Near the sea, whose temperature changes little, summer and winter differ less than far inland.\n\nWhat reduces the difference between day and night:\n- **clouds**: they block the Sun by day and send the ground’s heat back at night;\n- **wind**: it mixes the air near the ground with the neighbouring layers;\n- the **surface**: water hardly changes temperature (about 1 °C at sea), moist ground a little, dry ground a lot. Sand, rock and concrete heat up and cool down quickly; a forest, slowly.\n\n**Key points**\n\n- The Sun heats the ground, the ground heats the air. On average, 2 °C less per 1,000 ft, or 500 ft per degree up to the 0 °C isotherm.\n- Convection: vertical. Advection: horizontal.\n- Minimum shortly after sunrise, maximum around 14 to 15 h solar time.\n- Largest range: dry ground, clear sky, light wind.",
       "difficulty": "intermediate",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Humidité et saturation"
+      "syllabus_items": [
+        "MET.02",
+        "MET.05"
+      ],
+      "learning_objective": "Température de l’air et transferts de chaleur",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température : unités, répartition verticale, transferts de chaleur ; Température près de la surface : variations diurnes et saisonnières, nuages, vent"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "title": "Refroidissement et condensation",
-      "title_en": "Cooling and condensation",
-      "content": "Un air qui s'élève se détend et refroidit. S'il atteint la saturation, des gouttelettes ou cristaux peuvent former un nuage. Un refroidissement près du sol peut former du brouillard. L'humidité ne suffit pas seule à prévoir le phénomène : vent, brassage, relief et évolution thermique interviennent aussi. Une inversion peut limiter le brassage et piéger l'humidité.",
-      "content_en": "Rising air expands and cools. If it reaches saturation, droplets or crystals may form a cloud. Cooling near the surface may form fog. Humidity alone does not predict the phenomenon: wind, mixing, terrain and temperature evolution also matter. An inversion can limit mixing and trap moisture.",
+      "title": "Humidité, point de rosée et changements d’état",
+      "title_en": "Humidity, dew point and changes of state",
+      "content": "Nuage, brouillard, rosée et gelée blanche ont la même origine : de la vapeur d’eau qui change d’état. Savoir quand elle le fait, c’est savoir où trouver un plafond.\n\n### Combien de vapeur l’air peut contenir\nLa **vapeur d’eau** est un gaz invisible. L’air est **saturé** quand il en contient le maximum possible ; ce maximum dépend de la température.\n\n| Température | 0 °C | 10 °C | 20 °C | 30 °C |\n|---|---|---|---|---|\n| Vapeur à saturation (g par kg d’air) | 4 | 8 | 15 | 27 |\n\nLe maximum double à peu près tous les 10 °C.\n\n### Trois façons de mesurer l’humidité\n- **Rapport de mélange** : masse de vapeur par kilogramme d’air sec. Il ne change pas tant qu’on n’ajoute ni ne retire d’eau.\n- **Humidité relative** : quantité présente, en pourcentage du maximum possible à cette température.\n- **Point de rosée** (Td) : température à laquelle il faut refroidir l’air, à pression constante, pour qu’il devienne saturé. Il dépend de la quantité d’eau, pas de la température du moment.\n\nPiège : une humidité relative de 50 % à 30 °C correspond à 13,5 g de vapeur par kg ; 100 % à 0 °C, à 4 g seulement. L’air chaud « à moitié sec » contient donc trois fois plus d’eau.\n\nExemple d’une journée sans apport d’eau : point de rosée constant de 6 °C. Au lever, l’air est à 8 °C et l’humidité relative vaut 87 %. À 15 h, il est à 18 °C et elle n’est plus que de 45 %. L’humidité relative est donc **maximale au lever du soleil**, sans que l’air ait gagné une goutte d’eau.\n\n### Les changements d’état\nChaque changement échange de la **chaleur latente** avec l’air voisin. « Latente » veut dire cachée : cette chaleur change l’état de l’eau, pas sa température. Un glaçon qui fond reste à 0 °C jusqu’au bout.\n\n| Changement | De… vers… | Effet sur l’air voisin |\n|---|---|---|\n| Fusion | glace vers eau | refroidi |\n| Évaporation | eau vers vapeur | refroidi |\n| Sublimation | glace vers vapeur | refroidi |\n| Solidification | eau vers glace | réchauffé |\n| Condensation | vapeur vers eau | réchauffé |\n| Condensation solide | vapeur vers glace | réchauffé |\n\nAller vers la vapeur demande de l’énergie, prise à l’air. Revenir vers l’eau ou la glace la rend : c’est cette chaleur qui alimente les nuages d’orage.\n\nApplication : une averse tombe dans un air sec et s’y évapore en partie. L’air fournit la chaleur, sa température **baisse**. Il gagne de la vapeur, son point de rosée **monte**. L’écart se referme des deux côtés : des nuages bas peuvent se former sous la couche principale.\n\n**À retenir**\n\n- L’air chaud peut contenir beaucoup plus de vapeur que l’air froid.\n- Sans apport d’eau, le point de rosée reste constant et l’humidité relative varie à l’inverse de la température.\n- Évaporation, fusion, sublimation refroidissent ; condensation et solidification réchauffent.",
+      "content_en": "Cloud, fog, dew and hoar frost have the same origin: water vapour changing state. Knowing when it does so means knowing where to find a ceiling.\n\n### How much vapour air can hold\n**Water vapour** is an invisible gas. Air is **saturated** when it holds the maximum possible; that maximum depends on temperature.\n\n| Temperature | 0 °C | 10 °C | 20 °C | 30 °C |\n|---|---|---|---|---|\n| Vapour at saturation (g per kg of air) | 4 | 8 | 15 | 27 |\n\nThe maximum roughly doubles every 10 °C.\n\n### Three ways of measuring humidity\n- **Mixing ratio**: mass of vapour per kilogram of dry air. It does not change as long as no water is added or removed.\n- **Relative humidity**: the amount present, as a percentage of the maximum possible at that temperature.\n- **Dew point** (Td): temperature to which air must be cooled, at constant pressure, to become saturated. It depends on the amount of water, not on the temperature of the moment.\n\nTrap: a relative humidity of 50% at 30 °C corresponds to 13.5 g of vapour per kg; 100% at 0 °C, to only 4 g. Warm air that is “half dry” therefore holds three times more water.\n\nExample of a day with no water added: constant dew point of 6 °C. At sunrise, the air is at 8 °C and relative humidity is 87%. At 15 h, it is at 18 °C and relative humidity is only 45%. Relative humidity is therefore **highest at sunrise**, without the air having gained a single drop of water.\n\n### Changes of state\nEach change exchanges **latent heat** with the surrounding air. “Latent” means hidden: this heat changes the state of the water, not its temperature. A melting ice cube stays at 0 °C to the very end.\n\n| Change | From… to… | Effect on the surrounding air |\n|---|---|---|\n| Melting | ice to water | cooled |\n| Evaporation | water to vapour | cooled |\n| Sublimation | ice to vapour | cooled |\n| Freezing | water to ice | warmed |\n| Condensation | vapour to water | warmed |\n| Deposition | vapour to ice | warmed |\n\nGoing towards vapour requires energy, taken from the air. Returning to water or ice gives it back: this is the heat that feeds storm clouds.\n\nApplication: a shower falls into dry air and partly evaporates there. The air supplies the heat, so its temperature **falls**. It gains vapour, so its dew point **rises**. The gap closes from both sides: low clouds can form below the main layer.\n\n**Key points**\n\n- Warm air can hold much more vapour than cold air.\n- With no water added, the dew point stays constant and relative humidity varies inversely with temperature.\n- Evaporation, melting and sublimation cool the air; condensation and freezing warm it.",
       "difficulty": "intermediate",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Refroidissement et condensation"
+      "syllabus_items": [
+        "MET.15",
+        "MET.16"
+      ],
+      "learning_objective": "Humidité, point de rosée et changements d’état",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative ; Changements d’état et chaleur latente"
     },
     {
       "concept_id": "PPL_MET_003_C03",
-      "title": "Exemple d'interprétation",
-      "title_en": "An interpretation example",
-      "content": "Une observation donne 12 °C et un point de rosée de 11 °C. L'écart de 1 °C invite à surveiller la visibilité et les nuages bas, surtout si un refroidissement est prévu. Cela ne prouve pas qu'un brouillard existe déjà. Recouper avec les observations, la prévision et l'heure de la journée avant de décider d'un départ VFR.",
-      "content_en": "An observation gives 12 °C with a dew point of 11 °C. The 1 °C spread calls for monitoring visibility and low cloud, particularly if cooling is forecast. It does not prove fog already exists. Cross-check observations, forecasts and time of day before deciding on a VFR departure.",
+      "title": "Utiliser T et Td avant le vol",
+      "title_en": "Using T and Td before the flight",
+      "content": "Un METAR donne la température puis le point de rosée : « 12/08 » signifie T = 12 °C et Td = 8 °C ; « M03/M05 », −3 °C et −5 °C. L’**écart** T − Td suffit à répondre à quatre questions.\n\n### À quelle hauteur la base des cumulus ?\nL’air qui monte sans être saturé se refroidit de 3 °C par 1 000 ft. Son point de rosée ne baisse que d’environ 0,5 °C par 1 000 ft. L’écart se referme donc de 2,5 °C par 1 000 ft :\n\n**base ≈ (T − Td) × 400 ft**, ou 125 m par degré.\n\nExemple : terrain à 500 ft, 22/13. Écart 9 °C, base à 9 × 400 = 3 600 ft **au-dessus du terrain**, soit une altitude de 4 100 ft. Pièges : oublier d’ajouter l’altitude du terrain, multiplier par 300, ou appliquer la règle à un stratus, qui n’est pas né d’une ascendance thermique.\n\n### L’air est-il proche de la saturation ?\nRègle pratique : pour un écart inférieur à 10 °C, l’humidité relative perd environ 5 % par degré d’écart. Avec 10/05 : 100 − 5 × 5 = 75 %. Le rapport 5/10 ne veut rien dire : l’humidité relative n’est pas Td divisé par T. Avec 12/11, elle est proche de 95 % : un avertissement, pas la preuve d’un brouillard.\n\n### Quand le brouillard peut-il se former ?\nPar nuit claire, le point de rosée change peu et la température baisse. Il suffit de diviser l’écart par la baisse horaire. À 19 h, 14/08, baisse de 1,5 °C par heure : 6 / 1,5 = 4 h, saturation vers 23 h.\n\n### Que trouvera-t-on au matin ?\n- **De l’eau dans les réservoirs.** L’air qui occupe la partie vide d’un réservoir se refroidit la nuit et sa vapeur condense sur les parois. Plus le volume d’air est grand et humide, plus il y a d’eau. Faire le plein le soir, si la masse le permet, réduit ce volume ; la purge du matin reste nécessaire.\n- **De la rosée ou de la gelée blanche.** Une aile rayonne vers le ciel et devient plus froide que l’air sous abri. Si elle passe sous le point de rosée, la vapeur s’y dépose : en eau au-dessus de 0 °C, en **gelée blanche** au-dessous (condensation solide). Un METAR à 3 °C n’exclut donc pas une aile givrée. Cette couche, même mince, doit être retirée avant le décollage : sa rugosité dégrade la portance.\n\n**À retenir**\n\n- Base des cumulus : écart × 400 ft, au-dessus du terrain.\n- Moins 5 % d’humidité relative par degré d’écart.\n- Heure de saturation : écart divisé par la baisse horaire.\n- Une aile peut givrer quand l’air sous abri est positif.",
+      "content_en": "A METAR gives the temperature then the dew point: “12/08” means T = 12 °C and Td = 8 °C; “M03/M05”, −3 °C and −5 °C. The **spread** T − Td is enough to answer four questions.\n\n### At what height is the cumulus base?\nRising air that is not saturated cools by 3 °C per 1,000 ft. Its dew point falls by only about 0.5 °C per 1,000 ft. The spread therefore closes by 2.5 °C per 1,000 ft:\n\n**base ≈ (T − Td) × 400 ft**, or 125 m per degree.\n\nExample: aerodrome at 500 ft, 22/13. Spread 9 °C, base at 9 × 400 = 3,600 ft **above the aerodrome**, or an altitude of 4,100 ft. Traps: forgetting to add the aerodrome elevation, multiplying by 300, or applying the rule to stratus, which does not come from a thermal.\n\n### Is the air close to saturation?\nRule of thumb: for a spread below 10 °C, relative humidity loses about 5% per degree of spread. With 10/05: 100 − 5 × 5 = 75%. The ratio 5/10 means nothing: relative humidity is not Td divided by T. With 12/11, it is close to 95%: a warning, not proof of fog.\n\n### When can fog form?\nOn a clear night, the dew point changes little and the temperature falls. Simply divide the spread by the hourly fall. At 19 h, 14/08, falling 1.5 °C per hour: 6 / 1.5 = 4 h, saturation at about 23 h.\n\n### What will be found in the morning?\n- **Water in the tanks.** The air in the empty part of a tank cools at night and its vapour condenses on the walls. The larger and more humid the volume of air, the more water there is. Filling up in the evening, if mass allows, reduces that volume; the morning fuel drain remains necessary.\n- **Dew or hoar frost.** A wing radiates to the sky and becomes colder than the air in the screen. If it drops below the dew point, vapour settles on it: as water above 0 °C, as **hoar frost** below (deposition). A METAR at 3 °C therefore does not rule out a frosted wing. This layer, even a thin one, must be removed before take-off: its roughness degrades lift.\n\n**Key points**\n\n- Cumulus base: spread × 400 ft, above the aerodrome.\n- Minus 5% relative humidity per degree of spread.\n- Time of saturation: spread divided by the hourly fall.\n- A wing can frost over when the air in the screen is above freezing.",
       "difficulty": "intermediate",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Exemple d'interprétation"
+      "syllabus_items": [
+        "MET.05",
+        "MET.15",
+        "MET.16"
+      ],
+      "learning_objective": "Utiliser T et Td avant le vol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température près de la surface : variations diurnes et saisonnières, nuages, vent ; Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative ; Changements d’état et chaleur latente"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MET_003_C01",
-      "concept_title": "Humidité et saturation",
+      "concept_title": "Température de l’air et transferts de chaleur",
       "level": 1,
-      "question": "Que représente le point de rosée ?",
-      "question_en": "What does dew point represent?",
+      "question": "Par une journée ensoleillée, l’air des basses couches est réchauffé principalement par :",
+      "question_en": "On a sunny day, the air in the lower layers is heated mainly by:",
       "options": [
-        "La base exacte de tous les nuages",
-        "La température de saturation lors d'un refroidissement adapté",
-        "La température maximale du jour",
-        "La température d'huile"
+        "le rayonnement solaire, absorbé au passage par l’air",
+        "le sol, qui a absorbé le rayonnement solaire",
+        "la condensation de la vapeur d’eau au contact du sol",
+        "l’air des couches supérieures, plus proche du Soleil"
       ],
-      "correct_answer": "La température de saturation lors d'un refroidissement adapté",
-      "explanation": "Il caractérise la teneur en vapeur et la proximité de la saturation.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "It describes moisture content and proximity to saturation.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "options_en": [
+        "the solar radiation, absorbed on its way by the air",
+        "the ground, which has absorbed the solar radiation",
+        "the condensation of water vapour in contact with the ground",
+        "the air of the upper layers, closer to the Sun"
+      ],
+      "correct_answer": "le sol, qui a absorbé le rayonnement solaire",
+      "explanation": "L’air laisse passer la plus grande partie du rayonnement solaire. Le sol l’absorbe, s’échauffe, puis transmet sa chaleur à l’air par contact et par convection. C’est pourquoi la température diminue en moyenne avec l’altitude : si l’air absorbait directement le rayonnement, ou s’il était chauffé par le haut, ce serait l’inverse.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "Air lets most of the solar radiation through. The ground absorbs it, warms up, then passes its heat to the air by contact and by convection. This is why temperature falls with altitude on average: if the air absorbed the radiation directly, or were heated from above, the opposite would be true.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "The exact base of every cloud",
-        "The saturation temperature reached through appropriate cooling",
-        "The day's maximum temperature",
-        "Oil temperature"
+      "syllabus_item": "MET.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température : unités, répartition verticale, transferts de chaleur",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
-      "level": 1,
-      "question": "Un faible écart température-point de rosée signifie…",
-      "question_en": "A small temperature–dew point spread means…",
-      "options": [
-        "Un air proche de la saturation",
-        "Une absence certaine de nuages",
-        "Un vent toujours fort",
-        "Un air nécessairement chaud"
-      ],
-      "correct_answer": "Un air proche de la saturation",
-      "explanation": "La saturation devient plus proche si la température baisse légèrement.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "A small temperature decrease brings the air closer to saturation.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
-      "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "Air close to saturation",
-        "A certain absence of cloud",
-        "Always strong wind",
-        "Necessarily warm air"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_003_C03",
-      "concept_title": "Exemple d'interprétation",
-      "level": 1,
-      "question": "Un écart de 1 °C prouve-t-il la présence de brouillard ?",
-      "question_en": "Does a 1 °C spread prove fog is present?",
-      "options": [
-        "Oui",
-        "Oui seulement à midi",
-        "Oui au-dessus de la mer",
-        "Non"
-      ],
-      "correct_answer": "Non",
-      "explanation": "Il faut vérifier les observations et les mécanismes de refroidissement.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "Check the observations and cooling mechanisms.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
-      "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "Yes",
-        "Yes, only at noon",
-        "Yes, above the sea",
-        "No"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_003_C03",
-      "concept_title": "Exemple d'interprétation",
+      "concept_title": "Humidité, point de rosée et changements d’état",
       "level": 2,
-      "question": "La température vaut 12 °C et le point de rosée 11 °C. Un refroidissement est prévu. Que surveiller particulièrement ?",
-      "question_en": "Temperature is 12 °C and dew point 11 °C, with cooling forecast. What particularly needs monitoring?",
+      "question": "Un kilogramme d’air saturé contient environ 4 g de vapeur d’eau à 0 °C, 8 g à 10 °C, 15 g à 20 °C et 27 g à 30 °C. Lequel de ces airs contient le plus de vapeur d’eau par kilogramme ?",
+      "question_en": "One kilogram of saturated air contains about 4 g of water vapour at 0 °C, 8 g at 10 °C, 15 g at 20 °C and 27 g at 30 °C. Which of these samples of air contains the most water vapour per kilogram?",
       "options": [
-        "Une baisse automatique de l'humidité relative",
-        "Une augmentation garantie de la visibilité",
-        "L'évolution de la visibilité et des nuages bas",
-        "Une disparition certaine de tous les nuages"
+        "L’air à 0 °C et 100 % d’humidité relative",
+        "L’air à 20 °C et 60 % d’humidité relative",
+        "L’air à 30 °C et 25 % d’humidité relative",
+        "L’air à 10 °C et 100 % d’humidité relative"
       ],
-      "correct_answer": "L'évolution de la visibilité et des nuages bas",
-      "explanation": "L'écart de 1 °C indique une proximité de la saturation. Un refroidissement peut favoriser la condensation, sans suffire à prédire à lui seul l'apparition d'un brouillard.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "The 1 °C spread indicates proximity to saturation. Cooling can favour condensation without by itself being sufficient to predict fog.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "options_en": [
+        "Air at 0 °C and 100% relative humidity",
+        "Air at 20 °C and 60% relative humidity",
+        "Air at 30 °C and 25% relative humidity",
+        "Air at 10 °C and 100% relative humidity"
+      ],
+      "correct_answer": "L’air à 20 °C et 60 % d’humidité relative",
+      "explanation": "La quantité de vapeur est le maximum à saturation multiplié par l’humidité relative : 15 × 0,6 = 9 g à 20 °C, contre 8 g à 10 °C, 27 × 0,25 = 6,75 g à 30 °C et 4 g à 0 °C. Choisir l’air le plus chaud oublie qu’il est ici loin de la saturation. Choisir un air à 100 % confond humidité relative et quantité d’eau : un air froid saturé reste pauvre en eau.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The amount of vapour is the maximum at saturation multiplied by the relative humidity: 15 × 0.6 = 9 g at 20 °C, against 8 g at 10 °C, 27 × 0.25 = 6.75 g at 30 °C and 4 g at 0 °C. Choosing the warmest air forgets that here it is far from saturation. Choosing air at 100% confuses relative humidity with the amount of water: cold saturated air remains poor in water.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "An automatic decrease in relative humidity",
-        "A guaranteed visibility improvement",
-        "Visibility and low-cloud evolution",
-        "The certain disappearance of all clouds"
+      "syllabus_item": "MET.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_003_C03",
+      "concept_title": "Utiliser T et Td avant le vol",
+      "level": 3,
+      "question": "Sur un aérodrome situé à 700 ft d’altitude, le METAR de l’après-midi donne 25/11 et des cumulus se forment. En comptant 400 ft par degré d’écart, l’altitude de leur base est voisine de :",
+      "question_en": "At an aerodrome with an elevation of 700 ft, the afternoon METAR gives 25/11 and cumulus are forming. Counting 400 ft per degree of spread, the altitude of their base is close to:",
+      "options": [
+        "5 600 ft",
+        "4 900 ft",
+        "2 450 ft",
+        "6 300 ft"
+      ],
+      "options_en": [
+        "5,600 ft",
+        "4,900 ft",
+        "2,450 ft",
+        "6,300 ft"
+      ],
+      "correct_answer": "6 300 ft",
+      "explanation": "L’écart est de 25 − 11 = 14 °C, donc la base est à 14 × 400 = 5 600 ft au-dessus du terrain. L’altitude demandée se compte depuis la mer : 5 600 + 700 = 6 300 ft. Oublier le terrain donne 5 600 ft, retrancher son altitude donne 4 900 ft. Compter 125 par degré, valeur qui vaut en mètres, conduit à 2 450 ft.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The spread is 25 − 11 = 14 °C, so the base is at 14 × 400 = 5,600 ft above the aerodrome. The altitude asked for is counted from the sea: 5,600 + 700 = 6,300 ft. Forgetting the aerodrome gives 5,600 ft, subtracting its elevation gives 4,900 ft. Counting 125 per degree, a value that applies in metres, leads to 2,450 ft.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.15",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      ],
+      "check": {
+        "expr": "(25-11)*400+700",
+        "value": 6300,
+        "tol": 100
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_003_C03",
+      "concept_title": "Utiliser T et Td avant le vol",
+      "level": 2,
+      "question": "Le METAR d’un aérodrome donne 11/05. L’humidité relative de l’air est voisine de :",
+      "question_en": "The METAR of an aerodrome gives 11/05. The relative humidity of the air is close to:",
+      "options": [
+        "45 %",
+        "70 %",
+        "95 %",
+        "30 %"
+      ],
+      "options_en": [
+        "45%",
+        "70%",
+        "95%",
+        "30%"
+      ],
+      "correct_answer": "70 %",
+      "explanation": "Pour un écart inférieur à 10 °C, l’humidité relative perd environ 5 % par degré : 100 − 5 × 6 = 70 %. Répondre 45 % revient à diviser le point de rosée par la température, ce qui n’a pas de sens physique. Répondre 30 % prend la baisse pour le résultat, et 95 % ne compte qu’un seul degré d’écart au lieu de 6.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "For a spread below 10 °C, relative humidity loses about 5% per degree: 100 − 5 × 6 = 70%. Answering 45% amounts to dividing the dew point by the temperature, which has no physical meaning. Answering 30% takes the loss for the result, and 95% counts a single degree of spread instead of 6.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "check": {
+        "expr": "100-5*(11-5)",
+        "value": 70,
+        "tol": 5
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
+      "concept_title": "Humidité, point de rosée et changements d’état",
       "level": 2,
-      "question": "Un air s'élève, se détend et refroidit jusqu'à saturation. Quel phénomène peut en résulter ?",
-      "question_en": "Air rises, expands and cools to saturation. What may result?",
+      "question": "Au cours d’une soirée, l’air passe de 21 °C à 13 °C sans devenir saturé, et sans apport ni perte de vapeur d’eau. Pendant ce temps :",
+      "question_en": "During an evening, the air goes from 21 °C to 13 °C without becoming saturated, and with no water vapour added or lost. During this time:",
       "options": [
-        "L'absence garantie de mouvements verticaux",
-        "La formation d'un nuage par condensation",
-        "La disparition automatique de toute vapeur d'eau",
-        "Une hausse systématique de température"
+        "le point de rosée reste constant et l’humidité relative augmente",
+        "le point de rosée reste constant et l’humidité relative diminue",
+        "le point de rosée diminue et l’humidité relative reste constante",
+        "le point de rosée augmente et l’humidité relative augmente"
       ],
-      "correct_answer": "La formation d'un nuage par condensation",
-      "explanation": "Le refroidissement peut amener l'air à saturation. Des gouttelettes ou cristaux se forment alors et peuvent rendre visible un nuage.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "Cooling can bring air to saturation. Droplets or crystals then form and may make a cloud visible.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "options_en": [
+        "the dew point stays constant and the relative humidity increases",
+        "the dew point stays constant and the relative humidity decreases",
+        "the dew point decreases and the relative humidity stays constant",
+        "the dew point increases and the relative humidity increases"
+      ],
+      "correct_answer": "le point de rosée reste constant et l’humidité relative augmente",
+      "explanation": "Le point de rosée ne dépend que de la quantité de vapeur, ici inchangée : il reste constant. En se refroidissant, l’air peut contenir moins de vapeur ; la même quantité représente donc une part plus grande du maximum, et l’humidité relative augmente. Croire que le point de rosée suit la température est l’erreur la plus fréquente ; il ne monterait que si l’air recevait de la vapeur.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The dew point depends only on the amount of vapour, unchanged here: it stays constant. As it cools, the air can hold less vapour; the same amount is therefore a larger share of the maximum, and relative humidity increases. Believing that the dew point follows the temperature is the most frequent mistake; it would rise only if the air received vapour.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
-        "temperature",
-        "humidity",
-        "dew point",
-        "lapse rate",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "A guaranteed absence of vertical movement",
-        "Cloud formation through condensation",
-        "The automatic disappearance of all water vapour",
-        "A systematic temperature increase"
+      "syllabus_item": "MET.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C01",
-      "concept_title": "Humidité et saturation",
-      "level": 2,
-      "question": "Vrai ou faux ? L'humidité relative compare la quantité présente à la saturation à la même température.",
-      "question_en": "True or false? Relative humidity compares the amount present with saturation at the same temperature.",
+      "concept_title": "Température de l’air et transferts de chaleur",
+      "level": 1,
+      "question": "Un vent de sud-ouest amène de l’air océanique doux au-dessus d’un continent froid. Ce transport de chaleur est :",
+      "question_en": "A south-westerly wind brings mild oceanic air over a cold continent. This transfer of heat is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "une convection",
+        "un rayonnement",
+        "une advection",
+        "une conduction"
       ],
       "options_en": [
-        "True",
-        "False"
+        "convection",
+        "radiation",
+        "advection",
+        "conduction"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'air contient une quantité variable de vapeur d'eau. L'humidité relative compare la quantité présente à la saturation à la même température. Le point de rosée est la température à laquelle l'air devient saturé si on le refroidit à pression sensiblement constante sans changer sa teneur en vapeur. Une petite différence température-point de rosée signale une proximité de la saturation.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is true.\n\nAir contains a variable quantity of water vapour. Relative humidity compares the amount present with saturation at the same temperature. Dew point is the temperature at which air becomes saturated if cooled at approximately constant pressure without changing its water vapour content. A small temperature–dew point spread indicates proximity to saturation.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "une advection",
+      "explanation": "L’advection est un transport horizontal de chaleur par le déplacement d’une masse d’air. La convection déplace aussi de l’air, mais à la verticale : c’est la confusion la plus courante. La conduction se fait par contact, sans déplacement, et le rayonnement n’a besoin d’aucune matière pour se propager.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "Advection is a horizontal transfer of heat by the movement of an air mass. Convection also moves air, but vertically: this is the most common confusion. Conduction works by contact, without movement, and radiation needs no matter at all to travel.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température : unités, répartition verticale, transferts de chaleur",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C01",
-      "concept_title": "Humidité et saturation",
-      "level": 2,
-      "question": "Vrai ou faux ? Le point de rosée est la température maximale prévue dans la journée.",
-      "question_en": "True or false? Dew point is the day's forecast maximum temperature.",
+      "concept_title": "Température de l’air et transferts de chaleur",
+      "level": 1,
+      "question": "Par ciel clair et vent faible, à quel moment la température sous abri est-elle en général la plus basse ?",
+      "question_en": "With a clear sky and light wind, when is the screen temperature generally at its lowest?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Peu après le lever du soleil",
+        "Vers minuit, heure solaire",
+        "Deux heures avant l’aube",
+        "Peu après le coucher du soleil"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Shortly after sunrise",
+        "Around midnight, solar time",
+        "Two hours before dawn",
+        "Shortly after sunset"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'air contient une quantité variable de vapeur d'eau. L'humidité relative compare la quantité présente à la saturation à la même température. Le point de rosée est la température à laquelle l'air devient saturé si on le refroidit à pression sensiblement constante sans changer sa teneur en vapeur. Une petite différence température-point de rosée signale une proximité de la saturation.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is false.\n\nAir contains a variable quantity of water vapour. Relative humidity compares the amount present with saturation at the same temperature. Dew point is the temperature at which air becomes saturated if cooled at approximately constant pressure without changing its water vapour content. A small temperature–dew point spread indicates proximity to saturation.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "Peu après le lever du soleil",
+      "explanation": "Le sol perd de la chaleur par rayonnement pendant toute la nuit, et les premiers rayons du soleil, très inclinés, ne compensent pas tout de suite cette perte. La température passe donc par son minimum peu après le lever. Minuit marque le milieu de la nuit, pas la fin du refroidissement.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The ground loses heat by radiation all through the night, and the first rays of the Sun, very slanted, do not make up for that loss at once. Temperature therefore reaches its minimum shortly after sunrise. Midnight marks the middle of the night, not the end of the cooling.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température près de la surface : variations diurnes et saisonnières, nuages, vent",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C01",
-      "concept_title": "Humidité et saturation",
+      "concept_title": "Température de l’air et transferts de chaleur",
       "level": 2,
-      "question": "Vrai ou faux ? La définition du point de rosée suppose un refroidissement sans changer la quantité de vapeur.",
-      "question_en": "True or false? The dew point definition assumes cooling without changing water vapour content.",
+      "question": "Dans quelle situation l’écart de température entre le jour et la nuit est-il le plus grand ?",
+      "question_en": "In which situation is the temperature difference between day and night the largest?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Au-dessus d’un sol sec, par ciel couvert et vent faible",
+        "Au-dessus de la mer, par ciel clair et vent faible",
+        "Au-dessus d’un sol sec, par ciel clair et vent faible",
+        "Au-dessus de la mer, par ciel couvert et vent fort"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Over dry ground, with an overcast sky and light wind",
+        "Over the sea, with a clear sky and light wind",
+        "Over dry ground, with a clear sky and light wind",
+        "Over the sea, with an overcast sky and strong wind"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'air contient une quantité variable de vapeur d'eau. L'humidité relative compare la quantité présente à la saturation à la même température. Le point de rosée est la température à laquelle l'air devient saturé si on le refroidit à pression sensiblement constante sans changer sa teneur en vapeur. Une petite différence température-point de rosée signale une proximité de la saturation.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is true.\n\nAir contains a variable quantity of water vapour. Relative humidity compares the amount present with saturation at the same temperature. Dew point is the temperature at which air becomes saturated if cooled at approximately constant pressure without changing its water vapour content. A small temperature–dew point spread indicates proximity to saturation.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "Au-dessus d’un sol sec, par ciel clair et vent faible",
+      "explanation": "Un ciel clair laisse le soleil chauffer le sol le jour et le sol se refroidir la nuit. Les nuages freinent ces deux échanges. Un vent fort mélange l’air du sol avec les couches voisines et réduit l’écart. L’eau, brassée et lente à chauffer, varie à peine, alors qu’un sol sec chauffe et refroidit vite.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "A clear sky lets the Sun heat the ground by day and lets the ground cool at night. Clouds slow down both exchanges. A strong wind mixes the air near the ground with the neighbouring layers and reduces the difference. Water, stirred and slow to heat, hardly varies, whereas dry ground heats and cools quickly.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température près de la surface : variations diurnes et saisonnières, nuages, vent",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
-      "level": 2,
-      "question": "Vrai ou faux ? L'air qui monte se comprime et se réchauffe systématiquement.",
-      "question_en": "True or false? Rising air systematically compresses and warms.",
+      "concept_title": "Humidité, point de rosée et changements d’état",
+      "level": 1,
+      "question": "Un METAR contient le groupe 19/14. Que signifie la valeur 14 ?",
+      "question_en": "A METAR contains the group 19/14. What does the value 14 mean?",
       "options": [
-        "Vrai",
-        "Faux"
+        "L’air serait saturé s’il était refroidi jusqu’à 14 °C",
+        "L’air est à 14 °C à 1 000 ft au-dessus du terrain",
+        "L’air contient 14 g de vapeur d’eau par kilogramme",
+        "L’air est descendu à 14 °C pendant la nuit précédente"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The air would be saturated if it were cooled to 14 °C",
+        "The air is at 14 °C at 1,000 ft above the aerodrome",
+        "The air contains 14 g of water vapour per kilogram",
+        "The air fell to 14 °C during the previous night"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn air qui s'élève se détend et refroidit. S'il atteint la saturation, des gouttelettes ou cristaux peuvent former un nuage. Un refroidissement près du sol peut former du brouillard. L'humidité ne suffit pas seule à prévoir le phénomène : vent, brassage, relief et évolution thermique interviennent aussi. Une inversion peut limiter le brassage et piéger l'humidité.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is false.\n\nRising air expands and cools. If it reaches saturation, droplets or crystals may form a cloud. Cooling near the surface may form fog. Humidity alone does not predict the phenomenon: wind, mixing, terrain and temperature evolution also matter. An inversion can limit mixing and trap moisture.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "L’air serait saturé s’il était refroidi jusqu’à 14 °C",
+      "explanation": "Le second nombre du groupe est le point de rosée : la température à laquelle l’air actuel, refroidi à pression constante, deviendrait saturé. Ce n’est ni un minimum observé ni une quantité d’eau : un point de rosée de 14 °C correspond à environ 10 g de vapeur par kilogramme. Il ne décrit pas non plus une température en altitude.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The second number of the group is the dew point: the temperature at which the present air, cooled at constant pressure, would become saturated. It is neither an observed minimum nor an amount of water: a dew point of 14 °C corresponds to about 10 g of vapour per kilogram. Nor does it describe a temperature aloft.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.15",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
-      "level": 2,
-      "question": "Vrai ou faux ? Une inversion peut limiter le brassage et retenir l'humidité.",
-      "question_en": "True or false? An inversion can limit mixing and trap moisture.",
+      "concept_title": "Humidité, point de rosée et changements d’état",
+      "level": 1,
+      "question": "Par temps froid et sec, une mince couche de glace disparaît d’une aile sans passer par l’état liquide. Ce changement d’état est :",
+      "question_en": "In cold, dry weather, a thin layer of ice disappears from a wing without going through the liquid state. This change of state is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la condensation",
+        "la fusion",
+        "la sublimation",
+        "l’évaporation"
       ],
       "options_en": [
-        "True",
-        "False"
+        "condensation",
+        "melting",
+        "sublimation",
+        "evaporation"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn air qui s'élève se détend et refroidit. S'il atteint la saturation, des gouttelettes ou cristaux peuvent former un nuage. Un refroidissement près du sol peut former du brouillard. L'humidité ne suffit pas seule à prévoir le phénomène : vent, brassage, relief et évolution thermique interviennent aussi. Une inversion peut limiter le brassage et piéger l'humidité.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is true.\n\nRising air expands and cools. If it reaches saturation, droplets or crystals may form a cloud. Cooling near the surface may form fog. Humidity alone does not predict the phenomenon: wind, mixing, terrain and temperature evolution also matter. An inversion can limit mixing and trap moisture.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "la sublimation",
+      "explanation": "Le passage direct de la glace à la vapeur s’appelle la sublimation. La fusion transforme la glace en eau liquide, et l’évaporation part de l’eau liquide : l’une et l’autre supposent un passage par l’état liquide. La condensation est le changement inverse, de la vapeur vers l’eau.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The direct change from ice to vapour is called sublimation. Melting turns ice into liquid water, and evaporation starts from liquid water: both imply passing through the liquid state. Condensation is the opposite change, from vapour to water.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Changements d’état et chaleur latente",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
+      "concept_title": "Humidité, point de rosée et changements d’état",
       "level": 2,
-      "question": "Vrai ou faux ? L'humidité seule permet de prévoir avec certitude tous les phénomènes de condensation.",
-      "question_en": "True or false? Humidity alone predicts every condensation phenomenon with certainty.",
+      "question": "Une averse tombe dans un air sec et s’y évapore en partie avant d’atteindre le sol. Dans cet air :",
+      "question_en": "A shower falls into dry air and partly evaporates there before reaching the ground. In that air:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la température baisse et le point de rosée monte",
+        "la température monte et le point de rosée baisse",
+        "la température monte et le point de rosée monte",
+        "la température baisse et le point de rosée baisse"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the temperature falls and the dew point rises",
+        "the temperature rises and the dew point falls",
+        "the temperature rises and the dew point rises",
+        "the temperature falls and the dew point falls"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn air qui s'élève se détend et refroidit. S'il atteint la saturation, des gouttelettes ou cristaux peuvent former un nuage. Un refroidissement près du sol peut former du brouillard. L'humidité ne suffit pas seule à prévoir le phénomène : vent, brassage, relief et évolution thermique interviennent aussi. Une inversion peut limiter le brassage et piéger l'humidité.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is false.\n\nRising air expands and cools. If it reaches saturation, droplets or crystals may form a cloud. Cooling near the surface may form fog. Humidity alone does not predict the phenomenon: wind, mixing, terrain and temperature evolution also matter. An inversion can limit mixing and trap moisture.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "la température baisse et le point de rosée monte",
+      "explanation": "L’évaporation absorbe de la chaleur, prise à l’air : sa température baisse. Elle lui apporte de la vapeur : son point de rosée monte. Les deux valeurs se rapprochent et des nuages bas peuvent se former sous l’averse. Dire que l’air se réchauffe confond l’évaporation avec la condensation, qui libère la chaleur.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "Evaporation absorbs heat, taken from the air: its temperature falls. It adds vapour to the air: its dew point rises. The two values move closer and low clouds can form below the shower. Saying that the air warms up confuses evaporation with condensation, which releases heat.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Changements d’état et chaleur latente",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C02",
-      "concept_title": "Refroidissement et condensation",
-      "level": 2,
-      "question": "Vrai ou faux ? Le vent et le relief participent à l'évolution de la condensation.",
-      "question_en": "True or false? Wind and terrain contribute to the evolution of condensation.",
+      "concept_title": "Humidité, point de rosée et changements d’état",
+      "level": 1,
+      "question": "Quels changements d’état de l’eau réchauffent l’air qui les entoure ?",
+      "question_en": "Which changes of state of water warm the air around them?",
       "options": [
-        "Vrai",
-        "Faux"
+        "L’évaporation et la fusion",
+        "La condensation et la solidification",
+        "La condensation et la fusion",
+        "L’évaporation et la solidification"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Evaporation and melting",
+        "Condensation and freezing",
+        "Condensation and melting",
+        "Evaporation and freezing"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn air qui s'élève se détend et refroidit. S'il atteint la saturation, des gouttelettes ou cristaux peuvent former un nuage. Un refroidissement près du sol peut former du brouillard. L'humidité ne suffit pas seule à prévoir le phénomène : vent, brassage, relief et évolution thermique interviennent aussi. Une inversion peut limiter le brassage et piéger l'humidité.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is true.\n\nRising air expands and cools. If it reaches saturation, droplets or crystals may form a cloud. Cooling near the surface may form fog. Humidity alone does not predict the phenomenon: wind, mixing, terrain and temperature evolution also matter. An inversion can limit mixing and trap moisture.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "La condensation et la solidification",
+      "explanation": "Passer de la vapeur à l’eau, puis de l’eau à la glace, rend l’énergie qui avait servi à séparer les molécules : la condensation et la solidification libèrent de la chaleur latente. L’évaporation et la fusion en absorbent et refroidissent l’air. Le piège est la solidification : on imagine que geler « produit du froid », alors que l’eau qui gèle cède de la chaleur.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "Going from vapour to water, then from water to ice, gives back the energy that had been used to separate the molecules: condensation and freezing release latent heat. Evaporation and melting absorb it and cool the air. The trap is freezing: one imagines that it “produces cold”, whereas water that freezes gives up heat.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Changements d’état et chaleur latente",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C03",
-      "concept_title": "Exemple d'interprétation",
+      "concept_title": "Utiliser T et Td avant le vol",
       "level": 2,
-      "question": "Vrai ou faux ? Avec 12 °C et un point de rosée de 11 °C, l'écart est de 11 °C.",
-      "question_en": "True or false? With 12 °C and an 11 °C dew point, the spread is 11 °C.",
+      "question": "Un avion passe une nuit froide au parking. Dans quel cas son réservoir recueille-t-il le plus d’eau de condensation ?",
+      "question_en": "An aeroplane spends a cold night on the apron. In which case does its fuel tank collect the most condensation water?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Plein, après une journée froide et sèche",
+        "Plein, après une journée chaude et humide",
+        "À moitié vide, après une journée froide et sèche",
+        "À moitié vide, après une journée chaude et humide"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Full, after a cold and dry day",
+        "Full, after a warm and humid day",
+        "Half empty, after a cold and dry day",
+        "Half empty, after a warm and humid day"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne observation donne 12 °C et un point de rosée de 11 °C. L'écart de 1 °C invite à surveiller la visibilité et les nuages bas, surtout si un refroidissement est prévu. Cela ne prouve pas qu'un brouillard existe déjà. Recouper avec les observations, la prévision et l'heure de la journée avant de décider d'un départ VFR.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn observation gives 12 °C with a dew point of 11 °C. The 1 °C spread calls for monitoring visibility and low cloud, particularly if cooling is forecast. It does not prove fog already exists. Cross-check observations, forecasts and time of day before deciding on a VFR departure.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "À moitié vide, après une journée chaude et humide",
+      "explanation": "L’eau vient de la vapeur contenue dans l’air du réservoir, qui condense sur les parois refroidies pendant la nuit. Il faut donc un grand volume d’air, dans un réservoir à moitié vide, et un air riche en vapeur, donc chaud et humide. Faire le plein le soir réduit ce volume, mais ne dispense pas de purger avant le vol.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The water comes from the vapour in the air inside the tank, which condenses on the walls as they cool overnight. This takes a large volume of air, in a half-empty tank, and air rich in vapour, so warm and humid. Filling up in the evening reduces that volume but does not remove the need to drain before flight.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Changements d’état et chaleur latente",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C03",
-      "concept_title": "Exemple d'interprétation",
-      "level": 2,
-      "question": "Vrai ou faux ? Un faible écart impose de surveiller l'évolution, pas d'affirmer qu'il y a déjà du brouillard.",
-      "question_en": "True or false? A small spread calls for monitoring, not a claim that fog already exists.",
+      "concept_title": "Utiliser T et Td avant le vol",
+      "level": 3,
+      "question": "Après une nuit claire et calme, sans brouillard, le METAR donne 03/01. Pourtant, de la gelée blanche couvre l’aile d’un avion resté dehors. L’explication la plus juste est que :",
+      "question_en": "After a clear, calm night with no fog, the METAR gives 03/01. Yet hoar frost covers the wing of an aeroplane left outside. The best explanation is that:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la vapeur d’eau gèle dès que le point de rosée est inférieur à la température de l’air",
+        "la température sous abri est erronée, car la gelée blanche suppose un air négatif",
+        "des gouttelettes surfondues en suspension dans l’air ont gelé en touchant l’aile",
+        "la surface de l’aile est descendue sous 0 °C, tandis que l’air sous abri restait positif"
       ],
       "options_en": [
-        "True",
-        "False"
+        "water vapour freezes as soon as the dew point is lower than the air temperature",
+        "the screen temperature is wrong, because hoar frost implies air below freezing",
+        "supercooled droplets suspended in the air froze as they touched the wing",
+        "the wing surface fell below 0 °C, while the air in the screen stayed above freezing"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne observation donne 12 °C et un point de rosée de 11 °C. L'écart de 1 °C invite à surveiller la visibilité et les nuages bas, surtout si un refroidissement est prévu. Cela ne prouve pas qu'un brouillard existe déjà. Recouper avec les observations, la prévision et l'heure de la journée avant de décider d'un départ VFR.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is true.\n\nAn observation gives 12 °C with a dew point of 11 °C. The 1 °C spread calls for monitoring visibility and low cloud, particularly if cooling is forecast. It does not prove fog already exists. Cross-check observations, forecasts and time of day before deciding on a VFR departure.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "la surface de l’aile est descendue sous 0 °C, tandis que l’air sous abri restait positif",
+      "explanation": "Par nuit claire, l’aile perd sa chaleur par rayonnement et devient plus froide que l’air mesuré sous abri à 1,5 m du sol. Passée sous 0 °C et sous le point de rosée, elle reçoit la vapeur directement sous forme de glace. Un point de rosée inférieur à la température est le cas courant et ne fait rien geler. Les gouttelettes surfondues supposeraient un brouillard givrant, absent ici.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "On a clear night, the wing loses its heat by radiation and becomes colder than the air measured in the screen 1.5 m above the ground. Once below 0 °C and below the dew point, it receives vapour directly as ice. A dew point lower than the temperature is the usual case and freezes nothing. Supercooled droplets would imply freezing fog, absent here.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température près de la surface : variations diurnes et saisonnières, nuages, vent",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_003_C03",
-      "concept_title": "Exemple d'interprétation",
-      "level": 2,
-      "question": "Vrai ou faux ? La prévision de refroidissement est sans intérêt lorsque l'écart est faible.",
-      "question_en": "True or false? Forecast cooling is irrelevant when the spread is small.",
+      "concept_title": "Utiliser T et Td avant le vol",
+      "level": 3,
+      "question": "À 21 h 00, par ciel clair, un aérodrome signale 13/05. La température baisse de 2 °C par heure et le point de rosée reste constant. L’air sera saturé vers :",
+      "question_en": "At 21:00, with a clear sky, an aerodrome reports 13/05. The temperature is falling by 2 °C per hour and the dew point stays constant. The air will be saturated at about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "03 h 30",
+        "23 h 30",
+        "01 h 00",
+        "05 h 00"
       ],
       "options_en": [
-        "True",
-        "False"
+        "03:30",
+        "23:30",
+        "01:00",
+        "05:00"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne observation donne 12 °C et un point de rosée de 11 °C. L'écart de 1 °C invite à surveiller la visibilité et les nuages bas, surtout si un refroidissement est prévu. Cela ne prouve pas qu'un brouillard existe déjà. Recouper avec les observations, la prévision et l'heure de la journée avant de décider d'un départ VFR.\n\n![Sur une échelle commune, une température de 12 degrés et un point de rosée de 11 degrés sont séparés de 1 degré.](/illustrations/ppl-met-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn observation gives 12 °C with a dew point of 11 °C. The 1 °C spread calls for monitoring visibility and low cloud, particularly if cooling is forecast. It does not prove fog already exists. Cross-check observations, forecasts and time of day before deciding on a VFR departure.\n\n![Diagram: Temperature and Humidity](/illustrations/en/ppl-met-003.svg)",
+      "correct_answer": "01 h 00",
+      "explanation": "L’air est saturé quand sa température rejoint le point de rosée. L’écart est de 13 − 5 = 8 °C, soit 8 / 2 = 4 h de refroidissement : 01 h 00. Compter 5 °C de baisse, soit la valeur du point de rosée, donne 23 h 30 ; compter 1 °C par heure donne 05 h 00 ; attendre que l’air descende à 0 °C donne 03 h 30.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "Air is saturated when its temperature meets the dew point. The spread is 13 − 5 = 8 °C, or 8 / 2 = 4 h of cooling: 01:00. Counting a fall of 5 °C, the value of the dew point, gives 23:30; counting 1 °C per hour gives 05:00; waiting for the air to fall to 0 °C gives 03:30.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "check": {
+        "expr": "(21+(13-5)/2)%24",
+        "value": 1,
+        "tol": 0.2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Humidité : vapeur d’eau, rapport de mélange, point de rosée, humidité relative",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_003_C01",
+      "concept_title": "Température de l’air et transferts de chaleur",
+      "level": 2,
+      "question": "Sur un aérodrome situé à 1 200 ft, il fait 8 °C. Si la température baisse de 2 °C par 1 000 ft, à quelle altitude se trouve l’isotherme 0 °C ?",
+      "question_en": "At an aerodrome at an elevation of 1,200 ft, the temperature is 8 °C. If the temperature falls by 2 °C per 1,000 ft, at what altitude is the 0 °C isotherm?",
+      "options": [
+        "4 000 ft",
+        "7 500 ft",
+        "2 800 ft",
+        "5 200 ft"
+      ],
+      "options_en": [
+        "4,000 ft",
+        "7,500 ft",
+        "2,800 ft",
+        "5,200 ft"
+      ],
+      "correct_answer": "5 200 ft",
+      "explanation": "Pour perdre 8 °C à raison de 2 °C par 1 000 ft, il faut monter de 4 000 ft au-dessus du terrain. L’altitude est donc 1 200 + 4 000 = 5 200 ft. Répondre 4 000 ft, c’est donner une hauteur au-dessus du terrain ; 2 800 ft vient d’une soustraction de l’altitude du terrain ; 7 500 ft est la valeur de l’atmosphère type, qui part de 15 °C au niveau de la mer.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "To lose 8 °C at 2 °C per 1,000 ft, you must climb 4,000 ft above the aerodrome. The altitude is therefore 1,200 + 4,000 = 5,200 ft. Answering 4,000 ft gives a height above the aerodrome; 2,800 ft comes from subtracting the aerodrome elevation; 7,500 ft is the standard atmosphere value, which starts from 15 °C at sea level.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "check": {
+        "expr": "1200+8/2*1000",
+        "value": 5200,
+        "tol": 1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température : unités, répartition verticale, transferts de chaleur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_003_C01",
+      "concept_title": "Température de l’air et transferts de chaleur",
+      "level": 2,
+      "question": "Par nuit claire et calme, comment l’air des premiers mètres perd-il surtout sa chaleur ?",
+      "question_en": "On a clear, calm night, how does the air in the lowest few metres mainly lose its heat?",
+      "options": [
+        "le sol se refroidit par rayonnement, puis refroidit l’air par conduction",
+        "le sol se refroidit par rayonnement, puis refroidit l’air par advection",
+        "le sol se refroidit par convection, puis refroidit l’air par conduction",
+        "le sol se refroidit par convection, puis refroidit l’air par advection"
+      ],
+      "options_en": [
+        "the ground cools by radiation, then cools the air by conduction",
+        "the ground cools by radiation, then cools the air by advection",
+        "the ground cools by convection, then cools the air by conduction",
+        "the ground cools by convection, then cools the air by advection"
+      ],
+      "correct_answer": "le sol se refroidit par rayonnement, puis refroidit l’air par conduction",
+      "explanation": "La nuit, le sol perd sa chaleur vers le ciel par rayonnement, sans que l’air y participe. L’air qui le touche se refroidit ensuite par contact, c’est la conduction. La convection est un mouvement vertical de l’air, typique d’un sol chaud l’après-midi ; l’advection est un transport horizontal, qui demande du vent.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "At night, the ground loses its heat to the sky by radiation, without the air taking part. The air touching it then cools by contact, which is conduction. Convection is vertical movement of the air, typical of warm ground in the afternoon; advection is horizontal transport, which needs wind.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température : unités, répartition verticale, transferts de chaleur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_003_C01",
+      "concept_title": "Température de l’air et transferts de chaleur",
+      "level": 2,
+      "question": "Par temps clair, la température est la plus haute vers 14 à 15 h, heure solaire, et non à midi. Pourquoi ?",
+      "question_en": "In clear weather, the temperature is highest at around 14 to 15 h solar time, not at noon. Why?",
+      "options": [
+        "Après midi, le rayonnement solaire reçu par le sol augmente encore",
+        "Après midi, le sol reçoit encore plus de chaleur qu’il n’en perd",
+        "Avant midi, l’air absorbe directement presque tout le rayonnement solaire",
+        "Avant midi, le sol perd plus de chaleur qu’il n’en reçoit du Soleil"
+      ],
+      "options_en": [
+        "After noon, the solar radiation reaching the ground keeps increasing",
+        "After noon, the ground still receives more heat than it loses",
+        "Before noon, the air directly absorbs almost all the solar radiation",
+        "Before noon, the ground loses more heat than it receives from the Sun"
+      ],
+      "correct_answer": "Après midi, le sol reçoit encore plus de chaleur qu’il n’en perd",
+      "explanation": "Le rayonnement reçu est le plus fort à midi, puis il diminue. Tant que le sol reçoit plus de chaleur qu’il n’en perd, il continue pourtant de se réchauffer, et l’air avec lui : le maximum vient quand les deux s’égalisent, vers 14 à 15 h. L’air, lui, laisse passer la plus grande partie du rayonnement solaire : c’est le sol qui le chauffe.\n\n![Graphique sur 24 heures : la température est la plus basse peu après le lever du soleil et la plus haute vers 15 h, le point de rosée reste constant, l’humidité relative évolue à l’inverse de la température.](/illustrations/ppl-met-003.svg)",
+      "explanation_en": "The radiation received is strongest at noon, then decreases. As long as the ground receives more heat than it loses, however, it keeps warming, and the air with it: the maximum comes when the two are equal, at around 14 to 15 h. The air itself lets most of the solar radiation through: it is the ground that heats it.\n\n![24-hour graph: temperature is lowest shortly after sunrise and highest around 15 h, the dew point stays constant, relative humidity varies inversely with temperature.](/illustrations/en/ppl-met-003.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.05",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Température près de la surface : variations diurnes et saisonnières, nuages, vent",
+      "practice_format": "mcq"
     }
   ]
 }

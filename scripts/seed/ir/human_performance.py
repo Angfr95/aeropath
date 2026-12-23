@@ -10,12 +10,12 @@ def build():
                   'chapter_title': 'Perception, désorientation et capacités en IMC',
                   'chapter_title_en': 'Perception, disorientation and capability in IMC',
                   'reference_checked_on': '2026-09-27',
-                  'learning_objective': "L'élève peut relier une illusion à son mécanisme, distinguer "
-                                        'observation et diagnostic, puis hiérarchiser surveillance, recoupement '
-                                        'et tâches dans un dossier IMC.',
-                  'learning_objective_en': 'The learner can connect an illusion with its mechanism, distinguish '
-                                           'observation from diagnosis, and prioritise monitoring, '
-                                           'cross-checking and tasks in an IMC case.',
+                  'learning_objective': 'L’élève sait relier une illusion à sa cause, distinguer un symptôme '
+                                        'd’un diagnostic et garder la surveillance des instruments quand une '
+                                        'tâche l’interrompt en IMC.',
+                  'learning_objective_en': 'The learner can link an illusion to its cause, tell a symptom from a '
+                                           'diagnosis and keep monitoring the instruments when a task interrupts '
+                                           'them in IMC.',
                   'estimated_duration_minutes': 45,
                   'difficulty': 'advanced',
                   'prerequisites': ['Assiette, inclinaison et trajectoire / Pitch, bank and flight path',
@@ -39,7 +39,20 @@ def build():
                   'quiz_format': 'chapter_practice',
                   'tags': ['IR', 'mcq-four-options'],
                   'illustration': {'src': '/illustrations/ir-040-001.svg',
-                                   'alt': 'Perception, désorientation et capacités en IMC'}},
+                                   'title': 'Accélérer donne l’impression de cabrer',
+                                   'title_en': 'Speeding up feels like pitching up',
+                                   'subtitle': 'L’illusion somatogravique : seul l’horizon artificiel montre '
+                                               'la vraie assiette.',
+                                   'subtitle_en': 'The somatogravic illusion: only the attitude indicator '
+                                                  'shows the true attitude.',
+                                   'alt': 'À gauche, un avion en palier accélère : la résultante de la '
+                                          'pesanteur et de l’inertie penche vers l’arrière. À droite, le '
+                                          'pilote la prend pour la verticale et se croit cabré de 14° ; '
+                                          'l’horizon artificiel reste à plat.',
+                                   'alt_en': 'Left, a level aeroplane accelerates: the resultant of gravity '
+                                             'and inertia tilts backwards. Right, the pilot takes it for the '
+                                             'vertical and feels 14° nose up; the attitude indicator stays '
+                                             'level.'}},
      'concepts': [{'concept_id': 'IR_040_001_C01',
                    'title': 'Recouper les références',
                    'title_en': 'Cross-check references',
@@ -54,8 +67,8 @@ def build():
                               'panne si elles divergent.\n'
                               '\n'
                               '### Observation, mécanisme, limite\n'
-                              'Séparer « je ressens une rotation » de « l’avion tourne » : la première '
-                              'proposition est une sensation, la seconde exige une référence fiable. Les canaux '
+                              '« Je ressens une rotation » n’est pas « l’avion tourne » : la première phrase '
+                              'décrit une sensation, la seconde demande un instrument fiable. Les canaux '
                               'renseignent sur un changement de rotation, pas sur une inclinaison absolue. Les '
                               'otolithes ne séparent pas à eux seuls gravité et accélération linéaire ; une '
                               'interprétation erronée peut donc sembler convaincante.\n'
@@ -75,11 +88,10 @@ def build():
                                  'and follow failure procedures if they disagree.\n'
                                  '\n'
                                  '### Observation, mechanism, limit\n'
-                                 'Separate “I feel rotation” from “the aircraft is turning”: the first is a '
-                                 'sensation, the second requires a reliable reference. The canals signal '
-                                 'changing rotation, not absolute bank. Otoliths cannot by themselves separate '
-                                 'gravity from linear acceleration, so a mistaken interpretation can feel '
-                                 'convincing.\n'
+                                 '“I feel rotation” is not “the aircraft is turning”: the first describes a '
+                                 'sensation, the second needs a reliable instrument. The canals signal changing '
+                                 'rotation, not absolute bank. Otoliths cannot by themselves separate gravity '
+                                 'from linear acceleration, so a mistaken interpretation can feel convincing.\n'
                                  '\n'
                                  'Two screens may receive the same sensor. Their agreement then represents two '
                                  'displays of one measurement, not two independent confirmations. Before '
@@ -96,16 +108,16 @@ def build():
                               'l’assiette : c’est l’illusion somatogravique. Pousser pour corriger cette '
                               'sensation sans vérifier les instruments peut abaisser dangereusement la '
                               'trajectoire. Après un virage prolongé, la remise à plat peut donner une '
-                              'impression de virage opposé. Un mouvement brusque de tête pendant une rotation '
-                              'peut déclencher une illusion de Coriolis. Ces mécanismes justifient '
-                              'l’entraînement instrumental et des mouvements de tête mesurés.\n'
+                              'impression de virage opposé : à l’examen, cette illusion porte le nom anglais « '
+                              'the leans ». Un mouvement brusque de tête pendant une rotation peut déclencher '
+                              'une illusion de Coriolis. Ces mécanismes justifient l’entraînement instrumental '
+                              'et des mouvements de tête mesurés.\n'
                               '\n'
                               '### Comparer des déclencheurs\n'
-                              'En entraînement simulé, un pilote suit une impression de rotation après retour '
-                              'aux ailes horizontales et remet de l’inclinaison : la commande recrée le '
-                              'mouvement qu’il voulait supprimer. Relier la sensation à la séquence avant de '
-                              'commander, puis conserver la référence instrumentale recoupée. Cet exemple '
-                              'explique une erreur, pas une procédure de récupération universelle.\n'
+                              'Exemple : les ailes sont revenues à l’horizontale, mais le pilote se sent tourner '
+                              'de l’autre côté et remet de l’inclinaison. Il recrée ainsi le virage qu’il '
+                              'voulait arrêter. Avant d’agir sur les commandes, demandez-vous ce que l’avion '
+                              'vient de faire, et gardez les yeux sur les instruments.\n'
                               '\n'
                               'L’autocinésie correspond à l’impression de mouvement d’un point lumineux fixe '
                               'observé isolément ; une largeur de piste inhabituelle peut fausser l’appréciation '
@@ -115,16 +127,16 @@ def build():
                    'content_en': 'Longitudinal acceleration can be perceived as increasing pitch: the '
                                  'somatogravic illusion. Pushing to correct that sensation without checking '
                                  'instruments can dangerously lower the flight path. After a prolonged turn, '
-                                 'levelling the wings may feel like turning in the opposite direction. An abrupt '
-                                 'head movement during rotation may trigger a Coriolis illusion. These '
-                                 'mechanisms support instrument training and restrained head movements.\n'
+                                 'levelling the wings may feel like turning in the opposite direction: in the '
+                                 'exam this illusion is called “the leans”. An abrupt head movement during '
+                                 'rotation may trigger a Coriolis illusion. These mechanisms support instrument '
+                                 'training and restrained head movements.\n'
                                  '\n'
                                  '### Compare triggers\n'
-                                 'In simulated training, a pilot follows a turning sensation after returning to '
-                                 'wings level and reapplies bank: the input recreates the motion the pilot '
-                                 'intended to remove. Relate sensation to the sequence before making an input, '
-                                 'retaining cross-checked instrument references. This example explains an error, '
-                                 'not a universal recovery procedure.\n'
+                                 'Example: the wings are level again, but the pilot feels a turn the other way '
+                                 'and reapplies bank. This recreates the very turn they wanted to stop. Before '
+                                 'touching the controls, ask yourself what the aircraft has just done, and keep '
+                                 'your eyes on the instruments.\n'
                                  '\n'
                                  'Autokinesis is the apparent movement of an isolated stationary light; '
                                  'unfamiliar runway width may distort perceived height. These visual illusions '
@@ -148,11 +160,11 @@ def build():
                               '\n'
                               '### Des symptômes ne sont pas un diagnostic\n'
                               'Manque d’oxygène disponible, perte excessive de CO₂ et perturbation du transport '
-                              'd’oxygène sont des mécanismes différents. Leur ressemblance clinique interdit de '
-                              'conclure au stress par simple élimination intuitive. L’absence d’odeur ne teste '
-                              'pas la présence de CO. Protéger d’abord la conduite du vol et appliquer les '
-                              'procédures pertinentes sans attendre de connaître la cause exacte ; les données '
-                              'médicales d’un QCM ne remplacent pas une évaluation médicale.',
+                              'd’oxygène sont des mécanismes différents. Leurs symptômes se ressemblent : ne '
+                              'concluez jamais au stress par élimination. Ne rien sentir ne prouve pas qu’il n’y '
+                              'a pas de CO. Dans le doute, gardez le contrôle de l’avion et traitez d’abord '
+                              'l’hypoxie : oxygène si disponible, descente, sans attendre de connaître la cause '
+                              'exacte.',
                    'content_en': 'Hypoxia is insufficient oxygen available to tissues; it can impair judgement '
                                  'before the pilot recognises the problem. At altitude, reduced pressure lowers '
                                  'oxygen partial pressure without greatly changing its proportion in air. '
@@ -163,11 +175,10 @@ def build():
                                  '\n'
                                  '### Symptoms are not a diagnosis\n'
                                  'Insufficient available oxygen, excessive CO₂ loss and impaired oxygen '
-                                 'transport are different mechanisms. Similar symptoms prevent concluding stress '
-                                 'by intuitive elimination. Absence of odour does not test for CO. First protect '
-                                 'flight control and follow relevant procedures without waiting to identify the '
-                                 'exact cause; medical information in a question does not replace medical '
-                                 'assessment.',
+                                 'transport are different mechanisms. Their symptoms are similar: never settle '
+                                 'on stress by elimination. Smelling nothing does not prove there is no CO. If '
+                                 'in doubt, keep control of the aircraft and deal first with hypoxia: oxygen if '
+                                 'available, descent, without waiting to know the exact cause.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 040',
                    'tags': ['IR']},
@@ -184,11 +195,11 @@ def build():
                               'olfactive.\n'
                               '\n'
                               '### Hiérarchiser et vérifier le résultat\n'
-                              'Une tâche peut être utile sans être urgente. Exemple guidé : en croisière '
-                              'stabilisée, une saisie administrative interrompt une vérification ; l’item '
-                              'restant devient incertain. Différer la saisie, reprendre au point prévu par la '
-                              'procédure et vérifier l’état réel évite de transformer le souvenir d’une '
-                              'intention en confirmation.\n'
+                              'Une tâche peut être utile sans être urgente. Exemple : en croisière, une saisie '
+                              'sans urgence vous interrompt au milieu d’une check-list, et vous ne savez plus où '
+                              'vous en étiez. Remettez la saisie à plus tard, reprenez la liste au point prévu '
+                              'et vérifiez chaque état réel : se souvenir d’avoir voulu faire une action ne '
+                              'prouve pas qu’elle est faite.\n'
                               '\n'
                               'Une sélection de mode n’est pas sa confirmation. Vérifier mode actif et '
                               'trajectoire obtenue, puis revenir aux autres paramètres. Si les tâches dépassent '
@@ -196,10 +207,10 @@ def build():
                               'de l’aide ou du temps. Un pilote automatique fonctionnel peut aider selon ses '
                               'limites, mais ne remplace ni surveillance ni recoupement.\n'
                               '\n'
-                              'Dans une chronologie, repérer la tâche qui monopolise l’attention et le paramètre '
-                              'qui cesse d’être surveillé. Une succession temporelle rend une hypothèse '
-                              'cohérente, sans prouver une causalité exclusive. Restituer les faits, la barrière '
-                              'possible et ce qui manque pour conclure.\n'
+                              'Pour analyser un incident, repérez la tâche qui a pris toute l’attention et '
+                              'l’instrument qui n’était plus surveillé. Deux faits qui se suivent ne sont pas '
+                              'forcément cause et effet : dites ce qui est établi, ce qui aurait évité l’écart '
+                              'et ce qu’il reste à vérifier.\n'
                               '\n'
                               '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
                               'La matière 040 comporte 35 questions en 60 minutes dans le tableau EASA cité. Ce '
@@ -214,10 +225,11 @@ def build():
                                  'for an odour as proof.\n'
                                  '\n'
                                  '### Prioritise and verify the result\n'
-                                 'A task can be useful without being urgent. Worked example: in stable cruise, '
-                                 'an administrative entry interrupts a check, leaving an item uncertain. '
-                                 'Deferring the entry, resuming at the point required by procedure and verifying '
-                                 'actual state avoids turning memory of an intention into confirmation.\n'
+                                 'A task can be useful without being urgent. Example: in cruise, a non-urgent '
+                                 'entry interrupts you in the middle of a checklist, and you no longer know '
+                                 'where you were. Postpone the entry, resume the list at the prescribed point '
+                                 'and check each actual state: remembering that you meant to do something does '
+                                 'not prove it is done.\n'
                                  '\n'
                                  'Selecting a mode does not confirm it. Check the active mode and resulting '
                                  'flight path, then return to other parameters. When tasks exceed available '
@@ -225,10 +237,10 @@ def build():
                                  'functioning autopilot can help within its limitations but does not replace '
                                  'monitoring or cross-checking.\n'
                                  '\n'
-                                 'In a timeline, identify the task monopolising attention and the parameter no '
-                                 'longer monitored. Temporal sequence makes a hypothesis consistent without '
-                                 'proving exclusive causation. State the facts, a possible barrier and what '
-                                 'remains unknown.\n'
+                                 'To analyse an incident, find the task that took all the attention and the '
+                                 'instrument that was no longer monitored. Two facts that follow each other are '
+                                 'not necessarily cause and effect: say what is established, what would have '
+                                 'prevented the deviation and what remains to be checked.\n'
                                  '\n'
                                  '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
                                  'Subject 040 has 35 questions in 60 minutes in the cited EASA table. This '
@@ -240,28 +252,31 @@ def build():
      'questions': [{'concept_id': 'IR_040_001_C01',
                     'concept_title': 'Recouper les références',
                     'level': 3,
-                    'question': 'En IMC stabilisé, une sensation de vol à plat contredit une référence '
-                                'd’attitude recoupée comme fiable. Quel poids attribuer à cette sensation ?',
-                    'question_en': 'In stable IMC, a wings-level sensation conflicts with an attitude reference '
-                                   'cross-checked as reliable. How should that sensation be weighted?',
-                    'options': ['Une mesure de roulis à moyenner avec l’écran',
-                                'Une confirmation du cap si elle reste stable',
-                                'Une mesure d’inclinaison après adaptation',
-                                'Un signal subjectif à confronter aux références'],
-                    'options_en': ['A roll measurement to average with the display',
-                                   'A heading confirmation if it remains stable',
-                                   'A bank measurement after adaptation',
-                                   'A subjective signal to compare with references'],
-                    'correct_answer': 'Un signal subjectif à confronter aux références',
-                    'explanation': 'La sensation n’est pas une mesure absolue d’attitude. La moyenner avec '
-                                   'l’écran mélange des informations de nature différente ; la stabilité '
-                                   'ressentie ne mesure pas le cap ; l’adaptation peut justement masquer une '
-                                   'rotation. L’hypothèse de référence fiable est fournie, pas déduite de '
-                                   'l’écran seul.',
-                    'explanation_en': 'Sensation is not an absolute attitude measurement. Averaging it with a '
-                                      'display mixes different types of information; a stable sensation does not '
-                                      'measure heading; adaptation may mask rotation. Reference reliability is '
-                                      'supplied as an assumption, not inferred from the screen alone.',
+                    'question': 'En IMC, vous avez l’impression de voler à plat, mais l’horizon artificiel, '
+                                'confirmé par les autres instruments, montre une inclinaison. Que faites-vous de '
+                                'cette impression ?',
+                    'question_en': 'In IMC you feel that you are flying wings level, but the attitude indicator, '
+                                   'confirmed by the other instruments, shows a bank. What do you do with this '
+                                   'feeling?',
+                    'options': ['En faire la moyenne avec l’indication de l’instrument',
+                                'S’en servir pour confirmer le cap, si elle reste stable',
+                                'La croire une fois l’oreille interne adaptée au mouvement',
+                                'Ne pas s’y fier et piloter aux instruments'],
+                    'options_en': ['Average it with the instrument indication',
+                                   'Use it to confirm the heading, if it stays stable',
+                                   'Trust it once the inner ear has adapted to the motion',
+                                   'Disregard it and fly by the instruments'],
+                    'correct_answer': 'Ne pas s’y fier et piloter aux instruments',
+                    'explanation': 'Sans horizon visible, l’oreille interne ne mesure pas l’inclinaison : elle '
+                                   's’habitue à un virage et finit par ne plus rien signaler. Une impression '
+                                   'stable ne renseigne donc ni sur le cap ni sur l’assiette, et la mélanger à '
+                                   'une bonne indication ne fait que la fausser. Quand les instruments se '
+                                   'confirment entre eux, ce sont eux qu’on suit.',
+                    'explanation_en': 'Without a visible horizon, the inner ear does not measure bank: it gets '
+                                      'used to a turn and eventually signals nothing. A stable feeling therefore '
+                                      'says nothing about heading or attitude, and mixing it with a good '
+                                      'indication only corrupts it. When the instruments confirm one another, '
+                                      'follow them.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -333,10 +348,10 @@ def build():
                    {'concept_id': 'IR_040_001_C02',
                     'concept_title': 'Reconnaître les illusions',
                     'level': 3,
-                    'question': 'Au décollage de nuit sans horizon, une forte accélération longitudinale peut '
-                                'créer l’impression…',
-                    'question_en': 'During a night take-off without a visible horizon, strong forward '
-                                   'acceleration can create the impression of…',
+                    'question': 'Au décollage de nuit sans horizon visible, quelle impression une forte '
+                                'accélération vers l’avant peut-elle créer ?',
+                    'question_en': 'During a night take-off without a visible horizon, what impression can '
+                                   'strong forward acceleration create?',
                     'options': ['Une rotation en roulis',
                                 'Une diminution du taux de virage',
                                 'Une assiette plus cabrée',
@@ -364,31 +379,34 @@ def build():
                    {'concept_id': 'IR_040_001_C02',
                     'concept_title': 'Reconnaître les illusions',
                     'level': 3,
-                    'question': 'En accélération IMC, le pilote ressent un cabré excessif alors que les '
-                                'instruments fiables montrent l’assiette prévue. Quel danger présente une '
-                                'poussée fondée sur la seule sensation ?',
-                    'question_en': 'During acceleration in IMC, the pilot feels excessive pitch-up while '
-                                   'reliable instruments show the intended attitude. What risk comes from '
-                                   'pushing based solely on sensation?',
-                    'options': ['Corriger une inclinaison latérale par l’action longitudinale',
-                                'Abaisser la trajectoire alors que l’assiette était correcte',
-                                'Augmenter l’incidence pour compenser un cabré réel',
-                                'Rétablir l’assiette en annulant l’accélération ressentie'],
-                    'options_en': ['Correcting lateral bank with longitudinal input',
-                                   'Lowering the flight path when attitude was correct',
-                                   'Increasing angle of attack to offset actual pitch-up',
-                                   'Restoring attitude by cancelling the felt acceleration'],
-                    'correct_answer': 'Abaisser la trajectoire alors que l’assiette était correcte',
-                    'explanation': 'Pousser sur une illusion peut abaisser une trajectoire initialement '
-                                   'correcte. Augmenter l’incidence décrit un autre effet que celui attendu de '
-                                   'la poussée ; annuler la sensation ne garantit pas l’assiette ; une action '
-                                   'longitudinale ne corrige pas une inclinaison latérale. Les instruments sont '
-                                   'fiables par hypothèse.',
-                    'explanation_en': 'Pushing in response to an illusion can lower an initially correct flight '
-                                      'path. Increasing angle of attack describes a different effect from the '
-                                      'expected push response; cancelling sensation does not establish correct '
-                                      'attitude; longitudinal input does not correct lateral bank. Instruments '
-                                      'are reliable by assumption.',
+                    'question': 'En remise de gaz en IMC, l’avion accélère et vous ressentez un cabré excessif. '
+                                'Les instruments concordent et montrent l’assiette prévue. Que risquez-vous si '
+                                'vous poussez sur le manche à cause de cette sensation ?',
+                    'question_en': 'During a go-around in IMC, the aircraft accelerates and you feel an '
+                                   'excessive nose-up attitude. The instruments agree and show the intended '
+                                   'attitude. What do you risk if you push on the control column because of this '
+                                   'sensation?',
+                    'options': ['De mettre l’avion en virage sans vous en rendre compte',
+                                'De descendre vers le sol alors que l’assiette était correcte',
+                                'De décrocher, parce que l’incidence augmente',
+                                'Rien : l’assiette est correcte dès que la sensation cesse'],
+                    'options_en': ['Entering a turn without noticing it',
+                                   'Descending towards the ground although the attitude was correct',
+                                   'Stalling, because the angle of attack increases',
+                                   'Nothing: the attitude is correct as soon as the sensation stops'],
+                    'correct_answer': 'De descendre vers le sol alors que l’assiette était correcte',
+                    'explanation': 'C’est l’illusion somatogravique : l’accélération vers l’avant donne '
+                                   'l’impression de cabrer. En poussant, vous abaissez le nez d’un avion qui '
+                                   'était à la bonne assiette, près du sol et sans le voir ; en piqué, il '
+                                   'accélère encore et l’illusion s’entretient. Pousser diminue l’incidence et '
+                                   'ne met pas en virage ; la fin de la sensation ne prouve pas que l’assiette '
+                                   'est bonne.',
+                    'explanation_en': 'This is the somatogravic illusion: forward acceleration feels like '
+                                      'pitching up. By pushing, you lower the nose of an aircraft that was at '
+                                      'the right attitude, close to the ground and without seeing it; in the '
+                                      'dive it accelerates further and the illusion feeds itself. Pushing '
+                                      'reduces the angle of attack and does not start a turn; the end of the '
+                                      'sensation does not prove that the attitude is right.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -399,12 +417,10 @@ def build():
                    {'concept_id': 'IR_040_001_C02',
                     'concept_title': 'Reconnaître les illusions',
                     'level': 3,
-                    'question': 'Après un virage prolongé à gauche, le pilote remet les ailes horizontales selon '
-                                'des instruments recoupés. Quelle sensation transitoire est compatible avec '
-                                'l’adaptation vestibulaire ?',
-                    'question_en': 'After a prolonged left turn, the pilot levels the wings using cross-checked '
-                                   'instruments. Which transient sensation is consistent with vestibular '
-                                   'adaptation?',
+                    'question': 'En IMC, après un long virage à gauche, vous remettez les ailes à l’horizontale '
+                                'aux instruments. Quelle fausse sensation pouvez-vous avoir ?',
+                    'question_en': 'In IMC, after a long left turn, you level the wings on instruments. Which '
+                                   'false sensation may you have?',
                     'options': ['Une accélération vers l’avant',
                                 'Un cabré dû à l’accélération longitudinale',
                                 'Un mouvement apparent d’un point lumineux',
@@ -415,13 +431,13 @@ def build():
                                    'A rightward rotation'],
                     'correct_answer': 'Une rotation vers la droite',
                     'explanation': 'La sortie du virage stimule un système adapté à la rotation précédente : une '
-                                   'rotation opposée peut être ressentie. Accélération vers l’avant et cabré '
-                                   'somatogravique supposent une accélération linéaire non fournie ; le point '
+                                   'rotation opposée peut être ressentie. L’accélération vers l’avant et le '
+                                   'cabré ressenti supposent une accélération linéaire, absente ici ; le point '
                                    'lumineux relève d’une illusion visuelle. Ne pas recréer le virage pour '
                                    'supprimer cette impression.',
                     'explanation_en': 'Rollout stimulates a system adapted to the previous rotation: an opposite '
-                                      'turn may be felt. Forward acceleration and somatogravic pitch-up require '
-                                      'linear acceleration not supplied; a light point concerns a visual '
+                                      'turn may be felt. Forward acceleration and the pitch-up feeling require '
+                                      'linear acceleration, absent here; a light point concerns a visual '
                                       'illusion. Do not recreate the turn to remove this sensation.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
@@ -433,18 +449,18 @@ def build():
                    {'concept_id': 'IR_040_001_C02',
                     'concept_title': 'Reconnaître les illusions',
                     'level': 3,
-                    'question': 'En virage IMC prolongé, le pilote baisse brusquement la tête vers une carte et '
-                                'perçoit un basculement complexe. Mécanisme le plus évocateur ?',
-                    'question_en': 'During a prolonged IMC turn, the pilot abruptly looks down at a chart and '
-                                   'senses complex tumbling. Most suggestive mechanism?',
+                    'question': 'En virage prolongé en IMC, vous baissez brusquement la tête vers une carte et '
+                                'tout semble basculer. De quelle illusion s’agit-il le plus probablement ?',
+                    'question_en': 'During a prolonged turn in IMC, you abruptly look down at a chart and '
+                                   'everything seems to tumble. Which illusion is this most likely to be?',
                     'options': ['Illusion de largeur de piste',
-                                'Illusion somatogravique par seule accélération rectiligne',
+                                'Illusion somatogravique',
                                 'Illusion de Coriolis',
-                                'Autocinésie d’un point lumineux fixe'],
+                                'Autocinésie'],
                     'options_en': ['Runway-width illusion',
-                                   'Somatogravic illusion from straight-line acceleration alone',
+                                   'Somatogravic illusion',
                                    'Coriolis illusion',
-                                   'Autokinesis of a stationary light'],
+                                   'Autokinesis'],
                     'correct_answer': 'Illusion de Coriolis',
                     'explanation': 'Le mouvement de tête pendant la rotation stimule plusieurs axes '
                                    'vestibulaires : mécanisme de Coriolis. La largeur de piste et l’autocinésie '
@@ -528,31 +544,31 @@ def build():
                    {'concept_id': 'IR_040_001_C03',
                     'concept_title': 'Distinguer les mécanismes respiratoires',
                     'level': 3,
-                    'question': 'En montée non pressurisée, un pilote inquiet respire vite et commet des erreurs '
-                                'inhabituelles. Oxygénation non vérifiée. Quelle conclusion respecte les données '
-                                '?',
-                    'question_en': 'During an unpressurised climb, an anxious pilot breathes rapidly and makes '
-                                   'unusual errors. Oxygenation has not been checked. Which conclusion respects '
-                                   'the data?',
-                    'options': ['La montée identifie l’hypoxie et écarte l’hyperventilation',
-                                'Plusieurs mécanismes restent possibles ; protéger le vol et vérifier',
-                                'Le stress explique les erreurs ; vérifier après la montée',
-                                'La respiration rapide démontre une oxygénation suffisante'],
-                    'options_en': ['The climb identifies hypoxia and excludes hyperventilation',
-                                   'Several mechanisms remain possible; protect flight and check',
-                                   'Stress explains the errors; check after completing the climb',
-                                   'Rapid breathing demonstrates sufficient oxygenation'],
-                    'correct_answer': 'Plusieurs mécanismes restent possibles ; protéger le vol et vérifier',
-                    'explanation': 'Anxiété, erreurs et respiration rapide ne distinguent pas les mécanismes. '
-                                   'Attribuer au stress ferme trop tôt le diagnostic ; respirer vite ne prouve '
-                                   'pas l’apport d’oxygène ; l’altitude n’exclut pas une hyperventilation '
-                                   'simultanée. Maintenir le pilotage, appliquer les procédures pertinentes et '
-                                   'rechercher les informations sans attendre un diagnostic certain.',
-                    'explanation_en': 'Anxiety, errors and rapid breathing do not distinguish mechanisms. '
-                                      'Attributing them to stress closes the diagnosis prematurely; rapid '
-                                      'breathing does not prove oxygen delivery; altitude does not exclude '
-                                      'simultaneous hyperventilation. Maintain flight control, apply relevant '
-                                      'procedures and seek information without waiting for diagnostic certainty.',
+                    'question': 'En montée dans un avion non pressurisé, un pilote inquiet respire vite et fait '
+                                'des erreurs inhabituelles. Son oxygénation n’a pas été vérifiée. Que faut-il en '
+                                'conclure ?',
+                    'question_en': 'During a climb in an unpressurised aircraft, an anxious pilot breathes '
+                                   'rapidly and makes unusual errors. Oxygenation has not been checked. What '
+                                   'should be concluded?',
+                    'options': ['C’est une hypoxie : l’avion monte, l’hyperventilation est exclue',
+                                'Hypoxie et hyperventilation sont possibles : vérifier l’oxygène aussitôt',
+                                'C’est le stress : l’oxygène peut attendre la fin de la montée',
+                                'La respiration rapide montre que l’oxygénation est suffisante'],
+                    'options_en': ['It is hypoxia: the aircraft is climbing, hyperventilation is excluded',
+                                   'Hypoxia and hyperventilation are both possible: check oxygen at once',
+                                   'It is stress: oxygen can wait until the end of the climb',
+                                   'The rapid breathing shows that oxygenation is sufficient'],
+                    'correct_answer': 'Hypoxie et hyperventilation sont possibles : vérifier l’oxygène aussitôt',
+                    'explanation': 'Anxiété, erreurs et respiration rapide se voient dans l’hypoxie comme dans '
+                                   'l’hyperventilation, et les deux peuvent exister ensemble. Dans le doute, '
+                                   'gardez le contrôle de l’avion et traitez d’abord l’hypoxie, la plus '
+                                   'dangereuse : oxygène si disponible, descente. Conclure au stress fait perdre '
+                                   'du temps ; respirer vite ne prouve pas que l’oxygène arrive aux tissus.',
+                    'explanation_en': 'Anxiety, errors and rapid breathing occur in hypoxia as well as in '
+                                      'hyperventilation, and both can exist together. If in doubt, keep control '
+                                      'of the aircraft and deal first with hypoxia, the more dangerous: oxygen '
+                                      'if available, descent. Blaming stress wastes time; breathing fast does '
+                                      'not prove that oxygen reaches the tissues.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -593,30 +609,29 @@ def build():
                    {'concept_id': 'IR_040_001_C04',
                     'concept_title': 'Préserver l’attention',
                     'level': 3,
-                    'question': 'Deux occupants ressentent des céphalées après utilisation du chauffage, sans '
-                                'odeur remarquée. Que vaut ce dernier indice pour évaluer une contamination au '
-                                'CO ?',
-                    'question_en': 'Two occupants develop headaches after heater use, with no odour noticed. '
-                                   'What value does this last observation have when assessing CO contamination?',
-                    'options': ['Il limite le risque au seul occupant le plus sensible',
-                                'Il prouve que la ventilation a éliminé le contaminant',
-                                'Il ne permet pas d’écarter le CO, qui est inodore',
-                                'Il privilégie le stress, faute d’odeur d’échappement'],
-                    'options_en': ['It limits risk to the more sensitive occupant',
-                                   'It proves ventilation has removed the contaminant',
-                                   'It cannot exclude CO, which is odourless',
-                                   'It favours stress because exhaust odour is absent'],
-                    'correct_answer': 'Il ne permet pas d’écarter le CO, qui est inodore',
-                    'explanation': 'Le CO est inodore : l’absence d’odeur n’est pas un test négatif. Attribuer '
-                                   'au stress ignore l’exposition commune ; une sensibilité différente n’exclut '
-                                   'personne ; l’absence d’odeur ne mesure pas l’efficacité de la ventilation. '
-                                   'Symptômes et chronologie ne prouvent pas la cause, mais justifient les '
-                                   'procédures pertinentes sans attendre une preuve olfactive.',
-                    'explanation_en': 'CO is odourless: absence of odour is not a negative test. Attributing '
-                                      'symptoms to stress ignores shared exposure; different sensitivity '
-                                      'excludes nobody; absence of odour does not measure ventilation '
-                                      'effectiveness. Symptoms and timing do not prove cause but warrant '
-                                      'relevant procedures without waiting for smell as proof.',
+                    'question': 'Après la mise en route du chauffage cabine, deux occupants ont mal à la tête, '
+                                'mais personne ne sent d’odeur. Que vous apprend cette absence d’odeur ?',
+                    'question_en': 'After the cabin heater is switched on, two occupants develop headaches, but '
+                                   'nobody notices any smell. What does this absence of smell tell you?',
+                    'options': ['Que seul l’occupant le plus sensible est en danger',
+                                'Que la ventilation a déjà évacué le gaz',
+                                'Rien : le CO est inodore et reste possible',
+                                'Que le stress est plus probable que les gaz d’échappement'],
+                    'options_en': ['That only the more sensitive occupant is at risk',
+                                   'That ventilation has already cleared the gas',
+                                   'Nothing: CO is odourless and remains possible',
+                                   'That stress is more likely than exhaust gas'],
+                    'correct_answer': 'Rien : le CO est inodore et reste possible',
+                    'explanation': 'Le monoxyde de carbone (CO) est inodore : ne rien sentir ne l’exclut pas. '
+                                   'Deux personnes touchées en même temps après la mise en route du chauffage '
+                                   'doivent y faire penser, bien plus qu’au stress. N’attendez pas une odeur '
+                                   'pour agir : appliquez la procédure du manuel de vol (en général chauffage '
+                                   'coupé, air frais, oxygène si disponible) et posez-vous dès que possible.',
+                    'explanation_en': 'Carbon monoxide (CO) is odourless: smelling nothing does not exclude it. '
+                                      'Two people affected at the same time after the heater is switched on '
+                                      'point to it much more than to stress. Do not wait for a smell before '
+                                      'acting: apply the flight manual procedure (generally heater off, fresh '
+                                      'air, oxygen if available) and land as soon as possible.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -627,35 +642,29 @@ def build():
                    {'concept_id': 'IR_040_001_C04',
                     'concept_title': 'Préserver l’attention',
                     'level': 3,
-                    'question': 'Annexe, chronologie : quelle hypothèse explique le mieux l’écart non détecté, '
-                                'sans prétendre identifier une panne ?',
-                    'question_en': 'Annex timeline: which hypothesis best explains the undetected deviation '
-                                   'without claiming to identify a failure?',
+                    'question': 'L’annexe donne la chronologie d’un vol en IMC. Quelle est l’explication la plus '
+                                'probable de la découverte tardive de l’écart de niveau ?',
+                    'question_en': 'The annex gives the timeline of a flight in IMC. What is the most likely '
+                                   'explanation for the late discovery of the level deviation?',
                     'options': ['Confusion de niveau après réception d’une nouvelle clairance',
                                 'Attention captée par la saisie, surveillance interrompue',
                                 'Erreur de référence altimétrique après un nouveau calage',
-                                'Interprétation vestibulaire d’une accélération longitudinale'],
+                                'Illusion sensorielle due à une accélération'],
                     'options_en': ['Level confusion after receiving a new clearance',
                                    'Attention captured by entry, monitoring interrupted',
                                    'Altimeter reference error after a new pressure setting',
-                                   'Vestibular interpretation of longitudinal acceleration'],
+                                   'Sensory illusion caused by an acceleration'],
                     'correct_answer': 'Attention captée par la saisie, surveillance interrompue',
-                    'explanation': 'La chronologie associe saisie prolongée, absence de recoupement noté et '
-                                   'écart découvert tard : une fixation attentionnelle est l’hypothèse la mieux '
-                                   'étayée. Aucun nouveau calage n’est documenté pour étayer une erreur de '
-                                   'référence ; aucune accélération longitudinale n’est décrite pour étayer une '
-                                   'illusion somatogravique ; aucune nouvelle clairance ne soutient une '
-                                   'confusion de niveau. Ces absences d’information n’excluent pas une panne ni '
-                                   'une autre cause. Il manque notamment des indications instrumentales '
-                                   'recoupées pour établir la cause technique de l’écart.',
-                    'explanation_en': 'The timeline combines prolonged entry, no recorded cross-check and late '
-                                      'detection: attentional fixation is the best-supported hypothesis. No new '
-                                      'pressure setting is documented to support a reference error; no '
-                                      'longitudinal acceleration is described to support a somatogravic '
-                                      'illusion; no new clearance supports level confusion. These information '
-                                      'gaps do not exclude a failure or another cause. In particular, '
-                                      'cross-checked instrument indications are missing to establish the '
-                                      'technical cause of the deviation.',
+                    'explanation': 'Regard sur le clavier pendant deux minutes, aucun contrôle des instruments, '
+                                   'écart vu au retour au balayage : l’attention est restée fixée sur la saisie. '
+                                   'La chronologie ne mentionne ni nouvelle clairance, ni nouveau calage, ni '
+                                   'accélération. Elle n’exclut pas pour autant une panne : la cause de l’écart '
+                                   'lui-même reste à vérifier.',
+                    'explanation_en': 'Eyes on the keypad for two minutes, no instrument check, deviation seen '
+                                      'on returning to the scan: attention stayed fixed on the entry. The '
+                                      'timeline mentions no new clearance, no new pressure setting and no '
+                                      'acceleration. It does not exclude a failure, however: the cause of the '
+                                      'deviation itself still has to be checked.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -666,29 +675,29 @@ def build():
                    {'concept_id': 'IR_040_001_C04',
                     'concept_title': 'Préserver l’attention',
                     'level': 3,
-                    'question': 'Même chronologie, pilote seul, changement radio différable et pilote '
-                                'automatique indisponible. Quelle barrière traite directement la perte de '
-                                'surveillance ?',
-                    'question_en': 'Same timeline, single pilot, radio change can be deferred and autopilot '
-                                   'unavailable. Which barrier directly addresses lost monitoring?',
-                    'options': ['Achever la saisie puis comparer les paramètres mémorisés',
-                                'Accélérer la saisie pour réduire la période sans balayage',
-                                'Répéter le dernier niveau reçu tout en poursuivant la saisie',
-                                'Interrompre la saisie, reprendre la trajectoire et demander du temps'],
-                    'options_en': ['Finish entry then compare remembered parameters',
-                                   'Enter faster to shorten the period without scanning',
-                                   'Repeat the last assigned level while continuing entry',
-                                   'Interrupt entry, resume flight-path monitoring and request time'],
-                    'correct_answer': 'Interrompre la saisie, reprendre la trajectoire et demander du temps',
-                    'explanation': 'La tâche est différable : rétablir la surveillance traite le mécanisme '
-                                   'observé. Achever d’abord prolonge l’exposition ; saisir plus vite conserve '
-                                   'l’absence de surveillance ; réciter une instruction ne mesure pas l’état '
-                                   'réel. L’indisponibilité du pilote automatique exclut d’en faire la barrière '
-                                   'de ce cas.',
-                    'explanation_en': 'The task can wait: restoring monitoring addresses the observed mechanism. '
-                                      'Finishing first prolongs exposure; faster entry still omits monitoring; '
-                                      'reciting an instruction does not measure actual state. Autopilot '
-                                      'unavailability prevents using it as the barrier in this case.',
+                    'question': 'L’annexe donne la chronologie d’un vol en IMC. Le vol est en monopilote, sans '
+                                'pilote automatique, et ce changement de fréquence pouvait attendre. Que '
+                                'fallait-il faire ?',
+                    'question_en': 'The annex gives the timeline of a flight in IMC. The flight is single-pilot, '
+                                   'without autopilot, and this frequency change could wait. What should have '
+                                   'been done?',
+                    'options': ['Finir la saisie, puis vérifier les instruments',
+                                'Saisir plus vite, pour quitter moins longtemps les instruments',
+                                'Répéter le dernier niveau reçu tout en continuant la saisie',
+                                'Interrompre la saisie, revenir aux instruments et demander un délai'],
+                    'options_en': ['Finish the entry, then check the instruments',
+                                   'Enter it faster, to be away from the instruments for less time',
+                                   'Repeat the last assigned level while continuing the entry',
+                                   'Stop the entry, go back to the instruments and ask for more time'],
+                    'correct_answer': 'Interrompre la saisie, revenir aux instruments et demander un délai',
+                    'explanation': 'Le changement de fréquence pouvait attendre : l’interrompre rétablit tout de '
+                                   'suite la surveillance. Le finir d’abord, ou le faire plus vite, laisse '
+                                   'l’avion sans surveillance ; répéter le niveau ne dit pas à quel niveau vous '
+                                   'êtes. Demander un délai au contrôle est normal quand on pilote seul.',
+                    'explanation_en': 'The frequency change could wait: stopping it restores monitoring at once. '
+                                      'Finishing it first, or doing it faster, leaves the aircraft unmonitored; '
+                                      'repeating the level does not tell you what level you are at. Asking ATC '
+                                      'for more time is normal when flying single-pilot.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -699,31 +708,29 @@ def build():
                    {'concept_id': 'IR_040_001_C04',
                     'concept_title': 'Préserver l’attention',
                     'level': 3,
-                    'question': 'Annexe, capteurs : les afficheurs A et B concordent, C diverge ; validité des '
-                                'sources non établie. Quelle conclusion est justifiée avant les vérifications '
-                                'prévues par l’installation ?',
-                    'question_en': 'Annex sensors: displays A and B agree, C disagrees; source validity is not '
-                                   'established. Which conclusion is justified before installation-specific '
-                                   'checks?',
-                    'options': ['L’indépendance de C établit une panne de la source S',
-                                'La moyenne A/B/C établit l’inclinaison réelle',
-                                'L’accord A/B ne départage pas à lui seul les sources',
-                                'La majorité A/B établit une panne de la source T'],
-                    'options_en': ['C independence establishes failure of source S',
-                                   'The A/B/C average establishes actual bank',
-                                   'A/B agreement alone does not resolve source validity',
-                                   'The A/B majority establishes failure of source T'],
-                    'correct_answer': 'L’accord A/B ne départage pas à lui seul les sources',
-                    'explanation': 'A et B reçoivent S : compter deux écrans comme deux sources est une fausse '
-                                   'majorité. C reçoit T mais indépendance ne signifie pas exactitude. La '
-                                   'moyenne mélange des indications incompatibles sans modèle d’erreur. '
-                                   'Rechercher validité et recoupements prévus, conserver la conduite du vol ; '
-                                   'l’annexe ne désigne pas le capteur juste.',
-                    'explanation_en': 'A and B receive S: counting two screens as two sources creates a false '
-                                      'majority. C receives T, but independence does not establish accuracy. '
-                                      'Averaging mixes incompatible indications without an error model. Seek '
-                                      'prescribed validity checks and cross-checks while maintaining flight '
-                                      'control; the annex does not identify the correct sensor.',
+                    'question': 'En annexe, les afficheurs A et B montrent 12° d’inclinaison et C montre 0°. Que '
+                                'pouvez-vous en conclure avant toute autre vérification ?',
+                    'question_en': 'In the annex, displays A and B show 12° of bank and C shows 0°. What can you '
+                                   'conclude before any other check?',
+                    'options': ['S est en panne, car C a sa propre source',
+                                'L’inclinaison réelle est la moyenne des trois, soit 8°',
+                                'Rien de sûr : A et B ont la même source',
+                                'T est en panne, car deux afficheurs sur trois concordent'],
+                    'options_en': ['S has failed, because C has its own source',
+                                   'The actual bank is the average of the three, that is 8°',
+                                   'Nothing certain: A and B share the same source',
+                                   'T has failed, because two displays out of three agree'],
+                    'correct_answer': 'Rien de sûr : A et B ont la même source',
+                    'explanation': 'A et B affichent tous les deux la source S : leur accord ne vaut que pour '
+                                   'une seule mesure, face à celle de T. Rien ne dit encore laquelle est juste : '
+                                   'une source indépendante peut aussi se tromper, et la moyenne mélange une '
+                                   'bonne et une mauvaise indication. Recoupez avec l’indicateur de virage, le '
+                                   'cap et les drapeaux de panne, puis appliquez la procédure de l’avion.',
+                    'explanation_en': 'A and B both display source S: their agreement counts as a single '
+                                      'measurement, against that of T. Nothing yet says which is right: an '
+                                      'independent source can also be wrong, and averaging mixes a good and a '
+                                      'bad indication. Cross-check with the turn indicator, the heading and the '
+                                      'failure flags, then apply the aircraft procedure.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',

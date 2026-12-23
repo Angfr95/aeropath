@@ -1,0 +1,1167 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_132",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Cartes d’altitude, points de grille, avis de cyclone et VOLMET HF",
+    "chapter_title_en": "Upper-air charts, gridded data, cyclone advisories and HF VOLMET",
+    "learning_objective": "Lire une carte d’altitude, calculer le vent et l’écart à l’ISA sur une route, et exploiter les points de grille, un avis de cyclone et le VOLMET HF.",
+    "learning_objective_en": "Read an upper-air chart, work out the wind and the ISA deviation along a route, and use gridded data, a cyclone advisory and HF VOLMET.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 32,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-132.svg",
+      "alt": "Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu",
+      "alt_en": "3D grid of the atmosphere, route of an aeroplane and display joining forecast and report",
+      "title": "De la grille à la route",
+      "title_en": "From the grid to the route",
+      "subtitle": "Des nœuds de calcul jusqu’à l’écran de bord",
+      "subtitle_en": "From calculation nodes to the flight deck display"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_132_C01",
+      "title": "Lire une carte à pression constante",
+      "title_en": "Reading a constant-pressure chart",
+      "content": "![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)\n\nSur une carte d’altitude, la pression est la même partout. Alors, que dessinent les lignes ? La hauteur du sol imaginaire sur lequel vous volez.\n\n### La carte à pression constante\nUne **carte à pression constante** décrit l’atmosphère sur une surface où la pression garde une seule valeur, par exemple 300 hPa. Cette surface n’est pas plate : elle est haute dans l’air chaud et basse dans l’air froid. En croisière au calage 1013, l’avion **suit cette surface**.\n\n| Pression | Niveau de vol proche |\n|---|---|\n| 850 hPa | FL 050 |\n| 700 hPa | FL 100 |\n| 500 hPa | FL 180 |\n| 300 hPa | FL 300 |\n| 250 hPa | FL 340 |\n| 200 hPa | FL 390 |\n\n### Les trois familles de lignes\n\n| Ligne | Relie les points de même… | Tracé habituel |\n|---|---|---|\n| **Isohypse** (ligne de niveau) | altitude de la surface de pression | trait plein, en décamètres |\n| **Isotherme** | température | tirets, en °C |\n| **Isotache** | **vitesse** du vent, sans sa direction | tirets ou zones colorées, en kt |\n\nUn décamètre (dam) vaut 10 m, soit environ 33 ft : 564 dam signifient 5 640 m.\n\n### Ce que les isohypses disent du vent\n- **Direction** : le vent d’altitude souffle à peu près **le long** des isohypses. Hémisphère nord : basses valeurs à gauche du vent. Hémisphère sud : basses valeurs **à droite**.\n- **Force** : plus les lignes sont **serrées**, plus le vent est fort.\n\nDans les deux hémisphères, les valeurs diminuent en général vers le pôle : le vent d’ouest domine donc aux latitudes moyennes, au nord comme au sud.\n\n### Ce que les isohypses disent de votre altitude\nÀ niveau de vol constant, vous passez de l’isohypse 564 à l’isohypse 552. La surface descend de 12 dam, soit 120 m : votre **altitude vraie** baisse d’environ 390 ft, sans que l’altimètre bouge.\n\n**À retenir**\n\n- Même pression partout ; ce sont les altitudes qui changent.\n- Isohypse : altitude. Isotherme : température. Isotache : vitesse du vent.\n- Lignes serrées : vent fort. Hémisphère sud : basses valeurs à droite.",
+      "content_en": "![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)\n\nOn an upper-air chart the pressure is the same everywhere. So what do the lines draw? The height of the imaginary ground on which you are flying.\n\n### The constant-pressure chart\nA **constant-pressure chart** describes the atmosphere on a surface where the pressure keeps a single value, for example 300 hPa. This surface is not flat: it is high in warm air and low in cold air. In cruise with 1013 set, the aeroplane **follows this surface**.\n\n| Pressure | Nearby flight level |\n|---|---|\n| 850 hPa | FL 050 |\n| 700 hPa | FL 100 |\n| 500 hPa | FL 180 |\n| 300 hPa | FL 300 |\n| 250 hPa | FL 340 |\n| 200 hPa | FL 390 |\n\n### The three families of lines\n\n| Line | Joins points of equal… | Usual drawing |\n|---|---|---|\n| **Isohypse** (contour line) | height of the pressure surface | solid line, in decametres |\n| **Isotherm** | temperature | dashes, in °C |\n| **Isotach** | wind **speed**, without its direction | dashes or coloured areas, in kt |\n\nOne decametre (dam) is 10 m, about 33 ft: 564 dam means 5,640 m.\n\n### What the contours say about the wind\n- **Direction**: the upper wind blows roughly **along** the contours. Northern hemisphere: low values to the left of the wind. Southern hemisphere: low values **to the right**.\n- **Strength**: the **closer** the lines, the stronger the wind.\n\nIn both hemispheres the values generally decrease towards the pole: the westerly wind therefore prevails at mid-latitudes, in the north as in the south.\n\n### What the contours say about your altitude\nAt a constant flight level you go from the 564 contour to the 552 contour. The surface descends by 12 dam, that is 120 m: your **true altitude** decreases by about 390 ft, without any movement of the altimeter.\n\n**Key points**\n\n- Same pressure everywhere; it is the heights that change.\n- Isohypse: height. Isotherm: temperature. Isotach: wind speed.\n- Close lines: strong wind. Southern hemisphere: low values to the right.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.02.03.01",
+        "050.10.02.03.02",
+        "050.10.02.03.03",
+        "050.10.02.03.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.01, 050.10.02.03.02, 050.10.02.03.03, 050.10.02.03.04"
+    },
+    {
+      "concept_id": "ATPL_050_132_C02",
+      "title": "Vents et températures prévus sur la route",
+      "title_en": "Forecast winds and temperatures along the route",
+      "content": "Un vent mal lu de 20 kt sur huit heures de vol, ce sont 160 NM d’erreur : la réserve de carburant disparaît.\n\n### La carte\nUne carte prévue de vent et de température en altitude vaut pour **un niveau** et **une heure** donnés. À chaque point, une hampe donne la **direction d’où vient** le vent, rapportée au nord **vrai**. Les plumes donnent la vitesse : fanion 50 kt, barbule 10 kt, demi-barbule 5 kt. Le nombre voisin est la température. Les cartes officielles omettent souvent le signe moins ; elles l’écrivent alors en légende.\n\n### Quelle carte choisir\nPrenez celle du niveau le plus proche. Si votre niveau est entre deux cartes, **interpolez**.\n\n**Exemple au FL 320**, à mi-chemin entre deux cartes :\n- FL 300 : 240°/60 kt, −42 °C ;\n- FL 340 : 250°/80 kt, −50 °C.\n\nRésultat à mi-chemin : 245°/70 kt, −46 °C. Si le niveau n’est pas au milieu, on prend la **proportion exacte** : au quart du chemin, un quart de l’écart. On interpole de même entre deux points de la carte.\n\nAttention au nord : entre 350° et 010°, la moyenne est 360°, pas 180°.\n\n### L’écart à l’ISA\n**Écart = température prévue − température ISA.**\n- Sous 36 000 ft environ : ISA = 15 − 2 × (altitude en milliers de pieds). Au FL 320 : 15 − 64 = −49 °C. Avec −46 °C prévus, l’air est à **ISA +3**.\n- Au-dessus : ISA reste à **−56,5 °C**. Ne prolongez pas la formule.\n\n### La moyenne sur une route\n1. Découpez la route en tronçons où le vent change peu.\n2. Calculez la composante de vent de chacun, avec son signe : vent de face ou vent arrière.\n3. Pondérez par la **longueur** des tronçons : on multiplie chaque composante par sa distance, on additionne, on divise par la distance totale.\n\nExemple : 300 NM avec 20 kt de face, puis 100 NM avec 60 kt de face. La moyenne vaut (300 × 20 + 100 × 60) ÷ 400 = 30 kt, et non 40 kt. Pour une route longue, le logiciel pondère par le temps ; l’écart est faible.\n\n**À retenir**\n\n- Direction vraie, d’où vient le vent.\n- Interpolation proportionnelle entre deux niveaux.\n- ISA bloquée à −56,5 °C au-dessus de 36 000 ft environ.\n- Moyenne pondérée par la longueur des tronçons.",
+      "content_en": "A wind misread by 20 kt over eight hours of flight means an error of 160 NM: the fuel reserve disappears.\n\n### The chart\nA forecast upper wind and temperature chart is valid for **one level** and **one time**. At each point a shaft gives the **direction from which** the wind blows, referred to **true** north. The feathers give the speed: pennant 50 kt, full barb 10 kt, half barb 5 kt. The number beside it is the temperature. Official charts often omit the minus sign; they then say so in the legend.\n\n### Which chart to choose\nTake the one for the nearest level. If your level lies between two charts, **interpolate**.\n\n**Example at FL 320**, halfway between two charts:\n- FL 300: 240°/60 kt, −42 °C;\n- FL 340: 250°/80 kt, −50 °C.\n\nResult halfway: 245°/70 kt, −46 °C. If the level is not in the middle, the **exact proportion** is used: a quarter of the way, a quarter of the difference. Interpolation between two points of the chart works in the same way.\n\nBeware of north: between 350° and 010° the mean is 360°, not 180°.\n\n### The deviation from ISA\n**Deviation = forecast temperature − ISA temperature.**\n- Below about 36,000 ft: ISA = 15 − 2 × (altitude in thousands of feet). At FL 320: 15 − 64 = −49 °C. With −46 °C forecast, the air is at **ISA +3**.\n- Above: ISA stays at **−56.5 °C**. Do not extend the formula.\n\n### The average along a route\n1. Divide the route into legs along which the wind changes little.\n2. Work out the wind component of each one, with its sign: headwind or tailwind.\n3. Weight by the **length** of the legs: multiply each component by its distance, add up, divide by the total distance.\n\nExample: 300 NM with a 20 kt headwind, then 100 NM with a 60 kt headwind. The average is (300 × 20 + 100 × 60) ÷ 400 = 30 kt, and not 40 kt. For a long route the software weights by time; the difference is small.\n\n**Key points**\n\n- True direction, from which the wind blows.\n- Proportional interpolation between two levels.\n- ISA held at −56.5 °C above about 36,000 ft.\n- Average weighted by the length of the legs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.02.03.05",
+        "050.10.02.03.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.05, 050.10.02.03.06"
+    },
+    {
+      "concept_id": "ATPL_050_132_C03",
+      "title": "Les prévisions en points de grille",
+      "title_en": "Gridded forecasts",
+      "content": "Votre plan de vol informatique n’a jamais regardé une carte. Il lit des nombres, posés aux nœuds d’un immense quadrillage.\n\n### Une grille en trois dimensions\nLa **prévision numérique** calcule le temps futur par ordinateur. Elle découpe l’atmosphère en une **grille 3D** :\n- à l’**horizontale** : latitude et longitude ;\n- à la **verticale** : altitude ou pression.\n\nÀ chaque nœud, le modèle donne des valeurs : vent, température, humidité. S’y ajoute l’heure de validité. Entre les nœuds, le logiciel **interpole** dans les trois dimensions. Un phénomène plus petit que la maille, comme un orage isolé, n’est pas décrit un par un : le modèle en estime seulement la présence probable.\n\n### Ce que fournissent les WAFC\nLes deux **centres mondiaux de prévisions de zone** (WAFC), Londres et Washington, préparent des jeux de données pour **tout le globe**. Chacun peut remplacer l’autre.\n\n| Pour calculer le vol | Pour éviter les dangers et choisir le niveau |\n|---|---|\n| vent en altitude | niveau et température de la **tropopause** |\n| température | direction, vitesse et niveau du **vent maximal** |\n| humidité | **cumulonimbus** : étendue, base et sommet |\n| altitude des niveaux de vol | **givrage** et **turbulence** |\n\nCes données complètent les cartes de temps significatif étudiées dans le chapitre sur les cartes météorologiques.\n\n### Voir les dangers\nUn écran peut colorer les zones de Cb et de turbulence le long de la route, sur une vue de dessus et sur une **coupe verticale**. L’équipage voit d’un coup d’œil quel niveau évite le danger.\n\n### Fusionner prévision et observation\nUn système de traitement peut superposer à la grille :\n- des **comptes rendus de pilotes** sur la turbulence ou le givrage ;\n- des mesures **transmises automatiquement** par d’autres avions.\n\nLa grille donne une vue complète mais **prévue**. Le compte rendu est réel mais limité à **un lieu et une heure**. Ensemble, ils donnent une meilleure **conscience de la situation**. Un compte rendu ancien perd vite sa valeur, et l’absence de compte rendu ne prouve pas l’absence de danger : peut-être personne n’est-il passé là. Le radar de bord reste l’outil pour contourner un Cb.\n\n**À retenir**\n\n- Grille 3D : latitude, longitude, altitude ou pression.\n- WAFC : vent, température, humidité, mais aussi tropopause, vent maximal, Cb, givrage, turbulence.\n- Grille et comptes rendus se complètent.",
+      "content_en": "Your computer flight plan has never looked at a chart. It reads numbers, placed at the nodes of a huge grid.\n\n### A three-dimensional grid\n**Numerical weather prediction** calculates the future weather by computer. It divides the atmosphere into a **3D grid**:\n- **horizontally**: latitude and longitude;\n- **vertically**: height or pressure.\n\nAt each node the model gives values: wind, temperature, humidity. The validity time is added. Between the nodes the software **interpolates** in all three dimensions. A phenomenon smaller than the mesh, such as an isolated thunderstorm, is not described one by one: the model only estimates its likely presence.\n\n### What the WAFCs supply\nThe two **world area forecast centres** (WAFCs), London and Washington, prepare datasets for the **whole globe**. Each can replace the other.\n\n| To calculate the flight | To avoid hazards and choose the level |\n|---|---|\n| upper wind | level and temperature of the **tropopause** |\n| temperature | direction, speed and level of the **maximum wind** |\n| humidity | **cumulonimbus**: extent, base and top |\n| altitude of flight levels | **icing** and **turbulence** |\n\nThese data supplement the significant weather charts studied in the chapter on weather charts.\n\n### Seeing the hazards\nA display can colour the areas of Cb and turbulence along the route, on a plan view and on a **vertical section**. The crew sees at a glance which level avoids the hazard.\n\n### Merging forecast and observation\nA processing system can overlay on the grid:\n- **pilot reports** of turbulence or icing;\n- measurements **relayed automatically** by other aircraft.\n\nThe grid gives a complete view, but a **forecast** one. The report is real but limited to **one place and one time**. Together they give better **situation awareness**. An old report quickly loses its value, and the absence of a report does not prove the absence of a hazard: perhaps nobody has flown there. The airborne radar remains the tool for avoiding a Cb.\n\n**Key points**\n\n- 3D grid: latitude, longitude, height or pressure.\n- WAFC: wind, temperature, humidity, but also tropopause, maximum wind, Cb, icing, turbulence.\n- Grid and reports complete each other.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.02.04.01",
+        "050.10.02.04.02",
+        "050.10.02.04.03",
+        "050.10.02.04.04",
+        "050.10.02.04.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.04.01, 050.10.02.04.02, 050.10.02.04.03, 050.10.02.04.04, 050.10.02.04.05"
+    },
+    {
+      "concept_id": "ATPL_050_132_C04",
+      "title": "L’avis de cyclone tropical",
+      "title_en": "The tropical cyclone advisory",
+      "content": "Le cyclone sera-t-il sur votre destination à l’heure d’arrivée ? Six lignes de code suffisent pour répondre.\n\n### Le message en texte\nLe centre d’avis de cyclones tropicaux (TCAC) publie un **TC ADVISORY** au moins toutes les 6 h. Les positions sont en degrés et minutes : **S1430** se lit 14° 30' sud. Une minute de latitude vaut 1 NM.\n\n| Champ | Contenu |\n|---|---|\n| DTG | date et heure d’émission, en UTC |\n| TCAC, TC, NR | centre, nom du cyclone (NN s’il n’en a pas), numéro d’avis |\n| OBS PSN | position observée du centre, avec son heure |\n| CB | position et sommets des cumulonimbus |\n| MOV | déplacement : direction et vitesse ; STNR s’il est presque immobile |\n| INTST CHANGE | INTSF se renforce, WKN faiblit, NC sans changement |\n| C | pression au centre, en hPa |\n| MAX WIND | vent maximal de surface, moyenne sur 10 min |\n| FCST PSN +6 HR | position prévue 6 h plus tard, puis +12, +18 et +24 |\n| FCST MAX WIND +6 HR | vent maximal prévu à la même échéance |\n| NXT MSG | heure du prochain avis |\n\nLes avis plus anciens écrivent PSN pour la position. Le **vent maximal** est une moyenne : les rafales le dépassent nettement.\n\n### Exemple\nFCST PSN +12 HR S1600, FCST PSN +18 HR S1700, même longitude : le centre parcourt 60 minutes de latitude, donc 60 NM, en 6 h. Il avance à 10 kt vers le sud.\n\n### La version graphique\nElle porte sur une carte la position observée, la trajectoire et les positions prévues, avec les heures. Elle peut montrer l’étendue des vents d’au moins **34 kt**, limite de la tempête tropicale.\n\nPour l’exploiter :\n1. Repérez votre aérodrome et la **distance** à chaque position prévue.\n2. Comparez-la au **rayon** du vent fort, pas seulement au centre : le danger arrive bien avant l’œil.\n3. Gardez une marge : l’erreur de position est souvent de quelques dizaines de milles à 24 h, puis elle grandit.\n\nL’avis décrit le cyclone. Le **SIGMET**, émis par le centre de veille, dit quelle région d’information de vol est touchée.\n\n**À retenir**\n\n- Positions en degrés et minutes, heures UTC.\n- INTSF se renforce, WKN faiblit, NC ne change pas.\n- Comparer l’heure d’arrivée au rayon de 34 kt, pas à l’œil.",
+      "content_en": "Will the cyclone be over your destination at your arrival time? Six lines of code are enough to answer.\n\n### The text message\nThe tropical cyclone advisory centre (TCAC) issues a **TC ADVISORY** at least every 6 h. Positions are in degrees and minutes: **S1430** reads 14° 30' south. One minute of latitude is 1 NM.\n\n| Field | Content |\n|---|---|\n| DTG | date and time of issue, in UTC |\n| TCAC, TC, NR | centre, name of the cyclone (NN if it has none), advisory number |\n| OBS PSN | observed position of the centre, with its time |\n| CB | position and tops of the cumulonimbus |\n| MOV | movement: direction and speed; STNR if almost stationary |\n| INTST CHANGE | INTSF intensifying, WKN weakening, NC no change |\n| C | central pressure, in hPa |\n| MAX WIND | maximum surface wind, mean over 10 min |\n| FCST PSN +6 HR | position forecast 6 h later, then +12, +18 and +24 |\n| FCST MAX WIND +6 HR | maximum wind forecast for the same time |\n| NXT MSG | time of the next advisory |\n\nOlder advisories write PSN for the position. The **maximum wind** is a mean: gusts clearly exceed it.\n\n### Example\nFCST PSN +12 HR S1600, FCST PSN +18 HR S1700, same longitude: the centre covers 60 minutes of latitude, that is 60 NM, in 6 h. It moves at 10 kt southwards.\n\n### The graphical version\nIt plots on a map the observed position, the track and the forecast positions, with the times. It can show the extent of winds of at least **34 kt**, the limit of a tropical storm.\n\nTo use it:\n1. Find your aerodrome and the **distance** to each forecast position.\n2. Compare it with the **radius** of the strong wind, not only with the centre: the danger arrives well before the eye.\n3. Keep a margin: the position error is often a few tens of miles at 24 h, then it grows.\n\nThe advisory describes the cyclone. The **SIGMET**, issued by the watch office, says which flight information region is affected.\n\n**Key points**\n\n- Positions in degrees and minutes, UTC times.\n- INTSF intensifying, WKN weakening, NC no change.\n- Compare the arrival time with the 34 kt radius, not with the eye.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.02"
+    },
+    {
+      "concept_id": "ATPL_050_132_C05",
+      "title": "Le VOLMET en HF",
+      "title_en": "HF VOLMET",
+      "content": "Au milieu de l’océan, la VHF ne porte plus. La météo de vos dégagements peut encore venir par la HF, à la minute près.\n\n### Pourquoi la HF\nLa **VHF** porte à vue : environ 200 NM en croisière. La **HF** se réfléchit sur l’ionosphère et porte à des milliers de milles, au prix de parasites et d’une qualité variable. Une émission HF couvre donc un océan entier.\n\n### Deux types d’émission VOLMET\nL’annexe 3 de l’OACI distingue :\n\n| | VOLMET continu | VOLMET à heure fixe |\n|---|---|---|\n| Bande habituelle | VHF | **HF** |\n| Fonctionnement | répété sans interruption | à des minutes **fixées** de chaque heure |\n| Contenu de base | METAR et SPECI, avec tendance si disponible | METAR et SPECI, avec tendance si disponible |\n| Selon accord régional | | **TAF** et **SIGMET** |\n\nPlusieurs stations d’une région partagent souvent la même fréquence. Chacune parle à son tour pour une **liste d’aérodromes** fixée d’avance : si vous manquez votre créneau, il faut attendre le suivant.\n\n### En pratique\n1. Cherchez dans la documentation de route la station, les **fréquences** et les minutes d’émission.\n2. Choisissez la fréquence selon l’heure : en général une fréquence **haute de jour**, **basse de nuit**.\n3. Notez l’heure de chaque observation : un METAR lu tard dans l’heure peut déjà être ancien.\n4. Pour une information absente de la liste, demandez-la au service d’information de vol ou par liaison de données (D-VOLMET, ACARS).\n\nLe service n’existe pas partout. En France, l’AIP indique qu’aucun VOLMET n’est assuré : on vérifie toujours la publication en vigueur.\n\n**À retenir**\n\n- HF : longue portée, émission à heure fixe.\n- Contenu : METAR et SPECI ; TAF et SIGMET selon accord régional.\n- Une liste d’aérodromes et un créneau fixes.",
+      "content_en": "In the middle of the ocean VHF no longer reaches. The weather of your alternates can still come by HF, to the minute.\n\n### Why HF\n**VHF** has line-of-sight range: about 200 NM in cruise. **HF** is reflected by the ionosphere and reaches thousands of miles, at the cost of noise and variable quality. One HF broadcast therefore covers a whole ocean.\n\n### Two types of VOLMET broadcast\nICAO Annex 3 distinguishes:\n\n| | Continuous VOLMET | Scheduled VOLMET |\n|---|---|---|\n| Usual band | VHF | **HF** |\n| Operation | repeated without interruption | at **fixed** minutes of each hour |\n| Basic content | METAR and SPECI, with trend where available | METAR and SPECI, with trend where available |\n| By regional agreement | | **TAF** and **SIGMET** |\n\nSeveral stations of a region often share the same frequency. Each one speaks in turn for a **list of aerodromes** fixed in advance: if you miss your slot, you must wait for the next one.\n\n### In practice\n1. Look up the station, the **frequencies** and the minutes of broadcast in the route documentation.\n2. Choose the frequency according to the time: in general a **high one by day**, a **low one by night**.\n3. Note the time of each observation: a METAR read late in the hour may already be old.\n4. For information missing from the list, ask the flight information service or use data link (D-VOLMET, ACARS).\n\nThe service does not exist everywhere. In France the AIP states that no VOLMET is provided: always check the publication in force.\n\n**Key points**\n\n- HF: long range, scheduled broadcast.\n- Content: METAR and SPECI; TAF and SIGMET by regional agreement.\n- A fixed list of aerodromes and a fixed slot.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.02.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_132_C01",
+      "concept_title": "Lire une carte à pression constante",
+      "level": 1,
+      "question": "Que montrent les isohypses d’une carte à pression constante de 250 hPa ?",
+      "question_en": "What do the contours of a 250 hPa constant-pressure chart show?",
+      "options": [
+        "La pression mesurée au niveau de vol FL 250",
+        "La pression ramenée au niveau moyen de la mer",
+        "L’altitude à laquelle la pression vaut 250 hPa",
+        "La température de l’air là où la pression vaut 250 hPa"
+      ],
+      "options_en": [
+        "The pressure measured at flight level FL 250",
+        "The pressure reduced to mean sea level",
+        "The height at which the pressure is 250 hPa",
+        "The air temperature where the pressure is 250 hPa"
+      ],
+      "correct_answer": "L’altitude à laquelle la pression vaut 250 hPa",
+      "explanation": "Sur cette carte, la pression est la même partout, 250 hPa : seule l’altitude de cette surface varie, et les isohypses relient les points de même altitude. Lire 250 hPa comme FL 250 est une confusion : cette pression correspond à peu près au FL 340. La température sur cette surface est donnée par les isothermes. La pression ramenée au niveau de la mer est celle des isobares de la carte de surface.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "On this chart the pressure is the same everywhere, 250 hPa: only the height of this surface varies, and the contours join points of equal height. Reading 250 hPa as FL 250 is a confusion: this pressure corresponds roughly to FL 340. The temperature on this surface is given by the isotherms. The pressure reduced to sea level is that of the isobars on the surface chart.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.01",
+        "050.10.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.01, 050.10.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C01",
+      "concept_title": "Lire une carte à pression constante",
+      "level": 1,
+      "question": "Sur une carte d’altitude, une ligne en tirets relie des points où le vent souffle à 80 kt, avec des directions différentes. Cette ligne est :",
+      "question_en": "On an upper-air chart a dashed line joins points where the wind blows at 80 kt, with different directions. This line is:",
+      "options": [
+        "une isohypse",
+        "une isobare",
+        "un isotherme",
+        "une isotache"
+      ],
+      "options_en": [
+        "an isohypse",
+        "an isobar",
+        "an isotherm",
+        "an isotach"
+      ],
+      "correct_answer": "une isotache",
+      "explanation": "Une isotache relie les points de même vitesse du vent, quelle que soit sa direction : elle sert à situer le cœur d’un courant-jet. Une isohypse relie les points de même altitude de la surface de pression, un isotherme les points de même température. Une isobare relie les points de même pression : elle appartient à la carte de surface.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "An isotach joins points of equal wind speed, whatever the direction: it is used to locate the core of a jet stream. An isohypse joins points of equal height of the pressure surface, an isotherm points of equal temperature. An isobar joins points of equal pressure: it belongs to the surface chart.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.02",
+        "050.10.02.03.03",
+        "050.10.02.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.02, 050.10.02.03.03, 050.10.02.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C01",
+      "concept_title": "Lire une carte à pression constante",
+      "level": 3,
+      "question": "La carte à 300 hPa de l’annexe représente l’hémisphère sud, nord en haut. Entre P et Q, où le vent est-il le plus fort, et d’où vient-il à cet endroit ?\n\n![Annexe : carte d’altitude à 300 hPa avec deux points P et Q](/illustrations/quiz-pro-050-132-f1.svg)",
+      "question_en": "The 300 hPa chart in the appendix shows the southern hemisphere, north at the top. Between P and Q, where is the wind stronger, and from where does it blow there?\n\n![Appendix: 300 hPa upper-air chart with two points P and Q](/illustrations/en/quiz-pro-050-132-f1.svg)",
+      "options": [
+        "Au point Q, de l’est",
+        "Au point Q, de l’ouest",
+        "Au point P, de l’est",
+        "Au point P, de l’ouest"
+      ],
+      "options_en": [
+        "At point Q, from the east",
+        "At point Q, from the west",
+        "At point P, from the east",
+        "At point P, from the west"
+      ],
+      "correct_answer": "Au point P, de l’ouest",
+      "explanation": "Le vent est le plus fort où les isohypses sont serrées : c’est au point P. Dans l’hémisphère sud, le vent garde les basses valeurs à sa droite. Elles sont ici au sud : le vent va donc vers l’est, il vient de l’ouest. Trouver un vent d’est, c’est appliquer la règle de l’hémisphère nord, qui place les basses valeurs à gauche. Au point Q, les lignes sont espacées : le vent est plus faible.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The wind is strongest where the contours are close together: this is at point P. In the southern hemisphere the wind keeps the low values on its right. Here they are to the south: the wind therefore blows towards the east, it comes from the west. Finding an easterly wind means applying the northern hemisphere rule, which places low values on the left. At point Q the lines are widely spaced: the wind is weaker.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C01",
+      "concept_title": "Lire une carte à pression constante",
+      "level": 2,
+      "question": "Un avion vole au FL 300, altimètre calé sur 1013. Sur la carte à 300 hPa, sa route passe de l’isohypse 912 dam à l’isohypse 888 dam. Son altitude vraie :",
+      "question_en": "An aeroplane flies at FL 300, altimeter set to 1013. On the 300 hPa chart its route goes from the 912 dam contour to the 888 dam contour. Its true altitude:",
+      "options": [
+        "diminue d’environ 2 400 ft",
+        "diminue d’environ 790 ft",
+        "diminue d’environ 80 ft",
+        "augmente d’environ 790 ft"
+      ],
+      "options_en": [
+        "decreases by about 2,400 ft",
+        "decreases by about 790 ft",
+        "decreases by about 80 ft",
+        "increases by about 790 ft"
+      ],
+      "correct_answer": "diminue d’environ 790 ft",
+      "explanation": "À niveau de vol constant, l’avion suit la surface 300 hPa. Elle descend de 912 − 888 = 24 dam, soit 240 m ; à 3,28 ft par mètre, cela fait environ 790 ft. L’altimètre indique toujours FL 300. Trouver 80 ft revient à prendre 24 mètres au lieu de 24 décamètres ; trouver 2 400 ft, à lire la valeur en centaines de pieds.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "At a constant flight level the aeroplane follows the 300 hPa surface. It descends by 912 − 888 = 24 dam, that is 240 m; at 3.28 ft per metre this is about 790 ft. The altimeter still indicates FL 300. Finding 80 ft means taking 24 metres instead of 24 decametres; finding 2,400 ft means reading the value in hundreds of feet.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.01",
+        "050.10.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.01, 050.10.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(912-888)*10*3.28",
+        "value": 790,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C02",
+      "concept_title": "Vents et températures prévus sur la route",
+      "level": 1,
+      "question": "Un vol est prévu au FL 340. Quelle carte à pression constante correspond le mieux à ce niveau ?",
+      "question_en": "A flight is planned at FL 340. Which constant-pressure chart best matches this level?",
+      "options": [
+        "250 hPa",
+        "200 hPa",
+        "300 hPa",
+        "340 hPa"
+      ],
+      "options_en": [
+        "250 hPa",
+        "200 hPa",
+        "300 hPa",
+        "340 hPa"
+      ],
+      "correct_answer": "250 hPa",
+      "explanation": "La surface 250 hPa se trouve en atmosphère standard vers 34 000 ft : c’est la carte du FL 340. La surface 300 hPa correspond à peu près au FL 300, et la surface 200 hPa au FL 390. Lire 340 hPa, c’est prendre le numéro du niveau de vol pour une pression : 340 hPa se trouve en réalité vers 27 000 ft.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "In the standard atmosphere the 250 hPa surface lies near 34,000 ft: this is the chart for FL 340. The 300 hPa surface corresponds roughly to FL 300, and the 200 hPa surface to FL 390. Reading 340 hPa means taking the flight level number for a pressure: 340 hPa is actually found near 27,000 ft.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C02",
+      "concept_title": "Vents et températures prévus sur la route",
+      "level": 2,
+      "question": "Sur la carte prévue de l’annexe, au FL 390, quels sont dans la case nord-ouest la direction du vent et l’écart de température à l’ISA ?\n\n![Annexe : carte prévue de vent et de température au FL 390, en quatre cases](/illustrations/quiz-pro-050-132-f2.svg)",
+      "question_en": "On the forecast chart in the appendix, at FL 390, what are the wind direction and the temperature deviation from ISA in the north-west box?\n\n![Appendix: forecast wind and temperature chart at FL 390, in four boxes](/illustrations/en/quiz-pro-050-132-f2.svg)",
+      "options": [
+        "140°, ISA −3,5",
+        "140°, ISA +3",
+        "320°, ISA −3,5",
+        "320°, ISA +3"
+      ],
+      "options_en": [
+        "140°, ISA −3.5",
+        "140°, ISA +3",
+        "320°, ISA −3.5",
+        "320°, ISA +3"
+      ],
+      "correct_answer": "320°, ISA −3,5",
+      "explanation": "La hampe part du point vers l’origine du vent, au nord-ouest : 320°. Lire 140°, c’est donner la direction vers laquelle il souffle. Le FL 390 est au-dessus de la tropopause standard : l’ISA y reste à −56,5 °C. Avec −60 °C, l’écart est −60 + 56,5 = −3,5. Prolonger la formule 15 − 2 × 39 donne −63 °C, et un faux écart de +3.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The shaft extends from the point towards the origin of the wind, in the north-west: 320°. Reading 140° means giving the direction towards which it blows. FL 390 is above the standard tropopause: ISA stays at −56.5 °C there. With −60 °C the deviation is −60 + 56.5 = −3.5. Extending the formula 15 − 2 × 39 gives −63 °C, and a false deviation of +3.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "-60+56.5",
+        "value": -3.5,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C02",
+      "concept_title": "Vents et températures prévus sur la route",
+      "level": 2,
+      "question": "Les prévisions donnent 260°/70 kt et −44 °C au FL 300, puis 280°/90 kt et −52 °C au FL 340. Avec une ISA qui perd 2 °C par 1 000 ft, à quoi s’attendre au FL 330 ?",
+      "question_en": "The forecasts give 260°/70 kt and −44 °C at FL 300, then 280°/90 kt and −52 °C at FL 340. With an ISA losing 2 °C per 1,000 ft, what is to be expected at FL 330?",
+      "options": [
+        "270°/80 kt, ISA −3",
+        "270°/80 kt, ISA +3",
+        "275°/85 kt, ISA −1",
+        "275°/85 kt, ISA +1"
+      ],
+      "options_en": [
+        "270°/80 kt, ISA −3",
+        "270°/80 kt, ISA +3",
+        "275°/85 kt, ISA −1",
+        "275°/85 kt, ISA +1"
+      ],
+      "correct_answer": "275°/85 kt, ISA +1",
+      "explanation": "Le FL 330 est aux trois quarts du chemin : direction 260 + 0,75 × 20 = 275°, vitesse 70 + 0,75 × 20 = 85 kt, température −44 − 0,75 × 8 = −50 °C. L’ISA vaut 15 − 2 × 33 = −51 °C : l’air est 1 °C plus chaud. Obtenir 270°/80 kt, c’est prendre le milieu entre les deux niveaux. Un écart négatif vient d’une soustraction faite à l’envers : ISA moins prévision.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "FL 330 is three quarters of the way: direction 260 + 0.75 × 20 = 275°, speed 70 + 0.75 × 20 = 85 kt, temperature −44 − 0.75 × 8 = −50 °C. ISA is 15 − 2 × 33 = −51 °C: the air is 1 °C warmer. Obtaining 270°/80 kt means taking the middle between the two levels. A negative deviation comes from subtracting the wrong way round: ISA minus forecast.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(-44-0.75*8)-(15-2*33)",
+        "value": 1,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C02",
+      "concept_title": "Vents et températures prévus sur la route",
+      "level": 3,
+      "question": "Au FL 340, un avion suit la route vraie 270° à travers les trois cases de l’annexe : 500 NM dans la case est, 250 NM dans celle du centre, puis 250 NM dans celle de l’ouest. Quelle est la composante moyenne du vent, pondérée par la distance ?\n\n![Annexe : carte prévue de vent et de température au FL 340, en trois cases](/illustrations/quiz-pro-050-132-f3.svg)",
+      "question_en": "At FL 340 an aeroplane follows a true track of 270° through the three boxes in the appendix: 500 NM in the eastern box, 250 NM in the centre one, then 250 NM in the western one. What is the average wind component, weighted by distance?\n\n![Appendix: forecast wind and temperature chart at FL 340, in three boxes](/illustrations/en/quiz-pro-050-132-f3.svg)",
+      "options": [
+        "100 kt de face",
+        "85 kt de face",
+        "75 kt de face",
+        "80 kt de face"
+      ],
+      "options_en": [
+        "100 kt headwind",
+        "85 kt headwind",
+        "75 kt headwind",
+        "80 kt headwind"
+      ],
+      "correct_answer": "85 kt de face",
+      "explanation": "Le vent vient de 270° et l’avion va vers 270° : tout le vent est de face. On lit 100 kt à l’est, 80 kt au centre et 60 kt à l’ouest. Moyenne pondérée : (500 × 100 + 250 × 80 + 250 × 60) ÷ 1 000 = 85 kt. La moyenne simple des trois cases donne 80 kt : elle oublie que le tronçon le plus long est le plus venté. Trouver 75 kt, c’est commencer le trajet par la case ouest.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The wind comes from 270° and the aeroplane goes towards 270°: the whole wind is a headwind. The chart shows 100 kt in the east, 80 kt in the centre and 60 kt in the west. Weighted average: (500 × 100 + 250 × 80 + 250 × 60) ÷ 1,000 = 85 kt. The simple mean of the three boxes gives 80 kt: it forgets that the longest leg is the windiest. Finding 75 kt means starting the flight in the western box.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(500*100+250*80+250*60)/1000",
+        "value": 85,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C03",
+      "concept_title": "Les prévisions en points de grille",
+      "level": 1,
+      "question": "La prévision numérique du temps repose sur une grille à trois dimensions. Quelles sont ces dimensions ?",
+      "question_en": "Numerical weather prediction relies on a three-dimensional grid. What are these dimensions?",
+      "options": [
+        "Température, humidité, et vitesse du vent",
+        "Latitude, longitude, et altitude ou pression",
+        "Latitude, longitude, et heure de validité",
+        "Température, humidité, et altitude ou pression"
+      ],
+      "options_en": [
+        "Temperature, humidity, and wind speed",
+        "Latitude, longitude, and height or pressure",
+        "Latitude, longitude, and time of validity",
+        "Temperature, humidity, and height or pressure"
+      ],
+      "correct_answer": "Latitude, longitude, et altitude ou pression",
+      "explanation": "La grille situe chaque point dans l’espace : deux coordonnées horizontales, latitude et longitude, et une verticale, altitude ou pression. La température, l’humidité et le vent ne sont pas des dimensions : ce sont les valeurs calculées à chaque point. L’heure de validité accompagne chaque jeu de données, mais elle ne remplace pas la verticale.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The grid locates each point in space: two horizontal coordinates, latitude and longitude, and a vertical one, height or pressure. Temperature, humidity and wind are not dimensions: they are the values calculated at each point. The time of validity goes with each dataset, but it does not replace the vertical.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C03",
+      "concept_title": "Les prévisions en points de grille",
+      "level": 2,
+      "question": "Un exploitant reçoit les prévisions mondiales en points de grille des WAFC. Outre le vent, la température et l’humidité, quel groupe de données y trouve-t-il ?",
+      "question_en": "An operator receives the global gridded forecasts from the WAFCs. Besides wind, temperature and humidity, which group of data does it find there?",
+      "options": [
+        "Tropopause, vent maximal, Cb, givrage, turbulence",
+        "QNH, vent de surface, point de rosée, Cb, givrage",
+        "Plafond, visibilité, QNH, Cb, état de la piste",
+        "Tropopause, plafond, RVR, vent de surface, rafales"
+      ],
+      "options_en": [
+        "Tropopause, maximum wind, Cb, icing, turbulence",
+        "QNH, surface wind, dew point, Cb, icing",
+        "Ceiling, visibility, QNH, Cb, runway condition",
+        "Tropopause, ceiling, RVR, surface wind, gusts"
+      ],
+      "correct_answer": "Tropopause, vent maximal, Cb, givrage, turbulence",
+      "explanation": "Les WAFC travaillent pour la phase de route : ils fournissent aussi le niveau et la température de la tropopause, le vent maximal, les Cb, le givrage et la turbulence. Plafond, visibilité, RVR, QNH et vent de surface décrivent un aérodrome : on les trouve dans les METAR et, pour une partie, dans les TAF.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The WAFCs work for the en-route phase: they also supply the level and temperature of the tropopause, the maximum wind, Cb, icing and turbulence. Ceiling, visibility, RVR, QNH and surface wind describe an aerodrome: they are found in METARs and, for some of them, in TAFs.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.04.02",
+        "050.10.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.04.02, 050.10.02.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C03",
+      "concept_title": "Les prévisions en points de grille",
+      "level": 2,
+      "question": "Un écran de bord affiche la turbulence prévue en points de grille et, par-dessus, des comptes rendus récents d’avions. Une zone est prévue turbulente, mais aucun avion n’y a rien signalé. Que conclure ?",
+      "question_en": "A flight deck display shows the gridded turbulence forecast and, on top of it, recent reports from aircraft. An area is forecast to be turbulent, but no aircraft has reported anything there. What can be concluded?",
+      "options": [
+        "Le danger reste possible : la zone n’a peut-être pas été traversée",
+        "La prévision est confirmée : le silence vaut un compte rendu",
+        "Le danger est écarté : un avion signale chaque zone qu’il traverse",
+        "La prévision est périmée : un compte rendu remplace la grille"
+      ],
+      "options_en": [
+        "The hazard remains possible: the area may not have been crossed",
+        "The forecast is confirmed: silence is worth a report",
+        "The hazard is ruled out: an aircraft reports each area it crosses",
+        "The forecast is out of date: a report replaces the grid"
+      ],
+      "correct_answer": "Le danger reste possible : la zone n’a peut-être pas été traversée",
+      "explanation": "La fusion rapproche deux informations différentes : une prévision qui couvre toute la zone, et des observations réelles limitées à un lieu et une heure. Sans compte rendu, on ne sait rien de plus : la prévision n’est ni confirmée ni démentie. L’équipage garde la zone en tête, prépare la cabine et cherche un compte rendu plus proche de sa route.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "Merging brings together two different kinds of information: a forecast that covers the whole area, and real observations limited to one place and one time. Without a report nothing more is known: the forecast is neither confirmed nor contradicted. The crew keeps the area in mind, prepares the cabin and looks for a report closer to its route.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.02.04.04",
+        "050.10.02.04.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.02.04.04, 050.10.02.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_132_C04",
+      "concept_title": "L’avis de cyclone tropical",
+      "level": 2,
+      "question": "Voici un extrait d’avis de cyclone tropical :\nTC ADVISORY\nOBS PSN: 10/0600Z S1530 E06200\nC: 980HPA\nMAX WIND: 60KT\nFCST PSN +6 HR: 10/1200Z S1700 E06200\nFCST MAX WIND +6 HR: 70KT\nQuels sont le déplacement prévu et l’évolution du cyclone ?",
+      "question_en": "Here is an extract from a tropical cyclone advisory:\nTC ADVISORY\nOBS PSN: 10/0600Z S1530 E06200\nC: 980HPA\nMAX WIND: 60KT\nFCST PSN +6 HR: 10/1200Z S1700 E06200\nFCST MAX WIND +6 HR: 70KT\nWhat are the forecast movement and the change in intensity of the cyclone?",
+      "options": [
+        "Vers le sud à 28 kt, il se renforce",
+        "Vers le sud à 15 kt, il faiblit",
+        "Vers le sud à 15 kt, il se renforce",
+        "Vers le nord à 15 kt, il faiblit"
+      ],
+      "options_en": [
+        "Southwards at 28 kt, intensifying",
+        "Southwards at 15 kt, weakening",
+        "Southwards at 15 kt, intensifying",
+        "Northwards at 15 kt, weakening"
+      ],
+      "correct_answer": "Vers le sud à 15 kt, il se renforce",
+      "explanation": "Le centre passe de 15° 30' sud à 17° 00' sud, à la même longitude : 1° 30' de latitude, soit 90 NM en 6 h, donc 15 kt. La latitude sud augmente : il va vers le sud. Le vent maximal passe de 60 à 70 kt : il se renforce. Trouver 28 kt, c’est soustraire 1530 de 1700 comme des nombres décimaux, ce qui donne 170 au lieu de 90 minutes.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The centre goes from 15° 30' south to 17° 00' south at the same longitude: 1° 30' of latitude, that is 90 NM in 6 h, hence 15 kt. The southern latitude increases: it moves southwards. The maximum wind goes from 60 to 70 kt: it is intensifying. Finding 28 kt means subtracting 1530 from 1700 as decimal numbers, which gives 170 instead of 90 minutes.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "check": {
+        "expr": "90/6",
+        "value": 15,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C04",
+      "concept_title": "L’avis de cyclone tropical",
+      "level": 3,
+      "question": "L’annexe résume un avis graphique, position observée le 10 à 06 h UTC. Les nombres indiquent les heures écoulées depuis cette observation. L’étendue du vent d’au moins 34 kt reste la même. Quand ce vent atteint-il l’aérodrome P ?\n\n![Annexe : avis de cyclone tropical sous forme graphique, simplifié](/illustrations/quiz-pro-050-132-f4.svg)",
+      "question_en": "The appendix summarises a graphical advisory, position observed on the 10th at 06 UTC. The numbers give the hours elapsed since that observation. The extent of the wind of 34 kt or more stays the same. When does this wind reach aerodrome P?\n\n![Appendix: tropical cyclone advisory in graphical form, simplified](/illustrations/en/quiz-pro-050-132-f4.svg)",
+      "options": [
+        "Le 11 à 06 h UTC",
+        "Le 11 à 12 h UTC",
+        "Le 11 à 00 h UTC",
+        "Le 10 à 18 h UTC"
+      ],
+      "options_en": [
+        "On the 11th at 06 UTC",
+        "On the 11th at 12 UTC",
+        "On the 11th at 00 UTC",
+        "On the 10th at 18 UTC"
+      ],
+      "correct_answer": "Le 11 à 00 h UTC",
+      "explanation": "Le contour de 34 kt s’étend à 2° de latitude du centre, soit 120 NM. L’aérodrome est à 19° sud : il est atteint quand le centre arrive à 17° sud, à +18 h, donc le 11 à 00 h UTC. À +24 h, le centre n’est plus qu’à 60 NM et le vent fort souffle depuis 6 h. À +30 h, au même rythme, c’est le centre lui-même qui arrive : trop tard pour évacuer l’avion.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The 34 kt contour extends 2° of latitude from the centre, that is 120 NM. The aerodrome is at 19° south: it is reached when the centre arrives at 17° south, at +18 h, hence on the 11th at 00 UTC. At +24 h the centre is only 60 NM away and the strong wind has been blowing for 6 h. At +30 h, at the same rate, the centre itself arrives: too late to move the aeroplane.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "check": {
+        "expr": "6+18-24",
+        "value": 0,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_132_C05",
+      "concept_title": "Le VOLMET en HF",
+      "level": 1,
+      "question": "Selon l’annexe 3 de l’OACI, que contient une émission VOLMET à heure fixe, en général transmise en HF ?",
+      "question_en": "According to ICAO Annex 3, what does a scheduled VOLMET broadcast, normally transmitted on HF, contain?",
+      "options": [
+        "METAR et SPECI et, selon accord régional, NOTAM et SNOWTAM",
+        "METAR et SPECI et, selon accord régional, TAF et SIGMET",
+        "ATIS d’un seul aérodrome et, selon accord régional, son TAF",
+        "Cartes de temps significatif et, selon accord régional, GAMET"
+      ],
+      "options_en": [
+        "METAR and SPECI and, by regional agreement, NOTAM and SNOWTAM",
+        "METAR and SPECI and, by regional agreement, TAF and SIGMET",
+        "ATIS of a single aerodrome and, by regional agreement, its TAF",
+        "Significant weather charts and, by regional agreement, GAMET"
+      ],
+      "correct_answer": "METAR et SPECI et, selon accord régional, TAF et SIGMET",
+      "explanation": "L’émission à heure fixe donne les METAR et SPECI d’une liste d’aérodromes, avec la tendance si elle existe. Un accord régional de navigation aérienne peut y ajouter des TAF et des SIGMET. Les NOTAM et les SNOWTAM relèvent de l’information aéronautique, pas du VOLMET. Une carte ne se transmet pas en phonie, et l’ATIS sert un seul aérodrome, en général en VHF.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "The scheduled broadcast gives the METARs and SPECIs of a list of aerodromes, with the trend where it exists. A regional air navigation agreement may add TAFs and SIGMETs. NOTAMs and SNOWTAMs belong to aeronautical information, not to VOLMET. A chart is not transmitted by voice, and the ATIS serves a single aerodrome, normally on VHF.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.02.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "11.5.2"
+    },
+    {
+      "concept_id": "ATPL_050_132_C05",
+      "concept_title": "Le VOLMET en HF",
+      "level": 2,
+      "question": "À 900 NM de toute côte, un équipage sans liaison de données veut les METAR de ses dégagements. Quelle émission peut-il recevoir, et comment fonctionne-t-elle ?",
+      "question_en": "At 900 NM from any coast, a crew without data link wants the METARs of its alternates. Which broadcast can it receive, and how does it work?",
+      "options": [
+        "Le VOLMET HF, émis à des minutes fixées de chaque heure",
+        "Le VOLMET VHF, répété sans interruption depuis la côte",
+        "Le VOLMET VHF, émis à des minutes fixées de chaque heure",
+        "Le VOLMET HF, émis quand un équipage le demande"
+      ],
+      "options_en": [
+        "HF VOLMET, broadcast at fixed minutes of each hour",
+        "VHF VOLMET, repeated without interruption from the coast",
+        "VHF VOLMET, broadcast at fixed minutes of each hour",
+        "HF VOLMET, broadcast when a crew requests it"
+      ],
+      "correct_answer": "Le VOLMET HF, émis à des minutes fixées de chaque heure",
+      "explanation": "À 900 NM, l’avion est hors de portée de la VHF, qui atteint environ 200 NM en croisière. La HF se réfléchit sur l’ionosphère et franchit des milliers de milles. Le VOLMET HF est émis à heure fixe : l’équipage cherche la fréquence et la minute dans sa documentation. C’est une diffusion pour tous ; une demande individuelle passe par le service d’information de vol.\n\n![Grille 3D de l’atmosphère, route d’un avion et écran qui réunit prévision et compte rendu](/illustrations/pro-050-132.svg)",
+      "explanation_en": "At 900 NM the aeroplane is out of range of VHF, which reaches about 200 NM in cruise. HF is reflected by the ionosphere and covers thousands of miles. HF VOLMET is a scheduled broadcast: the crew looks up the frequency and the minute in its documentation. It is a broadcast for everyone; an individual request goes through the flight information service.\n\n![3D grid of the atmosphere, route of an aeroplane and display joining forecast and report](/illustrations/en/pro-050-132.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.02.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "11.5.2"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-050-132-f1.svg",
+      "alt": "Annexe : carte d’altitude à 300 hPa avec deux points P et Q",
+      "alt_en": "Appendix: 300 hPa upper-air chart with two points P and Q",
+      "kind": "contour",
+      "params": {
+        "level": "300 hPa",
+        "lines": [
+          {
+            "h": 936,
+            "pts": [
+              [
+                0,
+                8
+              ],
+              [
+                20,
+                9
+              ],
+              [
+                40,
+                11
+              ],
+              [
+                60,
+                10
+              ],
+              [
+                80,
+                8
+              ],
+              [
+                100,
+                7
+              ]
+            ]
+          },
+          {
+            "h": 924,
+            "pts": [
+              [
+                0,
+                20
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                40,
+                18
+              ],
+              [
+                60,
+                17
+              ],
+              [
+                80,
+                19
+              ],
+              [
+                100,
+                20
+              ]
+            ]
+          },
+          {
+            "h": 912,
+            "pts": [
+              [
+                0,
+                32
+              ],
+              [
+                20,
+                31
+              ],
+              [
+                40,
+                25
+              ],
+              [
+                60,
+                23.5
+              ],
+              [
+                80,
+                29
+              ],
+              [
+                100,
+                32
+              ]
+            ]
+          },
+          {
+            "h": 900,
+            "pts": [
+              [
+                0,
+                44
+              ],
+              [
+                20,
+                42
+              ],
+              [
+                40,
+                32
+              ],
+              [
+                60,
+                30
+              ],
+              [
+                80,
+                40
+              ],
+              [
+                100,
+                44
+              ]
+            ]
+          },
+          {
+            "h": 888,
+            "pts": [
+              [
+                0,
+                55
+              ],
+              [
+                20,
+                53
+              ],
+              [
+                40,
+                39.5
+              ],
+              [
+                60,
+                37
+              ],
+              [
+                80,
+                50
+              ],
+              [
+                100,
+                55
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            51,
+            26.5
+          ],
+          "Q": [
+            88,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-050-132-f2.svg",
+      "alt": "Annexe : carte prévue de vent et de température au FL 390, en quatre cases",
+      "alt_en": "Appendix: forecast wind and temperature chart at FL 390, in four boxes",
+      "kind": "wintem",
+      "params": {
+        "level": "FL 390",
+        "cells": [
+          [
+            {
+              "dir": 320,
+              "kt": 85,
+              "t": -60
+            },
+            {
+              "dir": 310,
+              "kt": 70,
+              "t": -58
+            }
+          ],
+          [
+            {
+              "dir": 290,
+              "kt": 110,
+              "t": -55
+            },
+            {
+              "dir": 280,
+              "kt": 95,
+              "t": -53
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-050-132-f3.svg",
+      "alt": "Annexe : carte prévue de vent et de température au FL 340, en trois cases",
+      "alt_en": "Appendix: forecast wind and temperature chart at FL 340, in three boxes",
+      "kind": "wintem",
+      "params": {
+        "level": "FL 340",
+        "cells": [
+          [
+            {
+              "dir": 270,
+              "kt": 60,
+              "t": -50
+            },
+            {
+              "dir": 270,
+              "kt": 80,
+              "t": -52
+            },
+            {
+              "dir": 270,
+              "kt": 100,
+              "t": -54
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-050-132-f4.svg",
+      "alt": "Annexe : avis de cyclone tropical sous forme graphique, simplifié",
+      "alt_en": "Appendix: tropical cyclone advisory in graphical form, simplified",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Longitude est (°)",
+          "label_en": "Longitude east (°)",
+          "min": 54,
+          "max": 70,
+          "step": 2
+        },
+        "y": {
+          "label": "Latitude (°, sud négatif)",
+          "label_en": "Latitude (°, south negative)",
+          "min": -21,
+          "max": -11,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Trajectoire prévue",
+            "label_en": "Forecast track",
+            "pts": [
+              [
+                62,
+                -14
+              ],
+              [
+                62,
+                -15
+              ],
+              [
+                62,
+                -16
+              ],
+              [
+                62,
+                -17
+              ],
+              [
+                62,
+                -18
+              ]
+            ]
+          },
+          {
+            "label": "Vent d’au moins 34 kt",
+            "label_en": "Wind of 34 kt or more",
+            "pts": [
+              [
+                62.0,
+                -12.0
+              ],
+              [
+                62.7,
+                -12.12
+              ],
+              [
+                63.32,
+                -12.47
+              ],
+              [
+                63.79,
+                -13.0
+              ],
+              [
+                64.03,
+                -13.65
+              ],
+              [
+                64.03,
+                -14.35
+              ],
+              [
+                63.79,
+                -15.0
+              ],
+              [
+                63.32,
+                -15.53
+              ],
+              [
+                62.7,
+                -15.88
+              ],
+              [
+                62.0,
+                -16.0
+              ],
+              [
+                61.3,
+                -15.88
+              ],
+              [
+                60.68,
+                -15.53
+              ],
+              [
+                60.21,
+                -15.0
+              ],
+              [
+                59.97,
+                -14.35
+              ],
+              [
+                59.97,
+                -13.65
+              ],
+              [
+                60.21,
+                -13.0
+              ],
+              [
+                60.68,
+                -12.47
+              ],
+              [
+                61.3,
+                -12.12
+              ],
+              [
+                62.0,
+                -12.0
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "0": [
+            62,
+            -14
+          ],
+          "6": [
+            62,
+            -15
+          ],
+          "12": [
+            62,
+            -16
+          ],
+          "18": [
+            62,
+            -17
+          ],
+          "24": [
+            62,
+            -18
+          ],
+          "P": [
+            62,
+            -19
+          ]
+        }
+      }
+    }
+  ]
+}

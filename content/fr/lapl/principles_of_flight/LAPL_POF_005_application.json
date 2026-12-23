@@ -1,0 +1,804 @@
+{
+  "metadata": {
+    "module_id": "LAPL_POF_005",
+    "program": "LAPL",
+    "subject": "Principles of Flight",
+    "chapter_title": "Coefficients, tourbillons marginaux et traînées",
+    "chapter_title_en": "Coefficients, wing-tip vortices and drag",
+    "learning_objective": "Utiliser les formules de portance et de traînée, expliquer la traînée induite et la turbulence de sillage, et lire la courbe de traînée en fonction de la vitesse.",
+    "learning_objective_en": "Use the lift and drag formulas, explain induced drag and wake turbulence, and read the curve of drag against speed.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "principles_of_flight"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — AIM, turbulence de sillage",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-pof-005.svg",
+      "alt": "Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.",
+      "alt_en": "Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.",
+      "title": "Des tourbillons marginaux à la traînée induite",
+      "title_en": "From wing-tip vortices to induced drag",
+      "subtitle": "Avion vu de l’arrière, en palier",
+      "subtitle_en": "Aeroplane seen from behind, in level flight"
+    },
+    "exam_subject": "principles_of_flight",
+    "coverage_status": "partial",
+    "teaching_order": 3,
+    "derived_from": "PPL_POF_005",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_POF_005_C01",
+      "title": "Les formules de portance et de traînée",
+      "title_en": "The lift and drag formulas",
+      "content": "![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)\n\nCes formules montrent ce que le pilote peut changer (vitesse, incidence, volets) et ce qu’il subit (masse volumique de l’air).\n\n### Les deux formules\n\n- Portance : **Rz = ½ × ρ × V² × S × Cz**\n- Traînée : **Rx = ½ × ρ × V² × S × Cx**\n\n| Terme | Sens | Unité |\n|---|---|---|\n| Rz, Rx | portance, traînée (en anglais L, D) | N |\n| ρ | masse volumique de l’air | kg/m³ |\n| V | vitesse propre (Vp, TAS) | m/s |\n| S | surface alaire | m² |\n| Cz, Cx | coefficients (en anglais CL, CD) | sans unité |\n\nLe groupe ½ × ρ × V² est la pression dynamique. À incidence constante, les deux forces varient donc comme le carré de la vitesse.\n\n### Ce que contiennent Cz et Cx\n\nLes **coefficients** résument l’effet de la forme de l’avion et de son incidence. Sortir les volets change la forme, tirer sur le manche change l’incidence : dans les deux cas, Cz et Cx changent. La vitesse, la surface et la masse volumique ont déjà leur place dans la formule. La masse n’y figure pas : elle fixe la portance nécessaire en palier.\n\nEn palier, la portance reste égale au poids, à toute vitesse. Si l’avion accélère, Cz doit diminuer : le pilote réduit l’incidence. Cz varie alors comme 1 ÷ V².\n\nEn altitude, à la même incidence, tout dépend de la vitesse que l’on garde :\n\n- à même vitesse indiquée (Vi, IAS), la pression dynamique est la même, donc la portance aussi ;\n- à même Vp, ρ est plus faible, donc la portance aussi.\n\n### Exemple résolu\n\nAvion de 1 100 kg en palier, S = 17 m², V = 55 m/s, ρ = 1,225 kg/m³, g = 9,81 m/s².\n\n- Poids : 1 100 × 9,81 = 10 791 N.\n- ½ × 1,225 × 55² × 17 ≈ 31 498 N.\n- Cz = 10 791 ÷ 31 498 ≈ 0,34.\n\nPiège : la force est le poids en newtons, pas la masse en kilogrammes ; la vitesse entre en m/s, pas en nœuds. Les oublis classiques sont le ½ et le carré.\n\n**À retenir**\n\n- Portance et traînée varient comme V², et en proportion de ρ et de S.\n- Cz et Cx dépendent de la forme et de l’incidence.\n- En palier, accélérer demande un Cz plus faible, pas une portance plus forte.",
+      "content_en": "![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)\n\nThese formulas show what the pilot can change (speed, angle of attack, flaps) and what has to be accepted (air density).\n\n### The two formulas\n\n- Lift: **L = ½ × ρ × V² × S × CL**\n- Drag: **D = ½ × ρ × V² × S × CD**\n\n| Term | Meaning | Unit |\n|---|---|---|\n| L, D | lift, drag (Rz, Rx in French) | N |\n| ρ | air density | kg/m³ |\n| V | true airspeed (TAS) | m/s |\n| S | wing area | m² |\n| CL, CD | coefficients (Cz, Cx in French) | no unit |\n\nThe group ½ × ρ × V² is dynamic pressure. At a constant angle of attack, both forces therefore vary with the square of speed.\n\n### What CL and CD contain\n\nThe **coefficients** sum up the effect of the shape of the aeroplane and of its angle of attack. Extending the flaps changes the shape, pulling on the stick changes the angle of attack: in both cases, CL and CD change. Speed, area and density already have their own place in the formula. Mass does not appear in it: it sets the lift needed in level flight.\n\nIn level flight, lift stays equal to weight, at any speed. If the aeroplane accelerates, CL must decrease: the pilot reduces the angle of attack. CL then varies as 1 ÷ V².\n\nAt altitude, at the same angle of attack, everything depends on the speed that is kept:\n\n- at the same indicated airspeed (IAS), dynamic pressure is the same, and so is lift;\n- at the same TAS, ρ is lower, and so is lift.\n\n### Worked example\n\nAeroplane of 1,100 kg in level flight, S = 17 m², V = 55 m/s, ρ = 1.225 kg/m³, g = 9.81 m/s².\n\n- Weight: 1,100 × 9.81 = 10,791 N.\n- ½ × 1.225 × 55² × 17 ≈ 31,498 N.\n- CL = 10,791 ÷ 31,498 ≈ 0.34.\n\nTrap: the force is the weight in newtons, not the mass in kilograms; speed is entered in m/s, not in knots. The classic omissions are the ½ and the square.\n\n**Key points**\n\n- Lift and drag vary with V², and in proportion to ρ and S.\n- CL and CD depend on shape and angle of attack.\n- In level flight, accelerating requires a lower CL, not more lift.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "POF.05"
+      ],
+      "learning_objective": "Les formules de portance et de traînée",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C02",
+      "title": "Tourbillons marginaux, déflexion et traînée induite",
+      "title_en": "Wing-tip vortices, downwash and induced drag",
+      "content": "Quand l’avion ralentit, c’est la traînée induite qui oblige à remettre de la puissance. Elle vient de la portance elle-même.\n\n### L’écoulement tridimensionnel\n\nLa pression est plus forte sous l’aile que sur l’extrados. Aux extrémités, l’air contourne donc le saumon, de l’intrados vers l’extrados. Les filets d’air dévient ainsi en envergure : vers les extrémités sous l’aile, vers le fuselage sur l’extrados. Derrière l’aile, l’air s’enroule en deux **tourbillons marginaux** (wing-tip vortices). Vu de l’arrière, celui de gauche tourne dans le sens des aiguilles d’une montre, celui de droite dans l’autre sens : l’air descend entre les deux et monte à l’extérieur (upwash).\n\n### De la déflexion à la traînée induite\n\n- Ces tourbillons entraînent vers le bas l’air qui passe sur l’aile : c’est la **déflexion** (downwash).\n- L’aile reçoit un vent relatif local incliné vers le bas. Son **incidence effective** est plus faible que l’incidence mesurée loin devant l’avion ; l’écart est l’**incidence induite**.\n- La portance est perpendiculaire à ce vent local : elle s’incline vers l’arrière. Sa composante vers l’arrière est la **traînée induite** (induced drag).\n\n### Ce qui la fait varier\n\n- **Cz** : le Cx induit est proportionnel à Cz².\n- **Allongement** : le Cx induit lui est inversement proportionnel. À surface égale, une aile longue traîne moins : les tourbillons des extrémités en perturbent une plus petite part.\n- **Vitesse** : en palier, la traînée induite varie comme 1 ÷ V². Exemple : à vitesse doublée, le Cz est divisé par 4, donc le Cx induit par 16. La pression dynamique étant multipliée par 4, la traînée induite est divisée par 4.\n- **Masse** : à vitesse égale, elle varie comme le carré du poids. Exemple : 10 % de masse en plus donnent 1,1² = 1,21, soit 21 % de traînée induite en plus.\n\nPour la réduire, on augmente l’envergure ou on ajoute des **winglets**, ailettes relevées en bout d’aile qui affaiblissent les tourbillons. La forme en plan compte aussi : à allongement égal, l’aile **elliptique** a la traînée induite la plus faible, et une aile effilée s’en approche. Polir le revêtement ou caréner le train agit sur la traînée parasite, pas sur elle.\n\nPiège : la traînée induite est la plus forte à basse vitesse, quand l’incidence et le Cz sont élevés.\n\n**À retenir**\n\n- La différence de pression crée les tourbillons, donc la déflexion, donc la traînée induite.\n- Elle augmente avec le Cz et la masse ; elle diminue avec la vitesse et l’allongement.",
+      "content_en": "When the aeroplane slows down, it is induced drag that makes more power necessary. It comes from lift itself.\n\n### Three-dimensional flow\n\nPressure is higher under the wing than over the upper surface. At the tips, the air therefore flows round the wing tip, from the lower to the upper surface. The streamlines thus drift along the span: towards the tips under the wing, towards the fuselage over the upper surface. Behind the wing, the air rolls up into two **wing-tip vortices**. Seen from behind, the left one turns clockwise, the right one the other way: the air moves down between them and up outside them (upwash).\n\n### From downwash to induced drag\n\n- These vortices drag downwards the air that passes over the wing: this is the **downwash**.\n- The wing meets a local relative airflow that slopes downwards. Its **effective angle of attack** is lower than the angle of attack measured far ahead of the aeroplane; the difference is the **induced angle of attack**.\n- Lift is perpendicular to this local airflow: it tilts rearwards. Its rearward component is **induced drag**.\n\n### What makes it vary\n\n- **CL**: the induced CD is proportional to CL².\n- **Aspect ratio**: the induced CD is inversely proportional to it. For the same area, a long wing produces less drag: the tip vortices disturb a smaller share of it.\n- **Speed**: in level flight, induced drag varies as 1 ÷ V². Example: at twice the speed, CL is divided by 4, so the induced CD is divided by 16. As dynamic pressure is multiplied by 4, induced drag is divided by 4.\n- **Mass**: at the same speed, it varies with the square of weight. Example: 10% more mass gives 1.1² = 1.21, that is 21% more induced drag.\n\nTo reduce it, the span is increased or **winglets** are added, small upturned surfaces at the wing tips that weaken the vortices. Planform matters too: for the same aspect ratio, the **elliptical** wing has the lowest induced drag, and a tapered wing comes close to it. Polishing the skin or fairing the landing gear acts on parasite drag, not on induced drag.\n\nTrap: induced drag is greatest at low speed, when angle of attack and CL are high.\n\n**Key points**\n\n- The pressure difference creates the vortices, hence the downwash, hence induced drag.\n- It increases with CL and mass; it decreases with speed and aspect ratio.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "POF.06"
+      ],
+      "learning_objective": "Tourbillons marginaux, déflexion et traînée induite",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C03",
+      "title": "La turbulence de sillage",
+      "title_en": "Wake turbulence",
+      "content": "Derrière un avion plus lourd, les tourbillons marginaux peuvent faire rouler un avion léger plus fort que ses ailerons ne peuvent le contrer. Il faut savoir où ils se trouvent.\n\n### Origine\n\nLa **turbulence de sillage** (wake turbulence) est faite surtout des tourbillons marginaux. Elle naît avec la portance : elle commence à la rotation et cesse au toucher des roues. Le souffle des hélices et des réacteurs est un autre phénomène.\n\n### Ce qui la renforce\n\n- Avion **lourd** : il faut plus de portance.\n- Avion **lent** : le Cz est plus élevé.\n- Avion **lisse**, volets rentrés : la portance s’étend jusqu’aux extrémités. Volets sortis, elle se concentre près du fuselage et les tourbillons se désorganisent plus vite.\n\nLe cas le plus défavorable réunit les trois : lourd, lent, lisse.\n\n### Déplacement et durée\n\n- En vol, les tourbillons descendent sous la trajectoire, de plusieurs centaines de pieds par minute.\n- Près du sol, ils s’écartent de part et d’autre à quelques nœuds. Un léger vent de travers peut maintenir l’un d’eux au-dessus de la piste.\n- Par air calme, ils persistent quelques minutes. Un vent fort ou un air agité les détruit plus vite.\n\nIls sont invisibles. On les évite en restant au-dessus de la trajectoire de l’avion qui précède. Derrière un avion lourd qui décolle, on s’envole avant son point de rotation. Derrière un avion lourd qui se pose, on touche après son point de toucher.\n\nPiège : l’air calme rassure, mais c’est lui qui conserve le mieux les tourbillons.\n\n**À retenir**\n\n- Lourd, lent, lisse : sillage le plus intense.\n- Les tourbillons descendent sous la trajectoire et durent quelques minutes.",
+      "content_en": "Behind a heavier aeroplane, the wing-tip vortices can roll a light aeroplane more strongly than its ailerons can counter. It is necessary to know where they are.\n\n### Origin\n\n**Wake turbulence** is made up mainly of the wing-tip vortices. It is born with lift: it begins at rotation and ends at touchdown. The blast from propellers and jet engines is another phenomenon.\n\n### What makes it stronger\n\n- **Heavy** aeroplane: more lift is needed.\n- **Slow** aeroplane: CL is higher.\n- **Clean** aeroplane, flaps up: lift extends as far as the tips. With flaps down, it is concentrated near the fuselage and the vortices break up sooner.\n\nThe most unfavourable case combines all three: heavy, slow, clean.\n\n### Movement and duration\n\n- In flight, the vortices sink below the flight path, at several hundred feet per minute.\n- Near the ground, they move apart on either side at a few knots. A light crosswind can hold one of them over the runway.\n- In calm air, they last a few minutes. Strong wind or rough air destroys them sooner.\n\nThey are invisible. They are avoided by staying above the flight path of the aeroplane ahead. Behind a heavy aeroplane taking off, lift-off is made before its rotation point. Behind a heavy aeroplane landing, touchdown is made beyond its touchdown point.\n\nTrap: calm air is reassuring, but it is what preserves the vortices best.\n\n**Key points**\n\n- Heavy, slow, clean: strongest wake.\n- The vortices sink below the flight path and last a few minutes.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "POF.06"
+      ],
+      "learning_objective": "La turbulence de sillage",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C04",
+      "title": "La traînée parasite",
+      "title_en": "Parasite drag",
+      "content": "À grande vitesse, c’est la traînée parasite qui limite la vitesse maximale et fait grimper la consommation.\n\n### Trois origines\n\nLa **traînée parasite** (parasite drag) réunit les traînées qui ne viennent pas de la portance.\n\n- **Traînée de forme** (form drag) : la pression est plus forte à l’avant d’un corps qu’à l’arrière, où l’écoulement se décolle. On la réduit par des formes fuselées et des carénages.\n- **Traînée de frottement** (skin friction drag) : l’air est visqueux et frotte sur le revêtement. On la réduit par une surface lisse et propre.\n- **Traînée d’interférence** (interference drag) : à la jonction de deux éléments, comme l’aile et le fuselage, les écoulements se rencontrent et se gênent. L’ensemble traîne plus que la somme des éléments pris séparément. On la réduit par des raccords arrondis.\n\n### Effet de la vitesse\n\nÀ configuration égale, la traînée parasite varie comme V². En palier, la traînée induite varie comme 1 ÷ V² : les deux évoluent en sens inverse.\n\nExemple : à 80 kt, un avion subit 400 N de traînée parasite et 600 N de traînée induite. À 120 kt, la vitesse est multipliée par 1,5, donc son carré par 2,25.\n\n- Traînée parasite : 400 × 2,25 = 900 N.\n- Traînée induite : 600 ÷ 2,25 ≈ 267 N.\n- Total : environ 1 167 N, contre 1 000 N à 80 kt.\n\nPiège : la traînée totale ne varie pas comme V². Il faut calculer chaque partie séparément, puis additionner.\n\n**À retenir**\n\n- Traînée parasite = forme + frottement + interférence.\n- Quand la vitesse augmente en palier, la traînée parasite augmente et la traînée induite diminue.",
+      "content_en": "At high speed, it is parasite drag that limits maximum speed and drives up fuel consumption.\n\n### Three origins\n\n**Parasite drag** groups together the forms of drag that do not come from lift.\n\n- **Form drag**: pressure is higher at the front of a body than at the rear, where the flow separates. It is reduced by streamlined shapes and fairings.\n- **Skin friction drag**: air is viscous and rubs against the skin. It is reduced by a smooth, clean surface.\n- **Interference drag**: at the junction of two parts, such as the wing and the fuselage, the airflows meet and disturb each other. The whole produces more drag than the sum of the parts taken separately. It is reduced by rounded fillets.\n\n### Effect of speed\n\nIn the same configuration, parasite drag varies with V². In level flight, induced drag varies as 1 ÷ V²: the two change in opposite directions.\n\nExample: at 80 kt, an aeroplane has 400 N of parasite drag and 600 N of induced drag. At 120 kt, speed is multiplied by 1.5, hence its square by 2.25.\n\n- Parasite drag: 400 × 2.25 = 900 N.\n- Induced drag: 600 ÷ 2.25 ≈ 267 N.\n- Total: about 1,167 N, against 1,000 N at 80 kt.\n\nTrap: total drag does not vary with V². Each part must be calculated separately, then added.\n\n**Key points**\n\n- Parasite drag = form + friction + interference.\n- When speed increases in level flight, parasite drag increases and induced drag decreases.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "POF.07"
+      ],
+      "learning_objective": "La traînée parasite",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "title": "La traînée totale et le second régime",
+      "title_en": "Total drag and the back side of the curve",
+      "content": "Cette courbe explique la vitesse de meilleure finesse, et pourquoi voler très lentement demande beaucoup de puissance.\n\n### Une courbe en U\n\n**Traînée totale** = traînée parasite + traînée induite. En palier :\n\n- à basse vitesse, la traînée induite domine ;\n- à grande vitesse, la traînée parasite domine ;\n- entre les deux, la traînée totale passe par un minimum. À cette vitesse, traînée induite et traînée parasite sont égales : chacune fait la moitié du total, et un petit écart de vitesse fait gagner à l’une ce que l’autre perd.\n\n### La finesse\n\n**Finesse** (lift/drag ratio) = portance ÷ traînée = Cz ÷ Cx. En palier, la portance est égale au poids, donc finesse = poids ÷ traînée totale. Elle est maximale là où la traînée totale est minimale.\n\nExemple, sur la figure : les traînées induite et parasite se croisent à 70 kt et 400 N (point A). La traînée totale y vaut 800 N (point B), son minimum. Pour un avion de 9 600 N, la finesse maximale est 9 600 ÷ 800 = 12.\n\n### La polaire\n\nLa **polaire** réunit les deux coefficients sur une seule courbe : Cz en ordonnée, Cx en abscisse. Chaque point correspond à une incidence, de plus en plus grande quand on monte le long de la courbe.\n\n- **Cx minimal** : le point le plus à gauche, à faible incidence. Le Cx n’est jamais nul, car la traînée parasite demeure.\n- **Finesse maximale** : plus la droite menée de l’origine à un point de la courbe est raide, plus Cz ÷ Cx est grand. La plus raide est la **tangente**, qui touche la courbe sans la couper.\n- **Cz max** : le sommet, à l’incidence critique. Au-delà, l’aile est décrochée : Cz diminue et Cx augmente fortement.\n\n| Incidence | Cz | Cx | Cz ÷ Cx |\n|---|---|---|---|\n| 2° | 0,40 | 0,040 | 10 |\n| 4° | 0,60 | 0,050 | 12 |\n| 8° | 1,00 | 0,100 | 10 |\n| 16° | 1,50 | 0,250 | 6 |\n\nDans cet exemple, la finesse est maximale à 4°. Ce n’est ni le Cx le plus faible, ni le Cz le plus fort.\n\n### Le second régime\n\nPuissance nécessaire = traînée × vitesse. Elle est minimale à une vitesse plus faible que celle de la traînée minimale : juste au-dessous de celle-ci, la traînée change à peine alors que la vitesse baisse, donc leur produit baisse encore. À une vitesse encore plus faible, l’avion est au **second régime** : ralentir demande plus de puissance, car la traînée induite augmente très vite.\n\nLa vitesse y est instable : un avion qui ralentit traîne davantage, donc ralentit encore. En courte finale, tirer sur le manche sans ajouter de puissance fait s’enfoncer l’avion.\n\nPiège : pour la finesse, on divise par la traînée totale, pas par la valeur lue au croisement des deux courbes.\n\n**À retenir**\n\n- Traînée minimale : induite = parasite, finesse maximale.\n- Finesse en palier = poids ÷ traînée totale.\n- Polaire : la tangente menée depuis l’origine touche la courbe au point de finesse maximale.\n- Second régime : moins de vitesse demande plus de puissance.\n\n![Traînées induite, parasite et totale d’un avion en palier en fonction de la vitesse ; le minimum de la traînée totale est au-dessus du croisement des deux autres courbes](/illustrations/ppl-pof-005-f2.svg)\n\n![Polaire, Cz en fonction de Cx : Cx minimal à 2°, finesse maximale de 12 à 4°, là où la tangente menée depuis l’origine touche la courbe, Cz max à 16°, puis décrochage.](/illustrations/ppl-pof-005-c1.svg)\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "This curve explains the speed for best glide ratio, and why flying very slowly takes a lot of power.\n\n### A U-shaped curve\n\n**Total drag** = parasite drag + induced drag. In level flight:\n\n- at low speed, induced drag dominates;\n- at high speed, parasite drag dominates;\n- in between, total drag passes through a minimum. At that speed, induced drag and parasite drag are equal: each is half of the total, and a small change of speed gives to one what it takes from the other.\n\n### The lift/drag ratio\n\n**Lift/drag ratio** (“finesse” in French) = lift ÷ drag = CL ÷ CD. In level flight, lift equals weight, so the ratio = weight ÷ total drag. It is greatest where total drag is lowest.\n\nExample, on the figure: induced and parasite drag cross at 70 kt and 400 N (point A). Total drag there is 800 N (point B), its minimum. For an aeroplane of 9,600 N, the maximum ratio is 9,600 ÷ 800 = 12.\n\n### The polar curve\n\nThe **polar curve** brings both coefficients together on a single curve: CL on the vertical axis, CD on the horizontal axis. Each point corresponds to an angle of attack, which increases as the curve is followed upwards.\n\n- **Minimum CD**: the leftmost point, at a small angle of attack. CD is never zero, because parasite drag remains.\n- **Maximum lift/drag ratio**: the steeper the line drawn from the origin to a point on the curve, the greater CL ÷ CD. The steepest one is the **tangent**, which touches the curve without crossing it.\n- **CL max**: the top, at the critical angle of attack. Beyond it, the wing is stalled: CL decreases and CD increases sharply.\n\n| Angle of attack | CL | CD | CL ÷ CD |\n|---|---|---|---|\n| 2° | 0.40 | 0.040 | 10 |\n| 4° | 0.60 | 0.050 | 12 |\n| 8° | 1.00 | 0.100 | 10 |\n| 16° | 1.50 | 0.250 | 6 |\n\nIn this example, the ratio is greatest at 4°. This is neither the lowest CD nor the highest CL.\n\n### The back side of the power curve\n\nPower required = drag × speed. It is lowest at a speed below that of minimum drag: just below the latter, drag hardly changes while speed falls, so their product keeps falling. At an even lower speed, the aeroplane is on the **back side of the power curve** (“second régime” in French): slowing down requires more power, because induced drag increases very quickly.\n\nSpeed is unstable there: an aeroplane that slows down has more drag, so it slows down further. On short final, pulling on the stick without adding power makes the aeroplane sink.\n\nTrap: for the lift/drag ratio, divide by total drag, not by the value read where the two curves cross.\n\n**Key points**\n\n- Minimum drag: induced = parasite, maximum lift/drag ratio.\n- Lift/drag ratio in level flight = weight ÷ total drag.\n- Polar curve: the tangent drawn from the origin touches the curve at the point of maximum lift/drag ratio.\n- Back side of the curve: less speed requires more power.\n\n![Induced, parasite and total drag of an aeroplane in level flight against speed; the minimum of total drag lies above the crossing of the two other curves](/illustrations/en/ppl-pof-005-f2.svg)\n\n![Polar curve, CL against CD: minimum CD at 2°, maximum lift/drag ratio of 12 at 4°, where the tangent drawn from the origin touches the curve, CL max at 16°, then the stall.](/illustrations/en/ppl-pof-005-c1.svg)\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "POF.07"
+      ],
+      "learning_objective": "La traînée totale et le second régime",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_POF_005_C01",
+      "concept_title": "Les formules de portance et de traînée",
+      "level": 1,
+      "question": "Dans la formule Rx = ½ × ρ × V² × S × Cx, le coefficient Cx traduit l’influence :",
+      "question_en": "In the formula D = ½ × ρ × V² × S × CD, the coefficient CD expresses the influence of:",
+      "options": [
+        "de la masse de l’avion et de son centrage",
+        "de la forme de l’avion et de son incidence",
+        "de la vitesse et de la masse volumique de l’air",
+        "de la surface alaire et de l’altitude de vol"
+      ],
+      "options_en": [
+        "the mass of the aeroplane and its centre of gravity",
+        "the shape of the aeroplane and its angle of attack",
+        "the speed and the density of the air",
+        "the wing area and the flight altitude"
+      ],
+      "correct_answer": "de la forme de l’avion et de son incidence",
+      "explanation": "Cx regroupe ce que les autres termes ne disent pas : la forme de l’avion, volets et train compris, et son incidence. La vitesse, la masse volumique et la surface alaire figurent déjà séparément dans la formule ; l’altitude agit par la masse volumique. La masse n’y apparaît pas : elle fixe la portance nécessaire en palier.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "CD groups together what the other terms do not express: the shape of the aeroplane, including flaps and landing gear, and its angle of attack. Speed, density and wing area already appear separately in the formula; altitude acts through density. Mass does not appear in it: it sets the lift needed in level flight.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C01",
+      "concept_title": "Les formules de portance et de traînée",
+      "level": 2,
+      "question": "Un avion en palier passe de 80 kt à 110 kt, à masse et altitude constantes. Une fois stabilisé à 110 kt, par rapport au vol à 80 kt :",
+      "question_en": "An aeroplane in level flight goes from 80 kt to 110 kt, at constant mass and altitude. Once steady at 110 kt, compared with flight at 80 kt:",
+      "options": [
+        "la portance est la même et le Cz est plus faible",
+        "la portance est la même et le Cz est le même",
+        "la portance est plus forte et le Cz est plus faible",
+        "la portance est plus forte et le Cz est le même"
+      ],
+      "options_en": [
+        "lift is the same and CL is lower",
+        "lift is the same and CL is the same",
+        "lift is greater and CL is lower",
+        "lift is greater and CL is the same"
+      ],
+      "correct_answer": "la portance est la même et le Cz est plus faible",
+      "explanation": "En palier stabilisé, la portance équilibre le poids : elle ne change pas. Comme V² augmente, le Cz doit diminuer, ce que le pilote obtient en réduisant l’incidence. Une portance plus forte ferait monter l’avion : l’idée « plus vite, donc plus de portance » ne vaut qu’à incidence constante. Garder le même Cz avec la même portance est impossible à une vitesse plus élevée.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "In steady level flight, lift balances weight: it does not change. As V² increases, CL must decrease, which the pilot achieves by reducing the angle of attack. More lift would make the aeroplane climb: the idea “faster, therefore more lift” holds only at a constant angle of attack. Keeping the same CL with the same lift is impossible at a higher speed.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C01",
+      "concept_title": "Les formules de portance et de traînée",
+      "level": 3,
+      "question": "Un avion de 1 000 kg vole en palier à 50 m/s (97 kt) dans un air de masse volumique 1,225 kg/m³. Sa surface alaire est de 16 m². En prenant g = 9,81 m/s², son Cz est proche de :",
+      "question_en": "An aeroplane of 1,000 kg flies level at 50 m/s (97 kt) in air of density 1.225 kg/m³. Its wing area is 16 m². Taking g = 9.81 m/s², its CL is close to:",
+      "options": [
+        "0,40",
+        "0,11",
+        "0,20",
+        "0,04"
+      ],
+      "options_en": [
+        "0.40",
+        "0.11",
+        "0.20",
+        "0.04"
+      ],
+      "correct_answer": "0,40",
+      "explanation": "En palier, la portance est égale au poids : 1 000 × 9,81 = 9 810 N. Le terme ½ × 1,225 × 50² × 16 vaut 24 500 N, donc Cz = 9 810 ÷ 24 500 ≈ 0,40. Oublier le ½ donne 0,20. Entrer la vitesse en nœuds donne 0,11. Prendre la masse au lieu du poids donne 0,04.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "In level flight, lift equals weight: 1,000 × 9.81 = 9,810 N. The term ½ × 1.225 × 50² × 16 is 24,500 N, so CL = 9,810 ÷ 24,500 ≈ 0.40. Forgetting the ½ gives 0.20. Entering the speed in knots gives 0.11. Using mass instead of weight gives 0.04.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "1000*9.81/(0.5*1.225*50**2*16)",
+        "value": 0.4,
+        "tol": 0.01
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C02",
+      "concept_title": "Tourbillons marginaux, déflexion et traînée induite",
+      "level": 1,
+      "question": "Les tourbillons marginaux d’une aile ont pour origine :",
+      "question_en": "The wing-tip vortices of a wing are caused by:",
+      "options": [
+        "le décollement de l’écoulement au bord de fuite",
+        "la différence de pression entre l’intrados et l’extrados",
+        "le souffle de l’hélice qui atteint l’extrémité de l’aile",
+        "le frottement de l’air sur le revêtement de l’aile"
+      ],
+      "options_en": [
+        "the separation of the airflow at the trailing edge",
+        "the pressure difference between lower and upper surfaces",
+        "the propeller slipstream reaching the end of the wing",
+        "the friction of the air on the skin of the wing"
+      ],
+      "correct_answer": "la différence de pression entre l’intrados et l’extrados",
+      "explanation": "La pression est plus forte sous l’aile que dessus : en bout d’aile, l’air contourne le saumon de l’intrados vers l’extrados et s’enroule. Les tourbillons existent donc dès que l’aile porte, sans décollement et même moteur réduit. Le frottement de l’air sur le revêtement produit une traînée parasite, pas un tourbillon de bout d’aile.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "Pressure is higher under the wing than over it: at the end of the wing, the air flows round the tip from the lower to the upper surface and rolls up. The vortices therefore exist as soon as the wing gives lift, without any separation and even with the engine at idle. The friction of the air on the skin produces parasite drag, not a tip vortex.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C02",
+      "concept_title": "Tourbillons marginaux, déflexion et traînée induite",
+      "level": 2,
+      "question": "La déflexion de l’air vers le bas, due aux tourbillons marginaux, a pour effet :",
+      "question_en": "The downwash caused by the wing-tip vortices has the effect of:",
+      "options": [
+        "d’augmenter l’incidence effective et d’incliner la portance vers l’arrière",
+        "d’augmenter l’incidence effective et d’incliner la portance vers l’avant",
+        "de réduire l’incidence effective et d’incliner la portance vers l’avant",
+        "de réduire l’incidence effective et d’incliner la portance vers l’arrière"
+      ],
+      "options_en": [
+        "increasing the effective angle of attack and tilting lift rearwards",
+        "increasing the effective angle of attack and tilting lift forwards",
+        "reducing the effective angle of attack and tilting lift forwards",
+        "reducing the effective angle of attack and tilting lift rearwards"
+      ],
+      "correct_answer": "de réduire l’incidence effective et d’incliner la portance vers l’arrière",
+      "explanation": "L’air qui aborde l’aile est entraîné vers le bas : l’angle entre la corde et ce vent local diminue. La portance, perpendiculaire au vent local, bascule vers l’arrière ; cette composante vers l’arrière est la traînée induite. Une portance inclinée vers l’avant tirerait l’avion au lieu de le freiner. Un vent local descendant ne peut pas augmenter l’incidence.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The air approaching the wing is drawn downwards: the angle between the chord line and this local airflow decreases. Lift, perpendicular to the local airflow, tilts rearwards; this rearward component is induced drag. Lift tilted forwards would pull the aeroplane instead of slowing it. A local airflow that slopes downwards cannot increase the angle of attack.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C02",
+      "concept_title": "Tourbillons marginaux, déflexion et traînée induite",
+      "level": 2,
+      "question": "Pour un avion de surface alaire et de poids donnés, la modification qui réduit directement la traînée induite est :",
+      "question_en": "For an aeroplane of given wing area and weight, the modification that directly reduces induced drag is:",
+      "options": [
+        "le carénage des roues du train fixe",
+        "le polissage du revêtement de l’aile",
+        "l’augmentation de l’envergure de l’aile",
+        "l’arrondi du raccord entre l’aile et le fuselage"
+      ],
+      "options_en": [
+        "fairing the wheels of the fixed landing gear",
+        "polishing the skin of the wing",
+        "increasing the span of the wing",
+        "rounding the junction between wing and fuselage"
+      ],
+      "correct_answer": "l’augmentation de l’envergure de l’aile",
+      "explanation": "À surface égale, une plus grande envergure augmente l’allongement ; or la traînée induite est inversement proportionnelle à l’allongement. Les trois autres modifications sont utiles, mais elles agissent sur la traînée parasite : le polissage sur le frottement, le carénage sur la traînée de forme, le raccord arrondi sur l’interférence.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "For the same area, a greater span increases the aspect ratio, and induced drag is inversely proportional to aspect ratio. The three other modifications are useful, but they act on parasite drag: polishing on skin friction, fairing on form drag, the rounded junction on interference.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C02",
+      "concept_title": "Tourbillons marginaux, déflexion et traînée induite",
+      "level": 2,
+      "question": "Un avion vole en palier à la même vitesse et à la même altitude, d’abord à 1 000 kg, puis à 1 200 kg. D’un vol à l’autre, sa traînée induite est multipliée par environ :",
+      "question_en": "An aeroplane flies level at the same speed and altitude, first at 1,000 kg, then at 1,200 kg. From one flight to the other, its induced drag is multiplied by about:",
+      "options": [
+        "1,20",
+        "1,00",
+        "1,44",
+        "1,10"
+      ],
+      "options_en": [
+        "1.20",
+        "1.00",
+        "1.44",
+        "1.10"
+      ],
+      "correct_answer": "1,44",
+      "explanation": "À vitesse et altitude égales, le Cz augmente comme le poids : il est multiplié par 1,2. La traînée induite varie comme Cz², donc 1,2² = 1,44. Répondre 1,20 oublie le carré. La racine carrée, environ 1,10, s’applique à la vitesse de décrochage. Répondre 1,00 revient à croire que la traînée dépend de la vitesse, mais pas de la portance.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "At the same speed and altitude, CL increases in proportion to weight: it is multiplied by 1.2. Induced drag varies with CL², so 1.2² = 1.44. Answering 1.20 forgets the square. The square root, about 1.10, applies to the stalling speed. Answering 1.00 amounts to believing that drag depends on speed but not on lift.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(1200/1000)**2",
+        "value": 1.44,
+        "tol": 0.02
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C03",
+      "concept_title": "La turbulence de sillage",
+      "level": 1,
+      "question": "Un avion de transport vole à sa masse maximale. Ses tourbillons de sillage sont les plus intenses :",
+      "question_en": "A transport aeroplane is flying at its maximum mass. Its wake vortices are strongest:",
+      "options": [
+        "à grande vitesse, volets sortis",
+        "à grande vitesse, volets rentrés",
+        "à faible vitesse, volets sortis",
+        "à faible vitesse, volets rentrés"
+      ],
+      "options_en": [
+        "at high speed, flaps down",
+        "at high speed, flaps up",
+        "at low speed, flaps down",
+        "at low speed, flaps up"
+      ],
+      "correct_answer": "à faible vitesse, volets rentrés",
+      "explanation": "Le sillage est le plus fort pour un avion lourd, lent et lisse. À faible vitesse, le Cz est élevé ; volets rentrés, la portance s’étend jusqu’aux extrémités. Les volets sortis concentrent la portance près du fuselage et désorganisent les tourbillons, même si l’avion est lent. À grande vitesse, le Cz est faible : penser que la vitesse renforce le sillage est l’erreur la plus fréquente.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The wake is strongest for a heavy, slow and clean aeroplane. At low speed, CL is high; with flaps up, lift extends as far as the tips. Extended flaps concentrate lift near the fuselage and break up the vortices, even if the aeroplane is slow. At high speed, CL is low: thinking that speed strengthens the wake is the most common mistake.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C03",
+      "concept_title": "La turbulence de sillage",
+      "level": 1,
+      "question": "Par air calme, les tourbillons de sillage laissés par un avion en palier :",
+      "question_en": "In calm air, the wake vortices left by an aeroplane in level flight:",
+      "options": [
+        "restent au niveau de sa trajectoire et disparaissent en quelques secondes",
+        "restent au niveau de sa trajectoire et persistent quelques minutes",
+        "descendent sous sa trajectoire et disparaissent en quelques secondes",
+        "descendent sous sa trajectoire et persistent quelques minutes"
+      ],
+      "options_en": [
+        "stay level with its flight path and disappear within a few seconds",
+        "stay level with its flight path and last a few minutes",
+        "sink below its flight path and disappear within a few seconds",
+        "sink below its flight path and last a few minutes"
+      ],
+      "correct_answer": "descendent sous sa trajectoire et persistent quelques minutes",
+      "explanation": "Les deux tourbillons s’entraînent mutuellement vers le bas, de plusieurs centaines de pieds par minute, et rien ne les détruit rapidement quand l’air est calme : ils durent quelques minutes. Un vent fort ou un air agité les ferait disparaître plus tôt. Les croire au niveau de l’avion conduit à passer dessous, là où ils se trouvent ; il faut rester au-dessus de sa trajectoire.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The two vortices push each other downwards, at several hundred feet per minute, and nothing destroys them quickly when the air is calm: they last a few minutes. Strong wind or rough air would make them disappear sooner. Believing they stay level with the aeroplane leads to passing underneath, where they are; it is necessary to stay above its flight path.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C04",
+      "concept_title": "La traînée parasite",
+      "level": 1,
+      "question": "La traînée d’interférence d’un avion est due :",
+      "question_en": "The interference drag of an aeroplane is due to:",
+      "options": [
+        "à la déflexion de l’air produite par les tourbillons marginaux",
+        "au frottement de l’air visqueux sur le revêtement de l’avion",
+        "à la rencontre des écoulements à la jonction de deux éléments",
+        "à la différence de pression entre l’avant et l’arrière d’un corps"
+      ],
+      "options_en": [
+        "the downwash of the air produced by the wing-tip vortices",
+        "the friction of viscous air on the skin of the aeroplane",
+        "the meeting of the airflows at the junction of two parts",
+        "the pressure difference between the front and rear of a body"
+      ],
+      "correct_answer": "à la rencontre des écoulements à la jonction de deux éléments",
+      "explanation": "À la jonction de deux éléments, comme l’aile et le fuselage, les écoulements se rencontrent et se gênent : l’ensemble traîne plus que la somme des éléments. Le frottement de l’air visqueux donne la traînée de frottement. La différence de pression entre l’avant et l’arrière donne la traînée de forme. La déflexion produit la traînée induite, qui n’est pas une traînée parasite.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "At the junction of two parts, such as the wing and the fuselage, the airflows meet and disturb each other: the whole produces more drag than the sum of the parts. The friction of viscous air gives skin friction drag. The pressure difference between front and rear gives form drag. The downwash produces induced drag, which is not a parasite drag.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C04",
+      "concept_title": "La traînée parasite",
+      "level": 2,
+      "question": "Un avion en palier passe de 70 kt à 140 kt, à masse, altitude et configuration identiques. Sa traînée parasite et sa traînée induite sont respectivement :",
+      "question_en": "An aeroplane in level flight goes from 70 kt to 140 kt, at the same mass, altitude and configuration. Its parasite drag and its induced drag are respectively:",
+      "options": [
+        "multipliée par 4 et divisée par 4",
+        "divisée par 4 et multipliée par 4",
+        "multipliée par 2 et divisée par 2",
+        "divisée par 2 et multipliée par 2"
+      ],
+      "options_en": [
+        "multiplied by 4 and divided by 4",
+        "divided by 4 and multiplied by 4",
+        "multiplied by 2 and divided by 2",
+        "divided by 2 and multiplied by 2"
+      ],
+      "correct_answer": "multipliée par 4 et divisée par 4",
+      "explanation": "La vitesse est multipliée par 2, donc son carré par 4. La traînée parasite varie comme V² : elle est multipliée par 4. En palier, la traînée induite varie comme 1 ÷ V² : elle est divisée par 4. Oublier le carré donne 2 et 2. Intervertir les deux lois revient à croire que la traînée induite augmente avec la vitesse, alors que l’incidence diminue quand l’avion accélère.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "Speed is multiplied by 2, hence its square by 4. Parasite drag varies with V²: it is multiplied by 4. In level flight, induced drag varies as 1 ÷ V²: it is divided by 4. Forgetting the square gives 2 and 2. Swapping the two laws amounts to believing that induced drag increases with speed, whereas angle of attack decreases when the aeroplane accelerates.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "concept_title": "La traînée totale et le second régime",
+      "level": 2,
+      "question": "Le graphique en annexe donne trois traînées d’un avion en palier en fonction de la vitesse. Les courbes 1, 2 et 3 représentent respectivement les traînées :\n\n![Annexe : trois courbes de traînée en palier, numérotées 1, 2 et 3, en fonction de la vitesse, avec les points P, Q et R](/illustrations/quiz-ppl-pof-005-f1.svg)",
+      "question_en": "The graph in the appendix gives three kinds of drag of an aeroplane in level flight against speed. Curves 1, 2 and 3 represent respectively:\n\n![Appendix: three drag curves in level flight, numbered 1, 2 and 3, against speed, with points P, Q and R](/illustrations/en/quiz-ppl-pof-005-f1.svg)",
+      "options": [
+        "induite, totale et parasite",
+        "induite, parasite et totale",
+        "parasite, induite et totale",
+        "parasite, totale et induite"
+      ],
+      "options_en": [
+        "induced, total and parasite drag",
+        "induced, parasite and total drag",
+        "parasite, induced and total drag",
+        "parasite, total and induced drag"
+      ],
+      "correct_answer": "induite, parasite et totale",
+      "explanation": "La courbe 1 diminue quand la vitesse augmente : c’est la traînée induite, qui varie comme 1 ÷ V² en palier. La courbe 2 augmente comme V² : c’est la traînée parasite. La courbe 3 est la somme des deux, au-dessus des autres à chaque vitesse, avec un minimum là où elles se croisent. Intervertir induite et parasite revient à croire que la traînée induite augmente avec la vitesse.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "Curve 1 decreases when speed increases: it is induced drag, which varies as 1 ÷ V² in level flight. Curve 2 increases with V²: it is parasite drag. Curve 3 is the sum of the two, above the others at every speed, with a minimum where they cross. Swapping induced and parasite amounts to believing that induced drag increases with speed.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "concept_title": "La traînée totale et le second régime",
+      "level": 3,
+      "question": "Le graphique en annexe donne les traînées en palier d’un avion dont le poids est de 10 000 N. Le point où la finesse est maximale et la valeur de cette finesse sont :\n\n![Annexe : trois courbes de traînée en palier, numérotées 1, 2 et 3, en fonction de la vitesse, avec les points P, Q et R](/illustrations/quiz-ppl-pof-005-f1.svg)",
+      "question_en": "The graph in the appendix gives the drag in level flight of an aeroplane whose weight is 10,000 N. The point where the lift/drag ratio is greatest and the value of this ratio are:\n\n![Appendix: three drag curves in level flight, numbered 1, 2 and 3, against speed, with points P, Q and R](/illustrations/en/quiz-ppl-pof-005-f1.svg)",
+      "options": [
+        "Q et 10",
+        "Q et 20",
+        "R et 7",
+        "P et 7"
+      ],
+      "options_en": [
+        "Q and 10",
+        "Q and 20",
+        "R and 7",
+        "P and 7"
+      ],
+      "correct_answer": "Q et 10",
+      "explanation": "La finesse est maximale au minimum de la traînée totale : c’est le point Q, à 1 000 N. En palier, la portance est égale au poids, donc la finesse vaut 10 000 ÷ 1 000 = 10. Diviser par les 500 N lus au croisement des deux autres courbes donne 20, car ce croisement ne compte que la moitié de la traînée. Aux points P et R, la traînée totale est plus forte : la finesse n’est que de 7 environ.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The lift/drag ratio is greatest at the minimum of total drag: this is point Q, at 1,000 N. In level flight, lift equals weight, so the ratio is 10,000 ÷ 1,000 = 10. Dividing by the 500 N read where the two other curves cross gives 20, because this crossing counts only half of the drag. At points P and R, total drag is greater: the ratio is only about 7.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "10000/1000",
+        "value": 10,
+        "tol": 0.3
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "concept_title": "La traînée totale et le second régime",
+      "level": 3,
+      "question": "En palier à 120 kt, la traînée parasite d’un avion est de 1 600 N et sa traînée induite de 100 N. À la même masse et à la même altitude, sa finesse est maximale à une vitesse proche de :",
+      "question_en": "In level flight at 120 kt, the parasite drag of an aeroplane is 1,600 N and its induced drag is 100 N. At the same mass and altitude, its lift/drag ratio is greatest at a speed close to:",
+      "options": [
+        "87 kt",
+        "60 kt",
+        "30 kt",
+        "240 kt"
+      ],
+      "options_en": [
+        "87 kt",
+        "60 kt",
+        "30 kt",
+        "240 kt"
+      ],
+      "correct_answer": "60 kt",
+      "explanation": "La finesse est maximale quand les deux traînées sont égales. À 60 kt, la vitesse est divisée par 2 : la traînée parasite tombe à 1 600 ÷ 4 = 400 N et la traînée induite monte à 100 × 4 = 400 N. Raisonner sur V au lieu de V² conduit à 30 kt. Partager les 1 700 N en deux moitiés égales, comme si la traînée totale ne changeait pas, donne 87 kt. À 240 kt, l’écart entre les deux traînées serait encore plus grand.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The lift/drag ratio is greatest when the two kinds of drag are equal. At 60 kt, speed is divided by 2: parasite drag falls to 1,600 ÷ 4 = 400 N and induced drag rises to 100 × 4 = 400 N. Reasoning on V instead of V² leads to 30 kt. Sharing the 1,700 N into two equal halves, as if total drag did not change, gives 87 kt. At 240 kt, the gap between the two kinds of drag would be even greater.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "120*(100/1600)**0.25",
+        "value": 60,
+        "tol": 1
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "concept_title": "La traînée totale et le second régime",
+      "level": 2,
+      "question": "Un avion vole en palier au second régime. Pour voler en palier encore plus lentement, le pilote doit afficher :",
+      "question_en": "An aeroplane is flying level on the back side of the power curve. To fly level even more slowly, the pilot must set:",
+      "options": [
+        "moins de puissance, car la traînée parasite diminue avec la vitesse",
+        "plus de puissance, car la traînée parasite augmente fortement",
+        "plus de puissance, car la traînée induite augmente fortement",
+        "la même puissance, car la portance reste égale au poids"
+      ],
+      "options_en": [
+        "less power, because parasite drag decreases with speed",
+        "more power, because parasite drag increases sharply",
+        "more power, because induced drag increases sharply",
+        "the same power, because lift stays equal to weight"
+      ],
+      "correct_answer": "plus de puissance, car la traînée induite augmente fortement",
+      "explanation": "Au second régime, ralentir augmente l’incidence et le Cz, donc la traînée induite, plus vite que la traînée parasite ne diminue. La puissance nécessaire augmente. La traînée parasite diminue bien quand on ralentit, mais elle est devenue faible : raisonner sur elle conduit à réduire la puissance et l’avion s’enfonce. L’égalité entre portance et poids ne dit rien de la traînée à vaincre.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "On the back side of the power curve, slowing down increases angle of attack and CL, hence induced drag, faster than parasite drag decreases. The power required increases. Parasite drag does decrease when slowing down, but it has become small: reasoning on it leads to reducing power, and the aeroplane sinks. Lift being equal to weight says nothing about the drag to be overcome.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C05",
+      "concept_title": "La traînée totale et le second régime",
+      "level": 2,
+      "question": "Sur la polaire d’un avion, le Cz est porté en ordonnée et le Cx en abscisse. Le point de finesse maximale est celui où la courbe :",
+      "question_en": "On the polar curve of an aeroplane, CL is plotted vertically and CD horizontally. The point of maximum lift/drag ratio is where the curve:",
+      "options": [
+        "coupe l’axe des abscisses, là où le Cz est nul",
+        "touche sans la couper une droite horizontale, en haut",
+        "touche sans la couper une droite verticale, à gauche",
+        "touche sans la couper une droite menée depuis l’origine"
+      ],
+      "options_en": [
+        "crosses the horizontal axis, where CL is zero",
+        "touches without crossing it a horizontal line, at the top",
+        "touches without crossing it a vertical line, on the left",
+        "touches without crossing it a line drawn from the origin"
+      ],
+      "correct_answer": "touche sans la couper une droite menée depuis l’origine",
+      "explanation": "La finesse vaut Cz ÷ Cx : c’est la pente de la droite menée de l’origine à un point de la courbe. La plus raide de ces droites est la tangente, et son point de contact donne la finesse maximale. La tangente verticale donne le Cx minimal et la tangente horizontale le Cz max, deux points où la finesse est plus faible.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The lift/drag ratio is CL ÷ CD: it is the slope of the line drawn from the origin to a point on the curve. The steepest of these lines is the tangent, and its point of contact gives the maximum ratio. The vertical tangent gives the minimum CD and the horizontal tangent CL max, two points where the ratio is lower.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_POF_005_C03",
+      "concept_title": "La turbulence de sillage",
+      "level": 1,
+      "question": "Un avion lourd décolle d’un aérodrome, puis se pose sur un autre. Il produit des tourbillons de sillage :",
+      "question_en": "A heavy aeroplane takes off from one aerodrome, then lands at another. It produces wake vortices:",
+      "options": [
+        "de la rotation jusqu’au toucher des roues",
+        "de la mise en puissance jusqu’à l’arrêt sur la piste",
+        "de la rotation jusqu’à l’arrêt sur la piste",
+        "de la mise en puissance jusqu’au toucher des roues"
+      ],
+      "options_en": [
+        "from rotation until touchdown",
+        "from the application of power until it stops on the runway",
+        "from rotation until it stops on the runway",
+        "from the application of power until touchdown"
+      ],
+      "correct_answer": "de la rotation jusqu’au toucher des roues",
+      "explanation": "Les tourbillons naissent de la différence de pression entre l’intrados et l’extrados, donc de la portance. L’aile commence à porter vraiment à la rotation et cesse de porter quand les roues touchent. Pendant l’accélération et le freinage au sol, le souffle des moteurs existe, mais c’est un autre phénomène.\n\n![Avion vu de l’arrière : la pression est plus forte sous l’aile, l’air contourne les saumons et forme deux tourbillons de sens opposés, avec une déflexion vers le bas entre eux.](/illustrations/lapl-pof-005.svg)",
+      "explanation_en": "The vortices come from the pressure difference between the lower and upper surfaces, hence from lift. The wing really starts to lift at rotation and stops lifting when the wheels touch. During acceleration and braking on the ground, engine blast exists, but it is another phenomenon.\n\n![Aeroplane seen from behind: pressure is higher under the wing, the air flows round the wing tips and forms two vortices turning in opposite directions, with downwash between them.](/illustrations/en/lapl-pof-005.svg)",
+      "tags": [
+        "LAPL",
+        "principles_of_flight",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — principles_of_flight",
+      "practice_format": "mcq"
+    }
+  ]
+}

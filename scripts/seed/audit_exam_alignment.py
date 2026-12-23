@@ -9,6 +9,8 @@ from datetime import date
 from collections import defaultdict
 from pathlib import Path
 
+from shared.content import chapters
+
 ROOT = Path(__file__).resolve().parents[2]
 DGAC = 'https://www.ecologie.gouv.fr/sites/default/files/documents/nouveau_format_examens_theoriques_PPL_LAPL_BPL_SPL.pdf'
 EASA = 'https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=ppl&page=67'
@@ -44,15 +46,15 @@ PROFESSIONAL = {
     '090': ('Communications',(34,60),(34,60),(34,60)),
 }
 REVIEW = {
-    'airlaw': 'Vérifier les signaux, les cas locaux et la traçabilité de chaque règle ; conserver les corrections SERA déjà réalisées.',
-    'human_performance': 'Évaluer les scénarios physiologiques, illusions et décisions ; les chapitres ajoutés ne prouvent pas une couverture exhaustive.',
-    'meteorology': 'Contrôler le décodage complet et des décisions à partir de cartes et bulletins, avec distracteurs plausibles.',
-    'communications': 'Compléter la pratique contextualisée de phraséologie, urgence et panne ; un QCM ne valide pas la compétence orale.',
-    'navigation': 'Contrôler les exercices de carte, dérive, radionavigation et limites GNSS ; vérifier les annexes utilisables sans réponse visible.',
-    'principles_of_flight': 'Vérifier les courbes, commandes, stabilité et limites sur des situations variées, au-delà des exercices introductifs.',
-    'operational_procedures': 'Contrôler turbulence de sillage, risques au sol, cisaillement et procédures anormales avec leurs conditions d’application.',
-    'flight_performance_planning': 'Diversifier tableaux AFM fictifs, enveloppes et bilans ; distinguer hypothèses d’exercice et exigences de carburant.',
-    'aircraft_general': 'Vérifier systèmes, limitations, hélices et diagnostic instrumental avec des annexes représentatives.',
+    'airlaw': 'Relire les règles à chaque amendement de SERA, de Part-FCL, de Part-NCO et de l’AIP : c’est la matière qui se périme le plus vite.',
+    'human_performance': 'Faire relire les seuils d’oxygène, d’alcool et de plongée par un instructeur ou un médecin aéronautique.',
+    'meteorology': 'Comparer chaque année les exemples de METAR, TAF, TEMSI et WINTEM au guide aviation de Météo-France.',
+    'communications': 'Un QCM ne valide pas la compétence orale : la pratique de la phraséologie reste à faire avec un instructeur.',
+    'navigation': 'Faire vérifier les exercices de carte et de triangle des vitesses avec le matériel admis à l’examen (rapporteur, computeur).',
+    'principles_of_flight': 'Faire relire les courbes et les facteurs de charge par un instructeur.',
+    'operational_procedures': 'Relire les procédures de sillage, de contamination des pistes et d’urgence à chaque amendement.',
+    'flight_performance_planning': 'Les tableaux et enveloppes sont des exercices : ils ne remplacent pas le manuel de vol de l’avion utilisé.',
+    'aircraft_general': 'Les limites citées sont des ordres de grandeur : le manuel de vol de l’avion utilisé fait foi.',
     '010': 'Développer le parcours réglementaire propre à la licence/qualification : Part-FCL, SERA, ATS et procédures applicables. Les seuls minima IFR et changements de régime ne couvrent pas toute la matière.',
     '021': 'Développer cellule, électricité, hydraulique, carburant, moteurs et protections ; turbine et pressurisation ne suffisent pas.',
     '022': 'Compléter instruments, capteurs, gyroscopes, automatismes et alertes selon les objectifs applicables à chaque parcours.',
@@ -68,12 +70,31 @@ REVIEW = {
     '090': 'Compléter les sept rubriques du tableau 090 ; le seul collationnement ne représente pas toute l’épreuve.',
 }
 
+PRIVATE_PROGRAMS = ('PPL', 'LAPL')
+TAUGHT = 'Le programme de la matière est enseigné et interrogé (tests de `scripts/seed/test_professional_content.py`) ; faire relire par un instructeur, et à chaque amendement des textes cités.'
+
+
+def offered_licences():
+    """Licences whose practice exam is open to the learner, read from the page that offers them."""
+    store = (ROOT/'web/frontend-react/src/store/pplExamStore.ts').read_text(encoding='utf-8')
+    return re.findall(r'"(\w+)"', re.search(r'EXAM_LICENSES: ExamLicense\[\] = \[([^\]]*)\]', store)[1])
+
+
+def lessons_of(program):
+    """Chapters as the learner of this licence sees them, those shared by several licences included."""
+    if program in PRIVATE_PROGRAMS:
+        return [json.loads(path.read_text(encoding='utf-8')) for path in sorted((ROOT/'content/fr'/program.lower()).rglob('*.json'))]
+    return [data for _, data in chapters(program)]
+
 
 def run():
     errors, rows = [], []
+    offered = offered_licences()
+    closed = [p for p in ('IR', 'CPL', 'ATPL') if p not in offered]
     report = ['# Audit par matière des examens théoriques', '',
         f'Inventaire exécuté le {date.today().isoformat()} — avions, France / EASA.', '',
-        '**Conclusion : format PPL vérifié ; conformité pédagogique complète non établie pour aucun parcours.**', '',
+        '**Conclusion : format PPL/LAPL vérifié et chaque rubrique de leur programme enseignée et interrogée ; validation par un instructeur à obtenir. '
+        + (f'Parcours encore partiels : {", ".join(closed)}.**' if closed else 'Les cinq parcours couvrent leur programme.**'), '',
         'Cet audit contrôle tous les fichiers de contenu, les catégories d’examen, les choix, traductions, références et quotas déclarés. '
         'Il inventorie les chapitres et les priorités par matière ; il ne prétend pas valider individuellement toutes les affirmations ni tous les objectifs EASA. '
         'Une quantité suffisante de QCM ne constitue pas une preuve de représentativité.', '',
@@ -88,25 +109,28 @@ def run():
         'Les objectifs publiés et les annexes de référence sont la base de la revue pédagogique.',
         '- IR désigne ici la qualification complète, pas le CB-IR ni le BIR. Le choix de langue/unités ne transforme pas le cours en préparation FAA ou UK CAA.', '',
         '## Mode examen et couverture', '',
-        'Le code `internal/learning/ppl_exam.go` propose uniquement les neuf épreuves PPL. '
-        'Les quotas et durées sont comparés ci-dessous à la note DGAC. Le store PPL applique 75 % par matière, '
+        'Le code `internal/learning/ppl_exam.go` propose les neuf épreuves du PPL et du LAPL, chacune avec sa propre banque. '
+        'Les quotas et durées sont comparés ci-dessous à la note DGAC. Le site applique 75 % par matière, '
         'zéro aux blancs, aucun point négatif, un délai conservé au rechargement et des corrections après remise. '
-        'LAPL, CPL, ATPL et IR disposent de quiz de chapitre, mais pas de simulateur complet propre à leur parcours. '
+        + ''.join(f'{p}(A) dispose du même simulateur, avec le nombre de questions par thème de AMC1 ARA.FCL.300(b) (`internal/learning/professional_papers.json`). ' for p in offered if p not in PRIVATE_PROGRAMS)
+        + (f'Pas encore d’examen blanc : {", ".join(closed)}, qui disposent de quiz de chapitre. ' if closed else '') +
         'Les limites de tentatives, sessions et validité administrative ne sont pas simulées.', '',
-        'Les 530 vrai/faux de chaque parcours PPL/LAPL sont des révisions et sont exclus de la sélection PPL. '
+        'Les vrai/faux des parcours PPL et LAPL sont des révisions et sont exclus des épreuves blanches ; le tableau de chaque parcours les compte à part. '
         'Le marquage `exam-mcq` indique un type de question éligible ; il ne constitue pas une validation par une autorité. '
-        'La sélection PPL répartit les questions entre chapitres, sans matrice exhaustive d’objectifs. '
-        'Les références génériques à une matière doivent être complétées par des objectifs précis et une revue des distracteurs. '
-        'Les SVG de correction ne remplacent pas des exercices sur annexes dans les énoncés.', '']
+        'Chaque question PPL porte la rubrique du programme qu’elle évalue (`scripts/seed/ppl_syllabus.json`, AMC1 FCL.210, colonne avion) ; '
+        '`docs/ppl-syllabus-index.json` donne le nombre de QCM par rubrique. '
+        'Les questions sont originales : la banque officielle n’est pas publique.', '']
     go = (ROOT/'internal/learning/ppl_exam.go').read_text(encoding='utf-8')
     implemented = {m[0]:(int(m[1]),int(m[2])) for m in re.findall(r'\{"([a-z_]+)",[^\n]+?, (\d+), (\d+)\}',go)}
+    papers = json.loads((ROOT/'internal/learning/professional_papers.json').read_text(encoding='utf-8'))['subjects']
+    implemented |= {(p,s['id']):(sum(v['topics'].values()),v['minutes']) for s in papers for p,v in s['papers'].items()}
     for program in ['PPL','LAPL','CPL','ATPL','IR']:
         expected = PRIVATE if program in ['PPL','LAPL'] else {
             code:(v[0],*v[['ATPL','CPL','IR'].index(program)+1]) for code,v in PROFESSIONAL.items()
             if v[['ATPL','CPL','IR'].index(program)+1] is not None}
         grouped=defaultdict(list)
-        for path in sorted((ROOT/'content/fr'/program.lower()).rglob('*.json')):
-            d=json.loads(path.read_text(encoding='utf-8'));m=d['metadata'];subject=m['exam_subject']
+        for d in lessons_of(program):
+            m=d['metadata'];subject=m['exam_subject']
             if subject not in expected: errors.append(f'{m["module_id"]}: unexpected subject {subject}')
             grouped[subject].append(d)
         report += [f'## {program}(A)', '', '| Matière | Officiel Q / min | Chapitres | QCM / révision | Déficit numérique QCM | Format déclaré |',
@@ -127,25 +151,25 @@ def run():
                     if q['correct_answer'] not in q['options']:errors.append(f'{module}: missing answer')
                     if len(q.get('options_en',[]))!=len(q['options']) or not q.get('question_en') or not q.get('explanation_en'):errors.append(f'{module}: missing English')
                     if not q.get('source_references'):errors.append(f'{module}: missing source')
-                if program=='PPL' and implemented.get(subject)!=(count,minutes): errors.append(f'PPL {subject}: engine quota mismatch')
+            engine=implemented.get(subject if program in PRIVATE_PROGRAMS else (program,subject))
+            if engine!=(count,minutes): errors.append(f'{program} {subject}: engine quota mismatch')
             deficit=max(0,count-mcq)
-            status='Concordant' if lessons and all(d['metadata'].get('official_subject_format') for d in lessons) else ('Moteur PPL concordant' if program=='PPL' else 'Non déclaré' if lessons else 'Matière absente')
+            status='Concordant' if lessons and all(d['metadata'].get('official_subject_format') for d in lessons) else ('Matière absente' if not lessons else 'Moteur concordant' if program in offered else 'Moteur concordant, examen fermé')
             report.append(f'| {subject} — {name} | {count} / {minutes} | {len(lessons)} | {mcq} / {revision} | {deficit} | {status} |')
             rows.append(dict(program=program,subject=subject,name=name,official_questions=count,official_minutes=minutes,
                              chapters=len(lessons),mcq=mcq,revision=revision,minimum_numeric_shortfall=deficit,
                              coverage='partial_unverified' if lessons else 'absent',format_status=status))
             details += [f'### {name}', '', 'Chapitres : '+('; '.join('`'+d['metadata']['module_id']+'` — '+d['metadata']['chapter_title'] for d in lessons) or '**aucun**')+'.', '',
-                        '**Revue à mener / approfondir :** '+REVIEW[subject], '']
+                        '**Revue à mener / approfondir :** '+(TAUGHT if program in offered and program not in PRIVATE_PROGRAMS else REVIEW[subject]), '']
         report += ['', 'Le déficit est seulement le nombre de QCM manquants pour un tirage sans répétition ; zéro ne prouve ni la couverture ni la difficulté attendue.', '']+details
     report += ['## Contrôles reproductibles', '',
                '```text', 'python scripts/seed/audit_exam_alignment.py', 'python scripts/seed/test_licence_content.py',
                'python scripts/seed/test_ppl_alignment.py', 'node --test web/frontend-react/tests/*.test.mjs', '```', '',
                f'{len(rows)} couples parcours/matière examinés. {len(errors)} incohérence(s) structurelle(s) ou de quota détectée(s).', '',
                '## Suite nécessaire', '',
-               '1. Rattacher concepts et questions aux objectifs précis du programme applicable.',
-               '2. Relire les faits, calculs, distracteurs et traductions ; traiter les priorités de chaque matière.',
-               '3. Compléter les matières absentes et les exercices sur annexes avant les examens blancs professionnels.',
-               '4. Valider la répartition par sous-matière, puis étendre le simulateur aux parcours disposant d’une banque suffisante.', '']
+               '1. PPL/LAPL : faire relire les cours et les questions par un instructeur, matière par matière.',
+               '2. CPL, IR et ATPL : rattacher concepts et questions aux objectifs du programme, puis compléter les matières absentes.',
+               '3. Étendre l’examen blanc à ces parcours quand leur banque dépasse le format officiel.', '']
     if errors: report += ['## Incohérences détectées', '']+['- '+e for e in errors]
     directory=ROOT/'docs/licences'
     (directory/'exam-alignment-audit.md').write_text('\n'.join(report)+'\n',encoding='utf-8')

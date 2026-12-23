@@ -1,0 +1,791 @@
+{
+  "metadata": {
+    "module_id": "ATPL_033_110",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "flight_planning",
+    "chapter_title": "Politique de carburant : réserve finale, supplément et total",
+    "chapter_title_en": "Fuel policy: final reserve, additional and extra fuel, total",
+    "learning_objective": "Calculer la réserve finale, le carburant additionnel et le carburant supplémentaire, puis compléter un plan de carburant.",
+    "learning_objective_en": "Calculate final reserve, additional and extra fuel, then complete a fuel plan.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "033",
+    "teaching_order": 10,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 033",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-033-110.svg",
+      "alt": "Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.",
+      "alt_en": "Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.",
+      "title": "Les étages du carburant",
+      "title_en": "The layers of fuel",
+      "subtitle": "Chaque poste a sa place et sa raison",
+      "subtitle_en": "Each item has its place and its reason"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_033_110_C01",
+      "title": "La réserve finale",
+      "title_en": "Final reserve fuel",
+      "content": "![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)\n\nUn vol peut tout perdre en route : le vent tourne, la destination ferme, le dégagement fait attendre. La **réserve finale** (final reserve fuel, FRF) est la dernière quantité, celle que l’on prévoit de ne **jamais** brûler. Elle doit encore être à bord à l’atterrissage.\n\n### Pourquoi une durée ?\nLa réserve de route est un pourcentage, car les erreurs de prévision grandissent avec la longueur du vol. La réserve finale répond à une autre question : combien de **temps** faut-il pour se poser quand la situation se complique tout à la fin ? Refaire une approche, attendre qu’une piste soit dégagée : cela prend autant de minutes après un vol d’une heure qu’après un vol de dix heures. Elle se compte donc en minutes.\n\n### La règle (CAT.OP.MPA.181, point c, 5)\n- **Moteurs à pistons** : au moins **45 min**.\n- **Moteurs à turbine** : au moins **30 min**.\n- Vitesse d’**attente**, à **1 500 ft au-dessus de l’altitude de l’aérodrome**, en conditions standard.\n- À la **masse estimée à l’arrivée à l’aérodrome de dégagement**, ou à destination si aucun dégagement n’est exigé.\n\n### Le calcul\n1. Trouver la masse à l’arrivée au dégagement : masse au décollage − étape − dégagement. On ne compte pas la réserve de route comme brûlée : la masse retenue est un peu plus forte, donc prudente.\n2. Lire dans le manuel la consommation d’attente à cette masse, en interpolant.\n3. Multiplier par 0,5 h (turbine) ou 0,75 h (pistons).\n\n| Masse | Consommation en attente à 1 500 ft |\n|---|---|\n| 70 t | 2 600 kg/h |\n| 80 t | 3 000 kg/h |\n\nExemple : biréacteur, décollage à 83,0 t, étape 4,5 t, dégagement 1,0 t. Arrivée au dégagement : 77,5 t. Consommation : 2 600 + 0,75 × 400 = 2 900 kg/h. Réserve finale : 2 900 × 0,5 = 1 450 kg.\n\n### Les pièges\n- Entrer dans le tableau à la **masse au décollage** : la réserve est trop grande, et de la charge marchande reste au sol pour rien.\n- Prendre la masse **à destination** alors qu’un dégagement est prévu.\n- Oublier qu’un manuel donne parfois la consommation **par moteur**.\n\nL’exploitant peut arrondir vers le haut une valeur par type d’avion. L’équipage la retient, et repère d’un coup d’œil une erreur grossière du plan.\n\n**À retenir**\n\n- Dernière réserve : intacte à l’atterrissage.\n- Pistons 45 min, turbine 30 min, en attente à 1 500 ft au-dessus de l’aérodrome.\n- Masse à l’arrivée au dégagement, pas au décollage.",
+      "content_en": "![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)\n\nA flight can lose everything on the way: the wind shifts, the destination closes, the alternate has a queue. **Final reserve fuel** (FRF) is the last quantity, the one you plan **never** to burn. It must still be on board at landing.\n\n### Why a time?\nContingency fuel is a percentage, because forecast errors grow with the length of the flight. Final reserve fuel answers another question: how much **time** is needed to land when things get difficult at the very end? Flying another approach, waiting for a runway to be cleared: this takes as many minutes after a one-hour flight as after a ten-hour flight. So it is counted in minutes.\n\n### The rule (CAT.OP.MPA.181, point (c)(5))\n- **Reciprocating (piston) engines**: at least **45 min**.\n- **Turbine engines**: at least **30 min**.\n- **Holding** speed, at **1,500 ft above the aerodrome elevation**, in standard conditions.\n- At the **estimated mass on arrival at the destination alternate aerodrome**, or at the destination if no alternate is required.\n\n### The calculation\n1. Find the mass on arrival at the alternate: take-off mass − trip fuel − alternate fuel. Contingency fuel is not counted as burnt: the mass used is slightly higher, and therefore on the safe side.\n2. Read the holding fuel flow at that mass in the manual, interpolating.\n3. Multiply by 0.5 h (turbine) or 0.75 h (piston).\n\n| Mass | Holding fuel flow at 1,500 ft |\n|---|---|\n| 70 t | 2,600 kg/h |\n| 80 t | 3,000 kg/h |\n\nExample: twin jet, take-off at 83.0 t, trip fuel 4.5 t, alternate fuel 1.0 t. Arrival at the alternate: 77.5 t. Fuel flow: 2,600 + 0.75 × 400 = 2,900 kg/h. Final reserve fuel: 2,900 × 0.5 = 1,450 kg.\n\n### The traps\n- Entering the table at the **take-off mass**: the reserve is too large, and payload is left behind for nothing.\n- Using the mass **at destination** when an alternate is planned.\n- Forgetting that a manual sometimes gives the fuel flow **per engine**.\n\nThe operator may round up one value per aeroplane type. The crew remembers it, and spots a gross error in the plan at a glance.\n\n**Key points**\n\n- The last reserve: intact at landing.\n- Piston 45 min, turbine 30 min, holding at 1,500 ft above the aerodrome.\n- Mass on arrival at the alternate, not at take-off.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.03.02.03.05",
+        "033.03.02.03.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.05, 033.03.02.03.06"
+    },
+    {
+      "concept_id": "ATPL_033_110_C02",
+      "title": "Le carburant additionnel",
+      "title_en": "Additional fuel",
+      "content": "Au milieu d’une longue étape, un moteur s’arrête, ou la cabine perd sa pression. L’avion doit descendre, là où il consomme beaucoup plus par mille. Le **carburant additionnel** (additional fuel) garantit qu’il atteindra quand même une piste.\n\n### Attention aux mots\nTrois postes se ressemblent :\n- **additionnel** (additional) : une **panne**, au pire endroit ;\n- **supplémentaire** (extra) : un **retard annoncé** ou une contrainte connue ;\n- **à la discrétion** du commandant (discretionary) : son **seul choix**.\n\nL’Annexe 6 de l’OACI, en français, appelle « supplémentaire » le premier de ces postes. Dans le doute, fiez-vous au mot anglais.\n\n### Le scénario (CAT.OP.MPA.181, point c, 6)\nLa panne se produit au **point le plus critique** de la route, souvent à mi-chemin entre deux aérodromes utilisables. L’avion doit alors pouvoir, selon l’AMC1 et l’AMC4 CAT.OP.MPA.181 :\n1. rejoindre un aérodrome de dégagement en route (fuel ERA, en-route alternate), dans la configuration de la panne ;\n2. y attendre **15 min** à 1 500 ft au-dessus de l’aérodrome ;\n3. faire une approche et se poser.\n\nOn étudie la **panne d’un moteur** et la **perte de pressurisation**, et l’on garde celle qui demande **le plus** de carburant. C’est souvent la seconde : l’avion vole vers 10 000 ft, tous ses moteurs en marche, dans un air dense.\n\n### Quand faut-il en ajouter ?\nSeulement si les postes déjà prévus ne suffisent pas : étape, réserve de route, dégagement et réserve finale. Ces quantités sont à bord, donc utilisables ce jour-là. Souvent, le carburant additionnel vaut **zéro**.\n\n### Le calcul\n- **Disponible** au point critique = étape + réserve de route + dégagement + réserve finale − consommé depuis le décollage.\n- **Nécessaire** = trajet le plus coûteux + 15 min d’attente + approche.\n- **Additionnel** = nécessaire − disponible, ou zéro si le résultat est négatif.\n\nExemple : 12 000 + 600 + 1 700 + 1 400 = 15 700 kg au décollage ; 5 100 kg brûlés au point critique ; il reste 10 600 kg. Trajet : 8 600 kg moteur en panne, 9 900 kg sans pressurisation. Attente 620 kg, approche 380 kg. Nécessaire : 9 900 + 620 + 380 = 10 900 kg. Additionnel : 300 kg.\n\n**À retenir**\n\n- Panne de moteur ou de pressurisation : la plus coûteuse des deux.\n- Au point le plus critique, puis 15 min d’attente, approche, atterrissage.\n- Il ne comble que ce qui manque.",
+      "content_en": "In the middle of a long sector, an engine stops, or the cabin loses its pressure. The aeroplane must descend to where it burns much more per mile. **Additional fuel** guarantees that it will still reach a runway.\n\n### Watch the words\nThree items look alike:\n- **additional**: a **failure**, at the worst place;\n- **extra**: an **anticipated delay** or a known constraint;\n- **discretionary**: the commander’s **sole choice**.\n\nIn French, ICAO Annex 6 names the first of these items with the word that the European text uses for the second. If in doubt, rely on the English word.\n\n### The scenario (CAT.OP.MPA.181, point (c)(6))\nThe failure happens at the **most critical point** of the route, often midway between two usable aerodromes. According to AMC1 and AMC4 CAT.OP.MPA.181, the aeroplane must then be able to:\n1. proceed to a fuel en-route alternate (fuel ERA) aerodrome, in the configuration that results from the failure;\n2. hold there for **15 min** at 1,500 ft above the aerodrome;\n3. make an approach and land.\n\nThe **engine failure** and the **loss of pressurisation** are both studied, and the one that needs **more** fuel is kept. It is often the second: the aeroplane flies at about 10,000 ft, all engines running, in dense air.\n\n### When must some be added?\nOnly if the items already planned are not enough: trip, contingency, alternate and final reserve fuel. These quantities are on board, so they can be used on that day. Additional fuel is often **zero**.\n\n### The calculation\n- **Available** at the critical point = trip + contingency + alternate + final reserve − fuel burnt since take-off.\n- **Needed** = the more costly diversion + 15 min holding + approach.\n- **Additional** = needed − available, or zero if the result is negative.\n\nExample: 12,000 + 600 + 1,700 + 1,400 = 15,700 kg at take-off; 5,100 kg burnt at the critical point; 10,600 kg remain. Diversion: 8,600 kg with an engine failed, 9,900 kg without pressurisation. Holding 620 kg, approach 380 kg. Needed: 9,900 + 620 + 380 = 10,900 kg. Additional fuel: 300 kg.\n\n**Key points**\n\n- Engine failure or loss of pressurisation: the more costly of the two.\n- At the most critical point, then 15 min holding, approach, landing.\n- It only fills the gap.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.03.02.03.07",
+        "033.03.02.03.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.07, 033.03.02.03.08"
+    },
+    {
+      "concept_id": "ATPL_033_110_C03",
+      "title": "Supplémentaire et à la discrétion du commandant",
+      "title_en": "Extra and discretionary fuel",
+      "content": "Ce que l’on sait avant le départ n’est pas un imprévu. Il a son poste.\n\n### Le carburant supplémentaire\nLe **carburant supplémentaire** (extra fuel) couvre les **retards prévus** et les **contraintes d’exploitation particulières** (CAT.OP.MPA.181, point c, 7). Un retard est « prévu » si l’on peut le déduire d’informations publiées **avant** le vol par l’État de l’aérodrome ou le service du contrôle :\n- travaux de piste annoncés par NOTAM (avis aux navigateurs aériens) ;\n- route rallongée la nuit à cause d’un couvre-feu ;\n- saturation annoncée à l’arrivée.\n\nLe calcul est simple : durée du retard × consommation d’attente. Exemple : 12 min à 2 000 kg/h, soit 400 kg.\n\n### Le carburant à la discrétion du commandant\nLe **carburant à la discrétion** (discretionary fuel) est décidé par le commandant **seul**. L’exploitant ne doit ni l’encourager, ni le décourager (GM1 CAT.OP.MPA.181). Aucun motif publié n’est nécessaire : c’est son jugement.\n\n### Jusqu’où peut-on ajouter ?\nTrois limites, et la **plus petite** des trois marges décide :\n1. **masse maximale au décollage** (MTOM) − masse au décollage prévue ;\n2. **masse maximale à l’atterrissage** (MLM) − masse à l’atterrissage prévue ;\n3. **capacité des réservoirs** − carburant total déjà prévu, roulage compris.\n\nExemple : masse sans carburant 55 000 kg ; roulage 200 kg, étape 5 200 kg, réserves 2 600 kg. MTOM 73 000 kg, MLM 62 000 kg, réservoirs 18 500 kg.\n- Décollage : 55 000 + 5 200 + 2 600 = 62 800 kg ; marge 10 200 kg.\n- Atterrissage : 62 800 − 5 200 = 57 600 kg ; marge 4 400 kg.\n- Réservoirs : 18 500 − 8 000 = 10 500 kg.\n\nOn peut ajouter 4 400 kg. Sur une étape courte, c’est presque toujours l’atterrissage qui limite : on n’a pas le temps de brûler le surplus.\n\nPiège : le roulage compte dans les réservoirs, mais il est brûlé avant le décollage. Il ne compte pas dans la masse au décollage.\n\n**À retenir**\n\n- Retard annoncé ou contrainte connue : supplémentaire.\n- Seul choix du commandant : à la discrétion.\n- Ajout possible : la plus petite des trois marges.",
+      "content_en": "What is known before departure is not unforeseen. It has its own item.\n\n### Extra fuel\n**Extra fuel** covers **anticipated delays** and **specific operational constraints** (CAT.OP.MPA.181, point (c)(7)). A delay is “anticipated” if it can be predicted from information published **before** the flight by the State of the aerodrome or the air traffic service:\n- runway works announced by NOTAM (notice to airmen);\n- a longer route at night because of a curfew;\n- congestion announced on arrival.\n\nThe calculation is simple: length of the delay × holding fuel flow. Example: 12 min at 2,000 kg/h, that is 400 kg.\n\n### Discretionary fuel\n**Discretionary fuel** is decided by the commander **alone**. The operator must neither encourage nor discourage it (GM1 CAT.OP.MPA.181). No published reason is needed: it is the commander’s judgement.\n\n### How much can be added?\nThere are three limits, and the **smallest** of the three margins decides:\n1. **maximum take-off mass** (MTOM) − planned take-off mass;\n2. **maximum landing mass** (MLM) − planned landing mass;\n3. **tank capacity** − total fuel already planned, taxi included.\n\nExample: zero fuel mass 55,000 kg; taxi 200 kg, trip 5,200 kg, reserves 2,600 kg. MTOM 73,000 kg, MLM 62,000 kg, tanks 18,500 kg.\n- Take-off: 55,000 + 5,200 + 2,600 = 62,800 kg; margin 10,200 kg.\n- Landing: 62,800 − 5,200 = 57,600 kg; margin 4,400 kg.\n- Tanks: 18,500 − 8,000 = 10,500 kg.\n\n4,400 kg can be added. On a short sector the landing is nearly always the limit: there is no time to burn off the surplus.\n\nTrap: taxi fuel counts in the tanks, but it is burnt before take-off. It does not count in the take-off mass.\n\n**Key points**\n\n- Announced delay or known constraint: extra.\n- Commander’s sole choice: discretionary.\n- Possible addition: the smallest of the three margins.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.03.02.04.01",
+        "033.03.02.04.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.01, 033.03.02.04.02"
+    },
+    {
+      "concept_id": "ATPL_033_110_C04",
+      "title": "Le prix du carburant emporté",
+      "title_en": "The price of carrying fuel",
+      "content": "« Un peu plus, au cas où » n’est pas gratuit : **transporter du carburant fait brûler du carburant**.\n\n### Le mécanisme\nUn kilogramme de plus à bord demande plus de **portance**. À vitesse donnée, l’aile vole à un angle d’attaque plus fort : la **traînée induite**, celle que crée la portance, augmente. Il faut plus de **poussée**, donc plus de carburant, à chaque heure de vol. L’avion plus lourd a aussi une altitude optimale plus basse, où un avion à réaction consomme davantage par mille.\n\n### L’ordre de grandeur\nSur un avion de transport à réaction, on retient environ **3 à 4 % de la masse ajoutée, par heure de vol**. Le manuel de l’exploitant donne la valeur exacte. Plus le vol est long, plus la part perdue est grande.\n\n### Les deux calculs\nSoit une perte de 3 % par heure de la masse ajoutée, et un vol de 6 h : la perte totale est de 18 %.\n- **Je charge 1 500 kg de plus ; que reste-t-il ?** Brûlé : 1 500 × 0,18 = 270 kg. Il reste 1 230 kg.\n- **Je veux 2 050 kg de plus à l’arrivée ; que charger ?** 2 050 ÷ 0,82 = 2 500 kg.\n\nPiège : dans le second cas, ajouter 18 % à 2 050 kg donne 2 419 kg, ce qui ne suffit pas. Le surplus chargé pour payer la perte est lui aussi transporté.\n\n### Les autres effets\nAvion plus lourd : distances de décollage et d’atterrissage plus longues, montée plus lente, freins et pneus plus sollicités, et parfois de la charge marchande laissée au sol.\n\n**À retenir**\n\n- Masse ajoutée → portance → traînée induite → poussée → consommation.\n- Environ 3 à 4 % de la masse ajoutée, par heure.\n- Pour arriver avec X : diviser X par (1 − perte).",
+      "content_en": "“A little more, just in case” is not free: **carrying fuel burns fuel**.\n\n### The mechanism\nOne more kilogram on board needs more **lift**. At a given speed, the wing flies at a higher angle of attack: **induced drag**, the drag created by lift, increases. More **thrust** is needed, and so more fuel, in every hour of flight. The heavier aeroplane also has a lower optimum altitude, where a jet burns more per mile.\n\n### Order of magnitude\nFor a jet transport aeroplane, a usual figure is about **3 to 4 % of the added mass, per hour of flight**. The operator’s manual gives the exact value. The longer the flight, the larger the share that is lost.\n\n### The two calculations\nTake a loss of 3 % per hour of the added mass, and a flight of 6 h: the total loss is 18 %.\n- **I load 1,500 kg more; what is left?** Burnt: 1,500 × 0.18 = 270 kg. 1,230 kg are left.\n- **I want 2,050 kg more on arrival; what must I load?** 2,050 ÷ 0.82 = 2,500 kg.\n\nTrap: in the second case, adding 18 % to 2,050 kg gives 2,419 kg, which is not enough. The surplus loaded to pay for the loss is itself carried.\n\n### Other effects\nA heavier aeroplane: longer take-off and landing distances, a slower climb, more load on brakes and tyres, and sometimes payload left behind.\n\n**Key points**\n\n- Added mass → lift → induced drag → thrust → consumption.\n- About 3 to 4 % of the added mass, per hour.\n- To arrive with X: divide X by (1 − loss).",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.03.02.04.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.03"
+    },
+    {
+      "concept_id": "ATPL_033_110_C05",
+      "title": "Le plan de carburant complet",
+      "title_en": "The complete fuel plan",
+      "content": "Le plan de carburant est une addition, toujours dans le même ordre. Une ligne vide doit se remarquer.\n\n### Les huit lignes\n\n| Ligne | Poste | Exemple |\n|---|---|---|\n| 1 | Roulage (taxi) | 160 kg |\n| 2 | Étape (trip) | 5 600 kg |\n| 3 | Réserve de route (contingency) | 280 kg |\n| 4 | Dégagement (alternate) | 1 200 kg |\n| 5 | Réserve finale (final reserve) | 1 100 kg |\n| 6 | Additionnel (additional) | 0 kg |\n| 7 | Supplémentaire (extra) | 350 kg |\n| | **Total minimal** | 8 690 kg |\n| 8 | À la discrétion (discretionary) | 310 kg |\n| | **Total à bord, avant la mise en route** | 9 000 kg |\n\n### La méthode\n1. **Roulage** : tout ce qui brûle avant le décollage.\n2. **Étape** : du décollage à l’atterrissage à destination.\n3. **Réserve de route**, en classe de performances A, régime de base : la plus grande valeur entre 5 % de l’étape et 5 min d’attente à 1 500 ft. On ne les additionne pas.\n4. **Dégagement** : le plus coûteux, s’il y en a deux. Sans dégagement : au moins 15 min d’attente.\n5. **Réserve finale** : 30 ou 45 min.\n6. **Additionnel** : la différence qui manque au scénario de panne, souvent zéro.\n7. **Supplémentaire** : retards annoncés.\n8. **À la discrétion** : ce que décide le commandant.\n\n### Trouver une ligne manquante\nLe total est connu, une ligne ne l’est pas : on **recalcule d’abord** les lignes qui ont une règle (réserve de route, réserve finale), puis on soustrait. Ici : 9 000 − 8 690 = 310 kg.\n\n### Trois totaux à ne pas confondre\n- **Carburant total** ou « bloc » : tout, roulage compris.\n- **Carburant au décollage** : total − roulage. C’est lui qui entre dans la masse au décollage.\n- **Carburant prévu à l’atterrissage** : carburant au décollage − étape.\n\nAvec l’exemple : 9 000 kg au bloc, 8 840 kg au décollage, 3 240 kg à l’atterrissage à destination.\n\n**À retenir**\n\n- Huit postes, un seul ordre.\n- Recalculer la réserve de route et la réserve finale avant de soustraire.\n- Bloc − roulage = carburant au décollage.",
+      "content_en": "The fuel plan is an addition, always in the same order. An empty line must stand out.\n\n### The eight lines\n\n| Line | Item | Example |\n|---|---|---|\n| 1 | Taxi | 160 kg |\n| 2 | Trip | 5,600 kg |\n| 3 | Contingency | 280 kg |\n| 4 | Alternate | 1,200 kg |\n| 5 | Final reserve | 1,100 kg |\n| 6 | Additional | 0 kg |\n| 7 | Extra | 350 kg |\n| | **Minimum total** | 8,690 kg |\n| 8 | Discretionary | 310 kg |\n| | **Total on board, before engine start** | 9,000 kg |\n\n### The method\n1. **Taxi**: everything burnt before take-off.\n2. **Trip**: from take-off to landing at the destination.\n3. **Contingency**, performance class A, basic scheme: the higher of 5 % of the trip fuel and 5 min holding at 1,500 ft. They are not added together.\n4. **Alternate**: the more costly one, if there are two. With no alternate: at least 15 min holding.\n5. **Final reserve**: 30 or 45 min.\n6. **Additional**: what the failure scenario lacks, often zero.\n7. **Extra**: announced delays.\n8. **Discretionary**: what the commander decides.\n\n### Finding a missing line\nThe total is known, one line is not: **first recalculate** the lines that have a rule (contingency, final reserve), then subtract. Here: 9,000 − 8,690 = 310 kg.\n\n### Three totals not to be confused\n- **Total fuel** or “block” fuel: everything, taxi included.\n- **Take-off fuel**: total − taxi. This is the one that enters the take-off mass.\n- **Planned landing fuel**: take-off fuel − trip fuel.\n\nWith the example: 9,000 kg block fuel, 8,840 kg at take-off, 3,240 kg at landing at the destination.\n\n**Key points**\n\n- Eight items, one order.\n- Recalculate contingency and final reserve before subtracting.\n- Block − taxi = take-off fuel.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.03.02.05.01",
+        "033.03.02.05.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.05.01, 033.03.02.05.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_033_110_C01",
+      "concept_title": "La réserve finale",
+      "level": 1,
+      "question": "Un biréacteur de transport commercial prévoit un aérodrome de dégagement à destination. Pour quelle masse et à quelle hauteur calcule-t-on sa réserve finale (final reserve fuel) ?",
+      "question_en": "A commercial air transport twin jet has a planned destination alternate aerodrome. At what mass and at what height is its final reserve fuel calculated?",
+      "options": [
+        "Masse à l’arrivée à destination, 1 500 ft au-dessus de l’aérodrome",
+        "Masse à l’arrivée au dégagement, 1 500 ft au-dessus de la mer",
+        "Masse à l’arrivée au dégagement, 1 500 ft au-dessus de l’aérodrome",
+        "Masse à l’arrivée à destination, 1 500 ft au-dessus de la mer"
+      ],
+      "options_en": [
+        "Mass on arrival at the destination, 1,500 ft above the aerodrome",
+        "Mass on arrival at the alternate, 1,500 ft above sea level",
+        "Mass on arrival at the alternate, 1,500 ft above the aerodrome",
+        "Mass on arrival at the destination, 1,500 ft above sea level"
+      ],
+      "correct_answer": "Masse à l’arrivée au dégagement, 1 500 ft au-dessus de l’aérodrome",
+      "explanation": "La réserve finale sert au dernier atterrissage possible : celui du dégagement, quand il est prévu. L’avion y arrive plus léger qu’à destination, puisqu’il a brûlé le carburant de dégagement. La masse à destination ne vaut que si aucun dégagement n’est exigé. La hauteur de 1 500 ft se compte au-dessus de l’aérodrome : au-dessus de la mer, un terrain élevé fausserait le calcul.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Final reserve fuel serves the last possible landing: the one at the alternate, when it is planned. The aeroplane arrives there lighter than at the destination, because it has burnt the alternate fuel. The mass at destination applies only if no alternate is required. The 1,500 ft are counted above the aerodrome: above sea level, a high aerodrome would distort the calculation.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(5)"
+    },
+    {
+      "concept_id": "ATPL_033_110_C01",
+      "concept_title": "La réserve finale",
+      "level": 2,
+      "question": "Pourquoi le règlement fixe-t-il la réserve finale (final reserve fuel) en minutes de vol, et non en pourcentage ?",
+      "question_en": "Why do the rules set final reserve fuel in minutes of flight, and not as a percentage?",
+      "options": [
+        "Le trajet vers le dégagement prend à peu près le même temps sur tous les réseaux",
+        "Le temps utile pour se poser en fin de vol ne dépend pas de la longueur de l’étape",
+        "Les erreurs de prévision du vent restent les mêmes sur un vol court ou un vol long",
+        "Les retards annoncés par le contrôle sont publiés en minutes avant le départ"
+      ],
+      "options_en": [
+        "The flight to the alternate takes about the same time on every route network",
+        "The time needed to land at the end of a flight does not depend on the length of the trip",
+        "Wind forecast errors stay the same on a short flight and on a long flight",
+        "Delays announced by air traffic control are published in minutes before departure"
+      ],
+      "correct_answer": "Le temps utile pour se poser en fin de vol ne dépend pas de la longueur de l’étape",
+      "explanation": "La réserve finale achète du temps à la fin du vol : une nouvelle approche ou une piste à dégager prennent autant de minutes après une heure de vol qu’après dix heures. Le trajet vers le dégagement a son propre poste, calculé cas par cas. Les erreurs de vent grandissent avec la distance : c’est pourquoi la réserve de route est un pourcentage. Un retard annoncé relève du carburant supplémentaire.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Final reserve fuel buys time at the end of the flight: another approach or a runway to be cleared take as many minutes after one hour of flight as after ten hours. The flight to the alternate has its own item, calculated case by case. Wind errors grow with distance: this is why contingency fuel is a percentage. An announced delay belongs to extra fuel.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(5)"
+    },
+    {
+      "concept_id": "ATPL_033_110_C01",
+      "concept_title": "La réserve finale",
+      "level": 3,
+      "question": "Un biréacteur décolle à 61,2 t. Étape : 7,2 t ; dégagement : 1,5 t. En interpolant dans ce tableau, sa réserve finale (final reserve fuel) est proche de :\n\n| Masse | Consommation totale en attente, 1 500 ft |\n|---|---|\n| 50 t | 1 900 kg/h |\n| 60 t | 2 500 kg/h |\n| 70 t | 3 100 kg/h |",
+      "question_en": "A twin jet takes off at 61.2 t. Trip fuel: 7.2 t; alternate fuel: 1.5 t. Interpolating in this table, its final reserve fuel is close to:\n\n| Mass | Total holding fuel flow, 1,500 ft |\n|---|---|\n| 50 t | 1,900 kg/h |\n| 60 t | 2,500 kg/h |\n| 70 t | 3,100 kg/h |",
+      "options": [
+        "1 540 kg",
+        "1 285 kg",
+        "1 025 kg",
+        "1 070 kg"
+      ],
+      "options_en": [
+        "1,540 kg",
+        "1,285 kg",
+        "1,025 kg",
+        "1,070 kg"
+      ],
+      "correct_answer": "1 025 kg",
+      "explanation": "Masse à l’arrivée au dégagement : 61,2 − 7,2 − 1,5 = 52,5 t. Consommation : 1 900 + 0,25 × 600 = 2 050 kg/h. Un avion à turbine garde 30 min : 1 025 kg. Prendre la masse à destination, 54,0 t, donne 1 070 kg ; prendre la masse au décollage donne environ 1 285 kg ; compter 45 min, comme pour un avion à pistons, conduit à environ 1 540 kg.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Mass on arrival at the alternate: 61.2 − 7.2 − 1.5 = 52.5 t. Fuel flow: 1,900 + 0.25 × 600 = 2,050 kg/h. A turbine-engined aeroplane keeps 30 min: 1,025 kg. Using the mass at destination, 54.0 t, gives 1,070 kg; using the take-off mass gives about 1,285 kg; counting 45 min, as for a piston aeroplane, leads to about 1,540 kg.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(5)",
+      "check": {
+        "expr": "(1900+600*(61.2-7.2-1.5-50)/10)*0.5",
+        "value": 1025,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C01",
+      "concept_title": "La réserve finale",
+      "level": 2,
+      "question": "Un bimoteur à pistons fait du transport commercial. En attente à 1 500 ft, chaque moteur consomme 11 US gal/h. Densité du carburant : 0,72 ; 1 US gal = 3,785 l. La masse de sa réserve finale (final reserve fuel) est proche de :",
+      "question_en": "A twin-piston aeroplane is operated in commercial air transport. Holding at 1,500 ft, each engine burns 11 US gal/h. Fuel specific gravity: 0.72; 1 US gal = 3.785 l. The mass of its final reserve fuel is close to:",
+      "options": [
+        "62 kg",
+        "45 kg",
+        "30 kg",
+        "22 kg"
+      ],
+      "options_en": [
+        "62 kg",
+        "45 kg",
+        "30 kg",
+        "22 kg"
+      ],
+      "correct_answer": "45 kg",
+      "explanation": "Un avion à pistons garde 45 min. Les deux moteurs brûlent 22 US gal/h, soit 16,5 US gal en 0,75 h ; 16,5 × 3,785 × 0,72 ≈ 45 kg. Compter 30 min, la durée des avions à turbine, donne 30 kg. Ne compter qu’un moteur donne 22 kg. S’arrêter aux litres, sans la densité, donne 62.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "A piston aeroplane keeps 45 min. Both engines burn 22 US gal/h, that is 16.5 US gal in 0.75 h; 16.5 × 3.785 × 0.72 ≈ 45 kg. Counting 30 min, the time for turbine aeroplanes, gives 30 kg. Counting only one engine gives 22 kg. Stopping at litres, without the specific gravity, gives 62.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(5)",
+      "check": {
+        "expr": "2*11*0.75*3.785*0.72",
+        "value": 45,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C02",
+      "concept_title": "Le carburant additionnel",
+      "level": 1,
+      "question": "Dans quel cas un plan de carburant de transport commercial doit-il contenir du carburant additionnel (additional fuel) ?",
+      "question_en": "In which case must a commercial air transport fuel plan contain additional fuel?",
+      "options": [
+        "Si un retard à l’arrivée est annoncé par NOTAM avant le départ du vol",
+        "Si le commandant souhaite une marge en plus des quantités calculées",
+        "Si la consommation réelle de l’avion peut dépasser celle du manuel de vol",
+        "Si une panne au point critique demande plus que l’étape et les réserves prévues"
+      ],
+      "options_en": [
+        "If an arrival delay is announced by NOTAM before the flight departs",
+        "If the commander wishes to have a margin above the calculated quantities",
+        "If the actual consumption of the aeroplane may exceed that of the flight manual",
+        "If a failure at the critical point needs more than the planned trip fuel and reserves"
+      ],
+      "correct_answer": "Si une panne au point critique demande plus que l’étape et les réserves prévues",
+      "explanation": "Le carburant additionnel complète l’étape, la réserve de route, le dégagement et la réserve finale quand ils ne suffisent pas à rejoindre un aérodrome après une panne au point le plus critique. Un retard annoncé relève du supplémentaire (extra). Une marge voulue par le commandant est du carburant à la discrétion. Une consommation un peu plus forte que prévu est couverte par la réserve de route.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Additional fuel completes trip, contingency, alternate and final reserve fuel when they are not enough to reach an aerodrome after a failure at the most critical point. An announced delay belongs to extra fuel. A margin wanted by the commander is discretionary fuel. A consumption slightly higher than planned is covered by contingency fuel.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(6)"
+    },
+    {
+      "concept_id": "ATPL_033_110_C02",
+      "concept_title": "Le carburant additionnel",
+      "level": 1,
+      "question": "Pannes possibles au point le plus critique de la route :\n\n1. Arrêt du groupe auxiliaire (APU)\n2. Panne d’un moteur\n3. Perte de la pressurisation\n4. Perte d’un circuit hydraulique\n\nEntre lesquelles l’exploitant compare-t-il les besoins pour calculer le carburant additionnel (additional fuel) ?",
+      "question_en": "Possible failures at the most critical point along the route:\n\n1. Shutdown of the auxiliary power unit (APU)\n2. Failure of one engine\n3. Loss of pressurisation\n4. Loss of one hydraulic system\n\nBetween which of them does the operator compare the needs in order to calculate additional fuel?",
+      "options": [
+        "2 et 3",
+        "3 et 4",
+        "1 et 2",
+        "1 et 4"
+      ],
+      "options_en": [
+        "2 and 3",
+        "3 and 4",
+        "1 and 2",
+        "1 and 4"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "Seules la panne d’un moteur et la perte de pressurisation obligent à descendre et augmentent fortement la consommation par mille ; on retient celle qui demande le plus de carburant. L’arrêt du groupe auxiliaire réduit plutôt la consommation. La perte d’un circuit hydraulique complique l’atterrissage, mais n’impose pas en soi de quitter le niveau de croisière.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Only an engine failure and a loss of pressurisation force a descent and greatly increase the consumption per mile; the one that needs more fuel is kept. The shutdown of the auxiliary power unit tends to reduce consumption. The loss of a hydraulic system complicates the landing, but does not in itself require leaving the cruising level.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC4 CAT.OP.MPA.181"
+    },
+    {
+      "concept_id": "ATPL_033_110_C02",
+      "concept_title": "Le carburant additionnel",
+      "level": 3,
+      "question": "Avion de classe de performances A. Au décollage, l’étape, la réserve de route, le dégagement et la réserve finale totalisent 12 150 kg, dont 4 800 kg seront brûlés au point le plus critique. D’après ce tableau, quel carburant additionnel (additional fuel) faut-il prévoir ?\n\n| Depuis le point critique | Carburant |\n|---|---|\n| Trajet vers l’aérodrome, un moteur en panne | 6 100 kg |\n| Trajet vers l’aérodrome, sans pressurisation | 7 200 kg |\n| Attente à 1 500 ft | 2 400 kg/h |\n| Approche et atterrissage | 250 kg |",
+      "question_en": "Performance class A aeroplane. At take-off, trip, contingency, alternate and final reserve fuel total 12,150 kg, of which 4,800 kg will have been burnt at the most critical point. From this table, how much additional fuel must be planned?\n\n| From the critical point | Fuel |\n|---|---|\n| Flight to the aerodrome, one engine failed | 6,100 kg |\n| Flight to the aerodrome, no pressurisation | 7,200 kg |\n| Holding at 1,500 ft | 2,400 kg/h |\n| Approach and landing | 250 kg |",
+      "options": [
+        "700 kg",
+        "8 050 kg",
+        "100 kg",
+        "1 300 kg"
+      ],
+      "options_en": [
+        "700 kg",
+        "8,050 kg",
+        "100 kg",
+        "1,300 kg"
+      ],
+      "correct_answer": "700 kg",
+      "explanation": "Disponible au point critique : 12 150 − 4 800 = 7 350 kg. Le trajet sans pressurisation est le plus coûteux ; on ajoute 15 min d’attente, soit 600 kg, et l’approche : 7 200 + 600 + 250 = 8 050 kg. Il manque 700 kg. Oublier l’attente donne 100 kg ; compter 30 min, comme pour la réserve finale, donne 1 300 kg. Inscrire les 8 050 kg en entier ignore le carburant déjà prévu, utilisable ce jour-là.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Available at the critical point: 12,150 − 4,800 = 7,350 kg. The flight without pressurisation is the more costly one; add 15 min holding, that is 600 kg, and the approach: 7,200 + 600 + 250 = 8,050 kg. 700 kg are missing. Forgetting the holding gives 100 kg; counting 30 min, as for final reserve fuel, gives 1,300 kg. Entering the whole 8,050 kg ignores the fuel already planned, which can be used on that day.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.OP.MPA.181(f) et AMC4 CAT.OP.MPA.181",
+      "check": {
+        "expr": "max(6100,7200)+2400*15/60+250-(12150-4800)",
+        "value": 700,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C02",
+      "concept_title": "Le carburant additionnel",
+      "level": 2,
+      "question": "Au point le plus critique de la route, il restera 6 400 kg de carburant, réserves comprises. La panne la plus coûteuse demande 5 900 kg depuis ce point : trajet, 15 min d’attente, approche et atterrissage compris. Quel carburant additionnel (additional fuel) faut-il inscrire au plan ?",
+      "question_en": "At the most critical point along the route, 6,400 kg of fuel will remain, reserves included. The most costly failure needs 5,900 kg from that point, including the flight, 15 min holding, the approach and the landing. How much additional fuel must be entered in the plan?",
+      "options": [
+        "500 kg",
+        "6 400 kg",
+        "5 900 kg",
+        "0 kg"
+      ],
+      "options_en": [
+        "500 kg",
+        "6,400 kg",
+        "5,900 kg",
+        "0 kg"
+      ],
+      "correct_answer": "0 kg",
+      "explanation": "Le carburant additionnel ne comble qu’un manque. Ici les 6 400 kg disponibles dépassent les 5 900 kg nécessaires : rien à ajouter. Les 500 kg d’écart sont une marge déjà à bord, pas un besoin. Ajouter les 5 900 kg reviendrait à payer deux fois la panne, car l’étape et les réserves peuvent servir ce jour-là.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Additional fuel only fills a gap. Here the 6,400 kg available exceed the 5,900 kg needed: nothing to add. The difference of 500 kg is a margin already on board, not a need. Adding the 5,900 kg would mean paying for the failure twice, because trip fuel and reserves can be used on that day.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(6)",
+      "check": {
+        "expr": "max(0,5900-6400)",
+        "value": 0,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C03",
+      "concept_title": "Supplémentaire et à la discrétion du commandant",
+      "level": 1,
+      "question": "Aucun retard n’est annoncé et le plan de carburant est complet. Au vu de son expérience de l’aérodrome d’arrivée, le commandant fait ajouter 600 kg. Dans quel poste les inscrire ?",
+      "question_en": "No delay is announced and the fuel plan is complete. From experience of the arrival aerodrome, the commander has 600 kg added. In which item are they entered?",
+      "options": [
+        "Le carburant supplémentaire (extra fuel)",
+        "Le carburant à la discrétion (discretionary fuel)",
+        "La réserve de route (contingency fuel)",
+        "Le carburant additionnel (additional fuel)"
+      ],
+      "options_en": [
+        "Extra fuel",
+        "Discretionary fuel",
+        "Contingency fuel",
+        "Additional fuel"
+      ],
+      "correct_answer": "Le carburant à la discrétion (discretionary fuel)",
+      "explanation": "Le seul jugement du commandant est le motif : c’est du carburant à la discrétion, que l’exploitant ne doit ni encourager ni décourager. Le supplémentaire suppose un retard annoncé ou une contrainte connue. L’additionnel répond à une panne au point critique. La réserve de route a sa propre règle de calcul et couvre les écarts imprévus.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "The commander’s judgement is the only reason: this is discretionary fuel, which the operator must neither encourage nor discourage. Extra fuel implies an announced delay or a known constraint. Additional fuel answers a failure at the critical point. Contingency fuel has its own rule and covers unforeseen deviations.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(8) et GM1 CAT.OP.MPA.181(k)"
+    },
+    {
+      "concept_id": "ATPL_033_110_C03",
+      "concept_title": "Supplémentaire et à la discrétion du commandant",
+      "level": 2,
+      "question": "Un NOTAM annonce des travaux de piste à destination ; le contrôle prévoit 20 min de retard pour tous les vols. L’avion consomme 1 950 kg/h en attente. Quelle quantité prévoir pour ce retard, et dans quel poste ?",
+      "question_en": "A NOTAM announces runway works at the destination; air traffic control expects a delay of 20 min for all flights. The aeroplane burns 1,950 kg/h when holding. What quantity must be planned for this delay, and in which item?",
+      "options": [
+        "650 kg, en carburant supplémentaire (extra)",
+        "650 kg, en réserve de route (contingency)",
+        "975 kg, en carburant supplémentaire (extra)",
+        "975 kg, en réserve de route (contingency)"
+      ],
+      "options_en": [
+        "650 kg, as extra fuel",
+        "650 kg, as contingency fuel",
+        "975 kg, as extra fuel",
+        "975 kg, as contingency fuel"
+      ],
+      "correct_answer": "650 kg, en carburant supplémentaire (extra)",
+      "explanation": "Le retard est connu avant le départ : il entre dans le carburant supplémentaire. 1 950 × 20 ÷ 60 = 650 kg. La réserve de route paie les imprévus ; y puiser pour un retard annoncé la viderait avant le premier vrai imprévu. Les 975 kg correspondent à 30 min, la durée de la réserve finale, sans rapport avec ce retard.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "The delay is known before departure: it goes into extra fuel. 1,950 × 20 ÷ 60 = 650 kg. Contingency fuel pays for the unforeseen; drawing on it for an announced delay would empty it before the first real surprise. The 975 kg correspond to 30 min, the time for final reserve fuel, which has nothing to do with this delay.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.04.01",
+        "033.03.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.01, 033.03.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.OP.MPA.181(c)(7)",
+      "check": {
+        "expr": "1950*20/60",
+        "value": 650,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C03",
+      "concept_title": "Supplémentaire et à la discrétion du commandant",
+      "level": 3,
+      "question": "En négligeant la consommation due au surplus, quelle quantité maximale de carburant peut-on ajouter au départ, d’après ce tableau ?\n\n| Donnée | Valeur |\n|---|---|\n| Masse sans carburant | 47 800 kg |\n| Roulage | 200 kg |\n| Étape | 6 300 kg |\n| Réserves prévues, total | 2 900 kg |\n| Masse maximale au décollage | 62 000 kg |\n| Masse maximale à l’atterrissage | 56 500 kg |\n| Capacité des réservoirs | 15 900 kg |",
+      "question_en": "Neglecting the consumption caused by the surplus, what is the maximum quantity of fuel that can be added before departure, from this table?\n\n| Item | Value |\n|---|---|\n| Zero fuel mass | 47,800 kg |\n| Taxi fuel | 200 kg |\n| Trip fuel | 6,300 kg |\n| Planned reserves, total | 2,900 kg |\n| Maximum take-off mass | 62,000 kg |\n| Maximum landing mass | 56,500 kg |\n| Tank capacity | 15,900 kg |",
+      "options": [
+        "4 800 kg",
+        "5 800 kg",
+        "6 500 kg",
+        "5 000 kg"
+      ],
+      "options_en": [
+        "4,800 kg",
+        "5,800 kg",
+        "6,500 kg",
+        "5,000 kg"
+      ],
+      "correct_answer": "5 000 kg",
+      "explanation": "Décollage : 47 800 + 6 300 + 2 900 = 57 000 kg, marge 5 000 kg. Atterrissage : 57 000 − 6 300 = 50 700 kg, marge 5 800 kg. Réservoirs : 15 900 − 9 400 = 6 500 kg. La plus petite marge décide : 5 000 kg. Compter le roulage dans la masse au décollage, alors qu’il est déjà brûlé, donne 4 800 kg. Retenir la limite d’atterrissage ou celle des réservoirs dépasserait la masse maximale au décollage.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Take-off: 47,800 + 6,300 + 2,900 = 57,000 kg, margin 5,000 kg. Landing: 57,000 − 6,300 = 50,700 kg, margin 5,800 kg. Tanks: 15,900 − 9,400 = 6,500 kg. The smallest margin decides: 5,000 kg. Counting taxi fuel in the take-off mass, although it is already burnt, gives 4,800 kg. Keeping the landing limit or the tank limit would exceed the maximum take-off mass.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(62000-(47800+6300+2900),56500-(47800+2900),15900-(200+6300+2900))",
+        "value": 5000,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C04",
+      "concept_title": "Le prix du carburant emporté",
+      "level": 2,
+      "question": "Un équipage fait ajouter 2 400 kg de carburant. Transporter ce surplus brûle, par heure de vol, 4 % de la masse ajoutée au départ. Après 5 h de vol, combien reste-t-il de ces 2 400 kg ?",
+      "question_en": "A crew has 2,400 kg of fuel added. Carrying this surplus burns, per hour of flight, 4 % of the mass added at departure. After 5 h of flight, how much of these 2,400 kg is left?",
+      "options": [
+        "480 kg",
+        "2 400 kg",
+        "1 920 kg",
+        "2 304 kg"
+      ],
+      "options_en": [
+        "480 kg",
+        "2,400 kg",
+        "1,920 kg",
+        "2,304 kg"
+      ],
+      "correct_answer": "1 920 kg",
+      "explanation": "La perte est de 4 % par heure pendant 5 h, soit 20 % : 2 400 × 0,20 = 480 kg. Il reste 1 920 kg. Répondre 480 kg donne la partie brûlée, pas celle qui reste. Ne compter qu’une heure laisse 2 304 kg. Croire que les 2 400 kg arrivent intacts oublie que transporter une masse coûte du carburant.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "The loss is 4 % per hour for 5 h, that is 20 %: 2,400 × 0.20 = 480 kg. 1,920 kg are left. Answering 480 kg gives the part that was burnt, not the part that is left. Counting only one hour leaves 2,304 kg. Believing that the 2,400 kg arrive intact forgets that carrying mass costs fuel.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "2400*(1-0.04*5)",
+        "value": 1920,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C04",
+      "concept_title": "Le prix du carburant emporté",
+      "level": 1,
+      "question": "Au même niveau et à la même vitesse, un avion qui emporte plus de carburant consomme davantage. Quelle est la cause principale ?",
+      "question_en": "At the same level and the same speed, an aeroplane that carries more fuel burns more. What is the main cause?",
+      "options": [
+        "Il faut plus de portance, ce qui réduit le rendement des moteurs",
+        "Les réservoirs pleins augmentent la traînée de frottement de l’aile",
+        "Il faut plus de portance, ce qui augmente la traînée induite",
+        "Les réservoirs pleins augmentent la pression d’alimentation des moteurs"
+      ],
+      "options_en": [
+        "More lift is needed, which reduces the efficiency of the engines",
+        "Full tanks increase the friction drag of the wing",
+        "More lift is needed, which increases induced drag",
+        "Full tanks increase the feed pressure to the engines"
+      ],
+      "correct_answer": "Il faut plus de portance, ce qui augmente la traînée induite",
+      "explanation": "Un avion plus lourd vole à un angle d’attaque plus fort pour produire plus de portance, et la traînée induite augmente avec elle ; il faut plus de poussée. Le rendement des moteurs ne dépend pas de la portance. Le débit est dosé par la régulation, pas par le niveau des réservoirs. La traînée de frottement dépend de la surface et de la vitesse, inchangées.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "A heavier aeroplane flies at a higher angle of attack to produce more lift, and induced drag increases with it; more thrust is needed. Engine efficiency does not depend on lift. Fuel flow is metered by the engine control, not by the tank level. Friction drag depends on the surface and the speed, which are unchanged.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_110_C05",
+      "concept_title": "Le plan de carburant complet",
+      "level": 2,
+      "question": "Biréacteur de classe de performances A, régime carburant de base. D’après ce tableau, quel est le carburant total minimal au parking, avant la mise en route ?\n\n| Donnée | Valeur |\n|---|---|\n| Roulage | 180 kg |\n| Étape | 5 400 kg |\n| Dégagement | 1 350 kg |\n| Attente à 1 500 ft | 2 640 kg/h |\n| Retard annoncé à l’arrivée | 10 min |\n| Additionnel | aucun |",
+      "question_en": "Performance class A twin jet, basic fuel scheme. From this table, what is the minimum total fuel on the stand, before engine start?\n\n| Item | Value |\n|---|---|\n| Taxi | 180 kg |\n| Trip | 5,400 kg |\n| Alternate | 1,350 kg |\n| Holding at 1,500 ft | 2,640 kg/h |\n| Announced arrival delay | 10 min |\n| Additional | none |",
+      "options": [
+        "8 780 kg",
+        "8 960 kg",
+        "8 300 kg",
+        "8 520 kg"
+      ],
+      "options_en": [
+        "8,780 kg",
+        "8,960 kg",
+        "8,300 kg",
+        "8,520 kg"
+      ],
+      "correct_answer": "8 960 kg",
+      "explanation": "Réserve de route : 5 % de 5 400 = 270 kg, plus que 5 min d’attente (220 kg). Réserve finale : 30 min, soit 1 320 kg. Supplémentaire : 10 min, soit 440 kg. Total : 180 + 5 400 + 270 + 1 350 + 1 320 + 440 = 8 960 kg. Oublier le roulage donne 8 780 kg ; oublier le retard annoncé, 8 520 kg ; ne garder que 15 min de réserve finale, 8 300 kg.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Contingency: 5 % of 5,400 = 270 kg, more than 5 min holding (220 kg). Final reserve: 30 min, that is 1,320 kg. Extra: 10 min, that is 440 kg. Total: 180 + 5,400 + 270 + 1,350 + 1,320 + 440 = 8,960 kg. Forgetting taxi fuel gives 8,780 kg; forgetting the announced delay, 8,520 kg; keeping only 15 min of final reserve, 8,300 kg.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.OP.MPA.181",
+      "check": {
+        "expr": "180+5400+max(0.05*5400,2640*5/60)+1350+2640*0.5+2640*10/60",
+        "value": 8960,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_110_C05",
+      "concept_title": "Le plan de carburant complet",
+      "level": 3,
+      "question": "Biréacteur de classe de performances A, régime carburant de base ; l’attente à 1 500 ft consomme 2 100 kg/h. Complétez ce plan : quelle est la quantité à la discrétion du commandant ?\n\n| Poste | Quantité |\n|---|---|\n| Roulage | 150 kg |\n| Étape | 4 800 kg |\n| Réserve de route | à calculer |\n| Dégagement | 1 100 kg |\n| Réserve finale | 1 050 kg |\n| Supplémentaire | 300 kg |\n| À la discrétion | à calculer |\n| Total au parking | 8 500 kg |",
+      "question_en": "Performance class A twin jet, basic fuel scheme; holding at 1,500 ft burns 2,100 kg/h. Complete this plan: what is the discretionary quantity?\n\n| Item | Quantity |\n|---|---|\n| Taxi | 150 kg |\n| Trip | 4,800 kg |\n| Contingency | to be calculated |\n| Alternate | 1,100 kg |\n| Final reserve | 1,050 kg |\n| Extra | 300 kg |\n| Discretionary | to be calculated |\n| Total on the stand | 8,500 kg |",
+      "options": [
+        "860 kg",
+        "685 kg",
+        "805 kg",
+        "1 010 kg"
+      ],
+      "options_en": [
+        "860 kg",
+        "685 kg",
+        "805 kg",
+        "1,010 kg"
+      ],
+      "correct_answer": "860 kg",
+      "explanation": "Réserve de route : la plus grande valeur entre 5 % de 4 800, soit 240 kg, et 5 min d’attente, soit 175 kg. Total des autres postes : 150 + 4 800 + 240 + 1 100 + 1 050 + 300 = 7 640 kg ; reste 8 500 − 7 640 = 860 kg. Additionner les 240 et les 175 kg donne 685 kg ; prendre 5 % de l’étape et du dégagement réunis, 805 kg ; oublier le roulage, 1 010 kg.\n\n![Réservoir en coupe : cinq couches, de la réserve finale en bas au roulage en haut ; à côté, trois jerricans.](/illustrations/pro-033-110.svg)",
+      "explanation_en": "Contingency: the higher of 5 % of 4,800, that is 240 kg, and 5 min holding, that is 175 kg. Total of the other items: 150 + 4,800 + 240 + 1,100 + 1,050 + 300 = 7,640 kg; left: 8,500 − 7,640 = 860 kg. Adding the 240 and the 175 kg gives 685 kg; taking 5 % of trip and alternate fuel together, 805 kg; forgetting taxi fuel, 1,010 kg.\n\n![Cut-away tank: five layers, from final reserve at the bottom to taxi at the top; beside it, three jerrycans.](/illustrations/en/pro-033-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.03.02.05.02",
+        "033.03.02.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.03.02.05.02, 033.03.02.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.OP.MPA.181",
+      "check": {
+        "expr": "8500-(150+4800+max(0.05*4800,2100*5/60)+1100+1050+300)",
+        "value": 860,
+        "tol": 0.1
+      }
+    }
+  ]
+}

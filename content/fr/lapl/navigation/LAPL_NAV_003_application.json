@@ -3,12 +3,11 @@
     "module_id": "LAPL_NAV_003",
     "program": "LAPL",
     "subject": "Navigation",
-    "chapter_title": "Cartes aéronautiques (ICAO 1:500 000)",
-    "chapter_title_en": "Aeronautical Charts (ICAO 1:500,000)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : lire une carte aéronautique; comprendre la dimension verticale; exemple de préparation.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: reading an aeronautical chart; understanding the vertical dimension; a preparation example.",
+    "chapter_title": "Lire la carte aéronautique",
+    "chapter_title_en": "Reading the aeronautical chart",
+    "learning_objective": "Lire sur une carte aéronautique le relief, les obstacles, les aérodromes et les limites des espaces, en déduire une altitude de sécurité, puis mesurer une route, une distance et une position.",
+    "learning_objective_en": "Read terrain, obstacles, aerodromes and airspace limits on an aeronautical chart, work out a safety altitude from them, then measure a track, a distance and a position.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_001"
     ],
@@ -16,16 +15,25 @@
       "LAPL",
       "navigation"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
         "title": "FAA — PHAK, chapitre 16 : navigation",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "SIA et IGN — légende de la carte OACI 1/500 000, édition 2025",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
       },
       {
@@ -35,10 +43,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-nav-003.svg",
-      "alt": "Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original."
+      "alt": "Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.",
+      "alt_en": "Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.",
+      "title": "Un obstacle, deux nombres",
+      "title_en": "One obstacle, two numbers",
+      "subtitle": "Sur la carte : altitude du sommet, puis hauteur entre parenthèses.",
+      "subtitle_en": "On the chart: altitude of the top, then height in brackets."
     },
     "exam_subject": "navigation",
     "coverage_status": "partial",
+    "teaching_order": 5,
     "derived_from": "PPL_NAV_002",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
@@ -46,554 +60,754 @@
   "concepts": [
     {
       "concept_id": "LAPL_NAV_003_C01",
-      "title": "Lire une carte aéronautique",
-      "title_en": "Reading an aeronautical chart",
-      "content": "![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)\n\nUne carte représente relief, obstacles, aérodromes et espaces, selon une légende précise. Vérifier son édition et les unités : une altitude d'obstacle et sa hauteur au-dessus du sol ne décrivent pas la même chose. À l'échelle 1:500 000, un centimètre représente cinq kilomètres sur le terrain. Cette échelle générale doit être complétée par la documentation d'aérodrome.",
-      "content_en": "![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)\n\nA chart depicts terrain, obstacles, aerodromes and airspace using a specific legend. Check its edition and units: an obstacle's altitude and its height above ground are different things. At 1:500,000 scale, one centimetre represents five kilometres on the ground. This general chart must be supplemented by aerodrome documentation.",
+      "title": "Ce que la carte montre, et ce qu’elle ne montre pas",
+      "title_en": "What the chart shows, and what it does not",
+      "content": "![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)\n\nEn vol, la carte doit répondre en quelques secondes : quel est ce relief, jusqu’où monte cet obstacle, quel est cet aérodrome ? Il faut aussi savoir ce qu’elle laisse de côté.\n\n### Les cartes utiles en VFR\n\n| Carte | Emploi |\n|---|---|\n| OACI au 1/500 000 (SIA, 4 feuilles) | suivre la route en vol |\n| VFR au 1/1 000 000 (SIA, 2 feuilles) | préparer un long trajet, avec moins de détails |\n| Cartes VAC | arriver sur un aérodrome et en partir |\n\nLa carte au 1/500 000 est **rééditée chaque année**. Entre deux éditions, elle ne change pas : les modifications paraissent par **NOTAM** et dans l’**AIP**. Si deux documents se contredisent, l’information la plus récente l’emporte.\n\nElle montre les espaces **de la surface au FL 115**, ou à 3 000 ft au-dessus du sol si cette limite est plus haute, en montagne. Un espace qui commence plus haut n’y figure pas : ses limites se lisent dans l’AIP.\n\n### Le relief\n\n- **Teintes hypsométriques** : une couleur par tranche d’altitude, avec des limites à 1 000, 2 000, 3 000, 5 000, 8 200 et 11 500 ft.\n- **Points cotés** : l’altitude d’un point précis, en pieds.\n- **Courbes de niveau**, sur d’autres cartes : chacune relie des points de même altitude ; plus elles sont serrées, plus la pente est forte.\n\nLa carte française au 1/500 000 ne porte **pas de courbes de niveau**. Entre deux points cotés, seule la teinte renseigne. Exemple : dans la tranche 1 000 à 2 000 ft, un point coté 1380 ne dit rien de la colline voisine. Elle peut monter jusqu’à près de 2 000 ft, **limite haute de la teinte**.\n\n### Les obstacles\n\nUn obstacle porte deux nombres, par exemple « 1230 (420) ».\n\n- **1230** : l’**altitude** du sommet, au-dessus du niveau moyen de la mer (AMSL).\n- **(420)** : la **hauteur** de l’ouvrage, au-dessus du sol.\n\nLe sol est donc à 1 230 − 420 = 810 ft. Un symbole double désigne un groupe d’obstacles. Un mât élancé signale une hauteur de 500 ft ou plus, des **rayons** autour du sommet un obstacle **balisé de nuit**. Un zigzag bleu est un câble tendu en travers d’une vallée.\n\nHors agglomération, la carte montre les obstacles connus d’**au moins 100 m (300 ft)** de hauteur et les lignes électriques de **225 kV et plus**. La liste publiée dans l’AIP est plus complète : elle descend à 50 m. Un pylône de 70 m peut donc exister sans figurer sur la carte.\n\n### Aérodromes et moyens radio\n\n- **Cercle bleu avec quatre traits extérieurs** : aérodrome civil. **Double cercle rouge sans trait** : aérodrome militaire. **Double cercle bleu avec quatre traits** : aérodrome mixte, surtout militaire mais utilisable par des civils. **Croix dans le cercle** : désaffecté. **Lettre H** : hélistation. **Lettre P** : privé.\n- **Piste dessinée dans le cercle** : piste revêtue. **Cercle vide** : piste non revêtue.\n- À côté du nom : altitude en pieds, fréquence, longueur de la plus longue piste en hectomètres (23 pour 2 300 m).\n- **VOR** : une rose graduée l’entoure, alignée sur le **nord magnétique**. Son signe est un **hexagone**, placé dans un carré s’il est associé à un DME. **NDB** : des cercles de points.\n\nLe symbole d’un aérodrome civil ne dit pas s’il est ouvert à tous ou à **usage restreint** : la carte VAC le précise. Les cartes VAC publiées depuis le 7 août 2025 emploient les mêmes formes. Les plus anciennes, tant qu’elles ne sont pas republiées, donnent un autre sens aux traits : quatre pour un aérodrome ouvert à la circulation aérienne publique, aucun pour un usage restreint.\n\n### Repères au sol et agglomérations\n\n- Double trait brun : autoroute. Trait brun épais ou fin : route principale ou secondaire.\n- Trait noir barré : voie ferrée ; une barre pour une voie, deux barres pour deux voies.\n- Trait portant un T : ligne électrique. Vert : bois et végétation.\n\nLe signe d’une ville indique sa largeur moyenne, donc la **hauteur minimale** de survol d’un monomoteur à pistons.\n\n| Signe | Largeur moyenne | Hauteur minimale |\n|---|---|---|\n| disque jaune | moins de 1 200 m | 1 700 ft |\n| carré ou surface jaune | de 1 200 à 3 600 m | 3 300 ft |\n| surface orange | plus de 3 600 m | 5 000 ft |\n\nPiège fréquent : prendre le nombre entre parenthèses pour une altitude. C’est une hauteur ; elle ne se compare pas à l’altimètre calé au QNH.\n\n**À retenir**\n\n- Obstacle : altitude du sommet, puis hauteur entre parenthèses.\n- Teinte : retenir sa limite haute.\n- Ville : disque jaune 1 700 ft, surface jaune 3 300 ft, surface orange 5 000 ft.\n- Pas de symbole ne veut pas dire pas d’obstacle.",
+      "content_en": "![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)\n\nIn flight, the chart must answer within seconds: what is this terrain, how high does this obstacle reach, what is this aerodrome? What it leaves out must be known too.\n\n### Useful charts for VFR\n\n| Chart | Use |\n|---|---|\n| ICAO at 1:500,000 (SIA, 4 sheets) | following the route in flight |\n| VFR at 1:1,000,000 (SIA, 2 sheets) | preparing a long trip, with less detail |\n| VAC charts | arriving at and leaving an aerodrome |\n\nThe 1:500,000 chart is **reissued every year**. Between two editions, it does not change: changes are published by **NOTAM** and in the **AIP**. If two documents disagree, the most recent information prevails.\n\nIt shows the airspace **from the surface to FL 115**, or to 3,000 ft above the ground where that limit is higher, in the mountains. Airspace that starts higher is not shown: its limits are found in the AIP.\n\n### Terrain\n\n- **Hypsometric tints**: one colour per band of altitude, with limits at 1,000, 2,000, 3,000, 5,000, 8,200 and 11,500 ft.\n- **Spot heights**: the altitude of one precise point, in feet.\n- **Contour lines**, on other charts: each one joins points of the same altitude; the closer together they are, the steeper the slope.\n\nThe French 1:500,000 chart has **no contour lines**. Between two spot heights, only the tint gives information. Example: in the 1,000 to 2,000 ft band, a spot height of 1380 says nothing about the hill next to it. It may rise to nearly 2,000 ft, the **upper limit of the tint**.\n\n### Obstacles\n\nAn obstacle carries two numbers, for example “1230 (420)”.\n\n- **1230**: the **altitude** of the top, above mean sea level (AMSL).\n- **(420)**: the **height** of the structure, above the ground.\n\nThe ground is therefore at 1,230 − 420 = 810 ft. A double symbol means a group of obstacles. A slender mast means a height of 500 ft or more; **rays** around the top mean an obstacle **lit at night**. A blue zigzag is a cable stretched across a valley.\n\nOutside built-up areas, the chart shows known obstacles **at least 100 m (300 ft)** high and power lines of **225 kV and above**. The list published in the AIP is more complete: it goes down to 50 m. A 70 m pylon may therefore exist without being on the chart.\n\n### Aerodromes and radio aids\n\n- **Blue circle with four outer ticks**: civil aerodrome. **Red double circle without ticks**: military aerodrome. **Blue double circle with four ticks**: joint aerodrome, mainly military but open to civil use. **Cross inside the circle**: abandoned. **Letter H**: heliport. **Letter P**: private.\n- **Runway drawn inside the circle**: paved runway. **Empty circle**: unpaved runway.\n- Next to the name: elevation in feet, frequency, length of the longest runway in hundreds of metres (23 for 2,300 m).\n- **VOR**: surrounded by a graduated rose, aligned on **magnetic north**. Its sign is a **hexagon**, set inside a square when a DME is associated with it. **NDB**: circles of dots.\n\nThe symbol of a civil aerodrome does not show whether it is open to everyone or for **restricted use**: the VAC chart gives this information. VAC charts published since 7 August 2025 use the same shapes. Older ones, until they are republished, give the ticks another meaning: four for an aerodrome open to public air traffic, none for restricted use.\n\n### Ground features and built-up areas\n\n- Double brown line: motorway. Thick or thin brown line: main or secondary road.\n- Black line with bars: railway; one bar for a single track, two bars for a double track.\n- Line carrying a T: power line. Green: woods and vegetation.\n\nThe sign of a town shows its average width, and so the **minimum height** at which a single piston-engined aeroplane may overfly it.\n\n| Sign | Average width | Minimum height |\n|---|---|---|\n| yellow disc | less than 1,200 m | 1,700 ft |\n| yellow square or area | 1,200 to 3,600 m | 3,300 ft |\n| orange area | more than 3,600 m | 5,000 ft |\n\nCommon trap: taking the number in brackets for an altitude. It is a height; it cannot be compared with the altimeter set to QNH.\n\n**Key points**\n\n- Obstacle: altitude of the top, then height in brackets.\n- Tint: use its upper limit.\n- Town: yellow disc 1,700 ft, yellow area 3,300 ft, orange area 5,000 ft.\n- No symbol does not mean no obstacle.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Lire une carte aéronautique"
+      "syllabus_items": [
+        "NAV.07"
+      ],
+      "learning_objective": "Ce que la carte montre, et ce qu’elle ne montre pas",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_003_C02",
-      "title": "Comprendre la dimension verticale",
-      "title_en": "Understanding the vertical dimension",
-      "content": "Un espace possède des limites latérales et verticales, parfois des horaires d'activité. Lire ensemble plancher, plafond et référence : SFC, hauteur par rapport au sol, altitude ou niveau de vol. Un tracé qui semble contourner une zone sur la carte peut rester incompatible avec son extension verticale ou une restriction temporaire.",
-      "content_en": "Airspace has lateral and vertical limits, sometimes with activity times. Read its base, top and reference together: SFC, height above ground, altitude or flight level. A line that seems to avoid an area on the chart may still conflict with its vertical extent or a temporary restriction.",
+      "title": "Espaces aériens et altitude de sécurité",
+      "title_en": "Airspace and safety altitude",
+      "content": "Une bonne route passe au-dessus du relief, et au-dessous ou à côté des espaces que l’on ne veut pas traverser. Tout dépend de la lecture des limites.\n\n### Lire une étiquette\n\nElle donne le type et le nom de l’espace, sa **classe**, sa **fréquence** et deux limites séparées par un trait : le **plafond** au-dessus, le **plancher** au-dessous. Un nombre au-dessus du trait, sans rien au-dessous, signifie « de la surface à cette altitude ». Un **+** au-dessus du trait signifie que l’espace monte plus haut que le domaine de la carte.\n\nUne fréquence suivie d’un **astérisque** n’est **pas veillée en permanence**.\n\n### Trois références\n\n| Écriture | Référence | Lecture |\n|---|---|---|\n| 3500 ou 3500 AMSL | niveau moyen de la mer | altitude, altimètre calé au QNH |\n| 2000 ASFC | surface, sol ou eau | hauteur : ajouter l’altitude du sol |\n| FL 085 | pression 1 013 hPa | niveau de vol, altimètre calé à 1 013 hPa |\n\nExemple : un plancher à 2000 ASFC, au-dessus d’un sol à 650 ft, se trouve à 2 000 + 650 = 2 650 ft AMSL. Il monte et descend avec le terrain.\n\nCertaines limites sont publiées avec **deux valeurs**, par exemple « 3000 ft AMSL / 1000 ft ASFC ». Il faut retenir **la plus élevée des deux**.\n\n- Sol à 650 ft : 1 000 ft ASFC font 1 650 ft. Le plancher est à 3 000 ft.\n- Sol à 2 400 ft : 1 000 ft ASFC font 3 400 ft. Le plancher monte à 3 400 ft.\n\n### Ce que l’espace demande\n\n- **P** : zone interdite. **R** : zone réglementée, accessible sous conditions. **D** : zone dangereuse, dont l’activité doit être connue avant d’y entrer.\n- **RMZ** : contact radio obligatoire. **TMZ** : transpondeur obligatoire. Ces exigences s’ajoutent à celles de la classe.\n- **SIV** : secteur d’information de vol, avec la fréquence à appeler.\n\nLes conditions et les horaires se lisent dans l’AIP et les NOTAM.\n\n### Reconnaître une limite\n\n| Bordure | Espace |\n|---|---|\n| rouge, hachures **croisées** | zone interdite (P) |\n| rouge, hachures simples | zone réglementée ou dangereuse (R, D) |\n| rouge, épaisse et interrompue | réseau militaire à très basse altitude (RTBA) |\n| rouge, sans hachures | classe A |\n| bleu foncé | classes B, C ou D ; trait épais interrompu pour une CTR |\n| bleu clair, large | classe E |\n| tirets et points gris foncé | RMZ, TMZ |\n| petits carrés verts | SIV |\n\nLes **itinéraires VFR** sont bleus : trait continu, obligatoire avec contact radio ; longs tirets, obligatoire sans contact radio ; tirets courts, recommandé. Un dessin rouge accompagné d’un numéro signale une activité : parachutage, voltige, planeurs. Ce numéro renvoie à l’AIP, qui donne hauteurs et horaires. Le mot CABLE avertit d’un treuil.\n\n### L’altitude de sécurité\n\n- **Bande** : examiner 5 NM de chaque côté de la route.\n- **Point le plus élevé** : comparer les points cotés et les sommets d’obstacles, en altitude. Sans point coté, prendre la limite haute de la teinte.\n- **Marge** : ajouter 1 000 ft, valeur prudente et courante.\n\nExemple : la bande contient un point coté 1120 et un obstacle « 1310 (380) ». L’altitude de sécurité est de 1 310 + 1 000 = 2 310 ft.\n\nPièges fréquents :\n\n- ajouter 380 à 1 310 : la hauteur est déjà comprise dans l’altitude du sommet ;\n- retenir un sommet situé à 10 NM de la route.\n\n**À retenir**\n\n- Plafond au-dessus du trait, plancher au-dessous.\n- ASFC : ajouter l’altitude du sol. Deux valeurs : la plus élevée.\n- Hachures rouges croisées : P ; simples : R ou D. Bleu foncé : B, C, D ; bleu clair : E.\n- Altitude de sécurité : point le plus élevé à moins de 5 NM, plus la marge.",
+      "content_en": "A good route passes above the terrain, and below or beside the airspace to be avoided. Everything depends on reading the limits.\n\n### Reading a label\n\nIt gives the type and name of the airspace, its **class**, its **frequency** and two limits separated by a line: the **ceiling** above, the **floor** below. A number above the line, with nothing below it, means “from the surface up to this altitude”. A **+** above the line means that the airspace extends higher than the chart covers.\n\nA frequency followed by an **asterisk** is **not monitored permanently**.\n\n### Three references\n\n| Written | Reference | How to read it |\n|---|---|---|\n| 3500 or 3500 AMSL | mean sea level | altitude, altimeter set to QNH |\n| 2000 ASFC | surface, ground or water | height: add the elevation of the ground |\n| FL 085 | pressure of 1,013 hPa | flight level, altimeter set to 1,013 hPa |\n\nExample: a floor at 2000 ASFC, over ground at 650 ft, is at 2,000 + 650 = 2,650 ft AMSL. It rises and falls with the terrain.\n\nSome limits are published with **two values**, for example “3000 ft AMSL / 1000 ft ASFC”. The **higher of the two** must be used.\n\n- Ground at 650 ft: 1,000 ft ASFC is 1,650 ft. The floor is at 3,000 ft.\n- Ground at 2,400 ft: 1,000 ft ASFC is 3,400 ft. The floor rises to 3,400 ft.\n\n### What the airspace requires\n\n- **P**: prohibited area. **R**: restricted area, open under certain conditions. **D**: danger area, whose activity must be known before entering.\n- **RMZ**: radio contact compulsory. **TMZ**: transponder compulsory. These requirements add to those of the class.\n- **SIV**: flight information sector, with the frequency to call.\n\nConditions and hours are found in the AIP and in NOTAMs.\n\n### Recognising a boundary\n\n| Border | Airspace |\n|---|---|\n| red, **crossed** hatching | prohibited area (P) |\n| red, single hatching | restricted or danger area (R, D) |\n| red, thick and broken | very low altitude military network (RTBA) |\n| red, without hatching | class A |\n| dark blue | class B, C or D; thick broken line for a CTR |\n| light blue, wide | class E |\n| dark grey dashes and dots | RMZ, TMZ |\n| small green squares | SIV |\n\n**VFR routes** are blue: solid line, compulsory with radio contact; long dashes, compulsory without radio contact; short dashes, recommended. A red drawing with a number shows an activity: parachuting, aerobatics, gliders. The number refers to the AIP, which gives heights and hours. The word CABLE warns of a winch.\n\n### Safety altitude\n\n- **Strip**: examine 5 NM on each side of the track.\n- **Highest point**: compare the spot heights and the tops of obstacles, as altitudes. Without a spot height, take the upper limit of the tint.\n- **Margin**: add 1,000 ft, a cautious and common value.\n\nExample: the strip contains a spot height of 1120 and an obstacle “1310 (380)”. The safety altitude is 1,310 + 1,000 = 2,310 ft.\n\nCommon traps:\n\n- adding 380 to 1,310: the height is already included in the altitude of the top;\n- using a summit located 10 NM from the track.\n\n**Key points**\n\n- Ceiling above the line, floor below it.\n- ASFC: add the elevation of the ground. Two values: the higher one.\n- Crossed red hatching: P; single: R or D. Dark blue: B, C, D; light blue: E.\n- Safety altitude: highest point within 5 NM, plus the margin.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Comprendre la dimension verticale"
+      "syllabus_items": [
+        "NAV.07"
+      ],
+      "learning_objective": "Espaces aériens et altitude de sécurité",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_003_C03",
-      "title": "Exemple de préparation",
-      "title_en": "A preparation example",
-      "content": "Un obstacle porte une altitude de 1 450 ft et une hauteur de 300 ft. Le terrain local est donc à environ 1 150 ft. Pour le franchissement, ne pas comparer seulement la hauteur de 300 ft avec l'altimètre au QNH. Recouper la carte avec les informations aéronautiques à jour et les NOTAM pertinents, car la carte imprimée n'intègre pas tous les changements temporaires.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An obstacle is marked with an altitude of 1,450 ft and a height of 300 ft. The local terrain elevation is therefore approximately 1,150 ft. For clearance, do not compare only the 300 ft height with a QNH altimeter. Cross-check the chart against current aeronautical information and relevant NOTAMs, because a printed chart cannot contain every temporary change.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Mesurer, placer un point et lire un extrait",
+      "title_en": "Measuring, plotting a point and reading an extract",
+      "content": "Avant le départ, la carte donne une route et une distance. En vol, elle donne une position.\n\n### La distance\n\nAu 1/500 000, 1 cm représente 5 km. Exemple : 14 cm font 14 × 5 = 70 km, et 70 ÷ 1,852 ≈ 38 NM.\n\nAutre méthode : marquer les deux points sur le bord d’une feuille, puis la poser sur l’**échelle graphique**. Celle-ci reste juste quand la carte est agrandie ou réduite, sur une tablette par exemple.\n\n### La route\n\nPlacer le rapporteur sur un méridien, près du milieu de l’étape. Lire l’angle depuis le **nord vrai**, dans le sens horaire, vers le point d’arrivée.\n\nContrôler ensuite avec le bon sens : vers l’est, la route est comprise entre 000° et 180° ; vers l’ouest, entre 180° et 360°. Une route lue 245° pour aller vers le nord-est est prise à l’envers : c’est 065°.\n\n### Placer un point par ses coordonnées\n\nUne minute de latitude vaut 1 NM. Exemple : un point à 45°18′ N se trouve 18 NM au nord du parallèle 45° N. 18 × 1,852 ≈ 33 km, soit 33 ÷ 5 ≈ 6,7 cm sur la carte. La longitude se lit entre deux méridiens, sur les graduations du parallèle le plus proche.\n\n### Se situer par un relèvement\n\nLe **relèvement** est la direction d’un repère vu de l’avion. Sur la carte, on trace depuis le repère, donc dans la **direction opposée**, à 180° de la valeur observée.\n\nExemple : un lac est vu au relèvement vrai 060°, à environ 8 NM. Depuis le lac, l’avion se trouve dans la direction 060 + 180 = 240°, à 8 NM : il est au sud-ouest du lac.\n\nCalculé avec le cap magnétique, un relèvement est lui aussi **magnétique** : lui ajouter la déclinaison, avec son signe, avant de le tracer depuis un méridien. Relèvement magnétique 060°, déclinaison 3° E : 063° vrai, donc 243° depuis le repère. Autour d’un VOR, la rose est déjà magnétique : aucune conversion. Un relèvement seul donne une **ligne** ; deux relèvements de repères différents se coupent à la position.\n\n### Lire un extrait\n\n- Repérer le **nord** et l’**échelle graphique**.\n- Mesurer la route et la distance.\n- Relever les altitudes dans la bande de 5 NM.\n- Noter les repères dans l’ordre où ils apparaîtront.\n\nPièges fréquents :\n\n- tracer le relèvement tel quel depuis le repère : l’avion est placé du mauvais côté ;\n- compter 1 km, au lieu de 1 NM, par minute de latitude.\n\n**À retenir**\n\n- 1/500 000 : 1 cm = 5 km = 2,7 NM.\n- 1 minute de latitude = 1 NM.\n- Du repère vers l’avion : relèvement plus ou moins 180°.\n- Relèvement magnétique : ajouter la déclinaison avant de tracer depuis un méridien.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Before departure, the chart gives a track and a distance. In flight, it gives a position.\n\n### Distance\n\nAt 1:500,000, 1 cm represents 5 km. Example: 14 cm is 14 × 5 = 70 km, and 70 ÷ 1.852 ≈ 38 NM.\n\nAnother method: mark the two points on the edge of a sheet of paper, then lay it on the **scale bar**. The bar stays correct when the chart is enlarged or reduced, on a tablet for example.\n\n### Track\n\nPlace the protractor on a meridian, near the middle of the leg. Read the angle from **true north**, clockwise, towards the arrival point.\n\nThen check it with common sense: towards the east, the track lies between 000° and 180°; towards the west, between 180° and 360°. A track read as 245° for a flight towards the north-east is taken backwards: it is 065°.\n\n### Plotting a point from its coordinates\n\nOne minute of latitude is 1 NM. Example: a point at 45°18′ N lies 18 NM north of the 45° N parallel. 18 × 1.852 ≈ 33 km, or 33 ÷ 5 ≈ 6.7 cm on the chart. Longitude is read between two meridians, on the graduations of the nearest parallel.\n\n### Fixing a position from a bearing\n\nThe **bearing** is the direction of a landmark as seen from the aeroplane. On the chart, the line is drawn from the landmark, and so in the **opposite direction**, 180° from the observed value.\n\nExample: a lake is seen on a true bearing of 060°, at about 8 NM. From the lake, the aeroplane lies in the direction 060 + 180 = 240°, at 8 NM: it is south-west of the lake.\n\nWorked out from the magnetic heading, a bearing is **magnetic** too: add the variation, with its sign, before drawing it from a meridian. Magnetic bearing 060°, variation 3° E: 063° true, so 243° from the landmark. Around a VOR, the rose is already magnetic: no conversion. One bearing alone gives a **line**; two bearings of different landmarks cross at the position.\n\n### Reading an extract\n\n- Find **north** and the **scale bar**.\n- Measure the track and the distance.\n- Note the altitudes within the 5 NM strip.\n- List the landmarks in the order in which they will appear.\n\nCommon traps:\n\n- drawing the bearing unchanged from the landmark: the aeroplane is placed on the wrong side;\n- counting 1 km, instead of 1 NM, per minute of latitude.\n\n**Key points**\n\n- 1:500,000: 1 cm = 5 km = 2.7 NM.\n- 1 minute of latitude = 1 NM.\n- From the landmark to the aeroplane: bearing plus or minus 180°.\n- Magnetic bearing: add the variation before drawing from a meridian.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Exemple de préparation"
+      "syllabus_items": [
+        "NAV.07"
+      ],
+      "learning_objective": "Mesurer, placer un point et lire un extrait",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
+      "level": 2,
+      "question": "Sur la carte au 1/500 000, un obstacle porte l’indication « 1465 (390) ». À son pied, le sol est à une altitude de :",
+      "question_en": "On the 1:500,000 chart, an obstacle is marked “1465 (390)”. At its base, the ground is at an altitude of:",
+      "options": [
+        "1 465 ft",
+        "1 075 ft",
+        "390 ft",
+        "1 855 ft"
+      ],
+      "options_en": [
+        "1,465 ft",
+        "1,075 ft",
+        "390 ft",
+        "1,855 ft"
+      ],
+      "correct_answer": "1 075 ft",
+      "explanation": "Le premier nombre est l’altitude du sommet au-dessus de la mer ; le nombre entre parenthèses est la hauteur de l’ouvrage au-dessus du sol. Le sol est donc à 1 465 − 390 = 1 075 ft. S’en tenir à 1 465 ft donne le sommet, et 390 ft la hauteur seule. Additionner les deux conduit à 1 855 ft.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The first number is the altitude of the top above the sea; the number in brackets is the height of the structure above the ground. The ground is therefore at 1,465 − 390 = 1,075 ft. Keeping 1,465 ft gives the top, and 390 ft the height alone. Adding the two leads to 1,855 ft.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "GEN 2.3 et légende de la carte OACI 1/500 000",
+      "check": {
+        "expr": "1465-390",
+        "value": 1075,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C02",
+      "concept_title": "Espaces aériens et altitude de sécurité",
+      "level": 2,
+      "question": "Sur la carte, l’étiquette d’une zone réglementée porte 3500 au-dessus du trait et 1500 ASFC au-dessous. Le sol est à 900 ft d’altitude. Pour passer sous cette zone, il faut rester au-dessous de l’altitude :",
+      "question_en": "On the chart, the label of a restricted area reads 3500 above the line and 1500 ASFC below it. The ground is at an altitude of 900 ft. To pass under this area, the aeroplane must stay below an altitude of:",
+      "options": [
+        "600 ft",
+        "2 400 ft",
+        "1 500 ft",
+        "2 000 ft"
+      ],
+      "options_en": [
+        "600 ft",
+        "2,400 ft",
+        "1,500 ft",
+        "2,000 ft"
+      ],
+      "correct_answer": "2 400 ft",
+      "explanation": "Le plancher se lit au-dessous du trait : 1 500 ft ASFC, c’est-à-dire 1 500 ft au-dessus du sol. En altitude, il est à 900 + 1 500 = 2 400 ft. Prendre 1 500 ft pour une altitude oublie le sol, et retrancher l’altitude du sol conduit à 600 ft. Soustraire 1 500 de 3 500 donne 2 000 ft : c’est mélanger une hauteur et une altitude.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The floor is read below the line: 1,500 ft ASFC, that is, 1,500 ft above the ground. As an altitude, it is at 900 + 1,500 = 2,400 ft. Taking 1,500 ft for an altitude forgets the ground, and subtracting the elevation of the ground leads to 600 ft. Subtracting 1,500 from 3,500 gives 2,000 ft: this mixes a height with an altitude.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "légende de la carte OACI 1/500 000, limites verticales",
+      "check": {
+        "expr": "900+1500",
+        "value": 2400,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C03",
+      "concept_title": "Mesurer, placer un point et lire un extrait",
+      "level": 2,
+      "question": "Sur l’extrait en annexe, un avion doit aller de A à B en ligne droite. La route vraie et la distance sont proches de :\n\n![Annexe : extrait de carte fictif avec les villes A et B, des altitudes et des obstacles](/illustrations/quiz-ppl-nav-002-f1.svg)",
+      "question_en": "On the extract in the appendix, an aeroplane is to fly from A to B in a straight line. The true track and the distance are close to:\n\n![Appendix: fictitious chart extract with towns A and B, altitudes and obstacles](/illustrations/en/quiz-ppl-nav-002-f1.svg)",
+      "options": [
+        "254° et 25 NM",
+        "074° et 46 NM",
+        "074° et 25 NM",
+        "254° et 46 NM"
+      ],
+      "options_en": [
+        "254° and 25 NM",
+        "074° and 46 NM",
+        "074° and 25 NM",
+        "254° and 46 NM"
+      ],
+      "correct_answer": "074° et 25 NM",
+      "explanation": "B se trouve à l’est-nord-est de A : la route est comprise entre 045° et 090°, et la mesure donne environ 074°. L’étape mesure 2,5 fois la barre de 10 NM, soit 25 NM. La valeur 254° est la route du retour, de B vers A. Une distance de 46 correspond à la même étape, mais en kilomètres.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "B lies to the east-north-east of A: the track is between 045° and 090°, and measuring gives about 074°. The leg is 2.5 times as long as the 10 NM bar, which is 25 NM. The value 254° is the track of the return leg, from B to A. A distance of 46 corresponds to the same leg, but in kilometres.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C01",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
       "level": 1,
-      "question": "Sur une carte 1:500 000, que représente 1 cm ?",
-      "question_en": "On a 1:500,000 chart, what does 1 cm represent?",
+      "question": "Sur la carte OACI française au 1/500 000, un aérodrome civil en service est représenté par un cercle :",
+      "question_en": "On the French ICAO 1:500,000 chart, a civil aerodrome in use is represented by a circle:",
       "options": [
-        "500 m",
-        "50 km",
-        "1 NM",
-        "5 km"
+        "portant la lettre H en son centre",
+        "dépourvu de tout trait extérieur",
+        "barré de deux traits en croix",
+        "muni de quatre traits extérieurs"
       ],
-      "correct_answer": "5 km",
-      "explanation": "500 000 cm correspondent à 5 km.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "500,000 cm corresponds to 5 km.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "options_en": [
+        "with the letter H in its centre",
+        "without any outer tick",
+        "with two lines crossing it out",
+        "with four outer ticks"
+      ],
+      "correct_answer": "muni de quatre traits extérieurs",
+      "explanation": "Sur cette carte, les quatre petits traits autour du cercle signalent un aérodrome utilisé par l’aviation civile. Un double cercle rouge sans trait désigne un aérodrome militaire, une croix un aérodrome désaffecté et la lettre H une hélistation. Le symbole ne dit pas si l’usage est restreint : lire la carte VAC avant de s’y poser.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "On this chart, the four small ticks around the circle show an aerodrome used by civil aviation. A red double circle without ticks means a military aerodrome, a cross an abandoned aerodrome and the letter H a heliport. The symbol does not show whether use is restricted: read the VAC chart before landing there.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "charts",
-        "maps",
-        "ICAO",
-        "symbols",
-        "topography",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "500 m",
-        "50 km",
-        "1 NM",
-        "5 km"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "légende de la carte OACI 1/500 000, aérodromes",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_NAV_003_C02",
-      "concept_title": "Comprendre la dimension verticale",
+      "concept_id": "LAPL_NAV_003_C03",
+      "concept_title": "Mesurer, placer un point et lire un extrait",
+      "level": 3,
+      "question": "Sur l’extrait en annexe, un avion suit la ligne droite de A à B. Avec une marge de 1 000 ft au-dessus du point le plus élevé indiqué à moins de 5 NM de la route, son altitude minimale est :\n\n![Annexe : extrait de carte fictif avec les villes A et B, des altitudes et des obstacles](/illustrations/quiz-ppl-nav-002-f1.svg)",
+      "question_en": "On the extract in the appendix, an aeroplane follows the straight line from A to B. With a margin of 1,000 ft above the highest point shown within 5 NM of the track, its minimum altitude is:\n\n![Appendix: fictitious chart extract with towns A and B, altitudes and obstacles](/illustrations/en/quiz-ppl-nav-002-f1.svg)",
+      "options": [
+        "2 130 ft",
+        "2 690 ft",
+        "2 240 ft",
+        "2 650 ft"
+      ],
+      "options_en": [
+        "2,130 ft",
+        "2,690 ft",
+        "2,240 ft",
+        "2,650 ft"
+      ],
+      "correct_answer": "2 240 ft",
+      "explanation": "Dans la bande de 5 NM se trouvent le point coté 1130 et l’obstacle dont le sommet est à 1 240 ft : 1 240 + 1 000 = 2 240 ft. Lire le relief et oublier les obstacles donne 2 130 ft. Le groupe d’obstacles à 1 690 ft est à plus de 10 NM de la route : le retenir donne 2 690 ft. Ajouter la hauteur entre parenthèses, déjà comprise dans l’altitude du sommet de l’obstacle, conduit à 2 650 ft.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "Within the 5 NM strip are the spot height of 1130 and the obstacle whose top is at 1,240 ft: 1,240 + 1,000 = 2,240 ft. Reading the terrain and forgetting the obstacles gives 2,130 ft. The group of obstacles at 1,690 ft is more than 10 NM from the track: using it gives 2,690 ft. Adding the height in brackets, which is already included in the altitude of the top of the obstacle, leads to 2,650 ft.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "max(1240,1130)+1000",
+        "value": 2240,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C01",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
       "level": 1,
-      "question": "Pourquoi lire le plancher d'un espace ?",
-      "question_en": "Why read an airspace's lower limit?",
+      "question": "Un pylône isolé de 80 m (260 ft) se dresse en rase campagne. Sur la carte française au 1/500 000, il :",
+      "question_en": "An isolated 80 m (260 ft) pylon stands in open country. On the French 1:500,000 chart, it:",
       "options": [
-        "Pour déterminer le nombre de pistes",
-        "Pour remplacer les NOTAM",
-        "Pour savoir à partir de quel niveau il s'applique",
-        "Pour connaître le prix du carburant"
+        "n’est pas représenté, car il est hors agglomération",
+        "est représenté, car il mesure plus de 50 m",
+        "est représenté, car il est hors agglomération",
+        "n’est pas représenté, car il mesure moins de 100 m"
       ],
-      "correct_answer": "Pour savoir à partir de quel niveau il s'applique",
-      "explanation": "La limite latérale seule ne décrit pas le volume d'espace.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "The lateral boundary alone does not describe the airspace volume.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "options_en": [
+        "is not shown, because it is outside a built-up area",
+        "is shown, because it is more than 50 m high",
+        "is shown, because it is outside a built-up area",
+        "is not shown, because it is less than 100 m high"
+      ],
+      "correct_answer": "n’est pas représenté, car il mesure moins de 100 m",
+      "explanation": "Hors agglomération, la carte montre les obstacles connus d’au moins 100 m (300 ft) de hauteur : un pylône de 80 m n’y figure pas. Le seuil de 50 m est celui de la liste des obstacles de l’AIP, à consulter avant un vol à faible hauteur. L’absence de symbole ne prouve donc pas l’absence d’obstacle.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "Outside built-up areas, the chart shows known obstacles at least 100 m (300 ft) high: an 80 m pylon is not on it. The 50 m threshold is that of the AIP list of obstacles, to be consulted before a flight at low height. The absence of a symbol therefore does not prove the absence of an obstacle.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "charts",
-        "maps",
-        "ICAO",
-        "symbols",
-        "topography",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "To determine the number of runways",
-        "To replace NOTAMs",
-        "To know the level from which it applies",
-        "To find the fuel price"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "GEN 1.7, écart 17.9.3.1 ; ENR 5.4",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_NAV_003_C03",
-      "concept_title": "Exemple de préparation",
+      "concept_id": "LAPL_NAV_003_C01",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
+      "level": 2,
+      "question": "Sur la carte française au 1/500 000, une région porte la teinte 2 000 à 3 000 ft. Le seul point coté proche indique 2450. Par prudence, jusqu’à quelle altitude faut-il supposer que le terrain voisin s’élève ?",
+      "question_en": "On the French 1:500,000 chart, a region is coloured with the 2,000 to 3,000 ft tint. The only spot height nearby reads 2450. To be cautious, up to what altitude should the surrounding terrain be assumed to rise?",
+      "options": [
+        "près de 3 000 ft, la limite haute de la teinte",
+        "près de 3 450 ft, le point coté plus 1 000 ft",
+        "près de 2 450 ft, la valeur du point coté",
+        "près de 2 000 ft, la limite basse de la teinte"
+      ],
+      "options_en": [
+        "nearly 3,000 ft, the upper limit of the tint",
+        "nearly 3,450 ft, the spot height plus 1,000 ft",
+        "nearly 2,450 ft, the value of the spot height",
+        "nearly 2,000 ft, the lower limit of the tint"
+      ],
+      "correct_answer": "près de 3 000 ft, la limite haute de la teinte",
+      "explanation": "Cette carte n’a pas de courbes de niveau : entre les points cotés, seule la teinte renseigne. Elle indique que le terrain reste compris entre 2 000 et 3 000 ft, sans dire où il culmine ; il faut donc retenir 3 000 ft. S’en tenir à 2 450 ft suppose que ce point est le plus haut du secteur, ce que rien n’indique. La marge de 1 000 ft s’ajoute ensuite, pour choisir l’altitude de vol.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "This chart has no contour lines: between spot heights, only the tint gives information. It shows that the terrain stays between 2,000 and 3,000 ft, without saying where it peaks; 3,000 ft must therefore be used. Keeping 2,450 ft assumes that this point is the highest in the area, which nothing indicates. The 1,000 ft margin is added afterwards, to choose the altitude to fly.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "GEN 1.7, écart 17.7.7.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C01",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
       "level": 1,
-      "question": "Altitude d'obstacle 1 450 ft, hauteur 300 ft : altitude du sol ?",
-      "question_en": "Obstacle altitude 1,450 ft, height 300 ft: what is ground elevation?",
+      "question": "Sur la carte au 1/500 000, la rose graduée dessinée autour d’un VOR est alignée sur :",
+      "question_en": "On the 1:500,000 chart, the graduated rose drawn around a VOR is aligned on:",
       "options": [
-        "1 450 ft",
-        "1 150 ft",
-        "1 750 ft",
-        "300 ft"
+        "le nord de la grille",
+        "le nord magnétique",
+        "le nord vrai",
+        "le nord compas"
       ],
-      "correct_answer": "1 150 ft",
-      "explanation": "L'altitude du sommet moins sa hauteur donne l'altitude du terrain local.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "The top altitude minus its height gives the local terrain elevation.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "options_en": [
+        "grid north",
+        "magnetic north",
+        "true north",
+        "compass north"
+      ],
+      "correct_answer": "le nord magnétique",
+      "explanation": "Les radiales d’un VOR sont des directions magnétiques : la rose de la carte est donc orientée vers le nord magnétique et se lit sans correction. Les méridiens, eux, montrent le nord vrai ; un angle mesuré à partir d’eux doit être corrigé de la déclinaison. Le nord compas dépend de chaque avion et ne peut pas figurer sur une carte.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The radials of a VOR are magnetic directions: the rose on the chart is therefore aligned on magnetic north and is read without correction. The meridians, for their part, show true north; an angle measured from them must be corrected for variation. Compass north depends on each aeroplane and cannot appear on a chart.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "charts",
-        "maps",
-        "ICAO",
-        "symbols",
-        "topography",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "1,450 ft",
-        "1,150 ft",
-        "1,750 ft",
-        "300 ft"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "GEN 2.3 et légende de la carte OACI 1/500 000",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
-      "level": 2,
-      "question": "Sur une carte originale au 1:500 000, une branche mesure 4 cm. Quelle distance au sol représente-t-elle ?",
-      "question_en": "On an original 1:500,000 chart, a leg measures 4 cm. What ground distance does it represent?",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
+      "level": 1,
+      "question": "En octobre, un pilote emporte la dernière édition de la carte au 1/500 000, parue au printemps. Pour une zone réglementée, un NOTAM en vigueur donne un plafond différent. Lequel faut-il respecter ?",
+      "question_en": "In October, a pilot carries the latest edition of the 1:500,000 chart, issued in the spring. For a restricted area, a NOTAM in force gives a different ceiling. Which one must be complied with?",
       "options": [
-        "20 km",
-        "2 km",
-        "200 km",
-        "4 NM"
+        "celui du NOTAM, publié après l’édition de la carte",
+        "le plus bas des deux, quelle que soit la date de publication",
+        "le plus élevé des deux, comme pour une limite double",
+        "celui de la carte, valable jusqu’à la prochaine édition"
       ],
-      "correct_answer": "20 km",
-      "explanation": "À cette échelle, 1 cm représente 5 km. Donc 4 cm représentent 4 × 5 = 20 km ; cette conversion ne donne pas directement des milles marins.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "At this scale, 1 cm represents 5 km. Therefore 4 cm represents 4 × 5 = 20 km; this conversion does not directly give nautical miles.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "options_en": [
+        "the one in the NOTAM, published after the chart edition",
+        "the lower of the two, whatever the date of publication",
+        "the higher of the two, as for a double limit",
+        "the one on the chart, valid until the next edition"
+      ],
+      "correct_answer": "celui du NOTAM, publié après l’édition de la carte",
+      "explanation": "La carte est figée à sa date d’édition. Les changements et les erreurs découvertes ensuite paraissent par NOTAM et dans l’AIP : l’information la plus récente l’emporte. Posséder la dernière édition ne suffit donc pas. Retenir la valeur la plus élevée s’applique à une limite publiée avec deux références, pas à deux documents qui se contredisent.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The chart is frozen at its date of issue. Changes, and errors found later, are published by NOTAM and in the AIP: the most recent information prevails. Having the latest edition is therefore not enough. Using the higher value applies to a limit published with two references, not to two documents that disagree.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "charts",
-        "maps",
-        "ICAO",
-        "symbols",
-        "topography",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "20 km",
-        "2 km",
-        "200 km",
-        "4 NM"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "GEN 3.2.2 et 3.2.8",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_NAV_003_C03",
-      "concept_title": "Exemple de préparation",
-      "level": 2,
-      "question": "Pourquoi compléter une carte imprimée récente par les NOTAM pertinents ?",
-      "question_en": "Why supplement a recent printed chart with relevant NOTAMs?",
+      "concept_id": "LAPL_NAV_003_C02",
+      "concept_title": "Espaces aériens et altitude de sécurité",
+      "level": 3,
+      "question": "Le plancher d’une TMA est publié ainsi : « 4500 ft AMSL / 1000 ft ASFC ». Un avion survole un plateau dont le sol est à 3 900 ft d’altitude, puis une vallée dont le sol est à 1 200 ft. Ce plancher se trouve successivement à l’altitude de :",
+      "question_en": "The floor of a TMA is published as follows: “4500 ft AMSL / 1000 ft ASFC”. An aeroplane flies over a plateau where the ground is at 3,900 ft, then over a valley where the ground is at 1,200 ft. This floor is successively at an altitude of:",
       "options": [
-        "Les NOTAM remplacent toute la lecture du relief",
-        "Une carte récente ne contient aucune information d'espace",
-        "Les NOTAM donnent toujours le carburant utilisable de l'avion",
-        "Des changements temporaires peuvent être postérieurs à son édition"
+        "4 500 ft, puis 4 500 ft",
+        "4 900 ft, puis 2 200 ft",
+        "4 900 ft, puis 4 500 ft",
+        "4 500 ft, puis 2 200 ft"
       ],
-      "correct_answer": "Des changements temporaires peuvent être postérieurs à son édition",
-      "explanation": "La carte ne peut pas intégrer tous les changements publiés après son édition. La préparation utilise aussi les informations aéronautiques actualisées pertinentes au vol.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "A chart cannot include every change published after its edition. Preparation also uses current aeronautical information relevant to the flight.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "options_en": [
+        "4,500 ft, then 4,500 ft",
+        "4,900 ft, then 2,200 ft",
+        "4,900 ft, then 4,500 ft",
+        "4,500 ft, then 2,200 ft"
+      ],
+      "correct_answer": "4 900 ft, puis 4 500 ft",
+      "explanation": "Quand une limite est publiée avec deux valeurs, il faut retenir la plus élevée. Sur le plateau, 1 000 ft au-dessus du sol font 3 900 + 1 000 = 4 900 ft, plus que 4 500 ft. Dans la vallée, ils ne font que 1 200 + 1 000 = 2 200 ft : le plancher reste à 4 500 ft. Suivre partout le sol donne 2 200 ft au-dessus de la vallée. Retenir la plus basse des deux valeurs donne 4 500 ft, puis 2 200 ft.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "When a limit is published with two values, the higher one must be used. Over the plateau, 1,000 ft above the ground is 3,900 + 1,000 = 4,900 ft, more than 4,500 ft. In the valley, it is only 1,200 + 1,000 = 2,200 ft: the floor stays at 4,500 ft. Following the ground everywhere gives 2,200 ft over the valley. Using the lower of the two values gives 4,500 ft, then 2,200 ft.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "charts",
-        "maps",
-        "ICAO",
-        "symbols",
-        "topography",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "NOTAMs replace all terrain reading",
-        "A recent chart has no airspace information",
-        "NOTAMs always give the aircraft's usable fuel",
-        "Temporary changes may post-date its edition"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
-      "level": 2,
-      "question": "Vrai ou faux ? L'édition de la carte doit être vérifiée avant son utilisation.",
-      "question_en": "True or false? The chart edition must be checked before use.",
-      "options": [
-        "Vrai",
-        "Faux"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne carte représente relief, obstacles, aérodromes et espaces, selon une légende précise. Vérifier son édition et les unités : une altitude d'obstacle et sa hauteur au-dessus du sol ne décrivent pas la même chose. À l'échelle 1:500 000, un centimètre représente cinq kilomètres sur le terrain. Cette échelle générale doit être complétée par la documentation d'aérodrome.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nA chart depicts terrain, obstacles, aerodromes and airspace using a specific legend. Check its edition and units: an obstacle's altitude and its height above ground are different things. At 1:500,000 scale, one centimetre represents five kilometres on the ground. This general chart must be supplemented by aerodrome documentation.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "regulatory_reference": "GEN 2.1.1 d)",
+      "check": {
+        "expr": "max(4500,3900+1000)",
+        "value": 4900,
+        "tol": 1
+      },
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
-      "level": 2,
-      "question": "Vrai ou faux ? La hauteur d'un obstacle et l'altitude de son sommet désignent toujours la même valeur.",
-      "question_en": "True or false? Obstacle height and top altitude always mean the same value.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne carte représente relief, obstacles, aérodromes et espaces, selon une légende précise. Vérifier son édition et les unités : une altitude d'obstacle et sa hauteur au-dessus du sol ne décrivent pas la même chose. À l'échelle 1:500 000, un centimètre représente cinq kilomètres sur le terrain. Cette échelle générale doit être complétée par la documentation d'aérodrome.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nA chart depicts terrain, obstacles, aerodromes and airspace using a specific legend. Check its edition and units: an obstacle's altitude and its height above ground are different things. At 1:500,000 scale, one centimetre represents five kilometres on the ground. This general chart must be supplemented by aerodrome documentation.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
-      "level": 2,
-      "question": "Vrai ou faux ? La légende précise la signification des symboles.",
-      "question_en": "True or false? The legend explains the symbols.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne carte représente relief, obstacles, aérodromes et espaces, selon une légende précise. Vérifier son édition et les unités : une altitude d'obstacle et sa hauteur au-dessus du sol ne décrivent pas la même chose. À l'échelle 1:500 000, un centimètre représente cinq kilomètres sur le terrain. Cette échelle générale doit être complétée par la documentation d'aérodrome.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nA chart depicts terrain, obstacles, aerodromes and airspace using a specific legend. Check its edition and units: an obstacle's altitude and its height above ground are different things. At 1:500,000 scale, one centimetre represents five kilometres on the ground. This general chart must be supplemented by aerodrome documentation.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C01",
-      "concept_title": "Lire une carte aéronautique",
-      "level": 2,
-      "question": "Vrai ou faux ? Une carte générale remplace toute documentation d'aérodrome.",
-      "question_en": "True or false? A general chart replaces all aerodrome documentation.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne carte représente relief, obstacles, aérodromes et espaces, selon une légende précise. Vérifier son édition et les unités : une altitude d'obstacle et sa hauteur au-dessus du sol ne décrivent pas la même chose. À l'échelle 1:500 000, un centimètre représente cinq kilomètres sur le terrain. Cette échelle générale doit être complétée par la documentation d'aérodrome.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nA chart depicts terrain, obstacles, aerodromes and airspace using a specific legend. Check its edition and units: an obstacle's altitude and its height above ground are different things. At 1:500,000 scale, one centimetre represents five kilometres on the ground. This general chart must be supplemented by aerodrome documentation.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_003_C02",
-      "concept_title": "Comprendre la dimension verticale",
+      "concept_title": "Espaces aériens et altitude de sécurité",
       "level": 2,
-      "question": "Vrai ou faux ? Un espace aérien peut être soumis à des horaires d'activité.",
-      "question_en": "True or false? Airspace may have activity times.",
+      "question": "Sur la carte, une zone interdite porte 2000 au-dessus du trait et rien au-dessous. Le sol y est à 600 ft d’altitude. Pour l’éviter sans la contourner, il faut voler :",
+      "question_en": "On the chart, a prohibited area reads 2000 above the line and nothing below it. The ground there is at an altitude of 600 ft. To avoid it without flying around it, the aeroplane must fly:",
       "options": [
-        "Vrai",
-        "Faux"
+        "au-dessus de 2 000 ft d’altitude",
+        "au-dessous de 2 600 ft d’altitude",
+        "au-dessous de 2 000 ft d’altitude",
+        "au-dessus de 2 600 ft d’altitude"
       ],
       "options_en": [
-        "True",
-        "False"
+        "above an altitude of 2,000 ft",
+        "below an altitude of 2,600 ft",
+        "below an altitude of 2,000 ft",
+        "above an altitude of 2,600 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn espace possède des limites latérales et verticales, parfois des horaires d'activité. Lire ensemble plancher, plafond et référence : SFC, hauteur par rapport au sol, altitude ou niveau de vol. Un tracé qui semble contourner une zone sur la carte peut rester incompatible avec son extension verticale ou une restriction temporaire.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nAirspace has lateral and vertical limits, sometimes with activity times. Read its base, top and reference together: SFC, height above ground, altitude or flight level. A line that seems to avoid an area on the chart may still conflict with its vertical extent or a temporary restriction.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "correct_answer": "au-dessus de 2 000 ft d’altitude",
+      "explanation": "Un nombre au-dessus du trait, sans rien au-dessous, signifie « de la surface à cette altitude » : la zone s’étend du sol à 2 000 ft AMSL. Passer au-dessous est donc impossible. Ajouter les 600 ft du sol reviendrait à lire une hauteur, qui serait suivie de la mention ASFC.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "A number above the line, with nothing below it, means “from the surface up to this altitude”: the area extends from the ground to 2,000 ft AMSL. Passing below it is therefore impossible. Adding the 600 ft of the ground would amount to reading a height, which would be followed by the letters ASFC.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "légende de la carte OACI 1/500 000, limites verticales",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_003_C02",
-      "concept_title": "Comprendre la dimension verticale",
-      "level": 2,
-      "question": "Vrai ou faux ? Le tracé latéral seul permet de savoir si une route évite un espace aérien.",
-      "question_en": "True or false? The lateral outline alone determines whether a route avoids airspace.",
+      "concept_title": "Espaces aériens et altitude de sécurité",
+      "level": 1,
+      "question": "Sur la carte, la fréquence d’un espace aérien est suivie d’un astérisque. Cela signifie que cette fréquence :",
+      "question_en": "On the chart, the frequency of an airspace is followed by an asterisk. This means that this frequency:",
       "options": [
-        "Vrai",
-        "Faux"
+        "n’est pas utilisable en VFR",
+        "n’est pas veillée en permanence",
+        "est réservée aux cas d’urgence",
+        "est commune à plusieurs secteurs"
       ],
       "options_en": [
-        "True",
-        "False"
+        "is not available to VFR flights",
+        "is not monitored permanently",
+        "is reserved for emergencies",
+        "is shared by several sectors"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn espace possède des limites latérales et verticales, parfois des horaires d'activité. Lire ensemble plancher, plafond et référence : SFC, hauteur par rapport au sol, altitude ou niveau de vol. Un tracé qui semble contourner une zone sur la carte peut rester incompatible avec son extension verticale ou une restriction temporaire.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nAirspace has lateral and vertical limits, sometimes with activity times. Read its base, top and reference together: SFC, height above ground, altitude or flight level. A line that seems to avoid an area on the chart may still conflict with its vertical extent or a temporary restriction.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "correct_answer": "n’est pas veillée en permanence",
+      "explanation": "L’astérisque avertit que la fréquence n’est pas veillée en permanence : en dehors des horaires publiés, personne ne répond. Il faut donc vérifier ces horaires dans l’AIP avant le départ. Ce signe ne réserve la fréquence ni aux vols IFR ni aux urgences, et il ne dit rien de son partage entre plusieurs secteurs.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The asterisk warns that the frequency is not monitored permanently: outside the published hours, nobody answers. These hours must therefore be checked in the AIP before departure. This sign does not reserve the frequency for IFR flights or for emergencies, and says nothing about its being shared by several sectors.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "GEN 1.7, écart 17.9.5.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C03",
+      "concept_title": "Mesurer, placer un point et lire un extrait",
+      "level": 3,
+      "question": "Un pilote voit la ville P au relèvement vrai 315°, à environ 10 NM. Sur l’extrait en annexe, il se trouve au-dessus :\n\n![Annexe : extrait de carte fictif avec les villes P et Q, une forêt, un lac et les aérodromes R et S](/illustrations/quiz-ppl-nav-002-f2.svg)",
+      "question_en": "A pilot sees town P on a true bearing of 315°, at about 10 NM. On the extract in the appendix, the aeroplane is over:\n\n![Appendix: fictitious chart extract with towns P and Q, a forest, a lake and aerodromes R and S](/illustrations/en/quiz-ppl-nav-002-f2.svg)",
+      "options": [
+        "de l’aérodrome R",
+        "de la forêt",
+        "du lac",
+        "de la ville Q"
+      ],
+      "options_en": [
+        "aerodrome R",
+        "the forest",
+        "the lake",
+        "town Q"
+      ],
+      "correct_answer": "du lac",
+      "explanation": "Le relèvement est la direction du repère vu de l’avion. Si P apparaît vers le nord-ouest, l’avion est du côté opposé, au sud-est de P : 315 − 180 = 135°. À 10 NM dans cette direction se trouve le lac. Tracer 315° à partir de P mène à la forêt, du mauvais côté ; la ville Q est au nord-est de P et l’aérodrome R au sud-ouest.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The bearing is the direction of the landmark as seen from the aeroplane. If P appears to the north-west, the aeroplane is on the opposite side, south-east of P: 315 − 180 = 135°. At 10 NM in that direction lies the lake. Drawing 315° from P leads to the forest, on the wrong side; town Q is north-east of P and aerodrome R south-west of it.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C03",
+      "concept_title": "Mesurer, placer un point et lire un extrait",
+      "level": 2,
+      "question": "Un point se trouve à 45°12′ N. Sur une carte au 1/500 000, à quelle distance au nord du parallèle 45° N faut-il le placer ?",
+      "question_en": "A point lies at 45°12′ N. On a 1:500,000 chart, how far north of the 45° N parallel should it be plotted?",
+      "options": [
+        "4,4 cm",
+        "1,3 cm",
+        "2,4 cm",
+        "8,9 cm"
+      ],
+      "options_en": [
+        "4.4 cm",
+        "1.3 cm",
+        "2.4 cm",
+        "8.9 cm"
+      ],
+      "correct_answer": "4,4 cm",
+      "explanation": "12 minutes de latitude valent 12 NM, soit 12 × 1,852 = 22,2 km. Au 1/500 000, 1 cm représente 5 km : 22,2 ÷ 5 = 4,4 cm. Compter 1 km par minute donne 2,4 cm ; diviser par 1,852 au lieu de multiplier conduit à 1,3 cm. Prendre 2,5 km par centimètre, comme au 1/250 000, donne 8,9 cm.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "12 minutes of latitude are 12 NM, or 12 × 1.852 = 22.2 km. At 1:500,000, 1 cm represents 5 km: 22.2 ÷ 5 = 4.4 cm. Counting 1 km per minute gives 2.4 cm; dividing by 1.852 instead of multiplying leads to 1.3 cm. Using 2.5 km per centimetre, as at 1:250,000, gives 8.9 cm.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "12*1.852/5",
+        "value": 4.4,
+        "tol": 0.1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_003_C03",
+      "concept_title": "Mesurer, placer un point et lire un extrait",
+      "level": 2,
+      "question": "Un avion survole le lac de l’extrait en annexe. L’aérodrome à piste revêtue le plus proche se trouve :\n\n![Annexe : extrait de carte fictif avec les villes P et Q, une forêt, un lac et les aérodromes R et S](/illustrations/quiz-ppl-nav-002-f2.svg)",
+      "question_en": "An aeroplane is over the lake on the extract in the appendix. The nearest aerodrome with a paved runway lies:\n\n![Appendix: fictitious chart extract with towns P and Q, a forest, a lake and aerodromes R and S](/illustrations/en/quiz-ppl-nav-002-f2.svg)",
+      "options": [
+        "à l’est, à environ 15 NM",
+        "à l’ouest, à environ 26 NM",
+        "à l’est, à environ 8 NM",
+        "à l’ouest, à environ 14 NM"
+      ],
+      "options_en": [
+        "to the east, at about 15 NM",
+        "to the west, at about 26 NM",
+        "to the east, at about 8 NM",
+        "to the west, at about 14 NM"
+      ],
+      "correct_answer": "à l’ouest, à environ 14 NM",
+      "explanation": "Une piste dessinée dans le cercle signale une piste revêtue : c’est l’aérodrome R, à l’ouest du lac. L’écart vaut environ 1,4 fois la barre de 10 NM, soit 14 NM ; 26 est la même distance en kilomètres. L’aérodrome S, à l’est, est plus proche, à 8 NM, mais son cercle vide indique une piste non revêtue.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "A runway drawn inside the circle shows a paved runway: this is aerodrome R, west of the lake. The gap is about 1.4 times the 10 NM bar, which is 14 NM; 26 is the same distance in kilometres. Aerodrome S, to the east, is closer, at 8 NM, but its empty circle shows an unpaved runway.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.07",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "GEN 2.3",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_003_C02",
-      "concept_title": "Comprendre la dimension verticale",
-      "level": 2,
-      "question": "Vrai ou faux ? SFC et un niveau de vol ne désignent pas la même référence verticale.",
-      "question_en": "True or false? SFC and a flight level do not describe the same vertical reference.",
+      "concept_title": "Espaces aériens et altitude de sécurité",
+      "level": 1,
+      "question": "Sur la carte au 1/500 000, qu’est-ce qui distingue le contour d’une zone interdite (P) de celui d’une zone réglementée (R) ?",
+      "question_en": "On the 1:500,000 chart, what distinguishes the boundary of a prohibited area (P) from that of a restricted area (R)?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la couleur, rouge pour P et bleue pour R",
+        "les hachures, simples pour P et croisées pour R",
+        "la couleur, bleue pour P et rouge pour R",
+        "les hachures, croisées pour P et simples pour R"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the colour, red for P and blue for R",
+        "the hatching, single for P and crossed for R",
+        "the colour, blue for P and red for R",
+        "the hatching, crossed for P and single for R"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn espace possède des limites latérales et verticales, parfois des horaires d'activité. Lire ensemble plancher, plafond et référence : SFC, hauteur par rapport au sol, altitude ou niveau de vol. Un tracé qui semble contourner une zone sur la carte peut rester incompatible avec son extension verticale ou une restriction temporaire.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nAirspace has lateral and vertical limits, sometimes with activity times. Read its base, top and reference together: SFC, height above ground, altitude or flight level. A line that seems to avoid an area on the chart may still conflict with its vertical extent or a temporary restriction.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "correct_answer": "les hachures, croisées pour P et simples pour R",
+      "explanation": "Les deux contours sont rouges : seules les hachures les séparent, croisées pour une zone interdite, simples pour une zone réglementée ou dangereuse. Inverser les deux signes ferait entrer dans une zone interdite en croyant à un accès sous conditions. Le bleu borde les espaces contrôlés : foncé pour les classes B, C et D, clair pour la classe E.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "Both boundaries are red: only the hatching separates them, crossed for a prohibited area, single for a restricted or danger area. Swapping the two signs would lead into a prohibited area in the belief that access is allowed under conditions. Blue borders controlled airspace: dark for classes B, C and D, light for class E.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "légende de la carte OACI 1/500 000, espaces aériens",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_NAV_003_C03",
-      "concept_title": "Exemple de préparation",
+      "concept_id": "LAPL_NAV_003_C01",
+      "concept_title": "Ce que la carte montre, et ce qu’elle ne montre pas",
       "level": 2,
-      "question": "Vrai ou faux ? Un obstacle de 300 ft de hauteur a toujours son sommet à 300 ft au QNH.",
-      "question_en": "True or false? A 300 ft-high obstacle always has its top at 300 ft on QNH.",
+      "question": "En France, un monomoteur à pistons est en croisière à 3 500 ft au QNH, au-dessus d’un sol à 600 ft d’altitude. Sur la carte au 1/500 000, quels signes marquent les villes que sa hauteur lui permet de survoler ?",
+      "question_en": "In France, a single piston-engined aeroplane is cruising at 3,500 ft on QNH, over ground at an elevation of 600 ft. On the 1:500,000 chart, which signs mark the towns that its height allows it to overfly?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le disque jaune, la surface jaune et la surface orange",
+        "le disque jaune et la surface jaune, mais pas la surface orange",
+        "la surface jaune et la surface orange, mais pas le disque jaune",
+        "le disque jaune, mais ni la surface jaune ni la surface orange"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the yellow disc, the yellow area and the orange area",
+        "the yellow disc and the yellow area, but not the orange area",
+        "the yellow area and the orange area, but not the yellow disc",
+        "the yellow disc, but neither the yellow area nor the orange area"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn obstacle porte une altitude de 1 450 ft et une hauteur de 300 ft. Le terrain local est donc à environ 1 150 ft. Pour le franchissement, ne pas comparer seulement la hauteur de 300 ft avec l'altimètre au QNH. Recouper la carte avec les informations aéronautiques à jour et les NOTAM pertinents, car la carte imprimée n'intègre pas tous les changements temporaires.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn obstacle is marked with an altitude of 1,450 ft and a height of 300 ft. The local terrain elevation is therefore approximately 1,150 ft. For clearance, do not compare only the 300 ft height with a QNH altimeter. Cross-check the chart against current aeronautical information and relevant NOTAMs, because a printed chart cannot contain every temporary change.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
+      "correct_answer": "le disque jaune, mais ni la surface jaune ni la surface orange",
+      "explanation": "La hauteur de l’avion est de 3 500 − 600 = 2 900 ft. Le disque jaune demande 1 700 ft : ces villes peuvent être survolées. La surface jaune demande 3 300 ft et la surface orange 5 000 ft : la hauteur est insuffisante. Comparer directement 3 500 ft à 3 300 ft oublie l’altitude du sol.\n\n![Coupe d’un terrain portant un pylône : l’altitude du sommet part du niveau de la mer, la hauteur part du sol.](/illustrations/lapl-nav-003.svg)",
+      "explanation_en": "The height of the aeroplane is 3,500 − 600 = 2,900 ft. The yellow disc requires 1,700 ft: these towns may be overflown. The yellow area requires 3,300 ft and the orange area 5,000 ft: the height is insufficient. Comparing 3,500 ft directly with 3,300 ft forgets the elevation of the ground.\n\n![Cross-section of terrain carrying a pylon: the altitude of the top starts at sea level, the height starts at the ground.](/illustrations/en/lapl-nav-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.07",
       "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C03",
-      "concept_title": "Exemple de préparation",
-      "level": 2,
-      "question": "Vrai ou faux ? Les changements temporaires peuvent nécessiter une information publiée après l'édition.",
-      "question_en": "True or false? Temporary changes may require information published after the chart edition.",
-      "options": [
-        "Vrai",
-        "Faux"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn obstacle porte une altitude de 1 450 ft et une hauteur de 300 ft. Le terrain local est donc à environ 1 150 ft. Pour le franchissement, ne pas comparer seulement la hauteur de 300 ft avec l'altimètre au QNH. Recouper la carte avec les informations aéronautiques à jour et les NOTAM pertinents, car la carte imprimée n'intègre pas tous les changements temporaires.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nAn obstacle is marked with an altitude of 1,450 ft and a height of 300 ft. The local terrain elevation is therefore approximately 1,150 ft. For clearance, do not compare only the 300 ft height with a QNH altimeter. Cross-check the chart against current aeronautical information and relevant NOTAMs, because a printed chart cannot contain every temporary change.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "regulatory_reference": "légende de la carte OACI 1/500 000, règles de survol",
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_003_C03",
-      "concept_title": "Exemple de préparation",
-      "level": 2,
-      "question": "Vrai ou faux ? Pour déduire l'élévation du sol, on ajoute la hauteur à l'altitude du sommet.",
-      "question_en": "True or false? To derive ground elevation, add height to top altitude.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn obstacle porte une altitude de 1 450 ft et une hauteur de 300 ft. Le terrain local est donc à environ 1 150 ft. Pour le franchissement, ne pas comparer seulement la hauteur de 300 ft avec l'altimètre au QNH. Recouper la carte avec les informations aéronautiques à jour et les NOTAM pertinents, car la carte imprimée n'intègre pas tous les changements temporaires.\n\n![Une carte schématique associe repères, espace aérien et échelle ; à 1:500 000, un centimètre représente cinq kilomètres sur le document original.](/illustrations/lapl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn obstacle is marked with an altitude of 1,450 ft and a height of 300 ft. The local terrain elevation is therefore approximately 1,150 ft. For clearance, do not compare only the 300 ft height with a QNH altimeter. Cross-check the chart against current aeronautical information and relevant NOTAMs, because a printed chart cannot contain every temporary change.\n\n![Diagram: Aeronautical Charts (ICAO 1:500,000)](/illustrations/en/lapl-nav-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

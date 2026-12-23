@@ -3,28 +3,36 @@
     "module_id": "LAPL_MET_001",
     "program": "LAPL",
     "subject": "Meteorology",
-    "chapter_title": "L'atmosphère terrestre",
-    "chapter_title_en": "The Earth's Atmosphere",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : une enveloppe d'air variable; le modèle isa; exemple et conséquences.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: a variable envelope of air; the isa model; example and consequences.",
+    "chapter_title": "L’atmosphère terrestre et l’atmosphère type",
+    "chapter_title_en": "The Earth’s atmosphere and the standard atmosphere",
+    "learning_objective": "Décrire les couches de l’atmosphère, calculer la température type et l’écart ISA à un niveau donné, et en déduire l’altitude-densité et son effet sur l’avion.",
+    "learning_objective_en": "Describe the layers of the atmosphere, calculate the standard temperature and the ISA deviation at a given level, and work out density altitude and its effect on the aeroplane.",
     "difficulty": "beginner",
-    "estimated_duration_minutes": 10,
     "prerequisites": [],
     "tags": [
       "LAPL",
       "meteo"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "Météo-France — Guide aviation",
-        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
-      },
-      {
         "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 4 : principes du vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -33,10 +41,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-met-001.svg",
-      "alt": "Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence."
+      "alt": "Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.",
+      "alt_en": "Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.",
+      "title": "Le profil de l’atmosphère type",
+      "title_en": "The standard atmosphere profile",
+      "subtitle": "Température et pression de référence, du niveau de la mer à 45 000 ft",
+      "subtitle_en": "Reference temperature and pressure, from sea level to 45,000 ft"
     },
     "exam_subject": "meteorology",
     "coverage_status": "partial",
+    "teaching_order": 1,
     "derived_from": "PPL_MET_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
@@ -44,554 +58,754 @@
   "concepts": [
     {
       "concept_id": "LAPL_MET_001_C01",
-      "title": "Une enveloppe d'air variable",
-      "title_en": "A variable envelope of air",
-      "content": "![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)\n\nL'atmosphère est un mélange de gaz ; l'air sec contient principalement de l'azote et de l'oxygène. La vapeur d'eau varie selon les lieux et les situations. La plupart des phénomènes météorologiques intéressant le pilote léger se produisent dans la troposphère. La pression et la densité diminuent généralement avec l'altitude, mais la température ne suit pas toujours une diminution régulière.",
-      "content_en": "![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)\n\nThe atmosphere is a mixture of gases; dry air consists mainly of nitrogen and oxygen. Water vapour varies with location and conditions. Most weather affecting light aircraft occurs in the troposphere. Pressure and density generally decrease with altitude, but temperature does not always decrease steadily.",
+      "title": "Composition, couches et masse volumique",
+      "title_en": "Composition, layers and density",
+      "content": "![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)\n\nNuages, givre et turbulence naissent presque tous dans la couche la plus basse de l’atmosphère. Et la portance, la traction de l’hélice et la puissance du moteur dépendent toutes de la masse volumique de l’air.\n\n### De quoi l’air est fait\nL’air sec contient, en volume, **78 % d’azote**, **21 % d’oxygène** et environ 1 % d’autres gaz, surtout de l’argon. Le brassage garde ces proportions constantes jusque vers 80 km. En montée, la part d’oxygène reste donc de 21 %. Ce qui diminue, c’est sa **pression partielle** (21 % de la pression totale), et avec elle la quantité d’oxygène reçue à chaque inspiration.\n\nLa **vapeur d’eau** s’ajoute en quantité variable, de 0 à 4 % environ. Sans elle, il n’y aurait ni nuage, ni pluie, ni brouillard.\n\n### Les couches\n- **Troposphère** : elle rassemble environ 80 % de la masse de l’air et presque toute la vapeur d’eau. Chauffée par le sol, elle se refroidit en moyenne avec l’altitude, ce qui permet à l’air de monter. C’est la couche du temps qu’il fait.\n- **Tropopause** : sa limite supérieure, où la température cesse de diminuer.\n- **Stratosphère** : couche très sèche. La température y est d’abord constante, puis augmente, parce que l’ozone absorbe le rayonnement ultraviolet.\n- **Au-dessus de 50 km** : mésosphère, puis thermosphère. L’air s’y raréfie peu à peu : l’atmosphère n’a pas de limite supérieure nette.\n\nLa tropopause arrête les cumulonimbus. Au-dessus d’elle, l’air voisin ne se refroidit plus avec l’altitude, alors que l’air du nuage continue de se refroidir en se détendant. Devenu plus froid et plus lourd que l’air voisin, il s’étale en enclume.\n\n| Tropopause | Pôles | Moyenne | Équateur |\n|---|---|---|---|\n| Altitude | 8 km | 11 km | 16 à 18 km |\n| Température | environ −50 °C | −56,5 °C | environ −75 °C |\n\nPiège : la tropopause la plus froide se trouve à l’équateur. L’air y est chaud au sol, mais il se refroidit sur une épaisseur deux fois plus grande. Sous nos latitudes, la tropopause est aussi plus haute en été qu’en hiver.\n\n### La masse volumique\nLa **masse volumique** ρ est la masse d’un mètre cube d’air. Pour un gaz, **ρ = P / (R × T)** : P est la pression, R une constante, T la température absolue en kelvins (°C + 273).\n\n- Pression plus forte : l’air est comprimé, ρ augmente.\n- Température plus forte : l’air se dilate, ρ diminue. À pression égale, passer de 15 à 30 °C fait perdre 5 % (288 / 303 = 0,95).\n- Humidité plus forte : ρ diminue un peu. Une molécule d’eau est plus légère que la molécule d’azote ou d’oxygène qu’elle remplace : l’air humide est plus léger que l’air sec.\n\nEn montée, la baisse de pression fait diminuer ρ, tandis que le froid tend à l’augmenter. La pression l’emporte : de 0 à 10 000 ft, elle perd 31 % et la température absolue 7 %. Près du sol, la masse volumique diminue d’environ 3 % par 1 000 ft.\n\n**À retenir**\n\n- La part d’oxygène ne change pas avec l’altitude, sa pression partielle diminue.\n- Tropopause : basse et moins froide aux pôles, haute et très froide à l’équateur.\n- Chaleur, humidité et basse pression rendent l’air moins dense.",
+      "content_en": "![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)\n\nClouds, icing and turbulence nearly all form in the lowest layer of the atmosphere. And lift, propeller thrust and engine power all depend on the density of the air.\n\n### What air is made of\nBy volume, dry air contains **78% nitrogen**, **21% oxygen** and about 1% other gases, mainly argon. Mixing keeps these proportions constant up to about 80 km. In a climb, the share of oxygen therefore stays at 21%. What falls is its **partial pressure** (21% of the total pressure), and with it the amount of oxygen taken in with each breath.\n\n**Water vapour** is added in varying amounts, from 0 to about 4%. Without it there would be no cloud, no rain and no fog.\n\n### The layers\n- **Troposphere**: it holds about 80% of the mass of the air and almost all the water vapour. Heated by the ground, it cools with altitude on average, which allows air to rise. This is the layer where weather happens.\n- **Tropopause**: its upper limit, where temperature stops falling.\n- **Stratosphere**: a very dry layer. Temperature is constant at first, then rises, because ozone absorbs ultraviolet radiation.\n- **Above 50 km**: mesosphere, then thermosphere. The air gradually thins out there: the atmosphere has no sharp upper limit.\n\nThe tropopause stops cumulonimbus. Above it, the surrounding air no longer cools with altitude, while the air in the cloud keeps cooling as it expands. Having become colder and heavier than the surrounding air, it spreads out into an anvil.\n\n| Tropopause | Poles | Average | Equator |\n|---|---|---|---|\n| Altitude | 8 km | 11 km | 16 to 18 km |\n| Temperature | about −50 °C | −56.5 °C | about −75 °C |\n\nTrap: the coldest tropopause is over the equator. The air is warm at the surface there, but it cools through a layer twice as deep. At our latitudes, the tropopause is also higher in summer than in winter.\n\n### Density\n**Density** ρ is the mass of one cubic metre of air. For a gas, **ρ = P / (R × T)**: P is pressure, R a constant, T the absolute temperature in kelvins (°C + 273).\n\n- Higher pressure: the air is compressed, ρ increases.\n- Higher temperature: the air expands, ρ decreases. At equal pressure, going from 15 to 30 °C loses 5% (288 / 303 = 0.95).\n- Higher humidity: ρ decreases slightly. A water molecule is lighter than the nitrogen or oxygen molecule it replaces: humid air is lighter than dry air.\n\nIn a climb, the fall in pressure reduces ρ, while the cold tends to increase it. Pressure wins: from 0 to 10,000 ft it loses 31% and absolute temperature 7%. Near the ground, density falls by about 3% per 1,000 ft.\n\n**Key points**\n\n- The share of oxygen does not change with altitude; its partial pressure falls.\n- Tropopause: low and less cold at the poles, high and very cold at the equator.\n- Heat, humidity and low pressure make air less dense.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Une enveloppe d'air variable"
+      "syllabus_items": [
+        "MET.01",
+        "MET.07"
+      ],
+      "learning_objective": "Composition, couches et masse volumique",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "title": "Le modèle ISA",
-      "title_en": "The ISA model",
-      "content": "L'atmosphère standard ISA est une référence de calcul, pas une prévision. Au niveau moyen de la mer, elle utilise 15 °C et 1 013,25 hPa. Dans sa troposphère, la température décroît de 6,5 °C par kilomètre, soit environ 2 °C par 1 000 ft. Une inversion réelle correspond au contraire à une augmentation de température avec l'altitude.",
-      "content_en": "The International Standard Atmosphere is a calculation reference, not a forecast. At mean sea level it uses 15 °C and 1,013.25 hPa. In its troposphere, temperature decreases by 6.5 °C per kilometre, approximately 2 °C per 1,000 ft. A real temperature inversion, by contrast, is an increase in temperature with altitude.",
+      "title": "L’atmosphère type OACI",
+      "title_en": "The ICAO standard atmosphere",
+      "content": "Un manuel de vol ne peut pas donner une distance de décollage pour chaque jour de l’année. Il la donne pour une atmosphère de référence, puis il corrige. Cette même référence sert à graduer les altimètres.\n\n### Les valeurs de base\nL’**atmosphère type** (ISA, International Standard Atmosphere) décrit un air sec, de composition constante. Ce n’est ni une prévision, ni la moyenne du jour.\n\n- Au niveau moyen de la mer : **15 °C**, **1 013,25 hPa**, **1,225 kg/m³**.\n- Gradient de température : **−6,5 °C par km**, soit environ **−2 °C par 1 000 ft**, jusqu’à la tropopause.\n- Tropopause à **36 090 ft** (11 km). La température y atteint **−56,5 °C** et reste constante au-dessus, jusqu’à 20 km.\n\nPiège : ces valeurs ne sont pas les « conditions normales » des physiciens (0 °C, 1 013,25 hPa, 1,293 kg/m³).\n\n### Calculer la température type\n- En pieds : **T type = 15 − 2 × altitude en milliers de pieds**.\n- En mètres : **T type = 15 − 6,5 × altitude en km**.\n\nÀ 9 000 ft : 15 − 18 = −3 °C. À 3 000 m : 15 − 19,5 = −4,5 °C. L’isotherme 0 °C se trouve là où 2 × altitude = 15, donc à 7 500 ft (environ 2 300 m).\n\nErreurs fréquentes : oublier de partir de 15 °C, retrancher 2 °C par 1 000 m au lieu de 1 000 ft, ou continuer à retrancher au-dessus de 36 090 ft.\n\n### Pressions et niveaux de vol\nLes cartes de vent en altitude sont tracées pour une pression. Il faut savoir l’associer à un niveau de vol.\n\n| Niveau de vol | Pression | Température type |\n|---|---|---|\n| FL 050 | 850 hPa | 5 °C |\n| FL 100 | 700 hPa | −5 °C |\n| FL 180 | 500 hPa | −21 °C |\n| FL 300 | 300 hPa | −45 °C |\n\nLa moitié de la masse de l’atmosphère se trouve sous le niveau 500 hPa.\n\n### L’écart à l’atmosphère type\n**Écart ISA = température réelle − température type du même niveau.** « ISA +10 » signifie 10 °C de plus que la température type ; « ISA −10 », 10 °C de moins. Pour retrouver la température réelle, on part de la température type et on ajoute l’écart avec son signe.\n\nExemple : FL 080, ISA +6. Température type : 15 − 16 = −1 °C. Température réelle : −1 + 6 = 5 °C.\n\n**À retenir**\n\n- 15 °C, 1 013,25 hPa, 1,225 kg/m³ au niveau de la mer ; −2 °C par 1 000 ft.\n- −56,5 °C à 36 090 ft, puis température constante.\n- 850, 700, 500 hPa : FL 050, FL 100, FL 180.",
+      "content_en": "A flight manual cannot give a take-off distance for every day of the year. It gives one for a reference atmosphere, then corrects it. The same reference is used to graduate altimeters.\n\n### The basic values\nThe **standard atmosphere** (ISA, International Standard Atmosphere) describes dry air of constant composition. It is neither a forecast nor the average of the day.\n\n- At mean sea level: **15 °C**, **1,013.25 hPa**, **1.225 kg/m³**.\n- Temperature lapse rate: **−6.5 °C per km**, or about **−2 °C per 1,000 ft**, up to the tropopause.\n- Tropopause at **36,090 ft** (11 km). Temperature reaches **−56.5 °C** there and stays constant above, up to 20 km.\n\nTrap: these values are not the physicist’s “normal conditions” (0 °C, 1,013.25 hPa, 1.293 kg/m³).\n\n### Calculating the standard temperature\n- In feet: **ISA temperature = 15 − 2 × altitude in thousands of feet**.\n- In metres: **ISA temperature = 15 − 6.5 × altitude in km**.\n\nAt 9,000 ft: 15 − 18 = −3 °C. At 3,000 m: 15 − 19.5 = −4.5 °C. The 0 °C isotherm lies where 2 × altitude = 15, so at 7,500 ft (about 2,300 m).\n\nCommon mistakes: forgetting to start from 15 °C, subtracting 2 °C per 1,000 m instead of 1,000 ft, or continuing to subtract above 36,090 ft.\n\n### Pressures and flight levels\nUpper wind charts are drawn for a pressure. You need to be able to match it to a flight level.\n\n| Flight level | Pressure | ISA temperature |\n|---|---|---|\n| FL 050 | 850 hPa | 5 °C |\n| FL 100 | 700 hPa | −5 °C |\n| FL 180 | 500 hPa | −21 °C |\n| FL 300 | 300 hPa | −45 °C |\n\nHalf the mass of the atmosphere lies below the 500 hPa level.\n\n### Deviation from the standard atmosphere\n**ISA deviation = actual temperature − standard temperature at the same level.** “ISA +10” means 10 °C more than the standard temperature; “ISA −10”, 10 °C less. To find the actual temperature, start from the standard temperature and add the deviation with its sign.\n\nExample: FL 080, ISA +6. Standard temperature: 15 − 16 = −1 °C. Actual temperature: −1 + 6 = 5 °C.\n\n**Key points**\n\n- 15 °C, 1,013.25 hPa, 1.225 kg/m³ at sea level; −2 °C per 1,000 ft.\n- −56.5 °C at 36,090 ft, then constant temperature.\n- 850, 700, 500 hPa: FL 050, FL 100, FL 180.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Le modèle ISA"
+      "syllabus_items": [
+        "MET.08",
+        "MET.02"
+      ],
+      "learning_objective": "L’atmosphère type OACI",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_001_C03",
-      "title": "Exemple et conséquences",
-      "title_en": "Example and consequences",
-      "content": "À 3 000 ft dans la troposphère ISA, on attend environ 9 °C. S'il fait 24 °C, l'écart est proche d'ISA +15. Cette information aide à comprendre pourquoi les performances peuvent être moins bonnes que par temps standard. Pour calculer une distance de décollage, employer les données réelles dans le manuel, et non la seule valeur ISA.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "At 3,000 ft in the ISA troposphere, temperature is approximately 9 °C. If the actual temperature is 24 °C, the deviation is about ISA +15. This helps explain why performance may be poorer than under standard conditions. To calculate take-off distance, use actual conditions in the manual rather than the ISA value alone.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Écart ISA, altitude-densité et conséquences",
+      "title_en": "ISA deviation, density altitude and consequences",
+      "content": "L’**altitude-densité** est l’altitude à laquelle on trouverait, en atmosphère type, la masse volumique du jour. L’avion et son moteur se comportent comme s’ils se trouvaient à cette altitude.\n\n### Étape 1 : l’écart ISA\n- Lire l’altitude-pression (altimètre calé sur 1 013,25 hPa).\n- Calculer la température type à ce niveau.\n- Écart = température réelle − température type.\n\nExemple : FL 110, température −12 °C. Type : 15 − 22 = −7 °C. Écart : −12 − (−7) = −5 °C, donc ISA −5 : l’air est plus froid que le type. Une température négative n’implique pas un écart négatif : au même niveau, −3 °C donnerait ISA +4.\n\n### Étape 2 : l’altitude-densité\n**Altitude-densité ≈ altitude-pression + 120 ft × écart ISA.**\n\n- Jour chaud, altitude-pression 3 000 ft, 27 °C. Type 9 °C, écart +18 °C. Correction : 18 × 120 = 2 160 ft. Altitude-densité : 5 160 ft.\n- Jour froid, altitude-pression 5 000 ft, −10 °C. Type 5 °C, écart −15 °C. Correction : −15 × 120 = −1 800 ft. Altitude-densité : 3 200 ft, plus basse que l’altitude-pression.\n\nEntre deux heures d’un même jour, à pression constante, la température type du lieu ne change pas. L’altitude-densité varie donc de 120 ft pour chaque degré gagné ou perdu.\n\nPièges : comparer la température du jour aux 15 °C du niveau de la mer, multiplier 120 par la température lue au lieu de l’écart, ou se tromper de signe.\n\n### Conséquences au décollage\nQuand l’altitude-densité augmente, la puissance du moteur atmosphérique, la traction de l’hélice et le taux de montée diminuent.\n\nLa **vitesse indiquée** (Vi, IAS) de rotation, elle, ne change pas : la portance et l’anémomètre dépendent de la même pression dynamique. Mais dans un air moins dense, cette vitesse indiquée correspond à une **vitesse propre** (Vp, TAS) plus grande. L’avion doit accélérer jusqu’à une vitesse réelle plus élevée, avec moins de traction : la distance de décollage s’allonge pour deux raisons.\n\nLa formule ignore l’humidité. Un air très humide est encore un peu moins dense : par temps chaud et lourd, il faut garder une marge supplémentaire.\n\n**À retenir**\n\n- L’écart se calcule toujours avec la température type du niveau, pas avec 15 °C.\n- Air plus chaud que le type : altitude-densité supérieure à l’altitude-pression.\n- Même vitesse indiquée de rotation, mais distance plus longue.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "**Density altitude** is the altitude at which the standard atmosphere would have today’s air density. The aeroplane and its engine behave as if they were at that altitude.\n\n### Step 1: the ISA deviation\n- Read the pressure altitude (altimeter set to 1,013.25 hPa).\n- Calculate the standard temperature at that level.\n- Deviation = actual temperature − standard temperature.\n\nExample: FL 110, temperature −12 °C. Standard: 15 − 22 = −7 °C. Deviation: −12 − (−7) = −5 °C, so ISA −5: the air is colder than standard. A negative temperature does not imply a negative deviation: at the same level, −3 °C would give ISA +4.\n\n### Step 2: density altitude\n**Density altitude ≈ pressure altitude + 120 ft × ISA deviation.**\n\n- Hot day, pressure altitude 3,000 ft, 27 °C. Standard 9 °C, deviation +18 °C. Correction: 18 × 120 = 2,160 ft. Density altitude: 5,160 ft.\n- Cold day, pressure altitude 5,000 ft, −10 °C. Standard 5 °C, deviation −15 °C. Correction: −15 × 120 = −1,800 ft. Density altitude: 3,200 ft, lower than the pressure altitude.\n\nBetween two times on the same day, at constant pressure, the standard temperature for the place does not change. Density altitude therefore varies by 120 ft for each degree gained or lost.\n\nTraps: comparing today’s temperature with the 15 °C of sea level, multiplying 120 by the temperature read instead of the deviation, or getting the sign wrong.\n\n### Consequences at take-off\nWhen density altitude increases, the power of a normally aspirated engine, propeller thrust and rate of climb all decrease.\n\nThe rotation **indicated airspeed** (IAS), however, does not change: lift and the airspeed indicator depend on the same dynamic pressure. But in less dense air, that indicated speed corresponds to a higher **true airspeed** (TAS). The aeroplane has to accelerate to a higher actual speed with less thrust: the take-off distance increases for two reasons.\n\nThe formula ignores humidity. Very humid air is slightly less dense still: in hot, sultry weather an extra margin is needed.\n\n**Key points**\n\n- The deviation is always calculated from the standard temperature at that level, not from 15 °C.\n- Air warmer than standard: density altitude above pressure altitude.\n- Same rotation indicated airspeed, but a longer distance.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Exemple et conséquences"
+      "syllabus_items": [
+        "MET.07",
+        "MET.08"
+      ],
+      "learning_objective": "Écart ISA, altitude-densité et conséquences",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_MET_001_C01",
-      "concept_title": "Une enveloppe d'air variable",
+      "concept_title": "Composition, couches et masse volumique",
       "level": 1,
-      "question": "L'ISA est-elle une prévision météo ?",
-      "question_en": "Is ISA a weather forecast?",
+      "question": "Un avion monte du niveau de la mer à 10 000 ft. Dans l’air sec qui l’entoure, que devient l’oxygène ?",
+      "question_en": "An aeroplane climbs from sea level to 10,000 ft. In the dry air around it, what happens to the oxygen?",
       "options": [
-        "Oui pour les prochaines 24 heures",
-        "Oui uniquement en Europe",
-        "Oui au niveau de la mer",
-        "Non, c'est un modèle de référence"
+        "Sa proportion et sa pression partielle diminuent toutes les deux",
+        "Sa proportion descend sous 21 % et sa pression partielle reste égale",
+        "Sa proportion reste de 21 % et sa pression partielle diminue",
+        "Sa proportion reste de 21 % et sa pression partielle augmente"
       ],
-      "correct_answer": "Non, c'est un modèle de référence",
-      "explanation": "Elle fournit des conditions standard pour comparer et calculer.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "It supplies standard conditions for comparison and calculation.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "options_en": [
+        "Its proportion and its partial pressure both fall",
+        "Its proportion drops below 21% and its partial pressure stays the same",
+        "Its proportion stays at 21% and its partial pressure falls",
+        "Its proportion stays at 21% and its partial pressure rises"
+      ],
+      "correct_answer": "Sa proportion reste de 21 % et sa pression partielle diminue",
+      "explanation": "Le brassage maintient 21 % d’oxygène dans toute la basse atmosphère. La pression totale diminue avec l’altitude, donc la part due à l’oxygène, sa pression partielle, diminue aussi. Croire que l’air s’appauvrit en oxygène est l’erreur classique : ce qui baisse est le nombre de molécules par inspiration, pas leur pourcentage.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "Mixing keeps oxygen at 21% throughout the lower atmosphere. Total pressure falls with altitude, so the share due to oxygen, its partial pressure, falls too. Believing that the air becomes poorer in oxygen is the classic mistake: what drops is the number of molecules per breath, not their percentage.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "atmosphere",
-        "pressure",
-        "temperature",
-        "ISA",
-        "basic",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Yes, for the next 24 hours",
-        "Yes, only in Europe",
-        "Yes, at sea level",
-        "No, it is a reference model"
+      "syllabus_item": "MET.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
+      "concept_title": "L’atmosphère type OACI",
       "level": 1,
-      "question": "Quelle température ISA utilise-t-on au niveau de la mer ?",
-      "question_en": "What ISA temperature is used at sea level?",
+      "question": "Quelles valeurs définissent l’atmosphère type OACI au niveau moyen de la mer ?",
+      "question_en": "Which values define the ICAO standard atmosphere at mean sea level?",
       "options": [
-        "25 °C",
-        "-15 °C",
-        "15 °C",
-        "0 °C"
+        "15 °C, 1 031,25 hPa et 1,225 kg/m³",
+        "15 °C, 1 013,25 hPa et 1,225 kg/m³",
+        "0 °C, 1 013,25 hPa et 1,293 kg/m³",
+        "0 °C, 1 031,25 hPa et 1,293 kg/m³"
       ],
-      "correct_answer": "15 °C",
-      "explanation": "La référence ISA au niveau de la mer est 15 °C.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "The ISA sea-level temperature is 15 °C.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "options_en": [
+        "15 °C, 1,031.25 hPa and 1.225 kg/m³",
+        "15 °C, 1,013.25 hPa and 1.225 kg/m³",
+        "0 °C, 1,013.25 hPa and 1.293 kg/m³",
+        "0 °C, 1,031.25 hPa and 1.293 kg/m³"
+      ],
+      "correct_answer": "15 °C, 1 013,25 hPa et 1,225 kg/m³",
+      "explanation": "L’atmosphère type part de 15 °C et 1 013,25 hPa, ce qui donne une masse volumique de 1,225 kg/m³. Le couple 0 °C et 1,293 kg/m³ correspond aux conditions normales des physiciens, pas à la référence aéronautique. La pression de 1 031,25 hPa vient d’une inversion de chiffres : elle serait celle d’un anticyclone marqué.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard atmosphere starts from 15 °C and 1,013.25 hPa, which gives a density of 1.225 kg/m³. The pair 0 °C and 1.293 kg/m³ corresponds to the physicist’s normal conditions, not to the aviation reference. The pressure of 1,031.25 hPa comes from a digit swap: it would be that of a marked anticyclone.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "atmosphere",
-        "pressure",
-        "temperature",
-        "ISA",
-        "basic",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "25 °C",
-        "-15 °C",
-        "15 °C",
-        "0 °C"
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C03",
-      "concept_title": "Exemple et conséquences",
-      "level": 1,
-      "question": "Quelle température ISA approximative trouve-t-on à 3 000 ft ?",
-      "question_en": "What is the approximate ISA temperature at 3,000 ft?",
+      "concept_title": "Écart ISA, altitude-densité et conséquences",
+      "level": 2,
+      "question": "En croisière au FL 085, la température extérieure est de 9 °C. L’écart avec l’atmosphère type est de :",
+      "question_en": "In the cruise at FL 085, the outside air temperature is 9 °C. The deviation from the standard atmosphere is:",
       "options": [
-        "30 °C",
-        "9 °C",
-        "21 °C",
-        "3 °C"
+        "ISA +7",
+        "ISA +11",
+        "ISA −6",
+        "ISA −11"
       ],
-      "correct_answer": "9 °C",
-      "explanation": "Avec environ 2 °C de diminution par 1 000 ft, on obtient 15 moins 6.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "Using a decrease of about 2 °C per 1,000 ft gives 15 minus 6.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "options_en": [
+        "ISA +7",
+        "ISA +11",
+        "ISA −6",
+        "ISA −11"
+      ],
+      "correct_answer": "ISA +11",
+      "explanation": "La température type au FL 085 est de 15 − 2 × 8,5 = −2 °C. L’écart vaut température réelle moins température type : 9 − (−2) = +11. L’air est donc plus chaud que le type de ce niveau. Inverser la soustraction donne −11, additionner les deux températures donne +7, et comparer aux 15 °C du niveau de la mer donne −6.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard temperature at FL 085 is 15 − 2 × 8.5 = −2 °C. The deviation is actual temperature minus standard temperature: 9 − (−2) = +11. The air is therefore warmer than standard for that level. Reversing the subtraction gives −11, adding the two temperatures gives +7, and comparing with the 15 °C of sea level gives −6.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "atmosphere",
-        "pressure",
-        "temperature",
-        "ISA",
-        "basic",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "30 °C",
-        "9 °C",
-        "21 °C",
-        "3 °C"
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "9-(15-2*8.5)",
+        "value": 11,
+        "tol": 0.5
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
+      "concept_title": "L’atmosphère type OACI",
       "level": 2,
-      "question": "À 5 000 ft dans la troposphère ISA, avec la règle approchée de 2 °C par 1 000 ft, quelle température obtient-on ?",
-      "question_en": "At 5,000 ft in the ISA troposphere, using approximately 2 °C per 1,000 ft, what temperature results?",
+      "question": "En atmosphère type, la température à 2 500 m d’altitude est voisine de :",
+      "question_en": "In the standard atmosphere, the temperature at an altitude of 2,500 m is close to:",
       "options": [
-        "5 °C",
         "10 °C",
-        "25 °C",
-        "−10 °C"
-      ],
-      "correct_answer": "5 °C",
-      "explanation": "On part de 15 °C au niveau de la mer et on retire environ 5 × 2 = 10 °C : il reste 5 °C. C'est une valeur de référence approchée, pas une prévision.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "Start at 15 °C at sea level and subtract about 5 × 2 = 10 °C, leaving 5 °C. This is an approximate reference value, not a forecast.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
-      "tags": [
-        "LAPL",
-        "atmosphere",
-        "pressure",
-        "temperature",
-        "ISA",
-        "basic",
-        "exam-mcq",
-        "exam-subject:meteorology"
+        "−16 °C",
+        "−10 °C",
+        "−1 °C"
       ],
       "options_en": [
-        "5 °C",
         "10 °C",
-        "25 °C",
-        "−10 °C"
+        "−16 °C",
+        "−10 °C",
+        "−1 °C"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
-      "level": 2,
-      "question": "Que caractérise une inversion de température ?",
-      "question_en": "What characterises a temperature inversion?",
-      "options": [
-        "Une pression qui augmente toujours avec l'altitude",
-        "Une température constante dans toute l'atmosphère",
-        "Une diminution de 2 °C tous les 1 000 ft en toute situation",
-        "Une température qui augmente avec l'altitude dans la couche concernée"
-      ],
-      "correct_answer": "Une température qui augmente avec l'altitude dans la couche concernée",
-      "explanation": "Dans une inversion, l'évolution de température est opposée à la décroissance habituelle du modèle troposphérique ISA. L'atmosphère réelle ne suit pas toujours ce modèle.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "In an inversion, temperature changes in the opposite direction to the usual decrease in the ISA troposphere model. The real atmosphere does not always follow this model.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "−1 °C",
+      "explanation": "Le gradient type est de 6,5 °C par kilomètre : 15 − 6,5 × 2,5 = −1,25, soit environ −1 °C. Retrancher 2 °C par 1 000 m, alors que cette valeur vaut pour 1 000 ft, donne 10 °C. Employer 1 °C par 100 m, valeur d’un air sec que l’on soulève, donne −10 °C, et oublier de partir de 15 °C donne −16 °C.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard lapse rate is 6.5 °C per kilometre: 15 − 6.5 × 2.5 = −1.25, or about −1 °C. Subtracting 2 °C per 1,000 m, when that value applies to 1,000 ft, gives 10 °C. Using 1 °C per 100 m, the value for dry air being lifted, gives −10 °C, and forgetting to start from 15 °C gives −16 °C.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "atmosphere",
-        "pressure",
-        "temperature",
-        "ISA",
-        "basic",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Pressure always increasing with altitude",
-        "Constant temperature throughout the atmosphere",
-        "A decrease of 2 °C per 1,000 ft in every situation",
-        "Temperature increasing with altitude in the layer concerned"
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "15-6.5*2.5",
+        "value": -1,
+        "tol": 0.5
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_001_C01",
-      "concept_title": "Une enveloppe d'air variable",
-      "level": 2,
-      "question": "Vrai ou faux ? L'azote et l'oxygène sont les principaux constituants de l'air sec.",
-      "question_en": "True or false? Nitrogen and oxygen are the main constituents of dry air.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'atmosphère est un mélange de gaz ; l'air sec contient principalement de l'azote et de l'oxygène. La vapeur d'eau varie selon les lieux et les situations. La plupart des phénomènes météorologiques intéressant le pilote léger se produisent dans la troposphère. La pression et la densité diminuent généralement avec l'altitude, mais la température ne suit pas toujours une diminution régulière.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe atmosphere is a mixture of gases; dry air consists mainly of nitrogen and oxygen. Water vapour varies with location and conditions. Most weather affecting light aircraft occurs in the troposphere. Pressure and density generally decrease with altitude, but temperature does not always decrease steadily.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_001_C01",
-      "concept_title": "Une enveloppe d'air variable",
-      "level": 2,
-      "question": "Vrai ou faux ? La quantité de vapeur d'eau est identique partout dans l'atmosphère.",
-      "question_en": "True or false? Water vapour content is identical throughout the atmosphere.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'atmosphère est un mélange de gaz ; l'air sec contient principalement de l'azote et de l'oxygène. La vapeur d'eau varie selon les lieux et les situations. La plupart des phénomènes météorologiques intéressant le pilote léger se produisent dans la troposphère. La pression et la densité diminuent généralement avec l'altitude, mais la température ne suit pas toujours une diminution régulière.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe atmosphere is a mixture of gases; dry air consists mainly of nitrogen and oxygen. Water vapour varies with location and conditions. Most weather affecting light aircraft occurs in the troposphere. Pressure and density generally decrease with altitude, but temperature does not always decrease steadily.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_001_C01",
-      "concept_title": "Une enveloppe d'air variable",
-      "level": 2,
-      "question": "Vrai ou faux ? La majorité des phénomènes affectant l'avion léger se produit dans la troposphère.",
-      "question_en": "True or false? Most weather affecting light aircraft occurs in the troposphere.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'atmosphère est un mélange de gaz ; l'air sec contient principalement de l'azote et de l'oxygène. La vapeur d'eau varie selon les lieux et les situations. La plupart des phénomènes météorologiques intéressant le pilote léger se produisent dans la troposphère. La pression et la densité diminuent généralement avec l'altitude, mais la température ne suit pas toujours une diminution régulière.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe atmosphere is a mixture of gases; dry air consists mainly of nitrogen and oxygen. Water vapour varies with location and conditions. Most weather affecting light aircraft occurs in the troposphere. Pressure and density generally decrease with altitude, but temperature does not always decrease steadily.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_001_C01",
-      "concept_title": "Une enveloppe d'air variable",
-      "level": 2,
-      "question": "Vrai ou faux ? La densité augmente systématiquement avec l'altitude.",
-      "question_en": "True or false? Density systematically increases with altitude.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'atmosphère est un mélange de gaz ; l'air sec contient principalement de l'azote et de l'oxygène. La vapeur d'eau varie selon les lieux et les situations. La plupart des phénomènes météorologiques intéressant le pilote léger se produisent dans la troposphère. La pression et la densité diminuent généralement avec l'altitude, mais la température ne suit pas toujours une diminution régulière.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe atmosphere is a mixture of gases; dry air consists mainly of nitrogen and oxygen. Water vapour varies with location and conditions. Most weather affecting light aircraft occurs in the troposphere. Pressure and density generally decrease with altitude, but temperature does not always decrease steadily.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
+      "concept_title": "L’atmosphère type OACI",
       "level": 2,
-      "question": "Vrai ou faux ? Le modèle ISA utilise 1 013,25 hPa au niveau moyen de la mer.",
-      "question_en": "True or false? ISA uses 1,013.25 hPa at mean sea level.",
+      "question": "En atmosphère type, avec un gradient de 2 °C par 1 000 ft, l’isotherme 0 °C se situe vers :",
+      "question_en": "In the standard atmosphere, with a lapse rate of 2 °C per 1,000 ft, the 0 °C isotherm lies at about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "7 500 ft",
+        "5 000 ft",
+        "15 000 ft",
+        "2 300 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "7,500 ft",
+        "5,000 ft",
+        "15,000 ft",
+        "2,300 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'atmosphère standard ISA est une référence de calcul, pas une prévision. Au niveau moyen de la mer, elle utilise 15 °C et 1 013,25 hPa. Dans sa troposphère, la température décroît de 6,5 °C par kilomètre, soit environ 2 °C par 1 000 ft. Une inversion réelle correspond au contraire à une augmentation de température avec l'altitude.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe International Standard Atmosphere is a calculation reference, not a forecast. At mean sea level it uses 15 °C and 1,013.25 hPa. In its troposphere, temperature decreases by 6.5 °C per kilometre, approximately 2 °C per 1,000 ft. A real temperature inversion, by contrast, is an increase in temperature with altitude.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "7 500 ft",
+      "explanation": "Il faut perdre 15 °C à raison de 2 °C par 1 000 ft : 15 / 2 = 7,5, soit 7 500 ft. Un gradient de 3 °C par 1 000 ft, celui de l’air sec que l’on soulève, donnerait 5 000 ft, et un gradient de 1 °C par 1 000 ft donnerait 15 000 ft. La valeur 2 300 est bien celle de l’isotherme, mais en mètres.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "You need to lose 15 °C at 2 °C per 1,000 ft: 15 / 2 = 7.5, so 7,500 ft. A lapse rate of 3 °C per 1,000 ft, that of dry air being lifted, would give 5,000 ft, and a lapse rate of 1 °C per 1,000 ft would give 15,000 ft. The value 2,300 is indeed that of the isotherm, but in metres.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "15/2*1000",
+        "value": 7500,
+        "tol": 50
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C01",
+      "concept_title": "Composition, couches et masse volumique",
+      "level": 1,
+      "question": "Comparée à la tropopause des régions polaires, celle des régions équatoriales est en moyenne :",
+      "question_en": "Compared with the tropopause over the polar regions, the tropopause over the equatorial regions is on average:",
+      "options": [
+        "plus haute et plus chaude",
+        "plus basse et plus chaude",
+        "plus haute et plus froide",
+        "plus basse et plus froide"
+      ],
+      "options_en": [
+        "higher and warmer",
+        "lower and warmer",
+        "higher and colder",
+        "lower and colder"
+      ],
+      "correct_answer": "plus haute et plus froide",
+      "explanation": "À l’équateur, l’air chaud et dilaté forme une troposphère épaisse de 16 à 18 km, contre environ 8 km aux pôles. La température y baisse donc sur une épaisseur bien plus grande et atteint environ −75 °C, contre −50 °C au-dessus des pôles. Associer l’équateur à la chaleur à tous les niveaux fait croire à tort que sa tropopause est plus chaude.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "At the equator, warm expanded air forms a troposphere 16 to 18 km deep, against about 8 km at the poles. Temperature therefore falls through a much deeper layer and reaches about −75 °C, against −50 °C over the poles. Associating the equator with heat at every level leads to the false idea that its tropopause is warmer.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C01",
+      "concept_title": "Composition, couches et masse volumique",
+      "level": 2,
+      "question": "Le sommet d’un cumulonimbus atteint la tropopause et s’y étale en enclume. L’air ascendant est arrêté parce qu’au-dessus :",
+      "question_en": "The top of a cumulonimbus reaches the tropopause and spreads out there into an anvil. The rising air is stopped because above it:",
+      "options": [
+        "la température ambiante ne baisse plus, et il devient plus froid que l’air voisin",
+        "la température ambiante baisse plus vite, et il devient plus froid que l’air voisin",
+        "la vapeur d’eau disparaît, et il ne peut plus se détendre ni se refroidir",
+        "la pression ambiante remonte, et il est comprimé puis repoussé vers le bas"
+      ],
+      "options_en": [
+        "the ambient temperature no longer falls, and it becomes colder than the surrounding air",
+        "the ambient temperature falls faster, and it becomes colder than the surrounding air",
+        "water vapour disappears, and it can no longer expand or cool",
+        "the ambient pressure rises again, and it is compressed then pushed back down"
+      ],
+      "correct_answer": "la température ambiante ne baisse plus, et il devient plus froid que l’air voisin",
+      "explanation": "La tropopause est le niveau où la température cesse de diminuer. L’air du nuage, lui, continue de se refroidir en se détendant : il devient plus froid, donc plus lourd que l’air voisin, et s’étale. Si la température ambiante baissait plus vite, il resterait au contraire plus chaud et accélérerait. Quant à la pression, elle diminue sans interruption avec l’altitude.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The tropopause is the level where temperature stops falling. The air in the cloud keeps cooling as it expands: it becomes colder, and so heavier, than the surrounding air, and spreads out. If the ambient temperature fell faster, it would on the contrary stay warmer and accelerate. As for pressure, it falls without interruption with altitude.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.01",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C01",
+      "concept_title": "Composition, couches et masse volumique",
+      "level": 1,
+      "question": "À pression égale, lequel de ces échantillons d’air a la masse volumique la plus faible ?",
+      "question_en": "At equal pressure, which of these samples of air has the lowest density?",
+      "options": [
+        "Un air chaud et sec",
+        "Un air chaud et humide",
+        "Un air froid et sec",
+        "Un air froid et humide"
+      ],
+      "options_en": [
+        "Warm, dry air",
+        "Warm, humid air",
+        "Cold, dry air",
+        "Cold, humid air"
+      ],
+      "correct_answer": "Un air chaud et humide",
+      "explanation": "À pression égale, l’air chaud est dilaté : il contient moins de masse par mètre cube. La vapeur d’eau réduit encore cette masse, car une molécule d’eau est plus légère que la molécule d’azote ou d’oxygène qu’elle remplace. L’erreur fréquente est de croire l’air humide plus lourd, parce qu’on pense à l’eau liquide.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "At equal pressure, warm air has expanded: it contains less mass per cubic metre. Water vapour reduces that mass further, because a water molecule is lighter than the nitrogen or oxygen molecule it replaces. The common mistake is to think humid air is heavier, because one thinks of liquid water.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C01",
+      "concept_title": "Composition, couches et masse volumique",
+      "level": 2,
+      "question": "En montant dans la troposphère, un pilote constate que la température baisse. Pourtant, la masse volumique de l’air diminue, parce que :",
+      "question_en": "While climbing in the troposphere, a pilot sees the temperature fall. Yet the density of the air decreases, because:",
+      "options": [
+        "la baisse de pression et le froid dilatent l’air tous les deux",
+        "la baisse d’humidité allège l’air plus que le froid ne le contracte",
+        "le froid dilate l’air plus que la baisse de pression ne le contracte",
+        "la baisse de pression dilate l’air plus que le froid ne le contracte"
+      ],
+      "options_en": [
+        "the fall in pressure and the cold both expand the air",
+        "the fall in humidity lightens the air more than the cold contracts it",
+        "the cold expands the air more than the fall in pressure contracts it",
+        "the fall in pressure expands the air more than the cold contracts it"
+      ],
+      "correct_answer": "la baisse de pression dilate l’air plus que le froid ne le contracte",
+      "explanation": "La masse volumique est proportionnelle à la pression et inversement proportionnelle à la température absolue. De 0 à 10 000 ft, la pression perd 31 % alors que la température absolue ne perd que 7 % : la dilatation l’emporte. Le froid seul rendrait l’air plus dense, et un air plus sec est un peu plus lourd, pas plus léger.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "Density is proportional to pressure and inversely proportional to absolute temperature. From 0 to 10,000 ft, pressure loses 31% while absolute temperature loses only 7%: expansion wins. Cold on its own would make the air denser, and drier air is slightly heavier, not lighter.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
+      "concept_title": "L’atmosphère type OACI",
       "level": 2,
-      "question": "Vrai ou faux ? Une inversion réelle doit être ignorée puisque l'ISA prévoit une baisse de température.",
-      "question_en": "True or false? A real inversion should be ignored because ISA predicts decreasing temperature.",
+      "question": "En atmosphère type, quelle est la température au FL 390 ?",
+      "question_en": "In the standard atmosphere, what is the temperature at FL 390?",
       "options": [
-        "Vrai",
-        "Faux"
+        "−63 °C",
+        "−50,7 °C",
+        "−56,5 °C",
+        "−78 °C"
       ],
       "options_en": [
-        "True",
-        "False"
+        "−63 °C",
+        "−50.7 °C",
+        "−56.5 °C",
+        "−78 °C"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'atmosphère standard ISA est une référence de calcul, pas une prévision. Au niveau moyen de la mer, elle utilise 15 °C et 1 013,25 hPa. Dans sa troposphère, la température décroît de 6,5 °C par kilomètre, soit environ 2 °C par 1 000 ft. Une inversion réelle correspond au contraire à une augmentation de température avec l'altitude.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe International Standard Atmosphere is a calculation reference, not a forecast. At mean sea level it uses 15 °C and 1,013.25 hPa. In its troposphere, temperature decreases by 6.5 °C per kilometre, approximately 2 °C per 1,000 ft. A real temperature inversion, by contrast, is an increase in temperature with altitude.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "−56,5 °C",
+      "explanation": "La température type cesse de diminuer à la tropopause, à 36 090 ft, où elle vaut −56,5 °C, puis elle reste constante. Continuer à retrancher 2 °C par 1 000 ft donne 15 − 78 = −63 °C ; oublier en plus les 15 °C de départ donne −78 °C. La faire remonter de 2 °C par 1 000 ft dès la tropopause donne −50,7 °C.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard temperature stops falling at the tropopause, at 36,090 ft, where it is −56.5 °C, and then stays constant. Continuing to subtract 2 °C per 1,000 ft gives 15 − 78 = −63 °C; also forgetting the starting 15 °C gives −78 °C. Letting it rise by 2 °C per 1,000 ft from the tropopause gives −50.7 °C.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "max(15-2*39,-56.5)",
+        "value": -56.5,
+        "tol": 0.2
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C02",
-      "concept_title": "Le modèle ISA",
-      "level": 2,
-      "question": "Vrai ou faux ? Dans la troposphère ISA, la baisse est de 6,5 °C par kilomètre.",
-      "question_en": "True or false? In the ISA troposphere, the decrease is 6.5 °C per kilometre.",
+      "concept_title": "L’atmosphère type OACI",
+      "level": 1,
+      "question": "Pour préparer une croisière au FL 095, quelle carte en altitude donne le vent et la température au plus près de ce niveau ?",
+      "question_en": "To plan a cruise at FL 095, which upper-air chart gives the wind and temperature closest to that level?",
       "options": [
-        "Vrai",
-        "Faux"
+        "La carte 850 hPa",
+        "La carte 700 hPa",
+        "La carte 500 hPa",
+        "La carte 950 hPa"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The 850 hPa chart",
+        "The 700 hPa chart",
+        "The 500 hPa chart",
+        "The 950 hPa chart"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'atmosphère standard ISA est une référence de calcul, pas une prévision. Au niveau moyen de la mer, elle utilise 15 °C et 1 013,25 hPa. Dans sa troposphère, la température décroît de 6,5 °C par kilomètre, soit environ 2 °C par 1 000 ft. Une inversion réelle correspond au contraire à une augmentation de température avec l'altitude.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe International Standard Atmosphere is a calculation reference, not a forecast. At mean sea level it uses 15 °C and 1,013.25 hPa. In its troposphere, temperature decreases by 6.5 °C per kilometre, approximately 2 °C per 1,000 ft. A real temperature inversion, by contrast, is an increase in temperature with altitude.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "La carte 700 hPa",
+      "explanation": "En atmosphère type, la surface 700 hPa se trouve vers 9 900 ft (FL 100) : c’est la plus proche du FL 095. La surface 850 hPa correspond au FL 050 et la surface 500 hPa au FL 180. Choisir 950 hPa revient à lire les chiffres du niveau de vol comme une pression : cette surface se trouve vers 1 800 ft.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "In the standard atmosphere, the 700 hPa surface lies at about 9,900 ft (FL 100): it is the closest to FL 095. The 850 hPa surface corresponds to FL 050 and the 500 hPa surface to FL 180. Choosing 950 hPa amounts to reading the flight level digits as a pressure: that surface lies at about 1,800 ft.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C02",
+      "concept_title": "L’atmosphère type OACI",
+      "level": 2,
+      "question": "La prévision annonce « ISA −8 » au FL 105. Quelle température extérieure faut-il attendre à ce niveau ?",
+      "question_en": "The forecast gives “ISA −8” at FL 105. What outside air temperature should be expected at that level?",
+      "options": [
+        "2 °C",
+        "−8 °C",
+        "−14 °C",
+        "7 °C"
+      ],
+      "options_en": [
+        "2 °C",
+        "−8 °C",
+        "−14 °C",
+        "7 °C"
+      ],
+      "correct_answer": "−14 °C",
+      "explanation": "La température type au FL 105 est de 15 − 2 × 10,5 = −6 °C. L’écart −8 signifie 8 °C de moins que ce type : −6 − 8 = −14 °C. Ajouter 8 °C au lieu de les retrancher donne 2 °C ; partir des 15 °C du niveau de la mer donne 7 °C ; prendre l’écart pour une température donne −8 °C.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard temperature at FL 105 is 15 − 2 × 10.5 = −6 °C. The deviation −8 means 8 °C less than that: −6 − 8 = −14 °C. Adding 8 °C instead of subtracting them gives 2 °C; starting from the 15 °C of sea level gives 7 °C; taking the deviation for a temperature gives −8 °C.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.08",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "(15-2*10.5)-8",
+        "value": -14,
+        "tol": 0.5
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C03",
-      "concept_title": "Exemple et conséquences",
-      "level": 2,
-      "question": "Vrai ou faux ? À 3 000 ft, une température réelle de 24 °C est forcément ISA standard.",
-      "question_en": "True or false? At 3,000 ft, an actual temperature of 24 °C must be standard ISA.",
+      "concept_title": "Écart ISA, altitude-densité et conséquences",
+      "level": 3,
+      "question": "Un matin d’hiver, un aérodrome est à l’altitude-pression de 3 000 ft et la température y est de −11 °C. En comptant 120 ft par degré d’écart avec l’atmosphère type, l’altitude-densité est voisine de :",
+      "question_en": "On a winter morning, an aerodrome is at a pressure altitude of 3,000 ft and the temperature is −11 °C. Counting 120 ft per degree of deviation from the standard atmosphere, the density altitude is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "600 ft",
+        "1 680 ft",
+        "5 400 ft",
+        "−120 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "600 ft",
+        "1,680 ft",
+        "5,400 ft",
+        "−120 ft"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ 3 000 ft dans la troposphère ISA, on attend environ 9 °C. S'il fait 24 °C, l'écart est proche d'ISA +15. Cette information aide à comprendre pourquoi les performances peuvent être moins bonnes que par temps standard. Pour calculer une distance de décollage, employer les données réelles dans le manuel, et non la seule valeur ISA.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is false.\n\nAt 3,000 ft in the ISA troposphere, temperature is approximately 9 °C. If the actual temperature is 24 °C, the deviation is about ISA +15. This helps explain why performance may be poorer than under standard conditions. To calculate take-off distance, use actual conditions in the manual rather than the ISA value alone.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "600 ft",
+      "explanation": "Température type à 3 000 ft : 15 − 6 = 9 °C. L’écart est de −11 − 9 = −20 °C, soit −2 400 ft : 3 000 − 2 400 = 600 ft. Ajouter la correction au lieu de la retrancher donne 5 400 ft. Multiplier 120 par la température lue donne 1 680 ft, et comparer aux 15 °C du niveau de la mer donne −120 ft.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "Standard temperature at 3,000 ft: 15 − 6 = 9 °C. The deviation is −11 − 9 = −20 °C, or −2,400 ft: 3,000 − 2,400 = 600 ft. Adding the correction instead of subtracting it gives 5,400 ft. Multiplying 120 by the temperature read gives 1,680 ft, and comparing with the 15 °C of sea level gives −120 ft.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "3000+120*(-11-(15-2*3))",
+        "value": 600,
+        "tol": 60
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C03",
-      "concept_title": "Exemple et conséquences",
-      "level": 2,
-      "question": "Vrai ou faux ? Une température de 24 °C comparée à une référence de 9 °C donne ISA +15.",
-      "question_en": "True or false? A temperature of 24 °C against a 9 °C reference gives ISA +15.",
+      "concept_title": "Écart ISA, altitude-densité et conséquences",
+      "level": 3,
+      "question": "Sur un aérodrome, la pression reste constante pendant que la température passe de 22 °C le matin à 34 °C l’après-midi. En comptant 120 ft par degré, l’altitude-densité a :",
+      "question_en": "At an aerodrome, pressure stays constant while the temperature goes from 22 °C in the morning to 34 °C in the afternoon. Counting 120 ft per degree, the density altitude has:",
       "options": [
-        "Vrai",
-        "Faux"
+        "augmenté d’environ 1 440 ft",
+        "augmenté d’environ 2 280 ft",
+        "diminué d’environ 1 440 ft",
+        "diminué d’environ 2 280 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "increased by about 1,440 ft",
+        "increased by about 2,280 ft",
+        "decreased by about 1,440 ft",
+        "decreased by about 2,280 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nÀ 3 000 ft dans la troposphère ISA, on attend environ 9 °C. S'il fait 24 °C, l'écart est proche d'ISA +15. Cette information aide à comprendre pourquoi les performances peuvent être moins bonnes que par temps standard. Pour calculer une distance de décollage, employer les données réelles dans le manuel, et non la seule valeur ISA.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is true.\n\nAt 3,000 ft in the ISA troposphere, temperature is approximately 9 °C. If the actual temperature is 24 °C, the deviation is about ISA +15. This helps explain why performance may be poorer than under standard conditions. To calculate take-off distance, use actual conditions in the manual rather than the ISA value alone.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "augmenté d’environ 1 440 ft",
+      "explanation": "L’altitude-pression et la température type du lieu ne changent pas dans la journée : la variation de température compte seule, 34 − 22 = 12 °C, soit 12 × 120 = 1 440 ft. L’air plus chaud étant moins dense, l’altitude-densité augmente. Partir de 15 °C au lieu de la température du matin donne 19 × 120 = 2 280 ft, et croire l’air chaud plus dense inverse le sens.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The pressure altitude and the standard temperature of the place do not change during the day: only the temperature change matters, 34 − 22 = 12 °C, or 12 × 120 = 1,440 ft. Warmer air being less dense, density altitude increases. Starting from 15 °C instead of the morning temperature gives 19 × 120 = 2,280 ft, and believing warm air to be denser reverses the direction.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "120*(34-22)",
+        "value": 1440,
+        "tol": 100
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_001_C03",
-      "concept_title": "Exemple et conséquences",
-      "level": 2,
-      "question": "Vrai ou faux ? La seule température ISA suffit pour calculer le décollage du jour.",
-      "question_en": "True or false? ISA temperature alone is sufficient to calculate today's take-off.",
+      "concept_title": "Écart ISA, altitude-densité et conséquences",
+      "level": 3,
+      "question": "Le même avion, à la même masse, décolle de la même piste sans vent et à la même altitude-pression. Par rapport à un jour standard, un jour à ISA +20 impose :",
+      "question_en": "The same aeroplane, at the same mass, takes off from the same runway with no wind and at the same pressure altitude. Compared with a standard day, a day at ISA +20 requires:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la même vitesse indiquée de rotation et la même distance",
+        "une vitesse indiquée de rotation plus forte et une distance plus longue",
+        "une vitesse indiquée de rotation plus forte et la même distance",
+        "la même vitesse indiquée de rotation et une distance plus longue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the same rotation indicated airspeed and the same distance",
+        "a higher rotation indicated airspeed and a longer distance",
+        "a higher rotation indicated airspeed and the same distance",
+        "the same rotation indicated airspeed and a longer distance"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ 3 000 ft dans la troposphère ISA, on attend environ 9 °C. S'il fait 24 °C, l'écart est proche d'ISA +15. Cette information aide à comprendre pourquoi les performances peuvent être moins bonnes que par temps standard. Pour calculer une distance de décollage, employer les données réelles dans le manuel, et non la seule valeur ISA.\n\n![Troposphère, tropopause et stratosphère ; la densité diminue généralement avec l’altitude et l’ISA constitue un modèle de référence.](/illustrations/lapl-met-001.svg)",
-      "explanation_en": "This statement is false.\n\nAt 3,000 ft in the ISA troposphere, temperature is approximately 9 °C. If the actual temperature is 24 °C, the deviation is about ISA +15. This helps explain why performance may be poorer than under standard conditions. To calculate take-off distance, use actual conditions in the manual rather than the ISA value alone.\n\n![Diagram: The Earth's Atmosphere](/illustrations/en/lapl-met-001.svg)",
+      "correct_answer": "la même vitesse indiquée de rotation et une distance plus longue",
+      "explanation": "La portance et l’anémomètre dépendent de la même pression dynamique : la vitesse indiquée de rotation ne change pas. Mais dans un air moins dense, elle correspond à une vitesse propre plus grande, que l’avion atteint avec moins de traction : la distance s’allonge. Majorer la vitesse indiquée parce qu’il fait chaud allongerait encore le roulement sans rien apporter.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "Lift and the airspeed indicator depend on the same dynamic pressure: the rotation indicated airspeed does not change. But in less dense air it corresponds to a higher true airspeed, which the aeroplane reaches with less thrust: the distance increases. Adding to the indicated airspeed because it is hot would lengthen the ground roll further and bring no benefit.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C01",
+      "concept_title": "Composition, couches et masse volumique",
+      "level": 1,
+      "question": "Les nuages et les précipitations se forment presque tous dans la troposphère, parce que :",
+      "question_en": "Clouds and precipitation form almost entirely in the troposphere, because:",
+      "options": [
+        "presque toute la vapeur d’eau s’y trouve et la température y augmente avec l’altitude",
+        "presque tout l’ozone s’y trouve et la température y augmente avec l’altitude",
+        "presque tout l’ozone s’y trouve et la température y baisse avec l’altitude",
+        "presque toute la vapeur d’eau s’y trouve et la température y baisse avec l’altitude"
+      ],
+      "options_en": [
+        "almost all the water vapour is there and the temperature rises with altitude",
+        "almost all the ozone is there and the temperature rises with altitude",
+        "almost all the ozone is there and the temperature falls with altitude",
+        "almost all the water vapour is there and the temperature falls with altitude"
+      ],
+      "correct_answer": "presque toute la vapeur d’eau s’y trouve et la température y baisse avec l’altitude",
+      "explanation": "Il faut de l’eau et une ascendance qui la refroidisse. La troposphère contient presque toute la vapeur d’eau, et sa température baisse en moyenne avec l’altitude, ce qui permet à l’air de monter. L’ozone se trouve surtout dans la stratosphère : il y absorbe le rayonnement ultraviolet, et c’est là que la température finit par augmenter avec l’altitude.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "Cloud needs water and rising air that cools it. The troposphere holds almost all the water vapour, and its temperature falls with altitude on average, which allows air to rise. Ozone is found mainly in the stratosphere: it absorbs ultraviolet radiation there, and that is where the temperature eventually rises with altitude.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.01",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_001_C02",
+      "concept_title": "L’atmosphère type OACI",
+      "level": 1,
+      "question": "Dans l’aviation, l’atmosphère type OACI est avant tout :",
+      "question_en": "In aviation, the ICAO standard atmosphere is above all:",
+      "options": [
+        "une prévision, pour donner aux pilotes la température et la pression le long de leur route",
+        "une référence commune, pour graduer les altimètres et établir les performances des avions",
+        "une limite d’emploi, pour fixer les températures et les pressions admises pour un avion",
+        "une moyenne du jour, pour corriger les altimètres et prévoir les performances des avions"
+      ],
+      "options_en": [
+        "a forecast, used to give pilots the temperature and pressure along their route",
+        "a common reference, used to graduate altimeters and establish aircraft performance",
+        "an operating limit, used to set the temperatures and pressures allowed for an aircraft",
+        "an average for the day, used to correct altimeters and forecast aircraft performance"
+      ],
+      "correct_answer": "une référence commune, pour graduer les altimètres et établir les performances des avions",
+      "explanation": "L’atmosphère type est un modèle fixe, le même partout et tous les jours. Il sert de repère commun : les altimètres sont gradués d’après lui et les tableaux de performances s’y rapportent. Il ne décrit pas l’air du jour : c’est l’écart entre l’air réel et ce modèle que le pilote prend en compte dans ses calculs.\n\n![Courbe de température de l’atmosphère type : 15 °C au niveau de la mer, −56,5 °C à la tropopause à 36 090 ft, puis température constante, avec quatre niveaux de pression repérés.](/illustrations/lapl-met-001.svg)",
+      "explanation_en": "The standard atmosphere is a fixed model, the same everywhere and every day. It is a common reference: altimeters are graduated from it and performance tables refer to it. It does not describe the air on the day: the pilot allows for the difference between the actual air and this model.\n\n![Temperature curve of the standard atmosphere: 15 °C at sea level, −56.5 °C at the tropopause at 36,090 ft, then constant temperature, with four pressure levels marked.](/illustrations/en/lapl-met-001.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     }
   ]
 }

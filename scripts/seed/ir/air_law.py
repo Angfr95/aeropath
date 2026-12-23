@@ -10,13 +10,12 @@ def build():
                   'chapter_title': 'Règles IFR : minima, clairance et changement de régime',
                   'chapter_title_en': 'IFR rules: minima, clearance and changing flight rules',
                   'reference_checked_on': '2026-09-27',
-                  'learning_objective': "L'élève peut choisir la règle IFR applicable à un dossier, calculer un "
-                                        'plancher sous hypothèses explicites et distinguer météo, minimum, '
-                                        'équipement, clairance et changement de régime.',
-                  'learning_objective_en': 'The learner can select the IFR rule applicable to a dossier, '
-                                           'calculate a floor under explicit assumptions and distinguish '
-                                           'weather, minimum level, equipment, clearance and a change of flight '
-                                           'rules.',
+                  'learning_objective': 'L’élève sait choisir la règle IFR qui s’applique à un vol, calculer une '
+                                        'altitude minimale et distinguer météo, minimum, équipement, clairance '
+                                        'et changement de régime.',
+                  'learning_objective_en': 'The learner can select the IFR rule that applies to a flight, '
+                                           'calculate a minimum altitude and distinguish weather, minimum level, '
+                                           'equipment, clearance and a change of flight rules.',
                   'estimated_duration_minutes': 45,
                   'difficulty': 'advanced',
                   'prerequisites': ['Altitude AMSL et hauteur au-dessus d’un obstacle / AMSL altitude and height '
@@ -43,17 +42,30 @@ def build():
                   'quiz_format': 'chapter_practice',
                   'tags': ['IR', 'mcq-four-options'],
                   'illustration': {'src': '/illustrations/ir-010-001.svg',
-                                   'alt': 'Règles IFR : minima, clairance et changement de régime'}},
+                                   'title': 'Minima IFR : l’État d’abord, le calcul ensuite',
+                                   'title_en': 'IFR minima: the State first, then the sum',
+                                   'subtitle': 'Sans minimum établi : l’obstacle le plus élevé à moins de 8 '
+                                               'km, plus une marge.',
+                                   'subtitle_en': 'With no established minimum: the highest obstacle within 8 '
+                                                  'km, plus a margin.',
+                                   'alt': 'Vue de côté : au-dessus d’un pylône de 2 400 ft, le minimum est 3 '
+                                          '400 ft ; au-dessus d’une montagne de 6 200 ft, il est 8 200 ft. '
+                                          'L’obstacle retenu est le plus élevé dans un rayon de 8 km.',
+                                   'alt_en': 'Side view: above a 2,400 ft mast the minimum is 3,400 ft; above '
+                                             'a 6,200 ft mountain it is 8,200 ft. The obstacle used is the '
+                                             'highest within 8 km.'}},
      'concepts': [{'concept_id': 'IR_010_001_C01',
                    'title': 'Séparer régime et conditions',
                    'title_en': 'Separate rules from conditions',
                    'content': '![IR_010_001](/illustrations/ir-010-001.svg)\n'
                               '\n'
                               'IFR désigne les règles suivies ; IMC décrit les conditions météorologiques. Un '
-                              'vol IFR peut donc rester IFR en VMC. Avant tout vol IFR, SERA.2010 impose une '
-                              'préparation comprenant les informations météo disponibles, les besoins de '
-                              'carburant/énergie et une solution alternative. Une clairance ATC ne remplace ni '
-                              'cette préparation ni la vérification de l’équipement et des qualifications.\n'
+                              'vol IFR peut donc rester IFR en VMC. Avant tout vol IFR, SERA.2010 impose de '
+                              'prendre connaissance des renseignements utiles, d’étudier les bulletins et '
+                              'prévisions météo les plus récents, et de prévoir le carburant ou l’énergie '
+                              'nécessaire ainsi qu’un plan de diversion. SERA.5015(a) exige aussi un équipement '
+                              'de navigation adapté à la route suivie. Une clairance ATC ne remplace ni cette '
+                              'préparation ni la vérification de l’équipement et des qualifications.\n'
                               '\n'
                               '### Ne pas confondre les vérifications\n'
                               'Préparer un tableau avec une ligne pour les conditions météo, une pour les règles '
@@ -62,17 +74,17 @@ def build():
                               "visibilité favorable n'atteste pas l'équipement de navigation requis sur toute la "
                               'route.\n'
                               '\n'
-                              '**Cas guidé sans calcul :** le dossier météo est favorable mais la disponibilité '
-                              "d'une aide nécessaire n'a pas été vérifiée. Le problème restant porte sur la "
-                              'faisabilité de la route ; refaire seulement la lecture de visibilité ne résout '
-                              'pas cette inconnue. Rechercher la donnée pertinente et revoir le projet si '
-                              'nécessaire.',
+                              '**Exemple :** la météo est favorable, mais vous n’avez pas vérifié qu’une aide de '
+                              'navigation nécessaire fonctionne. Relire la visibilité n’y change rien : '
+                              'consultez les NOTAM et changez de route si cette aide est hors service.',
                    'content_en': '![IR_010_001](/illustrations/en/ir-010-001.svg)\n'
                                  '\n'
                                  'IFR identifies the rules followed; IMC describes meteorological conditions. An '
                                  'IFR flight may therefore remain IFR in VMC. Before every IFR flight, SERA.2010 '
-                                 'requires preparation including available weather information, fuel/energy '
-                                 'requirements and an alternative course of action. An ATC clearance replaces '
+                                 'requires the pilot to become familiar with all relevant information, to study '
+                                 'current weather reports and forecasts, and to plan the fuel or energy needed '
+                                 'and an alternative course of action. SERA.5015(a) also requires navigation '
+                                 'equipment appropriate to the route to be flown. An ATC clearance replaces '
                                  'neither that preparation nor checks of equipment and qualifications.\n'
                                  '\n'
                                  '### Keep checks distinct\n'
@@ -81,10 +93,9 @@ def build():
                                  'preparation; favourable visibility does not establish required navigation '
                                  'equipment throughout the route.\n'
                                  '\n'
-                                 '**Guided case without calculation:** weather is favourable, but availability '
-                                 'of a required aid has not been checked. The unresolved issue concerns route '
-                                 'feasibility; merely rereading visibility does not resolve it. Obtain the '
-                                 'relevant information and revise the plan if necessary.',
+                                 '**Example:** the weather is favourable, but you have not checked that a '
+                                 'required navigation aid is working. Rereading the visibility changes nothing: '
+                                 'check the NOTAMs and change route if that aid is out of service.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 010',
                    'tags': ['IR']},
@@ -97,40 +108,40 @@ def build():
                               'élevé situé à moins de 8 km de la position estimée en région montagneuse ou '
                               'au-dessus d’un relief élevé, et 1 000 ft ailleurs. Tenir compte de la précision '
                               'de navigation. Ce calcul n’est ni une altitude minimale d’approche ni un niveau '
-                              'de vol automatiquement autorisé.\n'
+                              'de vol automatiquement autorisé. En France, hors espace contrôlé, FRA.5025 a) '
+                              'impose en plus de voler au moins à 3 000 ft AMSL et à 1 000 ft au-dessus de la '
+                              'surface : on retient le plus haut de tous ces minima.\n'
                               '\n'
                               "### Choisir avant d'additionner\n"
                               "Identifier d'abord phase de vol, éventuelle exception, minimum établi et nature "
-                              "du terrain. La règle subsidiaire n'est pas une méthode permettant d'abaisser un "
-                              'minimum établi. Un obstacle est donné par son altitude sommitale AMSL ; une '
-                              "hauteur de pylône au-dessus du sol doit être reliée à l'altitude de sa base avant "
-                              'comparaison.\n'
+                              'du terrain. Le calcul « obstacle + marge » ne permet jamais de voler sous un '
+                              'minimum établi. Il part de l’altitude AMSL du sommet : pour un pylône donné en '
+                              'hauteur, ajoutez l’altitude de sa base.\n'
                               '\n'
                               'Le rayon est une distance horizontale en kilomètres. Ne pas le remplacer par des '
-                              'NM ou par une distance le long de la route. La précision de navigation réalisable '
-                              "affecte la position estimée : un symbole fin à l'écran ne constitue pas une "
-                              "garantie d'exactitude. Si une incertitude peut faire entrer un obstacle dans la "
-                              "zone pertinente, on ne l'écarte pas sur la seule distance nominale ; il faut "
-                              'traiter cette incertitude avec les données et méthodes applicables.',
+                              'NM ou par une distance le long de la route. La position estimée peut être fausse, '
+                              'même si le symbole à l’écran est fin. Si l’erreur possible peut placer un '
+                              'obstacle à moins de 8 km, gardez-le dans le calcul.',
                    'content_en': 'Except as necessary for take-off or landing or specifically authorised by the '
                                  'authority, SERA.5015(b) requires the minimum established by the State '
                                  'overflown. Where no such minimum exists, the rule specifies 2,000 ft above the '
                                  'highest obstacle within 8 km of estimated position over high terrain or in '
                                  'mountainous areas, and 1,000 ft elsewhere. Consider navigation accuracy. This '
                                  'calculation is neither an approach minimum nor an automatically cleared flight '
-                                 'level.\n'
+                                 'level. In France, outside controlled airspace, FRA.5025(a) additionally '
+                                 'requires at least 3,000 ft AMSL and 1,000 ft above the surface: the highest of '
+                                 'all these minima applies.\n'
                                  '\n'
                                  '### Select before adding\n'
                                  'First identify flight phase, any exception, an established minimum and terrain '
-                                 'type. The fallback rule is not a method for lowering an established minimum. '
-                                 'An obstacle is given by its top elevation AMSL; mast height above ground must '
-                                 'be combined with base elevation before comparison.\n'
+                                 'type. The “obstacle plus margin” calculation never allows flight below an '
+                                 'established minimum. It starts from the elevation of the top (AMSL): for a '
+                                 'mast given by its height, add the elevation of its base.\n'
                                  '\n'
                                  'Radius is horizontal distance in kilometres. Do not replace it with NM or '
-                                 'along-route distance. Achievable navigation accuracy affects estimated '
-                                 'position: a thin display symbol does not guarantee accuracy. If uncertainty '
-                                 'can bring an obstacle into the relevant area, nominal distance alone cannot '
-                                 'exclude it; account for uncertainty using applicable data and methods.',
+                                 'along-route distance. The estimated position may be wrong, even when the '
+                                 'symbol on the display is thin. If the possible error can bring an obstacle '
+                                 'within 8 km, keep it in the calculation.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 010',
                    'tags': ['IR']},
@@ -138,53 +149,47 @@ def build():
                    'title': 'Traiter un scénario complet',
                    'title_en': 'Work through a complete scenario',
                    'content': 'Exemple : en région non montagneuse, sans minimum établi par l’État ni exception, '
-                              'le plus haut obstacle dans le rayon prescrit culmine à 2 400 ft AMSL. Le plancher '
-                              'résultant est 3 400 ft AMSL. Avec un obstacle à 6 200 ft en montagne, il devient '
-                              '8 200 ft AMSL. Ensuite seulement, vérifier les autres contraintes : niveau '
-                              'utilisable, calage, route, espace et clairance. Une altitude ainsi calculée ne '
-                              'garantit pas réception radio ou franchissement d’obstacles hors de la zone '
-                              'considérée.\n'
+                              'le plus haut obstacle dans le rayon prescrit culmine à 2 400 ft AMSL. L’altitude '
+                              'minimale est alors 3 400 ft AMSL. Avec un obstacle à 6 200 ft en montagne, elle '
+                              'devient 8 200 ft AMSL. Ensuite seulement, vérifier les autres contraintes : '
+                              'niveau utilisable, calage, route, espace et clairance. Une altitude ainsi '
+                              'calculée ne garantit pas réception radio ou franchissement d’obstacles hors de la '
+                              'zone considérée.\n'
                               '\n'
-                              '### Lire un dossier puis expliciter sa limite\n'
-                              "Pour un dossier d'obstacles, vérifier les unités, retenir le plus haut obstacle "
-                              'dans la zone pertinente, appliquer la branche justifiée, puis exprimer le '
-                              'résultat avec sa référence. Conserver les obstacles hors de la zone dans le '
-                              "dossier : leur exclusion d'un calcul ponctuel ne les rend pas sans effet sur la "
-                              'suite du trajet.\n'
+                              '### Calculer, puis savoir ce que le résultat ne couvre pas\n'
+                              'Vérifiez les unités, retenez l’obstacle le plus élevé dans le rayon, ajoutez la '
+                              'marge qui correspond au relief, puis donnez le résultat avec sa référence (AMSL). '
+                              'Un obstacle hors du rayon ne compte pas à cet endroit, mais il comptera plus loin '
+                              'si la route s’en approche.\n'
                               '\n'
-                              "Les exemples chiffrés précédents illustrent l'addition d'une marge ; les annexes "
-                              "des questions imposent d'abord un choix d'obstacles. Dans ces annexes, inventaire "
-                              'complet et incertitude négligée sont des hypothèses pédagogiques explicites, pas '
-                              "des propriétés générales d'une carte.\n"
+                              'Dans les questions, l’annexe montre tous les obstacles et la position est '
+                              'supposée exacte. En vol, une carte ne garantit ni l’un ni l’autre.\n'
                               '\n'
-                              'Un plancher ne fixe pas à lui seul le niveau de croisière, le calage ou une '
-                              'autorisation. Pour une incompatibilité détectée en préparation, résoudre '
-                              "route/niveau/clairance avant d'exécuter le projet. Un calcul ponctuel ne valide "
-                              "pas tout le corridor et n'est pas une procédure d'approche.",
+                              'Cette altitude minimale ne donne ni le niveau de croisière, ni le calage, ni une '
+                              'clairance. Si le niveau prévu est trop bas, changez de niveau ou de route et '
+                              'obtenez la clairance avant ce segment. Un calcul fait en un point ne vaut ni pour '
+                              'toute la route ni pour une approche.',
                    'content_en': 'Example: in a non-mountainous area with no State-established minimum or '
                                  'exception, the highest obstacle in the required radius is 2,400 ft AMSL. The '
-                                 'resulting floor is 3,400 ft AMSL. With a 6,200 ft obstacle in mountainous '
-                                 'terrain, it is 8,200 ft AMSL. Then check other constraints: usable level, '
-                                 'pressure setting, route, airspace and clearance. This calculated altitude does '
-                                 'not guarantee radio reception or obstacle clearance outside the area '
-                                 'considered.\n'
+                                 'minimum altitude is then 3,400 ft AMSL. With a 6,200 ft obstacle in '
+                                 'mountainous terrain, it is 8,200 ft AMSL. Then check other constraints: usable '
+                                 'level, pressure setting, route, airspace and clearance. This calculated '
+                                 'altitude does not guarantee radio reception or obstacle clearance outside the '
+                                 'area considered.\n'
                                  '\n'
-                                 '### Read a dossier and state its limit\n'
-                                 'For an obstacle dossier, check units, select the highest obstacle in the '
-                                 'relevant area, apply the justified branch, then state the result with its '
-                                 'reference. Retain obstacles outside that area in the dossier: exclusion from '
-                                 'one point calculation does not remove their significance farther along the '
-                                 'route.\n'
+                                 '### Calculate, then know what the result does not cover\n'
+                                 'Check units, select the highest obstacle within the radius, add the margin '
+                                 'that matches the terrain, then state the result with its reference (AMSL). An '
+                                 'obstacle outside the radius does not count at this point, but it will farther '
+                                 'on if the route comes close to it.\n'
                                  '\n'
-                                 'The preceding numerical examples demonstrate adding a margin; question annexes '
-                                 'first require obstacle selection. In those annexes, a complete inventory and '
-                                 'neglected uncertainty are explicit training assumptions, not general '
-                                 'properties of a chart.\n'
+                                 'In the questions, the annex shows every obstacle and the position is assumed '
+                                 'exact. In flight, a chart guarantees neither.\n'
                                  '\n'
-                                 'A floor alone does not set cruising level, pressure setting or clearance. '
-                                 'Resolve a route/level/clearance incompatibility found during planning before '
-                                 'executing the plan. A point calculation validates neither the whole corridor '
-                                 'nor an approach procedure.',
+                                 'This minimum altitude gives neither the cruising level, nor the pressure '
+                                 'setting, nor a clearance. If the planned level is too low, change level or '
+                                 'route and obtain the clearance before that segment. A calculation made at one '
+                                 'point holds neither for the whole route nor for an approach.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 010',
                    'tags': ['IR']},
@@ -201,19 +206,17 @@ def build():
                               '### Une décision explicite, avec les conditions de la suite\n'
                               "Une observation VMC renseigne le présent ; l'annulation exige aussi l'intention "
                               'et la prévision de poursuivre dans ces conditions pendant une période '
-                              "raisonnable. Il n'existe pas dans cette règle un nombre de minutes à inventer. "
-                              'Une trouée connue pour être temporaire ne remplit pas le raisonnement demandé.\n'
+                              'raisonnable. La règle ne fixe aucun nombre de minutes. Une trouée que l’on sait '
+                              'passagère ne suffit pas.\n'
                               '\n'
-                              'SERA.5015(c)(3) prévoit un message initié par le commandant de bord comportant « '
-                              'CANCELLING MY IFR FLIGHT », avec les modifications éventuelles du plan de vol ; '
-                              "l'ATS n'invite pas directement ou indirectement à ce changement. Ne pas assimiler "
-                              "« je vois le sol », une demande de renseignement météo ou l'accusé de réception "
-                              "ATS à l'initiative du changement.\n"
+                              'SERA.5015(c)(3) exige un message du commandant de bord contenant l’expression « '
+                              'ANNULONS IFR » (en anglais « CANCELLING MY IFR FLIGHT »), avec les modifications '
+                              'éventuelles du plan de vol. L’ATS n’invite jamais à ce changement, ni directement '
+                              'ni implicitement ; il répond seulement « VOL IFR ANNULÉ À (heure) ». Dire « sol '
+                              'en vue » ou demander la météo n’annule donc pas l’IFR.\n'
                               '\n'
-                              "Après changement, vérifier règles VFR, accès à l'espace, trajectoire et poursuite "
-                              "du plan. Une annulation IFR n'est pas, par elle-même, une autorisation de "
-                              "pénétrer tout espace ni un compte rendu d'arrivée. Conserver les distinctions "
-                              'entre régime, autorisations applicables et formalités de clôture.\n'
+                              'Après le changement, vérifiez les règles VFR, l’accès aux espaces et la route. '
+                              'Annuler l’IFR n’autorise pas à entrer partout et ne clôture pas le plan de vol.\n'
                               '\n'
                               '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
                               'La matière 010 comporte 30 questions en 45 minutes dans le tableau EASA cité. Ce '
@@ -229,19 +232,18 @@ def build():
                                  '### An explicit decision, with conditions for the remainder\n'
                                  'A VMC observation describes the present; cancellation also requires intent and '
                                  'expectation of continuing in those conditions for a reasonable period. The '
-                                 'rule does not supply a number of minutes to invent. A known temporary clear '
-                                 'patch does not satisfy that reasoning.\n'
+                                 'rule sets no number of minutes. A clear patch known to be temporary is not '
+                                 'enough.\n'
                                  '\n'
-                                 'SERA.5015(c)(3) requires a message initiated by the pilot-in-command '
-                                 'containing “CANCELLING MY IFR FLIGHT”, with any flight-plan changes; ATS does '
-                                 'not invite that change directly or indirectly. Do not equate “ground in '
-                                 'sight”, a weather-information request or the ATS acknowledgement with '
-                                 'initiating the change.\n'
+                                 'SERA.5015(c)(3) requires a message from the pilot-in-command containing '
+                                 '“CANCELLING MY IFR FLIGHT” (in French “ANNULONS IFR”), with any flight-plan '
+                                 'changes. ATS never invites that change, directly or by inference; it merely '
+                                 'replies “IFR FLIGHT CANCELLED AT (time)”. Saying “ground in sight” or asking '
+                                 'for the weather therefore does not cancel IFR.\n'
                                  '\n'
-                                 'After changing rules, check VFR requirements, airspace access, trajectory and '
-                                 'continuation of the plan. IFR cancellation does not itself authorise entry '
-                                 'into every airspace or constitute an arrival report. Keep flight rules, '
-                                 'applicable clearances and closure formalities distinct.\n'
+                                 'After the change, check VFR requirements, airspace access and the route. '
+                                 'Cancelling IFR does not authorise entry everywhere and does not close the '
+                                 'flight plan.\n'
                                  '\n'
                                  '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
                                  'Subject 010 has 30 questions in 45 minutes in the cited EASA table. This '
@@ -253,25 +255,29 @@ def build():
      'questions': [{'concept_id': 'IR_010_001_C01',
                     'concept_title': 'Séparer régime et conditions',
                     'level': 3,
-                    'question': 'Après sortie de couche, les conditions VMC sont confirmées. Le vol conserve son '
-                                'régime IFR et sa clairance. Comment décrire correctement sa situation ?',
-                    'question_en': 'After leaving cloud, VMC are confirmed. The flight retains IFR and its '
-                                   'clearance. How is its situation correctly described?',
-                    'options': ['VFR avec clairance IFR résiduelle',
-                                'IFR avec plan de vol désormais clôturé',
-                                'VFR dès constat de visibilité suffisante',
-                                'IFR en VMC, deux notions distinctes'],
-                    'options_en': ['VFR with a residual IFR clearance',
-                                   'IFR with the flight plan now closed',
-                                   'VFR once sufficient visibility is observed',
-                                   'IFR in VMC, two distinct concepts'],
-                    'correct_answer': 'IFR en VMC, deux notions distinctes',
-                    'explanation': 'La météo peut changer sans changer les règles suivies. Les deux réponses VFR '
-                                   'déduisent un changement de régime de la météo seule ; la clôture du plan est '
-                                   'une autre formalité. L’énoncé précise que le régime reste IFR.',
-                    'explanation_en': 'Weather may change without changing flight rules. Both VFR options infer '
-                                      'a rules change from weather alone; plan closure is a separate formality. '
-                                      'The question explicitly retains IFR.',
+                    'question': 'Vous volez en IFR avec une clairance. Vous sortez de la couche et volez '
+                                'maintenant en VMC, sans avoir annulé l’IFR. Quel est le statut du vol ?',
+                    'question_en': 'You are flying IFR with a clearance. You leave cloud and are now in VMC, '
+                                   'without having cancelled IFR. What is the status of the flight?',
+                    'options': ['VFR, avec une clairance IFR encore valable',
+                                'IFR, mais le plan de vol est clôturé',
+                                'VFR, puisque la visibilité est suffisante',
+                                'IFR, en conditions VMC'],
+                    'options_en': ['VFR, with an IFR clearance still valid',
+                                   'IFR, but the flight plan is closed',
+                                   'VFR, since visibility is sufficient',
+                                   'IFR, in VMC'],
+                    'correct_answer': 'IFR, en conditions VMC',
+                    'explanation': 'IFR désigne les règles suivies, VMC les conditions rencontrées. Sortir de la '
+                                   'couche ne change pas les règles : tant que le commandant de bord n’a pas '
+                                   'annulé l’IFR, le vol reste IFR. Les deux réponses VFR déduisent le '
+                                   'changement de régime de la seule météo ; la clôture du plan de vol est une '
+                                   'autre formalité.',
+                    'explanation_en': 'IFR refers to the rules being followed, VMC to the conditions '
+                                      'encountered. Leaving cloud does not change the rules: until the '
+                                      'pilot-in-command cancels IFR, the flight remains IFR. Both VFR options '
+                                      'infer the change from weather alone; closing the flight plan is a '
+                                      'separate formality.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -283,27 +289,34 @@ def build():
                    {'concept_id': 'IR_010_001_C01',
                     'concept_title': 'Séparer régime et conditions',
                     'level': 3,
-                    'question': 'Vol IFR local prévu. Quel ensemble répond à la préparation visée par '
-                                'SERA.2010(b), parmi ces dossiers proposés ?',
-                    'question_en': 'A local IFR flight is planned. Which set meets the preparation addressed by '
-                                   'SERA.2010(b), among these proposed dossiers?',
-                    'options': ['Plan de vol accepté, équipement et météo confiés au contrôle',
-                                'Informations utiles, météo disponible, besoins et solution alternative',
-                                'Météo de départ et clairance, sans examiner une solution alternative',
-                                'Carburant et route, météo déduite de la courte durée prévue'],
-                    'options_en': ['Accepted flight plan, equipment and weather left to ATC',
-                                   'Relevant information, available weather, requirements and alternative action',
-                                   'Departure weather and clearance, without considering an alternative',
-                                   'Fuel and route, weather inferred from the short planned duration'],
-                    'correct_answer': 'Informations utiles, météo disponible, besoins et solution alternative',
-                    'explanation': 'Le caractère local ne supprime pas la préparation IFR. Le dossier '
-                                   'météo/clairance omet le repli ; la courte durée ne fournit pas une étude '
-                                   'météo ; l’acceptation du plan ne transfère pas les vérifications du pilote à '
-                                   'l’ATC. Les autres exigences propres au vol restent applicables.',
-                    'explanation_en': 'Local operation does not remove IFR preparation. The weather/clearance '
-                                      'dossier omits alternatives; short duration is not a weather study; plan '
-                                      'acceptance does not transfer pilot checks to ATC. Other flight-specific '
-                                      'requirements remain applicable.',
+                    'question': 'Vous préparez un vol IFR local de courte durée. Que doit comprendre cette '
+                                'préparation selon SERA.2010(b) ?',
+                    'question_en': 'You are planning a short local IFR flight. What must this preparation '
+                                   'include under SERA.2010(b)?',
+                    'options': ['Le dépôt du plan de vol ; le contrôle vérifie la météo et l’équipement',
+                                'Les renseignements utiles, la météo récente, le carburant et une solution de '
+                                'repli',
+                                'La météo du départ et la clairance ; un vol local se passe de solution de repli',
+                                'Le carburant et la route ; un vol court se passe d’étude météo'],
+                    'options_en': ['Filing the flight plan; ATC checks the weather and the equipment',
+                                   'Relevant information, current weather, fuel and an alternative course of '
+                                   'action',
+                                   'Departure weather and the clearance; a local flight needs no alternative',
+                                   'Fuel and route; a short flight needs no weather study'],
+                    'correct_answer': 'Les renseignements utiles, la météo récente, le carburant et une solution '
+                                      'de repli',
+                    'explanation': 'SERA.2010(b) impose cette préparation à tous les vols IFR, même locaux : '
+                                   'étude des bulletins et prévisions météo les plus récents, besoins en '
+                                   'carburant et plan de diversion si le vol ne peut pas se dérouler comme '
+                                   'prévu. Un vol court ne dispense donc ni de la météo ni du repli. '
+                                   'L’acceptation du plan de vol ne transfère pas non plus les vérifications du '
+                                   'pilote au contrôle.',
+                    'explanation_en': 'SERA.2010(b) requires this preparation for every IFR flight, even a local '
+                                      'one: a careful study of current weather reports and forecasts, fuel '
+                                      'requirements and an alternative course of action if the flight cannot be '
+                                      'completed as planned. A short flight therefore removes neither the '
+                                      'weather study nor the alternative. Nor does flight-plan acceptance '
+                                      'transfer the pilot’s checks to ATC.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -315,33 +328,33 @@ def build():
                    {'concept_id': 'IR_010_001_C01',
                     'concept_title': 'Séparer régime et conditions',
                     'level': 3,
-                    'question': 'En préparation, route IFR autorisée mais équipement requis indisponible ; '
-                                'aucune substitution approuvée n’est établie. Quelle action résout la '
-                                'contradiction ?',
-                    'question_en': 'During planning, the IFR route is cleared but required equipment is '
-                                   'unavailable; no approved substitution has been established. Which action '
-                                   'resolves the conflict?',
-                    'options': ['Rechercher une route compatible et faire adapter l’autorisation',
-                                'Conserver la route en créditant la clairance comme aptitude technique',
-                                'Conserver la route en prévoyant une navigation à vue en VMC',
-                                'Changer la source affichée sans établir son admissibilité sur la route'],
-                    'options_en': ['Find a compatible route and have the clearance amended',
-                                   'Retain the route treating clearance as technical capability',
-                                   'Retain the route planning visual navigation in forecast VMC',
-                                   'Change displayed source without establishing route eligibility'],
-                    'correct_answer': 'Rechercher une route compatible et faire adapter l’autorisation',
-                    'explanation': 'Il faut établir une route compatible avec les moyens disponibles et obtenir '
-                                   'la clairance correspondante avant son exécution. La clairance existante ne '
-                                   'crée pas la capacité manquante ; les VMC prévues ne dispensent pas des '
-                                   'exigences de la route IFR retenue ; afficher une autre source ne prouve pas '
-                                   'que sa substitution est approuvée. Les données ne permettent pas de désigner '
-                                   'une route de remplacement précise.',
-                    'explanation_en': 'Establish a route compatible with available equipment and obtain the '
-                                      'corresponding clearance before flying it. The existing clearance does not '
-                                      'create the missing capability; forecast VMC do not waive requirements for '
-                                      'the retained IFR route; displaying another source does not establish '
-                                      'approved substitution. The inputs do not identify a specific replacement '
-                                      'route.',
+                    'question': 'Avant le départ, un équipement de navigation exigé sur votre route IFR tombe en '
+                                'panne, et rien à bord n’est approuvé pour le remplacer. Vous avez déjà la '
+                                'clairance ; des VMC sont prévues. Que faites-vous ?',
+                    'question_en': 'Before departure, navigation equipment required on your IFR route fails, and '
+                                   'nothing on board is approved to replace it. You already have the clearance; '
+                                   'VMC are forecast. What do you do?',
+                    'options': ['Choisir une route compatible et faire modifier la clairance',
+                                'Garder la route, puisque la clairance est déjà délivrée',
+                                'Garder la route et naviguer à vue, puisque les VMC sont prévues',
+                                'Suivre la même route avec une autre source de navigation du bord'],
+                    'options_en': ['Choose a compatible route and have the clearance amended',
+                                   'Keep the route, since the clearance has already been issued',
+                                   'Keep the route and navigate visually, since VMC are forecast',
+                                   'Fly the same route using another navigation source on board'],
+                    'correct_answer': 'Choisir une route compatible et faire modifier la clairance',
+                    'explanation': 'SERA.5015(a) : en IFR, l’avion doit avoir l’équipement de navigation adapté '
+                                   'à la route suivie. Sans lui, il faut une autre route et la clairance '
+                                   'correspondante avant de partir. La clairance déjà reçue ne remplace pas '
+                                   'l’équipement ; des VMC prévues ne dispensent pas un vol IFR des exigences de '
+                                   'sa route ; une autre source du bord ne convient que si cette substitution '
+                                   'est approuvée.',
+                    'explanation_en': 'SERA.5015(a): under IFR, the aircraft must carry navigation equipment '
+                                      'appropriate to the route to be flown. Without it, another route and the '
+                                      'corresponding clearance are needed before departure. The clearance '
+                                      'already received does not replace the equipment; forecast VMC do not '
+                                      'release an IFR flight from the requirements of its route; another source '
+                                      'on board is acceptable only if that substitution is approved.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -353,32 +366,31 @@ def build():
                    {'concept_id': 'IR_010_001_C02',
                     'concept_title': 'Appliquer le minimum pertinent',
                     'level': 3,
-                    'question': 'Minimum IFR établi par l’État pour le secteur : 4 900 ft AMSL. Une addition '
-                                'obstacle + marge subsidiaire donnerait 3 100 ft. Hors exception, quelle '
-                                'référence retenir pour ce minimum ?',
-                    'question_en': 'State-established IFR minimum for the sector: 4,900 ft AMSL. An '
-                                   'obstacle-plus-fallback-margin calculation would give 3,100 ft. Absent '
-                                   'exceptions, which reference governs this minimum?',
-                    'options': ['3 900 ft, minimum établi moins marge subsidiaire',
-                                '5 900 ft, minimum établi plus marge subsidiaire',
+                    'question': 'Vous êtes en croisière IFR, sans autorisation particulière. L’État a établi '
+                                'pour ce secteur un minimum de 4 900 ft AMSL. L’obstacle le plus élevé plus 1 '
+                                '000 ft donnerait seulement 3 100 ft. Quel minimum respectez-vous ?',
+                    'question_en': 'You are cruising IFR with no special permission. The State has established a '
+                                   'minimum of 4,900 ft AMSL for this sector. The highest obstacle plus 1,000 ft '
+                                   'would give only 3,100 ft. Which minimum applies?',
+                    'options': ['3 900 ft, minimum établi moins 1 000 ft',
+                                '5 900 ft, minimum établi plus 1 000 ft',
                                 '4 900 ft, minimum établi',
                                 '3 100 ft, résultat local plus précis'],
-                    'options_en': ['3,900 ft, established minimum minus fallback margin',
-                                   '5,900 ft, established minimum plus fallback margin',
+                    'options_en': ['3,900 ft, established minimum minus 1,000 ft',
+                                   '5,900 ft, established minimum plus 1,000 ft',
                                    '4,900 ft, established minimum',
                                    '3,100 ft, more precise local result'],
                     'correct_answer': '4 900 ft, minimum établi',
-                    'explanation': 'La branche subsidiaire s’emploie en l’absence de minimum établi : la '
-                                   'référence donnée est donc 4 900 ft AMSL. 3 100 substitue un calcul ponctuel '
-                                   'au minimum établi ; 3 900 = 4 900 − 1 000 retire à tort une marge supposée '
-                                   'récupérable ; 5 900 = 4 900 + 1 000 ajoute la marge subsidiaire à un minimum '
-                                   'déjà établi. Les autres limitations ne sont pas évaluées ici.',
-                    'explanation_en': 'The fallback branch applies in the absence of an established minimum: the '
-                                      'supplied reference is therefore 4,900 ft AMSL. 3,100 substitutes a point '
-                                      'calculation for that minimum; 3,900 = 4,900 − 1,000 wrongly removes an '
-                                      'assumed recoverable margin; 5,900 = 4,900 + 1,000 adds the fallback '
-                                      'margin to an already established minimum. Other limitations are not '
-                                      'evaluated here.',
+                    'explanation': 'Le calcul « obstacle + marge » ne sert que si l’État n’a établi aucun '
+                                   'minimum. Ici il en existe un : 4 900 ft AMSL. 3 100 ft le remplace par un '
+                                   'calcul local ; 3 900 = 4 900 − 1 000 et 5 900 = 4 900 + 1 000 lui retirent '
+                                   'ou lui ajoutent une marge que la règle ne prévoit pas. Le niveau utilisable '
+                                   'et la clairance restent à vérifier.',
+                    'explanation_en': 'The “obstacle plus margin” calculation is used only where the State has '
+                                      'established no minimum. Here there is one: 4,900 ft AMSL. 3,100 ft '
+                                      'replaces it with a local calculation; 3,900 = 4,900 − 1,000 and 5,900 = '
+                                      '4,900 + 1,000 remove or add a margin the rule does not provide for. The '
+                                      'usable level and the clearance still have to be checked.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -390,27 +402,34 @@ def build():
                    {'concept_id': 'IR_010_001_C02',
                     'concept_title': 'Appliquer le minimum pertinent',
                     'level': 3,
-                    'question': 'Sans minimum établi ni exception, hors relief élevé ou montagne, quel couple '
-                                'marge / rayon correspond à SERA.5015(b) ?',
-                    'question_en': 'With no established minimum or exception, outside high or mountainous '
-                                   'terrain, which margin/radius pair corresponds to SERA.5015(b)?',
+                    'question': 'Vous êtes en croisière IFR, hors montagne et relief élevé, là où l’État n’a '
+                                'établi aucun minimum. Selon SERA.5015(b), quelle marge gardez-vous au-dessus de '
+                                'l’obstacle le plus élevé, et dans quel rayon autour de votre position estimée ?',
+                    'question_en': 'You are cruising IFR, outside mountainous areas and high terrain, where the '
+                                   'State has established no minimum. Under SERA.5015(b), what margin do you '
+                                   'keep above the highest obstacle, and within what radius of your estimated '
+                                   'position?',
                     'options': ['1 000 ft / 8 km',
                                 '1 000 ft / 8 NM',
                                 '2 000 ft / 8 km',
-                                '1 000 ft / diamètre de 8 km'],
+                                '2 000 ft / 8 NM'],
                     'options_en': ['1,000 ft / 8 km',
                                    '1,000 ft / 8 NM',
                                    '2,000 ft / 8 km',
-                                   '1,000 ft / 8 km diameter'],
+                                   '2,000 ft / 8 NM'],
                     'correct_answer': '1 000 ft / 8 km',
-                    'explanation': 'La branche fournie emploie 1 000 ft au-dessus du plus haut obstacle dans un '
-                                   'rayon de 8 km. Les NM changent l’unité ; 2 000 ft appartient à la branche '
-                                   'montagne/relief élevé ; un diamètre de 8 km réduirait le rayon de moitié. Ce '
-                                   'sont des valeurs de règle, distinctes des données fictives des exercices.',
-                    'explanation_en': 'The stated branch uses 1,000 ft above the highest obstacle within an 8 km '
-                                      'radius. NM changes the unit; 2,000 ft belongs to high/mountainous '
-                                      'terrain; an 8 km diameter would halve the radius. These are rule values, '
-                                      'distinct from fictional exercise inputs.',
+                    'explanation': 'Hors montagne et relief élevé : 1 000 ft au-dessus de l’obstacle le plus '
+                                   'élevé dans un rayon de 8 km autour de la position estimée. En montagne ou '
+                                   'sur relief élevé, la marge passe à 2 000 ft, pour le même rayon. Le rayon '
+                                   'est bien en kilomètres : 8 NM feraient près de 15 km. En France, hors espace '
+                                   'contrôlé, FRA.5025 a) impose en plus au moins 3 000 ft AMSL et 1 000 ft '
+                                   'au-dessus de la surface.',
+                    'explanation_en': 'Outside mountainous areas and high terrain: 1,000 ft above the highest '
+                                      'obstacle within 8 km of the estimated position. In mountainous areas or '
+                                      'over high terrain the margin becomes 2,000 ft, for the same radius. The '
+                                      'radius is in kilometres: 8 NM would be nearly 15 km. In France, outside '
+                                      'controlled airspace, FRA.5025(a) additionally requires at least 3,000 ft '
+                                      'AMSL and 1,000 ft above the surface.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -422,26 +441,25 @@ def build():
                    {'concept_id': 'IR_010_001_C02',
                     'concept_title': 'Appliquer le minimum pertinent',
                     'level': 3,
-                    'question': 'Région montagneuse, sans minimum établi ni exception ; inventaire complet, '
-                                'position certaine. Dans le rayon prescrit, le plus haut obstacle est un mât de '
-                                '640 ft au-dessus d’une base à 6 710 ft AMSL. Quel plancher résulte de cette '
-                                'seule règle ?',
-                    'question_en': 'Mountainous area, no established minimum or exception; complete inventory '
-                                   'and certain position. Within the prescribed radius, the highest obstacle is '
-                                   'a mast 640 ft above a base at 6,710 ft AMSL. What floor follows from this '
-                                   'rule alone?',
+                    'question': 'Vous êtes en croisière IFR en région montagneuse, là où l’État n’a établi aucun '
+                                'minimum. Dans le rayon prescrit, l’obstacle le plus élevé est un mât de 640 ft '
+                                'dont la base est à 6 710 ft AMSL. Quelle altitude minimale impose SERA.5015(b) ?',
+                    'question_en': 'You are cruising IFR in a mountainous area where the State has established '
+                                   'no minimum. Within the prescribed radius, the highest obstacle is a 640 ft '
+                                   'mast whose base is at 6,710 ft AMSL. What minimum altitude does SERA.5015(b) '
+                                   'require?',
                     'options': ['8 350 ft AMSL', '8 710 ft AMSL', '2 640 ft AMSL', '9 350 ft AMSL'],
                     'options_en': ['8,350 ft AMSL', '8,710 ft AMSL', '2,640 ft AMSL', '9,350 ft AMSL'],
                     'correct_answer': '9 350 ft AMSL',
-                    'explanation': 'Sommet : 6 710 + 640 = 7 350 ft AMSL ; plancher : 7 350 + 2 000 = 9 350 ft '
+                    'explanation': 'Sommet : 6 710 + 640 = 7 350 ft AMSL ; minimum : 7 350 + 2 000 = 9 350 ft '
                                    'AMSL. 8 350 utilise la marge non montagneuse ; 8 710 = 6 710 + 2 000 omet le '
                                    'mât ; 2 640 = 640 + 2 000 omet l’altitude de sa base. Vérification : 9 350 − '
                                    '7 350 = 2 000 ft de marge. Le résultat ne constitue pas une clairance de '
                                    'croisière.',
-                    'explanation_en': 'Top elevation: 6,710 + 640 = 7,350 ft AMSL; floor: 7,350 + 2,000 = 9,350 '
-                                      'ft AMSL. 8,350 uses the non-mountainous margin; 8,710 = 6,710 + 2,000 '
-                                      'omits the mast; 2,640 = 640 + 2,000 omits base elevation. Check: 9,350 − '
-                                      '7,350 = 2,000 ft obstacle clearance. The result is not a cruising '
+                    'explanation_en': 'Top elevation: 6,710 + 640 = 7,350 ft AMSL; minimum: 7,350 + 2,000 = '
+                                      '9,350 ft AMSL. 8,350 uses the non-mountainous margin; 8,710 = 6,710 + '
+                                      '2,000 omits the mast; 2,640 = 640 + 2,000 omits base elevation. Check: '
+                                      '9,350 − 7,350 = 2,000 ft obstacle clearance. The result is not a cruising '
                                       'clearance.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
@@ -454,30 +472,31 @@ def build():
                    {'concept_id': 'IR_010_001_C02',
                     'concept_title': 'Appliquer le minimum pertinent',
                     'level': 3,
-                    'question': 'Obstacle à 8,4 km de la position affichée ; l’incertitude admise peut déplacer '
-                                'la position de 0,7 km vers cet obstacle. Quelle conclusion sur son exclusion '
-                                'est fondée ?',
-                    'question_en': 'Obstacle 8.4 km from displayed position; admitted uncertainty can shift '
-                                   'position 0.7 km towards it. Which conclusion about exclusion is justified?',
-                    'options': ['Le rayon devient 8 NM pour tenir compte de l’incertitude',
-                                'L’exclusion sur la distance nominale seule n’est pas établie',
-                                'L’obstacle est exclu puisque 8,4 dépasse le rayon nominal',
-                                'L’incertitude augmente forcément la distance à 9,1 km'],
-                    'options_en': ['The radius becomes 8 NM to account for uncertainty',
-                                   'Nominal distance alone does not establish exclusion',
-                                   'The obstacle is excluded because 8.4 exceeds nominal radius',
-                                   'Uncertainty necessarily increases distance to 9.1 km'],
-                    'correct_answer': 'L’exclusion sur la distance nominale seule n’est pas établie',
-                    'explanation': 'Une position admissible peut rapprocher l’obstacle à 8,4−0,7 = 7,7 km. '
-                                   'L’exclure sur l’affichage seul ignore cette possibilité ; 9,1 ne retient que '
-                                   'le sens favorable ; remplacer km par NM invente une règle. Traiter la '
-                                   'précision réalisable, sans déduire ici une méthode universelle de majoration '
-                                   'du rayon.',
-                    'explanation_en': 'An admitted position can bring the obstacle to 8.4−0.7 = 7.7 km. '
-                                      'Excluding it from display alone ignores that possibility; 9.1 uses only '
-                                      'the favourable direction; changing km to NM invents a rule. Account for '
-                                      'achievable accuracy without deriving a universal radius-increase method '
-                                      'here.',
+                    'question': 'Vous cherchez l’obstacle le plus élevé dans le rayon prescrit autour de votre '
+                                'position. Un obstacle est à 8,4 km de la position affichée, mais celle-ci peut '
+                                'être fausse de 0,7 km. Pouvez-vous l’écarter du calcul ?',
+                    'question_en': 'You are looking for the highest obstacle within the prescribed radius of '
+                                   'your position. One obstacle is 8.4 km from the displayed position, but that '
+                                   'position may be wrong by 0.7 km. Can you leave it out of the calculation?',
+                    'options': ['Non : le rayon devient 8 NM quand la position est incertaine',
+                                'Non : il peut être en réalité à 7,7 km',
+                                'Oui : 8,4 km dépasse le rayon prescrit',
+                                'Oui : l’erreur le place en réalité à 9,1 km'],
+                    'options_en': ['No: the radius becomes 8 NM when the position is uncertain',
+                                   'No: it may actually be 7.7 km away',
+                                   'Yes: 8.4 km is beyond the prescribed radius',
+                                   'Yes: the error actually puts it 9.1 km away'],
+                    'correct_answer': 'Non : il peut être en réalité à 7,7 km',
+                    'explanation': 'La règle part de la position estimée et demande de tenir compte de la '
+                                   'précision de navigation. Avec 0,7 km d’erreur, l’obstacle peut être à 8,4 − '
+                                   '0,7 = 7,7 km, donc dans les 8 km : gardez-le. 9,1 km ne retient que l’erreur '
+                                   'favorable ; s’en tenir à 8,4 km ignore l’erreur ; le rayon reste de 8 km, '
+                                   'jamais 8 NM.',
+                    'explanation_en': 'The rule uses the estimated position and requires navigation accuracy to '
+                                      'be considered. With a 0.7 km error, the obstacle may be 8.4 − 0.7 = 7.7 '
+                                      'km away, hence within 8 km: keep it. 9.1 km uses only the favourable '
+                                      'error; relying on 8.4 km ignores the error; the radius remains 8 km, '
+                                      'never 8 NM.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -489,25 +508,27 @@ def build():
                    {'concept_id': 'IR_010_001_C03',
                     'concept_title': 'Traiter un scénario complet',
                     'level': 3,
-                    'question': 'Annexe : hors relief élevé ou montagne, aucun minimum établi ni exception. '
-                                'Inventaire complet et incertitude de position négligée pour cet exercice. Quel '
-                                'plancher ponctuel AMSL résulte de SERA.5015(b) ?',
-                    'question_en': 'Annex: outside high/mountainous terrain, no established minimum or '
-                                   'exception. Complete inventory and position uncertainty neglected for this '
-                                   'exercise. Which pointwise AMSL floor follows from SERA.5015(b)?',
+                    'question': 'Vous êtes en croisière IFR au point E, hors montagne et relief élevé ; l’État '
+                                'n’a établi aucun minimum. L’annexe montre tous les obstacles voisins et votre '
+                                'position est exacte. Quelle altitude minimale impose SERA.5015(b) à cet endroit '
+                                '?',
+                    'question_en': 'You are cruising IFR at point E, outside mountainous areas and high terrain; '
+                                   'the State has established no minimum. The annex shows every nearby obstacle '
+                                   'and your position is exact. What minimum altitude does SERA.5015(b) require '
+                                   'at this point?',
                     'options': ['5 680 ft', '5 150 ft', '4 150 ft', '3 670 ft'],
                     'options_en': ['5,680 ft', '5,150 ft', '4,150 ft', '3,670 ft'],
                     'correct_answer': '4 150 ft',
                     'explanation': 'A et B sont dans 8 km ; B est le plus haut : 3 150 + 1 000 = 4 150 ft AMSL. '
                                    '3 670 = 2 670 + 1 000 retient A ; 5 680 = 4 680 + 1 000 retient C hors du '
                                    'rayon à ce point ; 5 150 = 3 150 + 2 000 applique la marge montagne. '
-                                   'Vérification : 4 150 − 3 150 = 1 000 ft. L’exclusion ponctuelle de C ne le '
-                                   'rend pas sans effet ailleurs sur la route.',
+                                   'Vérification : 4 150 − 3 150 = 1 000 ft. C ne compte pas ici, mais il '
+                                   'comptera plus loin si la route passe à moins de 8 km de lui.',
                     'explanation_en': 'A and B are within 8 km; B is highest: 3,150 + 1,000 = 4,150 ft AMSL. '
                                       '3,670 = 2,670 + 1,000 selects A; 5,680 = 4,680 + 1,000 selects C outside '
                                       'the radius at this point; 5,150 = 3,150 + 2,000 uses the mountainous '
-                                      'margin. Check: 4,150 − 3,150 = 1,000 ft. Excluding C at this point does '
-                                      'not remove its significance elsewhere along the route.',
+                                      'margin. Check: 4,150 − 3,150 = 1,000 ft. C does not count here, but it '
+                                      'will farther on if the route passes within 8 km of it.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -519,30 +540,30 @@ def build():
                    {'concept_id': 'IR_010_001_C03',
                     'concept_title': 'Traiter un scénario complet',
                     'level': 3,
-                    'question': 'Même annexe, mais un minimum IFR de secteur établi par l’État de 6 300 ft AMSL '
-                                'est désormais donné. Hors exception, que change cette information ?',
-                    'question_en': 'Same annex, but a State-established sector IFR minimum of 6,300 ft AMSL is '
-                                   'now supplied. Absent exceptions, what does this change?',
-                    'options': ['Le plancher subsidiaire reste prioritaire car les obstacles sont connus',
-                                'Ajouter la marge subsidiaire au minimum établi devient nécessaire',
+                    'question': 'Vous êtes en croisière IFR au point E (annexe), près des obstacles indiqués. '
+                                'Pour ce secteur, l’État a établi un minimum de 6 300 ft AMSL. Qu’est-ce que ce '
+                                'minimum change ?',
+                    'question_en': 'You are cruising IFR at point E (annex), near the obstacles shown. For this '
+                                   'sector, the State has established a minimum of 6,300 ft AMSL. What does this '
+                                   'minimum change?',
+                    'options': ['Rien : le calcul à partir des obstacles reste prioritaire',
+                                'Il faut ajouter 1 000 ft à ce minimum',
                                 'Le minimum établi vaut aussi clairance de voler à cette altitude',
                                 'Le minimum établi devient la référence de cette vérification'],
-                    'options_en': ['The fallback floor stays primary because obstacles are known',
-                                   'Adding the fallback margin to the established minimum becomes necessary',
+                    'options_en': ['Nothing: the calculation from the obstacles takes priority',
+                                   '1,000 ft must be added to this minimum',
                                    'The established minimum also clears flight at that altitude',
                                    'The established minimum becomes the reference for this check'],
                     'correct_answer': 'Le minimum établi devient la référence de cette vérification',
-                    'explanation': 'La nouvelle donnée change la branche applicable : retenir le minimum établi '
-                                   'de 6 300 ft AMSL pour cette vérification. L’inventaire ne permet pas de le '
-                                   'remplacer par le plancher subsidiaire ; ajouter la marge subsidiaire '
-                                   'compterait une protection supplémentaire non demandée par cette branche ; un '
-                                   'minimum publié n’est pas une autorisation ATC. La suite exige encore les '
-                                   'autres vérifications de niveau et de clairance.',
-                    'explanation_en': 'The new input changes the applicable branch: use the established minimum '
-                                      'of 6,300 ft AMSL for this check. The inventory does not permit replacing '
-                                      'it with the fallback floor; adding the fallback margin would impose extra '
-                                      'protection not required by this branch; a published minimum is not ATC '
-                                      'permission. Other level and clearance checks still follow.',
+                    'explanation': 'Dès que l’État a établi un minimum, c’est lui qui s’applique : 6 300 ft '
+                                   'AMSL. Le calcul « obstacle + marge » ne sert qu’en son absence, et on '
+                                   'n’ajoute pas cette marge à un minimum établi. Un minimum publié n’est pas '
+                                   'non plus une clairance : le niveau et la clairance restent à vérifier.',
+                    'explanation_en': 'As soon as the State has established a minimum, that minimum applies: '
+                                      '6,300 ft AMSL. The “obstacle plus margin” calculation is used only in its '
+                                      'absence, and its margin is not added to an established minimum. Nor is a '
+                                      'published minimum a clearance: level and clearance still have to be '
+                                      'checked.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -554,31 +575,31 @@ def build():
                    {'concept_id': 'IR_010_001_C03',
                     'concept_title': 'Traiter un scénario complet',
                     'level': 3,
-                    'question': 'Préparation d’un segment contrôlé : niveau envisagé 5 500 ft, minimum '
-                                'applicable 6 100 ft, demande de 6 500 ft encore sans réponse. Quel état du '
-                                'dossier est correct ?',
-                    'question_en': 'Planning a controlled segment: proposed level 5,500 ft, applicable minimum '
-                                   '6,100 ft, request for 6,500 ft still unanswered. Which dossier status is '
-                                   'correct?',
-                    'options': ['Incompatibilité à résoudre avant exécution du segment',
-                                'Projet validé dès envoi de la demande de niveau supérieur',
-                                'Projet validé parce que 6 500 dépasse le minimum',
-                                'Projet validé par arrondi du minimum au niveau envisagé'],
-                    'options_en': ['Conflict to resolve before executing the segment',
-                                   'Plan validated when the higher-level request is sent',
-                                   'Plan validated because 6,500 exceeds the minimum',
-                                   'Plan validated by rounding the minimum to the proposed level'],
-                    'correct_answer': 'Incompatibilité à résoudre avant exécution du segment',
-                    'explanation': '5 500 est sous le minimum ; 6 500 pourrait satisfaire ce seul seuil mais '
-                                   'reste une demande. Envoyer une demande ne l’autorise pas ; le calcul de '
-                                   'marge ne remplace pas la réponse ; arrondir vers le niveau envisagé masque '
-                                   'l’incompatibilité. Le cas porte sur la préparation, pas une instruction de '
-                                   'maintenir une altitude dangereuse.',
-                    'explanation_en': '5,500 is below minimum; 6,500 could satisfy that threshold alone but '
-                                      'remains a request. Sending a request does not clear it; margin '
-                                      'calculation does not replace the response; rounding to the proposed level '
-                                      'hides the conflict. This is planning, not an instruction to maintain an '
-                                      'unsafe altitude.',
+                    'question': 'Vous préparez un vol IFR. Sur un segment en espace contrôlé, vous aviez prévu 5 '
+                                '500 ft, mais le minimum applicable est 6 100 ft. Vous avez demandé 6 500 ft ; '
+                                'le contrôle n’a pas encore répondu. Que décidez-vous pour ce segment ?',
+                    'question_en': 'You are planning an IFR flight. On a segment in controlled airspace you had '
+                                   'planned 5,500 ft, but the applicable minimum is 6,100 ft. You have requested '
+                                   '6,500 ft; ATC has not yet replied. What do you decide for this segment?',
+                    'options': ['Ne pas s’y engager sans un niveau autorisé d’au moins 6 100 ft',
+                                'Y voler à 6 500 ft, puisque la demande est envoyée',
+                                'Y voler à 6 500 ft, puisque ce niveau dépasse le minimum',
+                                'Y voler à 5 500 ft en attendant la réponse du contrôle'],
+                    'options_en': ['Do not enter it without a cleared level of at least 6,100 ft',
+                                   'Fly it at 6,500 ft, since the request has been sent',
+                                   'Fly it at 6,500 ft, since that level is above the minimum',
+                                   'Fly it at 5,500 ft while waiting for ATC to reply'],
+                    'correct_answer': 'Ne pas s’y engager sans un niveau autorisé d’au moins 6 100 ft',
+                    'explanation': '5 500 ft est sous le minimum de 6 100 ft : ce niveau est exclu, même en '
+                                   'attendant. 6 500 ft conviendrait, mais une demande n’est pas une clairance, '
+                                   'même si le niveau demandé dépasse le minimum. Il faut un niveau à la fois '
+                                   'autorisé et au moins égal au minimum avant ce segment ; sinon, changez de '
+                                   'route ou retardez le départ.',
+                    'explanation_en': '5,500 ft is below the 6,100 ft minimum: that level is ruled out, even '
+                                      'while waiting. 6,500 ft would be suitable, but a request is not a '
+                                      'clearance, even if the level requested is above the minimum. Before this '
+                                      'segment you need a level that is both cleared and at least equal to the '
+                                      'minimum; otherwise change the route or delay departure.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -590,37 +611,31 @@ def build():
                    {'concept_id': 'IR_010_001_C03',
                     'concept_title': 'Traiter un scénario complet',
                     'level': 3,
-                    'question': 'Dossier « route/approche », avion entre T et R en espace contrôlé, hors '
-                                'urgence. Toutes les valeurs sont des altitudes AMSL sous la même référence. '
-                                'Quelle lecture sépare correctement minimum de route, altitude d’approche et '
-                                'clairance reçue ?',
-                    'question_en': 'Route/approach dossier, aircraft between T and R in controlled airspace, no '
-                                   'emergency. All values are AMSL altitudes using the same reference. Which '
-                                   'reading correctly separates route minimum, approach altitude and received '
-                                   'clearance?',
-                    'options': ['Descendre à 5 700 ft en route ; le minimum publié vaut autorisation',
-                                'Descendre à 3 100 ft avant R ; la préparation de l’approche vaut accord',
-                                'Maintenir 6 000 ft ; la suite d’approche exige conditions et clairance',
-                                'Maintenir 6 000 ft jusqu’à R ; son passage autorise ensuite 3 100 ft'],
-                    'options_en': ['Descend to 5,700 ft en route; the published minimum grants permission',
-                                   'Descend to 3,100 ft before R; briefing the approach grants permission',
-                                   'Maintain 6,000 ft; approach continuation needs conditions and clearance',
-                                   'Maintain 6,000 ft to R; passing it then authorises 3,100 ft'],
-                    'correct_answer': 'Maintenir 6 000 ft ; la suite d’approche exige conditions et clairance',
-                    'explanation': 'La clairance reçue impose 6 000 ft ; le minimum de route de 5 700 ft '
-                                   'n’autorise pas de lui-même une descente. Les 3 100 ft concernent le segment '
-                                   'd’approche R–F, pas la route T–R : charger ou préparer la carte ne vaut pas '
-                                   'clairance. Passer R ne crée pas non plus une autorisation de descente. '
-                                   'Obtenir les instructions appropriées et vérifier les conditions du segment '
-                                   'avant la transition. Le dossier ne fournit ni une trajectoire de descente '
-                                   'validée ni une clairance d’approche implicite.',
-                    'explanation_en': 'Received clearance requires 6,000 ft; the 5,700 ft route minimum does not '
-                                      'itself authorise descent. The 3,100 ft value concerns approach segment '
-                                      'R–F, not route T–R: loading or briefing the chart is not clearance. '
-                                      'Passing R does not create descent permission either. Obtain appropriate '
-                                      'instructions and verify segment conditions before transition. The dossier '
-                                      'supplies neither a validated descent trajectory nor implied approach '
-                                      'clearance.',
+                    'question': 'Vous volez en IFR entre T et R, en espace contrôlé (annexe). L’approche est '
+                                'préparée, mais la clairance d’approche n’est pas encore reçue. Quelle altitude '
+                                'tenez-vous ?',
+                    'question_en': 'You are flying IFR between T and R in controlled airspace (annex). The '
+                                   'approach has been briefed, but the approach clearance has not yet been '
+                                   'received. Which altitude do you fly?',
+                    'options': ['5 700 ft, minimum établi de la route',
+                                '3 100 ft dès maintenant, puisque l’approche est préparée',
+                                '6 000 ft, même après R, jusqu’à une nouvelle clairance',
+                                '6 000 ft jusqu’à R, puis 3 100 ft'],
+                    'options_en': ['5,700 ft, the established route minimum',
+                                   '3,100 ft from now on, since the approach has been briefed',
+                                   '6,000 ft, even after R, until a new clearance',
+                                   '6,000 ft as far as R, then 3,100 ft'],
+                    'correct_answer': '6 000 ft, même après R, jusqu’à une nouvelle clairance',
+                    'explanation': 'La seule clairance reçue est « maintenez 6 000 ft ». Le minimum de la route '
+                                   '(5 700 ft) et l’altitude publiée du segment d’approche R–F (3 100 ft) '
+                                   'n’autorisent pas à descendre. Préparer l’approche ou passer R ne l’autorise '
+                                   'pas non plus : attendez la clairance d’approche ou une nouvelle instruction, '
+                                   'puis respectez l’altitude publiée du segment.',
+                    'explanation_en': 'The only clearance received is “maintain 6,000 ft”. The route minimum '
+                                      '(5,700 ft) and the published altitude of approach segment R–F (3,100 ft) '
+                                      'do not authorise descent. Nor does briefing the approach or passing R: '
+                                      'wait for the approach clearance or a new instruction, then respect the '
+                                      'published altitude of the segment.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -632,27 +647,25 @@ def build():
                    {'concept_id': 'IR_010_001_C04',
                     'concept_title': 'Changer de régime explicitement',
                     'level': 3,
-                    'question': 'Plan IFR accepté, radio établie, aucune clairance pour pénétrer l’espace '
-                                'contrôlé. Quelle démarche vise directement l’autorisation manquante ?',
-                    'question_en': 'IFR plan accepted, radio contact established, no clearance to enter '
-                                   'controlled airspace. Which action directly seeks the missing permission?',
+                    'question': 'Votre plan de vol IFR est accepté et le contact radio avec le contrôle est '
+                                'établi. Que devez-vous encore faire pour pouvoir entrer dans l’espace contrôlé ?',
+                    'question_en': 'Your IFR flight plan is accepted and you are in radio contact with ATC. What '
+                                   'must you still do before you may enter controlled airspace?',
                     'options': ['Actualiser l’heure estimée au point d’entrée',
-                                'Demander la clairance appropriée avant l’entrée',
+                                'Obtenir la clairance appropriée avant l’entrée',
                                 'Confirmer la fréquence active et l’indicatif',
                                 'Confirmer que le plan accepté contient cette route'],
                     'options_en': ['Update estimated time at the entry point',
-                                   'Request appropriate clearance before entry',
+                                   'Obtain the appropriate clearance before entry',
                                    'Confirm active frequency and callsign',
                                    'Confirm that the accepted plan contains this route'],
-                    'correct_answer': 'Demander la clairance appropriée avant l’entrée',
-                    'explanation': 'La demande de clairance traite l’autorisation manquante ; il faut l’obtenir '
-                                   'avant l’entrée. Estimée, contact et contenu du plan sont des informations '
-                                   'utiles mais ne constituent pas cette autorisation. Ne pas confondre '
-                                   'préparation des données et accord reçu.',
-                    'explanation_en': 'Requesting clearance addresses missing permission; it must be obtained '
-                                      'before entry. Estimate, contact and plan contents are useful information '
-                                      'but do not constitute that permission. Distinguish preparing information '
-                                      'from receiving authorisation.',
+                    'correct_answer': 'Obtenir la clairance appropriée avant l’entrée',
+                    'explanation': 'La clairance doit être obtenue avant d’entrer (SERA.8015). Un plan de vol '
+                                   'accepté et un contact radio n’en tiennent pas lieu ; l’heure estimée, la '
+                                   'fréquence et la route sont des informations utiles, pas une autorisation.',
+                    'explanation_en': 'The clearance must be obtained before entry (SERA.8015). An accepted '
+                                      'flight plan and radio contact do not stand in for it; estimated time, '
+                                      'frequency and route are useful information, not permission.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -664,31 +677,30 @@ def build():
                    {'concept_id': 'IR_010_001_C04',
                     'concept_title': 'Changer de régime explicitement',
                     'level': 3,
-                    'question': 'Les conditions de poursuite VFR sont établies et le commandant décide le '
-                                'changement. Quel élément caractérise l’initiative d’annulation IFR prévue par '
-                                'SERA.5015(c) ?',
-                    'question_en': 'Conditions for VFR continuation are established and the pilot-in-command '
-                                   'decides to change. Which element characterises IFR cancellation initiative '
-                                   'under SERA.5015(c)?',
-                    'options': ['Message explicite du commandant avec modifications du plan',
-                                'Annonce de sol en vue sans préciser le régime voulu',
-                                'Accusé de réception ATS pris comme initiative du pilote',
-                                'Message de clôture du plan pris comme changement de régime'],
-                    'options_en': ['Explicit pilot-in-command message with flight-plan changes',
-                                   'Ground-in-sight report without stating intended rules',
-                                   'ATS acknowledgement treated as pilot initiative',
-                                   'Flight-plan closure message treated as a change of rules'],
-                    'correct_answer': 'Message explicite du commandant avec modifications du plan',
-                    'explanation': 'Le commandant exprime spécifiquement l’annulation IFR et les modifications '
-                                   'éventuelles du plan. Sol en vue décrit une observation ; l’accusé ATS répond '
-                                   'au changement, ne l’initie pas ; la clôture du plan est une formalité '
-                                   'distincte, pas le message de changement de régime. Employer l’expression '
-                                   'prévue et les procédures applicables.',
-                    'explanation_en': 'The pilot-in-command specifically states IFR cancellation and any '
-                                      'flight-plan changes. Ground in sight describes an observation; ATS '
-                                      'acknowledgement responds to, rather than initiates, the change; '
-                                      'flight-plan closure is a separate formality, not the flight-rules change '
-                                      'message. Use the prescribed expression and applicable procedures.',
+                    'question': 'En vol IFR, vous décidez de poursuivre en VFR, et les conditions le permettent '
+                                'durablement. Quel message met fin au régime IFR ?',
+                    'question_en': 'On an IFR flight, you decide to continue under VFR, and conditions will '
+                                   'allow it for some time. Which message ends the IFR flight?',
+                    'options': ['« Annulons IFR », avec les modifications éventuelles du plan de vol',
+                                '« Sol en vue », avec votre position et votre altitude',
+                                '« Vol IFR annulé », envoyé de lui-même par le contrôleur',
+                                '« Clôturez le plan de vol », avec l’heure d’arrivée prévue'],
+                    'options_en': ['“Cancelling my IFR flight”, with any changes to the flight plan',
+                                   '“Ground in sight”, with your position and altitude',
+                                   '“IFR flight cancelled”, sent by the controller unprompted',
+                                   '“Close the flight plan”, with the expected arrival time'],
+                    'correct_answer': '« Annulons IFR », avec les modifications éventuelles du plan de vol',
+                    'explanation': 'SERA.5015(c)(3) : le changement n’est accepté que si le commandant de bord '
+                                   'envoie l’expression « ANNULONS IFR » (en anglais « CANCELLING MY IFR FLIGHT '
+                                   '»), avec les modifications éventuelles du plan de vol. Le contrôle répond « '
+                                   'VOL IFR ANNULÉ À (heure) », mais il n’invite jamais le pilote à annuler. « '
+                                   'Sol en vue » est une observation ; clôturer le plan de vol est une autre '
+                                   'formalité.',
+                    'explanation_en': 'SERA.5015(c)(3): the change is accepted only if the pilot-in-command '
+                                      'sends the expression “CANCELLING MY IFR FLIGHT” (in French “ANNULONS '
+                                      'IFR”), with any changes to the flight plan. ATC replies “IFR FLIGHT '
+                                      'CANCELLED AT (time)”, but never invites the pilot to cancel. “Ground in '
+                                      'sight” is an observation; closing the flight plan is a separate formality.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -700,28 +712,30 @@ def build():
                    {'concept_id': 'IR_010_001_C04',
                     'concept_title': 'Changer de régime explicitement',
                     'level': 3,
-                    'question': 'Vol IFR dans une trouée ; retour en IMC prévu sur le segment suivant. Quel '
-                                'élément empêche de fonder l’annulation sur cette seule observation ?',
-                    'question_en': 'IFR flight in a clear patch; IMC expected again on the next segment. What '
-                                   'prevents basing cancellation on this observation alone?',
-                    'options': ['Absence de preuve que l’avion se trouve hors espace contrôlé',
-                                'Absence de prévision de VMC ininterrompues pour la suite raisonnable',
-                                'Absence d’un délai réglementaire fixe à chronométrer dans la trouée',
-                                'Absence d’une invitation du contrôle à changer de régime'],
-                    'options_en': ['No proof that the aircraft is outside controlled airspace',
-                                   'No expectation of uninterrupted VMC for a reasonable continuation',
-                                   'No fixed regulatory interval timed in the clear patch',
-                                   'No ATC invitation to change flight rules'],
-                    'correct_answer': 'Absence de prévision de VMC ininterrompues pour la suite raisonnable',
-                    'explanation': 'Le retour IMC prévu contredit la continuité attendue. Inventer un délai fixe '
-                                   'ne répond pas à la règle ; l’ATS ne doit pas inviter à l’annulation ; être '
-                                   'hors espace contrôlé n’est pas la condition météorologique recherchée. '
-                                   'L’observation locale ne décrit pas la suite du vol.',
-                    'explanation_en': 'Expected IMC contradicts the required expectation of continuity. '
-                                      'Inventing a fixed interval does not address the rule; ATS should not '
-                                      'invite cancellation; being outside controlled airspace is not the '
-                                      'meteorological condition at issue. Local observation does not describe '
-                                      'the remainder.',
+                    'question': 'En vol IFR, vous traversez une trouée : vous êtes en VMC, mais vous prévoyez de '
+                                'rentrer dans la couche dans quelques minutes. Pourquoi ne devez-vous pas '
+                                'annuler l’IFR ?',
+                    'question_en': 'On an IFR flight, you cross a clear patch: you are in VMC, but you expect to '
+                                   're-enter cloud in a few minutes. Why should you not cancel IFR?',
+                    'options': ['L’annulation n’est possible qu’en dehors de l’espace contrôlé',
+                                'Vous ne prévoyez pas de rester en VMC pendant un temps raisonnable',
+                                'Il faut d’abord avoir volé dix minutes en VMC',
+                                'Le contrôle ne vous a pas invité à annuler'],
+                    'options_en': ['Cancellation is possible only outside controlled airspace',
+                                   'You do not expect to remain in VMC for a reasonable period',
+                                   'You must first have flown ten minutes in VMC',
+                                   'ATC has not invited you to cancel'],
+                    'correct_answer': 'Vous ne prévoyez pas de rester en VMC pendant un temps raisonnable',
+                    'explanation': 'SERA.5015(c)(2) : on n’annule que si l’on prévoit, et si l’on a l’intention, '
+                                   'de poursuivre pendant un temps raisonnable en VMC ininterrompues. Ici la '
+                                   'couche revient dans quelques minutes. La règle ne fixe aucune durée en '
+                                   'minutes ; l’annulation est aussi possible dans un espace contrôlé ouvert au '
+                                   'VFR ; le contrôle ne doit jamais inviter un pilote à annuler.',
+                    'explanation_en': 'SERA.5015(c)(2): cancel only if you expect, and intend, to continue for a '
+                                      'reasonable period in uninterrupted VMC. Here cloud returns in a few '
+                                      'minutes. The rule sets no number of minutes; cancellation is also '
+                                      'possible in controlled airspace open to VFR; ATC must never invite a '
+                                      'pilot to cancel.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',
@@ -733,29 +747,28 @@ def build():
                    {'concept_id': 'IR_010_001_C04',
                     'concept_title': 'Changer de régime explicitement',
                     'level': 3,
-                    'question': 'Après annulation IFR, un trajet VFR projeté traverse un espace dont la '
-                                'clairance VFR est requise et non encore obtenue. Quelle conclusion garde '
-                                'séparées les deux décisions ?',
-                    'question_en': 'After IFR cancellation, the planned VFR route crosses airspace requiring a '
-                                   'VFR clearance that has not yet been obtained. Which conclusion keeps the two '
-                                   'decisions separate?',
-                    'options': ['Utiliser l’annulation IFR comme autorisation VFR de pénétration',
-                                'Déduire l’accord du maintien du contact avec le même contrôleur',
-                                'Considérer le plan modifié comme autorisation d’accès',
-                                'Obtenir l’autorisation applicable ou revoir le trajet avant l’entrée'],
-                    'options_en': ['Use IFR cancellation as VFR entry permission',
-                                   'Infer permission from continued contact with the same controller',
-                                   'Treat the amended plan as access permission',
-                                   'Obtain applicable clearance or revise the route before entry'],
-                    'correct_answer': 'Obtenir l’autorisation applicable ou revoir le trajet avant l’entrée',
-                    'explanation': 'Le changement de régime ne remplit pas l’exigence d’accès donnée. Annulation '
-                                   'et modification du plan ne sont pas la clairance manquante ; conserver le '
-                                   'contact avec un contrôleur n’établit pas à lui seul cette autorisation. Les '
-                                   'conditions VFR et les autres contraintes restent à vérifier.',
-                    'explanation_en': 'Changing flight rules does not satisfy the stated entry requirement. '
-                                      'Cancellation and plan amendment are not the missing clearance; continued '
-                                      'contact with a controller does not by itself establish permission. VFR '
-                                      'conditions and other constraints still require checking.',
+                    'question': 'Vous avez annulé l’IFR et continuez en VFR. Votre route traverse un espace où '
+                                'le VFR doit avoir une clairance ; vous ne l’avez pas encore. Que faites-vous ?',
+                    'question_en': 'You have cancelled IFR and are continuing under VFR. Your route crosses '
+                                   'airspace where VFR flights need a clearance; you do not have it yet. What do '
+                                   'you do?',
+                    'options': ['Continuer tout droit : l’annulation IFR vaut autorisation en VFR',
+                                'Rester en contact avec le même contrôleur : cela suffit pour entrer',
+                                'Faire modifier le plan de vol, ce qui vaut autorisation d’entrer',
+                                'Obtenir la clairance avant d’entrer, ou contourner cet espace'],
+                    'options_en': ['Continue straight ahead: cancelling IFR counts as VFR permission',
+                                   'Stay in contact with the same controller: that is enough to enter',
+                                   'Have the flight plan amended, which counts as permission to enter',
+                                   'Obtain the clearance before entering, or avoid this airspace'],
+                    'correct_answer': 'Obtenir la clairance avant d’entrer, ou contourner cet espace',
+                    'explanation': 'L’annulation change les règles suivies, pas les conditions d’accès à '
+                                   'l’espace : il faut la clairance VFR avant d’entrer, sinon contourner. Ni le '
+                                   'contact maintenu avec le contrôleur, ni le plan de vol modifié ne valent '
+                                   'clairance. Vérifiez aussi les minima VMC de cet espace.',
+                    'explanation_en': 'Cancelling changes the rules followed, not the conditions for entering '
+                                      'the airspace: obtain the VFR clearance before entering, otherwise avoid '
+                                      'it. Neither continued contact with the controller nor an amended flight '
+                                      'plan is a clearance. Also check the VMC minima for this airspace.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:010'],
                     'practice_format': 'mcq',

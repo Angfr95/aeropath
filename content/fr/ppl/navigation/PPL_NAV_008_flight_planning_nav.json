@@ -3,12 +3,11 @@
     "module_id": "PPL_NAV_008",
     "program": "PPL",
     "subject": "Navigation",
-    "chapter_title": "Planification de vol approfondie",
-    "chapter_title_en": "Advanced Flight Planning",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : construire une route praticable; réunir les contraintes; exemple de décision anticipée.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: building a usable route; combining constraints; an early-decision example.",
+    "chapter_title": "Construire une navigation VFR",
+    "chapter_title_en": "Building a VFR navigation",
+    "learning_objective": "Tracer une route VFR, choisir une altitude conforme au relief, aux nuages et aux espaces, et prévoir le point de décision et le repli.",
+    "learning_objective_en": "Draw a VFR route, choose an altitude that suits terrain, clouds and airspace, and plan the decision point and the fallback.",
     "difficulty": "advanced",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_006"
     ],
@@ -18,561 +17,713 @@
       "alternate",
       "FPL"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — PHAK, chapitre 16 : navigation",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
+        "title": "SIA — AIP France",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-nav-008.svg",
-      "alt": "Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre."
+      "alt": "Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.",
+      "alt_en": "Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.",
+      "title": "Trouver la tranche utilisable",
+      "title_en": "Finding the usable slice",
+      "subtitle": "Entre la limite basse et la limite haute, il reste 400 ft pour passer.",
+      "subtitle_en": "Between the lower and the upper limit, 400 ft is left to pass through."
     },
     "exam_subject": "navigation",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 10
   },
   "concepts": [
     {
       "concept_id": "PPL_NAV_008_C01",
-      "title": "Construire une route praticable",
-      "title_en": "Building a usable route",
-      "content": "![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)\n\nUne préparation complète associe trajectoire, météo, espaces, relief, performances, carburant et contraintes d'aérodrome. La ligne la plus courte n'est pas toujours la plus adaptée. Prévoir des points de décision et des alternatives atteignables avant les secteurs difficiles. Un terrain de dégagement doit être utilisable à l'heure prévue, pas seulement présent sur la carte.",
-      "content_en": "![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)\n\nComplete preparation combines flight path, weather, airspace, terrain, performance, fuel and aerodrome constraints. The shortest line is not always the best route. Plan decision points and reachable alternatives before difficult sectors. An alternate must be usable at the expected time, not merely shown on the chart.",
+      "title": "Tracer une route et choisir une altitude",
+      "title_en": "Drawing a route and choosing an altitude",
+      "content": "![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)\n\nUne navigation se prépare sur la carte : d’abord une route que l’on peut suivre à vue, puis une altitude compatible avec le sol, les nuages et les espaces aériens.\n\n### Une route praticable\n\nTracer la ligne directe, puis la modifier si elle rencontre :\n\n- un relief que les nuages risquent de cacher ;\n- une zone interdite (P), réglementée (R) active ou dangereuse (D) ;\n- un espace contrôlé où la clairance peut être refusée ;\n- une longue étendue sans repère ni terrain : forêt, mer, montagne.\n\nUn bon **point tournant** est grand, unique et contrasté, comme le croisement d’une autoroute et d’un fleuve. Prévoir un repère net toutes les 10 à 15 min et noter les **terrains de dégagement** accessibles le long de la route. Graduer enfin le trait, tous les 10 NM par exemple : en vol, la distance parcourue se lit d’un coup d’œil.\n\n### Lire le relief et les obstacles\n\nSur la carte, les altitudes sont en pieds au-dessus du niveau moyen de la mer (AMSL). Un obstacle porte l’**altitude** de son sommet puis, entre parenthèses, sa **hauteur** au-dessus du sol. « 1 320 (260) » : sommet à 1 320 ft AMSL, obstacle de 260 ft, donc sol à 1 060 ft.\n\n**Altitude de sécurité** = altitude du point le plus haut, relief ou obstacle, dans une bande choisie de part et d’autre de la route, plus une marge, souvent 1 000 ft.\n\n### Les hauteurs minimales\n\n| Survol | Hauteur minimale |\n| --- | --- |\n| Campagne, eau | 500 ft au-dessus du sol et des obstacles à moins de 150 m |\n| Agglomération, rassemblement | 1 000 ft au-dessus de l’obstacle le plus haut à moins de 600 m |\n| Agglomération de moins de 1 200 m de large | 500 m (1 700 ft) pour un monomoteur à pistons |\n| De 1 200 à 3 600 m de large | 1 000 m (3 300 ft) |\n| Plus de 3 600 m de large | 1 500 m (5 000 ft) |\n\nLes deux premières lignes viennent des règles européennes, les trois suivantes de la réglementation française ; la plus contraignante s’applique. Ce sont des **hauteurs** : pour obtenir une altitude, ajouter celle du sol.\n\nExemple : une ville mesure 2 mm sur une carte au 1/500 000, soit 2 × 500 = 1 000 m de large. Hauteur minimale 1 700 ft ; avec un sol à 600 ft, l’altitude minimale est de 2 300 ft.\n\nEn pratique, sur la carte OACI au 1/500 000, les villes sont représentées par des symboles qui traduisent leur largeur moyenne : consulter la légende avant de mesurer.\n\n### La règle semi-circulaire\n\nEn croisière en palier, à une hauteur de **plus de 3 000 ft au-dessus du sol ou de l’eau**, le niveau dépend de la **route magnétique (Rm)** :\n\n| Rm | Niveaux VFR | Règle |\n| --- | --- | --- |\n| 000° à 179° | FL 035, 055, 075, 095 | milliers impairs + 500 ft |\n| 180° à 359° | FL 045, 065, 085, 105 | milliers pairs + 500 ft |\n\nRm = route vraie − déclinaison, comptée positive vers l’est et négative vers l’ouest.\n\nJusqu’à l’**altitude de transition** (5 000 ft, sauf autre valeur publiée), on vole à une altitude QNH : 3 500 ou 4 500 ft ; au-dessus, à un niveau de vol.\n\nPiège : la règle emploie la route et non le cap, le nord magnétique et non le nord vrai, une hauteur et non une altitude.\n\n**À retenir**\n\n- Obstacle : altitude du sommet, puis hauteur entre parenthèses.\n- Altitude minimale = hauteur minimale + altitude du sol.\n- Plus de 3 000 ft de hauteur : milliers impairs vers l’est, pairs vers l’ouest, selon la Rm.",
+      "content_en": "![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)\n\nA VFR navigation flight is prepared on the chart: first a track that can be followed visually, then an altitude compatible with the ground, the clouds and the airspace.\n\n### A workable route\n\nDraw the direct line, then change it if it meets:\n\n- high ground that clouds may hide;\n- a prohibited (P), active restricted (R) or danger (D) area;\n- controlled airspace where the clearance may be refused;\n- a long stretch with no landmark or aerodrome: forest, sea, mountains.\n\nA good **turning point** is large, unique and contrasted, such as the crossing of a motorway and a river. Plan a clear landmark every 10 to 15 min and note the **diversion aerodromes** within reach along the route. Finally, mark the line, every 10 NM for example: in flight, the distance covered is read at a glance.\n\n### Reading terrain and obstacles\n\nOn the chart, altitudes are in feet above mean sea level (AMSL). An obstacle carries the **altitude** of its top, then, in brackets, its **height** above the ground. “1,320 (260)”: top at 1,320 ft AMSL, obstacle 260 ft high, so ground at 1,060 ft.\n\n**Safety altitude** = altitude of the highest point, terrain or obstacle, within a chosen band on either side of the track, plus a margin, often 1,000 ft.\n\n### Minimum heights\n\n| Flight over | Minimum height |\n| --- | --- |\n| Countryside, water | 500 ft above the ground and above obstacles within 150 m |\n| Built-up area, gathering | 1,000 ft above the highest obstacle within 600 m |\n| Built-up area less than 1,200 m wide | 500 m (1,700 ft) for a single-engine piston aeroplane |\n| From 1,200 to 3,600 m wide | 1,000 m (3,300 ft) |\n| More than 3,600 m wide | 1,500 m (5,000 ft) |\n\nThe first two lines come from the European rules, the next three from French regulations; the most restrictive applies. These are **heights**: to obtain an altitude, add that of the ground.\n\nExample: a town measures 2 mm on a 1:500,000 chart, which is 2 × 500 = 1,000 m wide. Minimum height 1,700 ft; with ground at 600 ft, the minimum altitude is 2,300 ft.\n\nIn practice, on the ICAO 1:500,000 chart, towns are shown by symbols that express their average width: check the legend before measuring.\n\n### The semicircular rule\n\nIn level cruise, at a height of **more than 3,000 ft above the ground or water**, the level depends on the **magnetic track**:\n\n| Magnetic track | VFR levels | Rule |\n| --- | --- | --- |\n| 000° to 179° | FL 035, 055, 075, 095 | odd thousands + 500 ft |\n| 180° to 359° | FL 045, 065, 085, 105 | even thousands + 500 ft |\n\nMagnetic track = true track − variation, counted positive when east and negative when west.\n\nUp to the **transition altitude** (5,000 ft, unless another value is published), the flight is made at a QNH altitude: 3,500 or 4,500 ft; above it, at a flight level.\n\nTrap: the rule uses the track and not the heading, magnetic north and not true north, a height and not an altitude.\n\n**Key points**\n\n- Obstacle: altitude of the top, then height in brackets.\n- Minimum altitude = minimum height + ground elevation.\n- More than 3,000 ft high: odd thousands eastbound, even thousands westbound, by magnetic track.",
       "difficulty": "advanced",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Construire une route praticable"
+      "syllabus_items": [
+        "NAV.07",
+        "NAV.08"
+      ],
+      "learning_objective": "Tracer une route et choisir une altitude",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Emploi des cartes : échelle, relief, signes, mesures ; Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "title": "Réunir les contraintes",
-      "title_en": "Combining constraints",
-      "content": "Vérifier les informations aéronautiques à jour, l'état des pistes, les horaires et les éventuelles autorisations. Évaluer aussi la fatigue, les passagers et les contraintes de retour. Le plan de vol déposé pour les services de circulation aérienne ne remplace pas le dossier de navigation personnel. Une clairance attendue doit avoir une solution de rechange si elle n'est pas obtenue.",
-      "content_en": "Check current aeronautical information, runway conditions, operating hours and any required permissions. Also consider fatigue, passengers and return constraints. The flight plan filed with air traffic services does not replace the pilot's navigation preparation. An expected clearance needs an alternative if it is not received.",
+      "title": "Réunir les contraintes avant le départ",
+      "title_en": "Gathering the constraints before departure",
+      "content": "Une route n’est utilisable que si toutes ses contraintes sont compatibles à l’heure prévue ; on les réunit avant le départ.\n\n### Espaces et radio\n\n| Espace | Ce qu’il faut en VFR |\n| --- | --- |\n| Classe D | contact radio bilatéral **et** clairance, avant d’entrer |\n| Classes E et G | ni clairance ni contact radio exigés ; dans une zone à radio obligatoire (RMZ), contact radio avant d’entrer |\n| Zone R active | respecter les conditions publiées, souvent un contournement obligatoire |\n\nPour chaque espace, noter la fréquence et l’indicatif. Appeler assez tôt pour pouvoir encore contourner si la clairance n’arrive pas.\n\n### L’information du jour\n\nLa carte et l’AIP décrivent ce qui est permanent. Le temporaire (zone créée pour une manifestation, travaux, fermeture) se trouve dans les **NOTAM** et, pour les textes longs ou accompagnés de cartes, dans les **suppléments à l’AIP** (SUP AIP).\n\nAvant un vol au-delà des abords d’un aérodrome, le pilote étudie aussi les observations et prévisions météorologiques les plus récentes, les besoins en carburant et un plan de déroutement : l’aérodrome où se poser si la destination devient impossible, avec le cap, la durée et le carburant pour l’atteindre.\n\n### Les heures\n\nVérifier les horaires des terrains, des organismes de contrôle et du carburant. Ils sont publiés en **UTC**. En métropole, l’heure locale vaut UTC + 1 h en hiver et UTC + 2 h en été : une zone active de 8 h 00 à 10 h 00 UTC l’est de 9 h 00 à 11 h 00 locales en hiver.\n\nPiège de l’été : sauf avis contraire, l’AIP publie ses horaires en UTC pour la période d’hiver. En été, leur retirer 1 h (mention « ETE : −1 HR ») : 8 h 00 à 10 h 00 devient 7 h 00 à 9 h 00 UTC, soit encore 9 h 00 à 11 h 00 locales. Les heures d’un NOTAM, elles, sont les heures UTC réelles : ne rien leur retirer.\n\nEn métropole, la **nuit** aéronautique commence 30 min après le coucher du soleil. Heure limite de décollage = début de la nuit − marge − durée du vol. Exemple : coucher à 19 h 00 UTC, nuit à 19 h 30. Pour 1 h 10 de vol et 20 min de marge, décoller avant 18 h 00 UTC.\n\n### Nuages et vent\n\nEn classes C, D et E, il faut rester à 1 500 m horizontalement et 1 000 ft verticalement des nuages : altitude maximale = base des nuages − 1 000 ft. En classe G près du sol, la règle devient « hors des nuages, le sol en vue » ; garder la même marge reste prudent. La base donnée par un METAR est une hauteur au-dessus de l’aérodrome ; ajouter l’altitude de celui-ci.\n\nComparer ensuite le vent aux altitudes possibles. Entre deux niveaux publiés, interpoler : 20 kt à 2 000 ft et 32 kt à 5 000 ft donnent 24 kt à 3 000 ft. À vitesse indiquée égale, monter fait gagner environ 2 % de vitesse propre par 1 000 ft ; un vent de face plus fort en altitude en coûte souvent davantage.\n\n### Carburant et point de décision\n\nUn **point de décision** se place **avant** la partie difficile, là où le terrain de repli reste accessible avec la réserve de carburant. Son critère se fixe au sol et se mesure : une base de nuages, une heure, une quantité de carburant. Une fois le relief ou la zone engagés, il est souvent trop tard pour choisir.\n\n**À retenir**\n\n- Classe D : radio et clairance avant l’entrée.\n- Horaires en UTC ; en été, retirer 1 h à ceux de l’AIP.\n- Nuit : 30 min après le coucher du soleil.\n- Décider avant la difficulté, tant que le repli est accessible avec la réserve.",
+      "content_en": "A route is usable only if all its constraints are compatible at the planned time; they are gathered before departure.\n\n### Airspace and radio\n\n| Airspace | What VFR needs |\n| --- | --- |\n| Class D | two-way radio contact **and** clearance, before entering |\n| Classes E and G | neither clearance nor radio contact required; in a radio mandatory zone (RMZ), radio contact before entering |\n| Active R area | comply with the published conditions, often mandatory avoidance |\n\nFor each airspace, note the frequency and the call sign. Call early enough to be able to route around it if the clearance does not come.\n\n### Information for the day\n\nThe chart and the AIP describe what is permanent. What is temporary (an area created for an event, works, a closure) is found in **NOTAM** and, for long texts or texts with charts, in **AIP supplements** (AIP SUP).\n\nBefore a flight away from the vicinity of an aerodrome, the pilot also studies the latest weather reports and forecasts, the fuel requirements and a diversion plan: the aerodrome where to land if the destination becomes impossible, with the heading, time and fuel to reach it.\n\n### Times\n\nCheck the hours of the aerodromes, control units and fuel supply. They are published in **UTC**. In metropolitan France, local time is UTC + 1 h in winter and UTC + 2 h in summer: an area active from 8:00 to 10:00 UTC is active from 9:00 to 11:00 local time in winter.\n\nSummer trap: unless otherwise stated, the AIP publishes its hours in UTC for the winter period. In summer, subtract 1 h from them (note “SUM: −1 HR”): 8:00 to 10:00 becomes 7:00 to 9:00 UTC, which is still 9:00 to 11:00 local time. The times in a NOTAM, however, are the actual UTC times: subtract nothing from them.\n\nIn metropolitan France, aeronautical **night** begins 30 min after sunset. Latest take-off time = start of night − margin − flight time. Example: sunset at 19:00 UTC, night at 19:30. For 1 h 10 of flight and a 20 min margin, take off before 18:00 UTC.\n\n### Clouds and wind\n\nIn Classes C, D and E, the aeroplane must stay 1,500 m horizontally and 1,000 ft vertically from cloud: maximum altitude = cloud base − 1,000 ft. In Class G near the ground, the rule becomes “clear of cloud, with the surface in sight”; keeping the same margin remains prudent. The base given in a METAR is a height above the aerodrome; add the elevation of the latter.\n\nThen compare the wind at the possible altitudes. Between two published levels, interpolate: 20 kt at 2,000 ft and 32 kt at 5,000 ft give 24 kt at 3,000 ft. At the same indicated airspeed, climbing gains about 2% of true airspeed per 1,000 ft; a stronger headwind aloft often costs more than that.\n\n### Fuel and decision point\n\nA **decision point** is placed **before** the difficult part, where the fallback aerodrome is still within reach with the fuel reserve. Its criterion is set on the ground and can be measured: a cloud base, a time, a quantity of fuel. Once over the high ground or inside the area, it is often too late to choose.\n\n**Key points**\n\n- Class D: radio and clearance before entry.\n- Times in UTC; in summer, subtract 1 h from those in the AIP.\n- Night: 30 min after sunset.\n- Decide before the difficulty, while the fallback is within reach with the reserve.",
       "difficulty": "advanced",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Réunir les contraintes"
+      "syllabus_items": [
+        "NAV.08"
+      ],
+      "learning_objective": "Réunir les contraintes avant le départ",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "title": "Exemple de décision anticipée",
-      "title_en": "An early-decision example",
-      "content": "Une traversée dépend d'un passage VFR entre relief et couche nuageuse. Définir avant départ un point où poursuivre reste compatible avec les marges, et un terrain de repli avant ce passage. Si les conditions ne sont pas réunies, appliquer le plan de repli. Une bonne préparation explique non seulement où aller, mais aussi à quel moment renoncer à une branche.",
-      "content_en": "A crossing depends on a VFR passage between terrain and cloud. Before departure, define a point at which continuing is still compatible with margins, and an alternate before the passage. If conditions are not met, use the fallback plan. Good preparation explains not only where to go but when to abandon a leg.",
+      "title": "Scénario : trouver le passage, choisir l’itinéraire",
+      "title_en": "Scenario: finding the way through, choosing the route",
+      "content": "Un cas complet : trouver par où passer, puis choisir l’itinéraire avant que la situation n’impose sa réponse.\n\n### Les données\n\nÀ mi-parcours de la route directe :\n\n- une colline à 1 400 ft AMSL ;\n- une zone R active, à contourner, du sol à 1 900 ft AMSL ;\n- une TMA de classe D dont le plancher est à 3 000 ft AMSL ;\n- une base des nuages à 3 800 ft AMSL.\n\n### La tranche utilisable\n\n- **Limite basse** : la plus haute des deux valeurs, sommet de la zone R (1 900 ft) ou colline plus 1 000 ft, donc 2 400 ft.\n- **Limite haute** : la plus basse des deux valeurs, plancher de la TMA (3 000 ft) ou nuages moins 1 000 ft, donc 2 800 ft.\n\nIl reste 400 ft. À 2 600 ft, on passe au-dessus de la zone R et sous la TMA, sans clairance. Si la base des nuages descend de 400 ft, la tranche disparaît : c’est le critère à surveiller avant de s’engager.\n\nUne coupe se lit toujours ainsi : à chaque altitude, chercher dans quel espace on se trouve, puis ce que cet espace exige. Une TMA de classe E se traverse sans clairance ; une TMA de classe D, non.\n\n### Et si l’on demandait la TMA ?\n\n- Un contact radio n’est pas une clairance. Le mot « attendez » (stand by) n’est ni un accord ni un refus : rester dehors et préparer le contournement.\n- Une clairance ne dispense pas des conditions VMC. En classe D, il faut 1 000 ft sous les nuages : ici 2 800 ft au plus, sous le plancher de la TMA. La demander n’apporterait rien.\n\n### Comparer les itinéraires\n\nVérifier, pour chaque itinéraire :\n\n1. les espaces traversés sont-ils accessibles à l’heure prévue ?\n2. point le plus haut + marge : est-ce sous la limite imposée par les nuages ?\n3. durée = 60 × distance ÷ vitesse sol : est-elle compatible avec le carburant et la nuit ?\n\nUn seul critère manqué élimine l’itinéraire, même le plus court. Exemple, avec une limite haute de 2 800 ft : la crête à 2 300 ft en demanderait 3 300, exclu ; la vallée à 1 500 ft en demande 2 500, au prix de 75 NM, soit 50 min à 90 kt.\n\n### En vol\n\nL’AIP indique, pour beaucoup de zones, l’organisme qui connaît leur activité réelle, et parfois un répondeur automatique d’information (**RAI**) à écouter sur sa fréquence. Le **service d’information de vol**, joint par radio, renseigne aussi sur la météo et le trafic connu. L’ATIS (un aérodrome) et le VOLMET (la météo de plusieurs) sont des diffusions : on les écoute sans pouvoir les interroger. En auto-information, les pilotes annoncent leur position, sans organisme au sol.\n\nAu point de décision, comparer la situation au critère fixé, puis poursuivre ou appliquer le repli.\n\n**À retenir**\n\n- Tranche utilisable : au-dessus du plus haut des planchers, au-dessous du plus bas des plafonds.\n- « Attendez » n’est pas une clairance ; une clairance ne remplace pas les VMC.\n- L’itinéraire retenu respecte tous les critères, pas seulement la distance.",
+      "content_en": "A complete case: find where to pass, then choose the route before the situation imposes its own answer.\n\n### The data\n\nHalfway along the direct route:\n\n- a hill at 1,400 ft AMSL;\n- an active R area, to be avoided, from the ground to 1,900 ft AMSL;\n- a Class D TMA whose floor is at 3,000 ft AMSL;\n- a cloud base at 3,800 ft AMSL.\n\n### The usable slice\n\n- **Lower limit**: the higher of two values, top of the R area (1,900 ft) or hill plus 1,000 ft, so 2,400 ft.\n- **Upper limit**: the lower of two values, TMA floor (3,000 ft) or clouds minus 1,000 ft, so 2,800 ft.\n\nThat leaves 400 ft. At 2,600 ft, the flight passes above the R area and below the TMA, with no clearance. If the cloud base drops by 400 ft, the slice disappears: this is the criterion to watch before committing.\n\nA vertical section is always read this way: at each altitude, find which airspace the aeroplane is in, then what that airspace requires. A Class E TMA is crossed without a clearance; a Class D TMA is not.\n\n### What about asking for the TMA?\n\n- Radio contact is not a clearance. “Stand by” is neither an approval nor a refusal: stay outside and prepare to route around it.\n- A clearance does not remove the VMC minima. In Class D, 1,000 ft below cloud is required: here 2,800 ft at most, below the TMA floor. Asking for it would gain nothing.\n\n### Comparing the routes\n\nCheck, for each route:\n\n1. are the airspaces crossed accessible at the planned time?\n2. highest point + margin: is it below the limit set by the clouds?\n3. duration = 60 × distance ÷ groundspeed: is it compatible with fuel and night?\n\nA single criterion missed rules the route out, even the shortest. Example, with an upper limit of 2,800 ft: the ridge at 2,300 ft would need 3,300, ruled out; the valley at 1,500 ft needs 2,500, at the cost of 75 NM, or 50 min at 90 kt.\n\n### In flight\n\nFor many areas, the AIP names the unit that knows their actual activity, and sometimes an automatic information transmitter (**RAI**) to listen to on its frequency. The **flight information service**, reached by radio, also gives information on weather and known traffic. ATIS (one aerodrome) and VOLMET (the weather of several) are broadcasts: they are heard but cannot be questioned. With air-to-air calls (self-information), pilots announce their position, with no unit on the ground.\n\nAt the decision point, compare the situation with the criterion set, then continue or apply the fallback.\n\n**Key points**\n\n- Usable slice: above the highest of the floors, below the lowest of the ceilings.\n- “Stand by” is not a clearance; a clearance does not replace VMC.\n- The route chosen meets all the criteria, not only the distance.",
       "difficulty": "advanced",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Exemple de décision anticipée"
+      "syllabus_items": [
+        "NAV.07",
+        "NAV.08"
+      ],
+      "learning_objective": "Scénario : trouver le passage, choisir l’itinéraire",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Emploi des cartes : échelle, relief, signes, mesures ; Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_NAV_008_C01",
-      "concept_title": "Construire une route praticable",
+      "concept_title": "Tracer une route et choisir une altitude",
       "level": 1,
-      "question": "Le trajet le plus court est-il toujours le plus adapté ?",
-      "question_en": "Is the shortest route always the most suitable?",
+      "question": "En croisière en palier, un vol VFR doit suivre les niveaux de la règle semi-circulaire lorsqu’il se trouve à plus de :",
+      "question_en": "In level cruise, a VFR flight must use the levels of the semicircular rule when it is more than:",
       "options": [
-        "Oui sans vent",
-        "Non",
-        "Oui",
-        "Oui en VFR"
+        "5 000 ft d’altitude, au-dessus du niveau de la mer",
+        "1 000 ft de hauteur, au-dessus du sol ou de l’eau",
+        "3 000 ft de hauteur, au-dessus du sol ou de l’eau",
+        "3 000 ft d’altitude, au-dessus du niveau de la mer"
       ],
-      "correct_answer": "Non",
-      "explanation": "Les contraintes d'espace, de météo et de relief peuvent favoriser une autre route.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "Airspace, weather and terrain constraints may favour another route.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "options_en": [
+        "5,000 ft in altitude, above mean sea level",
+        "1,000 ft in height, above the ground or water",
+        "3,000 ft in height, above the ground or water",
+        "3,000 ft in altitude, above mean sea level"
+      ],
+      "correct_answer": "3 000 ft de hauteur, au-dessus du sol ou de l’eau",
+      "explanation": "La règle vise la croisière en palier à une hauteur supérieure à 900 m (3 000 ft) au-dessus du sol ou de l’eau. L’altitude de 3 000 ft AMSL, ou 1 000 ft au-dessus du sol, sert à autre chose : elle sépare les minima VMC en espace non contrôlé. L’altitude de transition, 5 000 ft en général, fixe seulement le calage de l’altimètre.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "The rule covers level cruise at a height of more than 900 m (3,000 ft) above the ground or water. The altitude of 3,000 ft AMSL, or 1,000 ft above the ground, serves another purpose: it separates the VMC minima in uncontrolled airspace. The transition altitude, usually 5,000 ft, only sets the altimeter setting to use.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Yes, without wind",
-        "No",
-        "Yes",
-        "Yes, under VFR"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005(g)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
+      "concept_title": "Réunir les contraintes avant le départ",
       "level": 1,
-      "question": "Un terrain sur la carte est-il automatiquement un dégagement utilisable ?",
-      "question_en": "Is an aerodrome shown on a chart automatically a usable alternate?",
+      "question": "Une zone réglementée temporaire est créée pour une manifestation. Où le pilote trouve-t-il ses limites et ses horaires pour le jour du vol ?",
+      "question_en": "A temporary restricted area is created for an event. Where does the pilot find its limits and times for the day of the flight?",
       "options": [
-        "Non",
-        "Oui",
-        "Oui s'il possède une piste",
-        "Oui s'il est proche"
+        "dans les NOTAM et les suppléments à l’AIP",
+        "dans les METAR, les TAF et la carte TEMSI",
+        "dans la légende et les cartouches de la carte",
+        "dans la partie ENR de l’AIP et ses amendements"
       ],
-      "correct_answer": "Non",
-      "explanation": "Il faut vérifier conditions, horaires, performances et restrictions.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "Check conditions, operating hours, performance and restrictions.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "options_en": [
+        "in the NOTAM and the AIP supplements",
+        "in the METARs, the TAFs and the TEMSI chart",
+        "in the legend and the notes on the chart",
+        "in the ENR part of the AIP and its amendments"
+      ],
+      "correct_answer": "dans les NOTAM et les suppléments à l’AIP",
+      "explanation": "Une information temporaire est diffusée par NOTAM et, si elle demande un texte long ou une carte, par un supplément à l’AIP, lui-même annoncé par NOTAM. L’AIP et ses amendements, comme la carte, décrivent les zones permanentes. METAR, TAF et TEMSI ne donnent que la météo.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "Temporary information is distributed by NOTAM and, if it needs a long text or a chart, by an AIP supplement, itself announced by NOTAM. The AIP and its amendments, like the chart, describe permanent areas. METARs, TAFs and the TEMSI chart give only the weather.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "No",
-        "Yes",
-        "Yes, if it has a runway",
-        "Yes, if it is nearby"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
         "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 3.1.3",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "concept_title": "Exemple de décision anticipée",
-      "level": 1,
-      "question": "À quoi sert un point de décision ?",
-      "question_en": "What is a decision point for?",
+      "concept_title": "Scénario : trouver le passage, choisir l’itinéraire",
+      "level": 2,
+      "question": "La coupe en annexe montre les espaces situés sur une route magnétique 240°. La zone R 199 est active et son contournement est obligatoire. À quelle altitude un vol VFR peut-il passer sans demander de clairance ?\n\n![Annexe : coupe verticale fictive avec une zone R 199 et trois TMA superposées](/illustrations/quiz-ppl-nav-008-f1.svg)",
+      "question_en": "The section in the appendix shows the airspace along a magnetic track of 240°. Area R 199 is active and must be avoided. At which altitude can a VFR flight pass without asking for a clearance?\n\n![Appendix: fictitious vertical section with area R 199 and three stacked TMAs](/illustrations/en/quiz-ppl-nav-008-f1.svg)",
       "options": [
-        "À supprimer la réserve",
-        "À éviter toute préparation",
-        "À garantir une clairance",
-        "À choisir assez tôt entre poursuite et repli"
+        "FL 085",
+        "3 000 ft QNH",
+        "1 500 ft QNH",
+        "4 500 ft QNH"
       ],
-      "correct_answer": "À choisir assez tôt entre poursuite et repli",
-      "explanation": "Il préserve des alternatives avant un secteur contraignant.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "It preserves alternatives before a restrictive sector.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "options_en": [
+        "FL 085",
+        "3,000 ft QNH",
+        "1,500 ft QNH",
+        "4,500 ft QNH"
+      ],
+      "correct_answer": "4 500 ft QNH",
+      "explanation": "À 4 500 ft, l’avion est dans la TMA 2, de classe E, où un vol VFR n’a besoin ni de clairance ni de contact radio ; ce niveau convient aussi à la route 240°. À 3 000 ft et au FL 085, il serait en classe D, clairance obligatoire. À 1 500 ft, il traverserait la zone R active. Le mot « TMA » ne suffit donc pas : c’est la classe qui fixe les exigences.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "At 4,500 ft, the aeroplane is in TMA 2, Class E, where a VFR flight needs neither clearance nor radio contact; this level also suits the 240° track. At 3,000 ft and at FL 085, it would be in Class D, clearance mandatory. At 1,500 ft, it would cross the active R area. The word “TMA” is therefore not enough: it is the class that sets the requirements.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Removing the reserve",
-        "Avoiding all preparation",
-        "Guaranteeing a clearance",
-        "Choosing early enough between continuing and falling back"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.6001 ; AIP ENR 1.4",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Emploi des cartes : échelle, relief, signes, mesures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
+      "concept_title": "Réunir les contraintes avant le départ",
       "level": 2,
-      "question": "La route prévue dépend d'une clairance qui n'est pas obtenue. Qu'aurait dû prévoir la préparation ?",
-      "question_en": "The planned route depends on a clearance that is not obtained. What should preparation have provided?",
+      "question": "Un NOTAM active une zone réglementée de 14 h 00 à 16 h 00 UTC. En été, en France métropolitaine, un pilote prévoit d’y passer à 16 h 45, heure locale. Qu’en conclure ?",
+      "question_en": "A NOTAM activates a restricted area from 14:00 to 16:00 UTC. In summer, in metropolitan France, a pilot plans to pass there at 16:45 local time. What follows?",
       "options": [
-        "Une exemption liée au dépôt du plan de vol",
-        "Le suivi d'un autre avion autorisé",
-        "Une solution de rechange compatible avec les contraintes du vol",
-        "Une entrée automatique après le premier appel radio"
+        "passage à 15 h 45 UTC, zone active",
+        "passage à 14 h 45 UTC, zone active",
+        "passage à 18 h 45 UTC, zone inactive",
+        "passage à 16 h 45 UTC, zone inactive"
       ],
-      "correct_answer": "Une solution de rechange compatible avec les contraintes du vol",
-      "explanation": "Une clairance attendue n'est pas garantie. Prévoir une route de rechange évite que le refus impose une improvisation tardive près des limites d'espace.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "An expected clearance is not guaranteed. An alternative route prevents a refusal from forcing late improvisation near airspace boundaries.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "options_en": [
+        "passage at 15:45 UTC, area active",
+        "passage at 14:45 UTC, area active",
+        "passage at 18:45 UTC, area inactive",
+        "passage at 16:45 UTC, area inactive"
+      ],
+      "correct_answer": "passage à 14 h 45 UTC, zone active",
+      "explanation": "En été, l’heure locale de métropole est en avance de 2 h sur l’UTC : 16 h 45 locale = 14 h 45 UTC, pendant l’activité de la zone. Ne retrancher que 1 h applique la règle d’hiver ; la conclusion serait juste par hasard. Oublier la conversion, ou ajouter 2 h au lieu de les retrancher, fait croire que la zone est déjà fermée.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "In summer, local time in metropolitan France is 2 h ahead of UTC: 16:45 local = 14:45 UTC, while the area is active. Subtracting only 1 h applies the winter rule; the conclusion would be right by chance. Forgetting the conversion, or adding 2 h instead of subtracting them, suggests that the area is already closed.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "An exemption from filing a flight plan",
-        "Following another cleared aircraft",
-        "An alternative compatible with the flight's constraints",
-        "Automatic entry after the first radio call"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
         "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 2.7",
+      "check": {
+        "expr": "16*60+45-2*60-14*60",
+        "value": 45,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "concept_title": "Exemple de décision anticipée",
-      "level": 2,
-      "question": "Où placer utilement un point de décision avant un passage météo délicat ?",
-      "question_en": "Where is a useful decision point before a difficult weather passage?",
+      "concept_title": "Scénario : trouver le passage, choisir l’itinéraire",
+      "level": 1,
+      "question": "À 5 NM d’une TMA de classe D, un pilote VFR demande le transit. Le contrôleur répond : « Attendez ». Que doit faire le pilote ?",
+      "question_en": "At 5 NM from a Class D TMA, a VFR pilot requests transit. The controller replies: “Stand by”. What must the pilot do?",
       "options": [
-        "À un endroit choisi seulement pour sa proximité de la destination",
-        "Avant que les options sûres de retour ou de déroutement se réduisent",
-        "Uniquement après la perte des références visuelles",
-        "Toujours après avoir consommé la réserve finale"
+        "rester dehors et n’entrer dans la TMA qu’après clairance",
+        "entrer dans la TMA, puisque le contact radio est établi",
+        "entrer dans la TMA à l’altitude demandée, en attendant",
+        "rester dehors et entrer dans la TMA après 5 min de silence"
       ],
-      "correct_answer": "Avant que les options sûres de retour ou de déroutement se réduisent",
-      "explanation": "Le point de décision doit permettre d'appliquer un repli réalisable. Attendre d'être engagé dans le secteur difficile peut supprimer les marges qui rendaient ce repli possible.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "The decision point must allow a feasible fallback. Waiting until committed to the difficult sector may remove the margins that made the fallback possible.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "options_en": [
+        "stay outside and enter the TMA only after a clearance",
+        "enter the TMA, since radio contact is established",
+        "enter the TMA at the altitude requested, while waiting",
+        "stay outside and enter the TMA after 5 min of silence"
+      ],
+      "correct_answer": "rester dehors et n’entrer dans la TMA qu’après clairance",
+      "explanation": "En classe D, un vol VFR entre avec un contact radio bilatéral et une clairance. « Attendez » signifie que le contrôleur rappellera : ce n’est ni une approbation ni un refus. Le contact radio seul ne suffit pas, et le silence ne vaut pas accord, quelle que soit sa durée. Le pilote reste donc dehors, prêt à contourner si la clairance n’arrive pas.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "In Class D, a VFR flight enters with two-way radio contact and a clearance. “Stand by” means that the controller will call back: it is neither an approval nor a refusal. Radio contact alone is not enough, and silence is not consent, however long it lasts. The pilot therefore stays outside, ready to route around the TMA if the clearance does not come.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
-        "flight planning",
-        "fuel planning",
-        "alternate",
-        "FPL",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Somewhere chosen only for proximity to the destination",
-        "Before safe turn-back or diversion options diminish",
-        "Only after visual references are lost",
-        "Always after the final reserve has been used"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "GM7 SERA.14045",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C01",
-      "concept_title": "Construire une route praticable",
+      "concept_title": "Tracer une route et choisir une altitude",
       "level": 2,
-      "question": "Vrai ou faux ? Une solution de repli doit être atteignable et utilisable à l'heure prévue.",
-      "question_en": "True or false? A fallback must be reachable and usable at the expected time.",
+      "question": "Une branche a pour route vraie 177°. La déclinaison est de 4° W et le cap magnétique calculé est 189°. À plus de 3 000 ft au-dessus du sol, quel niveau VFR convient, et pourquoi ?",
+      "question_en": "A leg has a true track of 177°. The variation is 4° W and the calculated magnetic heading is 189°. At more than 3,000 ft above the ground, which VFR level is suitable, and why?",
       "options": [
-        "Vrai",
-        "Faux"
+        "FL 065, car la route magnétique est 181°",
+        "FL 055, car la route magnétique est 173°",
+        "FL 055, car la route vraie est 177°",
+        "FL 065, car le cap magnétique est 189°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "FL 065, because the magnetic track is 181°",
+        "FL 055, because the magnetic track is 173°",
+        "FL 055, because the true track is 177°",
+        "FL 065, because the magnetic heading is 189°"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne préparation complète associe trajectoire, météo, espaces, relief, performances, carburant et contraintes d'aérodrome. La ligne la plus courte n'est pas toujours la plus adaptée. Prévoir des points de décision et des alternatives atteignables avant les secteurs difficiles. Un terrain de dégagement doit être utilisable à l'heure prévue, pas seulement présent sur la carte.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is true.\n\nComplete preparation combines flight path, weather, airspace, terrain, performance, fuel and aerodrome constraints. The shortest line is not always the best route. Plan decision points and reachable alternatives before difficult sectors. An alternate must be usable at the expected time, not merely shown on the chart.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "FL 065, car la route magnétique est 181°",
+      "explanation": "Le niveau dépend de la route magnétique. La déclinaison est à l’ouest, donc négative : 177 + 4 = 181°, dans la moitié 180° à 359°, où les milliers sont pairs : FL 065. Employer la route vraie, ou inverser le signe (173°), conduit au FL 055. Le cap donne ici le même niveau par hasard : un autre vent le changerait, alors que la route ne bougerait pas.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "The level depends on the magnetic track. The variation is west, so negative: 177 + 4 = 181°, in the half from 180° to 359°, where the thousands are even: FL 065. Using the true track, or reversing the sign (173°), leads to FL 055. The heading gives the same level here by chance: another wind would change it, whereas the track would not move.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005(g)",
+      "check": {
+        "expr": "177+4",
+        "value": 181,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C01",
-      "concept_title": "Construire une route praticable",
+      "concept_title": "Tracer une route et choisir une altitude",
       "level": 2,
-      "question": "Vrai ou faux ? La présence d'un aérodrome sur une carte garantit son ouverture.",
-      "question_en": "True or false? An aerodrome appearing on a chart guarantees it is open.",
+      "question": "Dans la bande retenue autour d’une branche, la carte montre un sommet coté 2 340 ft, un pylône noté 2 510 (390) et une antenne notée 1 980 (650). Avec une marge de 1 000 ft, l’altitude de sécurité est de :",
+      "question_en": "Within the band chosen around a leg, the chart shows a summit marked 2,340 ft, a pylon marked 2,510 (390) and a mast marked 1,980 (650). With a margin of 1,000 ft, the safety altitude is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 900 ft",
+        "3 510 ft",
+        "3 990 ft",
+        "3 340 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3,900 ft",
+        "3,510 ft",
+        "3,990 ft",
+        "3,340 ft"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne préparation complète associe trajectoire, météo, espaces, relief, performances, carburant et contraintes d'aérodrome. La ligne la plus courte n'est pas toujours la plus adaptée. Prévoir des points de décision et des alternatives atteignables avant les secteurs difficiles. Un terrain de dégagement doit être utilisable à l'heure prévue, pas seulement présent sur la carte.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is false.\n\nComplete preparation combines flight path, weather, airspace, terrain, performance, fuel and aerodrome constraints. The shortest line is not always the best route. Plan decision points and reachable alternatives before difficult sectors. An alternate must be usable at the expected time, not merely shown on the chart.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "3 510 ft",
+      "explanation": "Le premier nombre est l’altitude du sommet de l’obstacle, celui entre parenthèses sa hauteur au-dessus du sol. Le point le plus haut est le pylône : 2 510 + 1 000 = 3 510 ft. S’en tenir au relief donne 3 340 ft et réduit la marge. Ajouter au pylône sa propre hauteur (3 900 ft), ou au sommet celle de l’antenne (3 990 ft), compte une hauteur en trop.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "The first number is the altitude of the top of the obstacle, the one in brackets its height above the ground. The highest point is the pylon: 2,510 + 1,000 = 3,510 ft. Looking only at the terrain gives 3,340 ft and reduces the margin. Adding the pylon’s own height to it (3,900 ft), or that of the mast to the summit (3,990 ft), counts one height too many.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "max(2340,2510,1980)+1000",
+        "value": 3510,
+        "tol": 5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Emploi des cartes : échelle, relief, signes, mesures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C01",
-      "concept_title": "Construire une route praticable",
-      "level": 2,
-      "question": "Vrai ou faux ? La préparation associe relief, météo, carburant et performances.",
-      "question_en": "True or false? Preparation combines terrain, weather, fuel and performance.",
+      "concept_title": "Tracer une route et choisir une altitude",
+      "level": 3,
+      "question": "Sur une carte au 1/500 000, une ville mesure 5 mm de largeur moyenne. Le sol y est à 400 ft AMSL. À quelle altitude minimale un monomoteur à pistons peut-il la survoler en France, en croisière ?",
+      "question_en": "On a 1:500,000 chart, a town has an average width of 5 mm. The ground there is at 400 ft AMSL. What is the minimum altitude at which a single-engine piston aeroplane may fly over it in France, in cruise?",
       "options": [
-        "Vrai",
-        "Faux"
+        "5 400 ft",
+        "1 400 ft",
+        "3 300 ft",
+        "3 700 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "5,400 ft",
+        "1,400 ft",
+        "3,300 ft",
+        "3,700 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne préparation complète associe trajectoire, météo, espaces, relief, performances, carburant et contraintes d'aérodrome. La ligne la plus courte n'est pas toujours la plus adaptée. Prévoir des points de décision et des alternatives atteignables avant les secteurs difficiles. Un terrain de dégagement doit être utilisable à l'heure prévue, pas seulement présent sur la carte.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is true.\n\nComplete preparation combines flight path, weather, airspace, terrain, performance, fuel and aerodrome constraints. The shortest line is not always the best route. Plan decision points and reachable alternatives before difficult sectors. An alternate must be usable at the expected time, not merely shown on the chart.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "3 700 ft",
+      "explanation": "1 mm représente 500 m : la ville a 5 × 500 = 2 500 m de large. Entre 1 200 et 3 600 m, la hauteur minimale est de 1 000 m (3 300 ft), donc l’altitude est 3 300 + 400 = 3 700 ft. S’arrêter à 3 300 ft confond hauteur et altitude. Compter 1 km par millimètre, comme au 1/1 000 000, donne une ville de 5 km et 5 400 ft (5 000 + 400). Les 1 400 ft ne retiennent que les 1 000 ft de la règle européenne (1 000 + 400), moins contraignante que la règle française.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "1 mm represents 500 m: the town is 5 × 500 = 2,500 m wide. Between 1,200 and 3,600 m, the minimum height is 1,000 m (3,300 ft), so the altitude is 3,300 + 400 = 3,700 ft. Stopping at 3,300 ft confuses height with altitude. Counting 1 km per millimetre, as at 1:1,000,000, gives a town of 5 km and 5,400 ft (5,000 + 400). 1,400 ft keeps only the 1,000 ft of the European rule (1,000 + 400), less restrictive than the French rule.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
         "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      ],
+      "regulatory_reference": "AIP ENR 1.1.2.2 ; arrêté du 10/10/1957",
+      "check": {
+        "expr": "(1700 if 5*500<1200 else 3300 if 5*500<3600 else 5000)+400",
+        "value": 3700,
+        "tol": 20
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Emploi des cartes : échelle, relief, signes, mesures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
-      "level": 2,
-      "question": "Vrai ou faux ? Un plan déposé remplace le travail personnel de navigation.",
-      "question_en": "True or false? A filed plan replaces the pilot's navigation preparation.",
+      "concept_title": "Réunir les contraintes avant le départ",
+      "level": 3,
+      "question": "En France métropolitaine, le soleil se couche à 17 h 10 UTC. Un vol VFR de jour durera 1 h 25 et le pilote veut se poser au moins 45 min avant le début de la nuit. L’heure limite de décollage est :",
+      "question_en": "In metropolitan France, the sun sets at 17:10 UTC. A daytime VFR flight will last 1 h 25 and the pilot wants to land at least 45 min before the start of night. The latest take-off time is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "15 h 00 UTC",
+        "16 h 15 UTC",
+        "15 h 30 UTC",
+        "15 h 45 UTC"
       ],
       "options_en": [
-        "True",
-        "False"
+        "15:00 UTC",
+        "16:15 UTC",
+        "15:30 UTC",
+        "15:45 UTC"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nVérifier les informations aéronautiques à jour, l'état des pistes, les horaires et les éventuelles autorisations. Évaluer aussi la fatigue, les passagers et les contraintes de retour. Le plan de vol déposé pour les services de circulation aérienne ne remplace pas le dossier de navigation personnel. Une clairance attendue doit avoir une solution de rechange si elle n'est pas obtenue.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is false.\n\nCheck current aeronautical information, runway conditions, operating hours and any required permissions. Also consider fatigue, passengers and return constraints. The flight plan filed with air traffic services does not replace the pilot's navigation preparation. An expected clearance needs an alternative if it is not received.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "15 h 30 UTC",
+      "explanation": "La nuit commence 30 min après le coucher du soleil : 17 h 40 UTC. Se poser 45 min plus tôt signifie 16 h 55 ; en retirant 1 h 25, on obtient 15 h 30 UTC. Faire commencer la nuit au coucher du soleil donne 15 h 00, et oublier la marge voulue donne 16 h 15. Retirer la durée du vol de l’heure du coucher, sans autre correction, donne 15 h 45.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "Night begins 30 min after sunset: 17:40 UTC. Landing 45 min earlier means 16:55; taking away 1 h 25 gives 15:30 UTC. Starting night at sunset gives 15:00, and forgetting the margin wanted gives 16:15. Taking the flight time away from the sunset time, with no other correction, gives 15:45.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA art. 2 (97), complément FR",
+      "check": {
+        "expr": "17*60+10+30-45-85-15*60",
+        "value": 30,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
+      "concept_title": "Réunir les contraintes avant le départ",
       "level": 2,
-      "question": "Vrai ou faux ? Les contraintes de retour participent à la préparation.",
-      "question_en": "True or false? Return constraints are part of preparation.",
+      "question": "Une route franchit un massif souvent pris dans les nuages. Où placer le point de décision du vol ?",
+      "question_en": "A route crosses high ground that is often in cloud. Where should the decision point of the flight be placed?",
       "options": [
-        "Vrai",
-        "Faux"
+        "avant le massif, tant que la destination reste accessible avec la réserve de carburant",
+        "avant le massif, tant que le repli reste accessible avec la réserve de carburant",
+        "au-dessus du massif, dès que le terrain de repli devient accessible en vol plané",
+        "au-dessus du massif, dès que la suite de la route devient visible sous les nuages"
       ],
       "options_en": [
-        "True",
-        "False"
+        "before the high ground, while the destination is within reach with the fuel reserve",
+        "before the high ground, while the fallback is within reach with the fuel reserve",
+        "over the high ground, as soon as the fallback aerodrome is within gliding range",
+        "over the high ground, as soon as the rest of the route becomes visible below cloud"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nVérifier les informations aéronautiques à jour, l'état des pistes, les horaires et les éventuelles autorisations. Évaluer aussi la fatigue, les passagers et les contraintes de retour. Le plan de vol déposé pour les services de circulation aérienne ne remplace pas le dossier de navigation personnel. Une clairance attendue doit avoir une solution de rechange si elle n'est pas obtenue.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is true.\n\nCheck current aeronautical information, runway conditions, operating hours and any required permissions. Also consider fatigue, passengers and return constraints. The flight plan filed with air traffic services does not replace the pilot's navigation preparation. An expected clearance needs an alternative if it is not received.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "avant le massif, tant que le repli reste accessible avec la réserve de carburant",
+      "explanation": "La décision se prend quand les deux issues existent encore : avant le relief, et là d’où le terrain de repli reste accessible sans entamer la réserve. Vérifier seulement que la destination est accessible ne garantit rien si les nuages barrent la route : c’est du repli qu’on aura besoin. Attendre d’être au-dessus du massif, c’est décider quand le demi-tour est déjà difficile.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "The decision is taken while both outcomes still exist: before the high ground, and where the fallback aerodrome is still within reach without using the reserve. Checking only that the destination is within reach guarantees nothing if clouds block the way: it is the fallback that will be needed. Waiting until over the high ground means deciding when turning back is already difficult.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.2010(b)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
+      "concept_title": "Réunir les contraintes avant le départ",
       "level": 2,
-      "question": "Vrai ou faux ? Une permission nécessaire doit être vérifiée avant de compter sur l'aérodrome.",
-      "question_en": "True or false? A required permission must be checked before relying on an aerodrome.",
+      "question": "Un vol VFR en classe E suit la route magnétique 080° au-dessus d’un sol à 500 ft. La base des nuages est à 7 000 ft AMSL et le QNH de 1 013 hPa. Quel niveau de croisière convient, à plus de 3 000 ft de hauteur ?",
+      "question_en": "A VFR flight in Class E follows a magnetic track of 080° over ground at 500 ft. The cloud base is at 7,000 ft AMSL and the QNH is 1,013 hPa. Which cruising level is suitable, at a height of more than 3,000 ft?",
       "options": [
-        "Vrai",
-        "Faux"
+        "FL 045",
+        "FL 075",
+        "FL 065",
+        "FL 055"
       ],
       "options_en": [
-        "True",
-        "False"
+        "FL 045",
+        "FL 075",
+        "FL 065",
+        "FL 055"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nVérifier les informations aéronautiques à jour, l'état des pistes, les horaires et les éventuelles autorisations. Évaluer aussi la fatigue, les passagers et les contraintes de retour. Le plan de vol déposé pour les services de circulation aérienne ne remplace pas le dossier de navigation personnel. Une clairance attendue doit avoir une solution de rechange si elle n'est pas obtenue.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is true.\n\nCheck current aeronautical information, runway conditions, operating hours and any required permissions. Also consider fatigue, passengers and return constraints. The flight plan filed with air traffic services does not replace the pilot's navigation preparation. An expected clearance needs an alternative if it is not received.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "FL 055",
+      "explanation": "De 000° à 179°, les milliers sont impairs : FL 055 ou FL 075. En classe E, il faut 1 000 ft sous les nuages, donc 6 000 ft au plus : le FL 055 convient, le FL 075 est au-dessus de la base. Les FL 045 et FL 065 correspondent aux routes de 180° à 359° ; le FL 065 est en outre trop près des nuages.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "From 000° to 179°, the thousands are odd: FL 055 or FL 075. In Class E, 1,000 ft below cloud is required, so 6,000 ft at most: FL 055 is suitable, FL 075 is above the base. FL 045 and FL 065 correspond to tracks from 180° to 359°; FL 065 is also too close to the clouds.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5001 ; SERA.5005(g)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C02",
-      "concept_title": "Réunir les contraintes",
+      "concept_title": "Réunir les contraintes avant le départ",
       "level": 2,
-      "question": "Vrai ou faux ? Une clairance attendue est une clairance garantie.",
-      "question_en": "True or false? An expected clearance is guaranteed.",
+      "question": "Un avion doit voler vers l’ouest à 100 kt de vitesse indiquée. Le vent prévu est du 270° : 10 kt à 2 000 ft, 30 kt à 5 000 ft. Relief, nuages et espaces permettent les deux altitudes. Laquelle donne la durée de vol la plus courte, et pourquoi ?",
+      "question_en": "An aeroplane has to fly west at an indicated airspeed of 100 kt. The forecast wind is from 270°: 10 kt at 2,000 ft, 30 kt at 5,000 ft. Terrain, clouds and airspace allow both altitudes. Which one gives the shortest flight time, and why?",
       "options": [
-        "Vrai",
-        "Faux"
+        "2 000 ft, car la vitesse propre y est plus grande",
+        "5 000 ft, car la vitesse propre y compense le vent",
+        "2 000 ft, car le vent de face y est plus faible",
+        "5 000 ft, car le vent arrière y est plus fort"
       ],
       "options_en": [
-        "True",
-        "False"
+        "2,000 ft, because true airspeed is higher there",
+        "5,000 ft, because true airspeed offsets the wind there",
+        "2,000 ft, because the headwind is weaker there",
+        "5,000 ft, because the tailwind is stronger there"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nVérifier les informations aéronautiques à jour, l'état des pistes, les horaires et les éventuelles autorisations. Évaluer aussi la fatigue, les passagers et les contraintes de retour. Le plan de vol déposé pour les services de circulation aérienne ne remplace pas le dossier de navigation personnel. Une clairance attendue doit avoir une solution de rechange si elle n'est pas obtenue.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is false.\n\nCheck current aeronautical information, runway conditions, operating hours and any required permissions. Also consider fatigue, passengers and return constraints. The flight plan filed with air traffic services does not replace the pilot's navigation preparation. An expected clearance needs an alternative if it is not received.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "2 000 ft, car le vent de face y est plus faible",
+      "explanation": "Un vent du 270° est de face pour un vol vers l’ouest : monter à 5 000 ft coûte 20 kt de plus. La vitesse propre n’y gagne qu’environ 2 % par 1 000 ft, soit 6 kt pour 3 000 ft : ce gain ne compense pas le vent. À 2 000 ft la vitesse propre est même un peu plus faible ; c’est bien le vent qui décide.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "A wind from 270° is a headwind for a flight to the west: climbing to 5,000 ft costs 20 kt more. True airspeed gains only about 2% per 1,000 ft there, or 6 kt for 3,000 ft: this gain does not offset the wind. At 2,000 ft true airspeed is even slightly lower; it is indeed the wind that decides.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "concept_title": "Exemple de décision anticipée",
-      "level": 2,
-      "question": "Vrai ou faux ? Un point de décision est utile même si aucune alternative n'y reste possible.",
-      "question_en": "True or false? A decision point is useful even if no alternative remains there.",
+      "concept_title": "Scénario : trouver le passage, choisir l’itinéraire",
+      "level": 3,
+      "question": "La base des nuages est à 4 500 ft AMSL. Le pilote veut 1 000 ft au-dessus du point le plus haut, 1 000 ft sous les nuages et 50 min de vol au plus. Quel itinéraire retenir ?\n\n| Itinéraire | Distance | Vitesse sol | Point le plus haut | Espace |\n| --- | --- | --- | --- | --- |\n| Direct | 60 NM | 90 kt | 2 900 ft | classe G |\n| Nord | 66 NM | 99 kt | 1 900 ft | zone R active, à contourner |\n| Est | 90 NM | 100 kt | 1 500 ft | classe E |\n| Sud | 76 NM | 95 kt | 2 200 ft | classe E |",
+      "question_en": "The cloud base is at 4,500 ft AMSL. The pilot wants 1,000 ft above the highest point, 1,000 ft below cloud and a flight of 50 min at most. Which route should be chosen?\n\n| Route | Distance | Groundspeed | Highest point | Airspace |\n| --- | --- | --- | --- | --- |\n| Direct | 60 NM | 90 kt | 2,900 ft | Class G |\n| North | 66 NM | 99 kt | 1,900 ft | active R area, to be avoided |\n| East | 90 NM | 100 kt | 1,500 ft | Class E |\n| South | 76 NM | 95 kt | 2,200 ft | Class E |",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’itinéraire sud",
+        "l’itinéraire est",
+        "l’itinéraire nord",
+        "l’itinéraire direct"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the south route",
+        "the east route",
+        "the north route",
+        "the direct route"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne traversée dépend d'un passage VFR entre relief et couche nuageuse. Définir avant départ un point où poursuivre reste compatible avec les marges, et un terrain de repli avant ce passage. Si les conditions ne sont pas réunies, appliquer le plan de repli. Une bonne préparation explique non seulement où aller, mais aussi à quel moment renoncer à une branche.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is false.\n\nA crossing depends on a VFR passage between terrain and cloud. Before departure, define a point at which continuing is still compatible with margins, and an alternate before the passage. If conditions are not met, use the fallback plan. Good preparation explains not only where to go but when to abandon a leg.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "l’itinéraire sud",
+      "explanation": "Altitude maximale : 4 500 − 1 000 = 3 500 ft ; le direct demande 2 900 + 1 000 = 3 900 ft, trop haut. Au nord, la zone R active ferme la route ; à l’est, 60 × 90 ÷ 100 = 54 min, trop long. Au sud, 2 200 + 1 000 = 3 200 ft, 60 × 76 ÷ 95 = 48 min, et la classe E ne demande pas de clairance. Plus long que le direct, il est pourtant le seul à remplir toutes les conditions.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "Maximum altitude: 4,500 − 1,000 = 3,500 ft; the direct route needs 2,900 + 1,000 = 3,900 ft, too high. To the north, the active R area closes the route; to the east, 60 × 90 ÷ 100 = 54 min, too long. To the south, 2,200 + 1,000 = 3,200 ft, 60 × 76 ÷ 95 = 48 min, and Class E requires no clearance. Longer than the direct route, it is nevertheless the only one that meets all the conditions.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "concept_title": "Exemple de décision anticipée",
+      "concept_title": "Scénario : trouver le passage, choisir l’itinéraire",
       "level": 2,
-      "question": "Vrai ou faux ? La préparation doit indiquer quand renoncer à un tronçon.",
-      "question_en": "True or false? Preparation should identify when to abandon a leg.",
+      "question": "Un contrôleur autorise un vol VFR à traverser une TMA de classe D à 3 300 ft. La base des nuages est à 3 600 ft AMSL. Que doit faire le pilote ?",
+      "question_en": "A controller clears a VFR flight to cross a Class D TMA at 3,300 ft. The cloud base is at 3,600 ft AMSL. What must the pilot do?",
       "options": [
-        "Vrai",
-        "Faux"
+        "accepter 3 300 ft, car la clairance remplace les minima VMC",
+        "demander 3 100 ft au plus, pour rester 500 ft sous les nuages",
+        "demander 2 600 ft au plus, pour rester 1 000 ft sous les nuages",
+        "accepter 3 300 ft, car la classe D demande d’être hors des nuages"
       ],
       "options_en": [
-        "True",
-        "False"
+        "accept 3,300 ft, because the clearance replaces the VMC minima",
+        "ask for 3,100 ft at most, to stay 500 ft below cloud",
+        "ask for 2,600 ft at most, to stay 1,000 ft below cloud",
+        "accept 3,300 ft, because Class D requires being clear of cloud"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne traversée dépend d'un passage VFR entre relief et couche nuageuse. Définir avant départ un point où poursuivre reste compatible avec les marges, et un terrain de repli avant ce passage. Si les conditions ne sont pas réunies, appliquer le plan de repli. Une bonne préparation explique non seulement où aller, mais aussi à quel moment renoncer à une branche.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is true.\n\nA crossing depends on a VFR passage between terrain and cloud. Before departure, define a point at which continuing is still compatible with margins, and an alternate before the passage. If conditions are not met, use the fallback plan. Good preparation explains not only where to go but when to abandon a leg.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "demander 2 600 ft au plus, pour rester 1 000 ft sous les nuages",
+      "explanation": "Une clairance ne dispense pas des conditions VMC. En classe D, il faut 1 500 m horizontalement et 1 000 ft verticalement par rapport aux nuages : 3 600 − 1 000 = 2 600 ft au plus. « Hors des nuages, le sol en vue » est la règle des classes F et G à basse altitude. La valeur de 500 ft sous les nuages vient de la réglementation américaine.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "A clearance does not remove the VMC minima. In Class D, 1,500 m horizontally and 1,000 ft vertically from cloud are required: 3,600 − 1,000 = 2,600 ft at most. “Clear of cloud, with the surface in sight” is the rule for Classes F and G at low altitude. The value of 500 ft below cloud comes from American regulations.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5001",
+      "check": {
+        "expr": "3600-1000",
+        "value": 2600,
+        "tol": 5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_008_C03",
-      "concept_title": "Exemple de décision anticipée",
-      "level": 2,
-      "question": "Vrai ou faux ? Un passage entre relief et nuages doit être poursuivi parce qu'il a été prévu au sol.",
-      "question_en": "True or false? A gap between terrain and clouds must be continued through because it was planned on the ground.",
+      "concept_title": "Scénario : trouver le passage, choisir l’itinéraire",
+      "level": 1,
+      "question": "En vol, un pilote VFR veut savoir si une zone réglementée proche de sa route est réellement active. À qui le demander ?",
+      "question_en": "In flight, a VFR pilot wants to know whether a restricted area close to the track is actually active. Who should be asked?",
       "options": [
-        "Vrai",
-        "Faux"
+        "aux usagers du terrain voisin, en auto-information",
+        "à l’organisme d’information de vol, contacté par radio",
+        "à l’émission VOLMET des aérodromes de la région",
+        "à l’ATIS de l’aérodrome de départ, écouté en route"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the users of a nearby aerodrome, by air-to-air calls",
+        "the flight information unit, contacted by radio",
+        "the VOLMET broadcast for the aerodromes in the region",
+        "the ATIS of the departure aerodrome, heard en route"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne traversée dépend d'un passage VFR entre relief et couche nuageuse. Définir avant départ un point où poursuivre reste compatible avec les marges, et un terrain de repli avant ce passage. Si les conditions ne sont pas réunies, appliquer le plan de repli. Une bonne préparation explique non seulement où aller, mais aussi à quel moment renoncer à une branche.\n\n![Une route contourne une zone à éviter et conserve une branche vers un terrain de repli avant de poursuivre.](/illustrations/ppl-nav-008.svg)",
-      "explanation_en": "This statement is false.\n\nA crossing depends on a VFR passage between terrain and cloud. Before departure, define a point at which continuing is still compatible with margins, and an alternate before the passage. If conditions are not met, use the fallback plan. Good preparation explains not only where to go but when to abandon a leg.\n\n![Diagram: Advanced Flight Planning](/illustrations/en/ppl-nav-008.svg)",
+      "correct_answer": "à l’organisme d’information de vol, contacté par radio",
+      "explanation": "L’AIP indique, pour beaucoup de zones, l’organisme qui connaît leur activité, souvent une approche ou un centre d’information de vol. Celui-ci répond aux pilotes sur sa fréquence. L’ATIS et le VOLMET sont des diffusions, que l’on ne peut pas interroger ; en auto-information, aucun organisme ne confirme l’état d’une zone.\n\n![Coupe verticale : colline à 1 400 ft et zone R jusqu’à 1 900 ft, TMA de classe D dès 3 000 ft, nuages à 3 800 ft ; l’avion passe à 2 600 ft, dans la tranche de 2 400 à 2 800 ft.](/illustrations/ppl-nav-008.svg)",
+      "explanation_en": "For many areas, the AIP names the unit that knows their activity, often an approach unit or a flight information centre. The latter answers pilots on its frequency. ATIS and VOLMET are broadcasts, which cannot be questioned; with air-to-air calls, no unit confirms the status of an area.\n\n![Vertical section: hill at 1,400 ft and R area up to 1,900 ft, Class D TMA from 3,000 ft, cloud at 3,800 ft; the aeroplane passes at 2,600 ft, within the slice from 2,400 to 2,800 ft.](/illustrations/en/ppl-nav-008.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
         "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 3.3 ; AIP ENR 5.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-nav-008-f1.svg",
+      "alt": "Annexe : coupe verticale fictive avec une zone R 199 et trois TMA superposées",
+      "alt_en": "Appendix: fictitious vertical section with area R 199 and three stacked TMAs",
+      "kind": "airspace",
+      "params": {
+        "max_ft": 9000,
+        "terrain_ft": 600,
+        "zones": [
+          {
+            "name": "R 199",
+            "cls": "",
+            "from": 36,
+            "to": 64,
+            "floor": 0,
+            "top": 2000,
+            "floor_label": "SFC",
+            "top_label": "2000 ft"
+          },
+          {
+            "name": "TMA 1",
+            "cls": "D",
+            "from": 12,
+            "to": 88,
+            "floor": 2000,
+            "top": 4000,
+            "floor_label": "2000 ft",
+            "top_label": "4000 ft"
+          },
+          {
+            "name": "TMA 2",
+            "cls": "E",
+            "from": 12,
+            "to": 88,
+            "floor": 4000,
+            "top": 6500,
+            "floor_label": "4000 ft",
+            "top_label": "FL 065"
+          },
+          {
+            "name": "TMA 3",
+            "cls": "D",
+            "from": 12,
+            "to": 88,
+            "floor": 6500,
+            "top": 9000,
+            "floor_label": "FL 065",
+            "top_label": "FL 090"
+          }
+        ]
+      }
     }
   ]
 }

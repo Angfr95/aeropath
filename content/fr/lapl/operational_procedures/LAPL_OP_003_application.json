@@ -3,12 +3,11 @@
     "module_id": "LAPL_OP_003",
     "program": "LAPL",
     "subject": "Operational Procedures",
-    "chapter_title": "Approche et atterrissage",
-    "chapter_title_en": "Approach and Landing",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : construire une approche stable; vent, piste et turbulence de sillage; décision de remise de gaz.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: building a stable approach; wind, runway and wake turbulence; the go-around decision.",
+    "chapter_title": "Approche, atterrissage et remise de gaz",
+    "chapter_title_en": "Approach, landing and go-around",
+    "learning_objective": "Construire une approche stabilisée, reconnaître les écarts à l’atterrissage et remettre les gaz à temps, dans le bon ordre.",
+    "learning_objective_en": "Build a stabilised approach, recognise deviations on landing and go around in time, in the right order.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_OP_002"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "operational_procedures"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,8 +25,24 @@
         "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       },
       {
-        "title": "EASA — SERA",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "FAA — AIM, turbulence de sillage",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "Ministère — réglementation de la circulation aérienne en France, dont l’arrêté du 12 juillet 2019",
+        "url": "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france"
+      },
+      {
+        "title": "SEFA — Guide de l’instructeur VFR (2008)",
+        "url": "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -35,10 +51,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-op-003.svg",
-      "alt": "Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage."
+      "alt": "Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.",
+      "alt_en": "Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.",
+      "title": "Le plan de 3° et la décision à 300 ft",
+      "title_en": "The 3° path and the decision at 300 ft",
+      "subtitle": "Stabilisé à 300 ft : on poursuit. Sinon : puissance et assiette, réchauffe, volets, radio.",
+      "subtitle_en": "Stabilised at 300 ft: continue. Otherwise: power and attitude, carburettor heat, flaps, radio."
     },
     "exam_subject": "operational_procedures",
     "coverage_status": "partial",
+    "teaching_order": 4,
     "derived_from": "PPL_OP_003",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
@@ -46,554 +68,699 @@
   "concepts": [
     {
       "concept_id": "LAPL_OP_003_C01",
-      "title": "Construire une approche stable",
-      "title_en": "Building a stable approach",
-      "content": "![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)\n\nUne approche préparée permet d'établir configuration, vitesse et trajectoire à temps. Les valeurs proviennent du manuel et de l'instruction sur type. Surveiller la pente, l'axe, l'énergie et le point d'aboutissement. Une correction tardive importante peut indiquer qu'il vaut mieux interrompre l'approche que chercher à sauver l'atterrissage.",
-      "content_en": "![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)\n\nA prepared approach establishes configuration, speed and flight path in good time. Values come from the manual and training on type. Monitor slope, centreline, energy and aiming point. A large late correction may indicate that discontinuing the approach is preferable to trying to salvage the landing.",
+      "title": "Circuit, plan de descente et vitesse",
+      "title_en": "Circuit, descent path and speed",
+      "content": "![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)\n\nUn atterrissage réussi se prépare dès le circuit : une finale régulière laisse du temps pour l’arrondi.\n\n### S’intégrer et tourner\n\nAvant de s’intégrer, le pilote connaît la piste en service, le vent et le trafic. Sauf clairance ou consigne publiée, il entre en **début de vent arrière**, à la hauteur du circuit : 1 000 ft au-dessus de l’aérodrome, virages à gauche. Les avions déjà dans le circuit passent les premiers. Sur un aérodrome **AFIS**, si le circuit est vide, un avion peut aussi entrer directement en base ou en finale.\n\n- **Vent arrière** : hauteur et écartement constants, vérifications, vitesse réduite.\n- **Base** : début de la descente, premiers volets.\n- **Finale** : axe, plan, vitesse.\n\nLe vent déforme ce circuit. Fort et de face à l’atterrissage, il pousse l’avion **loin de la piste** pendant la base et ralentit la finale. On vire donc en base **plus près du seuil** que par vent calme.\n\n### Le plan de descente\n\nLe plan habituel est de **3°**, soit environ **5 %** ou **300 ft par NM**.\n\n- **Hauteur** au-dessus du seuil ≈ distance en NM × 300. À 4 NM : 1 200 ft. Calé au QNH, l’altimètre indique une **altitude** : on ajoute celle de l’aérodrome. S’il est à 250 ft, on doit lire 1 450 ft.\n- **Taux de descente** (ft/min) ≈ **5 × vitesse sol** (kt). À 80 kt de vitesse sol (Vs, GS) : 400 ft/min. Un vent de face réduit la vitesse sol, donc le taux nécessaire.\n\nContrôle entre deux points : à 90 kt de vitesse sol, l’avion parcourt 1 NM en 40 secondes. S’il descend à 600 ft/min, il perd 400 ft pendant ce temps au lieu de 300 : il passe **sous** le plan.\n\n### La vitesse d’approche\n\nElle vaut le plus souvent **1,3 × VS0**, VS0 étant la vitesse de décrochage en configuration d’atterrissage. Cette marge absorbe les petits écarts. Par vent fort ou en rafales, on majore la vitesse d’approche. Une méthode répandue ajoute **la moitié de l’écart** entre la rafale et le vent moyen. Une autre, enseignée en France, se règle sur le vent de face : 5 kt de plus s’il est de 10 à 20 kt, 10 kt de plus au-delà. Le manuel de vol prime.\n\nExemple avec la première méthode : VS0 de 46 kt, vent de 12 kt, rafales à 20 kt. 1,3 × 46 ≈ 60 kt ; l’écart est de 8 kt, sa moitié de 4 kt ; soit 64 kt. Davantage n’est pas plus sûr : l’avion flotte et la piste défile.\n\n### L’approche stabilisée\n\nElle est **stabilisée** quand l’axe, le plan, la vitesse et la configuration sont corrects, check-list faite, et ne demandent plus que de petites corrections. Elle doit l’être à **300 ft** au-dessus du sol. Sinon, remise de gaz.\n\n**À retenir**\n\n- Vent de face fort : base plus près du seuil.\n- 3° ≈ 5 % ≈ 300 ft par NM ; taux ≈ 5 × vitesse sol.\n- 1,3 × VS0, plus la moitié de l’écart de rafale si le manuel le prévoit.\n- Stabilisé à 300 ft, sinon remise de gaz.",
+      "content_en": "![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)\n\nA successful landing is prepared from the circuit onwards: a steady final leaves time for the flare.\n\n### Joining and turning\n\nBefore joining, the pilot knows the runway in use, the wind and the traffic. Unless a clearance or a published instruction says otherwise, the aeroplane enters at the **start of downwind**, at circuit height: 1,000 ft above the aerodrome, left-hand turns. Aeroplanes already in the circuit go first. At an **AFIS** aerodrome, if the circuit is empty, an aeroplane may also join base or final directly.\n\n- **Downwind**: constant height and spacing, checks, reduced speed.\n- **Base**: start of the descent, first stage of flaps.\n- **Final**: centreline, path, speed.\n\nThe wind distorts this circuit. A strong headwind for landing pushes the aeroplane **away from the runway** on base and slows it down on final. The turn onto base is therefore made **closer to the threshold** than in calm wind.\n\n### The descent path\n\nThe usual path is **3°**, that is about **5%** or **300 ft per NM**.\n\n- **Height** above the threshold ≈ distance in NM × 300. At 4 NM: 1,200 ft. Set to QNH, the altimeter shows an **altitude**: the aerodrome elevation is added. If it is 250 ft, the reading should be 1,450 ft.\n- **Rate of descent** (ft/min) ≈ **5 × ground speed** (kt). At a ground speed (GS) of 80 kt: 400 ft/min. A headwind reduces ground speed, and therefore the rate needed.\n\nCheck between two points: at a ground speed of 90 kt, the aeroplane covers 1 NM in 40 seconds. If it descends at 600 ft/min, it loses 400 ft in that time instead of 300: it goes **below** the path.\n\n### Approach speed\n\nIt is most often **1.3 × VS0**, VS0 being the stalling speed in the landing configuration. This margin absorbs small deviations. In a strong or gusty wind, the approach speed is increased. A widely used method adds **half the difference** between the gust and the mean wind. Another, taught in France, depends on the headwind: 5 kt more if it is 10 to 20 kt, 10 kt more above that. The flight manual prevails.\n\nExample with the first method: VS0 of 46 kt, wind 12 kt, gusts to 20 kt. 1.3 × 46 ≈ 60 kt; the difference is 8 kt, half of it 4 kt; that is 64 kt. More is not safer: the aeroplane floats and the runway goes by.\n\n### The stabilised approach\n\nIt is **stabilised** when the centreline, the path, the speed and the configuration are correct, with the checklist completed, and need only small corrections. It must be so at **300 ft** above the ground. Otherwise, go around.\n\n**Key points**\n\n- Strong headwind: base closer to the threshold.\n- 3° ≈ 5% ≈ 300 ft per NM; rate ≈ 5 × ground speed.\n- 1.3 × VS0, plus half the gust difference if the manual provides for it.\n- Stabilised at 300 ft, otherwise go around.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Construire une approche stable"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Circuit, plan de descente et vitesse",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "title": "Vent, piste et turbulence de sillage",
-      "title_en": "Wind, runway and wake turbulence",
-      "content": "Le vent traversier, les rafales et l'état de piste influencent la technique et la distance d'arrêt. Les turbulences de sillage sont particulièrement à considérer derrière un aéronef plus lourd. La trajectoire de l'avion précédent et le vent aident à comprendre le risque, mais les espacements et instructions applicables restent nécessaires.",
-      "content_en": "Crosswind, gusts and runway condition affect technique and stopping distance. Consider wake turbulence particularly behind a heavier aircraft. The preceding aircraft's path and the wind help explain the risk, but applicable spacing and instructions remain necessary.",
+      "title": "Atterrir : vent, sillage, arrondi et freinage",
+      "title_en": "Landing: wind, wake, flare and braking",
+      "content": "Les derniers mètres demandent de distinguer vite ce qui est normal de ce qui ne l’est pas.\n\n### Vent de travers\n\n- **Crabe** : ailes horizontales, nez tourné vers le vent. Juste avant le toucher, le palonnier ramène le nez dans l’axe : des roues qui touchent de biais imposent au train un effort latéral.\n- **Glissade** : le manche incline l’avion **vers le vent**, le palonnier **opposé** garde le nez dans l’axe. La roue principale **du côté du vent** touche la première. Avec un vent de gauche : manche à gauche, pied droit, roue gauche d’abord.\n\nAprès le toucher, le manche reste du côté du vent, de plus en plus braqué quand la vitesse diminue.\n\n### Derrière un avion lourd\n\nSon sillage finit là où ses roues touchent. On reste au-dessus de sa trajectoire et l’on touche **après son point de toucher**, si la piste restante suffit. Exemple : piste de 2 000 m, toucher de l’avion lourd à 500 m. Il reste 1 500 m : un avion léger qui a besoin de 600 m peut se poser derrière lui. Sinon, on **retarde** l’atterrissage : le sillage se dissipe en 1 à 3 minutes environ, plus lentement par air calme.\n\n### Quand le vent faiblit près du sol\n\nLe frottement freine le vent près du sol : c’est le **gradient de vent**. Si le vent de face faiblit vite, la vitesse sol ne change pas aussitôt. La vitesse indiquée (Vi, IAS) chute d’autant et l’avion **s’enfonce**. On peut le prévoir : vent de face en altitude = vitesse propre (Vp, TAS) − vitesse sol lue au GNSS. Exemple : 70 − 50 = 20 kt. La tour annonce 8 kt de face au sol : 12 kt vont disparaître pendant la descente. On garde de la puissance, prêt à remettre les gaz. Une variation brutale est un **cisaillement** : remise de gaz immédiate.\n\n### Arrondi et toucher\n\nL’avertisseur de décrochage peut retentir au ras du sol, juste avant le toucher : c’est normal. Ce qui ne l’est pas :\n\n| Défaut | Cause | Danger |\n|---|---|---|\n| Arrondi trop haut | hauteur mal jugée | l’avion perd sa vitesse, puis tombe |\n| **Ballonnement** : il remonte sans avoir touché | manche tiré trop vite, rafale | vitesse faible loin du sol |\n| **Rebond** : il remonte après avoir touché | contact dur ou trop rapide | nouveaux rebonds, plus forts |\n\nLa réponse est la même : assiette de remise de gaz et pleine puissance. **Pousser** sur le manche après un rebond fait toucher la roue avant la première : elle renvoie l’avion plus haut, ou se brise.\n\n### Freiner\n\nJuste après le toucher, les ailes portent encore : les roues, peu chargées, se bloquent facilement. Une roue bloquée glisse, surtout sur **piste mouillée**, et ne dirige plus. On pose la roue avant, on tient l’axe, puis on freine progressivement.\n\n**À retenir**\n\n- Glissade : manche au vent, pied opposé, roue au vent d’abord.\n- Avion lourd posé : toucher après lui, ou attendre.\n- Vent de face qui faiblit : la vitesse indiquée chute.\n- Rebond marqué : remise de gaz, sans pousser.",
+      "content_en": "The last few metres require quickly telling what is normal from what is not.\n\n### Crosswind\n\n- **Crab**: wings level, nose turned into the wind. Just before touchdown, the rudder brings the nose back onto the centreline: wheels touching at an angle put a side load on the landing gear.\n- **Sideslip**: the stick banks the aeroplane **into the wind**, **opposite** rudder keeps the nose on the centreline. The main wheel **on the windward side** touches first. With a wind from the left: stick left, right rudder, left wheel first.\n\nAfter touchdown, the stick stays on the windward side, with more and more deflection as speed decreases.\n\n### Behind a heavy aeroplane\n\nIts wake ends where its wheels touch. The light aeroplane stays above its flight path and touches down **beyond its touchdown point**, if the remaining runway is sufficient. Example: runway of 2,000 m, touchdown of the heavy aeroplane at 500 m. There remain 1,500 m: a light aeroplane that needs 600 m can land behind it. Otherwise, the landing is **delayed**: the wake dissipates in about 1 to 3 minutes, more slowly in calm air.\n\n### When the wind drops near the ground\n\nFriction slows the wind near the ground: this is the **wind gradient**. If the headwind drops quickly, ground speed does not change at once. Indicated airspeed (IAS) falls by the same amount and the aeroplane **sinks**. This can be anticipated: headwind aloft = true airspeed (TAS) − ground speed read on the GNSS. Example: 70 − 50 = 20 kt. The tower reports a headwind of 8 kt on the ground: 12 kt will disappear during the descent. Some power is kept on, ready to go around. A sudden variation is a **wind shear**: go around immediately.\n\n### Flare and touchdown\n\nThe stall warning may sound just above the ground, right before touchdown: this is normal. What is not:\n\n| Fault | Cause | Danger |\n|---|---|---|\n| Flare too high | height misjudged | the aeroplane loses its speed, then drops |\n| **Ballooning**: it climbs again without having touched | stick pulled too fast, gust | low speed far from the ground |\n| **Bounce**: it climbs again after having touched | hard or too fast contact | further bounces, stronger ones |\n\nThe response is the same: go-around attitude and full power. **Pushing** on the stick after a bounce makes the nose wheel touch first: it throws the aeroplane back up higher, or breaks.\n\n### Braking\n\nJust after touchdown, the wings still produce lift: the wheels, lightly loaded, lock easily. A locked wheel skids, especially on a **wet runway**, and no longer steers. The nose wheel is lowered, the centreline is held, then braking is progressive.\n\n**Key points**\n\n- Sideslip: stick into wind, opposite rudder, windward wheel first.\n- Heavy aeroplane landed: touch down beyond it, or wait.\n- Headwind dropping: indicated airspeed falls.\n- Marked bounce: go around, without pushing.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Vent, piste et turbulence de sillage"
+      "syllabus_items": [
+        "OPS.09",
+        "OPS.06",
+        "OPS.05"
+      ],
+      "learning_objective": "Atterrir : vent, sillage, arrondi et freinage",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_OP_003_C03",
-      "title": "Décision de remise de gaz",
-      "title_en": "The go-around decision",
-      "content": "Un avion trop haut et trop rapide en courte finale possède trop d'énergie. Une piste longue ne justifie pas automatiquement la poursuite. Appliquer les critères de stabilisation retenus avec l'instructeur. La remise de gaz est une manœuvre normale, à exécuter selon la séquence du manuel et les instructions de circulation aérienne compatibles avec la sécurité.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An aircraft that is too high and too fast on short final has excess energy. A long runway does not automatically justify continuing. Apply the stabilisation criteria agreed with the instructor. A go-around is a normal manoeuvre, performed according to the manual's sequence and air traffic instructions compatible with safety.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Remettre les gaz à temps",
+      "title_en": "Going around in time",
+      "content": "La **remise de gaz** est une manœuvre normale, pas un échec. Elle rend du temps, à condition d’être décidée assez tôt.\n\n### Les déclencheurs\n\n- Approche **non stabilisée à 300 ft**, même si l’écart diminue.\n- Cisaillement, ballonnement ou rebond marqué.\n- Avion encore en vol au **dernier point de toucher**.\n- Piste occupée.\n\n**Dernier point de toucher** : longueur de la piste moins le roulage nécessaire, majoré selon l’état de la piste. Exemple : piste de 800 m, roulage de 300 m, majoration de 20 %. Il faut 300 × 1,2 = 360 m : l’avion doit avoir touché à 440 m du seuil au plus tard. On repère cet endroit avant l’approche.\n\n**Piste occupée** : on n’atterrit que si la piste est **dégagée**, sauf clairance contraire. Sur un aérodrome non contrôlé, la seule exception est une **entente préalable** entre les commandants de bord. L’annonce « je dégage », une piste longue ou un avion déjà loin n’y suffisent pas.\n\n### L’ordre des actions\n\n| Ordre | Action | Raison |\n|---|---|---|\n| 1 | pleine puissance et assiette de remise de gaz, ensemble | arrêter la descente |\n| 2 | réchauffe du carburateur sur froid | l’air chaud, moins dense, retire de la puissance |\n| 3 | volets rentrés **par crans**, selon le manuel | tout rentrer d’un coup ferait perdre de la portance |\n| 4 | message radio | piloter passe avant parler |\n\n### Tenir l’avion\n\nL’avion est compensé pour une vitesse faible. À pleine puissance, il **se cabre**. Si l’hélice tourne à droite, vue du poste de pilotage, le nez part **à gauche**. On pousse donc sur le manche, on appuie sur le palonnier **droit**, puis on compense. Laisser l’assiette monter mène au décrochage.\n\nLa trajectoire ne doit pas gêner les autres avions du circuit.\n\n### La pression d’objectif\n\nPlus le but est proche, plus on accepte des écarts que l’on aurait refusés à tête reposée : c’est la **pression d’objectif**. Un passager pressé, un retard ou un public l’aggravent. On s’en protège **avant** : critères fixés au calme, énoncés au briefing, puis appliqués sans discussion en finale.\n\n**À retenir**\n\n- Puissance et assiette, réchauffe, volets par crans, radio.\n- Pousser sur le manche et tenir l’axe au pied.\n- Au dernier point de toucher : roues au sol, ou remise de gaz.\n- Les critères se fixent avant le vol.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The **go-around** is a normal manoeuvre, not a failure. It gives time back, provided it is decided early enough.\n\n### The triggers\n\n- Approach **not stabilised at 300 ft**, even if the deviation is decreasing.\n- Wind shear, ballooning or marked bounce.\n- Aeroplane still airborne at the **latest touchdown point**.\n- Runway occupied.\n\n**Latest touchdown point**: runway length minus the landing roll needed, increased according to the runway condition. Example: runway of 800 m, landing roll of 300 m, increase of 20%. 300 × 1.2 = 360 m are needed: the aeroplane must have touched down by 440 m from the threshold at the latest. This place is identified before the approach.\n\n**Runway occupied**: a landing is made only if the runway is **clear**, unless cleared otherwise. At an uncontrolled aerodrome, the only exception is a **prior agreement** between the pilots-in-command. A “vacating” report, a long runway or an aeroplane already far away is not enough.\n\n### The order of actions\n\n| Order | Action | Reason |\n|---|---|---|\n| 1 | full power and go-around attitude, together | stop the descent |\n| 2 | carburettor heat to cold | hot air, less dense, takes power away |\n| 3 | flaps retracted **in stages**, as in the manual | retracting everything at once would lose lift |\n| 4 | radio message | flying comes before talking |\n\n### Holding the aeroplane\n\nThe aeroplane is trimmed for a low speed. At full power, it **pitches up**. If the propeller turns to the right, seen from the cockpit, the nose goes **to the left**. The pilot therefore pushes on the stick, applies **right** rudder, then trims. Letting the attitude rise leads to a stall.\n\nThe flight path must not hinder the other aeroplanes in the circuit.\n\n### Goal pressure\n\nThe closer the goal, the more readily deviations are accepted that would have been refused with a clear head: this is **goal pressure**. A passenger in a hurry, a delay or an audience makes it worse. Protection comes **beforehand**: criteria set calmly, stated in the briefing, then applied without discussion on final.\n\n**Key points**\n\n- Power and attitude, carburettor heat, flaps in stages, radio.\n- Push on the stick and hold the centreline with the rudder.\n- At the latest touchdown point: wheels on the ground, or go around.\n- Criteria are set before the flight.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Décision de remise de gaz"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Remettre les gaz à temps",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_OP_003_C01",
-      "concept_title": "Construire une approche stable",
-      "level": 1,
-      "question": "Que cherche une approche stabilisée ?",
-      "question_en": "What does a stabilised approach seek?",
+      "concept_title": "Circuit, plan de descente et vitesse",
+      "level": 2,
+      "question": "Pour l’atterrissage, le vent souffle à 20 kt, de face et dans l’axe de la piste. Par rapport à un jour sans vent, où le pilote en vent arrière commence-t-il son virage en base ?",
+      "question_en": "For landing, the wind is blowing at 20 kt, straight down the runway as a headwind. Compared with a calm day, where does the pilot on downwind start the turn onto base?",
       "options": [
-        "Une trajectoire, une vitesse et une configuration maîtrisées",
-        "La vitesse la plus élevée",
-        "Le toucher le plus loin possible",
-        "Une descente sans surveillance"
+        "plus loin du seuil, car un vent fort demande une finale plus longue pour se stabiliser",
+        "plus près du seuil, car le vent arrière augmente sa vitesse indiquée avant la base",
+        "plus près du seuil, car le vent l’éloigne de la piste en base et ralentit sa finale",
+        "plus loin du seuil, car le vent le rapproche de la piste en base et accélère sa finale"
       ],
-      "correct_answer": "Une trajectoire, une vitesse et une configuration maîtrisées",
-      "explanation": "La stabilité réduit les corrections tardives et les écarts d'énergie.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "Stability reduces late corrections and energy deviations.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "options_en": [
+        "further from the threshold, since a strong wind requires a longer final to become stabilised",
+        "closer to the threshold, since the tailwind increases the indicated airspeed before base",
+        "closer to the threshold, since the wind carries the aeroplane away on base and slows final",
+        "further from the threshold, since the wind carries the aeroplane closer on base and speeds up final"
+      ],
+      "correct_answer": "plus près du seuil, car le vent l’éloigne de la piste en base et ralentit sa finale",
+      "explanation": "En base, un vent qui sera de face en finale pousse l’avion à l’opposé du seuil, puis il réduit la vitesse sol en finale. Sans anticipation, la finale devient longue et l’avion se retrouve bas, avec beaucoup de puissance. Allonger la vent arrière par prudence est l’erreur fréquente. Quant à la vitesse indiquée, elle ne dépend pas du vent : c’est la vitesse sol qui augmente en vent arrière.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "On base, a wind that will be a headwind on final pushes the aeroplane away from the threshold, then it reduces ground speed on final. Without anticipation, final becomes long and the aeroplane ends up low, with a lot of power. Extending downwind as a precaution is the frequent error. As for indicated airspeed, it does not depend on the wind: it is ground speed that increases on downwind.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "approach",
-        "landing",
-        "circuit",
-        "flaps",
-        "go-around",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "A controlled flight path, speed and configuration",
-        "The highest possible speed",
-        "The latest possible touchdown",
-        "A descent without monitoring"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "concept_title": "Vent, piste et turbulence de sillage",
-      "level": 1,
-      "question": "Une remise de gaz est-elle un échec à éviter à tout prix ?",
-      "question_en": "Is a go-around a failure to avoid at all costs?",
-      "options": [
-        "Oui",
-        "Oui avec des passagers",
-        "Oui sur un grand terrain",
-        "Non"
-      ],
-      "correct_answer": "Non",
-      "explanation": "Elle fait partie des options normales de sécurité.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "It is one of the normal safety options.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
-      "tags": [
-        "LAPL",
-        "approach",
-        "landing",
-        "circuit",
-        "flaps",
-        "go-around",
-        "exam-mcq",
-        "exam-subject:operational_procedures"
-      ],
-      "options_en": [
-        "Yes",
-        "Yes, with passengers",
-        "Yes, at a large aerodrome",
-        "No"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
-      "level": 1,
-      "question": "Pourquoi considérer le sillage d'un avion lourd ?",
-      "question_en": "Why consider a heavy aircraft's wake?",
-      "options": [
-        "Il augmente la longueur de piste",
-        "Il garantit une meilleure portance",
-        "Il peut créer des tourbillons dangereux",
-        "Il supprime le vent traversier"
-      ],
-      "correct_answer": "Il peut créer des tourbillons dangereux",
-      "explanation": "Les tourbillons peuvent perturber fortement un avion léger.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "The vortices can seriously disturb a light aircraft.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
-      "tags": [
-        "LAPL",
-        "approach",
-        "landing",
-        "circuit",
-        "flaps",
-        "go-around",
-        "exam-mcq",
-        "exam-subject:operational_procedures"
-      ],
-      "options_en": [
-        "It increases runway length",
-        "It guarantees better lift",
-        "It may create hazardous vortices",
-        "It removes crosswind"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
+      "concept_title": "Atterrir : vent, sillage, arrondi et freinage",
       "level": 2,
-      "question": "En courte finale, l'avion reste trop haut et trop rapide par rapport aux critères préparés. Quelle option faut-il considérer ?",
-      "question_en": "On short final, the aircraft remains too high and fast against the prepared criteria. Which option should be considered?",
+      "question": "Le vent de travers vient de la droite. Le pilote atterrit en glissade, le nez dans l’axe de la piste. Que fait-il sur les commandes, et quelle roue principale touche la première ?",
+      "question_en": "The crosswind comes from the right. The pilot lands in a sideslip, with the nose aligned with the runway. What is done with the controls, and which main wheel touches first?",
       "options": [
-        "L'ignorance des critères puisque le sol est visible",
-        "La remise de gaz selon les critères et la procédure du type",
-        "La poursuite systématique dès que la piste paraît longue",
-        "Une forte correction improvisée pour sauver l'atterrissage"
+        "manche à gauche et pied droit ; la roue gauche touche d’abord",
+        "manche à gauche et pied droit ; la roue droite touche d’abord",
+        "manche à droite et pied gauche ; la roue droite touche d’abord",
+        "manche à droite et pied gauche ; la roue gauche touche d’abord"
       ],
-      "correct_answer": "La remise de gaz selon les critères et la procédure du type",
-      "explanation": "Une approche non stabilisée peut conserver trop d'énergie. Les critères préparés avec l'instructeur servent à décider d'une remise de gaz avant de chercher à forcer l'atterrissage.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "An unstabilised approach may retain excess energy. Criteria prepared with the instructor support a go-around decision before trying to force the landing.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "options_en": [
+        "left stick and right rudder; the left wheel touches first",
+        "left stick and right rudder; the right wheel touches first",
+        "right stick and left rudder; the right wheel touches first",
+        "right stick and left rudder; the left wheel touches first"
+      ],
+      "correct_answer": "manche à droite et pied gauche ; la roue droite touche d’abord",
+      "explanation": "Pour ne pas dériver, l’avion s’incline vers le vent : manche à droite. Cette inclinaison le ferait virer à droite ; le pied gauche garde le nez dans l’axe. L’aile droite étant basse, la roue droite touche la première, puis la gauche. Incliner à gauche ajouterait la glissade à la dérive et ferait sortir l’avion de l’axe.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "To avoid drifting, the aeroplane banks into the wind: stick to the right. This bank would make it turn right; left rudder keeps the nose on the centreline. As the right wing is low, the right wheel touches first, then the left. Banking to the left would add the sideslip to the drift and take the aeroplane off the centreline.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "approach",
-        "landing",
-        "circuit",
-        "flaps",
-        "go-around",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "Ignoring the criteria because the ground is visible",
-        "Going around using the criteria and type-specific procedure",
-        "Always continuing if the runway looks long",
-        "An improvised large correction to salvage the landing"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_003_C03",
+      "concept_title": "Remettre les gaz à temps",
+      "level": 2,
+      "question": "Parmi ces situations rencontrées pendant une approche ou un atterrissage, laquelle impose une remise de gaz ?",
+      "question_en": "Among these situations met during an approach or a landing, which one requires a go-around?",
+      "options": [
+        "à 300 ft, la vitesse dépasse de 20 kt celle d’approche, mais elle diminue",
+        "au ras du sol, l’avertisseur de décrochage retentit juste avant le toucher",
+        "à 800 ft, l’avion revient sur le plan après avoir été un peu trop haut",
+        "par vent de travers, une roue principale touche le sol avant l’autre"
+      ],
+      "options_en": [
+        "at 300 ft, the speed is 20 kt above approach speed, but decreasing",
+        "just above the ground, the stall warning sounds right before touchdown",
+        "at 800 ft, the aeroplane returns to the path after being slightly too high",
+        "in a crosswind, one main wheel touches the ground before the other"
+      ],
+      "correct_answer": "à 300 ft, la vitesse dépasse de 20 kt celle d’approche, mais elle diminue",
+      "explanation": "À 300 ft, tout doit déjà être en place : un écart de 20 kt, même en train de se réduire, montre une approche non stabilisée. À 800 ft, il reste du temps, et la correction est presque finie. L’avertisseur qui retentit au ras du sol et la roue au vent qui touche d’abord font partie d’un atterrissage normal ; les prendre pour des alertes est une erreur courante.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "At 300 ft, everything must already be in place: a 20 kt deviation, even while decreasing, shows an unstabilised approach. At 800 ft, there is time left, and the correction is almost complete. The warning sounding just above the ground and the windward wheel touching first are part of a normal landing; taking them for alerts is a common error.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "Guide de l’instructeur VFR, leçon 14",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_003_C03",
+      "concept_title": "Remettre les gaz à temps",
+      "level": 1,
+      "question": "À 100 ft, volets sortis, un pilote décide de remettre les gaz. Dans quel ordre agit-il ?",
+      "question_en": "At 100 ft, with flaps extended, a pilot decides to go around. In what order are the actions carried out?",
+      "options": [
+        "volets rentrés en une fois, pleine puissance et assiette, puis message radio",
+        "pleine puissance et assiette, volets par crans, puis message radio",
+        "message radio, pleine puissance et assiette, puis volets par crans",
+        "message radio, volets rentrés en une fois, puis pleine puissance et assiette"
+      ],
+      "options_en": [
+        "flaps retracted in one go, full power and attitude, then radio message",
+        "full power and attitude, flaps in stages, then radio message",
+        "radio message, full power and attitude, then flaps in stages",
+        "radio message, flaps retracted in one go, then full power and attitude"
+      ],
+      "correct_answer": "pleine puissance et assiette, volets par crans, puis message radio",
+      "explanation": "Il faut d’abord arrêter la descente : puissance et assiette, ensemble. Les volets rentrent ensuite par crans, car les rentrer d’un coup retire de la portance près du sol. La radio vient en dernier : les règles françaises demandent d’ailleurs au contrôle de ne pas solliciter le pilote au début de la manœuvre. Commencer par le message retarde la puissance, alors que chaque seconde coûte de la hauteur.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "The descent must be stopped first: power and attitude, together. The flaps are then retracted in stages, because retracting them at once takes lift away near the ground. The radio comes last: the French rules also ask air traffic control not to call the pilot at the start of the manoeuvre. Starting with the message delays the power, while every second costs height.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "FRA.14055 a)",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "concept_title": "Vent, piste et turbulence de sillage",
-      "level": 2,
-      "question": "Pourquoi réévaluer l'atterrissage si le vent et l'état de piste ont changé ?",
-      "question_en": "Why reassess landing if wind and runway condition have changed?",
+      "concept_title": "Atterrir : vent, sillage, arrondi et freinage",
+      "level": 3,
+      "question": "Une piste mesure 1 100 m. Un avion lourd vient d’y toucher à 600 m du seuil. L’avion léger qui le suit de près a besoin de 550 m de piste après son toucher. Où devrait-il toucher, par rapport à l’avion lourd, pour éviter son sillage, et que fait son pilote ?",
+      "question_en": "A runway is 1,100 m long. A heavy aeroplane has just touched down on it 600 m from the threshold. The light aeroplane close behind needs 550 m of runway after its touchdown. Where should it touch down, relative to the heavy aeroplane, to avoid its wake, and what does its pilot do?",
       "options": [
-        "Ils influencent la technique et la distance d'arrêt",
-        "Ils ne modifient que la couleur de la piste",
-        "Ils n'ont d'effet qu'après l'arrêt complet",
-        "Une approche commencée interdit de réévaluer ces paramètres"
+        "avant lui, mais la piste restante ne suffit pas : il retarde l’atterrissage",
+        "avant lui, et la piste restante suffit : il poursuit son approche",
+        "après lui, mais la piste restante ne suffit pas : il retarde l’atterrissage",
+        "après lui, et la piste restante suffit : il poursuit son approche"
       ],
-      "correct_answer": "Ils influencent la technique et la distance d'arrêt",
-      "explanation": "Vent, rafales et surface influencent les conditions d'atterrissage. Les hypothèses préparées doivent rester compatibles avec les conditions réellement rencontrées.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "Wind, gusts and surface affect landing conditions. Prepared assumptions must remain compatible with the conditions actually encountered.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "options_en": [
+        "short of it, but the remaining runway is not enough: the landing is delayed",
+        "short of it, and the remaining runway is enough: the approach is continued",
+        "beyond it, but the remaining runway is not enough: the landing is delayed",
+        "beyond it, and the remaining runway is enough: the approach is continued"
+      ],
+      "correct_answer": "après lui, mais la piste restante ne suffit pas : il retarde l’atterrissage",
+      "explanation": "Le sillage finit au toucher des roues de l’avion lourd : il faut rester au-dessus de sa trajectoire et toucher après 600 m. Il reste alors au plus 1 100 − 600 = 500 m, moins que les 550 m nécessaires. Le pilote allonge son circuit ou remet les gaz, le temps que les tourbillons se dissipent. Toucher avant 600 m laisse assez de piste, mais fait passer l’avion léger sous la trajectoire, dans les tourbillons.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "The wake ends where the heavy aeroplane’s wheels touch: the light aeroplane must stay above its flight path and touch down after 600 m. At most 1,100 − 600 = 500 m then remain, less than the 550 m needed. The pilot extends the circuit or goes around, until the vortices have dissipated. Touching down before 600 m leaves enough runway, but takes the light aeroplane below the flight path, into the vortices.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "approach",
-        "landing",
-        "circuit",
-        "flaps",
-        "go-around",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "They affect technique and stopping distance",
-        "They change only the runway colour",
-        "They matter only after a complete stop",
-        "Starting an approach prevents reassessment"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
+      "syllabus_item": "OPS.06",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "arrêté du 12 juillet 2019, annexe, B.6",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C01",
-      "concept_title": "Construire une approche stable",
+      "concept_title": "Circuit, plan de descente et vitesse",
       "level": 2,
-      "question": "Vrai ou faux ? Le point d'aboutissement participe au contrôle de l'approche.",
-      "question_en": "True or false? The aiming point is part of approach monitoring.",
+      "question": "Un aérodrome est situé à 400 ft d’altitude. En finale sur un plan de 3°, à 2,5 NM du seuil, l’altimètre calé au QNH doit indiquer environ :",
+      "question_en": "An aerodrome has an elevation of 400 ft. On final on a 3° path, 2.5 NM from the threshold, the altimeter set to QNH should read about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "750 ft",
+        "1 150 ft",
+        "1 650 ft",
+        "850 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "750 ft",
+        "1,150 ft",
+        "1,650 ft",
+        "850 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne approche préparée permet d'établir configuration, vitesse et trajectoire à temps. Les valeurs proviennent du manuel et de l'instruction sur type. Surveiller la pente, l'axe, l'énergie et le point d'aboutissement. Une correction tardive importante peut indiquer qu'il vaut mieux interrompre l'approche que chercher à sauver l'atterrissage.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is true.\n\nA prepared approach establishes configuration, speed and flight path in good time. Values come from the manual and training on type. Monitor slope, centreline, energy and aiming point. A large late correction may indicate that discontinuing the approach is preferable to trying to salvage the landing.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "1 150 ft",
+      "explanation": "Un plan de 3° descend d’environ 300 ft par NM : 2,5 × 300 = 750 ft au-dessus du seuil. Au QNH, on lit une altitude : 750 + 400 = 1 150 ft. Répondre 750 ft donne la hauteur, celle que montrerait un altimètre calé au QFE. Confondre 3° avec 3 % conduit à 850 ft environ, et compter 500 ft par NM à 1 650 ft.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "A 3° path descends by about 300 ft per NM: 2.5 × 300 = 750 ft above the threshold. On QNH, an altitude is read: 750 + 400 = 1,150 ft. Answering 750 ft gives the height, which an altimeter set to QFE would show. Confusing 3° with 3% leads to about 850 ft, and counting 500 ft per NM to 1,650 ft.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "2.5*300+400",
+        "value": 1150,
+        "tol": 50
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C01",
-      "concept_title": "Construire une approche stable",
-      "level": 2,
-      "question": "Vrai ou faux ? Une grande correction tardive est toujours préférable à interrompre l'approche.",
-      "question_en": "True or false? A large late correction is always preferable to discontinuing an approach.",
+      "concept_title": "Circuit, plan de descente et vitesse",
+      "level": 3,
+      "question": "En finale, un avion passe à 2 NM du seuil, 600 ft au-dessus de celui-ci. Sa vitesse sol est de 60 kt et il descend à 400 ft/min. Si rien ne change, à 1 NM du seuil il se trouvera :",
+      "question_en": "On final, an aeroplane passes 2 NM from the threshold, 600 ft above it. Its ground speed is 60 kt and it is descending at 400 ft/min. If nothing changes, 1 NM from the threshold it will be:",
       "options": [
-        "Vrai",
-        "Faux"
+        "à 400 ft au-dessus du seuil, donc au-dessus du plan de 3°",
+        "à 200 ft au-dessus du seuil, donc sous le plan de 3°",
+        "à 200 ft au-dessus du seuil, donc sur le plan de 3°",
+        "à 300 ft au-dessus du seuil, donc sur le plan de 3°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "400 ft above the threshold, therefore above the 3° path",
+        "200 ft above the threshold, therefore below the 3° path",
+        "200 ft above the threshold, therefore on the 3° path",
+        "300 ft above the threshold, therefore on the 3° path"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne approche préparée permet d'établir configuration, vitesse et trajectoire à temps. Les valeurs proviennent du manuel et de l'instruction sur type. Surveiller la pente, l'axe, l'énergie et le point d'aboutissement. Une correction tardive importante peut indiquer qu'il vaut mieux interrompre l'approche que chercher à sauver l'atterrissage.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is false.\n\nA prepared approach establishes configuration, speed and flight path in good time. Values come from the manual and training on type. Monitor slope, centreline, energy and aiming point. A large late correction may indicate that discontinuing the approach is preferable to trying to salvage the landing.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "à 200 ft au-dessus du seuil, donc sous le plan de 3°",
+      "explanation": "À 60 kt de vitesse sol, l’avion parcourt 1 NM en 1 minute et perd 400 ft : il passe de 600 à 200 ft. Le plan de 3° demande environ 300 ft à 1 NM, l’avion est donc trop bas. Le bon taux était de 5 × 60 = 300 ft/min. Répondre 300 ft suppose que l’avion reste sur le plan, sans tenir compte du variomètre ; 400 ft prend la hauteur perdue pour la hauteur restante.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "At a ground speed of 60 kt, the aeroplane covers 1 NM in 1 minute and loses 400 ft: it goes from 600 to 200 ft. The 3° path requires about 300 ft at 1 NM, so the aeroplane is too low. The correct rate was 5 × 60 = 300 ft/min. Answering 300 ft assumes that the aeroplane stays on the path, without considering the vertical speed indicator; 400 ft takes the height lost for the height remaining.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "600-400*(1/60)*60",
+        "value": 200,
+        "tol": 10
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C01",
-      "concept_title": "Construire une approche stable",
+      "concept_title": "Circuit, plan de descente et vitesse",
       "level": 2,
-      "question": "Vrai ou faux ? La configuration doit être établie suffisamment tôt.",
-      "question_en": "True or false? Configuration should be established in good time.",
+      "question": "Un manuel de vol demande une vitesse d’approche de 1,3 × VS0, augmentée de la moitié de l’écart entre la rafale et le vent moyen. L’avion a une VS0 de 50 kt et une VS1 de 56 kt. La tour annonce un vent dans l’axe de 14 kt, rafales à 24 kt. La vitesse d’approche est d’environ :",
+      "question_en": "A flight manual calls for an approach speed of 1.3 × VS0, increased by half the difference between the gust and the mean wind. The aeroplane has a VS0 of 50 kt and a VS1 of 56 kt. The tower reports a wind down the runway of 14 kt, gusting to 24 kt. The approach speed is about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "78 kt",
+        "83 kt",
+        "70 kt",
+        "75 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "78 kt",
+        "83 kt",
+        "70 kt",
+        "75 kt"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne approche préparée permet d'établir configuration, vitesse et trajectoire à temps. Les valeurs proviennent du manuel et de l'instruction sur type. Surveiller la pente, l'axe, l'énergie et le point d'aboutissement. Une correction tardive importante peut indiquer qu'il vaut mieux interrompre l'approche que chercher à sauver l'atterrissage.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is true.\n\nA prepared approach establishes configuration, speed and flight path in good time. Values come from the manual and training on type. Monitor slope, centreline, energy and aiming point. A large late correction may indicate that discontinuing the approach is preferable to trying to salvage the landing.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "70 kt",
+      "explanation": "1,3 × 50 = 65 kt ; l’écart entre la rafale et le vent moyen est de 24 − 14 = 10 kt, sa moitié de 5 kt : la vitesse d’approche est de 70 kt. Ajouter l’écart entier donne 75 kt. Partir de VS1, la vitesse de décrochage en lisse, conduit à 78 kt ; en finale, volets sortis, c’est VS0 qui compte. Cumuler ces deux erreurs mène à 83 kt.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "1.3 × 50 = 65 kt; the difference between the gust and the mean wind is 24 − 14 = 10 kt, half of it 5 kt: the approach speed is 70 kt. Adding the whole difference gives 75 kt. Starting from VS1, the stalling speed in clean configuration, leads to 78 kt; on final, with flaps extended, VS0 is what counts. Combining both errors leads to 83 kt.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "1.3*50+(24-14)/2",
+        "value": 70,
+        "tol": 1
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "concept_title": "Vent, piste et turbulence de sillage",
-      "level": 2,
-      "question": "Vrai ou faux ? Une piste mouillée ne peut pas affecter la distance d'arrêt.",
-      "question_en": "True or false? A wet runway cannot affect stopping distance.",
+      "concept_title": "Atterrir : vent, sillage, arrondi et freinage",
+      "level": 3,
+      "question": "En finale à 400 ft, la vitesse propre est de 65 kt et le GNSS indique une vitesse sol de 35 kt. La tour annonce un vent de face de 5 kt au sol. Si le vent change brusquement pendant la descente et que le pilote ne corrige pas, il faut s’attendre à :",
+      "question_en": "On final at 400 ft, true airspeed is 65 kt and the GNSS shows a ground speed of 35 kt. The tower reports a headwind of 5 kt on the ground. If the wind changes suddenly during the descent and the pilot does not correct, what should be expected is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "une perte d’environ 5 kt de vitesse indiquée et un enfoncement",
+        "un gain d’environ 25 kt de vitesse indiquée et une remontée",
+        "un gain d’environ 5 kt de vitesse indiquée et une remontée",
+        "une perte d’environ 25 kt de vitesse indiquée et un enfoncement"
       ],
       "options_en": [
-        "True",
-        "False"
+        "a loss of about 5 kt of indicated airspeed and a sink",
+        "a gain of about 25 kt of indicated airspeed and a climb",
+        "a gain of about 5 kt of indicated airspeed and a climb",
+        "a loss of about 25 kt of indicated airspeed and a sink"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe vent traversier, les rafales et l'état de piste influencent la technique et la distance d'arrêt. Les turbulences de sillage sont particulièrement à considérer derrière un aéronef plus lourd. La trajectoire de l'avion précédent et le vent aident à comprendre le risque, mais les espacements et instructions applicables restent nécessaires.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is false.\n\nCrosswind, gusts and runway condition affect technique and stopping distance. Consider wake turbulence particularly behind a heavier aircraft. The preceding aircraft's path and the wind help explain the risk, but applicable spacing and instructions remain necessary.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "une perte d’environ 25 kt de vitesse indiquée et un enfoncement",
+      "explanation": "Le vent de face à 400 ft vaut 65 − 35 = 30 kt, contre 5 kt au sol : 25 kt disparaissent pendant la descente. L’inertie conserve la vitesse sol ; la vitesse indiquée chute donc d’autant et l’avion s’enfonce. Ne retenir que le vent annoncé au sol conduit à 5 kt. Un gain de vitesse correspondrait à un vent de face qui se renforce.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "The headwind at 400 ft is 65 − 35 = 30 kt, compared with 5 kt on the ground: 25 kt disappear during the descent. Inertia preserves ground speed; indicated airspeed therefore falls by the same amount and the aeroplane sinks. Considering only the wind reported on the ground leads to 5 kt. A gain in speed would correspond to an increasing headwind.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.05",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "(65-35)-5",
+        "value": 25,
+        "tol": 2
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "concept_title": "Vent, piste et turbulence de sillage",
+      "concept_title": "Atterrir : vent, sillage, arrondi et freinage",
       "level": 2,
-      "question": "Vrai ou faux ? La trajectoire de l'avion précédent aide à comprendre le risque de sillage.",
-      "question_en": "True or false? The preceding aircraft's flight path helps assess wake risk.",
+      "question": "Un avion à train tricycle rebondit à l’atterrissage. Pourquoi est-il dangereux de pousser sur le manche pour le ramener aussitôt sur la piste ?",
+      "question_en": "An aeroplane with a tricycle landing gear bounces on landing. Why is it dangerous to push on the stick to bring it straight back onto the runway?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la vitesse augmente et l’avion flotte jusqu’au bout de la piste",
+        "l’aile dépasse l’incidence critique et l’avion décroche",
+        "l’hélice perd sa traction et l’avion part en lacet",
+        "la roue avant touche la première et renvoie l’avion plus haut"
       ],
       "options_en": [
-        "True",
-        "False"
+        "speed increases and the aeroplane floats to the end of the runway",
+        "the wing exceeds the critical angle of attack and the aeroplane stalls",
+        "the propeller loses its thrust and the aeroplane yaws",
+        "the nose wheel touches first and throws the aeroplane back up higher"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe vent traversier, les rafales et l'état de piste influencent la technique et la distance d'arrêt. Les turbulences de sillage sont particulièrement à considérer derrière un aéronef plus lourd. La trajectoire de l'avion précédent et le vent aident à comprendre le risque, mais les espacements et instructions applicables restent nécessaires.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is true.\n\nCrosswind, gusts and runway condition affect technique and stopping distance. Consider wake turbulence particularly behind a heavier aircraft. The preceding aircraft's path and the wind help explain the risk, but applicable spacing and instructions remain necessary.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "la roue avant touche la première et renvoie l’avion plus haut",
+      "explanation": "En poussant, le pilote présente la roue avant au sol la première : elle rebondit, relève le nez, et chaque contact est plus violent que le précédent, jusqu’à la rupture du train avant. La bonne réaction est l’assiette de remise de gaz avec la pleine puissance. Dépasser l’incidence critique est le risque inverse, celui d’un pilote qui tire. À si faible hauteur, la vitesse n’a pas le temps d’augmenter.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "By pushing, the pilot presents the nose wheel to the ground first: it bounces, raises the nose, and each contact is more violent than the one before, until the nose gear breaks. The right reaction is the go-around attitude with full power. Exceeding the critical angle of attack is the opposite risk, that of a pilot who pulls. At such a low height, speed has no time to increase.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C02",
-      "concept_title": "Vent, piste et turbulence de sillage",
-      "level": 2,
-      "question": "Vrai ou faux ? Les informations sur le sillage suppriment la nécessité de respecter les espacements applicables.",
-      "question_en": "True or false? Wake information removes the need to observe applicable spacing.",
+      "concept_title": "Atterrir : vent, sillage, arrondi et freinage",
+      "level": 1,
+      "question": "Sur une piste mouillée, pour quelle raison ne freine-t-on pas fortement dès que les roues touchent le sol ?",
+      "question_en": "On a wet runway, for what reason are the brakes not applied hard as soon as the wheels touch the ground?",
       "options": [
-        "Vrai",
-        "Faux"
+        "les ailes portent encore : les roues, peu chargées, se bloqueraient",
+        "la direction agit encore : un freinage la rendrait inefficace",
+        "les freins sont froids : un serrage brusque pourrait les fendre",
+        "les disques sont mouillés : il faut d’abord les laisser sécher"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the wings still lift: the wheels, lightly loaded, would lock",
+        "the rudder is still effective: braking would make it useless",
+        "the brakes are cold: sudden application could crack them",
+        "the discs are wet: they must first be left to dry"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe vent traversier, les rafales et l'état de piste influencent la technique et la distance d'arrêt. Les turbulences de sillage sont particulièrement à considérer derrière un aéronef plus lourd. La trajectoire de l'avion précédent et le vent aident à comprendre le risque, mais les espacements et instructions applicables restent nécessaires.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is false.\n\nCrosswind, gusts and runway condition affect technique and stopping distance. Consider wake turbulence particularly behind a heavier aircraft. The preceding aircraft's path and the wind help explain the risk, but applicable spacing and instructions remain necessary.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "les ailes portent encore : les roues, peu chargées, se bloqueraient",
+      "explanation": "Juste après le toucher, la portance soulage encore les roues : leur adhérence est faible, plus encore sur l’eau. Un freinage fort les bloque ; une roue bloquée glisse, freine mal et ne dirige plus. On attend que l’avion pèse sur ses roues, puis on freine progressivement. L’eau présente sur les disques part au premier serrage et ne demande aucun délai.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "Just after touchdown, lift still relieves the wheels: their grip is low, even more so on water. Hard braking locks them; a locked wheel skids, brakes poorly and no longer steers. The pilot waits until the aeroplane weighs on its wheels, then brakes progressively. Water on the discs goes at the first application and requires no delay.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
+      "concept_title": "Remettre les gaz à temps",
       "level": 2,
-      "question": "Vrai ou faux ? Un avion trop haut et trop rapide en courte finale possède un excès d'énergie.",
-      "question_en": "True or false? An aircraft too high and fast on short final has excess energy.",
+      "question": "Un avion léger, dont l’hélice tourne à droite vue du poste de pilotage, est compensé pour l’approche. Le pilote remet les gaz à pleine puissance. Que fait-il pour garder l’assiette voulue et l’axe ?",
+      "question_en": "A light aeroplane, whose propeller turns to the right seen from the cockpit, is trimmed for the approach. The pilot goes around with full power. What is done to hold the desired attitude and the centreline?",
       "options": [
-        "Vrai",
-        "Faux"
+        "il pousse sur le manche et appuie sur le palonnier droit",
+        "il pousse sur le manche et appuie sur le palonnier gauche",
+        "il tire sur le manche et appuie sur le palonnier droit",
+        "il tire sur le manche et appuie sur le palonnier gauche"
       ],
       "options_en": [
-        "True",
-        "False"
+        "pushing on the stick and applying right rudder",
+        "pushing on the stick and applying left rudder",
+        "pulling on the stick and applying right rudder",
+        "pulling on the stick and applying left rudder"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn avion trop haut et trop rapide en courte finale possède trop d'énergie. Une piste longue ne justifie pas automatiquement la poursuite. Appliquer les critères de stabilisation retenus avec l'instructeur. La remise de gaz est une manœuvre normale, à exécuter selon la séquence du manuel et les instructions de circulation aérienne compatibles avec la sécurité.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is true.\n\nAn aircraft that is too high and too fast on short final has excess energy. A long runway does not automatically justify continuing. Apply the stabilisation criteria agreed with the instructor. A go-around is a normal manoeuvre, performed according to the manual's sequence and air traffic instructions compatible with safety.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "il pousse sur le manche et appuie sur le palonnier droit",
+      "explanation": "Compensé pour une vitesse faible, l’avion se cabre nettement dès que la puissance et le souffle augmentent : il faut pousser pour garder l’assiette. Avec cette hélice, le nez part à gauche, ce que corrige le pied droit. Tirer par réflexe, pour s’éloigner du sol, laisse l’assiette grimper et la vitesse tomber vers le décrochage.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "Trimmed for a low speed, the aeroplane pitches up markedly as soon as power and slipstream increase: the pilot must push to hold the attitude. With this propeller, the nose goes to the left, which right rudder corrects. Pulling by reflex, to get away from the ground, lets the attitude rise and the speed fall towards the stall.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
+      "concept_title": "Remettre les gaz à temps",
       "level": 2,
-      "question": "Vrai ou faux ? Une piste longue autorise automatiquement à poursuivre toute approche instable.",
-      "question_en": "True or false? A long runway automatically permits continuing any unstable approach.",
+      "question": "Une piste mouillée mesure 1 000 m. Après le toucher, un avion roule 400 m sur piste sèche ; son manuel augmente cette distance de 30 % sur piste mouillée. À quelle distance du seuil, au plus tard, ses roues doivent-elles avoir touché, faute de quoi le pilote remet les gaz ?",
+      "question_en": "A wet runway is 1,000 m long. After touchdown, an aeroplane rolls 400 m on a dry runway; its manual increases this distance by 30% on a wet runway. At what distance from the threshold, at the latest, must its wheels have touched, failing which the pilot goes around?",
       "options": [
-        "Vrai",
-        "Faux"
+        "300 m",
+        "520 m",
+        "600 m",
+        "480 m"
       ],
       "options_en": [
-        "True",
-        "False"
+        "300 m",
+        "520 m",
+        "600 m",
+        "480 m"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn avion trop haut et trop rapide en courte finale possède trop d'énergie. Une piste longue ne justifie pas automatiquement la poursuite. Appliquer les critères de stabilisation retenus avec l'instructeur. La remise de gaz est une manœuvre normale, à exécuter selon la séquence du manuel et les instructions de circulation aérienne compatibles avec la sécurité.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn aircraft that is too high and too fast on short final has excess energy. A long runway does not automatically justify continuing. Apply the stabilisation criteria agreed with the instructor. A go-around is a normal manoeuvre, performed according to the manual's sequence and air traffic instructions compatible with safety.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "480 m",
+      "explanation": "Le roulage nécessaire est de 400 × 1,3 = 520 m. Il doit tenir dans la piste restante : 1 000 − 520 = 480 m du seuil. Oublier la majoration donne 600 m, soit 120 m de trop. Répondre 520 m prend la longueur du roulage pour la position du point de toucher. Retirer les 30 % à la piste, au lieu de les ajouter au roulage, mène à 300 m.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "The landing roll needed is 400 × 1.3 = 520 m. It must fit in the remaining runway: 1,000 − 520 = 480 m from the threshold. Forgetting the increase gives 600 m, that is 120 m too far. Answering 520 m takes the length of the roll for the position of the touchdown point. Taking the 30% off the runway, instead of adding it to the roll, leads to 300 m.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "1000-400*1.3",
+        "value": 480,
+        "tol": 5
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
-      "level": 2,
-      "question": "Vrai ou faux ? La remise de gaz suit une séquence adaptée au type d'avion.",
-      "question_en": "True or false? A go-around follows a sequence appropriate to the aircraft type.",
+      "concept_title": "Remettre les gaz à temps",
+      "level": 1,
+      "question": "Sur un aérodrome non contrôlé, un avion qui vient de se poser est encore sur la piste. Selon la réglementation française, un second avion en courte finale peut atterrir :",
+      "question_en": "At an uncontrolled aerodrome, an aeroplane that has just landed is still on the runway. Under French regulations, a second aeroplane on short final may land:",
       "options": [
-        "Vrai",
-        "Faux"
+        "si l’avion au sol a annoncé qu’il allait dégager la piste",
+        "si les deux commandants de bord se sont entendus au préalable",
+        "si la longueur restante lui permet de s’arrêter derrière l’autre",
+        "si l’avion au sol a déjà dépassé la moitié de la piste"
       ],
       "options_en": [
-        "True",
-        "False"
+        "if the aeroplane on the ground has reported that it will vacate",
+        "if the two pilots-in-command have agreed on it beforehand",
+        "if the remaining length allows it to stop behind the other one",
+        "if the aeroplane on the ground has already passed the halfway point"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn avion trop haut et trop rapide en courte finale possède trop d'énergie. Une piste longue ne justifie pas automatiquement la poursuite. Appliquer les critères de stabilisation retenus avec l'instructeur. La remise de gaz est une manœuvre normale, à exécuter selon la séquence du manuel et les instructions de circulation aérienne compatibles avec la sécurité.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is true.\n\nAn aircraft that is too high and too fast on short final has excess energy. A long runway does not automatically justify continuing. Apply the stabilisation criteria agreed with the instructor. A go-around is a normal manoeuvre, performed according to the manual's sequence and air traffic instructions compatible with safety.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "si les deux commandants de bord se sont entendus au préalable",
+      "explanation": "Sans clairance ni entente préalable entre les commandants de bord, on n’atterrit pas tant que la piste n’est pas dégagée. Annoncer une intention n’est pas conclure un accord : l’avion au sol peut manquer la sortie ou s’arrêter. Sa position et la longueur restante semblent de bons critères, mais la règle ne les retient pas. Faute d’entente, le pilote remet les gaz.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "Without a clearance or a prior agreement between the pilots-in-command, no landing is made until the runway is clear. Reporting an intention is not reaching an agreement: the aeroplane on the ground may miss the exit or stop. Its position and the remaining length look like good criteria, but the rule does not accept them. Without an agreement, the pilot goes around.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "arrêté du 12 juillet 2019, annexe, B.6",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_003_C03",
-      "concept_title": "Décision de remise de gaz",
-      "level": 2,
-      "question": "Vrai ou faux ? Les critères de stabilisation doivent être inventés seulement en courte finale.",
-      "question_en": "True or false? Stabilisation criteria should be invented only on short final.",
+      "concept_title": "Remettre les gaz à temps",
+      "level": 1,
+      "question": "Pour quelle raison fixe-t-on les critères de remise de gaz avant le vol plutôt qu’en finale ?",
+      "question_en": "For what reason are go-around criteria set before the flight rather than on final?",
       "options": [
-        "Vrai",
-        "Faux"
+        "près du but, on accepte des écarts que l’on aurait refusés au calme",
+        "au sol, la tour doit en être informée pour espacer les arrivées",
+        "au sol, la masse et le vent les fixent pour toute la durée du vol",
+        "près du sol, l’anémomètre et le variomètre deviennent trop imprécis"
       ],
       "options_en": [
-        "True",
-        "False"
+        "close to the goal, deviations are accepted that would calmly have been refused",
+        "before departure, the tower must be informed of them in order to space arrivals",
+        "on the ground, mass and wind determine them for the whole duration of the flight",
+        "close to the ground, the airspeed and vertical speed indicators become too inaccurate"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn avion trop haut et trop rapide en courte finale possède trop d'énergie. Une piste longue ne justifie pas automatiquement la poursuite. Appliquer les critères de stabilisation retenus avec l'instructeur. La remise de gaz est une manœuvre normale, à exécuter selon la séquence du manuel et les instructions de circulation aérienne compatibles avec la sécurité.\n\n![Une trajectoire d’approche rejoint la piste ; une branche alternative de remise de gaz permet d’interrompre la poursuite de l’atterrissage.](/illustrations/lapl-op-003.svg)",
-      "explanation_en": "This statement is false.\n\nAn aircraft that is too high and too fast on short final has excess energy. A long runway does not automatically justify continuing. Apply the stabilisation criteria agreed with the instructor. A go-around is a normal manoeuvre, performed according to the manual's sequence and air traffic instructions compatible with safety.\n\n![Diagram: Approach and Landing](/illustrations/en/lapl-op-003.svg)",
+      "correct_answer": "près du but, on accepte des écarts que l’on aurait refusés au calme",
+      "explanation": "La pression d’objectif grandit à mesure que la piste approche : le pilote juge « presque bon » ce qu’il aurait refusé au sol. Des critères fixés à l’avance remplacent une négociation par un simple constat. Les instruments restent utilisables pendant toute la finale, et la tour n’a pas à connaître ces critères. Le vent, lui, peut changer en route : la vitesse visée s’adapte, l’écart toléré reste celui du briefing.\n\n![Vue de profil d’une finale sur un plan de 3°, avec la hauteur à 3, 2 et 1 NM du seuil et les deux trajectoires possibles à 300 ft.](/illustrations/lapl-op-003.svg)",
+      "explanation_en": "Goal pressure grows as the runway gets closer: the pilot considers “almost right” what would have been refused on the ground. Criteria set in advance replace a negotiation with a simple observation. The instruments remain usable throughout final, and the tower does not have to know these criteria. The wind may change en route: the target speed adapts, the tolerated deviation remains that of the briefing.\n\n![Side view of a final approach on a 3° path, with the height at 3, 2 and 1 NM from the threshold and the two possible flight paths at 300 ft.](/illustrations/en/lapl-op-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.ecologie.gouv.fr/politiques-publiques/reglementation-circulation-aerienne-france",
+        "https://cockpitseeker.com/wp-content/uploads/goodies/fi/guide%20FI%20SEFA.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

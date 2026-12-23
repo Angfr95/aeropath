@@ -3,584 +3,739 @@
     "module_id": "PPL_NAV_009",
     "program": "PPL",
     "subject": "navigation",
-    "chapter_title": "Vent, cap et correction de route",
-    "chapter_title_en": "Wind, heading and track correction",
-    "learning_objective": "Expliquer et appliquer : vecteurs et conventions, triangle chiffré, erreur de route et interception.",
-    "learning_objective_en": "Explain and apply: vectors and conventions, numerical wind triangle, track error and interception.",
+    "chapter_title": "Triangle des vitesses et correction de route",
+    "chapter_title_en": "Wind triangle and track correction",
+    "learning_objective": "Trouver le cap, la vitesse sol ou le vent avec le triangle des vitesses, puis corriger un écart de route avec la règle du 1/60.",
+    "learning_objective_en": "Find the heading, the groundspeed or the wind with the wind triangle, then correct a track deviation with the 1 in 60 rule.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 25,
     "prerequisites": [],
     "tags": [
       "PPL",
       "navigation"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-18",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "Référence du chapitre",
+        "title": "FAA — PHAK, chapitre 16 : navigation",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-nav-009.svg",
-      "alt": "Vent, cap et correction de route"
+      "alt": "Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.",
+      "alt_en": "Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.",
+      "title": "Le nez dans le vent pour garder la route",
+      "title_en": "Nose into the wind to hold the track",
+      "subtitle": "Vecteur air + vecteur vent = vecteur sol, à la même échelle.",
+      "subtitle_en": "Air vector + wind vector = ground vector, at the same scale."
     },
     "exam_subject": "navigation",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 9
   },
   "concepts": [
     {
       "concept_id": "PPL_NAV_009_C01",
-      "title": "Vecteurs et conventions",
-      "title_en": "Vectors and conventions",
-      "content": "![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)\n\nLa vitesse sol est la somme vectorielle de la vitesse vraie de l’avion dans l’air et du vent. Le vent météo est annoncé par la direction d’où il vient. Pour une route au nord, un vent de l’ouest pousse vers l’est : corriger le cap vers l’ouest. Ne pas additionner la vitesse totale du vent comme si elle était toujours de face ou arrière. Utiliser la même référence, vraie ou magnétique, pour route, cap et vent avant le calcul.",
-      "content_en": "![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)\n\nGround velocity is the vector sum of true air velocity and wind. Weather wind direction states where it comes from. On a northbound track, a westerly wind pushes east: correct heading west. Do not add total wind speed as though it were always headwind or tailwind. Use the same true or magnetic reference for track, heading and wind before calculation.",
+      "title": "Trois vecteurs, une même référence",
+      "title_en": "Three vectors, one reference",
+      "content": "![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)\n\nLe **triangle des vitesses** répond à deux questions avant le vol : quel cap prendre pour suivre la route tracée, et à quelle vitesse sol. En vol, il s’emploie à l’envers pour retrouver le vent réel.\n\n### Les trois vecteurs\n\nUn **vecteur** a une direction et une longueur. Ici, la longueur représente une vitesse, à la même échelle pour les trois.\n\n| Vecteur | Direction | Longueur | Pointes de flèche |\n| --- | --- | --- | --- |\n| Air | cap vrai (Cv) | vitesse propre (Vp, TAS) | 1 |\n| Sol | route vraie (Rv) | vitesse sol (Vs, GS) | 2 |\n| Vent | vers où il souffle | vitesse du vent | 3 |\n\nLa relation est toujours la même : **vecteur air + vecteur vent = vecteur sol**. Le vecteur vent part donc de la pointe du vecteur air et aboutit à la pointe du vecteur sol. En cas de doute sur un dessin, c’est ce trajet qui permet d’identifier chaque côté.\n\n### D’où vient le vent, vers où il pousse\n\nUn vent se nomme par la direction **d’où il vient** ; sa flèche pointe à l’opposé, à 180°. Un vent du 310° pousse vers le 130°.\n\nL’angle entre le vecteur air et le vecteur sol est l’**angle de dérive**, compté du cap vers la route : à droite si le vent vient de la gauche, à gauche s’il vient de la droite. La correction se prend dans l’autre sens, vers le vent.\n\nL’**angle au vent**, lui, se mesure entre la route et la direction du vent.\n\n### Une même référence\n\nLes trois directions se mesurent depuis le même nord, en pratique le nord vrai, et les trois vitesses sont en nœuds. Un seul angle magnétique glissé dans le triangle fausse tout le résultat.\n\n### Cap gardé ou route gardée\n\nAvec un vent de travers, deux situations se ressemblent mais agissent en sens opposés sur la vitesse sol :\n\n- **le cap est gardé** : l’avion se laisse porter. Cap 360°, Vp 90 kt, vent du 270° pour 25 kt : la route devient 016° et la Vs 93 kt. Le vent, perpendiculaire au cap, allonge un peu le vecteur sol ;\n- **la route est gardée** : le nez est placé dans le vent. Une partie de la Vp sert à le combattre et, par vent plein travers, la Vs est inférieure à la Vp.\n\n**À retenir**\n\n- Air : cap et Vp. Sol : route et Vs. Vent : de la pointe de l’un à la pointe de l’autre.\n- Un vent se nomme par sa provenance ; sa flèche pointe à l’opposé.\n- La dérive est l’angle entre le vecteur air et le vecteur sol.",
+      "content_en": "![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)\n\nThe **wind triangle** answers two questions before the flight: which heading to take to follow the track drawn, and at what groundspeed. In flight, it is used the other way round to find the actual wind.\n\n### The three vectors\n\nA **vector** has a direction and a length. Here, the length represents a speed, at the same scale for all three.\n\n| Vector | Direction | Length | Arrowheads |\n| --- | --- | --- | --- |\n| Air | true heading (Cv in French) | true airspeed (TAS) | 1 |\n| Ground | true track (Rv in French) | groundspeed (GS) | 2 |\n| Wind | the way it blows | wind speed | 3 |\n\nThe relation is always the same: **air vector + wind vector = ground vector**. The wind vector therefore starts at the tip of the air vector and ends at the tip of the ground vector. When a drawing leaves any doubt, this path identifies each side.\n\n### Where the wind comes from, which way it pushes\n\nA wind is named by the direction **it comes from**; its arrow points the opposite way, 180° round. A wind from 310° pushes towards 130°.\n\nThe angle between the air vector and the ground vector is the **drift angle**, counted from heading to track: to the right if the wind comes from the left, to the left if it comes from the right. The correction is made the other way, into the wind.\n\nThe **wind angle**, on the other hand, is measured between the track and the direction of the wind.\n\n### One reference\n\nThe three directions are measured from the same north, in practice true north, and the three speeds are in knots. A single magnetic angle slipped into the triangle spoils the whole result.\n\n### Heading held or track held\n\nWith a crosswind, two situations look alike but affect the groundspeed in opposite ways:\n\n- **the heading is held**: the aeroplane lets itself be carried. Heading 360°, TAS 90 kt, wind from 270° at 25 kt: the track becomes 016° and the GS 93 kt. The wind, perpendicular to the heading, slightly lengthens the ground vector;\n- **the track is held**: the nose is turned into the wind. Part of the TAS is used to fight it and, with a direct crosswind, the GS is lower than the TAS.\n\n**Key points**\n\n- Air: heading and TAS. Ground: track and GS. Wind: from the tip of one to the tip of the other.\n- A wind is named by where it comes from; its arrow points the opposite way.\n- Drift is the angle between the air vector and the ground vector.",
       "difficulty": "intermediate",
       "tags": [
+        "navigation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Vecteurs et conventions"
+      "syllabus_items": [
+        "NAV.10"
+      ],
+      "learning_objective": "Trois vecteurs, une même référence",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "title": "Triangle chiffré",
-      "title_en": "Numerical wind triangle",
-      "content": "Exercice fictif : route vraie 000°, TAS 100 kt, vent du 270° à 20 kt. Pour annuler la composante est du vent, la composante ouest de la vitesse air doit être 20 kt. L’angle de correction vaut arcsin(20/100) ≈ 11,5° vers l’ouest : cap vrai ≈ 348,5°. La vitesse sol vers le nord vaut √(100² − 20²) ≈ 98 kt. Avec un vent purement de face de 20 kt sur cette route, le cap resterait 000° et la vitesse sol serait 80 kt ; avec 20 kt arrière, 120 kt.",
-      "content_en": "Fictional exercise: true track 000°, TAS 100 kt, wind from 270° at 20 kt. To cancel the wind’s eastward component, air velocity needs a 20 kt westward component. Correction is arcsin(20/100) ≈ 11.5° west: true heading ≈ 348.5°. Northward groundspeed is √(100² − 20²) ≈ 98 kt. With a pure 20 kt headwind on that track, heading remains 000° and groundspeed is 80 kt; with a 20 kt tailwind, it is 120 kt.",
+      "title": "Résoudre le triangle",
+      "title_en": "Solving the triangle",
+      "content": "Il y a quatre grandeurs à relier au vent : cap, Vp, route et Vs. Selon ce que l’on connaît, on cherche le cap et la Vs, ou le vent.\n\n### Trouver le cap et la vitesse sol\n\nConnus : route, Vp et vent. Par le calcul :\n\n- sinus de la dérive = vent × sinus de l’angle au vent ÷ Vp ;\n- Vs = Vp × cosinus de la dérive − vent effectif de face (+ s’il est arrière).\n\nExemple : Rv 120°, Vp 90 kt, vent du 180° pour 18 kt.\n\n1. Angle au vent : 180 − 120 = 60°. Le vent vient de l’avant droit.\n2. Sinus de la dérive : 18 × 0,87 ÷ 90 = 0,17, soit 10° à gauche. Cap vrai : 120 + 10 = 130°.\n3. Vs = 90 × 0,985 − 18 × 0,5 = 89 − 9 = 80 kt.\n\nDe tête : facteur de base 60 ÷ 90 = 0,67, dérive maximale 12°, dérive 12 × 0,9 = 11° ; Vs 90 − 9 = 81 kt. Les deux méthodes s’accordent à 1° et 1 kt près.\n\nSur le papier, on trace la route puis, depuis le départ, le vent. De la pointe du vent, on reporte la longueur Vp jusqu’à la ligne de route : ce segment a la direction du cap, et il coupe la route à la longueur Vs.\n\nLa **face vent** du calculateur refait ce tracé sur un plateau tournant. Sur un modèle à coulisse, avec le même exemple :\n\n1. amener la direction du vent, 180°, face au repère, puis marquer sa force, 18 kt, au-dessus du centre ;\n2. tourner la route, 120°, face au repère ;\n3. faire glisser l’échelle jusqu’à placer la marque sur l’arc de la Vp, 90 kt ;\n4. lire la Vs au centre, 80 kt, et l’angle entre l’axe et la marque, 10°.\n\nLa marque est à droite de l’axe : la correction est à droite, cap 130°.\n\n### Revenir par la même route\n\nAu retour, le même vent arrive de l’autre côté de l’avion. La correction garde sa valeur mais **change de côté**. Aller : route 120°, cap 130°, 10° à droite. Retour : route 300°, cap 290°, 10° à gauche. Prendre l’inverse du cap aller, 310°, corrigerait du mauvais côté et doublerait l’écart.\n\n### Retrouver le vent\n\nConnus en vol : cap, Vp, route et Vs réelles. Deux cas simples suffisent souvent :\n\n- **cap égal à la route** : pas de vent traversier. Si Vs < Vp, le vent est de face et vient de la direction de la route ; si Vs > Vp, il est arrière et vient de la direction opposée. Sa force est la différence des deux vitesses ;\n- **Vs voisine de Vp, avec une dérive** : le vent est presque perpendiculaire à la route et vient du côté où pointe le nez. Sa force vaut environ dérive ÷ facteur de base.\n\nExemple : cap 352°, route 000°, Vp et Vs de 120 kt. La dérive est de 8° à droite, donc le vent vient de la gauche, à peu près du 270°. Force : 8 ÷ 0,5 = 16 kt, 17 par le calcul exact.\n\nDans les autres cas, on combine les deux composantes : traversière = dérive ÷ facteur de base, effective = Vs − Vp.\n\nExemple : route 090°, cap 096°, Vp 100 kt, Vs 83 kt.\n\n- Dérive de 6° à gauche : le vent vient de la droite. Part traversière : 6 ÷ 0,6 = 10 kt.\n- Part effective : 83 − 100 = −17, soit 17 kt de face.\n- 10 et 17 sont dans le rapport de 0,5 à 0,9 : l’angle au vent est proche de 30°. Force : 10 ÷ 0,5 = 20 kt.\n\nLe vent vient de l’avant droit : 90 + 30 = 120°, pour 20 kt.\n\n**À retenir**\n\n- Le nez se place du côté d’où vient le vent.\n- Au retour, même correction, de l’autre côté de la route.\n- Cap égal à la route : vent dans l’axe. Vs égale à Vp avec dérive : vent de travers.\n- Autres cas : dérive ÷ facteur de base pour la part traversière, Vs − Vp pour la part effective.",
+      "content_en": "Four quantities are linked to the wind: heading, TAS, track and GS. Depending on what is known, the heading and the GS are sought, or else the wind.\n\n### Finding the heading and the groundspeed\n\nKnown: track, TAS and wind. By calculation:\n\n- sine of the drift = wind × sine of the wind angle ÷ TAS;\n- GS = TAS × cosine of the drift − headwind component (+ if it is a tailwind).\n\nExample: true track 120°, TAS 90 kt, wind from 180° at 18 kt.\n\n1. Wind angle: 180 − 120 = 60°. The wind comes from the front right.\n2. Sine of the drift: 18 × 0.87 ÷ 90 = 0.17, or 10° to the left. True heading: 120 + 10 = 130°.\n3. GS = 90 × 0.985 − 18 × 0.5 = 89 − 9 = 80 kt.\n\nMentally: base factor 60 ÷ 90 = 0.67, maximum drift 12°, drift 12 × 0.9 = 11°; GS 90 − 9 = 81 kt. The two methods agree to within 1° and 1 kt.\n\nOn paper, the track is drawn first, then the wind from the starting point. From the tip of the wind, the TAS length is marked off as far as the track line: this segment has the direction of the heading, and it cuts the track at the GS length.\n\nThe **wind side** of the flight computer makes the same drawing on a rotating disc. On a slide model, with the same example:\n\n1. bring the wind direction, 180°, to the index, then mark its strength, 18 kt, above the centre;\n2. turn the track, 120°, to the index;\n3. move the slide until the mark lies on the TAS arc, 90 kt;\n4. read the GS at the centre, 80 kt, and the angle between the axis and the mark, 10°.\n\nThe mark is to the right of the axis: the correction is to the right, heading 130°.\n\n### Returning along the same track\n\nOn the way back, the same wind arrives from the other side of the aeroplane. The correction keeps its value but **changes side**. Outbound: track 120°, heading 130°, 10° to the right. Return: track 300°, heading 290°, 10° to the left. Taking the reciprocal of the outbound heading, 310°, would correct on the wrong side and double the deviation.\n\n### Finding the wind\n\nKnown in flight: heading, TAS, actual track and actual GS. Two simple cases are often enough:\n\n- **heading equal to track**: no crosswind. If GS < TAS, it is a headwind and comes from the direction of the track; if GS > TAS, it is a tailwind and comes from the opposite direction. Its strength is the difference between the two speeds;\n- **GS close to TAS, with drift**: the wind is almost perpendicular to the track and comes from the side the nose points to. Its strength is roughly drift ÷ base factor.\n\nExample: heading 352°, track 000°, TAS and GS 120 kt. The drift is 8° to the right, so the wind comes from the left, roughly from 270°. Strength: 8 ÷ 0.5 = 16 kt, 17 by exact calculation.\n\nIn the other cases, the two components are combined: crosswind = drift ÷ base factor, effective wind = GS − TAS.\n\nExample: track 090°, heading 096°, TAS 100 kt, GS 83 kt.\n\n- Drift of 6° to the left: the wind comes from the right. Crosswind: 6 ÷ 0.6 = 10 kt.\n- Effective wind: 83 − 100 = −17, or 17 kt of headwind.\n- 10 and 17 are in the ratio of 0.5 to 0.9: the wind angle is close to 30°. Strength: 10 ÷ 0.5 = 20 kt.\n\nThe wind comes from the front right: 90 + 30 = 120°, at 20 kt.\n\n**Key points**\n\n- The nose is placed on the side the wind comes from.\n- On the return, same correction, on the other side of the track.\n- Heading equal to track: wind along the axis. GS equal to TAS with drift: crosswind.\n- Other cases: drift ÷ base factor for the crosswind, GS − TAS for the effective wind.",
       "difficulty": "intermediate",
       "tags": [
+        "navigation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Triangle chiffré"
+      "syllabus_items": [
+        "NAV.10"
+      ],
+      "learning_objective": "Résoudre le triangle",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "title": "Erreur de route et interception",
-      "title_en": "Track error and interception",
-      "content": "La règle du 1 pour 60 donne une approximation pour de petits angles : erreur en degrés ≈ 60 × écart latéral / distance parcourue, dans les mêmes unités. Après 30 NM, un écart de 2 NM à droite donne environ 4° d’erreur. Corriger de 4° vers la gauche empêche approximativement l’écart de continuer à croître mais ne ramène pas immédiatement sur la route. Pour rejoindre un point sur la route à 30 NM devant, ajouter environ 4° de fermeture : correction totale initiale environ 8° à gauche, puis reprendre la correction de maintien. Recouper avec les repères et le vent réel.",
-      "content_en": "The one-in-sixty rule approximates small angles: error in degrees ≈ 60 × lateral displacement / distance flown, using the same units. After 30 NM, 2 NM right of track means about 4° error. Correcting 4° left approximately stops further divergence but does not immediately regain track. To reach a point on track 30 NM ahead, add about 4° closing angle: initial total correction about 8° left, then use the maintaining correction. Cross-check landmarks and actual wind.",
+      "title": "Corriger une route : la règle du 1/60",
+      "title_en": "Correcting a track: the 1 in 60 rule",
+      "content": "Un écart de route constaté tôt se corrige avec quelques degrés. La **règle du 1/60** transforme une distance latérale en angle, de tête.\n\n### La règle\n\nÀ 60 NM, un écart latéral de 1 NM correspond à un angle de 1° environ. D’où deux angles :\n\n- **angle d’erreur de route** = 60 × écart ÷ distance **parcourue** : de combien la route suivie s’éloigne de la route prévue ;\n- **angle de fermeture** = 60 × écart ÷ distance **restante** : de combien il faut converger pour aboutir au point d’arrivée.\n\nLa règle reste bonne jusqu’à 20° environ.\n\n### Rejoindre le point d’arrivée\n\n- Corriger le cap du seul angle d’erreur rend la trajectoire **parallèle** à la route prévue : l’écart ne grandit plus, mais il demeure.\n- Y ajouter l’angle de fermeture fait converger vers le point d’arrivée.\n\n**Correction totale = angle d’erreur + angle de fermeture**, du côté opposé à l’écart.\n\nExemple : tronçon de 90 NM, cap 200°. Après 30 NM, l’avion est 2 NM à droite. Erreur : 60 × 2 ÷ 30 = 4°. Fermeture : 60 × 2 ÷ 60 = 2°. Correction : 6° à gauche, donc cap 194°.\n\n### La méthode du double angle\n\nPour retrouver la route prévue, plutôt que le seul point d’arrivée :\n\n1. corriger du **double** de l’angle d’erreur, pendant la même durée que celle déjà écoulée ;\n2. une fois sur la route, revenir de la moitié. Le cap final reste corrigé d’une fois l’angle d’erreur, ce qui compense le vent.\n\nExemple : après 10 min au cap 150°, l’avion s’est écarté de 4° à gauche. Cap 158° pendant 10 min, puis 154°. Reprendre 150° ferait recommencer la dérive.\n\n### Couper la route\n\nPour rejoindre vite une route proche, on peut la couper sous 30°. La distance à parcourir vaut alors deux fois l’écart, car le sinus de 30° est 0,5. Un écart de 3 NM se rattrape en 6 NM, soit 4 min à 90 kt.\n\nPiège fréquent : corriger au hasard sans mesurer. Sans distance ni durée notées sur le journal, aucun de ces angles ne se calcule.\n\nAutre piège : accuser le vent trop vite. Avant de corriger, comparer le conservateur de cap au compas. Décalé de 4°, il écarte l’avion de 4° sans que le vent ait changé. On le recale, puis on ne corrige que de l’angle de fermeture.\n\n**À retenir**\n\n- Erreur : distance parcourue. Fermeture : distance restante.\n- Erreur seule : trajectoire parallèle. Erreur + fermeture : vers le point d’arrivée.\n- Double angle pendant la même durée, puis retour de la moitié.",
+      "content_en": "A track deviation noticed early is corrected with a few degrees. The **1 in 60 rule** turns a lateral distance into an angle, mentally.\n\n### The rule\n\nAt 60 NM, a lateral deviation of 1 NM corresponds to an angle of about 1°. Hence two angles:\n\n- **track error angle** = 60 × deviation ÷ distance **flown**: how far the track followed departs from the planned track;\n- **closing angle** = 60 × deviation ÷ distance **to go**: how much convergence is needed to end up at the destination point.\n\nThe rule remains good up to about 20°.\n\n### Rejoining at the destination point\n\n- Correcting the heading by the track error angle alone makes the path **parallel** to the planned track: the deviation no longer grows, but it remains.\n- Adding the closing angle makes the path converge on the destination point.\n\n**Total correction = track error angle + closing angle**, on the side opposite the deviation.\n\nExample: 90 NM leg, heading 200°. After 30 NM, the aeroplane is 2 NM to the right. Error: 60 × 2 ÷ 30 = 4°. Closing: 60 × 2 ÷ 60 = 2°. Correction: 6° to the left, so heading 194°.\n\n### The double angle method\n\nTo regain the planned track, rather than just the destination point:\n\n1. correct by **twice** the track error angle, for the same time as already flown;\n2. once on the track, turn back by half. The final heading remains corrected by the track error angle once, which compensates for the wind.\n\nExample: after 10 min on heading 150°, the aeroplane has deviated 4° to the left. Heading 158° for 10 min, then 154°. Resuming 150° would start the drift again.\n\n### Cutting the track\n\nTo rejoin a nearby track quickly, it can be cut at 30°. The distance to fly is then twice the deviation, because the sine of 30° is 0.5. A deviation of 3 NM is made up in 6 NM, or 4 min at 90 kt.\n\nCommon trap: correcting at random without measuring. Without a distance and a time noted on the log, none of these angles can be calculated.\n\nAnother trap: blaming the wind too soon. Before correcting, compare the heading indicator with the compass. If it is off by 4°, it takes the aeroplane 4° off track although the wind has not changed. Reset it, then correct by the closing angle only.\n\n**Key points**\n\n- Error: distance flown. Closing: distance to go.\n- Error alone: parallel path. Error + closing: towards the destination point.\n- Double angle for the same time, then back by half.",
       "difficulty": "intermediate",
       "tags": [
+        "navigation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Erreur de route et interception"
+      "syllabus_items": [
+        "NAV.11"
+      ],
+      "learning_objective": "Corriger une route : la règle du 1/60",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_NAV_009_C01",
-      "concept_title": "Vecteurs et conventions",
+      "concept_title": "Trois vecteurs, une même référence",
       "level": 2,
-      "question": "Un vent du 270° vient de…",
-      "question_en": "A wind from 270° comes from…",
+      "question": "Dans le triangle des vitesses présenté en annexe, que représente le vecteur 2, et de quel côté l’avion dérive-t-il ?\n\n![Annexe : triangle des vitesses, trois vecteurs numérotés 1, 2 et 3](/illustrations/quiz-ppl-nav-009-f1.svg)",
+      "question_en": "In the wind triangle shown in the appendix, what does vector 2 represent, and to which side does the aeroplane drift?\n\n![Appendix: wind triangle, three vectors numbered 1, 2 and 3](/illustrations/en/quiz-ppl-nav-009-f1.svg)",
       "options": [
-        "L’ouest",
-        "L’est",
-        "Le nord",
-        "Le sud"
+        "la route et la vitesse sol ; dérive à droite",
+        "le cap et la vitesse propre ; dérive à droite",
+        "la route et la vitesse sol ; dérive à gauche",
+        "le cap et la vitesse propre ; dérive à gauche"
       ],
       "options_en": [
-        "The west",
-        "The east",
-        "The north",
-        "The south"
+        "track and groundspeed; drift to the right",
+        "heading and true airspeed; drift to the right",
+        "track and groundspeed; drift to the left",
+        "heading and true airspeed; drift to the left"
       ],
-      "correct_answer": "L’ouest",
-      "explanation": "La direction météo indique la provenance.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Weather direction indicates origin.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "le cap et la vitesse propre ; dérive à droite",
+      "explanation": "Le vecteur air porte une pointe de flèche, le vecteur sol deux et le vent trois ; le vent part de la pointe du vecteur air. Le vecteur 2 est donc le vecteur air : cap et vitesse propre. Le vecteur sol (1) est à sa droite : l’avion dérive à droite, sous un vent venant de la gauche. Prendre 2 pour la route fait conclure à une dérive à gauche.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The air vector carries one arrowhead, the ground vector two and the wind three; the wind starts at the tip of the air vector. Vector 2 is therefore the air vector: heading and true airspeed. The ground vector (1) lies to its right: the aeroplane drifts to the right, with a wind from the left. Taking 2 for the track leads to the conclusion that the drift is to the left.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 06 01 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C01",
-      "concept_title": "Vecteurs et conventions",
-      "level": 2,
-      "question": "Route au nord, vent de l’ouest : la dérive non corrigée est vers…",
-      "question_en": "Northbound track, westerly wind: uncorrected drift is towards…",
+      "concept_title": "Trois vecteurs, une même référence",
+      "level": 1,
+      "question": "Un vent est annoncé du 230° pour 25 kt. Comment tracer son vecteur dans le triangle des vitesses ?",
+      "question_en": "The wind is given as 230° at 25 kt. How is its vector drawn in the wind triangle?",
       "options": [
-        "L’ouest",
-        "Le nord uniquement",
-        "Le bas",
-        "L’est"
+        "depuis la pointe du vecteur sol, flèche vers le 230°",
+        "depuis la pointe du vecteur air, flèche vers le 230°",
+        "depuis la pointe du vecteur air, flèche vers le 050°",
+        "depuis la pointe du vecteur sol, flèche vers le 050°"
       ],
       "options_en": [
-        "The west",
-        "Only the north",
-        "Downwards",
-        "The east"
+        "from the tip of the ground vector, arrow towards 230°",
+        "from the tip of the air vector, arrow towards 230°",
+        "from the tip of the air vector, arrow towards 050°",
+        "from the tip of the ground vector, arrow towards 050°"
       ],
-      "correct_answer": "L’est",
-      "explanation": "Le vent pousse de l’ouest vers l’est.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Wind pushes from west to east.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "depuis la pointe du vecteur air, flèche vers le 050°",
+      "explanation": "Un vent du 230° vient du 230° et pousse à l’opposé : 230 − 180 = 050°. Comme vecteur air + vecteur vent = vecteur sol, le vent prolonge le vecteur air et aboutit à la pointe du vecteur sol. Diriger la flèche vers le 230° inverse le vent ; la faire partir du vecteur sol inverse l’addition.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "A wind from 230° comes from 230° and pushes the opposite way: 230 − 180 = 050°. Since air vector + wind vector = ground vector, the wind extends the air vector and ends at the tip of the ground vector. Pointing the arrow towards 230° reverses the wind; starting it from the ground vector reverses the addition.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 06 01 (01)",
+      "check": {
+        "expr": "230-180",
+        "value": 50,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C01",
-      "concept_title": "Vecteurs et conventions",
-      "level": 2,
-      "question": "Route souhaitée au nord, vent de l’ouest : vers où corriger le cap pour maintenir la route ?",
-      "question_en": "Desired northbound track, westerly wind: which way should heading be corrected to maintain track?",
+      "concept_title": "Trois vecteurs, une même référence",
+      "level": 1,
+      "question": "Dans le triangle des vitesses, l’angle compris entre le vecteur air et le vecteur sol est :",
+      "question_en": "In the wind triangle, the angle between the air vector and the ground vector is:",
       "options": [
-        "Le sud uniquement",
-        "Aucune correction quelle que soit la force",
-        "L’ouest",
-        "L’est"
+        "l’angle de dérive",
+        "l’angle de fermeture",
+        "l’angle de déclinaison",
+        "l’angle au vent"
       ],
       "options_en": [
-        "Only the south",
-        "No correction regardless of strength",
-        "The west",
-        "The east"
+        "the drift angle",
+        "the closing angle",
+        "the variation angle",
+        "the wind angle"
       ],
-      "correct_answer": "L’ouest",
-      "explanation": "On compense en orientant la vitesse air vers le vent.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Point the air velocity into wind to compensate.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "l’angle de dérive",
+      "explanation": "Le vecteur air donne la direction de l’axe de l’avion, le vecteur sol celle de son déplacement : l’angle entre les deux est la dérive. L’angle au vent se mesure entre la route et la direction du vent. L’angle de fermeture sert à rejoindre un point après un écart de route, et la déclinaison sépare le nord vrai du nord magnétique.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The air vector gives the direction of the aeroplane’s axis, the ground vector that of its movement: the angle between the two is the drift. The wind angle is measured between the track and the direction of the wind. The closing angle is used to rejoin a point after a track deviation, and variation separates true north from magnetic north.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C01",
-      "concept_title": "Vecteurs et conventions",
+      "concept_title": "Trois vecteurs, une même référence",
       "level": 2,
-      "question": "Avant de combiner route, cap et vent, il faut…",
-      "question_en": "Before combining track, heading and wind, you must…",
+      "question": "Un avion vole en air calme au cap vrai 090°, à 110 kt de vitesse propre. Un vent vrai du 180° pour 30 kt s’établit et le pilote garde son cap. Comment évoluent la route suivie et la vitesse sol ?",
+      "question_en": "An aeroplane is flying in calm air on a true heading of 090°, at a true airspeed of 110 kt. A true wind from 180° at 30 kt sets in and the pilot keeps the heading. How do the track followed and the groundspeed change?",
       "options": [
-        "Ignorer la provenance du vent",
-        "Utiliser une référence directionnelle cohérente",
-        "Mélanger vrai et magnétique sans conversion",
-        "Convertir tous les angles en litres"
+        "la route passe à gauche du cap et la vitesse sol diminue",
+        "la route passe à droite du cap et la vitesse sol augmente",
+        "la route passe à gauche du cap et la vitesse sol augmente",
+        "la route passe à droite du cap et la vitesse sol diminue"
       ],
       "options_en": [
-        "Ignore wind origin",
-        "Use a consistent directional reference",
-        "Mix true and magnetic without conversion",
-        "Convert all angles into litres"
+        "the track moves to the left of the heading and groundspeed decreases",
+        "the track moves to the right of the heading and groundspeed increases",
+        "the track moves to the left of the heading and groundspeed increases",
+        "the track moves to the right of the heading and groundspeed decreases"
       ],
-      "correct_answer": "Utiliser une référence directionnelle cohérente",
-      "explanation": "Les vecteurs doivent être exprimés dans le même repère.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Vectors must use the same reference.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "la route passe à gauche du cap et la vitesse sol augmente",
+      "explanation": "Le vent du sud vient de la droite de l’avion et le pousse vers le nord, donc à gauche du cap. Le vecteur vent, perpendiculaire au vecteur air, s’y ajoute et allonge le vecteur sol : environ 114 kt au lieu de 110. La vitesse sol ne diminuerait que si le pilote plaçait le nez dans le vent pour garder la route 090°.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The southerly wind comes from the right of the aeroplane and pushes it north, so to the left of the heading. The wind vector, perpendicular to the air vector, is added to it and lengthens the ground vector: about 114 kt instead of 110. Groundspeed would decrease only if the pilot turned the nose into the wind to keep the 090° track.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
+      "concept_title": "Résoudre le triangle",
       "level": 2,
-      "question": "TAS 100 kt, vent de face 20 kt : vitesse sol ?",
-      "question_en": "TAS 100 kt, headwind 20 kt: groundspeed?",
+      "question": "En vol, un avion tient la route vraie 240° au cap vrai 240°. Sa vitesse propre est de 110 kt et sa vitesse sol de 92 kt. Le vent vrai est proche de :",
+      "question_en": "In flight, an aeroplane holds a true track of 240° on a true heading of 240°. Its true airspeed is 110 kt and its groundspeed 92 kt. The true wind is close to:",
       "options": [
-        "80 kt",
-        "120 kt",
-        "100 kt",
-        "20 kt"
+        "150° pour 18 kt",
+        "060° pour 18 kt",
+        "330° pour 18 kt",
+        "240° pour 18 kt"
       ],
       "options_en": [
-        "80 kt",
-        "120 kt",
-        "100 kt",
-        "20 kt"
+        "150° at 18 kt",
+        "060° at 18 kt",
+        "330° at 18 kt",
+        "240° at 18 kt"
       ],
-      "correct_answer": "80 kt",
-      "explanation": "100 − 20 = 80 kt.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "100 − 20 = 80 kt.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "240° pour 18 kt",
+      "explanation": "Cap et route sont égaux : il n’y a pas de dérive, donc pas de vent traversier. La vitesse sol est inférieure de 110 − 92 = 18 kt à la vitesse propre : le vent est de face et vient du 240°. Un vent du 060° pousserait l’avion et donnerait 128 kt. Des vents du 150° ou du 330°, plein travers, imposeraient de corriger le cap.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "Heading and track are equal: there is no drift, so no crosswind. Groundspeed is 110 − 92 = 18 kt lower than true airspeed: it is a headwind, coming from 240°. A wind from 060° would push the aeroplane along and give 128 kt. Winds from 150° or 330°, directly across, would require a heading correction.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 06 02 (01)",
+      "check": {
+        "expr": "110-92",
+        "value": 18,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
+      "concept_title": "Résoudre le triangle",
       "level": 2,
-      "question": "TAS 100 kt, vent arrière 20 kt : vitesse sol ?",
-      "question_en": "TAS 100 kt, tailwind 20 kt: groundspeed?",
+      "question": "À l’aller, un avion tient la route vraie 070° en volant au cap vrai 061°. Le vent et la vitesse propre ne changent pas. Quel cap vrai prendre au retour, sur la route vraie 250° ?",
+      "question_en": "On the outbound leg, an aeroplane holds a true track of 070° by flying a true heading of 061°. The wind and the true airspeed do not change. Which true heading should be taken on the return, on a true track of 250°?",
       "options": [
-        "80 kt",
-        "100 kt",
-        "20 kt",
-        "120 kt"
+        "268°",
+        "241°",
+        "250°",
+        "259°"
       ],
       "options_en": [
-        "80 kt",
-        "100 kt",
-        "20 kt",
-        "120 kt"
+        "268°",
+        "241°",
+        "250°",
+        "259°"
       ],
-      "correct_answer": "120 kt",
-      "explanation": "100 + 20 = 120 kt.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "100 + 20 = 120 kt.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "259°",
+      "explanation": "À l’aller, le cap est 9° à gauche de la route : le vent vient de la gauche. Au retour, ce même vent vient de la droite et la correction de 9° se prend à droite : 250 + 9 = 259°. Prendre l’inverse du cap aller (061 + 180 = 241°) corrige du mauvais côté. Doubler la correction donne 268°, et 250° ignore le vent.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "Outbound, the heading is 9° to the left of the track: the wind comes from the left. On the return, this same wind comes from the right and the 9° correction is made to the right: 250 + 9 = 259°. Taking the reciprocal of the outbound heading (061 + 180 = 241°) corrects on the wrong side. Doubling the correction gives 268°, and 250° ignores the wind.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+      ],
+      "check": {
+        "expr": "250+(70-61)",
+        "value": 259,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
+      "concept_title": "Résoudre le triangle",
       "level": 2,
-      "question": "Route 000°, TAS 100 kt, vent du 270°/20 kt : cap vrai approché ?",
-      "question_en": "Track 000°, TAS 100 kt, wind 270°/20 kt: approximate true heading?",
+      "question": "Un avion doit suivre la route vraie 000° à 100 kt de vitesse propre. Le vent vrai est du 270° pour 20 kt. Le cap vrai à prendre est proche de :",
+      "question_en": "An aeroplane has to follow a true track of 000° at a true airspeed of 100 kt. The true wind is from 270° at 20 kt. The true heading to take is close to:",
       "options": [
-        "090°",
-        "180°",
         "348,5°",
+        "020,0°",
+        "340,0°",
         "011,5°"
       ],
       "options_en": [
-        "090°",
-        "180°",
         "348.5°",
+        "020.0°",
+        "340.0°",
         "011.5°"
       ],
       "correct_answer": "348,5°",
-      "explanation": "La correction est 11,5° à gauche : 360 − 11,5 = 348,5°.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Correction is 11.5° left: 360 − 11.5 = 348.5°.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "explanation": "Le vent d’ouest est perpendiculaire à la route et vient de la gauche : le nez se place à gauche. Sinus de l’angle de correction : 20 ÷ 100 = 0,2, soit 11,5°. Cap vrai : 360 − 11,5 = 348,5°. De tête, 0,6 × 20 = 12° donne presque la même valeur. Le 011,5° corrige du côté opposé au vent. Le 340,0° prend les 20 kt de vent pour 20° de correction, et le 020,0° cumule les deux erreurs.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The westerly wind is perpendicular to the track and comes from the left: the nose is placed to the left. Sine of the correction angle: 20 ÷ 100 = 0.2, or 11.5°. True heading: 360 − 11.5 = 348.5°. Mentally, 0.6 × 20 = 12° gives almost the same value. 011.5° corrects away from the wind. 340.0° takes the 20 kt of wind for a 20° correction, and 020.0° combines the two errors.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+      ],
+      "check": {
+        "expr": "360-degrees(asin(20/100))",
+        "value": 348.5,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
+      "concept_title": "Résoudre le triangle",
       "level": 2,
-      "question": "Route vraie 000°, TAS 100 kt, vent du 270° vrai à 20 kt, dérive corrigée : vitesse sol approchée ?",
-      "question_en": "True track 000°, TAS 100 kt, wind from 270° true at 20 kt, drift corrected: approximate groundspeed?",
+      "question": "Un avion tient la route vraie 000° à 110 kt de vitesse propre, dérive corrigée. Le vent vrai est du 270° pour 50 kt. La vitesse sol est proche de :",
+      "question_en": "An aeroplane holds a true track of 000° at a true airspeed of 110 kt, with the drift corrected. The true wind is from 270° at 50 kt. The groundspeed is close to:",
       "options": [
-        "20 kt",
         "98 kt",
-        "120 kt",
-        "80 kt"
+        "110 kt",
+        "121 kt",
+        "60 kt"
       ],
       "options_en": [
-        "20 kt",
         "98 kt",
-        "120 kt",
-        "80 kt"
+        "110 kt",
+        "121 kt",
+        "60 kt"
       ],
       "correct_answer": "98 kt",
-      "explanation": "√(100² − 20²) ≈ 98 kt.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "√(100² − 20²) ≈ 98 kt.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "explanation": "Pour garder la route, le nez est placé dans le vent : une partie de la vitesse propre sert à compenser les 50 kt de travers. Il reste le long de la route la racine carrée de 110 × 110 − 50 × 50, soit environ 98 kt. Répondre 110 kt oublie cette part, et retrancher tout le vent, comme s’il était de face, donne 60 kt. Additionner les carrés donne 121 kt : c’est la vitesse sol d’un avion qui garde le cap 000° et se laisse dériver.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "To hold the track, the nose is turned into the wind: part of the true airspeed is used to offset the 50 kt of crosswind. What is left along the track is the square root of 110 × 110 − 50 × 50, or about 98 kt. Answering 110 kt forgets this part, and subtracting all the wind, as if it were a headwind, gives 60 kt. Adding the squares gives 121 kt: that is the groundspeed of an aeroplane that keeps heading 000° and lets itself drift.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+      ],
+      "check": {
+        "expr": "sqrt(110**2-50**2)",
+        "value": 98,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
-      "level": 2,
-      "question": "Route au nord, TAS 100 kt, vent du 270° à 20 kt : pourquoi ne pas soustraire simplement 20 kt au TAS ?",
-      "question_en": "Northbound track, TAS 100 kt, wind from 270° at 20 kt: why not simply subtract 20 kt from TAS?",
+      "concept_title": "Résoudre le triangle",
+      "level": 3,
+      "question": "Route vraie 040°, vitesse propre 110 kt, vent vrai du 100° pour 30 kt. Le cap vrai et la vitesse sol sont proches de :",
+      "question_en": "True track 040°, true airspeed 110 kt, true wind from 100° at 30 kt. The true heading and the groundspeed are close to:",
       "options": [
-        "Le vent et la vitesse air ne sont pas colinéaires",
-        "Le vent n’a aucun effet",
-        "Le TAS est une distance",
-        "Le cap ne compte jamais"
+        "cap 026°, vitesse sol 122 kt",
+        "cap 054°, vitesse sol 92 kt",
+        "cap 026°, vitesse sol 92 kt",
+        "cap 054°, vitesse sol 122 kt"
       ],
       "options_en": [
-        "Wind and air velocity are not collinear",
-        "Wind has no effect",
-        "TAS is a distance",
-        "Heading never matters"
+        "heading 026°, groundspeed 122 kt",
+        "heading 054°, groundspeed 92 kt",
+        "heading 026°, groundspeed 92 kt",
+        "heading 054°, groundspeed 122 kt"
       ],
-      "correct_answer": "Le vent et la vitesse air ne sont pas colinéaires",
-      "explanation": "Le calcul est vectoriel, pas une simple différence de modules.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "The calculation is vector addition, not simple subtraction of magnitudes.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "cap 054°, vitesse sol 92 kt",
+      "explanation": "L’angle au vent est de 60° et le vent vient de l’avant droit. Sinus de la dérive : 30 × 0,87 ÷ 110 = 0,24, soit 14° ; cap 040 + 14 = 054°. Vitesse sol : 110 × 0,97 − 30 × 0,5 = 107 − 15 = 92 kt. Corriger à gauche donne 026°. Ajouter le vent effectif au lieu de le retrancher donne 122 kt.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The wind angle is 60° and the wind comes from the front right. Sine of the drift: 30 × 0.87 ÷ 110 = 0.24, or 14°; heading 040 + 14 = 054°. Groundspeed: 110 × 0.97 − 30 × 0.5 = 107 − 15 = 92 kt. Correcting to the left gives 026°. Adding the effective wind instead of subtracting it gives 122 kt.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 06 02 (01)",
+      "check": {
+        "expr": "40+degrees(asin(30*sin(radians(100-40))/110))",
+        "value": 54,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C02",
-      "concept_title": "Triangle chiffré",
-      "level": 2,
-      "question": "À 80 kt sol, combien de temps pour 40 NM ?",
-      "question_en": "At 80 kt groundspeed, how long for 40 NM?",
+      "concept_title": "Résoudre le triangle",
+      "level": 3,
+      "question": "En croisière à 100 kt de vitesse propre au cap vrai 095°, un pilote mesure une route vraie de 085° et une vitesse sol de 100 kt. Le vent vrai est proche de :",
+      "question_en": "In cruise at a true airspeed of 100 kt on a true heading of 095°, a pilot measures a true track of 085° and a groundspeed of 100 kt. The true wind is close to:",
       "options": [
-        "20 min",
-        "40 min",
-        "60 min",
-        "30 min"
+        "180° pour 10 kt",
+        "360° pour 10 kt",
+        "180° pour 17 kt",
+        "360° pour 17 kt"
       ],
       "options_en": [
-        "20 min",
-        "40 min",
-        "60 min",
-        "30 min"
+        "180° at 10 kt",
+        "360° at 10 kt",
+        "180° at 17 kt",
+        "360° at 17 kt"
       ],
-      "correct_answer": "30 min",
-      "explanation": "60 × 40 / 80 = 30 minutes.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "60 × 40 / 80 = 30 minutes.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "180° pour 17 kt",
+      "explanation": "La route est 10° à gauche du cap : le vent vient de la droite, donc du sud. Vitesse sol et vitesse propre étant égales, il est presque perpendiculaire à la trajectoire : du 180°. Sa force vaut dérive ÷ facteur de base, 10 ÷ 0,6 ≈ 17 kt. Répondre 10 kt confond degrés de dérive et nœuds ; 360° est la direction vers laquelle ce vent souffle.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The track is 10° to the left of the heading: the wind comes from the right, so from the south. As groundspeed and true airspeed are equal, it is almost perpendicular to the path: from 180°. Its strength is drift ÷ base factor, 10 ÷ 0.6 ≈ 17 kt. Answering 10 kt confuses degrees of drift with knots; 360° is the direction this wind blows towards.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 06 02 (01)",
+      "check": {
+        "expr": "2*100*sin(radians((95-85)/2))",
+        "value": 17,
+        "tol": 0.6
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "concept_title": "Erreur de route et interception",
-      "level": 2,
-      "question": "Écart de 2 NM après 30 NM : erreur approximative ?",
-      "question_en": "2 NM displacement after 30 NM: approximate track error?",
+      "concept_title": "Corriger une route : la règle du 1/60",
+      "level": 1,
+      "question": "Un tronçon mesure 60 NM. Après 20 NM, l’avion se trouve 2 NM à gauche de la route prévue. D’après la règle du 1/60, l’angle d’erreur de route est de :",
+      "question_en": "A leg is 60 NM long. After 20 NM, the aeroplane is 2 NM to the left of the planned track. By the 1 in 60 rule, the track error angle is:",
       "options": [
-        "15°",
-        "60°",
-        "4°",
-        "2°"
+        "3°",
+        "2°",
+        "6°",
+        "9°"
       ],
       "options_en": [
-        "15°",
-        "60°",
-        "4°",
-        "2°"
+        "3°",
+        "2°",
+        "6°",
+        "9°"
       ],
-      "correct_answer": "4°",
-      "explanation": "60 × 2 / 30 = 4°.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "60 × 2 / 30 = 4°.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "6°",
+      "explanation": "Angle d’erreur = 60 × écart ÷ distance parcourue = 60 × 2 ÷ 20 = 6°. Employer les 40 NM restants donne 3°, qui est l’angle de fermeture. Employer la longueur totale du tronçon donne 2°. Les 9° sont la somme de l’erreur et de la fermeture, c’est-à-dire la correction de cap à faire pour rejoindre le point d’arrivée.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "Track error angle = 60 × deviation ÷ distance flown = 60 × 2 ÷ 20 = 6°. Using the remaining 40 NM gives 3°, which is the closing angle. Using the total length of the leg gives 2°. The 9° is the sum of error and closing angles, that is, the heading correction needed to rejoin at the destination point.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (06)",
+      "check": {
+        "expr": "60*2/20",
+        "value": 6,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "concept_title": "Erreur de route et interception",
-      "level": 2,
-      "question": "Le contrôle visuel confirme un écart à droite de la route prévue. Vers où corriger pour le réduire ?",
-      "question_en": "Visual cross-check confirms displacement to the right of planned track. Which way should you correct to reduce it?",
+      "concept_title": "Corriger une route : la règle du 1/60",
+      "level": 3,
+      "question": "Sur un tronçon de 75 NM, un avion vole au cap 140°. Après 45 NM, il se trouve 3 NM à droite de la route prévue. Quel cap prendre pour rejoindre directement le point d’arrivée ?",
+      "question_en": "On a 75 NM leg, an aeroplane is flying a heading of 140°. After 45 NM, it is 3 NM to the right of the planned track. Which heading should be taken to go directly to the destination point?",
       "options": [
-        "Uniquement monter",
-        "Gauche",
-        "Droite",
-        "Aucune"
+        "136°",
+        "130°",
+        "150°",
+        "134°"
       ],
       "options_en": [
-        "Only climb",
-        "Left",
-        "Right",
-        "None"
+        "136°",
+        "130°",
+        "150°",
+        "134°"
       ],
-      "correct_answer": "Gauche",
-      "explanation": "Corriger vers la route, donc à gauche dans cet exemple.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Correct towards track, left in this example.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "130°",
+      "explanation": "Angle d’erreur : 60 × 3 ÷ 45 = 4°. Il reste 30 NM : angle de fermeture 60 × 3 ÷ 30 = 6°. Correction totale 4 + 6 = 10°, vers la gauche puisque l’avion est à droite : 140 − 10 = 130°. Corriger la seule erreur donne 136°, une trajectoire parallèle ; la seule fermeture donne 134°. Corriger vers la droite donne 150° et accroît l’écart.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "Track error angle: 60 × 3 ÷ 45 = 4°. There are 30 NM to go: closing angle 60 × 3 ÷ 30 = 6°. Total correction 4 + 6 = 10°, to the left since the aeroplane is to the right: 140 − 10 = 130°. Correcting the error alone gives 136°, a parallel path; the closing angle alone gives 134°. Correcting to the right gives 150° and increases the deviation.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (05)",
+      "check": {
+        "expr": "140-60*3/45-60*3/(75-45)",
+        "value": 130,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "concept_title": "Erreur de route et interception",
+      "concept_title": "Corriger une route : la règle du 1/60",
       "level": 2,
-      "question": "Corriger seulement l’erreur de route de 4° permet surtout de…",
-      "question_en": "Correcting only the 4° track error mainly…",
+      "question": "Après 12 min au cap 100°, un avion s’est écarté de 3° à droite de sa route. Le pilote applique la méthode du double angle. Quels caps suit-il ?",
+      "question_en": "After 12 min on heading 100°, an aeroplane has deviated 3° to the right of its track. The pilot applies the double angle method. Which headings are flown?",
       "options": [
-        "Limiter la divergence future",
-        "Rejoindre instantanément la route",
-        "Supprimer le vent",
-        "Doubler la vitesse sol"
+        "094° pendant 12 min, puis 097°",
+        "094° pendant 12 min, puis 100°",
+        "097° pendant 12 min, puis 100°",
+        "106° pendant 12 min, puis 103°"
       ],
       "options_en": [
-        "Limits further divergence",
-        "Instantly regains track",
-        "Eliminates wind",
-        "Doubles groundspeed"
+        "094° for 12 min, then 097°",
+        "094° for 12 min, then 100°",
+        "097° for 12 min, then 100°",
+        "106° for 12 min, then 103°"
       ],
-      "correct_answer": "Limiter la divergence future",
-      "explanation": "Il reste un écart latéral à résorber avec un angle de fermeture.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "A lateral displacement remains and needs a closing angle.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "094° pendant 12 min, puis 097°",
+      "explanation": "L’avion est à droite : on corrige à gauche du double de l’angle, 100 − 6 = 094°, pendant la même durée, 12 min, pour revenir sur la route. On garde ensuite la moitié de la correction, 100 − 3 = 097°, qui compense le vent. Reprendre 100° ferait recommencer la dérive, et corriger de 3° seulement laisserait l’avion parallèle à la route. Le 106° l’en éloignerait.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The aeroplane is to the right: the heading is corrected to the left by twice the angle, 100 − 6 = 094°, for the same time, 12 min, to regain the track. Half the correction is then kept, 100 − 3 = 097°, which compensates for the wind. Resuming 100° would start the drift again, and correcting by only 3° would leave the aeroplane parallel to the track. 106° would take it further away.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (05)",
+      "check": {
+        "expr": "100-2*3",
+        "value": 94,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "concept_title": "Erreur de route et interception",
-      "level": 2,
-      "question": "Écart 2 NM, point à rejoindre 30 NM devant : angle de fermeture approché ?",
-      "question_en": "2 NM displacement, target 30 NM ahead: approximate closing angle?",
+      "concept_title": "Corriger une route : la règle du 1/60",
+      "level": 1,
+      "question": "Un avion s’est écarté peu à peu de sa route. Le pilote corrige son cap de l’angle d’erreur de route, sans rien ajouter. Le vent ne changeant pas, sa nouvelle trajectoire sera :",
+      "question_en": "An aeroplane has gradually deviated from its track. The pilot corrects the heading by the track error angle, adding nothing more. If the wind does not change, the new path will be:",
       "options": [
-        "30°",
-        "60°",
-        "0°",
-        "4°"
+        "confondue avec la route prévue, dès le changement de cap",
+        "parallèle à la route prévue, avec un écart constant",
+        "convergente vers la route prévue, jusqu’à l’arrivée",
+        "divergente de la route prévue, mais plus lentement"
       ],
       "options_en": [
-        "30°",
-        "60°",
-        "0°",
-        "4°"
+        "on the planned track itself, as soon as the heading changes",
+        "parallel to the planned track, with a constant deviation",
+        "converging on the planned track, as far as the destination",
+        "diverging from the planned track, but more slowly"
       ],
-      "correct_answer": "4°",
-      "explanation": "60 × 2 / 30 = 4° de fermeture.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "60 × 2 / 30 = 4° closing angle.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "correct_answer": "parallèle à la route prévue, avec un écart constant",
+      "explanation": "L’angle d’erreur est la part de dérive que le cap ne compensait pas. La corriger redonne à l’avion la bonne direction, mais depuis sa position décalée : il vole donc parallèlement à la route prévue. Pour converger vers le point d’arrivée, il faut ajouter l’angle de fermeture ; pour revenir sur la route, doubler l’angle d’erreur pendant un temps égal.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The track error angle is the part of the drift that the heading did not compensate for. Correcting it gives the aeroplane the right direction again, but from its offset position: it therefore flies parallel to the planned track. To converge on the destination point, the closing angle must be added; to regain the track, the error angle is doubled for an equal time.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (05)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_009_C03",
-      "concept_title": "Erreur de route et interception",
-      "level": 2,
-      "question": "Erreur 4° et fermeture 4° vers la gauche : correction totale initiale ?",
-      "question_en": "4° error and 4° closing angle to the left: initial total correction?",
+      "concept_title": "Corriger une route : la règle du 1/60",
+      "level": 1,
+      "question": "Un avion se trouve à droite de la route prévue. L’angle d’erreur de route est de 4° et l’angle de fermeture de 4°. Quelle correction de cap le mène directement au point d’arrivée ?",
+      "question_en": "An aeroplane is to the right of the planned track. The track error angle is 4° and the closing angle is 4°. Which heading correction takes it directly to the destination point?",
       "options": [
-        "0°",
-        "16° droite",
-        "8° gauche",
-        "4° droite"
+        "4° gauche",
+        "8° droite",
+        "4° droite",
+        "8° gauche"
       ],
       "options_en": [
-        "0°",
-        "16° right",
-        "8° left",
-        "4° right"
+        "4° left",
+        "8° right",
+        "4° right",
+        "8° left"
       ],
       "correct_answer": "8° gauche",
-      "explanation": "Ajouter maintien et fermeture : 4 + 4 = 8° gauche.\n\n![Vent, cap et correction de route](/illustrations/ppl-nav-009.svg)",
-      "explanation_en": "Add maintaining and closing corrections: 4 + 4 = 8° left.\n\n![PPL_NAV_009](/illustrations/en/ppl-nav-009.svg)",
+      "explanation": "L’avion est à droite de la route : la correction se prend à gauche. L’angle d’erreur rend la trajectoire parallèle à la route prévue, l’angle de fermeture la fait converger vers le point d’arrivée. Les deux s’ajoutent : 4 + 4 = 8°. S’arrêter à 4° à gauche garde l’écart constant, sans jamais rejoindre le point. Corriger à droite, de 4° ou de 8°, éloignerait encore l’avion de sa route.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The aeroplane is to the right of the track: the correction is made to the left. The track error angle makes the path parallel to the planned track, the closing angle makes it converge on the destination point. The two add up: 4 + 4 = 8°. Stopping at 4° to the left keeps the deviation constant, without ever reaching the point. Correcting to the right, by 4° or by 8°, would take the aeroplane even further from its track.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (05)",
+      "check": {
+        "expr": "4+4",
+        "value": 8,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_009_C03",
+      "concept_title": "Corriger une route : la règle du 1/60",
+      "level": 2,
+      "question": "Après 30 NM, un avion se trouve 3 NM à gauche de la route prévue. Avant toute correction, quelle vérification peut révéler que le vent n’est pas en cause ?",
+      "question_en": "After 30 NM, an aeroplane is 3 NM to the left of the planned track. Before making any correction, which check may reveal that the wind is not the cause?",
+      "options": [
+        "comparer la montre à l’heure prévue",
+        "comparer l’altimètre au QNH du moment",
+        "comparer le débit de carburant au débit prévu",
+        "comparer le conservateur de cap au compas"
+      ],
+      "options_en": [
+        "comparing the clock with the planned time",
+        "comparing the altimeter with the current QNH",
+        "comparing the fuel flow with the planned flow",
+        "comparing the heading indicator with the compass"
+      ],
+      "correct_answer": "comparer le conservateur de cap au compas",
+      "explanation": "L’erreur de route est de 60 × 3 ÷ 30 = 6° : un conservateur de cap décalé de 6° suffit à la produire, même avec le vent prévu. Il se recale sur le compas, en vol stabilisé. Le calage de l’altimètre agit sur l’altitude, la montre renseigne sur la vitesse sol et le débit sur l’autonomie : aucun n’explique un écart latéral.\n\n![Triangle des vitesses : vecteur air au cap 130° pour 90 kt, vent du 180° pour 18 kt, vecteur sol sur la route 120° pour 80 kt, dérive de 10° à gauche.](/illustrations/ppl-nav-009.svg)",
+      "explanation_en": "The track error is 60 × 3 ÷ 30 = 6°: a heading indicator that is off by 6° is enough to cause it, even with the forecast wind. It is reset to the compass in steady flight. The altimeter setting affects altitude, the clock gives information about groundspeed and the fuel flow about endurance: none explains a lateral deviation.\n\n![Wind triangle: air vector on heading 130° at 90 kt, wind from 180° at 18 kt, ground vector on track 120° at 80 kt, 10° of drift to the left.](/illustrations/en/ppl-nav-009.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-nav-009-f1.svg",
+      "alt": "Annexe : triangle des vitesses, trois vecteurs numérotés 1, 2 et 3",
+      "alt_en": "Appendix: wind triangle, three vectors numbered 1, 2 and 3",
+      "kind": "triangle",
+      "params": {
+        "track": 70,
+        "heading": 55,
+        "wind_from": 340,
+        "tas": 100
+      }
     }
   ]
 }

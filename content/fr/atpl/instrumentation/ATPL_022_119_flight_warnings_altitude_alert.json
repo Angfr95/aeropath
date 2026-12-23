@@ -1,0 +1,808 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_119",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Alarmes, alerte d’altitude et radioaltimètre",
+    "chapter_title_en": "Flight warnings, altitude alert and radio altimeter",
+    "learning_objective": "Reconnaître le degré d’urgence d’une alarme, y réagir dans le bon ordre et savoir ce que valent l’alerte d’altitude et le radioaltimètre.",
+    "learning_objective_en": "Recognise how urgent an alert is, respond in the right order, and know what the altitude alert and the radio altimeter are worth.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 19,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "OACI — Annexe 6, partie 1 : exploitation des aéronefs",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Annexe 10, volume V : fréquences aéronautiques",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/7q9ZD3WSJVtX/an10_v5_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-119.svg",
+      "alt": "Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste",
+      "alt_en": "Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway",
+      "title": "Le radioaltimètre mesure jusqu’au sol, pas jusqu’à la piste",
+      "title_en": "The radio altimeter measures to the ground, not to the runway",
+      "subtitle": "Même altitude au QNH, trois hauteurs différentes",
+      "subtitle_en": "Same altitude on QNH, three different heights"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "title_en": "Three alert levels, three ways of warning",
+      "content": "![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)\n\nUn avion de ligne surveille des centaines de paramètres. Aucun équipage ne peut les regarder tous. Le **système d’alarme** (FWS, flight warning system) les surveille à sa place et trie : la couleur et le son disent d’abord **à quelle vitesse** il faut réagir, le message dit ensuite **de quoi** il s’agit.\n\n### Les trois niveaux\n\n| Niveau | Couleur | Son | Ce que l’on attend de l’équipage |\n|---|---|---|---|\n| **Alarme** (master warning) | rouge | continu ou répété, jusqu’à l’acquittement | agir immédiatement |\n| **Mise en garde** (master caution) | ambre ou jaune | bref, pour attirer l’attention | en prendre connaissance tout de suite, agir ensuite |\n| **Information** (advisory) | une autre couleur, souvent cyan ou blanc | aucun | savoir, surveiller |\n\nPourquoi ces choix ? Un son continu ne peut pas être ignoré : il est réservé au danger immédiat. Un coup de gong unique fait lever les yeux sans gêner la réflexion. Un message sans son laisse l’équipage finir ce qu’il fait.\n\nLe **vert** n’est pas une couleur d’information au sens de ce classement : il indique un fonctionnement normal ou sûr, par exemple le train verrouillé sorti.\n\n### Où regarder\n- Les voyants **master warning** et **master caution** sont **devant chaque pilote**, en haut de la planche de bord, donc dans le champ de vision normal. Ils disent « il se passe quelque chose », pas quoi.\n- Le **message détaillé** est sur l’écran central d’alarmes ou, sur un avion plus simple, sur un panneau de voyants.\n- L’**information** n’allume aucun voyant principal : on la trouve sur l’écran central ou sur le panneau du système concerné.\n\n### Exemples typiques\n- **Alarme** : incendie d’un moteur ou d’une soute, altitude cabine excessive, configuration incorrecte à la mise en poussée du décollage.\n- **Mise en garde** : une génératrice sur deux perdue, basse pression d’une pompe hydraulique, surchauffe d’un équipement. Le système restant assure le vol, mais une marge a disparu.\n- **Information** : vanne d’intercommunication carburant ouverte par l’équipage, groupe auxiliaire de puissance en marche, paramètre qui dérive sans avoir atteint sa limite.\n\nPiège : c’est la **conséquence** qui fixe le niveau, pas la taille de la pièce en panne. Une génératrice est un gros équipement ; tant que l’autre suffit, sa perte est une mise en garde.\n\n**À retenir**\n\n- Rouge et son continu : danger, action immédiate.\n- Ambre ou jaune et son bref : prendre connaissance, agir ensuite.\n- Information : ni rouge, ni ambre, ni jaune, ni vert, et pas de son.\n- Voyants principaux devant chaque pilote ; détail sur l’écran central.",
+      "content_en": "![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)\n\nAn airliner monitors hundreds of parameters. No crew can watch them all. The **flight warning system** (FWS) watches them instead and sorts them: colour and sound first say **how quickly** to react, then the message says **what** it is about.\n\n### The three levels\n\n| Level | Colour | Sound | What the crew is expected to do |\n|---|---|---|---|\n| **Master warning** | red | continuous or repeated, until acknowledged | act immediately |\n| **Master caution** | amber or yellow | short, an attention-getter | be aware at once, act afterwards |\n| **Advisory** | another colour, often cyan or white | none | know, monitor |\n\nWhy these choices? A continuous sound cannot be ignored: it is reserved for immediate danger. A single chime makes the crew look up without disturbing their thinking. A silent message lets the crew finish what they are doing.\n\n**Green** is not an advisory colour in this classification: it shows normal or safe operation, for example gear down and locked.\n\n### Where to look\n- The **master warning** and **master caution** lights are **in front of each pilot**, at the top of the instrument panel, and so in the normal field of view. They say “something is happening”, not what.\n- The **detailed message** is on the central alerting display or, on a simpler aeroplane, on an annunciator panel.\n- An **advisory** lights no master light: it is found on the central display or on the panel of the system concerned.\n\n### Typical examples\n- **Warning**: engine or hold fire, excessive cabin altitude, incorrect configuration when take-off thrust is set.\n- **Caution**: one generator out of two lost, low pressure of one hydraulic pump, overheating of a unit. The remaining system supports the flight, but a margin has gone.\n- **Advisory**: fuel crossfeed valve opened by the crew, auxiliary power unit running, a parameter drifting without having reached its limit.\n\nTrap: the **consequence** sets the level, not the size of the failed part. A generator is a large unit; as long as the other one is sufficient, losing it is a caution.\n\n**Remember**\n\n- Red and continuous sound: danger, immediate action.\n- Amber or yellow and short sound: be aware, act afterwards.\n- Advisory: neither red, amber, yellow nor green, and no sound.\n- Master lights in front of each pilot; details on the central display.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.02.01.01",
+        "022.12.02.01.02",
+        "022.12.02.01.03",
+        "022.12.02.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.01, 022.12.02.01.02, 022.12.02.01.03, 022.12.02.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_119_C02",
+      "title": "Réagir à une alarme : l’avion d’abord",
+      "title_en": "Responding to an alert: fly the aeroplane first",
+      "content": "Une alarme provoque un réflexe : toucher quelque chose. C’est ainsi que des équipages ont coupé le moteur qui fonctionnait. Une suite d’étapes fixes protège contre ce réflexe.\n\n### Les étapes\n1. **Piloter.** Un pilote garde la trajectoire et la vitesse. Cela ne s’interrompt pas pour la panne.\n2. **Acquitter** (acknowledge) : annoncer l’alarme, puis appuyer sur le voyant principal. Cet appui **coupe le son**, éteint le voyant et **réarme** le système, qui pourra signaler une panne suivante.\n3. **Identifier** : lire le message sur l’écran central et le confirmer par un instrument du système concerné.\n4. **Appliquer la procédure** : actions de mémoire s’il y en a, puis liste de vérification (checklist), l’un lit, l’autre exécute et confirme.\n\n### Ce que l’acquittement ne fait pas\nIl **ne traite pas la panne** et n’efface pas le message : celui-ci reste affiché tant que le défaut dure. Le voyant est éteint, l’avion est toujours en panne.\n\nPourquoi couper le son si vite ? Il couvre la radio et les échanges de l’équipage, et un son qui dure masquerait une deuxième alarme.\n\nCertaines alarmes ne se coupent pas ainsi : celles de décrochage ou de survitesse durent tant que la situation dure. On les fait taire en corrigeant la trajectoire.\n\n**À retenir**\n\n- Ordre : piloter, acquitter, identifier, appliquer la procédure.\n- L’appui coupe le son et réarme ; le message reste.\n- Ne jamais agir sur un organe avant d’avoir identifié la panne.",
+      "content_en": "An alert triggers a reflex: touch something. That is how crews have shut down the engine that was working. A fixed sequence protects against this reflex.\n\n### The steps\n1. **Fly.** One pilot keeps the flight path and the speed. This does not stop because of the failure.\n2. **Acknowledge**: call out the alert, then press the master light. This **silences the sound**, puts out the light and **re-arms** the system, which can then signal a further failure.\n3. **Identify**: read the message on the central display and confirm it with an instrument of the system concerned.\n4. **Apply the procedure**: memory items if there are any, then the checklist, one pilot reading, the other acting and confirming.\n\n### What acknowledging does not do\nIt **does not deal with the failure** and does not erase the message, which stays displayed as long as the fault lasts. The light is out, the aeroplane still has a failure.\n\nWhy silence the sound so quickly? It covers the radio and the crew’s exchanges, and a sound that goes on would mask a second alert.\n\nSome alerts cannot be silenced this way: stall and overspeed warnings last as long as the situation lasts. They are silenced by correcting the flight path.\n\n**Remember**\n\n- Order: fly, acknowledge, identify, apply the procedure.\n- Pressing the light silences the sound and re-arms; the message stays.\n- Never operate a control before the failure has been identified.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.02.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_119_C03",
+      "title": "L’alerte d’altitude",
+      "title_en": "The altitude alert system",
+      "content": "Dépasser de 400 ft le niveau autorisé (level bust), c’est entrer dans la marge qui sépare du trafic voisin. L’**alerte d’altitude** (altitude alert) attire l’attention à deux moments : avant d’arriver, et si l’on s’écarte.\n\n### Sa fonction\nLe pilote affiche l’altitude autorisée au panneau de sélection. Le système la compare à l’altitude **barométrique** de l’avion. La règle européenne de transport aérien (CAT.IDE.A.140) demande :\n- une alerte à **l’approche** de l’altitude présélectionnée ;\n- une alerte, **au moins sonore**, quand l’avion **s’en écarte**.\n\n### Affichages et seuils\n- Instrument séparé : une fenêtre avec l’altitude choisie, un voyant ambre et une tonalité.\n- Écran de vol principal (PFD) : la valeur choisie s’encadre ou clignote, et change de couleur en cas d’écart.\n\nLes seuils dépendent de l’avion. Ordre de grandeur : l’alerte d’approche commence environ **900 à 1 000 ft** avant l’altitude et s’arrête 200 à 300 ft avant ; l’alerte d’écart se déclenche au-delà de **200 à 300 ft**.\n\n### Exemple\nUn avion monte à 1 200 ft/min. L’alerte commence 900 ft avant l’altitude choisie et s’arrête 300 ft avant. Elle dure le temps de parcourir 900 − 300 = 600 ft, soit 600 ÷ 1 200 = 0,5 min, ou **30 s**. À 2 400 ft/min, il ne resterait que 15 s : une forte vitesse verticale réduit la durée de l’avertissement.\n\n### Ses limites\n- Il **avertit**, il ne pilote pas. La mise en palier est le travail du pilote automatique, ou du pilote.\n- Il ignore le relief : il compare deux altitudes, il ne mesure pas la hauteur.\n- Il ne voit ni une altitude mal affichée, ni un calage altimétrique faux.\n- Il est souvent neutralisé en approche, quand l’alignement de descente est capturé ou l’avion en configuration d’atterrissage, car on quitte volontairement l’altitude affichée.\n\nPiège humain : attendre le signal au lieu de surveiller l’altimètre. On annonce soi-même les 1 000 derniers pieds, **avant** l’alerte.\n\n**À retenir**\n\n- Deux alertes : approche, puis écart.\n- Référence : l’altitude choisie et l’altitude barométrique, pas le sol.\n- C’est un secours pour l’attention, pas le moyen principal de surveiller.",
+      "content_en": "Going 400 ft beyond the cleared level (a level bust) means entering the margin that separates you from neighbouring traffic. The **altitude alert** system draws attention at two moments: before arriving, and if the aeroplane deviates.\n\n### Its function\nThe pilot sets the cleared altitude on the selection panel. The system compares it with the **barometric** altitude of the aeroplane. The European air transport rule (CAT.IDE.A.140) requires:\n- an alert when **approaching** the preselected altitude;\n- an alert, **at least aural**, when the aeroplane **deviates** from it.\n\n### Displays and thresholds\n- Separate instrument: a window with the selected altitude, an amber light and a tone.\n- Primary flight display (PFD): the selected value is boxed or flashes, and changes colour in case of deviation.\n\nThe thresholds depend on the aeroplane. Order of magnitude: the approach alert starts about **900 to 1,000 ft** before the altitude and stops 200 to 300 ft before it; the deviation alert is triggered beyond **200 to 300 ft**.\n\n### Example\nAn aeroplane climbs at 1,200 ft/min. The alert starts 900 ft before the selected altitude and stops 300 ft before it. It lasts for the time needed to cover 900 − 300 = 600 ft, that is 600 ÷ 1,200 = 0.5 min, or **30 s**. At 2,400 ft/min only 15 s would be left: a high vertical speed shortens the alert.\n\n### Its limits\n- It **alerts**, it does not fly. Levelling off is the job of the autopilot, or of the pilot.\n- It ignores terrain: it compares two altitudes, it does not measure height.\n- It detects neither a wrongly selected altitude nor a wrong altimeter setting.\n- It is often inhibited on approach, when the glide path is captured or the aeroplane is in landing configuration, because the selected altitude is left on purpose.\n\nHuman trap: waiting for the signal instead of monitoring the altimeter. The crew itself calls the last 1,000 feet, **before** the alert.\n\n**Remember**\n\n- Two alerts: approach, then deviation.\n- Reference: the selected altitude and the barometric altitude, not the ground.\n- It is a backup for attention, not the main means of monitoring.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.07.01.01",
+        "022.12.07.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.07.01.01, 022.12.07.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_119_C04",
+      "title": "Le radioaltimètre : mesurer la hauteur vraie",
+      "title_en": "The radio altimeter: measuring true height",
+      "content": "À 50 ft du sol, un calage faux de 1 hPa déplace déjà l’altimètre barométrique de près de 30 ft. Pour arrondir ou décider dans le brouillard, il faut mesurer la distance au sol elle-même.\n\n### À quoi il sert\nLe **radioaltimètre** (radio altimeter) mesure la **hauteur au-dessus du terrain situé juste sous l’avion**. Il sert en approche et à l’atterrissage : hauteur de décision (DH) des approches de catégories II et III, arrondi automatique, avertisseur de proximité du sol. Sa mesure ne dépend d’aucun calage.\n\n### Le principe\nUne antenne émet vers le bas dans la bande **4 200 – 4 400 MHz** ; une autre reçoit l’écho.\n- L’onde est continue, mais sa **fréquence varie régulièrement** avec le temps.\n- Pendant l’aller et retour de l’écho, la fréquence émise a changé.\n- L’**écart de fréquence** entre l’onde émise et l’écho reçu au même instant est donc proportionnel au temps de trajet, donc à la **hauteur**.\n\nExemple : la fréquence varie de 10 kHz par microseconde. À 300 m (environ 1 000 ft), l’onde parcourt 600 m en 2 microsecondes : l’écart est de 20 kHz. À 150 m, il serait de 10 kHz.\n\nD’autres modèles émettent des **impulsions** et mesurent directement leur temps de trajet.\n\n### Étendue et zéro\n- Étendue typique : **de 0 à 2 500 ft**. Au-dessus, l’affichage est vide : ce n’est pas une panne.\n- L’appareil est réglé pour indiquer **0 au toucher des roues principales**. Au sol, il peut afficher une valeur légèrement négative.\n\n### Les affichages\n- **Chiffres** au bas de l’horizon du PFD, qui apparaissent en passant sous 2 500 ft ; ils changent de couleur sous la hauteur de décision.\n- **Cadran rond** avec un index de DH réglable et un voyant.\n- Symbole de **piste montante** qui rejoint la maquette de l’avion près du sol.\n- **Annonces vocales** des hauteurs (« fifty, thirty… »).\n- Drapeau ou message en cas de panne détectée.\n\n### Hauteur et relief\nL’avion est à 1 900 ft au QNH, le seuil de piste à 1 400 ft. Au-dessus d’un ravin dont le fond est à 1 150 ft, le radioaltimètre indique 1 900 − 1 150 = **750 ft**, alors que l’avion n’est qu’à 500 ft au-dessus du seuil. En vol stabilisé, l’indication peut donc monter ou descendre avec le terrain.\n\n**À retenir**\n\n- Il mesure la hauteur au-dessus du sol situé sous l’avion, pas au-dessus du seuil.\n- Hauteur = écart de fréquence entre onde émise et écho.\n- 0 à 2 500 ft ; rien au-dessus.",
+      "content_en": "At 50 ft above the ground, a setting error of 1 hPa already shifts the barometric altimeter by nearly 30 ft. To flare or to decide in fog, the distance to the ground itself must be measured.\n\n### What it is for\nThe **radio altimeter** measures the **height above the terrain directly beneath the aeroplane**. It is used on approach and landing: decision height (DH) of category II and III approaches, automatic flare, ground-proximity warning. Its measurement does not depend on any pressure setting.\n\n### The principle\nOne antenna transmits downwards in the **4,200 – 4,400 MHz** band; another receives the echo.\n- The wave is continuous, but its **frequency varies steadily** with time.\n- During the return trip of the echo, the transmitted frequency has changed.\n- The **frequency difference** between the transmitted wave and the echo received at the same instant is therefore proportional to the travel time, and so to the **height**.\n\nExample: the frequency varies by 10 kHz per microsecond. At 300 m (about 1,000 ft), the wave travels 600 m in 2 microseconds: the difference is 20 kHz. At 150 m it would be 10 kHz.\n\nOther models transmit **pulses** and measure their travel time directly.\n\n### Range and zero\n- Typical range: **0 to 2,500 ft**. Above it, the display is blank: this is not a failure.\n- The equipment is set to read **0 when the main wheels touch down**. On the ground it may show a slightly negative value.\n\n### The displays\n- **Digits** at the bottom of the PFD horizon, which appear when passing below 2,500 ft; they change colour below the decision height.\n- **Round dial** with an adjustable DH index and a light.\n- **Rising runway** symbol that meets the aircraft symbol near the ground.\n- **Voice callouts** of heights (“fifty, thirty…”).\n- Flag or message when a failure is detected.\n\n### Height and terrain\nThe aeroplane is at 1,900 ft on QNH, the runway threshold at 1,400 ft. Over a ravine whose floor is at 1,150 ft, the radio altimeter reads 1,900 − 1,150 = **750 ft**, although the aeroplane is only 500 ft above the threshold. On a steady flight path the reading can therefore rise or fall with the terrain.\n\n**Remember**\n\n- It measures the height above the ground beneath the aeroplane, not above the threshold.\n- Height = frequency difference between transmitted wave and echo.\n- 0 to 2,500 ft; nothing above.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.08.01.01",
+        "022.12.08.01.02",
+        "022.12.08.01.03",
+        "022.12.08.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.01, 022.12.08.01.02, 022.12.08.01.03, 022.12.08.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_119_C05",
+      "title": "Quand le radioaltimètre se trompe",
+      "title_en": "When the radio altimeter is wrong",
+      "content": "Peu de pilotes regardent le radioaltimètre à 1 500 ft. Pourtant, plusieurs automatismes le lisent sans arrêt et croient ce qu’il dit.\n\n### Qui l’utilise\n\n| Système | Ce qu’il fait de la hauteur |\n|---|---|\n| **Automanette** (autothrust) | réduit la poussée pendant l’arrondi (mode RETARD ou FLARE) |\n| Pilote automatique | déclenche l’arrondi et les étapes proches du sol |\n| **Avertisseur de proximité du sol** (GPWS) | compare la hauteur à la vitesse de rapprochement du sol, au train et aux volets |\n| Système anti-abordage (ACAS) | neutralise ses ordres près du sol |\n| Annonces vocales, DH | annonce les hauteurs |\n\n### Panne détectée\nUn drapeau ou un message apparaît, et les systèmes qui en dépendent se déclarent indisponibles : plus de GPWS de base, plus d’ACAS, capacité d’atterrissage automatique réduite. L’équipage sait ce qu’il a perdu.\n\n### Valeur fausse sans drapeau\nC’est le cas dangereux : les systèmes travaillent, mais sur une fausse hauteur.\n\n| Indication fausse | Automanette | GPWS |\n|---|---|---|\n| **Trop basse** (par exemple −8 ft à 1 500 ft) | croit l’avion à l’arrondi : **poussée au ralenti** en pleine approche, la vitesse chute | peut alerter sans raison |\n| **Trop haute** ou figée | ne réduit pas à l’arrondi | croit le sol loin : **reste muet** face au relief |\n\nUne approche vers Amsterdam s’est ainsi terminée par un accident en 2009 : le radioaltimètre gauche indiquait −8 ft, l’automanette a réduit la poussée, et l’équipage a remarqué trop tard la baisse de vitesse.\n\n### Pourquoi l’autre côté ne protège pas toujours\nL’avion a en général deux radioaltimètres, mais une automanette peut n’en écouter **qu’un seul**. Le bon chiffre affiché à droite n’empêche rien.\n\n### La parade\n- Comparer les deux indications dès qu’elles apparaissent.\n- Lire les annonces de modes : RETARD à 1 500 ft est anormal.\n- **Débrayer l’automanette** et remettre la poussée à la main, la surveillance de la vitesse d’abord.\n- Une alarme GPWS se suit, même si l’on doute du radioaltimètre, sauf si la vue du sol prouve de jour qu’elle est fausse.\n\n**À retenir**\n\n- Drapeau : fonctions perdues, mais on le sait. Pas de drapeau : fonctions actives et trompées.\n- Trop bas : poussée réduite trop tôt. Trop haut : GPWS muet.\n- Premier geste : reprendre la poussée à la main.",
+      "content_en": "Few pilots look at the radio altimeter at 1,500 ft. Yet several automatic systems read it all the time and believe what it says.\n\n### Who uses it\n\n| System | What it does with the height |\n|---|---|\n| **Autothrust** | reduces thrust during the flare (RETARD or FLARE mode) |\n| Autopilot | triggers the flare and the steps close to the ground |\n| **Ground-proximity warning system** (GPWS) | compares height with the closure rate to the ground, gear and flaps |\n| Anti-collision system (ACAS) | inhibits its commands near the ground |\n| Voice callouts, DH | announces heights |\n\n### Detected failure\nA flag or a message appears, and the systems that depend on it declare themselves unavailable: no basic GPWS, no ACAS, reduced automatic landing capability. The crew knows what has been lost.\n\n### False value without a flag\nThis is the dangerous case: the systems are working, but on a false height.\n\n| False reading | Autothrust | GPWS |\n|---|---|---|\n| **Too low** (for example −8 ft at 1,500 ft) | believes the aeroplane is flaring: **idle thrust** in mid-approach, the speed drops | may alert for no reason |\n| **Too high** or frozen | does not reduce at the flare | believes the ground is far away: **stays silent** with terrain ahead |\n\nAn approach to Amsterdam ended in an accident this way in 2009: the left radio altimeter read −8 ft, the autothrust reduced thrust, and the crew noticed the speed loss too late.\n\n### Why the other side does not always protect\nThe aeroplane generally has two radio altimeters, but an autothrust may listen to **only one**. The correct figure shown on the right prevents nothing.\n\n### The defence\n- Compare the two readings as soon as they appear.\n- Read the mode annunciations: RETARD at 1,500 ft is abnormal.\n- **Disconnect the autothrust** and restore thrust by hand, with speed monitoring first.\n- A GPWS warning is followed even if the radio altimeter is in doubt, unless sight of the ground by day proves it false.\n\n**Remember**\n\n- Flag: functions lost, but you know it. No flag: functions active and misled.\n- Too low: thrust reduced too early. Too high: silent GPWS.\n- First action: take over the thrust by hand.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.08.01.04",
+        "022.12.08.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.04, 022.12.08.01.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "concept_title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "level": 1,
+      "question": "Quelles sont les caractéristiques d’une alarme de niveau « master warning » ?",
+      "question_en": "What are the characteristics of a “master warning” alert?",
+      "options": [
+        "voyant ambre, son continu ou répété",
+        "voyant rouge, un seul son bref",
+        "voyant rouge, son continu ou répété",
+        "voyant ambre, un seul son bref"
+      ],
+      "options_en": [
+        "amber light, continuous or repeated sound",
+        "red light, one short sound",
+        "red light, continuous or repeated sound",
+        "amber light, one short sound"
+      ],
+      "correct_answer": "voyant rouge, son continu ou répété",
+      "explanation": "Le master warning signale un danger qui demande une action immédiate : il est rouge et son signal sonore dure jusqu’à l’acquittement, pour ne pas pouvoir être ignoré. Le son bref, simple appel à l’attention, accompagne le master caution, dont le voyant est ambre ou jaune. Mélanger les deux couleurs ou les deux sons revient à confondre les deux degrés d’urgence.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "A master warning signals a danger that requires immediate action: it is red and its aural signal lasts until acknowledged, so that it cannot be ignored. The short sound, a mere attention-getter, goes with the master caution, whose light is amber or yellow. Mixing the two colours or the two sounds means confusing the two degrees of urgency.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "concept_title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "level": 1,
+      "question": "Comment se présente un message de niveau « advisory » (information) ?",
+      "question_en": "How is an “advisory” message presented?",
+      "options": [
+        "en ambre, avec un gong unique",
+        "en cyan, sans signal sonore",
+        "en cyan, avec un gong unique",
+        "en vert, sans signal sonore"
+      ],
+      "options_en": [
+        "in amber, with a single chime",
+        "in cyan, without an aural signal",
+        "in cyan, with a single chime",
+        "in green, without an aural signal"
+      ],
+      "correct_answer": "en cyan, sans signal sonore",
+      "explanation": "Une information n’est ni rouge, ni ambre, ni jaune, ni verte, et elle n’est accompagnée d’aucun son : l’équipage la lit quand il est disponible. Le gong unique appartient au master caution, qui est ambre ou jaune. Le vert indique un fonctionnement normal ou sûr, comme le train verrouillé sorti.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "An advisory is neither red, amber, yellow nor green, and it comes with no sound: the crew reads it when available. The single chime belongs to the master caution, which is amber or yellow. Green shows normal or safe operation, such as gear down and locked.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "concept_title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "level": 1,
+      "question": "Sur un avion de transport, où se trouvent typiquement les voyants « master warning » et « master caution » ?",
+      "question_en": "On a transport aeroplane, where are the “master warning” and “master caution” lights typically located?",
+      "options": [
+        "en haut de la planche de bord, devant chaque pilote",
+        "au bas de la planche de bord, sous l’écran moteur",
+        "au panneau supérieur, à côté du système en panne",
+        "au pylône central, entre les manettes de poussée"
+      ],
+      "options_en": [
+        "at the top of the instrument panel, facing each pilot",
+        "at the bottom of the instrument panel, below the engine display",
+        "on the overhead panel, next to the failed system",
+        "on the centre pedestal, between the thrust levers"
+      ],
+      "correct_answer": "en haut de la planche de bord, devant chaque pilote",
+      "explanation": "Ces deux voyants doivent être vus sans chercher : ils sont placés dans le champ de vision normal de chaque pilote, en haut de la planche de bord. Au panneau supérieur se trouvent les voyants propres à chaque système, qui servent ensuite à localiser la panne. Le pylône et le bas de la planche obligeraient à baisser les yeux.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "These two lights must be seen without searching: they are placed in the normal field of view of each pilot, at the top of the instrument panel. The overhead panel holds the lights of each individual system, which are used afterwards to locate the failure. The pedestal and the bottom of the panel would require looking down.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "concept_title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "level": 2,
+      "question": "En croisière, le voyant « master caution » s’allume devant chaque pilote, avec un seul coup de gong. Quel événement en est une cause typique ?",
+      "question_en": "In the cruise, the “master caution” light comes on in front of each pilot, with a single chime. Which event is a typical cause?",
+      "options": [
+        "une altitude cabine trop élevée",
+        "un incendie détecté dans un moteur",
+        "la mise en marche normale de l’APU",
+        "la perte d’une génératrice sur deux"
+      ],
+      "options_en": [
+        "an excessive cabin altitude",
+        "a fire detected in an engine",
+        "the normal start of the APU",
+        "the loss of one generator out of two"
+      ],
+      "correct_answer": "la perte d’une génératrice sur deux",
+      "explanation": "La mise en garde signale une panne qui réduit une marge sans danger immédiat : la seconde génératrice alimente encore les circuits essentiels. Le feu moteur et l’altitude cabine excessive demandent une action immédiate et déclenchent un master warning, rouge, au son continu. Le démarrage normal du groupe auxiliaire (APU) n’est pas une panne : une simple information suffit.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "A caution signals a failure that removes a margin without immediate danger: the second generator still feeds the essential circuits. An engine fire and an excessive cabin altitude require immediate action and trigger a master warning, red, with a continuous sound. The normal start of the auxiliary power unit (APU) is not a failure: a mere advisory is enough.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C01",
+      "concept_title": "Trois niveaux d’alerte, trois façons de prévenir",
+      "level": 2,
+      "question": "On considère quatre événements.\n1. Incendie dans une soute.\n2. Basse pression d’une pompe hydraulique sur trois.\n3. Volets non réglés à la mise en poussée du décollage.\n4. Température d’huile en hausse, encore dans sa plage normale.\nLesquels déclenchent typiquement un « master warning » ?",
+      "question_en": "Consider four events.\n1. Fire in a cargo hold.\n2. Low pressure of one hydraulic pump out of three.\n3. Flaps not set when take-off thrust is applied.\n4. Oil temperature rising, still within its normal range.\nWhich of them typically trigger a “master warning”?",
+      "options": [
+        "1 et 3",
+        "1 et 2",
+        "2 et 4",
+        "3 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "1 and 2",
+        "2 and 4",
+        "3 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le master warning est réservé aux situations qui exigent une action immédiate : le feu, et une configuration dangereuse au moment de décoller. Une pompe perdue sur trois réduit une marge : c’est une mise en garde. Un paramètre qui dérive sans atteindre sa limite relève de l’information. Retenir la pompe revient à juger l’importance de la pièce au lieu de la conséquence.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The master warning is reserved for situations that require immediate action: fire, and a dangerous configuration at the moment of take-off. One pump lost out of three reduces a margin: this is a caution. A parameter that drifts without reaching its limit is a matter for an advisory. Selecting the pump means judging the importance of the part rather than the consequence.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.02",
+        "022.12.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.02, 022.12.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C02",
+      "concept_title": "Réagir à une alarme : l’avion d’abord",
+      "level": 2,
+      "question": "Une alarme de feu moteur retentit et le voyant « master warning » s’allume. Le pilote appuie sur ce voyant. Quel est l’effet de cet appui ?",
+      "question_en": "An engine fire warning sounds and the “master warning” light comes on. The pilot presses this light. What is the effect?",
+      "options": [
+        "le son continue et l’extincteur du moteur est percuté",
+        "le son s’arrête et le message de panne reste affiché",
+        "le son s’arrête et le message de panne disparaît",
+        "le son continue et le message de panne disparaît"
+      ],
+      "options_en": [
+        "the sound continues and the engine extinguisher is fired",
+        "the sound stops and the failure message stays displayed",
+        "the sound stops and the failure message disappears",
+        "the sound continues and the failure message disappears"
+      ],
+      "correct_answer": "le son s’arrête et le message de panne reste affiché",
+      "explanation": "L’appui acquitte l’alarme : il coupe le son, éteint le voyant et réarme le système pour une panne suivante. Il ne traite rien : le message reste tant que le feu est détecté, et la procédure reste à faire. Croire que le message disparaît conduit à oublier la panne ; l’extincteur a sa propre commande, utilisée pendant la procédure.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "Pressing the light acknowledges the alert: it silences the sound, puts out the light and re-arms the system for a further failure. It deals with nothing: the message stays as long as the fire is detected, and the procedure is still to be done. Believing that the message disappears leads to forgetting the failure; the extinguisher has its own control, used during the procedure.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C02",
+      "concept_title": "Réagir à une alarme : l’avion d’abord",
+      "level": 2,
+      "question": "Une alarme se déclenche en montée. On considère quatre actions.\n1. Appliquer la procédure adaptée.\n2. Acquitter et couper le son.\n3. Identifier la panne sur l’écran central.\n4. S’assurer qu’un pilote tient la trajectoire.\nDans quel ordre les effectuer ?",
+      "question_en": "An alert is triggered in the climb. Consider four actions.\n1. Apply the appropriate procedure.\n2. Acknowledge and silence the sound.\n3. Identify the failure on the central display.\n4. Make sure one pilot is keeping the flight path.\nIn which order should they be done?",
+      "options": [
+        "4, 1, 2, 3",
+        "2, 3, 1, 4",
+        "4, 2, 3, 1",
+        "2, 1, 3, 4"
+      ],
+      "options_en": [
+        "4, 1, 2, 3",
+        "2, 3, 1, 4",
+        "4, 2, 3, 1",
+        "2, 1, 3, 4"
+      ],
+      "correct_answer": "4, 2, 3, 1",
+      "explanation": "Piloter passe avant tout. Ensuite l’équipage acquitte, ce qui coupe le son et réarme le système, puis il identifie la panne et, alors seulement, applique la procédure. Remettre la trajectoire à la fin laisse l’avion sans pilote pendant la panne. Appliquer une procédure avant l’identification est l’erreur qui a conduit à couper le mauvais moteur.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "Flying comes before everything. Then the crew acknowledges, which silences the sound and re-arms the system, identifies the failure and only then applies the procedure. Leaving the flight path until last means that nobody flies the aeroplane during the failure. Applying a procedure before identification is the mistake that has led to shutting down the wrong engine.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C03",
+      "concept_title": "L’alerte d’altitude",
+      "level": 1,
+      "question": "Quelle est la fonction d’un système d’alerte d’altitude (altitude alert) ?",
+      "question_en": "What is the function of an altitude alert system?",
+      "options": [
+        "prévenir à l’approche de l’altitude choisie, puis si l’avion s’en écarte",
+        "prévenir si l’altitude choisie est trop basse par rapport au relief",
+        "mettre l’avion en palier à l’altitude choisie, puis l’y maintenir",
+        "comparer les deux altimètres et prévenir si leur altitude diffère"
+      ],
+      "options_en": [
+        "to alert on approaching the selected altitude, then on deviating from it",
+        "to alert if the selected altitude is too low with respect to the terrain",
+        "to level the aeroplane at the selected altitude, then to keep it there",
+        "to compare the two altimeters and to alert if their altitudes differ"
+      ],
+      "correct_answer": "prévenir à l’approche de l’altitude choisie, puis si l’avion s’en écarte",
+      "explanation": "Le système compare l’altitude barométrique à l’altitude présélectionnée : il alerte à l’approche, puis en cas d’écart, au moins par un son. Il ne pilote pas : la capture et le maintien sont le rôle du pilote automatique. Il ignore le relief, surveillé par l’avertisseur de proximité du sol, et la comparaison des altimètres est une autre surveillance.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The system compares the barometric altitude with the preselected altitude: it alerts on approach, then in case of deviation, at least by a sound. It does not fly the aeroplane: capture and hold are the role of the autopilot. It ignores terrain, which is monitored by the ground-proximity warning system, and comparing the altimeters is a different monitoring function.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.IDE.A.140 b)"
+    },
+    {
+      "concept_id": "ATPL_022_119_C03",
+      "concept_title": "L’alerte d’altitude",
+      "level": 3,
+      "question": "L’écran de l’annexe est celui d’un avion qui était en palier à son altitude sélectionnée (valeur en bleu clair, en haut à droite). Son système d’alerte fonctionne ainsi : alerte d’approche de 900 ft à 300 ft avant l’altitude, alerte d’écart au-delà de 300 ft une fois l’altitude atteinte. Que signale-t-il ?\n\n![Annexe : écran de vol principal (PFD)](/illustrations/quiz-pro-022-119-f1.svg)",
+      "question_en": "The display in the appendix is that of an aeroplane which was level at its selected altitude (light blue value, top right). Its alert system works as follows: approach alert from 900 ft to 300 ft before the altitude, deviation alert beyond 300 ft once the altitude has been reached. What does it signal?\n\n![Appendix: primary flight display (PFD)](/illustrations/en/quiz-pro-022-119-f1.svg)",
+      "options": [
+        "un écart : l’avion est 360 ft trop haut",
+        "un écart : l’avion est 360 ft trop bas",
+        "rien : l’écart n’est que de 260 ft",
+        "une approche : il reste 360 ft à monter"
+      ],
+      "options_en": [
+        "a deviation: the aeroplane is 360 ft too high",
+        "a deviation: the aeroplane is 360 ft too low",
+        "nothing: the deviation is only 260 ft",
+        "an approach: 360 ft remain to be climbed"
+      ],
+      "correct_answer": "un écart : l’avion est 360 ft trop bas",
+      "explanation": "L’altitude lue est de 8 640 ft pour 9 000 ft sélectionnés : l’avion est 360 ft trop bas et descend. L’altitude avait été atteinte, donc c’est l’alerte d’écart, au-delà de 300 ft. L’alerte d’approche concerne un avion qui n’a pas encore atteint son altitude. Lire 360 ft trop haut inverse les deux valeurs ; trouver 260 ft revient à lire 8 740 ft sur le ruban.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The altitude read is 8,640 ft with 9,000 ft selected: the aeroplane is 360 ft too low and descending. The altitude had been reached, so this is the deviation alert, beyond 300 ft. The approach alert concerns an aeroplane that has not yet reached its altitude. Reading 360 ft too high swaps the two values; finding 260 ft means reading 8,740 ft on the tape.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "9000-8640",
+        "value": 360,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_119_C03",
+      "concept_title": "L’alerte d’altitude",
+      "level": 3,
+      "question": "Un avion monte à 1 500 ft/min vers 11 000 ft. Son alerte d’altitude commence 1 000 ft avant l’altitude choisie et s’arrête 200 ft avant. Pendant combien de temps l’alerte d’approche est-elle active ?",
+      "question_en": "An aeroplane climbs at 1,500 ft/min towards 11,000 ft. Its altitude alert starts 1,000 ft before the selected altitude and stops 200 ft before it. For how long is the approach alert active?",
+      "options": [
+        "8 s",
+        "48 s",
+        "32 s",
+        "40 s"
+      ],
+      "options_en": [
+        "8 s",
+        "48 s",
+        "32 s",
+        "40 s"
+      ],
+      "correct_answer": "32 s",
+      "explanation": "L’alerte est active entre 10 000 et 10 800 ft, soit 800 ft. À 1 500 ft/min : 800 ÷ 1 500 × 60 = 32 s. Compter les 1 000 ft entiers donne 40 s et oublie que l’alerte s’arrête avant l’altitude. Ajouter les 200 ft au lieu de les retrancher conduit à 48 s. Les 8 s sont la durée des 200 derniers pieds, sans alerte.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The alert is active between 10,000 and 10,800 ft, that is 800 ft. At 1,500 ft/min: 800 ÷ 1,500 × 60 = 32 s. Counting the full 1,000 ft gives 40 s and forgets that the alert stops before the altitude. Adding the 200 ft instead of subtracting them leads to 48 s. The 8 s are the time for the last 200 feet, without an alert.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1000-200)/1500*60",
+        "value": 32,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_119_C04",
+      "concept_title": "Le radioaltimètre : mesurer la hauteur vraie",
+      "level": 1,
+      "question": "Un radioaltimètre émet une onde continue dont la fréquence varie régulièrement. Quelle grandeur lui donne la hauteur ?",
+      "question_en": "A radio altimeter transmits a continuous wave whose frequency varies steadily. Which quantity gives it the height?",
+      "options": [
+        "l’angle d’arrivée de l’écho par rapport à la verticale",
+        "le décalage Doppler de l’écho dû à la vitesse sol",
+        "la puissance de l’écho comparée à celle de l’onde émise",
+        "l’écart de fréquence entre l’onde émise et l’écho reçu"
+      ],
+      "options_en": [
+        "the angle of arrival of the echo with respect to the vertical",
+        "the Doppler shift of the echo caused by the ground speed",
+        "the power of the echo compared with that of the transmitted wave",
+        "the frequency difference between the transmitted wave and the echo received"
+      ],
+      "correct_answer": "l’écart de fréquence entre l’onde émise et l’écho reçu",
+      "explanation": "Pendant l’aller et retour de l’onde, la fréquence émise a changé. L’écart avec l’écho reçu au même instant est proportionnel au temps de trajet, donc à la hauteur. Le décalage Doppler mesure une vitesse. La puissance de l’écho dépend surtout de la nature du sol, et l’angle d’arrivée ne donne pas de distance à lui seul.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "During the return trip of the wave, the transmitted frequency has changed. The difference from the echo received at the same instant is proportional to the travel time, and so to the height. The Doppler shift measures a speed. The power of the echo depends mainly on the nature of the ground, and the angle of arrival alone gives no distance.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.08.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C04",
+      "concept_title": "Le radioaltimètre : mesurer la hauteur vraie",
+      "level": 2,
+      "question": "En descente vers un aérodrome, le nombre 2 490 apparaît au bas de l’horizon de l’écran de vol principal, où rien n’était affiché jusque-là. Aucun pilote n’a touché aux réglages. Que représente-t-il ?",
+      "question_en": "In the descent towards an aerodrome, the number 2,490 appears at the bottom of the horizon of the primary flight display, where nothing was shown until then. No pilot has touched the settings. What does it represent?",
+      "options": [
+        "l’altitude au QNH : l’avion passe sous le niveau de transition",
+        "la hauteur radioaltimétrique : l’appareil se remet d’une panne",
+        "l’altitude sélectionnée : l’avion entre dans sa zone d’alerte",
+        "la hauteur radioaltimétrique : l’avion entre dans sa plage de mesure"
+      ],
+      "options_en": [
+        "the altitude on QNH: the aeroplane is passing below the transition level",
+        "the radio height: the equipment is recovering from a failure",
+        "the selected altitude: the aeroplane is entering its alert zone",
+        "the radio height: the aeroplane is entering its measuring range"
+      ],
+      "correct_answer": "la hauteur radioaltimétrique : l’avion entre dans sa plage de mesure",
+      "explanation": "Un radioaltimètre basse altitude mesure typiquement de 0 à 2 500 ft. Au-dessus, l’affichage reste vide ; la hauteur apparaît d’elle-même au bas de l’horizon en passant sous 2 500 ft. L’affichage vide n’était donc pas une panne, qui serait signalée par un drapeau. L’altitude sélectionnée et l’altitude au QNH se lisent du côté du ruban d’altitude.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "A low-altitude radio altimeter typically measures from 0 to 2,500 ft. Above that, the display stays blank; the height appears by itself at the bottom of the horizon when passing below 2,500 ft. The blank display was therefore not a failure, which would be shown by a flag. The selected altitude and the altitude on QNH are read beside the altitude tape.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.08.01.03",
+        "022.12.08.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.03, 022.12.08.01.05",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 6, partie 1, paramètres des enregistreurs : hauteur radioaltimétrique de −20 ft à 2 500 ft"
+    },
+    {
+      "concept_id": "ATPL_022_119_C04",
+      "concept_title": "Le radioaltimètre : mesurer la hauteur vraie",
+      "level": 2,
+      "question": "En finale, un avion est à 1 500 ft au QNH (altimètre exact). Le seuil de piste est à 1 100 ft. L’avion survole une vallée dont le fond est à 950 ft. Que lit le pilote sur le radioaltimètre ?",
+      "question_en": "On final, an aeroplane is at 1,500 ft on QNH (accurate altimeter). The runway threshold is at 1,100 ft. The aeroplane is overflying a valley whose floor is at 950 ft. What does the pilot read on the radio altimeter?",
+      "options": [
+        "550 ft",
+        "150 ft",
+        "400 ft",
+        "250 ft"
+      ],
+      "options_en": [
+        "550 ft",
+        "150 ft",
+        "400 ft",
+        "250 ft"
+      ],
+      "correct_answer": "550 ft",
+      "explanation": "Le radioaltimètre mesure la hauteur au-dessus du sol situé sous l’avion : 1 500 − 950 = 550 ft. Les 400 ft sont la hauteur au-dessus du seuil, que l’appareil ne connaît pas. Retrancher encore la profondeur de la vallée, 150 ft, donne 250 ft : c’est l’erreur de sens. Une vallée avant la piste augmente l’indication.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The radio altimeter measures the height above the ground beneath the aeroplane: 1,500 − 950 = 550 ft. The 400 ft figure is the height above the threshold, which the equipment does not know. Subtracting the depth of the valley, 150 ft, as well gives 250 ft: this is the wrong direction. A valley before the runway increases the reading.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.08.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1500-950",
+        "value": 550,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_119_C05",
+      "concept_title": "Quand le radioaltimètre se trompe",
+      "level": 2,
+      "question": "De nuit, un avion est à 700 ft au-dessus d’un relief qui monte. Son radioaltimètre indique 2 400 ft, sans drapeau. Que faut-il craindre de son avertisseur de proximité du sol (GPWS), dépourvu de base de données de terrain ?",
+      "question_en": "At night, an aeroplane is 700 ft above rising terrain. Its radio altimeter reads 2,400 ft, without a flag. What is to be feared from its ground-proximity warning system (GPWS), which has no terrain database?",
+      "options": [
+        "qu’il alerte deux fois : pour le sol et pour la panne",
+        "qu’il reste muet : il croit le sol éloigné",
+        "qu’il alerte trop tôt : il croit le sol proche",
+        "qu’il reste muet : il se déclare en panne"
+      ],
+      "options_en": [
+        "that it alerts twice: for the ground and for the failure",
+        "that it stays silent: it believes the ground is far away",
+        "that it alerts too early: it believes the ground is close",
+        "that it stays silent: it declares itself failed"
+      ],
+      "correct_answer": "qu’il reste muet : il croit le sol éloigné",
+      "explanation": "Le GPWS de base prend sa hauteur au radioaltimètre. Une valeur trop grande, sans drapeau, lui fait croire que le sol est loin : il n’alerte pas, ou trop tard. Il ne se déclare pas en panne, car aucune panne n’a été détectée ; c’est ce qui rend ce cas dangereux. Une alerte prématurée viendrait au contraire d’une indication trop basse.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The basic GPWS takes its height from the radio altimeter. A value that is too large, without a flag, makes it believe that the ground is far away: it does not alert, or alerts too late. It does not declare itself failed, because no failure has been detected; this is what makes the case dangerous. A premature alert would come from a reading that is too low.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.08.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_119_C05",
+      "concept_title": "Quand le radioaltimètre se trompe",
+      "level": 3,
+      "question": "Approche ILS à 1 500 ft de hauteur, pilote automatique et automanette engagés. Le radioaltimètre gauche indique −8 ft, le droit 1 500 ft. L’annonce RETARD (réduction de poussée pour l’arrondi) apparaît et la vitesse baisse. Quelle est la première action ?",
+      "question_en": "ILS approach at a height of 1,500 ft, autopilot and autothrust engaged. The left radio altimeter reads −8 ft, the right one 1,500 ft. The RETARD annunciation (thrust reduction for the flare) appears and the speed is dropping. What is the first action?",
+      "options": [
+        "garder l’automanette, qui rétablira la poussée d’elle-même",
+        "débrayer le pilote automatique et piquer pour regagner de la vitesse",
+        "débrayer l’automanette et rétablir la poussée à la main",
+        "garder l’automanette et afficher une vitesse plus élevée"
+      ],
+      "options_en": [
+        "keep the autothrust, which will restore the thrust by itself",
+        "disconnect the autopilot and pitch down to regain speed",
+        "disconnect the autothrust and restore the thrust by hand",
+        "keep the autothrust and select a higher speed"
+      ],
+      "correct_answer": "débrayer l’automanette et rétablir la poussée à la main",
+      "explanation": "L’automanette écoute le radioaltimètre gauche : elle croit l’avion à l’arrondi et met la poussée au ralenti. Il faut lui retirer la poussée. L’attendre, ou afficher une autre vitesse, ne change rien : en RETARD, elle ne tient plus la vitesse. Piquer rendrait de la vitesse en quittant l’alignement de descente, à 1 500 ft du sol, sans traiter la cause.\n\n![Coupe du terrain sous un avion : le faisceau du radioaltimètre atteint une colline, une vallée puis la piste](/illustrations/pro-022-119.svg)",
+      "explanation_en": "The autothrust listens to the left radio altimeter: it believes that the aeroplane is flaring and sets idle thrust. The thrust must be taken away from it. Waiting for it, or selecting another speed, changes nothing: in RETARD it no longer holds the speed. Pitching down would regain speed by leaving the glide path, 1,500 ft above the ground, without dealing with the cause.\n\n![Terrain section beneath an aeroplane: the radio altimeter beam reaches a hill, a valley, then the runway](/illustrations/en/pro-022-119.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.08.01.04",
+        "022.12.08.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.08.01.04, 022.12.08.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-119-f1.svg",
+      "alt": "Annexe : écran de vol principal (PFD)",
+      "alt_en": "Appendix: primary flight display (PFD)",
+      "kind": "pfd",
+      "params": {
+        "spd": 250,
+        "alt": 8640,
+        "hdg": 145,
+        "vs": -400,
+        "pitch": 1,
+        "bank": 0,
+        "spd_sel": 250,
+        "alt_sel": 9000,
+        "hdg_sel": 145,
+        "qnh": 1009
+      }
+    }
+  ]
+}

@@ -1,0 +1,867 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_115",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "PBN : spécifications RNAV et RNP",
+    "chapter_title_en": "PBN: RNAV and RNP specifications",
+    "learning_objective": "Interpréter une désignation RNAV X ou RNP X et choisir la spécification qui convient à chaque phase du vol.",
+    "learning_objective_en": "Interpret an RNAV X or RNP X designation and choose the specification that suits each phase of flight.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 29,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 11 : services de la circulation aérienne",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "AESA — Air Operations, Part-SPA : opérations avec agrément particulier",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-115.svg",
+      "alt": "Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.",
+      "alt_en": "Profile of a flight from the ocean to the runway with the specifications used in each phase.",
+      "title": "Une spécification par phase de vol",
+      "title_en": "One specification per phase of flight",
+      "subtitle": "La valeur diminue en se rapprochant du sol",
+      "subtitle_en": "The value decreases closer to the ground"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_115_C01",
+      "title": "RNAV ou RNP : qui surveille l’erreur ?",
+      "title_en": "RNAV or RNP: who monitors the error?",
+      "content": "![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)\n\nDeux arrivées portent la même précision, l’une « RNAV 1 », l’autre « RNP 1 ». La différence apparaît quand la position se dégrade : un seul des deux systèmes est tenu de le dire.\n\nUne **spécification de navigation** est l’ensemble des exigences imposées à l’avion et à l’équipage. Il en existe deux familles :\n\n- **RNAV** (area navigation, navigation de surface) : pas d’obligation de surveillance ni d’alerte à bord ;\n- **RNP** (required navigation performance, qualité de navigation requise) : **surveillance des performances et alerte à bord obligatoires**. Le sigle anglais est OBPMA (on-board performance monitoring and alerting).\n\n### Ce que cela change\nLe système RNP estime sa propre erreur, la compare à la valeur exigée et prévient l’équipage si elle devient trop grande. Avec un système RNAV, cette garantie manque : le contrôle radar et l’espacement des routes peuvent la compenser.\n\nLa précision, elle, est la même quand le nombre est le même : RNAV 1 et RNP 1 demandent toutes deux 1 NM.\n\nPiège : « RNP est plus précis que RNAV » est faux. RNAV 1 est plus précise que RNP 4.\n\n**À retenir**\n\n- RNP = RNAV + surveillance et alerte à bord.\n- Le nombre donne la précision, le préfixe dit s’il y a alerte.",
+      "content_en": "![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)\n\nTwo arrivals carry the same accuracy, one “RNAV 1”, the other “RNP 1”. The difference appears when the position degrades: only one of the two systems is required to say so.\n\nA **navigation specification** is the set of requirements placed on the aircraft and the crew. There are two families:\n\n- **RNAV** (area navigation): no requirement for on-board monitoring or alerting;\n- **RNP** (required navigation performance): **on-board performance monitoring and alerting is mandatory**. The abbreviation is OBPMA (on-board performance monitoring and alerting).\n\n### What it changes\nThe RNP system estimates its own error, compares it with the required value and warns the crew if it becomes too large. With an RNAV system, this guarantee is missing: radar control and route spacing can compensate for it.\n\nThe accuracy itself is the same when the number is the same: RNAV 1 and RNP 1 both require 1 NM.\n\nTrap: “RNP is more accurate than RNAV” is false. RNAV 1 is more accurate than RNP 4.\n\n**Key points**\n\n- RNP = RNAV + on-board monitoring and alerting.\n- The number gives the accuracy, the prefix says whether there is an alert.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.02.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.01.01"
+    },
+    {
+      "concept_id": "ATPL_062_115_C02",
+      "title": "Ce que le système doit montrer au pilote",
+      "title_en": "What the system must show the pilot",
+      "content": "Une précision ne sert à rien si l’équipage ne voit pas où il est par rapport à la route. Les spécifications RNAV et RNP exigent donc des **fonctions de base**, communes :\n\n- indication **continue de l’écart latéral**, dans le champ de vision du pilote aux commandes ;\n- **distance et relèvement** vers le **point actif**, le point de route vers lequel l’avion se dirige ;\n- **vitesse sol** (Vs, GS) ou **temps** jusqu’au point actif ;\n- **stockage des données de navigation** dans le système ;\n- **indication de panne** du système RNAV ou RNP et de ses capteurs.\n\n### Comment les retenir\nPosez les questions du pilote : suis-je sur la route ? où est le prochain point ? quand y serai-je ? d’où vient la route ? puis-je encore y croire ?\n\n### Ce qui n’en fait pas partie\nUn guidage vertical, un écran cartographique en couleurs, le vent ou la position des autres avions sont utiles, mais ne figurent pas dans cette liste de base. Certaines spécifications ajoutent des fonctions, par exemple un virage à rayon constant ou une route décalée.\n\n**À retenir**\n\n- Cinq fonctions : écart latéral, distance et relèvement, vitesse sol ou temps, données stockées, panne.\n- La liste de base ne contient pas de guidage vertical.",
+      "content_en": "Accuracy is useless if the crew cannot see where they are relative to the route. The RNAV and RNP specifications therefore require common **basic functions**:\n\n- **continuous indication of lateral deviation**, in the field of view of the pilot flying;\n- **distance and bearing** to the **active waypoint**, the waypoint towards which the aircraft is flying;\n- **ground speed** (GS) or **time** to the active waypoint;\n- **navigation data storage** in the system;\n- **failure indication** of the RNAV or RNP system and its sensors.\n\n### How to remember them\nAsk the pilot’s questions: am I on the route? where is the next waypoint? when will I be there? where does the route come from? can I still trust it?\n\n### What is not included\nVertical guidance, a colour map display, the wind or the position of other aircraft are useful, but are not in this basic list. Some specifications add functions, for example a constant radius turn or an offset route.\n\n**Key points**\n\n- Five functions: lateral deviation, distance and bearing, ground speed or time, stored data, failure.\n- The basic list does not contain vertical guidance.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_062_115_C03",
+      "title": "Lire le nombre X",
+      "title_en": "Reading the number X",
+      "content": "Dans RNAV X ou RNP X, le nombre dit jusqu’où l’avion peut s’écarter, et pendant quelle part du vol.\n\n### Définition\n**X** est la **précision de navigation latérale**, en **milles marins** (NM). C’est l’**erreur totale du système** (TSE, total system error), qui réunit l’erreur de position, l’erreur de pilotage et l’erreur de définition de la trajectoire. Elle doit rester dans la limite X pendant **au moins 95 % du temps de vol**, pour l’ensemble des avions qui utilisent l’espace, la route ou la procédure.\n\nRNP 4 veut donc dire : 4 NM au plus de part et d’autre de la route, 95 % du temps. Ce n’est ni la largeur totale du couloir, ni la seule erreur du récepteur.\n\n### Exemple\nUn tronçon RNP 2 de 300 NM est parcouru à 450 kt : 300 ÷ 450 = 0,667 h, soit 40 min. L’erreur totale doit rester dans les 2 NM pendant au moins 0,95 × 40 = 38 min ; elle peut la dépasser pendant 2 min au plus.\n\n### Le plus précis ne remplace pas toujours le moins précis\nUne spécification exige aussi des **fonctions**. Un avion approuvé pour une précision **plus sévère** ne remplit pas forcément toutes les fonctions d’une spécification **moins sévère**. Par exemple, une approbation RNP 0,3 ne donne pas d’office la RNP 4 : l’océan demande d’autres équipements. On vérifie donc le nom exact de la spécification dans le manuel de vol ou les documents d’exploitation.\n\n**À retenir**\n\n- X : erreur totale latérale, en NM, au moins 95 % du temps.\n- X se compte de chaque côté de la route.\n- « Qui peut le plus peut le moins » ne vaut pas entre spécifications.",
+      "content_en": "In RNAV X or RNP X, the number says how far the aircraft may deviate, and for what part of the flight.\n\n### Definition\n**X** is the **lateral navigation accuracy**, in **nautical miles** (NM). It is the **total system error** (TSE), which combines the position error, the flying error and the path definition error. It must remain within the limit X for **at least 95 % of the flight time**, for all the aircraft using the airspace, route or procedure.\n\nRNP 4 therefore means: no more than 4 NM on either side of the route, 95 % of the time. It is neither the total width of the corridor nor the error of the receiver alone.\n\n### Example\nAn RNP 2 segment of 300 NM is flown at 450 kt: 300 ÷ 450 = 0.667 h, that is 40 min. The total error must remain within 2 NM for at least 0.95 × 40 = 38 min; it may exceed it for no more than 2 min.\n\n### The more accurate does not always replace the less accurate\nA specification also requires **functions**. An aircraft approved to a **more stringent** accuracy does not necessarily meet all the functions of a **less stringent** specification. For example, an RNP 0.3 approval does not automatically give RNP 4: the ocean requires other equipment. The exact name of the specification is therefore checked in the flight manual or the operational documents.\n\n**Key points**\n\n- X: total lateral error, in NM, at least 95 % of the time.\n- X is counted on each side of the route.\n- “Whoever can do more can do less” does not hold between specifications.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.02.03.01",
+        "062.07.02.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.01, 062.07.02.03.02"
+    },
+    {
+      "concept_id": "ATPL_062_115_C04",
+      "title": "Océan et croisière : quelle spécification ?",
+      "title_en": "Ocean and en route: which specification?",
+      "content": "Loin des balises, on accepte une erreur plus grande et des routes plus espacées. Près des aérodromes, il faut des valeurs plus petites. La logique du tableau tient dans cette phrase.\n\n| Spécification | Où elle sert |\n|---|---|\n| **RNAV 10** | région océanique et éloignée |\n| **RNP 4** | région océanique et éloignée |\n| **RNP 2** | en route, et région océanique et éloignée |\n| **RNAV 5** | en route et arrivée |\n| **RNAV 2** | en route continental, arrivée et départ |\n\n### Repères\n- **RNAV 10** porte un nom trompeur sur beaucoup de cartes : on y lit encore « RNP 10 ». Les deux désignations sont équivalentes, mais il n’y a pas d’alerte à bord exigée : c’est bien une spécification RNAV.\n- **RNAV 5** ne sert que dans la partie initiale d’une arrivée, à plus de 30 NM de l’aérodrome et au-dessus de l’altitude minimale de secteur.\n- **RNAV 2** et **RNP 2** ont le même nombre, mais pas le même domaine : RNP 2 convient aussi à l’océan, RNAV 2 reste continentale.\n\n### Choisir une route\nPour chaque route possible, trois contrôles : la spécification exigée figure-t-elle parmi les approbations de l’avion ? le niveau prévu est-il dans les limites de la route ? et, parmi les routes qui restent, laquelle est la plus courte ?\n\n**À retenir**\n\n- Océan : RNAV 10, RNP 4 et RNP 2.\n- RNAV 5 : en route et arrivée.\n- RNAV 2 : en route continental, arrivée et départ.",
+      "content_en": "Far from the beacons, a larger error and more widely spaced routes are accepted. Close to aerodromes, smaller values are needed. The logic of the table lies in this sentence.\n\n| Specification | Where it is used |\n|---|---|\n| **RNAV 10** | oceanic and remote areas |\n| **RNP 4** | oceanic and remote areas |\n| **RNP 2** | en route, and oceanic and remote areas |\n| **RNAV 5** | en route and arrival |\n| **RNAV 2** | continental en route, arrival and departure |\n\n### Landmarks\n- **RNAV 10** has a misleading name on many charts: “RNP 10” can still be read there. The two designations are equivalent, but no on-board alerting is required: it is indeed an RNAV specification.\n- **RNAV 5** is used only in the initial part of an arrival, more than 30 NM from the aerodrome and above the minimum sector altitude.\n- **RNAV 2** and **RNP 2** have the same number, but not the same domain: RNP 2 is also suitable for the ocean, RNAV 2 remains continental.\n\n### Choosing a route\nFor each possible route, three checks: is the required specification among the approvals of the aircraft? is the planned level within the limits of the route? and, among the remaining routes, which is the shortest?\n\n**Key points**\n\n- Ocean: RNAV 10, RNP 4 and RNP 2.\n- RNAV 5: en route and arrival.\n- RNAV 2: continental en route, arrival and departure.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.02.03.02",
+        "062.07.02.03.03",
+        "062.07.02.03.04",
+        "062.07.02.03.05",
+        "062.07.02.03.06",
+        "062.07.02.03.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.02, 062.07.02.03.03, 062.07.02.03.04, 062.07.02.03.05, 062.07.02.03.06, 062.07.02.03.07"
+    },
+    {
+      "concept_id": "ATPL_062_115_C05",
+      "title": "Départ, arrivée, approche, hélicoptères",
+      "title_en": "Departure, arrival, approach, helicopters",
+      "content": "Plus l’avion est près du sol et des autres trafics, plus la valeur exigée diminue.\n\n| Spécification | Où elle sert |\n|---|---|\n| **RNAV 1**, **RNP 1** | arrivée et départ |\n| **RNP APCH** (required navigation performance approach) | approche |\n| **RNP AR APCH** (authorisation required) | approche, avec une approbation particulière |\n| **RNP 0,3** | toutes les phases, sauf océan et approche finale ; surtout pour les hélicoptères |\n\n### L’approche\n**RNP APCH** et **RNP AR APCH** ne portent pas de nombre : la valeur change d’un segment à l’autre. En RNP APCH, elle est de 1 NM en approche initiale, intermédiaire et interrompue, et de 0,3 NM en finale pour les minimums LNAV.\n\nPiège : cette valeur de 0,3 NM en finale appartient à la spécification RNP APCH. La spécification **nommée RNP 0,3** est autre chose, et elle ne sert justement **pas** en approche finale.\n\n### Les hélicoptères\nUn hélicoptère IFR vole souvent bas, entre des reliefs ou dans un espace étroit. **RNAV 1, RNP 1 et RNP 0,3** peuvent alors être employées aussi **en route**, à basse altitude.\n\n### Un vol complet\nUn avion traverse un océan en RNAV 10, continue au-dessus d’un continent en RNAV 5, suit une arrivée RNAV 1, puis termine par une approche RNP APCH. Le nombre diminue à chaque étape.\n\n**À retenir**\n\n- RNAV 1 et RNP 1 : arrivée et départ.\n- RNP APCH et RNP AR APCH : approche.\n- RNP 0,3 : hélicoptères surtout, ni océan ni approche finale.",
+      "content_en": "The closer the aircraft is to the ground and to other traffic, the smaller the required value.\n\n| Specification | Where it is used |\n|---|---|\n| **RNAV 1**, **RNP 1** | arrival and departure |\n| **RNP APCH** (required navigation performance approach) | approach |\n| **RNP AR APCH** (authorisation required) | approach, with a specific approval |\n| **RNP 0.3** | all phases, except oceanic and final approach; mainly for helicopters |\n\n### The approach\n**RNP APCH** and **RNP AR APCH** carry no number: the value changes from one segment to another. In RNP APCH, it is 1 NM in the initial, intermediate and missed approach, and 0.3 NM on final for LNAV minima.\n\nTrap: this value of 0.3 NM on final belongs to the RNP APCH specification. The specification **named RNP 0.3** is something else, and it is precisely **not** used on final approach.\n\n### Helicopters\nAn IFR helicopter often flies low, between high ground or in narrow airspace. **RNAV 1, RNP 1 and RNP 0.3** may then also be used **en route**, at low level.\n\n### A complete flight\nAn aircraft crosses an ocean in RNAV 10, continues over a continent in RNAV 5, follows an RNAV 1 arrival, then ends with an RNP APCH approach. The number decreases at each stage.\n\n**Key points**\n\n- RNAV 1 and RNP 1: arrival and departure.\n- RNP APCH and RNP AR APCH: approach.\n- RNP 0.3: mainly helicopters, neither oceanic nor final approach.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.02.03.08",
+        "062.07.02.03.09",
+        "062.07.02.03.10",
+        "062.07.02.03.11",
+        "062.07.02.03.12"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.08, 062.07.02.03.09, 062.07.02.03.10, 062.07.02.03.11, 062.07.02.03.12"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_115_C01",
+      "concept_title": "RNAV ou RNP : qui surveille l’erreur ?",
+      "level": 1,
+      "question": "Qu’est-ce qui distingue une spécification RNP d’une spécification RNAV ?",
+      "question_en": "What distinguishes an RNP specification from an RNAV specification?",
+      "options": [
+        "La surveillance et l’alerte à bord, exigées en RNP",
+        "L’emploi exclusif du GNSS, exigé en RNP",
+        "L’emploi exclusif du GNSS, exigé en RNAV",
+        "La surveillance et l’alerte à bord, exigées en RNAV"
+      ],
+      "options_en": [
+        "On-board monitoring and alerting, required for RNP",
+        "Exclusive use of GNSS, required for RNP",
+        "Exclusive use of GNSS, required for RNAV",
+        "On-board monitoring and alerting, required for RNAV"
+      ],
+      "correct_answer": "La surveillance et l’alerte à bord, exigées en RNP",
+      "explanation": "La RNP impose que le système surveille sa performance et alerte l’équipage ; la RNAV ne l’exige pas. Le choix du capteur ne fait pas la différence : la PBN n’est liée à aucun d’eux, même si le GNSS est très employé en RNP.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "RNP requires the system to monitor its performance and alert the crew; RNAV does not. The choice of sensor does not make the difference: PBN is not tied to any of them, even though GNSS is widely used for RNP.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 11, chapitre 1, « Spécification de navigation »"
+    },
+    {
+      "concept_id": "ATPL_062_115_C01",
+      "concept_title": "RNAV ou RNP : qui surveille l’erreur ?",
+      "level": 2,
+      "question": "Un avion suit une arrivée RNAV 1, un autre une arrivée RNP 1. Pour chacun, l’erreur de position calculée par le système dépasse 1 NM. Que garantissent les spécifications ?",
+      "question_en": "One aircraft follows an RNAV 1 arrival, another an RNP 1 arrival. For each, the position error calculated by the system exceeds 1 NM. What do the specifications guarantee?",
+      "options": [
+        "Une alerte dans les deux avions, la précision étant la même",
+        "Une alerte dans l’avion RNP, mais pas dans l’avion RNAV",
+        "Une alerte dans l’avion RNAV, mais pas dans l’avion RNP",
+        "Une alerte par le contrôle, dans les deux cas"
+      ],
+      "options_en": [
+        "An alert in both aircraft, since the accuracy is the same",
+        "An alert in the RNP aircraft, but not in the RNAV aircraft",
+        "An alert in the RNAV aircraft, but not in the RNP aircraft",
+        "An alert given by ATC, in both cases"
+      ],
+      "correct_answer": "Une alerte dans l’avion RNP, mais pas dans l’avion RNAV",
+      "explanation": "Les deux arrivées demandent la même précision, 1 NM, mais la RNP impose en plus la surveillance et l’alerte à bord. Déduire de la précision commune que les deux systèmes alertent oublie le rôle du préfixe. Le contrôle peut voir un écart au radar, mais les spécifications ne le garantissent pas.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "Both arrivals require the same accuracy, 1 NM, but RNP additionally requires on-board monitoring and alerting. Deducing from the common accuracy that both systems alert forgets the role of the prefix. ATC may see a deviation on radar, but the specifications do not guarantee it.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_115_C02",
+      "concept_title": "Ce que le système doit montrer au pilote",
+      "level": 1,
+      "question": "Laquelle de ces indications figure parmi les fonctions de base exigées par les spécifications RNAV et RNP ?",
+      "question_en": "Which of these indications is among the basic functions required by the RNAV and RNP specifications?",
+      "options": [
+        "L’écart latéral, affiché en continu",
+        "La direction du vent, mise à jour à chaque point",
+        "L’écart vertical, affiché en continu",
+        "Le carburant prévu, mis à jour à chaque point"
+      ],
+      "options_en": [
+        "The lateral deviation, displayed continuously",
+        "The wind direction, updated at each waypoint",
+        "The vertical deviation, displayed continuously",
+        "The predicted fuel, updated at each waypoint"
+      ],
+      "correct_answer": "L’écart latéral, affiché en continu",
+      "explanation": "Les fonctions de base concernent la navigation latérale : écart latéral continu, distance et relèvement du point actif, vitesse sol ou temps, données stockées, indication de panne. Le guidage vertical est exigé pour certaines approches, pas dans la liste commune. Vent et carburant sont des aides du calculateur de vol.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "The basic functions concern lateral navigation: continuous lateral deviation, distance and bearing to the active waypoint, ground speed or time, stored data, failure indication. Vertical guidance is required for some approaches, not in the common list. Wind and fuel are aids from the flight computer.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_115_C02",
+      "concept_title": "Ce que le système doit montrer au pilote",
+      "level": 2,
+      "question": "Soit quatre informations affichées par un système de navigation :\n\n1. La distance et le relèvement vers le point actif\n2. L’altitude minimale de secteur\n3. L’indication de panne du système\n4. La position des avions voisins\n\nLesquelles correspondent aux fonctions de base des spécifications RNAV et RNP ?",
+      "question_en": "Consider four items of information displayed by a navigation system:\n\n1. The distance and bearing to the active waypoint\n2. The minimum sector altitude\n3. The failure indication of the system\n4. The position of nearby aircraft\n\nWhich of them correspond to the basic functions of the RNAV and RNP specifications?",
+      "options": [
+        "2 et 3",
+        "1 et 4",
+        "2 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 3",
+        "1 and 4",
+        "2 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "La distance et le relèvement vers le point actif et l’indication de panne sont dans la liste de base. L’altitude minimale de secteur se lit sur la carte d’approche : elle n’est pas une fonction de navigation latérale. La position des avions voisins vient d’un système anticollision ou de surveillance.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "The distance and bearing to the active waypoint and the failure indication are in the basic list. The minimum sector altitude is read on the approach chart: it is not a lateral navigation function. The position of nearby aircraft comes from a collision avoidance or surveillance system.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_115_C03",
+      "concept_title": "Lire le nombre X",
+      "level": 1,
+      "question": "Que signifie le nombre 4 dans la désignation RNP 4 ?",
+      "question_en": "What does the number 4 mean in the designation RNP 4?",
+      "options": [
+        "Une erreur totale latérale de 4 NM au plus, 99 % du temps",
+        "Une erreur totale latérale de 4 NM au plus, 95 % du temps",
+        "Une erreur du récepteur de 4 NM au plus, 95 % du temps",
+        "Une erreur du récepteur de 4 NM au plus, 99 % du temps"
+      ],
+      "options_en": [
+        "A total lateral error of 4 NM at most, 99 % of the time",
+        "A total lateral error of 4 NM at most, 95 % of the time",
+        "A receiver error of 4 NM at most, 95 % of the time",
+        "A receiver error of 4 NM at most, 99 % of the time"
+      ],
+      "correct_answer": "Une erreur totale latérale de 4 NM au plus, 95 % du temps",
+      "explanation": "Le nombre est la précision de navigation latérale en NM, c’est-à-dire l’erreur totale du système, à tenir pendant au moins 95 % du temps de vol. Ne compter que l’erreur du récepteur oublie l’erreur de pilotage et celle de la trajectoire codée. La proportion de 99 % n’est pas celle de la définition.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "The number is the lateral navigation accuracy in NM, that is the total system error, to be held for at least 95 % of the flight time. Counting only the receiver error forgets the flying error and that of the coded path. The proportion of 99 % is not that of the definition.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.OP.MPA.126 a)"
+    },
+    {
+      "concept_id": "ATPL_062_115_C03",
+      "concept_title": "Lire le nombre X",
+      "level": 2,
+      "question": "Un hélicoptère est approuvé pour la spécification RNP 0,3. Son exploitant prévoit un vol sur une route RNP 4. Que faut-il en penser ?",
+      "question_en": "A helicopter is approved for the RNP 0.3 specification. Its operator is planning a flight on an RNP 4 route. What should be made of this?",
+      "options": [
+        "Le vol est permis : une précision plus sévère couvre les autres",
+        "Le vol n’est pas acquis : la précision de la RNP 0,3 est insuffisante",
+        "Le vol n’est pas acquis : des fonctions de la RNP 4 peuvent manquer",
+        "Le vol est permis : toute approbation RNP vaut pour les autres"
+      ],
+      "options_en": [
+        "The flight is allowed: a more stringent accuracy covers the others",
+        "The flight is not automatically allowed: the accuracy of RNP 0.3 is insufficient",
+        "The flight is not automatically allowed: some RNP 4 functions may be missing",
+        "The flight is allowed: any RNP approval is valid for the others"
+      ],
+      "correct_answer": "Le vol n’est pas acquis : des fonctions de la RNP 4 peuvent manquer",
+      "explanation": "Une spécification fixe une précision et des fonctions. RNP 0,3 est plus sévère en précision que RNP 4, donc la précision suffit ; mais les fonctions et équipements exigés en RNP 4 peuvent faire défaut. L’idée que « qui peut le plus peut le moins » est l’erreur visée : l’approbation se vérifie pour chaque spécification.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "A specification sets an accuracy and functions. RNP 0.3 is more stringent in accuracy than RNP 4, so the accuracy is sufficient; but functions and equipment required for RNP 4 may be lacking. The idea that “whoever can do more can do less” is the error targeted: the approval is checked for each specification.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM3 CAT.IDE.H.345 b)"
+    },
+    {
+      "concept_id": "ATPL_062_115_C03",
+      "concept_title": "Lire le nombre X",
+      "level": 3,
+      "question": "Un avion parcourt un tronçon RNAV 5 de 400 NM à une vitesse sol de 400 kt. En appliquant à ce tronçon le critère qui définit la RNAV 5, pendant combien de temps au plus l’erreur totale latérale peut-elle dépasser la valeur exigée ?",
+      "question_en": "An aircraft flies a 400 NM RNAV 5 segment at a ground speed of 400 kt. Applying to this segment the criterion that defines RNAV 5, for how long at most may the total lateral error exceed the required value?",
+      "options": [
+        "3 min",
+        "57 min",
+        "5 min",
+        "0,6 min"
+      ],
+      "options_en": [
+        "3 min",
+        "57 min",
+        "5 min",
+        "0.6 min"
+      ],
+      "correct_answer": "3 min",
+      "explanation": "Le tronçon dure 400 ÷ 400 = 1 h, soit 60 min. L’erreur doit rester dans la limite pendant au moins 95 % du temps, donc elle peut la dépasser pendant 5 % de 60 min, soit 3 min. Lire 5 % comme 5 min, ou prendre le 5 de RNAV 5, donne 5 min. La durée de 57 min est le temps passé dans la limite. Employer 99 % au lieu de 95 % conduit à 0,6 min.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "The segment lasts 400 ÷ 400 = 1 h, that is 60 min. The error must stay within the limit for at least 95 % of the time, so it may exceed it for 5 % of 60 min, that is 3 min. Reading 5 % as 5 min, or taking the 5 of RNAV 5, gives 5 min. The 57 min is the time spent within the limit. Using 99 % instead of 95 % leads to 0.6 min.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "400/400*60*(1-0.95)",
+        "value": 3,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_115_C04",
+      "concept_title": "Océan et croisière : quelle spécification ?",
+      "level": 1,
+      "question": "Quelles spécifications sont employées en région océanique et éloignée ?",
+      "question_en": "Which specifications are used in oceanic and remote areas?",
+      "options": [
+        "RNAV 5 et RNP 4",
+        "RNAV 10 et RNP 4",
+        "RNAV 10 et RNP 1",
+        "RNAV 5 et RNP 1"
+      ],
+      "options_en": [
+        "RNAV 5 and RNP 4",
+        "RNAV 10 and RNP 4",
+        "RNAV 10 and RNP 1",
+        "RNAV 5 and RNP 1"
+      ],
+      "correct_answer": "RNAV 10 et RNP 4",
+      "explanation": "RNAV 10 et RNP 4 sont faites pour l’océan et les régions éloignées, où les routes sont très espacées. RNAV 5 est employée en route et en arrivée au-dessus des continents. RNP 1 appartient aux arrivées et aux départs : une petite valeur n’est pas le signe d’un usage océanique.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "RNAV 10 and RNP 4 are made for the ocean and remote areas, where routes are widely spaced. RNAV 5 is used en route and on arrival over continents. RNP 1 belongs to arrivals and departures: a small value is not a sign of oceanic use.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 SPA.PBN.100, tableau 1"
+    },
+    {
+      "concept_id": "ATPL_062_115_C04",
+      "concept_title": "Océan et croisière : quelle spécification ?",
+      "level": 1,
+      "question": "Dans quelles phases du vol la spécification RNAV 5 est-elle employée ?",
+      "question_en": "In which phases of flight is the RNAV 5 specification used?",
+      "options": [
+        "Départ et arrivée",
+        "En route et approche finale",
+        "En route et arrivée",
+        "Départ et région océanique"
+      ],
+      "options_en": [
+        "Departure and arrival",
+        "En route and final approach",
+        "En route and arrival",
+        "Departure and oceanic area"
+      ],
+      "correct_answer": "En route et arrivée",
+      "explanation": "RNAV 5 sert en route et dans la partie initiale des arrivées. Les départs demandent une valeur plus petite, comme RNAV 1 ou RNP 1. L’approche finale relève de la RNP APCH, et l’océan de RNAV 10, RNP 4 ou RNP 2.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "RNAV 5 is used en route and in the initial part of arrivals. Departures require a smaller value, such as RNAV 1 or RNP 1. Final approach comes under RNP APCH, and the ocean under RNAV 10, RNP 4 or RNP 2.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 SPA.PBN.100, tableau 1"
+    },
+    {
+      "concept_id": "ATPL_062_115_C04",
+      "concept_title": "Océan et croisière : quelle spécification ?",
+      "level": 3,
+      "question": "Se reporter à l’annexe. Un avion prévoit de voler de DORVA à KELIN au FL 240. Il est approuvé RNAV 5 et RNP 1, et n’a pas d’autre approbation. Quel est l’itinéraire utilisable le plus court ?\n\n![Annexe : extrait de carte en route avec quatre itinéraires entre DORVA et KELIN](/illustrations/quiz-pro-062-115-f1.svg)",
+      "question_en": "Refer to the appendix. An aircraft plans to fly from DORVA to KELIN at FL 240. It is approved for RNAV 5 and RNP 1, and has no other approval. What is the shortest usable routing?\n\n![Appendix: en-route chart extract with four routings between DORVA and KELIN](/illustrations/en/quiz-pro-062-115-f1.svg)",
+      "options": [
+        "M 22 par PULGO",
+        "T 10 en direct",
+        "N 35 par VEXAN",
+        "L 14 par ROMSA"
+      ],
+      "options_en": [
+        "M 22 via PULGO",
+        "T 10 direct",
+        "N 35 via VEXAN",
+        "L 14 via ROMSA"
+      ],
+      "correct_answer": "L 14 par ROMSA",
+      "explanation": "T 10 est la plus courte mais exige RNP 2 : l’approbation RNP 1, plus sévère, ne la donne pas d’office. M 22 est en RNAV 5, mais son niveau minimal est le FL 260. Restent L 14 (186 NM) et N 35 (212 NM), en RNAV 5 et ouvertes au FL 240 : la plus courte est L 14.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "T 10 is the shortest but requires RNP 2: the more stringent RNP 1 approval does not automatically give it. M 22 is RNAV 5, but its minimum level is FL 260. L 14 (186 NM) and N 35 (212 NM) remain, both RNAV 5 and open at FL 240: the shorter is L 14.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.02",
+        "062.07.02.03.04",
+        "062.07.02.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.02, 062.07.02.03.04, 062.07.02.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_115_C04",
+      "concept_title": "Océan et croisière : quelle spécification ?",
+      "level": 2,
+      "question": "Un exploitant hésite entre RNAV 2 et RNP 2 pour un tronçon en région océanique. Que retenir ?",
+      "question_en": "An operator hesitates between RNAV 2 and RNP 2 for a segment in an oceanic area. What should be concluded?",
+      "options": [
+        "Aucune ne convient : l’océan demande 4 NM ou plus",
+        "Les deux conviennent : leur précision est la même",
+        "RNP 2 convient : son domaine comprend l’océan",
+        "RNAV 2 convient : son domaine comprend l’océan"
+      ],
+      "options_en": [
+        "Neither is suitable: the ocean requires 4 NM or more",
+        "Both are suitable: their accuracy is the same",
+        "RNP 2 is suitable: its domain includes the ocean",
+        "RNAV 2 is suitable: its domain includes the ocean"
+      ],
+      "correct_answer": "RNP 2 convient : son domaine comprend l’océan",
+      "explanation": "RNP 2 est prévue en route et en région océanique. RNAV 2 est prévue en route au-dessus des continents, à l’arrivée et au départ. Le nombre est identique, mais chaque spécification a son domaine : les supposer interchangeables parce que la précision est la même est l’erreur à éviter. RNAV 10 et RNP 4 sont courantes sur l’océan, mais une valeur plus petite n’y est pas exclue.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "RNP 2 is intended for en-route and oceanic use. RNAV 2 is intended for continental en route, arrival and departure. The number is identical, but each specification has its own domain: assuming they are interchangeable because the accuracy is the same is the error to avoid. RNAV 10 and RNP 4 are common over the ocean, but a smaller value is not excluded there.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.05",
+        "062.07.02.03.06",
+        "062.07.02.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.05, 062.07.02.03.06, 062.07.02.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 SPA.PBN.100, tableau 1"
+    },
+    {
+      "concept_id": "ATPL_062_115_C05",
+      "concept_title": "Départ, arrivée, approche, hélicoptères",
+      "level": 1,
+      "question": "Dans quelles phases du vol les avions utilisent-ils principalement RNAV 1 et RNP 1 ?",
+      "question_en": "In which phases of flight do aeroplanes mainly use RNAV 1 and RNP 1?",
+      "options": [
+        "Croisière continentale",
+        "Arrivée et départ",
+        "Approche finale",
+        "Région océanique"
+      ],
+      "options_en": [
+        "Continental cruise",
+        "Arrival and departure",
+        "Final approach",
+        "Oceanic area"
+      ],
+      "correct_answer": "Arrivée et départ",
+      "explanation": "Une précision de 1 NM convient aux SID et aux STAR, où les trajectoires sont proches les unes des autres et du relief. La croisière emploie des valeurs plus grandes, comme RNAV 5, et l’océan RNAV 10 ou RNP 4. L’approche finale demande la RNP APCH ou la RNP AR APCH.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "An accuracy of 1 NM suits SIDs and STARs, where paths are close to each other and to terrain. The cruise uses larger values, such as RNAV 5, and the ocean RNAV 10 or RNP 4. Final approach requires RNP APCH or RNP AR APCH.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_115_C05",
+      "concept_title": "Départ, arrivée, approche, hélicoptères",
+      "level": 2,
+      "question": "Un hélicoptère est approuvé RNP 0,3. Pour quelle phase de son vol faut-il une autre spécification ?",
+      "question_en": "A helicopter is approved for RNP 0.3. For which phase of its flight is another specification needed?",
+      "options": [
+        "L’approche interrompue",
+        "Le départ",
+        "L’approche finale",
+        "L’approche initiale"
+      ],
+      "options_en": [
+        "The missed approach",
+        "The departure",
+        "The final approach",
+        "The initial approach"
+      ],
+      "correct_answer": "L’approche finale",
+      "explanation": "La spécification RNP 0,3 couvre toutes les phases, sauf l’océan et l’approche finale. La finale relève de la RNP APCH, dont la valeur en LNAV est justement de 0,3 NM : c’est cette coïncidence qui trompe. Le départ, l’approche initiale et l’approche interrompue peuvent se faire en RNP 0,3.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "The RNP 0.3 specification covers all phases, except oceanic and final approach. The final comes under RNP APCH, whose LNAV value happens to be 0.3 NM: this coincidence is misleading. The departure, the initial approach and the missed approach may be flown under RNP 0.3.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.11"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 SPA.PBN.100, tableau 1"
+    },
+    {
+      "concept_id": "ATPL_062_115_C05",
+      "concept_title": "Départ, arrivée, approche, hélicoptères",
+      "level": 3,
+      "question": "Un avion traverse un océan, continue en route au-dessus d’un continent, suit une STAR, puis se pose sur une piste sans ILS. Quelle suite de spécifications convient à ces quatre phases, dans l’ordre ?",
+      "question_en": "An aircraft crosses an ocean, continues en route over a continent, follows a STAR, then lands on a runway without an ILS. Which sequence of specifications suits these four phases, in order?",
+      "options": [
+        "RNAV 5, RNP 4, RNP APCH, RNP 1",
+        "RNP 4, RNP 1, RNAV 5, RNP APCH",
+        "RNAV 5, RNP 4, RNP 1, RNP APCH",
+        "RNP 4, RNAV 5, RNP 1, RNP APCH"
+      ],
+      "options_en": [
+        "RNAV 5, RNP 4, RNP APCH, RNP 1",
+        "RNP 4, RNP 1, RNAV 5, RNP APCH",
+        "RNAV 5, RNP 4, RNP 1, RNP APCH",
+        "RNP 4, RNAV 5, RNP 1, RNP APCH"
+      ],
+      "correct_answer": "RNP 4, RNAV 5, RNP 1, RNP APCH",
+      "explanation": "Océan : RNP 4. En route continental : RNAV 5. STAR : RNP 1. Approche sans ILS : RNP APCH. Placer RNAV 5 sur l’océan se fie à l’ordre des nombres, 5 avant 4. RNP 1 est faite pour l’arrivée, pas pour la croisière, et elle ne remplace pas la RNP APCH pour descendre vers la piste.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "Ocean: RNP 4. Continental en route: RNAV 5. STAR: RNP 1. Approach without ILS: RNP APCH. Placing RNAV 5 over the ocean relies on the order of the numbers, 5 before 4. RNP 1 is made for the arrival, not for the cruise, and it does not replace RNP APCH for the descent to the runway.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.08",
+        "062.07.02.03.09"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.08, 062.07.02.03.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 SPA.PBN.100, tableau 1"
+    },
+    {
+      "concept_id": "ATPL_062_115_C05",
+      "concept_title": "Départ, arrivée, approche, hélicoptères",
+      "level": 2,
+      "question": "Une route IFR à basse altitude, réservée aux hélicoptères, passe entre deux reliefs. Laquelle de ces spécifications peut y être employée en route ?",
+      "question_en": "A low-level IFR route, reserved for helicopters, passes between two areas of high ground. Which of these specifications may be used on it en route?",
+      "options": [
+        "RNP 1",
+        "RNP APCH",
+        "RNAV 10",
+        "RNP AR APCH"
+      ],
+      "options_en": [
+        "RNP 1",
+        "RNP APCH",
+        "RNAV 10",
+        "RNP AR APCH"
+      ],
+      "correct_answer": "RNP 1",
+      "explanation": "Pour les vols IFR d’hélicoptères à basse altitude, RNAV 1, RNP 1 et RNP 0,3 peuvent aussi servir en route. RNP APCH et RNP AR APCH sont des spécifications d’approche, même si leurs valeurs sont petites. RNAV 10 est océanique : une erreur de 10 NM serait incompatible avec un passage étroit.\n\n![Profil d’un vol de l’océan à la piste avec les spécifications employées dans chaque phase.](/illustrations/pro-062-115.svg)",
+      "explanation_en": "For low-level IFR helicopter flights, RNAV 1, RNP 1 and RNP 0.3 may also be used en route. RNP APCH and RNP AR APCH are approach specifications, even though their values are small. RNAV 10 is oceanic: an error of 10 NM would be incompatible with a narrow passage.\n\n![Profile of a flight from the ocean to the runway with the specifications used in each phase.](/illustrations/en/pro-062-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.02.03.10",
+        "062.07.02.03.12"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.02.03.10, 062.07.02.03.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-115-f1.svg",
+      "alt": "Annexe : extrait de carte en route avec quatre itinéraires entre DORVA et KELIN",
+      "alt_en": "Appendix: en-route chart extract with four routings between DORVA and KELIN",
+      "kind": "enroute",
+      "params": {
+        "points": [
+          {
+            "id": "DORVA",
+            "type": "wpt_compulsory",
+            "x": 8,
+            "y": 25
+          },
+          {
+            "id": "KELIN",
+            "type": "wpt_compulsory",
+            "x": 92,
+            "y": 25
+          },
+          {
+            "id": "ROMSA",
+            "type": "wpt",
+            "x": 50,
+            "y": 5
+          },
+          {
+            "id": "PULGO",
+            "type": "wpt",
+            "x": 50,
+            "y": 38
+          },
+          {
+            "id": "VEXAN",
+            "type": "wpt",
+            "x": 50,
+            "y": 57
+          }
+        ],
+        "airways": [
+          {
+            "name": "T 10",
+            "from": "DORVA",
+            "to": "KELIN",
+            "track": 90,
+            "dist": 168,
+            "min": "FL 195"
+          },
+          {
+            "name": "L 14",
+            "from": "DORVA",
+            "to": "ROMSA",
+            "track": 65,
+            "dist": 93,
+            "min": "FL 195"
+          },
+          {
+            "name": "L 14",
+            "from": "ROMSA",
+            "to": "KELIN",
+            "track": 115,
+            "dist": 93,
+            "min": "FL 195"
+          },
+          {
+            "name": "M 22",
+            "from": "DORVA",
+            "to": "PULGO",
+            "track": 107,
+            "dist": 88,
+            "min": "FL 260"
+          },
+          {
+            "name": "M 22",
+            "from": "PULGO",
+            "to": "KELIN",
+            "track": 73,
+            "dist": 88,
+            "min": "FL 260"
+          },
+          {
+            "name": "N 35",
+            "from": "DORVA",
+            "to": "VEXAN",
+            "track": 127,
+            "dist": 106,
+            "min": "FL 195"
+          },
+          {
+            "name": "N 35",
+            "from": "VEXAN",
+            "to": "KELIN",
+            "track": 53,
+            "dist": 106,
+            "min": "FL 195"
+          }
+        ],
+        "notes": "T 10 : RNP 2. L 14, M 22 et N 35 : RNAV 5.",
+        "notes_en": "T 10: RNP 2. L 14, M 22 and N 35: RNAV 5."
+      }
+    }
+  ]
+}

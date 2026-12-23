@@ -3,12 +3,11 @@
     "module_id": "PPL_RAD_001",
     "program": "PPL",
     "subject": "Radio Procedure",
-    "chapter_title": "Comprendre une clairance et vérifier son collationnement",
-    "chapter_title_en": "Understanding clearances and checking readback",
-    "learning_objective": "Distinguer information et autorisation, puis détecter une erreur dans un échange radio.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: an authorisation with a defined scope; repeat to verify; a ground listening exercise; resolve ambiguity.",
+    "chapter_title": "Comprendre une clairance et la collationner",
+    "chapter_title_en": "Understanding a clearance and reading it back",
+    "learning_objective": "Délimiter ce qu’une clairance autorise, la collationner sans rien omettre d’obligatoire et lever une ambiguïté avant d’agir.",
+    "learning_objective_en": "Define exactly what a clearance allows, read it back without omitting anything mandatory and resolve any ambiguity before acting.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_COM_001"
     ],
@@ -16,540 +15,724 @@
       "radio_procedure",
       "PPL"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-16",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "EASA — SERA.8015 : clairances et collationnement",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-rad-001.svg",
-      "alt": "Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action."
+      "alt": "Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.",
+      "alt_en": "Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.",
+      "title": "Le collationnement, une boucle à refermer",
+      "title_en": "The readback, a loop to be closed",
+      "subtitle": "Une valeur corrigée se collationne à nouveau.",
+      "subtitle_en": "A corrected value is read back again."
     },
     "exam_subject": "communications",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 1
   },
   "concepts": [
     {
       "concept_id": "PPL_RAD_001_C01",
-      "title": "Une autorisation avec un périmètre",
-      "title_en": "An authorisation with a defined scope",
-      "content": "![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)\n\nUne clairance autorise un aéronef à évoluer dans les conditions spécifiées par le contrôle. Elle possède un contenu précis : une instruction de roulage n'implique pas toutes les autorisations qui seront nécessaires ensuite. Noter la limite reçue et identifier la prochaine action qui demandera une nouvelle autorisation. Une information de vent, un accusé de réception ou le simple contact radio ne doivent pas être interprétés comme une clairance supplémentaire.",
-      "content_en": "![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)\n\nA clearance authorises an aircraft to operate under conditions specified by control. Its content is precise: a taxi instruction does not imply every authorisation needed later. Note the received limit and identify the next action requiring further clearance. Wind information, an acknowledgement or simple radio contact must not be treated as an additional clearance.",
+      "title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "title_en": "What a clearance allows, and what it does not",
+      "content": "![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)\n\nCette notion sert dès que l’avion roule sur un aérodrome contrôlé ou entre dans une CTR : agir sans clairance, ou au-delà de ce qu’elle couvre, place l’avion sur la trajectoire d’un autre.\n\nUne **clairance** (clearance) est l’autorisation, donnée par un organisme du contrôle, d’agir dans des conditions précises. Trois bornes la limitent :\n\n- **l’espace** : une route, une piste, un niveau ;\n- **la durée** : si une heure d’expiration est donnée et que le vol n’a pas commencé à cette heure, la clairance est annulée d’office ;\n- **la limite** : le point jusqu’où elle vaut. Au-delà, il faut une nouvelle clairance, même si la demande du pilote portait plus loin.\n\n### Sur la piste, chaque mot a sa limite\n\n| Clairance | Ce qu’elle permet |\n| --- | --- |\n| « Roulez point d’attente » (taxi to holding point) | rouler jusqu’à ce point, sans entrer sur la piste |\n| « Remontez piste » (backtrack) | rouler sur la piste, en sens inverse |\n| « **Alignez-vous et attendez** » (line up and wait) | entrer sur la piste, s’aligner et s’arrêter, **sans décoller** |\n| « Autorisé décollage » (cleared for take-off) | décoller |\n| « Autorisé atterrissage » (cleared to land) | se poser, puis dégager |\n| « Autorisé toucher » (cleared touch and go) | se poser et redécoller aussitôt |\n\nDeux ordres retirent la piste. « **Remettez les gaz** » (go around) : le pilote interrompt l’approche aussitôt, puis répond « je remets les gaz ». « **Annulez décollage** » (cancel take-off) : il reste en position.\n\n« **Approuvé** » (approved) n’est pas « autorisé » : il accorde une demande, comme une mise en route ou un changement de fréquence.\n\n### Ce que le pilote garde à sa charge\n\nEn VFR, une clairance ne dispense pas :\n\n- des **conditions de vol à vue** (VMC) : en classe D, sous le FL 100, 5 km de visibilité, 1 500 m horizontalement et 300 m (1 000 ft) verticalement par rapport aux nuages ;\n- des hauteurs minimales de survol et de la marge au relief ;\n- de l’**anticollision** : en classe D, un vol VFR n’est séparé ni des IFR ni des autres VFR ; il reçoit des informations de trafic.\n\nSi la clairance ne convient pas, le pilote répond **« impossible »**, donne la raison et demande autre chose, **avant** de quitter le niveau ou la route reçus. En cas de force majeure, il manœuvre d’abord et informe dès que possible.\n\nExemple : un avion est autorisé à 3 000 ft, sous une couche dont la base est à 3 400 ft. Il doit rester 1 000 ft plus bas : 3 400 − 1 000 = 2 400 ft au plus. Message : « Impossible 3 000 pieds, nuages, demande 2 400 pieds, F-BC. »\n\n### La clairance conditionnelle\n\nElle dépend d’un événement : « F-BC, derrière le DR400 en courte finale, alignez-vous et attendez piste 27 derrière. » L’ordre est fixe : indicatif, condition, clairance, bref rappel de la condition. Sur une piste en service :\n\n- le contrôleur **et** le pilote voient le trafic cité ;\n- ce trafic est **le premier à passer devant** l’avion autorisé.\n\nSi un autre avion passe avant lui, la condition est mal identifiée : rester au point d’attente et faire préciser.\n\n**À retenir**\n\n- Une clairance vaut pour un espace, une durée et une limite.\n- « Alignez-vous et attendez » n’autorise pas à décoller.\n- VMC, hauteurs minimales et anticollision restent à la charge du pilote.\n- « Impossible », la raison, une nouvelle demande : avant de s’écarter.",
+      "content_en": "![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)\n\nThis matters as soon as the aeroplane taxies at a controlled aerodrome or enters a CTR: acting without a clearance, or beyond what it covers, puts the aeroplane in another one’s path.\n\nA **clearance** is the authorisation, given by an air traffic control unit, to act under precise conditions. Three bounds limit it:\n\n- **space**: a route, a runway, a level;\n- **time**: if an expiry time is given and the flight has not started by then, the clearance is cancelled automatically;\n- **the limit**: the point up to which it is valid. Beyond it a new clearance is needed, even if the pilot’s request went further.\n\n### On the runway, each word has its limit\n\n| Clearance | What it allows |\n| --- | --- |\n| “Taxi to holding point” (roulez point d’attente) | taxiing to that point, without entering the runway |\n| “Backtrack” (remontez piste) | taxiing on the runway, in the opposite direction |\n| “**Line up and wait**” (alignez-vous et attendez) | entering the runway, lining up and stopping, **without taking off** |\n| “Cleared for take-off” (autorisé décollage) | taking off |\n| “Cleared to land” (autorisé atterrissage) | landing, then vacating |\n| “Cleared touch and go” (autorisé toucher) | landing and taking off again at once |\n\nTwo orders take the runway back. “**Go around**” (remettez les gaz): the pilot breaks off the approach at once, then replies “going around”. “**Cancel take-off**” (annulez décollage): the pilot holds position.\n\n“**Approved**” (approuvé) is not “cleared”: it grants a request, such as an engine start or a frequency change.\n\n### What the pilot remains responsible for\n\nUnder VFR, a clearance does not relieve the pilot of:\n\n- **visual meteorological conditions** (VMC): in class D, below FL 100, 5 km visibility, 1,500 m horizontally and 300 m (1,000 ft) vertically from cloud;\n- minimum heights and terrain clearance;\n- **collision avoidance**: in class D, a VFR flight is separated neither from IFR nor from other VFR flights; it receives traffic information.\n\nIf the clearance is not acceptable, the pilot answers **“unable”**, gives the reason and asks for something else, **before** leaving the level or route received. If immediate action is unavoidable, the pilot manoeuvres first and informs the unit as soon as possible.\n\nExample: an aeroplane is cleared at 3,000 ft, below a layer whose base is at 3,400 ft. It must stay 1,000 ft lower: 3,400 − 1,000 = 2,400 ft at most. Message: “Unable 3,000 feet, cloud, request 2,400 feet, F-BC.”\n\n### The conditional clearance\n\nIt depends on an event: “F-BC, behind the DR400 on short final, line up and wait runway 27 behind.” The order is fixed: call sign, condition, clearance, brief repetition of the condition. On an active runway:\n\n- the controller **and** the pilot can see the traffic mentioned;\n- that traffic is **the first to pass in front of** the aeroplane being cleared.\n\nIf another aeroplane passes before it, the condition is not properly identified: stay at the holding point and ask for clarification.\n\n**Key points**\n\n- A clearance is valid for a space, a time and a limit.\n- “Line up and wait” does not allow taking off.\n- VMC, minimum heights and collision avoidance remain the pilot’s responsibility.\n- “Unable”, the reason, a new request: before deviating.",
       "difficulty": "intermediate",
       "tags": [
         "radio_procedure",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "learning_objective": "Une autorisation avec un périmètre"
+      "syllabus_items": [
+        "COM.10"
+      ],
+      "learning_objective": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception"
     },
     {
       "concept_id": "PPL_RAD_001_C02",
-      "title": "Répéter pour vérifier",
-      "title_en": "Repeat to verify",
-      "content": "Le collationnement permet de confronter ce que le pilote a compris à ce qui a été transmis. SERA.8015 définit les éléments de sécurité à reprendre, notamment les clairances de route, les instructions relatives aux pistes et certaines informations de niveau, cap, vitesse, calage et transpondeur. La formulation exacte dépend du message. Une réponse vague comme « reçu » ne remplace pas le collationnement lorsqu'il est requis.",
-      "content_en": "Readback compares what the pilot understood with what was transmitted. SERA.8015 defines safety-related items to repeat, including route clearances, runway instructions and certain level, heading, speed, altimeter-setting and transponder information. Exact wording depends on the message. A vague “roger” does not replace a required readback.",
+      "title": "Ce qui se répète, ce dont on accuse réception",
+      "title_en": "What is read back, what is acknowledged",
+      "content": "Un message radio se perd ou se déforme facilement. Le **collationnement** (read-back) consiste à répéter au contrôleur ce qu’il vient de donner : c’est la dernière occasion de rattraper une erreur avant qu’elle ne devienne une trajectoire.\n\n### Ce qui se répète toujours\n\nLe règlement (SERA.8015 e)) fixe la liste :\n\n| Famille | Éléments à répéter |\n|---|---|\n| Route | clairance de route, de transit, de départ |\n| Piste | entrer, atterrir, décoller, attendre avant, traverser, circuler dessus, remonter |\n| Réglages | piste en service, calage altimétrique, code transpondeur, nouvelle fréquence |\n| Trajectoire | niveau, cap, vitesse |\n| Niveau de transition | donné par le contrôleur ou entendu sur l’ATIS |\n\nLe vent, la visibilité, les oiseaux signalés et les **informations de trafic** ne sont pas dans la liste : on en accuse réception, ou l’on répond « trafic en vue ». Tout répéter noie l’essentiel.\n\n### Les autres instructions\n\nLes instructions de roulage et les clairances conditionnelles se répètent, ou l’on en accuse réception d’une façon qui montre qu’elles sont comprises et seront respectées. En pratique, une clairance conditionnelle se répète **avec sa condition et sa piste** : sans elles, le contrôleur ignore si le pilote attendra, et où.\n\n### Les mots qui ne suffisent pas\n\n- **« Roger »** : message reçu. Il ne dit pas ce qui a été compris.\n- **« Wilco »** : compris, ce sera fait. Il ne remplace pas un élément de la liste.\n- À « maintenez avant … », la réponse est « je maintiens avant … ».\n\n### La forme\n\nLe pilote annonce ce qu’il fait : « Piste 18, j’atterris, F-BC », « Piste 18, je décolle, F-BC ». « Autorisé » est un mot du contrôleur. La piste et l’indicatif prouvent que le bon avion vise la bonne piste.\n\nExemple : « F-BC, transitez via S, 1 500 pieds, QNH 1018, transpondeur 7041, vent 240 degrés 10 nœuds. » Réponse : « Via S, 1 500 pieds, QNH 1018, transpondeur 7041, F-BC. »\n\n**À retenir**\n\n- Route, piste, réglages, trajectoire : mot pour mot, avec l’indicatif.\n- Vent et trafic : un accusé de réception suffit.\n- « Roger » et « Wilco » ne sont pas des collationnements.",
+      "content_en": "A radio message is easily lost or distorted. The **read-back** consists in repeating to the controller what has just been given: it is the last chance to catch an error before it becomes a flight path.\n\n### What is always repeated\n\nThe regulation (SERA.8015 e)) sets the list:\n\n| Family | Items to repeat |\n|---|---|\n| Route | route, transit or departure clearance |\n| Runway | enter, land, take off, hold short, cross, taxi on, backtrack |\n| Settings | runway in use, altimeter setting, transponder code, new frequency |\n| Flight path | level, heading, speed |\n| Transition level | given by the controller or heard on the ATIS |\n\nWind, visibility, reported birds and **traffic information** are not on the list: they are acknowledged, or answered with “traffic in sight”. Repeating everything drowns what matters.\n\n### Other instructions\n\nTaxi instructions and conditional clearances are read back, or acknowledged in a way that shows they are understood and will be complied with. In practice, a conditional clearance is repeated **with its condition and its runway**: without them the controller does not know whether the pilot will wait, or where.\n\n### Words that are not enough\n\n- **“Roger”**: message received. It does not say what was understood.\n- **“Wilco”**: understood, will be done. It does not replace an item on the list.\n- To “hold short of …”, the answer is “holding short of …”.\n\n### The form\n\nThe pilot states what is being done: “Runway 18, landing, F-BC”, “Runway 18, taking off, F-BC”. “Cleared” is the controller’s word. The runway and the call sign prove that the right aeroplane is aiming at the right runway.\n\nExample: “F-BC, transit via S, 1,500 feet, QNH 1018, squawk 7041, wind 240 degrees 10 knots.” Reply: “Via S, 1,500 feet, QNH 1018, squawk 7041, F-BC.”\n\n**Key points**\n\n- Route, runway, settings, flight path: word for word, with the call sign.\n- Wind and traffic: an acknowledgement is enough.\n- “Roger” and “Wilco” are not read-backs.",
       "difficulty": "intermediate",
       "tags": [
         "radio_procedure",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "learning_objective": "Répéter pour vérifier"
+      "syllabus_items": [
+        "COM.10"
+      ],
+      "learning_objective": "Ce qui se répète, ce dont on accuse réception",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception"
     },
     {
       "concept_id": "PPL_RAD_001_C03",
-      "title": "Exercice d'écoute au sol",
-      "title_en": "A ground listening exercise",
-      "content": "Dans un exercice pédagogique, le pilote entend une instruction lui demandant de rester au point d'attente, mais commence à préparer son entrée sur piste parce qu'il pensait être le prochain au décollage. L'attente mentale a remplacé le message réel. Revenir aux mots reçus et collationner la limite permet de détecter cette erreur. Le collationnement ne crée pas une autorisation absente du message initial : il vérifie une autorisation effectivement reçue.",
-      "content_en": "In a training exercise, the pilot hears an instruction to remain at the holding point but begins preparing to enter the runway because they expected to depart next. Expectation has replaced the actual message. Returning to the received words and reading back the limit helps detect the error. Readback does not create an authorisation absent from the original message: it verifies an authorisation actually received.",
+      "title": "L’écoute critique : détecter et corriger une erreur",
+      "title_en": "Critical listening: detecting and correcting an error",
+      "content": "Le collationnement n’est que la moitié de la boucle. Le contrôleur **écoute** ce que le pilote répète et corrige aussitôt tout écart. Cette protection suppose que chacun entende ce qui a été dit, et non ce qu’il attendait.\n\n### Qui dit quoi pour corriger\n\n| Formule | Emploi |\n|---|---|\n| « Négatif, je répète … » | le collationnement reçu est faux ; la version exacte suit |\n| « Correction … » | je viens de me tromper en émettant ; le texte exact suit |\n| « Je répète … » | j’insiste ou je clarifie, sans qu’il y ait eu d’erreur |\n| « Collationnez » | le contrôleur demande au pilote de répéter le message |\n\nAprès « négatif, je répète, QNH 1011 », le pilote **collationne à nouveau** la valeur corrigée, avec son indicatif. Un simple « Roger » ne montrerait pas quelle valeur est affichée.\n\n### Demander la partie manquante\n\n« Répétez tout avant … », « répétez tout après … » ou « répétez entre … et … » désignent le morceau perdu. « Confirmez … » vérifie un élément que l’on pense avoir compris.\n\n### Les erreurs qui passent inaperçues\n\n- **Chiffres voisins** : 1 500 et 2 500 pieds, 1009 et 1019.\n- **Mot de limite perdu** : « 2 000 pieds maximum » est un plafond et permet de voler plus bas ; « 2 000 pieds » est un niveau à maintenir.\n- **Clairance espérée** : sur un terrain familier, l’oreille complète avec la phrase habituelle.\n- **Indicatif voisin** : F-GABC et F-GEBC. Au moindre doute, employer l’indicatif complet.\n\nL’ordre des éléments répétés et la place de l’indicatif ne changent pas le sens. Une valeur, une piste ou un mot de limite, si.\n\nQuand le contrôleur ne corrige pas, le collationnement était juste, ou bien il a été couvert par une autre émission. Le silence n’est donc pas une confirmation : un doute sur un niveau, une piste ou un calage se lève par une question.\n\n**À retenir**\n\n- « Négatif, je répète » corrige l’autre ; « correction » se corrige soi-même.\n- Une valeur corrigée se collationne à nouveau.\n- « Maximum », « minimum » et « avant » font partie de la clairance.",
+      "content_en": "The read-back is only half of the loop. The controller **listens** to what the pilot repeats and corrects any discrepancy at once. This protection assumes that everyone hears what was said, not what was expected.\n\n### Who says what to correct\n\n| Phrase | Use |\n|---|---|\n| “Negative, I say again …” | the read-back received is wrong; the correct version follows |\n| “Correction …” | I have just made an error while transmitting; the correct text follows |\n| “I say again …” | I insist or clarify, although there was no error |\n| “Read back” | the controller asks the pilot to repeat the message |\n\nAfter “negative, I say again, QNH 1011”, the pilot **reads back again** the corrected value, with the call sign. A simple “Roger” would not show which value is set.\n\n### Asking for the missing part\n\n“Say again all before …”, “say again all after …” or “say again between … and …” point to the lost part. “Confirm …” checks an item you think you have understood.\n\n### Errors that go unnoticed\n\n- **Neighbouring figures**: 1,500 and 2,500 feet, 1009 and 1019.\n- **Lost limiting word**: “2,000 feet maximum” is a ceiling and allows flying lower; “2,000 feet” is a level to maintain.\n- **Expected clearance**: at a familiar aerodrome, the ear completes the message with the usual sentence.\n- **Neighbouring call sign**: F-GABC and F-GEBC. At the slightest doubt, use the full call sign.\n\nThe order of the repeated items and the place of the call sign do not change the meaning. A value, a runway or a limiting word does.\n\nWhen the controller does not correct, either the read-back was right, or it was covered by another transmission. Silence is therefore not a confirmation: a doubt about a level, a runway or a setting is resolved by asking.\n\n**Key points**\n\n- “Negative, I say again” corrects the other party; “correction” corrects oneself.\n- A corrected value is read back again.\n- “Maximum”, “minimum” and “short of” are part of the clearance.",
       "difficulty": "intermediate",
       "tags": [
         "radio_procedure",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "learning_objective": "Exercice d'écoute au sol"
+      "syllabus_items": [
+        "COM.10"
+      ],
+      "learning_objective": "L’écoute critique : détecter et corriger une erreur",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception"
     },
     {
       "concept_id": "PPL_RAD_001_C04",
-      "title": "Lever une ambiguïté",
-      "title_en": "Resolve ambiguity",
-      "content": "Si l'indicatif, un chiffre ou la limite n'est pas certain, demander clarification avant d'agir. Si le contrôle corrige le collationnement, écouter et confirmer la version correcte. En cas d'instruction impossible à respecter, annoncer la difficulté plutôt que promettre silencieusement une action irréalisable. Les exemples de cette leçon entraînent le raisonnement ; les exercices de phraséologie complète doivent utiliser les procédures et expressions applicables au lieu et à la langue du vol.",
-      "content_en": "If the callsign, a figure or the limit is uncertain, request clarification before acting. If control corrects the readback, listen and confirm the correct version. If unable to comply, report the difficulty instead of silently promising an impossible action. This lesson's examples practise reasoning; complete phraseology exercises must use the procedures and expressions applicable to the flight's location and language.",
+      "title": "Lever une ambiguïté avant d’agir",
+      "title_en": "Resolving an ambiguity before acting",
+      "content": "Une clairance n’autorise que ce qui a été compris avec certitude. Cette règle sert surtout au sol, où une piste se franchit en quelques secondes.\n\n### « Attendez » ne donne rien\n\n**« Attendez »** (stand by) signifie : je vous rappelle. Ce n’est **ni un accord, ni un refus**. Devant une CTR de classe D, le pilote reste donc dehors, au besoin en tournant sur place, et rappelle si l’attente se prolonge. Avoir établi le contact radio ne suffit pas : en classe D, il faut le contact **et** la clairance.\n\n### Le point d’attente n’est pas la traversée\n\n« Roulez point d’attente piste 27 via A » fixe la limite : le point d’attente de la 27. Si la voie A coupe la piste 18, la traversée doit être autorisée **expressément**.\n\n- Sans les mots « traversez piste 18 », l’avion s’arrête au point d’attente de la 18 et demande.\n- Avec ces mots, le pilote regarde des deux côtés et traverse sans s’arrêter, jusqu’à la limite reçue.\n\n### Deux informations se contredisent\n\n| Contradiction | Conduite |\n|---|---|\n| La clairance passe par une voie fermée par NOTAM ou barrée d’une croix | s’arrêter avant, signaler, attendre un autre cheminement |\n| « Alignez-vous » reçu, mais **barre d’arrêt** rouge allumée | ne pas franchir la barre, le signaler |\n| La piste annoncée n’est pas celle de l’ATIS | faire confirmer la piste |\n\nLa clairance ne rouvre pas une voie fermée. Elle ne permet pas non plus de franchir une barre d’arrêt éclairée, **même annoncée en panne** par le contrôleur : les feux doivent d’abord être éteints ou masqués, ou l’avion prend une autre voie.\n\nÀ l’inverse, le pilote ne choisit pas seul un autre chemin : sur l’aire de manœuvre d’un aérodrome contrôlé, tout déplacement demande une clairance.\n\nLa question posée nomme la position et le point douteux : « Sol, F-BC, point d’attente piste 18 sur A, confirmez traversée piste 18. »\n\n**À retenir**\n\n- « Attendez » n’est ni oui ni non.\n- Chaque traversée de piste demande une autorisation expresse.\n- Une barre d’arrêt éclairée ne se franchit pas.\n- Contradiction : s’arrêter, signaler, attendre.",
+      "content_en": "A clearance allows only what has been understood with certainty. This rule is most useful on the ground, where a runway is crossed in a few seconds.\n\n### “Stand by” grants nothing\n\n**“Stand by”** means: I will call you back. It is **neither an approval nor a refusal**. In front of a class D CTR, the pilot therefore stays outside, orbiting if necessary, and calls again if the wait drags on. Having established radio contact is not enough: in class D, contact **and** a clearance are needed.\n\n### The holding point is not the crossing\n\n“Taxi to holding point runway 27 via A” sets the limit: the holding point of 27. If taxiway A crosses runway 18, the crossing must be cleared **explicitly**.\n\n- Without the words “cross runway 18”, the aeroplane stops at the holding point of 18 and asks.\n- With these words, the pilot looks both ways and crosses without stopping, up to the limit received.\n\n### Two pieces of information contradict each other\n\n| Contradiction | Action |\n|---|---|\n| The clearance uses a taxiway closed by NOTAM or marked with a cross | stop before it, report, wait for another route |\n| “Line up” received, but red **stop bar** lit | do not cross the bar, report it |\n| The runway given is not the one on the ATIS | have the runway confirmed |\n\nA clearance does not reopen a closed taxiway. Nor does it allow crossing an illuminated stop bar, **even if reported unserviceable** by the controller: the lights must first be switched off or covered, or the aeroplane takes another taxiway.\n\nConversely, the pilot does not choose another route alone: on the manoeuvring area of a controlled aerodrome, any movement requires a clearance.\n\nThe question asked names the position and the doubtful point: “Ground, F-BC, holding point runway 18 on A, confirm cross runway 18.”\n\n**Key points**\n\n- “Stand by” is neither yes nor no.\n- Each runway crossing needs an explicit clearance.\n- An illuminated stop bar is not crossed.\n- Contradiction: stop, report, wait.",
       "difficulty": "intermediate",
       "tags": [
         "radio_procedure",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "learning_objective": "Lever une ambiguïté"
+      "syllabus_items": [
+        "COM.10"
+      ],
+      "learning_objective": "Lever une ambiguïté avant d’agir",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_RAD_001_C01",
-      "concept_title": "Une autorisation avec un périmètre",
-      "level": 2,
-      "question": "Une information de vent vaut-elle autorisation de décollage ?",
-      "question_en": "Does wind information constitute take-off clearance?",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "level": 1,
+      "question": "Une clairance de départ comporte une heure d’expiration : 10 h 35. À 10 h 40, l’avion est encore au parking. Cette clairance :",
+      "question_en": "A departure clearance includes an expiry time: 10:35. At 10:40 the aeroplane is still on the apron. This clearance:",
       "options": [
-        "Oui si elle contient le numéro de piste",
-        "Oui après le collationnement du vent",
-        "Non",
-        "Oui si la piste est libre"
+        "est annulée d’office : il faut en obtenir une nouvelle",
+        "est suspendue jusqu’à la mise à jour du plan de vol déposé",
+        "reste valable : le retard est inférieur à 30 minutes",
+        "reste valable si le pilote annonce sa nouvelle heure de départ"
       ],
-      "correct_answer": "Non",
-      "explanation": "Une information ne remplace pas la clairance nécessaire.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "Information does not replace the required clearance.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "options_en": [
+        "is cancelled automatically: a new one must be obtained",
+        "is suspended until the filed flight plan is updated",
+        "remains valid: the delay is less than 30 minutes",
+        "remains valid if the pilot reports the new departure time"
+      ],
+      "correct_answer": "est annulée d’office : il faut en obtenir une nouvelle",
+      "explanation": "L’heure d’expiration borne la clairance dans le temps : si le vol n’a pas commencé à cette heure, elle est annulée automatiquement. Le délai de 30 minutes appartient aux règles de plan de vol, pas à la clairance. Annoncer une nouvelle heure de départ ou mettre le plan de vol à jour ne redonne pas vie à une clairance expirée.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The expiry time bounds the clearance in time: if the flight has not started by then, it is cancelled automatically. The 30-minute margin belongs to flight plan rules, not to the clearance. Reporting a new departure time or updating the flight plan does not revive an expired clearance.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
         "radio_procedure",
         "PPL",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Yes, if it includes the runway number",
-        "Yes, after reading back the wind",
-        "No",
-        "Yes, if the runway is clear"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "GM1 SERA.8015(d)(5)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C02",
-      "concept_title": "Répéter pour vérifier",
-      "level": 2,
-      "question": "À quoi sert principalement le collationnement ?",
-      "question_en": "What is the main purpose of readback?",
+      "concept_title": "Ce qui se répète, ce dont on accuse réception",
+      "level": 1,
+      "question": "La tour transmet : « F-BC, piste 27, autorisé atterrissage, vent 250 degrés 12 nœuds. » Quel collationnement est conforme ?",
+      "question_en": "The tower transmits: “F-BC, runway 27, cleared to land, wind 250 degrees 12 knots.” Which read-back is correct?",
       "options": [
-        "À accélérer l'avion précédent",
-        "À vérifier la compréhension des éléments concernés",
-        "À obtenir automatiquement une nouvelle autorisation",
-        "À remplacer l'écoute de l'indicatif"
+        "« Vent 250 degrés 12 nœuds, j’atterris, F-BC. »",
+        "« Piste 27, j’atterris, F-BC. »",
+        "« Piste 27, vent reçu, F-BC. »",
+        "« Autorisé atterrissage, F-BC. »"
       ],
-      "correct_answer": "À vérifier la compréhension des éléments concernés",
-      "explanation": "Il permet au pilote et au contrôle de détecter une différence de compréhension.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "It enables the pilot and controller to detect a difference in understanding.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "options_en": [
+        "“Wind 250 degrees 12 knots, landing, F-BC.”",
+        "“Runway 27, landing, F-BC.”",
+        "“Runway 27, wind copied, F-BC.”",
+        "“Cleared to land, F-BC.”"
+      ],
+      "correct_answer": "« Piste 27, j’atterris, F-BC. »",
+      "explanation": "Un atterrissage se collationne avec la piste, l’action et l’indicatif, et le pilote annonce « j’atterris ». Répéter le vent en oubliant la piste laisse passer l’erreur la plus grave, se poser sur une autre piste. « Autorisé atterrissage » l’oublie aussi, et « autorisé » est le mot du contrôleur. « Piste 27, vent reçu » ne dit pas que l’avion atterrit. Le vent est une information : il n’a pas à être répété.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "A landing is read back with the runway, the action and the call sign, and the pilot says “landing”. Repeating the wind while omitting the runway lets the most serious error through, landing on another runway. “Cleared to land” omits it too, and “cleared” is the controller’s word. “Runway 27, wind copied” does not say that the aeroplane is landing. The wind is information: it need not be repeated.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
         "radio_procedure",
         "PPL",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "To speed up the preceding aircraft",
-        "To verify understanding of the relevant items",
-        "To obtain a new clearance automatically",
-        "To replace listening for the callsign"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(e)(1)(ii)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C02",
-      "concept_title": "Répéter pour vérifier",
-      "level": 2,
-      "question": "Dire « reçu » suffit-il pour tous les messages ?",
-      "question_en": "Is “roger” sufficient for every message?",
+      "concept_title": "Ce qui se répète, ce dont on accuse réception",
+      "level": 1,
+      "question": "Un message du contrôle contient : 1. un cap ; 2. une visibilité ; 3. une nouvelle fréquence ; 4. des oiseaux signalés au seuil. Quels éléments doivent être répétés par le pilote ?",
+      "question_en": "A control message contains: 1. a heading; 2. a visibility; 3. a new frequency; 4. birds reported at the threshold. Which items must be repeated by the pilot?",
       "options": [
-        "Non, certains éléments doivent être collationnés",
-        "Oui, dans tous les cas",
-        "Oui si le pilote est expérimenté",
-        "Oui avec un transpondeur"
+        "1, 3 et 4",
+        "1 et 3",
+        "1 et 2",
+        "2 et 4"
       ],
-      "correct_answer": "Non, certains éléments doivent être collationnés",
-      "explanation": "SERA définit des éléments de sécurité nécessitant un collationnement.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "SERA defines safety-related items requiring readback.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "options_en": [
+        "1, 3 and 4",
+        "1 and 3",
+        "1 and 2",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le cap est une instruction de trajectoire et la nouvelle fréquence un réglage : les deux figurent dans la liste réglementaire. La visibilité et la présence d’oiseaux sont des renseignements, dont il suffit d’accuser réception. Les ajouter vient de l’idée qu’il faudrait tout répéter, ce qui encombre la fréquence et noie l’essentiel.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The heading is a flight path instruction and the new frequency a setting: both are on the regulatory list. Visibility and the presence of birds are information, for which an acknowledgement is enough. Adding them comes from the idea that everything should be repeated, which clutters the frequency and drowns what matters.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
         "radio_procedure",
         "PPL",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "No, some items must be read back",
-        "Yes, in every case",
-        "Yes, if the pilot is experienced",
-        "Yes, with a transponder"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(e)(1)(iii)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C03",
-      "concept_title": "Exercice d'écoute au sol",
+      "concept_title": "L’écoute critique : détecter et corriger une erreur",
       "level": 2,
-      "question": "Le pilote attendait un alignement mais entend de rester au point d'attente : que doit-il suivre ?",
-      "question_en": "The pilot expected line-up clearance but hears an instruction to remain at the holding point. What must they follow?",
+      "question": "Le contrôleur donne « QNH 1017 » et le pilote collationne « QNH 1007 ». Quelle suite est conforme ?",
+      "question_en": "The controller gives “QNH 1017” and the pilot reads back “QNH 1007”. Which sequence is correct?",
       "options": [
-        "Son attente initiale",
-        "Le mouvement de l'avion devant lui",
-        "Son horaire prévu",
-        "L'instruction effectivement reçue"
+        "contrôleur : « négatif, je répète, QNH 1017 » ; pilote : « Roger », puis l’indicatif",
+        "contrôleur : « négatif, je répète, QNH 1017 » ; pilote : « QNH 1017 », puis l’indicatif",
+        "contrôleur : « correction, QNH 1017 » ; pilote : « Roger », puis l’indicatif",
+        "contrôleur : « correction, QNH 1017 » ; pilote : « QNH 1017 », puis l’indicatif"
       ],
-      "correct_answer": "L'instruction effectivement reçue",
-      "explanation": "Une attente mentale ne doit pas remplacer le message réel.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "An expectation must not replace the actual message.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "options_en": [
+        "controller: “negative, I say again, QNH 1017”; pilot: “Roger”, then the call sign",
+        "controller: “negative, I say again, QNH 1017”; pilot: “QNH 1017”, then the call sign",
+        "controller: “correction, QNH 1017”; pilot: “Roger”, then the call sign",
+        "controller: “correction, QNH 1017”; pilot: “QNH 1017”, then the call sign"
+      ],
+      "correct_answer": "contrôleur : « négatif, je répète, QNH 1017 » ; pilote : « QNH 1017 », puis l’indicatif",
+      "explanation": "C’est le pilote qui s’est trompé : le contrôleur le corrige par « négatif, je répète », suivi de la valeur exacte. « Correction » sert à celui qui rectifie sa propre émission. La valeur corrigée se collationne à nouveau, car « Roger » dirait seulement que le message est reçu, sans montrer quelle valeur est affichée.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "It is the pilot who made the error: the controller corrects it with “negative, I say again”, followed by the exact value. “Correction” is used by the party amending its own transmission. The corrected value is read back again, because “Roger” would only say that the message was received, without showing which value is set.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
         "radio_procedure",
         "PPL",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Their original expectation",
-        "The aircraft ahead",
-        "Their planned schedule",
-        "The instruction actually received"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.14075(d)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C04",
-      "concept_title": "Lever une ambiguïté",
+      "concept_title": "Lever une ambiguïté avant d’agir",
       "level": 2,
-      "question": "Que faire si la limite d'une clairance n'est pas certaine ?",
-      "question_en": "What should you do if a clearance limit is uncertain?",
+      "question": "Sur un aérodrome contrôlé, la clairance de roulage reçue emprunte la voie D, fermée par NOTAM et marquée d’une croix. La voie voisine E est ouverte et mène au même point d’attente. Pourquoi le pilote ne la prend-il pas de lui-même ?",
+      "question_en": "At a controlled aerodrome, the taxi clearance received uses taxiway D, closed by NOTAM and marked with a cross. The neighbouring taxiway E is open and leads to the same holding point. Why does the pilot not take it on their own initiative?",
       "options": [
-        "Suivre un autre avion",
-        "Supposer que le silence lève la limite",
-        "Demander clarification avant de franchir cette limite",
-        "Choisir l'interprétation la plus favorable"
+        "la clairance est plus récente que la fermeture : elle rouvre la voie D",
+        "le NOTAM lie aussi la tour : elle ne peut plus donner de clairance de roulage",
+        "le NOTAM d’une voie fermée s’étend aux voies qui mènent au même point",
+        "la clairance ne vise que la voie D : un autre chemin en demande une nouvelle"
       ],
-      "correct_answer": "Demander clarification avant de franchir cette limite",
-      "explanation": "L'ambiguïté doit être résolue avant l'action concernée.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "Resolve ambiguity before the action concerned.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "options_en": [
+        "the clearance is more recent than the closure: it reopens taxiway D",
+        "the NOTAM also binds the tower: it can no longer issue a taxi clearance",
+        "the NOTAM for a closed taxiway extends to taxiways leading to the same point",
+        "the clearance covers only taxiway D: another route requires a new one"
+      ],
+      "correct_answer": "la clairance ne vise que la voie D : un autre chemin en demande une nouvelle",
+      "explanation": "Sur l’aire de manœuvre d’un aérodrome contrôlé, tout déplacement demande une clairance, et celle-ci ne couvre que le chemin cité. Le pilote s’arrête donc avant la voie fermée, signale la contradiction et attend un nouveau cheminement. Une clairance ne rouvre pas une voie fermée : le contrôleur a pu ignorer le NOTAM ou se tromper. La fermeture, elle, ne concerne que la voie D et laisse la tour libre d’en proposer une autre.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "On the manoeuvring area of a controlled aerodrome, any movement requires a clearance, and it covers only the route mentioned. The pilot therefore stops before the closed taxiway, reports the contradiction and waits for a new route. A clearance does not reopen a closed taxiway: the controller may have been unaware of the NOTAM or made a mistake. The closure concerns only taxiway D and leaves the tower free to offer another one.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
         "radio_procedure",
         "PPL",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Follow another aircraft",
-        "Assume silence removes the limit",
-        "Request clarification before crossing the limit",
-        "Choose the most favourable interpretation"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(b)(7)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C01",
-      "concept_title": "Une autorisation avec un périmètre",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
       "level": 2,
-      "question": "Vrai ou faux ? Une clairance possède des conditions et une portée précises.",
-      "question_en": "True or false? A clearance has specific conditions and scope.",
+      "question": "Un pilote VFR demande un transit de W à E à travers une CTR de classe D. Il reçoit : « F-BC, transitez de W jusqu’à la verticale de l’aérodrome, 2 000 pieds, QNH 1019. » Aucun autre message ne suit. Jusqu’où cette clairance lui permet-elle de voler ?",
+      "question_en": "A VFR pilot requests a transit from W to E through a class D CTR. The reply is: “F-BC, transit from W to overhead the aerodrome, 2,000 feet, QNH 1019.” No other message follows. How far does this clearance allow the pilot to fly?",
       "options": [
-        "Vrai",
-        "Faux"
+        "jusqu’à la verticale : la suite demande une nouvelle clairance",
+        "jusqu’à E : sans autre message, le contrôleur accepte la suite",
+        "jusqu’à la verticale : la suite se fait sans clairance, à 2 000 pieds",
+        "jusqu’à E : la demande acceptée portait sur le transit complet"
       ],
       "options_en": [
-        "True",
-        "False"
+        "as far as overhead: the rest requires a new clearance",
+        "as far as E: without another message, the controller accepts the rest",
+        "as far as overhead: the rest is flown without a clearance, at 2,000 feet",
+        "as far as E: the request accepted covered the whole transit"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne clairance autorise un aéronef à évoluer dans les conditions spécifiées par le contrôle. Elle possède un contenu précis : une instruction de roulage n'implique pas toutes les autorisations qui seront nécessaires ensuite. Noter la limite reçue et identifier la prochaine action qui demandera une nouvelle autorisation. Une information de vent, un accusé de réception ou le simple contact radio ne doivent pas être interprétés comme une clairance supplémentaire.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is true.\n\nA clearance authorises an aircraft to operate under conditions specified by control. Its content is precise: a taxi instruction does not imply every authorisation needed later. Note the received limit and identify the next action requiring further clearance. Wind information, an acknowledgement or simple radio contact must not be treated as an additional clearance.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "jusqu’à la verticale : la suite demande une nouvelle clairance",
+      "explanation": "La limite d’une clairance est celle que donne le contrôleur, même si la demande allait plus loin : ici, la verticale de l’aérodrome. Au-delà, l’avion serait en classe D sans clairance. Le pilote rappelle donc avant d’y arriver. Le silence du contrôleur n’accorde rien, et le niveau de 2 000 pieds ne vaut que pour la partie autorisée.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The limit of a clearance is the one given by the controller, even if the request went further: here, overhead the aerodrome. Beyond it, the aeroplane would be in class D without a clearance. The pilot therefore calls again before getting there. The controller’s silence grants nothing, and the level of 2,000 feet is valid only for the part that was cleared.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(d)(2)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C01",
-      "concept_title": "Une autorisation avec un périmètre",
-      "level": 2,
-      "question": "Vrai ou faux ? Un simple contact radio autorise automatiquement toutes les actions suivantes.",
-      "question_en": "True or false? Simple radio contact automatically authorises all subsequent actions.",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "level": 3,
+      "question": "En classe D, un vol VFR a reçu l’instruction « maintenez 2 500 pieds ». Dans trois minutes, il sera sous une couche dont la base est à 2 800 ft d’altitude. Quelle conduite respecte à la fois la clairance et les conditions de vol à vue ?",
+      "question_en": "In class D, a VFR flight has been instructed to “maintain 2,500 feet”. In three minutes it will be under a layer whose base is at an altitude of 2,800 ft. Which course of action complies with both the clearance and visual meteorological conditions?",
       "options": [
-        "Vrai",
-        "Faux"
+        "dire « impossible, nuages » dès maintenant et demander 1 800 pieds au plus",
+        "maintenir 2 500 pieds : le contrôleur a tenu compte de la couche en donnant ce niveau",
+        "descendre dès maintenant à 1 800 pieds, puis signaler ce nouveau niveau",
+        "maintenir 2 500 pieds : 300 ft sous la couche suffisent en espace contrôlé"
       ],
       "options_en": [
-        "True",
-        "False"
+        "say “unable, cloud” now and request 1,800 feet at most",
+        "maintain 2,500 feet: the controller took the layer into account when giving this level",
+        "descend now to 1,800 feet, then report this new level",
+        "maintain 2,500 feet: 300 ft below the layer is enough in controlled airspace"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne clairance autorise un aéronef à évoluer dans les conditions spécifiées par le contrôle. Elle possède un contenu précis : une instruction de roulage n'implique pas toutes les autorisations qui seront nécessaires ensuite. Noter la limite reçue et identifier la prochaine action qui demandera une nouvelle autorisation. Une information de vent, un accusé de réception ou le simple contact radio ne doivent pas être interprétés comme une clairance supplémentaire.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is false.\n\nA clearance authorises an aircraft to operate under conditions specified by control. Its content is precise: a taxi instruction does not imply every authorisation needed later. Note the received limit and identify the next action requiring further clearance. Wind information, an acknowledgement or simple radio contact must not be treated as an additional clearance.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "dire « impossible, nuages » dès maintenant et demander 1 800 pieds au plus",
+      "explanation": "En classe D, il faut 300 m, soit 1 000 ft, sous les nuages : 2 800 − 1 000 = 1 800 ft au plus. Comme il reste du temps, le pilote refuse d’abord le niveau et en demande un autre, sans quitter le sien de sa propre initiative. Descendre puis prévenir ne se justifie qu’en cas de force majeure. Se contenter de 300 ft confond les pieds et les mètres, et la clairance ne dispense pas des distances aux nuages.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "In class D, 300 m, that is 1,000 ft, is required below cloud: 2,800 − 1,000 = 1,800 ft at most. As there is still time, the pilot first declines the level and requests another, without leaving the present one unilaterally. Descending and then reporting is justified only when immediate action is unavoidable. Accepting 300 ft confuses feet with metres, and a clearance does not relieve the pilot of the distances from cloud.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5001 ; SERA.8015(b)(4) ; SERA.8020(a)",
+      "check": {
+        "expr": "2800-1000",
+        "value": 1800,
+        "tol": 1
+      },
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C01",
-      "concept_title": "Une autorisation avec un périmètre",
-      "level": 2,
-      "question": "Vrai ou faux ? Il faut identifier l'action suivante qui nécessitera une nouvelle autorisation.",
-      "question_en": "True or false? The next action requiring a further clearance must be identified.",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "level": 3,
+      "question": "Au point d’attente, un pilote reçoit : « F-BC, derrière le DR400 en courte finale, alignez-vous et attendez piste 27 derrière. » Il voit un PA-28 en courte finale, puis un DR400 à environ 1 NM derrière celui-ci. Que doit-il faire ?",
+      "question_en": "At the holding point, a pilot receives: “F-BC, behind the DR400 on short final, line up and wait runway 27 behind.” The pilot sees a PA-28 on short final, then a DR400 about 1 NM behind it. What must be done?",
       "options": [
-        "Vrai",
-        "Faux"
+        "rester en place et faire préciser : le premier en finale n’est pas le trafic cité",
+        "s’aligner derrière le DR400 : le type cité suffit à identifier le bon trafic",
+        "s’aligner derrière le PA-28 : la condition vise l’avion qui est en courte finale",
+        "rester en place et refuser : ce genre de clairance est interdit sur une piste en service"
       ],
       "options_en": [
-        "True",
-        "False"
+        "hold position and seek clarification: the first on final is not the traffic mentioned",
+        "line up behind the DR400: the type mentioned is enough to identify the right traffic",
+        "line up behind the PA-28: the condition refers to the aeroplane on short final",
+        "hold position and refuse: this kind of clearance is forbidden on an active runway"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne clairance autorise un aéronef à évoluer dans les conditions spécifiées par le contrôle. Elle possède un contenu précis : une instruction de roulage n'implique pas toutes les autorisations qui seront nécessaires ensuite. Noter la limite reçue et identifier la prochaine action qui demandera une nouvelle autorisation. Une information de vent, un accusé de réception ou le simple contact radio ne doivent pas être interprétés comme une clairance supplémentaire.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is true.\n\nA clearance authorises an aircraft to operate under conditions specified by control. Its content is precise: a taxi instruction does not imply every authorisation needed later. Note the received limit and identify the next action requiring further clearance. Wind information, an acknowledgement or simple radio contact must not be treated as an additional clearance.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "rester en place et faire préciser : le premier en finale n’est pas le trafic cité",
+      "explanation": "Sur une piste en service, une clairance conditionnelle est permise si le contrôleur et le pilote voient le trafic cité, et si ce trafic est le premier à passer devant l’avion autorisé. Ici, le PA-28 passe d’abord : la condition doit être précisée. S’aligner derrière le PA-28 placerait l’avion devant le DR400 en finale. Attendre le DR400 pour s’aligner paraît prudent, mais revient à interpréter seul une condition mal identifiée.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "On an active runway, a conditional clearance is allowed if the controller and the pilot see the traffic mentioned, and if that traffic is the first to pass in front of the aeroplane being cleared. Here the PA-28 passes first: the condition must be clarified. Lining up behind the PA-28 would put the aeroplane in front of the DR400 on final. Waiting for the DR400 before lining up looks cautious, but amounts to interpreting alone a poorly identified condition.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(ec)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C02",
-      "concept_title": "Répéter pour vérifier",
+      "concept_title": "Ce qui se répète, ce dont on accuse réception",
       "level": 2,
-      "question": "Vrai ou faux ? Une formule vague remplace toujours la répétition des éléments de sécurité.",
-      "question_en": "True or false? A vague phrase always replaces repeating safety-related items.",
+      "question": "Le contrôle au sol transmet : « F-BC, roulez point d’attente piste 09 via C, QNH 1006, vent 110 degrés 5 nœuds, véhicule en bordure de C. » Le pilote répond : « Je roule point d’attente piste 09 via C, véhicule en vue, F-BC. » Que manque-t-il pour que le collationnement soit complet ?",
+      "question_en": "Ground control transmits: “F-BC, taxi to holding point runway 09 via C, QNH 1006, wind 110 degrees 5 knots, vehicle alongside C.” The pilot replies: “Taxiing to holding point runway 09 via C, vehicle in sight, F-BC.” What is missing for the read-back to be complete?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le mot « Roger » en tête de message",
+        "le calage altimétrique",
+        "la position du véhicule signalé",
+        "la direction et la force du vent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the word “Roger” at the start of the message",
+        "the altimeter setting",
+        "the position of the reported vehicle",
+        "the wind direction and speed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe collationnement permet de confronter ce que le pilote a compris à ce qui a été transmis. SERA.8015 définit les éléments de sécurité à reprendre, notamment les clairances de route, les instructions relatives aux pistes et certaines informations de niveau, cap, vitesse, calage et transpondeur. La formulation exacte dépend du message. Une réponse vague comme « reçu » ne remplace pas le collationnement lorsqu'il est requis.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is false.\n\nReadback compares what the pilot understood with what was transmitted. SERA.8015 defines safety-related items to repeat, including route clearances, runway instructions and certain level, heading, speed, altimeter-setting and transponder information. Exact wording depends on the message. A vague “roger” does not replace a required readback.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "le calage altimétrique",
+      "explanation": "Le calage altimétrique fait partie des éléments à répéter ; une erreur de quelques hectopascals suivrait l’avion pendant tout le vol. Le vent est un renseignement, et « véhicule en vue » répond déjà à l’information sur le véhicule. « Roger » n’ajoute rien : il ne remplace pas une valeur et n’est pas exigé avec elle.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The altimeter setting is one of the items to repeat; an error of a few hectopascals would follow the aeroplane throughout the flight. The wind is information, and “vehicle in sight” already answers the information about the vehicle. “Roger” adds nothing: it does not replace a value and is not required with it.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(e)(1)(iii)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C02",
-      "concept_title": "Répéter pour vérifier",
+      "concept_title": "Ce qui se répète, ce dont on accuse réception",
       "level": 2,
-      "question": "Vrai ou faux ? Le collationnement compare ce qui a été compris à ce qui a été transmis.",
-      "question_en": "True or false? Readback compares what was understood with what was transmitted.",
+      "question": "Le trafic cité étant en vue, un pilote au point d’attente reçoit : « F-BC, derrière le Cessna en courte finale, alignez-vous et attendez piste 09 derrière. » Quel collationnement est conforme ?",
+      "question_en": "With the traffic mentioned in sight, a pilot at the holding point receives: “F-BC, behind the Cessna on short final, line up and wait runway 09 behind.” Which read-back is correct?",
       "options": [
-        "Vrai",
-        "Faux"
+        "« Derrière le Cessna en courte finale, je m’aligne piste 09 derrière et je décolle, F-BC. »",
+        "« Cessna en courte finale en vue, je m’aligne piste 09 et je décolle, F-BC. »",
+        "« Cessna en courte finale en vue, je m’aligne et j’attends piste 09, F-BC. »",
+        "« Derrière le Cessna en courte finale, je m’aligne et j’attends piste 09 derrière, F-BC. »"
       ],
       "options_en": [
-        "True",
-        "False"
+        "“Behind the Cessna on short final, lining up runway 09 behind and taking off, F-BC.”",
+        "“Cessna on short final in sight, lining up runway 09 and taking off, F-BC.”",
+        "“Cessna on short final in sight, lining up and waiting runway 09, F-BC.”",
+        "“Behind the Cessna on short final, lining up and waiting runway 09 behind, F-BC.”"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe collationnement permet de confronter ce que le pilote a compris à ce qui a été transmis. SERA.8015 définit les éléments de sécurité à reprendre, notamment les clairances de route, les instructions relatives aux pistes et certaines informations de niveau, cap, vitesse, calage et transpondeur. La formulation exacte dépend du message. Une réponse vague comme « reçu » ne remplace pas le collationnement lorsqu'il est requis.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is true.\n\nReadback compares what the pilot understood with what was transmitted. SERA.8015 defines safety-related items to repeat, including route clearances, runway instructions and certain level, heading, speed, altimeter-setting and transponder information. Exact wording depends on the message. A vague “roger” does not replace a required readback.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "« Derrière le Cessna en courte finale, je m’aligne et j’attends piste 09 derrière, F-BC. »",
+      "explanation": "Le collationnement d’une clairance conditionnelle reprend la condition, l’action, la piste et le bref rappel de la condition. Dire seulement « Cessna en vue » supprime la condition : le contrôleur peut croire que l’avion s’aligne tout de suite, devant le trafic. Quant à « je décolle », il annonce une clairance qui n’a pas été donnée : le contrôleur a demandé d’attendre sur la piste.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The read-back of a conditional clearance repeats the condition, the action, the runway and the brief reminder of the condition. Saying only “Cessna in sight” removes the condition: the controller may believe the aeroplane is lining up at once, in front of the traffic. As for “taking off”, it reports a clearance that was not given: the controller asked the pilot to wait on the runway.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(e)(2) ; SERA.8015(ec)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C03",
-      "concept_title": "Exercice d'écoute au sol",
-      "level": 2,
-      "question": "Vrai ou faux ? Le collationnement crée une autorisation absente du message reçu.",
-      "question_en": "True or false? Readback creates an authorisation absent from the received message.",
+      "concept_title": "L’écoute critique : détecter et corriger une erreur",
+      "level": 1,
+      "question": "Un brouillage couvre la fin d’un message : « F-BC, transitez via S, 1 500 pieds, rappelez… » Quelle demande désigne exactement la partie perdue ?",
+      "question_en": "Interference covers the end of a message: “F-BC, transit via S, 1,500 feet, report…” Which request points exactly to the lost part?",
       "options": [
-        "Vrai",
-        "Faux"
+        "« Collationnez tout avant « rappelez », F-BC. »",
+        "« Répétez tout avant « rappelez », F-BC. »",
+        "« Répétez tout après « rappelez », F-BC. »",
+        "« Collationnez tout après « rappelez », F-BC. »"
       ],
       "options_en": [
-        "True",
-        "False"
+        "“Read back all before ‘report’, F-BC.”",
+        "“Say again all before ‘report’, F-BC.”",
+        "“Say again all after ‘report’, F-BC.”",
+        "“Read back all after ‘report’, F-BC.”"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans un exercice pédagogique, le pilote entend une instruction lui demandant de rester au point d'attente, mais commence à préparer son entrée sur piste parce qu'il pensait être le prochain au décollage. L'attente mentale a remplacé le message réel. Revenir aux mots reçus et collationner la limite permet de détecter cette erreur. Le collationnement ne crée pas une autorisation absente du message initial : il vérifie une autorisation effectivement reçue.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is false.\n\nIn a training exercise, the pilot hears an instruction to remain at the holding point but begins preparing to enter the runway because they expected to depart next. Expectation has replaced the actual message. Returning to the received words and reading back the limit helps detect the error. Readback does not create an authorisation absent from the original message: it verifies an authorisation actually received.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "« Répétez tout après « rappelez », F-BC. »",
+      "explanation": "La partie perdue suit le dernier mot entendu : « répétez tout après … » la désigne sans faire redire le reste. « Tout avant » ferait répéter ce qui est déjà compris. « Collationnez » est la demande inverse : le contrôleur l’adresse au pilote pour entendre sa clairance répétée.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The lost part follows the last word heard: “say again all after …” points to it without having the rest repeated. “All before” would have what is already understood repeated. “Read back” is the opposite request: the controller addresses it to the pilot in order to hear the clearance repeated.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.14075",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C03",
-      "concept_title": "Exercice d'écoute au sol",
-      "level": 2,
-      "question": "Vrai ou faux ? Revenir aux mots effectivement reçus aide à détecter une erreur d'attente.",
-      "question_en": "True or false? Returning to the words actually received helps detect an expectation error.",
+      "concept_title": "L’écoute critique : détecter et corriger une erreur",
+      "level": 3,
+      "question": "Clairance : « F-BC, transitez via N, 1 500 pieds maximum, QNH 1021. » Collationnement : « Via N, 1 500 pieds, QNH 1021, F-BC. » Pour quelle raison le contrôleur doit-il intervenir ?",
+      "question_en": "Clearance: “F-BC, transit via N, 1,500 feet maximum, QNH 1021.” Read-back: “Via N, 1,500 feet, QNH 1021, F-BC.” For what reason must the controller intervene?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la route est répétée sans le mot « autorisé » : elle est incomplète",
+        "l’indicatif est placé à la fin : il devait ouvrir le message",
+        "un plafond est devenu un niveau à maintenir : le sens a changé",
+        "le calage est répété après le niveau : il devait le précéder"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the route is repeated without the word “cleared”: it is incomplete",
+        "the call sign is placed at the end: it should have opened the message",
+        "a ceiling has become a level to maintain: the meaning has changed",
+        "the setting is repeated after the level: it should have come first"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans un exercice pédagogique, le pilote entend une instruction lui demandant de rester au point d'attente, mais commence à préparer son entrée sur piste parce qu'il pensait être le prochain au décollage. L'attente mentale a remplacé le message réel. Revenir aux mots reçus et collationner la limite permet de détecter cette erreur. Le collationnement ne crée pas une autorisation absente du message initial : il vérifie une autorisation effectivement reçue.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is true.\n\nIn a training exercise, the pilot hears an instruction to remain at the holding point but begins preparing to enter the runway because they expected to depart next. Expectation has replaced the actual message. Returning to the received words and reading back the limit helps detect the error. Readback does not create an authorisation absent from the original message: it verifies an authorisation actually received.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "un plafond est devenu un niveau à maintenir : le sens a changé",
+      "explanation": "« 1 500 pieds maximum » laisse le pilote voler plus bas ; « 1 500 pieds » lui impose un niveau. Le mot perdu change la clairance, et le contrôleur doit corriger cet écart. L’ordre des éléments répétés et la place de l’indicatif ne modifient pas le sens, et « autorisé » est un mot du contrôleur, pas du collationnement.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "“1,500 feet maximum” lets the pilot fly lower; “1,500 feet” imposes a level. The lost word changes the clearance, and the controller must correct this discrepancy. The order of the repeated items and the place of the call sign do not alter the meaning, and “cleared” is the controller’s word, not part of the read-back.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8015(e)(3)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C04",
-      "concept_title": "Lever une ambiguïté",
+      "concept_title": "Lever une ambiguïté avant d’agir",
       "level": 2,
-      "question": "Vrai ou faux ? Une correction du contrôleur peut être ignorée après un premier collationnement.",
-      "question_en": "True or false? A controller's correction can be ignored after an initial readback.",
+      "question": "Au point d’attente, la barre d’arrêt rouge reste allumée. Le contrôleur transmet : « F-BC, alignez-vous et attendez piste 27, la barre d’arrêt est en panne. » Quelle conduite est conforme aux règles européennes ?",
+      "question_en": "At the holding point, the red stop bar remains lit. The controller transmits: “F-BC, line up and wait runway 27, the stop bar is unserviceable.” Which course of action complies with the European rules?",
       "options": [
-        "Vrai",
-        "Faux"
+        "ne pas la franchir avant que la clairance ait été transmise une seconde fois",
+        "la franchir : le contrôleur connaît la panne et a donné la clairance",
+        "ne pas la franchir : faire éteindre les feux ou demander une autre voie",
+        "la franchir après avoir vérifié que la piste et la finale sont libres"
       ],
       "options_en": [
-        "True",
-        "False"
+        "not crossing it until the clearance has been transmitted a second time",
+        "crossing it: the controller knows about the failure and has given the clearance",
+        "not crossing it: have the lights switched off or request another taxiway",
+        "crossing it after checking that the runway and final are clear"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSi l'indicatif, un chiffre ou la limite n'est pas certain, demander clarification avant d'agir. Si le contrôle corrige le collationnement, écouter et confirmer la version correcte. En cas d'instruction impossible à respecter, annoncer la difficulté plutôt que promettre silencieusement une action irréalisable. Les exemples de cette leçon entraînent le raisonnement ; les exercices de phraséologie complète doivent utiliser les procédures et expressions applicables au lieu et à la langue du vol.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is false.\n\nIf the callsign, a figure or the limit is uncertain, request clarification before acting. If control corrects the readback, listen and confirm the correct version. If unable to comply, report the difficulty instead of silently promising an impossible action. This lesson's examples practise reasoning; complete phraseology exercises must use the procedures and expressions applicable to the flight's location and language.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "ne pas la franchir : faire éteindre les feux ou demander une autre voie",
+      "explanation": "Le règlement pose un principe sans exception : une barre d’arrêt éclairée ne se franchit pas. En cas de panne, les feux doivent être débranchés ou masqués, ou l’avion emprunte une autre voie. L’erreur la plus tentante est de faire confiance à la clairance, mais ni l’annonce de la panne, ni une clairance répétée, ni une piste libre ne lèvent l’interdiction.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The regulation sets a principle without exception: an illuminated stop bar is not crossed. In case of failure, the lights must be disconnected or covered, or the aeroplane uses another taxiway. The most tempting error is to trust the clearance, but neither the announcement of the failure, nor a repeated clearance, nor a clear runway lifts the prohibition.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.3210(d)(3) et GM1",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C04",
-      "concept_title": "Lever une ambiguïté",
+      "concept_title": "Lever une ambiguïté avant d’agir",
       "level": 2,
-      "question": "Vrai ou faux ? L'impossibilité de respecter une instruction doit être signalée.",
-      "question_en": "True or false? Inability to comply with an instruction must be reported.",
+      "question": "À 3 NM d’une CTR de classe D, un pilote VFR demande un transit. La tour répond : « F-BC, attendez. » Rien ne suit et la limite de la CTR approche. Que fait-il ?",
+      "question_en": "At 3 NM from a class D CTR, a VFR pilot requests a transit. The tower replies: “F-BC, stand by.” Nothing follows and the CTR boundary is approaching. What does the pilot do?",
       "options": [
-        "Vrai",
-        "Faux"
+        "il contourne la CTR : le transit vient d’être refusé",
+        "il entre en annonçant sa position : la demande n’a pas été refusée",
+        "il entre au niveau demandé : le contact bilatéral est établi",
+        "il reste hors de la CTR et rappelle si l’attente se prolonge"
       ],
       "options_en": [
-        "True",
-        "False"
+        "flies around the CTR: the transit has just been refused",
+        "enters while reporting position: the request has not been refused",
+        "enters at the requested level: two-way contact is established",
+        "stays outside the CTR and calls again if the wait drags on"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nSi l'indicatif, un chiffre ou la limite n'est pas certain, demander clarification avant d'agir. Si le contrôle corrige le collationnement, écouter et confirmer la version correcte. En cas d'instruction impossible à respecter, annoncer la difficulté plutôt que promettre silencieusement une action irréalisable. Les exemples de cette leçon entraînent le raisonnement ; les exercices de phraséologie complète doivent utiliser les procédures et expressions applicables au lieu et à la langue du vol.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is true.\n\nIf the callsign, a figure or the limit is uncertain, request clarification before acting. If control corrects the readback, listen and confirm the correct version. If unable to comply, report the difficulty instead of silently promising an impossible action. This lesson's examples practise reasoning; complete phraseology exercises must use the procedures and expressions applicable to the flight's location and language.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "il reste hors de la CTR et rappelle si l’attente se prolonge",
+      "explanation": "« Attendez » veut dire que le contrôleur rappellera : ce n’est ni un accord, ni un refus. En classe D, l’entrée exige une clairance en plus du contact radio ; le pilote reste donc dehors et relance. Se contenter du contact bilatéral est une règle d’autres pays, et tenir le transit pour refusé ferait contourner la zone sans raison.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "“Stand by” means the controller will call back: it is neither an approval nor a refusal. In class D, entry requires a clearance in addition to radio contact; the pilot therefore stays outside and calls again. Relying on two-way contact alone is a rule of other countries, and treating the transit as refused would mean flying around the zone for no reason.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.14045 ; SERA.6001(a)(4)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_RAD_001_C04",
-      "concept_title": "Lever une ambiguïté",
-      "level": 2,
-      "question": "Vrai ou faux ? Les mêmes exemples de phraseologie s'appliquent automatiquement à tout lieu et toute langue.",
-      "question_en": "True or false? The same phraseology examples automatically apply in every location and language.",
+      "concept_title": "Lever une ambiguïté avant d’agir",
+      "level": 1,
+      "question": "Au parking, un pilote reçoit : « F-BC, roulez point d’attente piste 27 via A, traversez piste 18. » La voie A coupe la piste 18 puis mène à la piste 27. Sans autre message, où doit-il s’arrêter ?",
+      "question_en": "On the apron, a pilot receives: “F-BC, taxi to holding point runway 27 via A, cross runway 18.” Taxiway A crosses runway 18, then leads to runway 27. Without any further message, where must the aeroplane stop?",
       "options": [
-        "Vrai",
-        "Faux"
+        "sur la piste 27, une fois aligné",
+        "aux points d’attente des pistes 18 et 27",
+        "au point d’attente de la piste 27",
+        "au point d’attente de la piste 18"
       ],
       "options_en": [
-        "True",
-        "False"
+        "on runway 27, once lined up",
+        "at the holding points of runways 18 and 27",
+        "at the holding point of runway 27",
+        "at the holding point of runway 18"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSi l'indicatif, un chiffre ou la limite n'est pas certain, demander clarification avant d'agir. Si le contrôle corrige le collationnement, écouter et confirmer la version correcte. En cas d'instruction impossible à respecter, annoncer la difficulté plutôt que promettre silencieusement une action irréalisable. Les exemples de cette leçon entraînent le raisonnement ; les exercices de phraséologie complète doivent utiliser les procédures et expressions applicables au lieu et à la langue du vol.\n\n![Le contrôle donne une clairance avec une limite ; le pilote collationne les éléments requis ; toute ambiguïté est corrigée avant l’action.](/illustrations/ppl-rad-001.svg)",
-      "explanation_en": "This statement is false.\n\nIf the callsign, a figure or the limit is uncertain, request clarification before acting. If control corrects the readback, listen and confirm the correct version. If unable to comply, report the difficulty instead of silently promising an impossible action. This lesson's examples practise reasoning; complete phraseology exercises must use the procedures and expressions applicable to the flight's location and language.\n\n![Diagram: Understanding clearances and checking readback](/illustrations/en/ppl-rad-001.svg)",
+      "correct_answer": "au point d’attente de la piste 27",
+      "explanation": "La clairance contient l’autorisation expresse de traverser la 18 : le pilote regarde des deux côtés et traverse sans s’arrêter. Sa limite est le point d’attente de la 27. S’arrêter avant la 18 serait obligatoire si les mots « traversez piste 18 » manquaient. S’aligner demande une clairance de plus, car le point d’attente se trouve avant la piste.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The clearance contains the explicit authorisation to cross 18: the pilot looks both ways and crosses without stopping. The limit is the holding point of 27. Stopping before 18 would be mandatory if the words “cross runway 18” were missing. Lining up needs a further clearance, because the holding point is before the runway.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
       "tags": [
+        "radio_procedure",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — communications",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9888"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.3210(d)(2)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Collationnement et accusé de réception",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_RAD_001_C01",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "level": 1,
+      "question": "Au point d’attente, un pilote reçoit : « F-BC, piste 27, alignez-vous et attendez. » Que lui permet ce message ?",
+      "question_en": "At the holding point, a pilot receives: “F-BC, runway 27, line up and wait.” What does this message allow?",
+      "options": [
+        "rester au point d’attente, prêt à s’aligner",
+        "entrer sur la piste et décoller sans arrêt",
+        "s’aligner, puis décoller si la piste est libre",
+        "entrer sur la piste et s’y arrêter dans l’axe"
+      ],
+      "options_en": [
+        "staying at the holding point, ready to line up",
+        "entering the runway and taking off without stopping",
+        "lining up, then taking off if the runway is clear",
+        "entering the runway and stopping on the centreline"
+      ],
+      "correct_answer": "entrer sur la piste et s’y arrêter dans l’axe",
+      "explanation": "Le pilote pénètre sur la piste, s’aligne et attend l’autorisation de décollage, qui viendra dans un autre message. Une piste libre ne la remplace pas : seule la tour connaît les autres mouvements. Rester avant la piste se demande par « maintenez avant piste 27 ».\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "The pilot enters the runway, lines up and waits for the take-off clearance, which will come in another message. A clear runway does not replace it: only the tower knows the other movements. Staying off the runway is requested with “hold short of runway 27”.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
+      "tags": [
+        "radio_procedure",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.07",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "FRA appendice 6",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mots et expressions normalisés",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_RAD_001_C01",
+      "concept_title": "Ce qu’une clairance autorise, et ce qu’elle n’autorise pas",
+      "level": 2,
+      "question": "En finale, un pilote reçoit : « F-BC, piste 09, autorisé toucher. » Que peut-il faire ?",
+      "question_en": "On final, a pilot receives: “F-BC, runway 09, cleared touch and go.” What may the pilot do?",
+      "options": [
+        "se poser, puis quitter la piste à la première sortie",
+        "se poser, puis remonter la piste pour redécoller",
+        "se poser, puis redécoller sans quitter la piste",
+        "survoler la piste à basse hauteur, sans se poser"
+      ],
+      "options_en": [
+        "land, then leave the runway at the first exit",
+        "land, then backtrack the runway to take off again",
+        "land, then take off again without leaving the runway",
+        "fly low over the runway, without landing"
+      ],
+      "correct_answer": "se poser, puis redécoller sans quitter la piste",
+      "explanation": "Un toucher est un atterrissage suivi aussitôt d’un nouveau décollage : cette autorisation couvre les deux. Se poser et sortir correspond à un complet. Un passage bas et une remontée de piste se demandent à part, et chacun a sa propre autorisation.\n\n![Échange entre la tour et l’avion. La tour : QNH 1011. L’avion : QNH 1001. La tour : négatif, je répète, QNH 1011. L’avion : QNH 1011. La boucle est refermée.](/illustrations/ppl-rad-001.svg)",
+      "explanation_en": "A touch and go is a landing followed at once by a new take-off: this clearance covers both. Landing and vacating is a full stop. A low pass and a backtrack are requested separately, and each has its own clearance.\n\n![Exchange between the tower and the aircraft. Tower: QNH 1011. Aircraft: QNH 1001. Tower: negative, I say again, QNH 1011. Aircraft: QNH 1011. The loop is closed.](/illustrations/en/ppl-rad-001.svg)",
+      "tags": [
+        "radio_procedure",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.07",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "FRA appendice 6",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mots et expressions normalisés",
+      "practice_format": "mcq"
     }
   ]
 }

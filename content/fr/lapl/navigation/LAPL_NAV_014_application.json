@@ -1,0 +1,907 @@
+{
+  "metadata": {
+    "module_id": "LAPL_NAV_014",
+    "program": "LAPL",
+    "subject": "Navigation",
+    "chapter_title": "Ondes, VDF, NDB et ADF",
+    "chapter_title_en": "Radio waves, VDF, NDB and ADF",
+    "learning_objective": "Prévoir le comportement d’une onde selon sa bande, exploiter un relèvement VDF et lire un ADF en tenant compte du cap, du vent et des erreurs.",
+    "learning_objective_en": "Predict how a wave behaves according to its band, use a VDF bearing and read an ADF, allowing for heading, wind and errors.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "navigation"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "OACI — annexes à la Convention de Chicago, publiées par l’OFAC",
+        "url": "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-nav-014.svg",
+      "alt": "Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.",
+      "alt_en": "Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.",
+      "title": "Du gisement au QDM",
+      "title_en": "From relative bearing to QDM",
+      "subtitle": "Cap magnétique 040° + gisement 050° = QDM 090°.",
+      "subtitle_en": "Magnetic heading 040° + relative bearing 050° = QDM 090°."
+    },
+    "exam_subject": "navigation",
+    "coverage_status": "partial",
+    "teaching_order": 14,
+    "derived_from": "PPL_NAV_013",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_NAV_014_C01",
+      "title": "Ondes, bandes et antennes",
+      "title_en": "Waves, bands and antennas",
+      "content": "![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)\n\nLa fréquence d’une aide radio permet de prévoir ce que fera l’instrument derrière une crête ou à la tombée de la nuit.\n\n### Fréquence et longueur d’onde\n\nLa **fréquence** (f) est le nombre d’oscillations par seconde, en hertz (Hz). La **longueur d’onde** (λ) est la distance parcourue pendant une oscillation. À 300 000 km/s, vitesse de la lumière :\n\n**λ (en m) = 300 / f (en MHz)**\n\nÀ 150 MHz : 300 / 150 = 2 m. À 400 kHz, convertir d’abord en 0,4 MHz : 300 / 0,4 = 750 m. Plus la fréquence est haute, plus l’onde est courte.\n\n| Bande | Fréquences | Usage aéronautique |\n|---|---|---|\n| VLF | 3 à 30 kHz | aucun usage courant |\n| LF | 30 à 300 kHz | NDB |\n| MF | 300 à 3 000 kHz | NDB |\n| HF | 3 à 30 MHz | radio à longue distance |\n| VHF | 30 à 300 MHz | radio, VDF, VOR |\n| UHF | 300 à 3 000 MHz | DME, transpondeur, GNSS |\n| SHF | 3 à 30 GHz | radar météo |\n\n### Polarisation et antennes\n\nLa **polarisation** est le plan dans lequel oscille le champ électrique de l’onde. L’antenne de réception doit avoir la même : verticale pour la radio VHF et les NDB, horizontale pour le VOR.\n\n- **Dipôle** : longueur λ/2, soit 1 m à 150 MHz.\n- **Fouet** : longueur λ/4 ; la cellule métallique remplace l’autre moitié.\n- **Cadre** : boucle sensible à la direction de l’onde, utilisée par l’ADF.\n- **Parabole** ou antenne plate : elle concentre l’onde en un faisceau, comme celle d’un radar. Elle est **directive**, alors qu’une antenne **omnidirectionnelle** rayonne tout autour.\n\nLa place de l’antenne compte : en virage, une aile ou le fuselage peut la **masquer**. La réception revient une fois les ailes horizontales.\n\nPiège fréquent : s’arrêter à λ quand la question porte sur l’antenne.\n\n**À retenir**\n\n- λ = 300 / f, avec f en MHz et λ en m.\n- NDB en LF et MF, VOR et VDF en VHF, DME et transpondeur en UHF.\n- Dipôle : λ/2. Fouet : λ/4. Cadre : direction.",
+      "content_en": "![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)\n\nThe frequency of a radio aid makes it possible to predict what the instrument will do behind a ridge or at nightfall.\n\n### Frequency and wavelength\n\n**Frequency** (f) is the number of oscillations per second, in hertz (Hz). **Wavelength** (λ) is the distance travelled during one oscillation. At 300,000 km/s, the speed of light:\n\n**λ (in m) = 300 / f (in MHz)**\n\nAt 150 MHz: 300 / 150 = 2 m. At 400 kHz, first convert to 0.4 MHz: 300 / 0.4 = 750 m. The higher the frequency, the shorter the wave.\n\n| Band | Frequencies | Aeronautical use |\n|---|---|---|\n| VLF | 3 to 30 kHz | no common use |\n| LF | 30 to 300 kHz | NDB |\n| MF | 300 to 3,000 kHz | NDB |\n| HF | 3 to 30 MHz | long-distance radio |\n| VHF | 30 to 300 MHz | radio, VDF, VOR |\n| UHF | 300 to 3,000 MHz | DME, transponder, GNSS |\n| SHF | 3 to 30 GHz | weather radar |\n\n### Polarisation and antennas\n\n**Polarisation** is the plane in which the electric field of the wave oscillates. The receiving antenna must have the same one: vertical for VHF radio and NDBs, horizontal for the VOR.\n\n- **Dipole**: length λ/2, that is 1 m at 150 MHz.\n- **Whip**: length λ/4; the metal airframe replaces the other half.\n- **Loop**: a coil sensitive to the direction of the wave, used by the ADF.\n- **Dish** or flat antenna: it concentrates the wave into a beam, like that of a radar. It is **directional**, whereas an **omnidirectional** antenna radiates all around.\n\nThe position of the antenna matters: in a turn, a wing or the fuselage may **mask** it. Reception returns once the wings are level.\n\nCommon trap: stopping at λ when the question is about the antenna.\n\n**Key points**\n\n- λ = 300 / f, with f in MHz and λ in m.\n- NDB in LF and MF, VOR and VDF in VHF, DME and transponder in UHF.\n- Dipole: λ/2. Whip: λ/4. Loop: direction.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.12"
+      ],
+      "learning_objective": "Ondes, bandes et antennes",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C02",
+      "title": "Propagation : pourquoi une station s’entend ou se tait",
+      "title_en": "Propagation: why a station is heard or falls silent",
+      "content": "Le trajet de l’onde explique pourquoi une station s’entend ici et pas là.\n\n### Trois trajets\n\n- **Onde de sol** : en LF et MF surtout, elle suit la surface de la Terre et contourne le relief par **diffraction**. Elle porte plus loin si la fréquence est basse, l’émetteur puissant et la surface maritime.\n- **Onde ionosphérique**, ou onde de ciel (sky wave) : elle monte, puis l’ionosphère la ramène au sol par **réfraction**. L’ionosphère est la partie ionisée de la haute atmosphère, de 60 à 400 km environ.\n- **Onde directe** (space wave) : en VHF et au-dessus, l’onde traverse l’ionosphère et ne suit pas le sol. Elle va presque en ligne droite : l’horizon et le relief l’arrêtent.\n\nPiège de vocabulaire : « onde d’espace » désigne souvent l’onde ionosphérique en français, alors que “space wave” est l’onde directe en anglais.\n\n### Le jour et la nuit\n\nLe jour, la couche D, la plus basse de l’ionosphère, absorbe les ondes LF et MF qui montent : il ne reste que l’onde de sol. La nuit, cette couche disparaît et l’onde ionosphérique revient. Un récepteur éloigné capte alors deux ondes de même fréquence, qui se renforcent ou s’annulent : c’est l’**évanouissement** (fading).\n\n### La zone de silence\n\nLa première onde ionosphérique retombe à une certaine distance de l’émetteur, la **distance de saut** (skip distance). L’onde de sol s’éteint souvent avant. Entre les deux, on ne reçoit rien : c’est la **zone de silence** (skip zone). Exemple : onde de sol jusqu’à 80 NM, premier retour à 250 NM : la zone de silence s’étend sur 170 NM.\n\nLe **cône de silence** est autre chose : l’espace à la verticale d’une station, où l’antenne rayonne peu.\n\n**À retenir**\n\n- LF et MF : onde de sol, plus onde ionosphérique la nuit. VHF et UHF : onde directe.\n- Zone de silence : entre la fin de l’onde de sol et le premier retour du ciel.",
+      "content_en": "The path of the wave explains why a station is heard here and not there.\n\n### Three paths\n\n- **Ground wave**: mainly in LF and MF, it follows the surface of the Earth and bends around terrain by **diffraction**. It reaches farther if the frequency is low, the transmitter powerful and the surface is sea.\n- **Sky wave**, or ionospheric wave: it goes up, then the ionosphere brings it back to the ground by **refraction**. The ionosphere is the ionised part of the upper atmosphere, from about 60 to 400 km.\n- **Space wave**, or direct wave: in VHF and above, the wave passes through the ionosphere and does not follow the ground. It travels almost in a straight line: the horizon and terrain stop it.\n\nVocabulary trap: in French, “onde d’espace” often means the sky wave, whereas the English “space wave” is the direct wave.\n\n### Day and night\n\nBy day, the D layer, the lowest of the ionosphere, absorbs the LF and MF waves that go up: only the ground wave remains. At night this layer disappears and the sky wave returns. A distant receiver then picks up two waves of the same frequency, which reinforce or cancel each other: this is **fading**.\n\n### The skip zone\n\nThe first sky wave comes down at a certain distance from the transmitter, the **skip distance**. The ground wave often dies out before that. Between the two, nothing is received: this is the **skip zone**. Example: ground wave up to 80 NM, first return at 250 NM: the skip zone extends over 170 NM.\n\nThe **cone of silence** is something else: the space directly above a station, where the antenna radiates little.\n\n**Key points**\n\n- LF and MF: ground wave, plus sky wave at night. VHF and UHF: direct wave.\n- Skip zone: between the end of the ground wave and the first return from the sky.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.12"
+      ],
+      "learning_objective": "Propagation : pourquoi une station s’entend ou se tait",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "title": "VDF : un relèvement donné depuis le sol",
+      "title_en": "VDF: a bearing given from the ground",
+      "content": "Un pilote égaré qui n’a qu’une radio VHF peut demander sa direction. La station de radiogoniométrie (**VDF**, indicatif d’appel « GONIO ») mesure d’où vient son émission pendant qu’il parle, puis lui annonce un relèvement.\n\n### Quatre codes\n\n| Code | Direction | Nord |\n|---|---|---|\n| QDM | avion vers station | magnétique |\n| QDR | station vers avion | magnétique |\n| QUJ | avion vers station | vrai |\n| QTE | station vers avion | vrai |\n\nDirection opposée : ± 180°. Du magnétique au vrai : ajouter une déclinaison Est, retrancher une déclinaison Ouest.\n\nExemple : QDM 040°, déclinaison 2° E. QDR = 040 + 180 = 220° ; QTE = 220 + 2 = 222°. C’est le QTE qui se trace sur la carte, depuis la station. Deux stations donnent un point.\n\n### Demander un relèvement\n\nDans l’AIP, la page d’un aérodrome signale le service par **VDF**, le plus souvent sur les fréquences de la tour et de l’approche. Le pilote demande le code voulu, par exemple un QDM, et termine en répétant son indicatif : la station a ainsi le temps de mesurer. Si l’émission est trop courte, elle en demande une plus longue. La réponse donne le code, trois chiffres et la classe : « QDM 040, classe B ». Le pilote la répète.\n\n### Rejoindre la station\n\nSans vent, le QDM est le cap à prendre. Avec du vent, l’avion s’écarte de la route et le QDM change :\n\n- il **augmente** : l’avion est à gauche de la route. Prendre un cap supérieur au dernier QDM ;\n- il **diminue** : l’avion est à droite. Prendre un cap inférieur au dernier QDM.\n\nUn cap égal au dernier QDM mène à la station, mais ne ramène pas sur la route.\n\nExemple : route 270°, QDM 270° puis 264°. L’avion est à droite : cap 250°, par exemple, jusqu’à retrouver QDM 270°.\n\n### Précision et limites\n\n- Classes : A ±2°, B ±5°, C ±10°, D moins précise que C.\n- Portée optique, comme toute la VHF.\n- Erreurs : signal réfléchi par le relief ou un bâtiment ; deux avions qui émettent en même temps ; avion très incliné ou presque à la verticale de la station.\n\nPiège fréquent : tracer le QDM depuis la station ; l’avion se retrouve du mauvais côté.\n\n**À retenir**\n\n- QDM vers la station, QDR depuis la station, QTE = QDR vrai.\n- QDM qui augmente : avion à gauche, corriger à droite.",
+      "content_en": "A lost pilot with nothing but a VHF radio can ask for a direction. The direction-finding station (**VDF**, call sign “HOMER”) measures where the transmission comes from while the pilot is speaking, then announces a bearing.\n\n### Four codes\n\n| Code | Direction | North |\n|---|---|---|\n| QDM | aeroplane to station | magnetic |\n| QDR | station to aeroplane | magnetic |\n| QUJ | aeroplane to station | true |\n| QTE | station to aeroplane | true |\n\nOpposite direction: ± 180°. From magnetic to true: add an easterly variation, subtract a westerly variation.\n\nExample: QDM 040°, variation 2° E. QDR = 040 + 180 = 220°; QTE = 220 + 2 = 222°. The QTE is what is drawn on the chart, from the station. Two stations give a point.\n\n### Asking for a bearing\n\nIn the AIP, the page of an aerodrome shows the service as **VDF**, most often on the tower and approach frequencies. The pilot asks for the code needed, for example a QDM, and ends by repeating the call sign: this gives the station time to measure. If the transmission is too short, the station asks for a longer one. The reply gives the code, three digits and the class: “QDM 040, class B”. The pilot reads it back.\n\n### Reaching the station\n\nWith no wind, the QDM is the heading to fly. With wind, the aeroplane moves off the track and the QDM changes:\n\n- it **increases**: the aeroplane is left of the track. Fly a heading greater than the last QDM;\n- it **decreases**: the aeroplane is right of the track. Fly a heading smaller than the last QDM.\n\nA heading equal to the last QDM leads to the station, but does not bring the aeroplane back onto the track.\n\nExample: track 270°, QDM 270° then 264°. The aeroplane is to the right: fly heading 250°, for example, until QDM 270° is found again.\n\n### Accuracy and limitations\n\n- Classes: A ±2°, B ±5°, C ±10°, D less accurate than C.\n- Optical range, like all VHF.\n- Errors: signal reflected by terrain or a building; two aeroplanes transmitting at the same time; aeroplane steeply banked or almost overhead the station.\n\nCommon trap: drawing the QDM from the station, which puts the aeroplane on the wrong side.\n\n**Key points**\n\n- QDM to the station, QDR from the station, QTE = true QDR.\n- QDM increasing: aeroplane to the left, correct to the right.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.13"
+      ],
+      "learning_objective": "VDF : un relèvement donné depuis le sol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C04",
+      "title": "NDB et ADF : principe et lecture",
+      "title_en": "NDB and ADF: principle and reading",
+      "content": "Le couple NDB-ADF montre une direction même derrière un relief qui masque un VOR.\n\n### La balise\n\nLe NDB émet dans toutes les directions, entre 190 et 1 750 kHz. Un **locator** est un NDB d’approche, d’une portée de 10 à 25 NM en général. En **A2A**, l’indicatif Morse est directement audible ; en **A1A**, il faut mettre en service l’oscillateur de battement (**BFO**) du récepteur.\n\n### L’ADF\n\nL’antenne **cadre** trouve la direction de l’onde, mais hésite entre deux sens opposés. L’**antenne de lever de doute** (sense antenna) tranche. Le mode **ANT** n’emploie que cette dernière : l’indicatif s’entend mieux, mais l’aiguille ne montre plus la balise. Revenir au mode **ADF** avant de lire.\n\n- **RBI** (cadran fixe) : le 0 représente le nez. L’aiguille donne le **gisement** ; QDM = cap magnétique + gisement.\n- **RMI** (rose mobile) : la rose tourne avec le cap. La pointe de l’aiguille donne le **QDM**, la queue le **QDR**, sans rien ajouter.\n\nExemple : cap 320°, gisement 070° au RBI. 320 + 070 = 390, donc QDM 030° et QDR 210°. Au RMI, on lit 320 en haut, 030 à la pointe et 210 à la queue.\n\nUn gisement supérieur à 180° place la balise à gauche, à 360° − gisement. Exemple : cap 100°, gisement 300°. Un virage de 60° à gauche amène au cap 040°, qui est le QDM.\n\n### Surveiller le signal\n\nL’ADF n’a **aucun drapeau d’alarme**. Si la balise cesse d’émettre, l’aiguille s’immobilise ou erre. La disparition de l’indicatif est le seul avertissement : le pilote le garde à l’écoute. À la verticale, l’aiguille s’agite, puis bascule vers l’arrière.\n\nPiège fréquent : ajouter le cap à la lecture d’un RMI.\n\n**À retenir**\n\n- RBI : gisement, à ajouter au cap. RMI : QDM à la pointe, QDR à la queue.\n- Gisement de plus de 180° : balise à gauche.\n- Pas de drapeau : écouter l’indicatif.\n\n![La même position lue sur un ADF à cadran fixe et sur un RMI](/illustrations/ppl-nav-013-f5.svg)",
+      "content_en": "The NDB-ADF pair shows a direction even behind terrain that masks a VOR.\n\n### The beacon\n\nThe NDB transmits in all directions, between 190 and 1,750 kHz. A **locator** is an approach NDB, with a range of generally 10 to 25 NM. In **A2A**, the Morse identification is directly audible; in **A1A**, the beat frequency oscillator (**BFO**) of the receiver must be switched on.\n\n### The ADF\n\nThe **loop** antenna finds the direction of the wave, but hesitates between two opposite senses. The **sense antenna** settles the matter. The **ANT** mode uses only the latter: the identification is heard better, but the needle no longer shows the beacon. Return to **ADF** mode before reading.\n\n- **RBI** (fixed card): the 0 represents the nose. The needle gives the **relative bearing**; QDM = magnetic heading + relative bearing.\n- **RMI** (rotating card): the card turns with the heading. The tip of the needle gives the **QDM**, the tail the **QDR**, with nothing to add.\n\nExample: heading 320°, relative bearing 070° on the RBI. 320 + 070 = 390, so QDM 030° and QDR 210°. On the RMI, one reads 320 at the top, 030 at the tip and 210 at the tail.\n\nA relative bearing above 180° puts the beacon on the left, at 360° − relative bearing. Example: heading 100°, relative bearing 300°. A 60° left turn leads to heading 040°, which is the QDM.\n\n### Monitoring the signal\n\nThe ADF has **no warning flag**. If the beacon stops transmitting, the needle freezes or wanders. The disappearance of the identification is the only warning: the pilot keeps listening to it. Overhead, the needle swings, then flips to the rear.\n\nCommon trap: adding the heading to an RMI reading.\n\n**Key points**\n\n- RBI: relative bearing, to be added to the heading. RMI: QDM at the tip, QDR at the tail.\n- Relative bearing above 180°: beacon on the left.\n- No flag: listen to the identification.\n\n![The same position read on a fixed-card ADF and on an RMI](/illustrations/en/ppl-nav-013-f5.svg)",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.14"
+      ],
+      "learning_objective": "NDB et ADF : principe et lecture",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "title": "ADF : erreurs, ralliement et suivi d’une route",
+      "title_en": "ADF: errors, homing and tracking",
+      "content": "L’ADF est l’aide la plus sujette aux erreurs : environ ±5° à ±7° de jour, davantage la nuit. Les reconnaître évite de suivre une aiguille qui se trompe.\n\n### Les erreurs\n\n| Erreur | Cause | Parade |\n|---|---|---|\n| Effet de nuit | onde de sol et onde ionosphérique reçues ensemble, surtout au lever et au coucher du soleil | balise proche |\n| Effet de côte | l’onde accélère sur la mer et dévie au passage du rivage | balise dont l’onde coupe la côte à angle droit |\n| Orage | parasites : l’aiguille pointe vers le cumulonimbus | ne plus s’y fier |\n| Relief | onde réfléchie et diffractée | prendre de la hauteur |\n| Inclinaison | le cadre penche en virage | lire ailes horizontales |\n| Quadrantale | la cellule métallique dévie l’onde | étalonnage |\n| Interférence | station de même fréquence, surtout la nuit | contrôler l’indicatif |\n\nUne onde qui coupe le rivage à angle droit n’est pas déviée ; plus elle le longe, plus elle l’est.\n\n### Rallier\n\n**Rallier** (homing), c’est garder la balise dans le nez, gisement 000°. Avec un vent de travers, l’avion est poussé sous le vent et le nez suit la balise : la trajectoire est une courbe, et l’avion arrive face au vent. Vent de la gauche : la courbe passe à droite de la route directe et le cap diminue peu à peu.\n\n### Suivre une route\n\n**Suivre** une route (tracking), c’est garder un QDM constant en corrigeant la dérive. Le nez pointe du côté du vent, et la balise apparaît de l’autre côté du nez, d’un angle égal à la correction.\n\nExemple : QDM 360° à suivre, vent de la gauche. Au cap 350°, le gisement reste à 010° : 350 + 10 = 360. L’avion est sur sa route et la dérive est compensée.\n\nPiège fréquent : ramener l’aiguille à 000° alors que la correction est bonne.\n\nEn **éloignement**, la balise est derrière : le gisement est voisin de 180°. Exemple : QDR 090° à suivre, vent du nord. Au cap 080°, le gisement attendu est 190° : 080 + 190 = QDM 270, donc QDR 090.\n\n### Rejoindre une route\n\nPrendre un cap qui coupe la route, 30° par exemple, et attendre que cap + gisement = QDM voulu. Exemple : QDM 090° à rejoindre, avion au nord de la route, cap 120°. Quand le gisement atteint 330°, 120 + 330 − 360 = 090 : l’avion est sur la route.\n\n**À retenir**\n\n- Aiguille qui oscille au crépuscule : effet de nuit.\n- Rallier : gisement 000° et trajectoire courbe.\n- Suivre : cap + gisement = QDM voulu, sans varier.\n- En éloignement : gisement voisin de 180°.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The ADF is the aid most prone to errors: about ±5° to ±7° by day, more at night. Recognising them avoids following a needle that is wrong.\n\n### The errors\n\n| Error | Cause | Remedy |\n|---|---|---|\n| Night effect | ground wave and sky wave received together, especially at sunrise and sunset | nearby beacon |\n| Coastal effect | the wave speeds up over the sea and is deflected when crossing the shore | beacon whose wave crosses the coast at a right angle |\n| Thunderstorm | static: the needle points to the cumulonimbus | stop relying on it |\n| Terrain | wave reflected and diffracted | gain height |\n| Bank | the loop tilts in a turn | read with wings level |\n| Quadrantal | the metal airframe deflects the wave | calibration |\n| Interference | station on the same frequency, especially at night | check the identification |\n\nA wave that crosses the shore at a right angle is not deflected; the closer it runs along the shore, the more it is.\n\n### Homing\n\n**Homing** means keeping the beacon on the nose, relative bearing 000°. With a crosswind, the aeroplane is pushed downwind and the nose follows the beacon: the path is a curve, and the aeroplane arrives facing the wind. Wind from the left: the curve passes to the right of the direct track and the heading gradually decreases.\n\n### Tracking\n\n**Tracking** means keeping a constant QDM by correcting for drift. The nose points to the windward side, and the beacon appears on the other side of the nose, by an angle equal to the correction.\n\nExample: QDM 360° to be followed, wind from the left. On heading 350°, the relative bearing stays at 010°: 350 + 10 = 360. The aeroplane is on its track and the drift is compensated.\n\nCommon trap: bringing the needle back to 000° when the correction is right.\n\n**Outbound**, the beacon is behind: the relative bearing is close to 180°. Example: QDR 090° to be followed, wind from the north. On heading 080°, the expected relative bearing is 190°: 080 + 190 = QDM 270, so QDR 090.\n\n### Joining a track\n\nFly a heading that crosses the track, at 30° for example, and wait until heading + relative bearing = desired QDM. Example: QDM 090° to be joined, aeroplane north of the track, heading 120°. When the relative bearing reaches 330°, 120 + 330 − 360 = 090: the aeroplane is on the track.\n\n**Key points**\n\n- Needle oscillating at dusk: night effect.\n- Homing: relative bearing 000° and curved path.\n- Tracking: heading + relative bearing = desired QDM, without varying.\n- Outbound: relative bearing close to 180°.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.14"
+      ],
+      "learning_objective": "ADF : erreurs, ralliement et suivi d’une route",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_NAV_014_C01",
+      "concept_title": "Ondes, bandes et antennes",
+      "level": 2,
+      "question": "Une antenne dipôle demi-onde est accordée sur 120 MHz. En prenant 300 000 km/s pour la vitesse des ondes, sa longueur est proche de :",
+      "question_en": "A half-wave dipole antenna is tuned to 120 MHz. Taking 300,000 km/s as the speed of radio waves, its length is close to:",
+      "options": [
+        "2,50 m",
+        "1,25 m",
+        "0,63 m",
+        "5,00 m"
+      ],
+      "options_en": [
+        "2.50 m",
+        "1.25 m",
+        "0.63 m",
+        "5.00 m"
+      ],
+      "correct_answer": "1,25 m",
+      "explanation": "La longueur d’onde vaut 300 / 120 = 2,50 m. Un dipôle demi-onde mesure la moitié, soit 1,25 m. S’arrêter à 2,50 m donne l’onde entière, et la doubler au lieu de la diviser par deux conduit à 5,00 m. La valeur de 0,63 m est le quart d’onde, celui d’une antenne fouet.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The wavelength is 300 / 120 = 2.50 m. A half-wave dipole is half of that, 1.25 m. Stopping at 2.50 m gives the full wave, and doubling it instead of halving it leads to 5.00 m. The value of 0.63 m is the quarter wave, that of a whip antenna.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 01 02 01",
+      "check": {
+        "expr": "300/120/2",
+        "value": 1.25,
+        "tol": 0.05
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C01",
+      "concept_title": "Ondes, bandes et antennes",
+      "level": 1,
+      "question": "Un NDB émet sur 340 kHz, un VOR sur 113,90 MHz et un transpondeur répond sur 1 090 MHz. Ces trois fréquences appartiennent, dans l’ordre, aux bandes :",
+      "question_en": "An NDB transmits on 340 kHz, a VOR on 113.90 MHz and a transponder replies on 1,090 MHz. In order, these three frequencies belong to the bands:",
+      "options": [
+        "MF, VHF et UHF",
+        "LF, VHF et UHF",
+        "MF, HF et UHF",
+        "LF, VHF et SHF"
+      ],
+      "options_en": [
+        "MF, VHF and UHF",
+        "LF, VHF and UHF",
+        "MF, HF and UHF",
+        "LF, VHF and SHF"
+      ],
+      "correct_answer": "MF, VHF et UHF",
+      "explanation": "Les limites des bandes sont en puissances de dix : 300 kHz, 3 MHz, 30 MHz, 300 MHz, 3 GHz. À 340 kHz, on est juste au-dessus de 300 kHz, donc en MF ; 113,90 MHz est en VHF et 1 090 MHz en UHF. Croire que tout NDB est en LF oublie que la bande des NDB couvre LF et MF. La SHF ne commence qu’à 3 GHz.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "Band limits go by powers of ten: 300 kHz, 3 MHz, 30 MHz, 300 MHz, 3 GHz. 340 kHz is just above 300 kHz, hence in MF; 113.90 MHz is in VHF and 1,090 MHz in UHF. Believing that every NDB is in LF overlooks the fact that the NDB band covers LF and MF. SHF starts only at 3 GHz.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 01 01 03",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C02",
+      "concept_title": "Propagation : pourquoi une station s’entend ou se tait",
+      "level": 2,
+      "question": "De jour, un avion vole bas derrière une crête. Il reçoit bien un NDB situé de l’autre côté, mais pas le VOR implanté au même endroit. La meilleure explication est :",
+      "question_en": "By day, an aeroplane is flying low behind a ridge. It receives an NDB located on the other side clearly, but not the VOR installed at the same place. The best explanation is:",
+      "options": [
+        "l’onde du NDB est plus courte et traverse le relief, l’onde du VOR est arrêtée",
+        "l’onde du NDB est renvoyée par l’ionosphère, l’onde du VOR est absorbée",
+        "l’onde directe du NDB est plus puissante, l’onde de sol du VOR est absorbée",
+        "l’onde de sol du NDB contourne le relief, l’onde directe du VOR est arrêtée"
+      ],
+      "options_en": [
+        "the wave of the NDB is shorter and passes through terrain, the wave of the VOR is stopped",
+        "the wave of the NDB is returned by the ionosphere, the wave of the VOR is absorbed",
+        "the direct wave of the NDB is more powerful, the ground wave of the VOR is absorbed",
+        "the ground wave of the NDB bends around terrain, the direct wave of the VOR is stopped"
+      ],
+      "correct_answer": "l’onde de sol du NDB contourne le relief, l’onde directe du VOR est arrêtée",
+      "explanation": "En LF et MF, l’onde de sol suit la surface et passe les obstacles par diffraction. En VHF, il n’y a pas d’onde de sol : l’onde directe va presque en ligne droite et le relief l’arrête. De jour, la couche D absorbe l’onde qui monte, il n’y a donc pas de retour par l’ionosphère. L’onde du NDB est plus longue que celle du VOR, et non plus courte.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "In LF and MF, the ground wave follows the surface and passes obstacles by diffraction. In VHF there is no ground wave: the direct wave travels almost in a straight line and terrain stops it. By day, the D layer absorbs the wave that goes up, so there is no return from the ionosphere. The wave of the NDB is longer than that of the VOR, not shorter.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 01 03 04",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C02",
+      "concept_title": "Propagation : pourquoi une station s’entend ou se tait",
+      "level": 1,
+      "question": "En propagation radio, la zone de silence est la région située :",
+      "question_en": "In radio propagation, the skip zone is the region located:",
+      "options": [
+        "au-delà de l’horizon optique, là où l’onde directe ne parvient plus",
+        "entre la limite de l’onde de sol et le premier retour de l’onde ionosphérique",
+        "entre l’émetteur et le premier retour de l’onde ionosphérique au sol",
+        "à la verticale de l’émetteur, là où l’antenne rayonne très peu d’énergie"
+      ],
+      "options_en": [
+        "beyond the optical horizon, where the direct wave no longer reaches",
+        "between the limit of the ground wave and the first return of the sky wave",
+        "between the transmitter and the first return of the sky wave to the ground",
+        "directly above the transmitter, where the antenna radiates very little energy"
+      ],
+      "correct_answer": "entre la limite de l’onde de sol et le premier retour de l’onde ionosphérique",
+      "explanation": "Dans cette région, l’onde de sol est déjà éteinte et l’onde ionosphérique n’est pas encore redescendue : on ne reçoit rien. Compter depuis l’émetteur donne la distance de saut, qui comprend aussi la partie couverte par l’onde de sol. L’espace à la verticale de la station est le cône de silence. La limite de l’horizon concerne la portée optique en VHF.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "In this region the ground wave has already died out and the sky wave has not yet come down: nothing is received. Counting from the transmitter gives the skip distance, which also includes the part covered by the ground wave. The space directly above the station is the cone of silence. The horizon limit concerns optical range in VHF.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 01 03 06 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "concept_title": "VDF : un relèvement donné depuis le sol",
+      "level": 1,
+      "question": "Une station VDF transmet un QTE à un avion. Il s’agit :",
+      "question_en": "A VDF station passes a QTE to an aeroplane. This is:",
+      "options": [
+        "du relèvement magnétique de l’avion, pris depuis la station",
+        "du relèvement magnétique de la station, pris depuis l’avion",
+        "du relèvement vrai de l’avion, pris depuis la station",
+        "du relèvement vrai de la station, pris depuis l’avion"
+      ],
+      "options_en": [
+        "the magnetic bearing of the aeroplane, taken from the station",
+        "the magnetic bearing of the station, taken from the aeroplane",
+        "the true bearing of the aeroplane, taken from the station",
+        "the true bearing of the station, taken from the aeroplane"
+      ],
+      "correct_answer": "du relèvement vrai de l’avion, pris depuis la station",
+      "explanation": "Le QTE part de la station vers l’avion et se compte depuis le nord vrai : c’est la ligne que l’on trace sur la carte. Son équivalent magnétique est le QDR. Le QDM, magnétique, et le QUJ, vrai, vont en sens inverse, de l’avion vers la station.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The QTE runs from the station to the aeroplane and is counted from true north: it is the line drawn on the chart. Its magnetic equivalent is the QDR. The QDM, magnetic, and the QUJ, true, run the opposite way, from the aeroplane to the station.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 01 02",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "concept_title": "VDF : un relèvement donné depuis le sol",
+      "level": 3,
+      "question": "Un pilote égaré reçoit d’une station VDF « QDM 285 ». La déclinaison magnétique est de 3° E. Sur sa carte, il trace depuis la station la ligne sur laquelle il se trouve. Comptée depuis le nord vrai, cette ligne a pour direction :",
+      "question_en": "A lost pilot receives “QDM 285” from a VDF station. The magnetic variation is 3° E. On the chart, the pilot draws from the station the line on which the aeroplane lies. Counted from true north, the direction of this line is:",
+      "options": [
+        "285°",
+        "105°",
+        "288°",
+        "108°"
+      ],
+      "options_en": [
+        "285°",
+        "105°",
+        "288°",
+        "108°"
+      ],
+      "correct_answer": "108°",
+      "explanation": "Le QDM va de l’avion vers la station ; vu de la station, l’avion est à l’opposé : QDR = 285 − 180 = 105°. La carte est orientée au nord vrai, il faut donc ajouter la déclinaison Est : QTE = 105 + 3 = 108°. S’arrêter à 105° oublie la déclinaison. Tracer 285° ou 288° depuis la station place l’avion du mauvais côté.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The QDM runs from the aeroplane to the station; seen from the station, the aeroplane is in the opposite direction: QDR = 285 − 180 = 105°. The chart is oriented to true north, so the easterly variation must be added: QTE = 105 + 3 = 108°. Stopping at 105° forgets the variation. Drawing 285° or 288° from the station puts the aeroplane on the wrong side.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 01 02",
+      "check": {
+        "expr": "285-180+3",
+        "value": 108,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "concept_title": "VDF : un relèvement donné depuis le sol",
+      "level": 3,
+      "question": "Un avion doit suivre la route magnétique 090° vers une station VDF. Au cap 090°, il reçoit successivement QDM 090, QDM 094, puis QDM 099. Pour revenir sur la route prévue avant la station, il doit prendre un cap :",
+      "question_en": "An aeroplane has to follow a magnetic track of 090° to a VDF station. On heading 090°, it receives QDM 090, QDM 094, then QDM 099 in succession. To regain the planned track before the station, it must fly a heading:",
+      "options": [
+        "inférieur à 090°, par exemple 075°",
+        "supérieur à 099°, par exemple 115°",
+        "égal au dernier QDM, soit 099°",
+        "compris entre 090° et 099°, par exemple 095°"
+      ],
+      "options_en": [
+        "smaller than 090°, for example 075°",
+        "greater than 099°, for example 115°",
+        "equal to the last QDM, that is 099°",
+        "between 090° and 099°, for example 095°"
+      ],
+      "correct_answer": "supérieur à 099°, par exemple 115°",
+      "explanation": "Le QDM augmente : la station se décale vers la droite, donc l’avion a dérivé à gauche de la route. Un cap de 099° mènerait à la station, sans revenir sur la route. Pour la recouper avant la station, il faut un cap plus grand que le dernier QDM. Un cap de 095° ferait passer l’avion à côté de la station, et 075° corrige du mauvais côté.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The QDM is increasing: the station is moving to the right, so the aeroplane has drifted to the left of the track. Heading 099° would lead to the station, without regaining the track. To cross the track before the station, the heading must be greater than the last QDM. Heading 095° would make the aeroplane pass beside the station, and 075° corrects to the wrong side.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 01 02",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C04",
+      "concept_title": "NDB et ADF : principe et lecture",
+      "level": 2,
+      "question": "Au cap magnétique 200°, un pilote note l’indication de l’ADF à cadran fixe présenté en annexe, afin de tracer depuis la balise la ligne sur laquelle il se trouve. Quel QDR doit-il utiliser ?\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-ppl-nav-013-f1.svg)",
+      "question_en": "On a magnetic heading of 200°, a pilot notes the indication of the fixed-card ADF shown in the appendix, in order to draw from the beacon the line on which the aeroplane lies. Which QDR must be used?\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-ppl-nav-013-f1.svg)",
+      "options": [
+        "310°",
+        "130°",
+        "290°",
+        "110°"
+      ],
+      "options_en": [
+        "310°",
+        "130°",
+        "290°",
+        "110°"
+      ],
+      "correct_answer": "310°",
+      "explanation": "QDM = cap magnétique + gisement = 200 + 290 = 490, soit 490 − 360 = 130°. Le QDR est la direction opposée : 130 + 180 = 310°. S’arrêter à 130° confond QDM et QDR. La valeur 110° est l’inverse du gisement, obtenue sans tenir compte du cap, et 290° est le gisement lui-même.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "QDM = magnetic heading + relative bearing = 200 + 290 = 490, that is 490 − 360 = 130°. The QDR is the opposite direction: 130 + 180 = 310°. Stopping at 130° confuses QDM and QDR. The value 110° is the reciprocal of the relative bearing, obtained without using the heading, and 290° is the relative bearing itself.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 02 (03)",
+      "check": {
+        "expr": "(200+290-180)%360",
+        "value": 310,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C04",
+      "concept_title": "NDB et ADF : principe et lecture",
+      "level": 2,
+      "question": "D’après l’indicateur RMI présenté en annexe, dont l’aiguille est calée sur un NDB, quel est le QDM de cette balise ?\n\n![Annexe : indicateur RMI, une aiguille ADF](/illustrations/quiz-ppl-nav-013-f2.svg)",
+      "question_en": "According to the RMI shown in the appendix, whose needle is tuned to an NDB, what is the QDM of this beacon?\n\n![Appendix: RMI, one ADF needle](/illustrations/en/quiz-ppl-nav-013-f2.svg)",
+      "options": [
+        "260°",
+        "310°",
+        "080°",
+        "210°"
+      ],
+      "options_en": [
+        "260°",
+        "310°",
+        "080°",
+        "210°"
+      ],
+      "correct_answer": "080°",
+      "explanation": "Sur un RMI, la rose tourne avec le cap : la pointe de l’aiguille indique directement le QDM, ici 080°. Ajouter le cap de 230° comme sur un cadran fixe conduit à 310°. La queue de l’aiguille, sur 260°, donne le QDR. La valeur 210° est le gisement, c’est-à-dire l’angle entre le nez et la balise.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "On an RMI, the card turns with the heading: the tip of the needle shows the QDM directly, here 080°. Adding the heading of 230° as on a fixed card leads to 310°. The tail of the needle, on 260°, gives the QDR. The value 210° is the relative bearing, that is, the angle between the nose and the beacon.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 02 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C04",
+      "concept_title": "NDB et ADF : principe et lecture",
+      "level": 2,
+      "question": "Au cap magnétique 150°, un pilote lit l’ADF à cadran fixe présenté en annexe. Pour amener le nez de l’avion vers la balise par le virage le plus court, il doit prendre le cap :\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-ppl-nav-013-f3.svg)",
+      "question_en": "On a magnetic heading of 150°, a pilot reads the fixed-card ADF shown in the appendix. To bring the nose of the aeroplane towards the beacon by the shortest turn, the pilot must take up heading:\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-ppl-nav-013-f3.svg)",
+      "options": [
+        "030°, en virant à gauche",
+        "270°, en virant à droite",
+        "240°, en virant à gauche",
+        "030°, en virant à droite"
+      ],
+      "options_en": [
+        "030°, turning left",
+        "270°, turning right",
+        "240°, turning left",
+        "030°, turning right"
+      ],
+      "correct_answer": "030°, en virant à gauche",
+      "explanation": "Le gisement de 240° place la balise à gauche, à 360 − 240 = 120° du nez. Un virage de 120° à gauche mène au cap 150 − 120 = 030°, qui est aussi le QDM : 150 + 240 = 390, soit 030°. Par la droite, il faudrait tourner de 240°. Le cap 240° prend le gisement pour un QDM, et 270° ajoute les 120° au lieu de les retrancher.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The relative bearing of 240° puts the beacon on the left, at 360 − 240 = 120° from the nose. A left turn of 120° leads to heading 150 − 120 = 030°, which is also the QDM: 150 + 240 = 390, that is 030°. By the right, the turn would be 240°. Heading 240° takes the relative bearing for a QDM, and 270° adds the 120° instead of subtracting it.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 02 (06)",
+      "check": {
+        "expr": "(150+240)%360",
+        "value": 30,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C04",
+      "concept_title": "NDB et ADF : principe et lecture",
+      "level": 1,
+      "question": "Un avion navigue vers un NDB quand la balise tombe en panne et cesse d’émettre. Avec un ADF classique, le pilote en est averti par :",
+      "question_en": "An aeroplane is navigating to an NDB when the beacon fails and stops transmitting. With a conventional ADF, the pilot is warned by:",
+      "options": [
+        "le retour de l’aiguille au gisement 000°",
+        "l’apparition d’un drapeau OFF au cadran",
+        "la disparition de l’indicatif Morse",
+        "le passage de l’affichage TO à FROM"
+      ],
+      "options_en": [
+        "the return of the needle to bearing 000°",
+        "the appearance of an OFF flag on the dial",
+        "the loss of the Morse identification",
+        "the change of the display from TO to FROM"
+      ],
+      "correct_answer": "la disparition de l’indicatif Morse",
+      "explanation": "L’ADF ne possède pas d’alarme de perte de signal : l’aiguille peut rester immobile ou errer, sans rien signaler. Seule l’absence de l’indicatif révèle la panne, d’où l’écoute permanente à faible volume. Le drapeau OFF et l’indication TO/FROM appartiennent au VOR. Une aiguille à 000° signifie simplement que la balise est dans le nez.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The ADF has no signal-loss warning: the needle may stay still or wander, without reporting anything. Only the absence of the identification reveals the failure, hence the continuous listening at low volume. The OFF flag and the TO/FROM indication belong to the VOR. A needle on 000° simply means that the beacon is on the nose.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 03 (06)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "concept_title": "ADF : erreurs, ralliement et suivi d’une route",
+      "level": 1,
+      "question": "Au coucher du soleil, en vol rectiligne, l’aiguille d’un ADF réglé sur un NDB éloigné se met à osciller. La cause la plus probable est :",
+      "question_en": "At sunset, in straight flight, the needle of an ADF tuned to a distant NDB starts to oscillate. The most probable cause is:",
+      "options": [
+        "l’inclinaison de l’antenne cadre par rapport à l’onde de sol",
+        "la réfraction de l’onde de sol au passage de la terre à la mer",
+        "la réception simultanée de l’onde de sol et de l’onde ionosphérique",
+        "l’absorption de l’onde de sol par la couche D de l’ionosphère"
+      ],
+      "options_en": [
+        "the tilt of the loop antenna relative to the ground wave",
+        "the refraction of the ground wave when passing from land to sea",
+        "the simultaneous reception of the ground wave and the sky wave",
+        "the absorption of the ground wave by the D layer of the ionosphere"
+      ],
+      "correct_answer": "la réception simultanée de l’onde de sol et de l’onde ionosphérique",
+      "explanation": "Au crépuscule, la couche D s’efface et l’onde ionosphérique revient se mêler à l’onde de sol : c’est l’effet de nuit, d’autant plus marqué que la balise est loin. La couche D absorbe les ondes qui montent, pas l’onde de sol, et elle le fait de jour. La réfraction côtière ne dépend pas de l’heure, et l’erreur d’inclinaison apparaît en virage.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "At dusk, the D layer fades and the sky wave returns to mix with the ground wave: this is the night effect, all the stronger as the beacon is far away. The D layer absorbs the waves that go up, not the ground wave, and it does so by day. Coastal refraction does not depend on the time of day, and bank error appears in turns.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 04 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "concept_title": "ADF : erreurs, ralliement et suivi d’une route",
+      "level": 2,
+      "question": "Un avion rallie un NDB en gardant le gisement à 000°, avec un vent constant venant de la gauche de la route directe. Sa trajectoire au sol est :",
+      "question_en": "An aeroplane homes to an NDB by keeping the relative bearing at 000°, with a steady wind from the left of the direct track. Its path over the ground is:",
+      "options": [
+        "une droite confondue avec la route directe, avec un cap constant",
+        "une courbe à gauche de la route directe, avec un cap qui diminue",
+        "une courbe à gauche de la route directe, avec un cap qui augmente",
+        "une courbe à droite de la route directe, avec un cap qui diminue"
+      ],
+      "options_en": [
+        "a straight line along the direct track, with a constant heading",
+        "a curve to the left of the direct track, with a decreasing heading",
+        "a curve to the left of the direct track, with an increasing heading",
+        "a curve to the right of the direct track, with a decreasing heading"
+      ],
+      "correct_answer": "une courbe à droite de la route directe, avec un cap qui diminue",
+      "explanation": "Le vent de la gauche pousse l’avion à droite de la route directe. La balise se retrouve alors à gauche du nez, et le pilote tourne un peu à gauche pour ramener l’aiguille à 000° : le cap diminue sans cesse et la trajectoire est une courbe. Ce virage vers la balise ne fait pas passer l’avion à gauche de la route directe. Suivre cette route demanderait un cap constant décalé vers le vent, avec un gisement différent de 000°.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The wind from the left pushes the aeroplane to the right of the direct track. The beacon is then left of the nose, and the pilot turns slightly left to bring the needle back to 000°: the heading keeps decreasing and the path is a curve. This turn towards the beacon does not take the aeroplane to the left of the direct track. Following that track would require a constant heading offset into the wind, with a relative bearing other than 000°.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 02 (06)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "concept_title": "ADF : erreurs, ralliement et suivi d’une route",
+      "level": 3,
+      "question": "Un avion doit suivre le QDM 090° vers un NDB, avec un vent venant de la droite. Au cap magnétique constant 100°, l’ADF à cadran fixe donne l’indication présentée en annexe, stable depuis plusieurs minutes. Quelle analyse est correcte ?\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-ppl-nav-013-f4.svg)",
+      "question_en": "An aeroplane has to follow QDM 090° to an NDB, with a wind from the right. On a constant magnetic heading of 100°, the fixed-card ADF gives the indication shown in the appendix, which has been stable for several minutes. Which analysis is correct?\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-ppl-nav-013-f4.svg)",
+      "options": [
+        "L’avion est à gauche de la route : augmenter le cap",
+        "L’avion est sur la route : garder le cap 100°",
+        "L’avion est sur la route : reprendre le cap 090°",
+        "L’avion est à droite de la route : diminuer le cap"
+      ],
+      "options_en": [
+        "The aeroplane is left of track: increase the heading",
+        "The aeroplane is on track: hold heading 100°",
+        "The aeroplane is on track: go back to heading 090°",
+        "The aeroplane is right of track: decrease the heading"
+      ],
+      "correct_answer": "L’avion est sur la route : garder le cap 100°",
+      "explanation": "QDM = 100 + 350 = 450, soit 450 − 360 = 090° : l’avion est sur la route voulue. Le gisement ne varie pas, donc la correction de 10° vers le vent compense exactement la dérive, et il faut la garder. Revenir au cap 090° laisserait le vent pousser l’avion à gauche. Voir l’aiguille à gauche du nez ne signifie pas que l’avion est à droite de la route : il faut d’abord ajouter le cap.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "QDM = 100 + 350 = 450, that is 450 − 360 = 090°: the aeroplane is on the desired track. The relative bearing does not vary, so the 10° correction into the wind exactly compensates for the drift, and it must be kept. Going back to heading 090° would let the wind push the aeroplane to the left. A needle left of the nose does not mean that the aeroplane is right of track: the heading must be added first.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 02 (06)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "concept_title": "ADF : erreurs, ralliement et suivi d’une route",
+      "level": 2,
+      "question": "Un avion vole au-dessus de la mer, à l’ouest d’une côte rectiligne orientée nord-sud. Quatre NDB, installés à quelques kilomètres à l’intérieur des terres, sont vus de l’avion dans les directions vraies 020°, 045°, 090° et 160°. Lequel donne le relèvement le moins faussé par l’effet de côte ?",
+      "question_en": "An aeroplane is flying over the sea, west of a straight coast running north-south. Four NDBs, installed a few kilometres inland, are seen from the aeroplane in the true directions 020°, 045°, 090° and 160°. Which one gives the bearing least distorted by the coastal effect?",
+      "options": [
+        "Le NDB vu au 090°",
+        "Le NDB vu au 160°",
+        "Le NDB vu au 020°",
+        "Le NDB vu au 045°"
+      ],
+      "options_en": [
+        "The NDB seen at 090°",
+        "The NDB seen at 160°",
+        "The NDB seen at 020°",
+        "The NDB seen at 045°"
+      ],
+      "correct_answer": "Le NDB vu au 090°",
+      "explanation": "L’onde est déviée en passant de la terre à la mer, sauf si elle coupe le rivage à angle droit. Avec une côte nord-sud, c’est le cas de l’onde qui arrive du 090°. Celle du 045° franchit le rivage en biais et subit déjà une déviation. Celles du 020° et du 160° longent presque la côte : ce sont les plus faussées.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The wave is deflected when it passes from land to sea, unless it crosses the shore at a right angle. With a north-south coast, that is the case of the wave arriving from 090°. The one from 045° crosses the shore obliquely and is already deflected. Those from 020° and 160° run almost along the coast: they are the most distorted.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 02 04 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "concept_title": "VDF : un relèvement donné depuis le sol",
+      "level": 2,
+      "question": "Une station VDF répond à un pilote : « QDM 215, classe B. » Le QDM réel est compris entre :",
+      "question_en": "A VDF station replies to a pilot: “QDM 215, class B.” The actual QDM lies between:",
+      "options": [
+        "213° et 217°",
+        "205° et 225°",
+        "214° et 216°",
+        "210° et 220°"
+      ],
+      "options_en": [
+        "213° and 217°",
+        "205° and 225°",
+        "214° and 216°",
+        "210° and 220°"
+      ],
+      "correct_answer": "210° et 220°",
+      "explanation": "La classe indique la précision du relèvement : A ±2°, B ±5°, C ±10°, D moins précise que C. En classe B, le QDM réel se trouve donc entre 215 − 5 = 210° et 215 + 5 = 220°. L’intervalle de 213° à 217° correspond à la classe A, celui de 205° à 225° à la classe C.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The class gives the accuracy of the bearing: A ±2°, B ±5°, C ±10°, D less accurate than C. In class B, the actual QDM therefore lies between 215 − 5 = 210° and 215 + 5 = 220°. The interval from 213° to 217° corresponds to class A, the one from 205° to 225° to class C.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Annexe 10, vol. II, 6.2",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C03",
+      "concept_title": "VDF : un relèvement donné depuis le sol",
+      "level": 1,
+      "question": "Pour obtenir un QDM d’une station VDF, quel équipement de bord est nécessaire ?",
+      "question_en": "To obtain a QDM from a VDF station, which on-board equipment is required?",
+      "options": [
+        "un récepteur ADF avec son cadran",
+        "un émetteur-récepteur radio VHF",
+        "un récepteur VOR avec son indicateur",
+        "un transpondeur réglé sur ALT"
+      ],
+      "options_en": [
+        "an ADF receiver with its dial",
+        "a VHF radio transmitter-receiver",
+        "a VOR receiver with its indicator",
+        "a transponder set to ALT"
+      ],
+      "correct_answer": "un émetteur-récepteur radio VHF",
+      "explanation": "La mesure se fait au sol : la station détermine d’où vient l’émission VHF du pilote, puis annonce le relèvement par radio. Un poste capable d’émettre et de recevoir suffit donc. Le récepteur VOR et l’ADF servent à mesurer à bord la direction d’une balise, et le transpondeur répond à un radar secondaire.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "The measurement is made on the ground: the station finds where the pilot’s VHF transmission comes from, then announces the bearing by radio. A set able to transmit and receive is therefore enough. The VOR receiver and the ADF are used to measure the direction of a beacon on board, and the transponder replies to a secondary radar.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_014_C05",
+      "concept_title": "ADF : erreurs, ralliement et suivi d’une route",
+      "level": 2,
+      "question": "Un avion vole au cap magnétique 090° vers un NDB éloigné, situé droit devant. Un cumulonimbus très actif se trouve dans la direction magnétique 045°. Quelle indication fausse de l’ADF à cadran fixe est la plus probable ?",
+      "question_en": "An aeroplane is flying on magnetic heading 090° towards a distant NDB, straight ahead. A very active cumulonimbus lies in the magnetic direction 045°. Which false indication of the fixed-card ADF is the most likely?",
+      "options": [
+        "un gisement voisin de 135°",
+        "un gisement voisin de 045°",
+        "un gisement voisin de 315°",
+        "un gisement voisin de 225°"
+      ],
+      "options_en": [
+        "a relative bearing close to 135°",
+        "a relative bearing close to 045°",
+        "a relative bearing close to 315°",
+        "a relative bearing close to 225°"
+      ],
+      "correct_answer": "un gisement voisin de 315°",
+      "explanation": "Les parasites de l’orage attirent l’aiguille vers le cumulonimbus. Le gisement se compte depuis le nez : 045 − 090 = −45, soit 315°, à gauche de l’avion. Répondre 045° confond la direction magnétique et le gisement ; 135° est la somme du cap et de cette direction.\n\n![Vue de dessus : un avion au cap 040° à l’ouest d’une balise NDB ; les angles du cap, du gisement et du QDM partent de l’avion, le QDR part de la balise.](/illustrations/lapl-nav-014.svg)",
+      "explanation_en": "Static from the storm draws the needle towards the cumulonimbus. Relative bearing is counted from the nose: 045 − 090 = −45, that is 315°, to the left of the aeroplane. Answering 045° confuses the magnetic direction with the relative bearing; 135° is the sum of the heading and that direction.\n\n![Top view: an aeroplane heading 040° west of an NDB; the heading, relative bearing and QDM angles start at the aeroplane, the QDR starts at the beacon.](/illustrations/en/lapl-nav-014.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "45-90+360",
+        "value": 315,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    }
+  ]
+}

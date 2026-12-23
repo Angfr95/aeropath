@@ -1,0 +1,781 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_114",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Heures, fuseaux et soleil",
+    "chapter_title_en": "Time, time zones and the Sun",
+    "learning_objective": "Convertir entre LMT, UTC et heure légale avec la date, et trouver dans une table les heures de lever, de coucher et de crépuscule civil.",
+    "learning_objective_en": "Convert between LMT, UTC and legal time with the date, and find sunrise, sunset and civil twilight times in a table.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 14,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-114.svg",
+      "alt": "Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.",
+      "alt_en": "Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.",
+      "title": "Le Soleil sous l’horizon",
+      "title_en": "The Sun below the horizon",
+      "subtitle": "Du coucher visible à la nuit",
+      "subtitle_en": "From visible sunset to night"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_114_C01",
+      "title": "Le jour solaire moyen et le temps moyen local",
+      "title_en": "The mean solar day and local mean time",
+      "content": "![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)\n\nUne horloge ne peut pas suivre le Soleil : il n’est pas assez régulier. On lui a donc inventé un remplaçant.\n\n### Du Soleil vrai au Soleil moyen\nLe **jour solaire vrai** sépare deux passages du Soleil au même méridien. Sa durée varie de quelques dizaines de secondes au cours de l’année, pour deux raisons :\n\n- la Terre va plus vite sur son orbite quand elle est plus près du Soleil, vers début janvier ;\n- son axe est incliné : le Soleil ne suit pas l’équateur, mais une trajectoire oblique.\n\nOn imagine donc un **Soleil moyen**, qui avance le long de l’équateur à vitesse constante. Le **jour solaire moyen** sépare deux de ses passages au même méridien. Il dure toujours 24 heures : c’est la moyenne des jours vrais.\n\nL’écart entre le Soleil vrai et le Soleil moyen atteint environ **16 minutes** début novembre. C’est pourquoi le Soleil n’est pas exactement au plus haut à 12:00.\n\n### Le temps moyen local\nLe **temps moyen local**, **LMT** (de l’anglais local mean time), est l’heure donnée par le Soleil moyen au méridien où l’on se trouve. Il est 12:00 LMT quand le Soleil moyen passe à ce méridien.\n\nLe LMT ne dépend donc que de la **longitude**. Tous les lieux d’un même méridien, du pôle Nord au pôle Sud, ont le même LMT. Deux villes voisines, l’une à l’est de l’autre, ont des LMT différents : le Soleil passe d’abord à l’est.\n\n**À retenir**\n\n- Soleil moyen : mouvement régulier, jour de 24 heures.\n- LMT : heure du Soleil moyen au méridien du lieu.\n- Même méridien, même LMT ; plus à l’est, LMT en avance.",
+      "content_en": "![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)\n\nA clock cannot follow the Sun: it is not regular enough. A substitute was therefore invented.\n\n### From the true Sun to the mean Sun\nThe **apparent solar day** separates two passages of the Sun at the same meridian. Its length varies by some tens of seconds during the year, for two reasons:\n\n- the Earth moves faster along its orbit when it is closer to the Sun, around early January;\n- its axis is tilted: the Sun does not follow the equator, but an oblique path.\n\nA **mean Sun** is therefore imagined, moving along the equator at constant speed. The **mean solar day** separates two of its passages at the same meridian. It always lasts 24 hours: it is the average of the apparent days.\n\nThe difference between the true Sun and the mean Sun reaches about **16 minutes** in early November. This is why the Sun is not exactly at its highest at 12:00.\n\n### Local mean time\n**Local mean time**, **LMT**, is the time given by the mean Sun at the meridian where one is. It is 12:00 LMT when the mean Sun passes over that meridian.\n\nLMT therefore depends only on **longitude**. All places on the same meridian, from the North Pole to the South Pole, have the same LMT. Two neighbouring towns, one east of the other, have different LMTs: the Sun passes over the eastern one first.\n\n**Key points**\n\n- Mean Sun: regular motion, 24-hour day.\n- LMT: time of the mean Sun at the meridian of the place.\n- Same meridian, same LMT; further east, LMT is ahead.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.01.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_114_C02",
+      "title": "Passer du LMT à l’UTC",
+      "title_en": "Converting between LMT and UTC",
+      "content": "Avec 360° en 24 heures, une longitude est une heure déguisée.\n\n### L’arc et le temps\n\n| Arc | Temps |\n|---|---|\n| 360° | 24 h |\n| 15° | 1 h |\n| 1° | 4 min |\n| 15′ | 1 min |\n\n### L’UTC\nLe **temps universel coordonné**, **UTC**, est le temps de référence de l’aviation. Il est donné par des horloges atomiques, recalées pour ne jamais s’écarter de plus d’une seconde du temps du Soleil moyen à Greenwich. Pour la navigation, **UTC = LMT au méridien 000°**.\n\n### La règle\n- Longitude **est** : le LMT est **en avance** sur l’UTC. LMT = UTC + arc converti.\n- Longitude **ouest** : le LMT est **en retard**. LMT = UTC − arc converti.\n\n### Méthode sûre\nOn passe **toujours** par l’UTC et l’on écrit la **date** à chaque ligne.\n\nExemple : décollage à 21:40 LMT le 8 mai à 037°30′ E, vol de 5 h 20. Quelle est l’heure LMT d’arrivée à 022°45′ E ?\n\n1. 037°30′ = 2 h 30. UTC de départ : 21:40 − 2:30 = 19:10 le 8 mai.\n2. UTC d’arrivée : 19:10 + 5:20 = 24:30, soit 00:30 le 9 mai.\n3. 022°45′ = 1 h 31. LMT d’arrivée : 00:30 + 1:31 = 02:01 le 9 mai.\n\nLe piège le plus fréquent est d’ajouter le temps de vol à l’heure locale de départ, sans tenir compte des deux longitudes.\n\n**À retenir**\n\n- 15° = 1 h ; 1° = 4 min.\n- Est en avance, ouest en retard.\n- LMT de départ, UTC, temps de vol, UTC, LMT d’arrivée, avec la date.",
+      "content_en": "With 360° in 24 hours, a longitude is a time in disguise.\n\n### Arc and time\n\n| Arc | Time |\n|---|---|\n| 360° | 24 h |\n| 15° | 1 h |\n| 1° | 4 min |\n| 15′ | 1 min |\n\n### UTC\n**Coordinated universal time**, **UTC**, is the reference time of aviation. It is given by atomic clocks, adjusted so as never to differ by more than one second from the time of the mean Sun at Greenwich. For navigation, **UTC = LMT at meridian 000°**.\n\n### The rule\n- **East** longitude: LMT is **ahead** of UTC. LMT = UTC + converted arc.\n- **West** longitude: LMT is **behind**. LMT = UTC − converted arc.\n\n### Safe method\n**Always** go through UTC and write the **date** on every line.\n\nExample: take-off at 21:40 LMT on 8 May at 037°30′ E, flight of 5 h 20. What is the LMT of arrival at 022°45′ E?\n\n1. 037°30′ = 2 h 30. UTC of departure: 21:40 − 2:30 = 19:10 on 8 May.\n2. UTC of arrival: 19:10 + 5:20 = 24:30, that is 00:30 on 9 May.\n3. 022°45′ = 1 h 31. LMT of arrival: 00:30 + 1:31 = 02:01 on 9 May.\n\nThe most frequent trap is to add the flight time to the local time of departure, without considering the two longitudes.\n\n**Key points**\n\n- 15° = 1 h; 1° = 4 min.\n- East is ahead, west is behind.\n- LMT of departure, UTC, flight time, UTC, LMT of arrival, with the date.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_061_114_C03",
+      "title": "Heure normale et heure d’été",
+      "title_en": "Standard time and daylight saving time",
+      "content": "Si chaque ville vivait à son LMT, aucun horaire ne serait lisible. Les États ont donc choisi des heures communes.\n\n### L’heure normale\nLe globe est découpé en **fuseaux** de 15° de longitude, centrés sur les méridiens 000°, 015°, 030° et ainsi de suite. En théorie, l’heure d’un fuseau est le LMT de son méridien central.\n\nEn pratique, chaque État fixe son **heure normale** (standard time) par un écart avec l’UTC :\n\n- les limites suivent les frontières, pas les méridiens ;\n- un grand pays peut avoir plusieurs heures normales ;\n- certains écarts comptent une demi-heure ou trois quarts d’heure.\n\nLa longitude ne suffit donc pas pour trouver l’heure légale : on lit l’écart dans une source, par exemple l’AIP de l’État, partie GEN, ou un almanach.\n\n### L’heure d’été\nCertains États avancent leurs horloges, en général d’**une heure**, pendant la belle saison. C’est l’**heure d’été** (DST, daylight saving time). L’écart devient : normale + 1 h.\n\n| Heure normale | Avec l’heure d’été |\n|---|---|\n| UTC+2 | UTC+3 |\n| UTC−7 | UTC−6 |\n\nDans l’hémisphère sud, la belle saison comprend décembre et janvier. Beaucoup d’États, surtout près de l’équateur, n’ont pas d’heure d’été.\n\n### Le calcul\n**UTC = heure légale − écart**, avec le signe de l’écart.\n\nExemple : 07:30 dans un État à UTC−7 qui applique l’heure d’été. Écart : − 6 h. UTC : 07:30 + 6:00 = 13:30.\n\n**À retenir**\n\n- L’heure normale est une décision de l’État, pas une longitude.\n- Heure d’été : une heure de plus que l’heure normale.\n- UTC = heure légale − écart ; on revérifie la date.",
+      "content_en": "If every town lived on its own LMT, no timetable would be readable. States have therefore chosen common times.\n\n### Standard time\nThe globe is divided into **time zones** of 15° of longitude, centred on the meridians 000°, 015°, 030° and so on. In theory, the time of a zone is the LMT of its central meridian.\n\nIn practice, each State sets its **standard time** by a difference from UTC:\n\n- the limits follow borders, not meridians;\n- a large country may have several standard times;\n- some differences include half an hour or three quarters of an hour.\n\nLongitude is therefore not enough to find the legal time: the difference is read in a source, for example the State’s AIP, GEN part, or an almanac.\n\n### Daylight saving time\nSome States put their clocks forward, generally by **one hour**, during the summer season. This is **daylight saving time** (DST). The difference becomes: standard + 1 h.\n\n| Standard time | With daylight saving time |\n|---|---|\n| UTC+2 | UTC+3 |\n| UTC−7 | UTC−6 |\n\nIn the southern hemisphere, the summer season includes December and January. Many States, especially near the equator, have no daylight saving time.\n\n### The calculation\n**UTC = legal time − difference**, with the sign of the difference.\n\nExample: 07:30 in a State at UTC−7 which applies daylight saving time. Difference: − 6 h. UTC: 07:30 + 6:00 = 13:30.\n\n**Key points**\n\n- Standard time is a decision of the State, not a longitude.\n- Daylight saving time: one hour more than standard time.\n- UTC = legal time − difference; check the date again.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.02.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_114_C04",
+      "title": "La ligne de changement de date",
+      "title_en": "The International Date Line",
+      "content": "Deux îles voisines du Pacifique peuvent lire la même heure à leur montre et vivre à un jour d’écart.\n\n### Pourquoi une ligne\nEn allant vers l’est depuis Greenwich, on gagne 1 heure tous les 15° : à 180°, on est à UTC+12. En allant vers l’ouest, on perd autant : à 180°, on est à UTC−12. Le même méridien aurait donc deux heures séparées de 24 heures : la même heure, mais **deux dates**.\n\nLa **ligne de changement de date** suit à peu près le méridien **180°**. Elle fait des détours pour ne pas couper un État ou un archipel.\n\n### Ce qui change en la franchissant\n\n| Sens du vol | Date locale | Moyen de contrôle |\n|---|---|---|\n| Vers l’**ouest** | **un jour de plus** | on entre dans les longitudes est, en avance |\n| Vers l’**est** | **un jour de moins** | on entre dans les longitudes ouest, en retard |\n\nL’UTC, lui, ne change pas : le journal de bord tenu en UTC n’a aucun saut.\n\n### Calculer sans se tromper\nNe corrigez pas la date à la main. Passez par l’UTC avec la date : le changement se fait tout seul.\n\nExemple : départ d’un aérodrome à UTC+11 le 4 octobre à 10:00, vol de 8 h vers l’est, arrivée à UTC−9.\n\n1. UTC de départ : 10:00 − 11:00 = 23:00 le 3 octobre.\n2. UTC d’arrivée : 07:00 le 4 octobre.\n3. Heure locale : 07:00 − 9:00 = 22:00 le **3 octobre**.\n\nL’avion arrive la veille de son départ, en date locale.\n\n**À retenir**\n\n- Vers l’ouest : un jour de plus. Vers l’est : un jour de moins.\n- L’UTC ne saute pas.\n- Passer par l’UTC avec la date évite toute correction.",
+      "content_en": "Two neighbouring islands in the Pacific may read the same time on their watches and live one day apart.\n\n### Why a line\nGoing east from Greenwich, 1 hour is gained every 15°: at 180°, the time is UTC+12. Going west, the same is lost: at 180°, the time is UTC−12. The same meridian would therefore have two times separated by 24 hours: the same clock reading, but **two dates**.\n\nThe **International Date Line** roughly follows the **180°** meridian. It makes detours so as not to cut through a State or an archipelago.\n\n### What changes when crossing it\n\n| Direction of flight | Local date | Means of checking |\n|---|---|---|\n| **Westbound** | **one day later** | entering the east longitudes, which are ahead |\n| **Eastbound** | **one day earlier** | entering the west longitudes, which are behind |\n\nUTC does not change: a log kept in UTC has no jump.\n\n### Calculating without error\nDo not correct the date by hand. Go through UTC with the date: the change happens by itself.\n\nExample: departure from an aerodrome at UTC+11 on 4 October at 10:00, 8 h flight eastbound, arrival at UTC−9.\n\n1. UTC of departure: 10:00 − 11:00 = 23:00 on 3 October.\n2. UTC of arrival: 07:00 on 4 October.\n3. Local time: 07:00 − 9:00 = 22:00 on **3 October**.\n\nThe aircraft arrives the day before its departure, in local date.\n\n**Key points**\n\n- Westbound: one day later. Eastbound: one day earlier.\n- UTC does not jump.\n- Going through UTC with the date avoids any correction.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_061_114_C05",
+      "title": "Lever, coucher et crépuscule civil",
+      "title_en": "Sunrise, sunset and civil twilight",
+      "content": "La nuit aéronautique commence à la minute près. Encore faut-il savoir lire la table qui la donne.\n\n### Les définitions\n- **Lever** et **coucher** : instants où le **bord supérieur** du Soleil est vu sur l’horizon, au niveau de la mer.\n- **Crépuscule civil** : période entre le coucher et l’instant où le centre du Soleil est à **6° sous l’horizon** (le matin, dans l’ordre inverse). Il fait encore assez clair pour distinguer les objets au sol.\n\nEn Europe, la **nuit** va de la fin du crépuscule civil au début de l’aube civile.\n\n### Pourquoi le centre est déjà sous l’horizon\nAu lever et au coucher visibles, le centre du Soleil est en réalité à environ **0,8°**, soit 50′, **sous** l’horizon :\n\n- la **réfraction** de l’atmosphère relève l’image de 34′ environ ;\n- le bord supérieur est à 16′ au-dessus du centre.\n\nConséquence : le jour de l’équinoxe, la durée du jour dépasse 12 heures partout, d’environ 7 minutes à l’équateur.\n\n### Lire une table\nUne table donne les heures par **date** et par **latitude**. Regardez d’abord dans quel temps elle est écrite.\n\n1. **Latitude** : on interpole entre deux lignes.\n2. **Longitude** : dans une table en **LMT**, l’heure vaut pour tous les méridiens. On la convertit ensuite en UTC avec la longitude du lieu : 4 min par degré.\n\nExemple. Table en LMT, début décembre, fin du crépuscule civil : 17:26 à 30° N, 17:06 à 40° N. Lieu : 34° N 024° W.\n\n1. Interpolation : 4/10 de − 20 min = − 8 min. LMT : 17:18.\n2. 024° W = 1 h 36, en retard sur l’UTC. UTC : 17:18 + 1:36 = 18:54.\n\nUne table d’AIP écrite en UTC pour un méridien donné se corrige de la même façon : 4 min plus tard par degré vers l’ouest, 4 min plus tôt par degré vers l’est.\n\n**À retenir**\n\n- Lever, coucher : bord supérieur sur l’horizon ; centre 0,8° dessous.\n- Crépuscule civil : jusqu’à 6° sous l’horizon.\n- Table : date, latitude interpolée, puis longitude.",
+      "content_en": "Aeronautical night begins to the minute. One must still know how to read the table that gives it.\n\n### The definitions\n- **Sunrise** and **sunset**: instants when the **upper edge** of the Sun is seen on the horizon, at sea level.\n- **Civil twilight**: period between sunset and the instant when the centre of the Sun is **6° below the horizon** (in the morning, in reverse order). There is still enough light to make out objects on the ground.\n\nIn Europe, **night** runs from the end of evening civil twilight to the beginning of morning civil twilight.\n\n### Why the centre is already below the horizon\nAt visible sunrise and sunset, the centre of the Sun is in fact about **0.8°**, that is 50′, **below** the horizon:\n\n- **refraction** by the atmosphere raises the image by about 34′;\n- the upper edge is 16′ above the centre.\n\nConsequence: on the day of the equinox, daylight lasts more than 12 hours everywhere, by about 7 minutes at the equator.\n\n### Reading a table\nA table gives the times by **date** and **latitude**. First look at which time it is written in.\n\n1. **Latitude**: interpolate between two lines.\n2. **Longitude**: in a table in **LMT**, the time is valid for all meridians. It is then converted to UTC with the longitude of the place: 4 min per degree.\n\nExample. Table in LMT, early December, end of civil twilight: 17:26 at 30° N, 17:06 at 40° N. Place: 34° N 024° W.\n\n1. Interpolation: 4/10 of − 20 min = − 8 min. LMT: 17:18.\n2. 024° W = 1 h 36, behind UTC. UTC: 17:18 + 1:36 = 18:54.\n\nAn AIP table written in UTC for a given meridian is corrected in the same way: 4 min later per degree westwards, 4 min earlier per degree eastwards.\n\n**Key points**\n\n- Sunrise, sunset: upper edge on the horizon; centre 0.8° below.\n- Civil twilight: down to 6° below the horizon.\n- Table: date, interpolated latitude, then longitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.03.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_114_C06",
+      "title": "Ce qui fait varier les heures du soleil",
+      "title_en": "What makes the Sun’s times vary",
+      "content": "Date, latitude, altitude : trois curseurs qui déplacent la nuit de plusieurs heures.\n\n### La date\nLa durée du jour suit la déclinaison du Soleil. Elle est la plus longue au solstice d’été, la plus courte au solstice d’hiver.\n\nAutour des **solstices**, la déclinaison ne bouge presque plus : la durée du jour non plus. Autour des **équinoxes**, vers le 21 mars et le 23 septembre, la déclinaison change le plus vite, environ 0,4° par jour : la durée du jour change **le plus vite** aussi. À 50° de latitude, c’est près de 4 minutes par jour.\n\n| Vers | Hémisphère nord | Hémisphère sud |\n|---|---|---|\n| 21 mars | le jour s’allonge vite | le jour raccourcit vite |\n| 21 juin | jour le plus long | jour le plus court |\n| 23 septembre | le jour raccourcit vite | le jour s’allonge vite |\n| 21 décembre | jour le plus court | jour le plus long |\n\n### La latitude\nÀ l’équateur, le jour dure un peu plus de 12 heures toute l’année. L’écart entre été et hiver grandit avec la latitude. Au-delà des cercles polaires, le Soleil peut ne pas se coucher en été, ni se lever en hiver.\n\nLe **crépuscule** aussi s’allonge avec la latitude. À l’équateur, le Soleil descend droit sous l’horizon : le crépuscule civil dure 21 à 23 minutes. Plus près des pôles, il descend en biais. À 60°, il faut environ 42 minutes aux équinoxes, et bien plus au solstice d’été.\n\n### L’altitude\nEn vol, l’horizon s’abaisse : on voit plus loin par-dessus la courbure de la Terre. Le Soleil **se lève plus tôt** et **se couche plus tard** que pour un observateur au sol à la même position. Au niveau de vol 350, le décalage est d’environ 13 minutes à l’équateur et 20 minutes à 50° de latitude, aux équinoxes.\n\nLe sol, lui, est déjà dans l’ombre : au bas de la descente, il peut faire nuit alors que la croisière était au soleil.\n\n**À retenir**\n\n- Changement le plus rapide aux équinoxes, presque nul aux solstices.\n- Latitude élevée : grands écarts de durée, crépuscule long.\n- En altitude : lever plus tôt, coucher plus tard.",
+      "content_en": "Date, latitude, altitude: three controls which shift the night by several hours.\n\n### Date\nThe length of daylight follows the declination of the Sun. It is longest at the summer solstice, shortest at the winter solstice.\n\nAround the **solstices**, declination hardly moves any more: neither does the length of daylight. Around the **equinoxes**, about 21 March and 23 September, declination changes fastest, about 0.4° per day: the length of daylight also changes **fastest**. At 50° of latitude, this is nearly 4 minutes per day.\n\n| About | Northern hemisphere | Southern hemisphere |\n|---|---|---|\n| 21 March | daylight lengthens fast | daylight shortens fast |\n| 21 June | longest day | shortest day |\n| 23 September | daylight shortens fast | daylight lengthens fast |\n| 21 December | shortest day | longest day |\n\n### Latitude\nAt the equator, daylight lasts a little more than 12 hours all year round. The difference between summer and winter grows with latitude. Beyond the polar circles, the Sun may not set in summer, nor rise in winter.\n\n**Twilight** also lengthens with latitude. At the equator, the Sun goes straight down below the horizon: civil twilight lasts 21 to 23 minutes. Closer to the poles, it goes down at a slant. At 60°, it takes about 42 minutes at the equinoxes, and much more at the summer solstice.\n\n### Altitude\nIn flight, the horizon drops: one sees further over the curvature of the Earth. The Sun **rises earlier** and **sets later** than for an observer on the ground at the same position. At flight level 350, the shift is about 13 minutes at the equator and 20 minutes at 50° of latitude, at the equinoxes.\n\nThe ground is already in shadow: at the bottom of the descent it may be night although the cruise was in sunlight.\n\n**Key points**\n\n- Fastest change at the equinoxes, almost none at the solstices.\n- High latitude: large differences in length, long twilight.\n- At altitude: earlier sunrise, later sunset.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.05.03.01.02",
+        "061.05.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.02, 061.05.03.01.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_114_C01",
+      "concept_title": "Le jour solaire moyen et le temps moyen local",
+      "level": 1,
+      "question": "Pourquoi la mesure du temps civil repose-t-elle sur un Soleil moyen plutôt que sur le Soleil vrai ?",
+      "question_en": "Why is civil time based on a mean Sun rather than on the true Sun?",
+      "options": [
+        "La durée du jour solaire vrai varie avec la latitude du lieu",
+        "Le Soleil vrai ne passe pas chaque jour au méridien du lieu",
+        "La vitesse de rotation de la Terre change nettement avec la saison",
+        "La durée du jour solaire vrai varie au cours de l’année"
+      ],
+      "options_en": [
+        "The length of the apparent solar day varies with the latitude of the place",
+        "The true Sun does not cross the meridian of the place every day",
+        "The rotation speed of the Earth changes markedly with the season",
+        "The length of the apparent solar day varies during the year"
+      ],
+      "correct_answer": "La durée du jour solaire vrai varie au cours de l’année",
+      "explanation": "La Terre parcourt son orbite à vitesse variable et son axe est incliné : l’intervalle entre deux passages du Soleil au méridien varie donc un peu selon la date. Le Soleil moyen donne un jour constant de 24 heures. La rotation de la Terre, elle, est pratiquement régulière. La latitude change la durée du jour clair, pas l’intervalle entre deux passages au méridien, qui a bien lieu chaque jour.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "The Earth travels its orbit at variable speed and its axis is tilted: the interval between two passages of the Sun over the meridian therefore varies slightly with the date. The mean Sun gives a constant day of 24 hours. The rotation of the Earth is practically regular. Latitude changes the length of daylight, not the interval between two meridian passages, which do take place every day.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C01",
+      "concept_title": "Le jour solaire moyen et le temps moyen local",
+      "level": 1,
+      "question": "Deux aérodromes ont à tout instant le même temps moyen local (LMT). Que peut-on en conclure ?",
+      "question_en": "Two aerodromes have the same local mean time (LMT) at any instant. What can be concluded?",
+      "options": [
+        "Ils sont sur le même parallèle",
+        "Ils voient le Soleil se lever ensemble",
+        "Ils appliquent la même heure normale",
+        "Ils sont sur le même méridien"
+      ],
+      "options_en": [
+        "They are on the same parallel",
+        "They see the Sun rise together",
+        "They apply the same standard time",
+        "They are on the same meridian"
+      ],
+      "correct_answer": "Ils sont sur le même méridien",
+      "explanation": "Le LMT est l’heure du Soleil moyen au méridien du lieu : il ne dépend que de la longitude. Deux points d’un même parallèle ont des LMT différents, à raison de 4 minutes par degré. Une même heure normale couvre un territoire large, où les LMT diffèrent. Sur un même méridien, le lever n’a pas lieu au même instant à deux latitudes différentes, sauf près des équinoxes.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "LMT is the time of the mean Sun at the meridian of the place: it depends only on longitude. Two points on the same parallel have different LMTs, at 4 minutes per degree. One standard time covers a wide territory, where LMTs differ. On the same meridian, sunrise does not occur at the same instant at two different latitudes, except near the equinoxes.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C02",
+      "concept_title": "Passer du LMT à l’UTC",
+      "level": 2,
+      "question": "Il est 03:10 UTC le 5 mars. Quel est le temps moyen local (LMT) à 067°30′ W ?",
+      "question_en": "It is 03:10 UTC on 5 March. What is the local mean time (LMT) at 067°30′ W?",
+      "options": [
+        "22:40 le 4 mars",
+        "07:40 le 5 mars",
+        "22:10 le 4 mars",
+        "22:40 le 5 mars"
+      ],
+      "options_en": [
+        "22:40 on 4 March",
+        "07:40 on 5 March",
+        "22:10 on 4 March",
+        "22:40 on 5 March"
+      ],
+      "correct_answer": "22:40 le 4 mars",
+      "explanation": "67,5 / 15 = 4 h 30. À l’ouest, le LMT est en retard sur l’UTC : 03:10 − 4:30 = 22:40, la veille, donc le 4 mars. Ajouter donne 07:40 le 5 mars, valable pour 067°30′ E. Arrondir à un fuseau entier de 5 heures donne 22:10 : le LMT ne s’arrondit pas. Garder la date du 5 mars oublie que l’on est passé sous minuit.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "67.5 / 15 = 4 h 30. In the west, LMT is behind UTC: 03:10 − 4:30 = 22:40, the day before, hence on 4 March. Adding gives 07:40 on 5 March, valid for 067°30′ E. Rounding to a whole zone of 5 hours gives 22:10: LMT is not rounded. Keeping the date of 5 March forgets that midnight has been crossed backwards.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "round((3+10/60-67.5/15+24)*60)%60",
+        "value": 40,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C02",
+      "concept_title": "Passer du LMT à l’UTC",
+      "level": 3,
+      "question": "Un avion décolle à 14:20 LMT d’un aérodrome situé à 052°30′ E et vole 6 h 10 vers l’ouest. Quel est le temps moyen local (LMT) à l’arrivée, à 018°15′ W ?",
+      "question_en": "An aircraft takes off at 14:20 LMT from an aerodrome at 052°30′ E and flies 6 h 10 westbound. What is the local mean time (LMT) on arrival, at 018°15′ W?",
+      "options": [
+        "22:47",
+        "20:30",
+        "18:13",
+        "15:47"
+      ],
+      "options_en": [
+        "22:47",
+        "20:30",
+        "18:13",
+        "15:47"
+      ],
+      "correct_answer": "15:47",
+      "explanation": "052°30′ = 3 h 30 : départ à 14:20 − 3:30 = 10:50 UTC. Arrivée à 10:50 + 6:10 = 17:00 UTC. 018°15′ = 1 h 13 : LMT = 17:00 − 1:13 = 15:47. Ajouter la seconde correction donne 18:13. Se tromper sur la première donne 22:47. Ajouter seulement le temps de vol à l’heure de départ donne 20:30, sans tenir compte des longitudes.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "052°30′ = 3 h 30: departure at 14:20 − 3:30 = 10:50 UTC. Arrival at 10:50 + 6:10 = 17:00 UTC. 018°15′ = 1 h 13: LMT = 17:00 − 1:13 = 15:47. Adding the second correction gives 18:13. Getting the first one wrong gives 22:47. Adding only the flight time to the departure time gives 20:30, ignoring the longitudes.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "round((14+20/60-52.5/15+6+10/60-18.25/15)*60)%60",
+        "value": 47,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C03",
+      "concept_title": "Heure normale et heure d’été",
+      "level": 2,
+      "question": "Un État a pour heure normale UTC−3. Le 15 janvier, il applique l’heure d’été, avancée d’une heure. Il y est 22:40. Quelle est l’heure UTC ?",
+      "question_en": "A State has a standard time of UTC−3. On 15 January it applies daylight saving time, one hour ahead. The time there is 22:40. What is the UTC time?",
+      "options": [
+        "00:40 le 16 janvier",
+        "20:40 le 15 janvier",
+        "01:40 le 16 janvier",
+        "02:40 le 16 janvier"
+      ],
+      "options_en": [
+        "00:40 on 16 January",
+        "20:40 on 15 January",
+        "01:40 on 16 January",
+        "02:40 on 16 January"
+      ],
+      "correct_answer": "00:40 le 16 janvier",
+      "explanation": "Heure d’été : l’écart passe de − 3 h à − 2 h. UTC = 22:40 + 2:00 = 24:40, soit 00:40 le 16 janvier. Oublier l’heure d’été donne 01:40. L’appliquer à l’envers, avec un écart de − 4 h, donne 02:40. Retrancher les 2 heures au lieu de les ajouter donne 20:40 le 15. En janvier, l’heure d’été concerne des États de l’hémisphère sud.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Daylight saving time: the difference goes from − 3 h to − 2 h. UTC = 22:40 + 2:00 = 24:40, that is 00:40 on 16 January. Forgetting daylight saving time gives 01:40. Applying it the wrong way, with a difference of − 4 h, gives 02:40. Subtracting the 2 hours instead of adding them gives 20:40 on the 15th. In January, daylight saving time concerns States of the southern hemisphere.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "round((22+40/60+2-24)*60)%60",
+        "value": 40,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C03",
+      "concept_title": "Heure normale et heure d’été",
+      "level": 3,
+      "question": "Le 10 juillet, un avion quitte à 09:15, heure locale, un aérodrome à UTC+8, sans heure d’été. Après 11 h 20 de vol, il se pose dans un État dont l’heure normale est UTC−5 et qui applique l’heure d’été. Quelle est l’heure locale d’arrivée ?",
+      "question_en": "On 10 July, an aircraft leaves at 09:15 local time an aerodrome at UTC+8, without daylight saving time. After a flight of 11 h 20, it lands in a State whose standard time is UTC−5 and which applies daylight saving time. What is the local time of arrival?",
+      "options": [
+        "16:35",
+        "08:35",
+        "06:35",
+        "07:35"
+      ],
+      "options_en": [
+        "16:35",
+        "08:35",
+        "06:35",
+        "07:35"
+      ],
+      "correct_answer": "08:35",
+      "explanation": "Départ : 09:15 − 8:00 = 01:15 UTC. Arrivée : 01:15 + 11:20 = 12:35 UTC. Avec l’heure d’été, l’écart est UTC−4 : 12:35 − 4:00 = 08:35, le même jour. Oublier l’heure d’été donne 07:35 ; l’appliquer à l’envers, à UTC−6, donne 06:35. Ajouter les 4 heures au lieu de les retrancher donne 16:35.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Departure: 09:15 − 8:00 = 01:15 UTC. Arrival: 01:15 + 11:20 = 12:35 UTC. With daylight saving time, the difference is UTC−4: 12:35 − 4:00 = 08:35, the same day. Forgetting daylight saving time gives 07:35; applying it the wrong way, at UTC−6, gives 06:35. Adding the 4 hours instead of subtracting them gives 16:35.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "round((9.25-8+11+20/60-4)*60)%60",
+        "value": 35,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C04",
+      "concept_title": "La ligne de changement de date",
+      "level": 1,
+      "question": "Un avion franchit vers l’ouest la ligne de changement de date. Que devient la date locale ?",
+      "question_en": "An aircraft crosses the International Date Line westbound. What happens to the local date?",
+      "options": [
+        "Elle recule d’un jour",
+        "Elle reste la même, seule l’heure change",
+        "Elle avance d’un jour",
+        "Elle reste la même jusqu’à minuit UTC"
+      ],
+      "options_en": [
+        "It moves back by one day",
+        "It stays the same, only the time changes",
+        "It moves forward by one day",
+        "It stays the same until midnight UTC"
+      ],
+      "correct_answer": "Elle avance d’un jour",
+      "explanation": "Vers l’ouest, l’avion passe des longitudes ouest, en retard sur l’UTC, aux longitudes est, en avance : la date locale avance d’un jour. Elle recule d’un jour dans l’autre sens. C’est la date qui saute à la ligne, l’heure de la montre changeant peu ou pas. L’UTC continue sans saut, et minuit UTC ne joue aucun rôle dans ce franchissement.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Westbound, the aircraft goes from west longitudes, behind UTC, to east longitudes, ahead of it: the local date moves forward by one day. It moves back by one day in the other direction. It is the date that jumps at the line, the clock reading changing little or not at all. UTC continues without a jump, and midnight UTC plays no part in this crossing.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C04",
+      "concept_title": "La ligne de changement de date",
+      "level": 3,
+      "question": "Un avion décolle le 30 juin à 23:30, heure locale, d’une île à UTC−10. Après 9 h de vol vers l’ouest, il se pose à un aérodrome à UTC+9. Quelles sont la date et l’heure locales d’arrivée ?",
+      "question_en": "An aircraft takes off on 30 June at 23:30 local time from an island at UTC−10. After a 9 h flight westbound, it lands at an aerodrome at UTC+9. What are the local date and time of arrival?",
+      "options": [
+        "13:30 le 30 juin",
+        "08:30 le 1er juillet",
+        "03:30 le 2 juillet",
+        "03:30 le 1er juillet"
+      ],
+      "options_en": [
+        "13:30 on 30 June",
+        "08:30 on 1 July",
+        "03:30 on 2 July",
+        "03:30 on 1 July"
+      ],
+      "correct_answer": "03:30 le 2 juillet",
+      "explanation": "Départ : 23:30 + 10:00 = 33:30, soit 09:30 UTC le 1er juillet. Arrivée : 18:30 UTC le 1er juillet. Heure locale : 18:30 + 9:00 = 27:30, soit 03:30 le 2 juillet. Le 1er juillet à 03:30 oublie un passage de minuit. Garder l’heure de l’île donne 08:30 le 1er juillet. Inverser le signe des deux écarts donne 13:30 le 30 juin.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Departure: 23:30 + 10:00 = 33:30, that is 09:30 UTC on 1 July. Arrival: 18:30 UTC on 1 July. Local time: 18:30 + 9:00 = 27:30, that is 03:30 on 2 July. 03:30 on 1 July forgets one passage of midnight. Keeping the time of the island gives 08:30 on 1 July. Reversing the sign of both differences gives 13:30 on 30 June.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "round((23.5+10+9+9-48)*60)%60",
+        "value": 30,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C05",
+      "concept_title": "Lever, coucher et crépuscule civil",
+      "level": 2,
+      "question": "Au moment où l’on voit le Soleil se coucher sur un horizon marin dégagé, où se trouve réellement son centre ?",
+      "question_en": "When the Sun is seen setting on a clear sea horizon, where is its centre in reality?",
+      "options": [
+        "Environ 0,8° sous l’horizon",
+        "Environ 6° sous l’horizon",
+        "Exactement sur l’horizon",
+        "Environ 0,3° au-dessus de l’horizon"
+      ],
+      "options_en": [
+        "About 0.8° below the horizon",
+        "About 6° below the horizon",
+        "Exactly on the horizon",
+        "About 0.3° above the horizon"
+      ],
+      "correct_answer": "Environ 0,8° sous l’horizon",
+      "explanation": "Le coucher est l’instant où le bord supérieur disparaît : le centre est alors 16′ plus bas. De plus, la réfraction relève l’image d’environ 34′. Au total, le centre est 50′, soit 0,8°, sous l’horizon. Le placer sur l’horizon oublie les deux effets. À 0,3° au-dessus, c’est le bord inférieur qui toucherait l’horizon, sans réfraction. La valeur de 6° marque la fin du crépuscule civil.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Sunset is the instant when the upper edge disappears: the centre is then 16′ lower. In addition, refraction raises the image by about 34′. In total, the centre is 50′, that is 0.8°, below the horizon. Placing it on the horizon forgets both effects. At 0.3° above, the lower edge would touch the horizon, without refraction. The value of 6° marks the end of civil twilight.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C05",
+      "concept_title": "Lever, coucher et crépuscule civil",
+      "level": 2,
+      "question": "Un almanach donne, en temps moyen local (LMT), pour 45° N le 20 octobre : coucher du Soleil 17:07, fin du crépuscule civil 17:37. À quelle heure UTC la nuit commence-t-elle à 45° N 012°30′ E ?",
+      "question_en": "An almanac gives, in local mean time (LMT), for 45° N on 20 October: sunset 17:07, end of civil twilight 17:37. At what UTC time does night begin at 45° N 012°30′ E?",
+      "options": [
+        "17:37",
+        "18:27",
+        "16:47",
+        "16:17"
+      ],
+      "options_en": [
+        "17:37",
+        "18:27",
+        "16:47",
+        "16:17"
+      ],
+      "correct_answer": "16:47",
+      "explanation": "La nuit commence à la fin du crépuscule civil : 17:37 LMT. 12,5° × 4 min = 50 min. À l’est, le LMT est en avance sur l’UTC : 17:37 − 0:50 = 16:47. Partir du coucher donne 16:17. Lire la table comme si elle était en UTC donne 17:37. Ajouter les 50 minutes, règle des longitudes ouest, donne 18:27.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Night begins at the end of civil twilight: 17:37 LMT. 12.5° × 4 min = 50 min. In the east, LMT is ahead of UTC: 17:37 − 0:50 = 16:47. Starting from sunset gives 16:17. Reading the table as if it were in UTC gives 17:37. Adding the 50 minutes, the rule for west longitudes, gives 18:27.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 97",
+      "check": {
+        "expr": "round(17*60+37-12.5*4)%60",
+        "value": 47,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C05",
+      "concept_title": "Lever, coucher et crépuscule civil",
+      "level": 3,
+      "question": "Un almanach donne, en temps moyen local (LMT), le début du crépuscule civil du matin et le lever du Soleil le 14 novembre : 06:15 et 06:44 à 40° N ; 06:35 et 07:11 à 50° N. À quelle heure UTC la nuit finit-elle à 47°30′ N 020° W ?",
+      "question_en": "An almanac gives, in local mean time (LMT), the beginning of morning civil twilight and sunrise on 14 November: 06:15 and 06:44 at 40° N; 06:35 and 07:11 at 50° N. At what UTC time does night end at 47°30′ N 020° W?",
+      "options": [
+        "08:24",
+        "07:50",
+        "07:45",
+        "05:10"
+      ],
+      "options_en": [
+        "08:24",
+        "07:50",
+        "07:45",
+        "05:10"
+      ],
+      "correct_answer": "07:50",
+      "explanation": "La nuit finit au début du crépuscule civil. Latitude : 7,5/10 de 20 min = 15 min, donc 06:30 LMT. Longitude : 20° × 4 min = 1 h 20, en retard sur l’UTC : 06:30 + 1:20 = 07:50. Prendre la moyenne des deux latitudes donne 07:45. Retrancher la longitude donne 05:10. Partir du lever, 07:04 après interpolation, donne 08:24.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "Night ends at the beginning of civil twilight. Latitude: 7.5/10 of 20 min = 15 min, hence 06:30 LMT. Longitude: 20° × 4 min = 1 h 20, behind UTC: 06:30 + 1:20 = 07:50. Taking the average of the two latitudes gives 07:45. Subtracting the longitude gives 05:10. Starting from sunrise, 07:04 after interpolation, gives 08:24.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 97",
+      "check": {
+        "expr": "round(6*60+15+0.75*20+80)%60",
+        "value": 50,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_114_C06",
+      "concept_title": "Ce qui fait varier les heures du soleil",
+      "level": 1,
+      "question": "Un avion est stabilisé au niveau de vol 350. Par rapport à un observateur au sol à la même position, son équipage voit :",
+      "question_en": "An aircraft is level at flight level 350. Compared with an observer on the ground at the same position, its crew sees:",
+      "options": [
+        "le lever et le coucher plus tard",
+        "le lever plus tôt et le coucher plus tard",
+        "le lever plus tard et le coucher plus tôt",
+        "le lever et le coucher plus tôt"
+      ],
+      "options_en": [
+        "both sunrise and sunset later",
+        "sunrise earlier and sunset later",
+        "sunrise later and sunset earlier",
+        "both sunrise and sunset earlier"
+      ],
+      "correct_answer": "le lever plus tôt et le coucher plus tard",
+      "explanation": "En altitude, l’horizon visible s’abaisse : l’équipage voit par-dessus la courbure de la Terre. Le Soleil y apparaît donc avant de se lever pour le sol et y disparaît après s’être couché pour le sol. Le jour s’allonge aux deux bouts, de 13 minutes ou plus à ce niveau. Un décalage dans le même sens le matin et le soir serait l’effet d’un changement de longitude, pas d’altitude.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "At altitude, the visible horizon drops: the crew sees over the curvature of the Earth. The Sun therefore appears before it rises for the ground and disappears after it has set for the ground. Daylight lengthens at both ends, by 13 minutes or more at this level. A shift in the same direction morning and evening would be the effect of a change of longitude, not of altitude.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C06",
+      "concept_title": "Ce qui fait varier les heures du soleil",
+      "level": 1,
+      "question": "À 50° S, vers quelle date la durée du jour augmente-t-elle le plus vite d’un jour au suivant ?",
+      "question_en": "At 50° S, around which date does the length of daylight increase fastest from one day to the next?",
+      "options": [
+        "21 mars",
+        "23 septembre",
+        "21 décembre",
+        "21 juin"
+      ],
+      "options_en": [
+        "21 March",
+        "23 September",
+        "21 December",
+        "21 June"
+      ],
+      "correct_answer": "23 septembre",
+      "explanation": "La durée du jour change le plus vite quand la déclinaison du Soleil change le plus vite, donc aux équinoxes. Dans l’hémisphère sud, elle augmente de juin à décembre : c’est vers le 23 septembre, de près de 4 minutes par jour. Vers le 21 mars, le rythme est le même, mais elle diminue. Le 21 juin et le 21 décembre sont des solstices : la durée y est presque stable.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "The length of daylight changes fastest when the declination of the Sun changes fastest, hence at the equinoxes. In the southern hemisphere, it increases from June to December: this is about 23 September, by nearly 4 minutes per day. About 21 March, the rate is the same, but it decreases. 21 June and 21 December are solstices: the length is then almost steady.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C06",
+      "concept_title": "Ce qui fait varier les heures du soleil",
+      "level": 2,
+      "question": "Le 21 décembre, un équipage compare les heures LMT du Soleil à 30° N et à 60° N. Que trouve-t-il à 60° N ?",
+      "question_en": "On 21 December, a crew compares the LMT times of the Sun at 30° N and at 60° N. What does it find at 60° N?",
+      "options": [
+        "Un lever plus tardif et un coucher plus précoce",
+        "Les mêmes heures, le méridien étant le même",
+        "Un lever plus précoce et un coucher plus tardif",
+        "Un lever plus tardif et un coucher plus tardif"
+      ],
+      "options_en": [
+        "A later sunrise and an earlier sunset",
+        "The same times, the meridian being the same",
+        "An earlier sunrise and a later sunset",
+        "A later sunrise and a later sunset"
+      ],
+      "correct_answer": "Un lever plus tardif et un coucher plus précoce",
+      "explanation": "Le 21 décembre est le solstice d’hiver de l’hémisphère nord : plus on va vers le nord, plus le jour est court. Il raccourcit aux deux bouts, avec un lever vers 09:00 LMT à 60° N contre 07:00 environ à 30° N. Le lever précoce et le coucher tardif sont ceux de juin. Le méridien fixe le LMT, mais non l’heure du lever, qui dépend aussi de la latitude et de la date.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "21 December is the winter solstice of the northern hemisphere: the further north, the shorter the day. It shortens at both ends, with sunrise about 09:00 LMT at 60° N against about 07:00 at 30° N. An early sunrise and a late sunset are those of June. The meridian fixes LMT, but not the time of sunrise, which also depends on latitude and date.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_114_C06",
+      "concept_title": "Ce qui fait varier les heures du soleil",
+      "level": 2,
+      "question": "Le 21 mars, à laquelle de ces latitudes le crépuscule civil du soir est-il le plus court ?",
+      "question_en": "On 21 March, at which of these latitudes is evening civil twilight shortest?",
+      "options": [
+        "À 60° N",
+        "À 50° S",
+        "À l’équateur",
+        "À 35° N"
+      ],
+      "options_en": [
+        "At 60° N",
+        "At 50° S",
+        "At the equator",
+        "At 35° N"
+      ],
+      "correct_answer": "À l’équateur",
+      "explanation": "À l’équateur, le 21 mars, le Soleil descend perpendiculairement à l’horizon : il atteint 6° sous celui-ci en 21 minutes environ. Plus la latitude est élevée, nord ou sud, plus sa trajectoire est oblique : environ 25 minutes à 35°, 32 à 50° et 42 à 60°. Un pilote qui arrive de France sous les tropiques est souvent surpris par la rapidité de la tombée de la nuit.\n\n![Coupe de l’horizon à l’ouest avec trois positions du Soleil : avant le coucher, au coucher visible et à la fin du crépuscule civil.](/illustrations/pro-061-114.svg)",
+      "explanation_en": "At the equator, on 21 March, the Sun goes down perpendicular to the horizon: it reaches 6° below it in about 21 minutes. The higher the latitude, north or south, the more slanted its path: about 25 minutes at 35°, 32 at 50° and 42 at 60°. A pilot arriving in the tropics from France is often surprised by how quickly night falls.\n\n![Cross-section of the western horizon with three positions of the Sun: before sunset, at visible sunset and at the end of civil twilight.](/illustrations/en/pro-061-114.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.05.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.05.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ]
+}

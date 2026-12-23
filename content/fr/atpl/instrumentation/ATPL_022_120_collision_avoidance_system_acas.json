@@ -1,0 +1,912 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_120",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Système anti-abordage : ACAS II et TCAS II",
+    "chapter_title_en": "Collision avoidance system: ACAS II and TCAS II",
+    "learning_objective": "Expliquer comment le TCAS II détecte et classe un trafic, lire son écran et réagir correctement à un TA et à un RA.",
+    "learning_objective_en": "Explain how TCAS II detects and classifies traffic, read its display and respond correctly to a TA and an RA.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 20,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EUROCONTROL — guide ACAS",
+        "url": "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      },
+      {
+        "title": "OACI — Doc 8168, volume III : procédures d’exploitation (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "OACI — Annexe 10, volume IV : surveillance et anticollision",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/SLpAhvMKSY6k/icao_annex_10_aeronauticaltelecommunicationsvolumeiv-surveillanc.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-120.svg",
+      "alt": "Deux avions face à face et trois zones de temps autour du point de rapprochement maximal",
+      "alt_en": "Two aircraft head-on and three time zones around the closest point of approach",
+      "title": "Le TCAS compte en secondes",
+      "title_en": "TCAS counts in seconds",
+      "subtitle": "TA, RA et point le plus proche",
+      "subtitle_en": "TA, RA and closest point of approach"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_120_C01",
+      "title": "Une dernière protection, pas un contrôleur",
+      "title_en": "A last line of defence, not a controller",
+      "content": "![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)\n\nLe contrôleur sépare les avions, l’équipage regarde dehors. Quand les deux ont échoué, il reste un système de bord qui ne dépend ni du sol ni de la visibilité.\n\n### Ce qu’il est\nL’**ACAS** (airborne collision avoidance system, système anti-abordage embarqué) est une **norme de l’OACI** (Organisation de l’aviation civile internationale). Le **TCAS II**, version 7.1, est l’équipement qui répond à cette norme, d’où l’emploi courant des deux noms.\n- **ACAS I** : signale le trafic, sans proposer de manœuvre.\n- **ACAS II** : signale le trafic **et** propose une manœuvre **verticale**.\n\nEn Europe, l’ACAS II est exigé sur les avions à turbine de plus de 5 700 kg ou de plus de 19 sièges passagers (CAT.IDE.A.155).\n\n### Ce qu’il fait\nSon but est de **réduire le risque d’abordage**. Il ne garantit **aucune séparation**. Les normes du contrôle, par exemple 1 000 ft ou 5 NM, évitent que les avions se gênent. L’ACAS n’intervient que quand cette séparation est déjà en train de disparaître. Il vise alors un simple écart vertical de **300 à 700 ft** selon l’altitude, au moment où les avions sont le plus proches.\n\nExemple : au FL 240, deux avions se croisent à 620 ft l’un de l’autre après une manœuvre commandée par l’ACAS. La séparation du contrôle était perdue, mais l’ACAS a rempli son rôle.\n\n### Ce qu’il ne fait pas\n- Il ne remplace ni la surveillance visuelle, ni le contrôle.\n- Il ne sert pas à s’espacer soi-même d’un autre trafic.\n- Il ignore les avions sans transpondeur, le relief et les obstacles.\n\n**À retenir**\n\n- ACAS II : norme OACI ; TCAS II : l’équipement.\n- Anti-abordage, sans garantie de séparation.\n- Il agit quand la séparation du contrôle est déjà compromise.",
+      "content_en": "![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)\n\nThe controller separates aircraft, the crew looks outside. When both have failed, one airborne system remains that depends neither on the ground nor on visibility.\n\n### What it is\n**ACAS** (airborne collision avoidance system) is a **standard of ICAO** (International Civil Aviation Organization). **TCAS II**, version 7.1, is the equipment that meets this standard, hence the common use of both names.\n- **ACAS I**: reports traffic, without proposing a manoeuvre.\n- **ACAS II**: reports traffic **and** proposes a **vertical** manoeuvre.\n\nIn Europe, ACAS II is required on turbine aeroplanes of more than 5,700 kg or more than 19 passenger seats (CAT.IDE.A.155).\n\n### What it does\nIts aim is to **reduce the risk of collision**. It guarantees **no separation**. Air traffic control standards, for example 1,000 ft or 5 NM, keep aircraft out of each other’s way. ACAS steps in only when this separation is already being lost. It then aims for a mere vertical distance of **300 to 700 ft**, depending on altitude, at the moment when the aircraft are closest.\n\nExample: at FL 240, two aeroplanes pass 620 ft from each other after a manoeuvre commanded by ACAS. Air traffic control separation was lost, but ACAS did its job.\n\n### What it does not do\n- It replaces neither visual lookout nor air traffic control.\n- It is not for spacing yourself from other traffic.\n- It ignores aircraft without a transponder, terrain and obstacles.\n\n**Remember**\n\n- ACAS II: ICAO standard; TCAS II: the equipment.\n- Anti-collision, with no guaranteed separation.\n- It acts when air traffic control separation is already compromised.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.10.01.01",
+        "022.12.10.01.02",
+        "022.12.10.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.01, 022.12.10.01.02, 022.12.10.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_120_C02",
+      "title": "Comment il voit les autres avions",
+      "title_en": "How it sees other aircraft",
+      "content": "Le TCAS II se comporte comme un petit radar secondaire de bord. Savoir ce qu’il interroge dit aussitôt qui il ne verra jamais.\n\n### Interroger et écouter\nEnviron **une fois par seconde**, il interroge sur **1 030 MHz** les transpondeurs voisins, qui répondent sur **1 090 MHz**. De chaque réponse il tire :\n- la **distance**, par le délai entre question et réponse ;\n- le **gisement** (direction par rapport au nez), par une **antenne directive** ; cette mesure est peu précise ;\n- l’**altitude**, codée dans la réponse, si l’intrus la transmet.\n\nUn transpondeur mode S émet aussi spontanément son adresse, ce qui permet de l’interroger seul. Un transpondeur mode A/C répond à une question collective de type mode C.\n\n### L’équipement de l’intrus\nIl faut un **transpondeur en marche** qui réponde à ces interrogations. Pas de transpondeur : ni symbole, ni alerte. L’intrus n’a pas besoin d’un TCAS.\n\n### Les liaisons à bord\n\n| Élément | Rôle |\n|---|---|\n| Calculateur TCAS | interroge, suit les trafics, décide des avis |\n| Deux antennes | une directive sur le dessus, une dessous (directive ou omnidirectionnelle) |\n| **Transpondeur mode S** de bord | indispensable ; échange les ordres avec l’autre TCAS |\n| **Centrale aérodynamique** (ADC) | donne l’altitude-pression de l’avion |\n| **Radioaltimètre** | supprime des avis près du sol et aide à reconnaître les avions posés |\n\nSi l’altitude, la radiohauteur ou le transpondeur manque, le TCAS se met en panne.\n\n### Portée typique\n- **35 à 40 NM** horizontalement, dans de bonnes conditions. La norme n’exige un suivi que jusqu’à 14 NM.\n- Affichage normal : environ **2 000 ft** au-dessus et au-dessous.\n- Sélecteur **ABV** (above) : jusqu’à environ **10 000 ft au-dessus**, utile en montée. **BLW** (below) : jusqu’à environ **10 000 ft au-dessous**, utile en descente.\n\nCes réglages changent l’affichage, pas la protection.\n\n### Dans un ciel chargé\nTrop de questions satureraient les fréquences, et le calculateur ne suit qu’un nombre limité d’avions.\n- **Surveillance réduite** (reduced surveillance) : un avion **non menaçant** est interrogé environ une fois toutes les **5 secondes** au lieu de chaque seconde.\n- **Portée réduite** automatiquement : les avions lointains sont abandonnés, pour garder ceux qui sont **proches**. Une absence de symbole ne prouve donc pas un ciel vide.\n\n**À retenir**\n\n- Distance par le temps, gisement par l’antenne, altitude par la réponse.\n- Transpondeur obligatoire chez l’intrus ; TCAS inutile chez lui pour être vu.\n- Ciel chargé : moins d’interrogations, moins de portée, menaces proches conservées.",
+      "content_en": "TCAS II behaves like a small airborne secondary radar. Knowing what it interrogates tells you at once whom it will never see.\n\n### Interrogating and listening\nAbout **once per second**, it interrogates on **1,030 MHz** the neighbouring transponders, which reply on **1,090 MHz**. From each reply it obtains:\n- the **range**, from the delay between question and reply;\n- the **relative bearing** (direction from the nose), from a **directional antenna**; this measurement is not very accurate;\n- the **altitude**, coded in the reply, if the intruder transmits it.\n\nA mode S transponder also transmits its address spontaneously, so that it can be interrogated alone. A mode A/C transponder replies to a collective question of the mode C type.\n\n### The intruder’s equipment\nIt needs an **operating transponder** that replies to these interrogations. No transponder: neither symbol nor alert. The intruder does not need a TCAS.\n\n### The links on board\n\n| Element | Role |\n|---|---|\n| TCAS computer | interrogates, tracks traffic, decides on advisories |\n| Two antennas | one directional on top, one underneath (directional or omnidirectional) |\n| Own **mode S transponder** | essential; exchanges commands with the other TCAS |\n| **Air-data computer** (ADC) | gives the pressure altitude of the aeroplane |\n| **Radio altimeter** | removes advisories near the ground and helps to recognise aircraft on the ground |\n\nIf the altitude, the radio height or the transponder is missing, the TCAS fails.\n\n### Typical range\n- **35 to 40 NM** horizontally, in good conditions. The standard only requires tracking out to 14 NM.\n- Normal display: about **2,000 ft** above and below.\n- **ABV** (above) selection: up to about **10,000 ft above**, useful in the climb. **BLW** (below): up to about **10,000 ft below**, useful in the descent.\n\nThese settings change the display, not the protection.\n\n### In a busy sky\nToo many questions would saturate the frequencies, and the computer can only follow a limited number of aircraft.\n- **Reduced surveillance**: a **non-threatening** aircraft is interrogated about once every **5 seconds** instead of every second.\n- **Reduced range**, automatically: distant aircraft are dropped, in order to keep those that are **close**. The absence of a symbol therefore does not prove that the sky is empty.\n\n**Remember**\n\n- Range from time, bearing from the antenna, altitude from the reply.\n- The intruder must have a transponder; it needs no TCAS to be seen.\n- Busy sky: fewer interrogations, less range, close threats kept.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.10.01.10",
+        "022.12.10.01.11",
+        "022.12.10.01.12",
+        "022.12.10.01.13",
+        "022.12.10.01.14",
+        "022.12.10.01.15"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.10, 022.12.10.01.11, 022.12.10.01.12, 022.12.10.01.13, 022.12.10.01.14, 022.12.10.01.15"
+    },
+    {
+      "concept_id": "ATPL_022_120_C03",
+      "title": "Du temps, pas des milles : quand il alerte",
+      "title_en": "Time, not miles: when it alerts",
+      "content": "Un avion à 10 NM qui arrive de face est plus dangereux qu’un avion à 4 NM qui vole à vos côtés. Le TCAS raisonne donc en **temps**.\n\n### Le critère TAU\nLe **CPA** (closest point of approach) est le point où les deux avions seront le plus proches. Le **TAU** est le temps restant jusqu’au CPA :\n\nTAU = distance ÷ vitesse de rapprochement.\n\nExemple : un intrus à 6 NM se rapproche à 600 kt. TAU = 6 ÷ 600 × 3 600 = **36 s**.\n\nUn avis demande deux conditions : un **TAU court** et un **écart d’altitude faible**, maintenant ou prévu au CPA.\n\n### Les seuils\nLe **niveau de sensibilité** (SL, sensitivity level) augmente avec l’altitude : plus haut, on vole plus vite et l’on est averti plus tôt.\n\n| | TA (avis de trafic) | RA (avis de résolution) |\n|---|---|---|\n| Temps avant le CPA | 20 à 48 s | **15 à 35 s** |\n| Exemple entre FL 100 et FL 200 | 45 s | 30 s |\n\nL’écart vertical visé par un RA va de **300 à 600 ft** selon le niveau de sensibilité, et **700 ft au-dessus du FL 420**.\n\n### Les limites près du sol et en altitude\n\n| Situation | Ce qui est supprimé |\n|---|---|\n| Sous environ **1 450 ft** (radioaltimètre) | l’ordre d’augmenter la descente (« increase descent ») |\n| Sous environ **1 000 ft** | **tous les RA** ; les TA restent possibles |\n| Sous environ 500 ft | les annonces sonores |\n| Haute altitude | « climb » et « increase climb », si l’avion n’a plus les performances |\n\nCes seuils ont une tolérance d’environ 100 ft. Raison commune : ne pas ordonner une manœuvre plus dangereuse que l’intrus.\n\n### Un intrus sans altitude\nS’il répond sans transmettre son altitude, le TCAS ne sait pas s’il est au même niveau. Il ne peut pas choisir « monter » ou « descendre » : **un TA est possible, jamais un RA**.\n\nC’est typiquement un avion léger ou un planeur dont le report d’altitude est coupé ou en panne, près d’un aérodrome ou d’une zone de vol à vue. Même s’il passe 5 000 ft plus bas, il peut déclencher « Traffic, traffic ». Répétées, ces alertes distraient l’équipage en pleine arrivée.\n\n**À retenir**\n\n- TAU : temps jusqu’au CPA. Le RA vient 15 à 35 s avant.\n- 300 à 600 ft visés, 700 ft au-dessus du FL 420.\n- Sous 1 000 ft du sol : aucun RA. Sans altitude de l’intrus : TA seul.",
+      "content_en": "An aircraft 10 NM away coming head-on is more dangerous than one 4 NM away flying alongside you. TCAS therefore thinks in **time**.\n\n### The TAU criterion\nThe **CPA** (closest point of approach) is the point where the two aircraft will be closest. **TAU** is the time remaining to the CPA:\n\nTAU = range ÷ closing speed.\n\nExample: an intruder at 6 NM is closing at 600 kt. TAU = 6 ÷ 600 × 3,600 = **36 s**.\n\nAn advisory requires two conditions: a **short TAU** and a **small altitude difference**, now or predicted at the CPA.\n\n### The thresholds\nThe **sensitivity level** (SL) increases with altitude: higher up, aircraft fly faster and the alert comes earlier.\n\n| | TA (traffic advisory) | RA (resolution advisory) |\n|---|---|---|\n| Time before the CPA | 20 to 48 s | **15 to 35 s** |\n| Example between FL 100 and FL 200 | 45 s | 30 s |\n\nThe vertical distance aimed for by an RA is **300 to 600 ft** depending on the sensitivity level, and **700 ft above FL 420**.\n\n### Limits near the ground and at altitude\n\n| Situation | What is removed |\n|---|---|\n| Below about **1,450 ft** (radio altimeter) | the “increase descent” command |\n| Below about **1,000 ft** | **all RAs**; TAs remain possible |\n| Below about 500 ft | the aural announcements |\n| High altitude | “climb” and “increase climb”, if the aeroplane no longer has the performance |\n\nThese thresholds have a tolerance of about 100 ft. Common reason: never command a manoeuvre more dangerous than the intruder.\n\n### An intruder without altitude\nIf it replies without transmitting its altitude, TCAS does not know whether it is at the same level. It cannot choose “climb” or “descend”: **a TA is possible, never an RA**.\n\nThis is typically a light aircraft or a glider whose altitude reporting is off or has failed, near an aerodrome or an area of visual flying. Even if it passes 5,000 ft below, it can trigger “Traffic, traffic”. When repeated, these alerts distract the crew in the middle of the arrival.\n\n**Remember**\n\n- TAU: time to the CPA. The RA comes 15 to 35 s before it.\n- 300 to 600 ft aimed for, 700 ft above FL 420.\n- Below 1,000 ft above the ground: no RA. No altitude from the intruder: TA only.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.10.01.09",
+        "022.12.10.01.16"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.09, 022.12.10.01.16"
+    },
+    {
+      "concept_id": "ATPL_022_120_C04",
+      "title": "Lire l’écran et reconnaître les sons",
+      "title_en": "Reading the display and recognising the sounds",
+      "content": "L’écran de trafic aide à **chercher des yeux** un avion. Il ne sert pas à choisir une manœuvre.\n\n### Quatre états, quatre symboles\n\n| État | Symbole | Sens |\n|---|---|---|\n| **Autre trafic** (other) | losange **vide**, blanc ou cyan | détecté, sans rapport avec un conflit |\n| **Trafic proche** (proximate) | losange **plein**, blanc ou cyan | à moins de **6 NM** et de **1 200 ft**, sans menace |\n| **Intrus, avis de trafic** (TA) | **cercle** plein, ambre ou jaune | menace possible, CPA dans 20 à 48 s |\n| **Intrus, avis de résolution** (RA) | **carré** plein, rouge | menace, manœuvre commandée |\n\nÀ côté du symbole :\n- l’**altitude relative** en **centaines de pieds** : +05 signifie 500 ft **plus haut**, −12 signifie 1 200 ft plus bas ; +00 ou 00, même niveau ;\n- une **flèche** vers le haut ou le bas si l’intrus monte ou descend à **plus de 500 ft/min** ;\n- rien du tout si l’intrus ne transmet pas son altitude.\n\nL’avion est au bas ou au centre de l’écran, nez en haut. Exemple : un losange plein à droite avec −09 et une flèche vers le haut est un trafic proche, 900 ft plus bas, qui monte vers votre niveau.\n\n### Ne pas lire une route\nUn symbole qui glisse vers la gauche ne prouve pas que l’intrus vole vers la gauche. Deux raisons :\n- l’écran montre un **mouvement relatif** : votre propre vitesse et vos virages déplacent aussi le symbole ;\n- le **gisement est imprécis**, souvent de quelques degrés, parfois de plus de 30°.\n\nOn ne vire donc **pas** pour éviter un symbole : le virage peut rapprocher les avions. Et l’avion que l’on voit dehors n’est pas forcément celui de l’écran.\n\n### Les annonces sonores\n\n| Annonce | Sens |\n|---|---|\n| « Traffic, traffic » | TA : chercher des yeux, se préparer |\n| « Climb, climb » ou « Descend, descend » | monter ou descendre |\n| « **Level off, level off** » (version 7.1) | ramener la vitesse verticale à **0 ft/min** |\n| « Monitor vertical speed » | garder l’aiguille hors du rouge |\n| « Maintain vertical speed, maintain » | conserver la vitesse verticale actuelle |\n| « Increase climb », « Increase descent » | manœuvre plus forte |\n| « Climb, climb NOW », « Descend, descend NOW » | inversion du sens |\n| « Clear of conflict » | conflit terminé |\n\n« Level off » a remplacé un ancien message, « Adjust vertical speed, adjust », que des pilotes avaient suivi dans le mauvais sens.\n\n**À retenir**\n\n- Vide, plein, cercle ambre, carré rouge : le danger augmente.\n- + : plus haut que vous. Valeurs en centaines de pieds.\n- Jamais de virage d’évitement d’après l’écran.\n\n![Les quatre symboles de l’écran de trafic : losange vide, losange plein, cercle ambre, carré rouge](/illustrations/pro-022-120-f3.svg)",
+      "content_en": "The traffic display helps you to **look for** an aircraft. It is not for choosing a manoeuvre.\n\n### Four statuses, four symbols\n\n| Status | Symbol | Meaning |\n|---|---|---|\n| **Other traffic** | **hollow** diamond, white or cyan | detected, not related to a conflict |\n| **Proximate traffic** | **solid** diamond, white or cyan | within **6 NM** and **1,200 ft**, no threat |\n| **Intruder, traffic advisory** (TA) | solid **circle**, amber or yellow | possible threat, CPA in 20 to 48 s |\n| **Intruder, resolution advisory** (RA) | solid **square**, red | threat, manoeuvre commanded |\n\nBeside the symbol:\n- the **relative altitude** in **hundreds of feet**: +05 means 500 ft **higher**, −12 means 1,200 ft lower; +00 or 00, same level;\n- an up or down **arrow** if the intruder is climbing or descending at **more than 500 ft/min**;\n- nothing at all if the intruder does not transmit its altitude.\n\nThe aeroplane is at the bottom or in the centre of the display, nose up. Example: a solid diamond on the right with −09 and an up arrow is proximate traffic, 900 ft lower, climbing towards your level.\n\n### Do not read a track\nA symbol sliding to the left does not prove that the intruder is flying to the left. Two reasons:\n- the display shows a **relative motion**: your own speed and turns also move the symbol;\n- the **bearing is inaccurate**, often by a few degrees, sometimes by more than 30°.\n\nYou therefore do **not** turn to avoid a symbol: the turn may bring the aircraft closer. And the aircraft you see outside is not necessarily the one on the display.\n\n### The aural announcements\n\n| Announcement | Meaning |\n|---|---|\n| “Traffic, traffic” | TA: look outside, get ready |\n| “Climb, climb” or “Descend, descend” | climb or descend |\n| “**Level off, level off**” (version 7.1) | bring the vertical speed back to **0 ft/min** |\n| “Monitor vertical speed” | keep the needle out of the red |\n| “Maintain vertical speed, maintain” | keep the present vertical speed |\n| “Increase climb”, “Increase descent” | stronger manoeuvre |\n| “Climb, climb NOW”, “Descend, descend NOW” | reversal of direction |\n| “Clear of conflict” | conflict over |\n\n“Level off” replaced an older message, “Adjust vertical speed, adjust”, which some pilots had followed in the wrong direction.\n\n**Remember**\n\n- Hollow, solid, amber circle, red square: the danger increases.\n- +: higher than you. Values in hundreds of feet.\n- Never turn to avoid traffic on the basis of the display.\n\n![The four symbols of the traffic display: hollow diamond, solid diamond, amber circle, red square](/illustrations/en/pro-022-120-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.10.01.04",
+        "022.12.10.01.17",
+        "022.12.10.01.19"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.04, 022.12.10.01.17, 022.12.10.01.19"
+    },
+    {
+      "concept_id": "ATPL_022_120_C05",
+      "title": "Suivre un avis de résolution",
+      "title_en": "Following a resolution advisory",
+      "content": "Il reste entre 15 et 35 secondes. La bonne réaction est simple, à condition d’avoir été décidée d’avance.\n\n### TA : se préparer\nOn cherche le trafic des yeux et l’on se tient prêt. **On ne manœuvre pas** sur un TA seul.\n\n### RA : regarder le variomètre\nUn RA est **uniquement vertical** : monter, descendre, ou maintenir. L’indicateur de vitesse verticale (VSI) montre :\n- une zone **rouge** : les vitesses verticales **interdites** ;\n- sur certains modèles, une zone **verte** : celles à prendre.\n\nLa consigne tient en deux formules : **« éviter le rouge »** ou **« voler dans le vert »**. Sur d’autres écrans, une zone rouge sur l’horizon montre les assiettes à éviter.\n\nLa manœuvre se fait **à la main** : le pilote débraye le pilote automatique, commence dans les **5 secondes** et reste souple. Quelques avions récents savent la faire sous pilote automatique ; l’examen retient la règle générale.\n\n### Faut-il toujours bouger ?\nNon.\n- **RA correctif** : l’aiguille est dans le rouge, il faut changer la vitesse verticale.\n- **RA préventif** (« Monitor vertical speed ») : l’aiguille est déjà hors du rouge. Il suffit de l’y laisser.\n\nExemple : vous descendez à 1 000 ft/min, le rouge couvre les descentes de plus de 1 500 ft/min. Rien à changer, sinon ne pas accélérer la descente. Le danger est de tirer ou de pousser **par réflexe**, sans lire l’instrument : on peut entrer dans le rouge, ou provoquer un nouveau conflit avec un autre avion.\n\n### Deux avions équipés, plusieurs menaces\nSi les deux avions ont un ACAS II, leurs transpondeurs **mode S** se concertent : l’un reçoit un ordre vers le haut, l’autre vers le bas. Les RA sont **coordonnés**. Manœuvrer **en sens contraire** annule cette protection et peut mener droit sur l’autre. L’ACAS II sait aussi traiter **plusieurs menaces à la fois** et choisir une manœuvre qui convient à toutes.\n\n### Priorités et règles européennes (SERA.11014)\n- Suivre le RA immédiatement, **même contre une instruction du contrôle**, sauf si cela met l’avion en danger.\n- Ne **jamais** manœuvrer en sens contraire.\n- Si le RA oblige à s’écarter de la clairance, prévenir le contrôle dès que possible : « **RA TCAS** ». Il n’assure alors plus la séparation des avions concernés.\n- Après « Clear of conflict », revenir vite à la clairance et l’annoncer.\n- Les alarmes de **décrochage**, de **cisaillement de vent** et de **proximité du sol** (GPWS) sont **prioritaires** sur l’ACAS. Pendant une alarme GPWS, l’ACAS passe de lui-même en mode TA seul, sans annonce sonore.\n\n**À retenir**\n\n- TA : regarder. RA : suivre, à la main, en vertical.\n- Éviter le rouge, voler dans le vert ; parfois, ne rien changer.\n- RA avant le contrôle ; décrochage, cisaillement et GPWS avant le RA.",
+      "content_en": "Between 15 and 35 seconds remain. The right reaction is simple, provided it has been decided in advance.\n\n### TA: get ready\nLook for the traffic outside and be prepared. **Do not manoeuvre** on a TA alone.\n\n### RA: look at the vertical speed indicator\nAn RA is **vertical only**: climb, descend or maintain. The vertical speed indicator (VSI) shows:\n- a **red** area: the **forbidden** vertical speeds;\n- on some models, a **green** area: those to be flown.\n\nThe instruction fits in two phrases: **“avoid the red”** or **“fly the green”**. On other displays, a red area on the horizon shows the pitch attitudes to avoid.\n\nThe manoeuvre is flown **by hand**: the pilot disconnects the autopilot, starts within **5 seconds** and stays smooth. A few recent aeroplanes can fly it on autopilot; the examination keeps to the general rule.\n\n### Must you always move?\nNo.\n- **Corrective RA**: the needle is in the red, the vertical speed must be changed.\n- **Preventive RA** (“Monitor vertical speed”): the needle is already out of the red. Just leave it there.\n\nExample: you are descending at 1,000 ft/min, the red covers descents of more than 1,500 ft/min. Nothing to change, except not to steepen the descent. The danger is to pull or push **by reflex**, without reading the instrument: you may enter the red, or cause a new conflict with another aircraft.\n\n### Two equipped aircraft, several threats\nIf both aircraft have ACAS II, their **mode S** transponders consult each other: one receives an upward command, the other a downward one. The RAs are **coordinated**. Manoeuvring **in the opposite direction** cancels this protection and may lead straight to the other aircraft. ACAS II can also handle **several threats at once** and choose a manoeuvre that suits them all.\n\n### Priorities and European rules (SERA.11014)\n- Follow the RA immediately, **even against an air traffic control instruction**, unless this endangers the aeroplane.\n- **Never** manoeuvre in the opposite direction.\n- If the RA requires a deviation from the clearance, tell the controller as soon as possible: “**TCAS RA**”. The controller then no longer provides separation for the aircraft concerned.\n- After “Clear of conflict”, return promptly to the clearance and report it.\n- **Stall**, **wind shear** and **ground proximity** (GPWS) warnings take **priority** over ACAS. During a GPWS warning, ACAS switches by itself to TA-only mode, without aural announcements.\n\n**Remember**\n\n- TA: look. RA: follow, by hand, vertically.\n- Avoid the red, fly the green; sometimes, change nothing.\n- RA before air traffic control; stall, wind shear and GPWS before the RA.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.10.01.05",
+        "022.12.10.01.06",
+        "022.12.10.01.07",
+        "022.12.10.01.08",
+        "022.12.10.01.18"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.05, 022.12.10.01.06, 022.12.10.01.07, 022.12.10.01.08, 022.12.10.01.18"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_120_C01",
+      "concept_title": "Une dernière protection, pas un contrôleur",
+      "level": 1,
+      "question": "Quel est le rôle d’un ACAS II ?",
+      "question_en": "What is the role of an ACAS II?",
+      "options": [
+        "maintenir la séparation du contrôle, avec 1 000 ft d’écart garanti",
+        "réduire le risque d’abordage, en garantissant 1 000 ft d’écart",
+        "maintenir la séparation du contrôle, sans aide du sol",
+        "réduire le risque d’abordage, sans garantir un espacement"
+      ],
+      "options_en": [
+        "to maintain ATC separation, with a guaranteed 1,000 ft spacing",
+        "to reduce the risk of collision, guaranteeing a 1,000 ft spacing",
+        "to maintain ATC separation, without help from the ground",
+        "to reduce the risk of collision, without guaranteeing a spacing"
+      ],
+      "correct_answer": "réduire le risque d’abordage, sans garantir un espacement",
+      "explanation": "L’ACAS II est un système anti-abordage, dernier recours quand la séparation a été perdue. L’écart qu’il vise au point le plus proche, de 300 à 700 ft, est inférieur aux normes du contrôle et n’est pas garanti. Lui attribuer 1 000 ft confond cet écart avec la séparation verticale du contrôle, qui n’est pas de son ressort.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "ACAS II is an anti-collision system, a last resort when separation has been lost. The distance it aims for at the closest point, from 300 to 700 ft, is smaller than air traffic control standards and is not guaranteed. Crediting it with 1,000 ft confuses this distance with the vertical separation provided by air traffic control, which is not its business.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.02",
+        "022.12.10.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.02, 022.12.10.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_120_C01",
+      "concept_title": "Une dernière protection, pas un contrôleur",
+      "level": 2,
+      "question": "Au FL 240, une manœuvre commandée par le TCAS II fait passer deux avions à 650 ft l’un de l’autre, là où le contrôle doit assurer 1 000 ft. Que faut-il en conclure sur le TCAS ?",
+      "question_en": "At FL 240, a manoeuvre commanded by TCAS II makes two aeroplanes pass 650 ft from each other, where air traffic control must provide 1,000 ft. What should be concluded about the TCAS?",
+      "options": [
+        "il a joué son rôle : il vise un écart de quelques centaines de pieds",
+        "il a mal fonctionné : à ce niveau, il aurait dû commander un virage",
+        "il a mal fonctionné : la norme OACI de l’ACAS lui impose 1 000 ft",
+        "il a joué son rôle : il rend 1 000 ft, moins l’erreur des altimètres"
+      ],
+      "options_en": [
+        "it did its job: it aims for a spacing of a few hundred feet",
+        "it malfunctioned: at this level it should have commanded a turn",
+        "it malfunctioned: the ICAO ACAS standard requires 1,000 ft of it",
+        "it did its job: it provides 1,000 ft, less the altimeter errors"
+      ],
+      "correct_answer": "il a joué son rôle : il vise un écart de quelques centaines de pieds",
+      "explanation": "L’ACAS II, norme OACI, vise à éviter l’abordage : 300 à 600 ft selon l’altitude, 700 ft au-dessus du FL 420. Passer à 650 ft est donc un résultat attendu, même si la séparation du contrôle est perdue. Les 1 000 ft sont la norme du contrôle, pas la sienne. Il ne commande jamais de virage : ses ordres sont verticaux.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "ACAS II, an ICAO standard, aims at avoiding collision: 300 to 600 ft depending on altitude, 700 ft above FL 420. Passing at 650 ft is therefore an expected result, even though air traffic control separation is lost. The 1,000 ft figure is the air traffic control standard, not its own. It never commands a turn: its commands are vertical.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.01",
+        "022.12.10.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.01, 022.12.10.01.02",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, tableau 16"
+    },
+    {
+      "concept_id": "ATPL_022_120_C02",
+      "concept_title": "Comment il voit les autres avions",
+      "level": 1,
+      "question": "De quel équipement un avion doit-il être muni, au minimum, pour être détecté par le TCAS II d’un autre ?",
+      "question_en": "What equipment must an aircraft carry, as a minimum, to be detected by the TCAS II of another one?",
+      "options": [
+        "un transpondeur en marche, qui répond aux interrogations",
+        "un ACAS en marche, qui dialogue avec celui de l’autre",
+        "un récepteur GNSS en marche, qui calcule sa position",
+        "un radar météorologique en marche, qui renvoie un écho"
+      ],
+      "options_en": [
+        "an operating transponder, which replies to interrogations",
+        "an operating ACAS, which exchanges with the other one",
+        "an operating GNSS receiver, which computes its position",
+        "an operating weather radar, which returns an echo"
+      ],
+      "correct_answer": "un transpondeur en marche, qui répond aux interrogations",
+      "explanation": "Le TCAS II interroge les transpondeurs et exploite leurs réponses : sans transpondeur en marche, l’avion est invisible pour lui. Un ACAS chez l’intrus sert à coordonner les ordres, il n’est pas nécessaire à la détection. La position calculée par un récepteur GNSS ne sort pas de l’avion à elle seule, et le TCAS n’utilise pas d’écho radar.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "TCAS II interrogates transponders and uses their replies: without an operating transponder, the aircraft is invisible to it. An ACAS in the intruder is used to coordinate the commands; it is not needed for detection. The position computed by a GNSS receiver does not leave the aircraft on its own, and TCAS does not use a radar echo.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_120_C02",
+      "concept_title": "Comment il voit les autres avions",
+      "level": 2,
+      "question": "Comment le TCAS II obtient-il, dans cet ordre, la distance, la direction et l’altitude d’un intrus ?",
+      "question_en": "How does TCAS II obtain, in this order, the range, the direction and the altitude of an intruder?",
+      "options": [
+        "puissance reçue ; radar météorologique ; code reçu dans la réponse",
+        "délai de réponse ; antenne directive ; code reçu dans la réponse",
+        "puissance reçue ; antenne directive ; angle de site",
+        "délai de réponse ; radar météorologique ; angle de site"
+      ],
+      "options_en": [
+        "received power; weather radar; code received in the reply",
+        "reply delay; directional antenna; code received in the reply",
+        "received power; directional antenna; elevation angle",
+        "reply delay; weather radar; elevation angle"
+      ],
+      "correct_answer": "délai de réponse ; antenne directive ; code reçu dans la réponse",
+      "explanation": "La distance vient du temps écoulé entre l’interrogation et la réponse du transpondeur. La direction vient de l’antenne directive du TCAS, avec une précision limitée. L’altitude est celle que l’intrus code dans sa réponse. La puissance reçue varie trop pour mesurer une distance, le radar météorologique ne participe pas, et le TCAS ne mesure pas d’angle de site pour l’altitude.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "The range comes from the time between the interrogation and the transponder reply. The direction comes from the directional antenna of the TCAS, with limited accuracy. The altitude is the one the intruder codes in its reply. Received power varies too much to measure a range, the weather radar takes no part, and TCAS does not measure an elevation angle for altitude.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.10",
+        "022.12.10.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.10, 022.12.10.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_120_C02",
+      "concept_title": "Comment il voit les autres avions",
+      "level": 2,
+      "question": "Un avion descend vers un grand aéroport, au milieu de très nombreux avions. Comment son TCAS II adapte-t-il de lui-même sa surveillance ?",
+      "question_en": "An aeroplane is descending towards a major airport, among a very large number of aircraft. How does its TCAS II adapt its surveillance by itself?",
+      "options": [
+        "il interroge moins souvent les avions sans danger et réduit sa portée",
+        "il interroge moins souvent tous les avions suivis et augmente sa portée",
+        "il suit les seuls avions équipés d’un TCAS et garde sa portée",
+        "il ignore les avions sans transpondeur mode S et réduit sa portée"
+      ],
+      "options_en": [
+        "it interrogates harmless aircraft less often and reduces its range",
+        "it interrogates all tracked aircraft less often and increases its range",
+        "it follows only the aircraft fitted with a TCAS and keeps its range",
+        "it ignores aircraft without a mode S transponder and reduces its range"
+      ],
+      "correct_answer": "il interroge moins souvent les avions sans danger et réduit sa portée",
+      "explanation": "Pour ne pas saturer les fréquences ni le calculateur, le TCAS passe les avions non menaçants en surveillance réduite, environ une interrogation toutes les 5 s, et abandonne les plus lointains. Les menaces proches gardent une interrogation chaque seconde : espacer aussi celles-là serait dangereux. Les avions en mode A/C ou sans TCAS restent suivis.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "In order not to saturate the frequencies or the computer, TCAS puts non-threatening aircraft under reduced surveillance, about one interrogation every 5 s, and drops the most distant ones. Close threats keep one interrogation every second: spacing these out as well would be dangerous. Aircraft with mode A/C or without a TCAS are still tracked.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.13",
+        "022.12.10.01.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.13, 022.12.10.01.14",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, 10.2"
+    },
+    {
+      "concept_id": "ATPL_022_120_C03",
+      "concept_title": "Du temps, pas des milles : quand il alerte",
+      "level": 1,
+      "question": "Un avion léger vole près d’un avion de ligne équipé du TCAS II. Son transpondeur répond, mais sans transmettre d’altitude. Quels avis l’avion de ligne peut-il recevoir à son sujet ?",
+      "question_en": "A light aircraft is flying near an airliner fitted with TCAS II. Its transponder replies, but without transmitting any altitude. Which advisories can the airliner receive about it?",
+      "options": [
+        "un TA et un RA sont impossibles",
+        "un RA est possible, un TA est impossible",
+        "un TA est possible, un RA est impossible",
+        "un TA et un RA sont possibles"
+      ],
+      "options_en": [
+        "a TA and an RA are impossible",
+        "an RA is possible, a TA is impossible",
+        "a TA is possible, an RA is impossible",
+        "a TA and an RA are possible"
+      ],
+      "correct_answer": "un TA est possible, un RA est impossible",
+      "explanation": "Le TCAS mesure la distance et le rapprochement, donc il peut attirer l’attention par un avis de trafic (TA). Sans altitude, il ne peut pas choisir entre monter et descendre : aucun avis de résolution (RA). Croire qu’il n’y aura aucun avis confond ce cas avec un avion sans transpondeur, qui n’est pas détecté du tout.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "TCAS measures range and closure, so it can draw attention with a traffic advisory (TA). Without altitude, it cannot choose between climbing and descending: no resolution advisory (RA). Believing that there will be no advisory confuses this case with an aircraft without a transponder, which is not detected at all.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.09",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume III, section 4, chapitre 3, supplément A, 2.2.1.1"
+    },
+    {
+      "concept_id": "ATPL_022_120_C03",
+      "concept_title": "Du temps, pas des milles : quand il alerte",
+      "level": 3,
+      "question": "Au FL 180, un intrus au même niveau est à 8 NM de face. La vitesse de rapprochement est de 720 kt. À ce niveau, le TCAS II émet un TA à 45 s et un RA à 30 s du point le plus proche. Quel avis est actif ?",
+      "question_en": "At FL 180, an intruder at the same level is 8 NM ahead, head-on. The closing speed is 720 kt. At this level, TCAS II issues a TA at 45 s and an RA at 30 s from the closest point. Which advisory is active?",
+      "options": [
+        "aucun : il reste 90 s",
+        "un RA : il reste 40 s",
+        "un RA : il reste 20 s",
+        "un TA : il reste 40 s"
+      ],
+      "options_en": [
+        "none: 90 s remain",
+        "an RA: 40 s remain",
+        "an RA: 20 s remain",
+        "a TA: 40 s remain"
+      ],
+      "correct_answer": "un TA : il reste 40 s",
+      "explanation": "TAU = distance ÷ vitesse de rapprochement = 8 ÷ 720 × 3 600 = 40 s. C’est moins que 45 s et plus que 30 s : TA, pas encore de RA. Les 20 s viennent d’une vitesse comptée deux fois, alors que 720 kt est déjà la somme des deux avions. Les 90 s viennent de la division inversée, 720 ÷ 8.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "TAU = range ÷ closing speed = 8 ÷ 720 × 3,600 = 40 s. This is less than 45 s and more than 30 s: TA, no RA yet. The 20 s come from counting the speed twice, although 720 kt is already the sum for the two aircraft. The 90 s come from the inverted division, 720 ÷ 8.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.16",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, tableau 16",
+      "check": {
+        "expr": "8/720*3600",
+        "value": 40,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_120_C03",
+      "concept_title": "Du temps, pas des milles : quand il alerte",
+      "level": 2,
+      "question": "En finale, un avion passe 800 ft au radioaltimètre. Un hélicoptère, qui transmet son altitude, converge vers lui au même niveau. Que peut émettre le TCAS II de l’avion ?",
+      "question_en": "On final, an aeroplane passes 800 ft on the radio altimeter. A helicopter, which transmits its altitude, is converging with it at the same level. What can the TCAS II of the aeroplane issue?",
+      "options": [
+        "un ordre de descendre, après un avis de trafic",
+        "ni avis de trafic, ni ordre de manœuvre",
+        "un ordre de monter, sans avis de trafic",
+        "un avis de trafic, sans ordre de manœuvre"
+      ],
+      "options_en": [
+        "a descend command, after a traffic advisory",
+        "neither a traffic advisory nor a manoeuvre command",
+        "a climb command, without a traffic advisory",
+        "a traffic advisory, without a manoeuvre command"
+      ],
+      "correct_answer": "un avis de trafic, sans ordre de manœuvre",
+      "explanation": "Sous environ 1 000 ft au-dessus du sol, tous les RA sont supprimés : aucune manœuvre n’est commandée, ni vers le haut ni vers le bas. Les TA restent possibles, avec leur annonce sonore jusque vers 500 ft. Croire que « climb » reste disponible confond cette limite avec celle de 1 450 ft, qui ne supprime que l’ordre d’augmenter la descente.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "Below about 1,000 ft above the ground, all RAs are removed: no manoeuvre is commanded, neither upwards nor downwards. TAs remain possible, with their aural announcement down to about 500 ft. Believing that “climb” is still available confuses this limit with the 1,450 ft one, which removes only the command to increase the descent.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.16",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume III, section 4, chapitre 3, supplément A, 2.2.1.4"
+    },
+    {
+      "concept_id": "ATPL_022_120_C04",
+      "concept_title": "Lire l’écran et reconnaître les sons",
+      "level": 2,
+      "question": "L’écran de trafic de l’annexe est celui d’un avion en palier. Que signale le symbole de couleur ambre ?\n\n![Annexe : écran de trafic du TCAS](/illustrations/quiz-pro-022-120-f1.svg)",
+      "question_en": "The traffic display in the appendix is that of an aeroplane in level flight. What does the amber symbol indicate?\n\n![Appendix: TCAS traffic display](/illustrations/en/quiz-pro-022-120-f1.svg)",
+      "options": [
+        "un avis de trafic : intrus 700 ft plus haut, en descente",
+        "un avis de trafic : intrus 700 ft plus bas, en montée",
+        "un avis de résolution : intrus 700 ft plus bas, en montée",
+        "un trafic proche, sans avis : 700 ft plus haut, en descente"
+      ],
+      "options_en": [
+        "a traffic advisory: intruder 700 ft higher, descending",
+        "a traffic advisory: intruder 700 ft lower, climbing",
+        "a resolution advisory: intruder 700 ft lower, climbing",
+        "proximate traffic, no advisory: 700 ft higher, descending"
+      ],
+      "correct_answer": "un avis de trafic : intrus 700 ft plus bas, en montée",
+      "explanation": "Le cercle plein ambre est le symbole d’un avis de trafic (TA). Le nombre −07 est l’altitude de l’intrus par rapport à l’avion, en centaines de pieds : 700 ft plus bas. La flèche vers le haut signifie qu’il monte à plus de 500 ft/min. L’avis de résolution serait un carré rouge et le trafic proche, un losange plein blanc ou cyan.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "The solid amber circle is the symbol of a traffic advisory (TA). The number −07 is the altitude of the intruder relative to the aeroplane, in hundreds of feet: 700 ft lower. The up arrow means that it is climbing at more than 500 ft/min. A resolution advisory would be a red square and proximate traffic a solid white or cyan diamond.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.17",
+        "022.12.10.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.17, 022.12.10.01.04",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, 5.4.2"
+    },
+    {
+      "concept_id": "ATPL_022_120_C04",
+      "concept_title": "Lire l’écran et reconnaître les sons",
+      "level": 2,
+      "question": "Après « Traffic, traffic », le symbole de l’intrus glisse vers la gauche de l’écran. Un pilote veut virer à droite pour s’en écarter. Pourquoi est-ce une erreur ?",
+      "question_en": "After “Traffic, traffic”, the intruder symbol slides towards the left of the display. A pilot wants to turn right to move away from it. Why is this a mistake?",
+      "options": [
+        "l’écran montre la route sol de l’intrus, qui dépend du vent",
+        "le gisement est exact, mais l’écran a plusieurs minutes de retard",
+        "le gisement est imprécis et le mouvement affiché est relatif",
+        "le TCAS commandera lui-même un virage quelques secondes après"
+      ],
+      "options_en": [
+        "the display shows the ground track of the intruder, which depends on the wind",
+        "the bearing is exact, but the display lags by several minutes",
+        "the bearing is inaccurate and the displayed motion is relative",
+        "the TCAS will command a turn by itself a few seconds later"
+      ],
+      "correct_answer": "le gisement est imprécis et le mouvement affiché est relatif",
+      "explanation": "Le symbole se déplace aussi à cause de la vitesse et des virages de l’avion lui-même, et le gisement mesuré peut être faux de plusieurs degrés. L’écran ne donne donc pas la route de l’intrus, et un virage peut rapprocher les deux avions. Les données sont renouvelées chaque seconde environ. Le TCAS ne commande jamais de virage.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "The symbol also moves because of the speed and turns of the aeroplane itself, and the measured bearing can be wrong by several degrees. The display therefore does not give the track of the intruder, and a turn may bring the two aircraft closer. The data are renewed about every second. TCAS never commands a turn.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.19",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, 5.4.5"
+    },
+    {
+      "concept_id": "ATPL_022_120_C05",
+      "concept_title": "Suivre un avis de résolution",
+      "level": 3,
+      "question": "Un avion est en montée. L’annexe montre son écran de trafic et son indicateur de vitesse verticale au moment où le TCAS II annonce « Monitor vertical speed ». Que doit faire le pilote ?\n\n![Annexe : écran de trafic et indicateur de vitesse verticale](/illustrations/quiz-pro-022-120-f2.svg)",
+      "question_en": "An aeroplane is climbing. The appendix shows its traffic display and its vertical speed indicator at the moment when TCAS II announces “Monitor vertical speed”. What must the pilot do?\n\n![Appendix: traffic display and vertical speed indicator](/illustrations/en/quiz-pro-022-120-f2.svg)",
+      "options": [
+        "cesser de monter et descendre à 1 500 ft/min",
+        "garder cette montée, sans dépasser 2 000 ft/min",
+        "cesser de monter et se mettre en palier",
+        "augmenter la montée au-delà de 2 000 ft/min"
+      ],
+      "options_en": [
+        "stop climbing and descend at 1,500 ft/min",
+        "keep this climb, without exceeding 2,000 ft/min",
+        "stop climbing and level off",
+        "increase the climb beyond 2,000 ft/min"
+      ],
+      "correct_answer": "garder cette montée, sans dépasser 2 000 ft/min",
+      "explanation": "L’aiguille indique +1 500 ft/min et le rouge commence à +2 000 ft/min : la vitesse verticale actuelle est déjà permise. L’avis est préventif, il suffit de rester hors du rouge. Augmenter la montée ferait entrer dans la zone interdite. Se mettre en palier ou descendre par réflexe, parce que l’intrus est au-dessus, n’est pas demandé et peut créer un autre conflit.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "The needle shows +1,500 ft/min and the red starts at +2,000 ft/min: the present vertical speed is already allowed. The advisory is preventive, so it is enough to stay out of the red. Increasing the climb would enter the forbidden area. Levelling off or descending by reflex, because the intruder is above, is not required and may create another conflict.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.06",
+        "022.12.10.01.18"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.06, 022.12.10.01.18",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, tableau 7"
+    },
+    {
+      "concept_id": "ATPL_022_120_C05",
+      "concept_title": "Suivre un avis de résolution",
+      "level": 1,
+      "question": "Deux avions équipés du TCAS II, en mode TA/RA, convergent. Le premier reçoit l’ordre « Climb, climb ». Que reçoit en principe le second ?",
+      "question_en": "Two aircraft fitted with TCAS II, in TA/RA mode, are converging. The first one receives the command “Climb, climb”. What does the second one receive in principle?",
+      "options": [
+        "un ordre vers le bas, choisi par échange entre les deux TCAS",
+        "un avis de trafic seul, car le premier avion manœuvre déjà",
+        "un ordre vers le bas, transmis par le contrôleur au sol",
+        "un ordre de virage, choisi par échange entre les deux TCAS"
+      ],
+      "options_en": [
+        "a downward command, chosen by exchange between the two TCAS",
+        "a traffic advisory alone, because the first aircraft is already manoeuvring",
+        "a downward command, sent by the controller on the ground",
+        "a turn command, chosen by exchange between the two TCAS"
+      ],
+      "correct_answer": "un ordre vers le bas, choisi par échange entre les deux TCAS",
+      "explanation": "Les deux TCAS se concertent par leurs transpondeurs mode S pour que les ordres soient de sens opposés : l’un vers le haut, l’autre vers le bas. Le contrôleur n’intervient pas et ignore même qu’un RA existe tant que le pilote ne l’annonce pas. Aucun ordre de virage n’existe. Les deux avions reçoivent un RA, pas un seul.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "The two TCAS consult each other through their mode S transponders so that the commands are in opposite directions: one upwards, the other downwards. The controller does not intervene and does not even know that an RA exists until the pilot reports it. There is no turn command. Both aircraft receive an RA, not just one.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "GM5 SERA.11014"
+    },
+    {
+      "concept_id": "ATPL_022_120_C05",
+      "concept_title": "Suivre un avis de résolution",
+      "level": 2,
+      "question": "Un avion descend sous pilote automatique sur instruction du contrôle. Le TCAS II annonce « Climb, climb ». Au même moment, le contrôleur répète de continuer la descente. Que fait le pilote ?",
+      "question_en": "An aeroplane is descending on autopilot on an ATC instruction. TCAS II announces “Climb, climb”. At the same moment, the controller repeats the instruction to continue the descent. What does the pilot do?",
+      "options": [
+        "se mettre en palier, compromis entre les deux ordres reçus",
+        "monter en pilotant à la main, une fois le contrôle d’accord",
+        "monter en pilotant à la main, puis l’annoncer au contrôle",
+        "continuer la descente et signaler l’ordre reçu au contrôle"
+      ],
+      "options_en": [
+        "level off, a compromise between the two commands received",
+        "climb by flying manually, once ATC has agreed",
+        "climb by flying manually, then report it to ATC",
+        "continue the descent and report the command received to ATC"
+      ],
+      "correct_answer": "monter en pilotant à la main, puis l’annoncer au contrôle",
+      "explanation": "La règle SERA.11014 impose de suivre l’avis de résolution immédiatement, même s’il contredit le contrôle, puis de l’annoncer dès que possible. La manœuvre se fait à la main. Attendre un accord consomme les 15 à 35 s disponibles. Descendre serait manœuvrer en sens contraire de l’ordre, ce qui est interdit, et le palier n’obéit pas à « Climb ».\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "SERA.11014 requires the resolution advisory to be followed immediately, even if it contradicts ATC, and then to be reported as soon as possible. The manoeuvre is flown by hand. Waiting for agreement uses up the 15 to 35 s available. Descending would be manoeuvring in the opposite direction to the command, which is forbidden, and levelling off does not comply with “Climb”.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.11014 b)"
+    },
+    {
+      "concept_id": "ATPL_022_120_C04",
+      "concept_title": "Lire l’écran et reconnaître les sons",
+      "level": 1,
+      "question": "Un avion monte à 2 500 ft/min. Son TCAS II version 7.1 annonce « Level off, level off ». Quelle vitesse verticale le pilote doit-il prendre ?",
+      "question_en": "An aeroplane is climbing at 2,500 ft/min. Its TCAS II version 7.1 announces “Level off, level off”. Which vertical speed must the pilot adopt?",
+      "options": [
+        "+2 500 ft/min",
+        "0 ft/min",
+        "+1 500 ft/min",
+        "−1 500 ft/min"
+      ],
+      "options_en": [
+        "+2,500 ft/min",
+        "0 ft/min",
+        "+1,500 ft/min",
+        "−1,500 ft/min"
+      ],
+      "correct_answer": "0 ft/min",
+      "explanation": "« Level off » demande de ramener la vitesse verticale à 0 ft/min, donc un palier. Conserver 2 500 ft/min correspondrait à « Maintain vertical speed, maintain ». Descendre à 1 500 ft/min répond à « Descend, descend ». Réduire à 1 500 ft/min seulement corrige sans atteindre le palier, or ce message ne laisse pas cette marge.\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "“Level off” requires the vertical speed to be brought back to 0 ft/min, that is level flight. Keeping 2,500 ft/min would correspond to “Maintain vertical speed, maintain”. Descending at 1,500 ft/min answers “Descend, descend”. Reducing only to 1,500 ft/min means correcting without reaching level flight, whereas this message leaves no such margin.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.17",
+      "source_references": [
+        "https://www.eurocontrol.int/publication/airborne-collision-avoidance-system-acas-guide"
+      ],
+      "regulatory_reference": "Guide ACAS, avril 2025, tableau 7"
+    },
+    {
+      "concept_id": "ATPL_022_120_C05",
+      "concept_title": "Suivre un avis de résolution",
+      "level": 2,
+      "question": "De nuit près d’un relief, un pilote suit l’ordre « Descend, descend » du TCAS II. L’avertisseur de proximité du sol annonce alors « Pull up ». Que faut-il faire ?",
+      "question_en": "At night near high ground, a pilot is following the “Descend, descend” command of TCAS II. The ground-proximity warning system then announces “Pull up”. What must be done?",
+      "options": [
+        "suivre le TCAS, prioritaire tant que l’intrus est proche",
+        "suivre le premier ordre reçu, puis le second",
+        "suivre l’avertisseur de sol, prioritaire sur le TCAS",
+        "se mettre en palier jusqu’à « Clear of conflict »"
+      ],
+      "options_en": [
+        "follow the TCAS, which has priority while the intruder is close",
+        "follow the first command received, then the second",
+        "follow the ground warning, which has priority over TCAS",
+        "level off until “Clear of conflict”"
+      ],
+      "correct_answer": "suivre l’avertisseur de sol, prioritaire sur le TCAS",
+      "explanation": "Les alarmes de décrochage, de cisaillement de vent et de proximité du sol sont prioritaires sur le TCAS : le sol est un danger certain, l’abordage un danger probable. Pendant l’alarme de sol, le TCAS passe de lui-même en mode TA seul. Continuer à descendre, même quelques secondes, ou s’arrêter en palier face au relief ne répond pas à « Pull up ».\n\n![Deux avions face à face et trois zones de temps autour du point de rapprochement maximal](/illustrations/pro-022-120.svg)",
+      "explanation_en": "Stall, wind shear and ground-proximity warnings have priority over TCAS: the ground is a certain danger, the collision a probable one. During the ground warning, TCAS switches by itself to TA-only mode. Continuing to descend, even for a few seconds, or levelling off towards high ground does not comply with “Pull up”.\n\n![Two aircraft head-on and three time zones around the closest point of approach](/illustrations/en/pro-022-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.10.01.05",
+        "022.12.10.01.18"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.10.01.05, 022.12.10.01.18",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume III, section 4, chapitre 3, 3.2 c) et supplément A, 2.2.1.3"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-120-f1.svg",
+      "alt": "Annexe : écran de trafic du TCAS",
+      "alt_en": "Appendix: TCAS traffic display",
+      "kind": "tcas",
+      "params": {
+        "range_nm": 10,
+        "traffic": [
+          {
+            "brg": 38,
+            "dist": 6,
+            "rel": -7,
+            "trend": "up",
+            "type": "TA"
+          },
+          {
+            "brg": 318,
+            "dist": 5,
+            "rel": 9,
+            "trend": "",
+            "type": "proximate"
+          },
+          {
+            "brg": 335,
+            "dist": 9.3,
+            "rel": 21,
+            "trend": "down",
+            "type": "other"
+          },
+          {
+            "brg": 118,
+            "dist": 6,
+            "rel": -18,
+            "trend": "",
+            "type": "other"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-120-f2.svg",
+      "alt": "Annexe : écran de trafic et indicateur de vitesse verticale",
+      "alt_en": "Appendix: traffic display and vertical speed indicator",
+      "kind": "tcas",
+      "params": {
+        "range_nm": 6,
+        "traffic": [
+          {
+            "brg": 12,
+            "dist": 3.4,
+            "rel": 14,
+            "trend": "",
+            "type": "RA"
+          },
+          {
+            "brg": 310,
+            "dist": 4,
+            "rel": -15,
+            "trend": "",
+            "type": "other"
+          }
+        ],
+        "vsi": {
+          "fpm": 1500,
+          "red": [
+            [
+              2000,
+              6000
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-120-f3.svg",
+      "alt": "Les quatre symboles de l’écran de trafic : losange vide, losange plein, cercle ambre, carré rouge",
+      "alt_en": "The four symbols of the traffic display: hollow diamond, solid diamond, amber circle, red square",
+      "kind": "tcas",
+      "params": {
+        "range_nm": 12,
+        "traffic": [
+          {
+            "brg": 325,
+            "dist": 11,
+            "rel": 20,
+            "trend": "",
+            "type": "other"
+          },
+          {
+            "brg": 300,
+            "dist": 5.5,
+            "rel": -9,
+            "trend": "",
+            "type": "proximate"
+          },
+          {
+            "brg": 45,
+            "dist": 8,
+            "rel": 5,
+            "trend": "down",
+            "type": "TA"
+          },
+          {
+            "brg": 12,
+            "dist": 4.5,
+            "rel": -3,
+            "trend": "up",
+            "type": "RA"
+          }
+        ]
+      }
+    }
+  ]
+}

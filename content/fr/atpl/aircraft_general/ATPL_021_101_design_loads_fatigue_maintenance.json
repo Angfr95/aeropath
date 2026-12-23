@@ -1,0 +1,926 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_101",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Conception, charges, fatigue et entretien",
+    "chapter_title_en": "Design, loads, fatigue and maintenance",
+    "learning_objective": "Distinguer les principes de conception, les types de charges et les méthodes d’entretien, et reconnaître ce qui fatigue ou corrode une cellule.",
+    "learning_objective_en": "Distinguish the design principles, the types of loads and the maintenance methods, and recognise what fatigues or corrodes an airframe.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 1,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 8 : navigabilité",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/X1EigYC9X5FP/an08_cons_fr.pdf"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 6, en vigueur : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-6-and-amc-gm-cs-23-issue-5"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-101.svg",
+      "alt": "Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages",
+      "alt_en": "Three columns: safe life, fail-safe, damage-tolerant",
+      "title": "Que se passe-t-il si la pièce se fissure ?",
+      "title_en": "What happens if the part cracks?",
+      "subtitle": "Trois philosophies de conception",
+      "subtitle_en": "Three design philosophies"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_101_C01",
+      "title": "Trois philosophies de conception et la redondance",
+      "title_en": "Three design philosophies and redundancy",
+      "content": "![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)\n\nUne pièce d’avion finit toujours par vieillir. La vraie question du concepteur est : que se passe-t-il le jour où elle se fissure ? Trois réponses existent, et elles décident de ce que fera la maintenance.\n\n### Les trois philosophies\n- **Durée de vie sûre** (safe life) : la pièce est calculée et essayée pour tenir un nombre donné de cycles, d’atterrissages ou d’heures **sans fissure détectable**. À cette échéance, elle est remplacée, **quel que soit son état**. On l’emploie quand on ne peut ni doubler la pièce ni surveiller facilement une fissure : le train d’atterrissage est l’exemple type.\n- **Sécurité intégrée** (fail-safe) : la charge dispose de **plusieurs chemins** (multiple load paths). Si un élément rompt, ses voisins reprennent sa part jusqu’à la découverte de la rupture. Exemple : une ferrure faite de deux moitiés accolées.\n- **Tolérance aux dommages** (damage-tolerant) : on **admet** qu’une fissure, une corrosion ou un choc existe déjà. La structure doit garder assez de résistance pendant que le dommage progresse lentement, et des **inspections programmées** doivent le trouver avant qu’il devienne critique.\n\n| | Fissure admise ? | Ce qui protège |\n|---|---|---|\n| Durée de vie sûre | non | remplacement à échéance |\n| Sécurité intégrée | rupture d’un élément admise | un autre chemin pour la charge |\n| Tolérance aux dommages | oui | progression lente et inspections |\n\nLes gros avions récents suivent d’abord la tolérance aux dommages ; la durée de vie sûre reste pour les pièces où elle n’est pas réalisable.\n\n### La redondance\nLa **redondance** consiste à prévoir plus de moyens qu’il n’en faut, pour que la perte d’un seul ne fasse pas perdre la fonction. Un système est doublé ou triplé quand sa perte totale serait dangereuse : commandes de vol, hydraulique, génération électrique, instruments.\n\nElle ne vaut que si les voies sont **indépendantes**. Si une panne a 1 chance sur 1 000 de survenir pendant un vol, la perte de deux voies indépendantes a 1 chance sur 1 000 × 1 000 = 1 000 000. On **multiplie** les probabilités, on ne les ajoute pas. Mais deux voies qui partagent la même alimentation ou le même passage de câbles peuvent tomber ensemble : c’est une **cause commune**. D’où des sources séparées et des chemins éloignés.\n\n**À retenir**\n\n- Safe life : remplacée à échéance, même saine.\n- Fail-safe : plusieurs chemins de charge.\n- Damage-tolerant : fissure admise, lente, trouvée par inspection.\n- Redondance utile = voies indépendantes.",
+      "content_en": "![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)\n\nEvery aircraft part ages in the end. The designer’s real question is: what happens on the day it cracks? There are three answers, and they decide what maintenance will do.\n\n### The three philosophies\n- **Safe life**: the part is calculated and tested to withstand a given number of cycles, landings or hours **without a detectable crack**. At that limit it is replaced, **whatever its condition**. It is used when the part can neither be duplicated nor easily monitored for cracks: the landing gear is the typical example.\n- **Fail-safe**: the load has **several paths** (multiple load paths). If one element breaks, its neighbours take over its share until the failure is found. Example: a fitting made of two halves placed back to back.\n- **Damage-tolerant**: it is **accepted** that a crack, corrosion or impact damage already exists. The structure must keep enough strength while the damage grows slowly, and **scheduled inspections** must find it before it becomes critical.\n\n| | Crack accepted? | What protects |\n|---|---|---|\n| Safe life | no | replacement at a set limit |\n| Fail-safe | failure of one element accepted | another path for the load |\n| Damage-tolerant | yes | slow growth and inspections |\n\nRecent large aeroplanes primarily follow damage tolerance; safe life remains for the parts where it is not practicable.\n\n### Redundancy\n**Redundancy** means providing more means than are needed, so that losing one of them does not lose the function. A system is duplicated or triplicated when its total loss would be dangerous: flight controls, hydraulics, electrical generation, instruments.\n\nIt is only worth something if the channels are **independent**. If a failure has 1 chance in 1,000 of occurring during a flight, losing two independent channels has 1 chance in 1,000 × 1,000 = 1,000,000. Probabilities are **multiplied**, not added. But two channels that share the same supply or the same cable route can fail together: this is a **common cause**. Hence separate sources and routes far apart.\n\n**Key points**\n\n- Safe life: replaced at the limit, even if sound.\n- Fail-safe: several load paths.\n- Damage-tolerant: crack accepted, slow, found by inspection.\n- Useful redundancy = independent channels.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.01.01.01",
+        "021.01.01.01.02",
+        "021.01.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.01.01, 021.01.01.01.02, 021.01.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_021_101_C02",
+      "title": "La certification de l’avion",
+      "title_en": "Certification of the aircraft",
+      "content": "Un pilote ne peut pas vérifier lui-même la solidité d’une aile. Il s’appuie sur la certification, qui a posé des exigences avant le premier vol commercial.\n\nTout aéronef est certifié selon des **spécifications de certification** (CS, certification specifications) fixées par l’autorité compétente, en Europe l’**AESA** (EASA, Agence européenne de la sécurité aérienne). Elles couvrent :\n- la **conception** : charges à supporter, réserves de résistance, comportement après une panne ;\n- la **qualité des matériaux** : propriétés connues et constantes ;\n- la **qualité de fabrication** : procédés maîtrisés et contrôlés.\n\nElles ne traitent ni de la formation des équipages, ni du choix des routes, ni de la qualification des mécaniciens : d’autres règlements s’en chargent.\n\n### Les deux textes à connaître pour les avions\n- **CS-23** : avions des catégories normale, utilitaire, acrobatique et commuter (transport régional léger).\n- **CS-25** : **gros avions** (large aeroplanes), donc les avions de ligne à réaction.\n\nLe programme cite les quatre catégories de la CS-23. Depuis son amendement 5, la CS-23 les a réunies en une seule catégorie « normale », jusqu’à 19 sièges passagers et 8 618 kg au décollage. Les autres numéros visent d’autres produits : CS-27 pour les petits giravions, CS-E pour les moteurs.\n\n**À retenir**\n\n- Certification : conception, matériaux, fabrication.\n- CS-23 : avions légers. CS-25 : gros avions.",
+      "content_en": "A pilot cannot personally check the strength of a wing. The pilot relies on certification, which set requirements before the first commercial flight.\n\nEvery aircraft is certified according to **certification specifications** (CS) determined by the competent authority, in Europe **EASA** (European Union Aviation Safety Agency). They cover:\n- the **design**: loads to be withstood, strength margins, behaviour after a failure;\n- the **quality of materials**: known and constant properties;\n- the **build quality**: controlled and inspected processes.\n\nThey do not deal with crew training, the choice of routes or the qualification of mechanics: other regulations do that.\n\n### The two texts to know for aeroplanes\n- **CS-23**: normal, utility, aerobatic and commuter aeroplanes (light regional transport).\n- **CS-25**: **large aeroplanes**, hence jet airliners.\n\nThe syllabus quotes the four CS-23 categories. Since its amendment 5, CS-23 has merged them into a single “normal” category, up to 19 passenger seats and 8,618 kg at take-off. The other numbers cover other products: CS-27 for small rotorcraft, CS-E for engines.\n\n**Key points**\n\n- Certification: design, materials, build quality.\n- CS-23: light aeroplanes. CS-25: large aeroplanes.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.01.02.02",
+        "021.01.01.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.02.02, 021.01.01.02.03"
+    },
+    {
+      "concept_id": "ATPL_021_101_C03",
+      "title": "Contraintes, déformations et charges",
+      "title_en": "Stress, strain and loads",
+      "content": "Même immobile au parking, la structure travaille : le train porte la masse, les ailes pendent sous leur propre poids. En vol, une ressource ou une rafale multiplie ces efforts. Savoir ce qui les augmente, c’est savoir ménager l’avion.\n\n### Contrainte et déformation\n- La **contrainte** (stress) est la force intérieure **par unité de surface** : force ÷ section. Unité : N/mm² (1 N/mm² = 1 MPa).\n- La **déformation** (strain) est l’effet de la contrainte sur le matériau : allongement ÷ longueur de départ. C’est un rapport, sans unité, souvent donné en %. Dans le domaine élastique, elle est **proportionnelle à la contrainte**.\n\nExemple : une tige de 250 mm² tire 20 kN. Contrainte : 20 000 ÷ 250 = 80 N/mm². Si 2 m s’allongent de 1 mm, la déformation est 1 ÷ 2 000 = 0,05 %.\n\nCinq efforts existent : **traction** (étire), **compression** (raccourcit), **cisaillement** (fait glisser deux faces l’une contre l’autre), **flexion** (une face tendue, l’autre comprimée), **torsion** (vrille, donc du cisaillement).\n\n### Trois types de charges\n\n| Charge | Quand | Ce que peut faire le pilote |\n|---|---|---|\n| **Statique** : constante ou lente | parking, vol stabilisé | respecter les masses et le chargement |\n| **Dynamique** : brusque | rafale, manœuvre, atterrissage dur | voler à la vitesse de pénétration en turbulence, agir en douceur |\n| **Cyclique** : répétée | pressurisation à chaque vol, atterrissages, vibrations | éviter les manœuvres et les cycles inutiles |\n\nEn turbulence, on réduit à la vitesse recommandée et on **accepte de petits écarts d’altitude** : corriger sèchement ajoute une charge de manœuvre à celle de la rafale.\n\n### Charge limite et charge ultime\n- **Charge limite** (limit load) : charge maximale attendue en service. Jusque-là, aucune déformation permanente dangereuse.\n- **Charge ultime** (ultimate load) : charge limite × **coefficient de sécurité**, en général **1,5**. La structure doit la supporter sans rompre.\n\nExemple : facteur de charge limite 3,8 ; ultime 3,8 × 1,5 = 5,7. Entre les deux, l’avion ne devrait pas se briser, mais il peut rester déformé. La réserve de 1,5 couvre les incertitudes : ce n’est pas une marge offerte au pilote.\n\n### Où regarder avant le vol\nLes efforts se concentrent là où la charge change de pièce ou contourne une ouverture : emplantures d’aile et d’empennage, attaches de moteur et de train, bords de portes et de hublots, charnières de gouvernes. Indices : plis ou ondulations du revêtement, rivets desserrés, peinture craquelée, panneau mal aligné, fuite de carburant.\n\nCes indices sont **limités**. Une déformation élastique disparaît avec la charge, et une fissure peut se cacher sous la peinture ou à l’intérieur. Une structure d’aspect normal n’est donc pas forcément intacte : après un atterrissage dur ou une forte turbulence, on l’écrit au compte rendu matériel et un mécanicien contrôle avant le vol suivant.\n\n**À retenir**\n\n- Contrainte = force ÷ surface ; déformation = allongement ÷ longueur.\n- Statique, dynamique, cyclique.\n- Ultime = 1,5 × limite ; entre les deux, dommage possible.\n- Pas de trace visible ne veut pas dire pas de dommage.",
+      "content_en": "Even motionless on the stand, the structure is working: the gear carries the mass, the wings hang under their own weight. In flight, a pull-up or a gust multiplies these loads. Knowing what increases them means knowing how to spare the aircraft.\n\n### Stress and strain\n- **Stress** is the internal force **per unit area**: force ÷ cross-section. Unit: N/mm² (1 N/mm² = 1 MPa).\n- **Strain** is the effect of stress on the material: elongation ÷ original length. It is a ratio, without a unit, often given in %. In the elastic range, it is **proportional to the stress**.\n\nExample: a 250 mm² rod carries a pull of 20 kN. Stress: 20,000 ÷ 250 = 80 N/mm². If 2 m stretch by 1 mm, the strain is 1 ÷ 2,000 = 0.05 %.\n\nThere are five kinds of loading: **tension** (stretches), **compression** (shortens), **shear** (makes two faces slide against each other), **bending** (one face in tension, the other in compression), **torsion** (twists, hence shear).\n\n### Three types of loads\n\n| Load | When | What the pilot can do |\n|---|---|---|\n| **Static**: constant or slow | parked, steady flight | respect masses and loading |\n| **Dynamic**: sudden | gust, manoeuvre, hard landing | fly at the turbulence penetration speed, act smoothly |\n| **Cyclic**: repeated | pressurisation on each flight, landings, vibration | avoid unnecessary manoeuvres and cycles |\n\nIn turbulence, the pilot reduces to the recommended speed and **accepts small altitude deviations**: correcting sharply adds a manoeuvre load to that of the gust.\n\n### Limit load and ultimate load\n- **Limit load**: maximum load expected in service. Up to that point, no dangerous permanent deformation.\n- **Ultimate load**: limit load × **factor of safety**, usually **1.5**. The structure must withstand it without breaking.\n\nExample: limit load factor 3.8; ultimate 3.8 × 1.5 = 5.7. Between the two, the aeroplane should not break up, but it may remain deformed. The 1.5 margin covers uncertainties: it is not a margin offered to the pilot.\n\n### Where to look before the flight\nLoads concentrate where they pass from one part to another or go round an opening: wing and tail roots, engine and gear attachments, edges of doors and windows, control-surface hinges. Clues: wrinkles or ripples in the skin, loose rivets, cracked paint, misaligned panel, fuel leak.\n\nThese clues are **limited**. An elastic deformation disappears with the load, and a crack may hide under the paint or inside. A structure that looks normal is therefore not necessarily sound: after a hard landing or severe turbulence, it is written in the technical log and an engineer checks before the next flight.\n\n**Key points**\n\n- Stress = force ÷ area; strain = elongation ÷ length.\n- Static, dynamic, cyclic.\n- Ultimate = 1.5 × limit; between the two, damage is possible.\n- No visible sign does not mean no damage.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.02.01.01",
+        "021.01.02.01.02",
+        "021.01.02.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.02.01.01, 021.01.02.01.02, 021.01.02.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_101_C04",
+      "title": "La corrosion",
+      "title_en": "Corrosion",
+      "content": "La corrosion ronge en silence. Vue tôt, elle coûte un ponçage ; vue tard, une aile.\n\n### Ce que c’est, ce qu’elle fait\nLa **corrosion** est une attaque chimique ou électrochimique qui transforme le métal en oxyde ou en sel. Elle a besoin d’un **électrolyte**, un liquide conducteur : eau salée, condensation, acide. Deux métaux différents mouillés ensemble l’accélèrent (corrosion galvanique).\n\nEffets : la section utile diminue, donc la contrainte monte à charge égale ; les piqûres deviennent des départs de fissures ; les produits de corrosion gonflent et écartent les tôles.\n\n### La reconnaître pendant la visite prévol\n- **Aluminium** : poudre **blanche ou grise**, piqûres.\n- **Acier** : **rouille** brun-rouge.\n- **Sous la peinture** : cloques, écailles, tôle bombée entre les rivets.\n\nÀ ne pas confondre avec des traînées **sombres** derrière un rivet : c’est le frottement d’un rivet desserré.\n\n### Où elle menace le plus\nBord de mer, climat **chaud et humide**, air industriel pollué, pistes traitées au sel ou aux produits de déverglaçage. Un air sec et froid est au contraire favorable.\n\nPour en limiter les effets : rincer souvent à l’eau douce, garder les **trous de drainage dégagés** et la structure ventilée, protéger par peinture, primaire et traitement de surface, réparer vite une rayure, abriter l’avion.\n\n### Des liquides très corrosifs à bord\nL’avion transporte ses propres agresseurs : **électrolyte de batterie**, **liquide hydraulique** (le synthétique attaque la peinture et devient acide avec l’eau), fluides des **toilettes**, boissons et eaux des offices, produits de dégivrage, eau et micro-organismes dans les réservoirs. Tout débordement se nettoie et se signale. Le plancher sous les toilettes et les offices est une zone surveillée.\n\n**À retenir**\n\n- Aluminium : poudre blanche. Acier : rouille. Peinture : cloques.\n- Sel, chaleur et humidité accélèrent ; rinçage et drainage ralentissent.\n- Batteries, toilettes et hydraulique : liquides corrosifs à bord.",
+      "content_en": "Corrosion eats away in silence. Seen early, it costs some sanding; seen late, a wing.\n\n### What it is, what it does\n**Corrosion** is a chemical or electrochemical attack that turns the metal into an oxide or a salt. It needs an **electrolyte**, a conducting liquid: salt water, condensation, acid. Two different metals wetted together accelerate it (galvanic corrosion).\n\nEffects: the useful cross-section decreases, so stress rises for the same load; the pits become starting points for cracks; the corrosion products swell and push the sheets apart.\n\n### Recognising it during the pre-flight inspection\n- **Aluminium**: **white or grey** powder, pits.\n- **Steel**: red-brown **rust**.\n- **Under the paint**: blisters, flakes, sheet bulging between the rivets.\n\nNot to be confused with **dark** streaks behind a rivet: that is the rubbing of a loose rivet.\n\n### Where the threat is greatest\nSeaside, **hot and humid** climate, polluted industrial air, runways treated with salt or de-icing products. Dry, cold air is, on the contrary, favourable.\n\nTo limit the effects: rinse often with fresh water, keep the **drain holes clear** and the structure ventilated, protect with paint, primer and surface treatment, repair a scratch quickly, shelter the aircraft.\n\n### Highly corrosive liquids on board\nThe aircraft carries its own aggressors: **battery electrolyte**, **hydraulic fluid** (the synthetic type attacks paint and turns acidic with water), **toilet** fluids, drinks and waste water from the galleys, de-icing products, water and micro-organisms in the tanks. Any spill is cleaned up and reported. The floor under the toilets and galleys is a monitored area.\n\n**Key points**\n\n- Aluminium: white powder. Steel: rust. Paint: blisters.\n- Salt, heat and humidity accelerate; rinsing and drainage slow down.\n- Batteries, toilets and hydraulics: corrosive liquids on board.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.03.01.01",
+        "021.01.03.01.02",
+        "021.01.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.01, 021.01.03.01.02, 021.01.03.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_101_C05",
+      "title": "La fatigue",
+      "title_en": "Fatigue",
+      "content": "Un trombone plié une fois résiste ; plié vingt fois, il casse. La **fatigue** est cet affaiblissement par des contraintes **répétées**, chacune bien inférieure à celle qui romprait la pièce d’un coup.\n\n### Le mécanisme\nUne fissure minuscule naît là où la contrainte se concentre : trou de rivet, angle, rayure, piqûre. Chaque cycle l’allonge un peu. Quand la section restante ne suffit plus, la rupture est brutale. Le dommage **s’accumule** et le repos ne l’efface pas : la fatigue fixe donc la durée de vie utile de la cellule.\n\n### Ce qui l’accélère\n- **Nombre de cycles** : un vol = une pressurisation et un atterrissage. À heures égales, des étapes courtes usent plus que des longues.\n- **Niveau de contrainte** : vol lourd, vitesse élevée en turbulence. L’effet est très fort : une contrainte un peu plus grande réduit beaucoup la durée de vie.\n- **Type de manœuvres** : voltige, ressources serrées, atterrissages durs.\n- **Corrosion** : ses piqûres amorcent les fissures.\n- **Maintenance** : une rayure laissée ou un mauvais serrage avance la rupture ; une bonne inspection la prévient.\n\n### Lire une courbe de fatigue\nLa courbe donne, pour chaque contrainte, le nombre de cycles avant rupture. On entre par la contrainte (axe vertical), on rejoint la courbe de la pièce, on lit les cycles. En durée de vie sûre, on divise ce nombre par un coefficient de dispersion, car deux pièces semblables ne cassent pas au même moment.\n\nExemple : rupture à 90 000 cycles, coefficient 3 : remplacement à 90 000 ÷ 3 = 30 000 cycles.\n\n**À retenir**\n\n- Fatigue : contraintes répétées, dommage cumulé et irréversible.\n- Plus de cycles, plus de contrainte, corrosion : vie plus courte.\n- La durée de vie d’une cellule se compte d’abord en cycles.",
+      "content_en": "A paper clip bent once resists; bent twenty times, it breaks. **Fatigue** is this weakening by **repeated** stresses, each far lower than the one that would break the part in one go.\n\n### The mechanism\nA tiny crack starts where stress concentrates: rivet hole, corner, scratch, pit. Each cycle lengthens it a little. When the remaining section is no longer enough, failure is sudden. The damage **accumulates** and rest does not erase it: fatigue therefore sets the useful life of the airframe.\n\n### What accelerates it\n- **Number of cycles**: one flight = one pressurisation and one landing. For the same hours, short sectors wear more than long ones.\n- **Stress level**: heavy flight, high speed in turbulence. The effect is very strong: a slightly higher stress greatly reduces the life.\n- **Type of manoeuvres**: aerobatics, tight pull-ups, hard landings.\n- **Corrosion**: its pits start the cracks.\n- **Maintenance**: a scratch left as it is or poor tightening brings failure forward; a good inspection prevents it.\n\n### Reading a fatigue curve\nThe curve gives, for each stress, the number of cycles before failure. Enter with the stress (vertical axis), go to the curve of the part, read the cycles. With safe life, this number is divided by a scatter factor, because two similar parts do not break at the same moment.\n\nExample: failure at 90,000 cycles, factor 3: replacement at 90,000 ÷ 3 = 30,000 cycles.\n\n**Key points**\n\n- Fatigue: repeated stresses, cumulative and irreversible damage.\n- More cycles, more stress, corrosion: shorter life.\n- The life of an airframe is counted first in cycles.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_021_101_C06",
+      "title": "Trois méthodes d’entretien",
+      "title_en": "Three maintenance methods",
+      "content": "Faut-il changer un composant parce qu’il est vieux, parce qu’il est usé, ou parce que la flotte montre un problème ? Chaque réponse a son nom.\n\n- **Entretien à échéance fixe** (hard-time, fixed-time) : l’élément est déposé, révisé ou remplacé à une **limite fixée** (heures, cycles, atterrissages, date), **quel que soit son état**. C’est préventif. Exemple : une pièce de train à durée de vie sûre.\n- **Entretien selon état** (on-condition) : l’élément est **contrôlé à intervalles réguliers** par rapport à une norme (épaisseur, jeu, fuite). Il reste monté s’il est dans les tolérances, il est déposé sinon. C’est encore préventif : on le retire avant la panne. Exemple : l’usure d’un pneu.\n- **Surveillance de l’état** (condition monitoring) : ni limite de vie ni contrôle périodique de l’élément. On **recueille et analyse en continu** les données d’exploitation de la flotte (pannes, déposes, paramètres), et l’on agit si une tendance apparaît. Elle convient aux éléments dont la panne ne met pas directement la sécurité en jeu.\n\n### Le piège\n« Contrôlé toutes les 500 h » n’est pas une échéance fixe. Demandez-vous **ce qui arrive à la date prévue** : l’élément part de toute façon → échéance fixe ; il part seulement si la mesure est mauvaise → selon état.\n\n**À retenir**\n\n- Échéance fixe : la date décide.\n- Selon état : la mesure décide.\n- Surveillance de l’état : la tendance de la flotte décide.",
+      "content_en": "Should a component be changed because it is old, because it is worn, or because the fleet shows a problem? Each answer has a name.\n\n- **Hard-time maintenance** (fixed-time): the item is removed, overhauled or replaced at a **set limit** (hours, cycles, landings, date), **whatever its condition**. It is preventive. Example: a safe-life landing-gear part.\n- **On-condition maintenance**: the item is **checked at regular intervals** against a standard (thickness, play, leakage). It stays fitted if it is within tolerance and is removed if not. It is still preventive: it is removed before it fails. Example: tyre wear.\n- **Condition monitoring**: neither a life limit nor a periodic check of the item. Fleet operating data (failures, removals, parameters) are **collected and analysed continuously**, and action is taken if a trend appears. It suits items whose failure does not directly affect safety.\n\n### The trap\n“Checked every 500 h” is not a hard time. Ask yourself **what happens on the due date**: the item goes in any case → hard time; it goes only if the measurement is bad → on condition.\n\n**Key points**\n\n- Hard time: the date decides.\n- On condition: the measurement decides.\n- Condition monitoring: the fleet trend decides.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.01.05.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.05.01.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_101_C01",
+      "concept_title": "Trois philosophies de conception et la redondance",
+      "level": 1,
+      "question": "Laquelle de ces descriptions correspond à une pièce conçue selon le principe de la durée de vie sûre (safe life) ?",
+      "question_en": "Which of these descriptions matches a part designed according to the safe-life principle?",
+      "options": [
+        "La pièce est doublée, et l’élément voisin reprend la charge si elle vient à rompre",
+        "La pièce est remplacée dès qu’un contrôle périodique la trouve hors tolérance",
+        "La pièce est remplacée à une limite fixée par les essais, même si elle paraît saine",
+        "La pièce peut être fissurée, et la fissure est suivie d’une inspection à l’autre"
+      ],
+      "options_en": [
+        "The part is duplicated, and the neighbouring element takes the load if it breaks",
+        "The part is replaced as soon as a periodic check finds it out of tolerance",
+        "The part is replaced at a limit set by testing, even if it looks sound",
+        "The part may be cracked, and the crack is followed from one inspection to the next"
+      ],
+      "correct_answer": "La pièce est remplacée à une limite fixée par les essais, même si elle paraît saine",
+      "explanation": "En durée de vie sûre, on calcule un nombre de cycles sans fissure détectable, puis on remplace la pièce à cette limite, quel que soit son état. La pièce doublée décrit la sécurité intégrée (fail-safe). La fissure suivie d’inspection en inspection décrit la tolérance aux dommages. Le remplacement après un mauvais contrôle est un entretien selon état.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "With safe life, a number of cycles without a detectable crack is calculated, then the part is replaced at that limit, whatever its condition. The duplicated part describes fail-safe design. The crack followed from inspection to inspection describes damage tolerance. Replacement after a failed check is on-condition maintenance.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C01",
+      "concept_title": "Trois philosophies de conception et la redondance",
+      "level": 2,
+      "question": "Une structure est conçue selon le principe de la tolérance aux dommages (damage-tolerant). Sur quoi repose alors la sécurité ?",
+      "question_en": "A structure is designed according to the damage-tolerant principle. What does safety then rest on?",
+      "options": [
+        "Des fissures supposées présentes, assez lentes pour être trouvées par les inspections prévues",
+        "Des fissures supposées présentes, reprises par une seconde pièce qui n’a pas à être inspectée",
+        "Des fissures exclues par le calcul, avec des inspections pour vérifier les seuls chocs",
+        "Des fissures exclues par le calcul, avec un remplacement à une échéance fixée d’avance"
+      ],
+      "options_en": [
+        "Cracks assumed to be present, slow enough to be found by the planned inspections",
+        "Cracks assumed to be present, taken over by a second part that needs no inspection",
+        "Cracks ruled out by calculation, with inspections to look for impact damage alone",
+        "Cracks ruled out by calculation, with replacement at a limit fixed in advance"
+      ],
+      "correct_answer": "Des fissures supposées présentes, assez lentes pour être trouvées par les inspections prévues",
+      "explanation": "La tolérance aux dommages part de l’idée qu’un défaut existe déjà : la structure garde assez de résistance pendant qu’il progresse, et une inspection le trouve à temps. Compter sur une seconde pièce sans l’inspecter déforme la sécurité intégrée. Exclure toute fissure avant une échéance est le raisonnement de la durée de vie sûre.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Damage tolerance starts from the idea that a defect already exists: the structure keeps enough strength while it grows, and an inspection finds it in time. Relying on a second part without inspecting it distorts the fail-safe principle. Ruling out any crack before a set limit is the safe-life reasoning.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C01",
+      "concept_title": "Trois philosophies de conception et la redondance",
+      "level": 2,
+      "question": "Deux circuits identiques assurent la même fonction. Ils sont alimentés par une seule et même source électrique. Que vaut cette redondance ?",
+      "question_en": "Two identical circuits perform the same function. They are supplied by one and the same electrical source. What is this redundancy worth?",
+      "options": [
+        "Une panne de la source ou d’un circuit fait perdre la fonction, puisque les circuits sont liés",
+        "Une panne de la source laisse la fonction disponible ; une panne dans un circuit la fait perdre",
+        "Une panne de la source fait perdre la fonction ; une panne dans un circuit la laisse disponible",
+        "Une panne de la source ou d’un circuit laisse la fonction disponible, puisqu’il y a deux circuits"
+      ],
+      "options_en": [
+        "A failure of the source or of one circuit loses the function, as the circuits are linked",
+        "A failure of the source leaves the function available; a failure in one circuit loses it",
+        "A failure of the source loses the function; a failure in one circuit leaves it available",
+        "A failure of the source or of one circuit leaves the function available, as there are two circuits"
+      ],
+      "correct_answer": "Une panne de la source fait perdre la fonction ; une panne dans un circuit la laisse disponible",
+      "explanation": "Doubler les circuits protège contre la panne de l’un d’eux : l’autre continue. Mais la source est commune : si elle tombe, les deux circuits s’arrêtent ensemble. C’est une cause commune, que la redondance ne couvre pas. Croire la fonction toujours disponible revient à compter les circuits sans regarder ce qu’ils partagent ; la croire perdue à la moindre panne oublie l’intérêt du second circuit.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Duplicating the circuits protects against the failure of one of them: the other carries on. But the source is common: if it fails, both circuits stop together. This is a common cause, which redundancy does not cover. Believing the function to be available in every case means counting circuits without looking at what they share; believing it lost at the slightest failure forgets the benefit of the second circuit.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.01.01.02",
+        "021.01.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.01.02, 021.01.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C02",
+      "concept_title": "La certification de l’avion",
+      "level": 1,
+      "question": "Selon quelle spécification de certification de l’AESA la cellule d’un avion de ligne à réaction de 180 places est-elle certifiée ?",
+      "question_en": "Under which EASA certification specification is the airframe of a 180-seat jet airliner certified?",
+      "options": [
+        "CS-E",
+        "CS-25",
+        "CS-23",
+        "CS-27"
+      ],
+      "options_en": [
+        "CS-E",
+        "CS-25",
+        "CS-23",
+        "CS-27"
+      ],
+      "correct_answer": "CS-25",
+      "explanation": "La CS-25 s’applique aux gros avions, donc aux avions de ligne à réaction. La CS-23 vise les avions légers, jusqu’au transport régional léger. La CS-27 concerne les petits giravions et la CS-E les moteurs, certifiés à part de la cellule.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "CS-25 applies to large aeroplanes, hence to jet airliners. CS-23 covers light aeroplanes, up to light regional transport. CS-27 concerns small rotorcraft and CS-E engines, which are certified separately from the airframe.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C02",
+      "concept_title": "La certification de l’avion",
+      "level": 1,
+      "question": "Quels domaines les spécifications de certification d’un avion couvrent-elles ?\n\n1. La qualification des mécaniciens.\n2. La conception de l’avion.\n3. La qualité des matériaux et de la fabrication.\n4. Le choix des routes exploitées.\n\nLes affirmations exactes sont :",
+      "question_en": "Which areas do the certification specifications of an aeroplane cover?\n\n1. The qualification of mechanics.\n2. The design of the aeroplane.\n3. The quality of the materials and of the build.\n4. The choice of routes flown.\n\nThe correct statements are:",
+      "options": [
+        "1 et 4",
+        "2 et 3",
+        "3 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 3",
+        "3 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "Les spécifications de certification portent sur le produit : sa conception, la qualité de ses matériaux et celle de sa fabrication. La qualification des mécaniciens relève des règles de maintien de la navigabilité, et le choix des routes des règles d’exploitation : ces deux domaines concernent l’emploi de l’avion, pas sa certification.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Certification specifications deal with the product: its design, the quality of its materials and that of its build. The qualification of mechanics falls under the continuing airworthiness rules, and the choice of routes under the operating rules: these two areas concern the use of the aeroplane, not its certification.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C03",
+      "concept_title": "Contraintes, déformations et charges",
+      "level": 3,
+      "question": "Une tige de 400 mm² de section supporte une traction de 60 kN et s’allonge de 1,5 mm par mètre. La corrosion lui retire ensuite 25 % de sa section. Sous la même charge, et en restant dans le domaine élastique, sa contrainte et sa déformation deviennent environ :",
+      "question_en": "A rod with a cross-section of 400 mm² carries a tension of 60 kN and stretches by 1.5 mm per metre. Corrosion then removes 25 % of its cross-section. Under the same load, and staying in the elastic range, its stress and its strain become about:",
+      "options": [
+        "188 N/mm² et 0,19 %",
+        "113 N/mm² et 0,11 %",
+        "200 N/mm² et 2,0 %",
+        "200 N/mm² et 0,20 %"
+      ],
+      "options_en": [
+        "188 N/mm² and 0.19 %",
+        "113 N/mm² and 0.11 %",
+        "200 N/mm² and 2.0 %",
+        "200 N/mm² and 0.20 %"
+      ],
+      "correct_answer": "200 N/mm² et 0,20 %",
+      "explanation": "Section restante : 400 × 0,75 = 300 mm². Contrainte : 60 000 ÷ 300 = 200 N/mm², contre 150 au départ. La déformation suit la contrainte : 0,15 % × 200 ÷ 150 = 0,20 %. Trouver 2,0 % vient d’un mètre compté pour 100 mm. Ajouter 25 % à la contrainte de départ donne 188 N/mm² : il faut diviser par 0,75, pas multiplier par 1,25. Réduire la contrainte avec la section donne 113 N/mm² : c’est le sens inverse.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Remaining cross-section: 400 × 0.75 = 300 mm². Stress: 60,000 ÷ 300 = 200 N/mm², against 150 at the start. Strain follows stress: 0.15 % × 200 ÷ 150 = 0.20 %. Finding 2.0 % comes from counting one metre as 100 mm. Adding 25 % to the original stress gives 188 N/mm²: one must divide by 0.75, not multiply by 1.25. Reducing the stress with the cross-section gives 113 N/mm²: this is the wrong direction.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "60000/(400*0.75)",
+        "value": 200,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_101_C03",
+      "concept_title": "Contraintes, déformations et charges",
+      "level": 2,
+      "question": "Un avion de ligne entre dans une zone de forte turbulence. Quelle conduite limite le mieux les charges dynamiques sur la structure ?",
+      "question_en": "An airliner enters an area of severe turbulence. Which action best limits the dynamic loads on the structure?",
+      "options": [
+        "Garder la vitesse maximale de croisière et accepter de petits écarts d’altitude",
+        "Prendre la vitesse de pénétration en turbulence et corriger vivement chaque écart d’altitude",
+        "Garder la vitesse maximale de croisière et corriger vivement chaque écart d’altitude",
+        "Prendre la vitesse de pénétration en turbulence et accepter de petits écarts d’altitude"
+      ],
+      "options_en": [
+        "Keep the maximum cruising speed and accept small altitude deviations",
+        "Take up the turbulence penetration speed and correct every altitude deviation sharply",
+        "Keep the maximum cruising speed and correct every altitude deviation sharply",
+        "Take up the turbulence penetration speed and accept small altitude deviations"
+      ],
+      "correct_answer": "Prendre la vitesse de pénétration en turbulence et accepter de petits écarts d’altitude",
+      "explanation": "La charge due à une rafale augmente avec la vitesse : on prend donc la vitesse de pénétration en turbulence. Une correction vive ajoute une charge de manœuvre à celle de la rafale : on tient l’assiette et on laisse l’altitude varier un peu. Garder la vitesse maximale expose aux rafales les plus fortes ; corriger chaque écart fait du pilote une source de charge.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "The load due to a gust increases with speed: the turbulence penetration speed is therefore taken up. A sharp correction adds a manoeuvre load to that of the gust: hold the attitude and let the altitude vary a little. Keeping the maximum speed exposes the structure to the strongest gust loads; correcting every deviation makes the pilot a source of load.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C03",
+      "concept_title": "Contraintes, déformations et charges",
+      "level": 3,
+      "question": "Un avion a un facteur de charge limite de 2,5 et le coefficient de sécurité habituel. Une ressource brutale atteint 3,2 g à la masse maximale. À quoi faut-il s’attendre pour la structure ?",
+      "question_en": "An aeroplane has a limit load factor of 2.5 and the usual factor of safety. An abrupt pull-up reaches 3.2 g at maximum mass. What should be expected for the structure?",
+      "options": [
+        "Une rupture attendue, car la charge ultime est dépassée",
+        "Une déformation permanente possible, sans rupture attendue",
+        "Une déformation purement élastique, sans contrôle à prévoir",
+        "Une rupture attendue, car la charge limite est dépassée"
+      ],
+      "options_en": [
+        "Expected failure, because the ultimate load is exceeded",
+        "Possible permanent deformation, without expected failure",
+        "Purely elastic deformation, with no check to be planned",
+        "Expected failure, because the limit load is exceeded"
+      ],
+      "correct_answer": "Une déformation permanente possible, sans rupture attendue",
+      "explanation": "La charge ultime correspond à 2,5 × 1,5 = 3,75 g. À 3,2 g, la charge limite est dépassée mais pas la charge ultime : l’avion ne devrait pas rompre, mais il peut rester déformé et doit être contrôlé. Croire la déformation élastique oublie que cette garantie s’arrête à la charge limite. Prévoir la rupture confond charge limite et charge ultime.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "The ultimate load corresponds to 2.5 × 1.5 = 3.75 g. At 3.2 g, the limit load is exceeded but the ultimate load is not: the aeroplane should not break, but it may remain deformed and must be checked. Believing the deformation to be elastic forgets that this guarantee stops at the limit load. Expecting failure confuses limit load with ultimate load.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.02.01.01",
+        "021.01.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.02.01.01, 021.01.02.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/X1EigYC9X5FP/an08_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 8, définitions"
+    },
+    {
+      "concept_id": "ATPL_021_101_C03",
+      "concept_title": "Contraintes, déformations et charges",
+      "level": 2,
+      "question": "Après un atterrissage très dur, le pilote inspecte l’avion et ne voit rien d’anormal. Quelle conclusion est juste ?",
+      "question_en": "After a very hard landing, the pilot inspects the aeroplane and sees nothing abnormal. Which conclusion is correct?",
+      "options": [
+        "Un dommage reste possible sous un aspect normal ; il faut un contrôle technique avant de repartir",
+        "Un dommage reste possible sous un aspect normal ; un vol en air calme permettra de le révéler",
+        "Un dommage est exclu, car il laisserait des plis visibles dans le revêtement près du train",
+        "Un dommage est exclu, car il aurait desserré des rivets et fendu la peinture aux emplantures"
+      ],
+      "options_en": [
+        "Damage remains possible despite a normal appearance; a technical check is needed before departing",
+        "Damage remains possible despite a normal appearance; a flight in calm air will reveal it",
+        "Damage is ruled out, because it would leave visible wrinkles in the skin near the gear",
+        "Damage is ruled out, because it would have loosened rivets and split the paint at the roots"
+      ],
+      "correct_answer": "Un dommage reste possible sous un aspect normal ; il faut un contrôle technique avant de repartir",
+      "explanation": "Les indices visuels d’une surcharge sont limités : une fissure peut être intérieure ou cachée sous la peinture. On inscrit donc l’atterrissage dur au compte rendu matériel et un mécanicien contrôle l’avion avant le vol suivant. Plis, rivets desserrés et peinture fendue sont de vrais indices, mais leur absence ne prouve rien. Voler pour vérifier ajoute des charges sur une pièce peut-être fissurée.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "The visual clues of an overload are limited: a crack may be internal or hidden under the paint. The hard landing is therefore entered in the technical log and an engineer checks the aeroplane before the next flight. Wrinkles, loose rivets and split paint are real clues, but their absence proves nothing. Flying to find out adds loads to a part that may be cracked.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C04",
+      "concept_title": "La corrosion",
+      "level": 1,
+      "question": "Pendant la visite prévol, un pilote voit des cloques de peinture et une poudre blanchâtre sur une tôle en alliage d’aluminium. Que révèlent-elles ?",
+      "question_en": "During the pre-flight inspection, a pilot sees paint blisters and a whitish powder on an aluminium-alloy sheet. What do they reveal?",
+      "options": [
+        "Un frottement de rivets desserrés",
+        "Une corrosion de fixations en acier",
+        "Une corrosion de la tôle elle-même",
+        "Une fissure de fatigue en progression"
+      ],
+      "options_en": [
+        "Rubbing of loose rivets",
+        "Corrosion of steel fasteners",
+        "Corrosion of the sheet itself",
+        "A growing fatigue crack"
+      ],
+      "correct_answer": "Une corrosion de la tôle elle-même",
+      "explanation": "L’aluminium corrodé donne une poudre blanche ou grise, dont le volume soulève la peinture en cloques. L’acier donnerait une rouille brun-rouge. Des rivets desserrés laissent des traînées sombres dans le sens de l’écoulement. Une fissure de fatigue se présente comme une ligne fine, sans poudre blanche.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Corroded aluminium produces a white or grey powder, whose volume lifts the paint into blisters. Steel would give red-brown rust. Loose rivets leave dark streaks in the direction of the airflow. A fatigue crack appears as a fine line, without white powder.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C04",
+      "concept_title": "La corrosion",
+      "level": 2,
+      "question": "Quelles situations augmentent le risque de corrosion d’une cellule métallique ?\n\n1. Un débordement de fluide de toilettes sous le plancher.\n2. Un stationnement prolongé en air froid et sec.\n3. Des trous de drainage maintenus dégagés.\n4. Une base en bord de mer sous climat chaud.\n\nLes affirmations exactes sont :",
+      "question_en": "Which situations increase the risk of corrosion of a metal airframe?\n\n1. A spill of toilet fluid under the floor.\n2. Prolonged parking in cold, dry air.\n3. Drain holes kept clear.\n4. A seaside base in a hot climate.\n\nThe correct statements are:",
+      "options": [
+        "1 et 4",
+        "1 et 3",
+        "2 et 4",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "1 and 3",
+        "2 and 4",
+        "2 and 3"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "La corrosion a besoin d’un liquide conducteur : le fluide des toilettes en est un, très agressif, et l’air marin chaud et humide dépose du sel. L’air froid et sec la ralentit au contraire. Des trous de drainage dégagés laissent sortir l’eau : c’est une protection, pas un risque.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Corrosion needs a conducting liquid: toilet fluid is one, and very aggressive, and warm humid sea air deposits salt. Cold, dry air slows it down instead. Clear drain holes let the water out: they are a protection, not a risk.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.03.01.02",
+        "021.01.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.02, 021.01.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C05",
+      "concept_title": "La fatigue",
+      "level": 3,
+      "question": "La figure en annexe donne le nombre de cycles avant rupture d’une pièce. Elle travaille à 120 N/mm², elle est corrodée, et on la remplace au quart de sa durée à rupture. À combien de cycles faut-il la remplacer ?\n\n![Annexe : courbes de fatigue d’une pièce](/illustrations/quiz-pro-021-101-f1.svg)",
+      "question_en": "The figure in the appendix gives the number of cycles to failure of a part. It works at 120 N/mm², it is corroded, and it is replaced at one quarter of its life to failure. At how many cycles must it be replaced?\n\n![Appendix: fatigue curves of a part](/illustrations/en/quiz-pro-021-101-f1.svg)",
+      "options": [
+        "120 000",
+        "30 000",
+        "10 000",
+        "40 000"
+      ],
+      "options_en": [
+        "120,000",
+        "30,000",
+        "10,000",
+        "40,000"
+      ],
+      "correct_answer": "10 000",
+      "explanation": "À 120 N/mm², la courbe de la pièce corrodée donne 40 000 cycles avant rupture. Le quart vaut 40 000 ÷ 4 = 10 000 cycles. Lire la courbe de la pièce saine donne 120 000, puis 30 000 après division. S’arrêter à 40 000 oublie le coefficient et amène la pièce jusqu’à la rupture.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "At 120 N/mm², the curve of the corroded part gives 40,000 cycles to failure. One quarter is 40,000 ÷ 4 = 10,000 cycles. Reading the curve of the sound part gives 120,000, then 30,000 after division. Stopping at 40,000 forgets the factor and takes the part all the way to failure.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "40000/4",
+        "value": 10000,
+        "tol": 500
+      }
+    },
+    {
+      "concept_id": "ATPL_021_101_C05",
+      "concept_title": "La fatigue",
+      "level": 2,
+      "question": "Deux avions pressurisés identiques totalisent 20 000 h de vol à des masses comparables. L’avion P a fait des étapes de 1 h, l’avion R des étapes de 8 h. Quelle cellule est la plus fatiguée ?",
+      "question_en": "Two identical pressurised aeroplanes have each flown 20,000 h at comparable masses. Aeroplane P flew 1 h sectors, aeroplane R 8 h sectors. Which airframe is the more fatigued?",
+      "options": [
+        "Celle de R, qui a passé bien plus de temps à la pression maximale",
+        "Celle de R, qui a subi bien plus de mises en pression et d’atterrissages",
+        "Celle de P, qui a passé bien plus de temps à la pression maximale",
+        "Celle de P, qui a subi bien plus de mises en pression et d’atterrissages"
+      ],
+      "options_en": [
+        "That of R, which has spent much more time at maximum pressure",
+        "That of R, which has undergone many more pressurisations and landings",
+        "That of P, which has spent much more time at maximum pressure",
+        "That of P, which has undergone many more pressurisations and landings"
+      ],
+      "correct_answer": "Celle de P, qui a subi bien plus de mises en pression et d’atterrissages",
+      "explanation": "La fatigue vient de la répétition des charges. En 20 000 h, P a fait environ 20 000 vols, R environ 2 500 : P a donc huit fois plus de cycles de pressurisation et d’atterrissages. R a bien passé plus de temps à pleine pression, mais une pression constante est une charge statique, qui compte peu en fatigue.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Fatigue comes from the repetition of loads. In 20,000 h, P has made about 20,000 flights and R about 2,500: P therefore has eight times more pressurisation cycles and landings. R has indeed spent more time at full pressure, but a constant pressure is a static load, which counts little in fatigue.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C06",
+      "concept_title": "Trois méthodes d’entretien",
+      "level": 2,
+      "question": "Un composant est mesuré toutes les 600 h. Il reste monté tant que son usure est dans les tolérances et il est déposé dans le cas contraire. De quelle méthode d’entretien s’agit-il ?",
+      "question_en": "A component is measured every 600 h. It stays fitted as long as its wear is within tolerance and is removed otherwise. Which maintenance method is this?",
+      "options": [
+        "La surveillance de l’état (condition monitoring)",
+        "L’entretien selon état (on-condition)",
+        "L’entretien à échéance fixe (hard-time)",
+        "L’entretien correctif, après la panne"
+      ],
+      "options_en": [
+        "Condition monitoring",
+        "On-condition maintenance",
+        "Hard-time maintenance",
+        "Corrective maintenance, after failure"
+      ],
+      "correct_answer": "L’entretien selon état (on-condition)",
+      "explanation": "C’est la mesure qui décide de la dépose, pas la date : l’entretien est selon état. L’intervalle de 600 h fait penser à une échéance fixe, mais il fixe un contrôle et non un remplacement. La surveillance de l’état analyse les données de la flotte sans contrôle périodique de chaque élément. L’entretien correctif attendrait la panne.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "It is the measurement that decides on removal, not the date: maintenance is on condition. The 600 h interval suggests a hard time, but it sets a check and not a replacement. Condition monitoring analyses fleet data without a periodic check of each item. Corrective maintenance would wait for the failure.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_101_C06",
+      "concept_title": "Trois méthodes d’entretien",
+      "level": 1,
+      "question": "Quel principe définit la surveillance de l’état (condition monitoring) d’un équipement ?",
+      "question_en": "Which principle defines the condition monitoring of an item of equipment?",
+      "options": [
+        "Analyser en continu les données recueillies sur chaque équipement de la flotte",
+        "Réviser chaque équipement à une date prévue, avec ou sans défaut constaté",
+        "Comparer chaque équipement à une norme lors de visites à intervalles réguliers",
+        "Déposer chaque équipement à une limite d’heures, sans tenir compte de l’usure"
+      ],
+      "options_en": [
+        "Continuously analysing the data collected on each item across the fleet",
+        "Overhauling each item on a planned date, with or without a defect found",
+        "Comparing each item with a standard during checks at regular intervals",
+        "Removing each item at a limit in hours, without taking wear into account"
+      ],
+      "correct_answer": "Analyser en continu les données recueillies sur chaque équipement de la flotte",
+      "explanation": "La surveillance de l’état n’impose ni limite de vie ni contrôle périodique : on analyse les données d’exploitation de toute la flotte et on agit quand une tendance apparaît. Déposer à une limite d’heures ou réviser à date prévue relève de l’échéance fixe. Comparer à une norme lors de visites régulières est l’entretien selon état.\n\n![Trois colonnes : durée de vie sûre, sécurité intégrée, tolérance aux dommages](/illustrations/pro-021-101.svg)",
+      "explanation_en": "Condition monitoring sets neither a life limit nor a periodic check: the operating data of the whole fleet are analysed and action is taken when a trend appears. Removing at a limit in hours or overhauling on a planned date is hard time. Comparing with a standard during regular checks is on-condition maintenance.\n\n![Three columns: safe life, fail-safe, damage-tolerant](/illustrations/en/pro-021-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-101-f1.svg",
+      "alt": "Annexe : courbes de fatigue d’une pièce",
+      "alt_en": "Appendix: fatigue curves of a part",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Cycles avant rupture (milliers)",
+          "label_en": "Cycles to failure (thousands)",
+          "min": 0,
+          "max": 200,
+          "step": 20
+        },
+        "y": {
+          "label": "Contrainte (N/mm²)",
+          "label_en": "Stress (N/mm²)",
+          "min": 0,
+          "max": 280,
+          "step": 40
+        },
+        "curves": [
+          {
+            "label": "Pièce saine",
+            "label_en": "Sound part",
+            "pts": [
+              [
+                8.0,
+                260
+              ],
+              [
+                10.6,
+                240
+              ],
+              [
+                14.4,
+                220
+              ],
+              [
+                20.1,
+                200
+              ],
+              [
+                29.0,
+                180
+              ],
+              [
+                35.5,
+                170
+              ],
+              [
+                43.8,
+                160
+              ],
+              [
+                55.0,
+                150
+              ],
+              [
+                70.0,
+                140
+              ],
+              [
+                90.7,
+                130
+              ],
+              [
+                120.0,
+                120
+              ],
+              [
+                162.7,
+                110
+              ]
+            ]
+          },
+          {
+            "label": "Pièce corrodée",
+            "label_en": "Corroded part",
+            "pts": [
+              [
+                2.7,
+                260
+              ],
+              [
+                3.5,
+                240
+              ],
+              [
+                4.8,
+                220
+              ],
+              [
+                6.7,
+                200
+              ],
+              [
+                9.7,
+                180
+              ],
+              [
+                11.8,
+                170
+              ],
+              [
+                14.6,
+                160
+              ],
+              [
+                18.3,
+                150
+              ],
+              [
+                23.3,
+                140
+              ],
+              [
+                30.2,
+                130
+              ],
+              [
+                40.0,
+                120
+              ],
+              [
+                54.2,
+                110
+              ],
+              [
+                75.7,
+                100
+              ],
+              [
+                90.6,
+                95
+              ],
+              [
+                109.5,
+                90
+              ],
+              [
+                133.7,
+                85
+              ],
+              [
+                165.3,
+                80
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

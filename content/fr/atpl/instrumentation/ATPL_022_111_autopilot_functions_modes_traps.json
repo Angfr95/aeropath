@@ -1,0 +1,919 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_111",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Pilote automatique : fonctions, modes et pièges",
+    "chapter_title_en": "Autopilot: functions, modes and traps",
+    "learning_objective": "Distinguer mode armé et mode engagé, prévoir les réversions, et reprendre la main à temps quand l’automatisme se trompe.",
+    "learning_objective_en": "Tell an armed mode from an engaged one, anticipate reversions, and take over in time when automation goes wrong.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 11,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-111.svg",
+      "alt": "Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions",
+      "alt_en": "View from above of an aeroplane joining a runway course, with the modes at three positions",
+      "title": "Armé, puis engagé",
+      "title_en": "Armed, then engaged",
+      "subtitle": "Comment un mode remplace un autre à l’arrivée sur un ILS",
+      "subtitle_en": "How one mode replaces another when joining an ILS"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_111_C01",
+      "title": "À quoi sert un système automatique de vol",
+      "title_en": "What an automatic flight system is for",
+      "content": "![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)\n\nEn IFR, le même pilote doit tenir son avion, naviguer, parler et surveiller ses systèmes. Le **système de commande automatique de vol** (AFCS, automatic flight control system) prend en charge une partie de ce travail. Il réunit le pilote automatique, le directeur de vol et, selon l’avion, la compensation, l’amortisseur de lacet ou l’automanette.\n\n### Deux buts\n- **Améliorer les commandes de vol** : amortir les oscillations, compenser, tenir l’avion plus précisément qu’une main humaine.\n- **Réduire la charge de travail** : le pilote garde de l’attention pour la navigation, la radio et la surveillance.\n\nRéduire la charge ne supprime pas la surveillance : l’automatisme exécute ce qu’on lui a demandé, même si la demande est fausse.\n\n### Deux fonctions\n- Le **pilotage** (aircraft control) stabilise l’avion **autour de son centre de gravité** (CG). Il tient une assiette ou une inclinaison, et corrige une rafale. Il agit vite, plusieurs fois par seconde.\n- Le **guidage** (aircraft guidance) conduit la **trajectoire** : cap, altitude, axe radio, plan de vol. Il calcule l’assiette et l’inclinaison nécessaires, puis les demande à la fonction de pilotage.\n\nExemple : l’avion doit rejoindre 5 000 ft. Le guidage calcule « assiette +4° » ; le pilotage braque la profondeur pour obtenir +4° et les garder malgré la turbulence.\n\n**À retenir**\n\n- Pilotage : l’attitude autour du CG. Guidage : la trajectoire.\n- Le guidage commande, le pilotage exécute.\n- Moins de charge de travail, mais autant de surveillance.",
+      "content_en": "![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)\n\nIn IFR, the same pilot has to hold the aeroplane, navigate, talk and monitor the systems. The **automatic flight control system** (AFCS) takes over part of this work. It brings together the autopilot, the flight director and, depending on the aeroplane, trim, yaw damper or autothrottle.\n\n### Two purposes\n- **Enhancing the flight controls**: damping oscillations, trimming, holding the aeroplane more accurately than a human hand.\n- **Reducing workload**: the pilot keeps some attention for navigation, radio and monitoring.\n\nReducing workload does not remove monitoring: automation carries out what it was asked to do, even if the request is wrong.\n\n### Two functions\n- **Aircraft control** stabilises the aeroplane **around its centre of gravity** (CG). It holds a pitch attitude or a bank angle, and corrects a gust. It acts quickly, several times per second.\n- **Aircraft guidance** steers the **flight path**: heading, altitude, radio course, flight plan. It computes the pitch and bank needed, then asks the control function for them.\n\nExample: the aeroplane must reach 5,000 ft. Guidance computes “pitch +4°”; control moves the elevator to obtain +4° and keep it despite turbulence.\n\n**Key points**\n\n- Control: attitude around the CG. Guidance: flight path.\n- Guidance commands, control carries out.\n- Less workload, but just as much monitoring.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.01.01.01",
+        "022.06.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.01, 022.06.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_111_C02",
+      "title": "Reprendre la main un instant ; un ou deux pilotes automatiques",
+      "title_en": "Taking over for a moment; one or two autopilots",
+      "content": "Éviter un nuage isolé ou corriger une route ne demande pas toujours de tout débrayer. Encore faut-il savoir qui tient les gouvernes.\n\n### TCS et CWS\nAvec le **TCS** (touch control steering), le pilote garde un bouton du volant **enfoncé**.\n- Le pilote automatique (PA, AP) **reste engagé**, mais ses servocommandes sont **désaccouplées** des gouvernes.\n- Le pilote manœuvre à la main tant que le bouton est enfoncé.\n- Au relâchement, les servocommandes se réaccouplent et le PA **reprend le ou les modes engagés avant**.\n\nAvec le **CWS** (control wheel steering), il n’y a pas de désaccouplement : le volant devient un organe de commande du PA. Les efforts du pilote passent **par le calculateur et les servocommandes**.\n\n| | TCS | CWS |\n|---|---|---|\n| Qui meut les gouvernes | le pilote | les servocommandes du PA |\n| Durée | tant que le bouton est enfoncé | tant que le mode est engagé |\n| Ensuite | retour aux modes précédents | selon l’avion, l’attitude laissée par le pilote est gardée |\n\nExemple : PA en mode cap (HDG), cap affiché 090°. Le pilote enfonce le bouton TCS, tourne à 120° pour éviter un cumulus, puis relâche. Le PA ramène l’avion au cap 090°.\n\n### Un seul PA à la fois\nUn avion de transport a deux ou trois PA. Un seul peut être engagé : deux calculateurs actifs sur les mêmes gouvernes pourraient se contredire. **Exception : l’approche.** Quand le mode approche (APP) est armé, un deuxième PA peut être engagé. Les PA se surveillent l’un l’autre ; si l’un tombe en panne près du sol, l’autre continue l’atterrissage automatique. Le système est dit **fail-operational** : il reste opérationnel après une panne.\n\n**À retenir**\n\n- TCS : PA engagé, servocommandes désaccouplées, retour aux modes précédents.\n- CWS : le pilote commande à travers le PA.\n- Deux PA ensemble : en approche, pour l’atterrissage automatique.",
+      "content_en": "Avoiding an isolated cloud or adjusting a track does not always mean disconnecting everything. But you must know who is holding the control surfaces.\n\n### TCS and CWS\nWith **TCS** (touch control steering), the pilot keeps a button on the control wheel **pressed**.\n- The autopilot (AP) **remains engaged**, but its servos are **disconnected** from the control surfaces.\n- The pilot manoeuvres by hand as long as the button is pressed.\n- On release, the servos reconnect and the AP **returns to the previously engaged mode or modes**.\n\nWith **CWS** (control wheel steering), nothing is disconnected: the wheel becomes an input device of the AP. The pilot’s forces go **through the computer and the servos**.\n\n| | TCS | CWS |\n|---|---|---|\n| Who moves the surfaces | the pilot | the AP servos |\n| Duration | as long as the button is pressed | as long as the mode is engaged |\n| Afterwards | return to the previous modes | depending on the aeroplane, the attitude left by the pilot is kept |\n\nExample: AP in heading mode (HDG), selected heading 090°. The pilot presses the TCS button, turns to 120° to avoid a cumulus, then releases it. The AP brings the aeroplane back to heading 090°.\n\n### One AP at a time\nA transport aeroplane has two or three APs. Only one can be engaged: two computers acting on the same surfaces could contradict each other. **Exception: the approach.** When approach mode (APP) is armed, a second AP can be engaged. The APs monitor each other; if one fails close to the ground, the other continues the automatic landing. The system is said to be **fail-operational**: it stays operational after a failure.\n\n**Key points**\n\n- TCS: AP engaged, servos disconnected, return to the previous modes.\n- CWS: the pilot commands through the AP.\n- Two APs together: on approach, for the automatic landing.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.14",
+        "022.06.02.01.15"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.14, 022.06.02.01.15"
+    },
+    {
+      "concept_id": "ATPL_022_111_C03",
+      "title": "Mode armé, mode engagé, et trois phases",
+      "title_en": "Armed mode, engaged mode, and three phases",
+      "content": "Beaucoup d’écarts d’altitude ou d’axe viennent d’une seule confusion : croire que l’avion suit déjà un mode qui n’est qu’en attente.\n\n### Les modes utiles\nModes latéraux : **HDG** (cap affiché), **NAV ou LNAV** (route du système de gestion du vol), **LOC** (axe du radiophare d’alignement). Modes verticaux : **V/S** (vitesse verticale choisie), **FPA** (pente choisie), **ALT** (maintien d’altitude), **G/S** (alignement de descente de l’ILS). **APP** arme à la fois LOC et G/S.\n\n### Armé ou engagé\n- Un mode **engagé** (engaged, active) **guide** l’avion maintenant. Un seul par axe.\n- Un mode **armé** (armed) **attend**. Il ne guide rien.\n- Tous les modes n’ont pas d’état armé : HDG ou V/S s’engagent dès qu’on les choisit.\n- Un mode ne s’arme que si certaines conditions sont remplies, par exemple un ILS réglé.\n- Il s’engage **tout seul** quand ses conditions d’engagement sont réunies, et **remplace** alors le mode engagé jusque-là.\n\nExemple : en palier à 3 000 ft, cap d’interception de l’ILS. HDG et ALT sont engagés, LOC et G/S armés. Près de l’axe, LOC remplace HDG. Plus tard, quand l’avion rejoint l’alignement de descente, G/S remplace ALT.\n\n### Les trois phases\n1. **Phase initiale** : l’assiette change pour créer la nouvelle trajectoire. Le système choisit une vitesse de rapprochement selon l’écart entre la valeur actuelle et la nouvelle.\n2. **Capture** : l’avion suit une évolution programmée de sa trajectoire, pour arriver sur la valeur sans la dépasser ni s’arrêter avant. Pour l’altitude, le mode s’appelle souvent ALT ACQ, ou « ALT étoile » chez certains constructeurs.\n3. **Maintien** (tracking, hold) : la valeur est tenue jusqu’à une nouvelle demande.\n\nLa capture commence d’autant **plus tôt** que le rapprochement est **rapide** : à +2 500 ft/min, il faut bien plus de hauteur pour arrondir qu’à +500 ft/min.\n\n**À retenir**\n\n- Engagé : guide. Armé : attend, puis remplace.\n- Rejoindre, capturer, maintenir.\n- Plus on arrive vite, plus la capture commence tôt.",
+      "content_en": "Many altitude or course deviations come from a single confusion: believing that the aeroplane is already following a mode that is only waiting.\n\n### The useful modes\nLateral modes: **HDG** (selected heading), **NAV or LNAV** (route of the flight management system), **LOC** (localiser course). Vertical modes: **V/S** (selected vertical speed), **FPA** (selected flight path angle), **ALT** (altitude hold), **G/S** (ILS glide slope). **APP** arms both LOC and G/S.\n\n### Armed or engaged\n- An **engaged** (active) mode **guides** the aeroplane now. Only one per axis.\n- An **armed** mode **waits**. It guides nothing.\n- Not all modes have an armed state: HDG or V/S engage as soon as they are selected.\n- A mode arms only if certain criteria are met, for example an ILS tuned.\n- It engages **by itself** when its engagement criteria are met, and then **replaces** the mode engaged until then.\n\nExample: level at 3,000 ft, on an ILS intercept heading. HDG and ALT are engaged, LOC and G/S armed. Near the course, LOC replaces HDG. Later, when the aeroplane reaches the glide slope, G/S replaces ALT.\n\n### The three phases\n1. **Initial phase**: the attitude changes to create the new flight path. The system chooses a rate of closure according to the difference between the present value and the new one.\n2. **Capture**: the aeroplane follows a programmed change of flight path, to arrive at the value without overshooting or undershooting. For altitude, the mode is often called ALT ACQ, or “ALT star” with some manufacturers.\n3. **Tracking or hold**: the value is held until a new request.\n\nThe **faster** the closure, the **earlier** the capture begins: at +2,500 ft/min, far more height is needed to round out than at +500 ft/min.\n\n**Key points**\n\n- Engaged: guides. Armed: waits, then replaces.\n- Join, capture, hold.\n- The faster you arrive, the earlier the capture begins.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.16",
+        "022.06.02.01.17"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.16, 022.06.02.01.17"
+    },
+    {
+      "concept_id": "ATPL_022_111_C04",
+      "title": "Réversions de mode et pièges classiques",
+      "title_en": "Mode reversions and classic traps",
+      "content": "Un mode peut changer sans que personne ait touché un bouton. Celui qui ne l’a pas vu surveille un avion qui n’existe plus.\n\n### La réversion automatique\nUne **réversion** (mode reversion) est le passage automatique à un autre mode, souvent plus simple, parce que le mode en cours ne peut pas continuer. Trois cas typiques :\n- **Plus de données** : en NAV, le plan de vol comporte une discontinuité (un trou entre deux points). Le système revient à un mode de base, en général le maintien du cap ou de la route du moment.\n- **Paramètre changé pendant la capture** : en ALT ACQ, le pilote affiche une autre altitude. La capture est abandonnée et le mode vertical devient souvent V/S, à la vitesse verticale du moment. Si la nouvelle altitude n’est pas dans le sens du mouvement, l’avion **s’en éloigne** sans plus rien capturer.\n- **Protection** : une vitesse verticale excessive fait chuter la vitesse, et la protection de domaine du PA change de mode pour la sauver.\n\n### V/S et FPA : la vitesse n’est pas protégée\nEn V/S ou en FPA, l’assiette sert à tenir la **trajectoire verticale**. La vitesse ne dépend plus que de la poussée.\n- **En montée**, une V/S trop forte dépasse ce que les moteurs peuvent fournir : la **vitesse chute**, vers le décrochage.\n- **En descente**, une V/S trop forte fait **augmenter** la vitesse, même au ralenti, vers la vitesse maximale.\n\nRemède : réduire la V/S, ou choisir un mode où l’assiette tient la vitesse.\n\n### Armer LOC ou APP trop tôt\nLe signal d’un ILS n’est garanti que dans une zone protégée. Pour l’alignement de piste : jusqu’à **25 NM à ±10°** de l’axe et **17 NM entre 10° et 35°** (limites parfois réduites). Pour l’alignement de descente : ±8°, jusqu’à 10 NM. Dehors, le récepteur peut trouver un **faux axe** ou un faux alignement de descente, plus raide. Un PA armé le capture : virage ou descente intempestifs. On arme donc dans la zone protégée, autorisé à l’approche, en vérifiant avec une autre source.\n\nAutre piège : si l’avion est **au-dessus** de l’alignement de descente, en palier, il s’en éloigne et G/S reste armé sans jamais s’engager.\n\n**À retenir**\n\n- Réversion : le système change de mode de lui-même.\n- V/S excessive : vitesse perdue en montée, excessive en descente.\n- LOC et APP s’arment dans la zone protégée de l’ILS.",
+      "content_en": "A mode can change without anyone touching a button. A pilot who missed it is monitoring an aeroplane that no longer exists.\n\n### Automatic reversion\nA **mode reversion** is the automatic change to another mode, often a simpler one, because the current mode cannot continue. Three typical cases:\n- **No more data**: in NAV, the flight plan contains a discontinuity (a gap between two points). The system goes back to a basic mode, usually holding the present heading or track.\n- **Parameter changed during capture**: in ALT ACQ, the pilot selects another altitude. The capture is abandoned and the vertical mode often becomes V/S, at the present vertical speed. If the new altitude is not in the direction of movement, the aeroplane **moves away** from it and captures nothing.\n- **Protection**: an excessive vertical speed makes airspeed fall, and the AP envelope protection changes mode to save it.\n\n### V/S and FPA: speed is not protected\nIn V/S or FPA, pitch is used to hold the **vertical path**. Airspeed then depends on thrust alone.\n- **In the climb**, an excessive V/S asks for more than the engines can give: **airspeed falls**, towards the stall.\n- **In the descent**, an excessive V/S makes airspeed **increase**, even at idle, towards the maximum speed.\n\nRemedy: reduce the V/S, or select a mode where pitch holds the airspeed.\n\n### Arming LOC or APP too early\nAn ILS signal is guaranteed only inside a protected area. For the localiser: out to **25 NM within ±10°** of the course and **17 NM between 10° and 35°** (limits sometimes reduced). For the glide slope: ±8°, out to 10 NM. Outside, the receiver may find a **false course** or a false, steeper glide slope. An armed AP captures it: an untimely turn or descent. So arm inside the protected area, when cleared for the approach, checking with another source.\n\nAnother trap: if the aeroplane is **above** the glide slope, in level flight, it moves away from it and G/S stays armed without ever engaging.\n\n**Key points**\n\n- Reversion: the system changes mode by itself.\n- Excessive V/S: airspeed lost in the climb, excessive in the descent.\n- LOC and APP are armed inside the protected area of the ILS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.18",
+        "022.06.02.01.19"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.18, 022.06.02.01.19"
+    },
+    {
+      "concept_id": "ATPL_022_111_C05",
+      "title": "Quand un autre système tombe en panne",
+      "title_en": "When another system fails",
+      "content": "Le PA ne voit pas dehors. Il croit ce que lui disent les autres systèmes : si l’un d’eux se tait, le PA s’arrête ; si l’un d’eux ment, le PA obéit au mensonge.\n\n### Donnée absente\nLe PA a besoin d’une assiette, d’un cap, d’une vitesse, d’une altitude, d’énergie électrique et souvent hydraulique. La perte d’une centrale d’attitude ou de la centrale aérodynamique, un désaccord entre deux centrales, ou des anémomètres givrés peuvent :\n- faire débrayer le PA ;\n- lui retirer certains modes, par exemple l’approche ;\n- empêcher son engagement.\n\nIci, le pilote est prévenu.\n\n### Donnée fausse\nLe cas dangereux est la donnée **fausse mais plausible**, que rien ne signale. Exemples :\n- un **radioaltimètre** bloqué près de zéro en approche : l’automanette peut réduire la poussée comme pour l’arrondi, à plusieurs centaines de pieds, et la vitesse s’effondre ;\n- une prise statique bouchée : en montée, l’altitude affichée ne change plus et la capture n’a jamais lieu ;\n- une erreur de cap ou de position : l’avion suit, très précisément, une route fausse.\n\n### Que faire\nSurveiller en permanence assiette, poussée, vitesse et trajectoire, et comparer les sources. Au premier comportement anormal, intervenir **vite** : débrayer l’automatisme concerné, tenir une assiette et une poussée connues, puis chercher la cause. Attendre que le PA « se rattrape » laisse l’écart grandir et l’énergie partir. Quand la vitesse est douteuse, un PA que l’on réengage se servirait des mêmes données fausses.\n\n**À retenir**\n\n- Donnée absente : le PA débraye ou perd des modes.\n- Donnée fausse : le PA continue, sans alarme, vers une situation dangereuse.\n- D’abord assiette et poussée, ensuite le diagnostic.",
+      "content_en": "The AP does not see outside. It believes what other systems tell it: if one of them falls silent, the AP stops; if one of them lies, the AP obeys the lie.\n\n### Missing data\nThe AP needs attitude, heading, airspeed, altitude, electrical power and often hydraulic power. The loss of an attitude source or of the air data computer, a disagreement between two computers, or iced-up pitot probes may:\n- make the AP disconnect;\n- remove some of its modes, for example approach;\n- prevent it from engaging.\n\nHere, the pilot is warned.\n\n### Wrong data\nThe dangerous case is data that are **wrong but plausible**, with no flag. Examples:\n- a **radio altimeter** stuck near zero on approach: the autothrottle may reduce thrust as if for the flare, several hundred feet up, and airspeed collapses;\n- a blocked static port: in the climb, the displayed altitude no longer changes and the capture never takes place;\n- a heading or position error: the aeroplane follows, very accurately, a wrong track.\n\n### What to do\nMonitor attitude, thrust, airspeed and flight path at all times, and compare sources. At the first abnormal behaviour, act **promptly**: disconnect the automation concerned, hold a known attitude and thrust, then look for the cause. Waiting for the AP to “sort itself out” lets the deviation grow and the energy go. When airspeed is unreliable, an AP that is re-engaged would use the same wrong data.\n\n**Key points**\n\n- Missing data: the AP disconnects or loses modes.\n- Wrong data: the AP carries on, with no warning, towards a dangerous situation.\n- First attitude and thrust, then the diagnosis.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.20"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.20"
+    },
+    {
+      "concept_id": "ATPL_022_111_C06",
+      "title": "Débrayer le pilote automatique ; avion à compensateur manuel",
+      "title_en": "Disconnecting the autopilot; aeroplane with manual trim",
+      "content": "Le débrayage est un transfert de commandes : à la seconde où le PA s’arrête, quelqu’un doit tenir l’avion.\n\n### Débrayer proprement\nMains sur le volant et pieds au palonnier, vérifier l’assiette, la poussée, la compensation et les modes. Annoncer. Appuyer sur le **bouton de débrayage** du volant, sentir les efforts, arrêter l’alarme par une seconde pression.\n\n### Pourquoi deux alarmes à la fois\nL’alarme est **sonore et visuelle** : un pilote qui regarde dehors ou lit une carte peut manquer un voyant, un pilote surchargé peut ne plus entendre un son. Le pire serait que personne ne pilote.\n- Débrayage **voulu**, avec le bouton prévu : alarme **temporaire**.\n- Débrayage **non voulu**, ou obtenu autrement (force sur le volant, action sur le compensateur, coupure de l’alimentation) : alarme **continue**, jusqu’à ce que le pilote l’acquitte.\n\n### Avion à compensateur manuel\nCertains avions légers ont un PA qui ne sait pas compenser : un message demande au pilote de le faire.\n- Le PA peut **refuser de s’engager** si l’avion n’est pas compensé.\n- Quand on débraye, l’avion est **normalement compensé**, si les demandes de compensation ont été suivies.\n- Tourner soi-même le volant de compensation, PA engagé et sans qu’il le demande, conduit en général au **débrayage**, avec un avion **décompensé** : l’effort arrive d’un coup dans les mains du pilote.\n\nLa servocommande se bat en effet contre le nouveau réglage : elle masque l’effort jusqu’au moment où elle lâche.\n\n**À retenir**\n\n- Débrayage voulu : alarme brève. Non voulu : alarme continue.\n- Sonore et visuelle, pour être perçue à coup sûr.\n- Ne pas toucher au compensateur manuel sans demande du PA.",
+      "content_en": "Disconnecting is a transfer of controls: the second the AP stops, someone must be holding the aeroplane.\n\n### Disconnecting properly\nHands on the wheel and feet on the rudder pedals, check attitude, thrust, trim and modes. Announce it. Press the **disconnect button** on the wheel, feel the forces, cancel the warning with a second press.\n\n### Why two warnings at once\nThe warning is **aural and visual**: a pilot who is looking outside or reading a chart may miss a light, an overloaded pilot may no longer hear a sound. The worst case would be nobody flying.\n- **Intended** disconnection, using the designed button: **temporary** warning.\n- **Unintended** disconnection, or one obtained in another way (force on the wheel, use of the trim, power cut): **continuous** warning, until the pilot acknowledges it.\n\n### Aeroplane with manual trim\nSome light aeroplanes have an AP that cannot trim: a message asks the pilot to do it.\n- The AP may **refuse to engage** if the aeroplane is not in trim.\n- When it is disconnected, the aeroplane is **normally in trim**, if the trim requests were followed.\n- Turning the trim wheel yourself, with the AP engaged and without its asking, normally leads to **disconnection**, with an aeroplane **out of trim**: the force arrives all at once in the pilot’s hands.\n\nThe servo is in fact fighting the new setting: it hides the force until the moment it lets go.\n\n**Key points**\n\n- Intended disconnection: brief warning. Unintended: continuous warning.\n- Aural and visual, so that it is certain to be noticed.\n- Do not touch the manual trim unless the AP asks for it.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.21",
+        "022.06.02.01.22"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.21, 022.06.02.01.22"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_111_C01",
+      "concept_title": "À quoi sert un système automatique de vol",
+      "level": 1,
+      "question": "Quels sont les deux buts d’un système de commande automatique de vol (AFCS) ?",
+      "question_en": "What are the two purposes of an automatic flight control system (AFCS)?",
+      "options": [
+        "améliorer les commandes de vol et réduire la charge de travail",
+        "augmenter la poussée disponible et réduire la charge de travail",
+        "améliorer les commandes de vol et dispenser de la surveillance",
+        "augmenter la poussée disponible et dispenser de la surveillance"
+      ],
+      "options_en": [
+        "to enhance the flight controls and reduce pilot workload",
+        "to increase the available thrust and reduce pilot workload",
+        "to enhance the flight controls and remove the need for monitoring",
+        "to increase the available thrust and remove the need for monitoring"
+      ],
+      "correct_answer": "améliorer les commandes de vol et réduire la charge de travail",
+      "explanation": "L’AFCS tient l’avion avec plus de précision, amortit ses mouvements et libère de l’attention pour la navigation et la radio. La surveillance, elle, reste entière : le système exécute aussi bien une consigne fausse qu’une consigne juste. Il peut gérer la poussée, mais il n’en crée pas : la poussée disponible dépend des moteurs et de l’air.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The AFCS holds the aeroplane more accurately, damps its motion and frees attention for navigation and radio. Monitoring remains complete: the system carries out a wrong instruction as well as a correct one. It can manage thrust, but it does not create any: the available thrust depends on the engines and the air.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C01",
+      "concept_title": "À quoi sert un système automatique de vol",
+      "level": 1,
+      "question": "Un système automatique de vol assure le pilotage (aircraft control) et le guidage (aircraft guidance). Laquelle de ces actions relève du pilotage ?",
+      "question_en": "An automatic flight system provides aircraft control and aircraft guidance. Which of these actions belongs to aircraft control?",
+      "options": [
+        "redresser l’inclinaison après une rafale",
+        "rejoindre puis suivre l’axe d’un VOR",
+        "tourner au passage d’un point de route",
+        "capturer puis tenir le niveau affiché"
+      ],
+      "options_en": [
+        "restoring the bank angle after a gust",
+        "joining then following a VOR course",
+        "turning on passing a waypoint",
+        "capturing then holding the selected level"
+      ],
+      "correct_answer": "redresser l’inclinaison après une rafale",
+      "explanation": "Le pilotage stabilise l’avion autour de son centre de gravité : il tient l’assiette et l’inclinaison malgré les perturbations. Suivre un axe, tenir un niveau ou tourner sur un point concernent la trajectoire : c’est le guidage. Le guidage calcule l’attitude nécessaire et la demande à la fonction de pilotage, d’où la confusion fréquente entre les deux.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "Aircraft control stabilises the aeroplane around its centre of gravity: it holds pitch and bank despite disturbances. Following a course, holding a level or turning at a waypoint concern the flight path: that is guidance. Guidance computes the attitude needed and asks the control function for it, hence the frequent confusion between the two.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C02",
+      "concept_title": "Reprendre la main un instant ; un ou deux pilotes automatiques",
+      "level": 2,
+      "question": "Pilote automatique en mode HDG, cap affiché 240° : le pilote maintient le bouton TCS (touch control steering) enfoncé, tourne au cap 270°, puis relâche le bouton. Que se passe-t-il ?",
+      "question_en": "With the autopilot in HDG mode, selected heading 240°, the pilot keeps the TCS (touch control steering) button pressed, turns to heading 270°, then releases the button. What happens?",
+      "options": [
+        "le pilote automatique, resté engagé, maintient le nouveau cap 270°",
+        "le pilote automatique, débrayé, doit être réengagé pour tenir 270°",
+        "le pilote automatique, resté engagé, ramène l’avion au cap 240°",
+        "le pilote automatique, débrayé, doit être réengagé pour revenir à 240°"
+      ],
+      "options_en": [
+        "the autopilot, still engaged, holds the new heading 270°",
+        "the autopilot, disconnected, must be re-engaged to hold 270°",
+        "the autopilot, still engaged, brings the aeroplane back to heading 240°",
+        "the autopilot, disconnected, must be re-engaged to return to 240°"
+      ],
+      "correct_answer": "le pilote automatique, resté engagé, ramène l’avion au cap 240°",
+      "explanation": "Le TCS désaccouple les servocommandes tant que le bouton est enfoncé, sans débrayer le pilote automatique. Au relâchement, elles se réaccouplent et le mode précédent reprend : HDG, avec sa consigne inchangée de 240°. Garder l’attitude ou le cap laissé par le pilote est plutôt un comportement du CWS. Pour rester au cap 270°, il fallait changer le cap affiché.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "TCS disconnects the servos as long as the button is pressed, without disconnecting the autopilot. On release, they reconnect and the previous mode resumes: HDG, with its unchanged target of 240°. Keeping the attitude or heading left by the pilot is rather a feature of CWS. To stay on heading 270°, the selected heading had to be changed.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C02",
+      "concept_title": "Reprendre la main un instant ; un ou deux pilotes automatiques",
+      "level": 2,
+      "question": "Sur un avion de transport, dans quel cas deux pilotes automatiques peuvent-ils être engagés en même temps, et pourquoi ?",
+      "question_en": "On a transport aeroplane, in which case can two autopilots be engaged at the same time, and why?",
+      "options": [
+        "approche armée : si l’un tombe en panne, l’autre poursuit l’atterrissage",
+        "approche armée : chaque pilote dispose ainsi de son propre système",
+        "croisière RVSM : si l’un tombe en panne, l’autre maintient le niveau",
+        "croisière RVSM : la moyenne des deux donne une altitude plus précise"
+      ],
+      "options_en": [
+        "approach armed: if one fails, the other continues the landing",
+        "approach armed: each pilot thus has a separate system to use",
+        "RVSM cruise: if one fails, the other maintains the level",
+        "RVSM cruise: averaging the two gives a more accurate altitude"
+      ],
+      "correct_answer": "approche armée : si l’un tombe en panne, l’autre poursuit l’atterrissage",
+      "explanation": "Deux calculateurs actifs sur les mêmes gouvernes pourraient se contredire : un seul est donc engagé en temps normal. L’exception est l’approche armée, en vue d’un atterrissage automatique qui supporte une panne (fail-operational). En croisière, même en espace RVSM, un seul est engagé ; l’autre reste disponible. Les pilotes ne se partagent pas les systèmes.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "Two computers acting on the same surfaces could contradict each other: only one is therefore normally engaged. The exception is when approach is armed, for an automatic landing that can withstand a failure (fail-operational). In the cruise, even in RVSM airspace, only one is engaged; the other remains available. The pilots do not share the systems out between them.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C03",
+      "concept_title": "Mode armé, mode engagé, et trois phases",
+      "level": 2,
+      "question": "Sur l’écran en annexe, la ligne du haut des annonces de modes montre les modes engagés, celle du bas les modes armés. Que fait l’avion en ce moment ?\n\n![Annexe : écran de vol principal, avec les annonces de modes en haut](/illustrations/quiz-pro-022-111-f1.svg)",
+      "question_en": "On the display in the appendix, the top line of the mode annunciations shows the engaged modes, the bottom line the armed modes. What is the aeroplane doing now?\n\n![Appendix: primary flight display, with the mode annunciations at the top](/illustrations/en/quiz-pro-022-111-f1.svg)",
+      "options": [
+        "il suit l’axe du LOC et descend sur le G/S",
+        "il suit le cap affiché et descend sur le G/S",
+        "il suit l’axe du LOC et maintient son altitude",
+        "il suit le cap affiché et maintient son altitude"
+      ],
+      "options_en": [
+        "it follows the localiser course and descends on the G/S",
+        "it follows the selected heading and descends on the G/S",
+        "it follows the localiser course and holds its altitude",
+        "it follows the selected heading and holds its altitude"
+      ],
+      "correct_answer": "il suit le cap affiché et maintient son altitude",
+      "explanation": "Seuls les modes engagés guident : HDG tient le cap affiché et ALT maintient l’altitude. LOC et G/S sont armés, ils attendent. LOC remplacera HDG près de l’axe, puis G/S remplacera ALT quand l’avion rejoindra l’alignement de descente. Croire que l’avion suit déjà le LOC parce que son nom est affiché est l’erreur à éviter.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "Only engaged modes guide: HDG holds the selected heading and ALT holds the altitude. LOC and G/S are armed, they are waiting. LOC will replace HDG near the course, then G/S will replace ALT when the aeroplane reaches the glide slope. Believing that the aeroplane is already following the localiser because its name is displayed is the error to avoid.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C03",
+      "concept_title": "Mode armé, mode engagé, et trois phases",
+      "level": 1,
+      "question": "Un pilote automatique rejoint une nouvelle altitude. Dans quel ordre se succèdent ces phases ?\n1. L’avion suit une évolution programmée de sa trajectoire vers la consigne.\n2. L’assiette change pour créer une nouvelle trajectoire.\n3. La consigne est maintenue jusqu’à une nouvelle demande.\nL’ordre est :",
+      "question_en": "An autopilot joins a new altitude. In which order do these phases follow one another?\n1. The aeroplane follows a programmed change of flight path towards the target.\n2. The attitude changes to create a new flight path.\n3. The target is held until a new request.\nThe order is:",
+      "options": [
+        "1, 3, 2",
+        "2, 1, 3",
+        "1, 2, 3",
+        "2, 3, 1"
+      ],
+      "options_en": [
+        "1, 3, 2",
+        "2, 1, 3",
+        "1, 2, 3",
+        "2, 3, 1"
+      ],
+      "correct_answer": "2, 1, 3",
+      "explanation": "D’abord la phase initiale : l’assiette change et l’avion se rapproche de la consigne. Ensuite la capture : la trajectoire s’incurve selon une loi programmée, pour ne pas dépasser. Enfin le maintien. Placer la capture en premier oublie qu’il faut d’abord se rapprocher ; placer le maintien avant la capture supprimerait l’arrondi, et l’avion dépasserait l’altitude.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "First the initial phase: the attitude changes and the aeroplane closes on the target. Then the capture: the flight path bends according to a programmed law, so as not to overshoot. Finally the hold. Placing the capture first forgets that the aeroplane must first close on the target; placing the hold before the capture would remove the round-out, and the aeroplane would overshoot the altitude.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C03",
+      "concept_title": "Mode armé, mode engagé, et trois phases",
+      "level": 2,
+      "question": "Deux avions identiques montent sous pilote automatique vers le FL 200 : A à +800 ft/min, B à +2 800 ft/min. À quel moment commence la capture d’altitude de B ?",
+      "question_en": "Two identical aeroplanes climb under autopilot to FL 200: A at +800 ft/min, B at +2,800 ft/min. When does the altitude capture of B begin?",
+      "options": [
+        "plus haut que celle de A, car B se rapproche plus vite du niveau",
+        "au même niveau que celle de A, car la consigne est la même",
+        "plus bas que celle de A, car B se rapproche plus vite du niveau",
+        "au même niveau que celle de A, car la marge de capture est fixe"
+      ],
+      "options_en": [
+        "higher than that of A, because B is closing on the level faster",
+        "at the same level as that of A, because the target is the same",
+        "lower than that of A, because B is closing on the level faster",
+        "at the same level as that of A, because the capture margin is fixed"
+      ],
+      "correct_answer": "plus bas que celle de A, car B se rapproche plus vite du niveau",
+      "explanation": "Le début de la capture dépend de la vitesse de rapprochement. À +2 800 ft/min, il faut plus de hauteur pour ramener la vitesse verticale à zéro en douceur : la capture commence donc plus loin sous le FL 200. Une marge fixe obligerait B à un arrondi brutal ou lui ferait dépasser le niveau. Une capture plus tardive aggraverait encore ce dépassement.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The start of the capture depends on the rate of closure. At +2,800 ft/min, more height is needed to bring the vertical speed smoothly to zero: the capture therefore begins further below FL 200. A fixed margin would force B into an abrupt round-out or make it overshoot the level. A later capture would make that overshoot even worse.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C03",
+      "concept_title": "Mode armé, mode engagé, et trois phases",
+      "level": 3,
+      "question": "L’écran en annexe est celui d’un avion en approche ILS, mode approche armé à temps. Si l’équipage n’agit pas, que va faire l’avion dans la minute qui suit ?\n\n![Annexe : écran de vol principal, avec les annonces de modes en haut](/illustrations/quiz-pro-022-111-f2.svg)",
+      "question_en": "The display in the appendix belongs to an aeroplane on an ILS approach, with approach mode armed in good time. If the crew does nothing, what will the aeroplane do in the next minute?\n\n![Appendix: primary flight display, with the mode annunciations at the top](/illustrations/en/quiz-pro-022-111-f2.svg)",
+      "options": [
+        "rester en palier et rejoindre par-dessous l’alignement de descente",
+        "descendre aussitôt et rejoindre par-dessus l’alignement de descente",
+        "rester en palier et s’éloigner au-dessus de l’alignement de descente",
+        "descendre aussitôt en gardant le même écart d’alignement de descente"
+      ],
+      "options_en": [
+        "stay level and join the glide slope from below",
+        "descend at once and join the glide slope from above",
+        "stay level and move further away above the glide slope",
+        "descend at once keeping the same deviation from the glide slope"
+      ],
+      "correct_answer": "rester en palier et s’éloigner au-dessus de l’alignement de descente",
+      "explanation": "G/S n’est qu’armé : c’est ALT qui guide, donc l’avion reste en palier. L’index de l’alignement de descente est en bas de l’échelle : l’avion est déjà au-dessus. Comme cet alignement descend vers la piste, l’écart grandit et G/S ne s’engagera pas. Rejoindre par-dessous supposerait un index en haut. L’équipage doit agir : descendre selon sa procédure, ou interrompre l’approche.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "G/S is only armed: ALT is guiding, so the aeroplane stays level. The glide-slope pointer is at the bottom of its scale: the aeroplane is already above. As the glide slope descends towards the runway, the deviation grows and G/S will not engage. Joining from below would need a pointer at the top. The crew must act: descend according to its procedure, or discontinue the approach.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C04",
+      "concept_title": "Réversions de mode et pièges classiques",
+      "level": 3,
+      "question": "L’écran en annexe montre un avion en cours de capture d’altitude (ALT ACQ). Le contrôle rappelle alors l’avion plus bas et le pilote affiche 9 000 ft. Sur cet avion, changer l’altitude pendant la capture fait passer le mode vertical en V/S, à la vitesse verticale du moment. Sans autre action, l’avion :\n\n![Annexe : écran de vol principal, avec les annonces de modes en haut](/illustrations/quiz-pro-022-111-f3.svg)",
+      "question_en": "The display in the appendix shows an aeroplane capturing an altitude (ALT ACQ). ATC then calls the aeroplane lower and the pilot selects 9,000 ft. On this aeroplane, changing the altitude during the capture switches the vertical mode to V/S, at the present vertical speed. Without further action, the aeroplane:\n\n![Appendix: primary flight display, with the mode annunciations at the top](/illustrations/en/quiz-pro-022-111-f3.svg)",
+      "options": [
+        "termine sa capture, puis se stabilise à 11 000 ft",
+        "se met en descente, puis capture l’altitude de 9 000 ft",
+        "se met en palier, à l’altitude où la capture a cessé",
+        "continue de monter, sans aucune altitude à capturer"
+      ],
+      "options_en": [
+        "completes its capture, then levels off at 11,000 ft",
+        "starts to descend, then captures 9,000 ft",
+        "levels off, at the altitude where the capture ceased",
+        "keeps climbing, with no altitude to capture"
+      ],
+      "correct_answer": "continue de monter, sans aucune altitude à capturer",
+      "explanation": "La réversion conserve la vitesse verticale du moment, ici +1 200 ft/min : l’avion monte toujours. L’altitude affichée, 9 000 ft, est maintenant derrière lui et il s’en éloigne : rien n’arrêtera la montée. Un changement d’altitude ne commande pas à lui seul une descente. Le pilote doit choisir une vitesse verticale négative ou un mode de descente, puis vérifier l’annonce des modes.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The reversion keeps the present vertical speed, here +1,200 ft/min: the aeroplane is still climbing. The selected altitude, 9,000 ft, is now behind it and it is moving away: nothing will stop the climb. Changing the altitude does not by itself command a descent. The pilot must select a negative vertical speed or a descent mode, then check the mode annunciations.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.18"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.18",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C04",
+      "concept_title": "Réversions de mode et pièges classiques",
+      "level": 3,
+      "question": "Un biréacteur monte sous pilote automatique, manettes à la poussée maximale de montée. L’écran en annexe montre la situation ; la flèche de l’échelle de vitesse donne la tendance. Quelle est la cause, et que faire en premier ?\n\n![Annexe : écran de vol principal, avec les annonces de modes en haut](/illustrations/quiz-pro-022-111-f4.svg)",
+      "question_en": "A twin-jet climbs under autopilot, thrust levers at maximum climb thrust. The display in the appendix shows the situation; the arrow on the speed scale gives the trend. What is the cause, and what should be done first?\n\n![Appendix: primary flight display, with the mode annunciations at the top](/illustrations/en/quiz-pro-022-111-f4.svg)",
+      "options": [
+        "la vitesse verticale choisie est trop faible : il faut l’augmenter",
+        "la vitesse verticale choisie est trop forte : il faut la réduire",
+        "la vitesse affichée est trop forte pour ce niveau : il faut la réduire",
+        "la poussée est trop faible pour la V/S choisie : il faut augmenter la V/S"
+      ],
+      "options_en": [
+        "the selected vertical speed is too low: it must be increased",
+        "the selected vertical speed is too high: it must be reduced",
+        "the selected airspeed is too high for this level: it must be reduced",
+        "thrust is too low for the selected V/S: the V/S must be increased"
+      ],
+      "correct_answer": "la vitesse verticale choisie est trop forte : il faut la réduire",
+      "explanation": "En mode V/S, l’assiette tient la vitesse verticale coûte que coûte. La poussée est déjà maximale : l’énergie manquante est prise sur la vitesse, qui chute vers la vitesse minimale. On réduit donc la vitesse verticale, ou l’on choisit un mode où l’assiette tient la vitesse. L’augmenter accélérerait la chute. Réduire la vitesse affichée ne changerait rien : l’avion est déjà bien au-dessous d’elle.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "In V/S mode, pitch holds the vertical speed at any cost. Thrust is already at maximum: the missing energy is taken from airspeed, which is falling towards the minimum speed. So the vertical speed is reduced, or a mode where pitch holds airspeed is selected. Increasing it would speed up the loss. Reducing the selected airspeed would change nothing: the aeroplane is already well below it.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C04",
+      "concept_title": "Réversions de mode et pièges classiques",
+      "level": 2,
+      "question": "Un équipage arme le mode LOC à 30 NM de la piste, 40° à côté de l’axe. Quel est le principal danger ?",
+      "question_en": "A crew arms LOC mode 30 NM from the runway, 40° off the course. What is the main danger?",
+      "options": [
+        "le pilote automatique peut capturer un faux axe et tourner trop tôt",
+        "le pilote automatique peut dépasser l’axe réel et tourner trop tard",
+        "le pilote automatique peut débrayer dès que le mode est armé",
+        "le pilote automatique peut descendre dès que le mode est armé"
+      ],
+      "options_en": [
+        "the autopilot may capture a false course and turn too early",
+        "the autopilot may fly through the true course and turn too late",
+        "the autopilot may disconnect as soon as the mode is armed",
+        "the autopilot may descend as soon as the mode is armed"
+      ],
+      "correct_answer": "le pilote automatique peut capturer un faux axe et tourner trop tôt",
+      "explanation": "Le signal de l’alignement de piste n’est garanti que dans sa zone de couverture : 25 NM à ±10° de l’axe, 17 NM entre 10° et 35°. En dehors, le récepteur peut trouver un faux axe, et un mode armé s’engage dès que ses conditions semblent remplies. Un dépassement de l’axe réel vient plutôt d’une interception trop rapide ou trop perpendiculaire. LOC est un mode latéral : il ne commande aucune descente.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The localiser signal is guaranteed only inside its coverage: 25 NM within ±10° of the course, 17 NM between 10° and 35°. Outside, the receiver may find a false course, and an armed mode engages as soon as its criteria seem to be met. Flying through the true course comes rather from an interception that is too fast or too steep. LOC is a lateral mode: it commands no descent.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.19",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume I, 3.1.3.3.1"
+    },
+    {
+      "concept_id": "ATPL_022_111_C05",
+      "concept_title": "Quand un autre système tombe en panne",
+      "level": 2,
+      "question": "En approche, le radioaltimètre qui sert à l’automanette reste bloqué près de 0 ft, sans aucun drapeau. L’avion est à 900 ft de hauteur. Que faut-il craindre ?",
+      "question_en": "On approach, the radio altimeter used by the autothrottle is stuck near 0 ft, with no flag. The aeroplane is at a height of 900 ft. What is to be feared?",
+      "options": [
+        "une remise des gaz automatique, et une prise de vitesse excessive",
+        "un débrayage immédiat, puisque la donnée fausse est détectée",
+        "un maintien normal de la vitesse, puisque l’automanette l’ignore",
+        "une réduction de poussée comme à l’arrondi, et une perte de vitesse"
+      ],
+      "options_en": [
+        "an automatic go-around, and an excessive gain of airspeed",
+        "an immediate disconnection, since the wrong data are detected",
+        "normal airspeed control, since the autothrottle ignores it",
+        "a thrust reduction as in the flare, and a loss of airspeed"
+      ],
+      "correct_answer": "une réduction de poussée comme à l’arrondi, et une perte de vitesse",
+      "explanation": "Le système croit l’avion tout près du sol et peut réduire la poussée comme avant le toucher ; à 900 ft, la vitesse s’effondre. Aucun drapeau n’apparaît, car la valeur semble plausible : compter sur un débrayage est l’erreur dangereuse. La parade est la surveillance de la vitesse et de la poussée, puis une reprise en main immédiate.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The system believes that the aeroplane is very close to the ground and may reduce thrust as before touchdown; at 900 ft, airspeed collapses. No flag appears, because the value seems plausible: counting on a disconnection is the dangerous error. The defence is to monitor airspeed and thrust, then to take over at once.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.20"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C05",
+      "concept_title": "Quand un autre système tombe en panne",
+      "level": 2,
+      "question": "En croisière dans des cristaux de glace, les sondes de pression totale givrent : le pilote automatique débraye. Pourquoi, et que doit faire le pilote d’abord ?",
+      "question_en": "In the cruise in ice crystals, the pitot probes ice up: the autopilot disconnects. Why, and what must the pilot do first?",
+      "options": [
+        "les vitesses mesurées ne sont plus fiables : réengager aussitôt l’automate",
+        "les vitesses mesurées ne sont plus fiables : tenir assiette et poussée",
+        "les gouvernes sont bloquées par la glace : réengager aussitôt l’automate",
+        "les gouvernes sont bloquées par la glace : tenir assiette et poussée"
+      ],
+      "options_en": [
+        "the measured airspeeds are no longer reliable: re-engage it at once",
+        "the measured airspeeds are no longer reliable: hold pitch and thrust",
+        "the control surfaces are jammed by ice: re-engage it at once",
+        "the control surfaces are jammed by ice: hold pitch and thrust"
+      ],
+      "correct_answer": "les vitesses mesurées ne sont plus fiables : tenir assiette et poussée",
+      "explanation": "Des sondes givrées donnent des vitesses fausses ou en désaccord : le pilote automatique a perdu une donnée dont il dépend et se retire. L’assiette et la poussée restent connues : tenir des valeurs habituelles garde l’avion en sécurité pendant le diagnostic. Le réengager aussitôt le ferait travailler avec les mêmes données fausses. Rien n’indique ici un blocage des gouvernes.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "Iced probes give wrong or disagreeing airspeeds: the autopilot has lost data it depends on and drops out. Pitch and thrust are still known: holding usual values keeps the aeroplane safe during the diagnosis. Re-engaging it at once would make it work with the same wrong data. Nothing here points to jammed control surfaces.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.20"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C06",
+      "concept_title": "Débrayer le pilote automatique ; avion à compensateur manuel",
+      "level": 1,
+      "question": "Le pilote automatique débraye de lui-même à la suite d’une panne. Quelle alarme l’équipage reçoit-il ?",
+      "question_en": "The autopilot disconnects by itself after a failure. What warning does the crew receive?",
+      "options": [
+        "une alarme visuelle sans son, qui dure jusqu’à l’acquittement",
+        "une alarme visuelle sans son, qui cesse après quelques secondes",
+        "une alarme sonore et visuelle, qui dure jusqu’à l’acquittement",
+        "une alarme sonore et visuelle, qui cesse après quelques secondes"
+      ],
+      "options_en": [
+        "a visual warning with no sound, which lasts until acknowledged",
+        "a visual warning with no sound, which stops after a few seconds",
+        "an aural and visual warning, which lasts until acknowledged",
+        "an aural and visual warning, which stops after a few seconds"
+      ],
+      "correct_answer": "une alarme sonore et visuelle, qui dure jusqu’à l’acquittement",
+      "explanation": "Un débrayage non voulu peut passer inaperçu, et plus personne ne piloterait : l’alarme touche donc la vue et l’ouïe, et continue jusqu’à la réaction du pilote. Une alarme brève accompagne le débrayage volontaire au bouton prévu, car le pilote sait déjà qu’il reprend les commandes. Un simple voyant échapperait à un pilote qui regarde dehors.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "An unintended disconnection may go unnoticed, and nobody would be flying: the warning therefore reaches both sight and hearing, and continues until the pilot reacts. A brief warning goes with an intended disconnection using the designed button, because the pilot already knows that control is being taken back. A light alone would escape a pilot looking outside.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.21"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.21",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_111_C06",
+      "concept_title": "Débrayer le pilote automatique ; avion à compensateur manuel",
+      "level": 2,
+      "question": "Un avion léger a un pilote automatique et un compensateur de profondeur manuel. En palier, pilote automatique engagé et sans qu’il le demande, le pilote tourne franchement le volant de compensation. Quel est le résultat le plus probable ?",
+      "question_en": "A light aeroplane has an autopilot and manual pitch trim. In level flight, with the autopilot engaged and not asking for it, the pilot turns the trim wheel firmly. What is the most likely result?",
+      "options": [
+        "le pilote automatique reste engagé et recule le volant de compensation",
+        "le pilote automatique débraye et l’avion se retrouve décompensé",
+        "le pilote automatique débraye et l’avion se retrouve compensé",
+        "le pilote automatique reste engagé et change son altitude de consigne"
+      ],
+      "options_en": [
+        "the autopilot stays engaged and turns the trim wheel back",
+        "the autopilot disconnects and the aeroplane is left out of trim",
+        "the autopilot disconnects and the aeroplane is left in trim",
+        "the autopilot stays engaged and changes its target altitude"
+      ],
+      "correct_answer": "le pilote automatique débraye et l’avion se retrouve décompensé",
+      "explanation": "La servocommande lutte contre le nouveau réglage jusqu’à dépasser sa limite, puis le pilote automatique débraye. L’effort qu’elle masquait arrive alors d’un coup au volant : l’avion est décompensé. Il n’est compensé au débrayage que si l’on a suivi les demandes de compensation. Avec un compensateur manuel, l’automate ne peut pas tourner le volant de compensation, et ce volant ne modifie pas l’altitude de consigne.\n\n![Vue de dessus d’un avion qui rejoint l’axe d’une piste, avec les modes à trois positions](/illustrations/pro-022-111.svg)",
+      "explanation_en": "The servo fights the new setting until its limit is exceeded, then the autopilot disconnects. The force it was hiding then arrives all at once at the control wheel: the aeroplane is out of trim. It is in trim at disconnection only if the trim requests were followed. With manual trim, the autopilot cannot turn the trim wheel, and this wheel does not change the target altitude.\n\n![View from above of an aeroplane joining a runway course, with the modes at three positions](/illustrations/en/pro-022-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.22"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-111-f1.svg",
+      "alt": "Annexe : écran de vol principal, avec les annonces de modes en haut",
+      "alt_en": "Appendix: primary flight display, with the mode annunciations at the top",
+      "kind": "pfd",
+      "params": {
+        "spd": 180,
+        "alt": 3000,
+        "hdg": 45,
+        "vs": 0,
+        "pitch": 3,
+        "bank": 0,
+        "spd_sel": 180,
+        "alt_sel": 3000,
+        "hdg_sel": 45,
+        "qnh": 1009,
+        "fma": [
+          [
+            "SPEED",
+            ""
+          ],
+          [
+            "HDG",
+            "LOC"
+          ],
+          [
+            "ALT",
+            "G/S"
+          ],
+          [
+            "AP1 FD",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-111-f2.svg",
+      "alt": "Annexe : écran de vol principal, avec les annonces de modes en haut",
+      "alt_en": "Appendix: primary flight display, with the mode annunciations at the top",
+      "kind": "pfd",
+      "params": {
+        "spd": 160,
+        "alt": 3000,
+        "hdg": 90,
+        "vs": 0,
+        "pitch": 3,
+        "bank": 0,
+        "spd_sel": 160,
+        "alt_sel": 3000,
+        "hdg_sel": 90,
+        "qnh": 1009,
+        "loc": 0,
+        "gs": -1,
+        "fma": [
+          [
+            "SPEED",
+            ""
+          ],
+          [
+            "LOC",
+            ""
+          ],
+          [
+            "ALT",
+            "G/S"
+          ],
+          [
+            "AP1 FD",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-111-f3.svg",
+      "alt": "Annexe : écran de vol principal, avec les annonces de modes en haut",
+      "alt_en": "Appendix: primary flight display, with the mode annunciations at the top",
+      "kind": "pfd",
+      "params": {
+        "spd": 250,
+        "alt": 10700,
+        "hdg": 310,
+        "vs": 1200,
+        "pitch": 4,
+        "bank": 0,
+        "spd_sel": 250,
+        "alt_sel": 11000,
+        "hdg_sel": 310,
+        "qnh": "STD",
+        "fma": [
+          [
+            "SPEED",
+            ""
+          ],
+          [
+            "HDG",
+            ""
+          ],
+          [
+            "ALT ACQ",
+            ""
+          ],
+          [
+            "AP1 FD",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-111-f4.svg",
+      "alt": "Annexe : écran de vol principal, avec les annonces de modes en haut",
+      "alt_en": "Appendix: primary flight display, with the mode annunciations at the top",
+      "kind": "pfd",
+      "params": {
+        "spd": 236,
+        "alt": 27000,
+        "hdg": 180,
+        "vs": 3000,
+        "pitch": 9,
+        "bank": 0,
+        "spd_sel": 280,
+        "alt_sel": 33000,
+        "hdg_sel": 180,
+        "qnh": "STD",
+        "vmin": 215,
+        "trend": -14,
+        "fma": [
+          [
+            "THR CLB",
+            ""
+          ],
+          [
+            "NAV",
+            ""
+          ],
+          [
+            "V/S",
+            "ALT"
+          ],
+          [
+            "AP1 FD",
+            ""
+          ]
+        ]
+      }
+    }
+  ]
+}

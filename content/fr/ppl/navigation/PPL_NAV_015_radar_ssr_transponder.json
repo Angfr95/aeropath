@@ -1,0 +1,669 @@
+{
+  "metadata": {
+    "module_id": "PPL_NAV_015",
+    "program": "PPL",
+    "subject": "Navigation",
+    "chapter_title": "Radar, SSR et transpondeur",
+    "chapter_title_en": "Radar, SSR and transponder",
+    "learning_objective": "Expliquer ce que voient le radar primaire et le radar secondaire, régler son transpondeur sans erreur et connaître les limites du service radar.",
+    "learning_objective_en": "Explain what primary and secondary radar see, set the transponder without error and know the limits of the radar service.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "navigation",
+      "PPL"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-12-22",
+    "scope": "PPL(A), France / cadre européen",
+    "sources": [
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/ppl-nav-015.svg",
+      "alt": "Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.",
+      "alt_en": "Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.",
+      "title": "Écho ou réponse : deux radars",
+      "title_en": "Echo or reply: two radars",
+      "subtitle": "Le primaire écoute un écho ; le secondaire pose une question et l’avion répond.",
+      "subtitle_en": "Primary listens to an echo; secondary asks a question and the aeroplane replies."
+    },
+    "exam_subject": "navigation",
+    "coverage_status": "partial",
+    "teaching_order": 16
+  },
+  "concepts": [
+    {
+      "concept_id": "PPL_NAV_015_C01",
+      "title": "Radar primaire : voir par l’écho",
+      "title_en": "Primary radar: seeing by echo",
+      "content": "![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)\n\nSavoir ce que voit un radar dit ce que le contrôleur peut annoncer, et ce qu’il ignore.\n\n### Mesurer\n\nLe **radar primaire** (PSR) envoie des impulsions brèves et puissantes avec une antenne directive qui tourne. L’avion en renvoie une petite partie : l’**écho**.\n\n- La **distance** vient du temps aller-retour : d = vitesse de l’onde × t / 2.\n- L’**azimut** est l’orientation de l’antenne au moment où l’écho revient.\n\nExemple : écho reçu après 200 µs. 300 000 km/s × 0,0002 s = 60 km aller-retour, donc 30 km, soit environ 16 NM.\n\n### Atouts et limites\n\nAucun équipement n’est nécessaire à bord : un avion sans transpondeur reste visible. En revanche :\n\n- l’écho ne donne ni l’altitude ni l’identité ;\n- l’onde fait deux fois le trajet et revient très affaiblie : il faut une forte puissance ;\n- un petit avion en bois, en toile ou en composite renvoie peu d’énergie ;\n- la pluie et les échos fixes (relief, bâtiments) encombrent l’écran.\n\nEn France, certaines approches ont un radar primaire. Le contrôle en route n’en utilise pas.\n\n### Portée\n\nL’onde radar va en ligne droite : l’avion doit dépasser l’horizon radio. Avec D en NM et h, hauteur au-dessus de l’antenne, en ft :\n\n**D = 1,23 × √h**, d’où **h = (D / 1,23)²**\n\nExemple : à 30 NM, h = (30 / 1,23)² ≈ 24,4² ≈ 595 ft. Plus bas, l’avion n’est pas détecté. Le relief peut encore réduire cette portée.\n\nLe **radar météo** de bord fonctionne lui aussi par écho, avec une onde de 3 cm environ. Il montre la pluie et la grêle mouillée, pas la turbulence en air clair.\n\nPiège fréquent : oublier de diviser par deux le trajet aller-retour, ou d’élever au carré le rapport D / 1,23.\n\n**À retenir**\n\n- Primaire : distance et azimut, sans rien à bord.\n- Ni altitude, ni identité ; gêné par la pluie et les échos fixes.\n- Trop bas ou derrière le relief : pas de détection.",
+      "content_en": "![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)\n\nKnowing what a radar sees tells you what the controller can announce, and what the controller does not know.\n\n### Measuring\n\n**Primary radar** (PSR) sends short, powerful pulses with a rotating directional antenna. The aeroplane sends back a small part of them: the **echo**.\n\n- **Distance** comes from the round-trip time: d = speed of the wave × t / 2.\n- **Bearing** is the direction in which the antenna points when the echo returns.\n\nExample: echo received after 200 µs. 300,000 km/s × 0.0002 s = 60 km round trip, so 30 km, that is about 16 NM.\n\n### Strengths and limitations\n\nNo equipment is needed on board: an aeroplane without a transponder remains visible. On the other hand:\n\n- the echo gives neither altitude nor identity;\n- the wave covers the distance twice and returns very weak: high power is needed;\n- a small aeroplane made of wood, fabric or composite returns little energy;\n- rain and fixed echoes (terrain, buildings) clutter the screen.\n\nIn France, some approach units have a primary radar. En-route control does not use one.\n\n### Range\n\nThe radar wave travels in a straight line: the aeroplane must be above the radio horizon. With D in NM and h, the height above the antenna, in ft:\n\n**D = 1.23 × √h**, hence **h = (D / 1.23)²**\n\nExample: at 30 NM, h = (30 / 1.23)² ≈ 24.4² ≈ 595 ft. Lower than that, the aeroplane is not detected. Terrain may reduce this range further.\n\nThe on-board **weather radar** also works by echo, with a wave of about 3 cm. It shows rain and wet hail, not clear-air turbulence.\n\nCommon trap: forgetting to divide the round trip by two, or to square the ratio D / 1.23.\n\n**Key points**\n\n- Primary: distance and bearing, with nothing on board.\n- Neither altitude nor identity; disturbed by rain and fixed echoes.\n- Too low or behind terrain: no detection.",
+      "difficulty": "intermediate",
+      "tags": [
+        "navigation",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "NAV.17"
+      ],
+      "learning_objective": "Radar primaire : voir par l’écho",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "title": "Radar secondaire, modes et ADS-B",
+      "title_en": "Secondary radar, modes and ADS-B",
+      "content": "Pour la plupart des contrôleurs, un avion léger n’existe à l’écran que par son transpondeur.\n\n### Une question, une réponse\n\nLe **radar secondaire** (SSR) interroge les avions sur 1 030 MHz. Le **transpondeur** de bord répond sur 1 090 MHz avec son propre émetteur. Ce n’est pas un écho, et cela change tout :\n\n- la portée est plus grande pour une puissance plus faible ;\n- la pluie et le relief ne répondent pas : l’image est nette ;\n- un avion dont le transpondeur est absent ou coupé est invisible.\n\nLa distance vient toujours du temps écoulé, délai de réponse déduit, et l’azimut de l’orientation de l’antenne. Le radar secondaire mesure donc lui-même la position.\n\n### Les modes\n\n| Mode | Information transmise |\n|---|---|\n| A | code de 4 chiffres affiché par le pilote |\n| C | altitude-pression, par pas de 100 ft |\n| S | adresse unique de 24 bits, identification de l’avion, altitude-pression par pas de 25 ft |\n\nChaque chiffre du code va de 0 à 7 : 8 × 8 × 8 × 8 = 4 096 codes possibles.\n\n### Deux défauts des modes A et C\n\n- **Chevauchement** (garbling) : deux avions proches répondent ensemble et leurs signaux se mélangent.\n- **Réponses parasites** (fruit) : un radar reçoit des réponses destinées à un autre radar.\n\nLe **mode S** y remédie : il interroge un avion à la fois, par son adresse de 24 bits, et les autres se taisent. Il transmet aussi l’**identification** de l’avion : celle de la case 7 du plan de vol ou, sans plan de vol, l’immatriculation. La contrôler avant le départ.\n\n### L’ADS-B\n\nAvec l’**ADS-B**, l’avion diffuse sur 1 090 MHz, sans être interrogé, sa position, sa vitesse et son identification. Cette position est calculée par le GNSS de bord. Si le GNSS se trompe, la position ADS-B est fausse aussi, alors que celle du radar secondaire reste juste.\n\nPiège fréquent : croire que le mode C transmet l’altitude lue sur l’altimètre.\n\n**À retenir**\n\n- Secondaire : interrogation à 1 030 MHz, réponse à 1 090 MHz.\n- A : code. C : altitude-pression. S : adresse individuelle.\n- ADS-B : position venue du GNSS de bord.",
+      "content_en": "For most controllers, a light aeroplane exists on the screen only through its transponder.\n\n### A question, a reply\n\n**Secondary radar** (SSR) interrogates aircraft on 1,030 MHz. The on-board **transponder** replies on 1,090 MHz with its own transmitter. This is not an echo, and that changes everything:\n\n- range is greater for lower power;\n- rain and terrain do not reply: the picture is clean;\n- an aeroplane whose transponder is missing or switched off is invisible.\n\nDistance still comes from the elapsed time, with the reply delay subtracted, and bearing from the direction of the antenna. Secondary radar therefore measures the position itself.\n\n### The modes\n\n| Mode | Information transmitted |\n|---|---|\n| A | 4-digit code set by the pilot |\n| C | pressure altitude, in 100 ft steps |\n| S | unique 24-bit address, aircraft identification, pressure altitude in 25 ft steps |\n\nEach digit of the code runs from 0 to 7: 8 × 8 × 8 × 8 = 4,096 possible codes.\n\n### Two weaknesses of modes A and C\n\n- **Garbling**: two aeroplanes close together reply at the same time and their signals mix.\n- **Fruit**: a radar receives replies meant for another radar.\n\n**Mode S** solves this: it interrogates one aeroplane at a time, by its 24-bit address, and the others stay silent. It also transmits the aircraft **identification**: that of item 7 of the flight plan or, without a flight plan, the registration. Check it before departure.\n\n### ADS-B\n\nWith **ADS-B**, the aeroplane broadcasts on 1,090 MHz, without being interrogated, its position, speed and identification. This position is calculated by the on-board GNSS. If the GNSS is wrong, the ADS-B position is wrong too, whereas that of the secondary radar remains right.\n\nCommon trap: believing that mode C transmits the altitude read on the altimeter.\n\n**Key points**\n\n- Secondary: interrogation on 1,030 MHz, reply on 1,090 MHz.\n- A: code. C: pressure altitude. S: individual address.\n- ADS-B: position from the on-board GNSS.",
+      "difficulty": "intermediate",
+      "tags": [
+        "navigation",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "NAV.17"
+      ],
+      "learning_objective": "Radar secondaire, modes et ADS-B",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C03",
+      "title": "Utiliser le transpondeur : codes et IDENT",
+      "title_en": "Using the transponder: codes and IDENT",
+      "content": "Bien réglé, le transpondeur rend l’avion visible. Mal réglé, il trompe le contrôleur.\n\n### Le sélecteur\n\n| Position | Effet |\n|---|---|\n| OFF | appareil coupé |\n| STBY | sous tension, aucune réponse |\n| ON | code sans altitude |\n| ALT | code et altitude-pression |\n\nEn vol, la position normale est **ALT**. Le pilote fait fonctionner le transpondeur et le report d’altitude pendant tout le vol, sauf instruction contraire. Même loin des radars, il sert : les systèmes anticollision de bord (**ACAS**) des autres avions l’interrogent et ne voient que les appareils qui répondent.\n\n### Les codes\n\n| Code | Emploi en France métropolitaine |\n|---|---|\n| 7000 | vol VFR sans instruction de l’ATS |\n| 2000 | vol IFR sans instruction de l’ATS |\n| 7500 | intervention illicite |\n| 7600 | panne de communication radio |\n| 7700 | urgence |\n\nEn tour de piste, l’AIP France ne demande pas le 7000. Le contrôle peut **assigner** un autre code : le pilote le répète, l’affiche et le garde jusqu’à une nouvelle instruction.\n\n### Urgence avec un code assigné\n\nLe code 7700 attire l’attention de tous les contrôleurs. Mais si l’ATC a déjà assigné un code, le pilote **le garde** : le contrôleur suit déjà cet avion. Il peut tout de même choisir 7700 s’il a une raison précise de penser que c’est mieux.\n\n### La fonction IDENT\n\nLe bouton **IDENT** ajoute une impulsion spéciale (SPI) qui met l’avion en évidence sur l’écran. Il ne s’emploie qu’**à la demande** du contrôleur :\n\n- « Transpondeur 5310 » : afficher 5310, rien de plus ;\n- « Transpondeur 5310 et ident » : afficher 5310, puis appuyer sur IDENT.\n\nDeux autres demandes : « Transpondeur standby », se mettre sur STBY ; « Transpondeur Charlie », se mettre sur ALT.\n\nPiège fréquent : passer par 7500, 7600 ou 7700 en tournant les sélecteurs. Même brève, cette erreur peut déclencher une alerte.\n\nLes obligations d’emport, qui dépendent de l’espace traversé, sont étudiées en réglementation. En cas de panne en vol, prévenir l’organisme en contact.\n\n**À retenir**\n\n- En vol : ALT. Code VFR sans instruction : 7000.\n- 75 : intervention illicite. 76 : radio. 77 : urgence.\n- IDENT : seulement sur demande.",
+      "content_en": "Set correctly, the transponder makes the aeroplane visible. Set incorrectly, it misleads the controller.\n\n### The selector\n\n| Position | Effect |\n|---|---|\n| OFF | unit switched off |\n| STBY | powered, no reply |\n| ON | code without altitude |\n| ALT | code and pressure altitude |\n\nIn flight, the normal position is **ALT**. The pilot operates the transponder and altitude reporting throughout the flight, unless instructed otherwise. Even far from any radar it is useful: the airborne collision avoidance systems (**ACAS**) of other aircraft interrogate it and see only the aircraft that reply.\n\n### The codes\n\n| Code | Use in metropolitan France |\n|---|---|\n| 7000 | VFR flight with no instruction from ATS |\n| 2000 | IFR flight with no instruction from ATS |\n| 7500 | unlawful interference |\n| 7600 | radio communication failure |\n| 7700 | emergency |\n\nIn the circuit, the AIP France does not require 7000. Air traffic control may **assign** another code: the pilot reads it back, sets it and keeps it until a new instruction.\n\n### Emergency with an assigned code\n\nCode 7700 attracts the attention of all controllers. But if ATC has already assigned a code, the pilot **keeps it**: the controller is already following this aeroplane. The pilot may still choose 7700 if there is a specific reason to believe that this is better.\n\n### The IDENT function\n\nThe **IDENT** button adds a special pulse (SPI) that highlights the aeroplane on the screen. It is used only **at the request** of the controller:\n\n- “Squawk 5310”: set 5310, nothing more;\n- “Squawk 5310 and ident”: set 5310, then press IDENT.\n\nTwo other requests: “Squawk standby”, select STBY; “Squawk Charlie”, select ALT.\n\nCommon trap: passing through 7500, 7600 or 7700 while turning the selectors. Even if brief, this error may trigger an alert.\n\nCarriage requirements, which depend on the airspace crossed, are studied in air law. If the unit fails in flight, inform the unit in contact.\n\n**Key points**\n\n- In flight: ALT. VFR code without instruction: 7000.\n- 75: unlawful interference. 76: radio. 77: emergency.\n- IDENT: only on request.",
+      "difficulty": "intermediate",
+      "tags": [
+        "navigation",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "NAV.17"
+      ],
+      "learning_objective": "Utiliser le transpondeur : codes et IDENT",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C04",
+      "title": "Mode C, « contact radar » et responsabilité",
+      "title_en": "Mode C, “radar contact” and responsibility",
+      "content": "Le contrôleur se sert de l’altitude transmise pour espacer les avions. Il faut savoir d’où elle vient, et ce que le service radar ne fait pas.\n\n### Une altitude calée sur 1 013,25 hPa\n\nL’**alticodeur** mesure la pression statique et la convertit en altitude avec la référence fixe 1 013,25 hPa. Le calage affiché sur l’altimètre n’y change rien. L’équipement au sol fait ensuite, au besoin, la conversion avec le QNH.\n\n**altitude-pression ≈ altitude lue + (1 013 − calage) × 28 ft**\n\nExemple : calage au QNH 1 003, lecture 2 000 ft. 2 000 + (1 013 − 1 003) × 28 = 2 280 ft, transmis 2 300 ft par pas de 100 ft. La formule vaut aussi avec un calage au QFE : c’est le calage affiché qui compte. Avec un calage supérieur à 1 013, la correction se retranche.\n\n### Un écart signalé\n\nSi l’altitude transmise ne correspond pas à celle annoncée, le contrôleur en informe le pilote. Celui-ci **vérifie son calage et confirme son niveau**. Si l’écart persiste, le contrôleur peut lui demander d’arrêter la transmission d’altitude. Changer d’altitude pour effacer l’écart serait dangereux : c’est l’altimètre bien calé qui fait foi. Une altitude transmise fausse trompe aussi les systèmes anticollision (ACAS) des autres avions.\n\n### « Contact radar »\n\nCette expression signifie que l’avion est **identifié** sur l’écran. Elle ne transfère aucune responsabilité :\n\n- le commandant de bord doit toujours prendre les mesures propres à éviter un abordage ;\n- en VFR, il évite lui-même le relief et les obstacles, et reste en VMC ;\n- une information de trafic aide à voir l’autre avion ; ce n’est pas une séparation.\n\nDe plus, le contrôleur ne voit pas tout : un avion sans transpondeur, trop bas ou masqué par le relief peut manquer à l’écran.\n\nPiège fréquent : relâcher la surveillance extérieure parce qu’on est « au radar ».\n\n**À retenir**\n\n- Mode C : altitude-pression, quel que soit le calage.\n- Écart signalé : vérifier le calage, confirmer le niveau.\n- Identifié ne veut pas dire séparé.",
+      "content_en": "The controller uses the transmitted altitude to space aeroplanes. You need to know where it comes from, and what the radar service does not do.\n\n### An altitude referenced to 1,013.25 hPa\n\nThe **altitude encoder** measures static pressure and converts it into altitude with the fixed reference 1,013.25 hPa. The setting on the altimeter subscale changes nothing. The ground equipment then converts it, if needed, using QNH.\n\n**pressure altitude ≈ altitude read + (1,013 − setting) × 28 ft**\n\nExample: QNH 1,003 set, 2,000 ft read. 2,000 + (1,013 − 1,003) × 28 = 2,280 ft, transmitted as 2,300 ft in 100 ft steps. The formula also works with QFE set: what counts is the setting displayed. With a setting above 1,013, the correction is subtracted.\n\n### A reported discrepancy\n\nIf the transmitted altitude does not match the one announced, the controller informs the pilot. The pilot **checks the altimeter setting and confirms the level**. If the discrepancy persists, the controller may ask the pilot to stop transmitting altitude. Changing altitude to remove the discrepancy would be dangerous: the correctly set altimeter is what counts. A wrong transmitted altitude also misleads the collision avoidance systems (ACAS) of other aircraft.\n\n### “Radar contact”\n\nThis phrase means that the aeroplane is **identified** on the screen. It transfers no responsibility:\n\n- the pilot-in-command must always take the action needed to avoid a collision;\n- in VFR, the pilot avoids terrain and obstacles and remains in VMC;\n- traffic information helps to see the other aeroplane; it is not separation.\n\nIn addition, the controller does not see everything: an aeroplane without a transponder, too low or masked by terrain may be missing from the screen.\n\nCommon trap: relaxing the look-out because one is “on radar”.\n\n**Key points**\n\n- Mode C: pressure altitude, whatever the setting.\n- Reported discrepancy: check the setting, confirm the level.\n- Identified does not mean separated.",
+      "difficulty": "intermediate",
+      "tags": [
+        "navigation",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "NAV.17"
+      ],
+      "learning_objective": "Mode C, « contact radar » et responsabilité",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "PPL_NAV_015_C01",
+      "concept_title": "Radar primaire : voir par l’écho",
+      "level": 1,
+      "question": "Un radar primaire détermine la position d’un avion à partir :",
+      "question_en": "A primary radar determines the position of an aeroplane from:",
+      "options": [
+        "du décalage de fréquence de l’impulsion et de l’intensité de l’écho",
+        "du temps aller-retour de l’impulsion et de l’orientation de l’antenne",
+        "du décalage de fréquence de l’impulsion et de l’orientation de l’antenne",
+        "du temps aller-retour de l’impulsion et de l’intensité de l’écho"
+      ],
+      "options_en": [
+        "the frequency shift of the pulse and the strength of the echo",
+        "the round-trip time of the pulse and the direction of the antenna",
+        "the frequency shift of the pulse and the direction of the antenna",
+        "the round-trip time of the pulse and the strength of the echo"
+      ],
+      "correct_answer": "du temps aller-retour de l’impulsion et de l’orientation de l’antenne",
+      "explanation": "Le temps aller-retour donne la distance, l’antenne directive donne l’azimut : ces deux données suffisent à placer un point sur l’écran. L’intensité de l’écho dépend de la taille et du matériau de l’avion, elle ne mesure pas la distance. Le décalage de fréquence, ou effet Doppler, renseigne sur la vitesse d’approche, pas sur la position.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "The round-trip time gives the distance, the directional antenna gives the bearing: these two items are enough to place a point on the screen. The strength of the echo depends on the size and material of the aeroplane; it does not measure distance. The frequency shift, or Doppler effect, tells about closing speed, not position.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 02 01 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C01",
+      "concept_title": "Radar primaire : voir par l’écho",
+      "level": 2,
+      "question": "Un avion léger sans transpondeur vole près d’un aérodrome dont l’approche dispose d’un radar primaire et d’un radar secondaire. S’il est détecté, le contrôleur connaît :",
+      "question_en": "A light aeroplane without a transponder is flying near an aerodrome whose approach unit has a primary radar and a secondary radar. If it is detected, the controller knows:",
+      "options": [
+        "sa position et son altitude, sans son identité",
+        "sa position, sans son altitude ni son identité",
+        "sa position et son identité, sans son altitude",
+        "son altitude et son identité, sans sa position"
+      ],
+      "options_en": [
+        "its position and altitude, without its identity",
+        "its position, without its altitude or identity",
+        "its position and identity, without its altitude",
+        "its altitude and identity, without its position"
+      ],
+      "correct_answer": "sa position, sans son altitude ni son identité",
+      "explanation": "Sans transpondeur, l’avion ne répond pas au radar secondaire. Il ne reste que l’écho du radar primaire, qui donne distance et azimut, donc une position. L’altitude et l’identité viennent des réponses du transpondeur : modes C, A ou S. Croire que le radar primaire mesure l’altitude est l’erreur la plus courante.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Without a transponder, the aeroplane does not reply to the secondary radar. Only the primary radar echo remains, which gives distance and bearing, hence a position. Altitude and identity come from the transponder replies: modes C, A or S. Believing that primary radar measures altitude is the most common mistake.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP ENR 1.6.1.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C01",
+      "concept_title": "Radar primaire : voir par l’écho",
+      "level": 3,
+      "question": "La portée d’un radar suit D = 1,23 × √h, avec D en NM et h, hauteur de l’avion au-dessus de l’antenne, en ft. Sans relief gênant, à partir de quelle hauteur environ un avion situé à 50 NM peut-il être détecté ?",
+      "question_en": "The range of a radar follows D = 1.23 × √h, with D in NM and h, the height of the aeroplane above the antenna, in ft. With no terrain in the way, from about which height can an aeroplane 50 NM away be detected?",
+      "options": [
+        "2 030 ft",
+        "1 650 ft",
+        "2 500 ft",
+        "3 780 ft"
+      ],
+      "options_en": [
+        "2,030 ft",
+        "1,650 ft",
+        "2,500 ft",
+        "3,780 ft"
+      ],
+      "correct_answer": "1 650 ft",
+      "explanation": "On inverse la formule : √h = 50 / 1,23 ≈ 40,7, puis h = 40,7² ≈ 1 650 ft. Élever 50 au carré sans diviser donne 2 500 ft. Diviser 2 500 par 1,23 sans élever ce coefficient au carré conduit à 2 030 ft. Multiplier par 1,23 avant d’élever au carré donne 3 780 ft.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "The formula is inverted: √h = 50 / 1.23 ≈ 40.7, then h = 40.7² ≈ 1,650 ft. Squaring 50 without dividing gives 2,500 ft. Dividing 2,500 by 1.23 without squaring this factor leads to 2,030 ft. Multiplying by 1.23 before squaring gives 3,780 ft.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 02 01 03 (01)",
+      "check": {
+        "expr": "(50/1.23)**2",
+        "value": 1650,
+        "tol": 40
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "concept_title": "Radar secondaire, modes et ADS-B",
+      "level": 2,
+      "question": "Avec une puissance plus faible, un radar secondaire détecte un avion plus loin qu’un radar primaire, et la pluie n’encombre pas son écran. La raison est que :",
+      "question_en": "With lower power, a secondary radar detects an aeroplane farther away than a primary radar, and rain does not clutter its screen. The reason is that:",
+      "options": [
+        "l’avion renforce son écho métallique, sur la même fréquence",
+        "le radar garde son antenne pointée, sans balayer l’horizon",
+        "l’avion répond avec son propre émetteur, sur une autre fréquence",
+        "le radar envoie des impulsions plus longues, à plus basse fréquence"
+      ],
+      "options_en": [
+        "the aeroplane strengthens its metallic echo, on the same frequency",
+        "the radar keeps its antenna pointed, without sweeping the horizon",
+        "the aeroplane replies with its own transmitter, on another frequency",
+        "the radar sends longer pulses, on a lower frequency"
+      ],
+      "correct_answer": "l’avion répond avec son propre émetteur, sur une autre fréquence",
+      "explanation": "Le transpondeur reçoit l’interrogation à 1 030 MHz et émet une réponse sur 1 090 MHz. Chaque trajet est simple, ce qui réduit la puissance nécessaire, et la pluie ne répond pas. Il ne s’agit pas d’un écho renforcé : le radar secondaire n’exploite aucun écho. Son antenne tourne comme celle d’un radar primaire.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "The transponder receives the interrogation on 1,030 MHz and transmits a reply on 1,090 MHz. Each path is one way, which reduces the power needed, and rain does not reply. This is not a strengthened echo: secondary radar uses no echo at all. Its antenna rotates like that of a primary radar.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 04 01 (04)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "concept_title": "Radar secondaire, modes et ADS-B",
+      "level": 1,
+      "question": "Un transpondeur modes A et C, sélecteur sur ALT, transmet au radar secondaire :",
+      "question_en": "A mode A and C transponder, with the selector on ALT, transmits to the secondary radar:",
+      "options": [
+        "le code affiché et l’altitude-pression",
+        "le code affiché et l’altitude lue au QNH",
+        "une adresse de 24 bits et l’altitude-pression",
+        "une adresse de 24 bits et la position GNSS"
+      ],
+      "options_en": [
+        "the code set and the pressure altitude",
+        "the code set and the altitude read on QNH",
+        "a 24-bit address and the pressure altitude",
+        "a 24-bit address and the GNSS position"
+      ],
+      "correct_answer": "le code affiché et l’altitude-pression",
+      "explanation": "Le mode A transmet le code à 4 chiffres choisi par le pilote, le mode C l’altitude-pression mesurée par l’alticodeur, référencée à 1 013,25 hPa. L’altitude lue par le pilote dépend de son calage et n’est pas transmise. L’adresse de 24 bits appartient au mode S, et la position GNSS à l’ADS-B.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Mode A transmits the 4-digit code chosen by the pilot, mode C the pressure altitude measured by the encoder, referenced to 1,013.25 hPa. The altitude read by the pilot depends on the setting and is not transmitted. The 24-bit address belongs to mode S, and the GNSS position to ADS-B.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 04 02 (04)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "concept_title": "Radar secondaire, modes et ADS-B",
+      "level": 1,
+      "question": "Lequel de ces codes peut être affiché sur un transpondeur en mode A ?",
+      "question_en": "Which of these codes can be set on a mode A transponder?",
+      "options": [
+        "6417",
+        "5293",
+        "1968",
+        "4180"
+      ],
+      "options_en": [
+        "6417",
+        "5293",
+        "1968",
+        "4180"
+      ],
+      "correct_answer": "6417",
+      "explanation": "Chaque chiffre d’un code transpondeur va de 0 à 7, ce qui donne 8 × 8 × 8 × 8 = 4 096 codes. Le code 6417 respecte cette règle. Les trois autres contiennent un 8 ou un 9, qui n’existent pas sur le sélecteur.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Each digit of a transponder code runs from 0 to 7, which gives 8 × 8 × 8 × 8 = 4,096 codes. Code 6417 complies with this rule. The other three contain an 8 or a 9, which do not exist on the selector.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 04 02 (05)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "concept_title": "Radar secondaire, modes et ADS-B",
+      "level": 2,
+      "question": "Deux avions proches l’un de l’autre répondent en même temps à un radar secondaire et leurs signaux se mélangent. Le mode S évite ce défaut :",
+      "question_en": "Two aeroplanes close to each other reply to a secondary radar at the same time and their signals mix. Mode S avoids this weakness:",
+      "options": [
+        "en interrogeant chaque avion par son adresse de 24 bits",
+        "en diffusant la position sans attendre l’interrogation",
+        "en transmettant l’altitude-pression par pas de 25 ft",
+        "en réglant la puissance selon la distance de l’avion"
+      ],
+      "options_en": [
+        "by interrogating each aeroplane through its 24-bit address",
+        "by broadcasting the position without waiting for interrogation",
+        "by transmitting the pressure altitude in 25 ft steps",
+        "by adjusting the power to the distance of the aeroplane"
+      ],
+      "correct_answer": "en interrogeant chaque avion par son adresse de 24 bits",
+      "explanation": "En modes A et C, tous les avions dans le faisceau répondent à la même interrogation. En mode S, l’interrogation porte une adresse individuelle : seul l’avion concerné répond. Le pas de 25 ft est réel, mais il affine l’altitude sans séparer les réponses. La diffusion sans interrogation décrit l’ADS-B.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "In modes A and C, all aeroplanes in the beam reply to the same interrogation. In mode S, the interrogation carries an individual address: only the aeroplane concerned replies. The 25 ft step is real, but it refines the altitude without separating the replies. Broadcasting without interrogation describes ADS-B.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 04 02 (12)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C02",
+      "concept_title": "Radar secondaire, modes et ADS-B",
+      "level": 3,
+      "question": "Un avion équipé d’un transpondeur mode S et de l’ADS-B subit un leurrage de son GNSS : la position calculée à bord est décalée de 8 NM. Au sol, sur quelle source la position de l’avion reste-t-elle juste ?",
+      "question_en": "An aeroplane fitted with a mode S transponder and ADS-B is affected by GNSS spoofing: the position calculated on board is offset by 8 NM. On the ground, on which source does the position of the aeroplane remain right?",
+      "options": [
+        "Sur le radar secondaire, mais pas sur l’ADS-B",
+        "Sur le radar secondaire ainsi que sur l’ADS-B",
+        "Sur l’ADS-B, mais pas sur le radar secondaire",
+        "Ni sur le radar secondaire, ni sur l’ADS-B"
+      ],
+      "options_en": [
+        "On the secondary radar, but not on ADS-B",
+        "On the secondary radar as well as on ADS-B",
+        "On ADS-B, but not on the secondary radar",
+        "Neither on the secondary radar nor on ADS-B"
+      ],
+      "correct_answer": "Sur le radar secondaire, mais pas sur l’ADS-B",
+      "explanation": "Le radar secondaire mesure lui-même la distance, par le temps de réponse, et l’azimut, par l’orientation de son antenne : il ne dépend pas du GNSS. L’ADS-B diffuse la position calculée à bord, donc l’erreur de 8 NM. Les deux émissions sortent souvent du même transpondeur, mais leur position n’a pas la même origine.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Secondary radar measures distance itself, from the reply time, and bearing, from the direction of its antenna: it does not depend on GNSS. ADS-B broadcasts the position calculated on board, hence the 8 NM error. Both transmissions often come from the same transponder, but their position does not have the same origin.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP ENR 1.6.3.0.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C03",
+      "concept_title": "Utiliser le transpondeur : codes et IDENT",
+      "level": 1,
+      "question": "En croisière VFR en France métropolitaine, un avion équipé d’un transpondeur modes A et C n’a reçu aucune instruction des services de la circulation aérienne. Le pilote affiche :",
+      "question_en": "In VFR cruise in metropolitan France, an aeroplane fitted with a mode A and C transponder has received no instruction from air traffic services. The pilot sets:",
+      "options": [
+        "2000, avec le report d’altitude",
+        "7000, sans le report d’altitude",
+        "7000, avec le report d’altitude",
+        "2000, sans le report d’altitude"
+      ],
+      "options_en": [
+        "2000, with altitude reporting",
+        "7000, without altitude reporting",
+        "7000, with altitude reporting",
+        "2000, without altitude reporting"
+      ],
+      "correct_answer": "7000, avec le report d’altitude",
+      "explanation": "En l’absence d’instruction, le code est 7000 en VFR et 2000 en IFR dans les régions d’information de vol de la France métropolitaine. Le mode C en état de marche s’utilise en permanence, sauf consigne contraire de l’ATC. Couper l’altitude priverait les contrôleurs et les systèmes anticollision d’une donnée essentielle.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "With no instruction, the code is 7000 in VFR and 2000 in IFR in the flight information regions of metropolitan France. A serviceable mode C is used continuously, unless ATC instructs otherwise. Switching off the altitude would deprive controllers and collision avoidance systems of essential data.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "FRA.13005 b) ; SERA.13010 a)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C03",
+      "concept_title": "Utiliser le transpondeur : codes et IDENT",
+      "level": 2,
+      "question": "Un pilote en contact avec le contrôle affiche le code 4261, qui lui a été assigné. Son moteur s’arrête et il déclare une urgence par radio. Sans autre instruction, ni raison précise de faire autrement, il affiche :",
+      "question_en": "A pilot in contact with air traffic control has set code 4261, as assigned. The engine stops and the pilot declares an emergency by radio. With no other instruction and no specific reason to do otherwise, the pilot sets:",
+      "options": [
+        "7700",
+        "7000",
+        "4261",
+        "7600"
+      ],
+      "options_en": [
+        "7700",
+        "7000",
+        "4261",
+        "7600"
+      ],
+      "correct_answer": "4261",
+      "explanation": "Le code 7700 signale une urgence, sauf si l’ATC a déjà demandé un code particulier. Dans ce cas le pilote le garde, car le contrôleur suit déjà l’avion sous ce code ; il peut passer à 7700 s’il a une raison précise de penser que c’est préférable. Le code 7600 concerne la panne radio et 7000 le VFR sans instruction.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Code 7700 signals an emergency, unless ATC has already asked for a specific code. In that case the pilot keeps it, because the controller is already following the aeroplane under this code; the pilot may change to 7700 if there is a specific reason to believe that this is preferable. Code 7600 is for radio failure and 7000 for VFR without instruction.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.13005 a) 1)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C03",
+      "concept_title": "Utiliser le transpondeur : codes et IDENT",
+      "level": 1,
+      "question": "Quelle association entre un code transpondeur et sa signification est exacte en France métropolitaine ?",
+      "question_en": "Which association between a transponder code and its meaning is correct in metropolitan France?",
+      "options": [
+        "7500 : situation d’urgence à bord",
+        "7000 : vol IFR sans code assigné",
+        "7700 : intervention illicite à bord",
+        "7600 : panne de communication radio"
+      ],
+      "options_en": [
+        "7500: emergency on board",
+        "7000: IFR flight without assigned code",
+        "7700: unlawful interference on board",
+        "7600: radio communication failure"
+      ],
+      "correct_answer": "7600 : panne de communication radio",
+      "explanation": "Le code 7600 signale une panne de communication radio. Les significations de 7500 et 7700 sont ici inversées : 7500 correspond à une intervention illicite et 7700 à une urgence. En l’absence de code assigné, un vol IFR affiche 2000 ; 7000 est le code des vols VFR.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Code 7600 signals a radio communication failure. The meanings of 7500 and 7700 are swapped here: 7500 stands for unlawful interference and 7700 for an emergency. With no assigned code, an IFR flight sets 2000; 7000 is the code for VFR flights.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.13005 a) ; FRA.13005 b)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C03",
+      "concept_title": "Utiliser le transpondeur : codes et IDENT",
+      "level": 2,
+      "question": "Un pilote en croisière VFR, transpondeur en marche sur ALT, reçoit ce message du contrôleur : « Transpondeur 5421. » Il doit :",
+      "question_en": "A pilot in VFR cruise, with the transponder operating on ALT, receives this message from the controller: “Squawk 5421.” The pilot must:",
+      "options": [
+        "afficher 5421, puis appuyer sur IDENT",
+        "afficher 5421, sans le report d’altitude",
+        "garder son code, puis appuyer sur IDENT",
+        "afficher 5421, sans appuyer sur IDENT"
+      ],
+      "options_en": [
+        "set 5421, then press IDENT",
+        "set 5421, without altitude reporting",
+        "keep the present code, then press IDENT",
+        "set 5421, without pressing IDENT"
+      ],
+      "correct_answer": "afficher 5421, sans appuyer sur IDENT",
+      "explanation": "Le message assigne un code, rien de plus : le pilote le répète et l’affiche, en restant sur ALT. La fonction IDENT ne s’active qu’à la demande de l’ATS, avec une expression comme « Transpondeur 5421 et ident ». L’activer par habitude peut faire confondre deux avions. Couper le report d’altitude demanderait une instruction de l’ATC.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "The message assigns a code, nothing more: the pilot reads it back and sets it, staying on ALT. The IDENT function is activated only at the request of ATS, with a phrase such as “Squawk 5421 and ident”. Activating it out of habit may cause two aeroplanes to be confused. Switching off altitude reporting would require an instruction from ATC.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.13001 b) ; SERA.13010 a)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C04",
+      "concept_title": "Mode C, « contact radar » et responsabilité",
+      "level": 3,
+      "question": "Près d’un aérodrome, le QNH est de 1 003 hPa et le QFE de 983 hPa. Un avion vole altimètre calé au QFE et lit 1 000 ft. Avec 28 ft par hPa et 1 013 hPa comme pression type, quelle altitude son mode C transmet-il, par pas de 100 ft ?",
+      "question_en": "Near an aerodrome, the QNH is 1,003 hPa and the QFE 983 hPa. An aeroplane is flying with QFE set on the altimeter and reads 1,000 ft. With 28 ft per hPa and 1,013 hPa as standard pressure, which altitude does its mode C transmit, in 100 ft steps?",
+      "options": [
+        "1 000 ft",
+        "1 300 ft",
+        "1 800 ft",
+        "1 600 ft"
+      ],
+      "options_en": [
+        "1,000 ft",
+        "1,300 ft",
+        "1,800 ft",
+        "1,600 ft"
+      ],
+      "correct_answer": "1 800 ft",
+      "explanation": "Le mode C se réfère à 1 013 hPa. Le calage affiché est 983 : l’altitude-pression vaut 1 000 + (1 013 − 983) × 28 = 1 840 ft, soit 1 800 ft. Répondre 1 000 ft suppose que le calage agit sur le transpondeur. La valeur 1 300 ft part du QNH alors que la lecture est faite au QFE, et 1 600 ft est l’altitude AMSL arrondie.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "Mode C refers to 1,013 hPa. The setting displayed is 983: the pressure altitude is 1,000 + (1,013 − 983) × 28 = 1,840 ft, that is 1,800 ft. Answering 1,000 ft assumes that the setting acts on the transponder. The value 1,300 ft starts from the QNH although the reading is made on QFE, and 1,600 ft is the rounded altitude AMSL.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "062 03 04 02 (06)",
+      "check": {
+        "expr": "1000+(1013-983)*28",
+        "value": 1800,
+        "tol": 50
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C04",
+      "concept_title": "Mode C, « contact radar » et responsabilité",
+      "level": 2,
+      "question": "En VFR en classe E, un pilote reçoit le message « contact radar ». Quelle conséquence doit-il en tirer ?",
+      "question_en": "In VFR in class E airspace, a pilot receives the message “radar contact”. What must the pilot conclude?",
+      "options": [
+        "L’avion est entendu ; son identification reste à faire",
+        "L’avion est identifié ; il est séparé des autres trafics",
+        "L’avion est identifié ; il est protégé du relief par l’ATC",
+        "L’avion est identifié ; voir et éviter lui revient toujours"
+      ],
+      "options_en": [
+        "The aeroplane is heard; its identification is still to be done",
+        "The aeroplane is identified; it is separated from other traffic",
+        "The aeroplane is identified; it is protected from terrain by ATC",
+        "The aeroplane is identified; see and avoid is still up to the pilot"
+      ],
+      "correct_answer": "L’avion est identifié ; voir et éviter lui revient toujours",
+      "explanation": "« Contact radar » annonce que l’avion est identifié sur l’écran, rien de plus. Le commandant de bord garde la responsabilité d’éviter les abordages ; en VFR, il évite aussi le relief et reste en VMC. En classe E, un vol VFR n’est pas séparé des autres avions : une information de trafic aide à les voir, sans les écarter.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "“Radar contact” announces that the aeroplane is identified on the screen, nothing more. The pilot-in-command remains responsible for avoiding collisions; in VFR, the pilot also avoids terrain and remains in VMC. In class E, a VFR flight is not separated from other aeroplanes: traffic information helps to see them, without keeping them away.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.3201 ; GM3 SERA.7002 a) 1)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_015_C04",
+      "concept_title": "Mode C, « contact radar » et responsabilité",
+      "level": 2,
+      "question": "Un contrôleur informe un pilote que l’altitude transmise par son transpondeur diffère de 600 ft de celle qu’il a annoncée. Le pilote doit d’abord :",
+      "question_en": "A controller informs a pilot that the altitude transmitted by the transponder differs by 600 ft from the one announced. The pilot must first:",
+      "options": [
+        "passer le transpondeur sur ON, puis le signaler",
+        "vérifier le calage altimétrique et confirmer son niveau",
+        "modifier le calage pour lire l’altitude transmise",
+        "monter ou descendre jusqu’à faire disparaître l’écart"
+      ],
+      "options_en": [
+        "switch the transponder to ON, then report it",
+        "check the altimeter setting and confirm the level",
+        "change the setting so as to read the transmitted altitude",
+        "climb or descend until the discrepancy disappears"
+      ],
+      "correct_answer": "vérifier le calage altimétrique et confirmer son niveau",
+      "explanation": "L’erreur vient le plus souvent d’un calage oublié : on le vérifie, puis on confirme le niveau lu. Si l’écart persiste, l’alticodeur est en cause, et c’est le contrôleur qui peut demander d’arrêter la transmission d’altitude ; le faire de soi-même est prématuré. Changer d’altitude ou de calage pour suivre une donnée peut-être fausse créerait un vrai danger.\n\n![Deux moitiés : à gauche, un radar primaire reçoit l’écho d’un avion ; à droite, un radar secondaire interroge un avion dont le transpondeur répond.](/illustrations/ppl-nav-015.svg)",
+      "explanation_en": "The error most often comes from a forgotten setting: check it, then confirm the level read. If the discrepancy persists, the encoder is at fault, and it is the controller who may ask to stop transmitting altitude; doing so on one’s own initiative is premature. Changing altitude or setting to follow data that may be wrong would create a real danger.\n\n![Two halves: on the left, a primary radar receives the echo of an aeroplane; on the right, a secondary radar interrogates an aeroplane whose transponder replies.](/illustrations/en/ppl-nav-015.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.17",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "GM1 SERA.13010 b)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Radar au sol, radar secondaire et transpondeur",
+      "practice_format": "mcq"
+    }
+  ]
+}

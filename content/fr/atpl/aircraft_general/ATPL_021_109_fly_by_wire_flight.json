@@ -1,0 +1,1008 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_109",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Commandes de vol électriques (fly-by-wire)",
+    "chapter_title_en": "Fly-by-wire flight controls",
+    "learning_objective": "Expliquer comment des calculateurs transforment l’ordre du pilote en braquage, et ce que l’équipage perd quand le système se dégrade.",
+    "learning_objective_en": "Explain how computers turn the pilot’s order into a deflection, and what the crew loses when the system downgrades.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 9,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 6 : commandes de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-6-flight-controls"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-109.svg",
+      "alt": "Trois modes de commandes de vol électriques représentés comme trois marches descendantes",
+      "alt_en": "Three fly-by-wire modes shown as three descending steps",
+      "title": "Du minimanche à la gouverne",
+      "title_en": "From the sidestick to the control surface",
+      "subtitle": "Trois modes, de moins en moins de protections",
+      "subtitle_en": "Three modes, with fewer and fewer protections"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_109_C01",
+      "title": "La chaîne de commande électrique",
+      "title_en": "The fly-by-wire control chain",
+      "content": "![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)\n\nAvec des **commandes de vol électriques** (FBW, fly-by-wire), le pilote ne demande plus un braquage : il demande un résultat. Un calculateur choisit les gouvernes et vérifie ce que fait l’avion.\n\n### Les maillons\n1. **L’ordre du pilote** : manche, **minimanche** (sidestick) ou palonnier. Des capteurs mesurent leur position.\n2. **Une liaison électrique** porte cet ordre au calculateur.\n3. **Les calculateurs de commandes de vol** (flight control computers) comparent l’ordre à la vitesse, à l’assiette et aux limites, puis calculent un braquage.\n4. **Une liaison électrique** porte le braquage aux **vérins** (actuators).\n5. Les vérins déplacent les **gouvernes** (control surfaces).\n6. **Un retour** : des gyromètres et des accéléromètres mesurent la **réponse de l’avion** et la renvoient au calculateur.\n\n### À quoi sert le retour\nLe calculateur compare **ce qui est demandé** et **ce qui est obtenu**. S’il manque du roulis, il en ajoute ; si une rafale incline l’avion, il corrige sans attendre le pilote. Sans ce retour, il ne ferait que transmettre.\n\nUn second retour, plus court, vient du capteur de position de chaque gouverne : il dit au calculateur si le braquage demandé est atteint.\n\n### Pourquoi toujours irréversible\nEntre le manche et la gouverne ne passent que des **signaux électriques**. Aucune pièce ne peut ramener l’effort de l’air vers la main du pilote. Ce sont les vérins qui tiennent la gouverne. Un manche à commandes électriques a donc toujours une **sensation artificielle**, le plus souvent de simples ressorts.\n\n« Irréversible » ne veut pas dire « sans retour d’information » : la **mesure** revient au calculateur, mais l’**effort** ne revient pas au manche.\n\n**À retenir**\n\n- Manche, calculateur, vérin, gouverne, puis réponse de l’avion.\n- Le calculateur corrige l’écart entre demande et réponse.\n- Seuls des signaux relient le manche à la gouverne : irréversible.",
+      "content_en": "![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)\n\nWith **fly-by-wire** (FBW) flight controls, the pilot no longer asks for a deflection: the pilot asks for a result. A computer chooses the control surfaces and checks what the aircraft is doing.\n\n### The links\n1. **The pilot’s order**: control column, **sidestick** or rudder pedals. Sensors measure their position.\n2. **An electrical path** carries this order to the computer.\n3. **The flight control computers** compare the order with the speed, the attitude and the limits, then calculate a deflection.\n4. **An electrical path** carries the deflection to the **actuators**.\n5. The actuators move the **control surfaces**.\n6. **Feedback**: rate gyros and accelerometers measure the **response of the aircraft** and send it back to the computer.\n\n### What the feedback is for\nThe computer compares **what is requested** with **what is obtained**. If roll is lacking, it adds some; if a gust banks the aircraft, it corrects without waiting for the pilot. Without this feedback, it would only pass the order on.\n\nA second, shorter feedback comes from the position sensor of each control surface: it tells the computer whether the requested deflection has been reached.\n\n### Why it is always irreversible\nBetween the stick and the control surface, only **electrical signals** pass. No part can bring the air load back to the pilot’s hand. It is the actuators that hold the control surface. A fly-by-wire stick therefore always has **artificial feel**, usually simple springs.\n\n“Irreversible” does not mean “without feedback”: the **measurement** returns to the computer, but the **force** does not return to the stick.\n\n**Key points**\n\n- Stick, computer, actuator, control surface, then aircraft response.\n- The computer corrects the difference between request and response.\n- Only signals connect the stick to the control surface: irreversible.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.05.04.01.01",
+        "021.05.04.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.01, 021.05.04.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_109_C02",
+      "title": "Les avantages",
+      "title_en": "The advantages",
+      "content": "Le fil électrique ne pèse presque rien, mais ce n’est pas le plus grand gain : c’est le calculateur placé au milieu qui change le métier du pilote.\n\n### La masse\nCâbles, poulies, bielles et renvois disparaissent au profit de fils. L’avion est **plus léger** et plus simple à régler. De plus, comme le calculateur stabilise l’avion, on peut accepter un centrage plus reculé et un empennage plus petit : moins de traînée, **moins de carburant**.\n\n### La charge de travail\n- L’avion **garde sa trajectoire** quand on relâche le manche, malgré les rafales.\n- La **compensation est automatique** en loi normale.\n- La réponse au manche reste **la même** à toute vitesse et à toute masse.\n- Le virage est coordonné par le calculateur, et des avions de tailles différentes se pilotent de façon voisine.\n\n### La protection du domaine de vol\nUne **protection du domaine de vol** (flight-envelope protection) empêche l’ordre du pilote de mener l’avion hors de ses limites : angle d’attaque, facteur de charge, vitesse maximale, assiette, inclinaison. Le pilote peut tirer à fond pour éviter le relief : le calculateur donne le maximum permis, sans décrochage ni surcharge.\n\nSelon les constructeurs, la protection est une **limite ferme** ou une **résistance** que le pilote peut vaincre en forçant.\n\n### Le prix à payer\nLe système **a besoin d’électricité** à tout instant, et presque toujours d’hydraulique pour les vérins. Il dépend de ses calculateurs et de ses capteurs. D’où une redondance poussée.\n\n**À retenir**\n\n- Moins de masse, moins de travail, une enveloppe protégée.\n- Une dépendance totale à l’alimentation électrique.",
+      "content_en": "Electrical wire weighs almost nothing, but that is not the greatest gain: it is the computer in the middle that changes the pilot’s job.\n\n### Weight\nCables, pulleys, rods and bellcranks give way to wires. The aircraft is **lighter** and simpler to adjust. In addition, because the computer stabilises the aircraft, a further aft centre of gravity and a smaller tail can be accepted: less drag, **less fuel**.\n\n### Workload\n- The aircraft **keeps its flight path** when the stick is released, despite gusts.\n- **Trimming is automatic** in normal law.\n- The response to the stick stays **the same** at any speed and any mass.\n- The computer coordinates the turn, and aircraft of different sizes fly in a similar way.\n\n### Flight-envelope protection\n**Flight-envelope protection** prevents the pilot’s order from taking the aircraft outside its limits: angle of attack, load factor, maximum speed, attitude, bank. The pilot can pull fully back to avoid terrain: the computer gives the maximum permitted, without stalling or overloading.\n\nDepending on the manufacturer, the protection is a **hard limit** or a **resistance** that the pilot can overcome by forcing.\n\n### The price to pay\nThe system **needs electricity** at every moment, and almost always hydraulics for the actuators. It depends on its computers and sensors. Hence extensive redundancy.\n\n**Key points**\n\n- Less weight, less work, a protected envelope.\n- Total dependence on the electrical supply.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.05.04.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.02"
+    },
+    {
+      "concept_id": "ATPL_021_109_C03",
+      "title": "Loi normale, loi dégradée, loi directe",
+      "title_en": "Normal, downgraded and direct laws",
+      "content": "Une **loi de pilotage** (control law) est la règle qui transforme l’ordre du manche en braquage. Quand des capteurs ou des calculateurs manquent, la règle se simplifie. Il faut savoir laquelle est en service.\n\n### Les trois modes\n\n| Mode | Ce que demande le manche | Protections |\n|---|---|---|\n| **Normal** (normal law, normal mode) | un résultat : facteur de charge, taux de roulis | **toutes** |\n| **Dégradé** (alternate law, secondary mode) | encore un résultat, ou une règle plus simple | **une partie**, ou aucune sur certains avions ; le reste devient de simples alarmes |\n| **Direct** (direct law, direct mode) | un **braquage proportionnel** au déplacement du manche | **aucune** ; il reste des alarmes |\n\nLes noms, les étapes et les protections perdues **varient selon l’avion** : seul le manuel fait foi.\n\n### Pourquoi le système se dégrade\nUne protection a besoin de données sûres. Si les mesures de vitesse ne concordent plus, le calculateur **ne sait plus** où est le décrochage : il renonce à la protection plutôt que d’agir sur une valeur fausse. La perte de calculateurs, de circuits hydrauliques ou de barres électriques a le même effet. Un message l’annonce.\n\n### Ce que cela change pour l’équipage\n- **Charge de travail en hausse** : les tâches reviennent au pilote, comme sur un avion classique.\n- **Protections réduites** : tirer à fond peut maintenant faire **décrocher**. On garde ses marges de vitesse et d’inclinaison.\n- En **loi directe** : la compensation automatique est en général perdue, on **compense à la main**. À grande vitesse, un petit geste donne un grand effet : on pilote **par petits gestes**.\n- Le manuel fixe souvent une vitesse maximale réduite et une approche plus rapide.\n\nLe piège est l’**habitude** : après des années de loi normale, tirer à fond en comptant sur une protection qui n’est plus là. À l’annonce d’une dégradation, l’équipage dit à voix haute **ce qui est perdu**.\n\n**À retenir**\n\n- Normal : tout est protégé. Dégradé : en partie au mieux. Direct : rien.\n- Direct : braquage proportionnel au manche.\n- Dégradation : surveiller davantage, doser davantage.",
+      "content_en": "A **control law** is the rule that turns the stick order into a deflection. When sensors or computers are missing, the rule becomes simpler. You must know which one is in use.\n\n### The three modes\n\n| Mode | What the stick asks for | Protections |\n|---|---|---|\n| **Normal** (normal law, normal mode) | a result: load factor, roll rate | **all** |\n| **Downgraded** (alternate law, secondary mode) | still a result, or a simpler rule | **some of them**, or none on some aircraft; the rest become simple warnings |\n| **Direct** (direct law, direct mode) | a **deflection proportional** to stick movement | **none**; warnings remain |\n\nThe names, the steps and the protections lost **vary with the aircraft**: only the manual is authoritative.\n\n### Why the system downgrades\nA protection needs reliable data. If the speed measurements no longer agree, the computer **no longer knows** where the stall is: it gives up the protection rather than act on a false value. The loss of computers, hydraulic systems or electrical buses has the same effect. A message announces it.\n\n### What changes for the crew\n- **Workload rises**: the tasks come back to the pilot, as on a conventional aircraft.\n- **Protections are reduced**: pulling fully back can now cause a **stall**. Keep your speed and bank margins.\n- In **direct law**: automatic trim is generally lost, so **trim by hand**. At high speed, a small movement has a large effect: fly **with small movements**.\n- The manual often sets a reduced maximum speed and a faster approach.\n\nThe trap is **habit**: after years of normal law, pulling fully back while counting on a protection that is no longer there. When a downgrade is announced, the crew says aloud **what is lost**.\n\n**Key points**\n\n- Normal: everything is protected. Downgraded: in part at best. Direct: nothing.\n- Direct: deflection proportional to the stick.\n- Downgrade: monitor more, use smaller inputs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.05.04.01.04",
+        "021.05.04.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.04, 021.05.04.01.05"
+    },
+    {
+      "concept_id": "ATPL_021_109_C04",
+      "title": "Deux minimanches : double ordre et prise de priorité",
+      "title_en": "Two sidesticks: dual input and takeover",
+      "content": "Deux manches classiques sont reliés : quand l’un bouge, l’autre aussi. Deux minimanches ne le sont pas toujours, et l’équipage doit compenser par la parole.\n\n### Des minimanches non couplés\nSur beaucoup d’avions à minimanches, les deux sont **indépendants**. Le pilote qui surveille (PM, pilot monitoring) **ne sent ni ne voit** ce que fait celui qui pilote (PF, pilot flying). Il ne l’apprend que par la **réponse de l’avion** : assiette, vitesse, trajectoire. Certains avions plus récents couplent les minimanches par des moteurs, qui reproduisent le mouvement.\n\n### Le double ordre (dual input)\nSi les deux pilotes agissent ensemble, une solution courante est d’**additionner** les deux ordres, avec leur signe, sans dépasser l’effet d’**un seul** minimanche en butée.\n- Dans le **même sens** : la réponse est **plus forte** que chacun ne le croit.\n- En **sens contraire** : les ordres **s’annulent**, et l’avion ne réagit presque pas, alors que chacun croit piloter.\n\nUne alarme, voyant ou voix, signale le double ordre. La règle est simple : **un seul pilote aux commandes**.\n\n### La prise de priorité (takeover)\nChaque minimanche porte un **bouton de priorité**. Tant qu’on le tient enfoncé, **son** minimanche commande **seul** ; l’autre est ignoré. Une annonce et des voyants le signalent aux deux pilotes. C’est aussi la parade contre un minimanche en panne qui enverrait un ordre permanent. Sur certains avions, une pression longue désactive l’autre minimanche de façon durable, jusqu’à ce que l’on rappuie.\n\nLa bonne méthode : annoncer « j’ai les commandes », **appuyer sur le bouton**, puis agir. Agir sans appuyer crée un double ordre.\n\n**À retenir**\n\n- Non couplés : on ne sent pas l’autre.\n- Double ordre : les ordres s’additionnent, donc peuvent s’annuler.\n- Bouton de priorité : un seul minimanche compte.",
+      "content_en": "Two conventional control columns are connected: when one moves, so does the other. Two sidesticks are not always connected, and the crew must make up for it by speaking.\n\n### Uncoupled sidesticks\nOn many sidestick aircraft, the two are **independent**. The pilot monitoring (PM) **neither feels nor sees** what the pilot flying (PF) is doing. The PM learns it only from the **response of the aircraft**: attitude, speed, flight path. Some more recent aircraft couple the sidesticks with motors that reproduce the movement.\n\n### Dual input\nIf both pilots act together, a common solution is to **add** the two orders, with their sign, without exceeding the effect of **a single** sidestick at its stop.\n- In the **same direction**: the response is **stronger** than either pilot expects.\n- In **opposite directions**: the orders **cancel out**, and the aircraft hardly reacts, while each pilot believes they are flying.\n\nA warning, light or voice, signals the dual input. The rule is simple: **only one pilot at the controls**.\n\n### Takeover\nEach sidestick has a **priority button**. As long as it is held down, **that** sidestick **alone** is in control; the other is ignored. A callout and lights signal this to both pilots. It is also the answer to a failed sidestick sending a permanent order. On some aircraft, a long press deactivates the other sidestick lastingly, until the button is pressed again.\n\nThe right method: call “I have control”, **press the button**, then act. Acting without pressing creates a dual input.\n\n**Key points**\n\n- Uncoupled: you do not feel the other pilot.\n- Dual input: the orders are added, so they can cancel out.\n- Priority button: only one sidestick counts.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.05.04.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.07"
+    },
+    {
+      "concept_id": "ATPL_021_109_C05",
+      "title": "Calculateurs, gouvernes et capteurs en plusieurs exemplaires",
+      "title_en": "Several computers, control surfaces and sensors",
+      "content": "Si tout passe par des calculateurs, aucun ne doit pouvoir perdre l’avion à lui seul. On multiplie, et surtout on **diversifie**.\n\n### Des calculateurs différents\nTrois calculateurs identiques protègent contre une **panne au hasard** : un composant grille, les autres continuent. Ils ne protègent pas contre une **erreur de conception** : le même programme, dans la même situation, se trompe **partout en même temps**. C’est une **panne de mode commun**.\n\nOn utilise donc des types **dissemblables** (dissimilar) : processeurs différents, programmes écrits par des équipes différentes. Une même erreur a très peu de chances d’exister dans les deux. Souvent, chaque calculateur contient une voie qui **commande** et une voie qui **surveille** ; si elles divergent, il se retire et un autre prend le relais. Leur alimentation électrique est aussi répartie sur plusieurs barres.\n\n### Plusieurs gouvernes par axe\nChaque axe possède plusieurs surfaces, confiées à des **calculateurs, circuits hydrauliques et barres électriques différents**. Si une surface est perdue ou bloquée, les autres gardent l’axe, avec moins d’efficacité. Exemple en roulis : ailerons et spoilers.\n\nPour lire un schéma : partez de la **barre en panne**, éteignez ses calculateurs, puis cherchez pour chaque gouverne s’il reste **un calculateur vivant**.\n\n### Plusieurs capteurs\nUne donnée critique (angle d’attaque, vitesse, attitude) fausse peut déclencher une protection **à tort** et faire piquer l’avion.\n- **Un** capteur : impossible de savoir s’il ment.\n- **Deux** : on voit qu’ils **diffèrent**, sans savoir lequel croire.\n- **Trois** : la **majorité** désigne celui qui s’écarte, et il est éliminé.\n\nExemple : angles d’attaque 5,1°, 5,3° et 14,0°. Le calculateur garde les deux premiers et rejette 14,0°.\n\nLa limite de ce vote : si **deux capteurs se trompent de la même façon**, par exemple deux sondes gelées, la majorité est fausse et le bon capteur est éliminé. D’où des emplacements et des types différents, et la vigilance de l’équipage.\n\n**À retenir**\n\n- Identiques : contre le hasard. Dissemblables : contre l’erreur commune.\n- Plusieurs gouvernes par axe : l’axe survit à une perte.\n- Trois capteurs pour désigner le mauvais ; deux ne suffisent pas.",
+      "content_en": "If everything goes through computers, no single one must be able to lose the aircraft. They are multiplied, and above all **diversified**.\n\n### Different computers\nThree identical computers protect against a **random failure**: a component burns out, the others continue. They do not protect against a **design error**: the same program, in the same situation, is wrong **everywhere at the same time**. This is a **common-mode failure**.\n\n**Dissimilar** types are therefore used: different processors, programs written by different teams. The same error is very unlikely to exist in both. Often, each computer contains a channel that **commands** and a channel that **monitors**; if they diverge, it withdraws and another takes over. Their electrical supply is also shared between several buses.\n\n### Several control surfaces per axis\nEach axis has several surfaces, assigned to **different computers, hydraulic systems and electrical buses**. If one surface is lost or jammed, the others keep the axis, with less effectiveness. Example in roll: ailerons and spoilers.\n\nTo read a diagram: start from the **failed bus**, switch off its computers, then look for each control surface to see whether **a live computer** remains.\n\n### Several sensors\nA false critical value (angle of attack, speed, attitude) may trigger a protection **wrongly** and make the aircraft pitch down.\n- **One** sensor: impossible to know whether it is lying.\n- **Two**: you can see that they **differ**, without knowing which one to believe.\n- **Three**: the **majority** points out the one that deviates, and it is eliminated.\n\nExample: angles of attack 5.1°, 5.3° and 14.0°. The computer keeps the first two and rejects 14.0°.\n\nThe limit of this vote: if **two sensors are wrong in the same way**, for example two frozen probes, the majority is false and the good sensor is eliminated. Hence different locations and types, and the vigilance of the crew.\n\n**Key points**\n\n- Identical: against chance. Dissimilar: against a common error.\n- Several control surfaces per axis: the axis survives a loss.\n- Three sensors to identify the bad one; two are not enough.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.05.04.01.09",
+        "021.05.04.01.10",
+        "021.05.04.01.11"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.09, 021.05.04.01.10, 021.05.04.01.11"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_109_C01",
+      "concept_title": "La chaîne de commande électrique",
+      "level": 2,
+      "question": "L’annexe montre une chaîne de commandes de vol électriques. Quelle information passe par le point A, et à quoi sert-elle ?\n\n![Annexe : chaîne de commande électrique](/illustrations/quiz-pro-021-109-f1.svg)",
+      "question_en": "The appendix shows a fly-by-wire control chain. What information passes through point A, and what is it used for?\n\n![Appendix: fly-by-wire control chain](/illustrations/en/quiz-pro-021-109-f1.svg)",
+      "options": [
+        "La réponse de l’avion, que le calculateur affiche sans modifier le braquage",
+        "La réponse de l’avion, que le calculateur compare à l’ordre du pilote",
+        "La position du manche, que le calculateur compare à celle de la gouverne",
+        "La position du manche, que le calculateur garde pour un secours mécanique"
+      ],
+      "options_en": [
+        "The response of the aeroplane, which the computer displays without changing the deflection",
+        "The response of the aeroplane, which the computer compares with the pilot’s order",
+        "The position of the stick, which the computer compares with that of the control surface",
+        "The position of the stick, which the computer keeps for a mechanical back-up"
+      ],
+      "correct_answer": "La réponse de l’avion, que le calculateur compare à l’ordre du pilote",
+      "explanation": "La ligne qui passe par A vient des gyromètres, qui mesurent le mouvement de l’avion, et retourne au calculateur. Celui-ci compare le résultat obtenu au résultat demandé et corrige l’écart, y compris après une rafale. La position du manche arrive par l’autre ligne, à gauche. Se contenter d’afficher cette mesure priverait l’avion de sa correction automatique : la ligne revient au calculateur pour agir sur les gouvernes.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "The line through A comes from the rate gyros, which measure the movement of the aircraft, and returns to the computer. The computer compares the result obtained with the result requested and corrects the difference, including after a gust. The stick position arrives by the other line, on the left. Merely displaying this measurement would deprive the aircraft of its automatic correction: the line returns to the computer in order to act on the control surfaces.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C01",
+      "concept_title": "La chaîne de commande électrique",
+      "level": 1,
+      "question": "Pourquoi des commandes de vol électriques (fly-by-wire) sont-elles toujours irréversibles ?",
+      "question_en": "Why are fly-by-wire flight controls always irreversible?",
+      "options": [
+        "Le manche est tenu par un frein : l’effort de l’air ne peut pas le déplacer",
+        "Le manche est durci par le calculateur : l’effort de l’air y est reproduit",
+        "Le manche n’envoie que des signaux : l’effort de l’air s’arrête aux vérins",
+        "Le manche n’envoie que des signaux : aucune mesure ne revient au calculateur"
+      ],
+      "options_en": [
+        "The stick is held by a brake: the air load cannot move it",
+        "The stick is stiffened by the computer: the air load is reproduced there",
+        "The stick sends only signals: the air load stops at the actuators",
+        "The stick sends only signals: no measurement returns to the computer"
+      ],
+      "correct_answer": "Le manche n’envoie que des signaux : l’effort de l’air s’arrête aux vérins",
+      "explanation": "Aucune pièce mécanique ne relie la main du pilote à la gouverne : seuls passent des signaux, et ce sont les vérins qui encaissent la force de l’air. Cela n’empêche pas des mesures de revenir au calculateur : l’irréversibilité concerne l’effort, pas l’information. L’effort senti au manche vient de ressorts ; il n’est ni une copie de la force de l’air, ni l’effet d’un frein.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "No mechanical part connects the pilot’s hand to the control surface: only signals pass, and it is the actuators that take the air load. This does not prevent measurements from returning to the computer: irreversibility concerns force, not information. The force felt at the stick comes from springs; it is neither a copy of the air load, nor the effect of a brake.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C02",
+      "concept_title": "Les avantages",
+      "level": 2,
+      "question": "On compare des commandes de vol électriques à des commandes classiques par câbles et vérins. Quelles affirmations sont exactes ?\n\n1. La masse des liaisons entre le poste et les gouvernes diminue.\n2. Le besoin d’alimentation électrique permanente disparaît.\n3. Le pilote sent directement la force de l’air sur les gouvernes.\n4. L’avion peut être maintenu dans ses limites d’angle d’attaque.\n\nLes affirmations exactes sont :",
+      "question_en": "Fly-by-wire flight controls are compared with conventional controls using cables and actuators. Which statements are correct?\n\n1. The weight of the connections between the cockpit and the control surfaces decreases.\n2. The need for a permanent electrical supply disappears.\n3. The pilot directly feels the air load on the control surfaces.\n4. The aircraft can be kept within its angle of attack limits.\n\nThe correct statements are:",
+      "options": [
+        "1 et 3",
+        "2 et 3",
+        "1 et 4",
+        "2 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "2 and 3",
+        "1 and 4",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "Des fils remplacent câbles, poulies et bielles : la masse baisse. Le calculateur placé sur le trajet de l’ordre peut le limiter, ce qui permet une protection du domaine de vol. En échange, le système a besoin d’électricité à tout instant : c’est sa faiblesse, d’où une forte redondance. L’effort senti est artificiel, car seuls des signaux relient le manche aux vérins.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Wires replace cables, pulleys and rods: the weight falls. The computer placed on the path of the order can limit it, which makes flight-envelope protection possible. In return, the system needs electricity at every moment: this is its weakness, hence strong redundancy. The force felt is artificial, because only signals connect the stick to the actuators.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C02",
+      "concept_title": "Les avantages",
+      "level": 2,
+      "question": "Un avion à commandes électriques vole en loi normale. Dans cette loi, le manche au neutre demande un taux de roulis nul et une trajectoire constante. Le pilote incline à 20°, puis lâche le manche. Que se passe-t-il ?",
+      "question_en": "A fly-by-wire aeroplane is flying in normal law. In this law, the stick at neutral requests zero roll rate and a constant flight path. The pilot banks to 20°, then releases the stick. What happens?",
+      "options": [
+        "L’inclinaison reste à 20°, et la compensation se fait seule",
+        "L’inclinaison revient à 0°, et le pilote doit compenser à piquer",
+        "L’inclinaison revient à 0°, et la compensation se fait seule",
+        "L’inclinaison reste à 20°, et le pilote doit compenser à cabrer"
+      ],
+      "options_en": [
+        "The bank stays at 20°, and trimming takes place by itself",
+        "The bank returns to 0°, and the pilot must trim nose-down",
+        "The bank returns to 0°, and trimming takes place by itself",
+        "The bank stays at 20°, and the pilot must trim nose-up"
+      ],
+      "correct_answer": "L’inclinaison reste à 20°, et la compensation se fait seule",
+      "explanation": "Un taux de roulis nul veut dire que l’inclinaison ne change plus : elle reste à 20°. Pour garder la trajectoire, le calculateur ajoute l’ordre à cabrer utile en virage et règle le plan horizontal : la compensation est automatique. C’est ce qui réduit la charge de travail. Croire que l’avion se remet à plat confond « taux de roulis nul » et « inclinaison nulle ». Compenser à la main est le lot d’un avion classique.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Zero roll rate means that the bank no longer changes: it stays at 20°. To keep the flight path, the computer adds the nose-up order needed in the turn and adjusts the stabiliser: trimming is automatic. This is what reduces the workload. Believing that the aircraft levels itself confuses “zero roll rate” with “zero bank”. Trimming by hand is what a conventional aircraft requires.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C03",
+      "concept_title": "Loi normale, loi dégradée, loi directe",
+      "level": 1,
+      "question": "Qu’est-ce qui caractérise la loi directe (direct law) d’un avion à commandes de vol électriques ?",
+      "question_en": "What characterises the direct law of a fly-by-wire aeroplane?",
+      "options": [
+        "Le manche est relié au pilote automatique, qui garde les protections",
+        "Le facteur de charge obtenu est proportionnel au déplacement du manche",
+        "Le braquage des gouvernes est proportionnel au déplacement du manche",
+        "Le manche est relié aux gouvernes par des câbles de secours"
+      ],
+      "options_en": [
+        "The stick is connected to the autopilot, which keeps the protections",
+        "The load factor obtained is proportional to stick movement",
+        "The deflection of the control surfaces is proportional to stick movement",
+        "The stick is connected to the control surfaces by back-up cables"
+      ],
+      "correct_answer": "Le braquage des gouvernes est proportionnel au déplacement du manche",
+      "explanation": "En loi directe, le calculateur ne fait que convertir le déplacement du manche en braquage, comme une commande classique, sans protection. Demander un facteur de charge est propre à une loi plus élaborée, en général la loi normale. « Direct » ne veut pas dire mécanique : les ordres restent électriques. Un éventuel secours par câbles est un autre niveau, et le pilote automatique n’est en général plus disponible.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "In direct law, the computer only converts stick movement into deflection, like a conventional control, without protection. Requesting a load factor belongs to a more elaborate law, usually normal law. “Direct” does not mean mechanical: the orders remain electrical. Any cable back-up is another level, and the autopilot is generally no longer available.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C03",
+      "concept_title": "Loi normale, loi dégradée, loi directe",
+      "level": 3,
+      "question": "Le tableau décrit les protections d’un avion à commandes électriques. Il vole en loi dégradée. Pour éviter le relief à faible vitesse, le pilote tire le manche en butée et l’y maintient. Que peut-il arriver ?\n\n| Protection | Loi normale | Loi dégradée | Loi directe |\n|---|---|---|---|\n| Facteur de charge | active | active | perdue |\n| Angle d’attaque | active | alarme | alarme |\n| Inclinaison | active | perdue | perdue |",
+      "question_en": "The table describes the protections of a fly-by-wire aeroplane. It is flying in alternate law. To avoid terrain at low speed, the pilot pulls the stick to its stop and holds it there. What can happen?\n\n| Protection | Normal law | Alternate law | Direct law |\n|---|---|---|---|\n| Load factor | active | active | lost |\n| Angle of attack | active | warning | warning |\n| Bank | active | lost | lost |",
+      "options": [
+        "L’avion peut décrocher, mais pas dépasser son facteur de charge limite",
+        "L’avion ne peut pas décrocher, ni dépasser son facteur de charge limite",
+        "L’avion ne peut pas décrocher, mais peut dépasser son facteur de charge limite",
+        "L’avion peut décrocher, et aussi dépasser son facteur de charge limite"
+      ],
+      "options_en": [
+        "The aircraft can stall, but not exceed its limit load factor",
+        "The aircraft cannot stall, nor exceed its limit load factor",
+        "The aircraft cannot stall, but can exceed its limit load factor",
+        "The aircraft can stall, and also exceed its limit load factor"
+      ],
+      "correct_answer": "L’avion peut décrocher, mais pas dépasser son facteur de charge limite",
+      "explanation": "Dans la colonne de la loi dégradée, le facteur de charge reste protégé, mais l’angle d’attaque ne donne plus qu’une alarme : maintenir le manche en butée peut dépasser l’angle de décrochage. Le pilote doit donc doser lui-même et relâcher à l’alarme. Garder les deux protections correspond à la loi normale, les perdre toutes les deux à la loi directe. Compter sur une protection disparue est le piège de l’habitude.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "In the alternate law column, the load factor is still protected, but the angle of attack only gives a warning: holding the stick at its stop can exceed the stalling angle. The pilot must therefore judge the input and release it at the warning. Keeping both protections corresponds to normal law, losing both to direct law. Counting on a protection that has gone is the trap of habit.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.04",
+        "021.05.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.04, 021.05.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C03",
+      "concept_title": "Loi normale, loi dégradée, loi directe",
+      "level": 2,
+      "question": "En descente à grande vitesse, un avion à commandes électriques passe de la loi normale à la loi directe. Qu’est-ce qui caractérise en général le pilotage après ce changement ?",
+      "question_en": "In a high-speed descent, a fly-by-wire aeroplane goes from normal law to direct law. What generally characterises handling after this change?",
+      "options": [
+        "Le manche demande un facteur de charge, et l’angle d’attaque reste limité",
+        "Un petit geste a un grand effet, et l’angle d’attaque reste limité",
+        "Un petit geste a un grand effet, et la compensation se règle à la main",
+        "Le manche demande un facteur de charge, et la compensation se règle à la main"
+      ],
+      "options_en": [
+        "The stick requests a load factor, and the angle of attack stays limited",
+        "A small movement has a large effect, and the angle of attack stays limited",
+        "A small movement has a large effect, and trimming is done by hand",
+        "The stick requests a load factor, and trimming is done by hand"
+      ],
+      "correct_answer": "Un petit geste a un grand effet, et la compensation se règle à la main",
+      "explanation": "En loi directe, le manche commande directement un braquage. À grande vitesse, quelques degrés suffisent à charger l’avion : on pilote par petits gestes. La compensation automatique est en général perdue, et l’effort s’annule à la main : la charge de travail monte. Demander un facteur de charge est propre à la loi normale. Aucune protection ne limite plus l’angle d’attaque : il reste une alarme, et tirer à fond peut faire décrocher.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "In direct law, the stick directly controls a deflection. At high speed, a few degrees are enough to load the aircraft: fly with small movements. Automatic trim is generally lost, and the force is trimmed out by hand: the workload rises. Requesting a load factor belongs to normal law. No protection limits the angle of attack any longer: a warning remains, and pulling fully back can cause a stall.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C03",
+      "concept_title": "Loi normale, loi dégradée, loi directe",
+      "level": 2,
+      "question": "En croisière, les mesures de vitesse d’un avion à commandes électriques ne concordent plus, et le système quitte la loi normale. Pourquoi ce passage à une loi dégradée ?",
+      "question_en": "In cruise, the speed measurements of a fly-by-wire aeroplane no longer agree, and the system leaves normal law. Why does it change to a downgraded law?",
+      "options": [
+        "Des gouvernes sont trop chargées à cette vitesse, et il faut limiter leur course",
+        "Des protections n’ont plus de données sûres, et pourraient agir à tort",
+        "Des liaisons entre calculateurs sont coupées, et l’ordre pourrait ne plus arriver",
+        "Des vérins n’ont plus assez de pression, et pourraient braquer trop lentement"
+      ],
+      "options_en": [
+        "Some control surfaces are overloaded at this speed, and their travel must be limited",
+        "Some protections no longer have reliable data, and might act wrongly",
+        "Some paths between computers are cut, and the order might no longer arrive",
+        "Some actuators no longer have enough pressure, and might deflect too slowly"
+      ],
+      "correct_answer": "Des protections n’ont plus de données sûres, et pourraient agir à tort",
+      "explanation": "Une protection contre le décrochage ou la survitesse compare l’état de l’avion à une limite. Si la vitesse est douteuse, elle pourrait faire piquer ou cabrer l’avion sans raison : le système renonce à elle et le dit à l’équipage. Une perte de pression ou de liaison peut aussi dégrader la loi, mais rien ne l’indique ici. Limiter la course des gouvernes existe en loi normale et ne demande pas d’en changer.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "A protection against stall or overspeed compares the state of the aircraft with a limit. If the speed is doubtful, it could pitch the aircraft down or up for no reason: the system gives it up and tells the crew. A loss of pressure or of a path can also downgrade the law, but nothing indicates it here. Limiting the travel of the control surfaces exists in normal law and does not require a change of law.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.04",
+        "021.05.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.04, 021.05.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C04",
+      "concept_title": "Deux minimanches : double ordre et prise de priorité",
+      "level": 2,
+      "question": "Les deux minimanches d’un avion ne sont pas couplés, et les calculateurs additionnent les ordres. Surpris par une rafale, un pilote tire à mi-course pendant que l’autre pousse à mi-course. Que se passe-t-il ?",
+      "question_en": "The two sidesticks of an aeroplane are not coupled, and the computers add the orders. Surprised by a gust, one pilot pulls to half travel while the other pushes to half travel. What happens?",
+      "options": [
+        "L’avion obéit au commandant, et chaque pilote sent la résistance de l’autre",
+        "L’avion ne répond presque pas, et aucun pilote ne sent l’action de l’autre",
+        "L’avion ne répond presque pas, et chaque pilote sent la résistance de l’autre",
+        "L’avion obéit au commandant, et aucun pilote ne sent l’action de l’autre"
+      ],
+      "options_en": [
+        "The aircraft obeys the captain, and each pilot feels the resistance of the other",
+        "The aircraft hardly responds, and neither pilot feels the action of the other",
+        "The aircraft hardly responds, and each pilot feels the resistance of the other",
+        "The aircraft obeys the captain, and neither pilot feels the action of the other"
+      ],
+      "correct_answer": "L’avion ne répond presque pas, et aucun pilote ne sent l’action de l’autre",
+      "explanation": "Deux ordres égaux et opposés s’annulent : les calculateurs demandent presque rien, alors que chaque pilote croit agir. Sans couplage, aucun effort ne révèle la contradiction ; seule l’alarme de double ordre la signale. Sentir la résistance de l’autre est vrai de deux manches reliés. Aucune place n’a la priorité par défaut : il faut appuyer sur le bouton prévu et annoncer la reprise des commandes.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Two equal and opposite orders cancel out: the computers request almost nothing, while each pilot believes they are acting. Without coupling, no force reveals the contradiction; only the dual input warning signals it. Feeling the resistance of the other pilot is true of two connected columns. Neither seat has priority by default: the button provided must be pressed and the takeover announced.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C04",
+      "concept_title": "Deux minimanches : double ordre et prise de priorité",
+      "level": 2,
+      "question": "Un pilote reprend les commandes en tenant enfoncé le bouton de priorité (takeover) de son minimanche. Quel est l’effet ?",
+      "question_en": "A pilot takes control by holding down the takeover button of their sidestick. What is the effect?",
+      "options": [
+        "Les deux ordres s’additionnent, dès que l’autre pilote a relâché le sien",
+        "Son minimanche commande seul, dès que l’autre pilote a relâché le sien",
+        "Les deux ordres s’additionnent, et une annonce le signale aux deux pilotes",
+        "Son minimanche commande seul, et une annonce le signale aux deux pilotes"
+      ],
+      "options_en": [
+        "The two orders are added, once the other pilot has released theirs",
+        "That sidestick alone is in control, once the other pilot has released theirs",
+        "The two orders are added, and a callout tells both pilots",
+        "That sidestick alone is in control, and a callout tells both pilots"
+      ],
+      "correct_answer": "Son minimanche commande seul, et une annonce le signale aux deux pilotes",
+      "explanation": "Le bouton de priorité fait ignorer l’autre minimanche aussitôt, même s’il est tenu ou bloqué en panne : c’est son intérêt. Attendre que l’autre pilote relâche le rendrait inutile en cas d’incapacité. Une annonce et des voyants informent l’équipage. Additionner les ordres est ce qui arrive quand personne n’appuie sur le bouton : c’est le double ordre que l’on veut justement éviter.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "The takeover button makes the system ignore the other sidestick at once, even if it is being held or has failed: that is its purpose. Waiting for the other pilot to release would make it useless in case of incapacitation. A callout and lights inform the crew. Adding the orders is what happens when nobody presses the button: it is precisely the dual input to be avoided.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C04",
+      "concept_title": "Deux minimanches : double ordre et prise de priorité",
+      "level": 2,
+      "question": "Sur un avion à minimanches non couplés, comment le pilote qui surveille (PM) peut-il voir au plus tôt que l’autre pilote tire trop pendant une remise de gaz ?",
+      "question_en": "On an aeroplane with uncoupled sidesticks, how can the pilot monitoring (PM) see at the earliest that the other pilot is pulling too much during a go-around?",
+      "options": [
+        "En gardant une main légère sur son minimanche",
+        "En écoutant l’alarme de double ordre des commandes",
+        "En suivant la position du plan sur l’indicateur de compensation",
+        "En suivant l’assiette et la vitesse sur ses instruments"
+      ],
+      "options_en": [
+        "By keeping a light hand on their own sidestick",
+        "By listening for the dual input warning of the controls",
+        "By following the stabiliser position on the trim indicator",
+        "By following the attitude and speed on the instruments"
+      ],
+      "correct_answer": "En suivant l’assiette et la vitesse sur ses instruments",
+      "explanation": "Sans couplage, le minimanche du PM reste immobile quand le PF agit : le toucher n’apprend rien et risque de créer un double ordre. Il reste la réponse de l’avion : assiette trop forte, vitesse qui baisse. L’alarme de double ordre ne sonne que si les deux agissent ensemble. La compensation suit avec retard et ne montre pas l’ordre du moment. D’où des annonces d’écart précoces.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Without coupling, the PM’s sidestick stays still when the PF acts: touching it teaches nothing and may create a dual input. What remains is the response of the aircraft: attitude too high, speed falling. The dual input warning only sounds if both act together. The trim follows with a delay and does not show the current order. Hence early deviation calls.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C05",
+      "concept_title": "Calculateurs, gouvernes et capteurs en plusieurs exemplaires",
+      "level": 1,
+      "question": "Un avion à commandes électriques possède deux types de calculateurs, aux processeurs et aux programmes différents. Contre quoi cette différence protège-t-elle ?",
+      "question_en": "A fly-by-wire aeroplane has two types of computer, with different processors and programs. What does this difference protect against?",
+      "options": [
+        "Une erreur de conception, qui arrêterait en même temps des appareils identiques",
+        "Une surcharge de calcul, qui ralentirait chaque appareil en phase d’approche",
+        "Une usure des composants, qui toucherait un seul appareil au bout de quelques années",
+        "Une coupure d’alimentation, qui arrêterait en même temps des appareils voisins"
+      ],
+      "options_en": [
+        "A design error, which would stop identical units at the same time",
+        "A computing overload, which would slow each unit during approach",
+        "Component wear, which would affect a single unit after some years",
+        "A power cut, which would stop neighbouring units at the same time"
+      ],
+      "correct_answer": "Une erreur de conception, qui arrêterait en même temps des appareils identiques",
+      "explanation": "Des calculateurs identiques portent la même erreur de programme : dans la même situation, ils se trompent tous ensemble. Deux types conçus par des équipes différentes rendent ce cas très improbable. Une coupure se combat par des barres électriques séparées. Une panne isolée due à l’usure est couverte par de simples copies identiques. La puissance de calcul est une affaire de dimensionnement.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Identical computers carry the same program error: in the same situation, they are all wrong together. Two types designed by different teams make this case very unlikely. A power cut is dealt with by separate electrical buses. An isolated failure due to wear is covered by simple identical copies. Computing power is a matter of sizing.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C05",
+      "concept_title": "Calculateurs, gouvernes et capteurs en plusieurs exemplaires",
+      "level": 3,
+      "question": "L’annexe montre les calculateurs, les barres électriques et les gouvernes d’un avion à commandes électriques. Dans l’état dessiné, que reste-t-il à l’équipage pour piloter en roulis et en tangage ?\n\n![Annexe : calculateurs et gouvernes](/illustrations/quiz-pro-021-109-f2.svg)",
+      "question_en": "The appendix shows the computers, electrical buses and control surfaces of a fly-by-wire aeroplane. In the state drawn, what does the crew have left to control roll and pitch?\n\n![Appendix: computers and control surfaces](/illustrations/en/quiz-pro-021-109-f2.svg)",
+      "options": [
+        "Roulis par les ailerons, tangage perdu",
+        "Roulis par les ailerons, tangage par la profondeur",
+        "Roulis par les spoilers, tangage perdu",
+        "Roulis par les spoilers, tangage par la profondeur"
+      ],
+      "options_en": [
+        "Roll with the ailerons, pitch lost",
+        "Roll with the ailerons, pitch with the elevators",
+        "Roll with the spoilers, pitch lost",
+        "Roll with the spoilers, pitch with the elevators"
+      ],
+      "correct_answer": "Roulis par les spoilers, tangage par la profondeur",
+      "explanation": "La barre 1 est en panne : les calculateurs 1 et 2, qu’elle alimente, sont éteints. Les ailerons ne dépendent que de ces deux-là et sont perdus. Le calculateur 3, sur la barre 2, commande encore la profondeur et les spoilers de roulis. Chaque axe reste donc tenu, avec moins d’efficacité : c’est la raison d’être de plusieurs gouvernes et de plusieurs calculateurs. Oublier la seconde ligne de la profondeur ferait croire le tangage perdu.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "Bus 1 has failed: computers 1 and 2, which it supplies, are off. The ailerons depend only on those two and are lost. Computer 3, on bus 2, still controls the elevators and the roll spoilers. Each axis is therefore still held, with less effectiveness: this is the reason for having several control surfaces and several computers. Forgetting the second line of the elevators would suggest that pitch is lost.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.10",
+        "021.05.04.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.10, 021.05.04.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C05",
+      "concept_title": "Calculateurs, gouvernes et capteurs en plusieurs exemplaires",
+      "level": 2,
+      "question": "Un avion à commandes électriques n’a plus que deux sondes d’angle d’attaque sur trois. Elles indiquent 4° et 12°. Que peut établir le calculateur en comparant ces deux seules valeurs ?",
+      "question_en": "A fly-by-wire aeroplane has only two of its three angle of attack probes left. They indicate 4° and 12°. What can the computer establish by comparing these two values alone?",
+      "options": [
+        "Au moins une des sondes est fausse, car elles diffèrent, mais rien ne dit laquelle",
+        "La sonde à 12° est fausse, car sa valeur est la plus éloignée de la croisière",
+        "La sonde à 4° est fausse, car la plus grande des deux valeurs est la plus prudente",
+        "Les deux sondes sont fausses, car l’angle réel est leur moyenne, soit 8°"
+      ],
+      "options_en": [
+        "At least one of the probes is wrong, because they differ, but nothing says which",
+        "The 12° probe is wrong, because its value is the furthest from cruise",
+        "The 4° probe is wrong, because the larger of the two values is the more cautious",
+        "Both probes are wrong, because the actual angle is their average, that is 8°"
+      ],
+      "correct_answer": "Au moins une des sondes est fausse, car elles diffèrent, mais rien ne dit laquelle",
+      "explanation": "Avec trois sondes, deux valeurs proches désignent celle qui s’écarte. Avec deux, on voit seulement qu’elles diffèrent : la donnée n’est plus sûre et les protections qui en dépendent sont en général abandonnées. Une valeur prudente n’est pas une valeur juste : croire 12° à tort pourrait faire piquer l’avion sans raison. Croire 4° parce que l’on est en croisière pourrait masquer un vrai décrochage. Rien ne dit non plus que la vérité se trouve au milieu.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "With three probes, two close values point out the one that deviates. With two, you can only see that they differ: the data is no longer reliable and the protections that depend on it are generally given up. A cautious value is not a correct value: wrongly believing 12° could pitch the aircraft down for no reason. Believing 4° because the aircraft is in cruise could hide a real stall. Nothing says either that the truth lies in the middle.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_109_C05",
+      "concept_title": "Calculateurs, gouvernes et capteurs en plusieurs exemplaires",
+      "level": 3,
+      "question": "Un calculateur compare trois sondes d’angle d’attaque et élimine celle qui s’écarte des deux autres. En montée, deux sondes gèlent à 3°. L’avion ralentit ensuite et son angle réel atteint 9°. Que fait le système ?",
+      "question_en": "A computer compares three angle of attack probes and eliminates the one that deviates from the other two. In the climb, two probes freeze at 3°. The aeroplane then slows down and its actual angle reaches 9°. What does the system do?",
+      "options": [
+        "Il élimine les trois sondes et utilise la vitesse : la protection agirait trop tôt",
+        "Il élimine la sonde juste et utilise 3° : la protection agirait trop tard",
+        "Il élimine les sondes gelées et utilise 9° : la protection agirait au bon moment",
+        "Il élimine la sonde juste et utilise 3° : la protection agirait trop tôt"
+      ],
+      "options_en": [
+        "It eliminates all three probes and uses speed: the protection would act too early",
+        "It eliminates the correct probe and uses 3°: the protection would act too late",
+        "It eliminates the frozen probes and uses 9°: the protection would act at the right time",
+        "It eliminates the correct probe and uses 3°: the protection would act too early"
+      ],
+      "correct_answer": "Il élimine la sonde juste et utilise 3° : la protection agirait trop tard",
+      "explanation": "Le vote suit la majorité : deux sondes d’accord à 3° l’emportent sur la seule qui dit vrai. Le calculateur croit l’angle plus petit qu’il n’est ; la protection contre le décrochage agirait trop tard, ou pas du tout. Elle agirait trop tôt si les sondes étaient bloquées à une grande valeur. Le calculateur ne sait pas lesquelles sont gelées. C’est la limite du vote : il suppose que deux capteurs ne se trompent pas de la même façon.\n\n![Trois modes de commandes de vol électriques représentés comme trois marches descendantes](/illustrations/pro-021-109.svg)",
+      "explanation_en": "The vote follows the majority: two probes agreeing at 3° outweigh the only one telling the truth. The computer believes the angle to be smaller than it is; the stall protection would act too late, or not at all. It would act too early if the probes were stuck at a large value. The computer does not know which ones are frozen. This is the limit of voting: it assumes that two sensors are not wrong in the same way.\n\n![Three fly-by-wire modes shown as three descending steps](/illustrations/en/pro-021-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.05.04.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.05.04.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-109-f1.svg",
+      "alt": "Annexe : chaîne de commande électrique",
+      "alt_en": "Appendix: fly-by-wire control chain",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "M",
+            "type": "box",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Manche",
+            "name_en": "Stick"
+          },
+          {
+            "id": "C",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Calculateur",
+            "name_en": "Computer"
+          },
+          {
+            "id": "V",
+            "type": "box",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Vérin",
+            "name_en": "Actuator"
+          },
+          {
+            "id": "G",
+            "type": "user",
+            "at": [
+              4.5,
+              0
+            ],
+            "name": "Gouverne",
+            "name_en": "Control surface"
+          },
+          {
+            "id": "AV",
+            "type": "box",
+            "at": [
+              4.5,
+              1.5
+            ],
+            "name": "Avion",
+            "name_en": "Aeroplane"
+          },
+          {
+            "id": "GY",
+            "type": "box",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Gyromètres",
+            "name_en": "Rate gyros"
+          },
+          {
+            "id": "A",
+            "type": "junction",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "A",
+            "name_en": "A"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "M",
+              "C",
+              "V"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "V",
+              "G",
+              "AV",
+              "GY"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "GY",
+              "A",
+              "C"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-109-f2.svg",
+      "alt": "Annexe : calculateurs et gouvernes",
+      "alt_en": "Appendix: computers and control surfaces",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "B1",
+            "type": "bus",
+            "at": [
+              0,
+              2.5
+            ],
+            "name": "Barre électrique 1",
+            "name_en": "Electrical bus 1",
+            "end": [
+              1,
+              2.5
+            ],
+            "failed": true
+          },
+          {
+            "id": "B2",
+            "type": "bus",
+            "at": [
+              3,
+              2.5
+            ],
+            "name": "Barre électrique 2",
+            "name_en": "Electrical bus 2",
+            "end": [
+              4,
+              2.5
+            ]
+          },
+          {
+            "id": "C1",
+            "type": "box",
+            "at": [
+              0,
+              1.5
+            ],
+            "name": "Calculateur 1",
+            "name_en": "Computer 1"
+          },
+          {
+            "id": "C2",
+            "type": "box",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "Calculateur 2",
+            "name_en": "Computer 2"
+          },
+          {
+            "id": "C3",
+            "type": "box",
+            "at": [
+              3.5,
+              1.5
+            ],
+            "name": "Calculateur 3",
+            "name_en": "Computer 3"
+          },
+          {
+            "id": "AI",
+            "type": "user",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Ailerons",
+            "name_en": "Ailerons"
+          },
+          {
+            "id": "PR",
+            "type": "user",
+            "at": [
+              2,
+              0
+            ],
+            "name": "Profondeur",
+            "name_en": "Elevators"
+          },
+          {
+            "id": "SP",
+            "type": "user",
+            "at": [
+              3.5,
+              0
+            ],
+            "name": "Spoilers de roulis",
+            "name_en": "Roll spoilers"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "B1",
+              "C1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B1",
+              "C2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B2",
+              "C3"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "C1",
+              "AI"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "C2",
+              "AI"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "C2",
+              "PR"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "C3",
+              "PR"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "C3",
+              "SP"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    }
+  ]
+}

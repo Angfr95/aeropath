@@ -1,0 +1,1056 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_106",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Navigation à l’estime",
+    "chapter_title_en": "Dead reckoning navigation",
+    "learning_objective": "Calculer une position estimée, corriger la dérive avec le facteur de vitesse et tirer le vent réel de l’écart entre l’estime et un recalage.",
+    "learning_objective_en": "Calculate a DR position, correct drift with the speed factor and derive the actual wind from the difference between the DR position and a fix.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 6,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-106.svg",
+      "alt": "Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.",
+      "alt_en": "A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.",
+      "title": "Estimer, puis comparer",
+      "title_en": "Estimate, then compare",
+      "subtitle": "L’écart entre l’estime et le recalage mesure l’erreur du vent",
+      "subtitle_en": "The gap between DR position and fix measures the wind error"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "title": "La position estimée",
+      "title_en": "The DR position",
+      "content": "![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)\n\nEntre deux points sûrs, sur mer, dans les nuages ou en panne d’écran, l’avion est quelque part : l’estime dit où.\n\nLa **navigation à l’estime** (DR, dead reckoning) calcule la position à partir de la dernière position connue et de ce que l’avion a fait depuis.\n\n### Trois positions à ne pas confondre\n- **Recalage** (fix) : position **observée**, par un repère au sol, des moyens radio ou un satellite.\n- **Position air** (air position) : position où l’avion serait **sans vent**, avec le cap et la vitesse propre (TAS) pendant le temps écoulé.\n- **Position estimée** (DR position) : position calculée avec le cap, la TAS **et le vent**, donc avec la route et la vitesse sol (GS) pendant le temps écoulé.\n\nDe la position air à la position estimée, il y a exactement le déplacement dû au vent : vent × temps.\n\n### Méthode\n1. Partir du dernier recalage sûr et de son heure.\n2. Trouver la route et la GS par le triangle des vitesses.\n3. Distance = GS × temps / 60, le temps étant en minutes.\n4. Porter cette distance sur la route, et écrire l’heure à côté du point.\n\nExemple : recalage à 09:12, route 070°, GS 180 kt. À 09:32, l’avion est estimé à 60 NM du recalage, dans le 070°.\n\nOn peut aussi procéder en deux temps : porter la distance air (TAS × temps) sur le cap, puis le vent pendant la même durée. Le résultat est le même.\n\n### Plusieurs segments\nÀ chaque changement de cap, de vitesse ou de vent, on fait un nouveau segment et on **additionne les distances**. Exemple : 10 min à 240 kt, puis 5 min à 300 kt : 40 + 25 = 65 NM. La moyenne simple des deux vitesses serait fausse, car les durées diffèrent.\n\n### En coordonnées\nPour une route R et une distance d : changement de latitude = d × cos R, en minutes ; déplacement est-ouest = d × sin R, en NM, à **diviser par le cosinus de la latitude moyenne** pour l’avoir en minutes de longitude.\n\nExemple : de 35°00′ N 012°00′ W, 60 NM sur la route 120°. Vers le sud, 30′ : 34°30′ N. Vers l’est, 52 NM, soit 52 / 0,82 = 63′ : 010°57′ W.\n\nDans la figure, 1 est le dernier recalage, 2 la position air, 3 la position estimée avec le vent prévu, 4 le nouveau recalage. De 2 à 3 : le vent prévu. De 3 à 4 : l’erreur de l’estime.\n\n**À retenir**\n\n- Position air : cap et TAS. Position estimée : route et GS.\n- Partir d’un recalage sûr et daté.\n- Un segment par vitesse ; on additionne les distances.\n\n![Quatre positions : 1 dernier recalage, 2 position air, 3 position estimée, 4 nouveau recalage](/illustrations/pro-061-106-f2.svg)",
+      "content_en": "![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)\n\nBetween two certain points, over the sea, in cloud or after a display failure, the aircraft is somewhere: dead reckoning says where.\n\n**Dead reckoning** (DR) calculates the position from the last known position and from what the aircraft has done since.\n\n### Three positions not to be confused\n- **Fix**: an **observed** position, from a ground feature, radio aids or a satellite.\n- **Air position**: the position where the aircraft would be **without wind**, using heading and true airspeed (TAS) for the elapsed time.\n- **DR position**: the position calculated with heading, TAS **and wind**, hence with track and ground speed (GS) for the elapsed time.\n\nFrom the air position to the DR position there is exactly the displacement caused by the wind: wind × time.\n\n### Method\n1. Start from the last certain fix and its time.\n2. Find track and GS from the triangle of velocities.\n3. Distance = GS × time / 60, the time being in minutes.\n4. Lay off this distance along the track, and write the time beside the point.\n\nExample: fix at 09:12, track 070°, GS 180 kt. At 09:32, the aircraft is estimated to be 60 NM from the fix, on 070°.\n\nIt can also be done in two steps: lay off the air distance (TAS × time) along the heading, then the wind for the same duration. The result is the same.\n\n### Several segments\nAt each change of heading, speed or wind, a new segment is started and the **distances are added**. Example: 10 min at 240 kt, then 5 min at 300 kt: 40 + 25 = 65 NM. The simple mean of the two speeds would be wrong, because the durations differ.\n\n### In coordinates\nFor a track R and a distance d: change of latitude = d × cos R, in minutes; east-west displacement = d × sin R, in NM, to be **divided by the cosine of the mean latitude** to obtain minutes of longitude.\n\nExample: from 35°00′ N 012°00′ W, 60 NM on a track of 120°. Southwards, 30′: 34°30′ N. Eastwards, 52 NM, that is 52 / 0.82 = 63′: 010°57′ W.\n\nIn the figure, 1 is the last fix, 2 the air position, 3 the DR position with the forecast wind, 4 the new fix. From 2 to 3: the forecast wind. From 3 to 4: the error of the dead reckoning.\n\n**Key points**\n\n- Air position: heading and TAS. DR position: track and GS.\n- Start from a certain fix with its time.\n- One segment per speed; the distances are added.\n\n![Four positions: 1 last fix, 2 air position, 3 DR position, 4 new fix](/illustrations/en/pro-061-106-f2.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_106_C02",
+      "title": "Le speed factor, ou facteur de vitesse",
+      "title_en": "The speed factor",
+      "content": "Diviser par 60 une bonne fois au début du vol évite de le refaire à chaque calcul.\n\n### Définition\nLe **facteur de vitesse** (SF, speed factor) est la **vitesse divisée par 60** :\n\n**SF = vitesse en kt / 60**\n\nC’est le nombre de milles parcourus **en une minute**. Il sert au calcul mental de la trajectoire.\n\n| Vitesse | 60 kt | 90 kt | 120 kt | 150 kt | 300 kt | 480 kt |\n|---|---|---|---|---|---|---|\n| SF | 1 | 1,5 | 2 | 2,5 | 5 | 8 |\n\nAttention : certains cours français emploient un « facteur de base » qui est **l’inverse**, 60 / vitesse, en minutes par mille. À 150 kt, il vaut 0,4 et non 2,5. À l’examen, le SF est la vitesse divisée par 60.\n\n### Quelle vitesse ?\n- Pour une **distance ou un temps au sol** : le SF de la **GS**.\n- Pour une **correction de dérive** : le SF de la **TAS**.\n\n### S’en servir\n- **distance = SF × minutes** : SF 5 pendant 7 min, 35 NM.\n- **minutes = distance / SF** : 33 NM à SF 3, 11 min.\n- **vitesse = 60 × distance / minutes** : 16 NM en 4 min, SF 4, donc 240 kt.\n\nSi une distance augmente quand le temps demandé diminue, c’est que l’opération est inversée. Contrôle rapide : à SF 3, un vol de 10 min fait 30 NM.\n\n### Rattrapage\nDeux avions sur la même route se rapprochent à la vitesse de la **différence** de leurs SF. Exemple : 240 kt derrière 180 kt, écart 10 NM. SF 4 et 3 : 1 NM gagné par minute, donc 10 min. L’avion de derrière a alors parcouru 4 × 10 = 40 NM, celui de devant 30 NM.\n\n**À retenir**\n\n- SF = vitesse / 60 : des milles par minute.\n- SF de la GS pour le temps et la distance, SF de la TAS pour la dérive.\n- Rattrapage : différence des SF.",
+      "content_en": "Dividing by 60 once and for all at the start of the flight avoids doing it again for each calculation.\n\n### Definition\nThe **speed factor** (SF) is the **speed divided by 60**:\n\n**SF = speed in kt / 60**\n\nIt is the number of miles covered **in one minute**. It is used for mental flight-path calculations.\n\n| Speed | 60 kt | 90 kt | 120 kt | 150 kt | 300 kt | 480 kt |\n|---|---|---|---|---|---|---|\n| SF | 1 | 1.5 | 2 | 2.5 | 5 | 8 |\n\nCaution: some French courses use a “base factor” which is **the inverse**, 60 / speed, in minutes per mile. At 150 kt it is 0.4 and not 2.5. In the examination, the SF is the speed divided by 60.\n\n### Which speed?\n- For a **distance or a time over the ground**: the SF of the **GS**.\n- For a **wind correction angle**: the SF of the **TAS**.\n\n### Using it\n- **distance = SF × minutes**: SF 5 for 7 min, 35 NM.\n- **minutes = distance / SF**: 33 NM at SF 3, 11 min.\n- **speed = 60 × distance / minutes**: 16 NM in 4 min, SF 4, hence 240 kt.\n\nIf a distance increases when the time requested decreases, the operation has been inverted. Quick check: at SF 3, a flight of 10 min covers 30 NM.\n\n### Catching up\nTwo aircraft on the same track close at the speed of the **difference** between their SFs. Example: 240 kt behind 180 kt, separation 10 NM. SF 4 and 3: 1 NM gained per minute, hence 10 min. The aircraft behind has then covered 4 × 10 = 40 NM, the one ahead 30 NM.\n\n**Key points**\n\n- SF = speed / 60: miles per minute.\n- SF of the GS for time and distance, SF of the TAS for the drift.\n- Catching up: difference of the SFs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.07.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.03"
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "title": "Corriger la dérive avec le facteur de vitesse",
+      "title_en": "Correcting drift with the speed factor",
+      "content": "Un vent traversier connu, une vitesse connue : une seule division donne le cap.\n\n### La formule\nLa **correction de dérive** (WCA, wind correction angle) est l’angle de la route vers le cap. La **composante traversière** (XWC, crosswind component) est la part du vent perpendiculaire à la route.\n\n**WCA = XWC / SF**, avec le SF de la vitesse propre (TAS)\n\n### D’où vient-elle ?\nEn une heure, le vent déplacerait l’avion de XWC milles sur le côté pendant qu’il parcourt TAS milles vers l’avant. La règle du 1 pour 60 donne l’angle : XWC × 60 / TAS. Or TAS / 60 est le SF, donc diviser par le SF revient au même. Comme toute règle du 1 pour 60, elle est bonne jusqu’à 20° environ.\n\n### La marche à suivre\n1. Angle au vent, entre la route et la direction d’où vient le vent, **dans la même référence**.\n2. XWC par la **méthode que nomme l’énoncé** : règle de l’horloge (15° : un quart du vent, 30° : la moitié, 45° : trois quarts, 60° et plus : tout) ou table des sinus arrondis (10° : 0,2 ; 20° : 0,3 ; 30° : 0,5 ; 40° : 0,6 ; 50° : 0,8 ; 60° et 70° : 0,9 ; au-delà : 1).\n3. SF = TAS / 60, puis WCA = XWC / SF.\n4. Cap = route ± WCA, **du côté d’où vient le vent**.\n5. Si on demande un cap magnétique, convertir à la fin : retrancher une déclinaison E, ajouter une déclinaison W.\n\nExemple : route 250°, TAS 150 kt, vent 280°/30 kt, règle de l’horloge. Angle 30° : 15 kt. SF 2,5. WCA = 15 / 2,5 = 6° à droite, cap 256°.\n\nExemple avec la table : route vraie 042°, TAS 120 kt, vent 092°/20 kt, déclinaison 3° W. Angle 50° : 0,8 × 20 = 16 kt. SF 2, WCA 8° à droite. Cap vrai 050°, cap magnétique 053°.\n\n### Quand la vitesse change\nÀ vent égal, XWC est fixe : **WCA × TAS reste constant**. Un avion qui corrige 4° à 300 kt doit corriger 6° à 200 kt. Réduire la vitesse demande donc un nouveau cap, sinon l’avion quitte sa route sous le vent.\n\nLa formule se retourne aussi : XWC = WCA × SF. Et la correction la plus grande possible, vent plein travers, vaut vent / SF.\n\n**À retenir**\n\n- WCA = XWC / SF, avec la TAS.\n- Le cap se décale dans le vent.\n- Moins vite : plus de correction.",
+      "content_en": "A known crosswind, a known speed: a single division gives the heading.\n\n### The formula\nThe **wind correction angle** (WCA) is the angle from the track to the heading. The **crosswind component** (XWC) is the part of the wind perpendicular to the track.\n\n**WCA = XWC / SF**, with the SF of the true airspeed (TAS)\n\n### Where does it come from?\nIn one hour, the wind would move the aircraft XWC miles sideways while it covers TAS miles forwards. The 1 in 60 rule gives the angle: XWC × 60 / TAS. Now TAS / 60 is the SF, so dividing by the SF is the same thing. Like any 1 in 60 rule, it is good up to about 20°.\n\n### Procedure\n1. Wind angle, between the track and the direction from which the wind blows, **in the same reference**.\n2. XWC by the **method named in the question**: clock code rule (15°: a quarter of the wind, 30°: half, 45°: three quarters, 60° and more: all of it) or table of rounded sines (10°: 0.2; 20°: 0.3; 30°: 0.5; 40°: 0.6; 50°: 0.8; 60° and 70°: 0.9; above: 1).\n3. SF = TAS / 60, then WCA = XWC / SF.\n4. Heading = track ± WCA, **on the side from which the wind blows**.\n5. If a magnetic heading is requested, convert at the end: subtract an easterly variation, add a westerly variation.\n\nExample: track 250°, TAS 150 kt, wind 280°/30 kt, clock code rule. Angle 30°: 15 kt. SF 2.5. WCA = 15 / 2.5 = 6° right, heading 256°.\n\nExample with the table: true track 042°, TAS 120 kt, wind 092°/20 kt, variation 3° W. Angle 50°: 0.8 × 20 = 16 kt. SF 2, WCA 8° right. True heading 050°, magnetic heading 053°.\n\n### When the speed changes\nFor the same wind, XWC is fixed: **WCA × TAS stays constant**. An aircraft correcting 4° at 300 kt must correct 6° at 200 kt. Reducing speed therefore requires a new heading, otherwise the aircraft leaves its track downwind.\n\nThe formula can also be turned round: XWC = WCA × SF. And the largest possible correction, with the wind directly across, is wind / SF.\n\n**Key points**\n\n- WCA = XWC / SF, with the TAS.\n- The heading is offset into the wind.\n- Slower: more correction.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04"
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "title": "Comparer l’estime et le recalage",
+      "title_en": "Comparing the DR position with the fix",
+      "content": "Un recalage qui ne tombe pas sur l’estime n’est pas un échec : c’est la mesure du vent réel.\n\n### Mesurer l’écart\nOn compare les deux positions **à la même heure**. L’écart se donne de l’**estime vers le recalage**, par un relèvement et une distance, ou en deux parts :\n\n| Le recalage est… | La différence de vent vient… |\n|---|---|\n| derrière l’estime | de l’avant : GS plus faible que prévu |\n| devant l’estime | de l’arrière : GS plus forte que prévu |\n| à droite de la route | de la gauche |\n| à gauche de la route | de la droite |\n\nAvant d’accuser le vent, on vérifie ce qui dépend de l’équipage : cap tenu, TAS, heure du départ, identification du repère.\n\n### En déduire le vent\nL’écart s’est formé pendant tout le temps écoulé. On le ramène à l’heure :\n\n**erreur de vent (kt) = écart (NM) × 60 / minutes**\n\n- **Estime faite avec le vent prévu** : l’écart est l’**erreur** de la prévision. Exemple : après 30 min, le recalage est à 5 NM au sud de l’estime. Un vent supplémentaire de 10 kt vient du nord. Si la prévision était 360°/15 kt, le vent réel est 360°/25 kt.\n- **Position air** : l’écart est le vent **entier**. Exemple : après 20 min, le recalage est à 7 NM de la position air, dans le 135°. Le vent souffle vers le 135°, il vient donc du 315°, pour 7 × 3 = 21 kt.\n\n### L’erreur grandit avec le temps\nUn vent mal prévu de 12 kt déplace l’avion de 9 NM en 45 min, et de 12 NM en une heure. C’est pourquoi une estime ancienne vaut moins qu’une estime récente, et pourquoi on se recale souvent.\n\n### Vitesse sol réelle\nSur la route, distance réelle × 60 / minutes donne la GS réelle. La différence de distance n’est pas une différence de vitesse : 6 NM de retard en 20 min font 18 kt de moins.\n\n### Ensuite\nOn repart **du recalage**, jamais de l’ancienne estime, ni d’un point moyen. On calcule la suite avec le vent **trouvé**, puis on corrige le cap et les heures estimées.\n\n**À retenir**\n\n- Écart : de l’estime vers le recalage, à la même heure.\n- Multiplier par 60 / minutes pour avoir des nœuds.\n- Avec le vent prévu, on trouve l’erreur du vent ; avec la position air, le vent entier.",
+      "content_en": "A fix that does not fall on the DR position is not a failure: it is the measurement of the actual wind.\n\n### Measuring the difference\nThe two positions are compared **at the same time**. The difference is given from the **DR position to the fix**, as a bearing and a distance, or in two parts:\n\n| The fix is… | The wind difference comes… |\n|---|---|\n| behind the DR position | from ahead: GS lower than planned |\n| ahead of the DR position | from behind: GS higher than planned |\n| right of the track | from the left |\n| left of the track | from the right |\n\nBefore blaming the wind, check what depends on the crew: heading held, TAS, time of departure, identification of the feature.\n\n### Deducing the wind\nThe difference has built up over the whole elapsed time. It is brought to one hour:\n\n**wind error (kt) = difference (NM) × 60 / minutes**\n\n- **DR made with the forecast wind**: the difference is the **error** of the forecast. Example: after 30 min, the fix is 5 NM south of the DR position. An additional wind of 10 kt comes from the north. If the forecast was 360°/15 kt, the actual wind is 360°/25 kt.\n- **Air position**: the difference is the **whole** wind. Example: after 20 min, the fix is 7 NM from the air position, on 135°. The wind blows towards 135°, so it comes from 315°, at 7 × 3 = 21 kt.\n\n### The error grows with time\nA wind wrongly forecast by 12 kt moves the aircraft 9 NM in 45 min, and 12 NM in one hour. This is why an old DR position is worth less than a recent one, and why fixes are taken often.\n\n### Actual ground speed\nAlong the track, actual distance × 60 / minutes gives the actual GS. The difference in distance is not a difference in speed: 6 NM behind in 20 min means 18 kt less.\n\n### Afterwards\nStart again **from the fix**, never from the old DR position, nor from a mean point. Calculate the rest with the wind **found**, then correct the heading and the estimated times.\n\n**Key points**\n\n- Difference: from the DR position to the fix, at the same time.\n- Multiply by 60 / minutes to obtain knots.\n- With the forecast wind, the wind error is found; with the air position, the whole wind.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "concept_title": "La position estimée",
+      "level": 1,
+      "question": "Une position estimée (DR position) est une position :",
+      "question_en": "A DR position is a position:",
+      "options": [
+        "calculée depuis le dernier point connu, avec le cap, la vitesse propre et le temps",
+        "calculée depuis le dernier point connu, avec la route, la vitesse sol et le temps",
+        "observée par le croisement de deux relèvements pris à la même heure",
+        "observée par la verticale d’un repère au sol, à une heure notée par l’équipage"
+      ],
+      "options_en": [
+        "calculated from the last known point, using heading, true airspeed and time",
+        "calculated from the last known point, using track, ground speed and time",
+        "observed by the crossing of two bearings taken at the same time",
+        "observed by passing overhead a ground feature, at a time noted by the crew"
+      ],
+      "correct_answer": "calculée depuis le dernier point connu, avec la route, la vitesse sol et le temps",
+      "explanation": "L’estime ajoute au dernier point connu le chemin fait par rapport au sol : route et vitesse sol, donc vent compris. Avec le cap et la vitesse propre seuls, on obtient la position air, celle d’un vol sans vent. Un passage à la verticale d’un repère ou un croisement de relèvements est une observation : c’est un recalage.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Dead reckoning adds to the last known point the path made over the ground: track and ground speed, hence wind included. With heading and true airspeed alone, the air position is obtained, that of a flight without wind. Passing overhead a feature or crossing two bearings is an observation: it is a fix.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "concept_title": "La position estimée",
+      "level": 3,
+      "question": "Se reporter à la carte en annexe. À 14:10, un avion passe à la verticale de A. Il garde le cap vrai 090° à 180 kt de vitesse propre, avec un vent vrai du 360° pour 60 kt. Quel point est sa position estimée à 14:30 ?\n\n![Annexe : carte avec un point de départ A et quatre points P, Q, R et S](/illustrations/quiz-pro-061-106-f1.svg)",
+      "question_en": "Refer to the chart in the appendix. At 14:10, an aircraft passes overhead A. It holds a true heading of 090° at a true airspeed of 180 kt, with a true wind from 360° at 60 kt. Which point is its DR position at 14:30?\n\n![Appendix: chart with a starting point A and four points P, Q, R and S](/illustrations/en/quiz-pro-061-106-f1.svg)",
+      "options": [
+        "Le point P",
+        "Le point Q",
+        "Le point R",
+        "Le point S"
+      ],
+      "options_en": [
+        "Point P",
+        "Point Q",
+        "Point R",
+        "Point S"
+      ],
+      "correct_answer": "Le point P",
+      "explanation": "En 20 min, l’avion avance de 60 NM dans l’air vers l’est, et le vent du nord le pousse de 20 NM vers le sud : c’est P. R est la position air, sans le vent. Q place le vent dans le mauvais sens, comme s’il soufflait vers le 360°. S retranche en plus 60 kt à la vitesse propre, alors que ce vent plein travers n’a pas de composante de face.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "In 20 min, the aircraft moves 60 NM through the air to the east, and the north wind pushes it 20 NM to the south: this is P. R is the air position, without the wind. Q applies the wind in the wrong direction, as if it were blowing towards 360°. S also subtracts 60 kt from the true airspeed, although this direct crosswind has no headwind component.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "concept_title": "La position estimée",
+      "level": 3,
+      "question": "À 11:42, un avion est recalé à 48°10′ N 006°00′ E. Il suit la route vraie 030° à 240 kt de vitesse sol. Quelle est sa position estimée à 12:02 ?",
+      "question_en": "At 11:42, an aircraft is fixed at 48°10′ N 006°00′ E. It follows a true track of 030° at a ground speed of 240 kt. What is its DR position at 12:02?",
+      "options": [
+        "48°50′ N 007°09′ E",
+        "48°50′ N 007°45′ E",
+        "49°19′ N 007°01′ E",
+        "49°19′ N 006°40′ E"
+      ],
+      "options_en": [
+        "48°50′ N 007°09′ E",
+        "48°50′ N 007°45′ E",
+        "49°19′ N 007°01′ E",
+        "49°19′ N 006°40′ E"
+      ],
+      "correct_answer": "49°19′ N 007°01′ E",
+      "explanation": "En 20 min : 80 NM. Vers le nord, 80 × cos 30° = 69 NM, soit 1°09′ de latitude. Vers l’est, 80 × sin 30° = 40 NM ; à 48,7° de latitude, 40 / 0,66 = 61′ de longitude. Prendre 40 NM pour 40′ donne 006°40′. Échanger sinus et cosinus donne 48°50′ N, avec 69 NM vers l’est : 007°45′, ou 007°09′ sans la correction de latitude.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "In 20 min: 80 NM. Northwards, 80 × cos 30° = 69 NM, that is 1°09′ of latitude. Eastwards, 80 × sin 30° = 40 NM; at 48.7° of latitude, 40 / 0.66 = 61′ of longitude. Taking 40 NM as 40′ gives 006°40′. Swapping sine and cosine gives 48°50′ N, with 69 NM eastwards: 007°45′, or 007°09′ without the latitude correction.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "concept_title": "La position estimée",
+      "level": 2,
+      "question": "À partir du même recalage et à la même heure, un équipage calcule la position air et la position estimée. De quoi la seconde s’écarte-t-elle de la première ?",
+      "question_en": "From the same fix and for the same time, a crew calculates the air position and the DR position. By what does the second differ from the first?",
+      "options": [
+        "De la correction de dérive, reportée sur le cap",
+        "De la vitesse sol, multipliée par le temps écoulé",
+        "Du vent, multiplié par le temps écoulé",
+        "De l’erreur de la prévision, depuis le recalage"
+      ],
+      "options_en": [
+        "By the wind correction angle, applied to the heading",
+        "By the ground speed, multiplied by the elapsed time",
+        "By the wind, multiplied by the elapsed time",
+        "By the error of the forecast, since the fix"
+      ],
+      "correct_answer": "Du vent, multiplié par le temps écoulé",
+      "explanation": "La position air suppose un vol sans vent ; la position estimée y ajoute le déplacement de la masse d’air, soit vent × temps. La vitesse sol multipliée par le temps donne tout le chemin depuis le recalage. L’erreur de la prévision n’apparaît qu’en comparant l’estime à un nouveau recalage. La correction de dérive est un angle déjà contenu dans le cap tenu.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The air position assumes a flight without wind; the DR position adds to it the movement of the air mass, that is wind × time. Ground speed multiplied by time gives the whole path since the fix. The error of the forecast only appears when the DR position is compared with a new fix. The wind correction angle is an angle already contained in the heading held.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C01",
+      "concept_title": "La position estimée",
+      "level": 2,
+      "question": "Après un recalage, un avion suit sa route 6 min à 480 kt de vitesse sol, puis réduit à 300 kt pendant 18 min. À quelle distance du recalage se trouve sa position estimée ?",
+      "question_en": "After a fix, an aircraft follows its track for 6 min at a ground speed of 480 kt, then slows to 300 kt for 18 min. How far from the fix is its DR position?",
+      "options": [
+        "192 NM",
+        "120 NM",
+        "138 NM",
+        "156 NM"
+      ],
+      "options_en": [
+        "192 NM",
+        "120 NM",
+        "138 NM",
+        "156 NM"
+      ],
+      "correct_answer": "138 NM",
+      "explanation": "On additionne les segments : 480 × 6 / 60 = 48 NM, puis 300 × 18 / 60 = 90 NM, soit 138 NM. Prendre la moyenne des deux vitesses, 390 kt, pendant 24 min donne 156 NM : elle ne tient pas compte des durées différentes. Garder 300 kt pendant 24 min donne 120 NM, garder 480 kt donne 192 NM.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The segments are added: 480 × 6 / 60 = 48 NM, then 300 × 18 / 60 = 90 NM, that is 138 NM. Taking the mean of the two speeds, 390 kt, for 24 min gives 156 NM: it ignores the different durations. Keeping 300 kt for 24 min gives 120 NM, keeping 480 kt gives 192 NM.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "480*6/60+300*18/60",
+        "value": 138,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C02",
+      "concept_title": "Le speed factor, ou facteur de vitesse",
+      "level": 1,
+      "question": "Que vaut le facteur de vitesse (speed factor, SF) d’un avion qui vole à 270 kt ?",
+      "question_en": "What is the speed factor (SF) of an aircraft flying at 270 kt?",
+      "options": [
+        "4,5",
+        "2,7",
+        "0,45",
+        "0,22"
+      ],
+      "options_en": [
+        "4.5",
+        "2.7",
+        "0.45",
+        "0.22"
+      ],
+      "correct_answer": "4,5",
+      "explanation": "Le facteur de vitesse est la vitesse divisée par 60 : 270 / 60 = 4,5. C’est le nombre de milles parcourus en une minute. Diviser par 100 donne 2,7. La valeur 0,22 est l’inverse, 60 / 270, soit des minutes par mille : c’est le « facteur de base » de certains cours. La valeur 0,45 est une erreur de virgule.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The speed factor is the speed divided by 60: 270 / 60 = 4.5. It is the number of miles covered in one minute. Dividing by 100 gives 2.7. The value 0.22 is the inverse, 60 / 270, that is minutes per mile: it is the “base factor” of some courses. The value 0.45 is a decimal point error.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "270/60",
+        "value": 4.5,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C02",
+      "concept_title": "Le speed factor, ou facteur de vitesse",
+      "level": 2,
+      "question": "Un avion vole à 245 kt de vitesse propre et 210 kt de vitesse sol. À l’aide du facteur de vitesse (SF), en combien de temps parcourt-il les 49 NM jusqu’au point suivant ?",
+      "question_en": "An aircraft is flying at a true airspeed of 245 kt and a ground speed of 210 kt. Using the speed factor (SF), how long does it take to cover the 49 NM to the next point?",
+      "options": [
+        "20 min",
+        "14 min",
+        "23 min",
+        "12 min"
+      ],
+      "options_en": [
+        "20 min",
+        "14 min",
+        "23 min",
+        "12 min"
+      ],
+      "correct_answer": "14 min",
+      "explanation": "Un temps au sol se calcule avec la vitesse sol : SF = 210 / 60 = 3,5 NM par minute, et 49 / 3,5 = 14 min. Prendre la vitesse propre donne un SF de 4,1 et 12 min. Diviser la vitesse par 100 au lieu de 60 donne 23 min avec la vitesse sol, 20 min avec la vitesse propre.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "A time over the ground is calculated with the ground speed: SF = 210 / 60 = 3.5 NM per minute, and 49 / 3.5 = 14 min. Taking the true airspeed gives an SF of 4.1 and 12 min. Dividing the speed by 100 instead of 60 gives 23 min with the ground speed, 20 min with the true airspeed.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "49/(210/60)",
+        "value": 14,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C02",
+      "concept_title": "Le speed factor, ou facteur de vitesse",
+      "level": 2,
+      "question": "Un avion parcourt 38 NM en 8 min. Quelle est sa vitesse sol ?",
+      "question_en": "An aircraft covers 38 NM in 8 min. What is its ground speed?",
+      "options": [
+        "475 kt",
+        "285 kt",
+        "304 kt",
+        "228 kt"
+      ],
+      "options_en": [
+        "475 kt",
+        "285 kt",
+        "304 kt",
+        "228 kt"
+      ],
+      "correct_answer": "285 kt",
+      "explanation": "Facteur de vitesse : 38 / 8 = 4,75 NM par minute ; multiplié par 60, cela fait 285 kt. Multiplier 38 par 8 donne 304 : le nombre est voisin par hasard, l’opération n’a pas de sens. Prendre 8 min pour un sixième d’heure donne 228 kt. Écrire 8 min = 0,08 h donne 475 kt.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Speed factor: 38 / 8 = 4.75 NM per minute; multiplied by 60, this makes 285 kt. Multiplying 38 by 8 gives 304: the number is close by chance, the operation is meaningless. Taking 8 min as one sixth of an hour gives 228 kt. Writing 8 min = 0.08 h gives 475 kt.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "38/8*60",
+        "value": 285,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C02",
+      "concept_title": "Le speed factor, ou facteur de vitesse",
+      "level": 3,
+      "question": "Deux avions suivent la même route. Le premier a une vitesse sol de 270 kt. Le second le suit à 12 NM, à 330 kt de vitesse sol. Quelle distance le second parcourt-il avant de le rattraper ?",
+      "question_en": "Two aircraft follow the same track. The first has a ground speed of 270 kt. The second follows it 12 NM behind, at a ground speed of 330 kt. What distance does the second cover before catching up with it?",
+      "options": [
+        "54 NM",
+        "60 NM",
+        "78 NM",
+        "66 NM"
+      ],
+      "options_en": [
+        "54 NM",
+        "60 NM",
+        "78 NM",
+        "66 NM"
+      ],
+      "correct_answer": "66 NM",
+      "explanation": "Facteurs de vitesse : 4,5 et 5,5 NM par minute. Le second gagne 1 NM par minute, donc 12 min pour 12 NM. Pendant ce temps il parcourt 12 × 5,5 = 66 NM. Le premier n’en parcourt que 54. La moyenne des deux facteurs donne 60 NM. Ajouter encore l’écart de 12 NM à 66 donne 78 NM et le compte deux fois.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Speed factors: 4.5 and 5.5 NM per minute. The second gains 1 NM per minute, hence 12 min for 12 NM. During this time it covers 12 × 5.5 = 66 NM. The first covers only 54. The mean of the two factors gives 60 NM. Adding the 12 NM separation again to 66 gives 78 NM and counts it twice.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "12/(330/60-270/60)*330/60",
+        "value": 66,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "concept_title": "Corriger la dérive avec le facteur de vitesse",
+      "level": 1,
+      "question": "Pour obtenir de tête la correction de dérive (WCA), on divise :",
+      "question_en": "To obtain the wind correction angle (WCA) mentally, one divides:",
+      "options": [
+        "la composante traversière par la vitesse propre / 60",
+        "la vitesse propre par la composante traversière / 60",
+        "la composante de face par la vitesse propre / 60",
+        "la composante de face par la vitesse sol / 60"
+      ],
+      "options_en": [
+        "the crosswind component by true airspeed / 60",
+        "the true airspeed by crosswind component / 60",
+        "the headwind component by true airspeed / 60",
+        "the headwind component by ground speed / 60"
+      ],
+      "correct_answer": "la composante traversière par la vitesse propre / 60",
+      "explanation": "La vitesse propre divisée par 60 est le facteur de vitesse (SF), et WCA = composante traversière / SF : c’est la règle du 1 pour 60. La composante de face change la vitesse sol, pas l’angle entre route et cap. Inverser le quotient donnerait une correction d’autant plus grande que le vent est faible.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "True airspeed divided by 60 is the speed factor (SF), and WCA = crosswind component / SF: this is the 1 in 60 rule. The headwind component changes the ground speed, not the angle between track and heading. Inverting the quotient would give a correction that is larger the weaker the wind.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "concept_title": "Corriger la dérive avec le facteur de vitesse",
+      "level": 2,
+      "question": "Un avion doit suivre la route vraie 195° à 180 kt de vitesse propre. Le vent vrai est du 180° pour 60 kt. Avec le facteur de vitesse et la règle de l’horloge, quel cap vrai faut-il prendre ?",
+      "question_en": "An aircraft must follow a true track of 195° at a true airspeed of 180 kt. The true wind is from 180° at 60 kt. Using the speed factor and the clock code rule, which true heading must be flown?",
+      "options": [
+        "190°",
+        "185°",
+        "200°",
+        "175°"
+      ],
+      "options_en": [
+        "190°",
+        "185°",
+        "200°",
+        "175°"
+      ],
+      "correct_answer": "190°",
+      "explanation": "L’angle au vent est de 15°, à gauche : 15 minutes, donc un quart du vent, 15 kt de travers. SF = 180 / 60 = 3, WCA = 15 / 3 = 5° à gauche : cap 190°. Prendre la moitié du vent, valable pour 30°, donne 10° et 185°. Le vent entier donne 20° et 175°. Corriger sous le vent donne 200°.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The wind angle is 15°, from the left: 15 minutes, hence a quarter of the wind, 15 kt across. SF = 180 / 60 = 3, WCA = 15 / 3 = 5° left: heading 190°. Taking half the wind, valid for 30°, gives 10° and 185°. The whole wind gives 20° and 175°. Correcting downwind gives 200°.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "195-0.25*60/(180/60)",
+        "value": 190,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "concept_title": "Corriger la dérive avec le facteur de vitesse",
+      "level": 2,
+      "question": "Un avion doit suivre la route vraie 160° à 300 kt de vitesse propre. Le vent vrai est du 230° pour 50 kt. Avec le facteur de vitesse et la table ci-après, quel cap vrai faut-il prendre ?\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° |\n|---|---|---|---|---|---|---|---|---|\n| Sinus arrondi | 0,2 | 0,3 | 0,5 | 0,6 | 0,8 | 0,9 | 0,9 | 1 |",
+      "question_en": "An aircraft must follow a true track of 160° at a true airspeed of 300 kt. The true wind is from 230° at 50 kt. Using the speed factor and the table below, which true heading must be flown?\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° |\n|---|---|---|---|---|---|---|---|---|\n| Rounded sine | 0.2 | 0.3 | 0.5 | 0.6 | 0.8 | 0.9 | 0.9 | 1 |",
+      "options": [
+        "175°",
+        "151°",
+        "163°",
+        "169°"
+      ],
+      "options_en": [
+        "175°",
+        "151°",
+        "163°",
+        "169°"
+      ],
+      "correct_answer": "169°",
+      "explanation": "Angle au vent 70°, à droite : 0,9 × 50 = 45 kt de travers. SF = 300 / 60 = 5, WCA = 45 / 5 = 9° à droite : cap 169°. Entrer dans la table avec 20° donne la composante de face, 15 kt, et 163°. Diviser la vitesse par 100, donc SF = 3, donne 15° et 175°. Corriger à gauche, sous le vent, donne 151°.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Wind angle 70°, from the right: 0.9 × 50 = 45 kt across. SF = 300 / 60 = 5, WCA = 45 / 5 = 9° right: heading 169°. Entering the table with 20° gives the headwind component, 15 kt, and 163°. Dividing the speed by 100, hence SF = 3, gives 15° and 175°. Correcting to the left, downwind, gives 151°.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "160+0.9*50/(300/60)",
+        "value": 169,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "concept_title": "Corriger la dérive avec le facteur de vitesse",
+      "level": 2,
+      "question": "Un avion tient sa route avec une correction de dérive de 6° à droite, à 240 kt de vitesse propre. Il réduit à 160 kt sans changer de route ni de niveau, le vent restant le même. Quelle correction lui faut-il alors ?",
+      "question_en": "An aircraft holds its track with a wind correction angle of 6° right, at a true airspeed of 240 kt. It slows to 160 kt without changing track or level, the wind remaining the same. Which correction does it then need?",
+      "options": [
+        "4°",
+        "8°",
+        "9°",
+        "6°"
+      ],
+      "options_en": [
+        "4°",
+        "8°",
+        "9°",
+        "6°"
+      ],
+      "correct_answer": "9°",
+      "explanation": "Le vent traversier ne change pas : XWC = WCA × SF = 6 × 4 = 24 kt. À 160 kt, SF = 2,67 et WCA = 24 / 2,67 = 9°, du même côté. La vitesse baisse d’un tiers, mais la correction augmente de moitié : ajouter un tiers donne 8°, trop peu. Multiplier par 160 / 240 au lieu de 240 / 160 donne 4° : à tort, l’avion lent dériverait moins. Garder 6° le laisserait partir sous le vent.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The crosswind does not change: XWC = WCA × SF = 6 × 4 = 24 kt. At 160 kt, SF = 2.67 and WCA = 24 / 2.67 = 9°, on the same side. The speed falls by one third, but the correction increases by half: adding one third gives 8°, too little. Multiplying by 160 / 240 instead of 240 / 160 gives 4°: the slow aircraft would wrongly drift less. Keeping 6° would let it move away downwind.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "6*(240/60)/(160/60)",
+        "value": 9,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C03",
+      "concept_title": "Corriger la dérive avec le facteur de vitesse",
+      "level": 3,
+      "question": "Un avion doit suivre la route vraie 275° à 120 kt de vitesse propre. Le vent vrai est du 225° pour 40 kt et la déclinaison de 4° E. Avec le facteur de vitesse et la table ci-après, quel cap magnétique faut-il prendre ?\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° |\n|---|---|---|---|---|---|---|---|---|\n| Sinus arrondi | 0,2 | 0,3 | 0,5 | 0,6 | 0,8 | 0,9 | 0,9 | 1 |",
+      "question_en": "An aircraft must follow a true track of 275° at a true airspeed of 120 kt. The true wind is from 225° at 40 kt and the variation is 4° E. Using the speed factor and the table below, which magnetic heading must be flown?\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° |\n|---|---|---|---|---|---|---|---|---|\n| Rounded sine | 0.2 | 0.3 | 0.5 | 0.6 | 0.8 | 0.9 | 0.9 | 1 |",
+      "options": [
+        "287°",
+        "259°",
+        "263°",
+        "255°"
+      ],
+      "options_en": [
+        "287°",
+        "259°",
+        "263°",
+        "255°"
+      ],
+      "correct_answer": "255°",
+      "explanation": "Angle au vent 50°, à gauche : 0,8 × 40 = 32 kt de travers. SF = 2, WCA = 32 / 2 = 16° à gauche : cap vrai 259°. Vers le magnétique, on retranche une déclinaison E : 259 − 4 = 255°. S’arrêter à 259° oublie la conversion, ajouter 4° donne 263°. Corriger à droite donne un cap vrai de 291°, donc 287°.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Wind angle 50°, from the left: 0.8 × 40 = 32 kt across. SF = 2, WCA = 32 / 2 = 16° left: true heading 259°. Going to magnetic, an easterly variation is subtracted: 259 − 4 = 255°. Stopping at 259° forgets the conversion, adding 4° gives 263°. Correcting to the right gives a true heading of 291°, hence 287°.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "275-0.8*40/(120/60)-4",
+        "value": 255,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 2,
+      "question": "À l’heure prévue, un recalage place l’avion 5 NM derrière sa position estimée et 3 NM à droite de la route. Le cap et la vitesse propre ont été tenus. Par rapport au vent prévu, le vent réel a une composante supplémentaire qui vient :",
+      "question_en": "At the planned time, a fix places the aircraft 5 NM behind its DR position and 3 NM right of the track. Heading and true airspeed have been held. Compared with the forecast wind, the actual wind has an additional component coming:",
+      "options": [
+        "de l’arrière et de la gauche",
+        "de l’avant et de la gauche",
+        "de l’avant et de la droite",
+        "de l’arrière et de la droite"
+      ],
+      "options_en": [
+        "from behind and from the left",
+        "from ahead and from the left",
+        "from ahead and from the right",
+        "from behind and from the right"
+      ],
+      "correct_answer": "de l’avant et de la gauche",
+      "explanation": "L’avion est en retard sur l’estime : la vitesse sol est plus faible que prévu, il y a donc plus de vent de l’avant. Il est à droite de la route : il a été poussé vers la droite, donc par un vent venu de la gauche. Dire « de la droite » confond le côté où l’avion est poussé et le côté d’où vient le vent ; la même confusion mène à « de l’arrière ».\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The aircraft is behind the DR position: ground speed is lower than planned, so there is more wind from ahead. It is right of the track: it has been pushed to the right, hence by a wind from the left. Saying “from the right” confuses the side towards which the aircraft is pushed with the side from which the wind comes; the same confusion leads to “from behind”.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 3,
+      "question": "Une position estimée a été calculée avec le vent prévu, 270° pour 30 kt. Après 40 min, un recalage se trouve à 12 NM plein est de cette estime. Le cap et la vitesse propre ont été tenus. Le vent réel est :",
+      "question_en": "A DR position has been calculated with the forecast wind, 270° at 30 kt. After 40 min, a fix lies 12 NM due east of this DR position. Heading and true airspeed have been held. The actual wind is:",
+      "options": [
+        "270° pour 48 kt",
+        "270° pour 42 kt",
+        "270° pour 18 kt",
+        "270° pour 12 kt"
+      ],
+      "options_en": [
+        "270° at 48 kt",
+        "270° at 42 kt",
+        "270° at 18 kt",
+        "270° at 12 kt"
+      ],
+      "correct_answer": "270° pour 48 kt",
+      "explanation": "L’estime contenait déjà 30 kt de vent d’ouest. L’écart de 12 NM en 40 min correspond à 12 × 60 / 40 = 18 kt de plus vers l’est, donc venus de l’ouest : 30 + 18 = 48 kt. Ajouter 12 sans le ramener à l’heure donne 42 kt. Prendre 18 kt pour le vent entier oublie la prévision. Retrancher 18 kt donne 12 kt.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The DR position already contained 30 kt of west wind. The difference of 12 NM in 40 min corresponds to 12 × 60 / 40 = 18 kt more towards the east, hence from the west: 30 + 18 = 48 kt. Adding 12 without bringing it to one hour gives 42 kt. Taking 18 kt as the whole wind forgets the forecast. Subtracting 18 kt gives 12 kt.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30+12*60/40",
+        "value": 48,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 3,
+      "question": "Quinze minutes après un recalage, un équipage calcule la position air de l’avion. Un nouveau recalage, à la même heure, se trouve à 11 NM de cette position air, dans le relèvement vrai 060°. Quel vent vrai en déduit-il ?",
+      "question_en": "Fifteen minutes after a fix, a crew calculates the air position of the aircraft. A new fix, at the same time, lies 11 NM from this air position, on a true bearing of 060°. Which true wind does the crew deduce?",
+      "options": [
+        "240° pour 11 kt",
+        "060° pour 28 kt",
+        "060° pour 44 kt",
+        "240° pour 44 kt"
+      ],
+      "options_en": [
+        "240° at 11 kt",
+        "060° at 28 kt",
+        "060° at 44 kt",
+        "240° at 44 kt"
+      ],
+      "correct_answer": "240° pour 44 kt",
+      "explanation": "La position air ignore le vent : l’écart jusqu’au recalage est donc tout le déplacement dû au vent. L’avion a été porté vers le 060° : le vent vient du 240°. En 15 min, 11 NM font 11 × 4 = 44 kt. Donner 060° confond le sens où va le vent et son origine. Garder 11 kt oublie de ramener à l’heure ; 28 kt multiplie par 2,5 au lieu de 4.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The air position ignores the wind: the difference up to the fix is therefore the whole displacement due to the wind. The aircraft has been carried towards 060°: the wind comes from 240°. In 15 min, 11 NM make 11 × 4 = 44 kt. Giving 060° confuses the direction towards which the wind blows with its origin. Keeping 11 kt forgets to bring it to one hour; 28 kt multiplies by 2.5 instead of 4.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "11*60/15",
+        "value": 44,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 2,
+      "question": "Un équipage estime sa position avec une vitesse sol de 180 kt. Après 24 min, un recalage montre l’avion sur sa route, 8 NM en arrière de l’estime. Quelle est sa vitesse sol réelle ?",
+      "question_en": "A crew estimates its position using a ground speed of 180 kt. After 24 min, a fix shows the aircraft on its track, 8 NM behind the DR position. What is its actual ground speed?",
+      "options": [
+        "188 kt",
+        "200 kt",
+        "160 kt",
+        "172 kt"
+      ],
+      "options_en": [
+        "188 kt",
+        "200 kt",
+        "160 kt",
+        "172 kt"
+      ],
+      "correct_answer": "160 kt",
+      "explanation": "Distance estimée : 180 × 24 / 60 = 72 NM. Distance réelle : 72 − 8 = 64 NM, donc 64 × 60 / 24 = 160 kt. L’écart de vitesse est de 8 × 60 / 24 = 20 kt. Retrancher 8 kt donne 172 kt : cela prend des milles pour des nœuds. Placer l’avion en avance donne 200 kt, ou 188 kt avec les deux erreurs.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "Estimated distance: 180 × 24 / 60 = 72 NM. Actual distance: 72 − 8 = 64 NM, hence 64 × 60 / 24 = 160 kt. The speed difference is 8 × 60 / 24 = 20 kt. Subtracting 8 kt gives 172 kt: this takes miles for knots. Placing the aircraft ahead gives 200 kt, or 188 kt with both errors.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(180*24/60-8)*60/24",
+        "value": 160,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 1,
+      "question": "Un recalage sûr ne coïncide pas avec la position estimée. Le cap et la vitesse ont été bien tenus. Comment poursuivre l’estime ?",
+      "question_en": "A certain fix does not coincide with the DR position. Heading and speed have been held accurately. How should dead reckoning be continued?",
+      "options": [
+        "Depuis le recalage, avec le vent de la prévision",
+        "Depuis le recalage, avec le vent déduit de l’écart",
+        "Depuis le milieu des deux points, avec le vent de la prévision",
+        "Depuis l’ancienne estime, avec le vent déduit de l’écart"
+      ],
+      "options_en": [
+        "From the fix, with the wind of the forecast",
+        "From the fix, with the wind deduced from the difference",
+        "From the middle of the two points, with the wind of the forecast",
+        "From the old DR position, with the wind deduced from the difference"
+      ],
+      "correct_answer": "Depuis le recalage, avec le vent déduit de l’écart",
+      "explanation": "Le recalage est une position observée : c’est là que se trouve l’avion, et c’est de là que l’on repart. Le cap et la vitesse étant bons, l’écart mesure l’erreur du vent prévu ; garder ce vent reproduirait la même erreur. Un point moyen n’a pas de sens : il mélange une observation et un calcul déjà démenti.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The fix is an observed position: this is where the aircraft is, and this is where to start from again. As heading and speed are correct, the difference measures the error of the forecast wind; keeping that wind would reproduce the same error. A mean point is meaningless: it mixes an observation with a calculation already disproved.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_106_C04",
+      "concept_title": "Comparer l’estime et le recalage",
+      "level": 2,
+      "question": "Sans moyen de recalage, un avion navigue à l’estime pendant 1 h 20. Le vent réel diffère du vent utilisé de 15 kt. Le cap et la vitesse propre sont exacts. Quel écart sépare alors l’avion de sa position estimée ?",
+      "question_en": "Without any means of fixing, an aircraft navigates by dead reckoning for 1 h 20. The actual wind differs from the wind used by 15 kt. Heading and true airspeed are exact. What distance then separates the aircraft from its DR position?",
+      "options": [
+        "11 NM",
+        "18 NM",
+        "15 NM",
+        "20 NM"
+      ],
+      "options_en": [
+        "11 NM",
+        "18 NM",
+        "15 NM",
+        "20 NM"
+      ],
+      "correct_answer": "20 NM",
+      "explanation": "L’écart est l’erreur de vent multipliée par le temps : 1 h 20 = 80 min, donc 15 × 80 / 60 = 20 NM. Lire 1 h 20 comme 1,2 h donne 18 NM. Garder 15 NM ne vaut que pour une heure. Diviser par 1,33 au lieu de multiplier donne 11 NM. L’écart grandit avec le temps, d’où l’intérêt de se recaler souvent.\n\n![Une route part d’un recalage ; la position air, la position estimée et le nouveau recalage sont reliés par deux flèches de vent.](/illustrations/pro-061-106.svg)",
+      "explanation_en": "The difference is the wind error multiplied by the time: 1 h 20 = 80 min, hence 15 × 80 / 60 = 20 NM. Reading 1 h 20 as 1.2 h gives 18 NM. Keeping 15 NM is valid only for one hour. Dividing by 1.33 instead of multiplying gives 11 NM. The difference grows with time, hence the value of frequent fixes.\n\n![A track leaves a fix; the air position, the DR position and the new fix are joined by two wind arrows.](/illustrations/en/pro-061-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "15*80/60",
+        "value": 20,
+        "tol": 0.5
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-106-f1.svg",
+      "alt": "Annexe : carte avec un point de départ A et quatre points P, Q, R et S",
+      "alt_en": "Appendix: chart with a starting point A and four points P, Q, R and S",
+      "kind": "map",
+      "params": {
+        "width_nm": 100,
+        "features": [
+          {
+            "t": "spot_height",
+            "x": 20,
+            "y": 35,
+            "label": "A"
+          },
+          {
+            "t": "spot_height",
+            "x": 80,
+            "y": 15,
+            "label": "P"
+          },
+          {
+            "t": "spot_height",
+            "x": 80,
+            "y": 55,
+            "label": "Q"
+          },
+          {
+            "t": "spot_height",
+            "x": 80,
+            "y": 35,
+            "label": "R"
+          },
+          {
+            "t": "spot_height",
+            "x": 60,
+            "y": 15,
+            "label": "S"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-061-106-f2.svg",
+      "alt": "Quatre positions : 1 dernier recalage, 2 position air, 3 position estimée, 4 nouveau recalage",
+      "alt_en": "Four positions: 1 last fix, 2 air position, 3 DR position, 4 new fix",
+      "kind": "map",
+      "params": {
+        "width_nm": 50,
+        "features": [
+          {
+            "t": "spot_height",
+            "x": 14,
+            "y": 46,
+            "label": "1"
+          },
+          {
+            "t": "spot_height",
+            "x": 62,
+            "y": 46,
+            "label": "2"
+          },
+          {
+            "t": "spot_height",
+            "x": 66,
+            "y": 28,
+            "label": "3"
+          },
+          {
+            "t": "spot_height",
+            "x": 76,
+            "y": 14,
+            "label": "4"
+          }
+        ]
+      }
+    }
+  ]
+}

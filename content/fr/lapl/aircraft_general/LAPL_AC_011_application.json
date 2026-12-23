@@ -1,0 +1,697 @@
+{
+  "metadata": {
+    "module_id": "LAPL_AC_011",
+    "program": "LAPL",
+    "subject": "Aircraft General",
+    "chapter_title": "Allumage, lubrification et refroidissement",
+    "chapter_title_en": "Ignition, lubrication and cooling",
+    "learning_objective": "Interpréter un essai des magnétos, choisir et contrôler l’huile, et agir sur le refroidissement du moteur.",
+    "learning_objective_en": "Interpret a magneto check, choose and check the oil, and act on engine cooling.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "aircraft_general"
+    ],
+    "estimated_duration_minutes": 35,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "title": "BEA — enquêtes de sécurité",
+        "url": "https://bea.aero/"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-ac-011.svg",
+      "alt": "Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse",
+      "alt_en": "Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them",
+      "title": "Deux magnétos, deux bougies par cylindre",
+      "title_en": "Two magnetos, two spark plugs per cylinder",
+      "subtitle": "Chaque magnéto allume tous les cylindres ; le fil de masse la rend inactive.",
+      "subtitle_en": "Each magneto fires every cylinder; the ground wire makes it inactive."
+    },
+    "exam_subject": "aircraft_general",
+    "coverage_status": "partial",
+    "teaching_order": 5,
+    "derived_from": "PPL_AC_011",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_AC_011_C01",
+      "title": "Les magnétos et le double allumage",
+      "title_en": "Magnetos and dual ignition",
+      "content": "![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)\n\nLe moteur doit continuer à tourner même si toute l’électricité de bord disparaît. C’est pourquoi les moteurs d’avion classiques ont un allumage autonome.\n\n### La magnéto\n\nUne **magnéto** est un petit générateur. Un aimant entraîné par le moteur tourne devant des bobines et produit la haute tension des bougies. Elle ne dépend ni de la batterie ni de l’alternateur.\n\nÀ l’intérieur, un contact, le **rupteur**, coupe au bon moment le courant d’une première bobine, le **circuit primaire**. Cette coupure crée la haute tension dans une seconde bobine, et un **distributeur** l’envoie à la bougie voulue.\n\nPour rendre la magnéto inactive, le sélecteur n’a aucune alimentation à couper : il relie le circuit primaire à la **masse** par un fil. Le rupteur n’interrompt alors plus rien, et il n’y a plus d’étincelle. Si ce fil est coupé, la magnéto reste **active**, même sélecteur sur OFF.\n\n### Deux magnétos, deux bougies\n\nChaque magnéto alimente une bougie de **chaque** cylindre. Ce **double allumage** apporte :\n- la sécurité : le moteur continue de tourner si une magnéto s’arrête ;\n- une meilleure combustion : deux flammes partent de deux côtés et brûlent le mélange plus vite.\n\nSur une seule magnéto, une seule flamme traverse le cylindre. La combustion est plus lente et la puissance diminue un peu : d’où la baisse de régime observée à l’essai.\n\n### L’avance à l’allumage\n\nLe mélange met un temps court, mais réel, à brûler. L’étincelle éclate donc **avant** le point haut du piston, souvent 20 à 25° de vilebrequin plus tôt. La pression est ainsi maximale juste **après** le point haut, quand elle pousse le piston vers le bas. Avec trop d’avance, elle freine le piston qui remonte et surchauffe le moteur.\n\n### Le coupleur à impulsion\n\nAu démarrage, l’aimant tourne lentement : l’étincelle serait faible, et trop en avance pour ce régime. Dans le **coupleur à impulsion** (impulse coupling), un ressort retient l’aimant, puis le lâche d’un coup près du point haut. L’étincelle est plus forte et **retardée**, ce qui évite un retour brutal de l’hélice.\n\nCertains moteurs, comme le Rotax 912, remplacent les magnétos par un double allumage électronique qui a son propre générateur.\n\n**À retenir**\n- La magnéto fabrique son courant ; on l’arrête en la mettant à la masse.\n- Deux flammes brûlent plus vite qu’une : c’est l’origine de la baisse de régime à l’essai.\n- Étincelle avant le point haut, pression maximale juste après.",
+      "content_en": "![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)\n\nThe engine must keep running even if all electrical power on board is lost. This is why conventional aircraft engines have a self-contained ignition system.\n\n### The magneto\n\nA **magneto** is a small generator. A magnet driven by the engine rotates in front of coils and produces the high voltage for the spark plugs. It depends neither on the battery nor on the alternator.\n\nInside, a contact, the **breaker**, cuts the current in a first coil, the **primary circuit**, at the right moment. This cut creates the high voltage in a second coil, and a **distributor** sends it to the right spark plug.\n\nTo make the magneto inactive, the switch has no supply to cut: it connects the primary circuit to **ground** through a wire. The breaker then no longer interrupts anything, and there is no more spark. If this wire is broken, the magneto stays **live**, even with the switch at OFF.\n\n### Two magnetos, two spark plugs\n\nEach magneto feeds one spark plug in **every** cylinder. This **dual ignition** provides:\n- safety: the engine keeps running if one magneto stops;\n- better combustion: two flames start from two sides and burn the mixture faster.\n\nOn a single magneto, a single flame crosses the cylinder. Combustion is slower and power falls slightly: hence the drop in rpm seen during the check.\n\n### Ignition advance\n\nThe mixture takes a short but real time to burn. The spark therefore occurs **before** the piston reaches the top, often 20 to 25° of crankshaft rotation earlier. Pressure is then at its maximum just **after** the top, when it pushes the piston down. With too much advance, it slows the rising piston and overheats the engine.\n\n### The impulse coupling\n\nDuring starting, the magnet turns slowly: the spark would be weak, and too early for this speed. In the **impulse coupling**, a spring holds the magnet back, then releases it suddenly near the top. The spark is stronger and **retarded**, which prevents a violent kickback of the propeller.\n\nSome engines, such as the Rotax 912, replace the magnetos with a dual electronic ignition that has its own generator.\n\n**Key points**\n- The magneto makes its own current; it is stopped by grounding it.\n- Two flames burn faster than one: this is the origin of the rpm drop during the check.\n- Spark before the top, maximum pressure just after.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.15"
+      ],
+      "learning_objective": "Les magnétos et le double allumage",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C02",
+      "title": "L’essai des magnétos et les anomalies",
+      "title_en": "The magneto check and ignition faults",
+      "content": "L’essai avant le décollage vérifie deux choses : chaque magnéto allume correctement, et chacune se coupe bien. Savoir lire le résultat évite de partir avec un défaut caché.\n\n### Le sélecteur\n\n| Position | Magnéto gauche | Magnéto droite |\n|---|---|---|\n| OFF | à la masse | à la masse |\n| R | à la masse | active |\n| L | active | à la masse |\n| BOTH | active | active |\n\nLa position START ajoute le démarreur.\n\n### Lire l’essai\n\nAu régime prévu par le manuel, on essaie chaque magnéto seule pendant quelques secondes, avec un retour sur BOTH entre les deux : les bougies qui n’allument plus s’encrassent. Le manuel fixe la baisse maximale et l’écart maximal entre les deux baisses, par exemple 175 et 50 tr/min.\n- **Baisse normale** : la magnéto choisie allume bien, et l’autre est bien à la masse.\n- **Baisse nulle** : l’autre magnéto n’est pas mise à la masse. Sur R sans baisse, c’est la gauche qui reste active. L’hélice est dangereuse, même sélecteur sur OFF : le vol est annulé et l’avion signalé.\n- **Moteur qui s’arrête** : la magnéto choisie ne produit plus d’étincelle.\n- **Baisse trop forte, moteur irrégulier** : souvent des bougies encrassées.\n\n### Des bougies encrassées\n\nUn long ralenti avec un mélange plein riche couvre les bougies de dépôts. Pour les brûler, on monte en régime et on appauvrit pendant quelques secondes, puis on refait l’essai. Si le défaut persiste, on revient au parking. Rester sur une seule magnéto pour décoller supprimerait toute réserve.\n\n### Un moteur irrégulier en vol\n\nAprès avoir vérifié le carburant, le mélange et la réchauffe, on essaie L puis R. Une magnéto déréglée produit ses étincelles au mauvais moment : elle gêne la combustion sur sa propre position **et** sur BOTH. Si le moteur redevient régulier sur l’autre position, on la **garde** et on rejoint un aérodrome proche, car il n’y a plus de secours. Revenir sur BOTH remettrait la magnéto déréglée en service.\n\n**À retenir**\n- L ou R désigne la magnéto qui travaille ; l’autre est à la masse.\n- Pas de baisse : la magnéto opposée reste active, hélice dangereuse.\n- En vol, garder la position où le moteur tourne rond.",
+      "content_en": "The check before take-off verifies two things: each magneto ignites correctly, and each one can be switched off. Knowing how to read the result avoids leaving with a hidden fault.\n\n### The switch\n\n| Position | Left magneto | Right magneto |\n|---|---|---|\n| OFF | grounded | grounded |\n| R | grounded | live |\n| L | live | grounded |\n| BOTH | live | live |\n\nThe START position adds the starter motor.\n\n### Reading the check\n\nAt the rpm given in the manual, each magneto is tried alone for a few seconds, returning to BOTH in between: spark plugs that no longer fire become fouled. The manual sets the maximum drop and the maximum difference between the two drops, for example 175 and 50 rpm.\n- **Normal drop**: the selected magneto ignites well, and the other one is properly grounded.\n- **No drop**: the other magneto is not grounded. On R with no drop, it is the left one that stays live. The propeller is dangerous, even with the switch at OFF: the flight is cancelled and the aeroplane reported.\n- **Engine stops**: the selected magneto no longer produces a spark.\n- **Excessive drop, rough engine**: often fouled spark plugs.\n\n### Fouled spark plugs\n\nA long period at idle with a full rich mixture coats the spark plugs with deposits. To burn them off, increase rpm and lean the mixture for a few seconds, then repeat the check. If the fault persists, return to the parking area. Staying on a single magneto for take-off would remove any reserve.\n\n### A rough engine in flight\n\nAfter checking the fuel, the mixture and the carburettor heat, try L and then R. A wrongly timed magneto produces its sparks at the wrong moment: it disturbs combustion on its own position **and** on BOTH. If the engine becomes smooth on the other position, **keep** it and go to a nearby aerodrome, because there is no backup left. Returning to BOTH would put the faulty magneto back in service.\n\n**Key points**\n- L or R names the magneto that is working; the other one is grounded.\n- No drop: the opposite magneto stays live, dangerous propeller.\n- In flight, keep the position on which the engine runs smoothly.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.15"
+      ],
+      "learning_objective": "L’essai des magnétos et les anomalies",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C03",
+      "title": "L’huile et son circuit",
+      "title_en": "Oil and its circuit",
+      "content": "Un moteur privé d’huile se bloque en quelques minutes. Choisir le bon grade, contrôler le niveau et comprendre le circuit évite cette panne.\n\n### Les rôles de l’huile\n\n- **Lubrifier** : un film sépare les pièces et limite le frottement.\n- **Refroidir** : l’huile emporte la chaleur des pistons et des paliers, que l’air n’atteint pas.\n- **Étancher** : elle complète le joint entre les segments et le cylindre.\n- **Nettoyer** : elle entraîne les particules vers le filtre.\n- **Protéger** le métal de la corrosion.\n\n### Viscosité et grades\n\nLa **viscosité** est la résistance d’un liquide à l’écoulement. En chauffant, l’huile devient plus fluide et sa pression diminue un peu. Trop épaisse, elle arrive lentement aux paliers lors d’un démarrage à froid. Trop fluide, son film se rompt à chaud.\n\n| Huile | Grade SAE | Emploi habituel |\n|---|---|---|\n| W80 | 40, plus fluide | saison froide |\n| W100 | 50, plus épaisse | saison chaude |\n| 15W-50 | multigrade | grande plage de température |\n| 100 sans W, minérale pure | 50 | rodage de nombreux moteurs |\n\nDans W80 et W100, la lettre W désigne une huile dispersante, qui garde les impuretés en suspension jusqu’au filtre. Le manuel fixe le grade selon la température extérieure. Pour compléter le niveau, on met la même huile que celle du moteur, ou une autre que le manuel admet.\n\n### Le circuit\n\nL’huile attend dans le bas du moteur (**carter humide**) ou dans un réservoir séparé (**carter sec**, comme sur le Rotax 912). Une pompe entraînée par le moteur l’envoie par le filtre et le radiateur vers les paliers. Trois organes s’ouvrent selon le besoin :\n- le **clapet de surpression** renvoie l’excès d’huile au carter et limite la pression ;\n- le **clapet de dérivation** du filtre laisse passer l’huile sans la filtrer si le filtre se bouche : une huile sale vaut mieux que pas d’huile ;\n- le **thermostat** fait contourner le radiateur à l’huile froide, pour qu’elle chauffe vite.\n\n### Le niveau\n\nTous les moteurs consomment de l’huile. Exemple : un moteur consomme 0,4 L par heure et exige au moins 4 L. Pour un vol de 4 h, il faut partir avec 4 + 4 × 0,4 = 5,6 L. Si la jauge indique 5 L, on ajoute 0,6 L. Un niveau trop bas fait monter la température, car moins d’huile emporte la même chaleur.\n\n**À retenir**\n- L’huile lubrifie, refroidit, étanche, nettoie et protège.\n- Petit nombre : huile plus fluide, pour le froid.\n- Filtre bouché : l’huile circule encore, non filtrée.\n- Niveau au départ = minimum + consommation du vol.",
+      "content_en": "An engine without oil seizes within minutes. Choosing the right grade, checking the level and understanding the circuit prevent this failure.\n\n### What the oil does\n\n- **Lubricates**: a film separates the parts and limits friction.\n- **Cools**: the oil carries away the heat of the pistons and bearings, which the air does not reach.\n- **Seals**: it completes the seal between the piston rings and the cylinder.\n- **Cleans**: it carries particles to the filter.\n- **Protects** the metal from corrosion.\n\n### Viscosity and grades\n\n**Viscosity** is the resistance of a liquid to flow. As it warms up, the oil becomes thinner and its pressure falls slightly. If too thick, it reaches the bearings slowly during a cold start. If too thin, its film breaks down when hot.\n\n| Oil | SAE grade | Usual use |\n|---|---|---|\n| W80 | 40, thinner | cold season |\n| W100 | 50, thicker | warm season |\n| 15W-50 | multigrade | wide temperature range |\n| 100 without W, straight mineral | 50 | running-in of many engines |\n\nIn W80 and W100, the letter W means a dispersant oil, which keeps impurities in suspension until they reach the filter. The manual sets the grade according to the outside temperature. To top up, use the same oil as the one in the engine, or another one that the manual allows.\n\n### The circuit\n\nThe oil is held in the bottom of the engine (**wet sump**) or in a separate tank (**dry sump**, as on the Rotax 912). An engine-driven pump sends it through the filter and the cooler to the bearings. Three devices open when needed:\n- the **pressure relief valve** returns the excess oil to the sump and limits pressure;\n- the filter **bypass valve** lets oil through unfiltered if the filter becomes blocked: dirty oil is better than no oil;\n- the **thermostat** makes cold oil bypass the cooler, so that it warms up quickly.\n\n### The level\n\nAll engines consume oil. Example: an engine consumes 0.4 L per hour and requires at least 4 L. For a flight of 4 h, you must leave with 4 + 4 × 0.4 = 5.6 L. If the dipstick shows 5 L, add 0.6 L. Too low a level raises the temperature, because less oil carries away the same heat.\n\n**Key points**\n- Oil lubricates, cools, seals, cleans and protects.\n- Small number: thinner oil, for cold weather.\n- Blocked filter: the oil still circulates, unfiltered.\n- Level at departure = minimum + consumption for the flight.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.14"
+      ],
+      "learning_objective": "L’huile et son circuit",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C04",
+      "title": "Le refroidissement du moteur",
+      "title_en": "Engine cooling",
+      "content": "La plus grande partie de l’énergie du carburant devient de la chaleur. Le pilote règle le refroidissement par sa vitesse, sa puissance et quelques commandes.\n\n### Le refroidissement par air\n\nL’air entre à l’avant du capot, passe entre les **ailettes** des cylindres, qui augmentent la surface d’échange, puis sort par le bas. Des **déflecteurs** et des joints souples le forcent à passer entre ces ailettes. Si un joint se déchire, l’air prend le chemin le plus facile et contourne le métal : certains cylindres surchauffent, surtout en montée.\n\nLes **volets de capot** règlent la sortie de l’air. On les ouvre au sol et en montée, on les ferme en croisière et en descente.\n\n### Agir sur une température qui monte\n\n- Plus d’air : abaisser le nez pour gagner de la vitesse, ouvrir les volets de capot.\n- Moins de chaleur : réduire la puissance.\n- Plus d’essence : enrichir le mélange.\n\nAu sol, il n’y a pas de vent dû à la vitesse. On attend **face au vent**, volets de capot ouverts, à régime modéré : un régime élevé souffle un peu plus d’air, mais produit beaucoup plus de chaleur. Les essais restent courts.\n\n### Le refroidissement par liquide\n\nSur le Rotax 912, un liquide refroidit les culasses et l’air refroidit les cylindres. Le liquide amortit les variations : la température est plus stable et le choc thermique moins probable en descente. En échange, la pompe, le radiateur et le liquide ajoutent de la masse, et une **fuite** fait surchauffer le moteur. Le niveau se contrôle avant le vol, moteur froid, car un circuit chaud est sous pression.\n\n**À retenir**\n- Les déflecteurs guident l’air : un joint déchiré fait surchauffer des cylindres.\n- Trop chaud : accélérer, ouvrir les volets de capot, enrichir, réduire.\n- Au sol : face au vent, volets ouverts, régime modéré.\n- Liquide : température stable, mais une fuite est grave.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Most of the energy in the fuel becomes heat. The pilot controls cooling through airspeed, power and a few controls.\n\n### Air cooling\n\nThe air enters at the front of the cowling, passes between the **cooling fins** of the cylinders, which increase the exchange surface, then leaves at the bottom. **Baffles** and flexible seals force it to pass between these fins. If a seal tears, the air takes the easiest path and bypasses the metal: some cylinders overheat, especially in the climb.\n\nThe **cowl flaps** control the air outlet. They are opened on the ground and in the climb, and closed in cruise and in the descent.\n\n### Acting on a rising temperature\n\n- More air: lower the nose to gain speed, open the cowl flaps.\n- Less heat: reduce power.\n- More fuel: enrich the mixture.\n\nOn the ground, there is no airflow due to speed. Wait **facing the wind**, cowl flaps open, at moderate rpm: a high rpm blows a little more air, but produces much more heat. Run-up checks are kept short.\n\n### Liquid cooling\n\nOn the Rotax 912, a liquid cools the cylinder heads and air cools the cylinders. The liquid smooths out variations: the temperature is steadier and shock cooling is less likely in the descent. In exchange, the pump, the radiator and the liquid add mass, and a **leak** makes the engine overheat. The level is checked before flight with the engine cold, because a hot circuit is under pressure.\n\n**Key points**\n- Baffles guide the air: a torn seal makes some cylinders overheat.\n- Too hot: accelerate, open the cowl flaps, enrich, reduce power.\n- On the ground: facing the wind, cowl flaps open, moderate rpm.\n- Liquid: steady temperature, but a leak is serious.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.14"
+      ],
+      "learning_objective": "Le refroidissement du moteur",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_AC_011_C01",
+      "concept_title": "Les magnétos et le double allumage",
+      "level": 1,
+      "question": "Comment le sélecteur d’allumage rend-il une magnéto inactive ?",
+      "question_en": "How does the ignition switch make a magneto inactive?",
+      "options": [
+        "Il coupe le courant reçu de la batterie",
+        "Il relie son circuit primaire à la masse",
+        "Il débranche les câbles de ses bougies",
+        "Il arrête la rotation de son aimant"
+      ],
+      "options_en": [
+        "It cuts the current received from the battery",
+        "It connects its primary circuit to ground",
+        "It disconnects the leads to its spark plugs",
+        "It stops the rotation of its magnet"
+      ],
+      "correct_answer": "Il relie son circuit primaire à la masse",
+      "explanation": "Une magnéto fabrique son courant dès que le moteur la fait tourner : elle ne reçoit rien de la batterie. Le sélecteur l’empêche de produire une étincelle en reliant son circuit primaire à la masse, alors que son aimant continue de tourner. C’est pourquoi un fil de masse coupé laisse la magnéto active, même sélecteur sur OFF.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "A magneto makes its own current as soon as the engine turns it: it receives nothing from the battery. The switch prevents it from producing a spark by connecting its primary circuit to ground, while its magnet keeps turning. This is why a broken ground wire leaves the magneto live, even with the switch at OFF.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C01",
+      "concept_title": "Les magnétos et le double allumage",
+      "level": 2,
+      "question": "Pendant l’essai avant le décollage, pourquoi le régime baisse-t-il un peu quand une seule magnéto fonctionne ?",
+      "question_en": "During the check before take-off, why does rpm fall slightly when only one magneto is working?",
+      "options": [
+        "La magnéto mise à la masse freine le moteur en continuant de tourner",
+        "Une seule flamme traverse chaque cylindre, et le mélange brûle moins vite",
+        "La moitié des cylindres ne reçoit plus d’étincelle et tourne à vide",
+        "La batterie alimente moins bien les bougies de la magnéto restante"
+      ],
+      "options_en": [
+        "The grounded magneto slows the engine as it keeps on turning",
+        "A single flame crosses each cylinder, and the mixture burns more slowly",
+        "Half of the cylinders no longer receive a spark and give no power",
+        "The battery supplies the spark plugs of the remaining magneto less well"
+      ],
+      "correct_answer": "Une seule flamme traverse chaque cylindre, et le mélange brûle moins vite",
+      "explanation": "Chaque magnéto alimente une bougie de chaque cylindre. Sur une seule, tous les cylindres brûlent encore, mais la flamme part d’un seul côté : la combustion dure plus longtemps et pousse moins bien le piston. Croire que la moitié des cylindres s’arrête est l’erreur classique ; le moteur vibrerait alors fortement. Une magnéto ne reçoit rien de la batterie, et elle tourne avec le moteur dans toutes les positions du sélecteur.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "Each magneto feeds one spark plug in every cylinder. On a single magneto, all the cylinders still burn, but the flame starts from one side only: combustion lasts longer and pushes the piston less well. Believing that half of the cylinders stop is the classic mistake; the engine would then vibrate strongly. A magneto receives nothing from the battery, and it turns with the engine in every position of the switch.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C01",
+      "concept_title": "Les magnétos et le double allumage",
+      "level": 1,
+      "question": "Pendant la mise en route, l’hélice tourne lentement. Le coupleur à impulsion d’une magnéto donne alors une étincelle :",
+      "question_en": "During starting, the propeller turns slowly. The impulse coupling of a magneto then gives a spark that is:",
+      "options": [
+        "plus forte et retardée",
+        "plus forte et avancée",
+        "plus faible et retardée",
+        "plus faible et avancée"
+      ],
+      "options_en": [
+        "stronger and retarded",
+        "stronger and advanced",
+        "weaker and retarded",
+        "weaker and advanced"
+      ],
+      "correct_answer": "plus forte et retardée",
+      "explanation": "Un ressort retient l’aimant, puis le lâche d’un coup : l’aimant tourne très vite un court instant, ce qui renforce l’étincelle. Ce blocage la retarde aussi jusqu’au voisinage du point haut. Avec l’avance normale, la pression monterait trop tôt à ce faible régime et pourrait renvoyer l’hélice en arrière.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "A spring holds the magnet back, then releases it suddenly: the magnet turns very fast for a short moment, which strengthens the spark. This delay also retards it until the piston is near the top. With the normal advance, pressure would rise too early at this low speed and could kick the propeller backwards.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C01",
+      "concept_title": "Les magnétos et le double allumage",
+      "level": 2,
+      "question": "Dans un moteur à pistons en marche normale, pourquoi l’étincelle éclate-t-elle avant que le piston atteigne son point haut ?",
+      "question_en": "In a piston engine running normally, why does the spark occur before the piston reaches the top of its travel?",
+      "options": [
+        "Pour que la pression soit maximale juste avant le point haut",
+        "Pour que le mélange soit chaud au début de la compression",
+        "Pour que la pression soit maximale juste après le point haut",
+        "Pour que les gaz brûlés sortent avant la fin de la détente"
+      ],
+      "options_en": [
+        "So that pressure is at its maximum just before the top",
+        "So that the mixture is hot at the start of compression",
+        "So that pressure is at its maximum just after the top",
+        "So that the burnt gases leave before the end of the power stroke"
+      ],
+      "correct_answer": "Pour que la pression soit maximale juste après le point haut",
+      "explanation": "Le mélange met un temps court à brûler. Allumé 20 à 25° avant le point haut, il donne sa pression maximale juste après, quand elle pousse le piston vers le bas. Un maximum avant le point haut freinerait le piston qui remonte et surchaufferait le moteur : c’est l’effet d’une avance excessive. La sortie des gaz brûlés dépend de la soupape d’échappement, et l’étincelle vient en fin de compression, pas au début.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The mixture takes a short time to burn. Ignited 20 to 25° before the top, it gives its maximum pressure just after, when it pushes the piston down. A maximum before the top would slow the rising piston and overheat the engine: this is the effect of too much advance. The exit of the burnt gases depends on the exhaust valve, and the spark comes at the end of compression, not at the start.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C02",
+      "concept_title": "L’essai des magnétos et les anomalies",
+      "level": 3,
+      "question": "À l’essai des magnétos, le moteur tourne à 1 800 tr/min sur BOTH. Sur L, il descend à 1 690 tr/min ; sur R, il reste à 1 800 tr/min. Quel défaut cet essai révèle-t-il ?",
+      "question_en": "During the magneto check, the engine runs at 1,800 rpm on BOTH. On L, it falls to 1,690 rpm; on R, it stays at 1,800 rpm. Which fault does this check reveal?",
+      "options": [
+        "La magnéto gauche ne produit plus aucune étincelle",
+        "La magnéto droite ne produit plus aucune étincelle",
+        "La magnéto droite reste active, faute de mise à la masse",
+        "La magnéto gauche reste active, faute de mise à la masse"
+      ],
+      "options_en": [
+        "The left magneto no longer produces any spark",
+        "The right magneto no longer produces any spark",
+        "The right magneto stays live because it is not grounded",
+        "The left magneto stays live because it is not grounded"
+      ],
+      "correct_answer": "La magnéto gauche reste active, faute de mise à la masse",
+      "explanation": "Sur R, la magnéto droite devrait travailler seule et le régime baisser un peu. Il ne baisse pas : la gauche allume donc encore, faute de mise à la masse. La baisse normale sur L prouve que la gauche produit bien ses étincelles et que la droite, elle, se coupe correctement. Avec une magnéto gauche en panne, le moteur s’arrêterait sur L ; avec une droite en panne, il s’arrêterait sur R. L’hélice est dangereuse, même sélecteur sur OFF.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "On R, the right magneto should be working alone and rpm should fall slightly. It does not fall: the left one is therefore still igniting, because it is not grounded. The normal drop on L proves that the left one does produce its sparks and that the right one switches off correctly. With a failed left magneto, the engine would stop on L; with a failed right one, it would stop on R. The propeller is dangerous, even with the switch at OFF.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C02",
+      "concept_title": "L’essai des magnétos et les anomalies",
+      "level": 2,
+      "question": "Après un long roulage au ralenti, mélange plein riche, l’essai donne une baisse excessive et un moteur irrégulier sur une magnéto. Que fait d’abord le pilote ?",
+      "question_en": "After a long taxi at idle with a full rich mixture, the check gives an excessive drop and a rough engine on one magneto. What does the pilot do first?",
+      "options": [
+        "Il monte en régime, appauvrit quelques secondes, puis refait l’essai",
+        "Il décolle sur BOTH, position où le moteur tourne régulièrement",
+        "Il reste une minute sur cette magnéto, plein riche, puis refait l’essai",
+        "Il revient au ralenti, garde le plein riche, puis refait l’essai"
+      ],
+      "options_en": [
+        "Increases rpm, leans for a few seconds, then repeats the check",
+        "Takes off on BOTH, the position on which the engine runs smoothly",
+        "Stays on this magneto for a minute at full rich, then repeats the check",
+        "Returns to idle, keeps full rich, then repeats the check"
+      ],
+      "correct_answer": "Il monte en régime, appauvrit quelques secondes, puis refait l’essai",
+      "explanation": "Un ralenti prolongé en plein riche encrasse les bougies. Un régime plus élevé et un mélange appauvri élèvent la température et brûlent souvent ces dépôts ; on refait ensuite l’essai. Revenir au ralenti en plein riche aggrave l’encrassement. Rester longtemps sur une seule magnéto encrasse en plus les bougies de l’autre, qui n’allument plus. Décoller sur BOTH malgré un essai hors limites supprime la réserve du double allumage : si le défaut persiste, on revient au parking.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "A long period at idle with full rich fouls the spark plugs. A higher rpm and a leaner mixture raise the temperature and often burn off these deposits; the check is then repeated. Returning to idle at full rich makes the fouling worse. Staying on a single magneto for long also fouls the spark plugs of the other one, which no longer fire. Taking off on BOTH despite a check outside limits removes the reserve provided by dual ignition: if the fault persists, return to the parking area.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C02",
+      "concept_title": "L’essai des magnétos et les anomalies",
+      "level": 3,
+      "question": "En croisière, un moteur devient irrégulier sur BOTH. Le carburant, le mélange et le givrage sont hors de cause. Il tourne rond sur L et reste irrégulier sur R. Que fait le pilote ?",
+      "question_en": "In cruise, an engine becomes rough on BOTH. Fuel, mixture and icing are not the cause. It runs smoothly on L and stays rough on R. What does the pilot do?",
+      "options": [
+        "Il remet BOTH et poursuit l’étape prévue",
+        "Il remet BOTH et rejoint un aérodrome proche",
+        "Il garde L et rejoint un aérodrome proche",
+        "Il garde L et poursuit l’étape prévue"
+      ],
+      "options_en": [
+        "Returns to BOTH and continues the planned leg",
+        "Returns to BOTH and goes to a nearby aerodrome",
+        "Keeps L and goes to a nearby aerodrome",
+        "Keeps L and continues the planned leg"
+      ],
+      "correct_answer": "Il garde L et rejoint un aérodrome proche",
+      "explanation": "La magnéto droite est déréglée : ses étincelles éclatent au mauvais moment et gênent la combustion, sur R comme sur BOTH. Sur L, elle est à la masse et le moteur redevient régulier : on garde cette position. Revenir sur BOTH parce que deux magnétos paraissent plus sûres remet le défaut en service. Comme il n’y a plus de secours, on rejoint un aérodrome au lieu de poursuivre l’étape.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The right magneto is wrongly timed: its sparks occur at the wrong moment and disturb combustion, on R as well as on BOTH. On L, it is grounded and the engine becomes smooth again: this position is kept. Returning to BOTH because two magnetos seem safer puts the fault back in service. As there is no backup left, the pilot goes to an aerodrome instead of continuing the leg.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C03",
+      "concept_title": "L’huile et son circuit",
+      "level": 1,
+      "question": "En plus de réduire le frottement, l’huile d’un moteur à pistons :",
+      "question_en": "In addition to reducing friction, the oil in a piston engine:",
+      "options": [
+        "refroidit l’air d’admission et augmente le taux de compression",
+        "refroidit l’air d’admission et complète l’étanchéité des segments",
+        "emporte la chaleur des pistons et augmente le taux de compression",
+        "emporte la chaleur des pistons et complète l’étanchéité des segments"
+      ],
+      "options_en": [
+        "cools the intake air and increases the compression ratio",
+        "cools the intake air and completes the seal of the piston rings",
+        "carries away piston heat and increases the compression ratio",
+        "carries away piston heat and completes the seal of the piston rings"
+      ],
+      "correct_answer": "emporte la chaleur des pistons et complète l’étanchéité des segments",
+      "explanation": "L’huile refroidit les pièces que l’air n’atteint pas, comme les pistons et les paliers, et son film complète le joint entre les segments et le cylindre. Le taux de compression est un rapport de volumes : l’huile ne le change pas, même si une bonne étanchéité limite les fuites de gaz. L’air d’admission ne passe pas par le circuit d’huile.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The oil cools the parts that the air does not reach, such as the pistons and bearings, and its film completes the seal between the rings and the cylinder. The compression ratio is a ratio of volumes: oil does not change it, even if a good seal limits gas leaks. The intake air does not pass through the oil circuit.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C03",
+      "concept_title": "L’huile et son circuit",
+      "level": 2,
+      "question": "Le manuel d’un moteur prévoit de l’huile W100 en été et de la W80 en hiver. Pourquoi préférer la W80 par temps froid ?",
+      "question_en": "The manual of an engine calls for W100 oil in summer and W80 in winter. Why is W80 preferred in cold weather?",
+      "options": [
+        "Plus épaisse, elle réchauffe plus rapidement le moteur",
+        "Plus fluide, elle atteint plus vite les paliers au démarrage",
+        "Plus épaisse, elle protège mieux les paliers au démarrage",
+        "Plus fluide, elle donne une pression d’huile plus élevée"
+      ],
+      "options_en": [
+        "Being thicker, it warms the engine up more quickly",
+        "Being thinner, it reaches the bearings sooner at start-up",
+        "Being thicker, it protects the bearings better at start-up",
+        "Being thinner, it gives a higher oil pressure"
+      ],
+      "correct_answer": "Plus fluide, elle atteint plus vite les paliers au démarrage",
+      "explanation": "Le nombre le plus petit désigne l’huile la plus fluide. Le froid épaissit toutes les huiles : une huile trop visqueuse arrive lentement aux paliers, et le démarrage les use. La W80 circule plus tôt, avec une pression plus faible que la W100 à la même température, et non plus élevée. Une huile épaisse ne protège que si elle arrive jusqu’aux pièces.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The smaller number means the thinner oil. Cold thickens all oils: an oil that is too viscous reaches the bearings slowly, and starting wears them. W80 circulates sooner, with a lower pressure than W100 at the same temperature, not a higher one. A thick oil protects only if it reaches the parts.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C03",
+      "concept_title": "L’huile et son circuit",
+      "level": 2,
+      "question": "En vol, le filtre à huile se bouche et son clapet de dérivation s’ouvre. Quelle est la conséquence ?",
+      "question_en": "In flight, the oil filter becomes blocked and its bypass valve opens. What is the consequence?",
+      "options": [
+        "L’huile atteint les paliers sans être filtrée",
+        "L’huile évite le radiateur et devient plus chaude",
+        "L’huile retourne au carter sans atteindre les paliers",
+        "L’huile ne circule plus et la pression s’annule"
+      ],
+      "options_en": [
+        "The oil reaches the bearings without being filtered",
+        "The oil bypasses the cooler and becomes hotter",
+        "The oil returns to the sump without reaching the bearings",
+        "The oil stops circulating and pressure drops to zero"
+      ],
+      "correct_answer": "L’huile atteint les paliers sans être filtrée",
+      "explanation": "Le clapet de dérivation ouvre un passage autour du filtre : une huile sale vaut mieux que pas d’huile du tout. Renvoyer l’excès d’huile au carter est le rôle du clapet de surpression, et faire contourner le radiateur celui du thermostat. L’arrêt de la circulation est justement ce que la dérivation évite.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The bypass valve opens a path around the filter: dirty oil is better than no oil at all. Returning the excess oil to the sump is the task of the pressure relief valve, and making the oil bypass the cooler is that of the thermostat. A stop in circulation is precisely what the bypass prevents.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C03",
+      "concept_title": "L’huile et son circuit",
+      "level": 3,
+      "question": "Un moteur consomme 0,3 L d’huile par heure et exige au moins 4,0 L à tout moment du vol. La jauge indique 4,6 L avant un vol de 5 h. Quelle quantité minimale faut-il ajouter ?",
+      "question_en": "An engine consumes 0.3 L of oil per hour and requires at least 4.0 L at all times in flight. The dipstick shows 4.6 L before a flight of 5 h. What is the minimum quantity to add?",
+      "options": [
+        "2,1 L",
+        "1,5 L",
+        "0,9 L",
+        "5,5 L"
+      ],
+      "options_en": [
+        "2.1 L",
+        "1.5 L",
+        "0.9 L",
+        "5.5 L"
+      ],
+      "correct_answer": "0,9 L",
+      "explanation": "En 5 h, le moteur consomme 5 × 0,3 = 1,5 L. Pour finir avec 4,0 L, il faut partir avec 5,5 L, donc ajouter 5,5 − 4,6 = 0,9 L. Répondre 5,5 L donne le niveau à atteindre, et non la quantité à ajouter. Ajouter 1,5 L oublie la marge de 0,6 L déjà présente au-dessus du minimum. Additionner cette marge à la consommation, au lieu de la retrancher, donne 2,1 L.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "In 5 h, the engine consumes 5 × 0.3 = 1.5 L. To finish with 4.0 L, it must leave with 5.5 L, so 5.5 − 4.6 = 0.9 L must be added. Answering 5.5 L gives the level to reach, not the quantity to add. Adding 1.5 L forgets the margin of 0.6 L already present above the minimum. Adding this margin to the consumption, instead of subtracting it, gives 2.1 L.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "4.0+0.3*5-4.6",
+        "value": 0.9,
+        "tol": 0.05
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C04",
+      "concept_title": "Le refroidissement du moteur",
+      "level": 2,
+      "question": "Par 34 °C, un avion à moteur refroidi par air attend au point d’arrêt, moteur tournant, et la température de culasse monte. Quelle combinaison refroidit le mieux le moteur ?",
+      "question_en": "At 34 °C, an aeroplane with an air-cooled engine is waiting at the holding point with the engine running, and the cylinder head temperature is rising. Which combination cools the engine best?",
+      "options": [
+        "Face au vent, volets de capot fermés, régime élevé",
+        "Dos au vent, volets de capot fermés, régime modéré",
+        "Dos au vent, volets de capot ouverts, régime élevé",
+        "Face au vent, volets de capot ouverts, régime modéré"
+      ],
+      "options_en": [
+        "Facing the wind, cowl flaps closed, high rpm",
+        "Tail to the wind, cowl flaps closed, moderate rpm",
+        "Tail to the wind, cowl flaps open, high rpm",
+        "Facing the wind, cowl flaps open, moderate rpm"
+      ],
+      "correct_answer": "Face au vent, volets de capot ouverts, régime modéré",
+      "explanation": "À l’arrêt, il n’y a pas de vent dû à la vitesse : le vent et le souffle de l’hélice font tout le refroidissement. Face au vent, volets de capot ouverts, le débit d’air est le plus fort. Un régime modéré limite la chaleur produite ; un régime élevé souffle un peu plus, mais chauffe beaucoup plus. Chacune des trois autres combinaisons contient deux choix défavorables.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "When stationary, there is no airflow due to speed: the wind and the propeller blast do all the cooling. Facing the wind with the cowl flaps open gives the strongest airflow. A moderate rpm limits the heat produced; a high rpm blows a little more air but heats much more. Each of the other three combinations contains two unfavourable choices.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C04",
+      "concept_title": "Le refroidissement du moteur",
+      "level": 2,
+      "question": "Sous le capot d’un moteur refroidi par air, un joint souple des déflecteurs est déchiré. Quel effet faut-il craindre en montée ?",
+      "question_en": "Under the cowling of an air-cooled engine, a flexible baffle seal is torn. Which effect is to be feared in the climb?",
+      "options": [
+        "De l’air supplémentaire refroidit trop certains cylindres",
+        "De l’air non filtré entre au carburateur et enrichit le mélange",
+        "De l’air contourne les ailettes, et des cylindres surchauffent",
+        "De l’air évite le radiateur d’huile, et la pression d’huile monte"
+      ],
+      "options_en": [
+        "Additional air cools some of the cylinders too much",
+        "Unfiltered air enters the carburettor and enriches the mixture",
+        "Air bypasses the cooling fins, and some cylinders overheat",
+        "Air bypasses the oil cooler, and oil pressure rises"
+      ],
+      "correct_answer": "De l’air contourne les ailettes, et des cylindres surchauffent",
+      "explanation": "Les déflecteurs et leurs joints forcent l’air à passer entre les ailettes. Par une déchirure, l’air prend le chemin le plus facile et sort sans toucher le métal : certains cylindres surchauffent, surtout en montée, à faible vitesse et forte puissance. L’air utile diminue donc au lieu d’augmenter. Cet air ne passe pas par le carburateur, et une huile moins refroidie devient plus fluide : sa pression baisserait.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The baffles and their seals force the air to pass between the fins. Through a tear, the air takes the easiest path and leaves without touching the metal: some cylinders overheat, especially in the climb, at low speed and high power. The useful air therefore decreases instead of increasing. This air does not pass through the carburettor, and oil that is cooled less becomes thinner: its pressure would fall.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C04",
+      "concept_title": "Le refroidissement du moteur",
+      "level": 1,
+      "question": "Par rapport au refroidissement par air, quel avantage et quel inconvénient le refroidissement des culasses par liquide présente-t-il ?",
+      "question_en": "Compared with air cooling, what advantage and what drawback does liquid cooling of the cylinder heads have?",
+      "options": [
+        "Une température plus stable ; un choc thermique plus fréquent",
+        "Une température plus stable ; une fuite fait surchauffer le moteur",
+        "Une installation plus légère ; une fuite fait surchauffer le moteur",
+        "Une installation plus légère ; un choc thermique plus fréquent"
+      ],
+      "options_en": [
+        "A steadier temperature; more frequent shock cooling",
+        "A steadier temperature; a leak makes the engine overheat",
+        "A lighter installation; a leak makes the engine overheat",
+        "A lighter installation; more frequent shock cooling"
+      ],
+      "correct_answer": "Une température plus stable ; une fuite fait surchauffer le moteur",
+      "explanation": "Le liquide amortit les variations de température : les culasses craignent moins le choc thermique en descente. En échange, une fuite vide le circuit et le moteur surchauffe ; le niveau se contrôle donc avant le vol, moteur froid. La pompe, le radiateur et le liquide ajoutent de la masse : l’installation la plus légère est celle du refroidissement par air.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "The liquid smooths out temperature variations: the cylinder heads are less exposed to shock cooling in the descent. In exchange, a leak empties the circuit and the engine overheats; the level is therefore checked before flight, with the engine cold. The pump, the radiator and the liquid add mass: the lighter installation is the air-cooled one.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_011_C04",
+      "concept_title": "Le refroidissement du moteur",
+      "level": 2,
+      "question": "Après un démarrage par temps froid, le thermostat du circuit d’huile fait contourner le radiateur. Dans quel but ?",
+      "question_en": "After a start in cold weather, the thermostat in the oil circuit makes the oil bypass the cooler. For what purpose?",
+      "options": [
+        "Laisser l’huile chauffer vite, pour qu’elle circule mieux",
+        "Envoyer l’huile froide aux culasses, pour les refroidir",
+        "Limiter la pression de l’huile, pour ménager le filtre",
+        "Garder l’huile épaisse, pour qu’elle protège les paliers"
+      ],
+      "options_en": [
+        "To let the oil warm up quickly, so that it circulates better",
+        "To send the cold oil to the cylinder heads, to cool them",
+        "To limit the oil pressure, to protect the filter",
+        "To keep the oil thick, so that it protects the bearings"
+      ],
+      "correct_answer": "Laisser l’huile chauffer vite, pour qu’elle circule mieux",
+      "explanation": "L’huile froide est épaisse et arrive mal aux paliers. Tant qu’elle ne traverse pas le radiateur, elle garde sa chaleur et devient plus vite fluide ; le thermostat ouvre ensuite le passage vers le radiateur. Garder l’huile épaisse prolongerait la période où le moteur s’use le plus. Limiter la pression est le rôle du clapet de surpression.\n\n![Moteur à quatre cylindres vu de dessus : la magnéto gauche et la magnéto droite alimentent chacune une bougie de chaque cylindre, et le sélecteur les met à la masse](/illustrations/lapl-ac-011.svg)",
+      "explanation_en": "Cold oil is thick and reaches the bearings poorly. As long as it does not pass through the cooler, it keeps its heat and becomes thin sooner; the thermostat then opens the way to the cooler. Keeping the oil thick would prolong the period in which the engine wears most. Limiting pressure is the task of the pressure relief valve.\n\n![Four-cylinder engine seen from above: the left and right magnetos each feed one spark plug in every cylinder, and the switch grounds them](/illustrations/en/lapl-ac-011.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    }
+  ]
+}

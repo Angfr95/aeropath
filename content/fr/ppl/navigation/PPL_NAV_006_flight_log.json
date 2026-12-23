@@ -3,12 +3,11 @@
     "module_id": "PPL_NAV_006",
     "program": "PPL",
     "subject": "Navigation",
-    "chapter_title": "Log de navigation et calculs de vol",
-    "chapter_title_en": "Navigation Log and Flight Calculations",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : préparer le log; calculer sans mélanger les unités; exemple corrigé.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: preparing the navigation log; calculating with consistent units; a worked example.",
+    "chapter_title": "Journal de navigation et calculs de vol",
+    "chapter_title_en": "Navigation log and flight calculations",
+    "learning_objective": "Remplir un journal de navigation, y noter les heures réelles et recalculer en vol la vitesse sol, les heures estimées et le carburant.",
+    "learning_objective_en": "Fill in a navigation log, record actual times in it and recalculate groundspeed, estimated times and fuel in flight.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_003"
     ],
@@ -19,8 +18,9 @@
       "time",
       "distance"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
@@ -28,560 +28,659 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
-        "url": "https://www.sia.aviation-civile.gouv.fr/"
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-nav-006.svg",
-      "alt": "Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres."
+      "alt": "Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.",
+      "alt_en": "Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.",
+      "title": "Une heure réelle corrige toute la suite",
+      "title_en": "One actual time corrects everything that follows",
+      "subtitle": "Même orientation, même vent : la vitesse sol mesurée sert au tronçon suivant.",
+      "subtitle_en": "Same direction, same wind: the measured ground speed serves the next leg."
     },
     "exam_subject": "navigation",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 11
   },
   "concepts": [
     {
       "concept_id": "PPL_NAV_006_C01",
-      "title": "Préparer le log",
-      "title_en": "Preparing the navigation log",
-      "content": "![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)\n\nUn log de navigation rassemble points de route, distances, routes, caps prévus, altitudes, temps et carburant. Il peut aussi porter fréquences utiles et solutions de déroutement. Chaque colonne doit avoir une unité et une référence explicites. La préparation réduit le travail en vol, mais les estimations doivent être mises à jour avec les observations réelles.",
-      "content_en": "![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)\n\nA navigation log brings together waypoints, distances, tracks, planned headings, altitudes, times and fuel. It can also include useful frequencies and diversion options. Every column needs an explicit unit and reference. Preparation reduces in-flight workload, but estimates must be updated with actual observations.",
+      "title": "Préparer et tenir le journal",
+      "title_en": "Preparing and keeping the log",
+      "content": "![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)\n\nLe **journal de navigation** (log de nav) réunit sur une page ce qui a été calculé au sol et reçoit en vol les heures réelles. Comparer les deux dit aussitôt si le vol se déroule comme prévu.\n\n### Une ligne par tronçon\n\nUn **tronçon** (ou branche) relie deux repères. Avant le départ, on remplit pour chacun :\n\n| Rubrique | Contenu |\n| --- | --- |\n| Route et cap | route magnétique (Rm), puis cap magnétique (Cm) |\n| Distance | en milles marins, mesurée sur la carte |\n| Altitude | altitude prévue et altitude de sécurité |\n| Temps sans vent | distance × facteur de base (60 ÷ Vp) |\n| Temps avec vent | 60 × distance ÷ Vs |\n| Carburant | débit horaire × temps avec vent, en heures décimales |\n| Radio | fréquences et indicatifs, dans l’ordre d’emploi |\n| Heures | colonnes « estimée » et « réelle », remplies en vol |\n\nVp est la vitesse propre (TAS) et Vs la vitesse sol (GS), qui tient compte du vent prévu. Le temps sans vent ne dépend pas de la prévision : il sert de base pour refaire vite un calcul. Les heures et le carburant se déduisent du temps **avec vent**.\n\n### Contrôler chaque ligne\n\nDistance, Vs et durée se vérifient l’une par l’autre. Exemple : 30 NM à 75 kt demandent 60 × 30 ÷ 75 = 24 min, soit 0,4 h. Écrire « 40 min » est l’erreur classique : une heure décimale lue comme des minutes. Une seule ligne fausse décale toutes les heures qui suivent.\n\n### En vol\n\n- Noter l’heure réelle à la verticale du point de départ.\n- Y ajouter les durées, l’une après l’autre. Départ à 10 h 48, tronçons de 9 et 16 min : premier repère à 10 h 57, deuxième à 11 h 13.\n- À chaque repère, écrire l’heure réelle à côté de l’heure estimée, sans effacer celle-ci : c’est la comparaison qui renseigne.\n- Au même moment, recaler le **conservateur de cap** sur le compas, ailes horizontales et vitesse stable. Ce gyroscope dérive peu à peu, et un cap faux éloigne de la route. Contrôler aussi le carburant restant, l’altitude et la prochaine fréquence.\n- Si l’écart se confirme, mesurer la Vs réelle, puis refaire les heures suivantes et le carburant à l’arrivée.\n\nUn retard dû au vent grandit à chaque tronçon parcouru dans la même direction. Décaler toutes les heures du même nombre de minutes ne suffit donc pas.\n\n**À retenir**\n\n- Au sol : routes, distances, altitudes, durées, carburant. En vol : heures réelles.\n- Les heures estimées s’enchaînent à partir de la dernière heure réelle.\n- À chaque repère : heure, conservateur de cap, carburant, altitude, fréquence.\n- Heures et carburant se calculent avec le temps avec vent.",
+      "content_en": "![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)\n\nThe **navigation log** brings together on one page what was calculated on the ground, and receives the actual times in flight. Comparing the two tells at once whether the flight is going as planned.\n\n### One line per leg\n\nA **leg** joins two landmarks. Before departure, the following is filled in for each one:\n\n| Item | Content |\n| --- | --- |\n| Track and heading | magnetic track, then magnetic heading |\n| Distance | in nautical miles, measured on the chart |\n| Altitude | planned altitude and safety altitude |\n| Still-air time | distance × base factor (60 ÷ TAS) |\n| Time with wind | 60 × distance ÷ GS |\n| Fuel | hourly fuel flow × time with wind, in decimal hours |\n| Radio | frequencies and call signs, in order of use |\n| Times | “estimated” and “actual” columns, filled in during the flight |\n\nTAS is the true airspeed (Vp in French) and GS the groundspeed (Vs in French), which takes the forecast wind into account. Still-air time does not depend on the forecast: it serves as a base for a quick recalculation. Times of passage and fuel are derived from the time **with wind**.\n\n### Checking each line\n\nDistance, GS and duration check one another. Example: 30 NM at 75 kt takes 60 × 30 ÷ 75 = 24 min, or 0.4 h. Writing “40 min” is the classic mistake: a decimal hour read as minutes. A single wrong line shifts all the times that follow.\n\n### In flight\n\n- Note the actual time overhead the starting point.\n- Add the durations to it, one after the other. Start at 10:48, legs of 9 and 16 min: first landmark at 10:57, second at 11:13.\n- At each landmark, write the actual time next to the estimated time, without erasing the latter: it is the comparison that informs.\n- At the same time, reset the **heading indicator** to the compass, wings level and speed steady. This gyroscope drifts little by little, and a wrong heading leads away from the track. Also check the fuel remaining, the altitude and the next frequency.\n- If the difference is confirmed, measure the actual GS, then redo the following times and the fuel on arrival.\n\nA delay caused by the wind grows with every leg flown in the same direction. Shifting all the times by the same number of minutes is therefore not enough.\n\n**Key points**\n\n- On the ground: tracks, distances, altitudes, durations, fuel. In flight: actual times.\n- Estimated times follow on from the last actual time.\n- At each landmark: time, heading indicator, fuel, altitude, frequency.\n- Times and fuel are calculated from the time with wind.",
       "difficulty": "intermediate",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Préparer le log"
+      "syllabus_items": [
+        "NAV.09",
+        "NAV.11"
+      ],
+      "learning_objective": "Préparer et tenir le journal",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie ; Navigation en vol : repères, révision de vitesse sol, corrections de route, journal"
     },
     {
       "concept_id": "PPL_NAV_006_C02",
-      "title": "Calculer sans mélanger les unités",
-      "title_en": "Calculating with consistent units",
-      "content": "Temps en minutes = 60 × distance / vitesse sol. Carburant consommé = débit horaire × temps en heures. Les phases de roulage, montée et autres besoins sont comptées séparément si le modèle de calcul l'exige. Une réserve n'est pas une consommation prévue pour terminer normalement le trajet : elle doit rester disponible conformément aux critères applicables.",
-      "content_en": "Time in minutes = 60 × distance / groundspeed. Fuel consumed = hourly flow × time in hours. Taxi, climb and other needs are counted separately if the calculation model requires it. A reserve is not planned consumption for completing the normal route: it must remain available under the applicable criteria.",
+      "title": "Unités, conversions et arrondis",
+      "title_en": "Units, conversions and rounding",
+      "content": "Une erreur d’unité ne se voit pas : l’opération est juste, le résultat est faux. Convertir d’abord, calculer ensuite.\n\n### Minutes et heures décimales\n\nUn débit en litres par heure se multiplie par un temps en **heures décimales**, c’est-à-dire les minutes divisées par 60.\n\n| Minutes | 6 | 12 | 15 | 20 | 30 | 45 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Heures | 0,1 | 0,2 | 0,25 | 0,33 | 0,5 | 0,75 |\n\n1 h 15 = 75 ÷ 60 = 1,25 h, et non 1,15 h. Dans l’autre sens, 0,4 h = 0,4 × 60 = 24 min.\n\n### Volumes et masses\n\n- 1 gallon américain (US gal) = 3,785 L. Le gallon impérial, britannique, vaut 4,546 L : vérifier lequel emploie le manuel de vol.\n- 1 L d’essence aviation 100LL pèse environ 0,72 kg.\n\nUn calcul d’autonomie se fait dans une seule unité : des litres divisés par des litres par heure, ou des kilogrammes divisés par des kilogrammes par heure.\n\n### Distances\n\n1 NM = 1,852 km. Pour passer des kilomètres aux milles, diviser par 1,852 : 50 km font 27 NM. Une vitesse en nœuds exige une distance en milles marins.\n\n### Exemple\n\nDébit de 7 US gal/h : 7 × 3,785 = 26,5 L/h. Pour 1 h 15 : 26,5 × 1,25 = 33,1 L, soit 33,1 × 0,72 = 23,8 kg.\n\n### Arrondir du côté sûr\n\nL’arrondi ne doit pas faire croire à plus de carburant qu’il n’y en a :\n\n- carburant consommé ou nécessaire : au litre supérieur ;\n- carburant restant : au litre inférieur ;\n- un seul arrondi, à la fin : les petits écarts s’ajoutent à chaque étape.\n\nExemple : 33,1 L consommés se notent 34 L. S’il en reste 56,9 L, on écrit 56 L.\n\n**À retenir**\n\n- Minutes ÷ 60 = heures décimales ; 1 h 15 = 1,25 h.\n- 1 US gal = 3,785 L ; 1 L de 100LL ≈ 0,72 kg ; 1 NM = 1,852 km.\n- Consommé vers le haut, restant vers le bas.",
+      "content_en": "A unit error does not show: the arithmetic is right, the result is wrong. Convert first, calculate afterwards.\n\n### Minutes and decimal hours\n\nA fuel flow in litres per hour is multiplied by a time in **decimal hours**, that is, the minutes divided by 60.\n\n| Minutes | 6 | 12 | 15 | 20 | 30 | 45 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Hours | 0.1 | 0.2 | 0.25 | 0.33 | 0.5 | 0.75 |\n\n1 h 15 = 75 ÷ 60 = 1.25 h, not 1.15 h. The other way round, 0.4 h = 0.4 × 60 = 24 min.\n\n### Volumes and masses\n\n- 1 US gallon (US gal) = 3.785 L. The British imperial gallon is 4.546 L: check which one the flight manual uses.\n- 1 L of 100LL aviation gasoline weighs about 0.72 kg.\n\nAn endurance calculation is done in one unit throughout: litres divided by litres per hour, or kilograms divided by kilograms per hour.\n\n### Distances\n\n1 NM = 1.852 km. To go from kilometres to nautical miles, divide by 1.852: 50 km is 27 NM. A speed in knots requires a distance in nautical miles.\n\n### Example\n\nFuel flow of 7 US gal/h: 7 × 3.785 = 26.5 L/h. For 1 h 15: 26.5 × 1.25 = 33.1 L, or 33.1 × 0.72 = 23.8 kg.\n\n### Rounding on the safe side\n\nRounding must not suggest that there is more fuel than there really is:\n\n- fuel used or required: up to the next litre;\n- fuel remaining: down to the litre below;\n- one rounding only, at the end: small differences add up at each step.\n\nExample: 33.1 L used is written 34 L. If 56.9 L remains, write 56 L.\n\n**Key points**\n\n- Minutes ÷ 60 = decimal hours; 1 h 15 = 1.25 h.\n- 1 US gal = 3.785 L; 1 L of 100LL ≈ 0.72 kg; 1 NM = 1.852 km.\n- Used: round up; remaining: round down.",
       "difficulty": "intermediate",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Calculer sans mélanger les unités"
+      "syllabus_items": [
+        "NAV.09"
+      ],
+      "learning_objective": "Unités, conversions et arrondis",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "title": "Exemple corrigé",
-      "title_en": "A worked example",
-      "content": "Pour 45 NM à 90 kt sol, le temps est de 30 minutes, soit 0,5 heure. À 24 L/h, la consommation de cette seule branche est 12 L. Si la branche dure finalement 36 minutes à débit identique, elle consomme 14,4 L. Reporter l'écart sur les prévisions suivantes et réévaluer la marge au lieu de garder le plan initial inchangé.",
-      "content_en": "For 45 NM at 90 kt groundspeed, time is 30 minutes, or 0.5 hour. At 24 L/h, this leg alone consumes 12 L. If it actually takes 36 minutes at the same flow, it consumes 14.4 L. Carry the discrepancy into subsequent estimates and reassess the margin instead of leaving the original plan unchanged.",
+      "title": "Un vol suivi ligne à ligne",
+      "title_en": "A flight followed line by line",
+      "content": "Voici un vol de trois tronçons, du départ à l’arrivée, avec les calculs à refaire quand la réalité s’écarte du papier.\n\n### Le journal au départ\n\nVp 100 kt, débit 30 L/h, 85 L utilisables à la verticale de P. P–Q et Q–R ont la même orientation.\n\n| Tronçon | Distance | Vs prévue | Durée | Carburant |\n| --- | --- | --- | --- | --- |\n| P–Q | 27 NM | 90 kt | 18 min | 9 L |\n| Q–R | 36 NM | 90 kt | 24 min | 12 L |\n| R–S | 40 NM | 120 kt | 20 min | 10 L |\n| Total | 103 NM | – | 1 h 02 | 31 L |\n\nPassage en P à 9 h 05. Heures estimées : Q à 9 h 23, R à 9 h 47, S à 10 h 07.\n\n### À la verticale de Q\n\nL’heure réelle est 9 h 25, soit 2 min de retard.\n\n- **Vs réelle** = 60 × distance parcourue ÷ minutes écoulées = 60 × 27 ÷ 20 = 81 kt.\n- **Vent effectif réel** : tant que la dérive est faible, c’est Vs − Vp = 81 − 100 = −19, donc 19 kt de face. La prévision en donnait 10.\n- **Heure révisée de R** : même orientation, donc même Vs. 60 × 36 ÷ 81 = 27 min ; R est attendu à 9 h 52. Reporter les seules 2 min de retard aurait donné 9 h 49.\n- **Carburant** : 20 min à 30 L/h font 10 L au lieu de 9 ; il reste 75 L.\n\n### Jusqu’à l’arrivée\n\nR–S a une autre orientation : sa Vs se recalcule avec le vent rencontré. Si elle reste de 120 kt, S est attendu à 9 h 52 + 20 min = 10 h 12.\n\nDepuis P, le vol aura duré 1 h 07, soit 67 min : 67 ÷ 60 × 30 = 33,5 L. Il restera 85 − 33,5 = 51,5 L, notés 51 L.\n\n### Vérifier la consommation\n\n**Débit réel** = litres consommés ÷ temps en heures décimales. Exemple : 21 L mesurés en 36 min, soit 0,6 h, font 21 ÷ 0,6 = 35 L/h. Avec 30 L/h prévus, l’autonomie est plus courte que celle du journal.\n\n### Ce qu’un retard modifie\n\nLes distances et les routes viennent de la carte : elles ne changent pas. À revoir : les heures estimées, le carburant à l’arrivée, puis tout ce qui dépend de l’heure, comme la fermeture d’un terrain, l’activation d’une zone ou la tombée de la nuit. Le cap change aussi si la dérive n’est pas celle prévue.\n\n**À retenir**\n\n- Vs réelle = 60 × distance ÷ minutes entre deux repères.\n- Heure révisée = dernière heure réelle + 60 × distance restante ÷ Vs réelle.\n- Débit réel = litres consommés ÷ heures décimales.",
+      "content_en": "Here is a flight of three legs, from start to finish, with the calculations to redo when reality departs from the plan.\n\n### The log at the start\n\nTAS 100 kt, fuel flow 30 L/h, 85 L usable overhead P. P–Q and Q–R have the same direction.\n\n| Leg | Distance | Planned GS | Duration | Fuel |\n| --- | --- | --- | --- | --- |\n| P–Q | 27 NM | 90 kt | 18 min | 9 L |\n| Q–R | 36 NM | 90 kt | 24 min | 12 L |\n| R–S | 40 NM | 120 kt | 20 min | 10 L |\n| Total | 103 NM | – | 1 h 02 | 31 L |\n\nP is passed at 9:05. Estimated times: Q at 9:23, R at 9:47, S at 10:07.\n\n### Overhead Q\n\nThe actual time is 9:25, 2 min late.\n\n- **Actual GS** = 60 × distance covered ÷ minutes elapsed = 60 × 27 ÷ 20 = 81 kt.\n- **Actual effective wind**: as long as the drift is small, it is GS − TAS = 81 − 100 = −19, so 19 kt of headwind. The forecast gave 10.\n- **Revised time at R**: same direction, so same GS. 60 × 36 ÷ 81 = 27 min; R is expected at 9:52. Carrying forward only the 2 min delay would have given 9:49.\n- **Fuel**: 20 min at 30 L/h is 10 L instead of 9; 75 L remains.\n\n### On to the destination\n\nR–S has a different direction: its GS is recalculated with the wind actually met. If it stays at 120 kt, S is expected at 9:52 + 20 min = 10:12.\n\nFrom P, the flight will have lasted 1 h 07, or 67 min: 67 ÷ 60 × 30 = 33.5 L. There will be 85 − 33.5 = 51.5 L left, written as 51 L.\n\n### Checking the fuel consumption\n\n**Actual fuel flow** = litres used ÷ time in decimal hours. Example: 21 L measured in 36 min, or 0.6 h, is 21 ÷ 0.6 = 35 L/h. With 30 L/h planned, the endurance is shorter than the log shows.\n\n### What a delay changes\n\nDistances and tracks come from the chart: they do not change. To be reviewed: the estimated times, the fuel on arrival, then everything that depends on the time, such as an aerodrome closing, an area becoming active or nightfall. The heading also changes if the drift is not the one planned.\n\n**Key points**\n\n- Actual GS = 60 × distance ÷ minutes between two landmarks.\n- Revised time = last actual time + 60 × distance to go ÷ actual GS.\n- Actual fuel flow = litres used ÷ decimal hours.",
       "difficulty": "intermediate",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Exemple corrigé"
+      "syllabus_items": [
+        "NAV.09",
+        "NAV.11"
+      ],
+      "learning_objective": "Un vol suivi ligne à ligne",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie ; Navigation en vol : repères, révision de vitesse sol, corrections de route, journal"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_NAV_006_C01",
-      "concept_title": "Préparer le log",
+      "concept_title": "Préparer et tenir le journal",
       "level": 1,
-      "question": "45 NM à 90 kt sol correspondent à…\n\n![Branche de 45 NM entre A et B, vitesse sol constante de 90 kt. Durée à déterminer.](/illustrations/quiz-ppl-nav-006-1.svg)",
-      "question_en": "45 NM at 90 kt groundspeed corresponds to…\n\n![Exercise data: Navigation Log and Flight Calculations](/illustrations/en/quiz-ppl-nav-006-1.svg)",
+      "question": "En vol, l’heure estimée au prochain repère se calcule à partir de :",
+      "question_en": "In flight, the estimated time at the next landmark is calculated from:",
       "options": [
-        "45 minutes",
-        "60 minutes",
-        "15 minutes",
-        "30 minutes"
+        "l’heure estimée au repère précédent et la durée avec vent",
+        "l’heure réelle au repère précédent et la durée sans vent",
+        "l’heure estimée au repère précédent et la durée sans vent",
+        "l’heure réelle au repère précédent et la durée avec vent"
       ],
-      "correct_answer": "30 minutes",
-      "explanation": "La distance représente une demi-heure de vol à cette vitesse.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "The distance represents half an hour at that speed.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "options_en": [
+        "the estimated time at the previous landmark and the time with wind",
+        "the actual time at the previous landmark and the still-air time",
+        "the estimated time at the previous landmark and the still-air time",
+        "the actual time at the previous landmark and the time with wind"
+      ],
+      "correct_answer": "l’heure réelle au repère précédent et la durée avec vent",
+      "explanation": "On part de ce qui est certain, l’heure réelle notée au dernier repère, et on ajoute la durée du tronçon avec vent, car c’est la vitesse sol qui fixe le temps de parcours. Repartir de l’heure estimée au repère précédent ferait oublier le retard ou l’avance déjà pris. La durée sans vent n’est qu’une base de calcul.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "The starting point is what is certain, the actual time noted at the last landmark, and the leg time with wind is added, because it is the groundspeed that sets the time needed. Starting again from the estimated time at the previous landmark would ignore the delay or gain already made. The still-air time is only a base for calculation.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "45 minutes",
-        "60 minutes",
-        "15 minutes",
-        "30 minutes"
+      "syllabus_item": "NAV.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C02",
-      "concept_title": "Calculer sans mélanger les unités",
+      "concept_title": "Unités, conversions et arrondis",
       "level": 1,
-      "question": "À 24 L/h pendant 30 minutes, quelle consommation ?\n\n![Durée de 30 minutes à un débit fictif constant de 24 L/h. Consommation à déterminer.](/illustrations/quiz-ppl-nav-006-2.svg)",
-      "question_en": "At 24 L/h for 30 minutes, how much fuel is consumed?\n\n![Exercise data: Navigation Log and Flight Calculations](/illustrations/en/quiz-ppl-nav-006-2.svg)",
+      "question": "Un avion consomme 24 L/h en croisière. Quel volume de carburant utilise-t-il pendant une croisière de 1 h 20 ?",
+      "question_en": "An aeroplane uses 24 L/h in cruise. How much fuel does it use during a cruise of 1 h 20?",
       "options": [
-        "48 L",
-        "6 L",
-        "12 L",
-        "24 L"
+        "18 L",
+        "19 L",
+        "32 L",
+        "29 L"
       ],
-      "correct_answer": "12 L",
-      "explanation": "30 minutes représentent 0,5 heure.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "30 minutes is 0.5 hour.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "options_en": [
+        "18 L",
+        "19 L",
+        "32 L",
+        "29 L"
+      ],
+      "correct_answer": "32 L",
+      "explanation": "1 h 20 = 80 min, soit 80 ÷ 60 = 1,33 h ; 24 × 1,33 = 32 L. Lire 1 h 20 comme 1,20 h donne 29 L, et compter 80 min comme 0,80 h donne 19 L. Diviser par 1,33 au lieu de multiplier donne 18 L.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "1 h 20 = 80 min, or 80 ÷ 60 = 1.33 h; 24 × 1.33 = 32 L. Reading 1 h 20 as 1.20 h gives 29 L, and counting 80 min as 0.80 h gives 19 L. Dividing by 1.33 instead of multiplying gives 18 L.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "48 L",
-        "6 L",
-        "12 L",
-        "24 L"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "24*80/60",
+        "value": 32,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
+      "concept_title": "Un vol suivi ligne à ligne",
+      "level": 2,
+      "question": "Un avion passe la verticale d’un repère à 10 h 14, puis celle d’un second repère, distant de 19 NM, à 10 h 26. Sa vitesse sol est de :",
+      "question_en": "An aeroplane passes overhead a landmark at 10:14, then overhead a second landmark, 19 NM away, at 10:26. Its groundspeed is:",
+      "options": [
+        "114 kt",
+        "95 kt",
+        "158 kt",
+        "176 kt"
+      ],
+      "options_en": [
+        "114 kt",
+        "95 kt",
+        "158 kt",
+        "176 kt"
+      ],
+      "correct_answer": "95 kt",
+      "explanation": "Temps écoulé : 12 min, soit 0,2 h. Vitesse sol : 60 × 19 ÷ 12 = 95 kt. Écrire 12 min comme 0,12 h donne 158 kt. Convertir les 19 NM en kilomètres donne 176, mais ce sont des km/h, pas des nœuds. Compter 10 min au lieu de 12 donne 114 kt.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Elapsed time: 12 min, or 0.2 h. Groundspeed: 60 × 19 ÷ 12 = 95 kt. Writing 12 min as 0.12 h gives 158 kt. Converting the 19 NM into kilometres gives 176, but in km/h, not in knots. Counting 10 min instead of 12 gives 114 kt.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 04 (07)",
+      "check": {
+        "expr": "60*19/(26-14)",
+        "value": 95,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_006_C03",
+      "concept_title": "Un vol suivi ligne à ligne",
+      "level": 3,
+      "question": "Deux tronçons ont la même orientation et le vent reste constant. L’avion passe la verticale de P à 10 h 00 et celle de Q à 10 h 24. Compte tenu de ces heures de passage, quelle est l’heure estimée révisée en R ?\n\n| Tronçon | Distance | Durée prévue |\n| --- | --- | --- |\n| P–Q | 30 NM | 20 min |\n| Q–R | 60 NM | 40 min |",
+      "question_en": "Two legs have the same direction and the wind remains constant. The aeroplane passes overhead P at 10:00 and overhead Q at 10:24. Given these times of passage, what is the revised estimated time at R?\n\n| Leg | Distance | Planned duration |\n| --- | --- | --- |\n| P–Q | 30 NM | 20 min |\n| Q–R | 60 NM | 40 min |",
+      "options": [
+        "11 h 36",
+        "11 h 08",
+        "11 h 04",
+        "11 h 12"
+      ],
+      "options_en": [
+        "11:36",
+        "11:08",
+        "11:04",
+        "11:12"
+      ],
+      "correct_answer": "11 h 12",
+      "explanation": "Vitesse sol réelle entre P et Q : 60 × 30 ÷ 24 = 75 kt, au lieu de 90 kt. Q–R demande donc 60 × 60 ÷ 75 = 48 min : 10 h 24 + 48 min = 11 h 12. Ajouter à 10 h 24 les 40 min prévues donne 11 h 04 et suppose que le vent prévu revient. Compter sur Q–R la même perte de 4 min que sur P–Q donne 11 h 08 : ce tronçon est plus long, la perte y est de 8 min. 11 h 36 compte à partir de Q les 90 NM des deux tronçons.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Actual groundspeed between P and Q: 60 × 30 ÷ 24 = 75 kt, instead of 90 kt. Q–R therefore takes 60 × 60 ÷ 75 = 48 min: 10:24 + 48 min = 11:12. Adding the planned 40 min to 10:24 gives 11:04 and assumes that the forecast wind returns. Counting on Q–R the same 4 min loss as on P–Q gives 11:08: this leg is longer, so the loss is 8 min. 11:36 counts from Q the 90 NM of both legs.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 05 (01)",
+      "check": {
+        "expr": "24+60*60/(60*30/24)-60",
+        "value": 12,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_006_C01",
+      "concept_title": "Préparer et tenir le journal",
+      "level": 2,
+      "question": "Un pilote relit son journal de navigation avant le départ. Pour quel tronçon la durée inscrite est-elle fausse ?\n\n| Tronçon | Distance | Vitesse sol | Durée |\n| --- | --- | --- | --- |\n| P–Q | 24 NM | 96 kt | 15 min |\n| Q–R | 35 NM | 105 kt | 20 min |\n| R–S | 18 NM | 90 kt | 20 min |\n| S–T | 44 NM | 88 kt | 30 min |",
+      "question_en": "A pilot checks a navigation log before departure. For which leg is the duration entered wrong?\n\n| Leg | Distance | Groundspeed | Duration |\n| --- | --- | --- | --- |\n| P–Q | 24 NM | 96 kt | 15 min |\n| Q–R | 35 NM | 105 kt | 20 min |\n| R–S | 18 NM | 90 kt | 20 min |\n| S–T | 44 NM | 88 kt | 30 min |",
+      "options": [
+        "le tronçon S–T",
+        "le tronçon Q–R",
+        "le tronçon R–S",
+        "le tronçon P–Q"
+      ],
+      "options_en": [
+        "leg S–T",
+        "leg Q–R",
+        "leg R–S",
+        "leg P–Q"
+      ],
+      "correct_answer": "le tronçon R–S",
+      "explanation": "Durée = 60 × distance ÷ vitesse sol. Pour R–S : 60 × 18 ÷ 90 = 12 min, soit 0,20 h ; écrire 20 min revient à lire l’heure décimale comme des minutes. Les autres lignes sont justes : 60 × 24 ÷ 96 = 15 min, 60 × 35 ÷ 105 = 20 min et 60 × 44 ÷ 88 = 30 min.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Duration = 60 × distance ÷ groundspeed. For R–S: 60 × 18 ÷ 90 = 12 min, or 0.20 h; writing 20 min means reading the decimal hour as minutes. The other lines are right: 60 × 24 ÷ 96 = 15 min, 60 × 35 ÷ 105 = 20 min and 60 × 44 ÷ 88 = 30 min.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_006_C01",
+      "concept_title": "Préparer et tenir le journal",
+      "level": 2,
+      "question": "À cause d’un vent de face plus fort que prévu, un repère est passé 3 min après l’heure estimée. Il reste plusieurs tronçons dans la même direction. Que faire sur le journal ?",
+      "question_en": "Because of a stronger headwind than forecast, a landmark is passed 3 min after the estimated time. Several legs remain in the same direction. What should be done on the log?",
+      "options": [
+        "noter l’heure réelle et refaire les heures estimées suivantes avec la vitesse sol mesurée",
+        "remplacer l’heure estimée par l’heure réelle et garder les heures estimées suivantes",
+        "noter l’heure réelle et ajouter 3 min à chacune des heures estimées suivantes",
+        "remplacer l’heure estimée par l’heure réelle et ajouter 3 min à chacune des suivantes"
+      ],
+      "options_en": [
+        "note the actual time and redo the next estimated times with the measured groundspeed",
+        "replace the estimated time with the actual time and keep the next estimated times",
+        "note the actual time and add 3 min to each of the next estimated times",
+        "replace the estimated time with the actual time and add 3 min to each of the next ones"
+      ],
+      "correct_answer": "noter l’heure réelle et refaire les heures estimées suivantes avec la vitesse sol mesurée",
+      "explanation": "Le vent de face qui a causé ce retard souffle aussi sur les tronçons suivants : le retard grandira avec la distance. Il faut donc mesurer la vitesse sol réelle et refaire les heures avec elle. Ajouter 3 min partout suppose que le vent prévu revient aussitôt. Effacer l’heure estimée fait perdre la comparaison qui a révélé l’écart.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "The headwind that caused this delay also blows on the following legs: the delay will grow with distance. The actual groundspeed must therefore be measured and the times redone with it. Adding 3 min everywhere assumes that the forecast wind returns at once. Erasing the estimated time loses the comparison that revealed the difference.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 05 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_006_C01",
+      "concept_title": "Préparer et tenir le journal",
       "level": 1,
-      "question": "Que faire après un retard sur une branche ?",
-      "question_en": "What should you do after a delay on a leg?",
+      "question": "Pour prévoir le carburant consommé sur un tronçon, on multiplie le débit horaire par :",
+      "question_en": "To plan the fuel used on a leg, the hourly fuel flow is multiplied by:",
       "options": [
-        "Ignorer le vent",
-        "Actualiser temps et carburant prévus",
-        "Conserver toutes les valeurs initiales",
-        "Supprimer la réserve"
+        "la durée sans vent, en minutes",
+        "la durée avec vent, en minutes",
+        "la durée avec vent, en heures décimales",
+        "la durée sans vent, en heures décimales"
       ],
-      "correct_answer": "Actualiser temps et carburant prévus",
-      "explanation": "Le retard peut modifier la faisabilité de la suite du vol.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "The delay may change the feasibility of the remainder of the flight.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "options_en": [
+        "the still-air time, in minutes",
+        "the time with wind, in minutes",
+        "the time with wind, in decimal hours",
+        "the still-air time, in decimal hours"
+      ],
+      "correct_answer": "la durée avec vent, en heures décimales",
+      "explanation": "Le moteur consomme pendant tout le temps réellement passé en vol, donc pendant la durée avec vent ; avec un vent de face, la durée sans vent sous-estime le carburant. Le débit étant donné par heure, cette durée s’exprime en heures décimales : 30 min valent 0,5 h. Multiplier par des minutes donne un résultat 60 fois trop grand.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "The engine burns fuel for all the time actually spent in flight, that is, the time with wind; with a headwind, the still-air time underestimates the fuel. As the flow is given per hour, this time is expressed in decimal hours: 30 min is 0.5 h. Multiplying by minutes gives a result 60 times too large.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Ignore the wind",
-        "Update estimated time and fuel",
-        "Keep all initial values",
-        "Remove the reserve"
+      "syllabus_item": "NAV.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
+      "concept_id": "PPL_NAV_006_C01",
+      "concept_title": "Préparer et tenir le journal",
       "level": 2,
-      "question": "Une branche dure 36 minutes à un débit constant fictif de 24 L/h. Quelle consommation obtient-on ?\n\n![Durée de 36 minutes à un débit fictif constant de 24 L/h. Consommation à déterminer.](/illustrations/quiz-ppl-nav-006-4.svg)",
-      "question_en": "A leg takes 36 minutes at a fictional constant flow of 24 L/h. What is the consumption?\n\n![Exercise data: Navigation Log and Flight Calculations](/illustrations/en/quiz-ppl-nav-006-4.svg)",
+      "question": "Un avion passe à la verticale de son point de départ à 13 h 52. Le journal prévoit trois tronçons de 14, 21 et 17 min. Quelle heure estimée inscrire à la fin du deuxième tronçon ?",
+      "question_en": "An aeroplane passes overhead its starting point at 13:52. The log shows three legs of 14, 21 and 17 min. Which estimated time should be entered at the end of the second leg?",
       "options": [
-        "14,4 L",
-        "12 L",
-        "8,64 L",
-        "24 L"
+        "14 h 44",
+        "14 h 27",
+        "14 h 06",
+        "14 h 13"
       ],
-      "correct_answer": "14,4 L",
-      "explanation": "36 minutes valent 36 / 60 = 0,6 heure. La consommation est donc 24 × 0,6 = 14,4 L, soit 2,4 L de plus que pour 30 minutes.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "36 minutes is 36 / 60 = 0.6 hour. Consumption is therefore 24 × 0.6 = 14.4 L, or 2.4 L more than for 30 minutes.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "options_en": [
+        "14:44",
+        "14:27",
+        "14:06",
+        "14:13"
+      ],
+      "correct_answer": "14 h 27",
+      "explanation": "Les durées s’ajoutent à l’heure réelle de départ : 14 + 21 = 35 min. Il y a 8 min de 13 h 52 à 14 h 00, il en reste 27 : 14 h 27. S’arrêter au premier tronçon donne 14 h 06, n’ajouter que le deuxième donne 14 h 13, et compter les trois donne 14 h 44.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "The durations are added to the actual starting time: 14 + 21 = 35 min. There are 8 min from 13:52 to 14:00, which leaves 27: 14:27. Stopping at the first leg gives 14:06, adding only the second gives 14:13, and counting all three gives 14:44.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "14.4 L",
-        "12 L",
-        "8.64 L",
-        "24 L"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "033 01 01 05 (03)",
+      "check": {
+        "expr": "13*60+52+14+21-14*60",
+        "value": 27,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_NAV_006_C01",
-      "concept_title": "Préparer le log",
-      "level": 2,
-      "question": "Pourquoi noter les unités et références des colonnes du log ?",
-      "question_en": "Why record units and references in log columns?",
+      "concept_id": "PPL_NAV_006_C02",
+      "concept_title": "Unités, conversions et arrondis",
+      "level": 1,
+      "question": "Un calcul donne 17,3 L consommés et 52,8 L restants. Quelles valeurs entières inscrire au journal pour rester du côté de la sécurité ?",
+      "question_en": "A calculation gives 17.3 L used and 52.8 L remaining. Which whole numbers should be entered in the log to stay on the safe side?",
       "options": [
-        "Pour supprimer la nécessité de mesurer les distances",
-        "Pour garantir un vent constant pendant tout le vol",
-        "Pour remplacer la mise à jour des estimations en route",
-        "Pour éviter de mélanger minutes, heures, NM, kilomètres et références angulaires"
+        "17 L consommés et 52 L restants",
+        "18 L consommés et 52 L restants",
+        "17 L consommés et 53 L restants",
+        "18 L consommés et 53 L restants"
       ],
-      "correct_answer": "Pour éviter de mélanger minutes, heures, NM, kilomètres et références angulaires",
-      "explanation": "Une valeur mal interprétée entraîne des erreurs de temps, de carburant ou de direction. Des unités explicites rendent les calculs contrôlables et facilitent leurs mises à jour.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "Misinterpreted values cause time, fuel or direction errors. Explicit units make calculations checkable and easier to update.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "options_en": [
+        "17 L used and 52 L remaining",
+        "18 L used and 52 L remaining",
+        "17 L used and 53 L remaining",
+        "18 L used and 53 L remaining"
+      ],
+      "correct_answer": "18 L consommés et 52 L restants",
+      "explanation": "L’arrondi sûr ne fait pas croire à plus de carburant qu’il n’y en a : la consommation s’arrondit au-dessus (18 L), le reste au-dessous (52 L). L’arrondi habituel, au plus proche, donne 17 L et 53 L : il minimise la dépense et surestime la réserve. Arrondir les deux valeurs dans le même sens ne protège que l’une des deux.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Safe rounding does not suggest more fuel than there really is: consumption is rounded up (18 L), the remainder is rounded down (52 L). Ordinary rounding to the nearest unit gives 17 L and 53 L: it understates what was used and overstates the reserve. Rounding both values the same way protects only one of the two.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
-        "flight log",
-        "calculations",
-        "fuel",
-        "time",
-        "distance",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "To remove the need to measure distances",
-        "To guarantee constant wind throughout the flight",
-        "To replace updating estimates en route",
-        "To avoid mixing minutes, hours, NM, kilometres and angular references"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
-    },
-    {
-      "concept_id": "PPL_NAV_006_C01",
-      "concept_title": "Préparer le log",
-      "level": 2,
-      "question": "Vrai ou faux ? Le journal de navigation peut regrouper les fréquences et possibilités de repli.",
-      "question_en": "True or false? The navigation log can include frequencies and fallback options.",
-      "options": [
-        "Vrai",
-        "Faux"
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn log de navigation rassemble points de route, distances, routes, caps prévus, altitudes, temps et carburant. Il peut aussi porter fréquences utiles et solutions de déroutement. Chaque colonne doit avoir une unité et une référence explicites. La préparation réduit le travail en vol, mais les estimations doivent être mises à jour avec les observations réelles.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nA navigation log brings together waypoints, distances, tracks, planned headings, altitudes, times and fuel. It can also include useful frequencies and diversion options. Every column needs an explicit unit and reference. Preparation reduces in-flight workload, but estimates must be updated with actual observations.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "check": {
+        "expr": "ceil(17.3)",
+        "value": 18,
+        "tol": 0.1
+      },
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
-    },
-    {
-      "concept_id": "PPL_NAV_006_C01",
-      "concept_title": "Préparer le log",
-      "level": 2,
-      "question": "Vrai ou faux ? Une estimation préparée au sol ne doit jamais être actualisée.",
-      "question_en": "True or false? An estimate prepared on the ground must never be updated.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn log de navigation rassemble points de route, distances, routes, caps prévus, altitudes, temps et carburant. Il peut aussi porter fréquences utiles et solutions de déroutement. Chaque colonne doit avoir une unité et une référence explicites. La préparation réduit le travail en vol, mais les estimations doivent être mises à jour avec les observations réelles.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nA navigation log brings together waypoints, distances, tracks, planned headings, altitudes, times and fuel. It can also include useful frequencies and diversion options. Every column needs an explicit unit and reference. Preparation reduces in-flight workload, but estimates must be updated with actual observations.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
-    },
-    {
-      "concept_id": "PPL_NAV_006_C01",
-      "concept_title": "Préparer le log",
-      "level": 2,
-      "question": "Vrai ou faux ? Les altitudes et les caps prévus peuvent figurer dans le journal.",
-      "question_en": "True or false? Planned altitudes and headings can appear in the log.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn log de navigation rassemble points de route, distances, routes, caps prévus, altitudes, temps et carburant. Il peut aussi porter fréquences utiles et solutions de déroutement. Chaque colonne doit avoir une unité et une référence explicites. La préparation réduit le travail en vol, mais les estimations doivent être mises à jour avec les observations réelles.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nA navigation log brings together waypoints, distances, tracks, planned headings, altitudes, times and fuel. It can also include useful frequencies and diversion options. Every column needs an explicit unit and reference. Preparation reduces in-flight workload, but estimates must be updated with actual observations.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C02",
-      "concept_title": "Calculer sans mélanger les unités",
+      "concept_title": "Unités, conversions et arrondis",
       "level": 2,
-      "question": "Vrai ou faux ? Pour calculer un volume avec un débit horaire, on multiplie directement par des minutes.",
-      "question_en": "True or false? To calculate volume from hourly flow, multiply directly by minutes.",
+      "question": "Un pilote mesure 74 km jusqu’au prochain repère. Sa vitesse sol est de 96 kt. La durée estimée est proche de :",
+      "question_en": "A pilot measures 74 km to the next landmark. The groundspeed is 96 kt. The estimated time to the landmark is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "46 min",
+        "25 min",
+        "29 min",
+        "86 min"
       ],
       "options_en": [
-        "True",
-        "False"
+        "46 min",
+        "25 min",
+        "29 min",
+        "86 min"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nTemps en minutes = 60 × distance / vitesse sol. Carburant consommé = débit horaire × temps en heures. Les phases de roulage, montée et autres besoins sont comptées séparément si le modèle de calcul l'exige. Une réserve n'est pas une consommation prévue pour terminer normalement le trajet : elle doit rester disponible conformément aux critères applicables.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nTime in minutes = 60 × distance / groundspeed. Fuel consumed = hourly flow × time in hours. Taxi, climb and other needs are counted separately if the calculation model requires it. A reserve is not planned consumption for completing the normal route: it must remain available under the applicable criteria.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "25 min",
+      "explanation": "Une vitesse en nœuds demande une distance en milles marins : 74 ÷ 1,852 = 40 NM, puis 60 × 40 ÷ 96 = 25 min. Traiter 74 km comme 74 NM donne 46 min. Multiplier par 1,852 au lieu de diviser donne 86 min. Employer le mille terrestre (1,609 km) au lieu du mille marin donne 29 min.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "A speed in knots requires a distance in nautical miles: 74 ÷ 1.852 = 40 NM, then 60 × 40 ÷ 96 = 25 min. Treating 74 km as 74 NM gives 46 min. Multiplying by 1.852 instead of dividing gives 86 min. Using the statute mile (1.609 km) instead of the nautical mile gives 29 min.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "74/1.852/96*60",
+        "value": 25,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C02",
-      "concept_title": "Calculer sans mélanger les unités",
-      "level": 2,
-      "question": "Vrai ou faux ? Selon le modèle, roulage et montée sont comptabilisés séparément.",
-      "question_en": "True or false? Depending on the model, taxi and climb are counted separately.",
+      "concept_title": "Unités, conversions et arrondis",
+      "level": 3,
+      "question": "Le manuel de vol indique une consommation de 9 US gal/h. Les réservoirs contiennent 102 L utilisables. L’autonomie totale est proche de :",
+      "question_en": "The flight manual gives a fuel consumption of 9 US gal/h. The tanks contain 102 L of usable fuel. The total endurance is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 h 00",
+        "2 h 30",
+        "4 h 10",
+        "2 h 10"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3 h 00",
+        "2 h 30",
+        "4 h 10",
+        "2 h 10"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nTemps en minutes = 60 × distance / vitesse sol. Carburant consommé = débit horaire × temps en heures. Les phases de roulage, montée et autres besoins sont comptées séparément si le modèle de calcul l'exige. Une réserve n'est pas une consommation prévue pour terminer normalement le trajet : elle doit rester disponible conformément aux critères applicables.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nTime in minutes = 60 × distance / groundspeed. Fuel consumed = hourly flow × time in hours. Taxi, climb and other needs are counted separately if the calculation model requires it. A reserve is not planned consumption for completing the normal route: it must remain available under the applicable criteria.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "3 h 00",
+      "explanation": "Débit en litres : 9 × 3,785 = 34,1 L/h. Autonomie : 102 ÷ 34,1 = 3,0 h. Employer le gallon impérial (4,546 L) donne 2 h 30. Mélanger litres et kilogrammes fausse aussi le résultat : convertir en kilogrammes les seuls 102 L (× 0,72) donne 2 h 10, convertir le seul débit donne 4 h 10.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Fuel flow in litres: 9 × 3.785 = 34.1 L/h. Endurance: 102 ÷ 34.1 = 3.0 h. Using the imperial gallon (4.546 L) gives 2 h 30. Mixing litres and kilograms also spoils the result: converting only the 102 L into kilograms (× 0.72) gives 2 h 10, converting only the flow gives 4 h 10.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
-    },
-    {
-      "concept_id": "PPL_NAV_006_C02",
-      "concept_title": "Calculer sans mélanger les unités",
-      "level": 2,
-      "question": "Vrai ou faux ? La réserve est une consommation normale prévue pour terminer chaque trajet.",
-      "question_en": "True or false? Reserve is normal planned consumption for completing every journey.",
-      "options": [
-        "Vrai",
-        "Faux"
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nTemps en minutes = 60 × distance / vitesse sol. Carburant consommé = débit horaire × temps en heures. Les phases de roulage, montée et autres besoins sont comptées séparément si le modèle de calcul l'exige. Une réserve n'est pas une consommation prévue pour terminer normalement le trajet : elle doit rester disponible conformément aux critères applicables.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nTime in minutes = 60 × distance / groundspeed. Fuel consumed = hourly flow × time in hours. Taxi, climb and other needs are counted separately if the calculation model requires it. A reserve is not planned consumption for completing the normal route: it must remain available under the applicable criteria.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "check": {
+        "expr": "102/(9*3.785)",
+        "value": 3,
+        "tol": 0.05
+      },
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Trente minutes correspondent à une demi-heure.",
-      "question_en": "True or false? Thirty minutes equals half an hour.",
+      "concept_title": "Un vol suivi ligne à ligne",
+      "level": 3,
+      "question": "À la verticale de Q, il reste 70 L utilisables. Le débit est de 30 L/h. D’après le journal, combien de carburant restera-t-il à la verticale de S ?\n\n| Tronçon | Distance | Vitesse sol |\n| --- | --- | --- |\n| Q–R | 42 NM | 84 kt |\n| R–S | 40 NM | 100 kt |",
+      "question_en": "Overhead Q, 70 L of usable fuel remains. The fuel flow is 30 L/h. According to the log, how much fuel will remain overhead S?\n\n| Leg | Distance | Groundspeed |\n| --- | --- | --- |\n| Q–R | 42 NM | 84 kt |\n| R–S | 40 NM | 100 kt |",
       "options": [
-        "Vrai",
-        "Faux"
+        "54 L",
+        "27 L",
+        "58 L",
+        "43 L"
       ],
       "options_en": [
-        "True",
-        "False"
+        "54 L",
+        "27 L",
+        "58 L",
+        "43 L"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nPour 45 NM à 90 kt sol, le temps est de 30 minutes, soit 0,5 heure. À 24 L/h, la consommation de cette seule branche est 12 L. Si la branche dure finalement 36 minutes à débit identique, elle consomme 14,4 L. Reporter l'écart sur les prévisions suivantes et réévaluer la marge au lieu de garder le plan initial inchangé.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nFor 45 NM at 90 kt groundspeed, time is 30 minutes, or 0.5 hour. At 24 L/h, this leg alone consumes 12 L. If it actually takes 36 minutes at the same flow, it consumes 14.4 L. Carry the discrepancy into subsequent estimates and reassess the margin instead of leaving the original plan unchanged.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "43 L",
+      "explanation": "Q–R : 60 × 42 ÷ 84 = 30 min ; R–S : 60 × 40 ÷ 100 = 24 min. Total 54 min, soit 0,9 h : 0,9 × 30 = 27 L consommés et 70 − 27 = 43 L restants. Les 27 L sont la consommation, pas le reste. Lire 54 min comme 0,54 h conduit à 54 L, et ne compter que R–S conduit à 58 L.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "Q–R: 60 × 42 ÷ 84 = 30 min; R–S: 60 × 40 ÷ 100 = 24 min. Total 54 min, or 0.9 h: 0.9 × 30 = 27 L used and 70 − 27 = 43 L remaining. The 27 L is the consumption, not the remainder. Reading 54 min as 0.54 h leads to 54 L, and counting only R–S leads to 58 L.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "70-30*(42/84+40/100)",
+        "value": 43,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
+      "concept_title": "Un vol suivi ligne à ligne",
       "level": 2,
-      "question": "Vrai ou faux ? À débit constant, passer de 30 à 36 minutes laisse la consommation inchangée.",
-      "question_en": "True or false? At constant flow, increasing from 30 to 36 minutes leaves consumption unchanged.",
+      "question": "Le journal prévoit un débit de 31 L/h. Après 1 h 12 de croisière, la consommation mesurée est de 36 L. Que vaut le débit réel ?",
+      "question_en": "The log is based on a fuel flow of 31 L/h. After 1 h 12 of cruise, the measured consumption is 36 L. What is the actual fuel flow?",
       "options": [
-        "Vrai",
-        "Faux"
+        "30 L/h, moins que prévu",
+        "43 L/h, plus que prévu",
+        "26 L/h, moins que prévu",
+        "32 L/h, plus que prévu"
       ],
       "options_en": [
-        "True",
-        "False"
+        "30 L/h, less than planned",
+        "43 L/h, more than planned",
+        "26 L/h, less than planned",
+        "32 L/h, more than planned"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPour 45 NM à 90 kt sol, le temps est de 30 minutes, soit 0,5 heure. À 24 L/h, la consommation de cette seule branche est 12 L. Si la branche dure finalement 36 minutes à débit identique, elle consomme 14,4 L. Reporter l'écart sur les prévisions suivantes et réévaluer la marge au lieu de garder le plan initial inchangé.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nFor 45 NM at 90 kt groundspeed, time is 30 minutes, or 0.5 hour. At 24 L/h, this leg alone consumes 12 L. If it actually takes 36 minutes at the same flow, it consumes 14.4 L. Carry the discrepancy into subsequent estimates and reassess the margin instead of leaving the original plan unchanged.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "30 L/h, moins que prévu",
+      "explanation": "1 h 12 = 72 min = 1,2 h ; 36 ÷ 1,2 = 30 L/h, un peu moins que les 31 L/h prévus. Lire 1 h 12 comme 1,12 h donne 32 L/h et fait croire à tort que l’avion consomme trop. Multiplier par 1,2 au lieu de diviser donne 43 L/h ; multiplier par 0,72 donne 26 L/h.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "1 h 12 = 72 min = 1.2 h; 36 ÷ 1.2 = 30 L/h, slightly less than the 31 L/h planned. Reading 1 h 12 as 1.12 h gives 32 L/h and wrongly suggests that the aeroplane is using too much. Multiplying by 1.2 instead of dividing gives 43 L/h; multiplying by 0.72 gives 26 L/h.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.09",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "36/(72/60)",
+        "value": 30,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculateur : vitesse, temps, distance, carburant, conversions, altitude vraie",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
+      "concept_title": "Un vol suivi ligne à ligne",
       "level": 2,
-      "question": "Vrai ou faux ? Un écart de consommation doit être reporté dans les estimations suivantes.",
-      "question_en": "True or false? A consumption discrepancy must be carried into subsequent estimates.",
+      "question": "Sur un tronçon, la vitesse propre est de 100 kt et la vitesse sol prévue de 108 kt. Entre deux repères, la vitesse sol mesurée est de 96 kt. La dérive étant négligeable, le vent effectif rencontré est de :",
+      "question_en": "On a leg, true airspeed is 100 kt and planned groundspeed is 108 kt. Between two landmarks, the measured groundspeed is 96 kt. Drift being negligible, the wind component actually met along the track is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "4 kt de face",
+        "12 kt de face",
+        "4 kt arrière",
+        "12 kt arrière"
       ],
       "options_en": [
-        "True",
-        "False"
+        "4 kt headwind",
+        "12 kt headwind",
+        "4 kt tailwind",
+        "12 kt tailwind"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nPour 45 NM à 90 kt sol, le temps est de 30 minutes, soit 0,5 heure. À 24 L/h, la consommation de cette seule branche est 12 L. Si la branche dure finalement 36 minutes à débit identique, elle consomme 14,4 L. Reporter l'écart sur les prévisions suivantes et réévaluer la marge au lieu de garder le plan initial inchangé.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nFor 45 NM at 90 kt groundspeed, time is 30 minutes, or 0.5 hour. At 24 L/h, this leg alone consumes 12 L. If it actually takes 36 minutes at the same flow, it consumes 14.4 L. Carry the discrepancy into subsequent estimates and reassess the margin instead of leaving the original plan unchanged.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "4 kt de face",
+      "explanation": "Le vent effectif est la différence entre la vitesse sol et la vitesse propre : 96 − 100 = −4, donc 4 kt de face. L’écart de 12 kt entre la vitesse sol prévue et la vitesse mesurée dit seulement de combien la prévision s’est trompée : elle annonçait 8 kt de vent arrière.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "The effective wind is the difference between groundspeed and true airspeed: 96 − 100 = −4, so 4 kt of headwind. The 12 kt gap between planned and measured groundspeed only tells how wrong the forecast was: it announced 8 kt of tailwind.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 04 (02)",
+      "check": {
+        "expr": "100-96",
+        "value": 4,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_006_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Un retard sur un tronçon ne concerne jamais la marge carburant finale.",
-      "question_en": "True or false? A delay on one leg never affects final fuel margin.",
+      "concept_title": "Un vol suivi ligne à ligne",
+      "level": 1,
+      "question": "En vol, la vitesse sol mesurée est nettement plus faible que prévu. Quelles rubriques du journal faut-il recalculer ?",
+      "question_en": "In flight, the measured groundspeed is clearly lower than planned. Which items of the log must be recalculated?",
       "options": [
-        "Vrai",
-        "Faux"
+        "les routes magnétiques et le carburant restant à l’arrivée",
+        "les routes magnétiques et les distances des tronçons restants",
+        "les heures estimées et le carburant restant à l’arrivée",
+        "les heures estimées et les distances des tronçons restants"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the magnetic tracks and the fuel remaining on arrival",
+        "the magnetic tracks and the distances of the remaining legs",
+        "the estimated times and the fuel remaining on arrival",
+        "the estimated times and the distances of the remaining legs"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPour 45 NM à 90 kt sol, le temps est de 30 minutes, soit 0,5 heure. À 24 L/h, la consommation de cette seule branche est 12 L. Si la branche dure finalement 36 minutes à débit identique, elle consomme 14,4 L. Reporter l'écart sur les prévisions suivantes et réévaluer la marge au lieu de garder le plan initial inchangé.\n\n![Pour 45 NM à 90 kt sol, le temps est de 30 minutes ; à 24 litres par heure, cette branche consomme 12 litres.](/illustrations/ppl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nFor 45 NM at 90 kt groundspeed, time is 30 minutes, or 0.5 hour. At 24 L/h, this leg alone consumes 12 L. If it actually takes 36 minutes at the same flow, it consumes 14.4 L. Carry the discrepancy into subsequent estimates and reassess the margin instead of leaving the original plan unchanged.\n\n![Diagram: Navigation Log and Flight Calculations](/illustrations/en/ppl-nav-006.svg)",
+      "correct_answer": "les heures estimées et le carburant restant à l’arrivée",
+      "explanation": "Une vitesse sol plus faible allonge chaque durée : les heures estimées reculent et, à débit égal, l’avion consomme davantage avant d’arriver. Les distances et les routes viennent de la carte et ne dépendent pas du vent. C’est le cap, et non la route, qu’un vent différent peut obliger à modifier.\n\n![Route P, Q, R. Prévu : P à 9 h 05, Q à 9 h 23, R à 9 h 47. Réel : Q à 9 h 25, donc 27 NM en 20 min, soit 81 kt. À 81 kt, les 36 NM suivants prennent 27 min : R à 9 h 52.](/illustrations/ppl-nav-006.svg)",
+      "explanation_en": "A lower groundspeed lengthens every duration: the estimated times move back and, for the same fuel flow, the aeroplane uses more fuel before arriving. Distances and tracks come from the chart and do not depend on the wind. It is the heading, not the track, that a different wind may force the pilot to change.\n\n![Route P, Q, R. Planned: P at 9:05, Q at 9:23, R at 9:47. Actual: Q at 9:25, so 27 NM in 20 min, or 81 kt. At 81 kt, the next 36 NM take 27 min: R at 9:52.](/illustrations/en/ppl-nav-006.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.11",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 05 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Navigation en vol : repères, révision de vitesse sol, corrections de route, journal",
+      "practice_format": "mcq"
     }
   ]
 }

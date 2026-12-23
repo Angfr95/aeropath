@@ -3,24 +3,40 @@
     "module_id": "LAPL_AC_001",
     "program": "LAPL",
     "subject": "Aircraft General",
-    "chapter_title": "Structure de l'aéronef",
-    "chapter_title_en": "Aircraft Structure",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : reconnaître les éléments porteurs; comprendre les efforts; exemple et vérification.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: recognising structural components; understanding loads; example and inspection.",
+    "chapter_title": "Cellule : structure, matériaux et efforts",
+    "chapter_title_en": "Airframe: structure, materials and loads",
+    "learning_objective": "Relier chaque pièce de la cellule à l’effort qu’elle reprend, reconnaître les signes d’un dommage et décider si l’avion peut revoler.",
+    "learning_objective_en": "Relate each part of the airframe to the load it carries, recognise the signs of damage and decide whether the aeroplane may fly again.",
     "difficulty": "beginner",
-    "estimated_duration_minutes": 10,
     "prerequisites": [],
     "tags": [
       "LAPL",
       "aircraft_general"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — PHAK, chapitre 3 : construction de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -29,10 +45,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-ac-001.svg",
-      "alt": "Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage."
+      "alt": "Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.",
+      "alt_en": "Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.",
+      "title": "Dans l’aile, chaque pièce a son effort",
+      "title_en": "In the wing, each part has its own load",
+      "subtitle": "En vol, la portance fait fléchir l’aile vers le haut et tend à la vriller.",
+      "subtitle_en": "In flight, lift bends the wing upwards and tends to twist it."
     },
     "exam_subject": "aircraft_general",
     "coverage_status": "partial",
+    "teaching_order": 1,
     "derived_from": "PPL_AC_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
@@ -40,539 +62,750 @@
   "concepts": [
     {
       "concept_id": "LAPL_AC_001_C01",
-      "title": "Reconnaître les éléments porteurs",
-      "title_en": "Recognising structural components",
-      "content": "![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)\n\nLe fuselage accueille occupants et équipements. Les ailes produisent l'essentiel de la portance ; l'empennage contribue à la stabilité et au contrôle. Le train permet les déplacements au sol et absorbe les efforts d'atterrissage. Une aile comporte des longerons, des nervures et un revêtement : selon la construction, le revêtement participe lui aussi à la reprise des charges. Une peau extérieure endommagée n'est donc pas nécessairement un défaut esthétique.",
-      "content_en": "![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)\n\nThe fuselage houses occupants and equipment. The wings produce most of the lift; the tail contributes to stability and control. The landing gear supports ground movement and absorbs landing loads. A wing contains spars, ribs and skin: depending on its construction, the skin also carries loads. Damaged outer skin is therefore not necessarily just a cosmetic defect.",
+      "title": "Les pièces de la cellule et leur rôle",
+      "title_en": "The parts of the airframe and their role",
+      "content": "![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)\n\nAu tour de l’avion, savoir quel effort reprend chaque pièce permet de dire si un défaut est bénin ou grave. La **cellule** (airframe) réunit la voilure, le fuselage, l’empennage, les gouvernes et le train.\n\n### L’aile\n\n| Pièce | Rôle |\n|---|---|\n| **Longeron** | poutre principale, de l’emplanture vers le bout d’aile : il reprend l’essentiel de la flexion |\n| **Nervure** | du bord d’attaque au bord de fuite : elle donne la forme du profil et amène au longeron les forces reçues par la peau |\n| **Lisse** | raidisseur dans le sens de l’envergure : elle empêche la tôle de se plisser |\n| **Revêtement travaillant** | peau rivetée au longeron et aux nervures : il reprend surtout la torsion |\n\nPourquoi la torsion ? La peau et le longeron forment un tube fermé, le **caisson**. Un tube fermé se vrille difficilement ; fendu sur sa longueur, il se vrille à la main. Une tôle déchirée affaiblit donc l’aile, même si le longeron est intact.\n\n- **Aile en porte-à-faux** (cantilever) : sans appui extérieur, tout l’effort passe par l’emplanture.\n- **Aile haute à mât** : le mât relie le bas du fuselage au dessous de l’aile. En vol, la portance écarte l’aile du bas du fuselage et le mât la retient : il travaille en traction. Au sol, l’aile pèse sur lui : il travaille en compression.\n\n### Le fuselage\n- **Treillis** : des tubes d’acier soudés portent les efforts ; la toile ne donne que la forme.\n- **Monocoque** : la peau porte presque tout l’effort. Un simple enfoncement peut la faire plier à cet endroit.\n- **Semi-monocoque** : des **couples**, ou cadres, placés en travers du fuselage lui donnent sa forme ; des lisses et des longerons, dans sa longueur, empêchent la peau de se plisser. Tous, peau comprise, se partagent l’effort. C’est la construction la plus répandue.\n\n### Cloison pare-feu et empennage\nLa **cloison pare-feu** sépare le moteur de la cabine. Elle est le plus souvent en acier inoxydable : l’aluminium fondrait dans un feu de moteur. Elle retient les flammes, les liquides et les gaz ; chaque passage de câble y est étanche. Un joint manquant peut laisser entrer en cabine des flammes ou du monoxyde de carbone, gaz toxique et sans odeur. Sur beaucoup de monomoteurs, elle porte aussi le bâti-moteur et la jambe avant.\n\nL’**empennage** est construit comme une petite aile. Il réunit un **plan fixe** horizontal, qui porte la gouverne de profondeur, et une **dérive** verticale, qui porte la gouverne de direction. Ses forces fléchissent et vrillent l’arrière du fuselage.\n\nTrois variantes :\n- **monobloc** : le plan horizontal pivote en entier et sert lui-même de profondeur ;\n- **en T** : le plan horizontal est fixé en haut de la dérive, hors du souffle de l’hélice ;\n- **en V** : deux plans inclinés remplacent l’ensemble, et leurs gouvernes servent à la fois de profondeur et de direction.\n\n### Les vitrages\nLe pare-brise est en **acrylique**, matière légère mais tendre.\n- À faire : rincer à grande eau pour emporter les poussières, puis laver au savon doux avec un chiffon doux et propre.\n- À éviter : le frottement à sec et le papier, qui rayent ; l’essence, l’alcool et les produits ménagers pour vitres, qui craquellent la matière.\n\nFace au soleil, un pare-brise rayé éblouit et peut cacher un autre avion.\n\n**À retenir**\n- Longeron : flexion. Revêtement : torsion. Nervure : forme.\n- Mât d’aile haute : traction en vol, compression au sol.\n- Monocoque : un enfoncement de la peau est grave.\n- Empennage : plan fixe et profondeur, dérive et direction. Monobloc : tout le plan horizontal pivote.\n- Acrylique : beaucoup d’eau, pas de frottement à sec, pas de solvant.\n\n![Avion léger à aile basse, une couleur par groupe de pièces : voilure, fuselage, empennage, train, et en jaune les gouvernes (ailerons, profondeur, direction).](/illustrations/ppl-ac-001-c1.svg)\n\n![Fuselage semi-monocoque à moitié déshabillé : couples en travers, longerons et lisses dans la longueur, revêtement travaillant par-dessus.](/illustrations/ppl-ac-001-c2.svg)\n\n![Empennage vu de l’arrière : plan fixe et gouverne de profondeur avec son compensateur, dérive et gouverne de direction ; à droite, les variantes monobloc, en T et en V.](/illustrations/ppl-ac-001-c3.svg)",
+      "content_en": "![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)\n\nDuring the walk-round, knowing which load each part carries makes it possible to tell a harmless defect from a serious one. The **airframe** consists of the wings, the fuselage, the tail unit, the control surfaces and the landing gear.\n\n### The wing\n\n| Part | Role |\n|---|---|\n| **Spar** | main beam, from the wing root towards the tip: it carries most of the bending |\n| **Rib** | from the leading edge to the trailing edge: it gives the aerofoil its shape and passes the forces received by the skin to the spar |\n| **Stringer** | spanwise stiffener: it keeps the sheet metal from buckling |\n| **Stressed skin** | skin riveted to the spar and ribs: it mainly resists twisting |\n\nWhy twisting? The skin and the spar form a closed tube, the **torsion box**. A closed tube is hard to twist; once slit along its length, it can be twisted by hand. A torn skin therefore weakens the wing, even if the spar is intact.\n\n- **Cantilever wing**: with no external support, the whole load passes through the wing root.\n- **Strut-braced high wing**: the strut joins the bottom of the fuselage to the underside of the wing. In flight, lift pulls the wing away from the bottom of the fuselage and the strut holds it back: it works in tension. On the ground, the wing rests on it: it works in compression.\n\n### The fuselage\n- **Truss**: welded steel tubes carry the loads; the fabric only gives the shape.\n- **Monocoque**: the skin carries almost the whole load. A simple dent can make it buckle at that point.\n- **Semi-monocoque**: **frames** set across the fuselage give it its shape; stringers and longerons, along its length, keep the skin from buckling. All of them, skin included, share the load. This is the most common construction.\n\n### Firewall and tail unit\nThe **firewall** separates the engine from the cabin. It is usually made of stainless steel: aluminium would melt in an engine fire. It holds back flames, liquids and gases; every cable passage through it is sealed. A missing seal may let flames into the cabin, or carbon monoxide, a toxic gas with no smell. On many single-engine aeroplanes, it also supports the engine mount and the nose leg.\n\nThe **tail unit** is built like a small wing. It combines a fixed horizontal **tailplane** (stabiliser), which carries the elevator, and a vertical **fin**, which carries the rudder. Its forces bend and twist the rear fuselage.\n\nThree variants:\n- **all-moving tailplane** (stabilator): the whole horizontal surface pivots and is itself the elevator;\n- **T-tail**: the tailplane is fixed at the top of the fin, outside the propeller slipstream;\n- **V-tail**: two inclined surfaces replace the whole unit, and their control surfaces act as both elevator and rudder.\n\n### Windows\nThe windscreen is made of **acrylic**, a light but soft material.\n- Do: rinse with plenty of water to carry the dust away, then wash with mild soap and a soft, clean cloth.\n- Avoid: dry rubbing and paper, which scratch; petrol, alcohol and household glass cleaners, which craze the material.\n\nFacing the sun, a scratched windscreen dazzles and may hide another aeroplane.\n\n**Key points**\n- Spar: bending. Skin: twisting. Rib: shape.\n- High-wing strut: tension in flight, compression on the ground.\n- Monocoque: a dent in the skin is serious.\n- Tail unit: tailplane and elevator, fin and rudder. All-moving: the whole horizontal surface pivots.\n- Acrylic: plenty of water, no dry rubbing, no solvent.\n\n![Low-wing light aeroplane, one colour for each group of parts: wings, fuselage, tail unit, landing gear, and in yellow the control surfaces (ailerons, elevator, rudder).](/illustrations/en/ppl-ac-001-c1.svg)\n\n![Semi-monocoque fuselage half stripped: frames across, longerons and stringers along its length, stressed skin on top.](/illustrations/en/ppl-ac-001-c2.svg)\n\n![Tail unit seen from behind: tailplane and elevator with its trim tab, fin and rudder; on the right, the all-moving, T-tail and V-tail variants.](/illustrations/en/ppl-ac-001-c3.svg)",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Reconnaître les éléments porteurs"
+      "syllabus_items": [
+        "AGK.02"
+      ],
+      "learning_objective": "Les pièces de la cellule et leur rôle",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_AC_001_C02",
-      "title": "Comprendre les efforts",
-      "title_en": "Understanding loads",
-      "content": "En vol, les charges sollicitent la structure en traction, compression, flexion, torsion et cisaillement. Une rafale ou une action brutale aux commandes augmente les efforts. La masse, la vitesse et le facteur de charge interagissent : rester sous une vitesse limite ne permet pas toutes les manœuvres. Sur les composites, un choc peut provoquer des dommages internes difficiles à voir.",
-      "content_en": "In flight, the structure is subjected to tension, compression, bending, torsion and shear. A gust or abrupt control input increases the loads. Mass, speed and load factor interact: remaining below a speed limit does not permit every manoeuvre. An impact on a composite component may cause internal damage that is difficult to see.",
+      "title": "Efforts, fatigue et matériaux",
+      "title_en": "Loads, fatigue and materials",
+      "content": "Une pièce peut casser sous un effort énorme, ou sous un effort ordinaire répété des milliers de fois. Le pilote peut limiter les deux, et en reconnaître les premiers signes.\n\n### Cinq efforts\n- **Traction** : la pièce est étirée (câble de commande, mât d’aile haute en vol).\n- **Compression** : elle est écrasée (jambe de train au sol).\n- **Flexion** : elle est courbée ; une face est étirée, l’autre comprimée.\n- **Torsion** : elle est vrillée.\n- **Cisaillement** : deux parties glissent l’une contre l’autre (rivets, boulons).\n\nLe **facteur de charge** n est le rapport entre la portance et le poids : n = 1 en palier en ligne droite, n = 2 en palier dans un virage à 60° d’inclinaison. Quand il est positif, l’aile fléchit vers le haut. Le bord supérieur du longeron, ou **semelle supérieure**, est comprimé ; le bord inférieur, ou **semelle inférieure**, est tendu. Au sol, l’aile pend sous son propre poids et les efforts s’inversent.\n\n### Le carburant d’aile soulage l’emplanture\nLa portance soulève tout l’avion. Mais le poids de l’aile et celui du carburant qu’elle contient sont soulevés sur place. Les attaches ne transmettent au fuselage que le reste :\n\neffort aux attaches = n × (masse totale − ailes − carburant d’aile)\n\nExemple : avion de 1 100 kg, ailes de 140 kg, carburant d’aile de 160 kg, n = 2. Effort : 2 × (1 100 − 300) = 1 600 kg. À la même masse totale, avec 160 kg en cabine au lieu du carburant : 2 × (1 100 − 140) = 1 920 kg. L’emplanture fléchit davantage. Certains avions ont pour cela une masse maximale sans carburant.\n\n### La fatigue\nChaque atterrissage et chaque rafale chargent puis déchargent la structure. Une **crique**, fissure très fine, naît près d’un trou ou d’une rayure et grandit à chaque cycle. La pièce peut alors rompre sous un effort inférieur à la charge maximale prévue en service. La **fatigue** dépend du nombre et de l’amplitude des efforts, plus que des heures de vol : un avion qui atterrit six fois par heure y est plus exposé qu’un avion de voyage.\n\n### Les matériaux et leurs défauts\n\n| Matériau | Atout | Défaut à chercher |\n|---|---|---|\n| Alliage d’aluminium | léger, facile à réparer | **corrosion** : poudre blanchâtre, cloques sous la peinture |\n| Acier (train, bâti-moteur) | très résistant | rouille brun-rouge |\n| Bois et toile | léger, endure bien la fatigue | humidité, colle, toile vieillie par le soleil |\n| Composite (fibres de verre ou de carbone, et résine) | très résistant pour sa masse, lisse, sans corrosion | délaminage, chaleur |\n\nLa corrosion avance plus vite en air marin, sous l’humidité et au contact de deux métaux différents.\n\nLe **délaminage** est la séparation des couches internes d’un composite. La chute d’un outil peut le provoquer sous une surface presque intacte : un choc, même peu visible, se signale et se contrôle. La résine s’affaiblit aussi quand elle chauffe. Au soleil, une surface sombre devient brûlante : beaucoup d’avions en composite sont donc peints en blanc.\n\nUne pièce **sandwich** a deux peaux minces collées sur une âme légère, en mousse ou en nid d’abeille. Elle est très rigide pour peu de masse, mais un choc peut décoller une peau de son âme.\n\n**À retenir**\n- Aile en vol : semelle supérieure comprimée, semelle inférieure tendue.\n- Carburant dans les ailes : flexion plus faible à l’emplanture.\n- Fatigue : le nombre de cycles compte plus que les heures.\n- Composite : un choc peu visible peut cacher un délaminage.",
+      "content_en": "A part may break under one huge load, or under an ordinary load repeated thousands of times. The pilot can limit both, and recognise their first signs.\n\n### Five loads\n- **Tension**: the part is stretched (control cable, high-wing strut in flight).\n- **Compression**: it is squeezed (landing gear leg on the ground).\n- **Bending**: it is curved; one face is stretched, the other compressed.\n- **Torsion**: it is twisted.\n- **Shear**: two parts slide against each other (rivets, bolts).\n\nThe **load factor** n is the ratio of lift to weight: n = 1 in straight and level flight, n = 2 in a level turn at 60° of bank. When it is positive, the wing bends upwards. The upper edge of the spar, or **upper spar cap**, is compressed; the lower edge, or **lower spar cap**, is stretched. On the ground, the wing droops under its own weight and the loads are reversed.\n\n### Wing fuel relieves the wing root\nLift raises the whole aeroplane. But the weight of the wing and that of the fuel it holds are lifted on the spot. The attachments pass only the remainder to the fuselage:\n\nload at the attachments = n × (total mass − wings − wing fuel)\n\nExample: aeroplane of 1,100 kg, wings of 140 kg, wing fuel of 160 kg, n = 2. Load: 2 × (1,100 − 300) = 1,600 kg. At the same total mass, with 160 kg in the cabin instead of the fuel: 2 × (1,100 − 140) = 1,920 kg. The wing root bends more. This is why some aeroplanes have a maximum zero fuel mass.\n\n### Fatigue\nEvery landing and every gust loads and then unloads the structure. A **crack**, at first very fine, starts near a hole or a scratch and grows with each cycle. The part may then fail under a load smaller than the greatest one expected in service. **Fatigue** depends on the number and size of the loads more than on flying hours: an aeroplane that lands six times an hour is more exposed to it than a touring aeroplane.\n\n### Materials and their defects\n\n| Material | Advantage | Defect to look for |\n|---|---|---|\n| Aluminium alloy | light, easy to repair | **corrosion**: whitish powder, blisters under the paint |\n| Steel (landing gear, engine mount) | very strong | reddish-brown rust |\n| Wood and fabric | light, withstands fatigue well | moisture, glue, fabric aged by the sun |\n| Composite (glass or carbon fibres, and resin) | very strong for its mass, smooth, no corrosion | delamination, heat |\n\nCorrosion spreads faster in sea air, in the damp and where two different metals touch.\n\n**Delamination** is the separation of the inner layers of a composite. A dropped tool may cause it under an almost intact surface: a knock, even one that hardly shows, is reported and checked. The resin also weakens when it gets hot. In the sun, a dark surface becomes burning hot: many composite aeroplanes are therefore painted white.\n\nA **sandwich** part has two thin skins bonded to a light core, of foam or honeycomb. It is very stiff for little mass, but a knock may separate a skin from its core.\n\n**Key points**\n- Wing in flight: upper spar cap compressed, lower spar cap stretched.\n- Fuel in the wings: less bending at the wing root.\n- Fatigue: the number of cycles matters more than the hours.\n- Composite: a knock that hardly shows may hide a delamination.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Comprendre les efforts"
+      "syllabus_items": [
+        "AGK.01",
+        "AGK.02"
+      ],
+      "learning_objective": "Efforts, fatigue et matériaux",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_AC_001_C03",
-      "title": "Exemple et vérification",
-      "title_en": "Example and inspection",
-      "content": "Lors de la visite prévol, une fissure apparaît près d'une fixation de hauban. Comparer son aspect avec un autre avion ne suffit pas à conclure. Faire examiner l'anomalie selon l'organisation de maintenance avant de voler. Retenir la distinction entre observation du pilote et diagnostic technique : le contrôle extérieur recherche aussi les fixations manquantes, les fuites et la liberté des gouvernes.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "During the preflight inspection, a crack appears near a strut attachment. Comparing its appearance with another aircraft is not enough to reach a conclusion. Have the anomaly assessed through the maintenance organisation before flying. Distinguish the pilot's observations from a technical diagnosis: external inspection also looks for missing fasteners, leaks and freedom of control movement.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Après un effort excessif",
+      "title_en": "After an excessive load",
+      "content": "Un avion qui s’est posé et qui roule normalement n’est pas pour autant apte au vol suivant. Le pilote est le seul à savoir ce que la structure vient de subir.\n\n### Déformation élastique ou permanente\n- **Élastique** : elle disparaît dès que l’effort cesse. Une aile qui fléchit en turbulence puis reprend sa forme n’a rien d’anormal.\n- **Permanente** : elle reste quand l’avion est à l’arrêt (pli, jambe faussée, rivet qui a du jeu).\n\nLa **charge limite** est la plus grande charge prévue en service. La structure doit la supporter sans déformation permanente nuisible. La **charge extrême** vaut 1,5 fois la charge limite : la structure la supporte sans rompre, mais elle peut en sortir déformée. Un pli encore visible au parking indique donc que la charge limite a probablement été dépassée.\n\n### L’atterrissage dur\nLe train absorbe l’énergie de la descente. Cette énergie varie comme le **carré** du taux de descente. Toucher à 400 ft/min au lieu de 200 ft/min ne la double pas : (400/200)² = 4, elle est 4 fois plus grande. Voilà pourquoi un arrondi manqué peut fausser une jambe.\n\n### Où chercher les traces\n\n| Événement | Traces typiques |\n|---|---|\n| Toucher violent sur les roues principales | jambes faussées, plis près des attaches du train |\n| Toucher violent sur la roue avant | cloison pare-feu plissée, extrémités de l’hélice marquées |\n| Forte rafale, ressource brutale | plis sur la peau de l’aile, rivets qui ont du jeu (traînée noire autour de la tête) |\n| VNE dépassée | charnières et gouvernes qui ont pris du jeu, empennage |\n\nSur beaucoup de monomoteurs à train tricycle, la jambe avant est fixée à la cloison pare-feu ou au bâti-moteur. Un choc sur la roue avant remonte donc jusqu’à cette cloison, et l’hélice peut toucher le sol.\n\n**VNE**, le trait rouge de l’anémomètre, est la vitesse à ne jamais dépasser. Au-delà, une gouverne ou une aile peut entrer en **flutter** : une vibration que l’air entretient et qui peut la rompre en quelques secondes. Si une vibration naît à grande vitesse, on réduit les gaz et on ralentit sans geste brusque.\n\n### La conduite à tenir\n- Ne pas redécoller, même si rien ne se voit : le longeron, ses attaches et les couches internes d’un composite sont cachés.\n- Noter ce qui s’est passé : valeur atteinte, durée, masse, configuration.\n- L’inscrire au compte rendu matériel ou au carnet de route. La règle européenne impose d’y porter, à la fin du vol, tout défaut connu ou supposé.\n- Attendre l’inspection prévue par le manuel d’entretien, faite par un mécanicien. Un examen par le pilote ne la remplace pas.\n\nDeux excuses fréquentes sont fausses. « Il y a une marge au-dessus de VNE » : elle couvre les incertitudes de calcul, de fabrication et de mesure ; elle n’est pas offerte au pilote. « Je n’ai rien senti » : une charnière peut prendre du jeu sans vibration perceptible.\n\n**À retenir**\n- Un pli qui reste à l’arrêt : charge limite probablement dépassée.\n- Taux de descente doublé au toucher : énergie multipliée par 4.\n- Au-delà de VNE : risque de flutter, une vibration qui peut rompre une gouverne.\n- Roue avant touchée durement : examiner la cloison pare-feu et l’hélice.\n- Après un dépassement : inscrire, faire inspecter, puis revoler.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "An aeroplane that has landed and taxies normally is not necessarily fit for the next flight. The pilot is the only one who knows what the structure has just been through.\n\n### Elastic or permanent deformation\n- **Elastic**: it disappears as soon as the load is removed. A wing that bends in turbulence and then returns to its shape is quite normal.\n- **Permanent**: it remains when the aeroplane is stationary (crease, bent leg, loose rivet).\n\nThe **limit load** is the greatest load expected in service. The structure must withstand it without harmful permanent deformation. The **ultimate load** is 1.5 times the limit load: the structure withstands it without breaking, but may come out of it deformed. A crease still visible on the parking stand therefore indicates that the limit load was probably exceeded.\n\n### The hard landing\nThe landing gear absorbs the energy of the descent. This energy varies as the **square** of the rate of descent. Touching down at 400 ft/min instead of 200 ft/min does not double it: (400/200)² = 4, it is 4 times greater. This is why a misjudged flare can bend a leg.\n\n### Where to look for traces\n\n| Event | Typical traces |\n|---|---|\n| Heavy touchdown on the main wheels | bent legs, creases near the landing gear attachments |\n| Heavy touchdown on the nose wheel | creased firewall, marked propeller tips |\n| Strong gust, abrupt pull-up | creases in the wing skin, loose rivets (black streak around the head) |\n| VNE exceeded | play in the hinges and control surfaces, tail unit |\n\nOn many single-engine aeroplanes with a nose wheel, the nose leg is attached to the firewall or to the engine mount. A knock on the nose wheel therefore travels up to the firewall, and the propeller may strike the ground.\n\n**VNE**, the red line on the airspeed indicator, is the speed never to be exceeded. Beyond it, a control surface or a wing may start to **flutter**: a vibration which the air keeps going and which may break it within seconds. If a vibration starts at high speed, reduce power and slow down without any abrupt input.\n\n### What to do\n- Do not take off again, even if nothing shows: the spar, its attachments and the inner layers of a composite are hidden.\n- Note what happened: value reached, duration, mass, configuration.\n- Enter it in the technical log or journey log. The European rule requires all known or suspected defects to be recorded there at the end of the flight.\n- Wait for the inspection laid down in the maintenance manual, carried out by a mechanic. A look by the pilot does not replace it.\n\nTwo common excuses are wrong. “There is a margin above VNE”: it covers uncertainties in calculation, manufacture and measurement; it is not offered to the pilot. “I felt nothing”: a hinge may develop play without any vibration that can be felt.\n\n**Key points**\n- A crease that remains at rest: limit load probably exceeded.\n- Rate of descent doubled at touchdown: energy multiplied by 4.\n- Beyond VNE: risk of flutter, a vibration that may break a control surface.\n- Nose wheel struck hard: examine the firewall and the propeller.\n- After an exceedance: record it, have the aeroplane inspected, then fly again.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Exemple et vérification"
+      "syllabus_items": [
+        "AGK.01"
+      ],
+      "learning_objective": "Après un effort excessif",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
+      "concept_title": "Les pièces de la cellule et leur rôle",
       "level": 1,
-      "question": "Quel élément reprend notamment la flexion de l'aile ?",
-      "question_en": "Which component carries, among other loads, wing bending?",
+      "question": "Dans une aile métallique classique, quelle pièce reprend l’essentiel de la flexion due à la portance ?",
+      "question_en": "In a conventional metal wing, which part carries most of the bending caused by lift?",
       "options": [
-        "La prise statique",
-        "Le longeron",
-        "Le microphone",
-        "La boussole"
+        "le longeron, qui s’étend de l’emplanture vers le bout d’aile",
+        "la lisse, qui raidit la tôle dans le sens de l’envergure",
+        "la nervure, qui s’étend du bord d’attaque au bord de fuite",
+        "le revêtement, qui ferme le caisson sur les deux faces"
       ],
-      "correct_answer": "Le longeron",
-      "explanation": "Le longeron fait partie de la structure résistante de l'aile.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "The spar is part of the wing's load-bearing structure.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "options_en": [
+        "the spar, which runs from the wing root towards the tip",
+        "the stringer, which stiffens the sheet metal along the span",
+        "the rib, which runs from the leading edge to the trailing edge",
+        "the skin, which closes the torsion box on both faces"
+      ],
+      "correct_answer": "le longeron, qui s’étend de l’emplanture vers le bout d’aile",
+      "explanation": "La portance relève l’aile comme une poutre fixée à l’emplanture : cette poutre est le longeron. La nervure donne la forme du profil et amène au longeron les forces reçues par la peau. La lisse empêche la tôle de se plisser, et le revêtement résiste surtout à la torsion. L’erreur habituelle est de réciter ces quatre noms sans les relier à un effort.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Lift bends the wing upwards like a beam fixed at the root: that beam is the spar. The rib gives the aerofoil its shape and passes the forces received by the skin to the spar. The stringer keeps the sheet metal from buckling, and the skin mainly resists twisting. The usual mistake is to recite these four names without linking them to a load.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "structure",
-        "fuselage",
-        "wings",
-        "empennage",
-        "basic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "The static port",
-        "The spar",
-        "The microphone",
-        "The compass"
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C02",
-      "concept_title": "Comprendre les efforts",
+      "concept_title": "Efforts, fatigue et matériaux",
+      "level": 2,
+      "question": "En vol, un facteur de charge positif fait fléchir l’aile vers le haut. Quel effort subissent alors les bords supérieur et inférieur du longeron, appelés semelles ?",
+      "question_en": "In flight, a positive load factor bends the wing upwards. Which load do the upper and lower edges of the spar, called spar caps, then carry?",
+      "options": [
+        "semelle supérieure en traction, semelle inférieure en compression",
+        "semelle supérieure en traction, semelle inférieure en traction",
+        "semelle supérieure en compression, semelle inférieure en compression",
+        "semelle supérieure en compression, semelle inférieure en traction"
+      ],
+      "options_en": [
+        "upper spar cap in tension, lower spar cap in compression",
+        "upper spar cap in tension, lower spar cap in tension",
+        "upper spar cap in compression, lower spar cap in compression",
+        "upper spar cap in compression, lower spar cap in tension"
+      ],
+      "correct_answer": "semelle supérieure en compression, semelle inférieure en traction",
+      "explanation": "Une poutre courbée vers le haut se raccourcit sur le dessus et s’allonge sur le dessous : la semelle supérieure est comprimée, l’inférieure est tendue. La réponse inverse décrit une aile qui fléchit vers le bas, comme au sol sous son propre poids ou sous un facteur de charge négatif. Deux semelles soumises au même effort correspondraient à une aile étirée ou écrasée, pas fléchie.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "A beam curved upwards gets shorter on top and longer underneath: the upper spar cap is compressed, the lower one is stretched. The opposite answer describes a wing bending downwards, as on the ground under its own weight or under a negative load factor. Two caps under the same load would mean a wing that is stretched or squeezed, not bent.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C03",
+      "concept_title": "Après un effort excessif",
+      "level": 3,
+      "question": "Au pré-vol d’un monomoteur à train tricycle, un pilote découvre des plis dans la cloison pare-feu et des marques aux extrémités de l’hélice. Quel événement antérieur explique le mieux ces deux indices ?",
+      "question_en": "During the pre-flight inspection of a single-engine aeroplane with a nose wheel, a pilot finds creases in the firewall and marks on the propeller tips. Which earlier event best explains these two signs?",
+      "options": [
+        "un toucher violent sur les roues principales",
+        "un toucher violent sur la roue avant",
+        "un dépassement de VNE en descente",
+        "une forte rafale en croisière"
+      ],
+      "options_en": [
+        "a heavy touchdown on the main wheels",
+        "a heavy touchdown on the nose wheel",
+        "an exceedance of VNE in a descent",
+        "a strong gust in cruise"
+      ],
+      "correct_answer": "un toucher violent sur la roue avant",
+      "explanation": "La jambe avant est fixée à la cloison pare-feu ou au bâti-moteur : le choc remonte et plisse la cloison, tandis que le nez s’abaisse assez pour que l’hélice touche le sol. Un choc sur les roues principales laisse ses traces près des attaches du train. Une forte rafale marque la peau de l’aile, et un dépassement de VNE les charnières et l’empennage. Aucun de ces trois cas n’explique les marques de l’hélice.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "The nose leg is attached to the firewall or to the engine mount: the shock travels up and creases the firewall, while the nose drops far enough for the propeller to strike the ground. A shock on the main wheels leaves its traces near the landing gear attachments. A strong gust marks the wing skin, and an exceedance of VNE the hinges and the tail unit. None of these three cases explains the marks on the propeller.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
+      "level": 2,
+      "question": "Sur un avion à aile haute, un mât relie le bas du fuselage au dessous de l’aile. À quel effort ce mât est-il surtout soumis en vol en palier ?",
+      "question_en": "On a high-wing aeroplane, a strut joins the bottom of the fuselage to the underside of the wing. Which load does this strut mainly carry in level flight?",
+      "options": [
+        "la compression, car l’aile s’appuie sur le mât pour porter l’avion",
+        "la torsion, car la portance fait vriller l’aile sur son attache",
+        "la traction, car la portance écarte l’aile du bas du fuselage",
+        "la flexion, car le mât se courbe vers le haut avec l’aile"
+      ],
+      "options_en": [
+        "compression, because the wing leans on the strut to carry the aeroplane",
+        "torsion, because lift makes the wing twist on its attachment",
+        "tension, because lift pulls the wing away from the bottom of the fuselage",
+        "bending, because the strut curves upwards together with the wing"
+      ],
+      "correct_answer": "la traction, car la portance écarte l’aile du bas du fuselage",
+      "explanation": "En vol, la portance tire l’aile vers le haut alors que le poids du fuselage tire vers le bas : le mât, tendu entre les deux, travaille en traction. L’idée d’un mât qui « soutient » l’aile vient de ce que l’on voit au parking : là, l’aile pèse sur lui et le comprime. En l’air, l’aile n’a pas besoin d’être soutenue, elle a besoin d’être retenue.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "In flight, lift pulls the wing up while the weight of the fuselage pulls down: the strut, stretched between the two, works in tension. The idea of a strut “holding up” the wing comes from what is seen on the parking stand: there, the wing rests on it and compresses it. In the air, the wing does not need to be held up, it needs to be held back.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C02",
+      "concept_title": "Efforts, fatigue et matériaux",
+      "level": 3,
+      "question": "Un avion d’une masse totale de 1 000 kg a des ailes de 130 kg à vide, qui contiennent 120 kg de carburant. En négligeant l’effort de l’empennage, quelle force, exprimée en kilogrammes, les attaches des ailes transmettent-elles au fuselage sous un facteur de charge de 3 ?",
+      "question_en": "An aeroplane with a total mass of 1,000 kg has wings of 130 kg when empty, which hold 120 kg of fuel. Ignoring the load on the tail, what force, expressed in kilograms, do the wing attachments pass to the fuselage under a load factor of 3?",
+      "options": [
+        "750 kg",
+        "2 250 kg",
+        "3 000 kg",
+        "2 640 kg"
+      ],
+      "options_en": [
+        "750 kg",
+        "2,250 kg",
+        "3,000 kg",
+        "2,640 kg"
+      ],
+      "correct_answer": "2 250 kg",
+      "explanation": "La portance vaut 3 × 1 000 = 3 000 kg, mais elle soulève sur place les ailes et leur carburant, soit 250 kg. Les attaches transmettent le reste : 3 × (1 000 − 250) = 2 250 kg. Répondre 3 000 kg oublie ce que l’aile porte en elle-même. Ne retrancher que le carburant donne 2 640 kg, et oublier le facteur de charge donne 750 kg. Voilà pourquoi le carburant d’aile soulage l’emplanture.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Lift is 3 × 1,000 = 3,000 kg, but it lifts the wings and their fuel on the spot, that is 250 kg. The attachments pass on the remainder: 3 × (1,000 − 250) = 2,250 kg. Answering 3,000 kg forgets what the wing carries within itself. Subtracting only the fuel gives 2,640 kg, and forgetting the load factor gives 750 kg. This is why wing fuel relieves the wing root.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.343",
+      "check": {
+        "expr": "3*(1000-130-120)",
+        "value": 2250,
+        "tol": 20
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
+      "level": 2,
+      "question": "Un choc a laissé un enfoncement dans la peau d’un fuselage. Pour quelle construction la perte de résistance est-elle la plus grave ?",
+      "question_en": "A knock has left a dent in the skin of a fuselage. For which type of construction is the loss of strength the most serious?",
+      "options": [
+        "monocoque, car la peau y porte presque tout l’effort",
+        "semi-monocoque, car les lisses y propagent le choc aux cadres",
+        "semi-monocoque, car la peau y porte l’effort sans ossature",
+        "treillis de tubes, car la toile y reprend la flexion du fuselage"
+      ],
+      "options_en": [
+        "monocoque, because the skin carries almost the whole load",
+        "semi-monocoque, because the stringers spread the knock to the frames",
+        "semi-monocoque, because the skin carries the load with no framework",
+        "tube truss, because the fabric carries the bending of the fuselage"
+      ],
+      "correct_answer": "monocoque, car la peau y porte presque tout l’effort",
+      "explanation": "Dans une construction monocoque, la peau est elle-même la structure : enfoncée, elle peut plier à cet endroit sous un effort normal. Dans une construction semi-monocoque, les cadres et les lisses partagent l’effort et limitent la conséquence du choc ; dire que la peau y travaille sans ossature décrit en fait le monocoque. Dans un treillis, ce sont les tubes qui portent, la toile ne donne que la forme.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "In a monocoque construction, the skin is itself the structure: once dented, it may buckle at that point under a normal load. In a semi-monocoque construction, the frames and stringers share the load and limit the consequence of the knock; saying that the skin works there with no framework actually describes the monocoque. In a truss, the tubes carry the load and the fabric only gives the shape.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
       "level": 1,
-      "question": "Un choc sur une pièce composite peut-il créer un dommage peu visible ?",
-      "question_en": "Can an impact on a composite component cause damage that is not easily visible?",
+      "question": "La peau rivetée au longeron et aux nervures d’une aile métallique forme un tube fermé. À quel effort ce tube permet-il surtout de résister ?",
+      "question_en": "The skin riveted to the spar and ribs of a metal wing forms a closed tube. Which load does this tube mainly help to resist?",
       "options": [
-        "Oui, un dommage interne est possible",
-        "Non, tout dommage est visible",
-        "Seulement sur le train",
-        "Uniquement moteur arrêté"
+        "la traction, qui tend à écarter l’aile du fuselage",
+        "la torsion, qui tend à vriller l’aile sur sa longueur",
+        "la flexion, qui tend à relever le bout de l’aile",
+        "la compression, qui tend à serrer l’aile sur le fuselage"
       ],
-      "correct_answer": "Oui, un dommage interne est possible",
-      "explanation": "La surface peut masquer une délamination interne.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "The surface can conceal internal delamination.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "options_en": [
+        "tension, which tends to pull the wing away from the fuselage",
+        "torsion, which tends to twist the wing along its length",
+        "bending, which tends to raise the tip of the wing",
+        "compression, which tends to press the wing onto the fuselage"
+      ],
+      "correct_answer": "la torsion, qui tend à vriller l’aile sur sa longueur",
+      "explanation": "Un tube fermé se vrille difficilement, alors que le même tube fendu se vrille à la main : le caisson formé par la peau et le longeron sert donc surtout contre la torsion. La flexion est l’affaire du longeron, ce qui explique la confusion la plus fréquente. Conséquence pratique : une tôle déchirée affaiblit l’aile, même si le longeron est intact.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "A closed tube is hard to twist, whereas the same tube once slit can be twisted by hand: the box formed by the skin and the spar therefore mainly serves against torsion. Bending is the business of the spar, which explains the most common confusion. Practical consequence: a torn skin weakens the wing, even if the spar is intact.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "structure",
-        "fuselage",
-        "wings",
-        "empennage",
-        "basic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, internal damage is possible",
-        "No, all damage is visible",
-        "Only on the landing gear",
-        "Only with the engine stopped"
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_AC_001_C03",
-      "concept_title": "Exemple et vérification",
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
+      "level": 2,
+      "question": "Dans la cloison pare-feu d’un monomoteur, un passage de câble a perdu son joint. Quel danger ce défaut crée-t-il en vol ?",
+      "question_en": "In the firewall of a single-engine aeroplane, a cable passage has lost its seal. What danger does this defect create in flight?",
+      "options": [
+        "le bâti-moteur perd un appui et l’hélice peut se mettre à vibrer",
+        "le circuit électrique perd sa masse et la batterie peut se vider",
+        "du monoxyde de carbone peut entrer en cabine sans être senti",
+        "de l’air de cabine peut refroidir trop vite les cylindres"
+      ],
+      "options_en": [
+        "the engine mount loses a support and the propeller may vibrate",
+        "the electrical circuit loses its earth and the battery may run down",
+        "carbon monoxide may enter the cabin without being smelled",
+        "cabin air may flow forward and cool the cylinders too quickly"
+      ],
+      "correct_answer": "du monoxyde de carbone peut entrer en cabine sans être senti",
+      "explanation": "La cloison pare-feu isole la cabine du compartiment moteur : elle doit arrêter les flammes, les liquides et les gaz, d’où l’étanchéité de chaque passage. Un joint absent ouvre un chemin au feu et au monoxyde de carbone. La cloison porte souvent le bâti-moteur, mais ce sont les boulons et non un joint qui le tiennent. Un joint n’assure pas non plus de liaison électrique.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "The firewall isolates the cabin from the engine compartment: it must stop flames, liquids and gases, which is why every passage is sealed. A missing seal opens a path for fire and carbon monoxide. The firewall often supports the engine mount, but it is held by bolts, not by a seal. Nor does a seal provide an electrical connection.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1191",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
       "level": 1,
-      "question": "Que faire devant une fissure inhabituelle avant le vol ?",
-      "question_en": "What should you do about an unusual crack found before flight?",
+      "question": "Des insectes secs couvrent un pare-brise en acrylique. Quelle méthode de nettoyage convient ?",
+      "question_en": "Dried insects cover an acrylic windscreen. Which cleaning method is suitable?",
       "options": [
-        "Décoller pour tester",
-        "La masquer",
-        "Augmenter la vitesse",
-        "Faire évaluer l'anomalie avant de voler"
+        "dissoudre les traces à l’alcool, puis essuyer avec un chiffon doux",
+        "rincer à grande eau, puis laver au savon doux avec un chiffon doux",
+        "appliquer un produit ménager pour vitres, puis lustrer au papier",
+        "frotter à sec avec un papier absorbant, puis rincer à grande eau"
       ],
-      "correct_answer": "Faire évaluer l'anomalie avant de voler",
-      "explanation": "Une anomalie structurale exige une évaluation adaptée.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "A structural anomaly requires an appropriate assessment.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "options_en": [
+        "dissolve the marks with alcohol, then wipe with a soft cloth",
+        "rinse with plenty of water, then wash with mild soap and a soft cloth",
+        "apply a household glass cleaner, then polish with paper",
+        "rub dry with an absorbent paper towel, then rinse with plenty of water"
+      ],
+      "correct_answer": "rincer à grande eau, puis laver au savon doux avec un chiffon doux",
+      "explanation": "L’acrylique est tendre : l’eau en abondance détache et emporte les poussières avant tout contact, puis le savon doux et un chiffon doux suffisent. Frotter à sec traîne ces poussières sur la surface et la raye. L’alcool et les produits pour vitres, sans danger sur du verre, y font naître un réseau de fines craquelures.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Acrylic is soft: plenty of water loosens and carries the dust away before any contact, then mild soap and a soft cloth are enough. Rubbing dry drags this dust across the surface and scratches it. Alcohol and glass cleaners, harmless on glass, produce a network of fine cracks in it.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "structure",
-        "fuselage",
-        "wings",
-        "empennage",
-        "basic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Take off to test it",
-        "Cover it up",
-        "Increase speed",
-        "Have the anomaly assessed before flying"
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
+      "concept_id": "LAPL_AC_001_C02",
+      "concept_title": "Efforts, fatigue et matériaux",
       "level": 2,
-      "question": "Pourquoi un revêtement d'aile abîmé n'est-il pas nécessairement un défaut esthétique ?",
-      "question_en": "Why is damaged wing skin not necessarily just cosmetic?",
+      "question": "Deux avions identiques ont chacun 4 000 heures de vol. L’avion A sert à l’école, avec de nombreux atterrissages ; l’avion B fait de longs voyages. Lequel est le plus exposé à la fatigue de sa structure ?",
+      "question_en": "Two identical aeroplanes have each flown 4,000 hours. Aeroplane A is used for training, with many landings; aeroplane B makes long trips. Which one is more exposed to fatigue of its structure?",
       "options": [
-        "Il remplace toujours tous les longerons",
-        "Il n'est sollicité qu'au sol",
-        "Il peut participer à la reprise des charges",
-        "Il ne sert qu'à fixer la peinture"
+        "l’avion A, car la fatigue dépend du nombre et de l’amplitude des efforts",
+        "les deux autant, car la fatigue dépend du total des heures de vol",
+        "l’avion B, car la fatigue dépend de la durée pendant laquelle l’effort est tenu",
+        "ni l’un ni l’autre, car la fatigue apparaît au-delà de la charge limite"
       ],
-      "correct_answer": "Il peut participer à la reprise des charges",
-      "explanation": "Selon la construction, le revêtement contribue à la résistance de l'ensemble. Le pilote ne peut donc pas conclure à l'absence de conséquence structurale sur le seul aspect extérieur.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "Depending on the construction, the skin contributes to structural strength. Its external appearance alone does not allow the pilot to rule out structural consequences.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "options_en": [
+        "aeroplane A, because fatigue depends on the number and size of the loads",
+        "both equally, because fatigue depends on the total flying hours",
+        "aeroplane B, because fatigue depends on how long the load is held",
+        "neither of them, because fatigue appears beyond the limit load"
+      ],
+      "correct_answer": "l’avion A, car la fatigue dépend du nombre et de l’amplitude des efforts",
+      "explanation": "Chaque atterrissage et chaque manœuvre chargent puis déchargent la structure, et une crique grandit un peu à chaque cycle. À heures égales, l’avion d’école accumule bien plus de cycles. Compter en heures de vol est commode pour l’entretien, mais n’est pas la cause. La fatigue peut casser une pièce sous un effort inférieur à la charge limite : c’est ce qui la rend trompeuse.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Every landing and every manoeuvre loads and then unloads the structure, and a crack grows a little with each cycle. For the same hours, the training aeroplane accumulates many more cycles. Counting in flying hours is convenient for maintenance, but is not the cause. Fatigue can break a part under a load smaller than the limit load: this is what makes it deceptive.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "structure",
-        "fuselage",
-        "wings",
-        "empennage",
-        "basic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "It always replaces all the spars",
-        "It carries loads only on the ground",
-        "It may carry structural loads",
-        "It only supports the paint"
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "CS 23.572",
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C02",
-      "concept_title": "Comprendre les efforts",
-      "level": 2,
-      "question": "Quel événement peut augmenter les efforts appliqués à la structure en vol ?",
-      "question_en": "Which event can increase structural loads in flight?",
+      "concept_title": "Efforts, fatigue et matériaux",
+      "level": 1,
+      "question": "Quel indice, relevé sur un revêtement peint en alliage d’aluminium, fait penser à de la corrosion ?",
+      "question_en": "Which sign, found on a painted aluminium alloy skin, suggests corrosion?",
       "options": [
-        "La mise à jour d'un log de navigation",
-        "Une rafale ou une action brusque aux commandes",
-        "La seule consultation d'une fréquence radio",
-        "Un changement de destination dans le GPS"
+        "des cloques sous la peinture et une poudre blanchâtre",
+        "une poussière brun-rouge qui tache la peinture",
+        "une auréole bleue qui s’étend au bord d’un panneau",
+        "un pli oblique qui reste visible avion à l’arrêt"
       ],
-      "correct_answer": "Une rafale ou une action brusque aux commandes",
-      "explanation": "Les rafales et manœuvres modifient les charges aérodynamiques. Vitesse, masse et facteur de charge doivent être considérés ensemble dans le respect des limitations.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "Gusts and manoeuvres change aerodynamic loads. Speed, mass and load factor must be considered together while observing the limitations.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "options_en": [
+        "blisters under the paint and a whitish powder",
+        "a reddish-brown dust that stains the paint",
+        "a blue stain spreading from the edge of a panel",
+        "a slanting crease still visible with the aeroplane at rest"
+      ],
+      "correct_answer": "des cloques sous la peinture et une poudre blanchâtre",
+      "explanation": "L’aluminium qui se corrode donne une poudre blanchâtre, dont le volume soulève la peinture en cloques. La poussière brun-rouge est la rouille de l’acier, que l’on trouve sur un train ou un bâti-moteur. Une auréole bleue signale une fuite d’essence 100LL. Un pli permanent est la trace d’un effort excessif, pas d’une attaque chimique.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Corroding aluminium produces a whitish powder, whose volume lifts the paint into blisters. Reddish-brown dust is the rust of steel, found on a landing gear or an engine mount. A blue stain points to a leak of 100LL petrol. A permanent crease is the trace of an excessive load, not of a chemical attack.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "structure",
-        "fuselage",
-        "wings",
-        "empennage",
-        "basic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Updating a navigation log",
-        "A gust or abrupt control input",
-        "Simply looking up a radio frequency",
-        "Changing the GPS destination"
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Le fuselage accueille les occupants et les équipements.",
-      "question_en": "True or false? The fuselage houses occupants and equipment.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe fuselage accueille occupants et équipements. Les ailes produisent l'essentiel de la portance ; l'empennage contribue à la stabilité et au contrôle. Le train permet les déplacements au sol et absorbe les efforts d'atterrissage. Une aile comporte des longerons, des nervures et un revêtement : selon la construction, le revêtement participe lui aussi à la reprise des charges. Une peau extérieure endommagée n'est donc pas nécessairement un défaut esthétique.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuselage houses occupants and equipment. The wings produce most of the lift; the tail contributes to stability and control. The landing gear supports ground movement and absorbs landing loads. A wing contains spars, ribs and skin: depending on its construction, the skin also carries loads. Damaged outer skin is therefore not necessarily just a cosmetic defect.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
-      "level": 2,
-      "question": "Vrai ou faux ? L'empennage sert uniquement à soutenir l'avion au sol.",
-      "question_en": "True or false? The tail serves only to support the aircraft on the ground.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe fuselage accueille occupants et équipements. Les ailes produisent l'essentiel de la portance ; l'empennage contribue à la stabilité et au contrôle. Le train permet les déplacements au sol et absorbe les efforts d'atterrissage. Une aile comporte des longerons, des nervures et un revêtement : selon la construction, le revêtement participe lui aussi à la reprise des charges. Une peau extérieure endommagée n'est donc pas nécessairement un défaut esthétique.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe fuselage houses occupants and equipment. The wings produce most of the lift; the tail contributes to stability and control. The landing gear supports ground movement and absorbs landing loads. A wing contains spars, ribs and skin: depending on its construction, the skin also carries loads. Damaged outer skin is therefore not necessarily just a cosmetic defect.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Les nervures font partie de la structure d'une aile.",
-      "question_en": "True or false? Ribs are part of a wing's structure.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe fuselage accueille occupants et équipements. Les ailes produisent l'essentiel de la portance ; l'empennage contribue à la stabilité et au contrôle. Le train permet les déplacements au sol et absorbe les efforts d'atterrissage. Une aile comporte des longerons, des nervures et un revêtement : selon la construction, le revêtement participe lui aussi à la reprise des charges. Une peau extérieure endommagée n'est donc pas nécessairement un défaut esthétique.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuselage houses occupants and equipment. The wings produce most of the lift; the tail contributes to stability and control. The landing gear supports ground movement and absorbs landing loads. A wing contains spars, ribs and skin: depending on its construction, the skin also carries loads. Damaged outer skin is therefore not necessarily just a cosmetic defect.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C01",
-      "concept_title": "Reconnaître les éléments porteurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Le train d'atterrissage ne subit aucune charge à la prise de contact.",
-      "question_en": "True or false? Landing gear carries no load at touchdown.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe fuselage accueille occupants et équipements. Les ailes produisent l'essentiel de la portance ; l'empennage contribue à la stabilité et au contrôle. Le train permet les déplacements au sol et absorbe les efforts d'atterrissage. Une aile comporte des longerons, des nervures et un revêtement : selon la construction, le revêtement participe lui aussi à la reprise des charges. Une peau extérieure endommagée n'est donc pas nécessairement un défaut esthétique.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe fuselage houses occupants and equipment. The wings produce most of the lift; the tail contributes to stability and control. The landing gear supports ground movement and absorbs landing loads. A wing contains spars, ribs and skin: depending on its construction, the skin also carries loads. Damaged outer skin is therefore not necessarily just a cosmetic defect.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C02",
-      "concept_title": "Comprendre les efforts",
+      "concept_title": "Efforts, fatigue et matériaux",
       "level": 2,
-      "question": "Vrai ou faux ? La torsion est une sollicitation que peut subir la structure en vol.",
-      "question_en": "True or false? Torsion is a load the structure can experience in flight.",
+      "question": "Un escabeau est tombé sur l’aile d’un avion en matériau composite et n’y a laissé qu’une marque à peine visible. Pourquoi faut-il faire contrôler l’aile avant de voler ?",
+      "question_en": "A stepladder has fallen onto the wing of a composite aeroplane and has left only a barely visible mark. Why must the wing be checked before flying?",
       "options": [
-        "Vrai",
-        "Faux"
+        "les fibres mises à nu peuvent rouiller, comme une tôle d’acier rayée",
+        "la marque va décoller l’écoulement et faire décrocher l’aile plus tôt",
+        "la résine a pu durcir sous le choc, comme une tôle que l’on martèle",
+        "les couches internes ont pu se séparer sous une surface presque intacte"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the exposed fibres may rust, like a scratched sheet of steel",
+        "the mark will separate the airflow and make the wing stall earlier",
+        "the resin may have hardened under the knock, like hammered sheet metal",
+        "the inner layers may have separated under an almost intact surface"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nEn vol, les charges sollicitent la structure en traction, compression, flexion, torsion et cisaillement. Une rafale ou une action brutale aux commandes augmente les efforts. La masse, la vitesse et le facteur de charge interagissent : rester sous une vitesse limite ne permet pas toutes les manœuvres. Sur les composites, un choc peut provoquer des dommages internes difficiles à voir.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is true.\n\nIn flight, the structure is subjected to tension, compression, bending, torsion and shear. A gust or abrupt control input increases the loads. Mass, speed and load factor interact: remaining below a speed limit does not permit every manoeuvre. An impact on a composite component may cause internal damage that is difficult to see.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "correct_answer": "les couches internes ont pu se séparer sous une surface presque intacte",
+      "explanation": "Une tôle garde la trace du choc ; un composite peut reprendre sa forme en surface alors que ses couches se sont séparées à l’intérieur. Ce délaminage réduit la résistance et peut s’étendre. Les fibres de verre ou de carbone ne rouillent pas, et la résine ne durcit pas comme un métal martelé. Une marque à peine visible n’a pas d’effet notable sur l’écoulement.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Sheet metal keeps the trace of the knock; a composite may recover its surface shape while its layers have separated inside. This delamination reduces strength and may spread. Glass or carbon fibres do not rust, and resin does not harden like hammered metal. A barely visible mark has no significant effect on the airflow.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C02",
-      "concept_title": "Comprendre les efforts",
-      "level": 2,
-      "question": "Vrai ou faux ? La masse n'a aucune influence sur les sollicitations de la structure.",
-      "question_en": "True or false? Mass has no influence on structural loads.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nEn vol, les charges sollicitent la structure en traction, compression, flexion, torsion et cisaillement. Une rafale ou une action brutale aux commandes augmente les efforts. La masse, la vitesse et le facteur de charge interagissent : rester sous une vitesse limite ne permet pas toutes les manœuvres. Sur les composites, un choc peut provoquer des dommages internes difficiles à voir.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is false.\n\nIn flight, the structure is subjected to tension, compression, bending, torsion and shear. A gust or abrupt control input increases the loads. Mass, speed and load factor interact: remaining below a speed limit does not permit every manoeuvre. An impact on a composite component may cause internal damage that is difficult to see.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_001_C02",
-      "concept_title": "Comprendre les efforts",
-      "level": 2,
-      "question": "Vrai ou faux ? Respecter une vitesse limite autorise toute combinaison de manœuvres.",
-      "question_en": "True or false? Staying below a speed limit permits any combination of manoeuvres.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nEn vol, les charges sollicitent la structure en traction, compression, flexion, torsion et cisaillement. Une rafale ou une action brutale aux commandes augmente les efforts. La masse, la vitesse et le facteur de charge interagissent : rester sous une vitesse limite ne permet pas toutes les manœuvres. Sur les composites, un choc peut provoquer des dommages internes difficiles à voir.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is false.\n\nIn flight, the structure is subjected to tension, compression, bending, torsion and shear. A gust or abrupt control input increases the loads. Mass, speed and load factor interact: remaining below a speed limit does not permit every manoeuvre. An impact on a composite component may cause internal damage that is difficult to see.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C03",
-      "concept_title": "Exemple et vérification",
+      "concept_title": "Après un effort excessif",
       "level": 2,
-      "question": "Vrai ou faux ? La visite extérieure recherche aussi des fixations manquantes.",
-      "question_en": "True or false? The external inspection also checks for missing fasteners.",
+      "question": "À masse égale, un avion touche la piste avec un taux de descente de 450 ft/min au lieu de 150 ft/min. L’énergie verticale que le train doit absorber est multipliée par :",
+      "question_en": "At the same mass, an aeroplane touches down with a rate of descent of 450 ft/min instead of 150 ft/min. The vertical energy that the landing gear must absorb is multiplied by:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3",
+        "6",
+        "9",
+        "1,7"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3",
+        "6",
+        "9",
+        "1.7"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLors de la visite prévol, une fissure apparaît près d'une fixation de hauban. Comparer son aspect avec un autre avion ne suffit pas à conclure. Faire examiner l'anomalie selon l'organisation de maintenance avant de voler. Retenir la distinction entre observation du pilote et diagnostic technique : le contrôle extérieur recherche aussi les fixations manquantes, les fuites et la liberté des gouvernes.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is true.\n\nDuring the preflight inspection, a crack appears near a strut attachment. Comparing its appearance with another aircraft is not enough to reach a conclusion. Have the anomaly assessed through the maintenance organisation before flying. Distinguish the pilot's observations from a technical diagnosis: external inspection also looks for missing fasteners, leaks and freedom of control movement.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "correct_answer": "9",
+      "explanation": "L’énergie d’un corps en mouvement varie comme le carré de sa vitesse : (450/150)² = 9. Répondre 3 suppose une énergie proportionnelle au taux de descente. Répondre 6 double le rapport au lieu de l’élever au carré, et 1,7 en est la racine carrée. Un taux de descente un peu plus fort que d’habitude charge donc le train bien plus qu’on ne le pense.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "The energy of a moving body varies as the square of its speed: (450/150)² = 9. Answering 3 assumes that energy is proportional to the rate of descent. Answering 6 doubles the ratio instead of squaring it, and 1.7 is its square root. A rate of descent a little higher than usual therefore loads the landing gear far more than one might think.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.723",
+      "check": {
+        "expr": "(450/150)**2",
+        "value": 9,
+        "tol": 0.2
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C03",
-      "concept_title": "Exemple et vérification",
+      "concept_title": "Après un effort excessif",
       "level": 2,
-      "question": "Vrai ou faux ? Comparer une fissure à celle d'un autre avion remplace un diagnostic technique.",
-      "question_en": "True or false? Comparing a crack with one on another aircraft replaces a technical diagnosis.",
+      "question": "En descente, un pilote a dépassé VNE de quelques nœuds, puis a ralenti. Il n’a senti aucune vibration et s’est posé normalement. Que doit-il faire avant que l’avion ne revole ?",
+      "question_en": "In a descent, a pilot exceeded VNE by a few knots, then slowed down. The pilot felt no vibration and landed normally. What must be done before the aeroplane flies again?",
       "options": [
-        "Vrai",
-        "Faux"
+        "examiner lui-même les gouvernes et reprendre les vols si tout est normal",
+        "examiner lui-même les gouvernes et inscrire tout jeu constaté",
+        "inscrire le dépassement et reprendre les vols sans dépasser VNO",
+        "inscrire le dépassement et attendre l’inspection par un mécanicien"
       ],
       "options_en": [
-        "True",
-        "False"
+        "personally examine the control surfaces and resume flying if all is normal",
+        "personally examine the control surfaces and record any play found",
+        "record the exceedance and resume flying without exceeding VNO",
+        "record the exceedance and wait for the inspection by a mechanic"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLors de la visite prévol, une fissure apparaît près d'une fixation de hauban. Comparer son aspect avec un autre avion ne suffit pas à conclure. Faire examiner l'anomalie selon l'organisation de maintenance avant de voler. Retenir la distinction entre observation du pilote et diagnostic technique : le contrôle extérieur recherche aussi les fixations manquantes, les fuites et la liberté des gouvernes.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is false.\n\nDuring the preflight inspection, a crack appears near a strut attachment. Comparing its appearance with another aircraft is not enough to reach a conclusion. Have the anomaly assessed through the maintenance organisation before flying. Distinguish the pilot's observations from a technical diagnosis: external inspection also looks for missing fasteners, leaks and freedom of control movement.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "correct_answer": "inscrire le dépassement et attendre l’inspection par un mécanicien",
+      "explanation": "Un dépassement de VNE est un défaut supposé : il s’inscrit à la fin du vol, et l’avion attend une inspection. Une charnière peut avoir pris du jeu, ou une attache interne souffert, sans vibration ressentie. L’examen du pilote ne voit que l’extérieur et ne remplace pas ce contrôle. Voler sous VNO limite les efforts futurs, mais ne répare pas une pièce déjà abîmée.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "An exceedance of VNE is a suspected defect: it is recorded at the end of the flight, and the aeroplane awaits an inspection. A hinge may have developed play, or an internal attachment may have suffered, without any vibration being felt. A look by the pilot covers only the outside and does not replace this check. Flying below VNO limits future loads, but does not repair a part already damaged.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "NCO.GEN.105(a)(8)",
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_001_C03",
-      "concept_title": "Exemple et vérification",
-      "level": 2,
-      "question": "Vrai ou faux ? La liberté de mouvement des commandes se vérifie pendant l'inspection appropriée.",
-      "question_en": "True or false? Freedom of control movement is checked during the appropriate inspection.",
+      "concept_title": "Après un effort excessif",
+      "level": 3,
+      "question": "Après un vol en forte turbulence, la peau de l’aile porte des plis qui n’existaient pas au départ. L’avion est à l’arrêt sur un sol plat. Que faut-il en conclure ?",
+      "question_en": "After a flight in severe turbulence, the wing skin shows creases that were not there at departure. The aeroplane is stationary on level ground. What should be concluded?",
       "options": [
-        "Vrai",
-        "Faux"
+        "déformation élastique : l’aile a atteint sa charge limite sans la dépasser",
+        "déformation élastique : la charge limite a probablement été dépassée",
+        "déformation permanente : la charge limite a probablement été dépassée",
+        "déformation permanente : l’aile a atteint sa charge limite sans la dépasser"
       ],
       "options_en": [
-        "True",
-        "False"
+        "elastic deformation: the wing reached its limit load without exceeding it",
+        "elastic deformation: the limit load was probably exceeded",
+        "permanent deformation: the limit load was probably exceeded",
+        "permanent deformation: the wing reached its limit load without exceeding it"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLors de la visite prévol, une fissure apparaît près d'une fixation de hauban. Comparer son aspect avec un autre avion ne suffit pas à conclure. Faire examiner l'anomalie selon l'organisation de maintenance avant de voler. Retenir la distinction entre observation du pilote et diagnostic technique : le contrôle extérieur recherche aussi les fixations manquantes, les fuites et la liberté des gouvernes.\n\n![Repérage des ailes, du fuselage, de l’empennage et de la position générale du train sous le fuselage.](/illustrations/lapl-ac-001.svg)",
-      "explanation_en": "This statement is true.\n\nDuring the preflight inspection, a crack appears near a strut attachment. Comparing its appearance with another aircraft is not enough to reach a conclusion. Have the anomaly assessed through the maintenance organisation before flying. Distinguish the pilot's observations from a technical diagnosis: external inspection also looks for missing fasteners, leaks and freedom of control movement.\n\n![Diagram: Aircraft Structure](/illustrations/en/lapl-ac-001.svg)",
+      "correct_answer": "déformation permanente : la charge limite a probablement été dépassée",
+      "explanation": "Une déformation élastique disparaît dès que l’effort cesse : des plis encore visibles à l’arrêt sont permanents. Or la structure supporte sa charge limite sans déformation permanente nuisible. Ces plis indiquent donc que la charge limite a probablement été dépassée, et l’avion ne revole pas sans inspection. Penser que l’aile a seulement atteint sa limite revient à croire qu’elle peut se plisser en service normal.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "An elastic deformation disappears as soon as the load is removed: creases still visible at rest are permanent. Yet the structure withstands its limit load without harmful permanent deformation. These creases therefore indicate that the limit load was probably exceeded, and the aeroplane does not fly again without an inspection. Thinking that the wing merely reached its limit amounts to believing that it may crease in normal service.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.305",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
+      "level": 1,
+      "question": "Dans une aile métallique à revêtement travaillant, quel est le rôle des nervures ?",
+      "question_en": "In a stressed-skin metal wing, what do the ribs do?",
+      "options": [
+        "reprendre l’essentiel de la flexion, de l’emplanture au bout d’aile",
+        "former avec le longeron un tube fermé qui résiste à la torsion",
+        "raidir la tôle dans le sens de l’envergure pour qu’elle ne plisse pas",
+        "donner sa forme au profil et amener au longeron les forces de la peau"
+      ],
+      "options_en": [
+        "carry most of the bending, from the wing root to the wing tip",
+        "form with the spar a closed tube that resists twisting",
+        "stiffen the sheet metal spanwise so that it does not buckle",
+        "give the aerofoil its shape and pass the forces on the skin to the spar"
+      ],
+      "correct_answer": "donner sa forme au profil et amener au longeron les forces de la peau",
+      "explanation": "Les nervures vont du bord d’attaque au bord de fuite : elles donnent sa courbure au profil et amènent au longeron les forces reçues par la peau. La flexion revient surtout au longeron, la poutre principale de l’aile. Les raidisseurs placés dans le sens de l’envergure sont les lisses, et c’est la peau, fermée sur le longeron, qui résiste à la torsion.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "Ribs run from the leading edge to the trailing edge: they give the aerofoil its curve and pass the forces received by the skin to the spar. Bending is carried mostly by the spar, the main beam of the wing. The stiffeners laid spanwise are the stringers, and it is the skin, closed on the spar, that resists twisting.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_001_C01",
+      "concept_title": "Les pièces de la cellule et leur rôle",
+      "level": 1,
+      "question": "Qu’est-ce qu’un empennage horizontal monobloc ?",
+      "question_en": "On some light aeroplanes, the horizontal tail is a stabilator. What is it?",
+      "options": [
+        "un plan incliné dont la gouverne sert de profondeur et de direction",
+        "un plan qui pivote en entier et sert lui-même de gouverne de profondeur",
+        "un plan fixe placé en haut de la dérive, hors du souffle de l’hélice",
+        "un plan fixe suivi d’une gouverne de profondeur articulée d’un seul tenant"
+      ],
+      "options_en": [
+        "an inclined surface whose control surface acts as elevator and rudder",
+        "a surface that pivots as a whole and is itself the elevator",
+        "a fixed surface set on top of the fin, outside the propeller slipstream",
+        "a fixed surface followed by a hinged elevator made in one piece"
+      ],
+      "correct_answer": "un plan qui pivote en entier et sert lui-même de gouverne de profondeur",
+      "explanation": "Un empennage monobloc n’a pas de partie fixe : tout le plan pivote autour d’un axe quand le manche bouge. Un plan fixe suivi d’une gouverne, même faite d’une seule pièce, reste un empennage classique. Le plan posé en haut de la dérive décrit l’empennage en T, et les plans inclinés l’empennage en V.\n\n![Demi-aile en écorché montrant le longeron, les nervures, les lisses et le revêtement, avec l’effort que chaque pièce reprend.](/illustrations/lapl-ac-001.svg)",
+      "explanation_en": "A stabilator has no fixed part: the whole surface pivots about an axis when the stick moves. A fixed surface followed by an elevator, even one made in a single piece, is still a conventional tail. The surface on top of the fin describes a T-tail, and the inclined surfaces a V-tail.\n\n![Cutaway half-wing showing the spar, ribs, stringers and skin, with the load each part carries.](/illustrations/en/lapl-ac-001.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.02",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-3-aircraft-construction",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
     }
   ]
 }

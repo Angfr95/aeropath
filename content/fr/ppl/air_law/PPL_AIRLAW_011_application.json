@@ -3,731 +3,856 @@
     "module_id": "PPL_AIRLAW_011",
     "program": "PPL",
     "subject": "air_law",
-    "chapter_title": "Appliquer les minima VMC de jour",
-    "chapter_title_en": "Applying daytime VMC minima",
-    "learning_objective": "À partir d’un dossier VFR de jour, calculer la frontière des basses couches, sélectionner la ligne SERA.5001, contrôler chaque critère et distinguer minima météo, clairance et décision pédagogique.",
-    "learning_objective_en": "Given a daytime VFR case, calculate the lower-band boundary, select the SERA.5001 row, check each criterion and distinguish weather minima, clearance and the teaching decision.",
+    "chapter_title": "Minima VMC : visibilité et distance aux nuages",
+    "chapter_title_en": "VMC minima: visibility and distance from cloud",
+    "learning_objective": "Trouver, pour une altitude, une classe d’espace et une vitesse données, la visibilité et la distance aux nuages exigées en VFR, de jour comme de nuit.",
+    "learning_objective_en": "Find, for a given altitude, airspace class and speed, the visibility and distance from cloud required under VFR, by day and at night.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 25,
     "prerequisites": [],
     "tags": [
       "PPL",
       "air_law"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-10-03",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "SERA.5001, note (***)(a)(1) — EASA SERA août 2025 ; Regulation (EU) 2016/1185",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
-        "title": "SERA.5005(c) — EASA SERA août 2025 ; Regulation (EU) 2024/404",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910"
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
       },
       {
-        "title": "SERA.6001(a)(4) — EASA SERA août 2025 ; Regulation (EU) No 923/2012",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922"
-      },
-      {
-        "title": "SERA.2010(b) — EASA SERA août 2025 ; Regulation (EU) 2024/1111",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-airlaw-011.svg",
-      "alt": "Appliquer les minima VMC de jour"
+      "alt": "Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.",
+      "alt_en": "Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.",
+      "title": "Les minima VMC en une coupe",
+      "title_en": "VMC minima in one cross-section",
+      "subtitle": "Plus haut, l’altitude décide ; près du sol, la classe compte aussi.",
+      "subtitle_en": "Higher up, altitude decides; near the ground, the class matters too."
     },
     "exam_subject": "airlaw",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 11
   },
   "concepts": [
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "title": "Choisir la bonne ligne",
-      "title_en": "Choose the correct row",
-      "content": "![Appliquer les minima VMC de jour](/illustrations/ppl-airlaw-011.svg)\n\nSERA.5001 distingue classe d’espace et tranche d’altitude. À partir de 10 000 ft AMSL, la visibilité en vol de référence est 8 km, avec 1 500 m horizontalement et 1 000 ft verticalement par rapport aux nuages. Sous ce seuil, au-dessus de la plus haute des deux surfaces 3 000 ft AMSL ou 1 000 ft au-dessus du relief, la visibilité est 5 km avec les mêmes distances aux nuages. Lorsque l’altitude de transition est inférieure à 10 000 ft, le tableau utilise FL 100 à la place de 10 000 ft. Les exercices précisent la référence pour éviter cette ambiguïté. La présence de la classe A dans le tableau n’autorise pas le VFR en classe A.\n\n**Méthode de lecture.** Identifier le régime (jour, VFR normal), la classe et le seuil supérieur applicable. Comparer ensuite l’altitude à la plus haute des deux surfaces basses. Lire enfin séparément visibilité, distance horizontale et distance verticale. Une égalité au seuil supérieur relève de la ligne supérieure ; une égalité à la frontière basse relève de la tranche basse. Les valeurs m/ft écrites dans le tableau sont des couples réglementaires, pas des conversions exactes à recalculer.\n\nÉdition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.",
-      "content_en": "![PPL_AIRLAW_011](/illustrations/en/ppl-airlaw-011.svg)\n\nSERA.5001 distinguishes airspace class and altitude band. At and above 10,000 ft AMSL the reference flight visibility is 8 km, with 1,500 m horizontal and 1,000 ft vertical separation from cloud. Below that level, above the higher of 3,000 ft AMSL or 1,000 ft above terrain, visibility is 5 km with the same cloud distances. Where transition altitude is below 10,000 ft, the table uses FL 100 instead. Exercises specify the reference to avoid ambiguity. Including Class A in the table does not authorise VFR in Class A.\n\n**Reading method.** Identify the regime (day, normal VFR), class and applicable upper threshold. Then compare altitude with the higher lower-band surface. Finally check visibility, horizontal distance and vertical distance separately. Equality at the upper threshold belongs to the upper row; equality at the lower boundary belongs to the lower band. The table’s m/ft pairs are regulatory pairs, not exact conversions to recalculate.\n\nEdition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.",
+      "title": "Le tableau des minima : trois tranches d’altitude",
+      "title_en": "The minima table: three altitude bands",
+      "content": "![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)\n\nEn VFR, le pilote évite les autres aéronefs et le relief par la vue. Il doit donc voir assez loin, et rester à distance des nuages, d’où un avion en IFR peut sortir sans prévenir. Les **minima VMC** fixent ces deux valeurs. VMC (visual meteorological conditions) désigne les conditions météorologiques de vol à vue. Quand elles ne sont pas réunies, un vol VFR ordinaire n’est plus possible.\n\n### Deux grandeurs à vérifier\n- La **visibilité en vol** est la visibilité vers l’avant, depuis le poste de pilotage d’un aéronef en vol.\n- La **distance aux nuages** se mesure à l’horizontale et à la verticale, au-dessus comme au-dessous de l’avion.\n\n### Le tableau réglementaire\n\n| Tranche d’altitude | Classes | Visibilité en vol | Distance aux nuages |\n|---|---|---|---|\n| Haute : au FL 100 et au-dessus | B à G | 8 km | 1 500 m à l’horizontale, 300 m (1 000 ft) à la verticale |\n| Moyenne : sous le FL 100, au-dessus de la limite basse | B à G | 5 km | 1 500 m à l’horizontale, 300 m (1 000 ft) à la verticale |\n| Basse : à la limite basse et au-dessous | B, C, D, E | 5 km | 1 500 m à l’horizontale, 300 m (1 000 ft) à la verticale |\n| Basse : à la limite basse et au-dessous | F, G | 5 km, ou moins selon la vitesse | hors des nuages, sol en vue |\n\nLa **limite basse** est la plus haute de deux surfaces : 3 000 ft AMSL ou 1 000 ft ASFC, c’est-à-dire au-dessus du sol.\n\nDe la tranche haute à la tranche moyenne, une seule valeur change : la visibilité, 8 km puis 5 km. La limite générale de vitesse de 250 kt s’arrête en effet au FL 100. Plus haut, les avions se rapprochent plus vite : il faut se voir de plus loin.\n\nLe tableau officiel cite aussi la classe A, à titre d’indication. Cette ligne ne donne aucun accès : la classe A reste fermée au VFR.\n\n### FL 100 ou 10 000 ft ?\nLe seuil d’origine est de 10 000 ft AMSL. Quand l’altitude de transition est plus basse que cette valeur, il est remplacé par le FL 100. C’est le cas en France, où l’altitude de transition est le plus souvent de 5 000 ft. Le pilote compare donc son niveau de vol, lu au calage 1 013 hPa, et non son altitude au QNH. Par haute pression, un avion peut ainsi dépasser 10 000 ft d’altitude tout en restant sous le FL 100.\n\n### Exemples résolus\n**Tranche haute.** Un avion croise au FL 125 avec 7 km de visibilité. Il en faut 8 : il n’est pas en VMC, même loin de tout nuage. Au FL 085, la même visibilité suffirait.\n\n**Tranche moyenne.** Un avion vole sous une couche dont la base est à 8 200 ft AMSL. Il doit rester 1 000 ft plus bas, donc à 7 200 ft au plus. Pour survoler une couche dont le sommet est à 5 100 ft, il lui faut au moins 6 100 ft. Entre deux couches, les deux limites s’appliquent ensemble.\n\n### Pièges\n- Inverser les distances : c’est 1 500 m à l’horizontale et 300 m à la verticale.\n- Lire 300 ft au lieu de 300 m : 300 m font 1 000 ft.\n- Oublier l’unité des distances de la carte ou du GPS : 1 NM vaut 1 852 m, donc 8 km font environ 4,3 NM.\n\n**À retenir**\n- Au FL 100 et au-dessus : 8 km de visibilité. Au-dessous : 5 km.\n- Distance aux nuages : 1 500 m et 1 000 ft, sauf dans la tranche basse des classes F et G.\n- Limite basse : la plus haute de 3 000 ft AMSL et 1 000 ft ASFC.",
+      "content_en": "![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)\n\nUnder VFR, the pilot avoids other aircraft and terrain by sight. He or she must therefore see far enough, and stay away from clouds, from which an IFR aeroplane can emerge without warning. The **VMC minima** set these two values. VMC stands for visual meteorological conditions. When they are not met, an ordinary VFR flight is no longer possible.\n\n### Two quantities to check\n- **Flight visibility** is the visibility forward from the cockpit of an aircraft in flight.\n- **Distance from cloud** is measured horizontally and vertically, above as well as below the aeroplane.\n\n### The regulatory table\n\n| Altitude band | Classes | Flight visibility | Distance from cloud |\n|---|---|---|---|\n| Upper: at and above FL 100 | B to G | 8 km | 1,500 m horizontally, 300 m (1,000 ft) vertically |\n| Middle: below FL 100, above the lower limit | B to G | 5 km | 1,500 m horizontally, 300 m (1,000 ft) vertically |\n| Lower: at and below the lower limit | B, C, D, E | 5 km | 1,500 m horizontally, 300 m (1,000 ft) vertically |\n| Lower: at and below the lower limit | F, G | 5 km, or less depending on speed | clear of cloud, surface in sight |\n\nThe **lower limit** is the higher of two surfaces: 3,000 ft AMSL or 1,000 ft ASFC, that is, above the ground.\n\nFrom the upper band to the middle band, only one value changes: visibility, 8 km then 5 km. The general speed limit of 250 kt ends at FL 100. Higher up, aeroplanes close on each other faster: they must see each other from further away.\n\nThe official table also mentions Class A, for guidance. That line gives no access: Class A remains closed to VFR.\n\n### FL 100 or 10,000 ft?\nThe original threshold is 10,000 ft AMSL. When the transition altitude is lower than that value, it is replaced by FL 100. This is the case in France, where the transition altitude is most often 5,000 ft. The pilot therefore compares the flight level, read with 1,013 hPa set, and not the altitude on QNH. In high pressure, an aeroplane can thus exceed an altitude of 10,000 ft while remaining below FL 100.\n\n### Worked examples\n**Upper band.** An aeroplane cruises at FL 125 with 7 km visibility. It needs 8: it is not in VMC, even far from any cloud. At FL 085, the same visibility would be enough.\n\n**Middle band.** An aeroplane flies under a layer whose base is at 8,200 ft AMSL. It must stay 1,000 ft lower, so at 7,200 ft at most. To fly above a layer whose top is at 5,100 ft, it needs at least 6,100 ft. Between two layers, both limits apply together.\n\n### Traps\n- Swapping the distances: it is 1,500 m horizontally and 300 m vertically.\n- Reading 300 ft instead of 300 m: 300 m equals 1,000 ft.\n- Forgetting the unit of chart or GPS distances: 1 NM is 1,852 m, so 8 km is about 4.3 NM.\n\n**Key points**\n- At and above FL 100: 8 km visibility. Below: 5 km.\n- Distance from cloud: 1,500 m and 1,000 ft, except in the lower band of Classes F and G.\n- Lower limit: the higher of 3,000 ft AMSL and 1,000 ft ASFC.",
       "difficulty": "intermediate",
       "tags": [
+        "air_law",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "learning_objective": "Choisir la bonne ligne"
+      "syllabus_items": [
+        "LAW.10"
+      ],
+      "learning_objective": "Le tableau des minima : trois tranches d’altitude",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "title": "Basses couches et exceptions",
-      "title_en": "Lower levels and exceptions",
-      "content": "À ou sous la plus haute des surfaces 3 000 ft AMSL ou 1 000 ft au-dessus du relief, les classes B à E gardent 5 km, 1 500 m horizontalement et 1 000 ft verticalement. En F/G, la référence est 5 km, hors des nuages et en vue de la surface. Une réduction de visibilité ne s’applique que si l’autorité compétente l’a prescrite et si ses conditions sont remplies ; 140 kt ou moins ne constitue pas à lui seul une autorisation générale. Les exercices de cette leçon excluent les réductions nationales, le VFR spécial et le vol de nuit.\n\n**Avant d’évaluer une réduction.** Lire la prescription de l’autorité et toutes ses conditions. Cette leçon n’établit aucune prescription française. Le chiffre de 140 kt IAS, lu dans la note (***)(a)(1), ne prouve donc pas à lui seul une réduction applicable. Les AMC sont des moyens acceptables de conformité et les GM des indications ; ils ne sont pas des règles supplémentaires.\n\nÉdition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.",
-      "content_en": "At or below the higher of 3,000 ft AMSL or 1,000 ft above terrain, Classes B to E retain 5 km, 1,500 m horizontal and 1,000 ft vertical cloud separation. In F/G the reference is 5 km, clear of cloud and with the surface in sight. Reduced visibility applies only where prescribed by the competent authority and its conditions are met; 140 kt or less alone is not a general authorisation. Exercises here exclude national reductions, special VFR and night flight.\n\n**Before assessing a reduction.** Read the authority’s prescription and all its conditions. This lesson establishes no French prescription. The 140 kt IAS figure read in note (***)(a)(1) therefore does not itself prove an applicable reduction. AMC are acceptable means of compliance and GM are guidance; they are not additional rules.\n\nEdition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.",
+      "title": "La tranche basse : relief et classe d’espace",
+      "title_en": "The lower band: terrain and airspace class",
+      "content": "Un vol local se déroule presque entièrement dans la tranche basse. C’est là que la classe d’espace change les minima.\n\n### Trouver la limite basse\nOn ajoute 1 000 ft à l’altitude du sol survolé, puis on garde la plus haute valeur entre ce résultat et 3 000 ft AMSL.\n\n| Sol survolé | Sol + 1 000 ft | Limite basse |\n|---|---|---|\n| mer | 1 000 ft AMSL | 3 000 ft AMSL |\n| plaine à 700 ft | 1 700 ft AMSL | 3 000 ft AMSL |\n| plateau à 3 300 ft | 4 300 ft AMSL | 4 300 ft AMSL |\n\nLa limite fait partie de la tranche basse. Au-dessus de la mer, un avion à 3 000 ft AMSL est encore dans la tranche basse ; un peu plus haut, il passe dans la tranche moyenne.\n\n### Classes B à E : les distances ne changent pas\nEn espace contrôlé, il faut 5 km, 1 500 m et 1 000 ft jusqu’au sol. La classe E en fait partie. Un VFR y entre sans clairance, mais il y croise des IFR qui sortent des nuages : ses minima sont ceux de la classe D.\n\n### Classes F et G : hors des nuages, sol en vue\nEn France, l’espace non contrôlé est de classe G ; la classe F n’y est pas utilisée. Dans la tranche basse, aucune distance chiffrée aux nuages n’est imposée. Deux conditions s’ajoutent : rester hors des nuages et garder le sol en vue. Un avion qui passe dans cette tranche au-dessus d’une couche soudée ne voit plus le sol : il n’est pas en VMC, même loin au-dessus d’elle. Au-dessus de la limite basse, la classe G suit la règle commune : 5 km, 1 500 m et 1 000 ft, sans que la vue du sol soit un minimum.\n\n### Exemple résolu\nLa base d’une couche est à 3 300 ft AMSL, au-dessus d’une plaine à 500 ft. La limite basse est donc à 3 000 ft AMSL.\n- **En classe E**, il faut rester 1 000 ft sous la couche : 2 300 ft AMSL au plus.\n- **En classe G**, jusqu’à 3 000 ft AMSL, il suffit d’être hors des nuages, sol en vue. Plus haut, il faudrait 1 000 ft d’écart, ce qui est impossible sous cette couche. L’altitude maximale est donc de 3 000 ft AMSL.\n\nLa limite suit aussi le relief. À 3 900 ft AMSL au-dessus du plateau à 3 300 ft, un avion est dans la tranche basse. Plus loin, le sol descend à 2 500 ft et la limite à 3 500 ft : l’avion est passé dans la tranche moyenne sans avoir monté.\n\n### Pièges\n- Prendre la plus basse des deux surfaces : au-dessus d’un plateau, c’est le relief qui fixe la limite.\n- Croire que la classe G permet de frôler les nuages à toute altitude.\n- Croire que la classe E se vole comme la classe G parce qu’elle ne demande pas de clairance au VFR.\n\n**À retenir**\n- Limite basse : sol + 1 000 ft, mais jamais moins de 3 000 ft AMSL.\n- Tranche basse, classes B à E : 5 km, 1 500 m et 1 000 ft.\n- Tranche basse, classes F et G : hors des nuages et sol en vue.",
+      "content_en": "A local flight takes place almost entirely in the lower band. This is where the airspace class changes the minima.\n\n### Finding the lower limit\nAdd 1,000 ft to the elevation of the ground below, then keep the higher value between this result and 3,000 ft AMSL.\n\n| Ground below | Ground + 1,000 ft | Lower limit |\n|---|---|---|\n| sea | 1,000 ft AMSL | 3,000 ft AMSL |\n| plain at 700 ft | 1,700 ft AMSL | 3,000 ft AMSL |\n| plateau at 3,300 ft | 4,300 ft AMSL | 4,300 ft AMSL |\n\nThe limit belongs to the lower band. Above the sea, an aeroplane at 3,000 ft AMSL is still in the lower band; a little higher, it moves into the middle band.\n\n### Classes B to E: the distances do not change\nIn controlled airspace, 5 km, 1,500 m and 1,000 ft are required down to the ground. Class E is part of it. A VFR flight enters it without a clearance, but meets IFR flights coming out of cloud there: its minima are those of Class D.\n\n### Classes F and G: clear of cloud, surface in sight\nIn France, uncontrolled airspace is Class G; Class F is not used. In the lower band, no distance from cloud is given as a figure. Two conditions add up: remain clear of cloud and keep the surface in sight. An aeroplane passing in this band above an unbroken layer no longer sees the surface: it is not in VMC, even far above the layer. Above the lower limit, Class G follows the common rule: 5 km, 1,500 m and 1,000 ft, and sight of the surface is no longer a minimum.\n\n### Worked example\nThe base of a layer is at 3,300 ft AMSL, above a plain at 500 ft. The lower limit is therefore at 3,000 ft AMSL.\n- **In Class E**, the aeroplane must stay 1,000 ft below the layer: 2,300 ft AMSL at most.\n- **In Class G**, up to 3,000 ft AMSL, it only has to be clear of cloud with the surface in sight. Higher up, a gap of 1,000 ft would be needed, which is impossible under this layer. The maximum altitude is therefore 3,000 ft AMSL.\n\nThe limit also follows the terrain. At 3,900 ft AMSL above the plateau at 3,300 ft, an aeroplane is in the lower band. Further on, the ground drops to 2,500 ft and the limit to 3,500 ft: the aeroplane has moved into the middle band without climbing.\n\n### Traps\n- Taking the lower of the two surfaces: above a plateau, the terrain sets the limit.\n- Believing that Class G allows skimming the clouds at any altitude.\n- Believing that Class E is flown like Class G because it requires no clearance from VFR flights.\n\n**Key points**\n- Lower limit: ground + 1,000 ft, but never less than 3,000 ft AMSL.\n- Lower band, Classes B to E: 5 km, 1,500 m and 1,000 ft.\n- Lower band, Classes F and G: clear of cloud and surface in sight.",
       "difficulty": "intermediate",
       "tags": [
+        "air_law",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "learning_objective": "Basses couches et exceptions"
+      "syllabus_items": [
+        "LAW.10"
+      ],
+      "learning_objective": "La tranche basse : relief et classe d’espace",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "title": "Exemples et décision",
-      "title_en": "Examples and decision",
-      "content": "Exemple 1 : relief à 2 500 ft AMSL. La surface relief + 1 000 ft est à 3 500 ft AMSL, donc au-dessus de 3 000 ft ; c’est 3 500 ft qui délimite les basses couches. Exemple 2 : en classe D à 4 000 ft AMSL, relief bas, sous le seuil supérieur applicable, les minima de référence sont 5 km et 1 500 m/1 000 ft aux nuages. Une visibilité de 4 km ne convient pas au VFR normal de ce cas. Respecter un minimum météo ne remplace pas une clairance requise, ne garantit pas le franchissement du relief et n’impose pas de partir : ajouter ses marges personnelles.\n\n**Conclusion limitée.** Vérifier un seul critère ne permet pas d’autoriser le vol. Pour les dossiers, conclure « critère satisfait » ou « critère non satisfait » selon les hypothèses écrites. Les marges personnelles sont une convention pédagogique de gestion du risque, sans valeur de minima légaux supplémentaires ; Q14 reste une appréciation pédagogique non confirmée comme obligation autonome.\n\nÉdition consultée : EASA SERA, août 2025. Les références ci-dessous identifient les passages lus ; aucune règle française particulière n’est ajoutée.",
-      "content_en": "Example 1: terrain at 2,500 ft AMSL. Terrain plus 1,000 ft is 3,500 ft AMSL, above 3,000 ft; 3,500 ft is therefore the lower-band boundary. Example 2: Class D at 4,000 ft AMSL over low terrain and below the applicable upper threshold uses 5 km and 1,500 m/1,000 ft from cloud. A visibility of 4 km does not meet normal VFR minima in this case. Meeting weather minima does not replace required clearance, guarantee terrain clearance or require departure: add personal margins.\n\n**Limited conclusion.** Checking one criterion cannot authorise the flight. For the cases, conclude “criterion met” or “criterion not met” under the written assumptions. Personal margins are a teaching risk-management convention, not additional legal minima; Q14 remains a teaching assessment not confirmed as a separate obligation.\n\nEdition consulted: EASA SERA, August 2025. The references below identify the passages read; no specific French national rule is added.",
+      "title": "Visibilité réduite, visibilité au sol et nuit",
+      "title_en": "Reduced visibility, ground visibility and night",
+      "content": "Voler à vue par 2 km de visibilité est parfois permis. Il faut savoir où, à quelle vitesse, et pourquoi c’est rarement une bonne idée.\n\n### La réduction française\nLe règlement européen laisse chaque État réduire la visibilité dans la tranche basse des classes F et G. La France l’a fait :\n\n| Aéronef et vitesse indiquée (Vi, IAS) | Visibilité en vol minimale |\n|---|---|\n| avion à plus de 140 kt | 5 km |\n| avion à 140 kt ou moins | 1 500 m |\n| hélicoptère à plus de 140 kt | 5 km |\n| hélicoptère à plus de 50 kt et jusqu’à 140 kt | 1 500 m |\n| hélicoptère à 50 kt ou moins | 800 m |\n\nQuatre conditions sont à réunir : espace non contrôlé, tranche basse, vitesse, vol de jour. S’il en manque une, il faut revenir à 5 km. Ralentir en classe D ou E ne donne droit à rien.\n\n### Mesurer sa visibilité en vol\nLe pilote chronomètre le temps entre l’apparition d’un repère droit devant et son survol. Exemple : à 90 kt de vitesse sol, un silo est survolé 100 s après son apparition. L’avion a parcouru 90 × 100 / 3 600 = 2,5 NM, soit 2,5 × 1,852 ≈ 4,6 km. C’est assez dans la tranche basse de la classe G, trop peu en classe D ou E.\n\n### Le permis et le prudent\nPour éviter une collision, il faut voir, comprendre, puis virer. La réglementation française recommande donc, pour tous, une visibilité au moins égale à la distance parcourue en 30 secondes. Exemple à 100 kt : 100 × 1 852 / 3 600 ≈ 51 m/s, soit environ 1 540 m. À 140 kt, il faut environ 2 160 m : le minimum légal de 1 500 m ne suffit plus. La solution est de ralentir.\n\n### Visibilité au sol et plafond\nLa **visibilité au sol** est celle d’un aérodrome, communiquée par un observateur ou un système automatique. Le **plafond** est la hauteur de la base de la plus basse couche qui couvre plus de la moitié du ciel, sous 20 000 ft.\n\nCes deux valeurs ne remplacent pas la visibilité en vol. Elles comptent pour un aérodrome situé dans une **CTR** (zone de contrôle). Si la visibilité au sol est inférieure à 5 km ou le plafond inférieur à 1 500 ft, un VFR ne peut ni décoller, ni atterrir, ni entrer dans le circuit, sauf clairance du contrôle. En route dans la CTR, le pilote juge les VMC avec sa visibilité en vol. S’il estime qu’elles ne sont pas ou ne seront plus réunies, il demande une clairance **VFR spécial**.\n\n### De nuit\nLa **nuit** va de la fin du crépuscule civil au début de l’aube civile, quand le centre du Soleil est à 6° sous l’horizon. En métropole, il est admis qu’elle commence **30 min après le coucher** du Soleil et finit **30 min avant son lever**. Exemple : coucher à 18 h 10, nuit à 18 h 40.\n\nLe tableau reste valable, avec trois différences :\n- les visibilités réduites ne s’appliquent pas : 5 km au moins, à toute vitesse ;\n- le plafond doit être d’au moins 1 500 ft ;\n- dans la tranche basse, le pilote garde le sol en vue en permanence, dans toutes les classes.\n\nLoin d’un aérodrome et hors itinéraire publié, un avion vole aussi à 1 500 ft au moins au-dessus du plus haut obstacle situé à moins de 8 km (2 000 ft en montagne).\n\n### Exemple résolu\nUn avion vole en classe G à 1 500 ft AMSL et 90 kt, avec 2,5 km de visibilité, hors des nuages et sol en vue. De jour, il est en VMC. À l’entrée d’une CTR de classe D, il ne l’est plus : il y faut 5 km. À 150 kt, il ne le serait pas non plus en classe G.\n\n**À retenir**\n- Avion, classe G, tranche basse, 140 kt au plus, de jour : 1 500 m. Hélicoptère à 50 kt au plus : 800 m.\n- Visibilité prudente : la distance parcourue en 30 secondes.\n- En vol, c’est la visibilité en vol qui compte ; la visibilité au sol et le plafond règlent l’accès à l’aérodrome d’une CTR.\n- De nuit : 5 km et 1 500 ft de plafond, sans réduction.\n- Nuit en métropole : coucher + 30 min, lever − 30 min.",
+      "content_en": "Flying visually in 2 km visibility is sometimes permitted. You need to know where, at what speed, and why it is rarely a good idea.\n\n### The French reduction\nThe European regulation lets each State reduce visibility in the lower band of Classes F and G. France has done so:\n\n| Aircraft and indicated airspeed (IAS) | Minimum flight visibility |\n|---|---|\n| aeroplane above 140 kt | 5 km |\n| aeroplane at 140 kt or less | 1,500 m |\n| helicopter above 140 kt | 5 km |\n| helicopter above 50 kt and up to 140 kt | 1,500 m |\n| helicopter at 50 kt or less | 800 m |\n\nFour conditions must be met: uncontrolled airspace, lower band, speed, daytime flight. If one is missing, the value goes back to 5 km. Slowing down in Class D or E gives no such right.\n\n### Measuring flight visibility\nThe pilot times the interval between the appearance of a landmark straight ahead and its overflight. Example: at a groundspeed of 90 kt, a silo is overflown 100 s after it appeared. The aeroplane has covered 90 × 100 / 3,600 = 2.5 NM, or 2.5 × 1.852 ≈ 4.6 km. That is enough in the lower band of Class G, but too little in Class D or E.\n\n### What is permitted and what is prudent\nTo avoid a collision, a pilot must see, understand, then turn. The French regulation therefore recommends, for everyone, a visibility at least equal to the distance flown in 30 seconds. Example at 100 kt: 100 × 1,852 / 3,600 ≈ 51 m/s, or about 1,540 m. At 140 kt, about 2,160 m is needed: the legal minimum of 1,500 m is no longer enough. The answer is to slow down.\n\n### Ground visibility and ceiling\n**Ground visibility** is that of an aerodrome, reported by an observer or an automatic system. The **ceiling** is the height of the base of the lowest layer covering more than half the sky, below 20,000 ft.\n\nThese two values do not replace flight visibility. They matter for an aerodrome located in a **CTR** (control zone). If ground visibility is below 5 km or the ceiling below 1,500 ft, a VFR flight may not take off, land or enter the circuit, except with an ATC clearance. En route in the CTR, the pilot judges VMC with the flight visibility. If he or she considers that VMC are not or will no longer be met, a **special VFR** clearance is requested.\n\n### At night\n**Night** runs from the end of evening civil twilight to the beginning of morning civil twilight, when the centre of the Sun is 6° below the horizon. In mainland France, it is accepted that it begins **30 min after sunset** and ends **30 min before sunrise**. Example: sunset at 18:10, night at 18:40.\n\nThe table remains valid, with three differences:\n- the reduced visibilities do not apply: at least 5 km, at any speed;\n- the ceiling must be at least 1,500 ft;\n- in the lower band, the pilot keeps the surface in sight at all times, in all classes.\n\nAway from an aerodrome and off any published route, an aeroplane also flies at least 1,500 ft above the highest obstacle located within 8 km (2,000 ft in mountains).\n\n### Worked example\nAn aeroplane flies in Class G at 1,500 ft AMSL and 90 kt, with 2.5 km visibility, clear of cloud and with the surface in sight. By day, it is in VMC. On entering a Class D CTR, it no longer is: 5 km is needed there. At 150 kt, it would not be in VMC in Class G either.\n\n**Key points**\n- Aeroplane, Class G, lower band, 140 kt at most, by day: 1,500 m. Helicopter at 50 kt at most: 800 m.\n- Prudent visibility: the distance flown in 30 seconds.\n- In flight, flight visibility is what counts; ground visibility and ceiling govern access to the aerodrome of a CTR.\n- At night: 5 km and a 1,500 ft ceiling, with no reduction.\n- Night in mainland France: sunset + 30 min, sunrise − 30 min.",
       "difficulty": "intermediate",
       "tags": [
+        "air_law",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "learning_objective": "Exemples et décision"
+      "syllabus_items": [
+        "LAW.10"
+      ],
+      "learning_objective": "Visibilité réduite, visibilité au sol et nuit",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "concept_title": "Choisir la bonne ligne",
-      "level": 2,
-      "question": "Dans SERA.5001, quelle visibilité s’applique à ou au-dessus du seuil supérieur de 10 000 ft/FL 100 selon le cas ?",
-      "question_en": "In SERA.5001, what visibility applies at or above the applicable 10,000 ft/FL 100 upper threshold?",
+      "concept_title": "Le tableau des minima : trois tranches d’altitude",
+      "level": 1,
+      "question": "De jour, un avion en VFR croise au FL 105 en classe G, à 130 kt de vitesse indiquée. Quelle visibilité en vol minimale lui faut-il ?",
+      "question_en": "By day, a VFR aeroplane cruises at FL 105 in Class G, at 130 kt indicated airspeed. What minimum flight visibility does it need?",
       "options": [
-        "8 km",
+        "10 km",
         "5 km",
         "1,5 km",
-        "800 m"
+        "8 km"
       ],
       "options_en": [
-        "8 km",
+        "10 km",
         "5 km",
         "1.5 km",
-        "800 m"
+        "8 km"
       ],
       "correct_answer": "8 km",
-      "explanation": "La ligne supérieure du tableau demande 8 km.\n\nLe seuil appartient à la ligne supérieure : 8 km. 5 km correspond à la ligne inférieure ; les réductions n’en sont pas une autre valeur interchangeable.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "The upper table row requires 8 km.\n\nThe threshold belongs to the upper row: 8 km. 5 km belongs to the lower row; reductions are not interchangeable values.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne 1](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "explanation": "Le FL 105 est au-dessus du FL 100 : la visibilité minimale y est de 8 km, dans toutes les classes ouvertes au VFR. La valeur de 5 km est celle du vol sous le FL 100. La réduction à 1,5 km, pour une vitesse de 140 kt ou moins, n’existe que près du sol, en espace non contrôlé. Les 10 km sont la visibilité d’un CAVOK, pas un minimum VMC.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "FL 105 is above FL 100: the minimum visibility there is 8 km, in every class open to VFR. The 5 km value is that of flight below FL 100. The reduction to 1.5 km, for a speed of 140 kt or less, exists only near the ground, in uncontrolled airspace. The 10 km figure is the visibility of a CAVOK, not a VMC minimum.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Choisir la tranche inférieure",
-        "Importer la réduction de basses couches",
-        "Importer le cas hélicoptère"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 ligne 1"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "concept_title": "Choisir la bonne ligne",
+      "concept_title": "Le tableau des minima : trois tranches d’altitude",
       "level": 2,
-      "question": "En classe D sous le seuil supérieur, quelle distance horizontale aux nuages s’applique en VFR normal ?",
-      "question_en": "In Class D below the upper threshold, what horizontal cloud distance applies in normal VFR?",
+      "question": "L’altitude de transition du lieu est de 5 000 ft. De jour, un avion en VFR croise au FL 095. Le QNH est de 1 033 hPa : son altitude au QNH est proche de 10 050 ft. Quelle visibilité en vol minimale s’applique, et pourquoi ?",
+      "question_en": "The local transition altitude is 5,000 ft. By day, a VFR aeroplane cruises at FL 095. The QNH is 1,033 hPa: its altitude on QNH is close to 10,050 ft. What minimum flight visibility applies, and why?",
       "options": [
-        "300 m",
-        "900 m",
-        "3 050 m",
-        "1 500 m"
+        "8 km : le seuil est le plus bas des deux, FL 100 ou 10 000 ft",
+        "5 km : le seuil se lit en niveau de vol, au FL 100",
+        "5 km : le seuil se lit en hauteur, à 10 000 ft du sol",
+        "8 km : le seuil se lit en altitude, à 10 000 ft au QNH"
       ],
       "options_en": [
-        "300 m",
-        "900 m",
-        "3,050 m",
-        "1,500 m"
+        "8 km: the threshold is the lower of the two, FL 100 or 10,000 ft",
+        "5 km: the threshold is read as a flight level, at FL 100",
+        "5 km: the threshold is read as a height, 10,000 ft above the ground",
+        "8 km: the threshold is read as an altitude, 10,000 ft on QNH"
       ],
-      "correct_answer": "1 500 m",
-      "explanation": "La distance horizontale de référence est 1 500 m.\n\nLa séparation horizontale est 1 500 m ; 300 m est la valeur verticale du tableau. 900 m et 3 050 m sont des limites de tranches, pas des distances aux nuages.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "The reference horizontal distance is 1,500 m.\n\nHorizontal separation is 1,500 m; 300 m is the table’s vertical value. 900 m and 3,050 m are band boundaries, not cloud distances.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "5 km : le seuil se lit en niveau de vol, au FL 100",
+      "explanation": "Quand l’altitude de transition est inférieure à 10 000 ft, le seuil de 10 000 ft AMSL est remplacé par le FL 100. L’avion est au FL 095 : il est dans la tranche moyenne, où 5 km suffisent, même si la haute pression le place un peu au-dessus de 10 000 ft au QNH. Comparer cette altitude au seuil fait exiger 8 km à tort. La hauteur au-dessus du sol ne sert qu’à trouver la limite de la tranche basse.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "When the transition altitude is below 10,000 ft, the 10,000 ft AMSL threshold is replaced by FL 100. The aeroplane is at FL 095: it is in the middle band, where 5 km is enough, even though the high pressure places it slightly above 10,000 ft on QNH. Comparing that altitude with the threshold wrongly leads to 8 km. Height above the ground is used only to find the limit of the lower band.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Confondre vertical et horizontal",
-        "Confondre limite basse et distance",
-        "Confondre seuil supérieur et distance"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 lignes 2–3"
+      "regulatory_reference": "SERA.5001, tableau S5-1, note (*) ; AIP ENR 1.2.2",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "concept_title": "Choisir la bonne ligne",
-      "level": 2,
-      "question": "En classe D, sous le seuil supérieur applicable de SERA.5001, quelle distance verticale aux nuages s’applique en VFR normal de jour ?",
-      "question_en": "In Class D below the applicable SERA.5001 upper threshold, what vertical cloud distance applies in normal daytime VFR?",
+      "concept_title": "Le tableau des minima : trois tranches d’altitude",
+      "level": 1,
+      "question": "De jour, un avion en VFR vole en classe E à 4 500 ft AMSL, au-dessus d’une plaine. À quelle distance des nuages doit-il rester au minimum ?",
+      "question_en": "By day, a VFR aeroplane flies in Class E at 4,500 ft AMSL, above a plain. How far from cloud must it stay as a minimum?",
       "options": [
-        "3 000 ft",
-        "10 000 ft",
-        "1 000 ft",
-        "1 500 m"
+        "1 500 m à l’horizontale et 150 m à la verticale",
+        "300 m à l’horizontale et 150 m à la verticale",
+        "1 500 m à l’horizontale et 300 m à la verticale",
+        "300 m à l’horizontale et 1 500 m à la verticale"
       ],
       "options_en": [
-        "3,000 ft",
-        "10,000 ft",
-        "1,000 ft",
-        "1,500 m"
+        "1,500 m horizontally and 150 m vertically",
+        "300 m horizontally and 150 m vertically",
+        "1,500 m horizontally and 300 m vertically",
+        "300 m horizontally and 1,500 m vertically"
       ],
-      "correct_answer": "1 000 ft",
-      "explanation": "Le tableau donne 300 m, soit 1 000 ft.\n\nLes 1 000 ft sont verticaux. 1 500 m désigne l’écart horizontal, tandis que 3 000 ft et 10 000 ft définissent des tranches d’altitude.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "The table specifies 300 m, or 1,000 ft.\n\nThe 1,000 ft value is vertical. 1,500 m is horizontal separation, whereas 3,000 ft and 10,000 ft define altitude bands.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "1 500 m à l’horizontale et 300 m à la verticale",
+      "explanation": "Au-dessus de 3 000 ft AMSL, la règle est la même dans toutes les classes ouvertes au VFR : 1 500 m à l’horizontale et 300 m, soit 1 000 ft, à la verticale. L’erreur la plus fréquente est d’inverser les deux valeurs. Les 150 m (500 ft) sont une hauteur minimale de survol, sans rapport avec les nuages.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "Above 3,000 ft AMSL, the rule is the same in every class open to VFR: 1,500 m horizontally and 300 m, or 1,000 ft, vertically. The most common mistake is to swap the two values. The 150 m (500 ft) figure is a minimum height over the ground, unrelated to clouds.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Utiliser le seuil bas comme écart",
-        "Utiliser le seuil haut comme écart",
-        "Confondre la valeur horizontale"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 lignes 2–3"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "concept_title": "Choisir la bonne ligne",
+      "concept_title": "Le tableau des minima : trois tranches d’altitude",
       "level": 2,
-      "question": "La ligne VMC de classe A autorise-t-elle le VFR dans cet espace ?",
-      "question_en": "Does the Class A VMC row authorise VFR there?",
+      "question": "De jour, un avion en VFR vole en classe E à 5 500 ft AMSL et contourne un cumulus isolé, à la même altitude que lui. Le pilote lit ses distances en milles marins (NM). Quelle distance doit-il garder au minimum entre l’avion et ce nuage ?",
+      "question_en": "By day, a VFR aeroplane flies in Class E at 5,500 ft AMSL and goes around an isolated cumulus, at the same altitude as the cloud. The pilot reads distances in nautical miles (NM). What minimum distance must be kept between the aeroplane and this cloud?",
       "options": [
-        "Oui, sous 140 kt",
-        "Non",
-        "Oui, avec 8 km",
-        "Oui, hors des nuages"
+        "environ 0,2 NM",
+        "environ 2,7 NM",
+        "environ 1,5 NM",
+        "environ 0,8 NM"
       ],
       "options_en": [
-        "Yes, below 140 kt",
-        "No",
-        "Yes, with 8 km",
-        "Yes, clear of cloud"
+        "about 0.2 NM",
+        "about 2.7 NM",
+        "about 1.5 NM",
+        "about 0.8 NM"
       ],
-      "correct_answer": "Non",
-      "explanation": "Les valeurs de classe A sont indicatives, sans autorisation VFR.\n\nLa note distingue minima indiqués et admission du régime de vol. Ni visibilité, ni vitesse, ni absence de nuages n’autorisent le VFR en A par ce tableau.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, note (**)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Class A values are guidance and do not authorise VFR.\n\nThe note distinguishes displayed minima from admission of a flight regime. Visibility, speed and clear skies do not authorise VFR in A through this table.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, note (**)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "environ 0,8 NM",
+      "explanation": "À la même altitude que le nuage, c’est la distance horizontale qui compte : 1 500 m. Comme 1 NM vaut 1 852 m, 1 500 / 1 852 ≈ 0,8 NM. Appliquer à l’horizontale les 300 m de la règle verticale donne environ 0,2 NM. Lire 1 500 m comme 1,5 NM fait passer presque deux fois plus loin que nécessaire, et 2,7 NM correspondent aux 5 km de visibilité.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "At the same altitude as the cloud, the horizontal distance is what counts: 1,500 m. As 1 NM is 1,852 m, 1,500 / 1,852 ≈ 0.8 NM. Applying the 300 m of the vertical rule horizontally gives about 0.2 NM. Reading 1,500 m as 1.5 NM means passing almost twice as far as necessary, and 2.7 NM corresponds to the 5 km visibility.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Importer une réduction dans A",
-        "Prendre une valeur météo pour autorisation",
-        "Confondre nuages et admission"
-      ],
-      "regulatory_reference": "SERA.5001, note (**)"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "check": {
+        "expr": "1500/1852",
+        "value": 0.8,
+        "tol": 0.02
+      },
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C01",
-      "concept_title": "Choisir la bonne ligne",
-      "level": 2,
-      "question": "Altitude de transition inférieure à 10 000 ft : quelle référence remplace 10 000 ft dans le tableau ?",
-      "question_en": "Transition altitude below 10,000 ft: which reference replaces 10,000 ft in the table?",
+      "concept_title": "Le tableau des minima : trois tranches d’altitude",
+      "level": 1,
+      "question": "En classe E, un avion en VFR descend du FL 110 au FL 080. Que deviennent les minima VMC quand il passe sous le FL 100 ?",
+      "question_en": "In Class E, a VFR aeroplane descends from FL 110 to FL 080. What happens to the VMC minima when it passes below FL 100?",
       "options": [
-        "FL 100",
-        "10 000 ft AMSL",
-        "1 000 ft au-dessus du relief",
-        "L’altitude de transition elle-même"
+        "la visibilité minimale augmente, les distances aux nuages restent les mêmes",
+        "la visibilité minimale diminue, les distances aux nuages diminuent aussi",
+        "la visibilité minimale diminue, les distances aux nuages restent les mêmes",
+        "la visibilité minimale reste la même, les distances aux nuages diminuent"
       ],
       "options_en": [
-        "FL 100",
-        "10,000 ft AMSL",
-        "1,000 ft above terrain",
-        "The transition altitude itself"
+        "the minimum visibility increases, the distances from cloud stay the same",
+        "the minimum visibility decreases, the distances from cloud also decrease",
+        "the minimum visibility decreases, the distances from cloud stay the same",
+        "the minimum visibility stays the same, the distances from cloud decrease"
       ],
-      "correct_answer": "FL 100",
-      "explanation": "La note du tableau prévoit FL 100 dans ce cas.\n\nLa référence est FL 100, non une altitude au QNH ni une hauteur au-dessus du relief. La note change la référence, pas le seuil en un nombre arbitraire.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, note (*)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "The table note specifies FL 100 in this case.\n\nThe reference is FL 100, not a QNH altitude or height above terrain. The note changes the reference, not the threshold to an arbitrary number.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, note (*)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "la visibilité minimale diminue, les distances aux nuages restent les mêmes",
+      "explanation": "Au FL 100 et au-dessus, il faut 8 km de visibilité ; au-dessous, 5 km. Les distances aux nuages, 1 500 m et 1 000 ft, sont identiques dans les deux tranches. Elles ne disparaissent que beaucoup plus bas, dans la tranche basse des classes F et G, où il suffit d’être hors des nuages avec le sol en vue.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "At and above FL 100, 8 km visibility is needed; below, 5 km. The distances from cloud, 1,500 m and 1,000 ft, are identical in both bands. They disappear only much lower, in the lower band of Classes F and G, where it is enough to be clear of cloud with the surface in sight.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Conserver AMSL malgré la note",
-        "Utiliser une hauteur au lieu du niveau",
-        "Confondre altitude de transition et seuil"
-      ],
-      "regulatory_reference": "SERA.5001, note (*)"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "concept_title": "Basses couches et exceptions",
+      "concept_title": "La tranche basse : relief et classe d’espace",
       "level": 2,
-      "question": "La limite des basses couches est la…",
-      "question_en": "The lower-band boundary is the…",
+      "question": "De jour, un avion en VFR vole en classe G à 2 600 ft AMSL, sous un ciel clair et avec 20 km de visibilité. Plus bas, une couche soudée dont le sommet est à 1 300 ft AMSL cache entièrement la plaine. Que conclure ?",
+      "question_en": "By day, a VFR aeroplane flies in Class G at 2,600 ft AMSL, under a clear sky and with 20 km visibility. Lower down, an unbroken layer with its top at 1,300 ft AMSL completely hides the plain. What is the conclusion?",
       "options": [
-        "Plus basse des deux surfaces",
-        "Somme des deux surfaces",
-        "Altitude du relief seule",
-        "Plus haute de 3 000 ft AMSL et relief + 1 000 ft"
+        "il n’est pas en VMC : à cette altitude, il faut 1 500 ft d’écart",
+        "il est en VMC : il passe à plus de 1 000 ft de la couche",
+        "il n’est pas en VMC : à cette altitude, le sol doit être en vue",
+        "il est en VMC : en classe G, être hors des nuages suffit"
       ],
       "options_en": [
-        "Lower of the two surfaces",
-        "Sum of the two surfaces",
-        "Terrain altitude alone",
-        "Higher of 3,000 ft AMSL and terrain + 1,000 ft"
+        "it is not in VMC: at this altitude, a gap of 1,500 ft is needed",
+        "it is in VMC: it passes more than 1,000 ft from the layer",
+        "it is not in VMC: at this altitude, the surface must be in sight",
+        "it is in VMC: in Class G, being clear of cloud is enough"
       ],
-      "correct_answer": "Plus haute de 3 000 ft AMSL et relief + 1 000 ft",
-      "explanation": "Il faut comparer les deux surfaces dans la même référence.\n\nComparer dans la même référence : altitude du relief + 1 000 ft, puis 3 000 ft AMSL. Retenir le maximum, pas la somme ni le minimum.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Compare both surfaces using the same datum.\n\nCompare using the same datum: terrain altitude plus 1,000 ft, then 3,000 ft AMSL. Select the maximum, not the sum or minimum.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "il n’est pas en VMC : à cette altitude, le sol doit être en vue",
+      "explanation": "Au-dessus d’une plaine, la tranche basse monte jusqu’à 3 000 ft AMSL. En classe G, elle impose deux conditions : être hors des nuages et garder la surface en vue. La seconde manque ici, malgré la visibilité et les 1 300 ft d’écart. La règle des 1 000 ft d’écart, sans vue de la surface, ne commence qu’au-dessus de 3 000 ft AMSL. Quant aux 1 500, ce sont des mètres, comptés à l’horizontale.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "Above a plain, the lower band extends up to 3,000 ft AMSL. In Class G, it sets two conditions: being clear of cloud and keeping the surface in sight. The second one is missing here, despite the visibility and the 1,300 ft gap. The 1,000 ft gap rule, without sight of the surface, begins only above 3,000 ft AMSL. As for the 1,500 figure, it is in metres, measured horizontally.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Prendre le minimum",
-        "Additionner deux surfaces",
-        "Ignorer la correction relief"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 lignes 2–3"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "concept_title": "Basses couches et exceptions",
-      "level": 2,
-      "question": "Dossier VFR de jour SERA : relief à 2 200 ft AMSL, avion à 3 100 ft AMSL en G. Quelle frontière délimite la tranche basse ?",
-      "question_en": "Daytime SERA VFR case: terrain 2,200 ft AMSL, aircraft 3,100 ft AMSL in G. Which boundary defines the lower band?",
+      "concept_title": "La tranche basse : relief et classe d’espace",
+      "level": 3,
+      "question": "Quatre avions volent en VFR au-dessus de la mer, de jour en France, à 110 kt de vitesse indiquée et avec la surface en vue. Lequel est en VMC ?\n\n| Avion | Classe | Altitude ou niveau | Visibilité en vol | Nuage le plus proche |\n|---|---|---|---|---|\n| 1 | E | FL 105 | 7 km | 3 km à côté |\n| 2 | G | 3 800 ft AMSL | 9 km | 800 ft plus haut |\n| 3 | D | 2 400 ft AMSL | 6 km | 1 km à côté |\n| 4 | G | 2 600 ft AMSL | 2 km | 300 ft plus haut |",
+      "question_en": "Four aeroplanes fly VFR over the sea, by day in France, at 110 kt indicated airspeed and with the surface in sight. Which one is in VMC?\n\n| Aeroplane | Class | Altitude or level | Flight visibility | Nearest cloud |\n|---|---|---|---|---|\n| 1 | E | FL 105 | 7 km | 3 km to the side |\n| 2 | G | 3,800 ft AMSL | 9 km | 800 ft higher |\n| 3 | D | 2,400 ft AMSL | 6 km | 1 km to the side |\n| 4 | G | 2,600 ft AMSL | 2 km | 300 ft higher |",
       "options": [
-        "2 200 ft AMSL",
-        "3 000 ft AMSL",
-        "3 200 ft AMSL",
-        "6 200 ft AMSL"
+        "l’avion 4",
+        "l’avion 2",
+        "l’avion 1",
+        "l’avion 3"
       ],
       "options_en": [
-        "2,200 ft AMSL",
-        "3,000 ft AMSL",
-        "3,200 ft AMSL",
-        "6,200 ft AMSL"
+        "aeroplane 4",
+        "aeroplane 2",
+        "aeroplane 1",
+        "aeroplane 3"
       ],
-      "correct_answer": "3 200 ft AMSL",
-      "explanation": "Calculer la frontière dans une référence commune.\n\n2 200 + 1 000 = 3 200 ft AMSL ; c’est au-dessus de 3 000. À 3 100 ft, l’avion est dans la tranche basse. Le relief seul et le seuil fixe de 3 000 donnent une mauvaise frontière.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Calculate the boundary using a common datum.\n\n2,200 + 1,000 = 3,200 ft AMSL, above 3,000. At 3,100 ft the aircraft is in the lower band. Terrain alone or a fixed 3,000 ft threshold gives the wrong boundary.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 lignes 2–3](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "l’avion 4",
+      "explanation": "L’avion 4 vole en classe G, sous 3 000 ft AMSL et à moins de 140 kt : 1 500 m de visibilité suffisent et, pour les nuages, il lui suffit d’être dehors avec la surface en vue. L’avion 1 est au-dessus du FL 100, où il faut 8 km. L’avion 3 est en classe D : il lui faut 1 500 m à l’horizontale. L’avion 2 a dépassé 3 000 ft AMSL : même en classe G, il lui faut 1 000 ft d’écart vertical. Juger d’après la visibilité la plus forte fait choisir l’avion 2.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "Aeroplane 4 flies in Class G, below 3,000 ft AMSL and at less than 140 kt: 1,500 m visibility is enough and, for clouds, it only has to be outside them with the surface in sight. Aeroplane 1 is above FL 100, where 8 km is needed. Aeroplane 3 is in Class D: it needs 1,500 m horizontally. Aeroplane 2 has passed 3,000 ft AMSL: even in Class G, it needs a vertical gap of 1,000 ft. Judging by the highest visibility leads to aeroplane 2.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Prendre le relief seul",
-        "Prendre la surface la plus basse",
-        "Additionner les deux surfaces"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 lignes 2–3"
+      "regulatory_reference": "SERA.5001, tableau S5-1 ; FRA.5001 (***) a)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "concept_title": "Basses couches et exceptions",
+      "concept_title": "La tranche basse : relief et classe d’espace",
       "level": 2,
-      "question": "En G dans les basses couches, sans réduction nationale, quelle visibilité de référence ?",
-      "question_en": "In lower-band Class G with no national reduction, what reference visibility applies?",
+      "question": "De jour en France, un avion en VFR vole en classe G à 3 500 ft AMSL et 100 kt de vitesse indiquée, au-dessus d’un plateau situé à 2 200 ft d’altitude. Quelle visibilité en vol minimale lui faut-il ?",
+      "question_en": "By day in France, a VFR aeroplane flies in Class G at 3,500 ft AMSL and 100 kt indicated airspeed, above a plateau whose elevation is 2,200 ft. What minimum flight visibility does it need?",
       "options": [
-        "8 km",
         "5 km",
+        "0,8 km",
         "1,5 km",
-        "800 m"
+        "8 km"
       ],
       "options_en": [
-        "8 km",
         "5 km",
+        "0.8 km",
         "1.5 km",
-        "800 m"
+        "8 km"
       ],
       "correct_answer": "5 km",
-      "explanation": "L’exercice exclut les réductions : la référence est 5 km.\n\nSans réduction nationale, la ligne F/G basse conserve 5 km. Les 8 km appartiennent au niveau supérieur ; 1,5 km et 800 m relèvent de réductions conditionnelles hors du dossier.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Reductions are excluded: the reference is 5 km.\n\nWith no national reduction, the lower F/G row retains 5 km. 8 km belongs to the upper band; 1.5 km and 800 m are conditional reductions excluded from the case.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "explanation": "La réduction à 1,5 km s’arrête à la plus haute de deux surfaces : 3 000 ft AMSL ou 1 000 ft au-dessus du sol. Ici, 2 200 + 1 000 = 3 200 ft AMSL. À 3 500 ft, l’avion est au-dessus de cette limite : il lui faut 5 km, malgré la classe G et sa vitesse modérée. Compter 3 000 ft à partir du sol fait croire que 1,5 km suffit. La valeur de 0,8 km ne concerne que des hélicoptères lents, et celle de 8 km commence au FL 100.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "The reduction to 1.5 km ends at the higher of two surfaces: 3,000 ft AMSL or 1,000 ft above the ground. Here, 2,200 + 1,000 = 3,200 ft AMSL. At 3,500 ft, the aeroplane is above this limit: it needs 5 km, despite Class G and its moderate speed. Counting 3,000 ft from the ground suggests that 1.5 km is enough. The 0.8 km value concerns only slow helicopters, and the 8 km value begins at FL 100.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Importer la ligne supérieure",
-        "Importer réduction avion",
-        "Importer réduction hélicoptère"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 ligne F/G"
+      "regulatory_reference": "SERA.5001, tableau S5-1 ; FRA.5001 (***) a)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "concept_title": "Basses couches et exceptions",
+      "concept_title": "La tranche basse : relief et classe d’espace",
       "level": 2,
-      "question": "En classe G dans les basses couches définies par SERA.5001, en VFR de jour sans réduction nationale, quelle condition s’applique aux nuages et à la surface ?",
-      "question_en": "In the SERA.5001 lower band in Class G, daytime VFR with no national reduction, what cloud and surface condition applies?",
+      "question": "De jour, un avion vole à 2 600 ft AMSL au-dessus d’une plaine, avec 9 km de visibilité et le sol en vue. La base des nuages est à 3 200 ft AMSL. Dans quelles classes d’espace serait-il en VMC ?",
+      "question_en": "By day, an aeroplane flies at 2,600 ft AMSL above a plain, with 9 km visibility and the surface in sight. The cloud base is at 3,200 ft AMSL. In which airspace classes would it be in VMC?",
       "options": [
-        "Hors des nuages et surface en vue",
-        "Hors des nuages, même sans vue de surface",
-        "Surface en vue, même dans un nuage",
-        "1 500 m/1 000 ft, sans exigence de vue de surface"
+        "en classe D, mais ni en classe E ni en classe G",
+        "en classe G, mais ni en classe D ni en classe E",
+        "en classe D comme en classes E et G",
+        "en classes E et G, mais pas en classe D"
       ],
       "options_en": [
-        "Clear of cloud and surface in sight",
-        "Clear of cloud even without surface in sight",
-        "Surface in sight even inside cloud",
-        "1,500 m/1,000 ft with no surface-in-sight requirement"
+        "in Class D, but in neither Class E nor Class G",
+        "in Class G, but in neither Class D nor Class E",
+        "in Class D as well as in Classes E and G",
+        "in Classes E and G, but not in Class D"
       ],
-      "correct_answer": "Hors des nuages et surface en vue",
-      "explanation": "Les deux conditions doivent être satisfaites.\n\nHors des nuages ET surface en vue sont deux conditions cumulatives. Les distances chiffrées d’une autre ligne ne remplacent pas cette combinaison.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Both conditions must be met.\n\nClear of cloud AND surface in sight are cumulative conditions. Numerical distances from a different row do not replace this combination.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne F/G](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "en classe G, mais ni en classe D ni en classe E",
+      "explanation": "L’avion vole 600 ft sous la couche, dans la tranche basse. En classes D et E, il faut 1 000 ft d’écart vertical : il n’y serait pas en VMC. En classe G, il suffit d’être hors des nuages, sol en vue. L’erreur courante est de traiter la classe E comme la classe G parce qu’un VFR y entre sans clairance : pour les nuages, elle suit la même règle que la classe D.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "The aeroplane flies 600 ft below the layer, in the lower band. In Classes D and E, a vertical gap of 1,000 ft is required: it would not be in VMC there. In Class G, it is enough to be clear of cloud with the surface in sight. The usual mistake is to treat Class E like Class G because a VFR flight enters it without a clearance: for clouds, it follows the same rule as Class D.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Omettre la vue de surface",
-        "Omettre l’absence de nuages",
-        "Transposer la ligne B–E"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 ligne F/G"
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C02",
-      "concept_title": "Basses couches et exceptions",
-      "level": 2,
-      "question": "En classe D dans les basses couches, être simplement hors des nuages suffit-il ?",
-      "question_en": "In lower-band Class D, is merely being clear of cloud sufficient?",
+      "concept_title": "La tranche basse : relief et classe d’espace",
+      "level": 3,
+      "question": "Un avion en VFR suit la route de la coupe en annexe, de jour en France, en palier à 3 400 ft AMSL et 110 kt de vitesse indiquée. Le ciel est clair et la visibilité en vol est partout de 3 km. Quel est le premier point où l’avion ne respecte plus les minima VMC ?\n\n![Annexe : coupe verticale fictive d’une route, avec le relief, trois espaces et quatre points A, B, C et D.](/illustrations/quiz-ppl-airlaw-011-f1.svg)",
+      "question_en": "A VFR aeroplane follows the route of the section in the appendix, by day in France, level at 3,400 ft AMSL and at 110 kt indicated airspeed. The sky is clear and flight visibility is 3 km everywhere. What is the first point where the aeroplane no longer meets the VMC minima?\n\n![Appendix: fictitious vertical section of a route, with the terrain, three airspaces and four points A, B, C and D.](/illustrations/en/quiz-ppl-airlaw-011-f1.svg)",
       "options": [
-        "Oui, comme en G",
-        "Oui, sous 140 kt",
-        "Oui, avec le sol en vue uniquement",
-        "Non, les distances chiffrées restent applicables"
+        "le point A",
+        "le point B",
+        "le point C",
+        "le point D"
       ],
       "options_en": [
-        "Yes, as in G",
-        "Yes, below 140 kt",
-        "Yes, with surface in sight alone",
-        "No, numerical cloud distances still apply"
+        "point A",
+        "point B",
+        "point C",
+        "point D"
       ],
-      "correct_answer": "Non, les distances chiffrées restent applicables",
-      "explanation": "Ne pas transposer la ligne F/G aux classes B à E.\n\nLa classe D conserve les distances chiffrées dans la tranche basse. La ligne F/G, la vitesse ou la vue du sol ne la remplacent pas.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Do not apply the F/G row to Classes B to E.\n\nClass D retains numerical cloud distances in the lower band. The F/G row, speed or sight of the ground does not replace them.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "le point B",
+      "explanation": "Avec 3 km, il faut pouvoir utiliser la réduction à 1 500 m : classe G, tranche basse, 140 kt au plus. En A, le plateau à 2 700 ft porte la limite basse à 3 700 ft AMSL : tout est réuni. En B, le sol n’est plus qu’à 700 ft et la limite revient à 3 000 ft AMSL : l’avion, resté à 3 400 ft, se trouve au-dessus et il lui faut 5 km. Répondre C, c’est croire que la réduction vaut à toute altitude en classe G ; répondre D, c’est en plus traiter la classe E comme la classe G.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "With 3 km, the reduction to 1,500 m must be usable: Class G, lower band, 140 kt at most. At A, the plateau at 2,700 ft raises the lower limit to 3,700 ft AMSL: all conditions are met. At B, the ground is only at 700 ft and the limit returns to 3,000 ft AMSL: the aeroplane, still at 3,400 ft, is above it and needs 5 km. Answering C means believing that the reduction is valid at any altitude in Class G; answering D also treats Class E like Class G.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Transposer F/G",
-        "Prendre 140 kt pour autorisation",
-        "Remplacer distances par vue de surface"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 ligne B–E basse"
+      "regulatory_reference": "SERA.5001, tableau S5-1 ; FRA.5001 (***) a)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "concept_title": "Exemples et décision",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
       "level": 2,
-      "question": "Dossier SERA, VFR normal de jour en D : altitude 2 600 ft AMSL, relief 400 ft AMSL, visibilité 4,6 km, IAS 115 kt, distances aux nuages respectées et clairance obtenue. Aucune réduction applicable. Le critère de visibilité est-il satisfait ?",
-      "question_en": "SERA case, normal daytime VFR in D: altitude 2,600 ft AMSL, terrain 400 ft AMSL, visibility 4.6 km, IAS 115 kt, cloud distances met and clearance obtained. No applicable reduction. Is the visibility criterion met?",
+      "question": "Dans la brume, un avion en VFR vole à 120 kt de vitesse sol. Un village apparaît droit devant ; l’avion passe à sa verticale 72 s plus tard. Quelle est la visibilité en vol, et suffit-elle de jour en classe E, au-dessous du FL 100 ?",
+      "question_en": "In haze, a VFR aeroplane flies at a groundspeed of 120 kt. A village appears straight ahead; the aeroplane passes overhead 72 s later. What is the flight visibility, and is it sufficient by day in Class E, below FL 100?",
       "options": [
-        "Oui, puisque le sol reste en vue",
-        "Oui, puisque la clairance est obtenue",
-        "Non, il faut 5 km",
-        "Oui, puisque l’IAS est inférieure à 140 kt"
+        "environ 4,4 km : elle est suffisante",
+        "environ 2,4 km : elle est insuffisante",
+        "environ 4,4 km : elle est insuffisante",
+        "environ 2,4 km : elle est suffisante"
       ],
       "options_en": [
-        "Yes, because the surface remains in sight",
-        "Yes, because clearance has been obtained",
-        "No, 5 km is required",
-        "Yes, because IAS is below 140 kt"
+        "about 4.4 km: it is sufficient",
+        "about 2.4 km: it is insufficient",
+        "about 4.4 km: it is insufficient",
+        "about 2.4 km: it is sufficient"
       ],
-      "correct_answer": "Non, il faut 5 km",
-      "explanation": "Vérifier la visibilité indépendamment des autres critères.\n\nLe critère de visibilité échoue : 4,6 km < 5 km. Le fait de rester sous la limite basse, de voir le sol ou d’avoir une clairance ne réduit pas ce minimum dans le dossier.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Check visibility independently of the other criteria.\n\nVisibility fails: 4.6 km < 5 km. Being below the lower boundary, seeing the surface or having clearance does not reduce this minimum in the case.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, S5-1 ligne B–E basse](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "environ 4,4 km : elle est insuffisante",
+      "explanation": "À 120 kt, l’avion parcourt 2 NM par minute, donc 2,4 NM en 72 s. Avec 1,852 km par mille, le village est apparu à environ 4,4 km : c’est la visibilité en vol. La classe E exige 5 km sous le FL 100, quelle que soit la vitesse : elle est insuffisante. Lire 2,4 comme des kilomètres oublie la conversion. Juger cette visibilité suffisante, c’est étendre à la classe E les 1 500 m admis dans la tranche basse de la classe G.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "At 120 kt, the aeroplane covers 2 NM per minute, so 2.4 NM in 72 s. With 1.852 km per mile, the village appeared at about 4.4 km: that is the flight visibility. Class E requires 5 km below FL 100, whatever the speed: it is insufficient. Reading 2.4 as kilometres forgets the conversion. Judging this visibility sufficient extends to Class E the 1,500 m accepted in the lower band of Class G.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Transposer F/G",
-        "Confondre clairance et minima",
-        "Déduire réduction de la vitesse"
-      ],
-      "regulatory_reference": "SERA.5001, S5-1 ligne B–E basse"
+      "regulatory_reference": "SERA, article 2, définition 80 ; SERA.5001, tableau S5-1",
+      "check": {
+        "expr": "120*1.852*72/3600",
+        "value": 4.4,
+        "tol": 0.1
+      },
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "concept_title": "Exemples et décision",
-      "level": 2,
-      "question": "Une vitesse de 120 kt autorise-t-elle automatiquement toute réduction de visibilité ?",
-      "question_en": "Does 120 kt automatically authorise every visibility reduction?",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
+      "level": 1,
+      "question": "De jour en France, en classe G, à 1 000 ft au-dessus de la mer, quelles visibilités en vol minimales s’appliquent à un avion à 100 kt et à un hélicoptère à 45 kt de vitesse indiquée ?",
+      "question_en": "By day in France, in Class G, 1,000 ft above the sea, which minimum flight visibilities apply to an aeroplane at 100 kt and to a helicopter at 45 kt indicated airspeed?",
       "options": [
-        "Oui, la vitesse suffit dans les basses couches",
-        "Non, vérifier les dispositions applicables",
-        "Oui, cette vitesse remplace le seuil d’altitude",
-        "Oui, la même réduction s’applique aussi de nuit"
+        "1 500 m pour l’avion, 800 m pour l’hélicoptère",
+        "5 km pour l’avion, 800 m pour l’hélicoptère",
+        "5 km pour l’avion, 1 500 m pour l’hélicoptère",
+        "1 500 m pour l’avion, 1 500 m pour l’hélicoptère"
       ],
       "options_en": [
-        "Yes, speed alone is enough in the lower band",
-        "No, check the applicable provisions",
-        "Yes, this speed replaces the altitude threshold",
-        "Yes, the same reduction also applies at night"
+        "1,500 m for the aeroplane, 800 m for the helicopter",
+        "5 km for the aeroplane, 800 m for the helicopter",
+        "5 km for the aeroplane, 1,500 m for the helicopter",
+        "1,500 m for the aeroplane, 1,500 m for the helicopter"
       ],
-      "correct_answer": "Non, vérifier les dispositions applicables",
-      "explanation": "La vitesse seule ne suffit pas à rendre une réduction applicable.\n\nLa note commence par la prescription de l’autorité compétente. La vitesse est une condition d’un cas permis, pas une autorisation nationale que le dossier aurait prouvée.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5001, note (***)(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Speed alone does not make a reduction applicable.\n\nThe note starts with prescription by the competent authority. Speed is a condition of a permitted case, not a national authorisation proved by this case.\n\nEdition consulted: EASA SERA August 2025. [SERA.5001, note (***)(a)(1)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "1 500 m pour l’avion, 800 m pour l’hélicoptère",
+      "explanation": "Dans la tranche basse de l’espace non contrôlé, la France admet 1 500 m de visibilité pour un avion à 140 kt ou moins. Un hélicoptère peut descendre à 800 m s’il vole à 50 kt ou moins ; au-delà de 50 kt et jusqu’à 140 kt, il lui faut 1 500 m. Les 5 km s’appliquent à un aéronef qui dépasse 140 kt, ou qui quitte cette tranche.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "In the lower band of uncontrolled airspace, France accepts 1,500 m visibility for an aeroplane at 140 kt or less. A helicopter may go down to 800 m if it flies at 50 kt or less; above 50 kt and up to 140 kt, it needs 1,500 m. The 5 km value applies to an aircraft that exceeds 140 kt, or that leaves this band.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Omettre prescription autorité",
-        "Transposer à toute tranche",
-        "Appliquer une condition de jour à la nuit"
-      ],
-      "regulatory_reference": "SERA.5001, note (***)(a)(1)"
+      "regulatory_reference": "FRA.5001 (***) a) et b)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "concept_title": "Exemples et décision",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
       "level": 2,
-      "question": "Les minima météo sont respectés en D. Peut-on entrer sans clairance requise ?",
-      "question_en": "Weather minima are met in D. May you enter without required clearance?",
+      "question": "De jour, un avion en VFR transite dans une CTR de classe D avec une clairance, sans se poser. L’aérodrome annonce une visibilité au sol de 4 000 m et un plafond de 2 800 ft. Le pilote a 8 km de visibilité en vol et respecte les distances aux nuages. Que conclure ?",
+      "question_en": "By day, a VFR aeroplane transits a Class D CTR with a clearance, without landing. The aerodrome reports a ground visibility of 4,000 m and a ceiling of 2,800 ft. The pilot has 8 km flight visibility and meets the distances from cloud. What is the conclusion?",
       "options": [
-        "Non",
-        "Oui, la météo remplace la clairance",
-        "Oui, après une réponse avec l’indicatif",
-        "Oui, après attribution d’un code transpondeur"
+        "il est en VMC : le plafond annoncé dépasse 1 500 ft",
+        "il n’est pas en VMC : le plafond annoncé est sous 3 000 ft",
+        "il n’est pas en VMC : la visibilité au sol est sous 5 km",
+        "il est en VMC : en transit, la visibilité en vol fait foi"
       ],
       "options_en": [
-        "No",
-        "Yes, weather replaces clearance",
-        "Yes, after a reply using the callsign",
-        "Yes, after assignment of a transponder code"
+        "it is in VMC: the reported ceiling is above 1,500 ft",
+        "it is not in VMC: the reported ceiling is below 3,000 ft",
+        "it is not in VMC: ground visibility is below 5 km",
+        "it is in VMC: in transit, flight visibility is what counts"
       ],
-      "correct_answer": "Non",
-      "explanation": "Météo et autorisation d’accès sont deux conditions distinctes.\n\nLe dossier ne donne pas la clairance exigée en D. Respecter la météo, recevoir une réponse radio ou afficher un code ne prouve pas cette autorisation.\n\nÉdition consultée : EASA SERA août 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "Weather and access authorisation are separate conditions.\n\nThe case does not provide the clearance required in D. Meeting weather minima, receiving a radio reply or setting a code does not prove that clearance.\n\nEdition consulted: EASA SERA August 2025. [SERA.6001(a)(4)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "il est en VMC : en transit, la visibilité en vol fait foi",
+      "explanation": "Les minima VMC portent sur la visibilité en vol, celle que le pilote a vers l’avant depuis son poste, et sur les distances aux nuages. Il dispose de 8 km : il est en VMC. La visibilité au sol (5 km) et le plafond (1 500 ft) annoncés ne limitent que le décollage, l’atterrissage et l’entrée dans le circuit de cet aérodrome. Ils ne prouvent rien, ni pour ni contre, sur les conditions d’un avion en transit.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "VMC minima concern flight visibility, the one the pilot has forward from the cockpit, and the distances from cloud. The pilot has 8 km: the aeroplane is in VMC. The reported ground visibility (5 km) and ceiling (1,500 ft) limit only take-off, landing and entry into the circuit of that aerodrome. They prove nothing, either way, about the conditions of an aeroplane in transit.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Confondre météo et clairance",
-        "Confondre contact et clairance",
-        "Confondre code et clairance"
-      ],
-      "regulatory_reference": "SERA.6001(a)(4)"
+      "regulatory_reference": "SERA.5005 a) et b)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "concept_title": "Exemples et décision",
-      "level": 2,
-      "question": "Atteindre juste le minimum réglementaire oblige-t-il à partir ?",
-      "question_en": "Does just meeting the legal minimum require departure?",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
+      "level": 1,
+      "question": "En fin de journée en France, un avion en VFR vole en classe G à 2 000 ft AMSL au-dessus d’une plaine, à 110 kt, avec 3 km de visibilité. Il est hors des nuages, sol en vue. Que devient sa situation si le vol se prolonge de nuit ?",
+      "question_en": "Late in the day in France, a VFR aeroplane flies in Class G at 2,000 ft AMSL above a plain, at 110 kt, with 3 km visibility. It is clear of cloud with the surface in sight. What becomes of its situation if the flight continues into the night?",
       "options": [
-        "Oui, le minimum suffit à décider du départ",
-        "Oui, si une clairance est obtenue",
-        "Oui, si une réduction nationale existe",
-        "Non, il faut aussi apprécier les marges et risques"
+        "il passe sous les minima : de nuit, il faut 8 km de visibilité",
+        "il passe sous les minima : de nuit, il faut 5 km de visibilité",
+        "il respecte les minima : sa vitesse ne dépasse pas 140 kt",
+        "il respecte les minima : son pilote garde le sol en vue"
       ],
       "options_en": [
-        "Yes, the minimum is enough to decide departure",
-        "Yes, if clearance is obtained",
-        "Yes, if a national reduction exists",
-        "No, margins and risks must also be assessed"
+        "it falls below the minima: at night, 8 km visibility is needed",
+        "it falls below the minima: at night, 5 km visibility is needed",
+        "it meets the minima: its speed does not exceed 140 kt",
+        "it meets the minima: its pilot keeps the surface in sight"
       ],
-      "correct_answer": "Non, il faut aussi apprécier les marges et risques",
-      "explanation": "Un minimum n’est pas une garantie de sécurité pour toute situation.\n\nBonne pratique pédagogique, non confirmée comme obligation de marge chiffrée : apprécier météo, évolution et alternatives. Le minimum n’est pas une décision automatique de départ. Aucune marge légale supplémentaire n’est inventée.\n\nÉdition consultée : EASA SERA août 2025. [Méthode pédagogique ; SERA.2010(b) pour la préparation](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "A minimum is not a safety guarantee for every situation.\n\nTeaching good practice, not confirmed as an obligation to use a numerical margin: assess weather, trends and alternatives. A minimum is not an automatic departure decision. No additional legal margin is invented.\n\nEdition consulted: EASA SERA August 2025. [Méthode pédagogique ; SERA.2010(b) pour la préparation](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "il passe sous les minima : de nuit, il faut 5 km de visibilité",
+      "explanation": "De jour, un avion à 140 kt ou moins peut voler par 1 500 m de visibilité dans la tranche basse de la classe G. De nuit, cette réduction ne s’applique pas : il faut 5 km, avec un plafond d’au moins 1 500 ft. Garder le sol en vue est aussi exigé de nuit, mais cela ne remplace pas la visibilité. Les 8 km ne concernent que le vol au FL 100 et au-dessus.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "By day, an aeroplane at 140 kt or less may fly in 1,500 m visibility in the lower band of Class G. At night, this reduction does not apply: 5 km is needed, with a ceiling of at least 1,500 ft. Keeping the surface in sight is also required at night, but it does not replace visibility. The 8 km value concerns only flight at and above FL 100.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Confondre admissibilité et départ imposé",
-        "Remplacer appréciation par clairance",
-        "Remplacer appréciation par réduction"
-      ],
-      "regulatory_reference": "Méthode pédagogique ; SERA.2010(b) pour la préparation"
+      "regulatory_reference": "SERA.5005 c) 3)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AIRLAW_011_C03",
-      "concept_title": "Exemples et décision",
-      "level": 2,
-      "question": "Les cas de cette leçon permettent-ils de déduire directement tous les minima de nuit ?",
-      "question_en": "Do this lesson’s cases directly determine all night minima?",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
+      "level": 3,
+      "question": "De jour en France, un avion en VFR est en VMC en classe G, à 1 900 ft AMSL au-dessus d’une plaine et à 105 kt. Il a 4 km de visibilité, la base des nuages est à 2 600 ft AMSL et le nuage le plus proche à sa hauteur est à 3 km. Une CTR de classe D commence devant lui. À la même altitude, quels minima VMC n’y respecterait-il pas ?",
+      "question_en": "By day in France, a VFR aeroplane is in VMC in Class G, at 1,900 ft AMSL above a plain and at 105 kt. It has 4 km visibility, the cloud base is at 2,600 ft AMSL and the nearest cloud at its own level is 3 km away. A Class D CTR begins ahead. At the same altitude, which VMC minima would it not meet there?",
       "options": [
-        "Oui, en conservant les réductions de jour",
-        "Oui, en contrôlant seulement la visibilité",
-        "Non, les dispositions de nuit doivent être étudiées séparément",
-        "Oui, en contrôlant seulement les distances aux nuages"
+        "la visibilité et la distance verticale aux nuages",
+        "la visibilité et la distance horizontale aux nuages",
+        "la distance horizontale aux nuages, mais pas la visibilité",
+        "la distance verticale aux nuages, mais pas la visibilité"
       ],
       "options_en": [
-        "Yes, by retaining daytime reductions",
-        "Yes, by checking visibility alone",
-        "No, night provisions must be studied separately",
-        "Yes, by checking cloud distances alone"
+        "visibility and the vertical distance from cloud",
+        "visibility and the horizontal distance from cloud",
+        "the horizontal distance from cloud, but not visibility",
+        "the vertical distance from cloud, but not visibility"
       ],
-      "correct_answer": "Non, les dispositions de nuit doivent être étudiées séparément",
-      "explanation": "Le périmètre annoncé est le VFR de jour sans exceptions.\n\nLes hypothèses sont de jour, sans exceptions nationales. Pour la nuit, lire ses propres conditions plutôt que conserver seulement une partie du tableau diurne.\n\nÉdition consultée : EASA SERA août 2025. [SERA.5005(c), périmètre distinct](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)\n\n![Dossier 011](/illustrations/ppl-airlaw-011-exercise.svg)",
-      "explanation_en": "The stated scope is daytime VFR without exceptions.\n\nThe assumptions are daytime with no national exceptions. For night, read its own conditions rather than retaining only part of the daytime table.\n\nEdition consulted: EASA SERA August 2025. [SERA.5005(c), périmètre distinct](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910)\n\n![Dossier 011](/illustrations/en/ppl-airlaw-011-exercise.svg)",
+      "correct_answer": "la visibilité et la distance verticale aux nuages",
+      "explanation": "La classe D garde ses minima complets jusqu’au sol. La visibilité est de 4 km pour 5 km exigés, et l’écart vertical de 700 ft pour 1 000 ft exigés : ces deux minima manquent. À l’horizontale, 3 km dépassent les 1 500 m requis. La réduction de visibilité liée à la vitesse ne vaut qu’en espace non contrôlé. Pour entrer quand même, le pilote doit demander une clairance VFR spécial.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "Class D keeps its full minima down to the ground. Visibility is 4 km where 5 km is required, and the vertical gap is 700 ft where 1,000 ft is required: these two minima are not met. Horizontally, 3 km exceeds the 1,500 m required. The speed-related visibility reduction is valid only in uncontrolled airspace. To enter anyway, the pilot must request a special VFR clearance.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
       "tags": [
+        "air_law",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — airlaw",
-      "practice_format": "mcq",
+      "syllabus_item": "LAW.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9907#ERULES-1963177438-9907",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9910#ERULES-1963177438-9910",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9922#ERULES-1963177438-9922",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9793#ERULES-1963177438-9793"
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       ],
-      "distractor_errors": [
-        "Conserver réduction diurne la nuit",
-        "Omettre conditions surface nuit",
-        "Transposer uniquement les distances"
+      "regulatory_reference": "SERA.5001, tableau S5-1 ; FRA.5005 b)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AIRLAW_011_C03",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
+      "level": 1,
+      "question": "Au sens du règlement européen SERA, à quel moment la nuit commence-t-elle le soir ?",
+      "question_en": "Under the European regulation SERA, at what moment does night begin in the evening?",
+      "options": [
+        "quand le centre du Soleil atteint l’horizon",
+        "quand le bord supérieur du Soleil est à 12° sous l’horizon",
+        "quand le bord supérieur du Soleil passe sous l’horizon",
+        "quand le centre du Soleil est à 6° sous l’horizon"
       ],
-      "regulatory_reference": "SERA.5005(c), périmètre distinct"
+      "options_en": [
+        "when the centre of the Sun reaches the horizon",
+        "when the upper edge of the Sun is 12° below the horizon",
+        "when the upper edge of the Sun passes below the horizon",
+        "when the centre of the Sun is 6° below the horizon"
+      ],
+      "correct_answer": "quand le centre du Soleil est à 6° sous l’horizon",
+      "explanation": "La nuit commence à la fin du crépuscule civil, quand le centre du Soleil est à 6° sous l’horizon. Le passage du bord supérieur sous l’horizon est le coucher du Soleil : il fait encore assez clair, et le vol compte comme vol de jour. En métropole, la règle pratique est d’ajouter 30 min à l’heure du coucher.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "Night begins at the end of evening civil twilight, when the centre of the Sun is 6° below the horizon. The upper edge passing below the horizon is sunset: there is still enough light, and the flight counts as a day flight. In mainland France, the practical rule is to add 30 min to the time of sunset.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
+      "tags": [
+        "air_law",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.10",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 97",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AIRLAW_011_C03",
+      "concept_title": "Visibilité réduite, visibilité au sol et nuit",
+      "level": 2,
+      "question": "Un aérodrome situé dans une CTR annonce 7 km de visibilité au sol et trois couches de nuages : 2/8 du ciel à 900 ft, 4/8 à 1 300 ft et 6/8 à 2 100 ft. Un avion veut y décoller en VFR de jour. Quel est le plafond, et les deux minimums exigés à l’aérodrome sans VFR spécial, plafond et visibilité au sol, sont-ils atteints ?",
+      "question_en": "An aerodrome in a CTR reports a ground visibility of 7 km and three cloud layers: 2/8 of the sky at 900 ft, 4/8 at 1,300 ft and 6/8 at 2,100 ft. An aeroplane wants to take off there under VFR by day. What is the ceiling, and are the two minima required at the aerodrome without special VFR, ceiling and ground visibility, met?",
+      "options": [
+        "1 300 ft : les deux minimums sont atteints",
+        "2 100 ft : un des deux minimums manque",
+        "1 300 ft : un des deux minimums manque",
+        "2 100 ft : les deux minimums sont atteints"
+      ],
+      "options_en": [
+        "1,300 ft: both minima are met",
+        "2,100 ft: one of the two minima is not met",
+        "1,300 ft: one of the two minima is not met",
+        "2,100 ft: both minima are met"
+      ],
+      "correct_answer": "2 100 ft : les deux minimums sont atteints",
+      "explanation": "Le plafond est la base de la plus basse couche qui couvre plus de la moitié du ciel, soit plus de 4/8 : ici 2 100 ft. La couche de 4/8 à 1 300 ft couvre juste la moitié du ciel et ne forme pas un plafond. Sans VFR spécial, il faut au moins 1 500 ft de plafond et 5 km de visibilité au sol : les deux sont atteints. Une fois en vol, le pilote doit encore respecter les distances aux nuages, y compris aux couches basses.\n\n![Coupe verticale en trois bandes : 8 km de visibilité au FL 100 et au-dessus, 5 km au-dessous, et une bande basse où la classe G demande d’être hors des nuages, sol en vue.](/illustrations/ppl-airlaw-011.svg)",
+      "explanation_en": "The ceiling is the base of the lowest layer covering more than half the sky, that is more than 4/8: here 2,100 ft. The 4/8 layer at 1,300 ft covers exactly half the sky and does not form a ceiling. Without special VFR, a ceiling of at least 1,500 ft and 5 km ground visibility are needed: both are met. Once in flight, the pilot must still keep the distances from cloud, including the low layers.\n\n![Vertical section in three bands: 8 km visibility at and above FL 100, 5 km below, and a lower band where Class G requires being clear of cloud with the surface in sight.](/illustrations/en/ppl-airlaw-011.svg)",
+      "tags": [
+        "air_law",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.10",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Règles de vol à vue : minima VMC, hauteurs, VFR spécial, VFR de nuit, niveaux de croisière",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-airlaw-011-f1.svg",
+      "alt": "Annexe : coupe verticale fictive d’une route, avec le relief, trois espaces et quatre points A, B, C et D.",
+      "alt_en": "Appendix: fictitious vertical section of a route, with the terrain, three airspaces and four points A, B, C and D.",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance (NM)",
+          "label_en": "Distance (NM)",
+          "min": 0,
+          "max": 40,
+          "step": 5
+        },
+        "y": {
+          "label": "Altitude (ft AMSL)",
+          "label_en": "Altitude (ft AMSL)",
+          "min": 0,
+          "max": 5000,
+          "step": 1000
+        },
+        "area": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2700
+          ],
+          [
+            11,
+            2700
+          ],
+          [
+            15,
+            700
+          ],
+          [
+            40,
+            700
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "curves": [
+          {
+            "label": "route",
+            "label_en": "route",
+            "pts": [
+              [
+                0,
+                3400
+              ],
+              [
+                5,
+                3400
+              ],
+              [
+                10,
+                3400
+              ],
+              [
+                15,
+                3400
+              ],
+              [
+                20,
+                3400
+              ],
+              [
+                25,
+                3400
+              ],
+              [
+                30,
+                3400
+              ],
+              [
+                35,
+                3400
+              ],
+              [
+                40,
+                3400
+              ]
+            ]
+          }
+        ],
+        "bands": [
+          {
+            "from": 0,
+            "to": 21,
+            "label": "classe G",
+            "label_en": "Class G"
+          },
+          {
+            "from": 21,
+            "to": 31,
+            "label": "TMA classe E",
+            "label_en": "Class E TMA"
+          },
+          {
+            "from": 31,
+            "to": 40,
+            "label": "CTR classe D",
+            "label_en": "Class D CTR"
+          }
+        ],
+        "points": {
+          "A": [
+            6,
+            3400
+          ],
+          "B": [
+            18,
+            3400
+          ],
+          "C": [
+            26,
+            3400
+          ],
+          "D": [
+            35.5,
+            3400
+          ]
+        },
+        "note": "Relief en gris. Bandes de couleur : classe d’espace à l’altitude de la route.",
+        "note_en": "Terrain in grey. Coloured bands: airspace class at the altitude of the route."
+      }
     }
   ]
 }

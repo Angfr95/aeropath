@@ -1,0 +1,1278 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_111",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Cartes aéronautiques : exigences, échelle et tracés",
+    "chapter_title_en": "Aeronautical charts: requirements, scale and plotting",
+    "learning_objective": "Dire ce que l’on exige d’une carte, calculer une échelle et la constante du cône, lire les signes de l’Annexe 4 et porter une position VOR/DME ou un relèvement de NDB.",
+    "learning_objective_en": "State what is required of a chart, calculate a scale and the constant of the cone, read the Annex 4 symbols and plot a VOR/DME fix or an NDB bearing.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 11,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 4 : cartes aéronautiques",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-111.svg",
+      "alt": "Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.",
+      "alt_en": "A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.",
+      "title": "Une droite, des angles justes, une seule échelle",
+      "title_en": "A straight line, true angles, one scale",
+      "subtitle": "Méridiens convergents : on mesure au milieu",
+      "subtitle_en": "Converging meridians: measure at the middle"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_111_C01",
+      "title": "Ce que l’on exige d’une carte aéronautique",
+      "title_en": "What is required of an aeronautical chart",
+      "content": "![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)\n\nOn ne peut pas aplatir une sphère sans la déformer. La question est donc : quelles qualités faut-il sauver pour naviguer ?\n\n### La conformité\nUne projection est **conforme** (ou orthomorphe) quand elle conserve les **angles** : une route mesurée au rapporteur sur la carte est celle du terrain. Deux conditions sont nécessaires :\n\n- les méridiens et les parallèles se coupent **à angle droit**, comme sur le globe ;\n- autour d’un point donné, l’**échelle est la même dans toutes les directions**.\n\nLa seconde n’oblige pas l’échelle à être la même en deux points éloignés. Une carte conforme déforme donc encore les distances et les surfaces d’une région à l’autre.\n\n### La droite et le grand cercle\nLes aides radio, les tronçons de navigation de surface et les longues routes suivent des grands cercles. On veut pouvoir les tracer à la règle.\n\nL’**Annexe 4** de l’OACI réunit les deux qualités pour la carte de croisière et la carte régionale : elle recommande « une projection conforme où l’orthodromie correspond sensiblement à une droite ». Pour la carte d’approche aux instruments, c’est une norme.\n\nPour la carte au 1/1 000 000, l’Annexe 4 nomme les projections : **conique conforme de Lambert** de l’équateur à 80° de latitude, **stéréographique polaire** de 80° à 90°.\n\n**À retenir**\n\n- Conforme = angles exacts : quadrillage à angle droit, échelle égale dans toutes les directions en un point.\n- Seconde exigence : une droite représente à peu près un grand cercle.",
+      "content_en": "![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)\n\nA sphere cannot be flattened without distortion. The question is therefore: which qualities must be saved for navigation?\n\n### Conformality\nA projection is **conformal** (or orthomorphic) when it preserves **angles**: a track measured on the chart with a protractor is the one on the ground. Two conditions are necessary:\n\n- meridians and parallels cross **at right angles**, as on the globe;\n- around a given point, the **scale is the same in all directions**.\n\nThe second does not require the scale to be the same at two distant points. A conformal chart therefore still distorts distances and areas from one region to another.\n\n### The straight line and the great circle\nRadio aids, area navigation legs and long routes follow great circles. We want to be able to draw them with a ruler.\n\nICAO **Annex 4** combines both qualities for the en-route chart and the area chart: it recommends a conformal projection on which a straight line approximates a great circle. For the instrument approach chart, it is a standard.\n\nFor the 1:1 000 000 chart, Annex 4 names the projections: **Lambert conformal conic** from the equator to 80° of latitude, **polar stereographic** from 80° to 90°.\n\n**Key points**\n\n- Conformal = correct angles: graticule at right angles, scale equal in all directions at a point.\n- Second requirement: a straight line represents a great circle approximately.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.01.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_111_C02",
+      "title": "Constante du cône et convergence de la carte",
+      "title_en": "Constant of the cone and chart convergence",
+      "content": "Une droite de la carte ne suit un grand cercle que si les méridiens dessinés s’inclinent comme les vrais. Un seul nombre permet d’en juger.\n\n### Les méridiens d’une carte conique\nSur une projection conique, les méridiens sont des droites qui se rejoignent au sommet du cône déroulé. L’angle entre deux d’entre eux, la **convergence de la carte**, est le même à toutes les latitudes de la feuille :\n\n**convergence de la carte = différence de longitude × constante du cône**\n\nLa **constante du cône** (n, constant of the cone) est le sinus du **parallèle d’origine**, celui où le cône s’appuie :\n\n**n = sin (parallèle d’origine)**\n\nElle va de 0 (cylindre, méridiens parallèles) à 1 (plan posé sur le pôle, méridiens en étoile). Exemple : parallèle d’origine 37° N, n = sin 37° = 0,60. Deux méridiens séparés de 15° font sur la carte un angle de 15 × 0,60 = 9°.\n\n### Comparaison avec la Terre\nLa **convergence terrestre**, elle, dépend de la latitude du lieu : différence de longitude × sin (latitude).\n\n| Latitude du trajet | Carte et Terre | Le grand cercle sur la carte |\n|---|---|---|\n| au parallèle d’origine | convergences égales | presque exactement une droite |\n| entre lui et le pôle | carte < Terre | courbe très légère |\n| entre lui et l’équateur | carte > Terre | courbe très légère |\n\nDans les deux derniers cas, la courbe a son creux tourné **vers le parallèle d’origine**. L’exigence de l’OACI est donc remplie si la feuille couvre une bande de latitudes voisine du parallèle d’origine : d’où une projection différente pour chaque bande de cartes.\n\n**À retenir**\n\n- n = sinus du parallèle d’origine ; convergence de la carte = longitude × n, partout sur la feuille.\n- Égalité avec la Terre au parallèle d’origine, et là seulement.",
+      "content_en": "A straight line on the chart follows a great circle only if the drawn meridians lean like the real ones. A single number tells you.\n\n### The meridians of a conical chart\nOn a conical projection, the meridians are straight lines meeting at the apex of the unrolled cone. The angle between two of them, the **chart convergence**, is the same at all latitudes of the sheet:\n\n**chart convergence = difference of longitude × constant of the cone**\n\nThe **constant of the cone** (n) is the sine of the **parallel of origin**, the one on which the cone rests:\n\n**n = sin (parallel of origin)**\n\nIt ranges from 0 (cylinder, parallel meridians) to 1 (plane laid on the pole, star-shaped meridians). Example: parallel of origin 37° N, n = sin 37° = 0.60. Two meridians 15° apart make an angle of 15 × 0.60 = 9° on the chart.\n\n### Comparison with the Earth\n**Earth convergence**, on the other hand, depends on the local latitude: difference of longitude × sin (latitude).\n\n| Latitude of the route | Chart and Earth | The great circle on the chart |\n|---|---|---|\n| at the parallel of origin | equal convergences | almost exactly a straight line |\n| between it and the pole | chart < Earth | very slight curve |\n| between it and the equator | chart > Earth | very slight curve |\n\nIn the last two cases, the hollow side of the curve faces **the parallel of origin**. The ICAO requirement is therefore met if the sheet covers a band of latitudes close to the parallel of origin: hence a different projection for each band of charts.\n\n**Key points**\n\n- n = sine of the parallel of origin; chart convergence = longitude × n, everywhere on the sheet.\n- Equal to the Earth at the parallel of origin, and only there.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.01.02.01",
+        "061.04.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.02.01, 061.04.01.02.02"
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "title": "L’échelle : la lire et la calculer",
+      "title_en": "Scale: reading and calculating it",
+      "content": "Une distance fausse, c’est un temps et un carburant faux. Presque toutes les erreurs d’échelle sont des erreurs d’unité.\n\n### Définition\n**Échelle = longueur sur la carte ÷ longueur au sol**, dans la même unité. Une échelle est **grande** quand la fraction est grande, donc quand le dénominateur est petit : le 1/250 000 est une plus grande échelle que le 1/1 000 000, avec plus de détails et moins de terrain.\n\n### Trois façons de l’indiquer\n- La **fraction** (representative fraction) : 1/500 000 ou 1:500 000, sans unité.\n- La **phrase** : « 1 cm pour 5 km », « 1 pouce pour 15 NM ».\n- L’**échelle graphique** (graduated scale line) : un trait gradué en milles ou en kilomètres, imprimé sur la feuille. L’échelle des latitudes, sur les méridiens, en est une aussi : 1′ = 1 NM.\n\nL’échelle graphique garde sa valeur si la carte est agrandie ou réduite. Les deux autres deviennent fausses.\n\nQuand l’échelle varie sur la feuille, comme pour une carte de croisière IFR, la valeur donnée est une **échelle moyenne**. Certaines cartes portent la mention « non à l’échelle » : on n’y mesure rien.\n\n### Calculer\nMettre les deux longueurs en centimètres ou en kilomètres : 1 NM = 1,852 km, 1 km = 100 000 cm, 1 pouce = 2,54 cm.\n\n| Échelle | 1 cm représente |\n|---|---|\n| 1/500 000 | 5 km = 2,7 NM |\n| 1/1 000 000 | 10 km = 5,4 NM |\n| 1/2 000 000 | 20 km = 10,8 NM |\n\n- **Distance au sol.** 14 cm au 1/1 000 000 : 140 km, soit 140 / 1,852 = 75,6 NM.\n- **Échelle.** 40 NM mesurent 9,9 cm : 40 × 1,852 = 74,1 km = 7 410 000 cm. 7 410 000 / 9,9 = 748 000, soit environ 1/750 000.\n- **Depuis les parallèles.** Deux parallèles à 1° d’écart sont à 60 NM. S’ils sont séparés de 10 cm, 1 cm vaut 6 NM.\n\nContrôle : au 1/1 000 000, 1 NM mesure un peu moins de 2 mm.\n\n**À retenir**\n\n- Fraction, phrase, échelle graphique ; seule la dernière survit à une photocopie réduite.\n- Tout convertir dans la même unité : 1 NM = 185 200 cm.",
+      "content_en": "A wrong distance means a wrong time and a wrong fuel figure. Almost all scale errors are unit errors.\n\n### Definition\n**Scale = length on the chart ÷ length on the ground**, in the same unit. A scale is **large** when the fraction is large, hence when the denominator is small: 1:250 000 is a larger scale than 1:1 000 000, with more detail and less terrain.\n\n### Three ways of showing it\n- The **representative fraction**: 1/500 000 or 1:500 000, without a unit.\n- The **statement**: “1 cm to 5 km”, “1 inch to 15 NM”.\n- The **graduated scale line**: a line marked in miles or kilometres, printed on the sheet. The latitude scale, on the meridians, is one too: 1′ = 1 NM.\n\nThe graduated scale line remains valid if the chart is enlarged or reduced. The other two become wrong.\n\nWhen the scale varies over the sheet, as on an IFR en-route chart, the value given is a **mean scale**. Some charts are marked “not to scale”: nothing is measured on them.\n\n### Calculating\nExpress both lengths in centimetres or in kilometres: 1 NM = 1.852 km, 1 km = 100,000 cm, 1 inch = 2.54 cm.\n\n| Scale | 1 cm represents |\n|---|---|\n| 1:500 000 | 5 km = 2.7 NM |\n| 1:1 000 000 | 10 km = 5.4 NM |\n| 1:2 000 000 | 20 km = 10.8 NM |\n\n- **Ground distance.** 14 cm at 1:1 000 000: 140 km, that is 140 / 1.852 = 75.6 NM.\n- **Scale.** 40 NM measure 9.9 cm: 40 × 1.852 = 74.1 km = 7,410,000 cm. 7,410,000 / 9.9 = 748,000, about 1:750 000.\n- **From the parallels.** Two parallels 1° apart are 60 NM apart. If they are 10 cm apart, 1 cm is worth 6 NM.\n\nCheck: at 1:1 000 000, 1 NM measures a little less than 2 mm.\n\n**Key points**\n\n- Fraction, statement, graduated scale line; only the last survives a reduced photocopy.\n- Convert everything to the same unit: 1 NM = 185,200 cm.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.01.03.01",
+        "061.04.01.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.01, 061.04.01.03.02"
+    },
+    {
+      "concept_id": "ATPL_061_111_C04",
+      "title": "Les signes conventionnels de l’Annexe 4",
+      "title_en": "The Annex 4 symbols",
+      "content": "Les États signalent leurs différences, mais la base est commune : l’appendice 2 de l’Annexe 4.\n\n### Aides radio et points\n\n| Élément | Signe |\n|---|---|\n| VOR | hexagone avec un point au centre |\n| DME | carré ou rectangle |\n| VOR/DME | hexagone **dans** un rectangle |\n| NDB | point entouré de cercles de petits points |\n| point de compte rendu **obligatoire** | triangle **plein** |\n| point de compte rendu **sur demande** | triangle **vide** |\n| point à **survoler** (fly-over) | signe entouré d’un **cercle** |\n\n### Obstacles et aérodromes\n- **Obstacle** : pointe en forme de V renversé, avec un point à la base. Deux pointes côte à côte : **groupe d’obstacles**. Des rayons autour du sommet : obstacle **éclairé**.\n- Deux nombres l’accompagnent : l’**altitude du sommet**, en italique, et, **entre parenthèses, la hauteur** au-dessus du sol. Exemple : 860 (310) : sommet à 860 ft d’altitude, sol à 550 ft.\n- **Aérodrome** : cercle ; des traits courts tout autour signalent un aérodrome civil terrestre.\n\n### Lignes et zones\n- Zone interdite, réglementée ou dangereuse : contour et **hachures**.\n- **Isogone** : ligne de même déclinaison magnétique, avec sa valeur. **Isogrive** : même écart entre le nord grille et le nord magnétique.\n\nL’unité des altitudes, mètre ou pied, est écrite bien en vue sur chaque carte. La légende l’emporte sur la mémoire.\n\nDans la figure : 1 VOR, 2 NDB, 3 obstacle isolé, 4 groupe d’obstacles, 5 aérodrome, 6 zone réglementée. La ligne à petits pylônes est une ligne électrique.\n\n**À retenir**\n\n- Hexagone : VOR. Hexagone dans un rectangle : VOR/DME. Cercles de points : NDB.\n- Triangle plein : obligatoire. Triangle vide : sur demande.\n- Obstacle : altitude, puis hauteur entre parenthèses.\n\n![Carte avec des signes conventionnels numérotés de 1 à 6 et une ligne électrique](/illustrations/pro-061-111-f5.svg)",
+      "content_en": "States notify their differences, but the basis is common: Appendix 2 of Annex 4.\n\n### Radio aids and points\n\n| Item | Symbol |\n|---|---|\n| VOR | hexagon with a dot in the centre |\n| DME | square or rectangle |\n| VOR/DME | hexagon **inside** a rectangle |\n| NDB | dot surrounded by circles of small dots |\n| **compulsory** reporting point | **solid** triangle |\n| **on-request** reporting point | **hollow** triangle |\n| **fly-over** point | symbol surrounded by a **circle** |\n\n### Obstacles and aerodromes\n- **Obstacle**: a point shaped like an inverted V, with a dot at the base. Two points side by side: **group of obstacles**. Rays around the top: **lighted** obstacle.\n- Two numbers go with it: the **elevation of the top**, in italics, and, **in brackets, the height** above the ground. Example: 860 (310): top at an elevation of 860 ft, ground at 550 ft.\n- **Aerodrome**: circle; short ticks all around it indicate a civil land aerodrome.\n\n### Lines and areas\n- Prohibited, restricted or danger area: outline and **hatching**.\n- **Isogonal**: line of equal magnetic variation, with its value. **Isogriv**: equal angle between grid north and magnetic north.\n\nThe unit of elevation, metre or foot, is written conspicuously on each chart. The legend takes precedence over memory.\n\nIn the figure: 1 VOR, 2 NDB, 3 single obstacle, 4 group of obstacles, 5 aerodrome, 6 restricted area. The line with small pylons is a power line.\n\n**Key points**\n\n- Hexagon: VOR. Hexagon inside a rectangle: VOR/DME. Circles of dots: NDB.\n- Solid triangle: compulsory. Hollow triangle: on request.\n- Obstacle: elevation, then height in brackets.\n\n![Chart with conventional symbols numbered 1 to 6 and a power line](/illustrations/en/pro-061-111-f5.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.03.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "title": "Mesurer une route, porter un point VOR/DME",
+      "title_en": "Measuring a track, plotting a VOR/DME fix",
+      "content": "Un GPS en panne au-dessus de la mer : un radial, une distance DME et un crayon suffisent pour dire où l’on est.\n\n### Mesurer\n- **Route vraie** : rapporteur sur le méridien proche du **milieu** du tronçon, dans le sens du vol.\n- **Distance** : écartement reporté sur l’**échelle des latitudes**, à la même hauteur, ou sur l’échelle graphique. Sur l’échelle des longitudes, le nombre serait trop grand.\n- **Carte de croisière IFR** : les routes imprimées sont **magnétiques** et chaque extrémité porte sa propre valeur, dans le sens où l’on **s’éloigne** de ce point. La distance est écrite sur le tronçon.\n\n### Porter un point VOR/DME\nUn **radial** est la direction **magnétique depuis la station**. Il se corrige de la déclinaison **à la station**.\n\n1. Radial → vrai : ajouter la déclinaison E, retrancher la déclinaison W.\n2. Tracer cette direction **à partir du VOR**.\n3. Porter la distance DME. À haute altitude et près de la station, elle est plus grande que la distance au sol, car elle est oblique.\n\nSi une rose magnétique est imprimée autour du VOR, le radial s’y lit directement, sans correction.\n\nExemple : radial 200°, déclinaison 6° E, 30 NM. L’avion est dans le 206° vrai, à 30 NM du VOR.\n\nEn coordonnées, depuis un VOR à 40° N : 30 NM plein est font 30 / cos 40° = 39′ de longitude.\n\n### Deux radials\nLe point est au croisement de deux lignes tracées **chacune depuis sa station**, chacune avec sa déclinaison. Croisées à près de 90°, elles donnent le meilleur point.\n\n**À retenir**\n\n- Distance : échelle des latitudes. Route imprimée sur une carte IFR : magnétique.\n- Radial : depuis la station, déclinaison de la station.\n- E : magnétique → vrai, ajouter ; W : retrancher.",
+      "content_en": "A GPS failure over the sea: one radial, one DME distance and a pencil are enough to say where you are.\n\n### Measuring\n- **True track**: protractor on the meridian near the **middle** of the leg, in the direction of flight.\n- **Distance**: spacing transferred to the **latitude scale**, at the same level, or to the graduated scale line. On the longitude scale the number would be too large.\n- **IFR en-route chart**: the printed tracks are **magnetic**, and each end carries its own value, in the direction **away** from that point. The distance is written on the leg.\n\n### Plotting a VOR/DME fix\nA **radial** is the **magnetic direction from the station**. It is corrected with the variation **at the station**.\n\n1. Radial → true: add E variation, subtract W variation.\n2. Draw this direction **from the VOR**.\n3. Lay off the DME distance. At high level and close to the station it is greater than the ground distance, because it is a slant range.\n\nIf a magnetic compass rose is printed around the VOR, the radial is read directly on it, without correction.\n\nExample: radial 200°, variation 6° E, 30 NM. The aircraft is on 206° true, 30 NM from the VOR.\n\nIn coordinates, from a VOR at 40° N: 30 NM due east make 30 / cos 40° = 39′ of longitude.\n\n### Two radials\nThe fix is at the crossing of two lines, **each drawn from its own station**, each with its own variation. Crossing at close to 90°, they give the best fix.\n\n**Key points**\n\n- Distance: latitude scale. Track printed on an IFR chart: magnetic.\n- Radial: from the station, variation of the station.\n- E: magnetic → true, add; W: subtract.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.03.02.01",
+        "061.04.03.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.01, 061.04.03.02.02"
+    },
+    {
+      "concept_id": "ATPL_061_111_C06",
+      "title": "Porter un relèvement de NDB",
+      "title_en": "Plotting an NDB bearing",
+      "content": "Avec un VOR, c’est la station qui mesure l’angle. Avec un NDB, c’est l’**avion** : tout le calcul change de place.\n\n### Du cadran au relèvement vrai\nLe radiocompas (ADF) donne le **gisement** (RB, relative bearing), angle compté depuis le nez.\n\n1. **QDM = cap magnétique + gisement** : relèvement magnétique de la station vue de l’avion.\n2. **QUJ**, relèvement vrai : corriger de la déclinaison **à la position de l’avion**, là où le compas travaille.\n3. Inverser de 180° : direction de l’avion **vu de la station**. C’est elle que l’on trace, depuis le NDB, dont la position est connue.\n\nExemple : cap 040°, gisement 030°, déclinaison 5° W. QDM 070°, relèvement vrai 065°, ligne tracée depuis la station au 245°.\n\n### La correction de convergence\nL’onde suit un grand cercle, mesuré par rapport au méridien **de l’avion**. Si l’on place le rapporteur sur le méridien **de la station**, et que les deux méridiens ne sont pas parallèles sur la carte, il faut corriger de la **convergence** entre eux.\n\nSur une carte de Lambert, on fait changer la route comme en volant de l’avion à la station : dans l’hémisphère nord, **ajouter** la convergence si la station est à l’est de l’avion, la **retrancher** si elle est à l’ouest ; l’inverse au sud. Puis on ajoute 180°.\n\nExemple, hémisphère nord, n = 0,8 : station à l’est de l’avion, 5° de longitude plus loin, relèvement vrai 060°. Convergence 5 × 0,8 = 4°. À la station : 060 + 4 = 064°, ligne tracée au 244°.\n\nAutre méthode : dessiner par la station une parallèle au méridien de l’avion et tracer depuis elle l’inverse du relèvement, sans autre correction.\n\nÀ courte distance, l’écart est d’un ou deux degrés, moins que l’erreur de l’ADF : on le néglige. Un relèvement VOR, mesuré **à la station**, n’a pas besoin de cette correction sur une carte de Lambert.\n\n**À retenir**\n\n- NDB : déclinaison à l’avion. VOR : déclinaison à la station.\n- QDM = cap magnétique + gisement, puis vrai, puis ± 180°.\n- Loin de la station : convergence entière sur Lambert.",
+      "content_en": "With a VOR, the station measures the angle. With an NDB, the **aircraft** does: the whole calculation moves.\n\n### From the dial to the true bearing\nThe automatic direction finder (ADF) gives the **relative bearing** (RB), an angle counted from the nose.\n\n1. **QDM = magnetic heading + relative bearing**: magnetic bearing of the station seen from the aircraft.\n2. **QUJ**, true bearing: correct with the variation **at the aircraft position**, where the compass is working.\n3. Reverse by 180°: direction of the aircraft **seen from the station**. This is the one to draw, from the NDB, whose position is known.\n\nExample: heading 040°, relative bearing 030°, variation 5° W. QDM 070°, true bearing 065°, line drawn from the station on 245°.\n\n### The convergence correction\nThe radio wave follows a great circle, measured from the meridian **of the aircraft**. If the protractor is placed on the meridian **of the station**, and the two meridians are not parallel on the chart, a correction for the **convergence** between them is needed.\n\nOn a Lambert chart, the bearing is changed as the track would when flying from the aircraft to the station: in the northern hemisphere, **add** the convergence if the station is east of the aircraft, **subtract** it if it is west; the opposite in the south. Then add 180°.\n\nExample, northern hemisphere, n = 0.8: station east of the aircraft, 5° of longitude further, true bearing 060°. Convergence 5 × 0.8 = 4°. At the station: 060 + 4 = 064°, line drawn on 244°.\n\nAnother method: draw through the station a line parallel to the aircraft’s meridian and plot the reciprocal of the bearing from it, with no other correction.\n\nAt short range the difference is one or two degrees, less than the ADF error: it is neglected. A VOR bearing, measured **at the station**, does not need this correction on a Lambert chart.\n\n**Key points**\n\n- NDB: variation at the aircraft. VOR: variation at the station.\n- QDM = magnetic heading + relative bearing, then true, then ± 180°.\n- Far from the station: the whole convergence on a Lambert chart.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.03.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_111_C01",
+      "concept_title": "Ce que l’on exige d’une carte aéronautique",
+      "level": 1,
+      "question": "Quelles sont les deux conditions pour qu’une projection soit conforme ?",
+      "question_en": "What are the two conditions for a projection to be conformal?",
+      "options": [
+        "Méridiens parallèles entre eux ; échelle égale en tous sens autour d’un point",
+        "Méridiens parallèles entre eux ; surfaces égales en tous les points de la feuille",
+        "Méridiens et parallèles à angle droit ; échelle égale en tous sens autour d’un point",
+        "Méridiens et parallèles à angle droit ; échelle égale en tous les points de la feuille"
+      ],
+      "options_en": [
+        "Meridians parallel to each other; scale equal in all directions around a point",
+        "Meridians parallel to each other; areas equal at all points of the sheet",
+        "Meridians and parallels at right angles; scale equal in all directions around a point",
+        "Meridians and parallels at right angles; scale equal at all points of the sheet"
+      ],
+      "correct_answer": "Méridiens et parallèles à angle droit ; échelle égale en tous sens autour d’un point",
+      "explanation": "Pour conserver les angles, le quadrillage doit être à angle droit et l’échelle la même dans toutes les directions en un point donné. Une échelle identique sur toute la feuille est impossible pour une sphère mise à plat. Des méridiens parallèles entre eux ne concernent que la projection cylindrique : la carte de Lambert est conforme avec des méridiens convergents. Garder les surfaces est une autre qualité, incompatible avec la conformité.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "To preserve angles, the graticule must be at right angles and the scale the same in all directions at a given point. A scale identical over the whole sheet is impossible for a flattened sphere. Meridians parallel to each other only concern the cylindrical projection: the Lambert chart is conformal with converging meridians. Preserving areas is another quality, incompatible with conformality.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C01",
+      "concept_title": "Ce que l’on exige d’une carte aéronautique",
+      "level": 1,
+      "question": "Quelle projection l’Annexe 4 de l’OACI recommande-t-elle pour la carte de croisière ?",
+      "question_en": "Which projection does ICAO Annex 4 recommend for the en-route chart?",
+      "options": [
+        "À surfaces égales, où une droite représente à peu près un grand cercle",
+        "À méridiens parallèles, où une droite représente à peu près une loxodromie",
+        "Conforme, où une droite représente à peu près une loxodromie",
+        "Conforme, où une droite représente à peu près un grand cercle"
+      ],
+      "options_en": [
+        "Equal-area, on which a straight line approximates a great circle",
+        "With parallel meridians, on which a straight line approximates a rhumb line",
+        "Conformal, on which a straight line approximates a rhumb line",
+        "Conformal, on which a straight line approximates a great circle"
+      ],
+      "correct_answer": "Conforme, où une droite représente à peu près un grand cercle",
+      "explanation": "L’Annexe 4 (7.4.1) recommande une projection conforme où l’orthodromie, c’est-à-dire le grand cercle, correspond sensiblement à une droite : les angles sont exacts et les liaisons directes se tracent à la règle. Une droite qui représente une loxodromie décrit la carte de Mercator, à méridiens parallèles. Une projection à surfaces égales déforme les angles : on ne pourrait pas y mesurer une route.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Annex 4 (7.4.1) recommends a conformal projection on which a straight line approximates a great circle: angles are correct and direct routes are drawn with a ruler. A straight line representing a rhumb line describes the Mercator chart, with parallel meridians. An equal-area projection distorts angles: a track could not be measured on it.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      ],
+      "regulatory_reference": "Annexe 4, 7.4.1"
+    },
+    {
+      "concept_id": "ATPL_061_111_C02",
+      "concept_title": "Constante du cône et convergence de la carte",
+      "level": 2,
+      "question": "Le parallèle d’origine d’une carte conique conforme est 52° N. La constante du cône est proche de :",
+      "question_en": "The parallel of origin of a conformal conical chart is 52° N. The constant of the cone is close to:",
+      "options": [
+        "0,39",
+        "0,79",
+        "0,62",
+        "0,58"
+      ],
+      "options_en": [
+        "0.39",
+        "0.79",
+        "0.62",
+        "0.58"
+      ],
+      "correct_answer": "0,79",
+      "explanation": "La constante du cône est le sinus du parallèle d’origine : sin 52° = 0,788. Le cosinus donne 0,62 : il sert aux distances est-ouest, pas à la convergence. La proportion 52 / 90 donne 0,58, mais le sinus n’est pas proportionnel à l’angle. Prendre la moitié du sinus, 0,39, confond convergence et angle de conversion.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "The constant of the cone is the sine of the parallel of origin: sin 52° = 0.788. The cosine gives 0.62: it serves for east-west distances, not for convergence. The proportion 52 / 90 gives 0.58, but the sine is not proportional to the angle. Taking half the sine, 0.39, confuses convergence with conversion angle.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sin(radians(52))",
+        "value": 0.79,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C02",
+      "concept_title": "Constante du cône et convergence de la carte",
+      "level": 2,
+      "question": "Sur une carte de Lambert, où la convergence de la carte est-elle égale à la convergence terrestre ?",
+      "question_en": "On a Lambert chart, where is chart convergence equal to Earth convergence?",
+      "options": [
+        "Sur toute la feuille",
+        "Au pôle de l’hémisphère",
+        "Au parallèle d’origine",
+        "Aux deux parallèles standard"
+      ],
+      "options_en": [
+        "Over the whole sheet",
+        "At the pole of the hemisphere",
+        "At the parallel of origin",
+        "At the two standard parallels"
+      ],
+      "correct_answer": "Au parallèle d’origine",
+      "explanation": "La convergence de la carte vaut longitude × sin (parallèle d’origine), partout la même ; celle de la Terre vaut longitude × sin (latitude du lieu). Elles sont égales là où la latitude est celle du parallèle d’origine. Aux deux parallèles standard, c’est l’échelle qui est exacte, pas la convergence. Au pôle, la convergence terrestre est la différence de longitude entière, supérieure à celle de la carte. Une égalité sur toute la feuille supposerait une convergence terrestre indépendante de la latitude.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Chart convergence is longitude × sin (parallel of origin), the same everywhere; that of the Earth is longitude × sin (local latitude). They are equal where the latitude is that of the parallel of origin. At the two standard parallels it is the scale that is correct, not the convergence. At the pole, Earth convergence is the whole difference of longitude, greater than that of the chart. Equality over the whole sheet would require an Earth convergence independent of latitude.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C02",
+      "concept_title": "Constante du cône et convergence de la carte",
+      "level": 3,
+      "question": "Le parallèle d’origine d’une carte de Lambert est 50° N. Deux points sont à 60° N, séparés de 20° de longitude. Quelles sont, dans l’ordre, la convergence de la carte et la convergence terrestre entre ces points ?",
+      "question_en": "The parallel of origin of a Lambert chart is 50° N. Two points are at 60° N, 20° of longitude apart. What are, in this order, the chart convergence and the Earth convergence between these points?",
+      "options": [
+        "15° et 10°",
+        "15° et 17°",
+        "13° et 10°",
+        "17° et 15°"
+      ],
+      "options_en": [
+        "15° and 10°",
+        "15° and 17°",
+        "13° and 10°",
+        "17° and 15°"
+      ],
+      "correct_answer": "15° et 17°",
+      "explanation": "Carte : 20 × sin 50° = 15,3°, quelle que soit la latitude des points. Terre : 20 × sin 60° = 17,3°. Les points sont plus près du pôle que le parallèle d’origine, la carte converge donc un peu moins que la Terre, et le grand cercle y est légèrement courbé. Échanger les deux latitudes donne l’ordre inverse. Prendre le cosinus mène à 10° pour la Terre, et à 13° pour la carte.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Chart: 20 × sin 50° = 15.3°, whatever the latitude of the points. Earth: 20 × sin 60° = 17.3°. The points are closer to the pole than the parallel of origin, so the chart converges a little less than the Earth, and the great circle is slightly curved on it. Swapping the two latitudes gives the reverse order. Using the cosine leads to 10° for the Earth, and to 13° for the chart.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.02.01",
+        "061.04.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.02.01, 061.04.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "20*sin(radians(50))",
+        "value": 15,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "concept_title": "L’échelle : la lire et la calculer",
+      "level": 2,
+      "question": "Une carte au 1/500 000 est photocopiée avec une réduction de 10 %. Quelle indication d’échelle reste juste sur la copie ?",
+      "question_en": "A 1:500 000 chart is photocopied with a 10 % reduction. Which indication of scale remains correct on the copy?",
+      "options": [
+        "La fraction 1/500 000, car elle n’a pas d’unité",
+        "La phrase « 1 cm pour 5 km », car elle donne ses unités",
+        "Le trait gradué en milles, car il est réduit avec le dessin",
+        "La fraction et la phrase, car elles disent la même chose"
+      ],
+      "options_en": [
+        "The fraction 1:500 000, since it has no unit",
+        "The statement “1 cm to 5 km”, since it gives its units",
+        "The line graduated in miles, since it is reduced with the drawing",
+        "The fraction and the statement, since they say the same thing"
+      ],
+      "correct_answer": "Le trait gradué en milles, car il est réduit avec le dessin",
+      "explanation": "L’échelle graphique, ce trait gradué, est réduite de 10 % comme le reste de la feuille : un écartement mesuré au compas à pointes s’y reporte toujours correctement. Sur la copie, 1 cm représente 5 / 0,9 = 5,6 km : la phrase est fausse, et l’échelle vraie n’est plus 1/500 000 mais environ 1/556 000. L’absence d’unité de la fraction ne la protège pas.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "The graduated scale line is reduced by 10 % like the rest of the sheet: a spacing taken with dividers is still transferred correctly onto it. On the copy, 1 cm represents 5 / 0.9 = 5.6 km: the statement is wrong, and the true scale is no longer 1:500 000 but about 1:556 000. The absence of a unit does not protect the fraction.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "concept_title": "L’échelle : la lire et la calculer",
+      "level": 2,
+      "question": "Sur une carte en route, 1 pouce représente 20 NM. Deux balises y sont séparées de 8,5 cm. Leur distance est proche de :",
+      "question_en": "On an en-route chart, 1 inch represents 20 NM. Two beacons are 8.5 cm apart on it. Their distance is close to:",
+      "options": [
+        "432 NM",
+        "77 NM",
+        "170 NM",
+        "67 NM"
+      ],
+      "options_en": [
+        "432 NM",
+        "77 NM",
+        "170 NM",
+        "67 NM"
+      ],
+      "correct_answer": "67 NM",
+      "explanation": "Un pouce vaut 2,54 cm : 8,5 / 2,54 = 3,35 pouces, et 3,35 × 20 = 67 NM. Traiter les centimètres comme des pouces donne 170 NM. Multiplier par 2,54 au lieu de diviser mène à 432 NM. La valeur 77 est cette même distance en milles terrestres, 67 × 1,151.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "One inch is 2.54 cm: 8.5 / 2.54 = 3.35 inches, and 3.35 × 20 = 67 NM. Treating the centimetres as inches gives 170 NM. Multiplying by 2.54 instead of dividing leads to 432 NM. The value 77 is this same distance in statute miles, 67 × 1.151.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "8.5/2.54*20",
+        "value": 67,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "concept_title": "L’échelle : la lire et la calculer",
+      "level": 2,
+      "question": "Deux aérodromes distants de 81 NM sont séparés de 12 cm sur une carte. Son échelle est proche de :",
+      "question_en": "Two aerodromes 81 NM apart are 12 cm apart on a chart. Its scale is close to:",
+      "options": [
+        "1/1 250 000",
+        "1/1 090 000",
+        "1/364 000",
+        "1/675 000"
+      ],
+      "options_en": [
+        "1:1,250,000",
+        "1:1,090,000",
+        "1:364,000",
+        "1:675,000"
+      ],
+      "correct_answer": "1/1 250 000",
+      "explanation": "La distance en centimètres : 81 × 185 200 = 15 000 000 cm. Échelle : 15 000 000 / 12 = 1 250 000. Prendre les milles marins pour des kilomètres donne 1/675 000. Diviser par 1,852 au lieu de multiplier mène à 1/364 000. Employer le mille terrestre, 1,609 km, conduit à 1/1 090 000.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "The distance in centimetres: 81 × 185,200 = 15,000,000 cm. Scale: 15,000,000 / 12 = 1,250,000. Taking nautical miles for kilometres gives 1:675,000. Dividing by 1.852 instead of multiplying leads to 1:364,000. Using the statute mile, 1.609 km, leads to 1:1,090,000.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "81*185200/12",
+        "value": 1250000,
+        "tol": 1000
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "concept_title": "L’échelle : la lire et la calculer",
+      "level": 3,
+      "question": "Sur une carte dont l’échelle est effacée, les parallèles 52° N et 54° N sont séparés de 12 cm. Au milieu, deux points sont à 7,5 cm l’un de l’autre. Leur distance est proche de :",
+      "question_en": "On a chart whose scale has been erased, the parallels 52° N and 54° N are 12 cm apart. Midway between them, two points are 7.5 cm apart. Their distance is close to:",
+      "options": [
+        "38 NM",
+        "139 NM",
+        "75 NM",
+        "45 NM"
+      ],
+      "options_en": [
+        "38 NM",
+        "139 NM",
+        "75 NM",
+        "45 NM"
+      ],
+      "correct_answer": "75 NM",
+      "explanation": "Deux degrés de latitude valent 120 NM : 1 cm représente 10 NM, et 7,5 cm représentent 75 NM, quelle que soit la direction. Compter 60 NM pour les 12 cm donne 38 NM. Appliquer le cosinus de 53° aux 120 NM, comme pour des degrés de longitude, donne 45 NM. La valeur 139 est la distance en kilomètres.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Two degrees of latitude are 120 NM: 1 cm represents 10 NM, and 7.5 cm represent 75 NM, whatever the direction. Counting 60 NM for the 12 cm gives 38 NM. Applying the cosine of 53° to the 120 NM, as for degrees of longitude, gives 45 NM. The value 139 is the distance in kilometres.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "120/12*7.5",
+        "value": 75,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C03",
+      "concept_title": "L’échelle : la lire et la calculer",
+      "level": 3,
+      "question": "Un avion vole à 360 kt de vitesse sol. Quelle longueur sa trajectoire occupe-t-elle en 5 min sur une carte au 1/2 000 000 ?",
+      "question_en": "An aircraft flies at a ground speed of 360 kt. What length does its path cover in 5 min on a 1:2 000 000 chart?",
+      "options": [
+        "2,8 cm",
+        "5,6 cm",
+        "1,5 cm",
+        "0,8 cm"
+      ],
+      "options_en": [
+        "2.8 cm",
+        "5.6 cm",
+        "1.5 cm",
+        "0.8 cm"
+      ],
+      "correct_answer": "2,8 cm",
+      "explanation": "En 5 min : 360 × 5 / 60 = 30 NM, soit 55,6 km. Au 1/2 000 000, 1 cm représente 20 km : 55,6 / 20 = 2,8 cm. Lire l’échelle comme 1/1 000 000 donne 5,6 cm. Traiter 30 NM comme 30 km donne 1,5 cm. Diviser par 1,852 au lieu de multiplier mène à 0,8 cm.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "In 5 min: 360 × 5 / 60 = 30 NM, that is 55.6 km. At 1:2 000 000, 1 cm represents 20 km: 55.6 / 20 = 2.8 cm. Reading the scale as 1:1 000 000 gives 5.6 cm. Treating 30 NM as 30 km gives 1.5 cm. Dividing by 1.852 instead of multiplying leads to 0.8 cm.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "360*5/60*1.852/20",
+        "value": 2.8,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C04",
+      "concept_title": "Les signes conventionnels de l’Annexe 4",
+      "level": 1,
+      "question": "Sur la carte en route en annexe, quelle aide radio permet de connaître à la fois le radial et la distance de la station ?\n\n![Annexe : carte en route avec cinq points P, Q, R, S et T](/illustrations/quiz-pro-061-111-f2.svg)",
+      "question_en": "On the en-route chart in the appendix, which radio aid gives both the radial and the distance from the station?\n\n![Appendix: en-route chart with five points P, Q, R, S and T](/illustrations/en/quiz-pro-061-111-f2.svg)",
+      "options": [
+        "S",
+        "R",
+        "Q",
+        "P"
+      ],
+      "options_en": [
+        "S",
+        "R",
+        "Q",
+        "P"
+      ],
+      "correct_answer": "P",
+      "explanation": "Il faut un VOR pour le radial et un DME pour la distance : le signe est un hexagone placé dans un rectangle, en P. L’hexagone seul, en Q, est un VOR sans DME. Le point entouré de cercles pointillés, en R, est un NDB, qui ne donne qu’une direction. Le triangle, en S, est un point de compte rendu : il n’émet rien.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "A VOR is needed for the radial and a DME for the distance: the symbol is a hexagon placed inside a rectangle, at P. The hexagon alone, at Q, is a VOR without DME. The dot surrounded by dotted circles, at R, is an NDB, which only gives a direction. The triangle, at S, is a reporting point: it transmits nothing.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      ],
+      "regulatory_reference": "Annexe 4, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_061_111_C04",
+      "concept_title": "Les signes conventionnels de l’Annexe 4",
+      "level": 2,
+      "question": "Se reporter à la carte en route en annexe. À quel point l’équipage doit-il rendre compte de sa position même si le contrôle ne le demande pas ?\n\n![Annexe : carte en route avec cinq points P, Q, R, S et T](/illustrations/quiz-pro-061-111-f2.svg)",
+      "question_en": "Refer to the en-route chart in the appendix. At which point must the crew report its position even if air traffic control does not ask for it?\n\n![Appendix: en-route chart with five points P, Q, R, S and T](/illustrations/en/quiz-pro-061-111-f2.svg)",
+      "options": [
+        "Q",
+        "R",
+        "T",
+        "S"
+      ],
+      "options_en": [
+        "Q",
+        "R",
+        "T",
+        "S"
+      ],
+      "correct_answer": "T",
+      "explanation": "Un triangle plein marque un point de compte rendu obligatoire : c’est T. Le triangle vide, en S, est un point de compte rendu sur demande : l’équipage n’y rend compte que si le contrôle le demande. Q est un VOR et R un NDB, dessinés sans indication de compte rendu.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "A solid triangle marks a compulsory reporting point: it is T. The hollow triangle, at S, is an on-request reporting point: the crew only reports there if air traffic control asks for it. Q is a VOR and R an NDB, drawn without any reporting indication.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      ],
+      "regulatory_reference": "Annexe 4, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_061_111_C04",
+      "concept_title": "Les signes conventionnels de l’Annexe 4",
+      "level": 2,
+      "question": "Sur une carte dont les altitudes sont en pieds, un obstacle est accompagné de « 1 245 (420) ». Quelle est l’altitude du sol à son pied ?",
+      "question_en": "On a chart with elevations in feet, an obstacle is marked “1,245 (420)”. What is the elevation of the ground at its base?",
+      "options": [
+        "1 245 ft",
+        "420 ft",
+        "1 665 ft",
+        "825 ft"
+      ],
+      "options_en": [
+        "1,245 ft",
+        "420 ft",
+        "1,665 ft",
+        "825 ft"
+      ],
+      "correct_answer": "825 ft",
+      "explanation": "Le premier nombre est l’altitude du sommet, le nombre entre parenthèses la hauteur au-dessus du sol. Le sol est donc à 1 245 − 420 = 825 ft. Prendre 420 ft pour l’altitude du sol, ou 1 245 ft pour celle du pied, inverse le sens des deux nombres. Les additionner donne 1 665 ft.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "The first number is the elevation of the top, the number in brackets the height above the ground. The ground is therefore at 1,245 − 420 = 825 ft. Taking 420 ft as the elevation of the ground, or 1,245 ft as that of the base, reverses the meaning of the two numbers. Adding them gives 1,665 ft.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      ],
+      "regulatory_reference": "Annexe 4, appendice 2",
+      "check": {
+        "expr": "1245-420",
+        "value": 825,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "concept_title": "Mesurer une route, porter un point VOR/DME",
+      "level": 2,
+      "question": "Sur l’extrait de carte en annexe, quelles sont la route vraie et la distance de P à Q ?\n\n![Annexe : extrait de carte avec deux points P et Q](/illustrations/quiz-pro-061-111-f1.svg)",
+      "question_en": "On the chart extract in the appendix, what are the true track and distance from P to Q?\n\n![Appendix: chart extract with two points P and Q](/illustrations/en/quiz-pro-061-111-f1.svg)",
+      "options": [
+        "076° et 124 NM",
+        "062° et 65 NM",
+        "062° et 136 NM",
+        "076° et 65 NM"
+      ],
+      "options_en": [
+        "076° and 124 NM",
+        "062° and 65 NM",
+        "062° and 136 NM",
+        "076° and 65 NM"
+      ],
+      "correct_answer": "062° et 65 NM",
+      "explanation": "De P à Q : 30′ de latitude, soit 30 NM vers le nord, et 2° de longitude, soit 120 × cos 61,6° = 57 NM vers l’est. Tangente de la route = 57 / 30, donc 062° ; distance = 65 NM. Compter chaque minute de longitude pour 1 NM donne 076° et 124 NM. Reporter l’écartement sur l’échelle des longitudes, en bas de la carte, donne 136 au lieu de 65.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "From P to Q: 30′ of latitude, that is 30 NM northwards, and 2° of longitude, that is 120 × cos 61.6° = 57 NM eastwards. Tangent of the track = 57 / 30, so 062°; distance = 65 NM. Counting each minute of longitude as 1 NM gives 076° and 124 NM. Transferring the spacing to the longitude scale, at the bottom of the chart, gives 136 instead of 65.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(atan2(120*cos(radians(61.58)),30))",
+        "value": 62,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "concept_title": "Mesurer une route, porter un point VOR/DME",
+      "level": 2,
+      "question": "Sur la carte de croisière IFR en annexe, un avion vole de S vers P. Quelle route magnétique suit-il, et sur quelle distance ?\n\n![Annexe : carte en route avec cinq points P, Q, R, S et T](/illustrations/quiz-pro-061-111-f2.svg)",
+      "question_en": "On the IFR en-route chart in the appendix, an aircraft flies from S to P. Which magnetic track does it follow, and over what distance?\n\n![Appendix: en-route chart with five points P, Q, R, S and T](/illustrations/en/quiz-pro-061-111-f2.svg)",
+      "options": [
+        "291°, sur 96 NM",
+        "111°, sur 78 NM",
+        "111°, sur 96 NM",
+        "291°, sur 78 NM"
+      ],
+      "options_en": [
+        "291°, over 96 NM",
+        "111°, over 78 NM",
+        "111°, over 96 NM",
+        "291°, over 78 NM"
+      ],
+      "correct_answer": "291°, sur 96 NM",
+      "explanation": "Le tronçon entre P et S porte la distance 96 NM. Chaque extrémité porte la route magnétique qui s’éloigne de ce point : près de S, on lit 291°, vers l’ouest-nord-ouest, ce que le dessin confirme. La valeur 111°, écrite près de P, est la route de P vers S. La distance de 78 NM est celle d’un autre tronçon, entre S et Q.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "The leg between P and S carries the distance 96 NM. Each end carries the magnetic track leading away from that point: near S you read 291°, towards the west-north-west, which the drawing confirms. The value 111°, written near P, is the track from P to S. The distance of 78 NM is that of another leg, between S and Q.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "concept_title": "Mesurer une route, porter un point VOR/DME",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe, nord vrai en haut. Un avion se trouve sur le radial 110° du VOR V, à 24 NM au sol. La déclinaison à la station est de 15° W. À quel point se trouve-t-il ?\n\n![Annexe : carte avec un VOR V et quatre points P, Q, R et S](/illustrations/quiz-pro-061-111-f3.svg)",
+      "question_en": "Refer to the chart in the appendix, true north at the top. An aircraft is on radial 110° of VOR V, at a ground distance of 24 NM. The variation at the station is 15° W. At which point is it?\n\n![Appendix: chart with a VOR V and four points P, Q, R and S](/illustrations/en/quiz-pro-061-111-f3.svg)",
+      "options": [
+        "Q",
+        "R",
+        "P",
+        "S"
+      ],
+      "options_en": [
+        "Q",
+        "R",
+        "P",
+        "S"
+      ],
+      "correct_answer": "Q",
+      "explanation": "Un radial est magnétique et part de la station. Déclinaison W : vrai = 110 − 15 = 095°, donc un peu au sud de l’est, à 24 NM : c’est Q. Tracer 110° sans correction conduit à R. Ajouter la déclinaison donne 125°, le point P. Le point S est sur la direction inverse, 275°, comme si le radial était dirigé vers la station.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "A radial is magnetic and starts from the station. W variation: true = 110 − 15 = 095°, so slightly south of east, at 24 NM: it is Q. Plotting 110° without correction leads to R. Adding the variation gives 125°, point P. Point S lies on the reciprocal direction, 275°, as if the radial pointed towards the station.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "concept_title": "Mesurer une route, porter un point VOR/DME",
+      "level": 3,
+      "question": "Se reporter à la carte en annexe, nord vrai en haut. Au même instant, l’avion est sur le radial 040° du VOR V et sur le radial 310° du VOR W. La déclinaison est de 10° E. À quel point se trouve-t-il ?\n\n![Annexe : carte avec deux VOR V et W et quatre points P, Q, R et S](/illustrations/quiz-pro-061-111-f4.svg)",
+      "question_en": "Refer to the chart in the appendix, true north at the top. At the same moment, the aircraft is on radial 040° of VOR V and on radial 310° of VOR W. The variation is 10° E. At which point is it?\n\n![Appendix: chart with two VORs V and W and four points P, Q, R and S](/illustrations/en/quiz-pro-061-111-f4.svg)",
+      "options": [
+        "P",
+        "S",
+        "Q",
+        "R"
+      ],
+      "options_en": [
+        "P",
+        "S",
+        "Q",
+        "R"
+      ],
+      "correct_answer": "R",
+      "explanation": "Déclinaison E : vrai = magnétique + 10. Depuis V, on trace 050° ; depuis W, 320°. Les deux lignes se croisent en R. Tracer 040° et 310° sans correction conduit à Q. Retrancher la déclinaison, 030° et 300°, conduit à P. Corriger le seul radial de V, 050° et 310°, conduit à S.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "E variation: true = magnetic + 10. From V, 050° is drawn; from W, 320°. The two lines cross at R. Drawing 040° and 310° without correction leads to Q. Subtracting the variation, 030° and 300°, leads to P. Correcting only the radial of V, 050° and 310°, leads to S.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C05",
+      "concept_title": "Mesurer une route, porter un point VOR/DME",
+      "level": 3,
+      "question": "Un VOR/DME est situé à 50°00′ N 005°00′ E ; la déclinaison y est de 4° W. Un avion est sur le radial 094°, à 60 NM au sol. Quelle est sa position ?",
+      "question_en": "A VOR/DME is located at 50°00′ N 005°00′ E; the variation there is 4° W. An aircraft is on radial 094°, at 60 NM ground distance. What is its position?",
+      "options": [
+        "50°00′ N 005°39′ E",
+        "50°00′ N 006°33′ E",
+        "49°52′ N 006°32′ E",
+        "50°00′ N 006°00′ E"
+      ],
+      "options_en": [
+        "50°00′ N 005°39′ E",
+        "50°00′ N 006°33′ E",
+        "49°52′ N 006°32′ E",
+        "50°00′ N 006°00′ E"
+      ],
+      "correct_answer": "50°00′ N 006°33′ E",
+      "explanation": "Radial 094°, déclinaison W : direction vraie 094 − 4 = 090°. L’avion est plein est, à la même latitude. Longitude : 60 / cos 50° = 93′, soit 1°33′ : 006°33′ E. Compter 60 NM pour 60′ donne 006°00′ E. Multiplier par le cosinus au lieu de diviser donne 39′, donc 005°39′ E. Ajouter la déclinaison mène au 098° vrai, 8′ plus au sud.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Radial 094°, W variation: true direction 094 − 4 = 090°. The aircraft is due east, at the same latitude. Longitude: 60 / cos 50° = 93′, that is 1°33′: 006°33′ E. Counting 60 NM as 60′ gives 006°00′ E. Multiplying by the cosine instead of dividing gives 39′, hence 005°39′ E. Adding the variation leads to 098° true, 8′ further south.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_111_C06",
+      "concept_title": "Porter un relèvement de NDB",
+      "level": 2,
+      "question": "Un avion au cap magnétique 130° relève un NDB au gisement 285°. La déclinaison est de 12° E à l’avion et de 8° E à la station. La convergence est négligeable. Quelle direction vraie trace-t-on à partir du NDB ?",
+      "question_en": "An aircraft on magnetic heading 130° takes a relative bearing of 285° on an NDB. The variation is 12° E at the aircraft and 8° E at the station. Convergence is negligible. Which true direction is plotted from the NDB?",
+      "options": [
+        "247°",
+        "243°",
+        "067°",
+        "063°"
+      ],
+      "options_en": [
+        "247°",
+        "243°",
+        "067°",
+        "063°"
+      ],
+      "correct_answer": "247°",
+      "explanation": "QDM = 130 + 285 = 415, soit 055°. L’angle est mesuré par l’avion : on prend sa déclinaison, 12° E, d’où un relèvement vrai de 067°. Depuis la station, l’inverse : 247°. Employer la déclinaison de la station, 8° E, donne 063°, puis 243°. Oublier d’inverser laisse 067°, direction de la station vue de l’avion, ou 063° si l’on commet les deux erreurs.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "QDM = 130 + 285 = 415, that is 055°. The angle is measured by the aircraft: its variation is used, 12° E, giving a true bearing of 067°. From the station, the reciprocal: 247°. Using the variation of the station, 8° E, gives 063°, then 243°. Forgetting to reverse leaves 067°, the direction of the station seen from the aircraft, or 063° if both errors are made.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "130+285-360+12+180",
+        "value": 247,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_111_C06",
+      "concept_title": "Porter un relèvement de NDB",
+      "level": 3,
+      "question": "Dans l’hémisphère nord, un avion relève un puissant NDB au 285° vrai. La station est 12° de longitude plus à l’ouest. La constante du cône de la carte de Lambert est 0,75. Quelle direction trace-t-on à partir de la station, par rapport à son propre méridien ?",
+      "question_en": "In the northern hemisphere, an aircraft takes a true bearing of 285° on a powerful NDB. The station is 12° of longitude further west. The constant of the cone of the Lambert chart is 0.75. Which direction is plotted from the station, relative to its own meridian?",
+      "options": [
+        "101°",
+        "096°",
+        "114°",
+        "105°"
+      ],
+      "options_en": [
+        "101°",
+        "096°",
+        "114°",
+        "105°"
+      ],
+      "correct_answer": "096°",
+      "explanation": "Convergence de la carte : 12 × 0,75 = 9°. En allant de l’avion vers la station, donc vers l’ouest dans l’hémisphère nord, la route d’une droite diminue : 285 − 9 = 276° au méridien de la station. L’inverse est 096°. Négliger la convergence donne 105°. L’ajouter donne 114°. N’en prendre que la moitié, comme sur une carte de Mercator, conduit à 101°.\n\n![Une carte de Lambert avec un quadrillage, une route droite, un rapporteur au milieu et un compas à pointes sèches sur l’échelle des latitudes.](/illustrations/pro-061-111.svg)",
+      "explanation_en": "Chart convergence: 12 × 0.75 = 9°. Going from the aircraft to the station, hence westwards in the northern hemisphere, the track of a straight line decreases: 285 − 9 = 276° at the meridian of the station. The reciprocal is 096°. Neglecting convergence gives 105°. Adding it gives 114°. Taking only half, as on a Mercator chart, leads to 101°.\n\n![A Lambert chart with its graticule, a straight route, a protractor at the middle and dividers on the latitude scale.](/illustrations/en/pro-061-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.03.02.03",
+        "061.04.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.03.02.03, 061.04.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "285-12*0.75-180",
+        "value": 96,
+        "tol": 0.1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-111-f1.svg",
+      "alt": "Annexe : extrait de carte avec deux points P et Q",
+      "alt_en": "Appendix: chart extract with two points P and Q",
+      "kind": "grid",
+      "params": {
+        "lat": [
+          61,
+          62.25
+        ],
+        "lon": [
+          4.5,
+          7.5
+        ],
+        "points": {
+          "P": [
+            61.333333333333336,
+            5
+          ],
+          "Q": [
+            61.833333333333336,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-111-f2.svg",
+      "alt": "Annexe : carte en route avec cinq points P, Q, R, S et T",
+      "alt_en": "Appendix: en-route chart with five points P, Q, R, S and T",
+      "kind": "enroute",
+      "params": {
+        "points": [
+          {
+            "id": "P",
+            "type": "vordme",
+            "x": 8,
+            "y": 14,
+            "freq": "113.40",
+            "ident": "PRL"
+          },
+          {
+            "id": "S",
+            "type": "wpt",
+            "x": 55.2,
+            "y": 32.1
+          },
+          {
+            "id": "Q",
+            "type": "vor",
+            "x": 92,
+            "y": 14,
+            "freq": "115.20",
+            "ident": "QVN"
+          },
+          {
+            "id": "R",
+            "type": "ndb",
+            "x": 14,
+            "y": 52,
+            "freq": "378",
+            "ident": "RMO"
+          },
+          {
+            "id": "T",
+            "type": "wpt_compulsory",
+            "x": 88,
+            "y": 50
+          }
+        ],
+        "airways": [
+          {
+            "name": "T 214",
+            "from": "P",
+            "to": "S",
+            "track": 111,
+            "dist": 96
+          },
+          {
+            "name": "T 214",
+            "from": "S",
+            "to": "Q",
+            "track": 64,
+            "dist": 78
+          },
+          {
+            "name": "M 86",
+            "from": "R",
+            "to": "S",
+            "track": 64,
+            "dist": 87
+          },
+          {
+            "name": "M 86",
+            "from": "S",
+            "to": "T",
+            "track": 119,
+            "dist": 71
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-111-f3.svg",
+      "alt": "Annexe : carte avec un VOR V et quatre points P, Q, R et S",
+      "alt_en": "Appendix: chart with a VOR V and four points P, Q, R and S",
+      "kind": "map",
+      "params": {
+        "width_nm": 100,
+        "features": [
+          {
+            "t": "vor",
+            "x": 50,
+            "y": 30,
+            "label": "V"
+          },
+          {
+            "t": "spot_height",
+            "x": 73.9,
+            "y": 27.9,
+            "label": "Q"
+          },
+          {
+            "t": "spot_height",
+            "x": 69.7,
+            "y": 16.2,
+            "label": "P"
+          },
+          {
+            "t": "spot_height",
+            "x": 72.6,
+            "y": 21.8,
+            "label": "R"
+          },
+          {
+            "t": "spot_height",
+            "x": 26.1,
+            "y": 32.1,
+            "label": "S"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-111-f4.svg",
+      "alt": "Annexe : carte avec deux VOR V et W et quatre points P, Q, R et S",
+      "alt_en": "Appendix: chart with two VORs V and W and four points P, Q, R and S",
+      "kind": "map",
+      "params": {
+        "width_nm": 100,
+        "features": [
+          {
+            "t": "vor",
+            "x": 14,
+            "y": 14,
+            "label": "V"
+          },
+          {
+            "t": "vor",
+            "x": 88,
+            "y": 17,
+            "label": "W"
+          },
+          {
+            "t": "spot_height",
+            "x": 58.9,
+            "y": 51.7,
+            "label": "R"
+          },
+          {
+            "t": "spot_height",
+            "x": 46.1,
+            "y": 52.2,
+            "label": "Q"
+          },
+          {
+            "t": "spot_height",
+            "x": 33.8,
+            "y": 48.3,
+            "label": "P"
+          },
+          {
+            "t": "spot_height",
+            "x": 52.8,
+            "y": 46.5,
+            "label": "S"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-061-111-f5.svg",
+      "alt": "Carte avec des signes conventionnels numérotés de 1 à 6 et une ligne électrique",
+      "alt_en": "Chart with conventional symbols numbered 1 to 6 and a power line",
+      "kind": "map",
+      "params": {
+        "width_nm": 40,
+        "features": [
+          {
+            "t": "vor",
+            "x": 14,
+            "y": 48,
+            "label": "1"
+          },
+          {
+            "t": "ndb",
+            "x": 40,
+            "y": 48,
+            "label": "2"
+          },
+          {
+            "t": "obstacle",
+            "x": 64,
+            "y": 48,
+            "label": "3"
+          },
+          {
+            "t": "obstacle_group",
+            "x": 84,
+            "y": 48,
+            "label": "4"
+          },
+          {
+            "t": "aerodrome",
+            "x": 14,
+            "y": 22,
+            "label": "5"
+          },
+          {
+            "t": "power_line",
+            "pts": [
+              [
+                30,
+                14
+              ],
+              [
+                38,
+                18
+              ],
+              [
+                46,
+                22
+              ],
+              [
+                54,
+                26
+              ]
+            ]
+          },
+          {
+            "t": "restricted",
+            "pts": [
+              [
+                68,
+                10
+              ],
+              [
+                90,
+                10
+              ],
+              [
+                90,
+                30
+              ],
+              [
+                68,
+                30
+              ]
+            ],
+            "label": "6"
+          }
+        ]
+      }
+    }
+  ]
+}

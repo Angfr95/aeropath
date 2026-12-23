@@ -1,0 +1,930 @@
+{
+  "metadata": {
+    "module_id": "LAPL_INS_006",
+    "program": "LAPL",
+    "subject": "Instrumentation",
+    "chapter_title": "Instruments moteur, jauges, alarmes et écrans",
+    "chapter_title_en": "Engine instruments, gauges, warnings and displays",
+    "learning_objective": "Expliquer comment les capteurs mesurent, savoir ce que vaut une jauge ou une alarme, et reconnaître sur un écran quel élément est en panne.",
+    "learning_objective_en": "Explain how sensors measure, know what a gauge or a warning is worth, and recognise on a display which element has failed.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "instrumentation"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "Lycoming — conduite et richesse du moteur",
+        "url": "https://www.lycoming.com/node/126451"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-ins-006.svg",
+      "alt": "Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.",
+      "alt_en": "Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.",
+      "title": "Sur un PFD, deux centrales se partagent l’écran",
+      "title_en": "On a PFD, two units share the screen",
+      "subtitle": "Des croix rouges sur une zone désignent la centrale en panne.",
+      "subtitle_en": "Red crosses on one area point to the unit that has failed."
+    },
+    "exam_subject": "aircraft_general",
+    "coverage_status": "partial",
+    "teaching_order": 5,
+    "derived_from": "PPL_INS_006",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_INS_006_C01",
+      "title": "Pression, température et régime",
+      "title_en": "Pressure, temperature and engine speed",
+      "content": "![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)\n\nUne jauge ne montre pas la grandeur elle-même, mais la réponse d’un capteur. Savoir comment il fonctionne aide à savoir quand le croire.\n\n### La pression\n\n- **Tube de Bourdon** : un tube courbe, fermé à un bout. L’huile sous pression tend à le **redresser**, et son extrémité libre entraîne l’aiguille. Il n’utilise pas d’électricité.\n- **Capsule anéroïde** : une capsule vide d’air, qui se déforme avec la pression absolue. Elle équipe le manomètre d’admission (MAP).\n- **Membrane souple** : plus sensible que le tube de Bourdon, elle mesure les **faibles pressions**, comme celle du carburant ou la dépression des gyroscopes.\n- **Capteur électrique** : il change la pression en signal. Sans courant, il est muet.\n\nUne pression **absolue** se compte à partir du vide (admission), une pression **relative** à partir de l’air ambiant (huile), une pression **différentielle** entre deux points (anémomètre). Moteur arrêté, le manomètre d’huile indique donc zéro, et celui d’admission la pression de l’air du jour.\n\n### La température\n\n- **Thermocouple** : deux métaux différents, soudés, produisent une petite **tension** qui augmente avec la température. Il n’a pas besoin d’alimentation et supporte une forte chaleur. Il mesure les culasses (CHT) et les gaz d’échappement (EGT).\n- **Sonde à résistance** : la **résistance** d’un fil augmente avec la température. Elle doit être alimentée. Elle mesure l’huile ou l’air extérieur.\n- **Thermomètre à bilame** : deux métaux collés se dilatent différemment ; la lame se courbe et fait tourner l’aiguille. Il fonctionne sans courant et sert souvent pour l’air extérieur.\n\n### La position\n\nUn **transmetteur de position** envoie au tableau de bord la position d’une pièce mobile, comme les volets ou le compensateur. Par exemple, la pièce déplace le curseur d’une résistance variable, et l’aiguille suit. Sans courant, l’indication est perdue.\n\n### Le régime\n\nLe **tachymètre** indique les tours par minute du moteur. Le modèle mécanique est entraîné par un câble souple. Le modèle électrique reçoit un signal d’un capteur.\n\nExemple de panne électrique totale : le tachymètre à câble et le manomètre à tube de Bourdon restent justes. La sonde à résistance, les capteurs et les jaugeurs électriques sont perdus.\n\n### Les marques du cadran\n\n| Marque | Sens |\n|---|---|\n| trait rouge | limite maximale ou minimale |\n| arc vert | utilisation normale |\n| arc jaune | décollage ou précaution |\n| arc rouge | plage restreinte à cause de vibrations excessives |\n\nUn arc rouge peut séparer deux arcs verts sur un tachymètre. Exemple : de 2 100 à 2 250 tr/min, traverser la plage sans s’y arrêter et choisir 2 050 ou 2 300 tr/min.\n\n**À retenir**\n\n- Tube de Bourdon et câble : ils fonctionnent sans courant.\n- EGT et CHT : thermocouple, qui produit sa propre tension.\n- Arc rouge : vibrations, ne pas y rester.",
+      "content_en": "![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)\n\nA gauge does not show the quantity itself, but the response of a sensor. Knowing how it works helps to know when to trust it.\n\n### Pressure\n\n- **Bourdon tube**: a curved tube, closed at one end. Oil under pressure tends to **straighten** it, and its free end drives the needle. It uses no electricity.\n- **Aneroid capsule**: a capsule emptied of air, which changes shape with absolute pressure. It is fitted in the manifold pressure gauge (MAP).\n- **Diaphragm**: more sensitive than the Bourdon tube, it measures **low pressures**, such as fuel pressure or the suction of the gyros.\n- **Electrical sensor**: it turns pressure into a signal. Without current, it is silent.\n\n**Absolute** pressure is counted from a vacuum (manifold), **gauge** pressure from the surrounding air (oil), **differential** pressure between two points (airspeed indicator). With the engine stopped, the oil gauge therefore shows zero, and the manifold gauge the air pressure of the day.\n\n### Temperature\n\n- **Thermocouple**: two different metals, welded together, produce a small **voltage** that increases with temperature. It needs no power supply and withstands great heat. It measures the cylinder heads (CHT) and the exhaust gases (EGT).\n- **Resistance probe**: the **resistance** of a wire increases with temperature. It must be powered. It measures the oil or the outside air.\n- **Bimetallic thermometer**: two bonded metals expand differently; the strip bends and turns the needle. It needs no current and is often used for the outside air.\n\n### Position\n\nA **position transmitter** sends the position of a moving part, such as the flaps or the trim, to the instrument panel. For example, the part moves the slider of a variable resistance, and the needle follows. Without current, the reading is lost.\n\n### Engine speed\n\nThe **tachometer** shows the revolutions per minute of the engine. The mechanical type is driven by a flexible cable. The electrical type receives a signal from a sensor.\n\nExample of a total electrical failure: the cable-driven tachometer and the Bourdon tube gauge remain correct. The resistance probe, the sensors and the electric fuel gauges are lost.\n\n### Markings on the dial\n\n| Marking | Meaning |\n|---|---|\n| red line | maximum or minimum limit |\n| green arc | normal operation |\n| yellow arc | take-off or caution |\n| red arc | range restricted because of excessive vibration |\n\nA red arc may separate two green arcs on a tachometer. Example: from 2,100 to 2,250 rpm, go through the range without stopping in it and choose 2,050 or 2,300 rpm.\n\n**Key points**\n\n- Bourdon tube and cable: they work without current.\n- EGT and CHT: thermocouple, which produces its own voltage.\n- Red arc: vibration, do not stay in it.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.18"
+      ],
+      "learning_objective": "Pression, température et régime",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C02",
+      "title": "Jaugeurs et débitmètre",
+      "title_en": "Fuel gauges and flow meter",
+      "content": "La panne de carburant est un accident évitable. Encore faut-il connaître les limites de ses jauges.\n\n### Mesurer la quantité\n\n- **Jaugeur à flotteur** : un flotteur suit la surface du carburant et commande l’aiguille par une résistance variable.\n- **Jaugeur capacitif** : des électrodes plongent dans le réservoir et forment un condensateur, dont le carburant est l’isolant. La **capacité** électrique augmente avec le niveau. Il n’a pas de pièce mobile.\n\n### Ce que vaut l’indication\n\nLe jaugeur est étalonné **en palier**. En montée, en descente ou en turbulence, le carburant se déplace dans le réservoir et le flotteur suit sa surface. L’aiguille bouge alors que la quantité n’a pas changé. Lire la jauge en palier stabilisé.\n\nAu **zéro**, le réservoir n’est pas vide. La règle de certification des avions légers (CS-23, amendement 4) impose que la jauge marque zéro, en palier, quand il ne reste que le **carburant inutilisable**, celui que le circuit ne peut pas fournir au moteur dans tous les cas de vol. Ce zéro porte un trait rouge.\n\nAilleurs sur le cadran, la règle demande d’indiquer la quantité utilisable, sans fixer de tolérance. Mesurer donc le carburant à la jauge à main avant le vol, puis suivre le temps et la consommation.\n\n### Le débitmètre\n\n- **À turbine** : une petite roue tourne dans le courant de carburant. Il mesure un vrai débit.\n- **À pression** : sur certains moteurs à injection, c’est un **manomètre** gradué en débit, branché avant les injecteurs. Si un injecteur se bouche en partie, la pression monte avant lui et l’instrument indique **trop**.\n\nUn **totaliseur** retranche le débit mesuré de la quantité **saisie par le pilote**. Il ne mesure pas ce que contiennent les réservoirs.\n\nExemple : 100 L saisis, 1 h à 30 L/h. Il affiche 70 L. Si les réservoirs ne contenaient que 80 L au départ, il en reste 50 L.\n\n**À retenir**\n\n- Jauge à zéro, en palier : il reste le carburant inutilisable.\n- Jauge juste en palier, trompeuse quand le carburant se déplace.\n- Totaliseur : il vaut ce que vaut la quantité saisie.",
+      "content_en": "Running out of fuel is an avoidable accident, provided that the pilot knows the limits of the gauges.\n\n### Measuring the quantity\n\n- **Float gauge**: a float follows the surface of the fuel and drives the needle through a variable resistance.\n- **Capacitance gauge**: electrodes are immersed in the tank and form a capacitor, with the fuel as its insulator. The electrical **capacitance** increases with the level. It has no moving part.\n\n### What the reading is worth\n\nThe gauge is calibrated **in level flight**. In a climb, in a descent or in turbulence, the fuel moves in the tank and the float follows its surface. The needle moves although the quantity has not changed. Read the gauge in steady level flight.\n\nAt **zero**, the tank is not empty. The certification rule for light aeroplanes (CS-23, Amendment 4) requires the gauge to read zero, in level flight, when only the **unusable fuel** is left, that is, fuel the system cannot deliver to the engine in all flight conditions. This zero carries a red line.\n\nElsewhere on the dial, the rule requires the usable quantity to be shown, without setting a tolerance. So measure the fuel with a dipstick before the flight, then keep track of time and consumption.\n\n### The flow meter\n\n- **Turbine type**: a small wheel turns in the fuel stream. It measures a real flow.\n- **Pressure type**: on some fuel-injected engines, it is a **pressure gauge** marked in units of flow, connected upstream of the injectors. If an injector is partly blocked, the pressure rises upstream of it and the instrument reads **too high**.\n\nA **totaliser** subtracts the measured flow from the quantity **entered by the pilot**. It does not measure what the tanks contain.\n\nExample: 100 L entered, 1 h at 30 L/h. It shows 70 L. If the tanks held only 80 L at departure, 50 L are left.\n\n**Key points**\n\n- Gauge at zero, in level flight: the unusable fuel is left.\n- Gauge correct in level flight, misleading when the fuel moves.\n- Totaliser: it is worth no more than the quantity entered.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.18"
+      ],
+      "learning_objective": "Jaugeurs et débitmètre",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C03",
+      "title": "Voyants et avertisseur de décrochage",
+      "title_en": "Warning lights and stall warning",
+      "content": "Un voyant ou un klaxon attire l’attention quand le pilote regarde ailleurs. Sa couleur dit s’il faut agir tout de suite.\n\n### Le code des couleurs\n\n| Couleur | Sens |\n|---|---|\n| **rouge** | alarme : danger, une action immédiate peut être nécessaire |\n| **ambre** | attention : une action pourra être nécessaire plus tard |\n| **vert** | fonctionnement sûr, par exemple train verrouillé |\n| **blanc ou bleu** | information |\n\nSur les avions équipés d’une **détection d’incendie**, un capteur de chaleur placé près du moteur allume un voyant rouge.\n\nAu départ, appuyer sur le bouton d’essai : un voyant grillé ne prévient de rien.\n\n### Voyants courants\n\n| Voyant | Signification | Réaction |\n|---|---|---|\n| pression d’huile | pression trop basse | contrôler manomètre et température ; se poser au plus tôt |\n| alternateur, tension basse | la batterie alimente seule le réseau | réarmer une fois selon le manuel, puis délester et se poser |\n| carburant bas | réserve presque épuisée | changer de réservoir, se poser |\n| démarreur, moteur lancé | démarreur resté engagé | arrêter le moteur, couper le contacteur général |\n\n### L’avertisseur de décrochage\n\nIl se déclenche avant le décrochage, avec une marge d’au moins 5 kt lors des essais de certification, et continue jusqu’à lui. Un voyant ne suffit pas : l’avertissement doit être perçu sans regarder le tableau de bord. Il réagit à l’**incidence**, pas à la vitesse : en virage serré, il sonne donc à une vitesse plus forte qu’en ligne droite.\n\n- **À palette** : une languette mobile dépasse du bord d’attaque. Quand l’incidence augmente, l’air la soulève et ferme un **contact électrique** : le klaxon sonne. Sans courant, il reste muet.\n- **À anche** : une ouverture du bord d’attaque est reliée à une anche. Près du décrochage, la dépression y **aspire de l’air**, et l’anche siffle. Il n’a pas besoin de courant.\n\nPoints faibles : palette tordue ou givrée, ouverture bouchée par un insecte. Avant le vol, soulever doucement la palette, contact général sur marche, ou vérifier que l’ouverture est propre.\n\n**À retenir**\n\n- Rouge : action immédiate possible. Ambre : action plus tard, si besoin.\n- Palette : avertisseur électrique. Anche : avertisseur sans courant.\n- Un avertisseur muet au pré-vol ne préviendra pas en vol.",
+      "content_en": "A light or a horn attracts attention when the pilot is looking elsewhere. Its colour says whether to act at once.\n\n### The colour code\n\n| Colour | Meaning |\n|---|---|\n| **red** | warning: hazard, immediate action may be needed |\n| **amber** | caution: action may be needed later |\n| **green** | safe operation, for example gear locked |\n| **white or blue** | information |\n\nOn aeroplanes fitted with **fire detection**, a heat sensor placed near the engine lights a red warning light.\n\nBefore departure, press the test button: a burnt-out light warns of nothing.\n\n### Common warning lights\n\n| Light | Meaning | Response |\n|---|---|---|\n| oil pressure | pressure too low | check the gauge and the temperature; land as soon as possible |\n| alternator, low voltage | the battery alone supplies the system | reset once as the manual directs, then shed loads and land |\n| low fuel | almost no fuel left | change tanks, land |\n| starter, engine running | starter still engaged | stop the engine, switch the master switch off |\n\n### The stall warning\n\nIt is triggered before the stall, with a margin of at least 5 kt in certification tests, and continues until the stall. A light is not enough: the warning must be perceived without looking at the instrument panel. It responds to the **angle of attack**, not to speed: in a steep turn, it therefore sounds at a higher speed than in straight flight.\n\n- **Vane type**: a small movable tab projects from the leading edge. When the angle of attack increases, the air lifts it and closes an **electrical contact**: the horn sounds. Without current, it stays silent.\n- **Reed type**: an opening in the leading edge is connected to a reed. Near the stall, the low pressure **draws air in** through it, and the reed whistles. It needs no current.\n\nWeak points: vane bent or iced up, opening blocked by an insect. Before the flight, gently lift the vane with the master switch on, or check that the opening is clean.\n\n**Key points**\n\n- Red: immediate action possible. Amber: action later, if needed.\n- Vane: electrical warning. Reed: warning without current.\n- A warning that is silent before the flight will not warn in flight.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Voyants et avertisseur de décrochage",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C04",
+      "title": "Radioaltimètre et avertisseurs de proximité du sol",
+      "title_en": "Radio altimeter and ground proximity warning",
+      "content": "L’altimètre barométrique ignore le relief. D’autres équipements mesurent la hauteur réelle ou comparent la position au terrain.\n\n### Le radioaltimètre\n\nIl envoie des ondes vers le sol, dans la bande de 4,2 à 4,4 GHz, et mesure le temps de l’aller-retour. Il donne la **hauteur** au-dessus du sol survolé, en général de 0 à 2 500 ft. Il n’a pas de calage de pression.\n\n**altitude du sol = altitude au QNH − hauteur du radioaltimètre**\n\nExemple : 1 900 ft au QNH et 1 200 ft au radioaltimètre. Le sol est à 1 900 − 1 200 = 700 ft d’altitude.\n\nEn palier, une lecture qui diminue signifie que le sol monte, pas que l’avion descend.\n\nLimite : l’onde part vers le bas. Le radioaltimètre ne voit pas le relief situé **devant** l’avion.\n\n### Les avertisseurs de proximité du sol\n\n- **GPWS** : il surveille la hauteur du radioaltimètre et sa variation. Face à une falaise, il réagit trop tard, car le sol sous l’avion est encore loin.\n- **TAWS** : il compare la position GNSS à une base de données du relief. Il regarde donc devant. Il lui faut une position juste et une base à jour.\n\nÀ l’alarme, monter d’abord, chercher la cause ensuite.\n\nLes avertisseurs de trafic, comme le FLARM, suivent la même logique : ils informent. Ils n’assurent pas la séparation et ne remplacent pas la surveillance du ciel.\n\n**À retenir**\n\n- Radioaltimètre : hauteur au-dessus du sol survolé, sans calage.\n- Altitude du sol = altitude au QNH − hauteur mesurée.\n- GPWS : sous l’avion. TAWS : devant, grâce au GNSS et à une base de relief.",
+      "content_en": "The barometric altimeter knows nothing about the terrain. Other equipment measures the real height or compares the position with the terrain.\n\n### The radio altimeter\n\nIt sends waves towards the ground, in the band from 4.2 to 4.4 GHz, and measures the time taken to go and return. It gives the **height** above the ground overflown, generally from 0 to 2,500 ft. It has no pressure setting.\n\n**elevation of the ground = altitude on QNH − radio altimeter height**\n\nExample: 1,900 ft on QNH and 1,200 ft on the radio altimeter. The ground is at an elevation of 1,900 − 1,200 = 700 ft.\n\nIn level flight, a decreasing reading means that the ground is rising, not that the aeroplane is descending.\n\nLimit: the wave is sent downwards. The radio altimeter does not see terrain **ahead** of the aeroplane.\n\n### Ground proximity warnings\n\n- **GPWS**: it monitors the radio altimeter height and its variation. Facing a cliff, it reacts too late, because the ground below the aeroplane is still far away.\n- **TAWS**: it compares the GNSS position with a terrain database. It therefore looks ahead. It needs a correct position and an up-to-date database.\n\nWhen the warning sounds, climb first, look for the cause afterwards.\n\nTraffic warning devices, such as FLARM, follow the same logic: they inform. They do not provide separation and do not replace looking out.\n\n**Key points**\n\n- Radio altimeter: height above the ground overflown, no setting.\n- Elevation of the ground = altitude on QNH − measured height.\n- GPWS: below the aeroplane. TAWS: ahead, thanks to GNSS and a terrain database.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Radioaltimètre et avertisseurs de proximité du sol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "title": "Les écrans : PFD et MFD",
+      "title_en": "The displays: PFD and MFD",
+      "content": "Un écran regroupe plusieurs instruments. Le pilote doit savoir où lire, et reconnaître si c’est l’écran ou le capteur qui lâche.\n\n### Où lire\n\n- **PFD** (écran principal de vol) : l’horizon au centre, la vitesse à gauche, l’altitude à droite, le cap en dessous.\n- **MFD** (écran multifonction) : la carte, les paramètres du moteur, les listes de vérification.\n\nLa vitesse et l’altitude défilent sur des **bandeaux** verticaux. La valeur du moment se lit dans la fenêtre centrale. Les couleurs du bandeau de vitesse reprennent celles de l’anémomètre.\n\nLa **flèche de tendance** montre la valeur qui sera atteinte au bout d’un temps fixé par le constructeur, souvent 6 secondes, si rien ne change.\n\nExemple : 80 kt lus, flèche à 98 kt pour 6 s. L’avion gagne 18 kt en 6 s, soit 3 kt par seconde. Dans 2 s, il sera à 86 kt.\n\n### La technologie\n\nLa plupart des écrans actuels sont à **cristaux liquides** (LCD), plats et légers. Ils ont remplacé les tubes cathodiques (CRT), plus lourds et plus gourmands en courant. Leurs limites : la température du poste de pilotage (par grand froid, l’image réagit lentement), les reflets du soleil et la finesse de l’image.\n\n### Quand quelque chose lâche\n\n| Ce que voit le pilote | En panne | Que faire |\n|---|---|---|\n| un écran noir | l’écran | **mode réversion** : l’autre écran reprend les données de vol |\n| croix rouges sur l’horizon et le cap | la centrale d’attitude et de cap (AHRS) | horizon de secours et compas |\n| croix rouges sur la vitesse et l’altitude | la centrale anémométrique (ADC) | anémomètre et altimètre de secours |\n\nLa réversion déplace l’affichage, elle ne répare pas un capteur : les croix rouges apparaîtraient aussi sur l’autre écran.\n\nUne prise bouchée est plus sournoise : l’ADC reçoit la pression du Pitot et des prises statiques, comme les cadrans. L’écran affiche alors une vitesse ou une altitude fausse, **sans croix rouge**, avec les mêmes erreurs. Des instruments de secours branchés sur les mêmes prises se trompent aussi : recouper avec l’assiette, la puissance et le GNSS.\n\nLes instruments de secours et le compas restent utilisables si l’alimentation électrique principale est perdue. Leur place et leur mode de secours figurent dans le manuel de vol.\n\n**À retenir**\n\n- PFD : vitesse à gauche, altitude à droite, cap en dessous.\n- AHRS : horizon et cap. ADC : vitesse et altitude.\n- Écran noir : réversion. Croix rouges : instruments de secours.\n- Pitot ou statique bouché : valeurs fausses, sans croix rouge.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "A display brings several instruments together. The pilot must know where to read, and recognise whether it is the screen or the sensor that is failing.\n\n### Where to read\n\n- **PFD** (primary flight display): the horizon in the centre, airspeed on the left, altitude on the right, heading below.\n- **MFD** (multifunction display): the map, the engine parameters, the checklists.\n\nAirspeed and altitude scroll on vertical **tapes**. The present value is read in the central window. The colours of the speed tape are those of the airspeed indicator.\n\nThe **trend arrow** shows the value that will be reached after a time set by the manufacturer, often 6 seconds, if nothing changes.\n\nExample: 80 kt read, arrow at 98 kt for 6 s. The aeroplane gains 18 kt in 6 s, that is, 3 kt per second. In 2 s it will be at 86 kt.\n\n### The technology\n\nMost present-day screens are **liquid crystal displays** (LCD), flat and light. They have replaced cathode ray tubes (CRT), which were heavier and used more current. Their limits: the cockpit temperature (in severe cold the picture responds slowly), glare from the sun and the resolution of the image.\n\n### When something fails\n\n| What the pilot sees | Failed | What to do |\n|---|---|---|\n| a black screen | the display | **reversionary mode**: the other screen takes over the flight data |\n| red crosses on the horizon and heading | the attitude and heading reference system (AHRS) | standby attitude indicator and compass |\n| red crosses on airspeed and altitude | the air data computer (ADC) | standby airspeed indicator and altimeter |\n\nReversion moves the display, it does not repair a sensor: the red crosses would appear on the other screen too.\n\nA blocked port is more deceptive: the ADC receives the pressure of the pitot tube and the static ports, just like the dials. The screen then shows a wrong airspeed or altitude, **without red crosses**, with the same errors. Standby instruments connected to the same ports are wrong too: cross-check with attitude, power and GNSS.\n\nThe standby instruments and the compass remain usable if the main electrical supply is lost. Their location and their backup power are described in the flight manual.\n\n**Key points**\n\n- PFD: airspeed on the left, altitude on the right, heading below.\n- AHRS: horizon and heading. ADC: airspeed and altitude.\n- Black screen: reversion. Red crosses: standby instruments.\n- Pitot or static blocked: wrong values, without red crosses.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Les écrans : PFD et MFD",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_INS_006_C01",
+      "concept_title": "Pression, température et régime",
+      "level": 1,
+      "question": "Dans un manomètre d’huile à tube de Bourdon, comment une hausse de pression se traduit-elle ?",
+      "question_en": "In a Bourdon tube oil pressure gauge, how does a rise in pressure show?",
+      "options": [
+        "le tube tend à s’enrouler, et son extrémité libre entraîne l’aiguille",
+        "le tube tend à s’enrouler, et sa résistance électrique commande l’aiguille",
+        "le tube tend à se redresser, et son extrémité libre entraîne l’aiguille",
+        "le tube tend à se redresser, et sa résistance électrique commande l’aiguille"
+      ],
+      "options_en": [
+        "the tube tends to coil up, and its free end drives the needle",
+        "the tube tends to coil up, and its electrical resistance drives the needle",
+        "the tube tends to straighten, and its free end drives the needle",
+        "the tube tends to straighten, and its electrical resistance drives the needle"
+      ],
+      "correct_answer": "le tube tend à se redresser, et son extrémité libre entraîne l’aiguille",
+      "explanation": "Le tube est courbe et fermé à un bout. La pression qui règne à l’intérieur tend à le redresser, comme un tuyau souple enroulé que l’on met sous pression ; un petit mécanisme relie son extrémité libre à l’aiguille. Tout est mécanique : l’indication reste juste sans électricité. La résistance électrique concerne certaines sondes de température.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The tube is curved and closed at one end. The pressure inside tends to straighten it, like a coiled hose put under pressure; a small mechanism links its free end to the needle. Everything is mechanical: the reading stays correct without electricity. Electrical resistance concerns certain temperature probes.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C01",
+      "concept_title": "Pression, température et régime",
+      "level": 1,
+      "question": "Sur quel principe repose la sonde qui mesure la température des gaz d’échappement (EGT) ?",
+      "question_en": "What principle is used by the probe that measures exhaust gas temperature (EGT)?",
+      "options": [
+        "deux métaux soudés produisent une tension qui augmente avec la température",
+        "un fil alimenté en courant offre une résistance qui augmente avec la température",
+        "un tube courbe rempli de gaz se redresse quand la température augmente",
+        "une lame faite de deux métaux se courbe quand la température augmente"
+      ],
+      "options_en": [
+        "two welded metals produce a voltage that increases with temperature",
+        "a wire fed with current offers a resistance that increases with temperature",
+        "a curved tube filled with gas straightens when the temperature increases",
+        "a strip made of two metals bends when the temperature increases"
+      ],
+      "correct_answer": "deux métaux soudés produisent une tension qui augmente avec la température",
+      "explanation": "La sonde EGT est un thermocouple : la soudure de deux métaux différents crée une petite tension, qui augmente avec la température. Elle supporte la chaleur de l’échappement et n’a pas besoin d’alimentation. La sonde à résistance convient à des températures plus basses, comme celle de l’huile. La lame bimétallique équipe de simples thermomètres d’air extérieur.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The EGT probe is a thermocouple: the junction of two different metals creates a small voltage, which increases with temperature. It withstands the heat of the exhaust and needs no power supply. A resistance probe suits lower temperatures, such as that of the oil. The bimetallic strip is used in simple outside air thermometers.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C01",
+      "concept_title": "Pression, température et régime",
+      "level": 2,
+      "question": "Un avion a un tachymètre à câble souple, un manomètre d’huile à tube de Bourdon, une température d’huile mesurée par une sonde à résistance et des jaugeurs de carburant électriques. Après une panne électrique totale, quelles indications restent valables ?",
+      "question_en": "An aeroplane has a cable-driven tachometer, a Bourdon tube oil pressure gauge, an oil temperature measured by a resistance probe and electric fuel gauges. After a total electrical failure, which readings remain valid?",
+      "options": [
+        "la quantité de carburant et la température d’huile",
+        "la quantité de carburant et la pression d’huile",
+        "le régime du moteur et la température d’huile",
+        "le régime du moteur et la pression d’huile"
+      ],
+      "options_en": [
+        "fuel quantity and oil temperature",
+        "fuel quantity and oil pressure",
+        "engine speed and oil temperature",
+        "engine speed and oil pressure"
+      ],
+      "correct_answer": "le régime du moteur et la pression d’huile",
+      "explanation": "Le câble souple transmet la rotation du moteur, et l’huile déforme elle-même le tube de Bourdon : ces deux indications ne doivent rien au réseau électrique. Une sonde à résistance doit être alimentée pour donner une mesure, de même que les jaugeurs électriques. Leurs aiguilles prennent alors une position sans signification.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The flexible cable transmits the rotation of the engine, and the oil itself deforms the Bourdon tube: these two readings owe nothing to the electrical system. A resistance probe must be powered to give a measurement, and so must electric fuel gauges. Their needles then take up a meaningless position.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C01",
+      "concept_title": "Pression, température et régime",
+      "level": 2,
+      "question": "Le tachymètre d’un avion porte un arc rouge de 1 850 à 2 050 tr/min, situé entre deux arcs verts. Que signifie cet arc, et comment en tenir compte ?",
+      "question_en": "The tachometer of an aeroplane carries a red arc from 1,850 to 2,050 rpm, located between two green arcs. What does this arc mean, and how should it be taken into account?",
+      "options": [
+        "des vibrations excessives : réserver cette plage à l’air calme",
+        "une surchauffe du moteur : rester 5 minutes au plus dans cette plage",
+        "une surchauffe du moteur : réserver cette plage au décollage",
+        "des vibrations excessives : traverser cette plage sans y rester"
+      ],
+      "options_en": [
+        "excessive vibration: use this range in smooth air only",
+        "engine overheating: stay in this range for 5 minutes at most",
+        "engine overheating: keep this range for take-off only",
+        "excessive vibration: cross this range without staying in it"
+      ],
+      "correct_answer": "des vibrations excessives : traverser cette plage sans y rester",
+      "explanation": "Un arc rouge marque une plage restreinte parce que l’ensemble moteur et hélice y subit des vibrations excessives, qui fatiguent les pièces. Le pilote la traverse pour passer d’un arc vert à l’autre, mais il n’y stabilise pas le régime, même en air calme. Une limite de température ou de puissance se marque par un trait rouge ou un arc jaune.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "A red arc marks a range that is restricted because the engine and propeller suffer excessive vibration there, which fatigues the parts. The pilot goes through it to move from one green arc to the other, but does not set a steady speed in it, even in smooth air. A temperature or power limit is marked by a red line or a yellow arc.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1549",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C02",
+      "concept_title": "Jaugeurs et débitmètre",
+      "level": 1,
+      "question": "Selon la règle de certification des avions légers (CS-23, amendement 4), un jaugeur de carburant doit indiquer zéro, avion en palier, quand :",
+      "question_en": "Under the certification rule for light aeroplanes (CS-23, Amendment 4), a fuel gauge must read zero, with the aeroplane in level flight, when:",
+      "options": [
+        "le voyant de bas niveau vient de s’allumer",
+        "il ne reste que le carburant inutilisable",
+        "le réservoir est complètement vide",
+        "il ne reste que la réserve finale de 30 minutes"
+      ],
+      "options_en": [
+        "the low-level light has just come on",
+        "only the unusable fuel is left",
+        "the tank is completely empty",
+        "only the 30-minute final reserve is left"
+      ],
+      "correct_answer": "il ne reste que le carburant inutilisable",
+      "explanation": "Le zéro doit correspondre au carburant inutilisable, celui que le circuit ne peut pas fournir au moteur dans tous les cas de vol : à zéro, il reste donc du liquide dans le réservoir, mais il ne compte plus. La réserve finale se calcule au moment de préparer le vol et se trouve au-dessus du zéro. Le voyant de bas niveau, quand il existe, s’allume avant.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "Zero must correspond to the unusable fuel, which the system cannot deliver to the engine in all flight conditions: at zero there is therefore some liquid left in the tank, but it no longer counts. The final reserve is worked out when the flight is prepared and lies above zero. The low-level light, where fitted, comes on earlier.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1337(b)(1)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C02",
+      "concept_title": "Jaugeurs et débitmètre",
+      "level": 2,
+      "question": "En palier, un jaugeur à flotteur indique 60 L. Pendant la montée qui suit, il tombe à 45 L, puis il revient près de 60 L dès la mise en palier. Quelle explication convient ?",
+      "question_en": "In level flight, a float-type fuel gauge reads 60 L. During the climb that follows, it falls to 45 L, then it returns to nearly 60 L as soon as the aeroplane levels off. Which explanation is appropriate?",
+      "options": [
+        "le carburant s’est déplacé dans le réservoir, et le flotteur a suivi",
+        "le carburant s’est contracté dans l’air froid, et le flotteur a suivi",
+        "le réseau électrique a faibli, et la jauge a perdu de la tension",
+        "le moteur a consommé davantage, et la jauge a réagi en retard"
+      ],
+      "options_en": [
+        "the fuel moved in the tank, and the float followed it",
+        "the fuel contracted in the cold air, and the float followed it",
+        "the electrical system weakened, and the gauge lost voltage",
+        "the engine used more fuel, and the gauge reacted late"
+      ],
+      "correct_answer": "le carburant s’est déplacé dans le réservoir, et le flotteur a suivi",
+      "explanation": "Avion cabré, le carburant glisse vers l’arrière du réservoir et sa surface s’incline : le flotteur suit la surface à l’endroit où il se trouve, pas la quantité. Le retour à 60 L en palier montre que rien n’a disparu. Une consommation plus forte ne se rattraperait pas, et le froid des couches élevées ne disparaît pas à la mise en palier.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "With the nose up, the fuel slides towards the rear of the tank and its surface tilts: the float follows the surface at the place where it sits, not the quantity. The return to 60 L in level flight shows that nothing has disappeared. Higher consumption would not be recovered, and the cold of the upper layers does not vanish on levelling off.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C02",
+      "concept_title": "Jaugeurs et débitmètre",
+      "level": 2,
+      "question": "Sur un moteur à injection, le débitmètre est en réalité un manomètre gradué en litres par heure, branché juste avant les injecteurs. Un injecteur se bouche en partie. Qu’indique l’instrument ?",
+      "question_en": "On a fuel-injected engine, the flow meter is in fact a pressure gauge marked in litres per hour, connected just upstream of the injectors. One injector becomes partly blocked. What does the instrument show?",
+      "options": [
+        "un débit trop fort, car le carburant accélère après l’injecteur bouché",
+        "un débit trop fort, car la pression monte avant l’injecteur bouché",
+        "un débit trop faible, car la pression baisse avant l’injecteur bouché",
+        "un débit trop faible, car le carburant ralentit après l’injecteur bouché"
+      ],
+      "options_en": [
+        "too high a flow, because the fuel speeds up downstream of the blocked injector",
+        "too high a flow, because the pressure rises upstream of the blocked injector",
+        "too low a flow, because the pressure drops upstream of the blocked injector",
+        "too low a flow, because the fuel slows down downstream of the blocked injector"
+      ],
+      "correct_answer": "un débit trop fort, car la pression monte avant l’injecteur bouché",
+      "explanation": "L’instrument ne voit que la pression avant les injecteurs. Quand le passage se rétrécit, le carburant s’écoule moins bien et la pression monte en amont : l’aiguille annonce un débit plus fort, alors que le cylindre concerné reçoit moins de carburant. Un débitmètre à turbine, placé dans le courant de carburant, ne ferait pas cette erreur.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The instrument sees only the pressure upstream of the injectors. When the passage narrows, the fuel flows less easily and the pressure rises upstream: the needle shows a higher flow, although the cylinder concerned receives less fuel. A turbine flow meter, placed in the fuel stream, would not make this mistake.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Lycoming, « Improved Fuel Injector Nozzles »",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C02",
+      "concept_title": "Jaugeurs et débitmètre",
+      "level": 3,
+      "question": "Au départ, un pilote saisit 120 L dans le totaliseur de carburant, alors que les réservoirs en contiennent 95 L. Le totaliseur retranche ensuite le débit mesuré, 28 L/h. Au bout de 1 h 30, quelles sont la quantité affichée et la quantité réelle ?",
+      "question_en": "At departure, a pilot enters 120 L in the fuel totaliser, although the tanks contain 95 L. The totaliser then subtracts the measured flow, 28 L/h. After 1 h 30, what are the displayed quantity and the actual quantity?",
+      "options": [
+        "53 L affichés, 53 L dans les réservoirs",
+        "53 L affichés, 78 L dans les réservoirs",
+        "78 L affichés, 53 L dans les réservoirs",
+        "78 L affichés, 78 L dans les réservoirs"
+      ],
+      "options_en": [
+        "53 L displayed, 53 L in the tanks",
+        "53 L displayed, 78 L in the tanks",
+        "78 L displayed, 53 L in the tanks",
+        "78 L displayed, 78 L in the tanks"
+      ],
+      "correct_answer": "78 L affichés, 53 L dans les réservoirs",
+      "explanation": "Le moteur a consommé 28 × 1,5 = 42 L. Le totaliseur part de la valeur saisie : 120 − 42 = 78 L affichés. Les réservoirs partent de leur contenu : 95 − 42 = 53 L. L’écart de 25 L créé au départ demeure pendant tout le vol, car le totaliseur ne mesure pas les réservoirs. Croire les deux valeurs égales, c’est lui prêter une mesure qu’il ne fait pas.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The engine has used 28 × 1.5 = 42 L. The totaliser starts from the value entered: 120 − 42 = 78 L displayed. The tanks start from what they contain: 95 − 42 = 53 L. The 25 L error made at departure remains throughout the flight, because the totaliser does not measure the tanks. Believing the two values to be equal credits it with a measurement it does not make.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "95-28*1.5",
+        "value": 53,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C03",
+      "concept_title": "Voyants et avertisseur de décrochage",
+      "level": 1,
+      "question": "En croisière, un voyant ambre s’allume au tableau de bord. Selon le code de couleurs habituel, il signale :",
+      "question_en": "In cruise, an amber light comes on in the cockpit. According to the usual colour code, it indicates:",
+      "options": [
+        "une anomalie, qui peut demander une action plus tard",
+        "un état sûr, qui ne demande pas d’action",
+        "une simple information, qui ne demande pas d’action",
+        "un danger, qui peut demander une action immédiate"
+      ],
+      "options_en": [
+        "an abnormal condition, which may call for action later",
+        "a safe condition, which does not call for action",
+        "a mere piece of information, which does not call for action",
+        "a hazard, which may call for immediate action"
+      ],
+      "correct_answer": "une anomalie, qui peut demander une action plus tard",
+      "explanation": "L’ambre est la couleur de l’attention : le pilote identifie la situation, la surveille et prépare une action qui pourra devenir nécessaire. Le rouge est réservé aux alarmes, c’est-à-dire aux dangers qui peuvent demander une action immédiate. Le vert confirme un fonctionnement sûr ; le blanc ou le bleu donnent une simple information.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "Amber is the colour of caution: the pilot identifies the situation, monitors it and prepares an action that may become necessary. Red is reserved for warnings, that is, for hazards that may call for immediate action. Green confirms safe operation; white or blue simply give information.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1322",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C03",
+      "concept_title": "Voyants et avertisseur de décrochage",
+      "level": 2,
+      "question": "L’avertisseur de décrochage d’un avion est une anche, reliée par un conduit à une ouverture du bord d’attaque. Après une panne électrique totale, comment se comporte-t-il ?",
+      "question_en": "The stall warning of an aeroplane is a reed, connected by a duct to an opening in the leading edge. After a total electrical failure, how does it behave?",
+      "options": [
+        "il fonctionne encore, car l’air aspiré suffit à faire siffler l’anche",
+        "il ne fonctionne plus, car l’air n’est plus aspiré par la pompe",
+        "il fonctionne encore, car une pile de secours alimente l’anche",
+        "il ne fonctionne plus, car l’anche est commandée par un contact"
+      ],
+      "options_en": [
+        "it still works, because the air drawn in is enough to make the reed sound",
+        "it no longer works, because the air is no longer drawn in by the pump",
+        "it still works, because a backup battery supplies the reed with power",
+        "it no longer works, because the reed is controlled by an electrical contact"
+      ],
+      "correct_answer": "il fonctionne encore, car l’air aspiré suffit à faire siffler l’anche",
+      "explanation": "Près du décrochage, la dépression qui règne à l’ouverture aspire l’air de la cabine à travers l’anche et la fait siffler : l’écoulement autour de l’aile fournit toute l’énergie. Il n’y a ni pile, ni pompe, ni contact. C’est l’avertisseur à palette qui ferme un contact électrique et devient muet sans courant.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "Near the stall, the low pressure at the opening draws cabin air through the reed and makes it sound: the airflow around the wing provides all the energy. There is no battery, no pump and no contact. It is the vane-type warning that closes an electrical contact and falls silent without current.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C04",
+      "concept_title": "Radioaltimètre et avertisseurs de proximité du sol",
+      "level": 2,
+      "question": "Un avion vole en palier à 2 300 ft au QNH. Son radioaltimètre passe de 1 500 ft à 700 ft. Que faut-il en conclure ?",
+      "question_en": "An aeroplane is in level flight at 2,300 ft on QNH. Its radio altimeter goes from 1,500 ft to 700 ft. What should be concluded?",
+      "options": [
+        "le sol survolé s’est élevé, jusqu’à 800 ft d’altitude",
+        "le sol survolé s’est élevé, jusqu’à 1 600 ft d’altitude",
+        "l’avion est descendu, jusqu’à 1 500 ft d’altitude",
+        "l’avion est descendu, jusqu’à 700 ft d’altitude"
+      ],
+      "options_en": [
+        "the ground overflown has risen, up to an elevation of 800 ft",
+        "the ground overflown has risen, up to an elevation of 1,600 ft",
+        "the aeroplane has descended, down to an altitude of 1,500 ft",
+        "the aeroplane has descended, down to an altitude of 700 ft"
+      ],
+      "correct_answer": "le sol survolé s’est élevé, jusqu’à 1 600 ft d’altitude",
+      "explanation": "Le radioaltimètre mesure la hauteur au-dessus du sol survolé. L’avion garde son altitude : si la hauteur diminue de 800 ft, c’est que le sol monte. Son altitude vaut 2 300 − 700 = 1 600 ft. Répondre 800 ft donne l’altitude du sol avant cette hausse, 2 300 − 1 500. Lire 700 ft comme une altitude confond hauteur et altitude.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The radio altimeter measures the height above the ground overflown. The aeroplane keeps its altitude: if the height decreases by 800 ft, the ground is rising. Its elevation is 2,300 − 700 = 1,600 ft. Answering 800 ft gives the elevation of the ground before this rise, 2,300 − 1,500. Reading 700 ft as an altitude confuses height with altitude.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "2300-700",
+        "value": 1600,
+        "tol": 10
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C04",
+      "concept_title": "Radioaltimètre et avertisseurs de proximité du sol",
+      "level": 2,
+      "question": "Un avion vole en palier au-dessus d’une plaine, droit vers une falaise plus haute que lui. Son avertisseur de proximité du sol s’appuie uniquement sur le radioaltimètre. Pourquoi l’alarme risque-t-elle de venir trop tard ?",
+      "question_en": "An aeroplane is in level flight over a plain, heading straight for a cliff that is higher than it is. Its ground proximity warning relies on the radio altimeter alone. Why may the warning come too late?",
+      "options": [
+        "il mesure la distance au relief de face, pas la hauteur sous l’avion",
+        "il compare la position à une base de relief, qui peut être périmée",
+        "il mesure la hauteur sous l’avion, pas le relief situé devant",
+        "il mesure l’altitude au-dessus de la mer, pas la hauteur du sol"
+      ],
+      "options_en": [
+        "it measures the distance to terrain ahead, not the height below",
+        "it compares the position with a terrain database, which may be outdated",
+        "it measures the height below the aeroplane, not the terrain ahead",
+        "it measures the altitude above the sea, not the height above ground"
+      ],
+      "correct_answer": "il mesure la hauteur sous l’avion, pas le relief situé devant",
+      "explanation": "Les ondes du radioaltimètre partent vers le bas : tant que l’avion survole la plaine, la hauteur mesurée reste grande et rien ne déclenche l’alarme. Un avertisseur de type TAWS, qui compare la position GNSS à une base de données du relief, voit l’obstacle à l’avance ; c’est lui qui dépend d’une base à jour. L’altitude au-dessus de la mer vient de l’altimètre barométrique.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The radio altimeter’s waves are sent downwards: as long as the aeroplane is over the plain, the measured height stays large and nothing triggers the warning. A TAWS-type warning, which compares the GNSS position with a terrain database, sees the obstacle in advance; that is the one that depends on an up-to-date database. Altitude above the sea comes from the barometric altimeter.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "concept_title": "Les écrans : PFD et MFD",
+      "level": 1,
+      "question": "Sur un écran principal de vol (PFD), où se trouvent habituellement les bandeaux de vitesse et d’altitude par rapport à l’horizon ?",
+      "question_en": "On a primary flight display (PFD), where are the airspeed and altitude tapes usually located in relation to the horizon?",
+      "options": [
+        "vitesse en haut, altitude en bas",
+        "vitesse à gauche, altitude à droite",
+        "vitesse à droite, altitude à gauche",
+        "vitesse en bas, altitude en haut"
+      ],
+      "options_en": [
+        "airspeed at the top, altitude at the bottom",
+        "airspeed on the left, altitude on the right",
+        "airspeed on the right, altitude on the left",
+        "airspeed at the bottom, altitude at the top"
+      ],
+      "correct_answer": "vitesse à gauche, altitude à droite",
+      "explanation": "L’écran reprend la disposition en T des instruments classiques : horizon au centre, vitesse à gauche, altitude à droite, cap en dessous. Un pilote qui passe d’un avion classique à un avion à écrans retrouve ainsi le même circuit visuel. Inverser les deux bandeaux ferait prendre une altitude pour une vitesse.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The display follows the T arrangement of conventional instruments: horizon in the centre, airspeed on the left, altitude on the right, heading below. A pilot moving from a conventional aeroplane to one with screens thus keeps the same scan. Swapping the two tapes would lead to taking an altitude for a speed.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1321(d)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "concept_title": "Les écrans : PFD et MFD",
+      "level": 3,
+      "question": "Sur un PFD, la flèche de tendance montre la vitesse que l’avion atteindra dans 6 s s’il continue d’accélérer au même rythme. La vitesse lue est de 95 kt et la pointe de la flèche est à 107 kt. Dans 3 s, la vitesse sera proche de :",
+      "question_en": "On a PFD, the trend arrow shows the speed the aeroplane will reach in 6 s if it keeps accelerating at the same rate. The speed read is 95 kt and the tip of the arrow is at 107 kt. In 3 s, the speed will be close to:",
+      "options": [
+        "113 kt",
+        "107 kt",
+        "98 kt",
+        "101 kt"
+      ],
+      "options_en": [
+        "113 kt",
+        "107 kt",
+        "98 kt",
+        "101 kt"
+      ],
+      "correct_answer": "101 kt",
+      "explanation": "La flèche annonce un gain de 107 − 95 = 12 kt en 6 s, soit 2 kt par seconde. En 3 s, l’avion gagne 6 kt : 95 + 6 = 101 kt. Répondre 107 kt oublie que la flèche vaut pour 6 s. Compter 1 kt par seconde donne 98 kt, et ajouter les 6 kt à la pointe de la flèche au lieu de la vitesse lue donne 113 kt.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The arrow announces a gain of 107 − 95 = 12 kt in 6 s, that is, 2 kt per second. In 3 s, the aeroplane gains 6 kt: 95 + 6 = 101 kt. Answering 107 kt ignores that the arrow is valid for 6 s. Counting 1 kt per second gives 98 kt, and adding the 6 kt to the tip of the arrow instead of the speed read gives 113 kt.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "95+(107-95)/6*3",
+        "value": 101,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "concept_title": "Les écrans : PFD et MFD",
+      "level": 3,
+      "question": "Un avion à écrans a une seule centrale d’attitude et de cap (AHRS) et une seule centrale anémométrique (ADC). En vol, des croix rouges remplacent l’horizon et le cap ; la vitesse et l’altitude restent affichées. Quelle centrale a lâché, et que fait le pilote ?",
+      "question_en": "An aeroplane with screens has a single attitude and heading reference system (AHRS) and a single air data computer (ADC). In flight, red crosses replace the horizon and the heading; airspeed and altitude are still displayed. Which unit has failed, and what does the pilot do?",
+      "options": [
+        "l’ADC : il pilote avec l’horizon de secours et le compas",
+        "l’ADC : il passe en réversion pour retrouver l’horizon",
+        "l’AHRS : il pilote avec l’horizon de secours et le compas",
+        "l’AHRS : il passe en réversion pour retrouver l’horizon"
+      ],
+      "options_en": [
+        "the ADC: the pilot uses the standby attitude indicator and the compass",
+        "the ADC: the pilot selects reversionary mode to recover the horizon",
+        "the AHRS: the pilot uses the standby attitude indicator and the compass",
+        "the AHRS: the pilot selects reversionary mode to recover the horizon"
+      ],
+      "correct_answer": "l’AHRS : il pilote avec l’horizon de secours et le compas",
+      "explanation": "L’assiette et le cap viennent de l’AHRS ; la vitesse et l’altitude viennent de l’ADC. Ce sont donc les données de l’AHRS qui manquent. L’écran, lui, fonctionne : la réversion ne ferait que déplacer l’affichage, et les croix rouges apparaîtraient sur l’autre écran. Le pilote prend l’horizon de secours pour l’assiette et le compas pour le cap.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "Attitude and heading come from the AHRS; airspeed and altitude come from the ADC. It is therefore the AHRS data that are missing. The screen itself works: reversion would only move the display, and the red crosses would appear on the other screen. The pilot uses the standby attitude indicator for attitude and the compass for heading.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C03",
+      "concept_title": "Voyants et avertisseur de décrochage",
+      "level": 2,
+      "question": "En ligne droite, l’avertisseur de décrochage d’un avion sonne à 58 kt. En virage serré en palier, à la même masse et avec les mêmes volets, il sonne dès 70 kt. Pourquoi ?",
+      "question_en": "In straight flight, the stall warning of an aeroplane sounds at 58 kt. In a steep level turn, at the same mass and with the same flaps, it sounds as early as 70 kt. Why?",
+      "options": [
+        "il est déréglé, car il doit sonner à la même vitesse dans les deux cas",
+        "il détecte la pression dynamique, plus forte en virage à la même vitesse",
+        "il détecte l’inclinaison, qui dépasse la limite réglée en usine",
+        "il détecte l’incidence, plus forte en virage à la même vitesse"
+      ],
+      "options_en": [
+        "it is out of adjustment, because it should sound at the same speed in both cases",
+        "it senses dynamic pressure, greater in a turn at the same speed",
+        "it senses the bank angle, which exceeds the limit set at the factory",
+        "it senses the angle of attack, greater in a turn at the same speed"
+      ],
+      "correct_answer": "il détecte l’incidence, plus forte en virage à la même vitesse",
+      "explanation": "L’aile décroche à une incidence donnée, pas à une vitesse donnée. En virage serré, elle doit fournir plus de portance : à la même vitesse, son incidence est plus forte, et l’avertisseur se déclenche donc plus tôt. La pression dynamique ne dépend que de la vitesse et de la densité de l’air, pas du virage. Une vitesse de déclenchement plus élevée en virage est donc normale.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The wing stalls at a given angle of attack, not at a given speed. In a steep turn it must provide more lift: at the same speed its angle of attack is greater, so the warning is triggered earlier. Dynamic pressure depends only on speed and air density, not on the turn. A higher triggering speed in a turn is therefore normal.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "concept_title": "Les écrans : PFD et MFD",
+      "level": 2,
+      "question": "En vol, l’écran principal (PFD) devient noir. Le moteur, la radio et l’écran multifonction (MFD) fonctionnent normalement. Quelle action rend les données de vol sur écran ?",
+      "question_en": "In flight, the primary flight display (PFD) goes black. The engine, the radio and the multifunction display (MFD) work normally. Which action brings the flight data back on a screen?",
+      "options": [
+        "couper l’alternateur, pour passer sur la batterie",
+        "réinitialiser la centrale AHRS, pour relancer ses capteurs",
+        "passer en mode réversion, pour les afficher sur le MFD",
+        "ouvrir la prise statique de secours, pour alimenter l’ADC"
+      ],
+      "options_en": [
+        "switch off the alternator, to run on the battery",
+        "reset the AHRS, to restart its sensors",
+        "select reversionary mode, to show them on the MFD",
+        "open the alternate static source, to feed the ADC"
+      ],
+      "correct_answer": "passer en mode réversion, pour les afficher sur le MFD",
+      "explanation": "Un écran entièrement noir alors que tout le reste fonctionne accuse l’écran, pas les capteurs : le mode réversion transfère les données de vol sur le MFD. Une centrale AHRS ou ADC en panne laisserait l’écran allumé, avec des croix rouges. L’alimentation est bonne, puisque la radio et le MFD fonctionnent : couper l’alternateur viderait la batterie sans rien réparer.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "A completely black screen while everything else works points to the screen, not the sensors: reversionary mode transfers the flight data to the MFD. A failed AHRS or ADC would leave the screen lit, with red crosses. The power supply is good, since the radio and the MFD work: switching off the alternator would drain the battery without repairing anything.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_006_C05",
+      "concept_title": "Les écrans : PFD et MFD",
+      "level": 3,
+      "question": "Les prises statiques d’un avion à écrans se bouchent pendant une montée à vitesse constante ; le Pitot reste libre. La prise de secours n’est pas ouverte. Que montre le PFD pendant la suite de la montée ?",
+      "question_en": "The static ports of an aeroplane with screens become blocked during a climb at constant speed; the pitot tube stays clear. The alternate source is not opened. What does the PFD show during the rest of the climb?",
+      "options": [
+        "une altitude juste et une vitesse qui tombe à zéro",
+        "une altitude figée et une vitesse qui baisse",
+        "des croix rouges sur l’altitude et la vitesse",
+        "une altitude figée et une vitesse qui augmente"
+      ],
+      "options_en": [
+        "a correct altitude and an airspeed that drops to zero",
+        "a frozen altitude and a decreasing airspeed",
+        "red crosses on the altitude and the airspeed",
+        "a frozen altitude and an increasing airspeed"
+      ],
+      "correct_answer": "une altitude figée et une vitesse qui baisse",
+      "explanation": "La centrale anémométrique (ADC) reçoit une statique piégée : l’altitude ne change plus. En montée, la pression du Pitot diminue alors que la statique piégée reste trop forte, donc la vitesse affichée baisse ; elle augmenterait en descente. Les croix rouges signalent une centrale en panne, or celle-ci calcule normalement à partir d’une pression fausse. Une vitesse qui tombe à zéro indiquerait un Pitot bouché, drain libre.\n\n![Écran principal de vol : horizon et cap entourés de bleu et reliés à l’AHRS, bandeaux de vitesse et d’altitude entourés d’orange et reliés à l’ADC.](/illustrations/lapl-ins-006.svg)",
+      "explanation_en": "The air data computer (ADC) receives a trapped static pressure: the altitude no longer changes. In a climb, pitot pressure decreases while the trapped static pressure stays too high, so the displayed airspeed falls; it would increase in a descent. Red crosses show that the computer has failed, but here it is working normally from a wrong pressure. An airspeed dropping to zero would indicate a blocked pitot tube with its drain clear.\n\n![Primary flight display: horizon and heading outlined in blue and linked to the AHRS, airspeed and altitude tapes outlined in orange and linked to the ADC.](/illustrations/en/lapl-ins-006.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.lycoming.com/node/126451",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    }
+  ]
+}

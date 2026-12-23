@@ -3,28 +3,48 @@
     "module_id": "LAPL_OP_006",
     "program": "LAPL",
     "subject": "Operational Procedures",
-    "chapter_title": "Facteurs humains et gestion des ressources",
-    "chapter_title_en": "Human Factors and Crew Resource Management",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : menaces et erreurs; utiliser les ressources; exemple de pression extérieure.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: threats and errors; using resources; external pressure example.",
+    "chapter_title": "Gestion des ressources, menaces et communication à bord",
+    "chapter_title_en": "Resource management, threats and cockpit communication",
+    "learning_objective": "Distinguer menace, erreur et état indésirable, répartir les tâches entre les ressources disponibles et communiquer de façon vérifiable et assertive.",
+    "learning_objective_en": "Distinguish threat, error and undesired state, share tasks among the available resources and communicate in a verifiable and assertive way.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [],
     "tags": [
       "LAPL",
       "operational_procedures"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Airplane Flying Handbook",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
       },
       {
-        "title": "EASA — SERA",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 2 : décision aéronautique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "UK CAA — CAP 737, facteurs humains en équipage",
+        "url": "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -33,10 +53,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-op-006.svg",
-      "alt": "Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée."
+      "alt": "Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape",
+      "alt_en": "Four-step chain from threat to outcome, with a barrier between each step",
+      "title": "Interrompre la chaîne menace, erreur, état indésirable",
+      "title_en": "Breaking the chain of threat, error, undesired state",
+      "subtitle": "Chaque barrière arrête la chaîne ; la dernière agit d’abord sur la trajectoire.",
+      "subtitle_en": "Each barrier stops the chain; the last one acts on the flight path first."
     },
     "exam_subject": "human_performance",
     "coverage_status": "partial",
+    "teaching_order": 11,
     "derived_from": "PPL_OP_006",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance"
@@ -44,554 +70,694 @@
   "concepts": [
     {
       "concept_id": "LAPL_OP_006_C01",
-      "title": "Menaces et erreurs",
-      "title_en": "Threats and errors",
-      "content": "![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)\n\nUne menace est une condition qui peut compliquer le vol : vent fort, terrain inconnu, fatigue ou pression horaire. Une erreur est une action ou omission qui s'écarte de ce qui était prévu ou nécessaire. La gestion des menaces et erreurs consiste à anticiper, détecter et limiter leurs conséquences avant qu'elles ne conduisent à une situation dangereuse.",
-      "content_en": "![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)\n\nA threat is a condition that may complicate flight: strong wind, an unfamiliar aerodrome, fatigue or time pressure. An error is an action or omission that departs from what was intended or required. Threat and error management means anticipating, detecting and limiting their consequences before they create a dangerous situation.",
+      "title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "title_en": "Threats, errors and undesired states: the TEM model",
+      "content": "![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)\n\nLa **gestion des menaces et des erreurs** (threat and error management, TEM) part d’un constat : tout vol comporte des menaces et des erreurs. La sécurité vient de leur détection rapide, y compris quand le pilote est seul à bord.\n\n### La chaîne à interrompre\n- **Menace** (threat) : événement, ou erreur d’autrui, qui échappe à l’influence du pilote, complique le vol et doit être géré. Exemples : orage, relief, panne, retard, passager pressé, erreur d’un contrôleur.\n- **Erreur** (error) : action ou inaction **du pilote** qui s’écarte de ce qu’il voulait ou de ce qui était attendu.\n- **État indésirable** (undesired aircraft state) : position, vitesse ou configuration anormale, provoquée par le pilote, qui réduit la marge de sécurité. Exemples : approche non stabilisée, entrée dans un espace sans autorisation. Cet état est encore récupérable.\n- **Issue** (outcome) : incident ou accident, comme une sortie de piste. Il est trop tard pour l’éviter.\n\nPiège : une panne ou l’erreur d’un contrôleur sont des **menaces** pour le pilote, pas des erreurs, puisqu’il ne les a pas commises.\n\n### Trois sortes de menaces\n\n| Menace | Exemple en VFR | Parade |\n| --- | --- | --- |\n| **Anticipée** : connue avant de la rencontrer | vent de travers annoncé, circuit chargé | la préparer au briefing |\n| **Imprévue** : elle surgit sans prévenir | panne de radio, piste soudain fermée | appliquer une procédure apprise |\n| **Latente** : cachée dans le matériel, le lieu ou l’organisation | commandes identiques côte à côte, pente de piste trompeuse | la rechercher et la signaler |\n\n### Trois sortes d’erreurs\nLe modèle classe l’erreur d’après ce avec quoi le pilote **interagit** au moment où il la commet :\n- **conduite de l’avion** (aircraft handling) : commandes, automatismes, instruments, radio. Exemple : mauvais calage altimétrique affiché ;\n- **procédure** (procedural) : check-list, briefing, documents. Exemple : point oublié ;\n- **communication** (communication) : échange avec une personne. Exemple : clairance mal comprise.\n\nUne erreur détectée à temps reste sans conséquence. Mal gérée, elle en entraîne une autre ou conduit à un état indésirable.\n\n### L’avion avant l’erreur\nDès que l’avion est dans un état indésirable, la priorité change : rétablir une trajectoire sûre, remettre les gaz au besoin, puis corriger la cause. Rester absorbé par l’erreur, par exemple reprendre un calcul pendant que l’avion s’enfonce, est un piège classique.\n\nLes barrières se placent à trois moments : **planifier** (briefing, critères), **exécuter** (surveiller, recouper, check-list), **réviser** (remettre le plan en question).\n\n**À retenir**\n- Menace : subie. Erreur : commise. État indésirable : à récupérer. Issue : trop tard.\n- Une erreur se classe d’après l’interaction : avion, procédure ou personne.\n- L’état de l’avion passe avant l’erreur qui l’a causé.",
+      "content_en": "![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)\n\n**Threat and error management** (TEM) starts from an observation: every flight involves threats and errors. Safety comes from detecting them quickly, including when the pilot is alone on board.\n\n### The chain to break\n- **Threat**: an event, or someone else’s error, that is beyond the pilot’s influence, complicates the flight and must be managed. Examples: thunderstorm, high ground, failure, delay, passenger in a hurry, controller’s error.\n- **Error**: an action or inaction **by the pilot** that departs from what was intended or expected.\n- **Undesired aircraft state**: an abnormal position, speed or configuration, caused by the pilot, that reduces the safety margin. Examples: unstabilised approach, entering an airspace without clearance. This state can still be recovered.\n- **Outcome**: an incident or accident, such as a runway excursion. It is too late to avoid it.\n\nTrap: a failure or a controller’s error are **threats** for the pilot, not errors, since the pilot did not commit them.\n\n### Three kinds of threat\n\n| Threat | VFR example | Defence |\n| --- | --- | --- |\n| **Anticipated**: known before it is met | forecast crosswind, busy circuit | prepare it in the briefing |\n| **Unexpected**: it arises without warning | radio failure, runway suddenly closed | apply a learned procedure |\n| **Latent**: hidden in the equipment, the place or the organisation | identical controls side by side, misleading runway slope | look for it and report it |\n\n### Three kinds of error\nThe model classifies the error by what the pilot is **interacting** with when it is committed:\n- **aircraft handling**: controls, automation, instruments, radio. Example: wrong altimeter setting selected;\n- **procedural**: checklist, briefing, documents. Example: item forgotten;\n- **communication**: exchange with a person. Example: clearance misunderstood.\n\nAn error detected in time has no consequence. If badly managed, it leads to another one or to an undesired state.\n\n### The aeroplane before the error\nAs soon as the aeroplane is in an undesired state, the priority changes: restore a safe flight path, go around if necessary, then correct the cause. Staying absorbed by the error, for example redoing a calculation while the aeroplane sinks, is a classic trap.\n\nBarriers are placed at three moments: **plan** (briefing, criteria), **execute** (monitor, cross-check, checklist), **review** (question the plan).\n\n**Key points**\n- Threat: undergone. Error: committed. Undesired state: to be recovered. Outcome: too late.\n- An error is classified by the interaction: aeroplane, procedure or person.\n- The state of the aeroplane comes before the error that caused it.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "learning_objective": "Menaces et erreurs"
+      "syllabus_items": [
+        "HP.20",
+        "HP.22"
+      ],
+      "learning_objective": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance"
     },
     {
       "concept_id": "LAPL_OP_006_C02",
-      "title": "Utiliser les ressources",
-      "title_en": "Using resources",
-      "content": "Les ressources incluent préparation, checklists, instructeur, autres pilotes, services de circulation aérienne et informations disponibles. Même seul à bord, le pilote peut demander de l'aide. Une communication simple avec les passagers réduit les interruptions. Dire qu'on ne sait pas ou qu'on souhaite se dérouter est un comportement de gestion, pas une perte de compétence.",
-      "content_en": "Resources include preparation, checklists, the instructor, other pilots, air traffic services and available information. Even alone on board, a pilot can ask for help. Simple passenger communication reduces interruptions. Admitting uncertainty or requesting a diversion is a management action, not a loss of competence.",
+      "title": "Utiliser toutes les ressources, à bord et au sol",
+      "title_en": "Using all resources, on board and on the ground",
+      "content": "La **gestion des ressources** (crew resource management, CRM) consiste à utiliser efficacement tout ce qui est disponible pour un vol sûr : personnes, systèmes de l’avion, services au sol. Elle concerne aussi le pilote seul, qui a plus de ressources qu’il ne croit.\n\n### Qui peut faire quoi\n\n| Ressource | Ce qu’elle apporte | Ce qui reste au pilote |\n| --- | --- | --- |\n| Contrôleur (ATC) | clairances, aide en cas de difficulté | refuser une clairance qu’il juge dangereuse |\n| Information de vol (FIS) | météo, état des terrains, trafic connu | la décision |\n| Automatismes | tenue du cap et de l’altitude | la surveillance |\n| Passager briefé | guet extérieur, lecture de la check-list | le pilotage et la décision |\n| Carte et check-list | une mémoire fiable | l’adaptation à l’imprévu |\n\nLa règle tient en une phrase : une ressource renseigne ou exécute, **le pilote surveille et décide**. L’information de vol ne signale que le trafic qu’elle connaît : un avion sans radio ni transpondeur lui échappe, et le guet extérieur continue. Le service d’information de vol ne le dégage pas de ses responsabilités : le commandant de bord prend la décision ultime sur toute modification suggérée (SERA.9001).\n\n### Les automatismes déplacent la charge\nLe pilote automatique réduit le pilotage manuel, mais ajoute de la **programmation** et de la **surveillance** : mode actif, cap, altitude. Un système fiable endort la vigilance, car il se trompe rarement. En cas de doute, revenir à un mode simple, comme le mode de cap (HDG), ou piloter à la main, puis seulement chercher la cause.\n\n### Répartir la charge dans le temps\nCe qui peut être fait au sol ou en croisière ne doit pas attendre l’arrivée : fréquences, carte d’aérodrome, briefing, carburant. Les phases chargées restent réservées au pilotage et au guet extérieur. Si tout arrive ensemble, une attente ou un éloignement redonne du temps.\n\n### Préparer les passagers\nLes passagers reçoivent des consignes sur les équipements et procédures de secours, avant le vol ou pendant s’il y a lieu (NCO.OP.130) : ceintures, puis, le cas échéant, issues, gilets, canots. Le pilote ajoute ses consignes de travail :\n- silence au décollage et à l’arrivée, sauf pour signaler un danger ;\n- annoncer tout avion aperçu ;\n- horaire **non garanti** : un déroutement ou un retour le lendemain est prévu.\n\nCe dernier point retire la **pression extérieure**. Promettre une heure d’arrivée la crée. Laisser le passager choisir de continuer lui confie une décision qu’il ne peut pas évaluer.\n\n**À retenir**\n- CRM : toutes les ressources, à bord et au sol, même seul.\n- Moins de pilotage manuel, mais plus de surveillance avec un automatisme.\n- La solution de rechange s’annonce avant le départ.",
+      "content_en": "**Crew resource management** (CRM) means using effectively everything available for a safe flight: people, aircraft systems, services on the ground. It also concerns the pilot flying alone, who has more resources than expected.\n\n### Who can do what\n\n| Resource | What it provides | What remains with the pilot |\n| --- | --- | --- |\n| Controller (ATC) | clearances, help in case of difficulty | refusing a clearance judged dangerous |\n| Flight information (FIS) | weather, state of aerodromes, known traffic | the decision |\n| Automation | holding heading and altitude | monitoring |\n| Briefed passenger | lookout, reading the checklist | flying and deciding |\n| Chart and checklist | a reliable memory | adapting to the unexpected |\n\nThe rule fits in one sentence: a resource informs or executes, **the pilot monitors and decides**. Flight information only reports the traffic it knows about: an aircraft without radio or transponder escapes it, and the lookout goes on. The flight information service does not relieve the pilot of responsibility: the pilot-in-command takes the final decision on any suggested change (SERA.9001).\n\n### Automation shifts the workload\nThe autopilot reduces manual flying, but adds **programming** and **monitoring**: active mode, heading, altitude. A reliable system lulls vigilance, because it is rarely wrong. In case of doubt, return to a simple mode, such as heading mode (HDG), or fly by hand, and only then look for the cause.\n\n### Spreading the workload over time\nWhat can be done on the ground or in the cruise must not wait for the arrival: frequencies, aerodrome chart, briefing, fuel. Busy phases remain reserved for flying and lookout. If everything comes at once, holding or moving away gives time back.\n\n### Preparing the passengers\nPassengers are briefed on emergency equipment and procedures, before the flight or during it where appropriate (NCO.OP.130): seat belts, then, if applicable, exits, life jackets, life rafts. The pilot adds working instructions:\n- silence during take-off and arrival, except to report a danger;\n- report any aeroplane seen;\n- timing **not guaranteed**: a diversion or a return the next day is planned for.\n\nThis last point removes **external pressure**. Promising an arrival time creates it. Letting the passenger choose to continue hands over a decision the passenger cannot assess.\n\n**Key points**\n- CRM: all resources, on board and on the ground, even when alone.\n- Less manual flying, but more monitoring with automation.\n- The alternative solution is announced before departure.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "learning_objective": "Utiliser les ressources"
+      "syllabus_items": [
+        "HP.22"
+      ],
+      "learning_objective": "Utiliser toutes les ressources, à bord et au sol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance"
     },
     {
       "concept_id": "LAPL_OP_006_C03",
-      "title": "Exemple de pression extérieure",
-      "title_en": "External pressure example",
-      "content": "Des passagers attendent une arrivée à heure fixe, mais les conditions se dégradent. Identifier cette pression avant le départ permet d'annoncer une alternative terrestre ou un report. En vol, comparer les faits aux critères décidés et accepter de modifier le plan. La compétence consiste aussi à conserver une marge, même lorsque le trajet a déjà commencé.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "Passengers expect to arrive at a fixed time, but conditions deteriorate. Identifying this pressure before departure allows an alternative ground journey or postponement to be discussed. In flight, compare facts against the agreed criteria and accept a change of plan. Competence includes retaining a margin even after the journey has begun.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Communiquer : être compris et oser contredire",
+      "title_en": "Communicating: being understood and daring to contradict",
+      "content": "Un message n’est pas transmis quand il est dit, mais quand il est compris. Des accidents sont nés d’une phrase entendue de travers, ou d’un doute gardé pour soi.\n\n### Verbal et non verbal\n- La communication **verbale** (verbal) passe par les mots.\n- La communication **non verbale** (non-verbal) passe par les gestes, le regard, la posture et le visage. L’intonation, le débit et les silences accompagnent les mots. En face à face, une grande part du sens passe par là : si le visage ou le ton contredit les mots, c’est lui que l’on croit.\n\nÀ la radio, gestes et visage disparaissent ; la voix garde son intonation, son débit et ses silences. Des mots normalisés, au sens fixé d’avance, compensent cette perte ; le message reste concis, sur un ton de conversation normal (SERA.14045). À bord, un hochement de tête ne vaut pas une confirmation.\n\n### Sens unique et double sens\n- **À sens unique** (one-way) : rien ne revient vers l’émetteur, comme avec un ATIS ou une note. C’est rapide, mais il ignore s’il a été compris.\n- **À double sens** (two-way) : le récepteur répond. C’est plus lent et plus sûr.\n\n### La boucle fermée\nLa **boucle fermée** (closed-loop communication) comporte trois étapes : l’émetteur transmet un message court ; le récepteur répète ce qu’il a compris ; l’émetteur compare, puis confirme ou corrige. C’est le principe du collationnement : le contrôleur l’écoute et corrige immédiatement toute différence (SERA.8015). « Roger » indique que le message a été reçu, non qu’il a été bien compris : il ne remplace pas un collationnement.\n\n### Les obstacles\nBruit, débit rapide, message trop long, réponse attendue d’avance, hiérarchie. La parade est l’**écoute active** : se taire, reformuler, faire préciser. Une question **fermée** suggère ou limite les réponses : « il a bien dit 2 500 ft ? », ou « 2 500 ou 3 500 ft ? ». Une question **ouverte**, « quelle altitude a-t-il donnée ? », fait dire à l’autre ce qu’il a compris : elle vérifie mieux.\n\n### L’assertivité\nÊtre **assertif** (assertive), c’est énoncer le fait, puis sa demande, clairement et sans attaquer la personne. Face à une consigne dangereuse :\n- **passif** : « Roger, je vais essayer » ;\n- **allusif** : « Le plafond a l’air un peu bas » ; l’autre peut ne pas comprendre ;\n- **agressif** : « Vous ne regardez donc pas la météo ? » ;\n- **assertif** : « Impossible, plafond trop bas, je demande un demi-tour ».\n\nEntre deux pilotes, l’**assertion graduée** (graded assertion) monte d’un cran tant que le danger persiste :\n1. **questionner** : « Quelle est l’altitude minimale ici ? » ;\n2. **alerter** : « Nous descendons vers le relief » ;\n3. **exiger** : « Il faut remonter maintenant » ;\n4. **agir** : reprendre les commandes en l’annonçant.\n\nUn danger immédiat fait passer directement à l’action. Bien utilisée, cette franchise crée une **synergie** : l’équipage fait mieux que chacun de ses membres.\n\n### Renoncer sans honte\nRetard, passager pressé, spectateurs : la **pression extérieure** fait passer une remise de gaz pour un échec. L’annoncer avant le vol comme une manœuvre normale la rend plus facile à décider.\n\n**À retenir**\n- Transmettre, répéter, vérifier : sans la vérification, la boucle reste ouverte.\n- Radio : les gestes et le visage manquent, la voix reste.\n- Assertif : le fait et la demande, sans agressivité ni sous-entendu.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "A message is not transmitted when it is spoken, but when it is understood. Accidents have arisen from a misheard sentence, or from a doubt kept to oneself.\n\n### Verbal and non-verbal\n- **Verbal** communication uses words.\n- **Non-verbal** communication uses gestures, eye contact, posture and the face. Intonation, pace and silences go along with the words. Face to face, much of the meaning comes through them: if the face or the tone contradicts the words, that is what people believe.\n\nOn the radio, gestures and face disappear; the voice keeps its intonation, pace and silences. Standard words, with a meaning fixed in advance, make up for this loss; the message stays concise, in a normal conversational tone (SERA.14045). On board, a nod is not a confirmation.\n\n### One-way and two-way\n- **One-way**: nothing comes back to the sender, as with an ATIS or a note. It is fast, but the sender does not know whether the message was understood.\n- **Two-way**: the receiver answers. It is slower and safer.\n\n### The closed loop\n**Closed-loop communication** has three steps: the sender transmits a short message; the receiver repeats what was understood; the sender compares, then confirms or corrects. This is the principle of the readback: the controller listens to it and immediately corrects any discrepancy (SERA.8015). “Roger” indicates that the message has been received, not that it has been understood correctly: it does not replace a readback.\n\n### Obstacles\nNoise, fast speech, message too long, answer expected in advance, hierarchy. The defence is **active listening**: keep quiet, rephrase, ask for details. A **closed** question suggests or limits the answers: “it was 2,500 ft, wasn’t it?”, or “2,500 or 3,500 ft?”. An **open** question, “what altitude did the controller give?”, makes the other person say what was understood: it checks better.\n\n### Assertiveness\nBeing **assertive** means stating the fact, then the request, clearly and without attacking the person. Faced with a dangerous instruction:\n- **passive**: “Roger, I will try”;\n- **hinting**: “The cloud base looks a bit low”; the other person may not understand;\n- **aggressive**: “Don’t you look at the weather?”;\n- **assertive**: “Unable, cloud base too low, request turn back”.\n\nBetween two pilots, **graded assertion** goes up one step as long as the danger persists:\n1. **question**: “What is the minimum altitude here?”;\n2. **alert**: “We are descending towards high ground”;\n3. **demand**: “We must climb now”;\n4. **act**: take the controls and say so.\n\nAn immediate danger leads straight to action. Used well, this frankness creates **synergy**: the crew does better than each of its members.\n\n### Giving up without shame\nDelay, passenger in a hurry, spectators: **external pressure** makes a go-around look like a failure. Announcing it before the flight as a normal manoeuvre makes it easier to decide.\n\n**Key points**\n- Transmit, repeat, verify: without verification, the loop stays open.\n- Radio: gestures and face are missing, the voice remains.\n- Assertive: the fact and the request, without aggression or hints.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "learning_objective": "Exemple de pression extérieure"
+      "syllabus_items": [
+        "HP.23"
+      ],
+      "learning_objective": "Communiquer : être compris et oser contredire",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_OP_006_C01",
-      "concept_title": "Menaces et erreurs",
+      "concept_title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "level": 2,
+      "question": "Un contrôleur transmet par erreur un calage altimétrique faux, que le pilote affiche et collationne fidèlement. Dans le modèle TEM, l’erreur du contrôleur constitue pour ce pilote :",
+      "question_en": "A controller transmits a wrong altimeter setting by mistake, and the pilot faithfully selects it and reads it back. In the TEM model, the controller’s error is, for this pilot:",
+      "options": [
+        "une erreur, car elle s’écarte de la valeur attendue",
+        "un état indésirable, car l’altitude lue est fausse",
+        "une issue, car la marge de sécurité est perdue",
+        "une menace, car elle échappe à son influence"
+      ],
+      "options_en": [
+        "an error, because it departs from the expected value",
+        "an undesired state, because the altitude read is wrong",
+        "an outcome, because the safety margin has been lost",
+        "a threat, because it is beyond the pilot’s influence"
+      ],
+      "correct_answer": "une menace, car elle échappe à son influence",
+      "explanation": "Dans le modèle TEM, l’erreur est celle du pilote lui-même. Un événement ou une erreur d’autrui, sur lesquels il n’a pas prise, sont des menaces à gérer : ici, en comparant le calage à celui de l’ATIS ou d’un aérodrome voisin. L’état indésirable décrirait la position, la vitesse ou la configuration de l’avion, et l’issue serait un incident ou un accident.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "In the TEM model, an error is one made by the pilot. An event or someone else’s error, over which the pilot has no hold, is a threat to be managed: here, by comparing the setting with that of the ATIS or of a nearby aerodrome. An undesired state would describe the position, speed or configuration of the aeroplane, and an outcome would be an incident or accident.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C02",
+      "concept_title": "Utiliser toutes les ressources, à bord et au sol",
       "level": 1,
-      "question": "La fatigue est-elle une menace à prendre en compte ?",
-      "question_en": "Is fatigue a threat to consider?",
+      "question": "Un pilote vole sans second pilote. En gestion des ressources (CRM), que désigne pour lui le mot « ressources » ?",
+      "question_en": "A pilot is flying without a second pilot. In crew resource management (CRM), what does the word “resources” mean for this pilot?",
       "options": [
-        "Seulement la nuit",
-        "Oui",
-        "Non",
-        "Seulement en transport commercial"
+        "les moyens matériels du bord : systèmes, cartes, check-lists",
+        "les personnes, les systèmes de l’avion et les services au sol",
+        "les capacités du pilote : attention, mémoire, énergie",
+        "les marges de temps, d’altitude et de carburant disponibles"
       ],
-      "correct_answer": "Oui",
-      "explanation": "Elle peut réduire la vigilance et la qualité des décisions.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "It can reduce alertness and decision quality.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "options_en": [
+        "the equipment on board: systems, charts, checklists",
+        "people, aircraft systems and services on the ground",
+        "the pilot’s own capacities: attention, memory, energy",
+        "the margins of time, altitude and fuel available"
+      ],
+      "correct_answer": "les personnes, les systèmes de l’avion et les services au sol",
+      "explanation": "La CRM consiste à utiliser efficacement tout ce qui peut aider à un vol sûr : les personnes, les systèmes de l’avion et les services au sol. Sans second pilote, il reste des personnes avec qui travailler : contrôleur, agent d’information de vol, passager briefé ; s’en tenir au matériel du bord est l’erreur habituelle. Le temps, l’altitude et le carburant sont des marges à surveiller. L’attention et la mémoire sont des capacités à ménager, pas des aides à employer.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "CRM means making effective use of everything that can help towards a safe flight: people, aircraft systems and services on the ground. Without a second pilot, there are still people to work with: controller, flight information officer, briefed passenger; relying only on the equipment on board is the usual error. Time, altitude and fuel are margins to monitor. Attention and memory are capacities to use sparingly, not help to call on.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "human factors",
-        "CRM",
-        "decision making",
-        "fatigue",
-        "stress",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:human_performance"
       ],
-      "options_en": [
-        "Only at night",
-        "Yes",
-        "No",
-        "Only in commercial transport"
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "GM1 ORO.FC.115",
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_006_C02",
-      "concept_title": "Utiliser les ressources",
+      "concept_id": "LAPL_OP_006_C03",
+      "concept_title": "Communiquer : être compris et oser contredire",
+      "level": 2,
+      "question": "Un contrôleur autorise une descente vers 2 500 ft. Le pilote comprend 1 500 ft, répond « Roger » et descend. Quelle étape aurait permis de détecter le malentendu avant la descente ?",
+      "question_en": "A controller clears a descent to 2,500 ft. The pilot understands 1,500 ft, answers “Roger” and descends. Which step would have made it possible to detect the misunderstanding before the descent?",
+      "options": [
+        "un collationnement",
+        "une émission plus lente",
+        "un compte rendu d’altitude",
+        "un accusé de réception"
+      ],
+      "options_en": [
+        "a readback",
+        "a slower transmission",
+        "an altitude report",
+        "an acknowledgement"
+      ],
+      "correct_answer": "un collationnement",
+      "explanation": "En répétant 1 500 ft, le pilote aurait révélé son erreur, et le contrôleur l’aurait corrigée aussitôt : la boucle aurait été fermée. « Roger » est déjà un accusé de réception : il signale un message reçu, sans dire ce qui a été compris. Parler plus lentement aide, mais ne vérifie rien. Un compte rendu à l’altitude atteinte arrive après la descente.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "By repeating 1,500 ft, the pilot would have revealed the error, and the controller would have corrected it at once: the loop would have been closed. “Roger” is already an acknowledgement: it signals a message received, without saying what was understood. Speaking more slowly helps, but verifies nothing. A report once the altitude is reached comes after the descent.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.8015(e)",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C01",
+      "concept_title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "level": 2,
+      "question": "Lequel de ces éléments est une menace latente, au sens du modèle TEM ?",
+      "question_en": "Which of these is a latent threat, in the sense of the TEM model?",
+      "options": [
+        "un orage annoncé par la prévision sur la route du retour",
+        "deux commandes identiques, voisines sur le tableau de bord",
+        "une mauvaise fréquence, affichée par le pilote à l’arrivée",
+        "une panne de radio, survenue sans prévenir en croisière"
+      ],
+      "options_en": [
+        "a thunderstorm forecast on the route of the return leg",
+        "two identical controls, next to each other on the panel",
+        "a wrong frequency, selected by the pilot on arrival",
+        "a radio failure, occurring without warning in the cruise"
+      ],
+      "correct_answer": "deux commandes identiques, voisines sur le tableau de bord",
+      "explanation": "Une menace latente existe déjà, mais reste cachée : conception d’un équipement, illusion d’optique, organisation. Deux commandes semblables côte à côte attendent simplement qu’un pilote les confonde. L’orage prévu est une menace anticipée, la panne soudaine une menace imprévue. La mauvaise fréquence n’est pas une menace : c’est une erreur du pilote.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "A latent threat already exists but stays hidden: equipment design, optical illusion, organisation. Two similar controls side by side are simply waiting for a pilot to confuse them. The forecast thunderstorm is an anticipated threat, the sudden failure an unexpected one. The wrong frequency is not a threat: it is an error by the pilot.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C03",
+      "concept_title": "Communiquer : être compris et oser contredire",
       "level": 1,
-      "question": "Un pilote seul peut-il utiliser des ressources extérieures ?",
-      "question_en": "Can a pilot flying alone use external resources?",
+      "question": "À la radio, les gestes et le visage manquent ; la voix reste. Sur quel ton SERA.14045 demande-t-il de transmettre ?",
+      "question_en": "On the radio, gestures and the face are missing; the voice remains. In what tone does SERA.14045 require transmissions to be made?",
       "options": [
-        "Oui",
-        "Non",
-        "Seulement après une panne moteur",
-        "Seulement au sol"
+        "un ton plus fort que d’ordinaire",
+        "un ton de conversation normal",
+        "un ton ferme, un peu appuyé",
+        "un ton neutre, sans intonation"
       ],
-      "correct_answer": "Oui",
-      "explanation": "Les services et autres personnes compétentes peuvent aider.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "Services and other competent people can help.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "options_en": [
+        "a louder tone than usual",
+        "a normal conversational tone",
+        "a firm, slightly emphatic tone",
+        "a neutral tone, without intonation"
+      ],
+      "correct_answer": "un ton de conversation normal",
+      "explanation": "SERA.14045 demande des transmissions concises, sur un ton de conversation normal. Une voix ordinaire garde son intonation, l’un des rares indices qui restent sans geste ni visage ; une voix neutre l’efface. Un ton appuyé s’interprète de plusieurs façons, et parler fort sature le micro et déforme les mots. Le sens, lui, vient des mots normalisés et du collationnement.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "SERA.14045 requires concise transmissions in a normal conversational tone. An ordinary voice keeps its intonation, one of the few cues left without gestures or a face; a neutral voice removes it. An emphatic tone can be interpreted in several ways, and speaking loudly overloads the microphone and distorts the words. The meaning itself comes from standard words and the readback.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "human factors",
-        "CRM",
-        "decision making",
-        "fatigue",
-        "stress",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:human_performance"
       ],
+      "syllabus_item": "HP.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.14045",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C01",
+      "concept_title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "level": 2,
+      "question": "Un pilote comprend et collationne correctement la fréquence de la tour, puis en affiche une autre sur son poste. Dans le modèle TEM, il s’agit d’une erreur :",
+      "question_en": "A pilot correctly understands and reads back the tower frequency, then selects another one on the radio set. In the TEM model, this is:",
+      "options": [
+        "de communication",
+        "de procédure",
+        "de décision",
+        "de conduite de l’avion"
+      ],
       "options_en": [
-        "Yes",
-        "No",
-        "Only after an engine failure",
-        "Only on the ground"
+        "a communication error",
+        "a procedural error",
+        "a decision error",
+        "an aircraft handling error"
+      ],
+      "correct_answer": "de conduite de l’avion",
+      "explanation": "Le modèle classe une erreur d’après ce avec quoi le pilote interagit au moment où il la commet. Ici, il agit sur le poste de radio, donc sur un système de l’avion : c’est une erreur de conduite de l’avion, comme un mauvais calage altimétrique. L’échange avec le contrôleur s’était bien passé, message compris et répété : parler de communication parce qu’il s’agit d’une fréquence est l’erreur habituelle. Aucune étape prescrite n’a été sautée, et la décision n’est pas une catégorie du modèle.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "The model classifies an error by what the pilot is interacting with when it is committed. Here, the pilot acts on the radio set, hence on an aircraft system: this is an aircraft handling error, like a wrong altimeter setting. The exchange with the controller had gone well, the message being understood and repeated: calling it communication because a frequency is involved is the usual error. No prescribed step was skipped, and decision is not a category of the model.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C01",
+      "concept_title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "level": 2,
+      "question": "Dans le modèle TEM, laquelle de ces situations est un état indésirable de l’avion ?",
+      "question_en": "In the TEM model, which of these situations is an undesired aircraft state?",
+      "options": [
+        "une entrée sans clairance dans un espace aérien contrôlé",
+        "un mauvais calage altimétrique, affiché avant la descente",
+        "une sortie de piste à faible vitesse, sans blessé ni dégât",
+        "un vent de travers proche de la limite, annoncé par la tour"
+      ],
+      "options_en": [
+        "an entry into controlled airspace without a clearance",
+        "a wrong altimeter setting, selected before the descent",
+        "a runway excursion at low speed, without injury or damage",
+        "a crosswind close to the limit, announced by the tower"
+      ],
+      "correct_answer": "une entrée sans clairance dans un espace aérien contrôlé",
+      "explanation": "L’avion se trouve, par le fait du pilote, à une position anormale qui réduit la marge de sécurité : c’est un état indésirable, encore récupérable en quittant l’espace ou en obtenant une clairance. La sortie de piste est une issue : il est trop tard pour l’éviter, même sans dégât. Le mauvais calage est une erreur, commise sur un instrument, qui peut conduire à un état indésirable. Le vent de travers est une menace, extérieure au pilote.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "Because of the pilot, the aeroplane is in an abnormal position that reduces the safety margin: this is an undesired state, which can still be recovered by leaving the airspace or obtaining a clearance. The runway excursion is an outcome: it is too late to avoid it, even without damage. The wrong setting is an error, made on an instrument, which may lead to an undesired state. The crosswind is a threat, external to the pilot.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C01",
+      "concept_title": "Menaces, erreurs et états indésirables : le modèle TEM",
+      "level": 2,
+      "question": "En base, un pilote découvre qu’il a entré un mauvais aérodrome dans son GPS. Il s’applique à le reprogrammer pendant que l’avion s’incline et passe sous le plan de descente. Selon le modèle TEM, il aurait dû passer de la gestion :",
+      "question_en": "On base leg, a pilot finds that a wrong aerodrome was entered in the GPS and concentrates on reprogramming it while the aeroplane banks and drops below the glide path. According to the TEM model, the pilot should have switched from managing:",
+      "options": [
+        "de l’erreur à celle de l’état indésirable",
+        "de la menace à celle de l’erreur",
+        "de l’erreur à celle de la menace",
+        "de l’état indésirable à celle de l’erreur"
+      ],
+      "options_en": [
+        "the error to managing the undesired state",
+        "the threat to managing the error",
+        "the error to managing the threat",
+        "the undesired state to managing the error"
+      ],
+      "correct_answer": "de l’erreur à celle de l’état indésirable",
+      "explanation": "L’erreur est la mauvaise saisie ; l’état indésirable est la trajectoire qui se dégrade. Le pilote reste enfermé dans la correction de l’erreur, alors que l’état de l’avion est devenu prioritaire : il fallait rétablir la trajectoire ou remettre les gaz. Revenir de l’état indésirable à l’erreur se fait ensuite, une fois l’avion en sécurité. Rien ne vient ici de l’extérieur : il n’y a pas de menace à gérer.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "The error is the wrong entry; the undesired state is the deteriorating flight path. The pilot remains locked in correcting the error, although the state of the aeroplane has become the priority: the flight path should have been restored, or a go-around flown. Returning from the undesired state to the error comes afterwards, once the aeroplane is safe. Nothing here comes from outside: there is no threat to manage.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
+      "exam_subject": "human_performance",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_006_C02",
+      "concept_title": "Utiliser toutes les ressources, à bord et au sol",
+      "level": 2,
+      "question": "L’emploi du pilote automatique modifie la charge de travail du pilote. Cette charge :",
+      "question_en": "Using the autopilot changes the pilot’s workload. This workload:",
+      "options": [
+        "diminue pour le pilotage manuel et diminue pour la surveillance",
+        "diminue pour le pilotage manuel et ne change pas pour la surveillance",
+        "diminue pour le pilotage manuel et augmente pour la surveillance",
+        "augmente pour le pilotage manuel et diminue pour la surveillance"
+      ],
+      "options_en": [
+        "decreases for manual flying and decreases for monitoring",
+        "decreases for manual flying and does not change for monitoring",
+        "decreases for manual flying and increases for monitoring",
+        "increases for manual flying and decreases for monitoring"
+      ],
+      "correct_answer": "diminue pour le pilotage manuel et augmente pour la surveillance",
+      "explanation": "L’automatisme tient le cap et l’altitude, ce qui libère les mains. En échange, il faut le programmer, vérifier le mode actif et contrôler qu’il fait bien ce qui était prévu. Croire que la surveillance diminue aussi est l’erreur la plus dangereuse : un système fiable endort la vigilance, et l’écart est découvert trop tard.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "Automation holds heading and altitude, which frees the hands. In exchange, it has to be programmed, the active mode checked and its behaviour compared with what was planned. Believing that monitoring also decreases is the most dangerous error: a reliable system lulls vigilance, and the deviation is discovered too late.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_006_C03",
-      "concept_title": "Exemple de pression extérieure",
+      "concept_id": "LAPL_OP_006_C02",
+      "concept_title": "Utiliser toutes les ressources, à bord et au sol",
       "level": 1,
-      "question": "Quel effet peut avoir une contrainte d'arrivée imposée ?",
-      "question_en": "What effect can an imposed arrival deadline have?",
+      "question": "Près d’une zone interdite, l’avion sous pilote automatique quitte la route prévue, et le pilote ne comprend pas pourquoi. Que doit-il faire en premier ?",
+      "question_en": "Near a prohibited area, the aeroplane on autopilot leaves the planned route, and the pilot does not understand why. What should the pilot do first?",
       "options": [
-        "Garantir une meilleure décision",
-        "Supprimer les erreurs",
-        "Augmenter la réserve carburant",
-        "Pousser à poursuivre malgré des conditions défavorables"
+        "demander un cap au contrôleur",
+        "corriger la route programmée",
+        "passer en mode de cap (HDG)",
+        "chercher le réglage en cause"
       ],
-      "correct_answer": "Pousser à poursuivre malgré des conditions défavorables",
-      "explanation": "La pression de l'objectif peut biaiser l'évaluation du risque.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "Pressure to achieve the goal can bias risk assessment.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "options_en": [
+        "ask the controller for a heading",
+        "correct the programmed route",
+        "switch to heading mode (HDG)",
+        "look for the setting at fault"
+      ],
+      "correct_answer": "passer en mode de cap (HDG)",
+      "explanation": "La trajectoire passe avant l’explication : un mode simple, comme le mode de cap, ou le pilotage à la main rend aussitôt la maîtrise de l’avion. Corriger la route ou chercher le réglage en cause capte l’attention pendant que l’écart grandit, ici près d’une zone interdite : c’est le piège classique des automatismes. Appeler le contrôleur est utile, mais une fois la trajectoire reprise en main.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "The flight path comes before the explanation: a simple mode, such as heading mode, or flying by hand gives immediate control of the aeroplane. Correcting the route or looking for the setting at fault captures attention while the deviation grows, here near a prohibited area: this is the classic automation trap. Calling the controller is useful, but once the flight path is back under control.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "human factors",
-        "CRM",
-        "decision making",
-        "fatigue",
-        "stress",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:human_performance"
       ],
-      "options_en": [
-        "Guarantee a better decision",
-        "Remove errors",
-        "Increase reserve fuel",
-        "Encourage continuation despite unfavourable conditions"
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "Part-FCL, GM1 Appendix 5",
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_006_C01",
-      "concept_title": "Menaces et erreurs",
-      "level": 2,
-      "question": "Dans la gestion des menaces et erreurs, comment classer un vent fort prévu avant le départ ?",
-      "question_en": "In threat and error management, how is strong wind forecast before departure classified?",
+      "concept_id": "LAPL_OP_006_C02",
+      "concept_title": "Utiliser toutes les ressources, à bord et au sol",
+      "level": 3,
+      "question": "En croisière VFR en classe G, un pilote sans second pilote apprend que sa destination vient de fermer. Il engage le pilote automatique, prévient le service d’information de vol, puis étudie sa carte à côté d’un passager briefé. Quelle répartition de la surveillance convient pendant ce temps ?",
+      "question_en": "In VFR cruise in class G, a pilot flying without a second pilot learns that the destination has just closed. The pilot engages the autopilot, informs the flight information service, then studies the chart next to a briefed passenger. How should monitoring be shared in the meantime?",
       "options": [
-        "Une preuve que le vol est toujours impossible",
-        "Une autorisation de dépasser les limitations",
-        "Une menace à anticiper",
-        "Une erreur déjà commise par le pilote"
+        "le passager guette le trafic, le pilote contrôle l’automatisme",
+        "le passager guette le trafic, l’automatisme signale ses écarts",
+        "l’information de vol guette le trafic, le pilote contrôle l’automatisme",
+        "l’information de vol guette le trafic, l’automatisme signale ses écarts"
       ],
-      "correct_answer": "Une menace à anticiper",
-      "explanation": "Une menace est une condition susceptible de compliquer le vol. Elle n'est pas en elle-même une erreur ; la préparation sert à anticiper et gérer ses conséquences.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "A threat is a condition that may complicate the flight. It is not itself an error; preparation anticipates and manages its consequences.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "options_en": [
+        "the passenger looks out for traffic, the pilot checks the automation",
+        "the passenger looks out for traffic, the automation reports its deviations",
+        "flight information looks out for traffic, the pilot checks the automation",
+        "flight information looks out for traffic, the automation reports its deviations"
+      ],
+      "correct_answer": "le passager guette le trafic, le pilote contrôle l’automatisme",
+      "explanation": "Une ressource renseigne ou exécute ; le pilote surveille et décide. L’information de vol ne signale que le trafic qu’elle connaît : en classe G, un planeur sans radio ni transpondeur lui échappe, alors qu’un passager briefé peut le voir. Le pilote automatique ne se surveille pas lui-même : un mauvais mode passerait inaperçu. Le pilote contrôle donc l’automatisme, lève les yeux entre deux lectures de la carte et choisit lui-même le terrain.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "A resource informs or executes; the pilot monitors and decides. Flight information only reports the traffic it knows about: in class G, a glider without radio or transponder escapes it, whereas a briefed passenger may see it. The autopilot does not monitor itself: a wrong mode would go unnoticed. The pilot therefore checks the automation, looks up between two glances at the chart and personally chooses the aerodrome.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "human factors",
-        "CRM",
-        "decision making",
-        "fatigue",
-        "stress",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:human_performance"
       ],
-      "options_en": [
-        "Proof that flight is always impossible",
-        "Permission to exceed limitations",
-        "A threat to anticipate",
-        "An error already made by the pilot"
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "GM1 SERA.9005 b) 2)",
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_006_C03",
-      "concept_title": "Exemple de pression extérieure",
+      "concept_id": "LAPL_OP_006_C02",
+      "concept_title": "Utiliser toutes les ressources, à bord et au sol",
       "level": 2,
-      "question": "Les passagers exigent une arrivée à heure fixe malgré une météo incertaine. Quelle préparation réduit cette pression ?",
-      "question_en": "Passengers demand a fixed arrival time despite uncertain weather. Which preparation reduces this pressure?",
+      "question": "Un passager tient beaucoup à être rentré le soir même. Avant le départ, quelle phrase du pilote réduit le mieux la pression sur ses futures décisions ?",
+      "question_en": "A passenger is very keen to be back the same evening. Before departure, which sentence from the pilot best reduces the pressure on future decisions?",
       "options": [
-        "Cacher les solutions alternatives pour éviter une discussion",
-        "Expliquer avant le départ les options de report ou de transport alternatif",
-        "Promettre l'arrivée quelles que soient les conditions",
-        "Réduire en vol les marges annoncées pour respecter l'horaire"
+        "« Je déciderai en vol, selon le temps, si nous rentrons ce soir. »",
+        "« En cas de doute, vous me direz si vous préférez attendre demain. »",
+        "« Prévoyez de quoi dormir sur place : ce retour n’est pas garanti. »",
+        "« En repartant avant seize heures, vous serez chez vous ce soir. »"
       ],
-      "correct_answer": "Expliquer avant le départ les options de report ou de transport alternatif",
-      "explanation": "Une alternative acceptée au sol réduit la pression de poursuivre. En vol, les décisions doivent rester guidées par les conditions et les marges, et non par la promesse d'un horaire.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "An alternative accepted on the ground reduces pressure to continue. In-flight decisions must follow conditions and margins, not a promised schedule.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "options_en": [
+        "“I will decide in flight, according to the weather, whether we go back tonight.”",
+        "“If in doubt, you will tell me whether you would rather wait until tomorrow.”",
+        "“Bring what you need to stay overnight: this return is not guaranteed.”",
+        "“Leaving again before four o’clock gets you home this evening.”"
+      ],
+      "correct_answer": "« Prévoyez de quoi dormir sur place : ce retour n’est pas garanti. »",
+      "explanation": "Annoncer avant le départ que le retour n’est pas garanti, et faire prévoir la nuit, retire l’échéance : le moment venu, renoncer ne trahit aucune promesse. Décider en vol, selon le temps, paraît raisonnable, mais rien n’est préparé et le choix se fera quand la pression sera la plus forte. Promettre le retour à condition de repartir à l’heure crée une échéance de plus. Laisser choisir le passager lui confie une décision qu’il ne sait pas évaluer.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "Announcing before departure that the return is not guaranteed, and having the passenger plan for the night, removes the deadline: when the time comes, giving up breaks no promise. Deciding in flight, according to the weather, sounds reasonable, but nothing has been prepared and the choice will be made when the pressure is at its highest. Promising the return on condition of leaving on time creates one more deadline. Letting the passenger choose hands over a decision the passenger cannot assess.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "human factors",
-        "CRM",
-        "decision making",
-        "fatigue",
-        "stress",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:human_performance"
       ],
-      "options_en": [
-        "Hide alternatives to avoid discussion",
-        "Explain postponement or alternative transport options before departure",
-        "Promise arrival regardless of conditions",
-        "Reduce stated margins in flight to meet the schedule"
+      "syllabus_item": "HP.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C01",
-      "concept_title": "Menaces et erreurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Un aérodrome inconnu peut constituer une menace à anticiper.",
-      "question_en": "True or false? An unfamiliar aerodrome can be a threat to anticipate.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne menace est une condition qui peut compliquer le vol : vent fort, terrain inconnu, fatigue ou pression horaire. Une erreur est une action ou omission qui s'écarte de ce qui était prévu ou nécessaire. La gestion des menaces et erreurs consiste à anticiper, détecter et limiter leurs conséquences avant qu'elles ne conduisent à une situation dangereuse.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is true.\n\nA threat is a condition that may complicate flight: strong wind, an unfamiliar aerodrome, fatigue or time pressure. An error is an action or omission that departs from what was intended or required. Threat and error management means anticipating, detecting and limiting their consequences before they create a dangerous situation.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C01",
-      "concept_title": "Menaces et erreurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Une menace est nécessairement une erreur déjà commise.",
-      "question_en": "True or false? A threat is necessarily an error already committed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne menace est une condition qui peut compliquer le vol : vent fort, terrain inconnu, fatigue ou pression horaire. Une erreur est une action ou omission qui s'écarte de ce qui était prévu ou nécessaire. La gestion des menaces et erreurs consiste à anticiper, détecter et limiter leurs conséquences avant qu'elles ne conduisent à une situation dangereuse.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is false.\n\nA threat is a condition that may complicate flight: strong wind, an unfamiliar aerodrome, fatigue or time pressure. An error is an action or omission that departs from what was intended or required. Threat and error management means anticipating, detecting and limiting their consequences before they create a dangerous situation.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C01",
-      "concept_title": "Menaces et erreurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Une omission peut être une erreur.",
-      "question_en": "True or false? An omission can be an error.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne menace est une condition qui peut compliquer le vol : vent fort, terrain inconnu, fatigue ou pression horaire. Une erreur est une action ou omission qui s'écarte de ce qui était prévu ou nécessaire. La gestion des menaces et erreurs consiste à anticiper, détecter et limiter leurs conséquences avant qu'elles ne conduisent à une situation dangereuse.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is true.\n\nA threat is a condition that may complicate flight: strong wind, an unfamiliar aerodrome, fatigue or time pressure. An error is an action or omission that departs from what was intended or required. Threat and error management means anticipating, detecting and limiting their consequences before they create a dangerous situation.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C02",
-      "concept_title": "Utiliser les ressources",
-      "level": 2,
-      "question": "Vrai ou faux ? Reconnaître une incertitude signifie perdre toute compétence.",
-      "question_en": "True or false? Acknowledging uncertainty means losing all competence.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes ressources incluent préparation, checklists, instructeur, autres pilotes, services de circulation aérienne et informations disponibles. Même seul à bord, le pilote peut demander de l'aide. Une communication simple avec les passagers réduit les interruptions. Dire qu'on ne sait pas ou qu'on souhaite se dérouter est un comportement de gestion, pas une perte de compétence.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is false.\n\nResources include preparation, checklists, the instructor, other pilots, air traffic services and available information. Even alone on board, a pilot can ask for help. Simple passenger communication reduces interruptions. Admitting uncertainty or requesting a diversion is a management action, not a loss of competence.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C02",
-      "concept_title": "Utiliser les ressources",
-      "level": 2,
-      "question": "Vrai ou faux ? Les services de circulation aérienne font partie des ressources utilisables.",
-      "question_en": "True or false? Air traffic services are among the resources available.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes ressources incluent préparation, checklists, instructeur, autres pilotes, services de circulation aérienne et informations disponibles. Même seul à bord, le pilote peut demander de l'aide. Une communication simple avec les passagers réduit les interruptions. Dire qu'on ne sait pas ou qu'on souhaite se dérouter est un comportement de gestion, pas une perte de compétence.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is true.\n\nResources include preparation, checklists, the instructor, other pilots, air traffic services and available information. Even alone on board, a pilot can ask for help. Simple passenger communication reduces interruptions. Admitting uncertainty or requesting a diversion is a management action, not a loss of competence.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C02",
-      "concept_title": "Utiliser les ressources",
-      "level": 2,
-      "question": "Vrai ou faux ? Informer simplement les passagers peut réduire les interruptions.",
-      "question_en": "True or false? Simple passenger information can reduce interruptions.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes ressources incluent préparation, checklists, instructeur, autres pilotes, services de circulation aérienne et informations disponibles. Même seul à bord, le pilote peut demander de l'aide. Une communication simple avec les passagers réduit les interruptions. Dire qu'on ne sait pas ou qu'on souhaite se dérouter est un comportement de gestion, pas une perte de compétence.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is true.\n\nResources include preparation, checklists, the instructor, other pilots, air traffic services and available information. Even alone on board, a pilot can ask for help. Simple passenger communication reduces interruptions. Admitting uncertainty or requesting a diversion is a management action, not a loss of competence.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_006_C02",
-      "concept_title": "Utiliser les ressources",
-      "level": 2,
-      "question": "Vrai ou faux ? Une checklist ne peut jamais aider un pilote seul.",
-      "question_en": "True or false? A checklist can never help a solo pilot.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes ressources incluent préparation, checklists, instructeur, autres pilotes, services de circulation aérienne et informations disponibles. Même seul à bord, le pilote peut demander de l'aide. Une communication simple avec les passagers réduit les interruptions. Dire qu'on ne sait pas ou qu'on souhaite se dérouter est un comportement de gestion, pas une perte de compétence.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is false.\n\nResources include preparation, checklists, the instructor, other pilots, air traffic services and available information. Even alone on board, a pilot can ask for help. Simple passenger communication reduces interruptions. Admitting uncertainty or requesting a diversion is a management action, not a loss of competence.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "human_performance",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_006_C03",
-      "concept_title": "Exemple de pression extérieure",
+      "concept_title": "Communiquer : être compris et oser contredire",
       "level": 2,
-      "question": "Vrai ou faux ? Un objectif de voyage fixé avant le départ ne doit jamais être changé.",
-      "question_en": "True or false? A journey goal set before departure must never be changed.",
+      "question": "Deux pilotes viennent d’entendre une clairance de roulage. L’un, qui doute du point d’arrêt, demande à l’autre : « Bravo ou Delta : lequel avez-vous compris ? » Cette question est :",
+      "question_en": "Two pilots have just heard a taxi clearance. One of them, unsure of the holding point, asks the other: “Bravo or Delta: which one did you understand?” This question is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "ouverte, car elle ne souffle pas la bonne réponse",
+        "fermée, car elle limite les réponses possibles",
+        "fermée, car elle porte sur un fait et non sur un avis",
+        "ouverte, car elle n’appelle ni oui ni non"
       ],
       "options_en": [
-        "True",
-        "False"
+        "open, because it does not suggest the right answer",
+        "closed, because it limits the possible answers",
+        "closed, because it is about a fact, not an opinion",
+        "open, because it does not call for a yes or a no"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDes passagers attendent une arrivée à heure fixe, mais les conditions se dégradent. Identifier cette pression avant le départ permet d'annoncer une alternative terrestre ou un report. En vol, comparer les faits aux critères décidés et accepter de modifier le plan. La compétence consiste aussi à conserver une marge, même lorsque le trajet a déjà commencé.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is false.\n\nPassengers expect to arrive at a fixed time, but conditions deteriorate. Identifying this pressure before departure allows an alternative ground journey or postponement to be discussed. In flight, compare facts against the agreed criteria and accept a change of plan. Competence includes retaining a margin even after the journey has begun.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "correct_answer": "fermée, car elle limite les réponses possibles",
+      "explanation": "Une question fermée suggère ou limite les réponses : ici, deux points d’arrêt, alors que la clairance en citait peut-être un troisième. Le « oui ou non » n’en est que la forme la plus connue : l’éviter ne suffit pas à rendre une question ouverte. Une question ouverte peut très bien porter sur un fait : « Quel point d’arrêt avez-vous compris ? » fait dire à l’autre pilote ce qu’il a entendu, sans indice. C’est elle qui vérifie le mieux une clairance douteuse.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "A closed question suggests or limits the answers: here, two holding points, whereas the clearance may have named a third one. “Yes or no” is only its best-known form: avoiding it is not enough to make a question open. An open question can very well be about a fact: “What holding point did you understand?” makes the other pilot say what was heard, without a clue. It is the best way to check a doubtful clearance.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_006_C03",
-      "concept_title": "Exemple de pression extérieure",
+      "concept_title": "Communiquer : être compris et oser contredire",
       "level": 2,
-      "question": "Vrai ou faux ? Évoquer un transport terrestre de remplacement peut réduire la pression d'arriver.",
-      "question_en": "True or false? Discussing alternative ground transport can reduce arrival pressure.",
+      "question": "Un contrôleur propose de passer sous une couche que le pilote juge trop basse. Le pilote répond : « Le plafond est trop bas pour moi. » Que manque-t-il à cette réponse pour être assertive ?",
+      "question_en": "A controller suggests passing below a layer that the pilot considers too low. The pilot answers: “The cloud base is too low for me.” What is this answer missing to be assertive?",
       "options": [
-        "Vrai",
-        "Faux"
+        "un ton plus ferme",
+        "le rappel de la règle VFR",
+        "une justification chiffrée",
+        "une demande précise"
       ],
       "options_en": [
-        "True",
-        "False"
+        "a firmer tone",
+        "a reminder of the VFR rule",
+        "a justification with figures",
+        "a specific request"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDes passagers attendent une arrivée à heure fixe, mais les conditions se dégradent. Identifier cette pression avant le départ permet d'annoncer une alternative terrestre ou un report. En vol, comparer les faits aux critères décidés et accepter de modifier le plan. La compétence consiste aussi à conserver une marge, même lorsque le trajet a déjà commencé.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is true.\n\nPassengers expect to arrive at a fixed time, but conditions deteriorate. Identifying this pressure before departure allows an alternative ground journey or postponement to be discussed. In flight, compare facts against the agreed criteria and accept a change of plan. Competence includes retaining a margin even after the journey has begun.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "correct_answer": "une demande précise",
+      "explanation": "Être assertif, c’est énoncer le fait, puis sa demande, sans attaquer la personne. Le fait est dit, mais le contrôleur ignore ce que le pilote veut : demi-tour, autre route, attente ? « Impossible, plafond trop bas, je demande un demi-tour par la droite » lève ce doute. Un ton plus ferme glisse vers l’agressivité ; citer la règle ou un chiffre ne dit toujours pas ce que l’on attend.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "Being assertive means stating the fact, then the request, without attacking the person. The fact is stated, but the controller does not know what the pilot wants: a turn back, another route, holding? “Unable, cloud base too low, request a right-hand turn back” removes this doubt. A firmer tone slides towards aggressiveness; quoting the rule or a figure still does not say what is expected.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_006_C03",
-      "concept_title": "Exemple de pression extérieure",
-      "level": 2,
-      "question": "Vrai ou faux ? Avoir déjà commencé le trajet suffit à justifier sa poursuite.",
-      "question_en": "True or false? Having already started the journey is enough to justify continuing.",
+      "concept_title": "Communiquer : être compris et oser contredire",
+      "level": 3,
+      "question": "Dans un équipage de deux pilotes, l’avion descend à 500 ft/min et se trouve encore 1 500 ft au-dessus de l’altitude minimale. Le second a demandé : « Quelle est l’altitude minimale ici ? », puis signalé : « Nous en approchons. » Le commandant de bord répond : « Je connais le coin, ça passera », et ne change rien. Dans la démarche d’assertion enseignée aux équipages, l’étape suivante est de :",
+      "question_en": "In a crew of two pilots, the aeroplane is descending at 500 ft/min and is still 1,500 ft above the minimum altitude. The second pilot has asked: “What is the minimum altitude here?”, then pointed out: “We are approaching it.” The pilot-in-command answers: “I know the area, it will be fine”, and changes nothing. In the assertion method taught to crews, the next step is to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "prévenir le contrôleur",
+        "reprendre les commandes",
+        "exiger l’arrêt de la descente",
+        "répéter son alerte, plus fort"
       ],
       "options_en": [
-        "True",
-        "False"
+        "inform the controller",
+        "take over the controls",
+        "demand that the descent stop",
+        "repeat the alert, more loudly"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDes passagers attendent une arrivée à heure fixe, mais les conditions se dégradent. Identifier cette pression avant le départ permet d'annoncer une alternative terrestre ou un report. En vol, comparer les faits aux critères décidés et accepter de modifier le plan. La compétence consiste aussi à conserver une marge, même lorsque le trajet a déjà commencé.\n\n![Une menace peut favoriser une erreur ; préparation, checklist et recoupement forment des protections pour éviter une situation dégradée.](/illustrations/lapl-op-006.svg)",
-      "explanation_en": "This statement is false.\n\nPassengers expect to arrive at a fixed time, but conditions deteriorate. Identifying this pressure before departure allows an alternative ground journey or postponement to be discussed. In flight, compare facts against the agreed criteria and accept a change of plan. Competence includes retaining a margin even after the journey has begun.\n\n![Diagram: Human Factors and Crew Resource Management](/illustrations/en/lapl-op-006.svg)",
+      "correct_answer": "exiger l’arrêt de la descente",
+      "explanation": "L’assertion graduée monte d’un cran quand l’étape précédente échoue : question, alerte, exigence, action. La question et l’alerte sont restées sans effet : l’étape suivante est d’exiger, « il faut arrêter la descente ». À 500 ft/min, il reste 1 500 / 500 = 3 minutes : un danger immédiat justifierait de reprendre les commandes, mais ce n’est pas encore le cas. Répéter l’alerte laisse fondre la marge, et le contrôleur ne peut pas agir sur l’avion.\n\n![Chaîne de quatre étapes, de la menace à l’issue, avec une barrière entre chaque étape](/illustrations/lapl-op-006.svg)",
+      "explanation_en": "Graded assertion goes up one step when the previous one fails: question, alert, demand, action. The question and the alert have had no effect: the next step is to demand, “we must stop the descent”. At 500 ft/min, 1,500 / 500 = 3 minutes remain: an immediate danger would justify taking over the controls, but this is not yet the case. Repeating the alert lets the margin melt away, and the controller cannot act on the aeroplane.\n\n![Four-step chain from threat to outcome, with a barrier between each step](/illustrations/en/lapl-op-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:human_performance"
+      ],
+      "syllabus_item": "HP.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.caa.co.uk/data-and-publications/publications/documents/content/cap-737/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "human_performance",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — human_performance",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

@@ -3,12 +3,11 @@
     "module_id": "LAPL_EMG_001",
     "program": "LAPL",
     "subject": "Emergency",
-    "chapter_title": "Déroutement : décider avant de manquer d'options",
-    "chapter_title_en": "Diversion decisions and preserving options",
-    "learning_objective": "Déclencher un déroutement assez tôt et comparer les destinations selon leur accessibilité réelle.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: define triggers; choose a usable aerodrome; a numerical comparison; communicate and follow the new plan.",
+    "chapter_title": "Se dérouter : décider, calculer, annoncer",
+    "chapter_title_en": "Diverting: decide, compute, announce",
+    "learning_objective": "Décider tôt d’un déroutement, choisir un aérodrome réellement utilisable, calculer de tête cap, temps et carburant, puis informer et clôturer le plan de vol.",
+    "learning_objective_en": "Decide early to divert, choose an aerodrome that is really usable, work out heading, time and fuel mentally, then inform and close the flight plan.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_NAV_008",
       "PPL_FP_001"
@@ -17,13 +16,38 @@
       "LAPL",
       "emergency"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Airplane Flying Handbook, procédures et décisions",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+        "title": "FAA — PHAK, chapitre 2 : décision aéronautique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -32,10 +56,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-emg-001.svg",
-      "alt": "Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité."
+      "alt": "Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.",
+      "alt_en": "An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.",
+      "title": "Le plus proche n’est pas toujours le plus vite atteint",
+      "title_en": "The nearest field is not always the quickest to reach",
+      "subtitle": "Même avion, vitesse propre 100 kt ; seul le vent change la vitesse sol.",
+      "subtitle_en": "Same aircraft, true airspeed 100 kt; only the wind changes the ground speed."
     },
     "exam_subject": "operational_procedures",
     "coverage_status": "partial",
+    "teaching_order": 1,
     "derived_from": "PPL_EMG_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
@@ -43,532 +73,792 @@
   "concepts": [
     {
       "concept_id": "LAPL_EMG_001_C01",
-      "title": "Définir des déclencheurs",
-      "title_en": "Define triggers",
-      "content": "![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)\n\nUn déroutement modifie la destination ou la route pour préserver la sécurité ou répondre à une contrainte. Il peut être décidé bien avant une détresse : météo moins favorable, fermeture de piste, passager malade ou anomalie technique. Avant le vol, choisir des critères qui conduiront à réévaluer le plan. Ces critères doivent laisser du temps et du carburant pour une alternative ; un seuil atteint seulement quand toute solution disparaît ne protège pas efficacement.",
-      "content_en": "![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)\n\nA diversion changes destination or route to preserve safety or respond to a constraint. It can be decided well before distress: worse weather, a runway closure, an unwell passenger or a technical anomaly. Before flight, choose criteria that will trigger reassessment. They must leave time and fuel for an alternative; a threshold reached only when every option has disappeared is ineffective protection.",
+      "title": "Décider tôt : seuils et options",
+      "title_en": "Deciding early: thresholds and options",
+      "content": "![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)\n\nSe dérouter, c’est choisir un autre aérodrome d’arrivée pendant qu’il reste du temps, du carburant et une route ouverte. Décidé tôt, c’est une simple navigation. Décidé tard, c’est une urgence.\n\n### Fixer les seuils avant le départ\n\nAu sol, le pilote raisonne à froid. En vol, l’envie d’arriver pèse sur le jugement. Il fixe donc avant de partir des **seuils de décision** précis :\n\n- **météo** : base des nuages et visibilité minimales ;\n- **carburant** : quantité minimale à un repère donné ;\n- **nuit** : heure limite de passage à ce repère ;\n- **technique** : anomalie du moteur ou du circuit électrique ;\n- **passager** : malaise, forte angoisse.\n\nUn seuil franchi déclenche l’action, sans nouvelle discussion. La raison est simple : la route de dégagement, encore ouverte, peut se fermer à son tour. Continuer « pour voir » ou descendre sous les nuages use la marge que le seuil protégeait.\n\n### Attendre coûte de la distance\n\nTourner sur place en espérant une amélioration consomme des options. Distance perdue = vitesse sol × temps d’attente. Exemple : 10 minutes d’attente à 90 kt retirent 90 × 10 ÷ 60 = 15 NM à la distance encore franchissable.\n\n### Quatre issues à distinguer\n\n- **Demi-tour** : revenir vers l’aérodrome de départ.\n- **Déroutement** : se poser sur un autre aérodrome que prévu.\n- **Interruption volontaire du vol (IVV)** : se poser dans un champ choisi, **moteur en marche**, parce qu’aucun aérodrome ne peut plus être atteint en sécurité.\n- **Atterrissage forcé** : se poser sans autre choix, moteur arrêté ou presque.\n\nL’IVV est une décision, pas un échec : le moteur permet encore de reconnaître le champ avant de s’y poser.\n\n### Pris dans un nuage malgré tout\n\nLe demi-tour se fait **avant** de perdre l’horizon. S’il a déjà disparu, le pilote sort du nuage **aux instruments** :\n\n1. ailes à l’horizontale, altitude tenue ;\n2. virage doux au **taux standard**, 3° par seconde, vers le cap opposé : 180° en 1 minute ;\n3. cap opposé tenu jusqu’à la sortie, puis appel radio pour demander de l’aide.\n\nExemple : entrée au cap 070°, une minute de virage, sortie au cap 250°, vers l’air clair que l’on vient de quitter. Chercher le sol des yeux fait perdre l’assiette. Descendre rapproche d’un relief que le nuage cache.\n\n**À retenir**\n\n- Seuils fixés au sol, appliqués en vol.\n- Un seuil franchi : on agit pendant que la sortie est ouverte.\n- Attendre retire de la distance : vitesse sol × temps.\n- IVV : dans un champ, moteur en marche.\n- Dans un nuage : instruments, puis demi-tour au taux standard, 180° en 1 minute.",
+      "content_en": "![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)\n\nDiverting means choosing another aerodrome of arrival while there is still time, fuel and an open route. Decided early, it is plain navigation. Decided late, it is an emergency.\n\n### Setting thresholds before departure\n\nOn the ground, the pilot thinks calmly. In flight, the wish to arrive weighs on judgement. Precise **decision thresholds** are therefore set before leaving:\n\n- **weather**: minimum cloud base and visibility;\n- **fuel**: minimum quantity at a given landmark;\n- **night**: latest time at that landmark;\n- **technical**: a fault in the engine or the electrical system;\n- **passenger**: sickness, severe anxiety.\n\nA threshold that has been crossed triggers action, with no fresh debate. The reason is simple: the way out, still open, may close in turn. Carrying on “to see” or descending below the cloud uses up the very margin that the threshold protected.\n\n### Waiting costs distance\n\nCircling in the hope of an improvement uses up options. Distance lost = ground speed × waiting time. Example: 10 minutes of waiting at 90 kt take 90 × 10 ÷ 60 = 15 NM off the distance that can still be flown.\n\n### Four outcomes to tell apart\n\n- **Turning back**: returning to the departure aerodrome.\n- **Diversion**: landing at an aerodrome other than the planned one.\n- **Precautionary landing away from an aerodrome** (IVV in French): landing in a chosen field, **with the engine running**, because no aerodrome can be reached safely any more.\n- **Forced landing**: landing with no other choice, engine stopped or nearly so.\n\nA precautionary landing is a decision, not a failure: the engine still allows the field to be inspected before landing there.\n\n### Caught in cloud all the same\n\nThe turn back is made **before** the horizon is lost. If it has already gone, the pilot flies out of the cloud **on instruments**:\n\n1. wings level, altitude held;\n2. a gentle turn at the **standard rate**, 3° per second, towards the opposite heading: 180° in 1 minute;\n3. opposite heading held until clear of cloud, then a radio call to ask for help.\n\nExample: entry on heading 070°, one minute of turn, exit on heading 250°, towards the clear air just left behind. Searching for the ground by eye means losing control of the attitude. Descending brings the aeroplane closer to high ground hidden by the cloud.\n\n**Key points**\n\n- Thresholds set on the ground, applied in flight.\n- Threshold crossed: act while the way out is open.\n- Waiting takes away distance: ground speed × time.\n- Precautionary landing: in a field, engine running.\n- In cloud: instruments, then a standard-rate turn back, 180° in 1 minute.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Définir des déclencheurs"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Décider tôt : seuils et options",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_EMG_001_C02",
-      "title": "Choisir un terrain utilisable",
-      "title_en": "Choose a usable aerodrome",
-      "content": "Le terrain le plus proche en distance n'est pas toujours le plus accessible. Comparer météo, relief, espaces, piste disponible, vent, horaires et performances. La nature de l'anomalie peut rendre le temps avant l'atterrissage plus important que le confort de la destination. Une destination doit être confirmée à l'aide d'informations disponibles, sans transformer cette recherche en distraction qui fait perdre le contrôle de la trajectoire.",
-      "content_en": "The nearest aerodrome by distance is not always the most accessible. Compare weather, terrain, airspace, available runway, wind, operating hours and performance. The nature of an anomaly may make time to landing more important than convenience at the destination. Confirm the destination using available information without allowing the search to distract from flight-path control.",
+      "title": "Choisir un aérodrome utilisable",
+      "title_en": "Choosing a usable aerodrome",
+      "content": "Le bon terrain n’est pas forcément le plus proche : c’est celui où l’on est certain de pouvoir se poser. Un critère éliminatoire suffit à l’écarter.\n\n| Critère | Question à se poser |\n|---|---|\n| Temps de vol | Atteint avant d’entamer la réserve finale ? |\n| Piste | Longueur et revêtement suffisants, avec une marge ? |\n| Vent | Composante traversière dans les limites ? |\n| Route | Ni relief, ni zone interdite, ni nuages bas ? |\n| Horaires | Ouvert, et éclairé si la nuit approche ? |\n\n### Vent traversier\n\nComposante traversière = vent × sinus de l’angle entre le vent et la piste. Repères : 30°, la moitié du vent ; 45°, environ 0,7 ; 60°, environ 0,9 ; 90°, tout le vent. Exemple : vent du 270° pour 20 kt. Piste 24, l’angle vaut 30° : 10 kt de travers. Piste 18, l’angle vaut 90° : 20 kt de travers.\n\n### Relief et nuages\n\nDans un METAR, la base des nuages est une **hauteur au-dessus de l’aérodrome**, en centaines de pieds. Le relief est coté en **altitude**, au-dessus de la mer. On convertit avant de comparer. Exemple : aérodrome à 600 ft, BKN030. La base est à 600 + 3 000 = 3 600 ft d’altitude. Un col à 3 200 ft ne laisse que 400 ft : voler à 500 ft du sol y mettrait l’avion dans les nuages. La route est à écarter.\n\n### Terrain à usage restreint\n\nUn aérodrome **à usage restreint** est réservé à certains usagers, par exemple aux aéronefs basés. Les autres demandent une autorisation exceptionnelle avant le vol. Il faut donc l’écarter d’un déroutement de confort. Mais dans une situation d’urgence qui exige une action immédiate, le commandant de bord peut s’écarter des règles dans l’intérêt de la sécurité : il s’y pose sans attendre d’autorisation.\n\n**À retenir**\n\n- Un critère éliminatoire suffit à écarter un terrain proche.\n- À 30° d’angle, la moitié du vent est de travers.\n- Base des nuages du METAR : hauteur ; relief : altitude.\n- Urgence : le commandant de bord peut déroger aux règles.",
+      "content_en": "The right aerodrome is not necessarily the nearest: it is the one where a landing is certain to be possible. One disqualifying criterion is enough to rule it out.\n\n| Criterion | Question to ask |\n|---|---|\n| Flight time | Reached before using the final reserve? |\n| Runway | Long enough, with a suitable surface and a margin? |\n| Wind | Crosswind component within limits? |\n| Route | No high ground, prohibited area or low cloud? |\n| Hours | Open, and lit if night is approaching? |\n\n### Crosswind\n\nCrosswind component = wind × sine of the angle between wind and runway. Rules of thumb: 30°, half the wind; 45°, about 0.7; 60°, about 0.9; 90°, all of the wind. Example: wind from 270° at 20 kt. Runway 24, the angle is 30°: 10 kt of crosswind. Runway 18, the angle is 90°: 20 kt of crosswind.\n\n### High ground and cloud\n\nIn a METAR, the cloud base is a **height above the aerodrome**, in hundreds of feet. High ground is given as an **altitude**, above the sea. Convert before comparing. Example: aerodrome at 600 ft, BKN030. The base is at 600 + 3,000 = 3,600 ft of altitude. A pass at 3,200 ft leaves only 400 ft: flying 500 ft above the ground would put the aeroplane in cloud there. The route is ruled out.\n\n### Restricted aerodrome\n\nA **restricted-use** aerodrome is reserved for certain users, for example based aircraft. Others need a special authorisation before the flight. It must therefore be ruled out for a diversion of convenience. But in an emergency that requires immediate action, the pilot-in-command may deviate from the rules in the interest of safety: the landing is made without waiting for authorisation.\n\n**Key points**\n\n- One disqualifying criterion is enough to rule out a nearby aerodrome.\n- At an angle of 30°, half the wind is crosswind.\n- METAR cloud base: height; high ground: altitude.\n- Emergency: the pilot-in-command may deviate from the rules.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Choisir un terrain utilisable"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Choisir un aérodrome utilisable",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "title": "Exemple chiffré de comparaison",
-      "title_en": "A numerical comparison",
-      "content": "Dans un exercice fictif, le terrain A est à 24 NM avec 80 kt sol prévus ; le temps de trajet est de 18 minutes. Le terrain B est à 30 NM avec 120 kt sol prévus ; il demande 15 minutes. B est donc plus éloigné mais plus rapide à rejoindre sous ces hypothèses. Ce classement ne suffit pas : une piste inadaptée ou une route obstruée par la météo peut éliminer B. Les estimations doivent aussi intégrer les phases et marges pertinentes.",
-      "content_en": "In a fictional exercise, aerodrome A is 24 NM away with an expected groundspeed of 80 kt; journey time is 18 minutes. Aerodrome B is 30 NM away at 120 kt groundspeed; it takes 15 minutes. B is farther but quicker to reach under these assumptions. That ranking is not enough: an unsuitable runway or weather-blocked route may rule B out. Estimates must also include the relevant phases and margins.",
+      "title": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "title_en": "Mental arithmetic: distance, time, heading, fuel, night",
+      "content": "En déroutement, le calcul se fait de tête, l’avion en main. Une précision de 1 ou 2 minutes suffit si la méthode est juste.\n\n### Distance au pouce\n\nSur une carte au 1/500 000, 1 cm représente 5 km, soit 2,7 NM. Le pilote mesure son pouce une fois pour toutes. Exemple : un pouce de 2 cm vaut 10 km, soit 10 ÷ 1,852 = 5,4 NM ; cinq pouces font 27 NM.\n\n### Temps : le facteur de base\n\n**Facteur de base** = 60 ÷ vitesse propre (Vp, TAS). C’est le nombre de minutes par mille nautique, sans vent.\n\n| Vitesse propre | 80 kt | 100 kt | 120 kt |\n|---|---|---|---|\n| Facteur de base | 0,75 | 0,6 | 0,5 |\n\nTemps sans vent = facteur de base × distance. À 100 kt, 25 NM demandent 0,6 × 25 = 15 min. Avec du vent, on passe par la **vitesse sol** (Vs, GS) : Vp moins le vent de face, ou plus le vent arrière. Temps = 60 × distance ÷ Vs. Un terrain plus éloigné peut donc être atteint plus tôt : 24 NM à 80 kt prennent 18 min, 30 NM à 120 kt en prennent 15.\n\n### Dérive et cap\n\nDérive maximale ≈ facteur de base × vent, en degrés, par vent plein travers. Sinon, on multiplie par le sinus de l’angle entre le vent et la route. On corrige **vers le vent**. Exemple : Vp 100 kt, route magnétique (Rm) 200°, vent du 290° pour 15 kt. L’angle vaut 90°, le vent vient de la droite. Dérive : 0,6 × 15 = 9°. Cap magnétique (Cm) : 209°.\n\n### Carburant à l’arrivée\n\nOn raisonne en minutes. Autonomie = litres utilisables ÷ consommation horaire × 60. On retranche le temps de vol, puis on compare à la **réserve finale** : 30 min en VFR de jour. Exemple : 20 L à 25 L/h font 48 min ; un trajet de 12 min en laisse 36. La réserve est intacte.\n\n### Heure de la nuit\n\nEn France métropolitaine, la **nuit** aéronautique commence 30 minutes après le coucher du soleil. Les tables de l’AIP donnent le coucher en heure UTC sur le méridien de Greenwich. On retranche 4 min par degré de longitude est, on ajoute 4 min par degré ouest. Exemple : coucher 18 h 00 à Greenwich, terrain à 2° ouest. Coucher local : 18 h 08 UTC ; nuit : 18 h 38 UTC. Au-delà, il faut une qualification de nuit, un avion équipé et un aérodrome homologué de nuit.\n\n**À retenir**\n\n- Au 1/500 000, 1 cm = 5 km = 2,7 NM.\n- Temps = 60 × distance ÷ vitesse sol.\n- Dérive maximale ≈ facteur de base × vent ; on corrige vers le vent.\n- Nuit = coucher + 30 min ; est : on retranche, ouest : on ajoute.",
+      "content_en": "During a diversion the arithmetic is done mentally, while flying the aeroplane. An accuracy of 1 or 2 minutes is enough if the method is right.\n\n### Distance by thumb\n\nOn a 1:500,000 chart, 1 cm represents 5 km, or 2.7 NM. The pilot measures a thumb once and for all. Example: a thumb 2 cm wide is worth 10 km, or 10 ÷ 1.852 = 5.4 NM; five thumbs make 27 NM.\n\n### Time: the base factor\n\n**Base factor** = 60 ÷ true airspeed (TAS, Vp in French). It is the number of minutes per nautical mile in still air.\n\n| True airspeed | 80 kt | 100 kt | 120 kt |\n|---|---|---|---|\n| Base factor | 0.75 | 0.6 | 0.5 |\n\nTime in still air = base factor × distance. At 100 kt, 25 NM take 0.6 × 25 = 15 min. With wind, **ground speed** (GS, Vs in French) is used: TAS minus the headwind, or plus the tailwind. Time = 60 × distance ÷ GS. A more distant aerodrome can therefore be reached sooner: 24 NM at 80 kt take 18 min, 30 NM at 120 kt take 15.\n\n### Drift and heading\n\nMaximum drift ≈ base factor × wind, in degrees, with the wind at right angles. Otherwise, multiply by the sine of the angle between wind and track. The correction is made **into the wind**. Example: TAS 100 kt, magnetic track 200°, wind from 290° at 15 kt. The angle is 90°, the wind comes from the right. Drift: 0.6 × 15 = 9°. Magnetic heading: 209°.\n\n### Fuel on arrival\n\nThink in minutes. Endurance = usable litres ÷ hourly consumption × 60. Subtract the flight time, then compare with the **final reserve**: 30 min for VFR by day. Example: 20 L at 25 L/h make 48 min; a 12 min leg leaves 36. The reserve is intact.\n\n### Time of nightfall\n\nIn mainland France, aeronautical **night** begins 30 minutes after sunset. The AIP tables give sunset in UTC on the Greenwich meridian. Subtract 4 min per degree of east longitude, add 4 min per degree west. Example: sunset 18:00 at Greenwich, aerodrome at 2° west. Local sunset: 18:08 UTC; night: 18:38 UTC. After that, a night rating, an aeroplane equipped for night and an aerodrome approved for night use are required.\n\n**Key points**\n\n- At 1:500,000, 1 cm = 5 km = 2.7 NM.\n- Time = 60 × distance ÷ ground speed.\n- Maximum drift ≈ base factor × wind; correct into the wind.\n- Night = sunset + 30 min; east: subtract, west: add.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Exemple chiffré de comparaison"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_EMG_001_C04",
-      "title": "Communiquer et suivre le nouveau plan",
-      "title_en": "Communicate and follow the new plan",
-      "content": "Une fois la décision prise, organiser les tâches : trajectoire compatible avec les marges, nouveau bilan temps-carburant, informations du terrain, communication et préparation des occupants. Demander une assistance adaptée si la charge de travail ou la situation le nécessite. Réévaluer si les faits changent encore. Une panne exigeant des actions immédiates se traite selon la procédure du manuel ; cette méthode de comparaison de terrains ne remplace pas les actions urgentes enseignées sur l'avion.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "Once the decision is made, organise tasks: a flight path compatible with margins, updated time and fuel calculations, aerodrome information, communication and occupant preparation. Request appropriate assistance if workload or circumstances require it. Reassess if facts change again. A failure requiring immediate actions is handled according to the manual; this aerodrome-comparison method does not replace urgent actions taught for the aircraft.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Annoncer, suivre, clôturer",
+      "title_en": "Announcing, monitoring, closing",
+      "content": "Une fois la décision prise, trois tâches restent : tenir la nouvelle route, informer, clôturer le plan de vol.\n\n### Suivre la nouvelle route\n\nOn prend tout de suite le cap estimé et on **note l’heure**. Le calcul s’affine ensuite. Un repère à mi-route permet de corriger le cap et l’heure d’arrivée.\n\n### Informer\n\n- **En espace contrôlé** (classe D, par exemple), le vol suit une clairance. Changer de route demande d’abord une **nouvelle clairance**. En cas de force majeure, le pilote agit immédiatement, puis informe dès que possible.\n- **Ailleurs**, il informe le service d’information de vol.\n\nLe message donne l’indicatif, la position et l’altitude, la nouvelle destination, l’heure d’arrivée estimée, la raison, l’autonomie. Les passagers sont prévenus en une phrase calme : où l’on va, pourquoi, dans combien de temps.\n\n### Deux messages de carburant\n\n- **MINIMUM FUEL** : l’avion est engagé vers un aérodrome précis et tout retard peut entamer la réserve finale. Ce n’est pas une situation d’urgence, et l’annonce ne donne pas de priorité.\n- **MAYDAY MAYDAY MAYDAY FUEL** : l’avion se posera avec moins que la réserve finale. C’est une urgence carburant.\n\n### Le plan de vol\n\nUne modification importante, comme un changement de destination, est signalée **dès que possible**. Sur un terrain sans organisme de la circulation aérienne, le pilote envoie lui-même un **compte rendu d’arrivée** à l’organisme le plus proche, par le moyen le plus rapide. Il y indique l’identification, l’aérodrome de départ, la destination prévue (en cas de déroutement), l’aérodrome d’arrivée et l’heure. Le plan ne se clôt pas de lui-même à l’heure prévue. Sans compte rendu, des recherches inutiles sont lancées.\n\n**À retenir**\n\n- Cap et heure notés d’abord, calcul fin ensuite.\n- En classe D : nouvelle clairance avant de changer de route.\n- MINIMUM FUEL : avertissement, sans priorité.\n- Après l’atterrissage : compte rendu d’arrivée dès que possible.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Once the decision is made, three tasks remain: hold the new track, inform, close the flight plan.\n\n### Following the new route\n\nThe estimated heading is taken up at once and the **time is noted**. The calculation is refined afterwards. A landmark half-way allows the heading and arrival time to be corrected.\n\n### Informing\n\n- **In controlled airspace** (class D, for example), the flight follows a clearance. Changing route first requires a **new clearance**. In an emergency requiring immediate action, the pilot acts, then informs as soon as possible.\n- **Elsewhere**, the pilot informs the flight information service.\n\nThe message gives the call sign, position and altitude, new destination, estimated time of arrival, reason and endurance. Passengers are told in one calm sentence: where, why, and how long.\n\n### Two fuel messages\n\n- **MINIMUM FUEL**: the aeroplane is committed to a specific aerodrome and any delay may use up part of the final reserve. This is not an emergency, and the call gives no priority.\n- **MAYDAY MAYDAY MAYDAY FUEL**: the aeroplane will land with less than the final reserve. This is a fuel emergency.\n\n### The flight plan\n\nA significant change, such as a change of destination, is reported **as soon as possible**. At an aerodrome without an air traffic services unit, the pilot personally sends an **arrival report** to the nearest unit, by the quickest means. It states the identification, departure aerodrome, planned destination (in the case of a diversion), arrival aerodrome and time. The plan does not close by itself at the planned time. Without a report, needless searches are launched.\n\n**Key points**\n\n- Heading and time first, fine calculation afterwards.\n- In class D: new clearance before changing route.\n- MINIMUM FUEL: a warning, without priority.\n- After landing: arrival report as soon as possible.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Communiquer et suivre le nouveau plan"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Annoncer, suivre, clôturer",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_EMG_001_C01",
-      "concept_title": "Définir des déclencheurs",
+      "concept_title": "Décider tôt : seuils et options",
       "level": 2,
-      "question": "Un déroutement est-il réservé à une situation de détresse ?",
-      "question_en": "Is diversion reserved for distress situations?",
+      "question": "Un avion vole à 96 kt de vitesse sol, sans vent. Devant une couche de nuages basse, le pilote tourne sur place pendant 15 minutes au même régime. De combien diminue la distance qu’il pourra encore parcourir ?",
+      "question_en": "An aeroplane is flying at a ground speed of 96 kt in still air. Faced with a low cloud layer, the pilot circles for 15 minutes at the same power setting. By how much does the distance that can still be flown decrease?",
       "options": [
-        "Non, il peut être préventif",
-        "Oui, uniquement après MAYDAY",
-        "Oui, uniquement après panne moteur",
-        "Oui, uniquement sans carburant"
+        "24 NM",
+        "15 NM",
+        "6,4 NM",
+        "12 NM"
       ],
-      "correct_answer": "Non, il peut être préventif",
-      "explanation": "Changer tôt le plan peut empêcher une situation de devenir urgente.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "Changing the plan early can prevent a situation from becoming urgent.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "options_en": [
+        "24 NM",
+        "15 NM",
+        "6.4 NM",
+        "12 NM"
+      ],
+      "correct_answer": "24 NM",
+      "explanation": "L’attente consomme le même carburant qu’un trajet de même durée : 96 × 15 ÷ 60 = 24 NM de moins. Diviser la vitesse par le temps donne 6,4 NM, sans signification. Compter 1 NM par minute donne 15 NM, ce qui n’est vrai qu’à 60 kt. Ne retenir que la moitié, comme pour un aller-retour, donne 12 NM.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "Waiting burns the same fuel as a leg of the same duration: 96 × 15 ÷ 60 = 24 NM less. Dividing speed by time gives 6.4 NM, which means nothing. Allowing 1 NM per minute gives 15 NM, which is true only at 60 kt. Counting just half, as for an out-and-back flight, gives 12 NM.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
         "emergency",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "No, it can be preventive",
-        "Yes, only after MAYDAY",
-        "Yes, only after engine failure",
-        "Yes, only with no fuel"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "96*15/60",
+        "value": 24,
+        "tol": 0.5
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C02",
-      "concept_title": "Choisir un terrain utilisable",
-      "level": 2,
-      "question": "Le terrain le plus proche est-il toujours le plus adapté ?",
-      "question_en": "Is the nearest aerodrome always the most suitable?",
+      "concept_title": "Choisir un aérodrome utilisable",
+      "level": 3,
+      "question": "Le vent souffle du 240° magnétique pour 18 kt. L’avion a besoin de 600 m de piste, accepte 15 kt de vent traversier et peut voler 25 min avant d’entamer sa réserve finale. Vers quel aérodrome se dérouter ?\n\n| Aérodrome | Temps de vol | Piste | Longueur |\n|---|---|---|---|\n| Les Pins | 14 min | 15/33 | 900 m |\n| La Plaine | 16 min | 06/24 | 450 m |\n| Le Lac | 21 min | 03/21 | 800 m |\n| Le Plateau | 32 min | 06/24 | 1 200 m |",
+      "question_en": "The wind is from 240° magnetic at 18 kt. The aeroplane needs 600 m of runway, accepts 15 kt of crosswind and can fly for 25 min before using its final reserve. Which aerodrome should be chosen for the diversion?\n\n| Aerodrome | Flight time | Runway | Length |\n|---|---|---|---|\n| Les Pins | 14 min | 15/33 | 900 m |\n| La Plaine | 16 min | 06/24 | 450 m |\n| Le Lac | 21 min | 03/21 | 800 m |\n| Le Plateau | 32 min | 06/24 | 1,200 m |",
       "options": [
-        "Oui, quelle que soit sa piste",
-        "Oui, même derrière un relief infranchissable",
-        "Oui, indépendamment du vent",
-        "Non, il faut comparer son utilisation réelle"
+        "Le Plateau",
+        "Le Lac",
+        "Les Pins",
+        "La Plaine"
       ],
-      "correct_answer": "Non, il faut comparer son utilisation réelle",
-      "explanation": "Distance, temps, météo et caractéristiques du terrain doivent être évalués ensemble.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "Distance, time, weather and aerodrome characteristics must be considered together.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "options_en": [
+        "Le Plateau",
+        "Le Lac",
+        "Les Pins",
+        "La Plaine"
+      ],
+      "correct_answer": "Le Lac",
+      "explanation": "Au Lac, piste 21, l’angle avec le vent vaut 30° : le vent traversier est de 18 × 0,5 = 9 kt, la piste est assez longue et le temps de vol tient dans les 25 min. Les Pins, le plus proche, présente un angle de 90°, donc 18 kt de travers. La Plaine est dans l’axe du vent, mais trop courte. Le Plateau convient en tout sauf en temps : la réserve finale serait entamée.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "At Le Lac, runway 21, the angle to the wind is 30°: the crosswind is 18 × 0.5 = 9 kt, the runway is long enough and the flight time is within 25 min. Les Pins, the nearest, has an angle of 90°, hence 18 kt of crosswind. La Plaine is aligned with the wind but too short. Le Plateau suits in every way except time: the final reserve would be used.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
         "emergency",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "Yes, regardless of runway",
-        "Yes, even beyond impassable terrain",
-        "Yes, regardless of wind",
-        "No; assess its actual usability"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
       "level": 2,
-      "question": "24 NM à 80 kt sol donnent…",
-      "question_en": "24 NM at 80 kt groundspeed gives…",
+      "question": "Sur une carte au 1/500 000, la distance jusqu’à l’aérodrome de déroutement mesure quatre largeurs d’un pouce de 2 cm. À 108 kt de vitesse sol, le trajet dure environ :",
+      "question_en": "On a 1:500,000 chart, the distance to the diversion aerodrome measures four widths of a thumb 2 cm wide. At a ground speed of 108 kt, the flight takes about:",
       "options": [
-        "24 minutes",
-        "30 minutes",
-        "18 minutes",
-        "12 minutes"
+        "41 min",
+        "22 min",
+        "12 min",
+        "6 min"
       ],
-      "correct_answer": "18 minutes",
-      "explanation": "60 × 24 / 80 = 18 minutes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "60 × 24 / 80 = 18 minutes.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "options_en": [
+        "41 min",
+        "22 min",
+        "12 min",
+        "6 min"
+      ],
+      "correct_answer": "12 min",
+      "explanation": "Quatre pouces de 2 cm font 8 cm, soit 8 × 5 = 40 km ou 40 ÷ 1,852 = 21,6 NM. À 108 kt, 60 × 21,6 ÷ 108 = 12 min. Prendre 40 km pour 40 NM donne 22 min. Multiplier par 1,852 au lieu de diviser donne 41 min. Compter 1 cm par pouce donne 6 min.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "Four thumbs of 2 cm make 8 cm, or 8 × 5 = 40 km, which is 40 ÷ 1.852 = 21.6 NM. At 108 kt, 60 × 21.6 ÷ 108 = 12 min. Taking 40 km for 40 NM gives 22 min. Multiplying by 1.852 instead of dividing gives 41 min. Counting 1 cm per thumb gives 6 min.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
         "emergency",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "24 minutes",
-        "30 minutes",
-        "18 minutes",
-        "12 minutes"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "4*2*5/1.852/108*60",
+        "value": 12,
+        "tol": 0.5
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
-      "level": 2,
-      "question": "30 NM à 120 kt sol donnent…",
-      "question_en": "30 NM at 120 kt groundspeed gives…",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "level": 1,
+      "question": "Un avion a une vitesse propre de 120 kt. Sans vent, combien de temps lui faut-il pour rejoindre un aérodrome situé à 36 NM ?",
+      "question_en": "An aeroplane has a true airspeed of 120 kt. In still air, how long does it take to reach an aerodrome 36 NM away?",
       "options": [
-        "30 minutes",
-        "15 minutes",
-        "20 minutes",
-        "25 minutes"
+        "18 min",
+        "30 min",
+        "72 min",
+        "22 min"
       ],
-      "correct_answer": "15 minutes",
-      "explanation": "120 kt représentent 2 NM/min : 30 NM demandent 15 minutes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "120 kt is 2 NM/min: 30 NM takes 15 minutes.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "options_en": [
+        "18 min",
+        "30 min",
+        "72 min",
+        "22 min"
+      ],
+      "correct_answer": "18 min",
+      "explanation": "Le facteur de base vaut 60 ÷ 120 = 0,5 min par mille nautique ; 0,5 × 36 = 18 min. Lire 0,3 h comme 30 min oublie que l’heure compte 60 minutes. Diviser la distance par le facteur de base au lieu de multiplier donne 72 min. Prendre 0,6, qui est le facteur de base à 100 kt, donne environ 22 min.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "The base factor is 60 ÷ 120 = 0.5 min per nautical mile; 0.5 × 36 = 18 min. Reading 0.3 h as 30 min forgets that an hour has 60 minutes. Dividing the distance by the base factor instead of multiplying gives 72 min. Using 0.6, which is the base factor at 100 kt, gives about 22 min.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
         "emergency",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "30 minutes",
-        "15 minutes",
-        "20 minutes",
-        "25 minutes"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "36*60/120",
+        "value": 18,
+        "tol": 0.5
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C04",
-      "concept_title": "Communiquer et suivre le nouveau plan",
-      "level": 2,
-      "question": "Si une anomalie impose des actions immédiates, faut-il commencer par comparer longuement les terrains ?",
-      "question_en": "If an anomaly requires immediate action, should you start with a lengthy aerodrome comparison?",
+      "concept_title": "Annoncer, suivre, clôturer",
+      "level": 1,
+      "question": "Au cours d’un vol contrôlé, un pilote annonce « MINIMUM FUEL ». Par ce message, il informe le contrôle :",
+      "question_en": "During a controlled flight, a pilot declares “MINIMUM FUEL”. This message informs air traffic control:",
       "options": [
-        "Non, il faut préserver le pilotage et appliquer les actions adaptées",
-        "Oui, la comparaison passe toujours avant la trajectoire",
-        "Oui, jusqu'à trouver le terrain idéal",
-        "Oui, sans consulter la procédure"
+        "qu’il a déjà entamé sa réserve finale et qu’il cherche un aérodrome plus proche",
+        "qu’il se posera avec moins que sa réserve finale et qu’il se déclare en détresse",
+        "qu’il est engagé vers un aérodrome et qu’un retard peut entamer sa réserve finale",
+        "qu’il demande la priorité à l’atterrissage sur les autres avions en approche"
       ],
-      "correct_answer": "Non, il faut préserver le pilotage et appliquer les actions adaptées",
-      "explanation": "La méthode de déroutement ne remplace pas les priorités et procédures d'urgence.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "The diversion method does not replace emergency priorities and procedures.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "options_en": [
+        "that the flight has already used part of its final reserve and seeks a nearer aerodrome",
+        "that the flight will land with less than its final reserve and is declaring distress",
+        "that the flight is committed to one aerodrome and a delay may use its final reserve",
+        "that the flight is asking for priority to land over the other aeroplanes on approach"
+      ],
+      "correct_answer": "qu’il est engagé vers un aérodrome et qu’un retard peut entamer sa réserve finale",
+      "explanation": "« MINIMUM FUEL » avertit que toutes les options sont réduites à un aérodrome précis et qu’un retard pourrait faire passer sous la réserve finale. Ce n’est pas une urgence et l’annonce ne donne pas de priorité. Se poser avec moins que la réserve finale correspond à « MAYDAY MAYDAY MAYDAY FUEL ».\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "“MINIMUM FUEL” warns that all options are reduced to one specific aerodrome and that a delay could take the flight below its final reserve. It is not an emergency and the call gives no priority. Landing with less than the final reserve corresponds to “MAYDAY MAYDAY MAYDAY FUEL”.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
         "emergency",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "No; preserve aircraft control and apply appropriate actions",
-        "Yes, comparison always comes before the flight path",
-        "Yes, until the ideal aerodrome is found",
-        "Yes, without consulting the procedure"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "NCO.OP.185 b) et c) ; GM1 NCO.OP.185(b)&(c)",
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C01",
-      "concept_title": "Définir des déclencheurs",
-      "level": 2,
-      "question": "Vrai ou faux ? Un passager souffrant peut motiver un déroutement préventif.",
-      "question_en": "True or false? An unwell passenger may motivate a preventive diversion.",
+      "concept_title": "Décider tôt : seuils et options",
+      "level": 1,
+      "question": "Quelle situation correspond à une interruption volontaire du vol (IVV) ?",
+      "question_en": "Which situation corresponds to a voluntary interruption of the flight, called IVV in French (“interruption volontaire du vol”)?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Se poser sur un autre aérodrome, moteur en marche, car la destination est fermée",
+        "Se poser dans un champ, moteur arrêté, faute de pouvoir le remettre en route",
+        "Se poser dans un champ choisi, moteur en marche, faute d’aérodrome accessible",
+        "Se poser sur l’aérodrome de départ, moteur arrêté, après un demi-tour"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Landing at another aerodrome, engine running, as the destination is closed",
+        "Landing in a field, engine stopped, as it cannot be restarted",
+        "Landing in a chosen field, engine running, as no aerodrome can be reached",
+        "Landing at the departure aerodrome, engine stopped, after turning back"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn déroutement modifie la destination ou la route pour préserver la sécurité ou répondre à une contrainte. Il peut être décidé bien avant une détresse : météo moins favorable, fermeture de piste, passager malade ou anomalie technique. Avant le vol, choisir des critères qui conduiront à réévaluer le plan. Ces critères doivent laisser du temps et du carburant pour une alternative ; un seuil atteint seulement quand toute solution disparaît ne protège pas efficacement.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is true.\n\nA diversion changes destination or route to preserve safety or respond to a constraint. It can be decided well before distress: worse weather, a runway closure, an unwell passenger or a technical anomaly. Before flight, choose criteria that will trigger reassessment. They must leave time and fuel for an alternative; a threshold reached only when every option has disappeared is ineffective protection.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "Se poser dans un champ choisi, moteur en marche, faute d’aérodrome accessible",
+      "explanation": "L’IVV est un atterrissage hors aérodrome décidé par le pilote alors que le moteur fonctionne encore, parce qu’aucun aérodrome ne peut plus être atteint en sécurité. Moteur arrêté, il s’agit d’un atterrissage forcé. Se poser sur un autre aérodrome est un déroutement, et revenir au départ un demi-tour.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "It is an off-aerodrome landing decided by the pilot while the engine is still running, because no aerodrome can be reached safely any more. With the engine stopped, it is a forced landing. Landing at another aerodrome is a diversion, and returning to the departure point is a turn back.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C01",
-      "concept_title": "Définir des déclencheurs",
+      "concept_title": "Décider tôt : seuils et options",
       "level": 2,
-      "question": "Vrai ou faux ? Un seuil atteint après disparition de toutes les options constitue une protection efficace.",
-      "question_en": "True or false? A threshold reached after every option disappears provides effective protection.",
+      "question": "En VFR, la base des nuages baisse devant l’avion et vient de passer sous le minimum que le pilote s’était fixé avant le départ. La visibilité reste bonne et le ciel est dégagé en arrière. Quelle décision convient, et pour quelle raison ?",
+      "question_en": "Under VFR, the cloud base ahead is lowering and has just dropped below the minimum that the pilot had set before departure. Visibility is still good and the sky is clear behind. Which decision is appropriate, and for what reason?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Tourner sur place, car une base qui baisse remonte souvent d’elle-même",
+        "Se dérouter au prochain repère, car une seule observation peut tromper",
+        "Se dérouter maintenant, car la route dégagée peut se fermer à son tour",
+        "Descendre un peu, car la visibilité suffit à garantir le vol à vue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Circle on the spot, because a lowering base often lifts by itself",
+        "Divert at the next landmark, because a single observation can mislead",
+        "Divert now, because the clear route may close in its turn",
+        "Descend a little, because visibility is enough to keep visual flight"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn déroutement modifie la destination ou la route pour préserver la sécurité ou répondre à une contrainte. Il peut être décidé bien avant une détresse : météo moins favorable, fermeture de piste, passager malade ou anomalie technique. Avant le vol, choisir des critères qui conduiront à réévaluer le plan. Ces critères doivent laisser du temps et du carburant pour une alternative ; un seuil atteint seulement quand toute solution disparaît ne protège pas efficacement.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is false.\n\nA diversion changes destination or route to preserve safety or respond to a constraint. It can be decided well before distress: worse weather, a runway closure, an unwell passenger or a technical anomaly. Before flight, choose criteria that will trigger reassessment. They must leave time and fuel for an alternative; a threshold reached only when every option has disappeared is ineffective protection.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "Se dérouter maintenant, car la route dégagée peut se fermer à son tour",
+      "explanation": "Le minimum a été choisi au sol, sans la pression de l’arrivée : une fois franchi, il déclenche l’action, tant qu’une sortie reste ouverte. Attendre le prochain repère ou tourner sur place laisse aux nuages le temps de fermer aussi la route arrière, et consomme du carburant. Descendre use la marge que ce minimum protégeait : une bonne visibilité ne dit rien de la hauteur qui reste au-dessus du relief.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "The minimum was chosen on the ground, without the pressure to arrive: once crossed, it triggers action while a way out is still open. Waiting for the next landmark or circling gives the cloud time to close the route behind as well, and burns fuel. Descending uses up the margin that this minimum protected: good visibility says nothing about the height left above the terrain.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C02",
-      "concept_title": "Choisir un terrain utilisable",
+      "concept_title": "Choisir un aérodrome utilisable",
       "level": 2,
-      "question": "Vrai ou faux ? La nature d'une anomalie peut rendre prioritaire le temps jusqu'à l'atterrissage.",
-      "question_en": "True or false? The nature of an anomaly can make time to landing the priority.",
+      "question": "Le moteur perd de la puissance et l’arrêt complet menace. Le terrain le plus proche est un aérodrome à usage restreint, réservé aux aéronefs basés. Quelle règle s’applique au commandant de bord ?",
+      "question_en": "The engine is losing power and a complete stoppage threatens. The nearest aerodrome is a restricted-use one, reserved for based aircraft. Which rule applies to the pilot-in-command?",
       "options": [
-        "Vrai",
-        "Faux"
+        "L’urgence ouvre ce terrain aux pilotes totalisant 200 heures de vol",
+        "L’urgence permet de s’y poser sans autorisation, en dérogeant aux règles",
+        "L’urgence impose de demander d’abord une autorisation par radio",
+        "L’urgence est sans effet : la restriction impose un autre terrain"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The emergency opens this aerodrome to pilots with 200 hours of flight time",
+        "The emergency allows a landing without authorisation, deviating from the rules",
+        "The emergency requires an authorisation to be requested by radio first",
+        "The emergency changes nothing: the restriction requires another aerodrome"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe terrain le plus proche en distance n'est pas toujours le plus accessible. Comparer météo, relief, espaces, piste disponible, vent, horaires et performances. La nature de l'anomalie peut rendre le temps avant l'atterrissage plus important que le confort de la destination. Une destination doit être confirmée à l'aide d'informations disponibles, sans transformer cette recherche en distraction qui fait perdre le contrôle de la trajectoire.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe nearest aerodrome by distance is not always the most accessible. Compare weather, terrain, airspace, available runway, wind, operating hours and performance. The nature of an anomaly may make time to landing more important than convenience at the destination. Confirm the destination using available information without allowing the search to distract from flight-path control.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "L’urgence permet de s’y poser sans autorisation, en dérogeant aux règles",
+      "explanation": "Dans une situation d’urgence qui exige une décision immédiate, le commandant de bord prend toute mesure qu’il juge nécessaire et peut s’écarter des règles dans l’intérêt de la sécurité. L’autorisation exceptionnelle concerne l’usage normal du terrain et se demande avant le vol. Les 200 heures de vol sont une condition pour obtenir certaines de ces autorisations, sans rapport avec l’urgence.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "In an emergency that requires an immediate decision, the pilot-in-command takes any action considered necessary and may deviate from the rules in the interest of safety. The special authorisation concerns normal use of the aerodrome and is requested before the flight. The 200 hours of flight time are a condition for obtaining some of these authorisations, unrelated to an emergency.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "NCO.GEN.105 e) ; AIP AD 1.1.1.5",
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C02",
-      "concept_title": "Choisir un terrain utilisable",
+      "concept_title": "Choisir un aérodrome utilisable",
       "level": 2,
-      "question": "Vrai ou faux ? Les horaires d'ouverture n'ont aucune importance dans le choix d'un déroutement.",
-      "question_en": "True or false? Operating hours do not matter when choosing a diversion.",
+      "question": "Le METAR d’un aérodrome situé à 900 ft d’altitude annonce BKN020. Pour s’y dérouter, il faut franchir un col à 2 400 ft d’altitude. Si la couche est horizontale, la base des nuages se trouve :",
+      "question_en": "The METAR of an aerodrome at an elevation of 900 ft reports BKN020. Diverting there means crossing a pass at an elevation of 2,400 ft. If the layer is level, the cloud base is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "1 300 ft au-dessous du col",
+        "500 ft au-dessus du col",
+        "400 ft au-dessous du col",
+        "2 000 ft au-dessus du col"
       ],
       "options_en": [
-        "True",
-        "False"
+        "1,300 ft below the pass",
+        "500 ft above the pass",
+        "400 ft below the pass",
+        "2,000 ft above the pass"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe terrain le plus proche en distance n'est pas toujours le plus accessible. Comparer météo, relief, espaces, piste disponible, vent, horaires et performances. La nature de l'anomalie peut rendre le temps avant l'atterrissage plus important que le confort de la destination. Une destination doit être confirmée à l'aide d'informations disponibles, sans transformer cette recherche en distraction qui fait perdre le contrôle de la trajectoire.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe nearest aerodrome by distance is not always the most accessible. Compare weather, terrain, airspace, available runway, wind, operating hours and performance. The nature of an anomaly may make time to landing more important than convenience at the destination. Confirm the destination using available information without allowing the search to distract from flight-path control.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "500 ft au-dessus du col",
+      "explanation": "BKN020 est une hauteur au-dessus de l’aérodrome : la base est à 900 + 2 000 = 2 900 ft d’altitude, soit 500 ft au-dessus du col, trop peu pour passer en VFR avec une marge. Prendre 2 000 ft pour une altitude place les nuages 400 ft sous le col. Compter 2 000 ft à partir du col suppose que la couche suit le relief. Lire 020 comme 200 ft donne une base 1 300 ft trop bas.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "BKN020 is a height above the aerodrome: the base is at an altitude of 900 + 2,000 = 2,900 ft, or 500 ft above the pass, too little to cross under VFR with a margin. Taking 2,000 ft as an altitude puts the cloud 400 ft below the pass. Counting 2,000 ft from the pass assumes that the layer follows the terrain. Reading 020 as 200 ft gives a base 1,300 ft below the pass.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "900+2000-2400",
+        "value": 500,
+        "tol": 50
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
       "level": 2,
-      "question": "Vrai ou faux ? Dans l'exemple, le terrain B est plus éloigné mais plus rapide à rejoindre.",
-      "question_en": "True or false? In the example, aerodrome B is farther away but quicker to reach.",
+      "question": "La vitesse propre est de 100 kt, la route magnétique à suivre 080°, le vent magnétique du 050° pour 20 kt. Quel cap magnétique approché faut-il prendre ?",
+      "question_en": "True airspeed is 100 kt, the magnetic track to follow is 080° and the magnetic wind is from 050° at 20 kt. Which approximate magnetic heading should be taken up?",
       "options": [
-        "Vrai",
-        "Faux"
+        "074°",
+        "086°",
+        "068°",
+        "092°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "074°",
+        "086°",
+        "068°",
+        "092°"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans un exercice fictif, le terrain A est à 24 NM avec 80 kt sol prévus ; le temps de trajet est de 18 minutes. Le terrain B est à 30 NM avec 120 kt sol prévus ; il demande 15 minutes. B est donc plus éloigné mais plus rapide à rejoindre sous ces hypothèses. Ce classement ne suffit pas : une piste inadaptée ou une route obstruée par la météo peut éliminer B. Les estimations doivent aussi intégrer les phases et marges pertinentes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is true.\n\nIn a fictional exercise, aerodrome A is 24 NM away with an expected groundspeed of 80 kt; journey time is 18 minutes. Aerodrome B is 30 NM away at 120 kt groundspeed; it takes 15 minutes. B is farther but quicker to reach under these assumptions. That ranking is not enough: an unsuitable runway or weather-blocked route may rule B out. Estimates must also include the relevant phases and margins.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "074°",
+      "explanation": "Dérive maximale : 0,6 × 20 = 12°. Le vent fait un angle de 30° avec la route, donc 12 × 0,5 = 6° de correction. Il vient de la gauche : on corrige à gauche, 080 − 6 = 074°. Corriger du mauvais côté donne 086°. Oublier le sinus et garder 12° donne 068°, ou 092° si le sens est faux en plus.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "Maximum drift: 0.6 × 20 = 12°. The wind is at 30° to the track, so the correction is 12 × 0.5 = 6°. It comes from the left: correct to the left, 080 − 6 = 074°. Correcting the wrong way gives 086°. Forgetting the sine and keeping 12° gives 068°, or 092° if the direction is wrong as well.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "80-degrees(asin(20*sin(radians(30))/100))",
+        "value": 74,
+        "tol": 1
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
-      "level": 2,
-      "question": "Vrai ou faux ? Un temps estimé plus court suffit à valider un terrain dont la piste est inadaptée.",
-      "question_en": "True or false? A shorter estimated time validates an aerodrome with an unsuitable runway.",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "level": 3,
+      "question": "Deux aérodromes conviennent pour un déroutement : l’un à 21 NM plein nord, l’autre à 28 NM plein sud. La vitesse propre est de 95 kt et le vent souffle du nord pour 25 kt. Lequel est atteint le premier ?",
+      "question_en": "Two aerodromes are suitable for a diversion: one 21 NM due north, the other 28 NM due south. True airspeed is 95 kt and the wind is from the north at 25 kt. Which one is reached first?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Celui du nord, 14 min plus tôt",
+        "Celui du sud, 4 min plus tôt",
+        "Celui du nord, 4 min plus tôt",
+        "Celui du sud, 14 min plus tôt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The northern one, 14 min sooner",
+        "The southern one, 4 min sooner",
+        "The northern one, 4 min sooner",
+        "The southern one, 14 min sooner"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans un exercice fictif, le terrain A est à 24 NM avec 80 kt sol prévus ; le temps de trajet est de 18 minutes. Le terrain B est à 30 NM avec 120 kt sol prévus ; il demande 15 minutes. B est donc plus éloigné mais plus rapide à rejoindre sous ces hypothèses. Ce classement ne suffit pas : une piste inadaptée ou une route obstruée par la météo peut éliminer B. Les estimations doivent aussi intégrer les phases et marges pertinentes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is false.\n\nIn a fictional exercise, aerodrome A is 24 NM away with an expected groundspeed of 80 kt; journey time is 18 minutes. Aerodrome B is 30 NM away at 120 kt groundspeed; it takes 15 minutes. B is farther but quicker to reach under these assumptions. That ranking is not enough: an unsuitable runway or weather-blocked route may rule B out. Estimates must also include the relevant phases and margins.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "Celui du sud, 4 min plus tôt",
+      "explanation": "Vers le nord, le vent est de face : 95 − 25 = 70 kt, soit 60 × 21 ÷ 70 = 18 min. Vers le sud, il est arrière : 95 + 25 = 120 kt, soit 60 × 28 ÷ 120 = 14 min. Le sud est atteint 4 min plus tôt. Oublier le vent donne l’avantage au nord d’environ 4 min ; inverser face et arrière le porte à environ 14 min. Annoncer 14 min d’avance au sud confond la durée du trajet avec le gain.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "Northbound, the wind is a headwind: 95 − 25 = 70 kt, or 60 × 21 ÷ 70 = 18 min. Southbound, it is a tailwind: 95 + 25 = 120 kt, or 60 × 28 ÷ 120 = 14 min. The south is reached 4 min sooner. Ignoring the wind gives the north an advantage of about 4 min; swapping headwind and tailwind raises it to about 14 min. Claiming a 14 min lead for the south confuses the flight time with the gain.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "60*21/(95-25)-60*28/(95+25)",
+        "value": 4,
+        "tol": 0.3
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
-      "level": 2,
-      "question": "Vrai ou faux ? Un terrain à 20 NM rejoint à 80 kt sol demande 15 minutes de trajet.\n\n![Branche de 20 NM entre A et B, vitesse sol constante de 80 kt. Durée à déterminer.](/illustrations/quiz-ppl-emg-001-12.svg)",
-      "question_en": "True or false? An aerodrome 20 NM away at 80 kt groundspeed requires 15 minutes of travel.\n\n![Exercise data: Diversion decisions and preserving options](/illustrations/en/quiz-ppl-emg-001-12.svg)",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "level": 3,
+      "question": "Au moment de se dérouter, il reste 22 L utilisables et le moteur consomme 24 L/h. L’aérodrome choisi est à 30 NM et la vitesse sol est de 90 kt. Quelle autonomie restera-t-il à l’atterrissage, et que devient la réserve finale de 30 min ?",
+      "question_en": "At the time of diverting, 22 L of usable fuel remain and the engine burns 24 L/h. The chosen aerodrome is 30 NM away and ground speed is 90 kt. What endurance will remain on landing, and what becomes of the 30 min final reserve?",
       "options": [
-        "Vrai",
-        "Faux"
+        "35 min, la réserve finale est intacte",
+        "14 min, la réserve finale est entamée",
+        "55 min, la réserve finale est intacte",
+        "25 min, la réserve finale est entamée"
       ],
       "options_en": [
-        "True",
-        "False"
+        "35 min, the final reserve is intact",
+        "14 min, the final reserve is used in part",
+        "55 min, the final reserve is intact",
+        "25 min, the final reserve is used in part"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\n60 × 20 / 80 = 15 minutes, sans les autres phases.\n\nDans un exercice fictif, le terrain A est à 24 NM avec 80 kt sol prévus ; le temps de trajet est de 18 minutes. Le terrain B est à 30 NM avec 120 kt sol prévus ; il demande 15 minutes. B est donc plus éloigné mais plus rapide à rejoindre sous ces hypothèses. Ce classement ne suffit pas : une piste inadaptée ou une route obstruée par la météo peut éliminer B. Les estimations doivent aussi intégrer les phases et marges pertinentes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is true.\n\n60 × 20 / 80 = 15 minutes, excluding other phases.\n\nIn a fictional exercise, aerodrome A is 24 NM away with an expected groundspeed of 80 kt; journey time is 18 minutes. Aerodrome B is 30 NM away at 120 kt groundspeed; it takes 15 minutes. B is farther but quicker to reach under these assumptions. That ranking is not enough: an unsuitable runway or weather-blocked route may rule B out. Estimates must also include the relevant phases and margins.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "35 min, la réserve finale est intacte",
+      "explanation": "Autonomie au départ du déroutement : 22 ÷ 24 × 60 = 55 min. Trajet : 60 × 30 ÷ 90 = 20 min. Il reste 35 min, donc plus que les 30 min de réserve finale. S’arrêter à 55 min oublie le trajet. Compter 30 NM comme 30 min donne 25 min. Le nombre 14 est la quantité restante en litres, lue à tort en minutes.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "Endurance when diverting: 22 ÷ 24 × 60 = 55 min. Flight time: 60 × 30 ÷ 90 = 20 min. That leaves 35 min, more than the 30 min final reserve. Stopping at 55 min forgets the leg to be flown. Counting 30 NM as 30 min gives 25 min. The number 14 is the quantity left in litres, wrongly read as minutes.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "NCO.OP.125 b) ; AMC1 NCO.OP.125(b)",
+      "check": {
+        "expr": "22/24*60-60*30/90",
+        "value": 35,
+        "tol": 1
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C03",
-      "concept_title": "Exemple chiffré de comparaison",
-      "level": 2,
-      "question": "Vrai ou faux ? Un terrain à 40 NM rejoint à 120 kt sol demande 10 minutes de trajet.\n\n![Branche de 40 NM entre A et B, vitesse sol constante de 120 kt. Durée à déterminer.](/illustrations/quiz-ppl-emg-001-13.svg)",
-      "question_en": "True or false? An aerodrome 40 NM away at 120 kt groundspeed requires 10 minutes of travel.\n\n![Exercise data: Diversion decisions and preserving options](/illustrations/en/quiz-ppl-emg-001-13.svg)",
+      "concept_title": "Calculer de tête : distance, temps, cap, carburant, nuit",
+      "level": 3,
+      "question": "Pour la latitude d’un terrain de France métropolitaine, la table de l’AIP donne un coucher du soleil à 17 h 08 UTC sur le méridien de Greenwich. Le terrain est à 5° de longitude est. À quelle heure UTC la nuit aéronautique y commence-t-elle ?",
+      "question_en": "For the latitude of an aerodrome in mainland France, the AIP table gives sunset at 17:08 UTC on the Greenwich meridian. The aerodrome is at 5° east longitude. At what time UTC does aeronautical night begin there?",
       "options": [
-        "Vrai",
-        "Faux"
+        "17 h 38",
+        "16 h 48",
+        "17 h 58",
+        "17 h 18"
       ],
       "options_en": [
-        "True",
-        "False"
+        "17:38",
+        "16:48",
+        "17:58",
+        "17:18"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\n60 × 40 / 120 = 20 minutes, et non 10.\n\nDans un exercice fictif, le terrain A est à 24 NM avec 80 kt sol prévus ; le temps de trajet est de 18 minutes. Le terrain B est à 30 NM avec 120 kt sol prévus ; il demande 15 minutes. B est donc plus éloigné mais plus rapide à rejoindre sous ces hypothèses. Ce classement ne suffit pas : une piste inadaptée ou une route obstruée par la météo peut éliminer B. Les estimations doivent aussi intégrer les phases et marges pertinentes.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is false.\n\n60 × 40 / 120 = 20 minutes, not 10.\n\nIn a fictional exercise, aerodrome A is 24 NM away with an expected groundspeed of 80 kt; journey time is 18 minutes. Aerodrome B is 30 NM away at 120 kt groundspeed; it takes 15 minutes. B is farther but quicker to reach under these assumptions. That ranking is not enough: an unsuitable runway or weather-blocked route may rule B out. Estimates must also include the relevant phases and margins.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "17 h 18",
+      "explanation": "À l’est de Greenwich, le soleil se couche plus tôt : 5 × 4 = 20 min à retrancher, donc coucher à 16 h 48. La nuit commence 30 min après, à 17 h 18. Ajouter les 20 min au lieu de les retrancher donne 17 h 58. S’arrêter à 16 h 48 confond coucher du soleil et début de la nuit. Oublier la longitude donne 17 h 38.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "East of Greenwich, the sun sets earlier: 5 × 4 = 20 min to subtract, so sunset is at 16:48. Night begins 30 min later, at 17:18. Adding the 20 min instead of subtracting them gives 17:58. Stopping at 16:48 confuses sunset with the start of night. Forgetting the longitude gives 17:38.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP GEN 2.7 ; SERA/FR, définition 97 « Nuit »",
+      "check": {
+        "expr": "8-5*4+30",
+        "value": 18,
+        "tol": 0.5
+      },
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C04",
-      "concept_title": "Communiquer et suivre le nouveau plan",
-      "level": 2,
-      "question": "Vrai ou faux ? Le déroutement implique de mettre à jour temps et carburant.",
-      "question_en": "True or false? Diversion involves updating time and fuel.",
+      "concept_title": "Annoncer, suivre, clôturer",
+      "level": 1,
+      "question": "Un vol VFR avec plan de vol s’est dérouté et se pose sur un terrain sans organisme de la circulation aérienne. Personne n’a été informé en vol. Que doit faire le pilote ?",
+      "question_en": "A VFR flight with a flight plan has diverted and lands at an aerodrome without an air traffic services unit. Nobody was informed in flight. What must the pilot do?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Prévenir l’exploitant du terrain, qui se charge de transmettre l’arrivée",
+        "Déposer un nouveau plan de vol, dont le dépôt annule et remplace le premier",
+        "Attendre l’heure d’arrivée prévue, à laquelle le plan de vol est clos d’office",
+        "Transmettre un compte rendu d’arrivée à l’organisme le plus proche, dès que possible"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Tell the aerodrome operator, who takes care of reporting the arrival",
+        "File a new flight plan, which cancels and replaces the first one",
+        "Wait for the planned arrival time, when the flight plan closes automatically",
+        "Send an arrival report to the nearest unit, as soon as possible"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne fois la décision prise, organiser les tâches : trajectoire compatible avec les marges, nouveau bilan temps-carburant, informations du terrain, communication et préparation des occupants. Demander une assistance adaptée si la charge de travail ou la situation le nécessite. Réévaluer si les faits changent encore. Une panne exigeant des actions immédiates se traite selon la procédure du manuel ; cette méthode de comparaison de terrains ne remplace pas les actions urgentes enseignées sur l'avion.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is true.\n\nOnce the decision is made, organise tasks: a flight path compatible with margins, updated time and fuel calculations, aerodrome information, communication and occupant preparation. Request appropriate assistance if workload or circumstances require it. Reassess if facts change again. A failure requiring immediate actions is handled according to the manual; this aerodrome-comparison method does not replace urgent actions taught for the aircraft.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "Transmettre un compte rendu d’arrivée à l’organisme le plus proche, dès que possible",
+      "explanation": "Le plan de vol reste ouvert tant qu’un compte rendu d’arrivée n’a pas été transmis. Sans organisme sur place, le pilote l’envoie par le moyen le plus rapide à l’organisme le plus proche, en indiquant la destination prévue et l’aérodrome d’arrivée. Compter sur une clôture automatique ou sur l’exploitant du terrain peut déclencher des recherches inutiles.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "The flight plan stays open until an arrival report has been sent. With no unit on site, the pilot sends it by the quickest means to the nearest unit, stating the planned destination and the arrival aerodrome. Relying on automatic closure or on the aerodrome operator may trigger needless searches.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.4020 a), c) et e)",
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_EMG_001_C04",
-      "concept_title": "Communiquer et suivre le nouveau plan",
+      "concept_title": "Annoncer, suivre, clôturer",
       "level": 2,
-      "question": "Vrai ou faux ? Une fois le déroutement choisi, toute nouvelle information doit être ignorée.",
-      "question_en": "True or false? Once a diversion is chosen, all new information must be ignored.",
+      "question": "Un avion VFR traverse une zone de contrôle de classe D sur une route autorisée par le contrôleur. Sans être en situation d’urgence, le pilote veut se dérouter par une autre route. Il doit :",
+      "question_en": "A VFR aeroplane is crossing a class D control zone on a route authorised by the controller. Without being in an emergency, the pilot wishes to divert by another route. The pilot must:",
       "options": [
-        "Vrai",
-        "Faux"
+        "informer le contrôle, puis virer sans attendre sa réponse",
+        "afficher 7000 et quitter la zone par le chemin le plus court",
+        "appeler l’information de vol et lui annoncer la nouvelle route",
+        "demander une nouvelle clairance et virer après l’avoir reçue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "inform air traffic control, then turn without waiting for a reply",
+        "select 7000 and leave the zone by the shortest way",
+        "call the flight information service and announce the new route",
+        "request a new clearance and turn after receiving it"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne fois la décision prise, organiser les tâches : trajectoire compatible avec les marges, nouveau bilan temps-carburant, informations du terrain, communication et préparation des occupants. Demander une assistance adaptée si la charge de travail ou la situation le nécessite. Réévaluer si les faits changent encore. Une panne exigeant des actions immédiates se traite selon la procédure du manuel ; cette méthode de comparaison de terrains ne remplace pas les actions urgentes enseignées sur l'avion.\n\n![Le terrain A est à 24 NM et 80 kt sol, soit 18 minutes ; B est à 30 NM et 120 kt sol, soit 15 minutes. Vérifier aussi leur utilisabilité.](/illustrations/lapl-emg-001.svg)",
-      "explanation_en": "This statement is false.\n\nOnce the decision is made, organise tasks: a flight path compatible with margins, updated time and fuel calculations, aerodrome information, communication and occupant preparation. Request appropriate assistance if workload or circumstances require it. Reassess if facts change again. A failure requiring immediate actions is handled according to the manual; this aerodrome-comparison method does not replace urgent actions taught for the aircraft.\n\n![Diagram: Diversion decisions and preserving options](/illustrations/en/lapl-emg-001.svg)",
+      "correct_answer": "demander une nouvelle clairance et virer après l’avoir reçue",
+      "explanation": "En classe D, tous les vols sont soumis à une clairance : une demande de modification doit être suivie d’une nouvelle clairance avant de changer de route. Agir d’abord et informer ensuite est réservé au cas de force majeure. Prévenir l’information de vol convient hors de l’espace contrôlé. Afficher 7000 et sortir de sa propre initiative rompt la clairance en vigueur.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "In class D, all flights are subject to a clearance: a request for a change must be followed by a new clearance before the route is changed. Acting first and informing afterwards is reserved for emergencies. Telling the flight information service is suitable outside controlled airspace. Selecting 7000 and leaving on one’s own initiative breaks the current clearance.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.8020 a) ; SERA.6001 a) 4)",
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_EMG_001_C01",
+      "concept_title": "Décider tôt : seuils et options",
+      "level": 2,
+      "question": "Au cap 070°, un pilote VFR entre par surprise dans un nuage et perd l’horizon. Que doit-il faire pour en sortir ?",
+      "question_en": "On heading 070°, a VFR pilot unexpectedly enters cloud and loses the horizon. What should the pilot do to get out?",
+      "options": [
+        "Virer au taux standard pendant 1 min, en cherchant le sol des yeux",
+        "Virer au taux standard pendant 2 min, les yeux sur les instruments",
+        "Garder le cap et descendre doucement, en cherchant le sol des yeux",
+        "Virer au taux standard pendant 1 min, les yeux sur les instruments"
+      ],
+      "options_en": [
+        "Turn at the standard rate for 1 min, looking for the ground",
+        "Turn at the standard rate for 2 min, eyes on the instruments",
+        "Hold the heading and descend gently, looking for the ground",
+        "Turn at the standard rate for 1 min, eyes on the instruments"
+      ],
+      "correct_answer": "Virer au taux standard pendant 1 min, les yeux sur les instruments",
+      "explanation": "Au taux standard, l’avion tourne de 3° par seconde : 180° demandent 60 secondes, et le cap 250° ramène vers l’air clair que l’on vient de quitter. Après 2 minutes, l’avion a fait un tour complet et s’enfonce de nouveau dans le nuage. Chercher le sol des yeux fait perdre l’assiette, car sans horizon les sensations trompent. Descendre rapproche d’un relief que le nuage cache.\n\n![Un avion entre deux aérodromes, avec un vent de 20 kt de gauche à droite. À gauche, face au vent : 24 NM à 80 kt, 18 minutes. À droite, vent arrière : 30 NM à 120 kt, 15 minutes.](/illustrations/lapl-emg-001.svg)",
+      "explanation_en": "At the standard rate, the aeroplane turns 3° per second: 180° take 60 seconds, and heading 250° leads back to the clear air just left behind. After 2 minutes, the aeroplane has made a full circle and is heading into the cloud again. Looking for the ground means losing control of the attitude, because without a horizon the senses mislead. Descending brings the aeroplane closer to high ground hidden by the cloud.\n\n![An aircraft between two aerodromes, with a 20 kt wind from left to right. On the left, into wind: 24 NM at 80 kt, 18 minutes. On the right, with a tailwind: 30 NM at 120 kt, 15 minutes.](/illustrations/en/lapl-emg-001.svg)",
+      "tags": [
+        "LAPL",
+        "emergency",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "180/3/60",
+        "value": 1,
+        "tol": 0.01
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     }
   ]
 }

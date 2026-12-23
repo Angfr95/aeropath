@@ -1,0 +1,828 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Altimétrie : calages, altitude vraie et niveaux sûrs",
+    "chapter_title_en": "Altimetry: settings, true altitude and safe levels",
+    "learning_objective": "Choisir un calage, calculer une indication, une altitude vraie et le plus bas niveau de vol utilisable au-dessus du relief.",
+    "learning_objective_en": "Choose a setting, and calculate a reading, a true altitude and the lowest usable flight level above terrain.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 4,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Doc 8168, volume III : procédures d’exploitation (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-104.svg",
+      "alt": "Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence",
+      "alt_en": "Aeroplane above an aerodrome with three vertical arrows to three reference levels",
+      "title": "Un avion, trois références",
+      "title_en": "One aeroplane, three references",
+      "subtitle": "Ce que mesure chaque calage",
+      "subtitle_en": "What each setting measures"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_104_C01",
+      "title": "Le vocabulaire et les calages",
+      "title_en": "Vocabulary and settings",
+      "content": "![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)\n\nDeux équipages qui lisent « 5 000 » sur des calages différents ne sont pas au même endroit. Chaque mot de l’altimétrie dit par rapport à quoi l’on mesure.\n\n### Les distances verticales\n- **Hauteur** : distance verticale au-dessus d’un niveau de référence choisi, en pratique l’aérodrome.\n- **Altitude** : distance verticale au-dessus du **niveau moyen de la mer (MSL)**.\n- **Altitude topographique** (en anglais « elevation ») : altitude d’un point du sol, par exemple un aérodrome ou un sommet.\n- **Altitude vraie** et **hauteur vraie** : distances **réelles**, telles qu’on les mesurerait avec un mètre. L’altimètre ne les donne que si l’air a les propriétés de l’atmosphère type.\n\n### Les mesures de pression\nUn altimètre mesure une pression et la traduit en pieds selon l’atmosphère type (ISA).\n- **Surface isobare** : surface où la pression est partout la même.\n- **Altitude-pression** : altitude à laquelle régnerait, dans l’ISA, la pression mesurée. L’altimètre l’indique quand il est calé sur 1 013 hPa.\n- **Niveau de vol (FL)** : surface isobare rattachée à 1 013,2 hPa, numérotée en centaines de pieds. Le FL 090 est l’altitude-pression de 9 000 ft.\n\n### Les trois calages\n\n| Calage affiché | Ce qu’indique l’altimètre | Au sol, sur l’aérodrome |\n|---|---|---|\n| **QNH** | une altitude | l’altitude topographique |\n| **QFE** (pression au niveau de l’aérodrome) | une hauteur au-dessus de l’aérodrome | zéro |\n| **1 013,25 hPa** (calage standard) | une altitude-pression, ou un niveau de vol | l’altitude-pression du terrain |\n\nLes documents de l’OACI (Organisation de l’aviation civile internationale) écrivent 1 013,2 hPa. Pour les calculs, on arrondit toute pression à l’hectopascal **inférieur** : 1 013 hPa.\n\n**À retenir**\n\n- QNH : altitude. QFE : hauteur. 1 013 : altitude-pression et niveau de vol.\n- Hauteur vraie et altitude vraie sont des distances réelles ; l’altimètre n’en donne qu’une estimation.\n- Un niveau de vol est une surface de pression constante, pas une altitude constante.",
+      "content_en": "![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)\n\nTwo crews reading “5,000” on different settings are not in the same place. Every word of altimetry says what the measurement is taken from.\n\n### Vertical distances\n- **Height**: vertical distance above a chosen reference level, in practice the aerodrome.\n- **Altitude**: vertical distance above **mean sea level (MSL)**.\n- **Elevation**: altitude of a point on the ground, for example an aerodrome or a summit.\n- **True altitude** and **true height**: **actual** distances, as they would be measured with a tape. The altimeter gives them only if the air has the properties of the standard atmosphere.\n\n### Pressure measurements\nAn altimeter measures a pressure and translates it into feet according to the standard atmosphere (ISA).\n- **Pressure level** (isobaric surface): surface on which pressure is the same everywhere.\n- **Pressure altitude**: altitude at which the measured pressure would be found in the ISA. The altimeter shows it when set to 1,013 hPa.\n- **Flight level (FL)**: isobaric surface related to 1,013.2 hPa, numbered in hundreds of feet. FL 090 is the pressure altitude of 9,000 ft.\n\n### The three settings\n\n| Setting | What the altimeter shows | On the ground, at the aerodrome |\n|---|---|---|\n| **QNH** | an altitude | the elevation |\n| **QFE** (pressure at aerodrome level) | a height above the aerodrome | zero |\n| **1,013.25 hPa** (standard setting) | a pressure altitude, or a flight level | the pressure altitude of the aerodrome |\n\nThe documents of ICAO (International Civil Aviation Organization) write 1,013.2 hPa. For calculations, every pressure is rounded to the **lower** hectopascal: 1,013 hPa.\n\n**Key points**\n\n- QNH: altitude. QFE: height. 1,013: pressure altitude and flight level.\n- True height and true altitude are actual distances; the altimeter gives only an estimate of them.\n- A flight level is a surface of constant pressure, not a constant altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.01.06.01.01",
+        "050.01.06.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.01.01, 050.01.06.02.01"
+    },
+    {
+      "concept_id": "ATPL_050_104_C02",
+      "title": "Procédures de calage et couche de transition",
+      "title_en": "Setting procedures and the transition layer",
+      "content": "Près du sol, on cherche à éviter le relief ; en croisière, à éviter les autres avions. Le changement de calage fait passer d’un but à l’autre.\n\n### Les définitions\n- **Altitude de transition (TA)** : altitude à laquelle ou **au-dessous** de laquelle la position verticale se donne en altitude, au QNH.\n- **Niveau de transition (TL)** : niveau de vol **le plus bas utilisable au-dessus** de l’altitude de transition.\n- **Couche de transition** : espace compris entre les deux.\n\nL’altitude de transition est fixe et publiée. Le niveau de transition varie avec le QNH : quand la pression est basse, il faut un niveau plus élevé. Il est communiqué par le contrôle ou par l’ATIS (message enregistré de l’aérodrome).\n\n### La procédure\n- Avant le décollage : un altimètre au moins calé sur le **QNH** de l’aérodrome.\n- **En montée** : on passe à **1 013 hPa à l’altitude de transition**. Dans la couche, on annonce des **niveaux de vol**.\n- **En descente** : on passe au **QNH au niveau de transition**. Dans la couche, on annonce des **altitudes**.\n- L’approche peut se terminer au QFE là où cette pratique existe : on annonce alors des hauteurs.\n\nLe calage 1 013 hPa est commun à tous les avions en croisière : une même erreur les touche tous, et leur séparation reste sûre.\n\n### Exemple chiffré\nAltitude de transition 5 000 ft, niveau de transition FL 070, QNH 998 hPa. Un hectopascal vaut 30 ft.\n- **Montée** : à 5 000 ft au QNH, le pilote affiche 1 013. Le calage augmente de 15 hPa, l’indication augmente de 15 × 30 = 450 ft : il lit 5 450 ft.\n- **Descente** : au FL 070, il affiche 998. L’indication baisse de 450 ft : il lit 6 550 ft.\n- Épaisseur de la couche : 6 550 − 5 000 = 1 550 ft.\n\nL’avion n’a pas bougé pendant le réglage ; seule l’indication a changé.\n\n**À retenir**\n\n- Montée : 1 013 à l’altitude de transition. Descente : QNH au niveau de transition.\n- Augmenter le calage augmente l’indication, de 30 ft par hPa.\n- QNH bas : un même niveau de vol est plus près du sol, d’où un niveau de transition de numéro plus élevé.",
+      "content_en": "Near the ground the aim is to avoid terrain; in cruise, to avoid other aeroplanes. The change of setting moves from one aim to the other.\n\n### Definitions\n- **Transition altitude (TA)**: altitude at or **below** which vertical position is given as an altitude, on QNH.\n- **Transition level (TL)**: the **lowest flight level available for use above** the transition altitude.\n- **Transition layer**: the airspace between the two.\n\nThe transition altitude is fixed and published. The transition level varies with the QNH: when pressure is low, a higher level is needed. It is given by air traffic control or by the ATIS (recorded aerodrome message).\n\n### The procedure\n- Before take-off: at least one altimeter set to the aerodrome **QNH**.\n- **In the climb**: change to **1,013 hPa at the transition altitude**. Inside the layer, report **flight levels**.\n- **In the descent**: change to **QNH at the transition level**. Inside the layer, report **altitudes**.\n- The approach may be completed on QFE where this practice exists: heights are then reported.\n\nThe 1,013 hPa setting is common to all aeroplanes in cruise: the same error affects them all, and their separation remains safe.\n\n### Worked example\nTransition altitude 5,000 ft, transition level FL 070, QNH 998 hPa. One hectopascal equals 30 ft.\n- **Climb**: at 5,000 ft on QNH the pilot sets 1,013. The setting increases by 15 hPa, the reading increases by 15 × 30 = 450 ft: it shows 5,450 ft.\n- **Descent**: at FL 070 the pilot sets 998. The reading falls by 450 ft: it shows 6,550 ft.\n- Thickness of the layer: 6,550 − 5,000 = 1,550 ft.\n\nThe aeroplane has not moved during the setting; only the reading has changed.\n\n**Key points**\n\n- Climb: 1,013 at the transition altitude. Descent: QNH at the transition level.\n- Increasing the setting increases the reading, by 30 ft per hPa.\n- Low QNH: a given flight level is closer to the ground, hence a transition level with a higher number.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.01.06.01.02",
+        "050.01.06.02.02",
+        "050.01.06.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.01.02, 050.01.06.02.02, 050.01.06.03.02"
+    },
+    {
+      "concept_id": "ATPL_050_104_C03",
+      "title": "Calculer l’indication selon le calage",
+      "title_en": "Calculating the reading for each setting",
+      "content": "Savoir ce que l’altimètre **doit** indiquer permet de repérer une erreur de calage avant le décollage plutôt qu’en approche.\n\n### La méthode\nÀ l’examen, tous les calculs utilisent **30 ft par hPa** entre la mer et 700 hPa, et des pressions arrondies à l’hectopascal inférieur.\n\n**Nouvelle indication = ancienne indication + (nouveau calage − ancien calage) × 30.**\n\nVérification rapide : la main qui augmente le calage fait monter l’aiguille.\n\n### Au sol\nUn aérodrome est à 900 ft et le QNH est de 1 021 hPa.\n- Au QNH, l’altimètre indique **900 ft**.\n- Le QFE est plus faible que le QNH de 900 ÷ 30 = 30 hPa, soit 991 hPa. Au QFE, l’altimètre indique **0 ft**.\n- À 1 013 hPa, il indique 900 + (1 013 − 1 021) × 30 = **660 ft** : c’est l’altitude-pression du terrain.\n\nSi la pression est basse, l’altitude-pression dépasse l’altitude topographique. Avec un QNH de 1 001 hPa, le même altimètre calé à 1 013 indiquerait 900 + 12 × 30 = 1 260 ft.\n\n### En vol\nUn avion vole à 4 000 ft au QNH de 1 021 hPa près du même aérodrome.\n- Au QFE de 991 hPa, il lirait 4 000 − 900 = 3 100 ft.\n- À 1 013 hPa, il lirait 4 000 − 8 × 30 = 3 760 ft, donc à peu près le FL 038.\n\n### Remonter au QNH\nAu parking, l’altimètre calé sur 1 013 hPa indique 1 100 ft et le terrain est à 800 ft. L’indication est trop forte de 300 ft, soit 10 hPa : le QNH est de 1 013 − 10 = 1 003 hPa.\n\n**À retenir**\n\n- QFE = QNH − altitude topographique ÷ 30.\n- Pression basse : l’altitude-pression est supérieure à l’altitude.\n- Avant tout calcul, prévoyez le sens : calage plus grand, indication plus grande.",
+      "content_en": "Knowing what the altimeter **should** show lets you spot a setting error before take-off rather than on approach.\n\n### The method\nIn the examination, all calculations use **30 ft per hPa** between the sea and 700 hPa, and pressures rounded to the lower hectopascal.\n\n**New reading = old reading + (new setting − old setting) × 30.**\n\nQuick check: the hand that increases the setting makes the needle go up.\n\n### On the ground\nAn aerodrome is at 900 ft and the QNH is 1,021 hPa.\n- On QNH, the altimeter shows **900 ft**.\n- QFE is lower than QNH by 900 ÷ 30 = 30 hPa, that is 991 hPa. On QFE, the altimeter shows **0 ft**.\n- On 1,013 hPa, it shows 900 + (1,013 − 1,021) × 30 = **660 ft**: this is the pressure altitude of the aerodrome.\n\nIf pressure is low, the pressure altitude exceeds the elevation. With a QNH of 1,001 hPa, the same altimeter set to 1,013 would show 900 + 12 × 30 = 1,260 ft.\n\n### In flight\nAn aeroplane flies at 4,000 ft on a QNH of 1,021 hPa near the same aerodrome.\n- On the QFE of 991 hPa, it would read 4,000 − 900 = 3,100 ft.\n- On 1,013 hPa, it would read 4,000 − 8 × 30 = 3,760 ft, hence about FL 038.\n\n### Working back to the QNH\nOn the apron, the altimeter set to 1,013 hPa shows 1,100 ft and the aerodrome is at 800 ft. The reading is 300 ft too high, or 10 hPa: the QNH is 1,013 − 10 = 1,003 hPa.\n\n**Key points**\n\n- QFE = QNH − elevation ÷ 30.\n- Low pressure: the pressure altitude is higher than the altitude.\n- Before any calculation, foresee the direction: larger setting, larger reading.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.01.06.03.01",
+        "050.01.06.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.01, 050.01.06.03.03"
+    },
+    {
+      "concept_id": "ATPL_050_104_C04",
+      "title": "Température, pression et altitude vraie",
+      "title_en": "Temperature, pressure and true altitude",
+      "content": "« Du chaud vers le froid, ou des hautes vers les basses pressions, prenez garde au sol » : l’altimètre ne bouge pas, mais l’avion descend.\n\n### L’effet de la température\nL’air chaud est dilaté : les surfaces isobares y sont plus écartées. L’air froid est contracté : elles y sont plus serrées.\n- Air **plus froid** que l’ISA : l’altitude vraie est **inférieure** à l’altitude indiquée, et deux niveaux de vol distants de 1 000 ft à l’altimètre sont en réalité séparés de **moins** de 1 000 ft.\n- Air **plus chaud** que l’ISA : c’est l’inverse.\n\n### L’effet des zones de pression\nÀ calage constant, l’avion suit une surface isobare. S’il va vers une **dépression**, cette surface s’abaisse et l’altitude vraie **diminue** d’environ 30 ft par hPa. S’il passe d’une région au QNH de 1 022 à une région au QNH de 1 002, il perd 20 × 30 = 600 ft sans que l’indication change.\n\n### La règle des 4 %\n**L’altitude change de 4 % pour chaque tranche de 10 °C d’écart avec l’ISA.** Règles du calcul :\n- l’écart est supposé constant dans toute la couche ;\n- la correction porte sur la couche comprise **entre le sol et l’avion** : le QNH vient d’un aérodrome où l’altimètre est juste ;\n- on corrige d’abord la pression, ensuite la température.\n\n**Exemple.** L’altimètre indique 7 000 ft au QNH d’un aérodrome situé à 2 000 ft. L’air est à ISA −20.\n- Couche entre le sol et l’avion : 5 000 ft.\n- Correction : 4 % × 2 = 8 %, soit 5 000 × 0,08 = 400 ft, à **retrancher** car l’air est froid.\n- Altitude vraie : 6 600 ft. Hauteur vraie : 4 600 ft.\n\nCorriger les 7 000 ft entiers donnerait 6 440 ft, ce qui est faux : la couche située sous l’aérodrome n’intervient pas.\n\n### Dans l’autre sens\nLa règle sert aussi à trouver l’altitude à **lire** pour obtenir une altitude vraie. Pour être réellement à 5 000 ft, avec un QNH mesuré au niveau de la mer et ISA −20, il faut lire environ 5 000 × 1,08 = 5 400 ft. La règle est approximative, mais suffisante.\n\n**À retenir**\n\n- Froid ou basse pression non corrigée : l’avion est plus bas que l’indication.\n- 4 % par 10 °C, sur la couche entre le sol et l’avion.\n- Altitude minimale par grand froid : on ajoute la correction à l’altitude à lire.",
+      "content_en": "“From warm to cold, or from high to low, look out below”: the altimeter does not move, but the aeroplane goes down.\n\n### The effect of temperature\nWarm air is expanded: isobaric surfaces are further apart in it. Cold air is contracted: they are closer together.\n- Air **colder** than ISA: true altitude is **lower** than indicated altitude, and two flight levels 1,000 ft apart on the altimeter are actually separated by **less** than 1,000 ft.\n- Air **warmer** than ISA: the reverse is true.\n\n### The effect of pressure areas\nOn a constant setting, the aeroplane follows an isobaric surface. If it heads for a **depression**, this surface slopes down and true altitude **decreases** by about 30 ft per hPa. If it passes from a region with a QNH of 1,022 to a region with a QNH of 1,002, it loses 20 × 30 = 600 ft without any change in the reading.\n\n### The 4 % rule\n**Altitude changes by 4 % for each 10 °C of deviation from ISA.** Rules for the calculation:\n- the deviation is assumed constant through the whole layer;\n- the correction applies to the layer **between the ground and the aeroplane**: the QNH comes from an aerodrome where the altimeter is correct;\n- correct for pressure first, then for temperature.\n\n**Example.** The altimeter shows 7,000 ft on the QNH of an aerodrome at an elevation of 2,000 ft. The air is at ISA −20.\n- Layer between the ground and the aeroplane: 5,000 ft.\n- Correction: 4 % × 2 = 8 %, or 5,000 × 0.08 = 400 ft, to be **subtracted** because the air is cold.\n- True altitude: 6,600 ft. True height: 4,600 ft.\n\nCorrecting the whole 7,000 ft would give 6,440 ft, which is wrong: the layer below the aerodrome plays no part.\n\n### The other way round\nThe rule also serves to find the altitude to be **read** in order to obtain a true altitude. To be actually at 5,000 ft, with a QNH measured at sea level and ISA −20, about 5,000 × 1.08 = 5,400 ft must be read. The rule is approximate, but sufficient.\n\n**Key points**\n\n- Cold air or uncorrected low pressure: the aeroplane is lower than indicated.\n- 4 % per 10 °C, on the layer between the ground and the aeroplane.\n- Minimum altitude in very cold air: add the correction to the altitude to be read.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.01.06.03.04",
+        "050.01.06.03.05",
+        "050.01.06.03.06",
+        "050.01.06.03.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.04, 050.01.06.03.05, 050.01.06.03.06, 050.01.06.03.08"
+    },
+    {
+      "concept_id": "ATPL_050_104_C05",
+      "title": "Marge au-dessus du relief et niveau de vol utilisable",
+      "title_en": "Terrain clearance and usable flight level",
+      "content": "Choisir un niveau de croisière au-dessus d’un massif, c’est vérifier la distance réelle qui restera sous l’avion par la pression et la température du jour.\n\n### Les définitions\n- **Marge de franchissement du relief** (« terrain clearance ») : distance verticale **réelle** entre l’avion et le relief, soit altitude vraie − altitude du relief.\n- **Niveau de vol le plus bas utilisable** : plus petit niveau qui assure la marge exigée. En vol IFR (selon les règles de vol aux instruments), sauf minimum publié plus élevé, cette marge est d’au moins 1 000 ft au-dessus du plus haut obstacle dans un rayon de 8 km, ou 2 000 ft en région montagneuse.\n\n### Calculer la marge\nUn avion est au FL 080 au-dessus d’un sommet de 5 000 ft. Le QNH, mesuré au niveau de la mer, est de 1 005 hPa et l’air est à ISA −10.\n- Altitude au QNH : 8 000 − (1 013 − 1 005) × 30 = 7 760 ft.\n- Température : 7 760 × 0,04 ≈ 310 ft à retrancher, soit une altitude vraie de 7 450 ft. La couche corrigée part de la mer, où le QNH est mesuré, et non du sommet.\n- Marge : 7 450 − 5 000 = 2 450 ft, et non 3 000 ft.\n\n### Trouver le niveau le plus bas\nOn fait le chemin inverse. Sommet à 6 200 ft, marge de 2 000 ft, QNH 995 hPa, température ISA.\n- Altitude minimale : 6 200 + 2 000 = 8 200 ft.\n- Altitude-pression correspondante : 8 200 + (1 013 − 995) × 30 = 8 740 ft.\n- Niveau arrondi **au-dessus** : FL 090.\n\nPar temps froid, on augmente d’abord l’altitude minimale de 4 % par tranche de 10 °C.\n\n### Le vent sur le relief\nQuand un vent fort franchit une crête, l’air accélère au passage. Selon la relation de Bernoulli, sa **pression statique baisse**. L’altimètre interprète cette baisse comme une montée : il indique **trop haut**, et l’avion est plus bas qu’il ne le croit. L’erreur grandit vite avec le vent : environ 50 ft pour 20 kt, 200 ft pour 40 kt et 800 ft pour 80 kt selon l’OACI. Elle s’ajoute à celles de la pression et du froid.\n\n**À retenir**\n\n- Marge = altitude vraie − altitude du relief.\n- QNH inférieur à 1 013 : il faut un niveau de vol plus élevé.\n- Vent fort sur une crête : pression plus basse, altimètre trop optimiste.",
+      "content_en": "Choosing a cruising level above high ground means checking the actual distance that will remain below the aeroplane with the pressure and temperature of the day.\n\n### Definitions\n- **Terrain clearance**: **actual** vertical distance between the aeroplane and the terrain, that is true altitude − terrain elevation.\n- **Lowest usable flight level**: the lowest level that ensures the required clearance. In IFR flight (under instrument flight rules), unless a higher minimum is published, this clearance is at least 1,000 ft above the highest obstacle within 8 km, or 2,000 ft in mountainous areas.\n\n### Calculating the clearance\nAn aeroplane is at FL 080 above a summit of 5,000 ft. The QNH, measured at sea level, is 1,005 hPa and the air is at ISA −10.\n- Altitude on QNH: 8,000 − (1,013 − 1,005) × 30 = 7,760 ft.\n- Temperature: 7,760 × 0.04 ≈ 310 ft to be subtracted, giving a true altitude of 7,450 ft. The layer corrected starts at the sea, where the QNH is measured, not at the summit.\n- Clearance: 7,450 − 5,000 = 2,450 ft, and not 3,000 ft.\n\n### Finding the lowest level\nGo the other way round. Summit at 6,200 ft, clearance of 2,000 ft, QNH 995 hPa, ISA temperature.\n- Minimum altitude: 6,200 + 2,000 = 8,200 ft.\n- Corresponding pressure altitude: 8,200 + (1,013 − 995) × 30 = 8,740 ft.\n- Level rounded **up**: FL 090.\n\nIn cold weather, first increase the minimum altitude by 4 % for each 10 °C.\n\n### Wind over high ground\nWhen a strong wind crosses a ridge, the air accelerates as it passes. According to Bernoulli’s relation, its **static pressure falls**. The altimeter interprets this fall as a climb: it reads **too high**, and the aeroplane is lower than the crew believes. The error grows quickly with the wind: about 50 ft for 20 kt, 200 ft for 40 kt and 800 ft for 80 kt according to ICAO. It adds to the errors due to pressure and cold.\n\n**Key points**\n\n- Clearance = true altitude − terrain elevation.\n- QNH below 1,013: a higher flight level is needed.\n- Strong wind over a ridge: lower pressure, over-optimistic altimeter.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.01.06.01.02",
+        "050.01.06.03.07",
+        "050.01.06.04.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.01.02, 050.01.06.03.07, 050.01.06.04.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_104_C01",
+      "concept_title": "Le vocabulaire et les calages",
+      "level": 1,
+      "question": "Un avion en vol affiche successivement le QNH, le QFE, puis 1 013 hPa. L’altimètre indique alors, dans cet ordre :",
+      "question_en": "An aeroplane in flight sets in turn QNH, QFE, then 1,013 hPa. The altimeter then shows, in this order:",
+      "options": [
+        "une altitude, une hauteur, une altitude-pression",
+        "une hauteur, une altitude-pression, une altitude",
+        "une hauteur, une altitude, une altitude-pression",
+        "une altitude, une altitude-pression, une hauteur"
+      ],
+      "options_en": [
+        "an altitude, a height, a pressure altitude",
+        "a height, a pressure altitude, an altitude",
+        "a height, an altitude, a pressure altitude",
+        "an altitude, a pressure altitude, a height"
+      ],
+      "correct_answer": "une altitude, une hauteur, une altitude-pression",
+      "explanation": "Avec le QNH, l’altimètre indique une altitude, au-dessus du niveau moyen de la mer. Avec le QFE, il indique une hauteur au-dessus de l’aérodrome. Avec 1 013 hPa, il indique une altitude-pression, base des niveaux de vol. Permuter QNH et QFE est l’erreur la plus grave : on croit lire une distance au terrain alors qu’on lit une distance à la mer.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "With QNH the altimeter shows an altitude, above mean sea level. With QFE it shows a height above the aerodrome. With 1,013 hPa it shows a pressure altitude, the basis of flight levels. Swapping QNH and QFE is the most serious mistake: you believe you are reading a distance to the aerodrome when you are reading a distance to the sea.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.02.01",
+        "050.01.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.02.01, 050.01.06.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. III, section 1, ch. 1, « Niveau de vol », note 1"
+    },
+    {
+      "concept_id": "ATPL_050_104_C01",
+      "concept_title": "Le vocabulaire et les calages",
+      "level": 1,
+      "question": "L’altitude-pression d’un avion est :",
+      "question_en": "The pressure altitude of an aeroplane is:",
+      "options": [
+        "l’altitude lue avec la pression QNH affichée, corrigée de l’écart de température",
+        "la distance verticale réelle entre l’avion et le niveau de la mer",
+        "l’altitude où règne, dans l’atmosphère type, la pression mesurée",
+        "la hauteur lue au QFE, augmentée de l’altitude de l’aérodrome"
+      ],
+      "options_en": [
+        "the altitude read with the QNH pressure set, corrected for the temperature deviation",
+        "the actual vertical distance between the aeroplane and mean sea level",
+        "the altitude at which the measured pressure is found in the standard atmosphere",
+        "the height read on QFE, increased by the elevation of the aerodrome"
+      ],
+      "correct_answer": "l’altitude où règne, dans l’atmosphère type, la pression mesurée",
+      "explanation": "L’altitude-pression traduit une pression en altitude à l’aide de l’atmosphère type ; on la lit avec le calage 1 013 hPa. L’altitude au QNH corrigée de la température est une estimation de l’altitude vraie, qui est la distance réelle à la mer. La hauteur au QFE augmentée de l’altitude de l’aérodrome redonne l’altitude au QNH.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "Pressure altitude translates a pressure into an altitude by means of the standard atmosphere; it is read with the 1,013 hPa setting. The altitude on QNH corrected for temperature is an estimate of true altitude, which is the actual distance to the sea. The height on QFE increased by the elevation of the aerodrome gives back the altitude on QNH.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_104_C02",
+      "concept_title": "Procédures de calage et couche de transition",
+      "level": 2,
+      "question": "L’altitude de transition est de 4 000 ft, le niveau de transition est le FL 055 et le QNH est de 993 hPa. Avec 30 ft par hPa, l’épaisseur de la couche de transition est de :",
+      "question_en": "The transition altitude is 4,000 ft, the transition level is FL 055 and the QNH is 993 hPa. Using 30 ft per hPa, the thickness of the transition layer is:",
+      "options": [
+        "600 ft",
+        "1 500 ft",
+        "900 ft",
+        "2 100 ft"
+      ],
+      "options_en": [
+        "600 ft",
+        "1,500 ft",
+        "900 ft",
+        "2,100 ft"
+      ],
+      "correct_answer": "900 ft",
+      "explanation": "Il faut exprimer le niveau de transition en altitude : 5 500 + (993 − 1 013) × 30 = 4 900 ft. La couche mesure 4 900 − 4 000 = 900 ft. Soustraire 4 000 de 5 500 sans tenir compte du QNH donne 1 500 ft. Ajouter la correction de 600 ft au lieu de la retrancher donne 2 100 ft. S’arrêter à la correction donne 600 ft.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "The transition level must be expressed as an altitude: 5,500 + (993 − 1,013) × 30 = 4,900 ft. The layer measures 4,900 − 4,000 = 900 ft. Subtracting 4,000 from 5,500 without considering the QNH gives 1,500 ft. Adding the 600 ft correction instead of subtracting it gives 2,100 ft. Stopping at the correction gives 600 ft.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.01.02",
+        "050.01.06.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.01.02, 050.01.06.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "5500+(993-1013)*30-4000",
+        "value": 900,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C02",
+      "concept_title": "Procédures de calage et couche de transition",
+      "level": 1,
+      "question": "En vol normal, le pilote change de calage altimétrique (QNH ou 1 013 hPa) :",
+      "question_en": "In normal flight, the pilot changes the altimeter setting (QNH or 1,013 hPa):",
+      "options": [
+        "au niveau de transition en montée et à l’altitude de transition en descente",
+        "à l’altitude de transition en montée et à l’altitude de transition en descente",
+        "au niveau de transition en montée et au niveau de transition en descente",
+        "à l’altitude de transition en montée et au niveau de transition en descente"
+      ],
+      "options_en": [
+        "at the transition level in the climb and at the transition altitude in the descent",
+        "at the transition altitude in the climb and at the transition altitude in the descent",
+        "at the transition level in the climb and at the transition level in the descent",
+        "at the transition altitude in the climb and at the transition level in the descent"
+      ],
+      "correct_answer": "à l’altitude de transition en montée et au niveau de transition en descente",
+      "explanation": "En montée, on passe du QNH à 1 013 hPa à l’altitude de transition ; en descente, de 1 013 hPa au QNH au niveau de transition. Chaque avion change ainsi de référence en entrant dans la couche de transition. Changer en sortant de la couche ferait voler des avions avec des références différentes des deux côtés de ses limites, avec un risque de perte de séparation.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "In the climb, change from QNH to 1,013 hPa at the transition altitude; in the descent, from 1,013 hPa to QNH at the transition level. Each aeroplane thus changes its reference on entering the transition layer. Changing on leaving the layer would have aeroplanes using different references on either side of its limits, with a risk of loss of separation.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.02.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. III, section 2, 1.1 c)"
+    },
+    {
+      "concept_id": "ATPL_050_104_C02",
+      "concept_title": "Procédures de calage et couche de transition",
+      "level": 2,
+      "question": "En montée, un avion atteint l’altitude de transition de 5 000 ft avec un QNH de 1 028 hPa. Le pilote affiche alors 1 013 hPa. Avec 30 ft par hPa, l’altimètre indique aussitôt :",
+      "question_en": "In the climb, an aeroplane reaches the transition altitude of 5,000 ft with a QNH of 1,028 hPa. The pilot then sets 1,013 hPa. Using 30 ft per hPa, the altimeter immediately shows:",
+      "options": [
+        "5 450 ft",
+        "4 550 ft",
+        "4 850 ft",
+        "5 150 ft"
+      ],
+      "options_en": [
+        "5,450 ft",
+        "4,550 ft",
+        "4,850 ft",
+        "5,150 ft"
+      ],
+      "correct_answer": "4 550 ft",
+      "explanation": "Le calage diminue de 1 028 − 1 013 = 15 hPa, donc l’indication diminue de 15 × 30 = 450 ft : 5 000 − 450 = 4 550 ft. Se tromper de sens donne 5 450 ft. Compter 10 ft par hPa, par confusion avec les 9 m par hPa, donne un écart de 150 ft, soit 4 850 ft, ou 5 150 ft si le sens est aussi inversé.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "The setting decreases by 1,028 − 1,013 = 15 hPa, so the reading decreases by 15 × 30 = 450 ft: 5,000 − 450 = 4,550 ft. The wrong direction gives 5,450 ft. Counting 10 ft per hPa, by confusion with 9 m per hPa, gives a difference of 150 ft, or 4,850 ft, or 5,150 ft if the direction is also reversed.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "5000+(1013-1028)*30",
+        "value": 4550,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C03",
+      "concept_title": "Calculer l’indication selon le calage",
+      "level": 2,
+      "question": "Un avion est au parking d’un aérodrome situé à 1 260 ft. Le QNH est de 995 hPa et le pilote affiche 1 013 hPa. Avec 30 ft par hPa, l’altimètre indique :",
+      "question_en": "An aeroplane is on the apron of an aerodrome at an elevation of 1,260 ft. The QNH is 995 hPa and the pilot sets 1,013 hPa. Using 30 ft per hPa, the altimeter shows:",
+      "options": [
+        "1 800 ft",
+        "720 ft",
+        "1 260 ft",
+        "540 ft"
+      ],
+      "options_en": [
+        "1,800 ft",
+        "720 ft",
+        "1,260 ft",
+        "540 ft"
+      ],
+      "correct_answer": "1 800 ft",
+      "explanation": "Au QNH, l’altimètre indiquerait 1 260 ft. Le calage augmente de 1 013 − 995 = 18 hPa, donc l’indication augmente de 18 × 30 = 540 ft : 1 260 + 540 = 1 800 ft. Retrancher la correction donne 720 ft. Lire 540 ft oublie l’altitude de l’aérodrome, et 1 260 ft est l’indication au QNH.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "On QNH the altimeter would show 1,260 ft. The setting increases by 1,013 − 995 = 18 hPa, so the reading increases by 18 × 30 = 540 ft: 1,260 + 540 = 1,800 ft. Subtracting the correction gives 720 ft. Reading 540 ft forgets the elevation of the aerodrome, and 1,260 ft is the reading on QNH.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.03",
+        "050.01.06.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.03, 050.01.06.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1260+(1013-995)*30",
+        "value": 1800,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C03",
+      "concept_title": "Calculer l’indication selon le calage",
+      "level": 3,
+      "question": "Au parking d’un aérodrome situé à 690 ft, l’altimètre calé sur 1 013 hPa indique 240 ft. Avec 30 ft par hPa, le QNH est de :",
+      "question_en": "On the apron of an aerodrome at an elevation of 690 ft, the altimeter set to 1,013 hPa shows 240 ft. Using 30 ft per hPa, the QNH is:",
+      "options": [
+        "1 021 hPa",
+        "1 005 hPa",
+        "1 028 hPa",
+        "998 hPa"
+      ],
+      "options_en": [
+        "1,021 hPa",
+        "1,005 hPa",
+        "1,028 hPa",
+        "998 hPa"
+      ],
+      "correct_answer": "1 028 hPa",
+      "explanation": "Au QNH, l’altimètre doit indiquer 690 ft, soit 450 ft de plus. Il faut augmenter le calage de 450 ÷ 30 = 15 hPa : 1 013 + 15 = 1 028 hPa. Retrancher ces 15 hPa donne 998 hPa. La valeur de 1 005 hPa, soit 1 013 − 240 ÷ 30, est le QFE. Ajouter 240 ÷ 30 au lieu de le retrancher donne 1 021 hPa.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "On QNH the altimeter must show 690 ft, that is 450 ft more. The setting must be increased by 450 ÷ 30 = 15 hPa: 1,013 + 15 = 1,028 hPa. Subtracting these 15 hPa gives 998 hPa. The value of 1,005 hPa, that is 1,013 − 240 ÷ 30, is the QFE. Adding 240 ÷ 30 instead of subtracting it gives 1,021 hPa.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.03",
+        "050.01.06.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.03, 050.01.06.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1013+(690-240)/30",
+        "value": 1028,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C04",
+      "concept_title": "Température, pression et altitude vraie",
+      "level": 2,
+      "question": "L’air est plus chaud que l’atmosphère type de la mer jusqu’au FL 200. Un avion vole au FL 100, altimètre exact, et le QNH est de 1 013 hPa. La distance réelle entre le FL 100 et le FL 110 est :",
+      "question_en": "The air is warmer than the standard atmosphere from the sea up to FL 200. An aeroplane flies at FL 100 with an accurate altimeter, and the QNH is 1,013 hPa. The actual distance between FL 100 and FL 110 is:",
+      "options": [
+        "inférieure à 1 000 ft, et l’avion est à plus de 10 000 ft",
+        "inférieure à 1 000 ft, et l’avion est à moins de 10 000 ft",
+        "supérieure à 1 000 ft, et l’avion est à plus de 10 000 ft",
+        "supérieure à 1 000 ft, et l’avion est à moins de 10 000 ft"
+      ],
+      "options_en": [
+        "less than 1,000 ft, and the aeroplane is above 10,000 ft",
+        "less than 1,000 ft, and the aeroplane is below 10,000 ft",
+        "more than 1,000 ft, and the aeroplane is above 10,000 ft",
+        "more than 1,000 ft, and the aeroplane is below 10,000 ft"
+      ],
+      "correct_answer": "supérieure à 1 000 ft, et l’avion est à plus de 10 000 ft",
+      "explanation": "L’air chaud est dilaté : les surfaces isobares, donc les niveaux de vol, sont plus écartées que dans l’atmosphère type. L’intervalle entre deux niveaux dépasse 1 000 ft, et toute la couche entre la mer et l’avion est aussi plus épaisse : l’altitude vraie dépasse 10 000 ft. Les distances réduites correspondent à un air froid, cas dangereux près du relief.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "Warm air is expanded: isobaric surfaces, hence flight levels, are further apart than in the standard atmosphere. The interval between two levels exceeds 1,000 ft, and the whole layer between the sea and the aeroplane is also thicker: true altitude exceeds 10,000 ft. Reduced distances correspond to cold air, the dangerous case near terrain.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_104_C04",
+      "concept_title": "Température, pression et altitude vraie",
+      "level": 2,
+      "question": "Un avion reste au FL 070 entre une région où le QNH est de 1 026 hPa et une région où il est de 1 001 hPa. La température est celle de l’atmosphère type. Avec 30 ft par hPa, son altitude vraie :",
+      "question_en": "An aeroplane stays at FL 070 between a region where the QNH is 1,026 hPa and a region where it is 1,001 hPa. The temperature is that of the standard atmosphere. Using 30 ft per hPa, its true altitude:",
+      "options": [
+        "augmente d’environ 250 ft",
+        "diminue d’environ 750 ft",
+        "diminue d’environ 250 ft",
+        "augmente d’environ 750 ft"
+      ],
+      "options_en": [
+        "increases by about 250 ft",
+        "decreases by about 750 ft",
+        "decreases by about 250 ft",
+        "increases by about 750 ft"
+      ],
+      "correct_answer": "diminue d’environ 750 ft",
+      "explanation": "À niveau de vol constant, l’avion suit une surface isobare, qui s’abaisse vers les basses pressions : 1 026 − 1 001 = 25 hPa, soit 25 × 30 = 750 ft de moins. L’altimètre, resté sur 1 013 hPa, n’en montre rien. Croire que l’altitude augmente inverse la règle. Compter environ 10 ft par hPa, par confusion avec 9 m par hPa, conduit à 250 ft.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "At a constant flight level the aeroplane follows an isobaric surface, which slopes down towards low pressure: 1,026 − 1,001 = 25 hPa, or 25 × 30 = 750 ft less. The altimeter, still set to 1,013 hPa, shows nothing of it. Believing that the altitude increases reverses the rule. Counting about 10 ft per hPa, by confusion with 9 m per hPa, leads to 250 ft.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1026-1001)*30",
+        "value": 750,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C04",
+      "concept_title": "Température, pression et altitude vraie",
+      "level": 2,
+      "question": "L’altimètre, calé sur le QNH d’un aérodrome situé à 4 000 ft, indique 10 000 ft. L’air est à ISA −20 dans toute la couche. Avec la règle des 4 %, appliquée entre le sol et l’avion, l’altitude vraie est de :",
+      "question_en": "The altimeter, set to the QNH of an aerodrome at an elevation of 4,000 ft, shows 10,000 ft. The air is at ISA −20 throughout the layer. Using the 4 % rule, applied between the ground and the aeroplane, the true altitude is:",
+      "options": [
+        "9 520 ft",
+        "10 800 ft",
+        "9 200 ft",
+        "10 480 ft"
+      ],
+      "options_en": [
+        "9,520 ft",
+        "10,800 ft",
+        "9,200 ft",
+        "10,480 ft"
+      ],
+      "correct_answer": "9 520 ft",
+      "explanation": "La couche entre l’aérodrome et l’avion mesure 6 000 ft. L’écart de 20 °C donne 2 × 4 = 8 %, soit 480 ft, à retrancher car l’air est froid : 10 000 − 480 = 9 520 ft. Appliquer 8 % aux 10 000 ft entiers donne 9 200 ft. Ajouter la correction au lieu de la retrancher donne 10 480 ft, ou 10 800 ft avec les deux erreurs.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "The layer between the aerodrome and the aeroplane measures 6,000 ft. The deviation of 20 °C gives 2 × 4 = 8 %, or 480 ft, to be subtracted because the air is cold: 10,000 − 480 = 9,520 ft. Applying 8 % to the whole 10,000 ft gives 9,200 ft. Adding the correction instead of subtracting it gives 10,480 ft, or 10,800 ft with both errors.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.06",
+        "050.01.06.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.06, 050.01.06.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "10000-(10000-4000)*0.08",
+        "value": 9520,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C04",
+      "concept_title": "Température, pression et altitude vraie",
+      "level": 2,
+      "question": "Un pilote veut voler à une altitude vraie de 7 500 ft. Le QNH est mesuré au niveau de la mer et l’air est à ISA −10. Avec la règle des 4 %, l’altimètre calé au QNH doit indiquer environ :",
+      "question_en": "A pilot wants to fly at a true altitude of 7,500 ft. The QNH is measured at sea level and the air is at ISA −10. Using the 4 % rule, the altimeter set to QNH must show about:",
+      "options": [
+        "7 800 ft",
+        "7 500 ft",
+        "8 250 ft",
+        "7 200 ft"
+      ],
+      "options_en": [
+        "7,800 ft",
+        "7,500 ft",
+        "8,250 ft",
+        "7,200 ft"
+      ],
+      "correct_answer": "7 800 ft",
+      "explanation": "Dans l’air froid, l’avion est plus bas que l’altitude indiquée : il faut donc lire davantage. La correction est de 4 % pour 10 °C, soit 7 500 × 0,04 = 300 ft, d’où 7 800 ft. Retrancher donne 7 200 ft et placerait l’avion trop bas. Lire 7 500 ft ignore la température. Compter 1 % par degré, soit 10 %, conduit à 8 250 ft.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "In cold air the aeroplane is lower than the indicated altitude: more must therefore be read. The correction is 4 % for 10 °C, or 7,500 × 0.04 = 300 ft, hence 7,800 ft. Subtracting gives 7,200 ft and would place the aeroplane too low. Reading 7,500 ft ignores temperature. Counting 1 % per degree, that is 10 %, leads to 8,250 ft.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "7500*1.04",
+        "value": 7800,
+        "tol": 20
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C05",
+      "concept_title": "Marge au-dessus du relief et niveau de vol utilisable",
+      "level": 3,
+      "question": "Un avion vole au FL 100 au-dessus d’un sommet de 7 000 ft. Le QNH, mesuré au niveau de la mer, est de 998 hPa et l’air est à ISA −15. Avec 30 ft par hPa et la règle des 4 %, sa marge réelle au-dessus du sommet est proche de :",
+      "question_en": "An aeroplane flies at FL 100 above a summit of 7,000 ft. The QNH, measured at sea level, is 998 hPa and the air is at ISA −15. Using 30 ft per hPa and the 4 % rule, its actual clearance above the summit is close to:",
+      "options": [
+        "2 550 ft",
+        "3 120 ft",
+        "2 400 ft",
+        "1 980 ft"
+      ],
+      "options_en": [
+        "2,550 ft",
+        "3,120 ft",
+        "2,400 ft",
+        "1,980 ft"
+      ],
+      "correct_answer": "1 980 ft",
+      "explanation": "Altitude au QNH : 10 000 − (1 013 − 998) × 30 = 9 550 ft. L’écart de 15 °C donne 6 %, soit environ 570 ft à retrancher : altitude vraie 8 980 ft, donc 8 980 − 7 000 = 1 980 ft. Oublier la pression donne 2 400 ft ; corriger seulement les 2 550 ft situés au-dessus du sommet y mène aussi, alors que le QNH est mesuré à la mer et que toute la couche est froide. Oublier la température donne 2 550 ft. Ajouter la correction de température au lieu de la retrancher conduit à 3 120 ft.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "Altitude on QNH: 10,000 − (1,013 − 998) × 30 = 9,550 ft. The deviation of 15 °C gives 6 %, or about 570 ft to be subtracted: true altitude 8,980 ft, hence 8,980 − 7,000 = 1,980 ft. Forgetting pressure gives 2,400 ft; correcting only the 2,550 ft above the summit also leads there, whereas the QNH is measured at sea level and the whole layer is cold. Forgetting temperature gives 2,550 ft. Adding the temperature correction instead of subtracting it leads to 3,120 ft.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(10000-15*30)*(1-0.06)-7000",
+        "value": 1980,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C05",
+      "concept_title": "Marge au-dessus du relief et niveau de vol utilisable",
+      "level": 3,
+      "question": "Le plus haut relief d’une route culmine à 8 400 ft et la marge exigée est de 2 000 ft. Le QNH le plus bas de la route est de 989 hPa et la température est celle de l’atmosphère type. Avec 30 ft par hPa, le niveau le plus bas utilisable parmi les suivants est le :",
+      "question_en": "The highest terrain on a route rises to 8,400 ft and the required clearance is 2,000 ft. The lowest QNH on the route is 989 hPa and the temperature is that of the standard atmosphere. Using 30 ft per hPa, the lowest usable level among the following is:",
+      "options": [
+        "FL 110",
+        "FL 120",
+        "FL 130",
+        "FL 100"
+      ],
+      "options_en": [
+        "FL 110",
+        "FL 120",
+        "FL 130",
+        "FL 100"
+      ],
+      "correct_answer": "FL 120",
+      "explanation": "Altitude minimale : 8 400 + 2 000 = 10 400 ft. Le QNH est inférieur à 1 013 de 24 hPa, soit 24 × 30 = 720 ft à ajouter : 11 120 ft d’altitude-pression, donc le FL 120. Oublier la pression conduit au FL 110, qui ne laisserait que 1 880 ft. Retrancher la correction donne 9 680 ft et le FL 100. Le FL 130 convient, mais ce n’est pas le plus bas.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "Minimum altitude: 8,400 + 2,000 = 10,400 ft. The QNH is 24 hPa below 1,013, or 24 × 30 = 720 ft to be added: 11,120 ft of pressure altitude, hence FL 120. Forgetting pressure leads to FL 110, which would leave only 1,880 ft. Subtracting the correction gives 9,680 ft and FL 100. FL 130 is acceptable, but it is not the lowest.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.07",
+        "050.01.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.07, 050.01.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "ceil((8400+2000+(1013-989)*30)/1000)*10",
+        "value": 120,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_104_C05",
+      "concept_title": "Marge au-dessus du relief et niveau de vol utilisable",
+      "level": 2,
+      "question": "Un vent très fort souffle perpendiculairement à une crête. L’altimètre d’un avion qui la franchit de près peut indiquer une altitude :",
+      "question_en": "A very strong wind blows at right angles to a ridge. The altimeter of an aeroplane crossing it closely may show an altitude that is:",
+      "options": [
+        "trop faible, car la pression statique baisse dans l’air accéléré",
+        "trop élevée, car la pression statique baisse dans l’air accéléré",
+        "trop faible, car la pression statique monte dans l’air accéléré",
+        "trop élevée, car la pression statique monte dans l’air accéléré"
+      ],
+      "options_en": [
+        "too low, because static pressure falls in the accelerated air",
+        "too high, because static pressure falls in the accelerated air",
+        "too low, because static pressure rises in the accelerated air",
+        "too high, because static pressure rises in the accelerated air"
+      ],
+      "correct_answer": "trop élevée, car la pression statique baisse dans l’air accéléré",
+      "explanation": "L’air accélère en franchissant la crête et, selon la relation de Bernoulli, sa pression statique baisse. L’altimètre traduit toute baisse de pression par une altitude plus grande : il surestime l’altitude, et l’avion est plus près du relief que prévu. Conclure à une indication trop faible oublie que pression et altitude varient en sens contraires.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "The air accelerates as it crosses the ridge and, according to Bernoulli’s relation, its static pressure falls. The altimeter translates any fall in pressure into a greater altitude: it over-reads, and the aeroplane is closer to the terrain than expected. Concluding that it reads too low forgets that pressure and altitude vary in opposite directions.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.04.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BClH60nukzUI/icao_doc_8168_aircraft_operations_volume_iii.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. III, section 2, 4.5.1"
+    },
+    {
+      "concept_id": "ATPL_050_104_C03",
+      "concept_title": "Calculer l’indication selon le calage",
+      "level": 3,
+      "question": "L’altimètre présenté en annexe est celui d’un avion en palier. Le QNH de l’aérodrome survolé, situé à 1 400 ft, est de 1 003 hPa. Avec 30 ft par hPa et une température type, la hauteur de l’avion au-dessus de l’aérodrome est proche de :\n\n![Annexe : altimètre et son calage](/illustrations/quiz-pro-050-104-f1.svg)",
+      "question_en": "The altimeter shown in the appendix is that of an aeroplane in level flight. The QNH of the aerodrome below, at an elevation of 1,400 ft, is 1,003 hPa. Using 30 ft per hPa and a standard temperature, the height of the aeroplane above the aerodrome is close to:\n\n![Appendix: altimeter and its setting](/illustrations/en/quiz-pro-050-104-f1.svg)",
+      "options": [
+        "6 780 ft",
+        "7 100 ft",
+        "6 240 ft",
+        "5 700 ft"
+      ],
+      "options_en": [
+        "6,780 ft",
+        "7,100 ft",
+        "6,240 ft",
+        "5,700 ft"
+      ],
+      "correct_answer": "5 700 ft",
+      "explanation": "L’altimètre indique 7 640 ft avec un calage de 1 021 hPa. Au QNH de 1 003 hPa, il indiquerait 7 640 − 18 × 30 = 7 100 ft. La hauteur est donc de 7 100 − 1 400 = 5 700 ft. Oublier le changement de calage donne 6 240 ft. Ajouter 540 ft au lieu de les retrancher donne 6 780 ft. S’arrêter à 7 100 ft oublie l’altitude de l’aérodrome.\n\n![Avion au-dessus d’un aérodrome avec trois flèches verticales vers trois niveaux de référence](/illustrations/pro-050-104.svg)",
+      "explanation_en": "The altimeter shows 7,640 ft with a setting of 1,021 hPa. On the QNH of 1,003 hPa it would show 7,640 − 18 × 30 = 7,100 ft. The height is therefore 7,100 − 1,400 = 5,700 ft. Forgetting the change of setting gives 6,240 ft. Adding 540 ft instead of subtracting them gives 6,780 ft. Stopping at 7,100 ft forgets the elevation of the aerodrome.\n\n![Aeroplane above an aerodrome with three vertical arrows to three reference levels](/illustrations/en/pro-050-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.01.06.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.01.06.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "7640-(1021-1003)*30-1400",
+        "value": 5700,
+        "tol": 1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-050-104-f1.svg",
+      "alt": "Annexe : altimètre et son calage",
+      "alt_en": "Appendix: altimeter and its setting",
+      "kind": "altimeter",
+      "params": {
+        "ft": 7640,
+        "hpa": 1021
+      }
+    }
+  ]
+}

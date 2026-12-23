@@ -1,0 +1,962 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_122",
+    "program": "ATPL",
+    "licences": [
+      "ATPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Avertisseur de proximité du sol (GPWS, TAWS)",
+    "chapter_title_en": "Ground-proximity warning system (GPWS, TAWS)",
+    "learning_objective": "Relier chaque alerte à la situation dangereuse qu’elle signale, dire ce que le TAWS ajoute au GPWS, et réagir à une mise en garde ou à une alarme.",
+    "learning_objective_en": "Relate each alert to the dangerous situation it signals, state what the TAWS adds to the GPWS, and respond to a caution or a warning.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 22,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "OACI — Annexe 6, partie 1 : exploitation des aéronefs",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-122.svg",
+      "alt": "Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux",
+      "alt_en": "An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both",
+      "title": "Dessous, puis devant",
+      "title_en": "Below, then ahead",
+      "subtitle": "Ce que chaque système surveille",
+      "subtitle_en": "What each system watches"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_122_C01",
+      "title": "Le GPWS : à quoi il sert, comment il marche",
+      "title_en": "The GPWS: what it is for, how it works",
+      "content": "![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)\n\nBeaucoup d’accidents ont touché des avions en parfait état. L’équipage pilotait normalement, mais ne savait pas qu’il descendait vers une colline. C’est l’**impact sans perte de contrôle** (CFIT, controlled flight into terrain).\n\nL’**avertisseur de proximité du sol** (GPWS, ground-proximity warning system) sert à l’éviter : il compare la trajectoire au sol et prévient l’équipage tant qu’il peut encore agir. Il ne pilote pas et ne montre pas la route à suivre.\n\n### Le principe\nLa mesure centrale est la **hauteur donnée par la radiosonde** (radioaltimètre), à la verticale de l’avion. Un calculateur la suit, regarde à quelle vitesse elle diminue et la compare à la configuration.\n\n| Entrées | Ce qu’elles apportent |\n|---|---|\n| Radiosonde | hauteur vraie, vitesse de rapprochement du sol |\n| Calculateur de données air (ADC) | altitude, vitesse verticale, vitesse |\n| Récepteur ILS | écart par rapport à l’alignement de descente |\n| Volets, train d’atterrissage | configuration d’atterrissage ou non |\n| Inclinaison | annonce d’inclinaison excessive, si elle est installée |\n\n| Sorties | Forme |\n|---|---|\n| Voix | nom du danger ou ordre de monter |\n| Voyants | ambre (mise en garde), rouge (alarme) |\n\n### Sa limite\nLa radiosonde regarde **vers le bas**, jamais devant. Un relief qui monte doucement est vu à temps. Une falaise ne l’est pas : la hauteur reste bonne jusqu’au pied.\n\nSi une entrée tombe en panne, les alertes qui en dépendent disparaissent, et elles seules. Sans information de train, l’alerte « train non sorti » n’est plus fiable. Sans radiosonde, presque toutes les alertes du GPWS sont perdues. En vol, lisez donc ce que la panne enlève avant de compter sur le système.\n\n**À retenir**\n\n- But : éviter de heurter le sol avec un avion que l’on maîtrise.\n- Mesure de base : la hauteur radiosonde, vers le bas.\n- Une entrée perdue : perdues aussi, les alertes qui en dépendent.",
+      "content_en": "![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)\n\nMany accidents have involved aeroplanes in perfect condition. The crew was flying normally, but did not know that it was descending towards a hill. This is **controlled flight into terrain** (CFIT).\n\nThe **ground-proximity warning system** (GPWS) is there to prevent it: it compares the flight path with the ground and alerts the crew while it can still act. It does not fly the aeroplane and does not show the route to follow.\n\n### The principle\nThe central measurement is the **height given by the radio altimeter**, vertically below the aeroplane. A computer follows it, looks at how fast it is decreasing and compares it with the configuration.\n\n| Inputs | What they provide |\n|---|---|\n| Radio altimeter | true height, closure rate with the ground |\n| Air data computer (ADC) | altitude, vertical speed, speed |\n| ILS receiver | deviation from the glide slope |\n| Flaps, landing gear | landing configuration or not |\n| Bank angle | excessive bank call-out, if installed |\n\n| Outputs | Form |\n|---|---|\n| Voice | name of the danger or order to climb |\n| Lights | amber (caution), red (warning) |\n\n### Its limitation\nThe radio altimeter looks **down**, never ahead. Gently rising terrain is seen in time. A cliff is not: the height remains good up to its foot.\n\nIf an input fails, the alerts that depend on it disappear, and only those. Without landing gear information, the “gear not down” alert is no longer reliable. Without the radio altimeter, almost all GPWS alerts are lost. In flight, therefore read what the failure takes away before relying on the system.\n\n**Remember**\n\n- Purpose: avoid hitting the ground with an aeroplane that is under control.\n- Basic measurement: radio height, downwards.\n- One input lost: the alerts that depend on it are lost too.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.09.01.01",
+        "022.12.09.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.01, 022.12.09.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_122_C02",
+      "title": "Les modes du GPWS",
+      "title_en": "The GPWS modes",
+      "content": "Chaque **mode** correspond à une façon de se rapprocher dangereusement du sol. Retenez la situation avant le numéro. Les annonces ci-dessous sont typiques.\n\n| Mode | Situation dangereuse | Annonce typique |\n|---|---|---|\n| 1 | **taux de descente excessif** pour la hauteur | SINK RATE, puis PULL UP |\n| 2 | **rapprochement excessif du relief**, même en palier | TERRAIN, puis PULL UP |\n| 3 | **perte d’altitude après le décollage** ou la remise de gaz | DON’T SINK |\n| 4 | **trop près du sol, configuration d’atterrissage absente** | TOO LOW, GEAR ou FLAPS |\n| 5 | **descente sous l’alignement de descente** de l’ILS | GLIDE SLOPE |\n| 6 | annonces de hauteur ou d’inclinaison, en option | FIVE HUNDRED |\n\n### Comment les séparer\n- **1 et 2.** Dans le mode 1, c’est l’avion qui descend : la vitesse verticale compte. Dans le mode 2, c’est surtout le sol qui monte : l’avion peut être en palier.\n- **1 et 3.** Après le décollage, l’avion doit monter. Une descente même faible suffit pour le mode 3.\n- **4.** L’avion peut suivre une bonne pente. Ce qui manque, c’est le train ou les volets d’atterrissage à cette hauteur.\n- **5.** Le mode 5 est une **mise en garde** : il demande de rejoindre l’alignement de descente. Il ne contient pas d’ordre de monter.\n\n### Deux seuils pour un même danger\nPour les modes 1 et 2, le système utilise deux courbes. La première, plus haute, donne la mise en garde. La seconde, plus près du sol, donne l’alarme. Plus on descend vite, plus le seuil est haut.\n\nExemple : seuil d’alarme à 700 ft pour 3 000 ft/min, soit 50 ft par seconde. Il reste 14 s avant le sol si rien ne change. En approche, corrigez donc un taux de descente avant qu’une voix ne le demande.\n\n**À retenir**\n\n- 1 : je descends trop vite. 2 : le sol monte trop vite.\n- 3 : je devrais monter. 4 : je ne suis pas prêt à atterrir. 5 : je suis sous l’ILS.",
+      "content_en": "Each **mode** corresponds to one way of getting dangerously close to the ground. Remember the situation before the number. The call-outs below are typical.\n\n| Mode | Dangerous situation | Typical call-out |\n|---|---|---|\n| 1 | **excessive descent rate** for the height | SINK RATE, then PULL UP |\n| 2 | **excessive terrain closure**, even in level flight | TERRAIN, then PULL UP |\n| 3 | **altitude loss after take-off** or go-around | DON’T SINK |\n| 4 | **too close to the ground, not in landing configuration** | TOO LOW, GEAR or FLAPS |\n| 5 | **descent below the ILS glide slope** | GLIDE SLOPE |\n| 6 | height or bank call-outs, optional | FIVE HUNDRED |\n\n### How to tell them apart\n- **1 and 2.** In mode 1, it is the aeroplane that is descending: vertical speed matters. In mode 2, it is mainly the ground that is rising: the aeroplane may be in level flight.\n- **1 and 3.** After take-off, the aeroplane must climb. Even a slight descent is enough for mode 3.\n- **4.** The aeroplane may be following a good path. What is missing is the landing gear or landing flaps at that height.\n- **5.** Mode 5 is a **caution**: it asks the crew to regain the glide slope. It contains no order to climb.\n\n### Two thresholds for the same danger\nFor modes 1 and 2, the system uses two curves. The first, higher one gives the caution. The second, closer to the ground, gives the warning. The faster the descent, the higher the threshold.\n\nExample: warning threshold at 700 ft for 3 000 ft/min, that is 50 ft per second. There are 14 s left before the ground if nothing changes. On approach, therefore correct a descent rate before a voice asks for it.\n\n**Remember**\n\n- 1: I am descending too fast. 2: the ground is rising too fast.\n- 3: I should be climbing. 4: I am not ready to land. 5: I am below the ILS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.09.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_122_C03",
+      "title": "TAWS et HTAWS : regarder devant",
+      "title_en": "TAWS and HTAWS: looking ahead",
+      "content": "Le **TAWS** (terrain awareness and warning system, avertisseur de relief) garde les modes du GPWS et ajoute ce qui lui manque : la vue vers l’avant. On l’appelle aussi GPWS amélioré (EGPWS).\n\n### Ce qui s’ajoute\nLe TAWS possède une **base de données** : relief, aéroports et, selon l’équipement, obstacles. Il y place l’avion grâce à sa **position**, puis prolonge la trajectoire. Il en tire deux fonctions :\n- **évitement prédictif du relief** (FLTA, forward-looking terrain avoidance) : la trajectoire prolongée rencontre-t-elle le sol ?\n- **alerte de descente prématurée** (PDA, premature descent alert) : l’avion est-il trop bas pour sa distance à la piste ?\n\n| | GPWS de base | TAWS |\n|---|---|---|\n| Regarde | sous l’avion | sous l’avion **et devant** |\n| S’appuie sur | radiosonde | radiosonde, **position et base de données** |\n| Falaise devant | vue trop tard | annoncée à l’avance |\n\nEntrées ajoutées : position précise, altitude, route, vitesse sol. Sortie ajoutée : une **carte du relief** à l’écran.\n\n### L’hélicoptère : HTAWS\nL’hélicoptère vole bas, lentement, et se pose hors des aérodromes. Avec les seuils d’un avion, l’alerte serait permanente. Le **HTAWS** (H pour helicopter) garde le principe, avec des distances et des marges adaptées. Les obstacles minces, comme les pylônes, y comptent beaucoup.\n\n### Pourquoi une position précise\nLe TAWS ne « voit » pas la montagne : il la **lit** à l’endroit où il croit être. Avec une position fausse, il lit la mauvaise case. Il peut alors se taire devant un vrai relief, ou alerter au-dessus d’une plaine. D’où la liaison avec un capteur précis, en général le **GPS**.\n\nLe GPS donne aussi une **altitude géométrique**. Elle ne dépend ni du calage altimétrique, ni du froid. Une erreur de QNH trompe l’altimètre, donc le pilote, mais pas cette altitude. Sans elle, le système dépend de l’altitude barométrique, et ses fonctions prédictives ne doivent pas être utilisées avec un calage au **QFE** (pression au niveau de l’aérodrome).\n\nLa base doit aussi être tenue à jour : un aérodrome absent peut provoquer une alerte à chaque arrivée.\n\n**À retenir**\n\n- TAWS = GPWS + position + base de données.\n- Position fausse : silence dangereux ou alerte sans raison.",
+      "content_en": "The **TAWS** (terrain awareness and warning system) keeps the GPWS modes and adds what they lack: the view ahead. It is also called enhanced GPWS (EGPWS).\n\n### What is added\nThe TAWS has a **database**: terrain, airports and, depending on the equipment, obstacles. It places the aeroplane in it using its **position**, then extends the flight path. This gives two functions:\n- **forward-looking terrain avoidance** (FLTA): does the extended flight path meet the ground?\n- **premature descent alert** (PDA): is the aeroplane too low for its distance from the runway?\n\n| | Basic GPWS | TAWS |\n|---|---|---|\n| Looks | below the aeroplane | below the aeroplane **and ahead** |\n| Relies on | radio altimeter | radio altimeter, **position and database** |\n| Cliff ahead | seen too late | announced in advance |\n\nAdded inputs: precise position, altitude, track, ground speed. Added output: a **terrain map** on the display.\n\n### The helicopter: HTAWS\nA helicopter flies low and slowly, and lands away from aerodromes. With aeroplane thresholds, the alert would be permanent. **HTAWS** (H for helicopter) keeps the principle, with adapted distances and margins. Thin obstacles, such as masts, matter a lot there.\n\n### Why a precise position\nThe TAWS does not “see” the mountain: it **reads** it at the place where it believes it is. With a wrong position, it reads the wrong cell. It may then stay silent in front of real terrain, or alert above a plain. Hence the connection to a precise sensor, generally **GPS**.\n\nGPS also gives a **geometric altitude**. It depends neither on the altimeter setting nor on cold air. A QNH error misleads the altimeter, and therefore the pilot, but not this altitude. Without it, the system depends on barometric altitude, and its predictive functions must not be used with a **QFE** setting (pressure at aerodrome level).\n\nThe database must also be kept up to date: a missing aerodrome may cause an alert on every arrival.\n\n**Remember**\n\n- TAWS = GPWS + position + database.\n- Wrong position: dangerous silence or an alert for no reason.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.09.02.01",
+        "022.12.09.02.02",
+        "022.12.09.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.01, 022.12.09.02.02, 022.12.09.02.05"
+    },
+    {
+      "concept_id": "ATPL_022_122_C04",
+      "title": "Affichage du relief, alertes et réaction",
+      "title_en": "Terrain display, alerts and response",
+      "content": "### L’écran de relief\nLe relief apparaît sur l’écran de navigation. Les couleurs comparent le terrain à l’**altitude de l’avion**, et non au niveau de la mer. Convention typique :\n\n| Couleur | Relief |\n|---|---|\n| Vert | nettement au-dessous |\n| Jaune | proche de l’altitude de l’avion |\n| **Rouge** | **nettement au-dessus** |\n| Magenta ou points | donnée absente |\n\nLa même colline change donc de couleur quand l’avion monte. En cas d’alerte, la zone en cause passe en jaune ou en rouge plein. Cet écran aide à comprendre la situation. Il **ne sert pas à naviguer** entre les montagnes.\n\n### Les deux niveaux\n\n| | Mise en garde | Alarme |\n|---|---|---|\n| Annonce typique | CAUTION TERRAIN, SINK RATE | **PULL UP** |\n| Couleur | ambre | rouge |\n| Délai typique (relief devant) | environ 60 s | environ 30 s |\n\n### Ce que fait l’équipage\n**Mise en garde** : corriger **sans délai** ce qui la provoque (pente, configuration, écart ILS) et se tenir prêt pour l’alarme.\n\n**Alarme** : on n’analyse pas. Le pilote aux commandes applique **immédiatement** la manœuvre du constructeur : poussée maximale, aérofreins rentrés, cabrer jusqu’à l’assiette prescrite en respectant le vibreur de manche. L’autre pilote annonce la hauteur et la tendance.\n\nLa montée continue jusqu’à voir le relief et être certain de l’éviter, ou jusqu’à l’**altitude de sécurité**, **même si la voix s’arrête**. Le silence prouve seulement que le seuil n’est plus dépassé : une autre crête peut suivre. Le contrôle est prévenu ensuite.\n\nLa seule exception au dégagement est étroite. **De jour, en conditions visuelles franches**, si l’équipage constate aussitôt qu’il n’y a aucun danger, il peut réagir comme à une mise en garde. La nuit ou dans un nuage, elle n’existe pas.\n\n**À retenir**\n\n- Rouge : relief au-dessus de l’avion.\n- Mise en garde : je corrige. Alarme : je monte, tout de suite.\n- La voix s’arrête, la montée continue.",
+      "content_en": "### The terrain display\nTerrain appears on the navigation display. The colours compare the terrain with the **aeroplane’s altitude**, not with sea level. Typical convention:\n\n| Colour | Terrain |\n|---|---|\n| Green | well below |\n| Yellow | close to the aeroplane’s altitude |\n| **Red** | **well above** |\n| Magenta or dots | data not available |\n\nThe same hill therefore changes colour when the aeroplane climbs. In an alert, the area concerned turns solid yellow or red. This display helps to understand the situation. It **is not used to navigate** between mountains.\n\n### The two levels\n\n| | Caution | Warning |\n|---|---|---|\n| Typical call-out | CAUTION TERRAIN, SINK RATE | **PULL UP** |\n| Colour | amber | red |\n| Typical time (terrain ahead) | about 60 s | about 30 s |\n\n### What the crew does\n**Caution**: correct **without delay** what is causing it (path, configuration, ILS deviation) and be ready for the warning.\n\n**Warning**: there is no analysis. The pilot flying **immediately** applies the manufacturer’s manoeuvre: maximum thrust, speed brakes retracted, pitch up to the prescribed attitude while respecting the stick shaker. The other pilot calls out the height and the trend.\n\nThe climb continues until the terrain is in sight and certain to be cleared, or up to the **safe altitude**, **even if the voice stops**. Silence only proves that the threshold is no longer exceeded: another ridge may follow. Air traffic control is told afterwards.\n\nThe only exception to the escape manoeuvre is narrow. **By day, in clear visual conditions**, if the crew sees immediately that there is no danger, it may respond as to a caution. At night or in cloud, it does not exist.\n\n**Remember**\n\n- Red: terrain above the aeroplane.\n- Caution: I correct. Warning: I climb, right now.\n- The voice stops, the climb continues.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.09.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.03"
+    },
+    {
+      "concept_id": "ATPL_022_122_C05",
+      "title": "Le temps disponible et les alertes provoquées par la trajectoire",
+      "title_en": "Time available and alerts caused by the flight path",
+      "content": "### Combien de temps reste-t-il ?\nLe système regarde devant sur une certaine distance. Le temps se calcule avec la **vitesse sol** :\n\ntemps (min) = distance (NM) ÷ vitesse sol (kt) × 60\n\n| Vitesse sol | Distance parcourue en 60 s |\n|---|---|\n| 120 kt | 2 NM |\n| 180 kt | 3 NM |\n| 300 kt | 5 NM |\n\nÀ distance de détection égale, un avion deux fois plus rapide a donc deux fois moins de temps. C’est pourquoi le système allonge sa distance de recherche avec la vitesse sol.\n\nTout ce temps n’est pas utilisable. L’équipage met quelques secondes à réagir, puis l’avion à changer de trajectoire. Le reste sert à monter, et la montée dépend des **performances** : masse, altitude, température, moteur en panne.\n\nExemple : relief à 3 NM, 180 kt, soit 60 s. Après 12 s de réaction, il reste 48 s. À 2 500 ft/min, l’avion gagne 2 000 ft. Avec un moteur en panne et 600 ft/min, il n’en gagne que 480.\n\n### Des alertes que l’on fabrique soi-même\nLe système prolonge ce que l’avion fait **maintenant**. Il ne sait pas que l’équipage va se mettre en palier, tourner ou ralentir. Près du relief, trois conduites déclenchent donc une alerte alors que le plan de vol était sûr :\n- un **taux de descente élevé** : la trajectoire prolongée touche le sol avant le palier prévu ;\n- une **vitesse élevée** : la distance surveillée s’allonge et atteint une colline que l’on devait contourner ;\n- les **deux ensemble**, cas le plus défavorable : le seuil monte et le temps diminue.\n\nCes alertes sont **intempestives** (nuisance) : le système marche bien, la trajectoire était mal gérée. On ne le sait qu’après. Sur le moment, on réagit comme à une vraie. On les évite en réduisant le taux de descente avant le palier et en ralentissant tôt près du relief.\n\n**À retenir**\n\n- Temps = distance ÷ vitesse sol, moins la réaction.\n- Le système ne connaît pas vos intentions.\n- Vite et fort en descente près du relief : alerte presque certaine.",
+      "content_en": "### How much time is left?\nThe system looks ahead over a certain distance. The time is calculated with the **ground speed**:\n\ntime (min) = distance (NM) ÷ ground speed (kt) × 60\n\n| Ground speed | Distance covered in 60 s |\n|---|---|\n| 120 kt | 2 NM |\n| 180 kt | 3 NM |\n| 300 kt | 5 NM |\n\nFor the same detection distance, an aeroplane twice as fast therefore has half the time. This is why the system extends its search distance with ground speed.\n\nNot all of this time can be used. The crew takes a few seconds to react, then the aeroplane to change its path. The rest is for climbing, and the climb depends on **performance**: mass, altitude, temperature, failed engine.\n\nExample: terrain at 3 NM, 180 kt, that is 60 s. After a 12 s reaction, 48 s are left. At 2 500 ft/min, the aeroplane gains 2 000 ft. With a failed engine and 600 ft/min, it gains only 480.\n\n### Alerts that we create ourselves\nThe system extends what the aeroplane is doing **now**. It does not know that the crew is going to level off, turn or slow down. Near terrain, three ways of flying therefore trigger an alert although the planned path was safe:\n- a **high rate of descent**: the extended path hits the ground before the planned level-off;\n- a **high speed**: the monitored distance lengthens and reaches a hill that was to be avoided by a turn;\n- **both together**, the worst case: the threshold rises and the time decreases.\n\nThese are **nuisance** alerts: the system works well, the flight path was poorly managed. This is known only afterwards. At the time, the crew responds as to a genuine one. They are avoided by reducing the descent rate before levelling off and by slowing down early near terrain.\n\n**Remember**\n\n- Time = distance ÷ ground speed, minus the reaction.\n- The system does not know your intentions.\n- Fast and steep descent near terrain: an alert is almost certain.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.12.09.02.04",
+        "022.12.09.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.04, 022.12.09.02.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_122_C01",
+      "concept_title": "Le GPWS : à quoi il sert, comment il marche",
+      "level": 1,
+      "question": "Contre quel type d’accident l’avertisseur de proximité du sol (GPWS) a-t-il été conçu ?",
+      "question_en": "What type of accident was the ground-proximity warning system (GPWS) designed to prevent?",
+      "options": [
+        "un avion touche trop loin et dépasse l’extrémité de la piste",
+        "un avion décroche près du sol et l’équipage perd sa maîtrise",
+        "un avion maîtrisé descend vers le relief à l’insu de l’équipage",
+        "un avion se rapproche d’un autre avion au-dessus du relief"
+      ],
+      "options_en": [
+        "an aeroplane touches down too far along and overruns the runway",
+        "an aeroplane stalls near the ground and the crew loses control of it",
+        "an aeroplane under control descends towards terrain without the crew knowing",
+        "an aeroplane closes on another aeroplane above high ground"
+      ],
+      "correct_answer": "un avion maîtrisé descend vers le relief à l’insu de l’équipage",
+      "explanation": "Le GPWS vise l’impact sans perte de contrôle (CFIT) : l’avion est en bon état et piloté normalement, mais l’équipage ignore la proximité du sol. Le décrochage relève de son propre avertisseur, fondé sur l’angle d’attaque. Le rapprochement d’un autre avion relève de l’ACAS. Le GPWS de base ne surveille pas la longueur de piste restante.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The GPWS addresses controlled flight into terrain (CFIT): the aeroplane is serviceable and flown normally, but the crew is unaware of the closeness of the ground. A stall is covered by its own warning system, based on angle of attack. Closing on another aeroplane is covered by ACAS. The basic GPWS does not monitor the remaining runway length.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C01",
+      "concept_title": "Le GPWS : à quoi il sert, comment il marche",
+      "level": 2,
+      "question": "En route, le récepteur ILS d’un avion tombe en panne. Les autres entrées du GPWS restent bonnes. Quelle alerte l’équipage ne peut-il plus recevoir à l’arrivée ?",
+      "question_en": "En route, the ILS receiver of an aeroplane fails. The other GPWS inputs remain valid. Which alert can the crew no longer receive on arrival?",
+      "options": [
+        "descente sous l’alignement de descente",
+        "perte d’altitude après une remise de gaz",
+        "taux de descente excessif près du sol",
+        "train non sorti à faible hauteur"
+      ],
+      "options_en": [
+        "descent below the glide slope",
+        "altitude loss after a go-around",
+        "excessive descent rate near the ground",
+        "landing gear not down at low height"
+      ],
+      "correct_answer": "descente sous l’alignement de descente",
+      "explanation": "L’alerte sous l’alignement de descente compare l’avion au signal de l’ILS : sans récepteur, elle disparaît. Le taux de descente et la perte d’altitude viennent de la radiosonde et des données air. L’alerte de train compare la hauteur radiosonde à la position du train. Une panne retire les alertes qui dépendent de l’entrée perdue : une seule ici, presque toutes si c’était la radiosonde.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The below-glide-slope alert compares the aeroplane with the ILS signal: without a receiver, it disappears. The descent rate and altitude loss come from the radio altimeter and air data. The gear alert compares the radio height with the gear position. A failure removes the alerts that depend on the lost input: only one here, almost all of them if it were the radio altimeter.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.OP.MPA.290"
+    },
+    {
+      "concept_id": "ATPL_022_122_C02",
+      "concept_title": "Les modes du GPWS",
+      "level": 2,
+      "question": "L’annexe donne les seuils du mode « taux de descente excessif » d’un GPWS. Un avion descend à 4 000 ft/min constants au-dessus d’un terrain plat. Combien de temps sépare l’alarme de l’impact si l’équipage ne fait rien ?\n\n![Annexe : hauteur de déclenchement de la mise en garde et de l’alarme selon le taux de descente](/illustrations/quiz-pro-022-122-f1.svg)",
+      "question_en": "The appendix shows the thresholds of the “excessive descent rate” mode of a GPWS. An aeroplane is descending at a constant 4 000 ft/min over flat terrain. How much time separates the warning from the impact if the crew does nothing?\n\n![Appendix: triggering height of the caution and the warning against rate of descent](/illustrations/en/quiz-pro-022-122-f1.svg)",
+      "options": [
+        "18 s",
+        "9 s",
+        "30 s",
+        "27 s"
+      ],
+      "options_en": [
+        "18 s",
+        "9 s",
+        "30 s",
+        "27 s"
+      ],
+      "correct_answer": "18 s",
+      "explanation": "À 4 000 ft/min, la courbe d’alarme donne 1 200 ft. L’avion descend de 4 000 ÷ 60 ≈ 67 ft par seconde : 1 200 ÷ 67 = 18 s. La réponse de 27 s part de la mise en garde (1 800 ft), et celle de 9 s est l’écart entre les deux courbes. On trouve 30 s en prenant 40 ft par seconde, donc sans diviser par 60.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "At 4 000 ft/min, the warning curve gives 1 200 ft. The aeroplane descends 4 000 ÷ 60 ≈ 67 ft per second: 1 200 ÷ 67 = 18 s. The answer of 27 s starts from the caution (1 800 ft), and 9 s is the interval between the two curves. The value of 30 s comes from taking 40 ft per second, that is, without dividing by 60.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1200/(4000/60)",
+        "value": 18,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_122_C02",
+      "concept_title": "Les modes du GPWS",
+      "level": 1,
+      "question": "En approche à vue, le GPWS annonce « TOO LOW, GEAR ». Quelles informations a-t-il comparées ?",
+      "question_en": "On a visual approach, the GPWS announces “TOO LOW, GEAR”. Which items of information has it compared?",
+      "options": [
+        "la hauteur radiosonde et le signal de l’ILS",
+        "la hauteur radiosonde et la position du train",
+        "l’altitude calée au QNH et le signal de l’ILS",
+        "l’altitude calée au QNH et la position du train"
+      ],
+      "options_en": [
+        "the radio height and the ILS signal",
+        "the radio height and the landing gear position",
+        "the QNH altitude and the ILS signal",
+        "the QNH altitude and the landing gear position"
+      ],
+      "correct_answer": "la hauteur radiosonde et la position du train",
+      "explanation": "Ce mode signale un avion trop près du sol sans configuration d’atterrissage : il lui faut la hauteur au-dessus du terrain et la position du train. L’altitude QNH est comptée depuis le niveau de la mer : elle ne dit rien de la distance au sol. Le signal de l’ILS sert au mode suivant, celui de l’écart sous l’alignement de descente.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "This mode signals an aeroplane too close to the ground without landing configuration: it needs the height above the terrain and the gear position. The QNH altitude is measured from sea level: it says nothing about the distance to the ground. The ILS signal is used by the next mode, that of deviation below the glide slope.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C02",
+      "concept_title": "Les modes du GPWS",
+      "level": 1,
+      "question": "Après une remise de gaz à 200 ft, un avion monte à 700 ft, puis perd lentement 150 ft au-dessus d’un terrain plat. Le GPWS parle. Quelle situation signale-t-il ?",
+      "question_en": "After a go-around at 200 ft, an aeroplane climbs to 700 ft, then slowly loses 150 ft over flat terrain. The GPWS speaks. What situation is it signalling?",
+      "options": [
+        "une perte d’altitude après la remise de gaz",
+        "un taux de descente excessif pendant l’approche",
+        "un rapprochement excessif du relief",
+        "un écart sous l’alignement de descente"
+      ],
+      "options_en": [
+        "an altitude loss after the go-around",
+        "an excessive descent rate on approach",
+        "an excessive closure rate with terrain",
+        "a deviation below the glide slope"
+      ],
+      "correct_answer": "une perte d’altitude après la remise de gaz",
+      "explanation": "Après un décollage ou une remise de gaz, l’avion doit monter : une perte d’altitude, même lente, déclenche ce mode (DON’T SINK). Le terrain est plat, donc le sol ne se rapproche pas plus vite que l’avion ne descend. La descente est lente : ce n’est pas un taux excessif. L’avion ne suit plus l’ILS.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "After a take-off or go-around, the aeroplane must climb: an altitude loss, even a slow one, triggers this mode (DON’T SINK). The terrain is flat, so the ground is not closing any faster than the aeroplane is descending. The descent is slow: it is not an excessive rate. The aeroplane is no longer following the ILS.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 6, partie I, 6.15.7"
+    },
+    {
+      "concept_id": "ATPL_022_122_C03",
+      "concept_title": "TAWS et HTAWS : regarder devant",
+      "level": 3,
+      "question": "L’annexe montre un avion en palier à 3 000 ft, à 240 kt de vitesse sol, vers une crête. Le TAWS émet sa mise en garde environ 60 s avant que la trajectoire rencontre le relief. Un GPWS de base n’a que la radiosonde. Où chacun réagit-il ?\n\n![Annexe : coupe du relief et trajectoire en palier à 3 000 ft, avec trois points P, Q et R](/illustrations/quiz-pro-022-122-f2.svg)",
+      "question_en": "The appendix shows an aeroplane in level flight at 3 000 ft, at a ground speed of 240 kt, towards a ridge. The TAWS gives its caution about 60 s before the flight path meets the terrain. A basic GPWS has only the radio altimeter. Where does each one react?\n\n![Appendix: terrain cross-section and level flight path at 3 000 ft, with three points P, Q and R](/illustrations/en/quiz-pro-022-122-f2.svg)",
+      "options": [
+        "le TAWS en R, le GPWS de base en R aussi",
+        "le TAWS en Q, le GPWS de base en R",
+        "le TAWS en Q, le GPWS de base en Q aussi",
+        "le TAWS en P, le GPWS de base en Q"
+      ],
+      "options_en": [
+        "the TAWS at R, the basic GPWS also at R",
+        "the TAWS at Q, the basic GPWS at R",
+        "the TAWS at Q, the basic GPWS also at Q",
+        "the TAWS at P, the basic GPWS at Q"
+      ],
+      "correct_answer": "le TAWS en Q, le GPWS de base en R",
+      "explanation": "À 240 kt, l’avion parcourt 4 NM par minute. La trajectoire touche la crête vers 9 NM : 60 s avant, il est à 5 NM, en Q. Le GPWS de base ne voit que le sol sous l’avion, plat en P et en Q : la hauteur ne diminue qu’au-dessus de la pente, en R. En P, il reste environ 2 minutes.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "At 240 kt, the aeroplane covers 4 NM per minute. The path meets the ridge at about 9 NM: 60 s earlier it is at 5 NM, at Q. The basic GPWS sees only the ground below the aeroplane, flat at P and at Q: the height decreases only above the slope, at R. At P, about 2 minutes are left.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.01",
+        "022.12.09.02.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.01, 022.12.09.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C03",
+      "concept_title": "TAWS et HTAWS : regarder devant",
+      "level": 1,
+      "question": "Quelle alerte un TAWS peut-il donner, alors qu’un GPWS de base ne le peut pas ?",
+      "question_en": "Which alert can a TAWS give that a basic GPWS cannot?",
+      "options": [
+        "un écart sous l’ILS",
+        "une falaise devant l’avion",
+        "un taux de descente excessif",
+        "un train non sorti près du sol"
+      ],
+      "options_en": [
+        "a deviation below the ILS",
+        "a cliff ahead of the aeroplane",
+        "an excessive descent rate",
+        "landing gear not down near the ground"
+      ],
+      "correct_answer": "une falaise devant l’avion",
+      "explanation": "Le TAWS place l’avion dans une base de données de relief et prolonge sa trajectoire : il annonce une falaise avant de la survoler. Le GPWS de base mesure seulement la hauteur sous l’avion. Les trois autres alertes sont des modes du GPWS de base, que le TAWS conserve : elles ne les distinguent pas.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The TAWS places the aeroplane in a terrain database and extends its flight path: it announces a cliff before flying over it. The basic GPWS only measures the height below the aeroplane. The other three alerts are modes of the basic GPWS, which the TAWS keeps: they do not distinguish the two systems.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C03",
+      "concept_title": "TAWS et HTAWS : regarder devant",
+      "level": 2,
+      "question": "La position envoyée au TAWS est fausse de 5 NM, sans qu’aucune panne soit signalée. L’avion vole près d’un massif. Quel est l’effet sur l’alerte de relief devant l’avion ?",
+      "question_en": "The position sent to the TAWS is wrong by 5 NM, and no failure is indicated. The aeroplane is flying near high ground. What is the effect on the forward-looking terrain alert?",
+      "options": [
+        "elle reste juste, car la radiosonde corrige aussitôt l’erreur de position",
+        "elle reste juste, et seule la carte affichée est décalée",
+        "elle peut manquer devant un vrai relief, ou se déclencher sans relief",
+        "elle se déclenche plus tôt, car le système augmente ses marges"
+      ],
+      "options_en": [
+        "it remains correct, because the radio altimeter corrects the position error",
+        "it remains correct, and only the displayed map is shifted",
+        "it may be missing in front of real terrain, or be triggered without terrain",
+        "it is triggered earlier, because the system increases its margins"
+      ],
+      "correct_answer": "elle peut manquer devant un vrai relief, ou se déclencher sans relief",
+      "explanation": "Le TAWS lit le relief de sa base à l’endroit où il croit être. Décalé de 5 NM, il lit un autre terrain : silence ou alerte sans raison. La radiosonde mesure une hauteur et ne corrige pas la position. Sans panne signalée, le système ne peut pas augmenter ses marges. La carte et l’alerte utilisent la même position.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The TAWS reads the terrain in its database at the place where it believes it is. Shifted by 5 NM, it reads different terrain: silence or an alert for no reason. The radio altimeter measures a height and does not correct the position. With no failure indicated, the system cannot increase its margins. The map and the alert use the same position.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.OP.MPA.290"
+    },
+    {
+      "concept_id": "ATPL_022_122_C03",
+      "concept_title": "TAWS et HTAWS : regarder devant",
+      "level": 3,
+      "question": "Le QNH est de 983 hPa, mais l’équipage a affiché 1 003 hPa. L’altimètre indique 5 000 ft. La crête devant l’avion culmine à 4 000 ft. Le TAWS utilise l’altitude géométrique du GPS. Comptez 30 ft par hPa. Quelle marge au-dessus de la crête le TAWS retient-il environ ?",
+      "question_en": "The QNH is 983 hPa, but the crew has set 1 003 hPa. The altimeter reads 5 000 ft. The ridge ahead of the aeroplane rises to 4 000 ft. The TAWS uses the GPS geometric altitude. Use 30 ft per hPa. Approximately what margin above the ridge does the TAWS use?",
+      "options": [
+        "1 000 ft",
+        "400 ft",
+        "600 ft",
+        "1 600 ft"
+      ],
+      "options_en": [
+        "1 000 ft",
+        "400 ft",
+        "600 ft",
+        "1 600 ft"
+      ],
+      "correct_answer": "400 ft",
+      "explanation": "Le calage affiché dépasse le vrai QNH de 20 hPa : l’altimètre indique 600 ft de trop. L’avion est à 4 400 ft, soit 400 ft au-dessus de la crête, et l’altitude géométrique le montre. La marge de 1 000 ft est celle que croit avoir l’équipage. On trouve 1 600 ft en ajoutant l’erreur au lieu de la retrancher ; 600 ft est l’erreur elle-même.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The setting exceeds the true QNH by 20 hPa: the altimeter reads 600 ft too high. The aeroplane is at 4 400 ft, 400 ft above the ridge, and the geometric altitude shows it. The margin of 1 000 ft is the one the crew believes it has. The value of 1 600 ft adds the error instead of subtracting it; 600 ft is the error itself.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "5000-(1003-983)*30-4000",
+        "value": 400,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_022_122_C04",
+      "concept_title": "Affichage du relief, alertes et réaction",
+      "level": 1,
+      "question": "Sur l’écran de relief d’un TAWS, avec les couleurs habituelles, que signifie une zone rouge devant l’avion ?",
+      "question_en": "On the terrain display of a TAWS, with the usual colours, what does a red area ahead of the aeroplane mean?",
+      "options": [
+        "un relief à plus de 5 000 ft d’altitude",
+        "une zone de fortes précipitations",
+        "un relief nettement plus haut que l’avion",
+        "une zone absente de la base de données"
+      ],
+      "options_en": [
+        "terrain more than 5 000 ft above sea level",
+        "an area of heavy precipitation",
+        "terrain well above the aeroplane",
+        "an area missing from the database"
+      ],
+      "correct_answer": "un relief nettement plus haut que l’avion",
+      "explanation": "Les couleurs comparent le relief à l’altitude de l’avion : le rouge marque un terrain nettement plus haut que lui. Une même montagne passe du rouge au vert quand l’avion monte, donc une altitude fixe au-dessus de la mer ne convient pas. Les données absentes ont leur propre couleur. Les précipitations viennent du radar météo, une autre image.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The colours compare the terrain with the altitude of the aeroplane: red marks terrain well above it. The same mountain changes from red to green when the aeroplane climbs, so a fixed altitude above sea level is not suitable. Missing data has its own colour. Precipitation comes from the weather radar, which is a different picture.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C04",
+      "concept_title": "Affichage du relief, alertes et réaction",
+      "level": 2,
+      "question": "De nuit, en descente, le TAWS annonce « CAUTION TERRAIN ». Que doit faire l’équipage ?",
+      "question_en": "At night, in the descent, the TAWS announces “CAUTION TERRAIN”. What must the crew do?",
+      "options": [
+        "demander une altitude au contrôle, puis corriger la trajectoire",
+        "chercher le relief sur la carte, puis corriger la trajectoire",
+        "corriger aussitôt la trajectoire, puis couper la voix du TAWS",
+        "corriger aussitôt la trajectoire et se tenir prêt à dégager"
+      ],
+      "options_en": [
+        "ask air traffic control for an altitude, then correct the flight path",
+        "look for the terrain on the chart, then correct the flight path",
+        "correct the flight path at once, then silence the TAWS voice",
+        "correct the flight path at once and be ready for the escape manoeuvre"
+      ],
+      "correct_answer": "corriger aussitôt la trajectoire et se tenir prêt à dégager",
+      "explanation": "Une mise en garde impose de corriger sans délai ce qui l’a provoquée, ici la descente, et d’être prêt pour l’alarme, qui peut suivre quelques secondes plus tard. Couper la voix supprimerait cette alarme. Chercher sur la carte ou attendre une réponse du contrôle consomme le temps disponible : ces actions viennent après la correction.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "A caution requires the crew to correct without delay what caused it, here the descent, and to be ready for the warning, which may follow a few seconds later. Silencing the voice would remove that warning. Searching the chart or waiting for a reply from air traffic control uses up the time available: these actions come after the correction.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.OP.MPA.290"
+    },
+    {
+      "concept_id": "ATPL_022_122_C04",
+      "concept_title": "Affichage du relief, alertes et réaction",
+      "level": 2,
+      "question": "Dans un nuage, le TAWS annonce « PULL UP ». L’équipage dégage. Après 10 s de montée, la voix s’arrête. Que fait-il ?",
+      "question_en": "In cloud, the TAWS announces “PULL UP”. The crew performs the escape manoeuvre. After climbing for 10 s, the voice stops. What does the crew do?",
+      "options": [
+        "il redescend à l’altitude autorisée par le contrôle",
+        "il se met en palier et vérifie sa position sur la carte",
+        "il poursuit la montée jusqu’à l’altitude de sécurité",
+        "il poursuit la montée 30 s de plus, puis se met en palier"
+      ],
+      "options_en": [
+        "it descends back to the altitude cleared by air traffic control",
+        "it levels off and checks its position on the chart",
+        "it continues the climb up to the safe altitude",
+        "it continues the climb for 30 s more, then levels off"
+      ],
+      "correct_answer": "il poursuit la montée jusqu’à l’altitude de sécurité",
+      "explanation": "La fin de l’annonce prouve seulement que le seuil n’est plus dépassé. Sans voir le relief, l’équipage monte jusqu’à l’altitude de sécurité : une crête plus haute peut suivre. Se mettre en palier, tout de suite ou après une durée fixe, peut laisser l’avion sous les sommets. L’altitude autorisée était justement celle où l’alarme est apparue.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The end of the call-out only proves that the threshold is no longer exceeded. Without seeing the terrain, the crew climbs to the safe altitude: a higher ridge may follow. Levelling off, at once or after a fixed time, may leave the aeroplane below the summits. The cleared altitude was precisely the one at which the warning appeared.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.OP.MPA.290"
+    },
+    {
+      "concept_id": "ATPL_022_122_C05",
+      "concept_title": "Le temps disponible et les alertes provoquées par la trajectoire",
+      "level": 3,
+      "question": "Un relief est détecté à 4 NM devant un avion en palier, dont la vitesse sol est de 240 kt. Le sommet est 1 500 ft plus haut que l’avion, et l’équipage veut le franchir avec 500 ft de marge. La montée commence 10 s après l’alerte. Quel taux de montée moyen faut-il ?",
+      "question_en": "Terrain is detected 4 NM ahead of an aeroplane in level flight, whose ground speed is 240 kt. The summit is 1 500 ft higher than the aeroplane, and the crew wants to clear it by 500 ft. The climb starts 10 s after the alert. What average rate of climb is needed?",
+      "options": [
+        "2 000 ft/min",
+        "1 500 ft/min",
+        "1 800 ft/min",
+        "2 400 ft/min"
+      ],
+      "options_en": [
+        "2 000 ft/min",
+        "1 500 ft/min",
+        "1 800 ft/min",
+        "2 400 ft/min"
+      ],
+      "correct_answer": "2 400 ft/min",
+      "explanation": "À 240 kt, 4 NM durent 60 s, dont 10 s de réaction : il reste 50 s pour gagner 1 500 + 500 = 2 000 ft, soit 2 000 ÷ 50 × 60 = 2 400 ft/min. Oublier la réaction donne 2 000 ft/min. Oublier la marge de franchissement donne 1 800 ft/min. Oublier les deux donne 1 500 ft/min.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "At 240 kt, 4 NM takes 60 s, including 10 s of reaction: 50 s are left to gain 1 500 + 500 = 2 000 ft, that is 2 000 ÷ 50 × 60 = 2 400 ft/min. Forgetting the reaction gives 2 000 ft/min. Forgetting the clearance margin gives 1 800 ft/min. Forgetting both gives 1 500 ft/min.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1500+500)/(4/240*3600-10)*60",
+        "value": 2400,
+        "tol": 20
+      }
+    },
+    {
+      "concept_id": "ATPL_022_122_C05",
+      "concept_title": "Le temps disponible et les alertes provoquées par la trajectoire",
+      "level": 2,
+      "question": "Un avion descend à 5 000 ft/min et 310 kt au-dessus de collines. Il doit se mettre en palier 2 000 ft au-dessus des sommets. Le TAWS émet une alerte avant ce palier. Le système et la position sont corrects. Pourquoi alerte-t-il ?",
+      "question_en": "An aeroplane is descending at 5 000 ft/min and 310 kt over hills. It is to level off 2 000 ft above the summits. The TAWS gives an alert before the level-off. The system and the position are correct. Why does it alert?",
+      "options": [
+        "il prolonge la descente en cours et ignore le palier prévu",
+        "il compare la vitesse à la limite des volets et du train",
+        "il exige plus de 2 000 ft de marge au-dessus des collines",
+        "il attend une confirmation du palier par la radiosonde"
+      ],
+      "options_en": [
+        "it extends the current descent and ignores the planned level-off",
+        "it compares the speed with the flap and gear limits",
+        "it requires more than 2 000 ft of margin above the hills",
+        "it waits for the radio altimeter to confirm the level-off"
+      ],
+      "correct_answer": "il prolonge la descente en cours et ignore le palier prévu",
+      "explanation": "Le TAWS projette ce que l’avion fait maintenant. À ce taux et à cette vitesse, la trajectoire prolongée touche les collines : il alerte, sans savoir qu’un palier est prévu. Un palier déjà établi 2 000 ft plus haut ne provoquerait rien. Le système ne surveille pas la limite des volets, et une confirmation par la radiosonde n’existe pas.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "The TAWS projects what the aeroplane is doing now. At this rate and speed, the extended path meets the hills: it alerts, without knowing that a level-off is planned. Level flight already established 2 000 ft above would cause nothing. The system does not monitor the flap limit, and there is no confirmation by the radio altimeter.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.06"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_122_C05",
+      "concept_title": "Le temps disponible et les alertes provoquées par la trajectoire",
+      "level": 2,
+      "question": "Un TAWS émet sa mise en garde 60 s avant le relief. L’avion vole en palier à une vitesse vraie de 230 kt, avec 40 kt de vent arrière. À quelle distance du relief la mise en garde apparaît-elle ?",
+      "question_en": "A TAWS gives its caution 60 s before the terrain. The aeroplane is in level flight at a true airspeed of 230 kt, with a 40 kt tailwind. At what distance from the terrain does the caution appear?",
+      "options": [
+        "5,2 NM",
+        "3,2 NM",
+        "3,8 NM",
+        "4,5 NM"
+      ],
+      "options_en": [
+        "5.2 NM",
+        "3.2 NM",
+        "3.8 NM",
+        "4.5 NM"
+      ],
+      "correct_answer": "4,5 NM",
+      "explanation": "C’est la vitesse sol qui rapproche l’avion du relief : 230 + 40 = 270 kt, soit 4,5 NM en 60 s. Oublier le vent donne 230 ÷ 60 = 3,8 NM. Le retrancher, comme un vent de face, donne 190 ÷ 60 = 3,2 NM. Le compter deux fois donne 310 ÷ 60 = 5,2 NM.\n\n![Un avion en palier face à une montagne. La radiosonde mesure droit vers le bas : c’est le GPWS. Devant l’avion, une zone de recherche rouge puis ambre atteint le relief ; elle est calculée avec la position GPS et une base de données du relief. Le TAWS réunit les deux](/illustrations/pro-022-122.svg)",
+      "explanation_en": "It is the ground speed that brings the aeroplane closer to the terrain: 230 + 40 = 270 kt, that is 4.5 NM in 60 s. Forgetting the wind gives 230 ÷ 60 = 3.8 NM. Subtracting it, as for a headwind, gives 190 ÷ 60 = 3.2 NM. Counting it twice gives 310 ÷ 60 = 5.2 NM.\n\n![An aeroplane in level flight facing a mountain. The radio altimeter measures straight down: this is the GPWS. Ahead of the aeroplane, a search area, red then amber, reaches the terrain; it is computed from the GPS position and a terrain database. The TAWS combines both](/illustrations/en/pro-022-122.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:12"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.12.09.02.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.12.09.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(230+40)/60",
+        "value": 4.5,
+        "tol": 0.05
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-122-f1.svg",
+      "alt": "Annexe : hauteur de déclenchement de la mise en garde et de l’alarme selon le taux de descente",
+      "alt_en": "Appendix: triggering height of the caution and the warning against rate of descent",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Taux de descente (ft/min)",
+          "label_en": "Rate of descent (ft/min)",
+          "min": 0,
+          "max": 7000,
+          "step": 1000
+        },
+        "y": {
+          "label": "Hauteur radiosonde (ft)",
+          "label_en": "Radio height (ft)",
+          "min": 0,
+          "max": 3000,
+          "step": 200
+        },
+        "curves": [
+          {
+            "label": "Mise en garde",
+            "label_en": "Caution",
+            "pts": [
+              [
+                1000,
+                150
+              ],
+              [
+                1500,
+                400
+              ],
+              [
+                2000,
+                700
+              ],
+              [
+                2500,
+                990
+              ],
+              [
+                3000,
+                1270
+              ],
+              [
+                3500,
+                1540
+              ],
+              [
+                4000,
+                1800
+              ],
+              [
+                4500,
+                2050
+              ],
+              [
+                5000,
+                2290
+              ],
+              [
+                5500,
+                2520
+              ],
+              [
+                6000,
+                2740
+              ],
+              [
+                6500,
+                2950
+              ]
+            ]
+          },
+          {
+            "label": "Alarme",
+            "label_en": "Warning",
+            "pts": [
+              [
+                1500,
+                100
+              ],
+              [
+                2000,
+                360
+              ],
+              [
+                2500,
+                590
+              ],
+              [
+                3000,
+                800
+              ],
+              [
+                3500,
+                1005
+              ],
+              [
+                4000,
+                1200
+              ],
+              [
+                4500,
+                1390
+              ],
+              [
+                5000,
+                1570
+              ],
+              [
+                5500,
+                1750
+              ],
+              [
+                6000,
+                1920
+              ],
+              [
+                6500,
+                2090
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-122-f2.svg",
+      "alt": "Annexe : coupe du relief et trajectoire en palier à 3 000 ft, avec trois points P, Q et R",
+      "alt_en": "Appendix: terrain cross-section and level flight path at 3 000 ft, with three points P, Q and R",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance (NM)",
+          "label_en": "Distance (NM)",
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "y": {
+          "label": "Altitude (ft)",
+          "label_en": "Altitude (ft)",
+          "min": 0,
+          "max": 5000,
+          "step": 1000
+        },
+        "area": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1000
+          ],
+          [
+            8,
+            1000
+          ],
+          [
+            9.5,
+            4000
+          ],
+          [
+            10.2,
+            3400
+          ],
+          [
+            11,
+            2600
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "curves": [
+          {
+            "label": "",
+            "label_en": "",
+            "pts": [
+              [
+                0,
+                3000
+              ],
+              [
+                9,
+                3000
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            1,
+            3000
+          ],
+          "Q": [
+            5,
+            3000
+          ],
+          "R": [
+            8.6,
+            3000
+          ]
+        }
+      }
+    }
+  ]
+}

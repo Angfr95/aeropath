@@ -1,0 +1,1263 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_110",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Prélèvement d’air et conditionnement",
+    "chapter_title_en": "Bleed air and air conditioning",
+    "learning_objective": "Suivre l’air du moteur à la cabine, lire un schéma de prélèvement et reconnaître les pannes du circuit.",
+    "learning_objective_en": "Follow the air from the engine to the cabin, read a bleed-air schematic and recognise system failures.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 10,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-110.svg",
+      "alt": "Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie",
+      "alt_en": "Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet",
+      "title": "De l’air brûlant à l’air de la cabine",
+      "title_en": "From scorching air to cabin air",
+      "subtitle": "Le trajet de l’air, du moteur au passager",
+      "subtitle_en": "The path of the air, from engine to passenger"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_110_C01",
+      "title": "D’où vient l’air sous pression",
+      "title_en": "Where pressurised air comes from",
+      "content": "![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)\n\nUn avion se sert de l’air comme d’un porteur d’énergie : il souffle, il chauffe, il pousse. Savoir d’où il vient, c’est savoir ce que l’on perd quand un moteur s’arrête.\n\n### Avion à moteur à pistons\nLe moteur à pistons n’a pas d’étage de compresseur où puiser. Deux organes fournissent l’air :\n- le **compresseur**, entraîné par le moteur ou par ses gaz d’échappement (turbocompresseur) : il **refoule** de l’air sous pression ;\n- la **pompe à vide** (vacuum pump), entraînée par le moteur : elle **aspire**. L’air de la cabine entre dans l’instrument par un filtre, frappe le rotor du gyroscope et le fait tourner.\n\nUne même pompe à palettes peut servir des deux côtés : son aspiration entraîne les gyroscopes, son refoulement gonfle les boudins de dégivrage. Quand les boudins ne servent pas, l’aspiration les tient plaqués contre l’aile.\n\nTrois usages demandent donc une alimentation en air sur ces avions : les **instruments**, le **chauffage** et le **dégivrage**.\n\n### Avion à turbine\nLe **prélèvement d’air** (bleed air) consiste à dériver une petite partie de l’air comprimé par le moteur, avant la combustion. Il est chaud, sous pression et abondant. Trois sources existent :\n- les **moteurs**, source normale en vol ;\n- le **groupe auxiliaire de puissance** (GAP, APU), petite turbine placée d’ordinaire dans la queue : au sol, et en vol jusqu’à une altitude limitée ;\n- le **groupe de parc** pneumatique (ground supply), branché au sol.\n\n### À quoi sert l’air prélevé\n- **Pressurisation et conditionnement** de la cabine, premier consommateur.\n- **Protection contre le givre** : bords d’attaque des ailes, entrées d’air des moteurs.\n- **Démarrage des moteurs** : l’air fait tourner une petite turbine, le démarreur pneumatique.\n- **Mise en pression des réservoirs hydrauliques**, pour que les pompes ne cavitent pas.\n- **Pompes hydrauliques entraînées par l’air**, sur certains avions.\n\nPiège : les sondes Pitot sont réchauffées à l’**électricité**, et l’oxygène des masques vient de bouteilles ou de générateurs. Ni les unes ni l’autre ne dépendent de l’air prélevé.\n\n**À retenir**\n\n- Pistons : compresseur (pousse) et pompe à vide (aspire).\n- Turbine : moteurs, APU, groupe de parc.\n- Un prélèvement prend de l’énergie au moteur : moins de poussée disponible, plus de carburant.",
+      "content_en": "![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)\n\nAn aircraft uses air to carry energy: it blows, it heats, it pushes. Knowing where it comes from means knowing what is lost when an engine stops.\n\n### Piston-engine aeroplanes\nA piston engine has no compressor stage to tap. Two components supply the air:\n- the **compressor**, driven by the engine or by its exhaust gases (turbocharger): it **delivers** air under pressure;\n- the **vacuum pump**, driven by the engine: it **sucks**. Cabin air enters the instrument through a filter, strikes the gyroscope rotor and spins it.\n\nA single vane pump can serve on both sides: its suction drives the gyroscopes, its delivery inflates the de-icing boots. When the boots are not in use, suction holds them flat against the wing.\n\nThree uses therefore require an air supply on these aircraft: the **instruments**, the **heating** and the **de-icing**.\n\n### Turbine-engine aeroplanes\n**Bleed air** is a small part of the air compressed by the engine, diverted before combustion. It is hot, pressurised and plentiful. There are three sources:\n- the **engines**, the normal source in flight;\n- the **auxiliary power unit** (APU), a small turbine usually located in the tail: on the ground, and in flight up to a limited altitude;\n- the pneumatic **ground supply**, connected on the ground.\n\n### What bleed air is used for\n- **Pressurisation and air conditioning** of the cabin, the largest consumer.\n- **Ice protection**: wing leading edges, engine inlets.\n- **Engine starting**: the air spins a small turbine, the air starter.\n- **Pressurisation of the hydraulic reservoirs**, so that the pumps do not cavitate.\n- **Air-driven hydraulic pumps**, on some aircraft.\n\nTrap: Pitot probes are heated by **electricity**, and mask oxygen comes from bottles or generators. Neither depends on bleed air.\n\n**Key points**\n\n- Piston: compressor (pushes) and vacuum pump (sucks).\n- Turbine: engines, APU, ground supply.\n- Bleeding takes energy from the engine: less thrust available, more fuel.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.06.01.01.01",
+        "021.06.01.01.02",
+        "021.06.01.02.01",
+        "021.06.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.01.01, 021.06.01.01.02, 021.06.01.02.01, 021.06.01.02.02"
+    },
+    {
+      "concept_id": "ATPL_021_110_C02",
+      "title": "Du moteur à la rampe : suivre le circuit",
+      "title_en": "From the engine to the manifold: following the system",
+      "content": "Le schéma d’air d’un manuel d’équipage se lit comme une carte routière : une source, des vannes, des clients. En panne, la seule vraie question est : par où l’air peut-il encore passer ?\n\n### Les organes, dans l’ordre\n1. **Deux prises sur le compresseur.** L’étage de **pression intermédiaire** (IP) suffit en croisière. Au ralenti, sa pression est trop faible : la **vanne HP** s’ouvre et prend l’air à l’étage de **haute pression**. Un **clapet antiretour** se ferme alors sur la prise IP, sinon l’air HP refluerait dans le compresseur. On évite de prélever en HP sans nécessité, car cet air a coûté plus d’énergie.\n2. **Vanne de prélèvement du moteur** (engine bleed valve), commandée du poste. Elle sert de robinet, et souvent de **vanne de régulation de pression** (pressure-regulating valve) : elle ramène l’air à environ 45 psi.\n3. **Prérefroidisseur** (pre-cooler) : un échangeur où l’air prélevé, à plusieurs centaines de degrés, est refroidi par de l’**air de la soufflante** (fan air). L’air repart à environ 200 °C, ce que les conduites supportent.\n4. **Capteurs de pression et de température**.\n5. **Conduites** (ducts) isolées, qui forment une rampe à gauche et une à droite.\n6. **Vanne d’isolement** (isolation valve, crossbleed valve) entre les deux rampes. Fermée, elle garde les deux côtés indépendants. Ouverte, elle laisse une source alimenter les deux côtés.\n\nL’APU et le groupe de parc rejoignent la rampe, le plus souvent **d’un seul côté**. Pour qu’ils servent l’autre, la vanne d’isolement doit être ouverte.\n\n### Méthode de lecture\n- Repérez chaque source, puis l’état de sa vanne : barre dans le sens de la ligne = ouverte, en travers = fermée.\n- Suivez l’air jusqu’au consommateur. Une seule vanne fermée suffit à couper le trajet.\n- Pour **isoler un tronçon**, faites la liste de **toutes** les sources qui peuvent l’atteindre, y compris celles qui passent par la vanne d’isolement.\n\nExemple : au démarrage, l’APU alimente la rampe gauche. Pour lancer le moteur droit, il faut ouvrir la vanne d’isolement ; sinon l’air ne quitte pas le côté gauche.\n\n**À retenir**\n\n- Faible régime : HP ouverte, clapet IP fermé.\n- Prérefroidisseur : l’air de la soufflante refroidit l’air prélevé.\n- Vanne d’isolement : elle sépare ou relie les deux rampes.",
+      "content_en": "The air schematic of a crew manual is read like a road map: a source, valves, customers. In a failure, the only real question is: which way can the air still go?\n\n### The components, in order\n1. **Two tappings on the compressor.** The **intermediate-pressure** (IP) stage is enough in the cruise. At idle, its pressure is too low: the **HP valve** opens and takes air from the **high-pressure** stage. A **check valve** then closes on the IP tapping, otherwise HP air would flow back into the compressor. HP bleed is avoided when not needed, because this air has cost more energy.\n2. **Engine bleed valve**, controlled from the flight deck. It acts as a tap, and often as the **pressure-regulating valve**: it brings the air down to about 45 psi.\n3. **Pre-cooler**: a heat exchanger where the bleed air, at several hundred degrees, is cooled by **fan air**. The air leaves at about 200 °C, which the ducts can withstand.\n4. **Pressure and temperature sensors**.\n5. Insulated **ducts**, forming one manifold on the left and one on the right.\n6. **Isolation valve** (crossbleed valve) between the two manifolds. Closed, it keeps the two sides independent. Open, it lets one source feed both sides.\n\nThe APU and the ground supply join the manifold, usually **on one side only**. For them to serve the other side, the isolation valve must be open.\n\n### Reading method\n- Find each source, then the state of its valve: bar along the line = open, across it = closed.\n- Follow the air to the consumer. One closed valve is enough to cut the path.\n- To **isolate a section**, list **all** the sources that can reach it, including those that come through the isolation valve.\n\nExample: for engine start, the APU feeds the left manifold. To start the right engine, the isolation valve must be opened; otherwise the air does not leave the left side.\n\n**Key points**\n\n- Low power: HP valve open, IP check valve closed.\n- Pre-cooler: fan air cools the bleed air.\n- Isolation valve: it separates or joins the two manifolds.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.06.01.02.04",
+        "021.06.01.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.04, 021.06.01.02.05"
+    },
+    {
+      "concept_id": "ATPL_021_110_C03",
+      "title": "Commander, surveiller, reconnaître une panne",
+      "title_en": "Controlling, monitoring, recognising a failure",
+      "content": "Une conduite d’air prélevé qui fuit est un chalumeau dans l’aile. La surveillance de ce circuit protège la structure autant que la cabine.\n\n### Commande et surveillance\nL’équipage dispose d’un interrupteur par prélèvement de moteur, d’un pour l’APU, d’un sélecteur pour la vanne d’isolement (souvent en automatique) et d’un par groupe de conditionnement. Le reste est automatique : un **calculateur** compare la pression et la température mesurées aux valeurs prévues, règle les vannes et **ferme de lui-même la vanne de prélèvement** du moteur en cas de dépassement. Il la ferme aussi quand on tire la commande coupe-feu ou qu’on démarre ce moteur.\n\nLe long des conduites, des **boucles de détection de fuite** réagissent à la chaleur.\n\n### Ce que l’on voit au poste\nSur l’écran des systèmes ou sur le panneau : la **pression** de chaque rampe, la **température** après le prérefroidisseur, la **position des vannes**, l’état de l’APU. Des voyants ou messages signalent une panne de prélèvement, une surchauffe, une fuite.\n\n### Quatre anomalies\n\n| Anomalie | Cause typique | Conséquence possible |\n|---|---|---|\n| **Température trop forte** (over-temperature) | prérefroidisseur mal alimenté en air de la soufflante | conduites, joints et groupes endommagés |\n| **Pression trop forte** (over-pressure) | vanne de régulation bloquée trop ouverte, vanne HP bloquée ouverte | rupture d’une conduite, joints abîmés |\n| **Pression trop faible** (low pressure) | vanne HP restée fermée au ralenti, prélèvement coupé | pressurisation, antigivrage ou démarrage insuffisants |\n| **Fuite ou surchauffe de conduite** (duct leak, overheat) | raccord ou conduite rompus | structure, câbles et réservoirs voisins chauffés, risque d’incendie |\n\n### Conduite générale\n- Surchauffe ou surpression : la vanne du moteur concerné se ferme ; l’autre source reprend le côté perdu par la vanne d’isolement, **si aucune fuite n’est signalée**.\n- Fuite : on **isole le tronçon** et on coupe ses sources. Ouvrir la vanne d’isolement nourrirait la fuite.\n- On compte ensuite les consommateurs perdus : un groupe, l’antigivrage d’une aile. Il faut peut-être descendre et éviter le givre.\n\nExemple : en descente au ralenti, la pression de rampe tombe à 12 psi et la température reste normale. Le refroidissement n’est pas en cause : la vanne HP est sans doute restée fermée.\n\n**À retenir**\n\n- Pression et température se jugent ensemble.\n- Surpression ou surchauffe : fermeture automatique de la vanne de prélèvement.\n- Fuite : isoler, ne jamais réalimenter.",
+      "content_en": "A leaking bleed duct is a blowtorch inside the wing. Monitoring this system protects the structure as much as the cabin.\n\n### Control and monitoring\nThe crew has one switch per engine bleed, one for the APU, one selector for the isolation valve (often in automatic) and one per air-conditioning pack. The rest is automatic: a **computer** compares the measured pressure and temperature with the expected values, sets the valves and **closes the engine bleed valve by itself** if a limit is exceeded. It also closes it when the fire handle is pulled or when that engine is being started.\n\nAlong the ducts, **leak-detection loops** react to heat.\n\n### What is seen on the flight deck\nOn the systems display or on the panel: the **pressure** in each manifold, the **temperature** after the pre-cooler, the **valve positions**, the state of the APU. Lights or messages report a bleed failure, an overheat, a leak.\n\n### Four malfunctions\n\n| Malfunction | Typical cause | Possible consequence |\n|---|---|---|\n| **Over-temperature** | pre-cooler poorly supplied with fan air | damaged ducts, seals and packs |\n| **Over-pressure** | regulating valve stuck too far open, HP valve stuck open | burst duct, damaged seals |\n| **Low pressure** | HP valve still closed at idle, bleed switched off | insufficient pressurisation, anti-icing or starting |\n| **Duct leak or overheat** | broken joint or duct | nearby structure, wiring and tanks heated, fire risk |\n\n### General handling\n- Over-temperature or over-pressure: the valve of the engine concerned closes; the other source takes over the lost side through the isolation valve, **if no leak is reported**.\n- Leak: the **section is isolated** and its sources are cut off. Opening the isolation valve would feed the leak.\n- Then count the lost consumers: one pack, the anti-icing of one wing. It may be necessary to descend and to avoid icing.\n\nExample: in the descent at idle, the manifold pressure falls to 12 psi and the temperature stays normal. Cooling is not at fault: the HP valve has probably stayed closed.\n\n**Key points**\n\n- Pressure and temperature are judged together.\n- Over-pressure or over-temperature: automatic closure of the bleed valve.\n- Leak: isolate, never feed it again.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.06.01.02.06",
+        "021.06.01.02.07",
+        "021.06.01.02.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.06, 021.06.01.02.07, 021.06.01.02.08"
+    },
+    {
+      "concept_id": "ATPL_021_110_C04",
+      "title": "Ventiler, chauffer, pressuriser : un seul flux d’air",
+      "title_en": "Ventilating, heating, pressurising: a single airflow",
+      "content": "L’air qui rafraîchit la cabine est aussi celui qui la gonfle. Conditionnement et pressurisation sont les deux moitiés d’un même circuit.\n\n### Trois grandeurs réglées\n- La **ventilation** : renouveler l’air, évacuer le dioxyde de carbone, les odeurs et la chaleur.\n- La **température** de chaque zone.\n- La **pression**.\n\nLa **composition** de l’air n’est pas réglée : l’air de la cabine contient 21 % d’oxygène, comme dehors. Ce qui protège de l’hypoxie, c’est la pression rétablie.\n\n### Les organes de la pressurisation\n- **Circuit pneumatique** : la source d’énergie. Il envoie dans la cabine un débit d’air presque constant.\n- **Vanne d’échappement** (outflow valve) : placée d’ordinaire vers l’arrière du fuselage, elle règle l’air **qui sort**. C’est elle qui fixe la pression.\n- **Actionneur** (actuator) : le moteur, électrique ou pneumatique, qui déplace cette vanne.\n- **Calculateur de pression** (pressure controller) : il décide de la position de la vanne.\n- **Soupape de décharge** (excessive differential pressure-relief valve) : elle laisse **sortir** l’air si la cabine est trop gonflée par rapport à l’extérieur.\n- **Soupape de dépression** (negative differential pressure-relief valve) : elle laisse **entrer** l’air si la pression extérieure dépasse celle de la cabine.\n\nLes deux soupapes sont mécaniques et indépendantes du calculateur : elles protègent encore quand il se trompe.\n\n**À retenir**\n\n- Ventilation, température, pression : pas la composition de l’air.\n- L’entrée d’air est presque constante ; on règle la sortie.\n- Décharge : l’air sort. Dépression : l’air entre.",
+      "content_en": "The air that cools the cabin is also the air that inflates it. Air conditioning and pressurisation are two halves of the same system.\n\n### Three controlled quantities\n- **Ventilation**: renewing the air, removing carbon dioxide, odours and heat.\n- The **temperature** of each zone.\n- The **pressure**.\n\nThe **composition** of the air is not controlled: cabin air contains 21 % oxygen, as outside. What protects against hypoxia is the restored pressure.\n\n### The components of the pressurisation system\n- **Pneumatic system**: the power source. It sends an almost constant airflow into the cabin.\n- **Outflow valve**: usually placed towards the rear of the fuselage, it controls the air **leaving**. It is what sets the pressure.\n- **Actuator**: the electric or pneumatic motor that moves this valve.\n- **Pressure controller**: it decides the position of the valve.\n- **Excessive differential pressure-relief valve**: it lets air **out** if the cabin is inflated too much compared with the outside.\n- **Negative differential pressure-relief valve**: it lets air **in** if the outside pressure exceeds the cabin pressure.\n\nBoth relief valves are mechanical and independent of the controller: they still protect when it is wrong.\n\n**Key points**\n\n- Ventilation, temperature, pressure: not the composition of the air.\n- The air coming in is almost constant; the outlet is controlled.\n- Excess pressure relief: air goes out. Negative pressure relief: air comes in.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.06.03.01.01",
+        "021.06.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.01, 021.06.03.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_110_C05",
+      "title": "Le groupe de conditionnement et la température",
+      "title_en": "The air-conditioning pack and temperature",
+      "content": "L’air arrive à environ 200 °C et doit entrer en cabine vers 20 °C, sans liquide réfrigérant. Le **groupe de conditionnement** (pack) y parvient en le comprimant, puis en le faisant travailler.\n\n### Le trajet de l’air dans le groupe\nLe cœur du groupe est la **machine à cycle d’air** (air-cycle machine), de type **bootstrap** : un compresseur et une turbine montés sur le même arbre. La turbine entraîne le compresseur.\n1. **Vanne de débit** (flow-control valve, pack valve) : elle fixe la quantité d’air admise et ferme le groupe en cas de surchauffe.\n2. **Échangeur primaire** : l’air dynamique extérieur retire une première part de chaleur.\n3. **Compresseur** : la pression **et la température montent**. Cela paraît absurde, mais un air plus chaud cède mieux sa chaleur à l’échangeur suivant.\n4. **Échangeur secondaire** : l’air perd cette chaleur, en gardant sa pression.\n5. **Turbine** : l’air se détend et **fournit un travail**, celui qui entraîne le compresseur. Sa température chute jusque vers 0 °C.\n6. **Séparateur d’eau** (water separator) : le froid condense la vapeur, l’eau est centrifugée et évacuée. Un peu d’air chaud évite que cette eau gèle.\n\nAu sol, l’avion immobile ne reçoit pas d’air dynamique : un **ventilateur de refroidissement** (pack-cooling fan) aspire l’air extérieur à travers les échangeurs.\n\n### Après le groupe\n- **Vannes de mélange** (mixing valves) : elles dosent air chaud et air froid pour obtenir la température demandée par les **sondes de température**.\n- **Ventilateurs de recirculation** et **filtres** : ils reprennent une partie de l’air de la cabine, le filtrent et le mélangent à l’air neuf. On prélève moins sur les moteurs.\n- **Vannes d’isolement** : elles séparent les deux groupes.\n- **Vanne d’air dynamique** (ram-air valve) : si tous les groupes sont perdus, elle fait entrer directement l’air extérieur. Elle ventile, **sans pressuriser** : on l’ouvre donc une fois descendu, la cabine à la pression extérieure.\n\n### L’air chaud d’appoint (hot trim air)\nTous les groupes livrent la même température : celle que réclame la **zone la plus froide**. Pour les autres zones, une petite vanne ajoute un peu d’**air prélevé chaud**, qui n’est pas passé par le groupe. Chaque zone a ainsi sa température.\n\nExemple : poste 21 °C, cabine avant 24 °C, arrière 23 °C. Les groupes sont réglés pour le poste ; de l’air chaud d’appoint est ajouté à l’avant et, un peu moins, à l’arrière.\n\n### L’humidité\nÀ basse altitude, l’air est humide : le **séparateur d’eau** l’assèche, sinon un brouillard sortirait des bouches et l’eau gèlerait dans les conduites. En croisière, l’air extérieur, vers −50 °C, ne contient presque pas de vapeur : la cabine devient **très sèche**, souvent moins de 20 % d’humidité. La vapeur vient alors des occupants, en partie gardée par la recirculation ; quelques avions ont un humidificateur.\n\n**À retenir**\n\n- Échangeur, compresseur, échangeur, turbine, séparateur d’eau.\n- La turbine refroidit, le compresseur réchauffe.\n- Groupe réglé sur la zone la plus froide, appoint d’air chaud ailleurs.\n- Air dynamique direct : ventilation de secours, cabine dépressurisée.",
+      "content_en": "The air arrives at about 200 °C and must enter the cabin at around 20 °C, without any refrigerant. The **air-conditioning pack** manages this by compressing the air, then making it do work.\n\n### The path of the air through the pack\nThe heart of the pack is the **air-cycle machine**, of the **bootstrap** type: a compressor and a turbine mounted on the same shaft. The turbine drives the compressor.\n1. **Flow-control valve** (pack valve): it sets the amount of air admitted and shuts the pack down if it overheats.\n2. **Primary heat exchanger**: outside ram air removes a first share of the heat.\n3. **Compressor**: the pressure **and the temperature rise**. This seems absurd, but hotter air gives up its heat more readily in the next exchanger.\n4. **Secondary heat exchanger**: the air loses this heat while keeping its pressure.\n5. **Turbine**: the air expands and **does work**, the work that drives the compressor. Its temperature falls to around 0 °C.\n6. **Water separator**: the cold condenses the vapour, the water is spun out and drained. A little warm air keeps this water from freezing.\n\nOn the ground, a stationary aeroplane receives no ram air: a **pack-cooling fan** draws outside air through the heat exchangers.\n\n### After the pack\n- **Mixing valves**: they blend hot and cold air to obtain the temperature demanded, using the **temperature sensors**.\n- **Recirculation fans** and **filters**: they take back part of the cabin air, filter it and mix it with fresh air. Less is bled from the engines.\n- **Isolation valves**: they separate the two packs.\n- **Ram-air valve**: if all the packs are lost, it lets outside air in directly. It ventilates **without pressurising**: it is therefore opened after descending, with the cabin at outside pressure.\n\n### Hot trim air\nAll the packs deliver the same temperature: the one demanded by the **coldest zone**. For the other zones, a small valve adds a little **hot bleed air** that has not gone through the pack. Each zone thus has its own temperature.\n\nExample: flight deck 21 °C, forward cabin 24 °C, aft cabin 23 °C. The packs are set for the flight deck; hot trim air is added forward and, slightly less, aft.\n\n### Humidity\nAt low altitude the air is humid: the **water separator** dries it, otherwise mist would come out of the vents and water would freeze in the ducts. In the cruise, the outside air, at around −50 °C, contains almost no vapour: the cabin becomes **very dry**, often below 20 % humidity. The vapour then comes from the occupants, partly retained by recirculation; a few aircraft have a humidifier.\n\n**Key points**\n\n- Exchanger, compressor, exchanger, turbine, water separator.\n- The turbine cools, the compressor heats.\n- Pack set for the coldest zone, hot trim air elsewhere.\n- Direct ram air: emergency ventilation, cabin depressurised.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.06.03.01.02",
+        "021.06.03.01.04",
+        "021.06.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.02, 021.06.03.01.04, 021.06.03.01.05"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_110_C01",
+      "concept_title": "D’où vient l’air sous pression",
+      "level": 2,
+      "question": "Sur un bimoteur à pistons, une même pompe à palettes, entraînée par le moteur, sert aux gyroscopes à air et aux boudins de dégivrage. Comment les alimente-t-elle pendant le gonflage des boudins ?",
+      "question_en": "On a twin piston-engine aeroplane, a single engine-driven vane pump serves the air-driven gyroscopes and the de-icing boots. How does it supply them while the boots are being inflated?",
+      "options": [
+        "Son refoulement sert les deux, un clapet passant de l’un à l’autre",
+        "Son refoulement fait tourner les gyroscopes, son aspiration gonfle les boudins",
+        "Son aspiration fait tourner les gyroscopes, son refoulement gonfle les boudins",
+        "Son aspiration sert les deux, un clapet passant de l’un à l’autre"
+      ],
+      "options_en": [
+        "Its delivery serves both, a valve switching from one to the other",
+        "Its delivery spins the gyroscopes, its suction inflates the boots",
+        "Its suction spins the gyroscopes, its delivery inflates the boots",
+        "Its suction serves both, a valve switching from one to the other"
+      ],
+      "correct_answer": "Son aspiration fait tourner les gyroscopes, son refoulement gonfle les boudins",
+      "explanation": "Une pompe a deux côtés. Côté aspiration, l’air de la cabine est tiré à travers le boîtier des gyroscopes et frappe leur rotor. Côté refoulement, l’air sous pression gonfle les boudins. Une aspiration ne peut pas gonfler : elle plaque les boudins contre l’aile quand on ne s’en sert pas. Les deux côtés travaillant en même temps, il n’est pas nécessaire de servir tour à tour gyroscopes et boudins.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "A pump has two sides. On the suction side, cabin air is drawn through the gyroscope cases and strikes their rotors. On the delivery side, pressurised air inflates the boots. Suction cannot inflate: it holds the boots flat against the wing when they are not in use. As both sides work at the same time, there is no need to serve gyroscopes and boots in turn.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.01.01",
+        "021.06.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.01.01, 021.06.01.01.02",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C01",
+      "concept_title": "D’où vient l’air sous pression",
+      "level": 1,
+      "question": "Un biréacteur est au parking, moteurs arrêtés. Quelles sources peuvent fournir de l’air sous pression à sa rampe pneumatique ?\n\n1. Le groupe auxiliaire de puissance (APU).\n2. L’éolienne de secours (RAT).\n3. Un groupe de parc pneumatique.\n4. Les ventilateurs de recirculation.\n\nLes affirmations exactes sont :",
+      "question_en": "A twin-engine jet is parked with its engines shut down. Which sources can supply pressurised air to its pneumatic manifold?\n\n1. The auxiliary power unit (APU).\n2. The ram-air turbine (RAT).\n3. A pneumatic ground supply.\n4. The recirculation fans.\n\nThe correct statements are:",
+      "options": [
+        "1 et 4",
+        "1 et 3",
+        "2 et 3",
+        "2 et 4"
+      ],
+      "options_en": [
+        "1 and 4",
+        "1 and 3",
+        "2 and 3",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Les trois sources d’air d’un avion à turbine sont les moteurs, l’APU et le groupe de parc ; moteurs arrêtés, il reste les deux dernières. L’éolienne de secours a besoin de la vitesse de l’avion et fournit de l’énergie hydraulique ou électrique. Les ventilateurs de recirculation brassent l’air déjà présent dans la cabine : ils n’alimentent pas la rampe.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The three air sources of a turbine aeroplane are the engines, the APU and the ground supply; with the engines shut down, the last two remain. The ram-air turbine needs aircraft speed and supplies hydraulic or electrical power. The recirculation fans move air already present in the cabin: they do not feed the manifold.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C01",
+      "concept_title": "D’où vient l’air sous pression",
+      "level": 1,
+      "question": "Sur un avion à réaction classique, quelle liste ne contient que des utilisations de l’air prélevé ?",
+      "question_en": "On a conventional jet aeroplane, which list contains only uses of bleed air?",
+      "options": [
+        "Conditionnement de la cabine, antigivrage des entrées d’air, oxygène des masques passagers",
+        "Démarrage des moteurs, conditionnement de la cabine, réchauffage des sondes Pitot",
+        "Démarrage des moteurs, antigivrage des ailes, mise en pression des réservoirs hydrauliques",
+        "Pompes hydrauliques à air, mise en pression des réservoirs hydrauliques, entraînement des alternateurs"
+      ],
+      "options_en": [
+        "Cabin air conditioning, engine inlet anti-icing, oxygen for the passenger masks",
+        "Engine starting, cabin air conditioning, heating of the Pitot probes",
+        "Engine starting, wing anti-icing, pressurisation of the hydraulic reservoirs",
+        "Air-driven hydraulic pumps, pressurisation of the hydraulic reservoirs, driving the AC generators"
+      ],
+      "correct_answer": "Démarrage des moteurs, antigivrage des ailes, mise en pression des réservoirs hydrauliques",
+      "explanation": "L’air prélevé lance les moteurs, réchauffe les bords d’attaque, met en pression les réservoirs hydrauliques et alimente le conditionnement ; il peut aussi entraîner des pompes hydrauliques. Les sondes Pitot sont réchauffées par des résistances électriques. L’oxygène des masques vient de générateurs chimiques ou de bouteilles. Les alternateurs sont entraînés mécaniquement par la boîte d’accessoires du moteur.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "Bleed air starts the engines, heats the leading edges, pressurises the hydraulic reservoirs and supplies the air conditioning; it can also drive hydraulic pumps. Pitot probes are heated by electrical elements. Mask oxygen comes from chemical generators or bottles. The AC generators are driven mechanically by the engine accessory gearbox.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C02",
+      "concept_title": "Du moteur à la rampe : suivre le circuit",
+      "level": 2,
+      "question": "En descente, moteurs au ralenti, la pression de l’étage intermédiaire (IP) du compresseur ne suffit plus au circuit de prélèvement. Que se passe-t-il ?",
+      "question_en": "In the descent, with the engines at idle, the pressure of the intermediate (IP) compressor stage is no longer sufficient for the bleed system. What happens?",
+      "options": [
+        "La vanne HP s’ouvre, et un clapet antiretour ferme la prise IP",
+        "La vanne HP se ferme, et la prise IP s’ouvre plus largement",
+        "La vanne HP s’ouvre, et les deux prises débitent ensemble dans la rampe",
+        "La vanne HP se ferme, et un clapet antiretour protège la prise HP"
+      ],
+      "options_en": [
+        "The HP valve opens, and a check valve closes the IP tapping",
+        "The HP valve closes, and the IP tapping opens further",
+        "The HP valve opens, and both tappings feed the manifold together",
+        "The HP valve closes, and a check valve protects the HP tapping"
+      ],
+      "correct_answer": "La vanne HP s’ouvre, et un clapet antiretour ferme la prise IP",
+      "explanation": "Au ralenti, seul l’étage de haute pression donne encore assez de pression : la vanne HP s’ouvre. La pression HP est alors supérieure à celle de l’étage IP ; sans clapet antiretour fermé, l’air repartirait vers le compresseur. Les deux prises ne débitent donc pas ensemble. La vanne HP se ferme dans le cas contraire, quand le régime augmente et que l’étage IP suffit de nouveau.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "At idle, only the high-pressure stage still gives enough pressure: the HP valve opens. The HP pressure is then higher than that of the IP stage; without a closed check valve, the air would flow back into the compressor. The two tappings therefore do not deliver together. The HP valve closes in the opposite case, when engine speed increases and the IP stage is sufficient again.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C02",
+      "concept_title": "Du moteur à la rampe : suivre le circuit",
+      "level": 3,
+      "question": "Se reporter à l’annexe (barre dans le sens de la ligne : vanne ouverte ; en travers : vanne fermée). En vol, le moteur 2 est arrêté. Aucune fuite n’est signalée. Quelle action suffit pour alimenter de nouveau le groupe de conditionnement 2 ?\n\n![Annexe : circuit d’air prélevé d’un biréacteur](/illustrations/quiz-pro-021-110-f1.svg)",
+      "question_en": "Refer to the appendix (bar along the line: valve open; across the line: valve closed). In flight, engine 2 is shut down. No leak is reported. Which action is enough to supply pack 2 again?\n\n![Appendix: bleed-air system of a twin-engine jet](/illustrations/en/quiz-pro-021-110-f1.svg)",
+      "options": [
+        "Ouvrir la vanne de prélèvement 2",
+        "Ouvrir la vanne d’isolement",
+        "Ouvrir la vanne de parc",
+        "Démarrer l’APU et ouvrir sa vanne"
+      ],
+      "options_en": [
+        "Open bleed valve 2",
+        "Open the isolation valve",
+        "Open the ground valve",
+        "Start the APU and open its valve"
+      ],
+      "correct_answer": "Ouvrir la vanne d’isolement",
+      "explanation": "Le moteur 1 alimente déjà la rampe gauche ; seule la vanne d’isolement, fermée, empêche son air d’atteindre la rampe droite et le groupe 2. Ouvrir le prélèvement 2 ne sert à rien : le moteur 2 est arrêté. L’APU rejoint la rampe gauche : avec la vanne d’isolement fermée, son air n’irait pas non plus à droite. Le groupe de parc n’existe pas en vol.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "Engine 1 already feeds the left manifold; only the closed isolation valve prevents its air from reaching the right manifold and pack 2. Opening bleed valve 2 is useless: engine 2 is shut down. The APU joins the left manifold: with the isolation valve closed, its air would not reach the right side either. There is no ground supply in flight.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C02",
+      "concept_title": "Du moteur à la rampe : suivre le circuit",
+      "level": 3,
+      "question": "Se reporter à l’annexe. Au parking, moteurs au ralenti, APU en marche et toutes les vannes ouvertes, une fuite d’air chaud est signalée au point Z. L’équipage veut couper toute arrivée d’air en Z et garder le groupe 2 alimenté. Quelles vannes doit-il fermer ?\n\n![Annexe : circuit d’air prélevé, vannes repérées par des lettres](/illustrations/quiz-pro-021-110-f2.svg)",
+      "question_en": "Refer to the appendix. On the stand, with the engines at idle, the APU running and all valves open, a hot-air leak is reported at point Z. The crew wants to cut off all air to Z and keep pack 2 supplied. Which valves must be closed?\n\n![Appendix: bleed-air system, valves identified by letters](/illustrations/en/quiz-pro-021-110-f2.svg)",
+      "options": [
+        "P, R et S",
+        "P et R",
+        "P, Q et S",
+        "P et Q"
+      ],
+      "options_en": [
+        "P, R and S",
+        "P and R",
+        "P, Q and S",
+        "P and Q"
+      ],
+      "correct_answer": "P, Q et S",
+      "explanation": "Trois sources atteignent Z : le moteur 1 par P, l’APU par S et le moteur 2 par R puis Q. Il faut fermer P et S, et couper le chemin du moteur 2. Fermer Q le fait en laissant R nourrir le groupe 2 ; fermer R à la place arrête aussi la fuite, mais prive le groupe 2 de toute source. Sans fermer S, l’APU continue d’alimenter la fuite.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "Three sources reach Z: engine 1 through P, the APU through S and engine 2 through R then Q. P and S must be closed, and the path from engine 2 must be cut. Closing Q does this while leaving R to feed pack 2; closing R instead also stops the leak, but deprives pack 2 of any source. If S is not closed, the APU keeps feeding the leak.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C03",
+      "concept_title": "Commander, surveiller, reconnaître une panne",
+      "level": 2,
+      "question": "En croisière, l’alarme « fuite de conduite d’air prélevé » s’allume pour l’aile gauche. Quel est le principal danger, et que faut-il faire du tronçon concerné ?",
+      "question_en": "In the cruise, the “bleed duct leak” warning comes on for the left wing. What is the main danger, and what must be done with the section concerned?",
+      "options": [
+        "Une surchauffe de la structure et des câbles voisins ; l’isoler de toutes ses sources",
+        "Une baisse de pression en cabine ; l’alimenter par l’autre moteur",
+        "Une baisse de pression en cabine ; réduire seulement ses consommateurs",
+        "Une surchauffe de la structure et des câbles voisins ; le refroidir en augmentant son débit"
+      ],
+      "options_en": [
+        "Overheating of nearby structure and wiring; isolate it from all its sources",
+        "A drop in cabin pressure; supply it from the other engine",
+        "A drop in cabin pressure; only reduce its consumers",
+        "Overheating of nearby structure and wiring; cool it by increasing its airflow"
+      ],
+      "correct_answer": "Une surchauffe de la structure et des câbles voisins ; l’isoler de toutes ses sources",
+      "explanation": "L’air prélevé est à environ 200 °C : une conduite percée chauffe longerons, câbles et réservoirs voisins, avec un risque d’incendie. On isole le tronçon et on coupe tout ce qui l’alimente. Plus de débit, ou une alimentation par l’autre moteur, nourrirait la fuite. La pression de la cabine peut souffrir un peu, mais l’autre groupe suffit en général : ce n’est pas le danger immédiat.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "Bleed air is at about 200 °C: a holed duct heats nearby spars, wiring and tanks, with a fire risk. The section is isolated and everything that feeds it is cut off. More airflow, or a supply from the other engine, would feed the leak. Cabin pressure may suffer a little, but the other pack is generally enough: this is not the immediate danger.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C03",
+      "concept_title": "Commander, surveiller, reconnaître une panne",
+      "level": 3,
+      "question": "En montée, l’écran affiche pour le moteur 1 une pression de rampe normale de 44 psi et une température de l’air prélevé au-dessus de la limite. Quelle est la cause la plus probable ?",
+      "question_en": "In the climb, the display shows for engine 1 a normal manifold pressure of 44 psi and a bleed-air temperature above the limit. What is the most likely cause?",
+      "options": [
+        "Un débit trop faible d’air dynamique dans le groupe 1",
+        "Une vanne de régulation de pression bloquée trop ouverte",
+        "Une vanne HP bloquée en position fermée",
+        "Un débit trop faible d’air de la soufflante dans le prérefroidisseur"
+      ],
+      "options_en": [
+        "Too little ram air flowing through pack 1",
+        "A pressure-regulating valve stuck too far open",
+        "An HP valve stuck in the closed position",
+        "Too little fan air flowing through the pre-cooler"
+      ],
+      "correct_answer": "Un débit trop faible d’air de la soufflante dans le prérefroidisseur",
+      "explanation": "La pression est bonne : la régulation fonctionne. Seul le refroidissement est en défaut, or c’est l’air de la soufflante qui refroidit l’air prélevé dans le prérefroidisseur. Une vanne HP bloquée fermée donnerait une pression trop faible au ralenti. Une régulation trop ouverte donnerait une pression trop forte. L’air dynamique du groupe agit plus loin, après la mesure affichée.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The pressure is good: regulation is working. Only the cooling is at fault, and it is fan air that cools the bleed air in the pre-cooler. An HP valve stuck closed would give too low a pressure at idle. Regulation too far open would give too high a pressure. The pack ram air acts further on, after the measurement displayed.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.06",
+        "021.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.06, 021.06.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C03",
+      "concept_title": "Commander, surveiller, reconnaître une panne",
+      "level": 1,
+      "question": "La vanne qui régule la pression de l’air prélevé sur un moteur se bloque trop ouverte, et la pression dépasse la limite. Quelle est la réaction automatique habituelle ?",
+      "question_en": "The valve regulating the bleed-air pressure on one engine sticks too far open, and the pressure exceeds the limit. What is the usual automatic reaction?",
+      "options": [
+        "L’excès est envoyé à l’autre rampe",
+        "Le prélèvement de ce moteur est coupé",
+        "La vanne HP de ce moteur s’ouvre",
+        "La soupape de décharge de la cabine s’ouvre"
+      ],
+      "options_en": [
+        "The excess is sent to the other manifold",
+        "The bleed from that engine is shut off",
+        "The HP valve of that engine opens",
+        "The cabin pressure-relief valve opens"
+      ],
+      "correct_answer": "Le prélèvement de ce moteur est coupé",
+      "explanation": "Le calculateur surveille pression et température et coupe le prélèvement du moteur fautif avant qu’une conduite ne cède. Envoyer l’excès dans l’autre rampe étendrait la surpression au côté sain. La soupape de décharge de la cabine protège le fuselage, pas les conduites. Ouvrir la vanne HP ferait encore monter la pression.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The computer monitors pressure and temperature and shuts off the bleed of the faulty engine before a duct gives way. Sending the excess into the other manifold would spread the over-pressure to the healthy side. The cabin relief valve protects the fuselage, not the ducts. Opening the HP valve would raise the pressure even further.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.01.02.07",
+        "021.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.01.02.07, 021.06.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C04",
+      "concept_title": "Ventiler, chauffer, pressuriser : un seul flux d’air",
+      "level": 1,
+      "question": "Lesquelles de ces grandeurs le système de conditionnement et de pressurisation d’un avion de ligne règle-t-il ?\n\n1. La part d’oxygène dans l’air de la cabine.\n2. Le renouvellement de l’air de la cabine.\n3. La température de la cabine.\n4. La part d’azote dans l’air de la cabine.\n\nLes affirmations exactes sont :",
+      "question_en": "Which of these quantities does the air-conditioning and pressurisation system of an airliner control?\n\n1. The proportion of oxygen in the cabin air.\n2. The renewal of the cabin air.\n3. The temperature of the cabin.\n4. The proportion of nitrogen in the cabin air.\n\nThe correct statements are:",
+      "options": [
+        "2 et 3",
+        "1 et 3",
+        "2 et 4",
+        "1 et 4"
+      ],
+      "options_en": [
+        "2 and 3",
+        "1 and 3",
+        "2 and 4",
+        "1 and 4"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "Le système règle la ventilation, la température et la pression. La composition de l’air ne change pas : 21 % d’oxygène et 78 % d’azote en cabine comme dehors. La pressurisation protège de l’hypoxie en augmentant la pression partielle de l’oxygène, pas sa proportion ; c’est la confusion la plus courante.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The system controls ventilation, temperature and pressure. The composition of the air does not change: 21 % oxygen and 78 % nitrogen in the cabin as outside. Pressurisation protects against hypoxia by raising the partial pressure of oxygen, not its proportion; this is the most common confusion.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C04",
+      "concept_title": "Ventiler, chauffer, pressuriser : un seul flux d’air",
+      "level": 2,
+      "question": "Quelles descriptions d’organes d’un système de pressurisation sont exactes ?\n\n1. La vanne d’échappement (outflow valve) règle le débit d’air qui quitte la cabine.\n2. La soupape de dépression évacue l’air d’une cabine trop gonflée.\n3. Le calculateur de pression comprime l’air envoyé en cabine.\n4. La soupape de décharge limite l’écart entre la pression de la cabine et la pression extérieure plus faible.\n\nLes affirmations exactes sont :",
+      "question_en": "Which descriptions of components of a pressurisation system are correct?\n\n1. The outflow valve controls the flow of air leaving the cabin.\n2. The negative differential pressure-relief valve vents air from an over-inflated cabin.\n3. The pressure controller compresses the air sent to the cabin.\n4. The excessive differential pressure-relief valve limits the difference between cabin pressure and the lower outside pressure.\n\nThe correct statements are:",
+      "options": [
+        "2 et 3",
+        "1 et 3",
+        "1 et 4",
+        "2 et 4"
+      ],
+      "options_en": [
+        "2 and 3",
+        "1 and 3",
+        "1 and 4",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "La vanne d’échappement dose la sortie d’air et fixe ainsi la pression ; la soupape de décharge s’ouvre si l’écart de pression vers l’extérieur devient trop grand. La soupape de dépression agit dans l’autre sens : elle laisse entrer l’air quand la pression extérieure dépasse celle de la cabine. Le calculateur ne comprime rien : il commande l’actionneur de la vanne, et l’air vient du circuit pneumatique.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The outflow valve meters the outlet and so sets the pressure; the excess-pressure relief valve opens if the pressure difference to the outside becomes too great. The negative relief valve acts the other way: it lets air in when outside pressure exceeds cabin pressure. The controller compresses nothing: it commands the valve actuator, and the air comes from the pneumatic system.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C05",
+      "concept_title": "Le groupe de conditionnement et la température",
+      "level": 2,
+      "question": "L’annexe montre un groupe de conditionnement de type bootstrap en fonctionnement. En lequel des points P, Q, R et S l’air est-il le plus chaud ?\n\n![Annexe : trajet de l’air dans un groupe de conditionnement](/illustrations/quiz-pro-021-110-f3.svg)",
+      "question_en": "The appendix shows a bootstrap air-conditioning pack in operation. At which of the points P, Q, R and S is the air hottest?\n\n![Appendix: path of the air through an air-conditioning pack](/illustrations/en/quiz-pro-021-110-f3.svg)",
+      "options": [
+        "S",
+        "P",
+        "R",
+        "Q"
+      ],
+      "options_en": [
+        "S",
+        "P",
+        "R",
+        "Q"
+      ],
+      "correct_answer": "Q",
+      "explanation": "Le compresseur augmente la pression et la température : l’air est donc plus chaud à sa sortie, en Q, qu’à son entrée, en P. L’échangeur secondaire retire ensuite de la chaleur, d’où un air plus frais en R. La turbine le détend et lui prend du travail : S est le point le plus froid. Choisir P suppose que la température ne fait que baisser depuis le moteur et oublie la compression.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The compressor raises pressure and temperature: the air is therefore hotter at its outlet, at Q, than at its inlet, at P. The secondary exchanger then removes heat, hence cooler air at R. The turbine expands it and takes work from it: S is the coldest point. Choosing P assumes that temperature only falls after the engine and forgets the compression.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C05",
+      "concept_title": "Le groupe de conditionnement et la température",
+      "level": 2,
+      "question": "En croisière, un avion perd tous ses groupes de conditionnement. L’équipage descend et envisage d’ouvrir la vanne d’air dynamique (ram-air valve). Quel service rend-elle, et à quelle condition ?",
+      "question_en": "In the cruise, an aeroplane loses all its air-conditioning packs. The crew descends and considers opening the ram-air valve. What does it provide, and under what condition?",
+      "options": [
+        "Elle pressurise la cabine, à condition de garder une vitesse élevée",
+        "Elle ventile la cabine, une fois celle-ci à la pression extérieure",
+        "Elle refroidit les échangeurs des groupes, une fois l’avion à basse altitude",
+        "Elle ventile la cabine, à condition que celle-ci reste pressurisée"
+      ],
+      "options_en": [
+        "It pressurises the cabin, provided a high speed is kept",
+        "It ventilates the cabin, once the cabin is at outside pressure",
+        "It cools the pack heat exchangers, once the aeroplane is at low altitude",
+        "It ventilates the cabin, provided the cabin stays pressurised"
+      ],
+      "correct_answer": "Elle ventile la cabine, une fois celle-ci à la pression extérieure",
+      "explanation": "La vanne fait entrer directement l’air extérieur : elle renouvelle l’air quand les groupes sont perdus. La pression dynamique est bien trop faible pour gonfler la cabine, même à grande vitesse. Si la cabine restait pressurisée, l’air ne pourrait pas entrer, ou la cabine se viderait par la vanne. L’air dynamique qui refroidit les échangeurs suit un autre conduit.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The valve lets outside air in directly: it renews the air when the packs are lost. Ram pressure is far too low to inflate the cabin, even at high speed. If the cabin stayed pressurised, air could not come in, or the cabin would empty through the valve. The ram air that cools the heat exchangers follows another duct.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C05",
+      "concept_title": "Le groupe de conditionnement et la température",
+      "level": 2,
+      "question": "Les deux groupes d’un avion livrent un air à la même température. On demande 20 °C au poste, 22 °C en cabine avant et 25 °C en cabine arrière. Comment le système y parvient-il ?",
+      "question_en": "Both packs of an aeroplane deliver air at the same temperature. The demand is 20 °C on the flight deck, 22 °C in the forward cabin and 25 °C in the aft cabin. How does the system achieve this?",
+      "options": [
+        "Groupes réglés pour l’arrière ; air extérieur froid ajouté aux deux autres zones",
+        "Groupes réglés pour l’arrière ; débit d’air réduit dans les deux autres zones",
+        "Groupes réglés sur la moyenne ; air chaud ou air extérieur ajouté selon la zone",
+        "Groupes réglés pour le poste ; air prélevé chaud ajouté aux deux autres zones"
+      ],
+      "options_en": [
+        "Packs set for the aft cabin; cold outside air added to the other two zones",
+        "Packs set for the aft cabin; airflow reduced in the other two zones",
+        "Packs set for the average; hot air or outside air added according to the zone",
+        "Packs set for the flight deck; hot bleed air added to the other two zones"
+      ],
+      "correct_answer": "Groupes réglés pour le poste ; air prélevé chaud ajouté aux deux autres zones",
+      "explanation": "Les groupes suivent la demande la plus froide, ici le poste. Chaque autre zone reçoit ensuite un peu d’air prélevé chaud qui a contourné les groupes (hot trim air) : plus on en ajoute, plus la zone est chaude. Régler les groupes pour la zone la plus chaude obligerait à refroidir ailleurs, ce que le système ne sait pas faire en aval des groupes : l’air extérieur n’est pas à la pression de la cabine.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "The packs follow the coldest demand, here the flight deck. Every other zone then receives a little hot bleed air that has bypassed the packs (hot trim air): the more is added, the warmer the zone. Setting the packs for the warmest zone would require cooling elsewhere, which the system cannot do downstream of the packs: outside air is not at cabin pressure.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_110_C05",
+      "concept_title": "Le groupe de conditionnement et la température",
+      "level": 1,
+      "question": "Lors d’un long vol en croisière, l’air de la cabine devient très sec. Quelle en est la cause principale ?",
+      "question_en": "During a long cruise flight, the cabin air becomes very dry. What is the main cause?",
+      "options": [
+        "L’air extérieur, très froid, contient très peu de vapeur d’eau",
+        "Les filtres de recirculation retiennent la vapeur d’eau de la cabine",
+        "Le séparateur d’eau retire la vapeur produite par les passagers",
+        "La chaleur du compresseur des moteurs détruit la vapeur d’eau"
+      ],
+      "options_en": [
+        "The very cold outside air contains very little water vapour",
+        "The recirculation filters trap the water vapour of the cabin",
+        "The water separator removes the vapour produced by the passengers",
+        "The heat of the engine compressors destroys the water vapour"
+      ],
+      "correct_answer": "L’air extérieur, très froid, contient très peu de vapeur d’eau",
+      "explanation": "Vers −50 °C, l’air ne peut presque pas contenir de vapeur. Réchauffé, il en contient toujours aussi peu, donc son humidité relative s’effondre. Le séparateur d’eau travaille surtout à basse altitude, sur l’air neuf humide, et ne traite pas l’air expiré. Chauffer l’air ne détruit pas la vapeur. La recirculation garde au contraire une partie de l’humidité des occupants.\n\n![Schéma du trajet de l’air prélevé : moteur, prérefroidisseur, groupe de conditionnement, cabine, sortie](/illustrations/pro-021-110.svg)",
+      "explanation_en": "At around −50 °C, air can hold almost no vapour. Once heated, it still contains just as little, so its relative humidity collapses. The water separator works mostly at low altitude, on humid fresh air, and does not treat exhaled air. Heating air does not destroy vapour. Recirculation, on the contrary, retains part of the occupants’ humidity.\n\n![Diagram of the bleed-air path: engine, pre-cooler, air-conditioning pack, cabin, outlet](/illustrations/en/pro-021-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.06.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.06.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-110-f1.svg",
+      "alt": "Annexe : circuit d’air prélevé d’un biréacteur",
+      "alt_en": "Appendix: bleed-air system of a twin-engine jet",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "E1",
+            "type": "engine",
+            "at": [
+              0,
+              4
+            ],
+            "name": "Moteur 1",
+            "name_en": "Engine 1"
+          },
+          {
+            "id": "V1",
+            "type": "valve",
+            "at": [
+              0,
+              3
+            ],
+            "name": "Prélèvement 1",
+            "name_en": "Bleed 1",
+            "state": "open"
+          },
+          {
+            "id": "J1",
+            "type": "junction",
+            "at": [
+              0,
+              2
+            ]
+          },
+          {
+            "id": "P1",
+            "type": "pack",
+            "at": [
+              0,
+              1
+            ],
+            "name": "Groupe 1",
+            "name_en": "Pack 1"
+          },
+          {
+            "id": "X",
+            "type": "valve",
+            "at": [
+              2,
+              2
+            ],
+            "name": "Vanne d’isolement",
+            "name_en": "Isolation valve",
+            "state": "closed"
+          },
+          {
+            "id": "APU",
+            "type": "apu",
+            "at": [
+              1,
+              4
+            ],
+            "name": "APU",
+            "name_en": "APU",
+            "state": "off"
+          },
+          {
+            "id": "VA",
+            "type": "valve",
+            "at": [
+              1,
+              3
+            ],
+            "name": "Vanne APU",
+            "name_en": "APU valve",
+            "state": "closed"
+          },
+          {
+            "id": "J2",
+            "type": "junction",
+            "at": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "J3",
+            "type": "junction",
+            "at": [
+              3,
+              2
+            ]
+          },
+          {
+            "id": "GP",
+            "type": "external",
+            "at": [
+              3,
+              4
+            ],
+            "name": "Groupe de parc",
+            "name_en": "Ground supply",
+            "state": "off"
+          },
+          {
+            "id": "VG",
+            "type": "valve",
+            "at": [
+              3,
+              3
+            ],
+            "name": "Vanne de parc",
+            "name_en": "Ground valve",
+            "state": "closed"
+          },
+          {
+            "id": "J4",
+            "type": "junction",
+            "at": [
+              4,
+              2
+            ]
+          },
+          {
+            "id": "P2",
+            "type": "pack",
+            "at": [
+              4,
+              1
+            ],
+            "name": "Groupe 2",
+            "name_en": "Pack 2",
+            "state": "off"
+          },
+          {
+            "id": "V2",
+            "type": "valve",
+            "at": [
+              4,
+              3
+            ],
+            "name": "Prélèvement 2",
+            "name_en": "Bleed 2",
+            "state": "closed"
+          },
+          {
+            "id": "E2",
+            "type": "engine",
+            "at": [
+              4,
+              4
+            ],
+            "name": "Moteur 2",
+            "name_en": "Engine 2",
+            "state": "off"
+          }
+        ],
+        "links": [
+          {
+            "kind": "air",
+            "path": [
+              "E1",
+              "V1",
+              "J1",
+              "P1"
+            ]
+          },
+          {
+            "kind": "air",
+            "path": [
+              "J1",
+              "J2",
+              "X",
+              "J3",
+              "J4"
+            ],
+            "arrow": false
+          },
+          {
+            "kind": "air",
+            "path": [
+              "APU",
+              "VA",
+              "J2"
+            ]
+          },
+          {
+            "kind": "air",
+            "path": [
+              "GP",
+              "VG",
+              "J3"
+            ]
+          },
+          {
+            "kind": "air",
+            "path": [
+              "E2",
+              "V2",
+              "J4",
+              "P2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-110-f2.svg",
+      "alt": "Annexe : circuit d’air prélevé, vannes repérées par des lettres",
+      "alt_en": "Appendix: bleed-air system, valves identified by letters",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "E1",
+            "type": "engine",
+            "at": [
+              0,
+              4
+            ],
+            "name": "Moteur 1",
+            "name_en": "Engine 1"
+          },
+          {
+            "id": "V1",
+            "type": "valve",
+            "at": [
+              0,
+              3
+            ],
+            "name": "P",
+            "name_en": "P",
+            "state": "open"
+          },
+          {
+            "id": "J1",
+            "type": "junction",
+            "at": [
+              0,
+              2
+            ],
+            "name": "Z",
+            "name_en": "Z"
+          },
+          {
+            "id": "P1",
+            "type": "pack",
+            "at": [
+              0,
+              1
+            ],
+            "name": "Groupe 1",
+            "name_en": "Pack 1"
+          },
+          {
+            "id": "APU",
+            "type": "apu",
+            "at": [
+              1.5,
+              4
+            ],
+            "name": "APU",
+            "name_en": "APU"
+          },
+          {
+            "id": "VA",
+            "type": "valve",
+            "at": [
+              1.5,
+              3
+            ],
+            "name": "S",
+            "name_en": "S",
+            "state": "open"
+          },
+          {
+            "id": "J2",
+            "type": "junction",
+            "at": [
+              1.5,
+              2
+            ]
+          },
+          {
+            "id": "X",
+            "type": "valve",
+            "at": [
+              2.5,
+              2
+            ],
+            "name": "Q",
+            "name_en": "Q",
+            "state": "open"
+          },
+          {
+            "id": "J4",
+            "type": "junction",
+            "at": [
+              4,
+              2
+            ]
+          },
+          {
+            "id": "P2",
+            "type": "pack",
+            "at": [
+              4,
+              1
+            ],
+            "name": "Groupe 2",
+            "name_en": "Pack 2"
+          },
+          {
+            "id": "V2",
+            "type": "valve",
+            "at": [
+              4,
+              3
+            ],
+            "name": "R",
+            "name_en": "R",
+            "state": "open"
+          },
+          {
+            "id": "E2",
+            "type": "engine",
+            "at": [
+              4,
+              4
+            ],
+            "name": "Moteur 2",
+            "name_en": "Engine 2"
+          }
+        ],
+        "links": [
+          {
+            "kind": "air",
+            "path": [
+              "E1",
+              "V1",
+              "J1",
+              "P1"
+            ]
+          },
+          {
+            "kind": "air",
+            "path": [
+              "J1",
+              "J2",
+              "X",
+              "J4"
+            ],
+            "arrow": false
+          },
+          {
+            "kind": "air",
+            "path": [
+              "APU",
+              "VA",
+              "J2"
+            ]
+          },
+          {
+            "kind": "air",
+            "path": [
+              "E2",
+              "V2",
+              "J4",
+              "P2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-110-f3.svg",
+      "alt": "Annexe : trajet de l’air dans un groupe de conditionnement",
+      "alt_en": "Appendix: path of the air through an air-conditioning pack",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "IN",
+            "type": "manifold",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Air prélevé",
+            "name_en": "Bleed air"
+          },
+          {
+            "id": "H1",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Échangeur primaire",
+            "name_en": "Primary exchanger"
+          },
+          {
+            "id": "A",
+            "type": "junction",
+            "at": [
+              2.5,
+              0
+            ],
+            "name": "P",
+            "name_en": "P"
+          },
+          {
+            "id": "CP",
+            "type": "box",
+            "at": [
+              3.5,
+              0
+            ],
+            "name": "Compresseur",
+            "name_en": "Compressor"
+          },
+          {
+            "id": "B",
+            "type": "junction",
+            "at": [
+              3.5,
+              1
+            ],
+            "name": "Q",
+            "name_en": "Q"
+          },
+          {
+            "id": "H2",
+            "type": "box",
+            "at": [
+              3.5,
+              2
+            ],
+            "name": "Échangeur secondaire",
+            "name_en": "Secondary exchanger"
+          },
+          {
+            "id": "CC",
+            "type": "junction",
+            "at": [
+              2.5,
+              2
+            ],
+            "name": "R",
+            "name_en": "R"
+          },
+          {
+            "id": "T",
+            "type": "box",
+            "at": [
+              1.5,
+              2
+            ],
+            "name": "Turbine",
+            "name_en": "Turbine"
+          },
+          {
+            "id": "D",
+            "type": "junction",
+            "at": [
+              0.5,
+              2
+            ],
+            "name": "S",
+            "name_en": "S"
+          },
+          {
+            "id": "S",
+            "type": "box",
+            "at": [
+              0.5,
+              3
+            ],
+            "name": "Séparateur d’eau",
+            "name_en": "Water separator"
+          },
+          {
+            "id": "CA",
+            "type": "user",
+            "at": [
+              2.5,
+              3
+            ],
+            "name": "Cabine",
+            "name_en": "Cabin"
+          }
+        ],
+        "links": [
+          {
+            "kind": "air",
+            "path": [
+              "IN",
+              "H1",
+              "A",
+              "CP",
+              "B",
+              "H2",
+              "CC",
+              "T",
+              "D",
+              "S",
+              "CA"
+            ]
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "T",
+              "CP"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

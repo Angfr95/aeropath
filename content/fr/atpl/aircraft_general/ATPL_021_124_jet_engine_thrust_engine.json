@@ -1,0 +1,1753 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_124",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Réacteur : poussée, types de moteurs, rendements et entrée d’air",
+    "chapter_title_en": "Jet engine: thrust, engine types, efficiencies and air inlet",
+    "learning_objective": "Calculer une poussée et un taux de dilution, suivre la pression, la température et la vitesse du gaz, et comprendre ce que l’air subit dans l’entrée d’air.",
+    "learning_objective_en": "Calculate a thrust and a bypass ratio, follow the pressure, temperature and velocity of the gas, and understand what happens to the air in the inlet.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 24,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-124.svg",
+      "alt": "Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire",
+      "alt_en": "Section of a two-spool turbofan, with the primary and secondary flows",
+      "title": "Un moteur double flux en coupe",
+      "title_en": "A turbofan in section",
+      "subtitle": "Deux flux, deux corps, une poussée",
+      "subtitle_en": "Two flows, two spools, one thrust"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_124_C01",
+      "title": "La poussée et sa formule",
+      "title_en": "Thrust and its formula",
+      "content": "![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)\n\nPour régler ou comparer des moteurs, il faut savoir de quoi la poussée dépend : d’une masse d’air et du changement de vitesse qu’on lui donne.\n\n### D’où vient la force\nUn réacteur aspire de l’air, le comprime, le chauffe et le rejette plus vite vers l’arrière. Pour accélérer cet air, il exerce une force sur lui ; l’air exerce sur le moteur la force **égale et opposée**. C’est la **poussée**. Le jet ne « s’appuie » pas sur l’air situé derrière : la force naît **dans** le moteur.\n\n### La formule simple\n**poussée (N) = débit d’air (kg/s) × (vitesse du jet − vitesse propre) (m/s)**\n\nOn néglige le débit de carburant, d’environ 2 % du débit d’air. Exemple : 100 kg/s, jet à 520 m/s, avion à 220 m/s : 100 × (520 − 220) = 30 000 N, soit 30 kN.\n\n- **Poussée brute** (gross thrust) : débit d’air × vitesse du jet. Avion arrêté, la vitesse propre est nulle : la poussée brute est toute la poussée.\n- **Poussée nette** (net thrust) : en vol, on retranche ce que l’air avait déjà.\n\n### La poussée de pression\nTant que les gaz se détendent jusqu’à la pression ambiante, la formule suffit. À forte puissance, la tuyère peut être **amorcée** (choked) : les gaz y atteignent la vitesse du son et sortent avec une pression encore **supérieure** à la pression ambiante. Cet excès pousse sur la section de sortie :\n\n**poussée de pression = (pression de sortie − pression ambiante) × section de sortie**\n\nExemple : 45 kPa à la sortie, 25 kPa dehors, 0,40 m² : 20 000 × 0,40 = 8 000 N. Avec l’exemple précédent, le total est de 38 kN. Piège : c’est l’**écart** de pression qui compte, pas la pression de sortie.\n\n### Et la vitesse de l’avion ?\nQuand l’avion accélère, deux effets s’opposent :\n- l’écart entre jet et avion **diminue** ;\n- l’air arrive plus vite et plus comprimé : le **débit d’air augmente**.\n\nDans tout le domaine subsonique, on considère donc la poussée comme **à peu près constante**. C’est l’approximation du programme. Elle convient au turboréacteur simple flux ; avec une grande soufflante, la poussée baisse nettement pendant l’accélération au décollage.\n\n**À retenir**\n\n- Poussée = débit d’air × écart de vitesse, plus la poussée de pression si la tuyère est amorcée.\n- Vitesse de l’avion : à retrancher. Poussée subsonique : à peu près constante.",
+      "content_en": "![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)\n\nTo set or compare engines, you must know what thrust depends on: a mass of air and the change of speed given to it.\n\n### Where the force comes from\nA jet engine takes in air, compresses it, heats it and ejects it faster to the rear. To accelerate this air, it exerts a force on it; the air exerts the **equal and opposite** force on the engine. This is **thrust**. The jet does not “push” against the air behind: the force arises **inside** the engine.\n\n### The simple formula\n**thrust (N) = air mass flow (kg/s) × (jet velocity − true airspeed) (m/s)**\n\nFuel flow, about 2 % of the air mass flow, is ignored. Example: 100 kg/s, jet at 520 m/s, aeroplane at 220 m/s: 100 × (520 − 220) = 30,000 N, or 30 kN.\n\n- **Gross thrust**: air mass flow × jet velocity. With the aeroplane at rest, the true airspeed is zero: gross thrust is the whole thrust.\n- **Net thrust**: in flight, what the air already had is subtracted.\n\n### Pressure thrust\nAs long as the gases expand down to ambient pressure, the formula is enough. At high power, the nozzle may be **choked**: the gases reach the speed of sound in it and leave at a pressure still **above** ambient. This excess pushes on the exit area:\n\n**pressure thrust = (exit pressure − ambient pressure) × exit area**\n\nExample: 45 kPa at the exit, 25 kPa outside, 0.40 m²: 20,000 × 0.40 = 8,000 N. With the previous example, the total is 38 kN. Trap: it is the pressure **difference** that counts, not the exit pressure.\n\n### What about aeroplane speed?\nWhen the aeroplane accelerates, two effects oppose each other:\n- the difference between jet and aeroplane speed **decreases**;\n- the air arrives faster and more compressed: the **air mass flow increases**.\n\nOver the whole subsonic range, thrust is therefore considered **approximately constant**. This is the approximation in the syllabus. It suits the straight jet; with a large fan, thrust falls noticeably during the take-off acceleration.\n\n**Remember**\n\n- Thrust = air mass flow × speed difference, plus pressure thrust if the nozzle is choked.\n- Aeroplane speed: to be subtracted. Subsonic thrust: approximately constant.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.01.01.01",
+        "021.11.01.01.02",
+        "021.11.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.01.01, 021.11.01.01.02, 021.11.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_124_C02",
+      "title": "Le trajet du gaz : pression, température, vitesse",
+      "title_en": "The gas path: pressure, temperature, velocity",
+      "content": "Les limites et les instruments du moteur (EPR, EGT) correspondent à des endroits précis du trajet du gaz. Il faut donc savoir ce qui monte et ce qui baisse, étage par étage.\n\n### Cinq organes\n**Entrée d’air, compresseur, chambre de combustion, turbine, tuyère** (sortie). La turbine prend de l’énergie aux gaz et fait tourner le compresseur par un arbre.\n\nUn **corps** (spool) est l’ensemble compresseur, arbre et turbine qui tourne d’un bloc. Un moteur a un, deux ou trois corps. À deux corps, la turbine haute pression (HP), la plus proche de la chambre, entraîne le compresseur HP ; la turbine basse pression (BP) entraîne la soufflante et le compresseur BP, par un arbre passé à l’intérieur du premier. Aucune liaison mécanique entre les deux corps.\n\n### Le tableau à connaître\nFonctionnement normal, avion en croisière :\n\n| Organe | Pression statique | Température | Vitesse axiale |\n|---|---|---|---|\n| Entrée d’air | monte | monte | baisse |\n| Compresseur | **monte beaucoup** | monte | presque constante |\n| Diffuseur, avant la chambre | monte encore un peu : **maximum** | monte peu | baisse |\n| Chambre de combustion | **presque constante**, légère baisse | **monte beaucoup** : maximum | monte |\n| Turbine | baisse | baisse | presque constante |\n| Tuyère | baisse jusqu’à l’ambiante, ou reste un peu au-dessus | baisse | **monte beaucoup** |\n\nPourquoi ? Comprimer un gaz l’échauffe, le détendre le refroidit. La chambre est ouverte aux deux bouts : le gaz chauffé se dilate et accélère au lieu de monter en pression, au contraire du moteur à pistons.\n\n### Le cycle\nSur un diagramme **pression-volume**, l’air parcourt quatre étapes, celles du **cycle de Brayton** (figure) :\n1. **Compression** : le volume diminue, la pression monte.\n2. **Combustion** à pression constante : trait horizontal, le volume augmente.\n3. **Détente** dans la turbine puis la tuyère : la pression baisse.\n4. **Refroidissement** dans l’atmosphère, à pression ambiante.\n\nLes quatre étapes se font **en même temps**, à des endroits différents : la poussée est continue.\n\n### Trois vitesses à ne pas confondre\n- **Vitesse absolue** : celle de l’air vue du carter, qui est fixe.\n- **Vitesse axiale** : sa composante parallèle à l’axe du moteur ; elle fait avancer l’air d’un étage à l’autre.\n- **Vitesse tangentielle** (circonférentielle) : sa composante dans le sens de la rotation.\n\nLes deux composantes sont perpendiculaires : **absolue² = axiale² + tangentielle²**. Exemple : 120 m/s axiale et 90 m/s tangentielle donnent √(14 400 + 8 100) = 150 m/s, et non 210. Une aube de rotor, elle, n’a qu’une vitesse tangentielle, d’autant plus grande qu’on s’éloigne de l’axe.\n\n**À retenir**\n\n- Pression maximale à l’entrée de la chambre ; température maximale dans la chambre ; vitesse axiale maximale dans la tuyère.\n- Combustion à pression presque constante.\n\n![Cycle de Brayton : pression et volume de l’air](/illustrations/pro-021-124-f1.svg)",
+      "content_en": "Engine limits and instruments (EPR, EGT) correspond to precise places along the gas path. You must therefore know what rises and what falls, stage by stage.\n\n### Five components\n**Inlet, compressor, combustion chamber, turbine, outlet** (propelling nozzle). The turbine takes energy from the gases and drives the compressor through a shaft.\n\nA **spool** is the assembly of compressor, shaft and turbine that rotates as one piece. An engine has one, two or three spools. With two spools, the high-pressure (HP) turbine, the closest to the chamber, drives the HP compressor; the low-pressure (LP) turbine drives the fan and the LP compressor, through a shaft running inside the first one. There is no mechanical link between the two spools.\n\n### The table to know\nNormal operation, aeroplane in cruise:\n\n| Component | Static pressure | Temperature | Axial velocity |\n|---|---|---|---|\n| Inlet | rises | rises | falls |\n| Compressor | **rises a lot** | rises | almost constant |\n| Diffuser, before the chamber | rises a little more: **maximum** | rises slightly | falls |\n| Combustion chamber | **almost constant**, slight fall | **rises a lot**: maximum | rises |\n| Turbine | falls | falls | almost constant |\n| Nozzle | falls to ambient, or stays slightly above it | falls | **rises a lot** |\n\nWhy? Compressing a gas heats it, expanding it cools it. The chamber is open at both ends: the heated gas expands and accelerates instead of rising in pressure, unlike in a piston engine.\n\n### The cycle\nOn a **pressure-volume** diagram, the air goes through four steps, those of the **Brayton cycle** (figure):\n1. **Compression**: volume decreases, pressure rises.\n2. **Combustion** at constant pressure: a horizontal line, volume increases.\n3. **Expansion** in the turbine, then the nozzle: pressure falls.\n4. **Cooling** in the atmosphere, at ambient pressure.\n\nThe four steps take place **at the same time**, in different places: thrust is continuous.\n\n### Three velocities not to confuse\n- **Absolute velocity**: that of the air seen from the casing, which is fixed.\n- **Axial velocity**: its component parallel to the engine axis; it moves the air from one stage to the next.\n- **Tangential velocity** (circumferential): its component in the direction of rotation.\n\nThe two components are perpendicular: **absolute² = axial² + tangential²**. Example: 120 m/s axial and 90 m/s tangential give √(14,400 + 8,100) = 150 m/s, not 210. A rotor blade itself has only a tangential velocity, which is greater the further one is from the axis.\n\n**Remember**\n\n- Maximum pressure at the chamber inlet; maximum temperature in the chamber; maximum axial velocity in the nozzle.\n- Combustion at almost constant pressure.\n\n![Brayton cycle: pressure and volume of the air](/illustrations/en/pro-021-124-f1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.01.02.01",
+        "021.11.01.02.02",
+        "021.11.01.02.03",
+        "021.11.01.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.01, 021.11.01.02.02, 021.11.01.02.03, 021.11.01.02.05"
+    },
+    {
+      "concept_id": "ATPL_021_124_C03",
+      "title": "Simple flux, double flux, turbopropulseur",
+      "title_en": "Straight jet, turbofan, turboprop",
+      "content": "Tous ces moteurs ont le même cœur. Ils diffèrent par ce qu’ils font de l’énergie des gaz, et cela décide de l’altitude et de la vitesse où l’avion est économique.\n\n### Trois types\n- **Turboréacteur simple flux** (straight jet, turbojet) : tout l’air traverse la chambre. La turbine ne prend que l’énergie nécessaire au compresseur ; le reste accélère le jet. Petite masse d’air, **très grande vitesse**.\n- **Turboréacteur double flux** (turbofan) : une **soufflante** pousse une grande masse d’air. Le **flux primaire** traverse le cœur du moteur ; le **flux secondaire** le contourne et sort froid, un peu accéléré.\n- **Turbopropulseur** (turboprop) : la turbine prend presque toute l’énergie pour l’**hélice**, à travers un **réducteur**. Le jet ne fournit qu’un petit complément. Très grande masse d’air, faible accélération.\n\n### Le taux de dilution\n**taux de dilution (bypass ratio) = débit secondaire ÷ débit primaire**\n\nExemple : 330 kg/s en tout, dont 30 dans le cœur. Le flux secondaire est de 300 kg/s, le taux de 300 ÷ 30 = 10. Pièges :\n- diviser par le débit **total** ;\n- oublier qu’un taux de 10 fait **11 parts** : flux primaire = 330 ÷ 11 = 30 kg/s.\n\nChaque flux a sa poussée. Avec un avion à 250 m/s, un jet chaud à 450 m/s et un jet froid à 320 m/s : 30 × 200 + 300 × 70 = 27 000 N, dont 21 000 pour le flux froid. À grand taux de dilution, la soufflante donne la plus grande part de la poussée.\n\n### La puissance du turbopropulseur\nOn la mesure en chevaux (hp) ou en kilowatts, pas en newtons. Au total :\n\n**puissance équivalente (equivalent horsepower) = puissance sur l’arbre (shaft horsepower) + puissance de la poussée du jet (thrust horsepower)**\n\nLa seconde vaut poussée × vitesse propre. Avec des livres (lbf) et des nœuds, on divise par 325 pour avoir des chevaux. Exemple : 1 500 hp sur l’arbre et 130 lbf de jet à 250 kt : 1 500 + 130 × 250 ÷ 325 = 1 600 hp. On n’ajoute jamais directement des livres à des chevaux.\n\n### La turbine libre\nSur un turbopropulseur à arbre unique, l’hélice, le compresseur et la turbine sont liés. Avec une **turbine libre** (free turbine, free-power turbine), la turbine de l’hélice n’a **aucun lien mécanique** avec le compresseur : elle est seulement entraînée par les gaz qui sortent du **générateur de gaz** (compresseur, chambre et sa turbine). D’où :\n- le régime de l’hélice se choisit indépendamment de celui du générateur de gaz ;\n- le démarreur n’entraîne pas l’hélice, donc il force moins ;\n- l’hélice peut rester freinée au sol, moteur en marche, si le manuel l’autorise.\n\n**À retenir**\n\n- Taux de dilution : secondaire sur primaire.\n- Turbopropulseur : l’essentiel par l’hélice, un peu par le jet.\n- Turbine libre : liaison par les gaz, pas par un arbre.",
+      "content_en": "All these engines have the same core. They differ in what they do with the energy of the gases, and that decides at which altitude and speed the aeroplane is economical.\n\n### Three types\n- **Straight jet** (turbojet): all the air goes through the chamber. The turbine takes only the energy the compressor needs; the rest accelerates the jet. Small mass of air, **very high velocity**.\n- **Turbofan**: a **fan** pushes a large mass of air. The **primary flow** goes through the engine core; the **secondary flow** bypasses it and leaves cold, slightly accelerated.\n- **Turboprop**: the turbine takes almost all the energy for the **propeller**, through a **reduction gear**. The jet provides only a small extra. Very large mass of air, small acceleration.\n\n### Bypass ratio\n**bypass ratio = secondary mass flow ÷ primary mass flow**\n\nExample: 330 kg/s in all, of which 30 in the core. The secondary flow is 300 kg/s, the ratio 300 ÷ 30 = 10. Traps:\n- dividing by the **total** flow;\n- forgetting that a ratio of 10 makes **11 parts**: primary flow = 330 ÷ 11 = 30 kg/s.\n\nEach flow has its own thrust. With an aeroplane at 250 m/s, a hot jet at 450 m/s and a cold jet at 320 m/s: 30 × 200 + 300 × 70 = 27,000 N, of which 21,000 comes from the cold flow. At a high bypass ratio, the fan gives most of the thrust.\n\n### Turboprop power\nIt is measured in horsepower (hp) or kilowatts, not in newtons. In total:\n\n**equivalent horsepower = shaft horsepower + thrust horsepower (from the jet)**\n\nThe latter is thrust × true airspeed. With pounds (lbf) and knots, divide by 325 to obtain horsepower. Example: 1,500 hp on the shaft and 130 lbf of jet thrust at 250 kt: 1,500 + 130 × 250 ÷ 325 = 1,600 hp. Pounds are never added directly to horsepower.\n\n### The free turbine\nOn a single-shaft turboprop, the propeller, the compressor and the turbine are linked. With a **free turbine** (free-power turbine), the propeller turbine has **no mechanical link** with the compressor: it is driven only by the gases leaving the **gas generator** (compressor, chamber and its turbine). Hence:\n- propeller speed is chosen independently of gas generator speed;\n- the starter does not turn the propeller, so it works less hard;\n- the propeller may stay braked on the ground with the engine running, if the manual allows it.\n\n**Remember**\n\n- Bypass ratio: secondary over primary.\n- Turboprop: mostly through the propeller, a little through the jet.\n- Free turbine: linked by the gases, not by a shaft.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.01.02.04",
+        "021.11.01.02.06",
+        "021.11.01.02.07",
+        "021.11.01.02.08",
+        "021.11.01.02.09",
+        "021.11.01.02.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.04, 021.11.01.02.06, 021.11.01.02.07, 021.11.01.02.08, 021.11.01.02.09, 021.11.01.02.10"
+    },
+    {
+      "concept_id": "ATPL_021_124_C04",
+      "title": "Rendements et consommation spécifique",
+      "title_en": "Efficiencies and specific fuel consumption",
+      "content": "Deux moteurs de même poussée ne brûlent pas la même quantité de carburant. Le gaspillage a deux origines : dans le moteur, et dans le sillage.\n\n### Du carburant à l’avion\n- **Rendement thermique** (thermal efficiency) : énergie cinétique donnée aux gaz ÷ énergie du carburant. Il juge le **moteur** comme machine à chaleur.\n- **Puissance propulsive** (propulsive power) : **poussée × vitesse propre**. C’est ce qui sert vraiment à l’avion.\n- **Rendement propulsif** (propulsive efficiency) : puissance propulsive ÷ puissance cinétique donnée aux gaz. Il juge l’usage du **jet** : l’énergie qui reste dans l’air agité derrière l’avion est perdue.\n- **Rendement total** (total efficiency) : puissance propulsive ÷ énergie du carburant. **Total = thermique × propulsif.**\n\nExemple : 0,40 × 0,75 = 0,30. Trente pour cent de l’énergie du carburant fait avancer l’avion.\n\n### Augmenter le rendement thermique\nUn **taux de compression** plus élevé augmente le rendement thermique. Le même apport de chaleur se fait à une pression plus forte ; les gaz ont une détente plus longue, donc rendent plus de travail et sortent moins chauds. Les limites sont la température de l’air en sortie de compresseur et celle que supporte la turbine.\n\n### Augmenter le rendement propulsif\n**rendement propulsif = 2 × vitesse propre ÷ (vitesse propre + vitesse du jet)**\n\nExemple : avion à 240 m/s, jet à 400 m/s : 480 ÷ 640 = 75 %. Moins le jet dépasse l’avion, meilleur est le rendement. Mais avec une vitesse de jet égale à celle de l’avion, il n’y aurait plus de poussée : on accélère donc **peu** une **grande** masse d’air.\n\nSelon la vitesse de l’avion :\n- **Turbopropulseur** : le meilleur aux vitesses modérées. Au-dessus de Mach 0,6 environ, l’extrémité des pales approche la vitesse du son et le rendement **s’effondre**.\n- **Double flux à grand taux de dilution** : dépasse le turbopropulseur ensuite ; le meilleur vers Mach 0,8. À petit taux de dilution, il se rapproche du simple flux.\n- **Simple flux** : le plus faible en subsonique, mais il **continue de monter** et devient intéressant en supersonique.\n\n### La consommation spécifique\nLa **consommation spécifique** (specific fuel consumption, SFC) rapporte le débit de carburant à ce que le moteur fournit :\n- **turboréacteur**, simple ou double flux : par unité de **poussée**, en kg par kN et par heure ;\n- **turbopropulseur** : par unité de **puissance**, en kg par kW et par heure.\n\nExemple : 2 400 kg/h pour 40 kN donnent 60 kg/(kN·h). Plus elle est basse, plus le moteur est économe.\n\n**À retenir**\n\n- Thermique : dans le moteur. Propulsif : dans le jet. Total : le produit des deux.\n- Taux de compression plus fort : meilleur rendement thermique.\n- SFC par unité de poussée (réacteur) ou de puissance (turbopropulseur).",
+      "content_en": "Two engines of equal thrust do not burn the same amount of fuel. The waste has two origins: inside the engine, and in the wake.\n\n### From fuel to aeroplane\n- **Thermal efficiency**: kinetic energy given to the gases ÷ energy of the fuel. It judges the **engine** as a heat machine.\n- **Propulsive power**: **thrust × true airspeed**. It is what is really useful to the aeroplane.\n- **Propulsive efficiency**: propulsive power ÷ kinetic power given to the gases. It judges the use of the **jet**: the energy left in the disturbed air behind the aeroplane is lost.\n- **Total efficiency**: propulsive power ÷ energy of the fuel. **Total = thermal × propulsive.**\n\nExample: 0.40 × 0.75 = 0.30. Thirty per cent of the fuel energy moves the aeroplane.\n\n### Raising thermal efficiency\nA higher **compressor pressure ratio** raises thermal efficiency. The same heat is added at a higher pressure; the gases have a longer expansion, so they give more work and leave less hot. The limits are the air temperature at the compressor outlet and the temperature the turbine can withstand.\n\n### Raising propulsive efficiency\n**propulsive efficiency = 2 × true airspeed ÷ (true airspeed + jet velocity)**\n\nExample: aeroplane at 240 m/s, jet at 400 m/s: 480 ÷ 640 = 75 %. The less the jet exceeds the aeroplane speed, the better the efficiency. But with a jet velocity equal to that of the aeroplane, there would be no thrust: a **large** mass of air is therefore accelerated **slightly**.\n\nAccording to aeroplane speed:\n- **Turboprop**: the best at moderate speeds. Above about Mach 0.6, the blade tips approach the speed of sound and efficiency **collapses**.\n- **High-bypass turbofan**: overtakes the turboprop beyond that; the best around Mach 0.8. At a low bypass ratio, it comes closer to the straight jet.\n- **Straight jet**: the lowest in subsonic flight, but it **keeps rising** and becomes attractive in supersonic flight.\n\n### Specific fuel consumption\n**Specific fuel consumption** (SFC) relates fuel flow to what the engine delivers:\n- **turbojet**, straight jet or turbofan: per unit of **thrust**, in kg per kN and per hour;\n- **turboprop**: per unit of **power**, in kg per kW and per hour.\n\nExample: 2,400 kg/h for 40 kN give 60 kg/(kN·h). The lower it is, the more economical the engine.\n\n**Remember**\n\n- Thermal: inside the engine. Propulsive: in the jet. Total: the product of both.\n- Higher pressure ratio: better thermal efficiency.\n- SFC per unit of thrust (jet) or of power (turboprop).",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.01.02.04",
+        "021.11.01.02.11",
+        "021.11.01.02.12",
+        "021.11.01.02.13",
+        "021.11.01.02.14"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.04, 021.11.01.02.11, 021.11.01.02.12, 021.11.01.02.13, 021.11.01.02.14"
+    },
+    {
+      "concept_id": "ATPL_021_124_C05",
+      "title": "L’entrée d’air subsonique",
+      "title_en": "The subsonic air inlet",
+      "content": "Le compresseur réclame le même air calme au parking et à Mach 0,8. C’est l’entrée d’air qui fait l’adaptation.\n\n### Ses fonctions\n- Fournir au moteur **tout le débit d’air** dont il a besoin, à toutes les vitesses.\n- Livrer un écoulement **régulier**, sans tourbillon, à une vitesse d’environ **Mach 0,5** à l’entrée du compresseur, même si l’avion vole à Mach 0,85.\n- Transformer la vitesse de l’avion en **pression**, avec peu de pertes : cette compression gratuite aide le compresseur.\n- Ajouter le moins de traînée possible.\n\n### Sa forme\nL’entrée d’air **de type Pitot** (pitot-type) est un conduit court, ouvert vers l’avant :\n- des **lèvres épaisses et arrondies**, que l’air contourne sans décoller, même quand il arrive de côté ;\n- puis un conduit **divergent**, dont la section augmente vers le compresseur. En subsonique, un conduit qui s’élargit **ralentit** l’air et fait **monter sa pression statique**.\n\n### Ce que devient l’air\n\n| | Avion arrêté, forte poussée | Croisière rapide |\n|---|---|---|\n| D’où vient l’air | de tout autour, même des côtés | de face |\n| Vitesse | part de zéro et **augmente** jusqu’au compresseur | **diminue**, déjà devant l’entrée d’air puis dans le conduit |\n| Pression statique | **au-dessous** de l’ambiante | **au-dessus** de l’ambiante |\n| Température statique | **au-dessous** de l’ambiante | **au-dessus** de l’ambiante |\n\nEntre les deux, à faible vitesse, il existe un point où l’air arrive juste à la vitesse demandée : pression et température changent peu.\n\nÀ l’arrêt, le moteur **aspire**. L’air accéléré se détend et se refroidit de plusieurs degrés. C’est pourquoi une entrée d’air peut **givrer au sol par température positive**, dans un air humide. Dans les deux cas, l’entrée d’air n’ajoute pas d’énergie : elle échange de la vitesse contre de la pression, ou l’inverse.\n\n**À retenir**\n\n- Lèvres arrondies, conduit divergent, environ Mach 0,5 devant le compresseur.\n- À l’arrêt : vitesse en hausse, pression et température en baisse. En croisière : l’inverse.",
+      "content_en": "The compressor demands the same smooth air on the stand and at Mach 0.8. The air inlet makes the adaptation.\n\n### Its functions\n- Supply the engine with **all the air mass flow** it needs, at all speeds.\n- Deliver a **uniform** flow, free of eddies, at about **Mach 0.5** at the compressor inlet, even if the aeroplane flies at Mach 0.85.\n- Turn the speed of the aeroplane into **pressure**, with small losses: this free compression helps the compressor.\n- Add as little drag as possible.\n\n### Its shape\nThe **pitot-type** inlet is a short duct, open to the front:\n- **thick, rounded lips**, which the air follows without separating, even when it arrives from the side;\n- then a **divergent** duct, whose area increases towards the compressor. In subsonic flow, a widening duct **slows** the air and **raises its static pressure**.\n\n### What happens to the air\n\n| | Aeroplane at rest, high thrust | Fast cruise |\n|---|---|---|\n| Where the air comes from | from all around, even the sides | from ahead |\n| Velocity | starts from zero and **increases** up to the compressor | **decreases**, already ahead of the inlet, then in the duct |\n| Static pressure | **below** ambient | **above** ambient |\n| Static temperature | **below** ambient | **above** ambient |\n\nIn between, at low speed, there is a point where the air arrives exactly at the required velocity: pressure and temperature change little.\n\nAt rest, the engine **sucks**. The accelerated air expands and cools by several degrees. That is why an inlet can **ice up on the ground at a temperature above zero**, in moist air. In both cases, the inlet adds no energy: it trades velocity for pressure, or the reverse.\n\n**Remember**\n\n- Rounded lips, divergent duct, about Mach 0.5 ahead of the compressor.\n- At rest: velocity up, pressure and temperature down. In cruise: the reverse.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.02.01.01",
+        "021.11.02.01.02",
+        "021.11.02.01.03",
+        "021.11.02.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.01, 021.11.02.01.02, 021.11.02.01.03, 021.11.02.01.04"
+    },
+    {
+      "concept_id": "ATPL_021_124_C06",
+      "title": "Entrée d’air : ce qui la met en danger",
+      "title_en": "Air inlet: what endangers it",
+      "content": "Presque tous les dangers de l’entrée d’air mènent au même résultat : un écoulement irrégulier devant le compresseur, qui peut **décrocher** (l’air décolle de ses aubes), puis pomper. Le chapitre suivant décrit ces deux phénomènes.\n\n| Problème | Causes | Dangers |\n|---|---|---|\n| **Décollement de l’air** (airflow separation) | fort **vent de travers** à l’arrêt et forte poussée ; grand angle d’attaque ; dérapage | l’air décolle de la lèvre ; écoulement déformé, pompage |\n| **Givrage** (inlet icing) | air humide, gouttes ou brouillard, température proche de zéro ou un peu positive | section réduite, écoulement déformé, prise d’EPR bouchée ; un bloc qui se détache **frappe la soufflante** |\n| **Dommages** (inlet damage) | choc d’un véhicule au sol, impact d’oiseau, panneau acoustique décollé | lèvre bosselée : tourbillons, vibrations, morceaux avalés |\n| **Corps étrangers** (foreign object damage, FOD) | gravillons, outils, glace, oiseaux ; **tourbillon** entre le sol et une entrée d’air basse ; inversion de poussée à basse vitesse | aubes ébréchées ou rompues, déséquilibre, perte de poussée |\n| **Forte turbulence** en vol | angle et vitesse de l’air qui changent sans cesse | pompage, extinction de la flamme |\n\n### Se protéger\n- **Vent de travers** : afficher une poussée modérée, laisser rouler l’avion, puis avancer les manettes jusqu’à la poussée de décollage. La vitesse redresse l’écoulement.\n- **Givrage** : mettre l’antigivrage **avant** l’accumulation, sur la base de l’humidité visible et de la température, selon le manuel. Le mettre tard envoie la glace dans le moteur.\n- **Corps étrangers** : inspection avant vol, faible poussée sur sol sale, inversion arrêtée à la vitesse prévue. Une personne aussi peut être aspirée : zone interdite devant un moteur qui tourne.\n- **Turbulence** : vitesse de pénétration en turbulence, manettes peu déplacées, allumage continu si le manuel le demande.\n\n**À retenir**\n\n- Écoulement déformé : risque de décrochage et de pompage du compresseur.\n- La glace blesse deux fois : elle gêne l’air, puis elle frappe les aubes.",
+      "content_en": "Almost all inlet dangers lead to the same result: an uneven flow ahead of the compressor, which may **stall** (the air separates from its blades), then surge. The next chapter describes both phenomena.\n\n| Problem | Causes | Dangers |\n|---|---|---|\n| **Airflow separation** | strong **crosswind** at rest with high thrust; high angle of attack; sideslip | the air separates from the lip; distorted flow, surge |\n| **Inlet icing** | moist air, droplets or fog, temperature near zero or slightly above | reduced area, distorted flow, blocked EPR probe; a piece breaking off **strikes the fan** |\n| **Inlet damage** | impact of a ground vehicle, bird strike, loose acoustic panel | dented lip: eddies, vibration, ingested pieces |\n| **Foreign object damage** (FOD) | gravel, tools, ice, birds; **vortex** between the ground and a low inlet; reverse thrust at low speed | nicked or broken blades, imbalance, loss of thrust |\n| **Heavy turbulence** in flight | angle and velocity of the air changing constantly | surge, flame-out |\n\n### Protection\n- **Crosswind**: set moderate thrust, let the aeroplane roll, then advance the levers to take-off thrust. Forward speed straightens the flow.\n- **Icing**: select anti-ice **before** ice builds up, on the basis of visible moisture and temperature, as in the manual. Selecting it late sends the ice into the engine.\n- **Foreign objects**: pre-flight inspection, low thrust on dirty surfaces, reverse cancelled at the stated speed. A person can also be sucked in: keep out of the area ahead of a running engine.\n- **Turbulence**: turbulence penetration speed, small lever movements, continuous ignition if the manual requires it.\n\n**Remember**\n\n- Distorted flow: risk of compressor stall and surge.\n- Ice harms twice: it disturbs the air, then it strikes the blades.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.11.02.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_124_C01",
+      "concept_title": "La poussée et sa formule",
+      "level": 2,
+      "question": "Un turboréacteur simple flux aspire 90 kg/s d’air. Sa tuyère n’est pas amorcée et son jet sort à 560 m/s ; l’avion vole à 210 m/s. En négligeant le débit de carburant, sa poussée est de :",
+      "question_en": "A straight jet engine takes in 90 kg/s of air. Its nozzle is not choked and its jet leaves at 560 m/s; the aeroplane flies at 210 m/s. Ignoring the fuel flow, its thrust is:",
+      "options": [
+        "69,3 kN",
+        "18,9 kN",
+        "31,5 kN",
+        "50,4 kN"
+      ],
+      "options_en": [
+        "69.3 kN",
+        "18.9 kN",
+        "31.5 kN",
+        "50.4 kN"
+      ],
+      "correct_answer": "31,5 kN",
+      "explanation": "Poussée = débit d’air × (vitesse du jet − vitesse propre) = 90 × (560 − 210) = 31 500 N, soit 31,5 kN. Oublier la vitesse de l’avion donne la poussée à l’arrêt, 50,4 kN. Ajouter les deux vitesses au lieu de les soustraire donne 69,3 kN, et ne garder que la vitesse de l’avion 18,9 kN.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Thrust = air mass flow × (jet velocity − true airspeed) = 90 × (560 − 210) = 31,500 N, or 31.5 kN. Forgetting the speed of the aeroplane gives the static thrust, 50.4 kN. Adding the two velocities instead of subtracting them gives 69.3 kN, and keeping only the speed of the aeroplane 18.9 kN.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "90*(560-210)/1000",
+        "value": 31.5,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C01",
+      "concept_title": "La poussée et sa formule",
+      "level": 3,
+      "question": "En croisière, la tuyère d’un turboréacteur simple flux est amorcée. Négliger le débit de carburant. La poussée totale est de :\n\n| Donnée | Valeur |\n|---|---|\n| Débit d’air | 80 kg/s |\n| Vitesse du jet | 540 m/s |\n| Vitesse propre | 240 m/s |\n| Section de sortie de la tuyère | 0,30 m² |\n| Pression statique à la sortie | 62 kPa |\n| Pression ambiante | 26 kPa |",
+      "question_en": "In cruise, the nozzle of a straight jet engine is choked. Ignore the fuel flow. The total thrust is:\n\n| Data | Value |\n|---|---|\n| Air mass flow | 80 kg/s |\n| Jet velocity | 540 m/s |\n| True airspeed | 240 m/s |\n| Nozzle exit area | 0.30 m² |\n| Static pressure at the exit | 62 kPa |\n| Ambient pressure | 26 kPa |",
+      "options": [
+        "13,2 kN",
+        "31,8 kN",
+        "24,0 kN",
+        "34,8 kN"
+      ],
+      "options_en": [
+        "13.2 kN",
+        "31.8 kN",
+        "24.0 kN",
+        "34.8 kN"
+      ],
+      "correct_answer": "34,8 kN",
+      "explanation": "Poussée due à la vitesse : 80 × (540 − 240) = 24 000 N. Poussée de pression : (62 000 − 26 000) × 0,30 = 10 800 N. Total : 34 800 N, soit 34,8 kN. S’arrêter à 24,0 kN oublie la tuyère amorcée ; multiplier la section par la pression ambiante donne 31,8 kN ; retrancher la poussée de pression au lieu de l’ajouter donne 13,2 kN.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Thrust due to velocity: 80 × (540 − 240) = 24,000 N. Pressure thrust: (62,000 − 26,000) × 0.30 = 10,800 N. Total: 34,800 N, or 34.8 kN. Stopping at 24.0 kN forgets that the nozzle is choked; multiplying the area by the ambient pressure gives 31.8 kN; subtracting the pressure thrust instead of adding it gives 13.2 kN.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(80*(540-240)+(62000-26000)*0.30)/1000",
+        "value": 34.8,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C01",
+      "concept_title": "La poussée et sa formule",
+      "level": 2,
+      "question": "Dans tout le domaine subsonique, la poussée d’un turboréacteur simple flux reste à peu près la même. Quels sont les deux effets de la vitesse de l’avion qui se compensent ?",
+      "question_en": "Over the whole subsonic range, the thrust of a straight jet engine remains approximately the same. Which two effects of aeroplane speed offset each other?",
+      "options": [
+        "Le débit d’air diminue, l’accélération donnée à chaque kilogramme d’air augmente",
+        "Le débit de carburant augmente, le rendement propulsif de la tuyère diminue",
+        "Le débit de carburant diminue, la pression à la sortie de la tuyère augmente",
+        "Le débit d’air augmente, l’accélération donnée à chaque kilogramme d’air diminue"
+      ],
+      "options_en": [
+        "The air mass flow decreases, the acceleration given to each kilogram of air increases",
+        "The fuel flow increases, the propulsive efficiency of the nozzle decreases",
+        "The fuel flow decreases, the pressure at the nozzle exit increases",
+        "The air mass flow increases, the acceleration given to each kilogram of air decreases"
+      ],
+      "correct_answer": "Le débit d’air augmente, l’accélération donnée à chaque kilogramme d’air diminue",
+      "explanation": "La poussée est le débit d’air multiplié par l’écart entre la vitesse du jet et celle de l’avion. Quand l’avion accélère, cet écart se réduit, mais l’air arrive plus vite et plus comprimé, donc le débit d’air monte. Inverser les deux effets décrit un ralentissement. Le débit de carburant est négligé dans la formule, et le rendement propulsif augmente avec la vitesse : il mesure l’énergie gaspillée, pas la poussée.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Thrust is the air mass flow multiplied by the difference between jet velocity and aeroplane speed. When the aeroplane accelerates, this difference shrinks, but the air arrives faster and more compressed, so the air mass flow rises. Reversing the two effects describes a deceleration. Fuel flow is ignored in the formula, and propulsive efficiency rises with speed: it measures wasted energy, not thrust.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.01.01",
+        "021.11.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.01.01, 021.11.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C02",
+      "concept_title": "Le trajet du gaz : pression, température, vitesse",
+      "level": 2,
+      "question": "L’annexe suit l’air d’un bout à l’autre d’un turboréacteur en croisière. Chaque courbe est en pour cent de son maximum. Que représentent P, Q et R ?\n\n![Annexe : trois courbes P, Q et R de l’entrée d’air à la tuyère](/illustrations/quiz-pro-021-124-f2.svg)",
+      "question_en": "The appendix follows the air from one end of a jet engine to the other in cruise. Each curve is in per cent of its maximum. What do P, Q and R represent?\n\n![Appendix: three curves P, Q and R from the inlet to the nozzle](/illustrations/en/quiz-pro-021-124-f2.svg)",
+      "options": [
+        "P : vitesse axiale ; Q : pression statique ; R : température",
+        "P : température ; Q : pression statique ; R : vitesse axiale",
+        "P : pression statique ; Q : température ; R : vitesse axiale",
+        "P : vitesse axiale ; Q : température ; R : pression statique"
+      ],
+      "options_en": [
+        "P: axial velocity; Q: static pressure; R: temperature",
+        "P: temperature; Q: static pressure; R: axial velocity",
+        "P: static pressure; Q: temperature; R: axial velocity",
+        "P: axial velocity; Q: temperature; R: static pressure"
+      ],
+      "correct_answer": "P : vitesse axiale ; Q : pression statique ; R : température",
+      "explanation": "La pression statique culmine à l’entrée de la chambre et reste presque constante pendant la combustion : c’est Q. La température atteint son maximum dans la chambre : c’est R. La vitesse axiale reste modérée jusqu’à la tuyère, où elle monte fortement : c’est P. Placer le maximum de pression dans la chambre de combustion, comme dans un moteur à pistons, fait échanger Q et R.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Static pressure peaks at the chamber inlet and stays almost constant during combustion: this is Q. Temperature reaches its maximum in the chamber: this is R. Axial velocity stays moderate up to the nozzle, where it rises sharply: this is P. Placing the pressure peak in the combustion chamber, as in a piston engine, leads to swapping Q and R.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.01",
+        "021.11.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.01, 021.11.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C02",
+      "concept_title": "Le trajet du gaz : pression, température, vitesse",
+      "level": 2,
+      "question": "L’annexe montre le cycle pression-volume d’un turboréacteur. Les points P, Q, R et S séparent les quatre étapes. Pendant quelle étape le carburant brûle-t-il ?\n\n![Annexe : cycle pression-volume, points P, Q, R et S](/illustrations/quiz-pro-021-124-f3.svg)",
+      "question_en": "The appendix shows the pressure-volume cycle of a jet engine. Points P, Q, R and S separate the four steps. During which step does the fuel burn?\n\n![Appendix: pressure-volume cycle, points P, Q, R and S](/illustrations/en/quiz-pro-021-124-f3.svg)",
+      "options": [
+        "De R à S",
+        "De P à Q",
+        "De Q à R",
+        "De S à P"
+      ],
+      "options_en": [
+        "From R to S",
+        "From P to Q",
+        "From Q to R",
+        "From S to P"
+      ],
+      "correct_answer": "De S à P",
+      "explanation": "Dans un réacteur, la chaleur est apportée à pression presque constante : c’est le trait horizontal du haut, de S à P, où le volume augmente. De R à S, l’air est comprimé : la pression monte et le volume diminue. De P à Q, les gaz se détendent dans la turbine et la tuyère. De Q à R, ils se refroidissent dans l’atmosphère, à pression ambiante.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "In a jet engine, heat is added at almost constant pressure: this is the upper horizontal line, from S to P, where volume increases. From R to S, the air is compressed: pressure rises and volume decreases. From P to Q, the gases expand in the turbine and the nozzle. From Q to R, they cool in the atmosphere, at ambient pressure.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C02",
+      "concept_title": "Le trajet du gaz : pression, température, vitesse",
+      "level": 2,
+      "question": "À la sortie d’un rotor de compresseur, l’air a une vitesse absolue de 260 m/s et une vitesse tangentielle de 100 m/s. Sa composante radiale est négligeable. Sa vitesse axiale est de :",
+      "question_en": "At the outlet of a compressor rotor, the air has an absolute velocity of 260 m/s and a tangential velocity of 100 m/s. Its radial component is negligible. Its axial velocity is:",
+      "options": [
+        "160 m/s",
+        "360 m/s",
+        "279 m/s",
+        "240 m/s"
+      ],
+      "options_en": [
+        "160 m/s",
+        "360 m/s",
+        "279 m/s",
+        "240 m/s"
+      ],
+      "correct_answer": "240 m/s",
+      "explanation": "Les vitesses axiale et tangentielle sont les deux côtés d’un triangle rectangle dont la vitesse absolue est l’hypoténuse : √(260² − 100²) = 240 m/s. Une simple soustraction donne 160 m/s et une simple addition 360 m/s : ces vitesses n’ont pas la même direction. Additionner les carrés, comme si l’on cherchait la vitesse absolue, donne 279 m/s.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "The axial and tangential velocities are the two sides of a right-angled triangle whose hypotenuse is the absolute velocity: √(260² − 100²) = 240 m/s. A simple subtraction gives 160 m/s and a simple addition 360 m/s: these velocities do not have the same direction. Adding the squares, as if looking for the absolute velocity, gives 279 m/s.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(260**2-100**2)",
+        "value": 240,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C02",
+      "concept_title": "Le trajet du gaz : pression, température, vitesse",
+      "level": 1,
+      "question": "Dans un turboréacteur à deux corps, quelles pièces tournent au même régime, car un même arbre les relie ?",
+      "question_en": "In a two-spool jet engine, which parts turn at the same speed because one shaft links them?",
+      "options": [
+        "La turbine proche de la chambre et la soufflante",
+        "La turbine proche de la chambre et le compresseur haute pression",
+        "La turbine proche de la tuyère et le compresseur haute pression",
+        "La turbine basse pression et la turbine haute pression"
+      ],
+      "options_en": [
+        "The turbine nearest the chamber and the fan",
+        "The turbine nearest the chamber and the high-pressure compressor",
+        "The turbine nearest the nozzle and the high-pressure compressor",
+        "The low-pressure turbine and the high-pressure turbine"
+      ],
+      "correct_answer": "La turbine proche de la chambre et le compresseur haute pression",
+      "explanation": "Un corps réunit un compresseur, un arbre et la turbine qui l’entraîne. La turbine haute pression reçoit les gaz la première, juste après la chambre, et entraîne le compresseur haute pression. La turbine la plus proche de la tuyère est la basse pression : elle entraîne la soufflante et le compresseur basse pression. Les deux turbines appartiennent à deux corps différents, sans liaison mécanique.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "A spool joins a compressor, a shaft and the turbine that drives it. The high-pressure turbine receives the gases first, just after the chamber, and drives the high-pressure compressor. The turbine nearest the nozzle is the low-pressure one: it drives the fan and the low-pressure compressor. The two turbines belong to two different spools, with no mechanical link.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C03",
+      "concept_title": "Simple flux, double flux, turbopropulseur",
+      "level": 2,
+      "question": "Un turboréacteur double flux aspire en tout 520 kg/s d’air. Son taux de dilution est de 12. Quel débit d’air traverse la chambre de combustion ?",
+      "question_en": "A turbofan takes in a total of 520 kg/s of air. Its bypass ratio is 12. What air mass flow goes through the combustion chamber?",
+      "options": [
+        "480 kg/s",
+        "40 kg/s",
+        "47 kg/s",
+        "43 kg/s"
+      ],
+      "options_en": [
+        "480 kg/s",
+        "40 kg/s",
+        "47 kg/s",
+        "43 kg/s"
+      ],
+      "correct_answer": "40 kg/s",
+      "explanation": "Le taux de dilution est le débit secondaire divisé par le débit primaire : pour 1 part dans la chambre, 12 parts la contournent, soit 13 parts en tout. Le débit primaire est de 520 ÷ 13 = 40 kg/s. Diviser par 12 rapporte le débit total au débit primaire et donne 43 kg/s ; diviser par 11 donne 47 kg/s. Les 480 kg/s sont le débit secondaire.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Bypass ratio is the secondary mass flow divided by the primary mass flow: for 1 part through the chamber, 12 parts bypass it, or 13 parts in all. The primary flow is 520 ÷ 13 = 40 kg/s. Dividing by 12 relates total flow to primary flow and gives 43 kg/s; dividing by 11 gives 47 kg/s. The 480 kg/s are the secondary flow.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "520/13",
+        "value": 40,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C03",
+      "concept_title": "Simple flux, double flux, turbopropulseur",
+      "level": 3,
+      "question": "Un turboréacteur double flux a un flux primaire de 60 kg/s et un taux de dilution de 6. Le jet chaud sort à 460 m/s, le jet froid à 290 m/s, et l’avion vole à 230 m/s. Aucune tuyère n’est amorcée. En négligeant le débit de carburant, la poussée est de :",
+      "question_en": "A turbofan has a primary flow of 60 kg/s and a bypass ratio of 6. The hot jet leaves at 460 m/s, the cold jet at 290 m/s, and the aeroplane flies at 230 m/s. Neither nozzle is choked. Ignoring the fuel flow, the thrust is:",
+      "options": [
+        "21,6 kN",
+        "31,8 kN",
+        "35,4 kN",
+        "60,9 kN"
+      ],
+      "options_en": [
+        "21.6 kN",
+        "31.8 kN",
+        "35.4 kN",
+        "60.9 kN"
+      ],
+      "correct_answer": "35,4 kN",
+      "explanation": "Débit secondaire : 6 × 60 = 360 kg/s. Jet chaud : 60 × (460 − 230) = 13 800 N. Jet froid : 360 × (290 − 230) = 21 600 N. Total : 35 400 N, soit 35,4 kN. Prendre 6 pour le rapport du débit total au débit primaire donne 300 kg/s et 31,8 kN. Compter la soufflante seule donne 21,6 kN. Appliquer aux 420 kg/s la moyenne simple des deux vitesses donne 60,9 kN.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Secondary flow: 6 × 60 = 360 kg/s. Hot jet: 60 × (460 − 230) = 13,800 N. Cold jet: 360 × (290 − 230) = 21,600 N. Total: 35,400 N, or 35.4 kN. Taking 6 as the ratio of total to primary flow gives 300 kg/s and 31.8 kN. Counting the fan alone gives 21.6 kN. Applying the simple average of the two velocities to the 420 kg/s gives 60.9 kN.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.06",
+        "021.11.01.02.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.06, 021.11.01.02.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(60*(460-230)+360*(290-230))/1000",
+        "value": 35.4,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C03",
+      "concept_title": "Simple flux, double flux, turbopropulseur",
+      "level": 2,
+      "question": "Un turbopropulseur vole à 250 kt. Son hélice reçoit 1 760 hp par l’arbre, et le jet de ses gaz donne une poussée de 195 lbf. Une puissance en chevaux est une poussée en livres multipliée par une vitesse en nœuds, divisée par 325. La puissance équivalente (equivalent horsepower) est de :",
+      "question_en": "A turboprop flies at 250 kt. Its propeller receives 1,760 hp from the shaft, and the jet of its gases gives a thrust of 195 lbf. A power in horsepower is a thrust in pounds multiplied by a speed in knots, divided by 325. The equivalent horsepower is:",
+      "options": [
+        "1 910 hp",
+        "1 610 hp",
+        "1 955 hp",
+        "1 760 hp"
+      ],
+      "options_en": [
+        "1,910 hp",
+        "1,610 hp",
+        "1,955 hp",
+        "1,760 hp"
+      ],
+      "correct_answer": "1 910 hp",
+      "explanation": "La puissance équivalente est la puissance sur l’arbre plus la puissance de la poussée du jet. Celle-ci vaut 195 × 250 ÷ 325 = 150 hp, donc 1 760 + 150 = 1 910 hp. Ajouter directement les 195 lbf donne 1 955 : on additionne alors une force et une puissance. Garder 1 760 hp oublie le jet, et retrancher sa puissance donne 1 610 hp.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Equivalent horsepower is shaft horsepower plus the thrust horsepower of the jet. The latter is 195 × 250 ÷ 325 = 150 hp, so 1,760 + 150 = 1,910 hp. Adding the 195 lbf directly gives 1,955: a force is then added to a power. Keeping 1,760 hp forgets the jet, and subtracting its power gives 1,610 hp.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.07",
+        "021.11.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.07, 021.11.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1760+195*250/325",
+        "value": 1910,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C03",
+      "concept_title": "Simple flux, double flux, turbopropulseur",
+      "level": 2,
+      "question": "Au parking, un turbopropulseur à turbine libre (free turbine) tourne au ralenti alors que son hélice est tenue immobile par un frein. Pourquoi le moteur ne cale-t-il pas ?",
+      "question_en": "On the stand, a free-turbine turboprop runs at idle while its propeller is held still by a brake. Why does the engine not stop?",
+      "options": [
+        "Un embrayage sépare le réducteur de l’arbre tant que le frein est serré",
+        "Le régulateur coupe le carburant de la turbine de l’hélice au ralenti",
+        "Seuls les gaz relient la turbine de l’hélice au reste du moteur",
+        "Les pales en drapeau laissent tourner l’arbre du compresseur à vide"
+      ],
+      "options_en": [
+        "A clutch separates the reduction gear from the shaft while the brake is on",
+        "The fuel control shuts off fuel to the propeller turbine at idle",
+        "Gases alone connect the propeller turbine to the rest of the engine",
+        "The feathered blades let the compressor shaft turn without load"
+      ],
+      "correct_answer": "Seuls les gaz relient la turbine de l’hélice au reste du moteur",
+      "explanation": "La turbine libre n’est fixée à aucun arbre du générateur de gaz. Le compresseur et sa turbine continuent de tourner, et les gaz traversent la turbine de l’hélice arrêtée. Il n’y a pas d’embrayage. La turbine ne reçoit pas de carburant, seulement des gaz. Avec un arbre unique, bloquer l’hélice bloquerait aussi le compresseur, quel que soit le pas des pales.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "The free turbine is not attached to any shaft of the gas generator. The compressor and its turbine keep turning, and the gases flow through the stationary propeller turbine. There is no clutch. The turbine receives no fuel, only gases. With a single shaft, locking the propeller would also lock the compressor, whatever the blade angle.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C04",
+      "concept_title": "Rendements et consommation spécifique",
+      "level": 2,
+      "question": "En croisière, la combustion apporte 40 MW à un turboréacteur. Les gaz en reçoivent 18 MW sous forme d’énergie cinétique. Le produit de la poussée par la vitesse propre est de 12,6 MW. Quel est le rendement propulsif ?",
+      "question_en": "In cruise, combustion supplies 40 MW to a jet engine. The gases receive 18 MW of it as kinetic energy. The product of thrust and true airspeed is 12.6 MW. What is the propulsive efficiency?",
+      "options": [
+        "32 %",
+        "45 %",
+        "70 %",
+        "30 %"
+      ],
+      "options_en": [
+        "32 %",
+        "45 %",
+        "70 %",
+        "30 %"
+      ],
+      "correct_answer": "70 %",
+      "explanation": "Le rendement propulsif est la puissance propulsive, poussée × vitesse propre, divisée par la puissance cinétique donnée aux gaz : 12,6 ÷ 18 = 70 %. Le rapport 18 ÷ 40 = 45 % est le rendement thermique. Le rapport 12,6 ÷ 40, environ 32 %, est le rendement total. Les 30 % sont la part de l’énergie cinétique perdue dans le sillage.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "Propulsive efficiency is propulsive power, thrust × true airspeed, divided by the kinetic power given to the gases: 12.6 ÷ 18 = 70 %. The ratio 18 ÷ 40 = 45 % is the thermal efficiency. The ratio 12.6 ÷ 40, about 32 %, is the total efficiency. The 30 % are the part of the kinetic energy lost in the wake.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "12.6/18*100",
+        "value": 70,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_124_C04",
+      "concept_title": "Rendements et consommation spécifique",
+      "level": 2,
+      "question": "Un constructeur fait passer le taux de compression d’un turboréacteur de 20 à 35, avec des organes de même qualité. Quel est l’effet sur le rendement thermique ?",
+      "question_en": "A manufacturer raises the compressor pressure ratio of a jet engine from 20 to 35, with components of the same quality. What is the effect on thermal efficiency?",
+      "options": [
+        "Il diminue, car le compresseur prend plus de travail à la turbine",
+        "Il diminue, car le jet sort plus vite et laisse plus d’énergie derrière lui",
+        "Il augmente, car la détente tire plus de travail de la même chaleur",
+        "Il augmente, car l’air plus chaud demande plus de carburant pour brûler"
+      ],
+      "options_en": [
+        "It decreases, because the compressor takes more work from the turbine",
+        "It decreases, because the jet leaves faster and leaves more energy behind it",
+        "It increases, because expansion extracts more work from the same heat",
+        "It increases, because the hotter air needs more fuel to burn"
+      ],
+      "correct_answer": "Il augmente, car la détente tire plus de travail de la même chaleur",
+      "explanation": "Une pression plus forte dans la chambre donne aux gaz une détente plus grande : une plus grande part de la chaleur devient du travail, et les gaz sortent moins chauds. Le compresseur prend en effet plus de travail, mais la turbine en récupère davantage. L’énergie laissée dans le jet concerne le rendement propulsif. Un air plus chaud réclame moins de carburant pour atteindre la même température, pas plus.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "A higher pressure in the chamber gives the gases a greater expansion: a larger share of the heat becomes work, and the gases leave less hot. The compressor does take more work, but the turbine recovers more. The energy left in the jet concerns propulsive efficiency. Hotter air needs less fuel to reach the same temperature, not more.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C04",
+      "concept_title": "Rendements et consommation spécifique",
+      "level": 3,
+      "question": "L’annexe donne le rendement propulsif de quatre moteurs : un turbopropulseur, un turboréacteur simple flux et deux doubles flux, l’un à petit et l’autre à grand taux de dilution. Quelle courbe est celle du double flux à grand taux de dilution ?\n\n![Annexe : rendement propulsif de quatre moteurs selon la vitesse](/illustrations/quiz-pro-021-124-f4.svg)",
+      "question_en": "The appendix gives the propulsive efficiency of four engines: a turboprop, a straight jet and two turbofans, one with a low and the other with a high bypass ratio. Which curve is that of the high-bypass turbofan?\n\n![Appendix: propulsive efficiency of four engines against speed](/illustrations/en/quiz-pro-021-124-f4.svg)",
+      "options": [
+        "La courbe R",
+        "La courbe Q",
+        "La courbe S",
+        "La courbe P"
+      ],
+      "options_en": [
+        "Curve R",
+        "Curve Q",
+        "Curve S",
+        "Curve P"
+      ],
+      "correct_answer": "La courbe R",
+      "explanation": "À vitesse égale, plus la masse d’air est grande et peu accélérée, meilleur est le rendement propulsif. Le turbopropulseur est en tête aux vitesses modérées, puis s’effondre quand le bout des pales approche la vitesse du son : c’est P. Vient ensuite le grand taux de dilution, R, le meilleur vers 480 kt. Le petit taux de dilution est S, et le simple flux, le plus bas de tous, est Q.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "At equal speed, the larger the mass of air and the less it is accelerated, the better the propulsive efficiency. The turboprop leads at moderate speeds, then collapses when the blade tips approach the speed of sound: this is P. Next comes the high bypass ratio, R, the best around 480 kt. The low bypass ratio is S, and the straight jet, the lowest of all, is Q.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.04",
+        "021.11.01.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.04, 021.11.01.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C04",
+      "concept_title": "Rendements et consommation spécifique",
+      "level": 1,
+      "question": "La consommation spécifique (SFC) est un débit de carburant rapporté à ce que fournit le moteur. À quelle grandeur le rapporte-t-on pour un turboréacteur, puis pour un turbopropulseur ?",
+      "question_en": "Specific fuel consumption (SFC) is a fuel flow related to what the engine delivers. To which quantity is it related for a turbojet, then for a turboprop?",
+      "options": [
+        "Au débit d’air, puis à la puissance",
+        "À la puissance, puis à la poussée",
+        "À la poussée, puis au débit d’air",
+        "À la poussée, puis à la puissance"
+      ],
+      "options_en": [
+        "To air mass flow, then to power",
+        "To power, then to thrust",
+        "To thrust, then to air mass flow",
+        "To thrust, then to power"
+      ],
+      "correct_answer": "À la poussée, puis à la puissance",
+      "explanation": "Un turboréacteur fournit une poussée : sa SFC s’exprime par exemple en kilogrammes par kilonewton et par heure. Un turbopropulseur fournit une puissance à l’hélice : sa SFC s’exprime en kilogrammes par kilowatt et par heure. Inverser les deux est la confusion habituelle. Le rapport entre le carburant et l’air décrit le mélange, pas l’économie du moteur.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "A turbojet delivers thrust: its SFC is expressed, for example, in kilograms per kilonewton and per hour. A turboprop delivers power to the propeller: its SFC is expressed in kilograms per kilowatt and per hour. Swapping the two is the usual confusion. The ratio between fuel and air describes the mixture, not the economy of the engine.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.01.02.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.01.02.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C05",
+      "concept_title": "L’entrée d’air subsonique",
+      "level": 1,
+      "question": "Comment est faite l’entrée d’air de type Pitot d’un avion de ligne subsonique, et pourquoi ?",
+      "question_en": "How is the pitot-type inlet of a subsonic airliner shaped, and why?",
+      "options": [
+        "Des lèvres minces et un conduit divergent, pour créer une onde de choc à l’entrée",
+        "Des lèvres arrondies et un conduit divergent, pour ralentir l’air sans le décoller",
+        "Des lèvres arrondies et un conduit convergent, pour accélérer l’air vers la soufflante",
+        "Des lèvres minces et un conduit convergent, pour refroidir l’air avant la compression"
+      ],
+      "options_en": [
+        "Thin lips and a divergent duct, to create a shock wave at the entry",
+        "Rounded lips and a divergent duct, to slow the air without separation",
+        "Rounded lips and a convergent duct, to accelerate the air towards the fan",
+        "Thin lips and a convergent duct, to cool the air before compression"
+      ],
+      "correct_answer": "Des lèvres arrondies et un conduit divergent, pour ralentir l’air sans le décoller",
+      "explanation": "Les lèvres épaisses et arrondies laissent l’air tourner sans décoller, même s’il vient de côté. Le conduit s’élargit ensuite : en subsonique, l’air y ralentit et sa pression statique monte, ce qui aide le compresseur. Un conduit convergent accélérerait l’air, alors qu’il doit arriver vers Mach 0,5. Les lèvres minces et les ondes de choc concernent les avions supersoniques.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "The thick, rounded lips let the air turn without separating, even if it comes from the side. The duct then widens: in subsonic flow, the air slows down in it and its static pressure rises, which helps the compressor. A convergent duct would accelerate the air, whereas it must arrive at about Mach 0.5. Thin lips and shock waves belong to supersonic aeroplanes.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.02.01.01",
+        "021.11.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.01, 021.11.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C05",
+      "concept_title": "L’entrée d’air subsonique",
+      "level": 2,
+      "question": "Un avion de ligne croise à Mach 0,82. Entre l’air libre, loin devant, et l’entrée du compresseur, que deviennent la vitesse de l’air et sa pression statique ?",
+      "question_en": "An airliner cruises at Mach 0.82. Between the free air, far ahead, and the compressor inlet, what happens to the velocity of the air and to its static pressure?",
+      "options": [
+        "La vitesse diminue, la pression statique augmente",
+        "La vitesse augmente, la pression statique diminue",
+        "La vitesse augmente, la pression statique augmente",
+        "La vitesse diminue, la pression statique diminue"
+      ],
+      "options_en": [
+        "Velocity decreases, static pressure increases",
+        "Velocity increases, static pressure decreases",
+        "Velocity increases, static pressure increases",
+        "Velocity decreases, static pressure decreases"
+      ],
+      "correct_answer": "La vitesse diminue, la pression statique augmente",
+      "explanation": "Le compresseur veut de l’air vers Mach 0,5 : l’air doit donc ralentir, devant l’entrée d’air puis dans son conduit divergent. L’énergie de vitesse perdue devient de la pression, et la température monte aussi. Une vitesse en hausse avec une pression en baisse décrit l’avion arrêté à forte poussée. Vitesse et pression ne varient pas dans le même sens ici, car l’entrée d’air n’apporte ni n’enlève d’énergie.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "The compressor wants air at about Mach 0.5: the air must therefore slow down, ahead of the inlet and then in its divergent duct. The kinetic energy lost becomes pressure, and temperature rises too. A rising velocity with a falling pressure describes the aeroplane at rest at high thrust. Velocity and pressure do not change in the same direction here, because the inlet neither adds nor removes energy.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C05",
+      "concept_title": "L’entrée d’air subsonique",
+      "level": 2,
+      "question": "Un avion attend, freins serrés, moteurs à forte poussée, dans un brouillard à +3 °C. Pourquoi de la glace peut-elle se former dans ses entrées d’air ?",
+      "question_en": "An aeroplane is waiting, brakes on, engines at high thrust, in fog at +3 °C. Why can ice form in its inlets?",
+      "options": [
+        "L’air accélère en entrant, ce qui abaisse sa température statique",
+        "L’air est comprimé dans le conduit, ce qui congèle les gouttes d’eau",
+        "L’air est aspiré du sol, où le métal rayonne sa chaleur vers le ciel",
+        "L’air ralentit en entrant, ce qui abaisse sa température statique"
+      ],
+      "options_en": [
+        "The air accelerates as it enters, which lowers its static temperature",
+        "The air is compressed in the duct, which freezes the water droplets",
+        "The air is drawn from the ground, where metal radiates its heat to the sky",
+        "The air slows down as it enters, which lowers its static temperature"
+      ],
+      "correct_answer": "L’air accélère en entrant, ce qui abaisse sa température statique",
+      "explanation": "À l’arrêt, l’air part d’une vitesse nulle et le moteur l’accélère jusque vers Mach 0,5. Il se détend : sa pression et sa température statiques passent sous celles de l’air ambiant, assez pour geler les gouttes à +3 °C. Un air qui ralentit se réchauffe : c’est le cas de la croisière. Une compression le réchauffe également.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "At rest, the air starts from zero velocity and the engine accelerates it to about Mach 0.5. It expands: its static pressure and temperature fall below those of the ambient air, enough to freeze the droplets at +3 °C. Air that slows down warms up: that is the cruise case. Compression warms it too.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.02.01.03",
+        "021.11.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.03, 021.11.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C06",
+      "concept_title": "Entrée d’air : ce qui la met en danger",
+      "level": 2,
+      "question": "Avant le décollage, le vent souffle fort et de travers. Pourquoi peut-il être dangereux d’afficher la pleine poussée avion arrêté, et que recommande-t-on ?",
+      "question_en": "Before take-off, the wind is strong and across the runway. Why can it be dangerous to set full thrust with the aeroplane at rest, and what is recommended?",
+      "options": [
+        "L’air gonfle trop l’entrée d’air ; attendre que l’EGT baisse avant de rouler",
+        "L’air décolle de la lèvre au vent ; augmenter la poussée en roulant",
+        "L’air gonfle trop l’entrée d’air ; augmenter la poussée en roulant",
+        "L’air décolle de la lèvre au vent ; attendre que l’EGT baisse avant de rouler"
+      ],
+      "options_en": [
+        "The air over-pressurises the inlet; wait for EGT to fall before rolling",
+        "The air separates from the upwind lip; increase thrust while rolling",
+        "The air over-pressurises the inlet; increase thrust while rolling",
+        "The air separates from the upwind lip; wait for EGT to fall before rolling"
+      ],
+      "correct_answer": "L’air décolle de la lèvre au vent ; augmenter la poussée en roulant",
+      "explanation": "À l’arrêt et à forte poussée, l’air doit contourner la lèvre exposée au vent ; il peut en décoller. La soufflante et le compresseur reçoivent alors un écoulement irrégulier, qui peut provoquer un pompage. La vitesse de l’avion redresse l’écoulement : on avance donc les manettes progressivement, en roulant. À l’arrêt, la pression dans l’entrée d’air est plus basse que l’ambiante, pas plus haute, et attendre ne change pas le vent.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "At rest and at high thrust, the air must turn round the lip exposed to the wind; it can separate from it. The fan and compressor then receive an uneven flow, which can cause a surge. The speed of the aeroplane straightens the flow: the levers are therefore advanced progressively, while rolling. At rest, the pressure in the inlet is lower than ambient, not higher, and waiting does not change the wind.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_124_C06",
+      "concept_title": "Entrée d’air : ce qui la met en danger",
+      "level": 2,
+      "question": "Un biréacteur aux moteurs bas est arrêté sur une aire mal balayée. Comment des gravillons posés devant une entrée d’air peuvent-ils atteindre la soufflante quand la poussée augmente ?",
+      "question_en": "A twin-jet with low-slung engines is stopped on a poorly swept apron. How can gravel lying ahead of an inlet reach the fan when thrust is increased?",
+      "options": [
+        "L’air décollé de la lèvre crée une surpression, et les projette vers le haut",
+        "Un tourbillon se forme entre le sol et l’entrée d’air, et les soulève",
+        "Le jet du moteur rebondit derrière l’avion, et les ramène vers l’avant",
+        "Le souffle de la soufflante recule sous la nacelle, et les fait rouler devant"
+      ],
+      "options_en": [
+        "The air separated from the lip creates an overpressure, and throws it upwards",
+        "A vortex forms between the ground and the inlet, and lifts it",
+        "The engine jet bounces behind the aeroplane, and brings it back forward",
+        "The fan air flows back under the nacelle, and rolls it ahead"
+      ],
+      "correct_answer": "Un tourbillon se forme entre le sol et l’entrée d’air, et les soulève",
+      "explanation": "À forte poussée et à l’arrêt, l’air aspiré près du sol s’enroule en un tourbillon, comme l’eau au-dessus d’une bonde : son centre est en dépression et soulève les petits objets. Le jet part vers l’arrière et ne les ramène que si les inverseurs de poussée sont ouverts. Il n’y a pas de surpression à l’entrée d’un moteur qui aspire. D’où une faible poussée sur un sol sale.\n\n![Coupe d’un turboréacteur double flux à deux corps, avec les flux primaire et secondaire](/illustrations/pro-021-124.svg)",
+      "explanation_en": "At high thrust and at rest, the air sucked in near the ground rolls up into a vortex, like water above a plughole: its centre is at low pressure and lifts small objects. The jet goes rearwards and brings them back only if the thrust reversers are open. There is no overpressure at the inlet of an engine that is sucking. Hence low thrust on a dirty surface.\n\n![Section of a two-spool turbofan, with the primary and secondary flows](/illustrations/en/pro-021-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.11.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.11.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-021-124-f1.svg",
+      "alt": "Cycle de Brayton : pression et volume de l’air",
+      "alt_en": "Brayton cycle: pressure and volume of the air",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Volume de 1 kg d’air (relatif)",
+          "label_en": "Volume of 1 kg of air (relative)",
+          "min": 0,
+          "max": 3,
+          "step": 0.5
+        },
+        "y": {
+          "label": "Pression (relative)",
+          "label_en": "Pressure (relative)",
+          "min": 0,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "label": "Compression",
+            "label_en": "Compression",
+            "pts": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.814,
+                1.33
+              ],
+              [
+                0.663,
+                1.78
+              ],
+              [
+                0.54,
+                2.37
+              ],
+              [
+                0.439,
+                3.16
+              ],
+              [
+                0.358,
+                4.22
+              ],
+              [
+                0.291,
+                5.62
+              ],
+              [
+                0.237,
+                7.5
+              ],
+              [
+                0.193,
+                10.0
+              ]
+            ]
+          },
+          {
+            "label": "Combustion",
+            "label_en": "Combustion",
+            "pts": [
+              [
+                0.193,
+                10
+              ],
+              [
+                0.469,
+                10
+              ]
+            ]
+          },
+          {
+            "label": "Détente",
+            "label_en": "Expansion",
+            "pts": [
+              [
+                0.469,
+                10.0
+              ],
+              [
+                0.576,
+                7.5
+              ],
+              [
+                0.707,
+                5.62
+              ],
+              [
+                0.869,
+                4.22
+              ],
+              [
+                1.067,
+                3.16
+              ],
+              [
+                1.31,
+                2.37
+              ],
+              [
+                1.609,
+                1.78
+              ],
+              [
+                1.977,
+                1.33
+              ],
+              [
+                2.428,
+                1.0
+              ]
+            ]
+          },
+          {
+            "label": "Rejet dans l’air",
+            "label_en": "Release to air",
+            "pts": [
+              [
+                2.428,
+                1.0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-124-f2.svg",
+      "alt": "Annexe : trois courbes P, Q et R de l’entrée d’air à la tuyère",
+      "alt_en": "Appendix: three curves P, Q and R from the inlet to the nozzle",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Position, de l’avant vers l’arrière",
+          "label_en": "Position, from front to rear",
+          "min": 0,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "label": "Pour cent du maximum",
+          "label_en": "Per cent of maximum",
+          "min": 0,
+          "max": 110,
+          "step": 10
+        },
+        "bands": [
+          {
+            "from": 0,
+            "to": 1.5,
+            "label": "Entrée d’air",
+            "label_en": "Inlet"
+          },
+          {
+            "from": 1.5,
+            "to": 4,
+            "label": "Compresseur",
+            "label_en": "Compressor"
+          },
+          {
+            "from": 4,
+            "to": 6,
+            "label": "Chambre",
+            "label_en": "Chamber"
+          },
+          {
+            "from": 6,
+            "to": 7.5,
+            "label": "Turbine",
+            "label_en": "Turbine"
+          },
+          {
+            "from": 7.5,
+            "to": 9,
+            "label": "Tuyère",
+            "label_en": "Nozzle"
+          }
+        ],
+        "curves": [
+          {
+            "label": "P",
+            "pts": [
+              [
+                0,
+                44
+              ],
+              [
+                0.7,
+                36
+              ],
+              [
+                1.5,
+                28
+              ],
+              [
+                2.3,
+                28
+              ],
+              [
+                3.1,
+                28
+              ],
+              [
+                3.8,
+                27
+              ],
+              [
+                4.2,
+                16
+              ],
+              [
+                4.7,
+                17
+              ],
+              [
+                5.4,
+                24
+              ],
+              [
+                6,
+                32
+              ],
+              [
+                6.8,
+                34
+              ],
+              [
+                7.5,
+                36
+              ],
+              [
+                8,
+                56
+              ],
+              [
+                8.5,
+                82
+              ],
+              [
+                9,
+                100
+              ]
+            ]
+          },
+          {
+            "label": "Q",
+            "pts": [
+              [
+                0,
+                2.5
+              ],
+              [
+                0.7,
+                3
+              ],
+              [
+                1.5,
+                4
+              ],
+              [
+                2,
+                9
+              ],
+              [
+                2.5,
+                20
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                3.5,
+                70
+              ],
+              [
+                4,
+                97
+              ],
+              [
+                4.2,
+                100
+              ],
+              [
+                5,
+                98
+              ],
+              [
+                6,
+                95
+              ],
+              [
+                6.4,
+                68
+              ],
+              [
+                7,
+                30
+              ],
+              [
+                7.5,
+                13
+              ],
+              [
+                8.2,
+                6
+              ],
+              [
+                9,
+                3
+              ]
+            ]
+          },
+          {
+            "label": "R",
+            "pts": [
+              [
+                0,
+                14
+              ],
+              [
+                1.5,
+                17
+              ],
+              [
+                2.3,
+                25
+              ],
+              [
+                3.2,
+                37
+              ],
+              [
+                4,
+                48
+              ],
+              [
+                4.4,
+                53
+              ],
+              [
+                4.9,
+                78
+              ],
+              [
+                5.4,
+                95
+              ],
+              [
+                5.8,
+                100
+              ],
+              [
+                6.1,
+                98
+              ],
+              [
+                6.7,
+                80
+              ],
+              [
+                7.5,
+                60
+              ],
+              [
+                8.2,
+                54
+              ],
+              [
+                9,
+                49
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-124-f3.svg",
+      "alt": "Annexe : cycle pression-volume, points P, Q, R et S",
+      "alt_en": "Appendix: pressure-volume cycle, points P, Q, R and S",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Volume de 1 kg d’air (relatif)",
+          "label_en": "Volume of 1 kg of air (relative)",
+          "min": 0,
+          "max": 3,
+          "step": 0.5
+        },
+        "y": {
+          "label": "Pression (relative)",
+          "label_en": "Pressure (relative)",
+          "min": 0,
+          "max": 8,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "",
+            "pts": [
+              [
+                2.601,
+                1.0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "",
+            "pts": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.852,
+                1.25
+              ],
+              [
+                0.726,
+                1.57
+              ],
+              [
+                0.619,
+                1.96
+              ],
+              [
+                0.527,
+                2.45
+              ],
+              [
+                0.449,
+                3.06
+              ],
+              [
+                0.383,
+                3.83
+              ],
+              [
+                0.326,
+                4.8
+              ],
+              [
+                0.278,
+                6.0
+              ]
+            ]
+          },
+          {
+            "label": "",
+            "pts": [
+              [
+                0.278,
+                6
+              ],
+              [
+                0.723,
+                6
+              ]
+            ]
+          },
+          {
+            "label": "",
+            "pts": [
+              [
+                0.723,
+                6.0
+              ],
+              [
+                0.849,
+                4.8
+              ],
+              [
+                0.996,
+                3.83
+              ],
+              [
+                1.169,
+                3.06
+              ],
+              [
+                1.372,
+                2.45
+              ],
+              [
+                1.61,
+                1.96
+              ],
+              [
+                1.889,
+                1.57
+              ],
+              [
+                2.217,
+                1.25
+              ],
+              [
+                2.601,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            0.723,
+            6.0
+          ],
+          "Q": [
+            2.601,
+            1.0
+          ],
+          "R": [
+            1,
+            1
+          ],
+          "S": [
+            0.278,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-124-f4.svg",
+      "alt": "Annexe : rendement propulsif de quatre moteurs selon la vitesse",
+      "alt_en": "Appendix: propulsive efficiency of four engines against speed",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse propre (kt)",
+          "label_en": "True airspeed (kt)",
+          "min": 0,
+          "max": 600,
+          "step": 100
+        },
+        "y": {
+          "label": "Rendement propulsif (%)",
+          "label_en": "Propulsive efficiency (%)",
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "P",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                40,
+                28
+              ],
+              [
+                80,
+                48
+              ],
+              [
+                130,
+                65
+              ],
+              [
+                180,
+                75
+              ],
+              [
+                240,
+                82
+              ],
+              [
+                300,
+                85
+              ],
+              [
+                350,
+                84
+              ],
+              [
+                390,
+                79
+              ],
+              [
+                430,
+                67
+              ],
+              [
+                465,
+                50
+              ],
+              [
+                490,
+                36
+              ]
+            ]
+          },
+          {
+            "label": "Q",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                80,
+                10
+              ],
+              [
+                160,
+                19
+              ],
+              [
+                240,
+                27
+              ],
+              [
+                320,
+                35
+              ],
+              [
+                400,
+                41
+              ],
+              [
+                480,
+                47
+              ],
+              [
+                540,
+                51
+              ],
+              [
+                600,
+                55
+              ]
+            ]
+          },
+          {
+            "label": "R",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                18
+              ],
+              [
+                120,
+                33
+              ],
+              [
+                180,
+                46
+              ],
+              [
+                240,
+                56
+              ],
+              [
+                300,
+                64
+              ],
+              [
+                360,
+                70
+              ],
+              [
+                420,
+                74
+              ],
+              [
+                480,
+                77
+              ],
+              [
+                540,
+                77.5
+              ],
+              [
+                600,
+                75
+              ]
+            ]
+          },
+          {
+            "label": "S",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                80,
+                15
+              ],
+              [
+                160,
+                28
+              ],
+              [
+                240,
+                39
+              ],
+              [
+                320,
+                48
+              ],
+              [
+                400,
+                56
+              ],
+              [
+                480,
+                62
+              ],
+              [
+                540,
+                65
+              ],
+              [
+                600,
+                67
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

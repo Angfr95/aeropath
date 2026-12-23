@@ -1,0 +1,1460 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_112",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Projection de Mercator directe",
+    "chapter_title_en": "The direct Mercator projection",
+    "learning_objective": "Reconnaître les familles de projections, énoncer les propriétés de la Mercator directe et y calculer échelles, distances et routes.",
+    "learning_objective_en": "Recognise the families of projections, state the properties of the direct Mercator and calculate scales, distances and tracks on it.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 12,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-112.svg",
+      "alt": "Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.",
+      "alt_en": "A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.",
+      "title": "Un cylindre qui étire le globe",
+      "title_en": "A cylinder that stretches the globe",
+      "subtitle": "Méridiens parallèles, parallèles de plus en plus écartés",
+      "subtitle_en": "Parallel meridians, parallels further and further apart"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_112_C01",
+      "title": "Trois familles de projections",
+      "title_en": "Three families of projections",
+      "content": "![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)\n\nPlan, cône ou cylindre : la surface choisie dit d’avance où la carte sera bonne et où elle trompera.\n\nOn imagine le quadrillage du globe reporté sur une surface que l’on peut mettre à plat. Trois surfaces s’y prêtent.\n\n| Famille | Surface | Méridiens (axe des pôles) | Parallèles | Région favorable |\n|---|---|---|---|---|\n| **Azimutale** | un **plan** posé sur le globe | droites en étoile, tout autour du pôle | cercles entiers autour du pôle | les pôles |\n| **Conique** | un **cône** déroulé | droites qui convergent, dans un secteur | arcs de cercle | les latitudes moyennes |\n| **Cylindrique** | un **cylindre** déroulé | droites **parallèles** | droites parallèles | l’équateur |\n\nLa surface peut être **tangente** (elle touche le globe) ou **sécante** (elle le coupe). L’échelle est exacte là où elle touche ou coupe le globe, et la déformation augmente quand on s’en éloigne.\n\nLe nom usuel ajoute la position : cylindrique **directe** si le cylindre est tangent à l’équateur, **transverse** s’il est tangent à un méridien.\n\nLes projections de la navigation ne sont pas de simples ombres : l’écart entre les parallèles est **calculé** pour que la carte soit conforme, c’est-à-dire pour qu’elle conserve les angles.\n\n**À retenir**\n\n- Plan : azimutale. Cône : conique. Cylindre : cylindrique.\n- Méridiens en étoile, en éventail ou parallèles : c’est le premier indice.\n- L’échelle est juste au contact, et change ailleurs.",
+      "content_en": "![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)\n\nPlane, cone or cylinder: the chosen surface tells you in advance where the chart will be good and where it will mislead.\n\nImagine the graticule of the globe transferred to a surface that can be laid flat. Three surfaces are suitable.\n\n| Family | Surface | Meridians (polar axis) | Parallels | Favourable region |\n|---|---|---|---|---|\n| **Azimuthal** | a **plane** laid on the globe | star-shaped straight lines, all around the pole | full circles around the pole | the poles |\n| **Conical** | an unrolled **cone** | converging straight lines, within a sector | arcs of circles | middle latitudes |\n| **Cylindrical** | an unrolled **cylinder** | **parallel** straight lines | parallel straight lines | the equator |\n\nThe surface may be **tangent** (it touches the globe) or **secant** (it cuts it). The scale is correct where it touches or cuts the globe, and distortion increases further away.\n\nThe usual name adds the position: **direct** cylindrical if the cylinder is tangent to the equator, **transverse** if it is tangent to a meridian.\n\nThe projections used in navigation are not simple shadows: the spacing of the parallels is **calculated** so that the chart is conformal, that is, preserves angles.\n\n**Key points**\n\n- Plane: azimuthal. Cone: conical. Cylinder: cylindrical.\n- Star-shaped, fan-shaped or parallel meridians: that is the first clue.\n- The scale is correct at the contact, and changes elsewhere.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.01.01"
+    },
+    {
+      "concept_id": "ATPL_061_112_C02",
+      "title": "La carte de Mercator directe et son quadrillage",
+      "title_en": "The direct Mercator chart and its graticule",
+      "content": "La carte de Mercator directe sert surtout près de l’équateur et pour tracer des routes constantes, sur mer par exemple.\n\n### Construction\nUn **cylindre tangent à l’équateur**, déroulé :\n\n- les **méridiens** sont des droites verticales, parallèles et **également espacées** ;\n- les **parallèles** sont des droites horizontales, **de plus en plus écartées** vers les pôles.\n\nSur le globe, les méridiens se rapprochent. Ici, ils restent parallèles : chaque parallèle est donc étiré en largeur, d’un facteur 1 / cos (latitude). Pour garder les angles, on étire la hauteur dans le même rapport. D’où l’écart croissant des parallèles.\n\n### Ses propriétés\n- **Conforme** : les angles sont exacts.\n- **Convergence de la carte nulle** partout : constante du cône 0. Elle n’égale la convergence terrestre qu’à l’équateur.\n- **Échelle exacte à l’équateur**, de plus en plus grande vers les pôles, et la même pour deux latitudes égales, nord et sud.\n- Les surfaces sont très exagérées aux hautes latitudes.\n- Les **pôles ne peuvent pas y figurer** : le facteur 1 / cos y devient infini. En pratique, on évite cette carte au-delà de 70° environ.\n\n### Où une seule règle suffit-elle ?\nPrès de l’équateur, l’échelle change peu : l’erreur reste inférieure à 1 % jusqu’à **8° de latitude** environ, au nord comme au sud. Elle atteint 6 % à 20° et 15 % à 30°.\n\n**À retenir**\n\n- Méridiens parallèles et équidistants ; parallèles de plus en plus écartés.\n- Conforme, convergence nulle, échelle juste à l’équateur seulement.\n- Ni les pôles, ni les hautes latitudes.",
+      "content_en": "The direct Mercator chart is mainly used near the equator and for drawing constant tracks, over the sea for example.\n\n### Construction\nA **cylinder tangent to the equator**, unrolled:\n\n- the **meridians** are vertical straight lines, parallel and **equally spaced**;\n- the **parallels** are horizontal straight lines, **further and further apart** towards the poles.\n\nOn the globe the meridians get closer together. Here they remain parallel: each parallel is therefore stretched in width by a factor of 1 / cos (latitude). To preserve angles, the height is stretched in the same ratio. Hence the increasing spacing of the parallels.\n\n### Its properties\n- **Conformal**: angles are correct.\n- **Zero chart convergence** everywhere: constant of the cone 0. It equals Earth convergence only at the equator.\n- **Scale correct at the equator**, larger and larger towards the poles, and the same for two equal latitudes, north and south.\n- Areas are greatly exaggerated at high latitudes.\n- The **poles cannot be shown**: the factor 1 / cos becomes infinite there. In practice, this chart is avoided beyond about 70°.\n\n### Where is a single ruler enough?\nNear the equator the scale changes little: the error stays below 1 % up to about **8° of latitude**, north or south. It reaches 6 % at 20° and 15 % at 30°.\n\n**Key points**\n\n- Meridians parallel and equally spaced; parallels further and further apart.\n- Conformal, zero convergence, scale correct at the equator only.\n- Neither the poles nor high latitudes.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01"
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "title": "Calculer l’échelle à une autre latitude",
+      "title_en": "Calculating the scale at another latitude",
+      "content": "L’échelle imprimée ne vaut qu’à la latitude indiquée à côté d’elle. Le cosinus donne les autres.\n\n### La règle\n**échelle à la latitude φ = échelle à l’équateur / cos φ**\n\nL’échelle est une fraction, 1 / dénominateur. Elle **grandit** vers les pôles, donc le **dénominateur diminue** :\n\n**dénominateur à φ = dénominateur à l’équateur × cos φ**\n\nEntre deux latitudes quelconques, sans passer par l’équateur :\n\n**D2 = D1 × cos φ2 / cos φ1**\n\nD1 et D2 sont les dénominateurs aux latitudes φ1 et φ2. Le nord et le sud ne changent rien au cosinus.\n\n### Exemples\n- 1/2 000 000 à l’équateur. À 35° : 2 000 000 × 0,819 = 1 638 000, soit 1/1 638 000.\n- 1/5 000 000 à 42° N. À 15° S : 5 000 000 × 0,966 / 0,743 = 6 500 000, soit 1/6 500 000. On s’est rapproché de l’équateur, l’échelle est plus petite : c’est cohérent.\n- À quelle latitude l’échelle est-elle 1,2 fois celle de l’équateur ? cos φ = 1 / 1,2 = 0,833, donc φ = 33,6°, au nord ou au sud.\n\n### À partir de l’écart des méridiens\nLes méridiens sont espacés de façon égale partout. L’échelle se retrouve donc à n’importe quelle latitude :\n\n**échelle = écart sur la carte / (minutes de longitude × cos φ, en NM)**\n\nExemple : 5° de longitude séparés de 9 cm. À 25° : 300 × 0,906 = 272 NM = 503 km, et 503 km / 9 cm donne environ 1/5 590 000.\n\n### Contrôle\nPlus près du pôle : dénominateur plus petit. Si votre résultat va dans l’autre sens, vous avez inversé les cosinus.\n\n**À retenir**\n\n- Dénominateur × cosinus : D2 = D1 × cos φ2 / cos φ1.\n- Vers le pôle, l’échelle grandit et le dénominateur diminue.",
+      "content_en": "The printed scale is only valid at the latitude shown next to it. The cosine gives the others.\n\n### The rule\n**scale at latitude φ = scale at the equator / cos φ**\n\nScale is a fraction, 1 / denominator. It **grows** towards the poles, so the **denominator decreases**:\n\n**denominator at φ = denominator at the equator × cos φ**\n\nBetween any two latitudes, without going through the equator:\n\n**D2 = D1 × cos φ2 / cos φ1**\n\nD1 and D2 are the denominators at latitudes φ1 and φ2. North or south makes no difference to the cosine.\n\n### Examples\n- 1:2 000 000 at the equator. At 35°: 2,000,000 × 0.819 = 1,638,000, that is 1:1 638 000.\n- 1:5 000 000 at 42° N. At 15° S: 5,000,000 × 0.966 / 0.743 = 6,500,000, that is 1:6 500 000. We are closer to the equator, the scale is smaller: this is consistent.\n- At which latitude is the scale 1.2 times that at the equator? cos φ = 1 / 1.2 = 0.833, so φ = 33.6°, north or south.\n\n### From the spacing of the meridians\nThe meridians are equally spaced everywhere. The scale can therefore be found at any latitude:\n\n**scale = spacing on the chart / (minutes of longitude × cos φ, in NM)**\n\nExample: 5° of longitude 9 cm apart. At 25°: 300 × 0.906 = 272 NM = 503 km, and 503 km / 9 cm gives about 1:5 590 000.\n\n### Check\nCloser to the pole: smaller denominator. If your result goes the other way, you have inverted the cosines.\n\n**Key points**\n\n- Denominator × cosine: D2 = D1 × cos φ2 / cos φ1.\n- Towards the pole, the scale grows and the denominator decreases.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02"
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "title": "Une même longueur, plusieurs distances",
+      "title_en": "One length, several distances",
+      "content": "Sur cette carte, 1 cm de papier ne vaut pas le même nombre de milles en Afrique équatoriale et en Norvège.\n\n### Pourquoi\nL’échelle grandit vers les pôles : une même longueur dessinée y représente **moins de terrain**.\n\n**distance réelle à φ = distance lue avec l’échelle de l’équateur × cos φ**\n\nSi 1 cm représente 40 NM à l’équateur :\n\n| Latitude | 0° | 30° | 60° | 75° |\n|---|---|---|---|---|\n| 1 cm représente | 40 NM | 34,6 NM | 20 NM | 10,4 NM |\n\nEntre deux latitudes : d2 = d1 × cos φ2 / cos φ1. Exemple : 1 cm vaut 50 NM à 20° ; à 44°, il vaut 50 × 0,719 / 0,940 = 38 NM.\n\n### Mesurer malgré tout\n- Prendre l’écartement au compas à pointes sèches et le reporter sur l’**échelle des latitudes, à la hauteur de la route** : l’étirement y est le même.\n- Une route qui traverse beaucoup de latitudes se mesure par **tronçons courts**, chacun à sa latitude moyenne.\n- L’échelle des **longitudes**, elle, est régulière. Elle donne une différence de longitude, pas une distance : il faut multiplier par cos φ.\n\nExemple : le long du parallèle 38° N, deux points sont séparés de 5 cm, et 10° de longitude mesurent 4 cm. Différence de longitude : 12,5° = 750′. Distance : 750 × 0,788 = 591 NM.\n\n**Dans l’autre sens**, pour placer une distance est-ouest, on divise par cos φ pour trouver la longitude, puis on convertit en centimètres.\n\n**À retenir**\n\n- Vers le pôle, un même trait représente une distance plus courte.\n- Distance : échelle des latitudes, à la hauteur de la route.\n- Deux méridiens gardent partout le même écart sur la carte, mais pas sur la Terre.",
+      "content_en": "On this chart, 1 cm of paper is not worth the same number of miles in equatorial Africa and in Norway.\n\n### Why\nThe scale grows towards the poles: a given drawn length represents **less ground** there.\n\n**true distance at φ = distance read with the equatorial scale × cos φ**\n\nIf 1 cm represents 40 NM at the equator:\n\n| Latitude | 0° | 30° | 60° | 75° |\n|---|---|---|---|---|\n| 1 cm represents | 40 NM | 34.6 NM | 20 NM | 10.4 NM |\n\nBetween two latitudes: d2 = d1 × cos φ2 / cos φ1. Example: 1 cm is worth 50 NM at 20°; at 44° it is worth 50 × 0.719 / 0.940 = 38 NM.\n\n### Measuring all the same\n- Take the spacing with dividers and transfer it to the **latitude scale, level with the route**: the stretching is the same there.\n- A route crossing many latitudes is measured in **short legs**, each at its own mean latitude.\n- The **longitude** scale is regular. It gives a difference of longitude, not a distance: it must be multiplied by cos φ.\n\nExample: along parallel 38° N, two points are 5 cm apart, and 10° of longitude measure 4 cm. Difference of longitude: 12.5° = 750′. Distance: 750 × 0.788 = 591 NM.\n\n**The other way round**, to lay off an east-west distance, divide by cos φ to find the longitude, then convert to centimetres.\n\n**Key points**\n\n- Towards the pole, a given line represents a shorter distance.\n- Distance: latitude scale, level with the route.\n- Two meridians keep the same spacing everywhere on the chart, but not on the Earth.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03"
+    },
+    {
+      "concept_id": "ATPL_061_112_C05",
+      "title": "Routes et relèvements sur la carte de Mercator",
+      "title_en": "Tracks and bearings on the Mercator chart",
+      "content": "La droite tracée à la règle est facile à suivre, mais ce n’est ni le plus court chemin ni la trajectoire d’une onde radio.\n\n### Deux lignes\n- La **loxodromie** (route vraie constante) est une **droite** : elle coupe des méridiens parallèles sous le même angle. La route se mesure donc sur **n’importe quel méridien**.\n- L’**orthodromie** (grand cercle) est une **courbe bombée vers le pôle le plus proche**, creux tourné vers l’équateur. Exceptions : l’équateur et les méridiens, qui sont des droites.\n\nL’angle entre les deux, au départ et à l’arrivée, est l’**angle de conversion** : CA = 1/2 × différence de longitude × sin (latitude moyenne).\n\n### De la droite mesurée à la route de grand cercle\nAu départ, l’orthodromie est du côté du pôle. Exemple au sud : une droite mesurée au 080° vers l’est, avec un CA de 4°. La route initiale du grand cercle est 080 + 4 = 084°, plus au sud.\n\n### Porter un relèvement radio\nL’onde radio suit un grand cercle. Pour tracer une **droite** sur la carte, on transforme d’abord le relèvement en loxodromie, en le corrigeant du CA **vers l’équateur**.\n\n1. Relèvement vrai mesuré : par l’avion pour un NDB, par la station pour un VOR.\n2. Corriger du CA, vers l’équateur.\n3. Pour un NDB, inverser de 180° et tracer depuis la station.\n\nExemple au nord : un NDB est relevé au 070° vrai, 14° de longitude plus à l’est, latitude moyenne 44° N. CA = 1/2 × 14 × 0,695 = 5°. Vers l’équateur, donc vers le sud : 075°. On trace le 255° depuis la station.\n\nDifférence avec la carte de Lambert : ici, la **moitié** de la convergence, et pour un VOR aussi.\n\n**À retenir**\n\n- Droite = loxodromie. Grand cercle = courbe bombée vers le pôle.\n- Relèvement radio : corriger du CA vers l’équateur avant de tracer.",
+      "content_en": "The line drawn with a ruler is easy to follow, but it is neither the shortest path nor the path of a radio wave.\n\n### Two lines\n- The **rhumb line** (constant true track) is a **straight line**: it cuts parallel meridians at the same angle. The track can therefore be measured on **any meridian**.\n- The **great circle** is a **curve bulging towards the nearer pole**, its hollow side facing the equator. Exceptions: the equator and the meridians, which are straight lines.\n\nThe angle between the two, at departure and on arrival, is the **conversion angle**: CA = 1/2 × difference of longitude × sin (mean latitude).\n\n### From the measured straight line to the great-circle track\nAt departure the great circle is on the side of the pole. Example in the south: a straight line measured on 080° eastwards, with a CA of 4°. The initial great-circle track is 080 + 4 = 084°, further south.\n\n### Plotting a radio bearing\nA radio wave follows a great circle. To draw a **straight line** on the chart, the bearing is first turned into a rhumb line, by applying the CA **towards the equator**.\n\n1. True bearing measured: by the aircraft for an NDB, by the station for a VOR.\n2. Apply the CA, towards the equator.\n3. For an NDB, reverse by 180° and draw from the station.\n\nExample in the north: an NDB bears 070° true, 14° of longitude further east, mean latitude 44° N. CA = 1/2 × 14 × 0.695 = 5°. Towards the equator, hence southwards: 075°. The line is drawn on 255° from the station.\n\nDifference from the Lambert chart: here, **half** the convergence, and for a VOR too.\n\n**Key points**\n\n- Straight line = rhumb line. Great circle = curve bulging towards the pole.\n- Radio bearing: apply the CA towards the equator before drawing.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_112_C01",
+      "concept_title": "Trois familles de projections",
+      "level": 1,
+      "question": "Une projection azimutale est construite sur :",
+      "question_en": "An azimuthal projection is constructed on:",
+      "options": [
+        "un cône posé sur un parallèle du globe",
+        "un cylindre enroulé sur un méridien du globe",
+        "un cylindre enroulé sur l’équateur du globe",
+        "un plan posé en un point du globe"
+      ],
+      "options_en": [
+        "a cone laid on a parallel of the globe",
+        "a cylinder wrapped around a meridian of the globe",
+        "a cylinder wrapped around the equator of the globe",
+        "a plane laid on one point of the globe"
+      ],
+      "correct_answer": "un plan posé en un point du globe",
+      "explanation": "Azimutale veut dire « sur un plan » : le plan est posé sur le globe, souvent au pôle, comme pour la projection stéréographique polaire. Le cône donne les projections coniques, dont celle de Lambert. Le cylindre donne les projections cylindriques : tangent à l’équateur, c’est la Mercator directe ; tangent à un méridien, la Mercator transverse.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "Azimuthal means “on a plane”: the plane is laid on the globe, often at the pole, as for the polar stereographic projection. The cone gives the conical projections, including the Lambert. The cylinder gives the cylindrical projections: tangent to the equator, it is the direct Mercator; tangent to a meridian, the transverse Mercator.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C01",
+      "concept_title": "Trois familles de projections",
+      "level": 2,
+      "question": "Trois extraits de carte montrent les méridiens ainsi. Le premier : des droites parallèles. Le deuxième : des droites qui partent d’un point dans toutes les directions. Le troisième : des droites qui convergent vers un point hors de la feuille. À quelles projections appartiennent-ils, dans l’ordre ?",
+      "question_en": "Three chart extracts show the meridians as follows. The first: parallel straight lines. The second: straight lines leaving one point in all directions. The third: straight lines converging towards a point off the sheet. To which projections do they belong, in order?",
+      "options": [
+        "Cylindrique, azimutale, conique",
+        "Conique, azimutale, cylindrique",
+        "Conique, cylindrique, azimutale",
+        "Cylindrique, conique, azimutale"
+      ],
+      "options_en": [
+        "Cylindrical, azimuthal, conical",
+        "Conical, azimuthal, cylindrical",
+        "Conical, cylindrical, azimuthal",
+        "Cylindrical, conical, azimuthal"
+      ],
+      "correct_answer": "Cylindrique, azimutale, conique",
+      "explanation": "Un cylindre déroulé donne des méridiens parallèles. Un plan posé sur le pôle donne une étoile complète, tout autour du point central : c’est l’azimutale. Un cône déroulé donne un éventail dont le sommet, le pôle, est en général hors de la feuille. L’étoile et l’éventail se distinguent parce que la première occupe 360° sur le papier et le second un secteur seulement.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "An unrolled cylinder gives parallel meridians. A plane laid on the pole gives a complete star, all around the central point: it is the azimuthal one. An unrolled cone gives a fan whose apex, the pole, is generally off the sheet. The star and the fan differ because the former occupies 360° on the paper and the latter only a sector.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C02",
+      "concept_title": "La carte de Mercator directe et son quadrillage",
+      "level": 1,
+      "question": "Lesquelles de ces affirmations sur la projection de Mercator directe sont exactes ?\n1. Les surfaces y gardent leurs proportions.\n2. Les méridiens y sont également espacés.\n3. Les angles y sont conservés.\n4. Les parallèles y sont également espacés.\nRéponse :",
+      "question_en": "Which of these statements about the direct Mercator projection are correct?\n1. Areas keep their proportions.\n2. The meridians are equally spaced.\n3. Angles are preserved.\n4. The parallels are equally spaced.\nAnswer:",
+      "options": [
+        "1 et 4",
+        "1 et 2",
+        "3 et 4",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "1 and 2",
+        "3 and 4",
+        "2 and 3"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "Le cylindre déroulé donne des méridiens parallèles, à intervalles égaux. Pour conserver les angles, les parallèles doivent s’écarter de plus en plus vers les pôles : ils ne sont donc pas également espacés. Les surfaces sont de plus en plus exagérées avec la latitude, et ne gardent pas leurs proportions.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The unrolled cylinder gives parallel meridians at equal intervals. To preserve angles, the parallels must be further and further apart towards the poles: they are therefore not equally spaced. Areas are more and more exaggerated with latitude, and do not keep their proportions.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C02",
+      "concept_title": "La carte de Mercator directe et son quadrillage",
+      "level": 1,
+      "question": "Pourquoi une carte de Mercator directe ne peut-elle pas représenter le pôle ?",
+      "question_en": "Why can a direct Mercator chart not show the pole?",
+      "options": [
+        "La convergence des méridiens dessinés y devient infinie",
+        "L’étirement, égal à 1 / sin (latitude), y devient nul",
+        "L’échelle, égale à celle de l’équateur, y devient trop petite",
+        "L’étirement, égal à 1 / cos (latitude), y devient infini"
+      ],
+      "options_en": [
+        "The convergence of the drawn meridians becomes infinite there",
+        "The stretching, equal to 1 / sin (latitude), becomes zero there",
+        "The scale, equal to that of the equator, becomes too small there",
+        "The stretching, equal to 1 / cos (latitude), becomes infinite there"
+      ],
+      "correct_answer": "L’étirement, égal à 1 / cos (latitude), y devient infini",
+      "explanation": "À 90°, le cosinus est nul et 1 / cos devient infini : les parallèles s’écarteraient sans limite. Le facteur 1 / sin est celui qui serait infini à l’équateur, là où la carte est au contraire exacte. Les méridiens dessinés sont parallèles : leur convergence est nulle partout. L’échelle ne garde sa valeur équatoriale que sur l’équateur et grandit vers les pôles.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "At 90° the cosine is zero and 1 / cos becomes infinite: the parallels would move apart without limit. The factor 1 / sin is the one that would be infinite at the equator, where the chart is on the contrary correct. The drawn meridians are parallel: their convergence is zero everywhere. The scale keeps its equatorial value only on the equator and grows towards the poles.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C02",
+      "concept_title": "La carte de Mercator directe et son quadrillage",
+      "level": 2,
+      "question": "Un pilote mesure ses distances sur une carte de Mercator directe avec une règle graduée pour l’équateur. Jusqu’à quelle latitude environ son erreur reste-t-elle inférieure à 1 % ?",
+      "question_en": "A pilot measures distances on a direct Mercator chart with a ruler graduated for the equator. Up to about which latitude does the error remain below 1 %?",
+      "options": [
+        "8°",
+        "25°",
+        "18°",
+        "3°"
+      ],
+      "options_en": [
+        "8°",
+        "25°",
+        "18°",
+        "3°"
+      ],
+      "correct_answer": "8°",
+      "explanation": "L’échelle vaut 1 / cos (latitude) fois celle de l’équateur. L’écart atteint 1 % quand cos = 0,99, soit vers 8°, au nord comme au sud. À 18°, il est déjà de 5 %, et à 25° de 10 %. À 3° de l’équateur, l’écart n’est que de 0,1 % : ce n’est pas la limite.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The scale is 1 / cos (latitude) times that at the equator. The difference reaches 1 % when cos = 0.99, at about 8°, north or south. At 18° it is already 5 %, and at 25° 10 %. At 3° from the equator the difference is only 0.1 %: that is not the limit.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01",
+        "061.04.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01, 061.04.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(acos(1/1.01))",
+        "value": 8,
+        "tol": 0.2
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "concept_title": "Calculer l’échelle à une autre latitude",
+      "level": 2,
+      "question": "La légende d’une carte de Mercator directe indique une échelle de 1/4 000 000 à 55° N. Quelle est son échelle à l’équateur ?",
+      "question_en": "The legend of a direct Mercator chart gives a scale of 1:4 000 000 at 55° N. What is its scale at the equator?",
+      "options": [
+        "1/2 290 000",
+        "1/6 970 000",
+        "1/4 880 000",
+        "1/4 000 000"
+      ],
+      "options_en": [
+        "1:2,290,000",
+        "1:6,970,000",
+        "1:4,880,000",
+        "1:4,000,000"
+      ],
+      "correct_answer": "1/6 970 000",
+      "explanation": "Le dénominateur à 55° est celui de l’équateur multiplié par cos 55°. En sens inverse, on divise : 4 000 000 / 0,574 = 6 970 000. L’échelle est plus petite à l’équateur, donc le dénominateur est plus grand. Multiplier par le cosinus donne 2 290 000, le mauvais sens. Diviser par le sinus donne 4 880 000. Garder 4 000 000 suppose une échelle constante.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The denominator at 55° is that of the equator multiplied by cos 55°. The other way round, divide: 4,000,000 / 0.574 = 6,970,000. The scale is smaller at the equator, so the denominator is larger. Multiplying by the cosine gives 2,290,000, the wrong way round. Dividing by the sine gives 4,880,000. Keeping 4,000,000 assumes a constant scale.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "4000000/cos(radians(55))",
+        "value": 6970000,
+        "tol": 6000
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "concept_title": "Calculer l’échelle à une autre latitude",
+      "level": 3,
+      "question": "Une carte de Mercator directe est au 1/3 000 000 à 25° S. À 52° N, son échelle est proche de :",
+      "question_en": "A direct Mercator chart has a scale of 1:3 000 000 at 25° S. At 52° N, its scale is close to:",
+      "options": [
+        "1/4 420 000",
+        "1/1 610 000",
+        "1/2 040 000",
+        "1/1 850 000"
+      ],
+      "options_en": [
+        "1:4,420,000",
+        "1:1,610,000",
+        "1:2,040,000",
+        "1:1,850,000"
+      ],
+      "correct_answer": "1/2 040 000",
+      "explanation": "D2 = D1 × cos φ2 / cos φ1 = 3 000 000 × cos 52° / cos 25° = 3 000 000 × 0,616 / 0,906 = 2 038 000. Le changement d’hémisphère ne compte pas. Traiter l’échelle donnée comme celle de l’équateur donne 1 850 000. Prendre les sinus donne 1 610 000. Inverser les deux cosinus conduit à 4 420 000, une échelle plus petite vers le pôle, ce qui est impossible.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "D2 = D1 × cos φ2 / cos φ1 = 3,000,000 × cos 52° / cos 25° = 3,000,000 × 0.616 / 0.906 = 2,038,000. The change of hemisphere does not matter. Treating the given scale as that of the equator gives 1,850,000. Using the sines gives 1,610,000. Inverting the two cosines leads to 4,420,000, a smaller scale towards the pole, which is impossible.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3000000*cos(radians(52))/cos(radians(25))",
+        "value": 2040000,
+        "tol": 5000
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "concept_title": "Calculer l’échelle à une autre latitude",
+      "level": 3,
+      "question": "Une carte de Mercator directe est au 1/5 000 000 à 20° S. À quelle latitude son échelle est-elle de 1/3 500 000 ?",
+      "question_en": "A direct Mercator chart has a scale of 1:5 000 000 at 20° S. At which latitude is its scale 1:3 500 000?",
+      "options": [
+        "14° N ou S",
+        "49° N ou S",
+        "41° N ou S",
+        "46° N ou S"
+      ],
+      "options_en": [
+        "14° N or S",
+        "49° N or S",
+        "41° N or S",
+        "46° N or S"
+      ],
+      "correct_answer": "49° N ou S",
+      "explanation": "cos φ2 = cos 20° × 3 500 000 / 5 000 000 = 0,940 × 0,7 = 0,658, donc φ2 = 49°, dans les deux hémisphères. Oublier que l’échelle est donnée à 20° et non à l’équateur donne cos φ2 = 0,7, soit 46°. Lire 0,658 comme un sinus donne 41°. Employer le sinus partout mène à 14°, plus près de l’équateur, où l’échelle est pourtant plus petite.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "cos φ2 = cos 20° × 3,500,000 / 5,000,000 = 0.940 × 0.7 = 0.658, so φ2 = 49°, in either hemisphere. Forgetting that the scale is given at 20° and not at the equator gives cos φ2 = 0.7, that is 46°. Reading 0.658 as a sine gives 41°. Using the sine throughout leads to 14°, closer to the equator, where the scale is in fact smaller.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(acos(cos(radians(20))*3.5/5))",
+        "value": 49,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "concept_title": "Calculer l’échelle à une autre latitude",
+      "level": 2,
+      "question": "Sur une carte de Mercator directe, les méridiens 010° E et 020° E sont séparés de 12 cm. Quelle est l’échelle à 40° N ?",
+      "question_en": "On a direct Mercator chart, the meridians 010° E and 020° E are 12 cm apart. What is the scale at 40° N?",
+      "options": [
+        "1/3 830 000",
+        "1/5 950 000",
+        "1/7 090 000",
+        "1/9 260 000"
+      ],
+      "options_en": [
+        "1:3,830,000",
+        "1:5,950,000",
+        "1:7,090,000",
+        "1:9,260,000"
+      ],
+      "correct_answer": "1/7 090 000",
+      "explanation": "À 40° N, 10° de longitude mesurent 600 × cos 40° = 460 NM, soit 851 km ou 85 100 000 cm. Divisé par 12 cm : 7 090 000. Oublier le cosinus donne 9 260 000, l’échelle à l’équateur. Prendre le sinus donne 5 950 000. Compter les milles marins comme des kilomètres mène à 3 830 000.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "At 40° N, 10° of longitude measure 600 × cos 40° = 460 NM, that is 851 km or 85,100,000 cm. Divided by 12 cm: 7,090,000. Forgetting the cosine gives 9,260,000, the scale at the equator. Using the sine gives 5,950,000. Counting nautical miles as kilometres leads to 3,830,000.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.02",
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02, 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "600*cos(radians(40))*185200/12",
+        "value": 7090000,
+        "tol": 6000
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C03",
+      "concept_title": "Calculer l’échelle à une autre latitude",
+      "level": 2,
+      "question": "Le graphique en annexe donne, en fonction de la latitude, l’échelle d’une carte divisée par son échelle à l’équateur. Quelle courbe est celle d’une carte de Mercator directe ?\n\n![Annexe : graphique de quatre courbes numérotées de 1 à 4](/illustrations/quiz-pro-061-112-f2.svg)",
+      "question_en": "The graph in the appendix gives, against latitude, the scale of a chart divided by its scale at the equator. Which curve is that of a direct Mercator chart?\n\n![Appendix: graph with four curves numbered 1 to 4](/illustrations/en/quiz-pro-061-112-f2.svg)",
+      "options": [
+        "La courbe 2",
+        "La courbe 3",
+        "La courbe 1",
+        "La courbe 4"
+      ],
+      "options_en": [
+        "Curve 2",
+        "Curve 3",
+        "Curve 1",
+        "Curve 4"
+      ],
+      "correct_answer": "La courbe 3",
+      "explanation": "Le rapport vaut 1 / cos (latitude) : 1 à l’équateur, 1,15 à 30°, 2 à 60°. Il change d’abord très peu, puis de plus en plus vite : c’est la courbe 3. La courbe 1 atteint aussi 2 à 60°, mais en ligne droite, avec 1,5 à 30°. La courbe 2 suppose une échelle constante. La courbe 4 suit le cosinus lui-même : elle donnerait une échelle plus petite vers les pôles.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The ratio is 1 / cos (latitude): 1 at the equator, 1.15 at 30°, 2 at 60°. It changes very little at first, then faster and faster: it is curve 3. Curve 1 also reaches 2 at 60°, but along a straight line, with 1.5 at 30°. Curve 2 assumes a constant scale. Curve 4 follows the cosine itself: it would give a smaller scale towards the poles.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.02",
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.02, 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 2,
+      "question": "Sur une carte de Mercator directe, 1 cm représente 30 NM à 35° N. À 62° N, 1 cm représente environ :",
+      "question_en": "On a direct Mercator chart, 1 cm represents 30 NM at 35° N. At 62° N, 1 cm represents about:",
+      "options": [
+        "52 NM",
+        "30 NM",
+        "17 NM",
+        "14 NM"
+      ],
+      "options_en": [
+        "52 NM",
+        "30 NM",
+        "17 NM",
+        "14 NM"
+      ],
+      "correct_answer": "17 NM",
+      "explanation": "La distance représentée varie comme le cosinus : 30 × cos 62° / cos 35° = 30 × 0,469 / 0,819 = 17 NM. L’échelle grandit vers le pôle, donc 1 cm couvre moins de terrain. Multiplier par cos 62° seulement donne 14 NM, comme si 30 NM valaient à l’équateur. Inverser les cosinus donne 52 NM. Garder 30 NM suppose une échelle constante.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The distance represented varies as the cosine: 30 × cos 62° / cos 35° = 30 × 0.469 / 0.819 = 17 NM. The scale grows towards the pole, so 1 cm covers less ground. Multiplying only by cos 62° gives 14 NM, as if 30 NM applied at the equator. Inverting the cosines gives 52 NM. Keeping 30 NM assumes a constant scale.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30*cos(radians(62))/cos(radians(35))",
+        "value": 17,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 1,
+      "question": "Sur une carte de Mercator directe, trois segments de 5 cm sont tracés, l’un sur l’équateur, un autre à 40° S, le dernier à 60° N. Comment se classent les distances réelles qu’ils représentent, de la plus grande à la plus petite ?",
+      "question_en": "On a direct Mercator chart, three 5 cm segments are drawn, one on the equator, another at 40° S, the last at 60° N. How do the true distances they represent rank, from greatest to smallest?",
+      "options": [
+        "60° N, 40° S, équateur",
+        "60° N, équateur, 40° S",
+        "40° S, équateur, 60° N",
+        "Équateur, 40° S, 60° N"
+      ],
+      "options_en": [
+        "60° N, 40° S, equator",
+        "60° N, equator, 40° S",
+        "40° S, equator, 60° N",
+        "Equator, 40° S, 60° N"
+      ],
+      "correct_answer": "Équateur, 40° S, 60° N",
+      "explanation": "À longueur dessinée égale, la distance réelle est proportionnelle au cosinus de la latitude : 1 à l’équateur, 0,77 à 40° S, 0,5 à 60° N. L’ordre est donc celui des latitudes croissantes, sans distinction entre nord et sud. L’ordre inverse confond l’échelle, qui grandit vers les pôles, et la distance représentée, qui diminue. Compter le sud en négatif donne un classement qui commence à 40° S ou qui finit par lui.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "For equal drawn lengths, the true distance is proportional to the cosine of latitude: 1 at the equator, 0.77 at 40° S, 0.5 at 60° N. The order is therefore that of increasing latitude, with no distinction between north and south. The reverse order confuses the scale, which grows towards the poles, with the distance represented, which decreases. Counting the south as negative gives a ranking that starts or ends with 40° S.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 2,
+      "question": "Avec une règle graduée en milles pour l’équateur, on lit 240 NM entre deux points du parallèle 48° S d’une carte de Mercator directe. Leur distance réelle le long du parallèle est proche de :",
+      "question_en": "With a ruler graduated in miles for the equator, 240 NM is read between two points on parallel 48° S of a direct Mercator chart. Their true distance along the parallel is close to:",
+      "options": [
+        "359 NM",
+        "161 NM",
+        "178 NM",
+        "240 NM"
+      ],
+      "options_en": [
+        "359 NM",
+        "161 NM",
+        "178 NM",
+        "240 NM"
+      ],
+      "correct_answer": "161 NM",
+      "explanation": "La carte étire les longueurs de 1 / cos 48° à cette latitude : la distance réelle est 240 × cos 48° = 240 × 0,669 = 161 NM. Diviser par le cosinus donne 359 NM, comme si la carte rétrécissait les longueurs vers le pôle. Le sinus donne 178 NM. Croire la règle valable partout laisse 240 NM.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The chart stretches lengths by 1 / cos 48° at this latitude: the true distance is 240 × cos 48° = 240 × 0.669 = 161 NM. Dividing by the cosine gives 359 NM, as if the chart shrank lengths towards the pole. The sine gives 178 NM. Believing the ruler valid everywhere leaves 240 NM.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "240*cos(radians(48))",
+        "value": 161,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 3,
+      "question": "Sur une carte de Mercator directe, 10° de longitude mesurent 8 cm. Quelle longueur sépare, sur la carte, deux points du parallèle 50° N distants de 270 NM le long de ce parallèle ?",
+      "question_en": "On a direct Mercator chart, 10° of longitude measure 8 cm. What length separates, on the chart, two points on parallel 50° N that are 270 NM apart along this parallel?",
+      "options": [
+        "5,6 cm",
+        "4,7 cm",
+        "2,3 cm",
+        "3,6 cm"
+      ],
+      "options_en": [
+        "5.6 cm",
+        "4.7 cm",
+        "2.3 cm",
+        "3.6 cm"
+      ],
+      "correct_answer": "5,6 cm",
+      "explanation": "Différence de longitude : 270 / cos 50° = 270 / 0,643 = 420′, soit 7°. À 0,8 cm par degré, 7 × 0,8 = 5,6 cm. Compter 1 NM pour 1′ de longitude donne 4,5° et 3,6 cm. Multiplier par le cosinus au lieu de diviser donne 2,3 cm. Prendre le sinus donne 5,9° et 4,7 cm.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "Difference of longitude: 270 / cos 50° = 270 / 0.643 = 420′, that is 7°. At 0.8 cm per degree, 7 × 0.8 = 5.6 cm. Counting 1 NM as 1′ of longitude gives 4.5° and 3.6 cm. Multiplying by the cosine instead of dividing gives 2.3 cm. Using the sine gives 5.9° and 4.7 cm.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03",
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03, 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "270/60/cos(radians(50))*0.8",
+        "value": 5.6,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 1,
+      "question": "Sur une carte de Mercator directe, les méridiens 030° W et 020° W sont séparés de 7 cm à l’équateur. Quel est leur écart sur la carte à 60° N ?",
+      "question_en": "On a direct Mercator chart, the meridians 030° W and 020° W are 7 cm apart at the equator. How far apart are they on the chart at 60° N?",
+      "options": [
+        "6,1 cm",
+        "3,5 cm",
+        "14 cm",
+        "7 cm"
+      ],
+      "options_en": [
+        "6.1 cm",
+        "3.5 cm",
+        "14 cm",
+        "7 cm"
+      ],
+      "correct_answer": "7 cm",
+      "explanation": "Les méridiens sont dessinés comme des droites parallèles : leur écart est le même à toutes les latitudes, 7 cm. C’est la distance réelle qui passe de 600 à 300 NM. Appliquer cos 60° à la carte donne 3,5 cm, ce qui supposerait des méridiens convergents. Multiplier par 2, comme pour l’échelle, donne 14 cm, et le sinus 6,1 cm.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The meridians are drawn as parallel straight lines: their spacing is the same at all latitudes, 7 cm. It is the true distance that goes from 600 to 300 NM. Applying cos 60° to the chart gives 3.5 cm, which would imply converging meridians. Multiplying by 2, as for the scale, gives 14 cm, and the sine 6.1 cm.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03",
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03, 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C04",
+      "concept_title": "Une même longueur, plusieurs distances",
+      "level": 3,
+      "question": "Sur la carte de Mercator directe en annexe, les traits verticaux du quadrillage sont des méridiens espacés de 10° de longitude et les traits de couleur des parallèles. Quelle distance sépare P et Q le long de leur parallèle ?\n\n![Annexe : extrait de carte de Mercator directe avec deux points P et Q](/illustrations/quiz-pro-061-112-f1.svg)",
+      "question_en": "On the direct Mercator chart in the appendix, the vertical lines of the grid are meridians 10° of longitude apart and the coloured lines are parallels. What distance separates P and Q along their parallel?\n\n![Appendix: direct Mercator chart extract with two points P and Q](/illustrations/en/quiz-pro-061-112-f1.svg)",
+      "options": [
+        "1 160 NM",
+        "900 NM",
+        "1 380 NM",
+        "1 800 NM"
+      ],
+      "options_en": [
+        "1,160 NM",
+        "900 NM",
+        "1,380 NM",
+        "1,800 NM"
+      ],
+      "correct_answer": "1 160 NM",
+      "explanation": "P et Q sont sur le parallèle 50° N et séparés de trois intervalles, soit 30° = 1 800′ de longitude. Distance : 1 800 × cos 50° = 1 157 NM. Oublier le cosinus donne 1 800 NM, la distance à l’équateur. Le sinus donne 1 380 NM, comme si les points étaient sur le parallèle 40° N. Se tromper de parallèle dans l’autre sens, avec 60° N, donne 900 NM.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "P and Q are on parallel 50° N and three intervals apart, that is 30° = 1,800′ of longitude. Distance: 1,800 × cos 50° = 1,157 NM. Forgetting the cosine gives 1,800 NM, the distance at the equator. The sine gives 1,380 NM, as if the points were on parallel 40° N. Choosing the wrong parallel the other way, 60° N, gives 900 NM.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1800*cos(radians(50))",
+        "value": 1160,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C05",
+      "concept_title": "Routes et relèvements sur la carte de Mercator",
+      "level": 1,
+      "question": "Deux points de l’hémisphère sud ont la même latitude. Sur une carte de Mercator directe, l’orthodromie qui les relie apparaît comme :",
+      "question_en": "Two points in the southern hemisphere have the same latitude. On a direct Mercator chart, the great circle joining them appears as:",
+      "options": [
+        "une courbe au nord de la droite, creux vers le pôle",
+        "une courbe au sud de la droite, creux vers le pôle",
+        "une courbe au sud de la droite, creux vers l’équateur",
+        "une droite, confondue avec le parallèle"
+      ],
+      "options_en": [
+        "a curve north of the straight line, hollow side towards the pole",
+        "a curve south of the straight line, hollow side towards the pole",
+        "a curve south of the straight line, hollow side towards the equator",
+        "a straight line, coinciding with the parallel"
+      ],
+      "correct_answer": "une courbe au sud de la droite, creux vers l’équateur",
+      "explanation": "La droite entre les deux points est le parallèle, donc la loxodromie. Le grand cercle passe du côté du pôle le plus proche, ici au sud, et revient : la courbe est bombée vers le pôle et son creux est tourné vers l’équateur. Une courbe située au sud avec le creux vers le pôle ne pourrait pas rejoindre les deux points. L’arc au nord serait du côté de l’équateur, plus long que le parallèle.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The straight line between the two points is the parallel, hence the rhumb line. The great circle passes on the side of the nearer pole, here to the south, and comes back: the curve bulges towards the pole and its hollow side faces the equator. A curve lying to the south with its hollow side towards the pole could not rejoin the two points. The arc to the north would be on the equator side, longer than the parallel.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C05",
+      "concept_title": "Routes et relèvements sur la carte de Mercator",
+      "level": 2,
+      "question": "Sur une carte de Mercator directe, une droite de 25° de longitude est tracée vers l’est, à une latitude moyenne de 50° N. Au méridien de départ, on mesure 063°. Que mesure-t-on au méridien d’arrivée ?",
+      "question_en": "On a direct Mercator chart, a straight line 25° of longitude long is drawn eastwards, at a mean latitude of 50° N. At the departure meridian, 063° is measured. What is measured at the arrival meridian?",
+      "options": [
+        "063°",
+        "088°",
+        "082°",
+        "073°"
+      ],
+      "options_en": [
+        "063°",
+        "088°",
+        "082°",
+        "073°"
+      ],
+      "correct_answer": "063°",
+      "explanation": "Les méridiens de la carte sont parallèles : une droite les coupe tous sous le même angle, 063°. C’est une loxodromie. Ajouter la convergence terrestre, 25 × sin 50° = 19°, donne 082°, ce qui vaudrait pour un grand cercle. Ajouter sa moitié, l’angle de conversion, donne 073°. Ajouter toute la différence de longitude, 25°, donne 088°, comme sur une carte polaire.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The meridians of the chart are parallel: a straight line cuts them all at the same angle, 063°. It is a rhumb line. Adding the Earth convergence, 25 × sin 50° = 19°, gives 082°, which would hold for a great circle. Adding half of it, the conversion angle, gives 073°. Adding the whole difference of longitude, 25°, gives 088°, as on a polar chart.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_112_C05",
+      "concept_title": "Routes et relèvements sur la carte de Mercator",
+      "level": 3,
+      "question": "Un avion relève un NDB au 250° vrai. La station est 10° de longitude plus à l’ouest ; la latitude moyenne est 58° N. Quelle droite trace-t-on à partir de la station sur une carte de Mercator directe ?",
+      "question_en": "An aircraft takes a bearing of 250° true on an NDB. The station is 10° of longitude further west; the mean latitude is 58° N. Which straight line is drawn from the station on a direct Mercator chart?",
+      "options": [
+        "070°",
+        "066°",
+        "074°",
+        "062°"
+      ],
+      "options_en": [
+        "070°",
+        "066°",
+        "074°",
+        "062°"
+      ],
+      "correct_answer": "066°",
+      "explanation": "Le relèvement est un grand cercle ; la droite de la carte est une loxodromie. Angle de conversion : 1/2 × 10 × sin 58° = 4°. On corrige vers l’équateur, donc vers le sud : 250 − 4 = 246°, dont l’inverse est 066°. Sans correction, on trace 070°. Corriger vers le pôle donne 074°. Prendre toute la convergence, 8°, comme sur une carte de Lambert, donne 062°.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The bearing is a great circle; the straight line on the chart is a rhumb line. Conversion angle: 1/2 × 10 × sin 58° = 4°. The correction is towards the equator, hence southwards: 250 − 4 = 246°, whose reciprocal is 066°. Without correction, 070° is drawn. Correcting towards the pole gives 074°. Taking the whole convergence, 8°, as on a Lambert chart, gives 062°.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "250-0.5*10*sin(radians(58))-180",
+        "value": 66,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_112_C05",
+      "concept_title": "Routes et relèvements sur la carte de Mercator",
+      "level": 3,
+      "question": "Sur une carte de Mercator directe, la droite de 32° S 010° E à 46° S 034° E est mesurée au 127°. Quelle est la route vraie initiale de l’orthodromie entre ces points ?",
+      "question_en": "On a direct Mercator chart, the straight line from 32° S 010° E to 46° S 034° E is measured as 127°. What is the initial true track of the great circle between these points?",
+      "options": [
+        "119°",
+        "127°",
+        "135°",
+        "142°"
+      ],
+      "options_en": [
+        "119°",
+        "127°",
+        "135°",
+        "142°"
+      ],
+      "correct_answer": "135°",
+      "explanation": "La droite est la loxodromie. Angle de conversion : 1/2 × 24 × sin 39° = 7,6°, soit 8°. Dans l’hémisphère sud, le grand cercle part du côté du pôle Sud : vers l’est, la route augmente, 127 + 8 = 135°. Retrancher donne 119°, la route à l’arrivée. Ajouter toute la convergence, 15°, donne 142°. Lire 127° comme route de grand cercle confond les deux lignes.\n\n![Un globe entouré d’un cylindre tangent à l’équateur et, à côté, la carte déroulée avec un même cercle dessiné de plus en plus grand vers le pôle.](/illustrations/pro-061-112.svg)",
+      "explanation_en": "The straight line is the rhumb line. Conversion angle: 1/2 × 24 × sin 39° = 7.6°, or 8°. In the southern hemisphere the great circle starts on the side of the South Pole: eastbound, the track is greater, 127 + 8 = 135°. Subtracting gives 119°, the track on arrival. Adding the whole convergence, 15°, gives 142°. Reading 127° as the great-circle track confuses the two lines.\n\n![A globe wrapped in a cylinder tangent to the equator and, next to it, the unrolled chart with the same circle drawn larger and larger towards the pole.](/illustrations/en/pro-061-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "127+0.5*24*sin(radians(39))",
+        "value": 135,
+        "tol": 0.6
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-112-f1.svg",
+      "alt": "Annexe : extrait de carte de Mercator directe avec deux points P et Q",
+      "alt_en": "Appendix: direct Mercator chart extract with two points P and Q",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Largeur sur la carte (cm)",
+          "label_en": "Width on the chart (cm)",
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "label": "Hauteur (cm)",
+          "label_en": "Height (cm)",
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "curves": [
+          {
+            "label": "60° N",
+            "label_en": "60° N",
+            "pts": [
+              [
+                0,
+                8.8
+              ],
+              [
+                2,
+                8.8
+              ],
+              [
+                4,
+                8.8
+              ],
+              [
+                6,
+                8.8
+              ],
+              [
+                8,
+                8.8
+              ],
+              [
+                10,
+                8.8
+              ],
+              [
+                12,
+                8.8
+              ],
+              [
+                14,
+                8.8
+              ]
+            ]
+          },
+          {
+            "label": "50° N",
+            "label_en": "50° N",
+            "pts": [
+              [
+                0,
+                5.29
+              ],
+              [
+                2,
+                5.29
+              ],
+              [
+                4,
+                5.29
+              ],
+              [
+                6,
+                5.29
+              ],
+              [
+                8,
+                5.29
+              ],
+              [
+                10,
+                5.29
+              ],
+              [
+                12,
+                5.29
+              ],
+              [
+                14,
+                5.29
+              ]
+            ]
+          },
+          {
+            "label": "40° N",
+            "label_en": "40° N",
+            "pts": [
+              [
+                0,
+                2.45
+              ],
+              [
+                2,
+                2.45
+              ],
+              [
+                4,
+                2.45
+              ],
+              [
+                6,
+                2.45
+              ],
+              [
+                8,
+                2.45
+              ],
+              [
+                10,
+                2.45
+              ],
+              [
+                12,
+                2.45
+              ],
+              [
+                14,
+                2.45
+              ]
+            ]
+          },
+          {
+            "label": "30° N",
+            "label_en": "30° N",
+            "pts": [
+              [
+                0,
+                0.0
+              ],
+              [
+                2,
+                0.0
+              ],
+              [
+                4,
+                0.0
+              ],
+              [
+                6,
+                0.0
+              ],
+              [
+                8,
+                0.0
+              ],
+              [
+                10,
+                0.0
+              ],
+              [
+                12,
+                0.0
+              ],
+              [
+                14,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            4,
+            5.29
+          ],
+          "Q": [
+            10,
+            5.29
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-112-f2.svg",
+      "alt": "Annexe : graphique de quatre courbes numérotées de 1 à 4",
+      "alt_en": "Appendix: graph with four curves numbered 1 to 4",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Latitude (°)",
+          "label_en": "Latitude (°)",
+          "min": 0,
+          "max": 70,
+          "step": 10
+        },
+        "y": {
+          "label": "Échelle / échelle à l’équateur",
+          "label_en": "Scale / scale at the equator",
+          "min": 0,
+          "max": 3,
+          "step": 0.5
+        },
+        "curves": [
+          {
+            "label": "Courbe 1",
+            "label_en": "Curve 1",
+            "pts": [
+              [
+                0,
+                1.0
+              ],
+              [
+                5,
+                1.083
+              ],
+              [
+                10,
+                1.167
+              ],
+              [
+                15,
+                1.25
+              ],
+              [
+                20,
+                1.333
+              ],
+              [
+                25,
+                1.417
+              ],
+              [
+                30,
+                1.5
+              ],
+              [
+                35,
+                1.583
+              ],
+              [
+                40,
+                1.667
+              ],
+              [
+                45,
+                1.75
+              ],
+              [
+                50,
+                1.833
+              ],
+              [
+                55,
+                1.917
+              ],
+              [
+                60,
+                2.0
+              ],
+              [
+                65,
+                2.083
+              ],
+              [
+                70,
+                2.167
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 2",
+            "label_en": "Curve 2",
+            "pts": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                25,
+                1
+              ],
+              [
+                30,
+                1
+              ],
+              [
+                35,
+                1
+              ],
+              [
+                40,
+                1
+              ],
+              [
+                45,
+                1
+              ],
+              [
+                50,
+                1
+              ],
+              [
+                55,
+                1
+              ],
+              [
+                60,
+                1
+              ],
+              [
+                65,
+                1
+              ],
+              [
+                70,
+                1
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 3",
+            "label_en": "Curve 3",
+            "pts": [
+              [
+                0,
+                1.0
+              ],
+              [
+                5,
+                1.004
+              ],
+              [
+                10,
+                1.015
+              ],
+              [
+                15,
+                1.035
+              ],
+              [
+                20,
+                1.064
+              ],
+              [
+                25,
+                1.103
+              ],
+              [
+                30,
+                1.155
+              ],
+              [
+                35,
+                1.221
+              ],
+              [
+                40,
+                1.305
+              ],
+              [
+                45,
+                1.414
+              ],
+              [
+                50,
+                1.556
+              ],
+              [
+                55,
+                1.743
+              ],
+              [
+                60,
+                2.0
+              ],
+              [
+                65,
+                2.366
+              ],
+              [
+                70,
+                2.924
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 4",
+            "label_en": "Curve 4",
+            "pts": [
+              [
+                0,
+                1.0
+              ],
+              [
+                5,
+                0.996
+              ],
+              [
+                10,
+                0.985
+              ],
+              [
+                15,
+                0.966
+              ],
+              [
+                20,
+                0.94
+              ],
+              [
+                25,
+                0.906
+              ],
+              [
+                30,
+                0.866
+              ],
+              [
+                35,
+                0.819
+              ],
+              [
+                40,
+                0.766
+              ],
+              [
+                45,
+                0.707
+              ],
+              [
+                50,
+                0.643
+              ],
+              [
+                55,
+                0.574
+              ],
+              [
+                60,
+                0.5
+              ],
+              [
+                65,
+                0.423
+              ],
+              [
+                70,
+                0.342
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

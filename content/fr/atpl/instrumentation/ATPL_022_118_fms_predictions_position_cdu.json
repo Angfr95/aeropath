@@ -1,0 +1,859 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_118",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "FMS : prévisions, position, CDU et calculateurs de bord",
+    "chapter_title_en": "FMS: predictions, position, CDU and airborne computers",
+    "learning_objective": "Juger une prévision ou une position du FMS, saisir et vérifier au CDU, et suivre une donnée d’un calculateur à l’autre.",
+    "learning_objective_en": "Judge an FMS prediction or position, enter and check on the CDU, and follow a piece of data from one computer to another.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 18,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "OACI — Doc 8168, volume I : procédures de vol (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-118.svg",
+      "alt": "Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon",
+      "alt_en": "An FMS keyboard and screen seen from the front, with its keys and scratchpad",
+      "title": "Le CDU, porte d’entrée du FMS",
+      "title_en": "The CDU, gateway to the FMS",
+      "subtitle": "Taper, relire, puis transférer",
+      "subtitle_en": "Type, read again, then transfer"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_118_C01",
+      "title": "Prévisions du FMS : ce qu’elles valent",
+      "title_en": "FMS predictions: what they are worth",
+      "content": "![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)\n\n« Arrivée 14 h 32, 4,2 t à bord » : le chiffre paraît sûr. Il ne vaut que ce que valent les données entrées.\n\n### Ce que donne le système de gestion du vol\nLe **FMS** (flight management system) fournit le guidage latéral et vertical, la position actuelle, les heures de passage, le carburant et les niveaux prévus à chaque point.\n\n### Comment il calcule\nIl mélange trois familles :\n- **bases de données** : route, contraintes, modèle de l’avion ;\n- **saisies** : masse sans carburant (ZFW), vents prévus, niveau de croisière, indice de coût ;\n- **mesures** : position, carburant à bord, vitesse, vent et température du moment.\n\nLa prévision de carburant à l’arrivée est le **carburant mesuré maintenant, moins la consommation calculée** pour le reste du trajet.\n\n### Une saisie fausse, un résultat faux\nRien ne distingue à l’écran une bonne valeur d’une mauvaise.\n- **ZFW trop faible** : vitesses de décollage et d’approche trop basses, consommation sous-estimée, niveau maximal trop élevé.\n- **Vent de mauvais signe** : à 420 kt de vitesse propre, 40 kt de vent arrière prévu devenu vent de face font passer la vitesse sol de 460 à 380 kt. Sur 380 NM, l’heure d’arrivée se décale de 50 à 60 min, soit 10 min.\n- **Mauvais point** : l’avion tourne vers un lieu de même nom, loin de la route.\n\nParade : un pilote saisit, l’autre vérifie avec le plan de vol exploitation.\n\n### Panne que le FMS ne voit pas (ATPL)\nLe modèle suppose un avion lisse. Train sorti, volets ou aérofreins bloqués, moteur arrêté non reconnu : la **traînée augmente**, mais le calcul l’ignore. À chaque instant, la prévision reste trop belle, puis elle **baisse peu à peu**, au rythme du carburant brûlé en trop. Une donnée nouvelle prise en compte par le FMS, au contraire, fait changer la prévision **d’un coup**.\n\nEn configuration anormale, on calcule avec les tableaux du manuel et le débit réel. La précision dépend aussi du vent, de la température, du niveau réellement obtenu et de l’état des moteurs.\n\n**À retenir**\n\n- Bases, saisies, mesures : une seule donnée fausse suffit.\n- Prévision à l’arrivée = carburant à bord − consommation calculée.\n- Une prévision qui baisse sans cesse : l’avion consomme plus que le modèle.",
+      "content_en": "![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)\n\n“Arrival 14:32, 4.2 t on board”: the figure looks certain. It is only worth what the data entered are worth.\n\n### What the flight management system gives\nThe **FMS** provides lateral and vertical guidance, present position, times over waypoints, and the fuel and levels predicted at each point.\n\n### How it calculates\nIt mixes three families:\n- **databases**: route, constraints, model of the aeroplane;\n- **inputs**: zero-fuel weight (ZFW), forecast winds, cruise level, cost index;\n- **measurements**: position, fuel on board, speed, present wind and temperature.\n\nThe predicted fuel at arrival is the **fuel measured now, minus the burn calculated** for the rest of the route.\n\n### A wrong input, a wrong result\nNothing on the screen tells a good value from a bad one.\n- **ZFW too low**: take-off and approach speeds too low, fuel burn underestimated, maximum level too high.\n- **Wind with the wrong sign**: at a TAS of 420 kt, a 40 kt forecast tailwind that turns out to be a headwind changes ground speed from 460 to 380 kt. Over 380 NM, the flight time goes from 50 to 60 min, that is 10 min.\n- **Wrong point**: the aeroplane turns towards a place of the same name, far from the route.\n\nDefence: one pilot enters, the other checks against the operational flight plan.\n\n### A failure the FMS does not see (ATPL)\nThe model assumes a clean aeroplane. Gear down, flaps or spoilers jammed, engine shut down but not recognised: **drag increases**, but the calculation ignores it. At every moment the prediction is still too good, then it **falls little by little**, at the rate of the extra fuel burned. New data taken into account by the FMS, on the other hand, make the prediction change **all at once**.\n\nIn an abnormal configuration, use the tables of the manual and the actual fuel flow. Accuracy also depends on wind, temperature, the level actually obtained and engine condition.\n\n**Key points**\n\n- Databases, inputs, measurements: a single wrong item is enough.\n- Prediction at arrival = fuel on board − calculated burn.\n- A prediction that keeps falling: the aeroplane burns more than the model.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.03.01.01",
+        "022.11.03.01.02",
+        "022.11.03.01.03",
+        "022.11.03.01.04",
+        "022.11.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.01, 022.11.03.01.02, 022.11.03.01.03, 022.11.03.01.04, 022.11.03.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_118_C02",
+      "title": "La position du FMS (ATPL)",
+      "title_en": "The FMS position (ATPL)",
+      "content": "Le FMS guide l’avion par rapport à l’endroit où il **croit** être. Si cette position est fausse, l’écran montre un avion parfaitement sur sa route, et tout le monde se trompe avec lui.\n\n### Les sources\n\n| Source | Ce qu’elle apporte |\n|---|---|\n| **GPS** (GNSS) | la plus précise, partout ; sensible au brouillage |\n| **IRS** (centrale inertielle) | autonome, mais dérive avec le temps |\n| **DME** | deux distances de deux stations : bonne position en route |\n| **VOR** | relèvement, moins précis quand on s’éloigne |\n| **LOC** | position latérale précise près de la piste |\n| **Seuil de piste** (RWY THR) | recalage au décollage, position connue exactement |\n\n### Une position à lui\nLe FMS calcule sa **propre position**, et tout en dépend : route, heures, carburant. Selon le système :\n- il prend **une seule source**, la plus précise disponible à cet instant ;\n- ou il **combine plusieurs sources** et en déduit une position moyenne pondérée.\n\nIl compare aussi l’erreur estimée à la précision exigée.\n\n### Des récepteurs réservés\nLe FMS a ses propres récepteurs radio et **choisit et règle lui-même** les DME et VOR les mieux placés. Il se recale ainsi sans mobiliser les récepteurs des pilotes, qui gardent leurs moyens de contrôle.\n\n### Quand les sources diminuent\nSans GPS, le FMS continue avec les DME ou les IRS, mais la précision baisse. Or une approche **RNP** (qualité de navigation requise) exige le GNSS pour le calcul de position, avec surveillance de l’erreur. GPS perdu : l’approche RNP n’est plus possible. On change pour une approche classique (ILS, VOR) ou l’on se déroute.\n\n**À retenir**\n\n- L’avion est guidé vers la route selon la position du FMS, vraie ou fausse.\n- Récepteurs réservés : recalage automatique, sans gêner les pilotes.\n- Plus de GPS : position encore calculée, mais plus d’approche RNP.",
+      "content_en": "The FMS guides the aeroplane relative to where it **believes** it is. If this position is wrong, the display shows an aeroplane perfectly on track, and everybody is wrong with it.\n\n### The sources\n\n| Source | What it provides |\n|---|---|\n| **GPS** (GNSS) | the most accurate, everywhere; sensitive to jamming |\n| **IRS** (inertial system) | self-contained, but drifts with time |\n| **DME** | two distances from two stations: good en-route position |\n| **VOR** | a bearing, less accurate further away |\n| **LOC** | accurate lateral position near the runway |\n| **Runway threshold** (RWY THR) | update at take-off, position known exactly |\n\n### A position of its own\nThe FMS computes its **own position**, and everything depends on it: route, times, fuel. Depending on the system:\n- it takes **a single source**, the most accurate available at that moment;\n- or it **combines several sources** and derives a weighted average position.\n\nIt also compares the estimated error with the accuracy required.\n\n### Dedicated receivers\nThe FMS has its own radio receivers and **selects and tunes by itself** the best-placed DME and VOR stations. It thus updates itself without taking the pilots’ receivers, who keep their own means of checking.\n\n### When sources are lost\nWithout GPS, the FMS goes on with DME or IRS, but accuracy falls. Now an **RNP** approach (required navigation performance) needs GNSS for the position computation, with monitoring of the error. GPS lost: the RNP approach is no longer possible. Change to a conventional approach (ILS, VOR) or divert.\n\n**Key points**\n\n- The aeroplane is guided to the route according to the FMS position, true or false.\n- Dedicated receivers: automatic updating, without disturbing the pilots.\n- No more GPS: position still computed, but no more RNP approach.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.03.01.06",
+        "022.11.03.01.07",
+        "022.11.03.01.08",
+        "022.11.03.01.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.06, 022.11.03.01.07, 022.11.03.01.08, 022.11.03.01.09"
+    },
+    {
+      "concept_id": "ATPL_022_118_C03",
+      "title": "Données du FMS ou données brutes ?",
+      "title_en": "FMS data or raw data?",
+      "content": "En approche classique, deux images se superposent : la route dessinée par le FMS et l’indication de la balise. Une seule définit la procédure.\n\n- **Données brutes** (raw data) : l’indication directe d’un récepteur, aiguille VOR, ADF ou LOC. Elles montrent où l’on est **par rapport à la balise**.\n- **Données du FMS** : une route calculée, suivie d’après la **position calculée**. Une erreur de position ou de codage la décale sans que rien ne le montre sur l’écran de navigation.\n\nLa protection contre les obstacles d’une approche LOC, VOR ou NDB est bâtie sur **la balise**. L’OACI (Doc 8168) admet donc de la suivre avec un FMS si :\n- le **manuel de vol** de l’avion l’autorise ;\n- la procédure est **contrôlée sur l’affichage de base** de la balise ;\n- les **tolérances des données brutes** sont respectées.\n\nEn Europe, les moyens de conformité de la Part-NCO vont dans le même sens : naviguer au seul FMS à la place d’une balise est permis dans les autres phases, mais pas pour le guidage latéral du **segment d’approche finale**.\n\nExemple : approche VOR suivie en mode NAV. L’écran de navigation montre l’avion sur sa route, mais l’aiguille VOR est décalée d’un point et demi. Ce sont les données brutes qui comptent : écart hors tolérance, donc approche interrompue. L’erreur est alors dans la position du FMS ou dans le codage.\n\n**À retenir**\n\n- Une approche classique se juge sur la balise, même suivie au FMS.\n- Trois conditions : manuel de vol, affichage de base surveillé, tolérances brutes.\n- Désaccord entre les deux : ne pas croire l’image la plus jolie.",
+      "content_en": "On a conventional approach, two pictures overlap: the route drawn by the FMS and the indication of the beacon. Only one defines the procedure.\n\n- **Raw data**: the direct indication of a receiver, a VOR, ADF or LOC needle. They show where you are **relative to the beacon**.\n- **FMS data**: a computed route, followed according to the **computed position**. A position or coding error shifts it without anything showing on the navigation display.\n\nThe obstacle protection of a LOC, VOR or NDB approach is built on **the beacon**. ICAO (Doc 8168) therefore accepts flying it with an FMS if:\n- the aeroplane **flight manual** allows it;\n- the procedure is **monitored on the basic display** of the beacon;\n- the **raw data tolerances** are met.\n\nIn Europe, the acceptable means of compliance of Part-NCO point the same way: navigating with the FMS alone instead of a beacon is allowed in other phases, but not for lateral guidance in the **final approach segment**.\n\nExample: VOR approach flown in NAV mode. The navigation display shows the aeroplane on its route, but the VOR needle is one and a half dots out. The raw data are what counts: deviation out of tolerance, so the approach is discontinued. The error then lies in the FMS position or in the coding.\n\n**Key points**\n\n- A conventional approach is judged on the beacon, even when flown with the FMS.\n- Three conditions: flight manual, basic display monitored, raw data tolerances.\n- When the two disagree: do not believe the prettier picture.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.03.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.10"
+    },
+    {
+      "concept_id": "ATPL_022_118_C04",
+      "title": "Le CDU ou MCDU : saisir et vérifier",
+      "title_en": "The CDU or MCDU: entering and checking",
+      "content": "Le **CDU** (control and display unit), ou **MCDU** s’il sert aussi à d’autres systèmes, est l’interface entre le pilote et le FMS : on y saisit, on y lit, on y vérifie.\n\n### Les parties\n- **Écran** : des pages de texte, avec un titre et des lignes à gauche et à droite.\n- **Touches de sélection de ligne** (LSK, line select keys), de chaque côté : elles agissent sur la ligne voisine.\n- **Touches de menu** : elles appellent une page (route, performances, progression).\n- **Touches alphanumériques** : lettres et chiffres.\n- **Zone de brouillon** (scratchpad), en bas de l’écran : tout ce que l’on tape y apparaît **d’abord**. On relit, puis on appuie sur la LSK du champ voulu pour l’y transférer. Les messages du FMS s’y affichent aussi.\n\n### Obligatoire ou facultatif\n- **Cases rectangulaires** : donnée **obligatoire** ; sans elle, le FMS ne peut pas calculer.\n- **Tirets** : donnée **facultative**, qui affine le résultat.\n\n### La préparation avant le vol (ATPL)\nL’ordre est logique, quel que soit le constructeur :\n1. **Identification** : qui suis-je ? Type d’avion, moteurs, base de navigation valide.\n2. **Position** : où suis-je ? Alignement des centrales inertielles, position du FMS.\n3. **Initialisation de la route** : où vais-je ? Départ, destination, dégagement.\n4. **Programmation de la route** : par où ? SID, voies, STAR.\n5. **Performances** : quand arriverai-je ? Masses, volets, poussée réduite, vitesses de décollage.\n\nL’identification vient en premier, car changer de base efface tout le reste.\n\n**À retenir**\n\n- On tape dans le brouillon, on transfère avec une LSK.\n- Rectangles : obligatoire. Tirets : facultatif.\n- Identification, position, route, performances.",
+      "content_en": "The **CDU** (control and display unit), or **MCDU** if it also serves other systems, is the interface between the pilot and the FMS: it is where you enter, read and check.\n\n### The parts\n- **Screen**: pages of text, with a title and lines on the left and right.\n- **Line select keys** (LSK), on each side: they act on the adjacent line.\n- **Menu select keys**: they call up a page (route, performance, progress).\n- **Alphanumerical keys**: letters and figures.\n- **Scratchpad**, at the bottom of the screen: everything typed appears there **first**. You read it again, then press the LSK of the desired field to transfer it. FMS messages are displayed there too.\n\n### Compulsory or optional\n- **Rectangular boxes**: **compulsory** information; without it, the FMS cannot compute.\n- **Dashed line**: **optional** information, which refines the result.\n\n### The pre-flight set-up (ATPL)\nThe order is logical, whatever the manufacturer:\n1. **Ident**: who am I? Aircraft type, engines, valid navigation database.\n2. **Position**: where am I? Alignment of the inertial systems, FMS position.\n3. **Route initialisation**: where am I going? Departure, destination, alternate.\n4. **Route programming**: how will I get there? SID, airways, STAR.\n5. **Performance**: when will I arrive? Weights, flaps, reduced thrust, take-off speeds.\n\nIdent comes first, because changing database erases all the rest.\n\n**Key points**\n\n- Type in the scratchpad, transfer with an LSK.\n- Boxes: compulsory. Dashes: optional.\n- Ident, position, route, performance.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.04.01.01",
+        "022.11.04.01.02",
+        "022.11.04.01.03",
+        "022.11.04.01.04",
+        "022.11.04.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.04.01.01, 022.11.04.01.02, 022.11.04.01.03, 022.11.04.01.04, 022.11.04.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "title": "Calculateurs de bord : matériel, logiciel et bus",
+      "title_en": "Airborne computers: hardware, software and buses",
+      "content": "Derrière chaque écran, il y a un calculateur. Savoir d’où viennent ses données aide à comprendre pourquoi une seule panne en affecte plusieurs.\n\n### Définitions\n- **Calculateur** (computer) : une machine qui traite des **données** selon une **liste d’instructions**.\n- **Matériel** (hardware) : ce que l’on peut toucher, boîtier, processeur, mémoire, clavier, câbles.\n- **Logiciel** (software) : le programme et les données, que l’on peut charger ou remplacer sans changer une pièce.\n- **Bus** : la liaison qui **transporte les données** entre les parties d’un calculateur (bus interne) ou entre plusieurs équipements (bus externe). Fils ou fibre optique, le support ne change pas le nom.\n\n### Calculateurs et périphériques\nUn **périphérique** est un équipement relié au calculateur, pour lui donner des données ou en recevoir.\n\n| Calculateur | Entrées typiques | Sorties typiques |\n|---|---|---|\n| **ADC** (centrale aérodynamique) | sondes Pitot, prises statiques | indicateurs de vitesse et d’altitude |\n| **FMS** | GPS, CDU ou MCDU | écran de navigation (ND), CDU |\n| **GPWS** (avertisseur de proximité du sol) | radioaltimètre, ADC | ND, alarmes |\n\n### Une erreur voyage\nL’ADC envoie ses résultats par les bus à d’autres calculateurs, dont le FMS et le GPWS. Si une prise statique est bouchée, l’ADC calcule correctement... à partir d’une pression fausse. Tous ceux qui reçoivent sa valeur la croient. Aucun n’est en panne, aucun ne signale rien. La comparaison avec une source indépendante, ADC du côté opposé ou instruments de secours, est la seule parade.\n\n**À retenir**\n\n- Calculateur : données plus liste d’instructions.\n- Matériel : les pièces. Logiciel : programmes et données.\n- Le bus transporte aussi bien une donnée fausse qu’une donnée juste.",
+      "content_en": "Behind every display there is a computer. Knowing where its data come from helps to understand why a single failure affects several of them.\n\n### Definitions\n- **Computer**: a machine for manipulating **data** according to a **list of instructions**.\n- **Hardware**: what can be touched, box, processor, memory, keyboard, cables.\n- **Software**: the program and the data, which can be loaded or replaced without changing a part.\n- **Bus**: the link that **transfers data** between the parts of a computer (internal bus) or between several items of equipment (external bus). Wires or optical fibre, the medium does not change the name.\n\n### Computers and peripherals\nA **peripheral** is an item of equipment connected to the computer, to give it data or to receive data from it.\n\n| Computer | Typical inputs | Typical outputs |\n|---|---|---|\n| **ADC** (air data computer) | pitot probes, static ports | airspeed and altitude indicators |\n| **FMS** | GPS, CDU or MCDU | navigation display (ND), CDU |\n| **GPWS** (ground proximity warning system) | radio altimeter, ADC | ND, warnings |\n\n### An error travels\nThe ADC sends its results over the buses to other computers, including the FMS and the GPWS. If a static port is blocked, the ADC calculates correctly... from a wrong pressure. All those receiving its value believe it. None has failed, none reports anything. Comparison with an independent source, the ADC on the opposite side or the standby instruments, is the only defence.\n\n**Key points**\n\n- Computer: data plus a list of instructions.\n- Hardware: the parts. Software: programs and data.\n- The bus carries wrong data just as well as correct data.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.15.01.01.01",
+        "022.15.01.01.02",
+        "022.15.01.01.03",
+        "022.15.01.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.01, 022.15.01.01.02, 022.15.01.01.03, 022.15.01.01.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_118_C01",
+      "concept_title": "Prévisions du FMS : ce qu’elles valent",
+      "level": 3,
+      "question": "Il reste 360 NM à une vitesse propre (TAS) de 420 kt. L’équipage a saisi dans le FMS 60 kt de vent arrière ; le vent réel est de 60 kt de face. Par rapport à l’heure d’abord calculée avec la saisie, l’avion arrivera :",
+      "question_en": "There are 360 NM to go at a TAS of 420 kt. The crew entered a 60 kt tailwind in the FMS; the actual wind is a 60 kt headwind. Compared with the time first calculated from the entry, the aeroplane will arrive:",
+      "options": [
+        "15 min plus tard",
+        "6 min plus tôt",
+        "15 min plus tôt",
+        "6 min plus tard"
+      ],
+      "options_en": [
+        "15 min later",
+        "6 min earlier",
+        "15 min earlier",
+        "6 min later"
+      ],
+      "correct_answer": "15 min plus tard",
+      "explanation": "Avec la saisie : 420 + 60 = 480 kt, donc 360 ÷ 480 = 0,75 h, soit 45 min. En réalité : 420 − 60 = 360 kt, donc 60 min. L’écart est de 15 min, en retard. Comparer la saisie à un vent nul (environ 51 min) donne 6 min. Inverser l’effet du vent fait croire à une avance. Une saisie de vent fausse décale aussi le carburant prévu.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "With the entry: 420 + 60 = 480 kt, so 360 ÷ 480 = 0.75 h, that is 45 min. In reality: 420 − 60 = 360 kt, so 60 min. The difference is 15 min, late. Comparing the entry with zero wind (about 51 min) gives 6 min. Reversing the effect of the wind suggests an early arrival. A wrong wind entry also shifts the predicted fuel.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.02",
+        "022.11.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.02, 022.11.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(360/(420-60)-360/(420+60))*60",
+        "value": 15,
+        "tol": 0.4
+      }
+    },
+    {
+      "concept_id": "ATPL_022_118_C01",
+      "concept_title": "Prévisions du FMS : ce qu’elles valent",
+      "level": 2,
+      "question": "Avant le départ, la masse sans carburant (ZFW) saisie dans le FMS est trop faible de 10 t. Quel est l’effet sur la vitesse d’approche proposée et sur le carburant prévu à l’arrivée ?",
+      "question_en": "Before departure, the zero-fuel weight (ZFW) entered in the FMS is 10 t too low. What is the effect on the approach speed proposed and on the fuel predicted at arrival?",
+      "options": [
+        "vitesse trop faible, carburant prévu trop élevé",
+        "vitesse trop élevée, carburant prévu trop élevé",
+        "vitesse trop élevée, carburant prévu trop bas",
+        "vitesse trop faible, carburant prévu trop bas"
+      ],
+      "options_en": [
+        "speed too low, predicted fuel too high",
+        "speed too high, predicted fuel too high",
+        "speed too high, predicted fuel too low",
+        "speed too low, predicted fuel too low"
+      ],
+      "correct_answer": "vitesse trop faible, carburant prévu trop élevé",
+      "explanation": "Le FMS croit l’avion plus léger. Il propose donc une vitesse d’approche plus basse, avec moins de marge avant le décrochage. Il calcule aussi une consommation plus faible, donc un carburant restant plus élevé que la réalité. Les deux erreurs vont du côté dangereux, et aucune alarme ne les montre : seule la vérification de la saisie par l’autre pilote les arrête.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The FMS believes that the aeroplane is lighter. It therefore proposes a lower approach speed, with less margin above the stall. It also calculates a lower fuel burn, hence more fuel remaining than in reality. Both errors go in the dangerous direction, and no warning shows them: only the check of the entry by the other pilot stops them.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.03",
+        "022.11.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.03, 022.11.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C01",
+      "concept_title": "Prévisions du FMS : ce qu’elles valent",
+      "level": 3,
+      "question": "Le graphique en annexe montre le carburant à l’arrivée prévu par le FMS au fil d’un vol. Les jaugeurs sont justes, il n’y a pas de fuite et rien n’a été saisi. Quel événement, survenu après 300 NM, l’explique le mieux ?\n\n![Annexe : graphique du carburant à l’arrivée prévu par le FMS](/illustrations/quiz-pro-022-118-f1.svg)",
+      "question_en": "The graph in the appendix shows the fuel at arrival predicted by the FMS as a flight progresses. The gauges are correct, there is no leak and nothing has been entered. Which event, occurring after 300 NM, explains it best?\n\n![Appendix: graph of the fuel at arrival predicted by the FMS](/illustrations/en/quiz-pro-022-118-f1.svg)",
+      "options": [
+        "le vent arrière a forci, et le FMS l’ignore",
+        "la traînée a augmenté, et le FMS l’ignore",
+        "la traînée a augmenté, et le FMS en tient compte",
+        "le vent arrière a forci, et le FMS en tient compte"
+      ],
+      "options_en": [
+        "the tailwind has increased, and the FMS is not aware of it",
+        "drag has increased, and the FMS is not aware of it",
+        "drag has increased, and the FMS takes it into account",
+        "the tailwind has increased, and the FMS takes it into account"
+      ],
+      "correct_answer": "la traînée a augmenté, et le FMS l’ignore",
+      "explanation": "La prévision est le carburant à bord moins la consommation calculée. Si un volet ou le train reste sorti sans que le FMS le sache, l’avion brûle plus que le modèle : la prévision baisse un peu plus à chaque mille. Si le FMS connaissait la traînée ajoutée, il corrigerait tout le reste du trajet d’un coup : une marche, puis une ligne plate. Un vent arrière plus fort ferait au contraire monter la courbe.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The prediction is the fuel on board minus the calculated burn. If a flap or the gear stays extended without the FMS knowing, the aeroplane burns more than the model: the prediction falls a little more with every mile. If the FMS knew about the added drag, it would correct the whole remaining route at once: a step, then a flat line. A stronger tailwind would instead make the curve rise.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.05",
+        "022.11.03.01.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.05, 022.11.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C02",
+      "concept_title": "La position du FMS (ATPL)",
+      "level": 2,
+      "question": "En descente vers un aérodrome, un avion de ligne perd ses deux récepteurs GPS. Ses centrales inertielles et ses récepteurs DME fonctionnent. L’équipage prévoyait une approche RNP. Le manuel de vol n’admet pas cette approche sans GNSS. Quelle est la conséquence ?",
+      "question_en": "In the descent towards an aerodrome, an airliner loses both GPS receivers. Its inertial systems and DME receivers work. The crew had planned an RNP approach. The flight manual does not allow this approach without GNSS. What is the consequence?",
+      "options": [
+        "le FMS garde une position, mais l’approche RNP n’est plus possible",
+        "le FMS n’a plus de position, et l’approche RNP n’est plus possible",
+        "le FMS garde une position, et l’approche RNP reste possible",
+        "le FMS n’a plus de position, mais l’approche RNP reste possible"
+      ],
+      "options_en": [
+        "the FMS keeps a position, but the RNP approach is no longer possible",
+        "the FMS has no position, and the RNP approach is no longer possible",
+        "the FMS keeps a position, and the RNP approach remains possible",
+        "the FMS has no position, but the RNP approach remains possible"
+      ],
+      "correct_answer": "le FMS garde une position, mais l’approche RNP n’est plus possible",
+      "explanation": "Le FMS continue de calculer sa position avec les DME et les centrales inertielles : la route s’affiche toujours. Mais une approche RNP exige que le GNSS serve au calcul de position, avec une surveillance de l’erreur. Seuls quelques systèmes à plusieurs capteurs, dont le manuel de vol admet la capacité RNP sans GNSS, font exception ; ce n’est pas le cas ici. L’équipage choisit donc une approche classique ou un autre aérodrome. Le piège est l’écran de navigation, qui paraît tout à fait normal.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The FMS goes on computing its position with DME and inertial systems: the route is still displayed. But an RNP approach requires GNSS to be used for the position computation, with monitoring of the error. The only exceptions are a few multi-sensor systems whose flight manual accepts RNP capability without GNSS; this is not the case here. The crew therefore chooses a conventional approach or another aerodrome. The trap is the navigation display, which looks perfectly normal.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.09",
+        "022.11.03.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.09, 022.11.03.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 CAT.OP.MPA.126, e) 1) ; AMC6 CAT.OP.MPA.126, b)"
+    },
+    {
+      "concept_id": "ATPL_022_118_C02",
+      "concept_title": "La position du FMS (ATPL)",
+      "level": 1,
+      "question": "Pourquoi un FMS dispose-t-il de récepteurs de radionavigation réservés, qu’il règle automatiquement ?",
+      "question_en": "Why does an FMS have dedicated radio-navigation receivers, which it tunes automatically?",
+      "options": [
+        "pour identifier les balises d’approche lorsque les pilotes sont occupés",
+        "pour transmettre sa position au contrôle sans occuper la radio de bord",
+        "pour recaler sa position lorsque les pilotes coupent leurs récepteurs",
+        "pour recaler sa position sans occuper les récepteurs des pilotes"
+      ],
+      "options_en": [
+        "to identify the approach beacons when the pilots are busy",
+        "to transmit its position to ATC without taking up the radios",
+        "to update its position when the pilots switch off their receivers",
+        "to update its position without taking up the pilots’ receivers"
+      ],
+      "correct_answer": "pour recaler sa position sans occuper les récepteurs des pilotes",
+      "explanation": "Le FMS choisit lui-même les DME et VOR les mieux placés, en change souvent et en tire une position. Avec des récepteurs séparés, les pilotes gardent les leurs pour l’approche et pour comparer les données brutes. L’identification de la balise d’approche reste leur travail. Un récepteur ne transmet rien : le compte rendu de position passe par le transpondeur ou la liaison de données.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The FMS selects the best-placed DME and VOR stations by itself, changes them often and derives a position from them. With separate receivers, the pilots keep theirs for the approach and for comparing raw data. Identifying the approach beacon remains their job. A receiver transmits nothing: position reporting goes through the transponder or the data link.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.06",
+        "022.11.03.01.08"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.06, 022.11.03.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C03",
+      "concept_title": "Données du FMS ou données brutes ?",
+      "level": 3,
+      "question": "Approche VOR finale, axe 090°, suivie en mode NAV : l’écran de navigation montre l’avion exactement sur la route du FMS. L’HSI en annexe est réglé sur le VOR de l’approche ; un point vaut 5°, l’écart maximal admis est de 5°. Que faut-il conclure ?\n\n![Annexe : indicateur HSI réglé sur un VOR](/illustrations/quiz-pro-022-118-f2.svg)",
+      "question_en": "Final VOR approach, course 090°, flown in NAV mode: the navigation display shows the aeroplane exactly on the FMS route. The HSI in the appendix is tuned to the approach VOR; one dot is 5°, the maximum deviation allowed is 5°. What should be concluded?\n\n![Appendix: HSI tuned to a VOR](/illustrations/en/quiz-pro-022-118-f2.svg)",
+      "options": [
+        "l’avion est un peu à gauche de l’axe : continuer au FMS",
+        "l’avion est trop à droite de l’axe : interrompre l’approche",
+        "l’avion est trop à gauche de l’axe : interrompre l’approche",
+        "l’avion est un peu à droite de l’axe : continuer au FMS"
+      ],
+      "options_en": [
+        "the aeroplane is slightly left of the course: continue on the FMS",
+        "the aeroplane is too far right of the course: discontinue the approach",
+        "the aeroplane is too far left of the course: discontinue the approach",
+        "the aeroplane is slightly right of the course: continue on the FMS"
+      ],
+      "correct_answer": "l’avion est trop à gauche de l’axe : interrompre l’approche",
+      "explanation": "La barre est à 1,5 point à droite : l’axe est à droite, donc l’avion est à gauche, de 1,5 × 5 = 7,5°. C’est plus que les 5° admis. Une approche VOR est protégée par rapport à la balise : les données brutes l’emportent sur l’image du FMS, dont la position ou le codage est faux. Continuer au FMS, c’est quitter la zone protégée des obstacles.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The bar is 1.5 dots to the right: the course is to the right, so the aeroplane is to the left, by 1.5 × 5 = 7.5°. That is more than the 5° allowed. A VOR approach is protected relative to the beacon: raw data prevail over the FMS picture, whose position or coding is wrong. Continuing on the FMS means leaving the area protected from obstacles.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.10",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume I, partie II, section 1, chapitre 1, 1.4.1"
+    },
+    {
+      "concept_id": "ATPL_022_118_C03",
+      "concept_title": "Données du FMS ou données brutes ?",
+      "level": 2,
+      "question": "Selon l’OACI (Doc 8168), à quelles conditions un équipage peut-il suivre une approche VOR conventionnelle avec le FMS ?",
+      "question_en": "According to ICAO (Doc 8168), under which conditions may a crew fly a conventional VOR approach with the FMS?",
+      "options": [
+        "le contrôle l’autorise et l’affichage VOR est surveillé",
+        "le contrôle l’autorise et la position GPS est surveillée",
+        "le manuel de vol l’autorise et la position GPS est surveillée",
+        "le manuel de vol l’autorise et l’affichage VOR est surveillé"
+      ],
+      "options_en": [
+        "ATC authorises it and the VOR display is monitored",
+        "ATC authorises it and the GPS position is monitored",
+        "the flight manual allows it and the GPS position is monitored",
+        "the flight manual allows it and the VOR display is monitored"
+      ],
+      "correct_answer": "le manuel de vol l’autorise et l’affichage VOR est surveillé",
+      "explanation": "Le Doc 8168 demande que le manuel de vol le permette, que la procédure soit contrôlée sur l’affichage de base, ici celui du VOR, et que les tolérances des données brutes soient respectées. Une autorisation d’approche du contrôle ne dit rien de l’équipement. Surveiller la position GPS ne suffit pas : elle nourrit déjà le FMS et ne révèle pas une procédure mal codée.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "Doc 8168 requires that the flight manual allows it, that the procedure is monitored on the basic display, here that of the VOR, and that raw data tolerances are met. An approach clearance from ATC says nothing about the equipment. Monitoring the GPS position is not enough: it already feeds the FMS and does not reveal a badly coded procedure.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.03.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.03.01.10",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume I, partie II, section 1, chapitre 1, 1.4.1"
+    },
+    {
+      "concept_id": "ATPL_022_118_C04",
+      "concept_title": "Le CDU ou MCDU : saisir et vérifier",
+      "level": 1,
+      "question": "Sur une page du CDU, certains champs vides montrent des cases rectangulaires, d’autres une ligne de tirets. Que signifient ces symboles ?",
+      "question_en": "On a CDU page, some empty fields show rectangular boxes, others a dashed line. What do these symbols mean?",
+      "options": [
+        "cases : donnée modifiable ; tirets : donnée protégée",
+        "cases : donnée obligatoire ; tirets : donnée facultative",
+        "cases : donnée protégée ; tirets : donnée modifiable",
+        "cases : donnée facultative ; tirets : donnée obligatoire"
+      ],
+      "options_en": [
+        "boxes: modifiable data; dashes: protected data",
+        "boxes: compulsory data; dashes: optional data",
+        "boxes: protected data; dashes: modifiable data",
+        "boxes: optional data; dashes: compulsory data"
+      ],
+      "correct_answer": "cases : donnée obligatoire ; tirets : donnée facultative",
+      "explanation": "Une case rectangulaire attend une donnée sans laquelle le FMS ne peut pas calculer, comme la masse ou la destination. Les tirets signalent une donnée qui améliore le résultat, par exemple un vent, mais dont le FMS peut se passer. Les symboles ne disent rien d’une protection : les données protégées sont celles des bases, qui ne se saisissent pas.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "A rectangular box waits for data without which the FMS cannot compute, such as mass or destination. Dashes mark data that improve the result, for example a wind, but which the FMS can do without. The symbols say nothing about protection: protected data are those of the databases, which are not entered.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.04.01.04",
+        "022.11.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.04.01.04, 022.11.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C04",
+      "concept_title": "Le CDU ou MCDU : saisir et vérifier",
+      "level": 2,
+      "question": "Un pilote tape « FL350 » au clavier d’un CDU. Où ce texte apparaît-il d’abord, et comment le place-t-on dans le champ du niveau de croisière ?",
+      "question_en": "A pilot types “FL350” on the keyboard of a CDU. Where does this text appear first, and how is it placed in the cruise level field?",
+      "options": [
+        "dans la zone de brouillon ; avec la touche de ligne voisine du champ",
+        "dans la zone de brouillon ; avec la touche de menu de la page",
+        "dans le champ du niveau ; avec la touche de ligne voisine du champ",
+        "dans le champ du niveau ; avec la touche de menu de la page"
+      ],
+      "options_en": [
+        "in the scratchpad; with the line select key next to the field",
+        "in the scratchpad; with the menu select key of the page",
+        "in the level field; with the line select key next to the field",
+        "in the level field; with the menu select key of the page"
+      ],
+      "correct_answer": "dans la zone de brouillon ; avec la touche de ligne voisine du champ",
+      "explanation": "Toute saisie passe par le brouillon (scratchpad), en bas de l’écran : on la relit avant qu’elle n’agisse. La touche de sélection de ligne (LSK) voisine du champ la transfère ensuite. Une touche de menu appelle une autre page, elle ne transfère rien. Si le texte allait droit dans le champ, une faute de frappe modifierait aussitôt le vol.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "Every entry goes through the scratchpad, at the bottom of the screen: it is read again before it takes effect. The line select key (LSK) next to the field then transfers it. A menu key calls up another page, it transfers nothing. If the text went straight into the field, a typing error would change the flight at once.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.04.01.03",
+        "022.11.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.04.01.03, 022.11.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C04",
+      "concept_title": "Le CDU ou MCDU : saisir et vérifier",
+      "level": 1,
+      "question": "Avant le vol, l’équipage prépare le FMS. Dans quel ordre traite-t-il ces quatre étapes ?\n1. Saisir la route : SID, voies aériennes, STAR.\n2. Vérifier le type d’avion et la base de navigation.\n3. Saisir les masses et les vitesses de décollage.\n4. Initialiser la position.\nL’ordre logique est :",
+      "question_en": "Before the flight, the crew sets up the FMS. In which order are these four steps carried out?\n1. Enter the route: SID, airways, STAR.\n2. Check the aircraft type and the navigation database.\n3. Enter the weights and take-off speeds.\n4. Initialise the position.\nThe logical order is:",
+      "options": [
+        "4, 2, 3, 1",
+        "4, 1, 2, 3",
+        "2, 4, 1, 3",
+        "2, 1, 3, 4"
+      ],
+      "options_en": [
+        "4, 2, 3, 1",
+        "4, 1, 2, 3",
+        "2, 4, 1, 3",
+        "2, 1, 3, 4"
+      ],
+      "correct_answer": "2, 4, 1, 3",
+      "explanation": "Qui suis-je, où suis-je, où vais-je et par où, quand arriverai-je : identification, position, route, performances. L’identification passe avant tout, car changer de base de navigation effacerait la route déjà saisie. Les performances viennent en dernier : elles dépendent de la piste et du départ choisis dans la route.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "Who am I, where am I, where am I going and how, when will I arrive: ident, position, route, performance. Ident comes before everything else, because changing the navigation database would erase a route already entered. Performance comes last: it depends on the runway and departure chosen in the route.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.04.01.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "concept_title": "Calculateurs de bord : matériel, logiciel et bus",
+      "level": 1,
+      "question": "Laquelle de ces définitions est celle d’un calculateur (computer) ?",
+      "question_en": "Which of these definitions is that of a computer?",
+      "options": [
+        "une machine qui mesure des grandeurs selon une loi physique",
+        "une machine qui traite des données selon une liste d’instructions",
+        "une liaison qui transporte des données entre deux équipements",
+        "un programme qui transforme des mesures en ordres électriques"
+      ],
+      "options_en": [
+        "a machine that measures quantities according to a physical law",
+        "a machine that manipulates data according to a list of instructions",
+        "a link that carries data between two items of equipment",
+        "a program that turns measurements into electrical commands"
+      ],
+      "correct_answer": "une machine qui traite des données selon une liste d’instructions",
+      "explanation": "Un calculateur reçoit des données, applique une suite d’instructions et rend un résultat. Mesurer une grandeur est le rôle d’un capteur, comme une sonde Pitot. Transporter les données est le rôle du bus. Le programme, lui, n’est que la liste d’instructions : c’est le logiciel, et il lui faut une machine pour s’exécuter.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "A computer receives data, applies a series of instructions and returns a result. Measuring a quantity is the role of a sensor, such as a pitot probe. Carrying data is the role of the bus. The program is only the list of instructions: it is the software, and it needs a machine to run on.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:15"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.15.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "concept_title": "Calculateurs de bord : matériel, logiciel et bus",
+      "level": 2,
+      "question": "Laquelle de ces affirmations sur le terme « bus » dans un système numérique de bord est exacte ?",
+      "question_en": "Which of these statements about the term “bus” in an airborne digital system is correct?",
+      "options": [
+        "il est fait de fils électriques : une liaison par fibre optique porte un autre nom",
+        "il transporte des données entre calculateurs, mais pas à l’intérieur de l’un d’eux",
+        "il traite les données pendant leur transport, pour corriger les valeurs fausses",
+        "il transporte des données à l’intérieur d’un calculateur comme entre calculateurs"
+      ],
+      "options_en": [
+        "it is made of electrical wires: an optical fibre link has another name",
+        "it carries data between computers, but not inside one of them",
+        "it processes data during transport, in order to correct wrong values",
+        "it carries data inside a computer as well as between computers"
+      ],
+      "correct_answer": "il transporte des données à l’intérieur d’un calculateur comme entre calculateurs",
+      "explanation": "Le mot désigne la fonction, transporter des données, et non le support ou l’endroit. Il existe des bus internes, entre le processeur et la mémoire, et des bus externes, entre l’ADC et le FMS par exemple. Fil ou fibre optique, c’est toujours un bus. Il ne juge pas ce qu’il transporte : une valeur fausse arrive aussi vite qu’une valeur juste.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The word refers to the function, carrying data, and not to the medium or the place. There are internal buses, between processor and memory, and external buses, between the ADC and the FMS for example. Wire or optical fibre, it is still a bus. It does not judge what it carries: a wrong value arrives just as fast as a correct one.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:15"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.15.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "concept_title": "Calculateurs de bord : matériel, logiciel et bus",
+      "level": 1,
+      "question": "La maintenance remplace le clavier d’un CDU, puis charge une nouvelle version du programme du FMS. Dans l’ordre, sur quoi portent ces deux interventions ?",
+      "question_en": "Maintenance replaces the keyboard of a CDU, then loads a new version of the FMS program. In order, what do these two tasks concern?",
+      "options": [
+        "le logiciel (software) dans les deux cas",
+        "le matériel (hardware) dans les deux cas",
+        "le matériel (hardware), puis le logiciel (software)",
+        "le logiciel (software), puis le matériel (hardware)"
+      ],
+      "options_en": [
+        "the software in both cases",
+        "the hardware in both cases",
+        "the hardware, then the software",
+        "the software, then the hardware"
+      ],
+      "correct_answer": "le matériel (hardware), puis le logiciel (software)",
+      "explanation": "Le matériel est ce que l’on peut toucher : clavier, écran, processeur, câbles. Le logiciel réunit les programmes et les données ; on le charge sans changer une pièce. Le chargement utilise bien un appareil et un câble, ce qui trompe parfois, mais ce que l’on remplace alors est le programme.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "Hardware is what can be touched: keyboard, screen, processor, cables. Software brings together programs and data; it is loaded without changing a part. Loading does use a device and a cable, which sometimes misleads, but what is being replaced is the program.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:15"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.15.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "concept_title": "Calculateurs de bord : matériel, logiciel et bus",
+      "level": 2,
+      "question": "Quel ensemble d’équipements est relié typiquement au calculateur d’un avertisseur de proximité du sol (GPWS) ?",
+      "question_en": "Which set of equipment is typically connected to the computer of a ground proximity warning system (GPWS)?",
+      "options": [
+        "récepteur GPS, clavier de saisie (CDU) et écran de navigation",
+        "sondes Pitot, prises statiques et indicateurs de vitesse et d’altitude",
+        "radioaltimètre, centrale aérodynamique (ADC) et écran de navigation",
+        "vanne de flux, gyroscope directionnel et indicateur de cap"
+      ],
+      "options_en": [
+        "GPS receiver, input keyboard (CDU) and navigation display",
+        "pitot probes, static ports and airspeed and altitude indicators",
+        "radio altimeter, air data computer (ADC) and navigation display",
+        "flux valve, directional gyro and heading indicator"
+      ],
+      "correct_answer": "radioaltimètre, centrale aérodynamique (ADC) et écran de navigation",
+      "explanation": "Le GPWS compare la hauteur au-dessus du sol, donnée par le radioaltimètre, et la vitesse verticale barométrique, donnée par l’ADC ; il peut montrer le relief dangereux sur l’écran de navigation. Les sondes Pitot et les prises statiques sont les périphériques de l’ADC lui-même. GPS et CDU sont ceux du FMS ; vanne de flux et gyroscope forment un compas à distance.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The GPWS compares the height above the ground, given by the radio altimeter, and the barometric vertical speed, given by the ADC; it can show dangerous terrain on the navigation display. Pitot probes and static ports are the peripherals of the ADC itself. GPS and CDU are those of the FMS; a flux valve and a gyroscope form a remote-reading compass.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:15"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.15.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_118_C05",
+      "concept_title": "Calculateurs de bord : matériel, logiciel et bus",
+      "level": 3,
+      "question": "En montée, la prise statique reliée à l’ADC 1 se bouche complètement. L’ADC 1 envoie son altitude par bus aux instruments de gauche et au transpondeur en service. Que faut-il attendre ?",
+      "question_en": "In the climb, the static port connected to ADC 1 becomes completely blocked. ADC 1 sends its altitude by bus to the left-hand instruments and to the transponder in use. What should be expected?",
+      "options": [
+        "une altitude figée sur l’altimètre de gauche, et juste pour le transpondeur",
+        "une altitude figée sur tous ces équipements, sans alarme de panne de leur part",
+        "une altitude correcte partout, l’ADC 1 corrigeant l’erreur de pression",
+        "une altitude figée sur tous ces équipements, chacun signalant sa propre panne"
+      ],
+      "options_en": [
+        "a frozen altitude on the left altimeter, and a correct one for the transponder",
+        "a frozen altitude on all this equipment, with no failure warning from it",
+        "a correct altitude everywhere, with ADC 1 correcting the pressure error",
+        "a frozen altitude on all this equipment, each item reporting its own failure"
+      ],
+      "correct_answer": "une altitude figée sur tous ces équipements, sans alarme de panne de leur part",
+      "explanation": "La pression emprisonnée ne change plus : l’ADC 1 calcule bien, mais à partir d’une entrée fausse, donc une altitude constante. Le bus la transmet à tous ses destinataires, qui la croient, transpondeur compris : le contrôle reçoit aussi la valeur fausse. Aucun de ces équipements n’est en panne. L’ADC ne peut pas corriger seul ; il faut comparer avec l’autre côté ou avec les instruments de secours.\n\n![Un clavier-écran de FMS vu de face, avec ses touches et sa zone de brouillon](/illustrations/pro-022-118.svg)",
+      "explanation_en": "The trapped pressure no longer changes: ADC 1 calculates properly, but from a wrong input, hence a constant altitude. The bus passes it on to all its users, which believe it, transponder included: ATC also receives the wrong value. None of this equipment has failed. The ADC cannot correct by itself; a comparison with the other side or the standby instruments is needed.\n\n![An FMS keyboard and screen seen from the front, with its keys and scratchpad](/illustrations/en/pro-022-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:15"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.15.01.01.04",
+        "022.15.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.15.01.01.04, 022.15.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-118-f1.svg",
+      "alt": "Annexe : graphique du carburant à l’arrivée prévu par le FMS",
+      "alt_en": "Appendix: graph of the fuel at arrival predicted by the FMS",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance parcourue (NM)",
+          "label_en": "Distance flown (NM)",
+          "min": 0,
+          "max": 800,
+          "step": 100
+        },
+        "y": {
+          "label": "Carburant prévu à l’arrivée (t)",
+          "label_en": "Predicted fuel at arrival (t)",
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Prévision du FMS",
+            "label_en": "FMS prediction",
+            "pts": [
+              [
+                0,
+                4.2
+              ],
+              [
+                50,
+                4.2
+              ],
+              [
+                100,
+                4.2
+              ],
+              [
+                150,
+                4.2
+              ],
+              [
+                200,
+                4.2
+              ],
+              [
+                250,
+                4.2
+              ],
+              [
+                300,
+                4.2
+              ],
+              [
+                400,
+                3.84
+              ],
+              [
+                500,
+                3.48
+              ],
+              [
+                600,
+                3.12
+              ],
+              [
+                700,
+                2.76
+              ],
+              [
+                800,
+                2.4
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-118-f2.svg",
+      "alt": "Annexe : indicateur HSI réglé sur un VOR",
+      "alt_en": "Appendix: HSI tuned to a VOR",
+      "kind": "hsi",
+      "params": {
+        "hdg": 90,
+        "crs": 90,
+        "dev": 1.5,
+        "to": "TO",
+        "src": "VOR"
+      }
+    }
+  ]
+}

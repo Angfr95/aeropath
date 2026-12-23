@@ -3,12 +3,11 @@
     "module_id": "LAPL_PERF_001",
     "program": "LAPL",
     "subject": "Performance",
-    "chapter_title": "Lire un tableau de performances",
-    "chapter_title_en": "Reading performance charts",
-    "learning_objective": "Choisir le bon tableau, interpoler une valeur et distinguer résultat de calcul et marge opérationnelle.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: start with the right assumptions; interpolate within an approved range; apply an explicitly supplied correction; turn the calculation into a decision.",
+    "chapter_title": "Lire et interpoler un tableau de performances",
+    "chapter_title_en": "Reading and interpolating a performance table",
+    "learning_objective": "Trouver dans un tableau du manuel de vol la distance qui correspond aux conditions du jour, la corriger, la majorer et la comparer à la piste.",
+    "learning_objective_en": "Find in a flight manual table the distance that matches the conditions of the day, correct it, add a margin and compare it with the runway.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_AC_006"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "performance"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,16 +25,34 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       },
       {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
         "title": "EASA — programme théorique commun LAPL/PPL",
         "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       }
     ],
     "illustration": {
       "src": "/illustrations/lapl-perf-001.svg",
-      "alt": "Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m."
+      "alt": "Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.",
+      "alt_en": "Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.",
+      "title": "Interpoler entre deux cases, jamais au-delà",
+      "title_en": "Interpolate between two cells, never beyond them",
+      "subtitle": "Distance de décollage selon la température, toutes autres conditions égales.",
+      "subtitle_en": "Take-off distance against temperature, all other conditions equal."
     },
     "exam_subject": "flight_performance_planning",
     "coverage_status": "partial",
+    "teaching_order": 1,
     "derived_from": "PPL_PERF_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
@@ -42,532 +60,728 @@
   "concepts": [
     {
       "concept_id": "LAPL_PERF_001_C01",
-      "title": "Partir des bonnes hypothèses",
-      "title_en": "Start with the right assumptions",
-      "content": "![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)\n\nUne donnée de performance n'est valable que dans les conditions annoncées. Avant de lire un tableau, identifier l'avion et sa configuration, la masse, l'altitude-pression, la température, le vent, la pente et l'état de la piste. Vérifier les unités et les notes : une distance au passage d'une hauteur de référence n'est pas le simple roulement au sol. Les tableaux de décollage et d'atterrissage ne sont pas interchangeables.",
-      "content_en": "![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)\n\nPerformance data are valid only under the stated conditions. Before reading a table, identify the aircraft and configuration, mass, pressure altitude, temperature, wind, slope and runway condition. Check units and notes: distance to a reference height is not simply ground roll. Take-off and landing tables are not interchangeable.",
+      "title": "Ce que suppose le tableau",
+      "title_en": "What the table assumes",
+      "content": "![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)\n\nUn tableau de performances donne une distance obtenue dans des conditions précises. Avant de lire un nombre, il faut donc lire son en-tête et ses notes.\n\n### Les hypothèses\n- **Masse**, souvent la masse maximale. Plus léger, l’avion fait mieux : la valeur lue est prudente.\n- **Altitude-pression** et **température** extérieure.\n- **Vent**, le plus souvent nul.\n- **Piste** en dur, sèche et horizontale.\n- **Configuration** : braquage des volets.\n- **Technique** : par exemple « pleine puissance avant le lâcher des freins ». Si le pilote augmente la puissance en roulant, l’avion accélère moins au début et la distance réelle dépasse celle du tableau.\n\n### Deux colonnes, deux distances\nLe **roulement** s’arrête quand les roues quittent le sol. Le **passage des 15 m** (50 ft) va du lâcher des freins jusqu’à 15 m de hauteur : il comprend **déjà** le roulement. On n’additionne donc pas les deux colonnes.\n\n### L’altitude-pression\nLe moteur et l’aile dépendent de la pression de l’air, pas de l’altitude écrite sur la carte. L’**altitude-pression** (Zp) est l’altitude où règne la même pression en atmosphère standard :\n\n**Zp = altitude + (1 013 − QNH) × 28 ft** (27 à 30 ft par hPa selon les manuels).\n\nExemple, pour un aérodrome à 1 500 ft :\n- QNH 1 003 : 1 500 + 10 × 28 = 1 780 ft. La pression est basse, les performances baissent.\n- QNH 1 028 : 1 500 − 15 × 28 = 1 080 ft.\n\nLe piège est le signe : un QNH supérieur à 1 013 **abaisse** l’altitude-pression. Elle peut devenir négative ; la ligne 0 ft est alors prudente.\n\nSans calcul : au parking, régler l’altimètre sur 1 013 hPa et lire l’altitude affichée. Réglé sur le QNH, il donne l’altitude de l’aérodrome ; sur le QFE, zéro.\n\n**À retenir**\n- Lire les conditions du tableau avant le nombre.\n- Le passage des 15 m contient le roulement.\n- QNH bas : altitude-pression plus haute, distances plus longues.",
+      "content_en": "![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)\n\nA performance table gives a distance obtained in precise conditions. Before reading a number, the heading and the notes must therefore be read.\n\n### The assumptions\n- **Mass**, often the maximum mass. When lighter, the aeroplane does better: the value read is on the safe side.\n- **Pressure altitude** and outside **temperature**.\n- **Wind**, most often zero.\n- **Runway** paved, dry and level.\n- **Configuration**: flap setting.\n- **Technique**: for example “full power before brake release”. If the pilot increases power while rolling, the aeroplane accelerates less at the start and the actual distance exceeds that of the table.\n\n### Two columns, two distances\nThe **ground roll** ends when the wheels leave the ground. The **distance to 15 m** (50 ft) runs from brake release up to a height of 15 m: it **already** includes the ground roll. The two columns are therefore not added together.\n\n### Pressure altitude\nThe engine and the wing depend on the air pressure, not on the elevation printed on the chart. The **pressure altitude** (PA) is the altitude at which the same pressure is found in the standard atmosphere:\n\n**PA = elevation + (1,013 − QNH) × 28 ft** (27 to 30 ft per hPa depending on the manual).\n\nExample, for an aerodrome at 1,500 ft:\n- QNH 1,003: 1,500 + 10 × 28 = 1,780 ft. The pressure is low, performance drops.\n- QNH 1,028: 1,500 − 15 × 28 = 1,080 ft.\n\nThe trap is the sign: a QNH above 1,013 **lowers** the pressure altitude. It may become negative; the 0 ft row is then on the safe side.\n\nWithout any calculation: on the parking area, set the altimeter to 1,013 hPa and read the altitude shown. Set to the QNH, it gives the elevation of the aerodrome; set to the QFE, zero.\n\n**Key points**\n- Read the conditions of the table before the number.\n- The distance to 15 m contains the ground roll.\n- Low QNH: higher pressure altitude, longer distances.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "learning_objective": "Partir des bonnes hypothèses"
+      "syllabus_items": [
+        "FPP.09"
+      ],
+      "learning_objective": "Ce que suppose le tableau",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     },
     {
       "concept_id": "LAPL_PERF_001_C02",
-      "title": "Interpoler dans une plage autorisée",
-      "title_en": "Interpolate within an approved range",
-      "content": "L'interpolation estime une valeur située entre deux données connues. Elle n'autorise pas à prolonger un tableau au-delà de ses limites. Pour un exercice fictif, supposons 480 m à 10 °C et 560 m à 20 °C, toutes les autres conditions identiques. À 15 °C, le milieu de l'intervalle donne 520 m par interpolation linéaire. Sur un véritable manuel, suivre la méthode prescrite ; certaines corrections ne sont pas linéaires ou doivent être appliquées dans un ordre particulier.",
-      "content_en": "Interpolation estimates a value between two known data points. It does not authorise extending a table beyond its limits. For a fictional exercise, assume 480 m at 10 °C and 560 m at 20 °C, with all other conditions identical. At 15 °C, the midpoint gives 520 m by linear interpolation. In an actual manual, follow the prescribed method; some corrections are non-linear or must be applied in a particular order.",
+      "title": "Interpoler sans extrapoler",
+      "title_en": "Interpolate, do not extrapolate",
+      "content": "Les conditions du jour tombent presque toujours entre deux cases. L’interpolation donne une valeur intermédiaire crédible ; l’extrapolation l’invente.\n\n### Interpolation simple\nL’**interpolation linéaire** suppose une variation régulière entre deux valeurs voisines. On calcule la part d’intervalle parcourue, puis on l’applique à l’écart des distances.\n\nExemple : 480 m à 10 °C et 560 m à 20 °C.\n- À 15 °C, la moitié de l’intervalle est parcourue : 480 + 80 / 2 = 520 m.\n- À 12 °C, la part est de 2 / 10 : 480 + 80 × 0,2 = 496 m.\n\n### Interpolation double\nQuand l’altitude-pression **et** la température tombent entre deux cases, on procède en deux temps. Exemple pour 1 400 ft et 15 °C :\n\n| Altitude-pression | 10 °C | 20 °C |\n|---|---|---|\n| 1 000 ft | 430 m | 490 m |\n| 2 000 ft | 480 m | 560 m |\n\n- La température d’abord, sur chaque ligne, à mi-intervalle : 460 m à 1 000 ft et 520 m à 2 000 ft.\n- L’altitude ensuite : 1 400 ft est aux 4 / 10 de l’intervalle, donc 460 + 60 × 0,4 = 484 m.\n\nL’ordre inverse donne le même résultat. Les erreurs courantes : faire la moyenne des quatre cases (490 m), n’interpoler qu’une seule des deux grandeurs, compter la part depuis le mauvais bout.\n\n### La case prudente\nPour aller vite, on peut prendre pour chaque entrée la valeur voisine la plus **défavorable** : altitude-pression supérieure, température supérieure, masse supérieure. Ici : 2 000 ft et 20 °C, soit 560 m.\n\n### Hors du tableau\n**Extrapoler**, c’est prolonger la variation au-delà de la dernière case. Le constructeur n’y a rien démontré et les performances peuvent baisser plus vite que la droite. Si la température dépasse la dernière colonne, on attend une température couverte par le tableau.\n\n### Lire un abaque\nCertains manuels remplacent le tableau par un **abaque** : plusieurs graphiques côte à côte, que l’on traverse de gauche à droite avec une règle. Entre deux graphiques, une **ligne de référence** correspond à la condition de base : masse maximale, vent nul, puis obstacle de 0 m.\n- **Air** : partir de la température, monter jusqu’à la courbe de l’altitude-pression, puis aller à l’horizontale jusqu’à la première ligne de référence.\n- **Masse** : depuis cette ligne, suivre la pente des **lignes guides** voisines jusqu’à la masse du jour, puis repartir à l’horizontale jusqu’à la ligne suivante.\n- **Vent** : même geste, jusqu’au vent de face ou arrière du jour.\n- **Obstacle** : à l’horizontale, on lit le roulement ; en suivant les guides jusqu’à 15 m, on lit le passage des 15 m.\n\nExemple : 500 m à la première ligne, 430 m après la masse, 390 m après le vent de face. Le roulement est de 390 m, et les guides mènent à 640 m au passage des 15 m. L’erreur courante est de traverser un graphique tout droit, sans suivre les guides : on garde alors la condition de base, par exemple la masse maximale.\n\n**À retenir**\n- Part d’intervalle × écart, à partir de la valeur inférieure.\n- Sans interpolation : la case défavorable pour **chaque** entrée.\n- Hors du tableau, il n’y a pas de valeur.\n- Abaque : à chaque ligne de référence, suivre les guides, puis repartir à l’horizontale.",
+      "content_en": "The conditions of the day almost always fall between two cells. Interpolation gives a credible intermediate value; extrapolation invents it.\n\n### Single interpolation\n**Linear interpolation** assumes a regular variation between two neighbouring values. The fraction of the interval covered is calculated, then applied to the difference in distance.\n\nExample: 480 m at 10 °C and 560 m at 20 °C.\n- At 15 °C, half of the interval has been covered: 480 + 80 / 2 = 520 m.\n- At 12 °C, the fraction is 2 / 10: 480 + 80 × 0.2 = 496 m.\n\n### Double interpolation\nWhen the pressure altitude **and** the temperature fall between two cells, work in two steps. Example for 1,400 ft and 15 °C:\n\n| Pressure altitude | 10 °C | 20 °C |\n|---|---|---|\n| 1,000 ft | 430 m | 490 m |\n| 2,000 ft | 480 m | 560 m |\n\n- Temperature first, on each row, halfway along the interval: 460 m at 1,000 ft and 520 m at 2,000 ft.\n- Altitude next: 1,400 ft is 4 / 10 of the way along the interval, so 460 + 60 × 0.4 = 484 m.\n\nThe reverse order gives the same result. The common errors: averaging the four cells (490 m), interpolating only one of the two quantities, counting the fraction from the wrong end.\n\n### The cautious cell\nTo save time, one can take for each input the neighbouring value that is the most **unfavourable**: higher pressure altitude, higher temperature, higher mass. Here: 2,000 ft and 20 °C, that is 560 m.\n\n### Outside the table\nTo **extrapolate** is to extend the variation beyond the last cell. The manufacturer has demonstrated nothing there and performance may drop faster than the straight line. If the temperature exceeds the last column, wait for a temperature covered by the table.\n\n### Reading a performance chart\nSome manuals replace the table with a **chart**: several graphs side by side, crossed from left to right with a ruler. Between two graphs, a **reference line** stands for the base condition: maximum mass, no wind, then an obstacle of 0 m.\n- **Air**: start from the temperature, go up to the pressure altitude curve, then go horizontally to the first reference line.\n- **Mass**: from this line, follow the slope of the neighbouring **guide lines** to the mass of the day, then go on horizontally to the next line.\n- **Wind**: same move, to the headwind or tailwind of the day.\n- **Obstacle**: horizontally, read the ground roll; following the guide lines to 15 m, read the distance to 15 m.\n\nExample: 500 m at the first line, 430 m after the mass, 390 m after the headwind. The ground roll is 390 m, and the guide lines lead to 640 m to reach 15 m. The common error is to cross a graph straight over, without following the guide lines: the base condition is then kept, for example the maximum mass.\n\n**Key points**\n- Fraction of the interval × difference, starting from the lower value.\n- Without interpolation: the unfavourable cell for **each** input.\n- Outside the table, there is no value.\n- Chart: at each reference line, follow the guide lines, then go on horizontally.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "learning_objective": "Interpoler dans une plage autorisée"
+      "syllabus_items": [
+        "FPP.09"
+      ],
+      "learning_objective": "Interpoler sans extrapoler",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     },
     {
       "concept_id": "LAPL_PERF_001_C03",
-      "title": "Calculer une correction explicitement donnée",
-      "title_en": "Apply an explicitly supplied correction",
-      "content": "Dans la suite de cet exercice fictif, une consigne impose de multiplier la distance par 1,15 pour une condition définie. On calcule 520 × 1,15 = 598 m. Ce coefficient est fourni uniquement pour apprendre la méthode : il n'est pas une règle universelle pour l'herbe, la pluie ou une piste en pente. Si la documentation ne permet pas d'évaluer la condition réelle, inventer un coefficient donne une précision trompeuse.",
-      "content_en": "Continuing the fictional exercise, an instruction requires multiplying the distance by 1.15 for a defined condition. Calculate 520 × 1.15 = 598 m. This coefficient is supplied only to teach the method: it is not a universal rule for grass, rain or sloping runways. If the documentation cannot assess the actual condition, inventing a coefficient gives misleading precision.",
+      "title": "Corriger, puis ajouter la marge",
+      "title_en": "Correct, then add the margin",
+      "content": "Le tableau décrit une piste idéale. Les notes du manuel permettent de passer à la piste du jour.\n\n### Des facteurs qui se multiplient\nChaque correction s’applique au résultat de la précédente : on **multiplie** les facteurs, on n’ajoute pas les pourcentages. Exemple : 520 m lus ; le manuel demande × 1,15 sur herbe sèche : 598 m. Avec en plus une pente montante × 1,10 : 598 × 1,10 ≈ 658 m, soit × 1,265 et non × 1,25.\n\n### Sur quelle distance porte la note ?\nCertains manuels écrivent « herbe sèche : ajouter 15 % **du roulement** ». Avec un roulement de 280 m et un passage des 15 m de 520 m, on ajoute 15 % de 280 = 42 m, soit 562 m. Prendre 15 % de 520 m serait une erreur de lecture.\n\n### Le vent\nUne note courante : « retrancher 10 % par tranche de 9 kt de vent de face ; ajouter 10 % par tranche de 2 kt de vent arrière ». Le vent annoncé varie sans cesse. Par prudence, on compte **50 % de la composante de face** et **150 % de la composante arrière**. Un vent de face de 8 kt est compté 4 kt ; un vent arrière de 2 kt est compté 3 kt, soit + 15 % avec cette note. Vérifier que le manuel n’a pas déjà appliqué cette règle.\n\n### La marge, en dernier\nLes distances du manuel viennent d’un avion **neuf** et d’un pilote **entraîné**. Un moteur fatigué, des pneus usés ou une rotation tardive les allongent. La **marge globale** couvre ces écarts ; elle ne remplace aucune correction de pente, de surface ou de vent. En vol privé, le règlement européen n’impose pas de valeur. L’ordre de grandeur recommandé est × 1,33 au décollage et × 1,43 à l’atterrissage. Exemple : 598 × 1,33 ≈ 795 m.\n\n**À retenir**\n- Lire, corriger, ajouter la marge : dans cet ordre.\n- Les facteurs se multiplient.\n- Vent de face compté à 50 %, vent arrière à 150 %.",
+      "content_en": "The table describes an ideal runway. The notes in the manual make it possible to move on to the runway of the day.\n\n### Factors that multiply\nEach correction applies to the result of the previous one: the factors are **multiplied**, the percentages are not added. Example: 520 m read; the manual requires × 1.15 on dry grass: 598 m. With an uphill slope × 1.10 as well: 598 × 1.10 ≈ 658 m, that is × 1.265 and not × 1.25.\n\n### Which distance does the note apply to?\nSome manuals state “dry grass: add 15% **of the ground roll**”. With a ground roll of 280 m and a distance to 15 m of 520 m, add 15% of 280 = 42 m, that is 562 m. Taking 15% of 520 m would be a reading error.\n\n### Wind\nA common note: “subtract 10% for each 9 kt of headwind; add 10% for each 2 kt of tailwind”. The reported wind varies all the time. As a precaution, count **50% of the headwind component** and **150% of the tailwind component**. A headwind of 8 kt is counted as 4 kt; a tailwind of 2 kt is counted as 3 kt, that is + 15% with this note. Check that the manual has not already applied this rule.\n\n### The margin, last\nThe distances in the manual come from a **new** aeroplane and a **practised** pilot. A tired engine, worn tyres or a late rotation make them longer. The **overall margin** covers these differences; it does not replace any correction for slope, surface or wind. For private flights, the European regulation sets no value. The recommended order of magnitude is × 1.33 for take-off and × 1.43 for landing. Example: 598 × 1.33 ≈ 795 m.\n\n**Key points**\n- Read, correct, add the margin: in this order.\n- The factors are multiplied.\n- Headwind counted at 50%, tailwind at 150%.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "learning_objective": "Calculer une correction explicitement donnée"
+      "syllabus_items": [
+        "FPP.09"
+      ],
+      "learning_objective": "Corriger, puis ajouter la marge",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     },
     {
       "concept_id": "LAPL_PERF_001_C04",
-      "title": "Transformer le calcul en décision",
-      "title_en": "Turn the calculation into a decision",
-      "content": "Une piste de 650 m laisserait 52 m au-delà des 598 m calculés, sous les hypothèses de l'exercice. Ce simple écart ne prouve pas que le départ soit acceptable : il faut vérifier la distance effectivement disponible, les obstacles, les conditions d'obtention des performances et les marges applicables. Une erreur de masse ou un vent moins favorable peut absorber l'écart. Refaire le calcul après tout changement de chargement ou de conditions ; conserver la possibilité de reporter le départ.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "A 650 m runway would leave 52 m beyond the calculated 598 m under the exercise assumptions. That difference does not prove departure is acceptable: check the distance actually available, obstacles, conditions for achieving the published performance and applicable margins. A mass error or less favourable wind may absorb the difference. Recalculate after any loading or conditions change; retain the option to postpone.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Comparer à la piste et décider",
+      "title_en": "Compare with the runway and decide",
+      "content": "Une distance nécessaire ne dit rien tant qu’elle n’est pas comparée à la distance disponible.\n\n### Les distances déclarées\nL’aérodrome publie quatre longueurs pour chaque sens de piste :\n\n| Distance déclarée | Elle se compare à |\n|---|---|\n| **TORA**, distance de roulement utilisable au décollage | roulement |\n| **TODA**, distance utilisable au décollage | passage des 15 m |\n| **ASDA**, distance utilisable pour l’accélération-arrêt | accélération puis freinage |\n| **LDA**, distance utilisable à l’atterrissage | atterrissage depuis 15 m |\n\nLa TODA ajoute à la TORA un éventuel prolongement dégagé : l’avion a déjà quitté le sol et finit de monter au-dessus. L’ASDA ajoute à la TORA un éventuel prolongement d’arrêt.\n\n### Décider\nLa règle : **distance corrigée et majorée ≤ distance disponible**. Exemple : 795 m passent sur une TODA de 850 m, pas sur une TODA de 650 m. Dire que 598 m « rentrent » dans 650 m, c’est dépenser la marge avant de partir.\n\nÀ l’atterrissage : 440 m lus, herbe sèche × 1,15, marge × 1,43. 440 × 1,15 × 1,43 ≈ 724 m : une LDA de 700 m est insuffisante.\n\nSi le compte n’y est pas : partir plus léger, attendre une heure plus fraîche, choisir une autre piste ou un autre aérodrome.\n\n### Un résultat périssable\nLe calcul vaut pour une masse, une température, un QNH, un vent et une piste. Si l’un d’eux change avant le départ, on refait le calcul. La marge n’est pas une réserve destinée à absorber un changement **connu**. Un vent arrière n’interdit pas le décollage par principe : il se calcule, dans la limite fixée par le manuel.\n\n**À retenir**\n- Passage des 15 m : TODA. Atterrissage : LDA.\n- Comparer la distance majorée, pas la distance lue.\n- Une condition change : le calcul est à refaire.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "A required distance says nothing until it is compared with the distance available.\n\n### Declared distances\nThe aerodrome publishes four lengths for each runway direction:\n\n| Declared distance | It is compared with |\n|---|---|\n| **TORA**, take-off run available | ground roll |\n| **TODA**, take-off distance available | distance to 15 m |\n| **ASDA**, accelerate-stop distance available | acceleration then braking |\n| **LDA**, landing distance available | landing from 15 m |\n\nThe TODA adds to the TORA any clearway: the aeroplane has already left the ground and finishes its climb above it. The ASDA adds any stopway to the TORA.\n\n### Deciding\nThe rule: **corrected distance with margin ≤ distance available**. Example: 795 m fit a TODA of 850 m, but not a TODA of 650 m. Saying that 598 m “fit” into 650 m is spending the margin before leaving.\n\nFor landing: 440 m read, dry grass × 1.15, margin × 1.43. 440 × 1.15 × 1.43 ≈ 724 m: an LDA of 700 m is not enough.\n\nIf it does not fit: leave with less mass, wait for a cooler hour, choose another runway or another aerodrome.\n\n### A result that expires\nThe calculation is valid for one mass, one temperature, one QNH, one wind and one runway. If any of them changes before departure, the calculation is done again. The margin is not a reserve intended to absorb a **known** change. A tailwind does not forbid take-off as such: it is calculated, within the limit set by the manual.\n\n**Key points**\n- Distance to 15 m: TODA. Landing: LDA.\n- Compare the distance with margin, not the distance read.\n- One condition changes: the calculation must be redone.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "learning_objective": "Transformer le calcul en décision"
+      "syllabus_items": [
+        "FPP.09"
+      ],
+      "learning_objective": "Comparer à la piste et décider",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_PERF_001_C01",
-      "concept_title": "Partir des bonnes hypothèses",
+      "concept_title": "Ce que suppose le tableau",
       "level": 2,
-      "question": "Quel élément vérifier avant de comparer deux distances publiées ?",
-      "question_en": "What should you check before comparing two published distances?",
+      "question": "Un aérodrome est situé à 350 ft d’altitude et le QNH est de 1 033 hPa. En comptant 28 ft par hPa, l’altitude-pression de l’aérodrome est proche de :",
+      "question_en": "An aerodrome is at an elevation of 350 ft and the QNH is 1,033 hPa. Using 28 ft per hPa, the pressure altitude of the aerodrome is close to:",
       "options": [
-        "Qu'elles correspondent au même type de distance et aux mêmes conditions",
-        "Qu'elles sont écrites dans la même couleur",
-        "Que la plus petite paraît plausible",
-        "Qu'elles proviennent du même site internet"
+        "560 ft",
+        "910 ft",
+        "−210 ft",
+        "350 ft"
       ],
-      "correct_answer": "Qu'elles correspondent au même type de distance et aux mêmes conditions",
-      "explanation": "Roulement et distance au passage d'obstacle ne peuvent pas être comparés sans préciser ce qu'ils mesurent.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "Ground roll and obstacle-clearance distance cannot be compared without identifying what they measure.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "options_en": [
+        "560 ft",
+        "910 ft",
+        "−210 ft",
+        "350 ft"
+      ],
+      "correct_answer": "−210 ft",
+      "explanation": "Le QNH dépasse 1 013 de 20 hPa : la pression est forte, donc l’altitude-pression est plus basse que l’altitude. 350 − 20 × 28 = 350 − 560 = −210 ft ; la ligne 0 ft du tableau est alors prudente. Ajouter la correction au lieu de la retrancher donne 910 ft. Répondre 560 ft s’arrête à la correction seule, et 350 ft confond altitude et altitude-pression.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The QNH exceeds 1,013 by 20 hPa: the pressure is high, so the pressure altitude is lower than the elevation. 350 − 20 × 28 = 350 − 560 = −210 ft; the 0 ft row of the table is then on the safe side. Adding the correction instead of subtracting it gives 910 ft. Answering 560 ft stops at the correction alone, and 350 ft confuses elevation with pressure altitude.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
         "performance",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "That they describe the same kind of distance under the same conditions",
-        "That they are printed in the same colour",
-        "That the smaller one looks plausible",
-        "That they come from the same website"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "350+(1013-1033)*28",
+        "value": -210,
+        "tol": 5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_PERF_001_C02",
-      "concept_title": "Interpoler dans une plage autorisée",
+      "concept_title": "Interpoler sans extrapoler",
       "level": 2,
-      "question": "Dans l'exercice, 480 m à 10 °C et 560 m à 20 °C donnent à 15 °C…",
-      "question_en": "In the exercise, 480 m at 10 °C and 560 m at 20 °C give at 15 °C…",
+      "question": "Un tableau donne les distances de décollage suivantes à la température du jour. Par interpolation linéaire, quelle est la distance pour une altitude-pression de 3 500 ft ?\n\n| Altitude-pression | 0 ft | 2 000 ft | 4 000 ft |\n|---|---|---|---|\n| Distance | 430 m | 510 m | 610 m |",
+      "question_en": "A table gives the following take-off distances at the temperature of the day. By linear interpolation, what is the distance for a pressure altitude of 3,500 ft?\n\n| Pressure altitude | 0 ft | 2,000 ft | 4,000 ft |\n|---|---|---|---|\n| Distance | 430 m | 510 m | 610 m |",
       "options": [
-        "500 m",
-        "540 m",
+        "585 m",
+        "535 m",
         "560 m",
-        "520 m"
-      ],
-      "correct_answer": "520 m",
-      "explanation": "15 °C est au milieu de l'intervalle : 480 + (560 − 480) / 2 = 520.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "15 °C is the midpoint: 480 + (560 − 480) / 2 = 520.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "performance",
-        "exam-mcq",
-        "exam-subject:flight_performance_planning"
+        "510 m"
       ],
       "options_en": [
-        "500 m",
-        "540 m",
+        "585 m",
+        "535 m",
         "560 m",
-        "520 m"
+        "510 m"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C03",
-      "concept_title": "Calculer une correction explicitement donnée",
-      "level": 2,
-      "question": "Que donne 520 m multiplié par 1,15 ?",
-      "question_en": "What is 520 m multiplied by 1.15?",
-      "options": [
-        "572 m",
-        "650 m",
-        "598 m",
-        "535 m"
-      ],
-      "correct_answer": "598 m",
-      "explanation": "La correction de l'exercice ajoute 15 % de 520, soit 78 m.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "The exercise correction adds 15% of 520, or 78 m.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "correct_answer": "585 m",
+      "explanation": "3 500 ft se trouve aux trois quarts de l’intervalle entre 2 000 et 4 000 ft. L’écart est de 100 m : 510 + 0,75 × 100 = 585 m. Répondre 560 m prend le milieu de l’intervalle, et 535 m compte la part depuis le mauvais bout. S’arrêter à 510 m retient la case de 2 000 ft, donc une distance trop courte.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "3,500 ft is three quarters of the way between 2,000 and 4,000 ft. The difference is 100 m: 510 + 0.75 × 100 = 585 m. Answering 560 m takes the middle of the interval, and 535 m counts the fraction from the wrong end. Stopping at 510 m keeps the 2,000 ft cell, so a distance that is too short.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
         "performance",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "572 m",
-        "650 m",
-        "598 m",
-        "535 m"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "510+(610-510)*(3500-2000)/2000",
+        "value": 585,
+        "tol": 3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_PERF_001_C03",
-      "concept_title": "Calculer une correction explicitement donnée",
+      "concept_title": "Corriger, puis ajouter la marge",
       "level": 2,
-      "question": "Peut-on appliquer le coefficient fictif 1,15 à toute piste en herbe ?",
-      "question_en": "Can the fictional factor 1.15 be applied to every grass runway?",
+      "question": "Un tableau donne une distance de décollage de 480 m sur piste en dur horizontale. Pour la piste du jour, le manuel demande × 1,3 (herbe humide) et × 1,1 (pente montante). Avec une marge globale de × 1,33, la distance à retenir est proche de :",
+      "question_en": "A table gives a take-off distance of 480 m on a level paved runway. For the runway of the day, the manual requires × 1.3 (wet grass) and × 1.1 (uphill slope). With an overall margin of × 1.33, the distance to use is close to:",
       "options": [
-        "Oui, si la masse est faible",
-        "Non, il faut les données et corrections applicables",
-        "Oui, pour tout monomoteur",
-        "Oui, si l'herbe paraît courte"
+        "638 m",
+        "830 m",
+        "913 m",
+        "686 m"
       ],
-      "correct_answer": "Non, il faut les données et corrections applicables",
-      "explanation": "Le coefficient sert ici à apprendre un calcul et ne constitue pas une donnée d'exploitation.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "The coefficient teaches a calculation here and is not operational performance data.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "options_en": [
+        "638 m",
+        "830 m",
+        "913 m",
+        "686 m"
+      ],
+      "correct_answer": "913 m",
+      "explanation": "Les facteurs se multiplient et la marge vient en dernier : 480 × 1,3 × 1,1 × 1,33 ≈ 913 m. Additionner les pourcentages (30 + 10 + 33 = 73 %) donne 830 m et sous-estime la distance. Répondre 686 m oublie la marge, et 638 m applique la marge en oubliant l’herbe et la pente.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The factors are multiplied and the margin comes last: 480 × 1.3 × 1.1 × 1.33 ≈ 913 m. Adding the percentages (30 + 10 + 33 = 73%) gives 830 m and underestimates the distance. Answering 686 m forgets the margin, and 638 m applies the margin but forgets the grass and the slope.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
         "performance",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Yes, at low mass",
-        "No; use the applicable data and corrections",
-        "Yes, for every single-engine aircraft",
-        "Yes, if the grass looks short"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "480*1.3*1.1*1.33",
+        "value": 913,
+        "tol": 4
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_PERF_001_C04",
-      "concept_title": "Transformer le calcul en décision",
+      "concept_id": "LAPL_PERF_001_C03",
+      "concept_title": "Corriger, puis ajouter la marge",
       "level": 2,
-      "question": "Une distance calculée de 598 m sur une piste de 650 m suffit-elle à autoriser le départ ?",
-      "question_en": "Is a calculated 598 m on a 650 m runway sufficient to authorise departure?",
+      "question": "Un manuel demande d’ajouter 10 % par tranche de 2 kt de vent arrière. Le tableau, établi sans vent, donne 600 m et le vent arrière annoncé est de 4 kt. Le pilote applique la règle prudente des 150 %. Il retient :",
+      "question_en": "A manual requires 10% to be added for each 2 kt of tailwind. The table, drawn up for zero wind, gives 600 m and the reported tailwind is 4 kt. The pilot applies the cautious 150% rule. The distance to use is:",
       "options": [
-        "Non, il reste à vérifier hypothèses, obstacles et marges",
-        "Oui, car 598 est inférieur à 650",
-        "Oui, si le résultat a été arrondi",
-        "Oui, avec un GPS"
+        "660 m",
+        "780 m",
+        "720 m",
+        "900 m"
       ],
-      "correct_answer": "Non, il reste à vérifier hypothèses, obstacles et marges",
-      "explanation": "Une comparaison arithmétique ne remplace pas l'évaluation opérationnelle complète.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "Arithmetic comparison does not replace a complete operational assessment.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "options_en": [
+        "660 m",
+        "780 m",
+        "720 m",
+        "900 m"
+      ],
+      "correct_answer": "780 m",
+      "explanation": "Compté à 150 %, un vent arrière de 4 kt devient 6 kt, soit trois tranches de 2 kt : + 30 %, donc 600 × 1,3 = 780 m. Répondre 720 m compte le vent annoncé sans prudence, et 660 m lui applique les 50 % réservés au vent de face. Répondre 900 m applique les 150 % à la distance au lieu du vent.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "Counted at 150%, a 4 kt tailwind becomes 6 kt, that is three steps of 2 kt: + 30%, so 600 × 1.3 = 780 m. Answering 720 m counts the reported wind without caution, and 660 m applies to it the 50% meant for a headwind. Answering 900 m applies the 150% to the distance instead of the wind.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
         "performance",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "No; assumptions, obstacles and margins still need checking",
-        "Yes, because 598 is less than 650",
-        "Yes, if the result was rounded",
-        "Yes, with GPS"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C01",
-      "concept_title": "Partir des bonnes hypothèses",
-      "level": 2,
-      "question": "Vrai ou faux ? Les tableaux de décollage et d'atterrissage ne sont pas interchangeables.",
-      "question_en": "True or false? Take-off and landing tables are not interchangeable.",
-      "options": [
-        "Vrai",
-        "Faux"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne donnée de performance n'est valable que dans les conditions annoncées. Avant de lire un tableau, identifier l'avion et sa configuration, la masse, l'altitude-pression, la température, le vent, la pente et l'état de la piste. Vérifier les unités et les notes : une distance au passage d'une hauteur de référence n'est pas le simple roulement au sol. Les tableaux de décollage et d'atterrissage ne sont pas interchangeables.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nPerformance data are valid only under the stated conditions. Before reading a table, identify the aircraft and configuration, mass, pressure altitude, temperature, wind, slope and runway condition. Check units and notes: distance to a reference height is not simply ground roll. Take-off and landing tables are not interchangeable.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "check": {
+        "expr": "600*(1+0.10*(4*1.5)/2)",
+        "value": 780,
+        "tol": 3
+      },
       "exam_subject": "flight_performance_planning",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C01",
-      "concept_title": "Partir des bonnes hypothèses",
-      "level": 2,
-      "question": "Vrai ou faux ? La température suffit à choisir une performance sans connaître la masse.",
-      "question_en": "True or false? Temperature alone determines performance without knowing mass.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne donnée de performance n'est valable que dans les conditions annoncées. Avant de lire un tableau, identifier l'avion et sa configuration, la masse, l'altitude-pression, la température, le vent, la pente et l'état de la piste. Vérifier les unités et les notes : une distance au passage d'une hauteur de référence n'est pas le simple roulement au sol. Les tableaux de décollage et d'atterrissage ne sont pas interchangeables.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is false.\n\nPerformance data are valid only under the stated conditions. Before reading a table, identify the aircraft and configuration, mass, pressure altitude, temperature, wind, slope and runway condition. Check units and notes: distance to a reference height is not simply ground roll. Take-off and landing tables are not interchangeable.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C01",
-      "concept_title": "Partir des bonnes hypothèses",
-      "level": 2,
-      "question": "Vrai ou faux ? Les notes du tableau peuvent préciser les conditions nécessaires au calcul.",
-      "question_en": "True or false? Table notes may specify conditions required for the calculation.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne donnée de performance n'est valable que dans les conditions annoncées. Avant de lire un tableau, identifier l'avion et sa configuration, la masse, l'altitude-pression, la température, le vent, la pente et l'état de la piste. Vérifier les unités et les notes : une distance au passage d'une hauteur de référence n'est pas le simple roulement au sol. Les tableaux de décollage et d'atterrissage ne sont pas interchangeables.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nPerformance data are valid only under the stated conditions. Before reading a table, identify the aircraft and configuration, mass, pressure altitude, temperature, wind, slope and runway condition. Check units and notes: distance to a reference height is not simply ground roll. Take-off and landing tables are not interchangeable.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C02",
-      "concept_title": "Interpoler dans une plage autorisée",
-      "level": 2,
-      "question": "Vrai ou faux ? L'interpolation autorise à prolonger arbitrairement une table hors domaine.",
-      "question_en": "True or false? Interpolation permits arbitrarily extending a table outside its range.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'interpolation estime une valeur située entre deux données connues. Elle n'autorise pas à prolonger un tableau au-delà de ses limites. Pour un exercice fictif, supposons 480 m à 10 °C et 560 m à 20 °C, toutes les autres conditions identiques. À 15 °C, le milieu de l'intervalle donne 520 m par interpolation linéaire. Sur un véritable manuel, suivre la méthode prescrite ; certaines corrections ne sont pas linéaires ou doivent être appliquées dans un ordre particulier.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is false.\n\nInterpolation estimates a value between two known data points. It does not authorise extending a table beyond its limits. For a fictional exercise, assume 480 m at 10 °C and 560 m at 20 °C, with all other conditions identical. At 15 °C, the midpoint gives 520 m by linear interpolation. In an actual manual, follow the prescribed method; some corrections are non-linear or must be applied in a particular order.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C02",
-      "concept_title": "Interpoler dans une plage autorisée",
-      "level": 2,
-      "question": "Vrai ou faux ? Une correction prescrite peut être non linéaire.",
-      "question_en": "True or false? A prescribed correction may be non-linear.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'interpolation estime une valeur située entre deux données connues. Elle n'autorise pas à prolonger un tableau au-delà de ses limites. Pour un exercice fictif, supposons 480 m à 10 °C et 560 m à 20 °C, toutes les autres conditions identiques. À 15 °C, le milieu de l'intervalle donne 520 m par interpolation linéaire. Sur un véritable manuel, suivre la méthode prescrite ; certaines corrections ne sont pas linéaires ou doivent être appliquées dans un ordre particulier.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nInterpolation estimates a value between two known data points. It does not authorise extending a table beyond its limits. For a fictional exercise, assume 480 m at 10 °C and 560 m at 20 °C, with all other conditions identical. At 15 °C, the midpoint gives 520 m by linear interpolation. In an actual manual, follow the prescribed method; some corrections are non-linear or must be applied in a particular order.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C02",
-      "concept_title": "Interpoler dans une plage autorisée",
-      "level": 2,
-      "question": "Vrai ou faux ? L'ordre d'application des corrections peut être imposé par le manuel.",
-      "question_en": "True or false? The manual may prescribe the order of corrections.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'interpolation estime une valeur située entre deux données connues. Elle n'autorise pas à prolonger un tableau au-delà de ses limites. Pour un exercice fictif, supposons 480 m à 10 °C et 560 m à 20 °C, toutes les autres conditions identiques. À 15 °C, le milieu de l'intervalle donne 520 m par interpolation linéaire. Sur un véritable manuel, suivre la méthode prescrite ; certaines corrections ne sont pas linéaires ou doivent être appliquées dans un ordre particulier.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nInterpolation estimates a value between two known data points. It does not authorise extending a table beyond its limits. For a fictional exercise, assume 480 m at 10 °C and 560 m at 20 °C, with all other conditions identical. At 15 °C, the midpoint gives 520 m by linear interpolation. In an actual manual, follow the prescribed method; some corrections are non-linear or must be applied in a particular order.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C03",
-      "concept_title": "Calculer une correction explicitement donnée",
-      "level": 2,
-      "question": "Vrai ou faux ? Le facteur fictif 1,15 constitue une règle universelle pour une piste mouillée.",
-      "question_en": "True or false? The fictional factor 1.15 is a universal rule for a wet runway.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans la suite de cet exercice fictif, une consigne impose de multiplier la distance par 1,15 pour une condition définie. On calcule 520 × 1,15 = 598 m. Ce coefficient est fourni uniquement pour apprendre la méthode : il n'est pas une règle universelle pour l'herbe, la pluie ou une piste en pente. Si la documentation ne permet pas d'évaluer la condition réelle, inventer un coefficient donne une précision trompeuse.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is false.\n\nContinuing the fictional exercise, an instruction requires multiplying the distance by 1.15 for a defined condition. Calculate 520 × 1.15 = 598 m. This coefficient is supplied only to teach the method: it is not a universal rule for grass, rain or sloping runways. If the documentation cannot assess the actual condition, inventing a coefficient gives misleading precision.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_PERF_001_C03",
-      "concept_title": "Calculer une correction explicitement donnée",
-      "level": 2,
-      "question": "Vrai ou faux ? Inventer un coefficient peut donner une précision trompeuse.",
-      "question_en": "True or false? Inventing a coefficient may produce misleading precision.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans la suite de cet exercice fictif, une consigne impose de multiplier la distance par 1,15 pour une condition définie. On calcule 520 × 1,15 = 598 m. Ce coefficient est fourni uniquement pour apprendre la méthode : il n'est pas une règle universelle pour l'herbe, la pluie ou une piste en pente. Si la documentation ne permet pas d'évaluer la condition réelle, inventer un coefficient donne une précision trompeuse.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nContinuing the fictional exercise, an instruction requires multiplying the distance by 1.15 for a defined condition. Calculate 520 × 1.15 = 598 m. This coefficient is supplied only to teach the method: it is not a universal rule for grass, rain or sloping runways. If the documentation cannot assess the actual condition, inventing a coefficient gives misleading precision.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_PERF_001_C04",
-      "concept_title": "Transformer le calcul en décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Une modification de chargement ne nécessite jamais de refaire les calculs.",
-      "question_en": "True or false? A loading change never requires recalculation.",
+      "concept_title": "Comparer à la piste et décider",
+      "level": 1,
+      "question": "Après corrections et marge, la distance de décollage jusqu’au passage des 15 m (50 ft) se compare à la distance déclarée :",
+      "question_en": "After corrections and margin, the take-off distance to a height of 15 m (50 ft) is compared with the declared distance:",
       "options": [
-        "Vrai",
-        "Faux"
+        "ASDA",
+        "LDA",
+        "TODA",
+        "TORA"
       ],
       "options_en": [
-        "True",
-        "False"
+        "ASDA",
+        "LDA",
+        "TODA",
+        "TORA"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne piste de 650 m laisserait 52 m au-delà des 598 m calculés, sous les hypothèses de l'exercice. Ce simple écart ne prouve pas que le départ soit acceptable : il faut vérifier la distance effectivement disponible, les obstacles, les conditions d'obtention des performances et les marges applicables. Une erreur de masse ou un vent moins favorable peut absorber l'écart. Refaire le calcul après tout changement de chargement ou de conditions ; conserver la possibilité de reporter le départ.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is false.\n\nA 650 m runway would leave 52 m beyond the calculated 598 m under the exercise assumptions. That difference does not prove departure is acceptable: check the distance actually available, obstacles, conditions for achieving the published performance and applicable margins. A mass error or less favourable wind may absorb the difference. Recalculate after any loading or conditions change; retain the option to postpone.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "correct_answer": "TODA",
+      "explanation": "La TODA est la distance utilisable au décollage : elle comprend la piste et un éventuel prolongement dégagé, au-dessus duquel l’avion peut finir de monter à 15 m. La TORA limite le roulement, avant que les roues quittent le sol. L’ASDA sert à accélérer puis à s’arrêter, et la LDA concerne l’atterrissage.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The TODA is the take-off distance available: it includes the runway and any clearway, above which the aeroplane can finish its climb to 15 m. The TORA limits the ground roll, before the wheels leave the ground. The ASDA is used to accelerate and then stop, and the LDA concerns landing.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "flight_performance_planning",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C01",
+      "concept_title": "Ce que suppose le tableau",
+      "level": 1,
+      "question": "Au parking, un pilote veut connaître l’altitude-pression de l’aérodrome sans faire de calcul. Il doit :",
+      "question_en": "On the parking area, a pilot wants to know the pressure altitude of the aerodrome without any calculation. The pilot must:",
+      "options": [
+        "régler l’altimètre sur le QNH et lire l’altitude affichée",
+        "régler l’altimètre sur 1 013 hPa et lire l’altitude affichée",
+        "régler l’altimètre sur le QFE et lire l’altitude affichée",
+        "régler l’altimètre à zéro et lire la pression affichée"
+      ],
+      "options_en": [
+        "set the altimeter to the QNH and read the altitude shown",
+        "set the altimeter to 1,013 hPa and read the altitude shown",
+        "set the altimeter to the QFE and read the altitude shown",
+        "set the altimeter to zero and read the pressure shown"
+      ],
+      "correct_answer": "régler l’altimètre sur 1 013 hPa et lire l’altitude affichée",
+      "explanation": "L’altitude-pression se compte à partir du niveau 1 013 hPa : l’altimètre réglé sur cette pression l’affiche directement. Réglé sur le QNH, il indique l’altitude de l’aérodrome, et réglé sur le QFE, une hauteur nulle. Ramener les aiguilles à zéro fait apparaître le QFE dans la fenêtre, pas une altitude.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "Pressure altitude is counted from the 1,013 hPa level: an altimeter set to this pressure shows it directly. Set to the QNH, it shows the elevation of the aerodrome, and set to the QFE, a height of zero. Bringing the needles to zero makes the QFE appear in the window, not an altitude.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C01",
+      "concept_title": "Ce que suppose le tableau",
+      "level": 2,
+      "question": "Un tableau de décollage suppose la pleine puissance avant le lâcher des freins. Un pilote lâche les freins, puis augmente la puissance peu à peu en roulant. Par rapport à celle du tableau, sa distance réelle est :",
+      "question_en": "A take-off table assumes full power before brake release. A pilot releases the brakes, then increases power little by little while rolling. Compared with that of the table, the actual distance is:",
+      "options": [
+        "plus longue, car l’avion accélère moins au début de la course",
+        "plus longue, car la vitesse de décollage devient plus élevée",
+        "identique, car la vitesse de décollage reste la même",
+        "plus courte, car l’avion roule déjà quand la pleine puissance arrive"
+      ],
+      "options_en": [
+        "longer, because the aeroplane accelerates less at the start of the run",
+        "longer, because the take-off speed becomes higher",
+        "the same, because the take-off speed remains unchanged",
+        "shorter, because the aeroplane is already rolling when full power arrives"
+      ],
+      "correct_answer": "plus longue, car l’avion accélère moins au début de la course",
+      "explanation": "Tant que la puissance n’est pas complète, l’accélération est plus faible : l’avion parcourt plus de mètres avant d’atteindre sa vitesse de décollage. Cette vitesse dépend de la masse et de la configuration, pas de la façon d’augmenter la puissance. Rouler déjà quand la pleine puissance arrive ne fait rien gagner : ces premiers mètres sont pris sur la piste.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "Until full power is reached, the acceleration is lower: the aeroplane covers more metres before reaching its take-off speed. This speed depends on the mass and the configuration, not on the way power is increased. Already rolling when full power arrives gains nothing: these first metres are taken from the runway.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C01",
+      "concept_title": "Ce que suppose le tableau",
+      "level": 1,
+      "question": "Pour les conditions du jour, un manuel de vol donne : roulement 300 m ; passage des 15 m 540 m. Un rideau d’arbres de 15 m barre l’axe de départ. À quelle distance du lâcher des freins l’avion atteint-il cette hauteur ?",
+      "question_en": "For the conditions of the day, a flight manual gives: ground roll 300 m; distance to 15 m height 540 m. A row of 15 m trees lies across the departure path. At what distance from brake release does the aeroplane reach this height?",
+      "options": [
+        "300 m, car l’avion a déjà quitté le sol",
+        "840 m, car le roulement s’ajoute à cette valeur",
+        "240 m, car le roulement se retranche de cette valeur",
+        "540 m, car cette valeur comprend déjà le roulement"
+      ],
+      "options_en": [
+        "300 m, because the aeroplane has already left the ground",
+        "840 m, because the ground roll is added to this value",
+        "240 m, because the ground roll is subtracted from this value",
+        "540 m, because this value already includes the ground roll"
+      ],
+      "correct_answer": "540 m, car cette valeur comprend déjà le roulement",
+      "explanation": "Le passage des 15 m se mesure depuis le lâcher des freins : il comprend le roulement et le début de la montée, soit 540 m en tout. Ajouter les 300 m de roulement compte deux fois la même portion de piste. À 300 m, les roues viennent de quitter le sol, et les 240 m ne représentent que la partie en vol.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The distance to 15 m is measured from brake release: it includes the ground roll and the start of the climb, 540 m in all. Adding the 300 m of ground roll counts the same part of the runway twice. At 300 m, the wheels have just left the ground, and the 240 m are only the airborne part.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C02",
+      "concept_title": "Interpoler sans extrapoler",
+      "level": 3,
+      "question": "À partir du tableau suivant, quelle distance de décollage obtient-on par interpolation linéaire pour une altitude-pression de 2 000 ft et une température de 15 °C ?\n\n| Altitude-pression | 10 °C | 20 °C |\n|---|---|---|\n| 1 000 ft | 400 m | 440 m |\n| 5 000 ft | 570 m | 630 m |",
+      "question_en": "From the following table, what take-off distance is obtained by linear interpolation for a pressure altitude of 2,000 ft and a temperature of 15 °C?\n\n| Pressure altitude | 10 °C | 20 °C |\n|---|---|---|\n| 1,000 ft | 400 m | 440 m |\n| 5,000 ft | 570 m | 630 m |",
+      "options": [
+        "465 m",
+        "420 m",
+        "555 m",
+        "510 m"
+      ],
+      "options_en": [
+        "465 m",
+        "420 m",
+        "555 m",
+        "510 m"
+      ],
+      "correct_answer": "465 m",
+      "explanation": "15 °C est à mi-intervalle : 400 + 40 / 2 = 420 m à 1 000 ft et 570 + 60 / 2 = 600 m à 5 000 ft. 2 000 ft est au quart de l’intervalle : 420 + 180 / 4 = 465 m. S’arrêter à 420 m oublie l’altitude. La moyenne des quatre cases donne 510 m, et prendre trois quarts au lieu d’un quart conduit à 555 m.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "15 °C is halfway along the interval: 400 + 40 / 2 = 420 m at 1,000 ft and 570 + 60 / 2 = 600 m at 5,000 ft. 2,000 ft is one quarter of the way along the interval: 420 + 180 / 4 = 465 m. Stopping at 420 m forgets the altitude. The average of the four cells gives 510 m, and taking three quarters instead of one quarter leads to 555 m.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(400+40*0.5)*0.75+(570+60*0.5)*0.25",
+        "value": 465,
+        "tol": 2
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C02",
+      "concept_title": "Interpoler sans extrapoler",
+      "level": 2,
+      "question": "Le tableau de décollage d’un avion s’arrête à 30 °C. À l’heure prévue du départ, il fait 36 °C. Le pilote doit :",
+      "question_en": "The take-off table of an aeroplane stops at 30 °C. At the planned departure time, it is 36 °C. The pilot must:",
+      "options": [
+        "prendre la valeur à 30 °C et lui appliquer la marge globale",
+        "prolonger jusqu’à 36 °C l’écart lu entre 20 et 30 °C",
+        "prendre la valeur à 30 °C de la ligne d’altitude supérieure",
+        "attendre que la température soit revenue à 30 °C ou moins"
+      ],
+      "options_en": [
+        "take the 30 °C value and apply the overall margin to it",
+        "extend to 36 °C the difference read between 20 and 30 °C",
+        "take the 30 °C value from the next higher altitude row",
+        "wait until the temperature is back to 30 °C or less"
+      ],
+      "correct_answer": "attendre que la température soit revenue à 30 °C ou moins",
+      "explanation": "Au-delà de la dernière colonne, le constructeur n’a rien démontré : il n’existe pas de valeur à lire. Prolonger l’écart entre 20 et 30 °C est une extrapolation, alors que les performances peuvent baisser plus vite que la droite. La marge globale couvre l’usure et la technique, pas une température hors du tableau. Changer de ligne d’altitude ne corrige pas non plus la température.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "Beyond the last column, the manufacturer has demonstrated nothing: there is no value to read. Extending the difference between 20 and 30 °C is an extrapolation, whereas performance may drop faster than the straight line. The overall margin covers wear and technique, not a temperature outside the table. Changing the altitude row does not correct the temperature either.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C02",
+      "concept_title": "Interpoler sans extrapoler",
+      "level": 1,
+      "question": "Un avion de 870 kg décolle à une altitude-pression de 1 400 ft, par 14 °C. Le pilote lit une case du tableau au lieu d’interpoler. Laquelle donne une distance prudente ?",
+      "question_en": "An 870 kg aeroplane takes off at a pressure altitude of 1,400 ft, at 14 °C. The pilot reads one cell of the table instead of interpolating. Which one gives a cautious distance?",
+      "options": [
+        "2 000 ft, 10 °C, 850 kg",
+        "1 000 ft, 10 °C, 900 kg",
+        "1 000 ft, 20 °C, 850 kg",
+        "2 000 ft, 20 °C, 900 kg"
+      ],
+      "options_en": [
+        "2,000 ft, 10 °C, 850 kg",
+        "1,000 ft, 10 °C, 900 kg",
+        "1,000 ft, 20 °C, 850 kg",
+        "2,000 ft, 20 °C, 900 kg"
+      ],
+      "correct_answer": "2 000 ft, 20 °C, 900 kg",
+      "explanation": "La distance augmente avec l’altitude-pression, la température et la masse. La case prudente retient donc, pour chaque entrée, la valeur voisine supérieure : 2 000 ft, 20 °C et 900 kg. Dès qu’une entrée est arrondie vers le bas (1 000 ft, 10 °C ou 850 kg), la distance lue peut être plus courte que la distance réelle.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The distance increases with pressure altitude, temperature and mass. The cautious cell therefore takes, for each input, the next higher value: 2,000 ft, 20 °C and 900 kg. As soon as one input is rounded down (1,000 ft, 10 °C or 850 kg), the distance read may be shorter than the actual distance.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C03",
+      "concept_title": "Corriger, puis ajouter la marge",
+      "level": 3,
+      "question": "Pour les conditions du jour, un tableau donne : roulement 300 m ; passage des 15 m 560 m. Une note précise : « herbe sèche, ajouter 15 % du roulement ». Sur une piste en herbe sèche, la distance de passage des 15 m est proche de :",
+      "question_en": "For the conditions of the day, a table gives: ground roll 300 m; distance to 15 m height 560 m. A note states: “dry grass, add 15% of the ground roll”. On a dry grass runway, the distance to 15 m is close to:",
+      "options": [
+        "605 m",
+        "644 m",
+        "905 m",
+        "345 m"
+      ],
+      "options_en": [
+        "605 m",
+        "644 m",
+        "905 m",
+        "345 m"
+      ],
+      "correct_answer": "605 m",
+      "explanation": "La note porte sur le roulement : 15 % de 300 m font 45 m. Le passage des 15 m comprend déjà le roulement, donc 560 + 45 = 605 m. Appliquer 15 % aux 560 m donne 644 m. Répondre 345 m corrige le roulement mais oublie la partie en vol, et 905 m ajoute le roulement corrigé à une distance qui le contient déjà.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The note applies to the ground roll: 15% of 300 m is 45 m. The distance to 15 m already includes the ground roll, so 560 + 45 = 605 m. Applying 15% to the 560 m gives 644 m. Answering 345 m corrects the ground roll but forgets the airborne part, and 905 m adds the corrected ground roll to a distance that already contains it.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "560+0.15*300",
+        "value": 605,
+        "tol": 3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C03",
+      "concept_title": "Corriger, puis ajouter la marge",
+      "level": 1,
+      "question": "À la fin d’un calcul de distance de décollage, un pilote applique une marge globale, par exemple × 1,33. Cette marge sert à couvrir :",
+      "question_en": "At the end of a take-off distance calculation, a pilot applies an overall margin, for example × 1.33. This margin is meant to cover:",
+      "options": [
+        "la pente et la surface de la piste, que le tableau suppose idéales",
+        "l’usure de l’avion et la technique du pilote, que le tableau suppose idéales",
+        "la montée jusqu’à 15 m, que le tableau ne compte pas dans la distance",
+        "la température et l’altitude-pression, que le tableau arrondit aux valeurs voisines"
+      ],
+      "options_en": [
+        "the slope and the surface of the runway, which the table assumes to be ideal",
+        "the wear of the aeroplane and the pilot’s technique, which the table assumes to be ideal",
+        "the climb to 15 m, which the table does not count in the distance",
+        "the temperature and the pressure altitude, which the table rounds off to nearby values"
+      ],
+      "correct_answer": "l’usure de l’avion et la technique du pilote, que le tableau suppose idéales",
+      "explanation": "Les distances du manuel sont obtenues avec un avion neuf et un pilote entraîné. La marge globale tient compte d’un moteur fatigué, de pneus usés ou d’une rotation tardive. La pente et la surface ont leurs propres facteurs, appliqués avant la marge. La température et l’altitude-pression sont des entrées du tableau, et la distance de décollage comprend déjà la montée jusqu’à 15 m.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The distances in the manual are obtained with a new aeroplane and a practised pilot. The overall margin allows for a tired engine, worn tyres or a late rotation. Slope and surface have their own factors, applied before the margin. Temperature and pressure altitude are inputs of the table, and the take-off distance already includes the climb to 15 m.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_PERF_001_C04",
-      "concept_title": "Transformer le calcul en décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Un vent moins favorable peut absorber la différence entre distance calculée et disponible.",
-      "question_en": "True or false? Less favourable wind may absorb the difference between calculated and available distance.",
+      "concept_title": "Comparer à la piste et décider",
+      "level": 3,
+      "question": "Un avion doit se poser sur une piste en herbe sèche, à une altitude-pression de 2 000 ft et par 20 °C. La LDA est de 780 m. Facteurs à appliquer : herbe sèche × 1,15 ; marge × 1,43. Les distances d’atterrissage sur piste en dur sont dans le tableau. Quelle distance retenir, et que conclure ?\n\n| Altitude-pression | 10 °C | 20 °C | 30 °C |\n|---|---|---|---|\n| 0 ft | 430 m | 445 m | 460 m |\n| 2 000 ft | 475 m | 490 m | 505 m |",
+      "question_en": "An aeroplane is to land on a dry grass runway, at a pressure altitude of 2,000 ft and at 20 °C. The LDA is 780 m. Factors to apply: dry grass × 1.15; margin × 1.43. The landing distances on a paved runway are in the table. Which distance should be used, and what is the conclusion?\n\n| Pressure altitude | 10 °C | 20 °C | 30 °C |\n|---|---|---|---|\n| 0 ft | 430 m | 445 m | 460 m |\n| 2,000 ft | 475 m | 490 m | 505 m |",
       "options": [
-        "Vrai",
-        "Faux"
+        "1 264 m, la piste est trop courte",
+        "701 m, la piste est suffisante",
+        "806 m, la piste est trop courte",
+        "774 m, la piste est suffisante"
       ],
       "options_en": [
-        "True",
-        "False"
+        "1,264 m, the runway is too short",
+        "701 m, the runway is long enough",
+        "806 m, the runway is too short",
+        "774 m, the runway is long enough"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne piste de 650 m laisserait 52 m au-delà des 598 m calculés, sous les hypothèses de l'exercice. Ce simple écart ne prouve pas que le départ soit acceptable : il faut vérifier la distance effectivement disponible, les obstacles, les conditions d'obtention des performances et les marges applicables. Une erreur de masse ou un vent moins favorable peut absorber l'écart. Refaire le calcul après tout changement de chargement ou de conditions ; conserver la possibilité de reporter le départ.\n\n![Une interpolation linéaire entre 480 m à 10 degrés et 560 m à 20 degrés donne 520 m à 15 degrés ; une correction fictive de 1,15 donne 598 m.](/illustrations/lapl-perf-001.svg)",
-      "explanation_en": "This statement is true.\n\nA 650 m runway would leave 52 m beyond the calculated 598 m under the exercise assumptions. That difference does not prove departure is acceptable: check the distance actually available, obstacles, conditions for achieving the published performance and applicable margins. A mass error or less favourable wind may absorb the difference. Recalculate after any loading or conditions change; retain the option to postpone.\n\n![Diagram: Reading performance charts](/illustrations/en/lapl-perf-001.svg)",
+      "correct_answer": "806 m, la piste est trop courte",
+      "explanation": "Le tableau donne 490 m à 2 000 ft et 20 °C. Les facteurs se multiplient : 490 × 1,15 × 1,43 ≈ 806 m, soit plus que les 780 m disponibles. Additionner les pourcentages (58 %) donne 774 m et fait croire que la piste convient. Oublier l’herbe donne 701 m. Additionner les facteurs eux-mêmes (1,15 + 1,43) conduit à 1 264 m.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The table gives 490 m at 2,000 ft and 20 °C. The factors are multiplied: 490 × 1.15 × 1.43 ≈ 806 m, which is more than the 780 m available. Adding the percentages (58%) gives 774 m and suggests that the runway is long enough. Forgetting the grass gives 701 m. Adding the factors themselves (1.15 + 1.43) leads to 1,264 m.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "490*1.15*1.43",
+        "value": 806,
+        "tol": 3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C04",
+      "concept_title": "Comparer à la piste et décider",
+      "level": 2,
+      "question": "À 9 h, avec 6 kt de vent de face, un pilote calcule une distance de décollage majorée de 590 m pour une TODA de 610 m. À 11 h, au moment de partir de la même piste, le vent est passé à 3 kt arrière. Il doit :",
+      "question_en": "At 9 o’clock, with a 6 kt headwind, a pilot calculates a take-off distance with margin of 590 m for a TODA of 610 m. At 11 o’clock, about to depart from the same runway, the wind has become a 3 kt tailwind. The pilot must:",
+      "options": [
+        "renoncer, car un décollage par vent arrière est interdit",
+        "refaire le calcul, car le vent utilisé n’est plus celui du moment",
+        "partir, car la marge déjà comptée couvre un changement de vent",
+        "partir, car il reste 20 m entre la distance majorée et la TODA"
+      ],
+      "options_en": [
+        "cancel, because taking off with a tailwind is forbidden",
+        "redo the calculation, because the wind used is no longer the current one",
+        "depart, because the margin already counted covers a change of wind",
+        "depart, because 20 m remain between the distance with margin and the TODA"
+      ],
+      "correct_answer": "refaire le calcul, car le vent utilisé n’est plus celui du moment",
+      "explanation": "Le résultat de 590 m ne vaut que pour les conditions du calcul. Avec une correction courante de 10 % par 2 kt, un vent arrière de 3 kt compté à 150 % ajoute plus de 20 % : les 20 m restants ne suffisent pas. La marge couvre l’usure et la technique, pas un changement connu. Un décollage par vent arrière n’est pas interdit par principe : il se calcule, dans la limite du manuel.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The result of 590 m is only valid for the conditions of the calculation. With a common correction of 10% per 2 kt, a 3 kt tailwind counted at 150% adds more than 20%: the 20 m left are not enough. The margin covers wear and technique, not a known change. A take-off with a tailwind is not forbidden as such: it is calculated, within the limit of the manual.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "flight_performance_planning",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_PERF_001_C02",
+      "concept_title": "Interpoler sans extrapoler",
+      "level": 2,
+      "question": "Sur un abaque de décollage, un pilote trace sa ligne de gauche à droite. Il lit 560 m à la ligne de référence de la masse, puis 470 m après la correction de masse et 420 m après celle du vent. Dans le dernier graphique, les guides mènent à 690 m pour une hauteur de 15 m. Quels sont le roulement et la distance jusqu’à 15 m de hauteur ?",
+      "question_en": "On a take-off performance chart, a pilot draws the line from left to right. The reading is 560 m at the mass reference line, then 470 m after the mass correction and 420 m after the wind correction. In the last graph, the guide lines lead to 690 m for a height of 15 m. What are the ground roll and the distance to a height of 15 m?",
+      "options": [
+        "470 m et 690 m",
+        "420 m et 1 110 m",
+        "470 m et 1 160 m",
+        "420 m et 690 m"
+      ],
+      "options_en": [
+        "470 m and 690 m",
+        "420 m and 1,110 m",
+        "470 m and 1,160 m",
+        "420 m and 690 m"
+      ],
+      "correct_answer": "420 m et 690 m",
+      "explanation": "Le roulement se lit à l’horizontale après la dernière correction, celle du vent : 420 m. En suivant les guides jusqu’à 15 m, on lit 690 m, qui comprennent déjà le roulement. Ajouter les deux valeurs donne 1 110 m, une distance fausse. Prendre 470 m comme roulement oublie la correction de vent.\n\n![Droite entre 480 m à 10 °C et 560 m à 20 °C. À 15 °C, à mi-chemin, la distance est de 520 m. Au-delà de 20 °C, hors du tableau, le prolongement est barré.](/illustrations/lapl-perf-001.svg)",
+      "explanation_en": "The ground roll is read horizontally after the last correction, that of the wind: 420 m. Following the guide lines to 15 m gives 690 m, which already includes the ground roll. Adding the two values gives 1,110 m, a wrong distance. Taking 470 m as the ground roll forgets the wind correction.\n\n![Straight line between 480 m at 10 °C and 560 m at 20 °C. At 15 °C, halfway, the distance is 520 m. Beyond 20 °C, outside the table, the extension is crossed out.](/illustrations/en/lapl-perf-001.svg)",
+      "tags": [
+        "LAPL",
+        "performance",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     }
   ]
 }

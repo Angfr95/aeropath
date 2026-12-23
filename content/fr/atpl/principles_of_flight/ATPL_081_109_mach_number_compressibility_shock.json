@@ -1,0 +1,1084 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_109",
+    "program": "ATPL",
+    "licences": [
+      "ATPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Nombre de Mach, compressibilité et ondes de choc",
+    "chapter_title_en": "Mach number, compressibility and shock waves",
+    "learning_objective": "Le candidat saura calculer un nombre de Mach, prévoir l’évolution de l’IAS, de la TAS et du Mach en montée ou en descente, distinguer les régimes d’écoulement et décrire une onde de choc droite.",
+    "learning_objective_en": "The candidate will be able to calculate a Mach number, predict how IAS, TAS and Mach number change in climb or descent, distinguish the flow regimes and describe a normal shock wave.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 9,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-109.svg",
+      "alt": "Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.",
+      "alt_en": "Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.",
+      "title": "L’onde de choc sur l’aile",
+      "title_en": "The shock wave on the wing",
+      "subtitle": "Une bulle d’air supersonique qui s’arrête net",
+      "subtitle_en": "A bubble of supersonic air that ends abruptly"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_109_C01",
+      "title": "Vitesse du son et nombre de Mach",
+      "title_en": "Speed of sound and Mach number",
+      "content": "![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)\n\nEn altitude, la limite d’un avion à réaction n’est plus une vitesse indiquée, mais un rapport : sa vitesse comparée à celle du son.\n\n### La vitesse du son\nLa **vitesse du son** (speed of sound, a) est la vitesse à laquelle une **petite perturbation de pression** se propage dans l’air. Un avion lent est donc « annoncé » à l’air qui se trouve devant lui, qui commence à s’écarter avant son arrivée.\n\nLes perturbations se transmettent par les chocs entre molécules. Plus l’air est chaud, plus elles sont agitées, plus la transmission est rapide. La vitesse du son ne dépend donc que de la **température** : elle est proportionnelle à la racine carrée de la température absolue.\n\n**a (kt) = 39 × √T**, avec T en kelvins (°C + 273).\n\n| Air | Température | a |\n|---|---|---|\n| niveau de la mer, ISA | 15 °C | 661 kt |\n| 11 000 m, soit 36 090 ft, ISA | −56,5 °C | 574 kt |\n\n### Avec l’altitude\nEn atmosphère type, la température baisse jusqu’à la **tropopause**, vers le FL 360, puis reste constante dans la basse stratosphère. La vitesse du son **diminue** donc jusqu’à la tropopause, puis **reste constante**. La pression et la masse volumique n’interviennent pas : leur baisse n’a, à elle seule, aucun effet.\n\n### Le nombre de Mach\nLe **nombre de Mach** (M) est le rapport de la vitesse vraie à la vitesse du son **dans l’air où l’on vole** :\n\n**M = TAS ÷ a**\n\nC’est un nombre sans unité. On distingue le Mach de l’avion, celui de l’écoulement libre, et le **Mach local**, celui de l’air en un point voisin de l’aile, qui peut être plus grand.\n\n### Exemple\nTAS de 480 kt, température extérieure de −50 °C.\n- T = 223 K ; a = 39 × √223 = 582 kt.\n- M = 480 ÷ 582 = 0,82.\n\nPiège : la température s’emploie en kelvins, et c’est celle du niveau de vol, pas celle du sol.\n\n**À retenir**\n- La vitesse du son ne dépend que de la température : a = 39 × √T.\n- En ISA, elle diminue jusqu’à la tropopause, puis reste constante.\n- M = TAS ÷ vitesse du son locale.",
+      "content_en": "![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)\n\nAt altitude, the limit of a jet aeroplane is no longer an indicated airspeed but a ratio: its speed compared with that of sound.\n\n### The speed of sound\nThe **speed of sound** (a) is the speed at which a **small pressure disturbance** propagates through the air. A slow aeroplane is thus “announced” to the air ahead of it, which begins to part before it arrives.\n\nDisturbances are transmitted by collisions between molecules. The warmer the air, the more agitated they are and the faster the transmission. The speed of sound therefore depends only on **temperature**: it is proportional to the square root of the absolute temperature.\n\n**a (kt) = 39 × √T**, with T in kelvins (°C + 273).\n\n| Air | Temperature | a |\n|---|---|---|\n| sea level, ISA | 15 °C | 661 kt |\n| 11,000 m, that is 36,090 ft, ISA | −56.5 °C | 574 kt |\n\n### With altitude\nIn the standard atmosphere, temperature falls up to the **tropopause**, at about FL 360, then remains constant in the lower stratosphere. The speed of sound therefore **decreases** up to the tropopause, then **remains constant**. Pressure and density play no part: their decrease has, by itself, no effect.\n\n### The Mach number\nThe **Mach number** (M) is the ratio of true airspeed to the speed of sound **in the air in which the aeroplane is flying**:\n\n**M = TAS ÷ a**\n\nIt is a number without a unit. The Mach number of the aeroplane, that of the free stream, is distinguished from the **local Mach number**, that of the air at a point close to the wing, which may be greater.\n\n### Example\nTAS of 480 kt, outside air temperature of −50 °C.\n- T = 223 K; a = 39 × √223 = 582 kt.\n- M = 480 ÷ 582 = 0.82.\n\nPitfall: the temperature is used in kelvins, and it is that of the flight level, not that of the ground.\n\n**Remember**\n- The speed of sound depends only on temperature: a = 39 × √T.\n- In ISA, it decreases up to the tropopause, then remains constant.\n- M = TAS ÷ local speed of sound.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.01.01.01",
+        "081.02.01.01.02",
+        "081.02.01.01.03",
+        "081.02.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.01.01, 081.02.01.01.02, 081.02.01.01.03, 081.02.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "title": "Mach, IAS et TAS en montée et en descente",
+      "title_en": "Mach, IAS and TAS in climb and descent",
+      "content": "Un avion de ligne monte à IAS constante, puis à Mach constant. Le changement n’est pas un détail de procédure : il évite trois dangers.\n\n### À niveau et CAS constants, la température ne change pas le Mach\nLe Mach se déduit de deux pressions : la dynamique, liée à la CAS, et la statique, liée au niveau de vol. Si CAS et niveau sont fixés, **le Mach est fixé**, quelle que soit la température.\n\nAutre façon de le voir : dans l’air plus chaud, la TAS et la vitesse du son augmentent toutes deux comme √T. Leur rapport ne change pas.\n\nExemple : FL 330, Mach 0,75. L’air passe de −60 °C (213 K) à −40 °C (233 K). Mach : 0,75. TAS : de 427 kt à 446 kt.\n\n### En montée (atmosphère type, sous la tropopause)\n\n| | À IAS constante | À Mach constant |\n|---|---|---|\n| IAS | constante | **diminue** |\n| TAS | augmente | **diminue** |\n| Mach | **augmente** | constant |\n| CL et α | constants | **augmentent** |\n\n- **IAS constante** : même pression dynamique, donc même CL et même α, à masse constante et compressibilité négligée. La poussée disponible baisse avec l’altitude : la **pente de montée diminue**, et l’**assiette**, somme de α et de la pente, diminue aussi.\n- **Mach constant** : la pression statique baisse, la pression dynamique aussi. Il faut un CL plus grand, donc un α plus grand. La pente finit elle aussi par diminuer.\n\nAu-dessus de la tropopause, à Mach constant, la TAS reste constante, mais l’IAS continue de baisser.\n\nEn **descente**, tout s’inverse. À Mach constant, l’IAS augmente, CL et α diminuent ; à poussée au ralenti, la traînée croissante rend la pente plus forte et le nez s’abaisse. À IAS constante, le Mach diminue, α reste constant et l’assiette change peu.\n\n### Trois dangers\n- **Descendre à Mach constant** : l’IAS augmente jusqu’à dépasser la **VMO** (vitesse maximale en exploitation). On passe donc à IAS constante.\n- **Monter à IAS constante** : le Mach augmente jusqu’à dépasser le **MMO** (Mach maximal en exploitation). On passe donc à Mach constant.\n- **Monter à un Mach trop faible** : l’IAS baisse, CL et α approchent de leur limite : **décrochage à basse vitesse** en haute altitude.\n\nLe niveau où l’IAS et le Mach choisis donnent la même TAS s’appelle altitude de transition Mach/IAS (crossover altitude).\n\n**À retenir**\n- Même CAS, même niveau : même Mach, à toute température.\n- Montée à IAS constante : TAS et Mach augmentent. À Mach constant : IAS et TAS diminuent, α augmente.\n- Descente à Mach constant : VMO. Montée à IAS constante : MMO.",
+      "content_en": "An airliner climbs at constant IAS, then at constant Mach number. The change is not a procedural detail: it avoids three hazards.\n\n### At constant level and CAS, temperature does not change the Mach number\nThe Mach number follows from two pressures: dynamic pressure, linked to CAS, and static pressure, linked to the flight level. If CAS and level are fixed, **the Mach number is fixed**, whatever the temperature.\n\nAnother way to see it: in warmer air, TAS and the speed of sound both increase as √T. Their ratio does not change.\n\nExample: FL 330, Mach 0.75. The air goes from −60 °C (213 K) to −40 °C (233 K). Mach: 0.75. TAS: from 427 kt to 446 kt.\n\n### In the climb (standard atmosphere, below the tropopause)\n\n| | At constant IAS | At constant Mach |\n|---|---|---|\n| IAS | constant | **decreases** |\n| TAS | increases | **decreases** |\n| Mach | **increases** | constant |\n| CL and α | constant | **increase** |\n\n- **Constant IAS**: same dynamic pressure, hence same CL and same α, at constant mass and neglecting compressibility. The thrust available falls with altitude: the **climb angle decreases**, and the **pitch attitude**, the sum of α and the flight path angle, decreases too.\n- **Constant Mach**: static pressure falls, and so does dynamic pressure. A greater CL is needed, hence a greater α. The flight path angle also ends up decreasing.\n\nAbove the tropopause, at constant Mach, TAS remains constant, but IAS keeps falling.\n\nIn the **descent**, everything is reversed. At constant Mach, IAS increases, CL and α decrease; with idle thrust, the growing drag makes the path steeper and the nose goes down. At constant IAS, the Mach number decreases, α remains constant and pitch attitude changes little.\n\n### Three hazards\n- **Descending at constant Mach**: IAS increases until it exceeds **VMO** (maximum operating speed). The crew therefore changes to constant IAS.\n- **Climbing at constant IAS**: the Mach number increases until it exceeds **MMO** (maximum operating Mach number). The crew therefore changes to constant Mach.\n- **Climbing at too low a Mach number**: IAS falls, CL and α approach their limit: **low-speed stall** at high altitude.\n\nThe level at which the chosen IAS and Mach number give the same TAS is called the crossover altitude.\n\n**Remember**\n- Same CAS, same level: same Mach number, at any temperature.\n- Climb at constant IAS: TAS and Mach increase. At constant Mach: IAS and TAS decrease, α increases.\n- Descent at constant Mach: VMO. Climb at constant IAS: MMO.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.01.03.01",
+        "081.02.01.03.02",
+        "081.02.01.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.01, 081.02.01.03.02, 081.02.01.03.03"
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "title": "Compressibilité et régimes d’écoulement",
+      "title_en": "Compressibility and flow regimes",
+      "content": "À 100 kt, l’air se comporte comme de l’eau : on peut oublier qu’il se comprime. À 450 kt, cette simplification devient dangereuse.\n\n### La compressibilité\nLa **compressibilité** signifie que la **masse volumique de l’air peut changer le long d’une ligne de courant**. On en tient compte à partir de **Mach 0,4** environ : dans le subsonique élevé, le transsonique et le supersonique. Le **nombre de Mach en est la mesure** : plus il est grand, moins l’air est prévenu à temps, plus il se comprime ou se détend.\n\n### Ses effets avant toute onde de choc\nLa dépression de l’extrados devient plus forte et plus pointue. L’air doit ensuite remonter vers la pression de l’arrière sur une pente plus raide : le **gradient de pression** devient plus défavorable et la couche limite se décolle plus tôt. Globalement, l’aile perd en capacité de portance. Par rapport à la basse vitesse :\n- le CL maximal diminue ;\n- **αCRIT diminue** ;\n- la **vitesse de décrochage (IAS) augmente**, à masse et facteur de charge constants.\n\nÀ petit α constant, le CL commence pourtant par augmenter avec le Mach : cette courbe est l’objet du chapitre suivant. C’est l’aile proche de sa limite qui perd.\n\n### Quatre régimes\n\n| Régime | Mach de vol | Caractère |\n|---|---|---|\n| **subsonique, compressibilité négligeable** | moins de 0,4 environ | masse volumique constante |\n| **subsonique compressible** | de 0,4 à MCRIT | masse volumique variable, tout l’écoulement est encore subsonique |\n| **transsonique** | de MCRIT à 1,2 ou 1,3 environ | zones subsoniques **et** supersoniques, ondes de choc |\n| **supersonique** | au-delà | tout l’écoulement est supersonique, sauf près d’un point d’arrêt |\n\nLe **Mach critique** (MCRIT) est le Mach de vol auquel l’air atteint pour la première fois Mach 1 en un point de l’avion.\n\n### Pourquoi croiser au-dessus de MCRIT ?\nJuste au-dessus de MCRIT, la zone supersonique est petite et son onde de choc faible : la **traînée supplémentaire est minime**. Le gain de vitesse l’emporte, et chaque kilogramme de carburant donne plus de distance. Il faut s’arrêter avant la forte hausse de traînée, un peu plus loin. Les ailes en flèche et les profils supercritiques sont dessinés pour cela.\n\n**À retenir**\n- Compressibilité : masse volumique variable le long d’une ligne de courant, dès Mach 0,4.\n- αCRIT plus petit, vitesse de décrochage plus grande.\n- Transsonique : mélange de zones subsoniques et supersoniques.",
+      "content_en": "At 100 kt, air behaves like water: the fact that it can be compressed may be forgotten. At 450 kt, this simplification becomes dangerous.\n\n### Compressibility\n**Compressibility** means that the **density of the air can change along a streamline**. It is taken into account from about **Mach 0.4**: in high subsonic, transonic and supersonic flow. The **Mach number is its measure**: the greater it is, the less the air is warned in time, and the more it is compressed or expanded.\n\n### Its effects before any shock wave\nThe suction on the upper surface becomes stronger and more peaked. The air must then return to the pressure of the rear along a steeper slope: the **pressure gradient** becomes more unfavourable and the boundary layer separates earlier. Overall, the wing loses lifting capability. Compared with low speed:\n- the maximum CL decreases;\n- **αCRIT decreases**;\n- the **stall speed (IAS) increases**, at constant mass and load factor.\n\nAt a small constant α, CL nevertheless begins by increasing with Mach number: this curve is the subject of the next chapter. It is the wing close to its limit that loses.\n\n### Four regimes\n\n| Regime | Flight Mach number | Character |\n|---|---|---|\n| **subsonic, negligible compressibility** | below about 0.4 | constant density |\n| **compressible subsonic** | from 0.4 to MCRIT | variable density, the whole flow is still subsonic |\n| **transonic** | from MCRIT to about 1.2 or 1.3 | subsonic **and** supersonic areas, shock waves |\n| **supersonic** | beyond | the whole flow is supersonic, except close to a stagnation point |\n\nThe **critical Mach number** (MCRIT) is the flight Mach number at which the air first reaches Mach 1 at some point on the aeroplane.\n\n### Why cruise above MCRIT?\nJust above MCRIT, the supersonic area is small and its shock wave weak: the **additional drag is minimal**. The gain in speed prevails, and each kilogram of fuel gives more distance. One must stop before the sharp drag rise, a little further on. Swept wings and supercritical aerofoils are designed for this.\n\n**Remember**\n- Compressibility: variable density along a streamline, from Mach 0.4.\n- Smaller αCRIT, greater stall speed.\n- Transonic: a mixture of subsonic and supersonic areas.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.01.04.01",
+        "081.02.01.04.02",
+        "081.02.01.04.03",
+        "081.02.01.04.04",
+        "081.02.01.05.01",
+        "081.02.01.05.02",
+        "081.02.01.05.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.04.01, 081.02.01.04.02, 081.02.01.04.03, 081.02.01.04.04, 081.02.01.05.01, 081.02.01.05.02, 081.02.01.05.03"
+    },
+    {
+      "concept_id": "ATPL_081_109_C04",
+      "title": "L’onde de choc droite",
+      "title_en": "The normal shock wave",
+      "content": "Par un soleil rasant, on voit parfois sur l’aile d’un avion en croisière une fine ligne d’ombre. C’est une onde de choc.\n\n### Définition\nUne **onde de choc** (shock wave) est une zone extrêmement mince à travers laquelle un écoulement supersonique ralentit **brusquement**, avec un saut de pression, de température et de masse volumique. Elle se forme parce que l’air supersonique ne reçoit aucun avertissement de la pression plus forte qui l’attend en aval.\n\nUne **onde de choc droite** (normal shock wave) est **perpendiculaire à l’écoulement local**. L’air longeant l’aile, elle est donc pratiquement **perpendiculaire à la surface** de l’aile. Derrière elle, l’écoulement est toujours subsonique.\n\n### Ce qui change à la traversée\n\n| Grandeur | Évolution |\n|---|---|\n| température statique | augmente |\n| vitesse du son locale | augmente |\n| pression statique | augmente |\n| masse volumique | augmente |\n| vitesse | diminue |\n| nombre de Mach | diminue, au-dessous de 1 |\n| **pression totale** | **diminue** |\n\nLa température totale, elle, ne change pas. La baisse de pression totale traduit une perte d’énergie utile : elle se paie en traînée. Logique à retenir : l’air est **comprimé**, donc plus chaud et plus dense ; il est **freiné** ; la compression brutale coûte de la pression totale.\n\n### Quand le Mach de vol augmente, à α positif constant\n1. Un peu au-dessus de MCRIT, une onde faible apparaît à l’**extrados**, où l’air est le plus rapide.\n2. Elle devient **plus intense**, car le Mach local devant elle augmente, et elle **recule**.\n3. À un Mach plus élevé, une **seconde onde** apparaît à l’**intrados**, où l’air va moins vite. Elle recule plus rapidement que la première.\n4. Près de Mach 1, les deux ondes atteignent le bord de fuite.\n\n### Quand α augmente, à Mach constant\nUn α plus grand accélère davantage l’air autour du nez de l’extrados. La zone supersonique commence plus en avant et son Mach local est plus élevé : l’onde de l’extrados devient **plus intense** et se déplace **vers l’avant**. C’est ce qui se passe en virage serré ou dans une rafale.\n\nPiège : l’onde se renforce dans les deux cas, mais se déplace en sens contraires.\n\n**À retenir**\n- Pression, température et masse volumique statiques montent ; vitesse, Mach et pression totale baissent.\n- Mach en hausse : onde plus forte, qui recule ; puis une seconde à l’intrados.\n- α en hausse, à Mach constant : onde plus forte, qui avance.",
+      "content_en": "In low sunlight, a thin line of shadow can sometimes be seen on the wing of an aeroplane in cruise. It is a shock wave.\n\n### Definition\nA **shock wave** is an extremely thin region through which a supersonic flow slows down **abruptly**, with a jump in pressure, temperature and density. It forms because supersonic air receives no warning of the higher pressure that awaits it downstream.\n\nA **normal shock wave** is **perpendicular to the local flow**. As the air follows the wing, it is therefore practically **perpendicular to the surface** of the wing. Behind it, the flow is always subsonic.\n\n### What changes across it\n\n| Quantity | Change |\n|---|---|\n| static temperature | increases |\n| local speed of sound | increases |\n| static pressure | increases |\n| density | increases |\n| velocity | decreases |\n| Mach number | decreases, to below 1 |\n| **total pressure** | **decreases** |\n\nTotal temperature, on the other hand, does not change. The fall in total pressure expresses a loss of useful energy: it is paid for in drag. The logic to remember: the air is **compressed**, hence warmer and denser; it is **slowed down**; the abrupt compression costs total pressure.\n\n### When the flight Mach number increases, at constant positive α\n1. Slightly above MCRIT, a weak shock appears on the **upper surface**, where the air is fastest.\n2. It becomes **stronger**, because the local Mach number ahead of it increases, and it **moves aft**.\n3. At a higher Mach number, a **second shock** appears on the **lower surface**, where the air is slower. It moves aft more quickly than the first.\n4. Close to Mach 1, both shocks reach the trailing edge.\n\n### When α increases, at constant Mach number\nA greater α accelerates the air more around the nose on the upper surface. The supersonic area begins further forward and its local Mach number is higher: the upper-surface shock becomes **stronger** and moves **forward**. This is what happens in a tight turn or in a gust.\n\nPitfall: the shock strengthens in both cases, but moves in opposite directions.\n\n**Remember**\n- Static pressure, static temperature and density rise; velocity, Mach number and total pressure fall.\n- Mach number rising: stronger shock, moving aft; then a second one on the lower surface.\n- α rising, at constant Mach: stronger shock, moving forward.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.02.01.01",
+        "081.02.02.02.01",
+        "081.02.02.02.02",
+        "081.02.02.02.03",
+        "081.02.02.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.02.01.01, 081.02.02.02.01, 081.02.02.02.02, 081.02.02.02.03, 081.02.02.02.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_109_C01",
+      "concept_title": "Vitesse du son et nombre de Mach",
+      "level": 1,
+      "question": "La vitesse du son est la vitesse de propagation d’une petite perturbation de pression dans l’air. À quoi est-elle proportionnelle ?",
+      "question_en": "The speed of sound is the speed at which a small pressure disturbance propagates through the air. To what is it proportional?",
+      "options": [
+        "À la température exprimée en degrés Celsius",
+        "À la masse volumique de l’air traversé",
+        "À la racine carrée de la pression statique",
+        "À la racine carrée de la température absolue"
+      ],
+      "options_en": [
+        "To the temperature expressed in degrees Celsius",
+        "To the density of the air crossed",
+        "To the square root of the static pressure",
+        "To the square root of the absolute temperature"
+      ],
+      "correct_answer": "À la racine carrée de la température absolue",
+      "explanation": "La perturbation se transmet par l’agitation des molécules, qui ne dépend que de la température : a = 39 × √T, en nœuds, avec T en kelvins. Une température en degrés Celsius donnerait une vitesse nulle à 0 °C. Pression et masse volumique baissent avec l’altitude, mais leur baisse n’agit pas par elle-même : seule compte la température.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "The disturbance is transmitted by the agitation of the molecules, which depends only on temperature: a = 39 × √T, in knots, with T in kelvins. A temperature in degrees Celsius would give a zero speed at 0 °C. Pressure and density fall with altitude, but their fall does not act by itself: only temperature matters.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.01.01",
+        "081.02.01.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.01.01, 081.02.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C01",
+      "concept_title": "Vitesse du son et nombre de Mach",
+      "level": 1,
+      "question": "Un avion monte du FL 100 au FL 450 en atmosphère type. Pendant cette montée, la vitesse du son dans l’air qui l’entoure :",
+      "question_en": "An aeroplane climbs from FL 100 to FL 450 in the standard atmosphere. During this climb, the speed of sound in the surrounding air:",
+      "options": [
+        "diminue de façon régulière jusqu’au FL 450",
+        "diminue jusqu’au FL 360 environ, puis augmente",
+        "diminue jusqu’au FL 360 environ, puis reste constante",
+        "reste constante jusqu’au FL 360 environ, puis diminue"
+      ],
+      "options_en": [
+        "decreases steadily up to FL 450",
+        "decreases up to about FL 360, then increases",
+        "decreases up to about FL 360, then remains constant",
+        "remains constant up to about FL 360, then decreases"
+      ],
+      "correct_answer": "diminue jusqu’au FL 360 environ, puis reste constante",
+      "explanation": "La vitesse du son suit la température. En atmosphère type, celle-ci baisse jusqu’à la tropopause, vers le FL 360, puis reste à −56,5 °C. Une baisse régulière jusqu’au FL 450 serait celle de la pression ou de la masse volumique, qui n’interviennent pas. Le modèle type ne prévoit de réchauffement que bien plus haut.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "The speed of sound follows temperature. In the standard atmosphere, temperature falls up to the tropopause, at about FL 360, then stays at −56.5 °C. A steady decrease up to FL 450 would be that of pressure or density, which play no part. The standard model provides for warming only much higher up.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C01",
+      "concept_title": "Vitesse du son et nombre de Mach",
+      "level": 2,
+      "question": "Un avion vole à Mach 0,80 dans de l’air à −43 °C. La vitesse du son, en nœuds, vaut 39 fois la racine carrée de la température en kelvins (K = °C + 273). La TAS est proche de :",
+      "question_en": "An aeroplane flies at Mach 0.80 in air at −43 °C. The speed of sound, in knots, equals 39 times the square root of the temperature in kelvins (K = °C + 273). The TAS is close to:",
+      "options": [
+        "473 kt",
+        "591 kt",
+        "739 kt",
+        "529 kt"
+      ],
+      "options_en": [
+        "473 kt",
+        "591 kt",
+        "739 kt",
+        "529 kt"
+      ],
+      "correct_answer": "473 kt",
+      "explanation": "T = 273 − 43 = 230 K ; a = 39 × √230 = 591 kt ; TAS = 0,80 × 591 = 473 kt. La valeur de 591 kt est la vitesse du son elle-même. Prendre celle du niveau de la mer, 661 kt, donne 529 kt ; diviser par le Mach au lieu de multiplier donne 739 kt, une TAS plus grande que la vitesse du son. C’est la température rencontrée qui compte.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "T = 273 − 43 = 230 K; a = 39 × √230 = 591 kt; TAS = 0.80 × 591 = 473 kt. The value of 591 kt is the speed of sound itself. Taking that at sea level, 661 kt, gives 529 kt; dividing by the Mach number instead of multiplying gives 739 kt, a TAS greater than the speed of sound. It is the temperature encountered that matters.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.02.01",
+        "081.02.01.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.02.01, 081.02.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.80*39*sqrt(230)",
+        "value": 473,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 3,
+      "question": "Au FL 350, un avion garde une CAS constante. Dans de l’air à −55 °C, il vole à Mach 0,80 avec une TAS de 461 kt. Il entre dans de l’air à −35 °C, au même niveau. Son nombre de Mach et sa TAS deviennent environ :",
+      "question_en": "At FL 350, an aeroplane holds a constant CAS. In air at −55 °C it flies at Mach 0.80 with a TAS of 461 kt. It enters air at −35 °C, at the same level. Its Mach number and TAS become about:",
+      "options": [
+        "Mach 0,80 et 481 kt",
+        "Mach 0,77 et 481 kt",
+        "Mach 0,77 et 461 kt",
+        "Mach 0,80 et 461 kt"
+      ],
+      "options_en": [
+        "Mach 0.80 and 481 kt",
+        "Mach 0.77 and 481 kt",
+        "Mach 0.77 and 461 kt",
+        "Mach 0.80 and 461 kt"
+      ],
+      "correct_answer": "Mach 0,80 et 481 kt",
+      "explanation": "À CAS et niveau constants, les pressions totale et statique ne changent pas : le Mach reste à 0,80. La vitesse du son augmente comme √T, de 218 K à 238 K, et la TAS avec elle : 461 × √(238 ÷ 218) = 481 kt. Un Mach de 0,77 suppose que la TAS reste fixe pendant que la vitesse du son augmente.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At constant CAS and level, total and static pressures do not change: the Mach number stays at 0.80. The speed of sound increases as √T, from 218 K to 238 K, and TAS with it: 461 × √(238 ÷ 218) = 481 kt. A Mach number of 0.77 assumes that TAS stays fixed while the speed of sound increases.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "461*sqrt(238/218)",
+        "value": 481,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne la TAS de trois montées. Laquelle est faite à IAS constante, et laquelle à nombre de Mach constant ?\n\n![Annexe : vitesse vraie de trois montées en fonction du niveau de vol, en atmosphère type](/illustrations/quiz-pro-081-109-f1.svg)",
+      "question_en": "Refer to the appendix, which gives the TAS of three climbs. Which one is flown at constant IAS, and which one at constant Mach number?\n\n![Appendix: true airspeed of three climbs against flight level, in the standard atmosphere](/illustrations/en/quiz-pro-081-109-f1.svg)",
+      "options": [
+        "IAS : courbe 3 ; Mach : courbe 1",
+        "IAS : courbe 1 ; Mach : courbe 2",
+        "IAS : courbe 2 ; Mach : courbe 1",
+        "IAS : courbe 1 ; Mach : courbe 3"
+      ],
+      "options_en": [
+        "IAS: curve 3; Mach: curve 1",
+        "IAS: curve 1; Mach: curve 2",
+        "IAS: curve 2; Mach: curve 1",
+        "IAS: curve 1; Mach: curve 3"
+      ],
+      "correct_answer": "IAS : courbe 1 ; Mach : courbe 2",
+      "explanation": "À IAS constante, la masse volumique baisse et la TAS augmente avec l’altitude : c’est la courbe 1. À Mach constant, la TAS suit la vitesse du son : elle diminue jusqu’à la tropopause, puis ne change plus ; c’est la courbe 2. La courbe 3 est une montée à TAS constante : la confondre avec le Mach constant oublie que la vitesse du son diminue.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At constant IAS, density falls and TAS increases with altitude: this is curve 1. At constant Mach number, TAS follows the speed of sound: it decreases up to the tropopause, then no longer changes; this is curve 2. Curve 3 is a climb at constant TAS: confusing it with constant Mach forgets that the speed of sound decreases.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 3,
+      "question": "Un avion monte à nombre de Mach constant dans la troposphère, à masse pratiquement constante. Comment évoluent son IAS et son angle d’attaque ?",
+      "question_en": "An aeroplane climbs at constant Mach number in the troposphere, at practically constant mass. How do its IAS and angle of attack change?",
+      "options": [
+        "L’IAS augmente et l’angle d’attaque diminue",
+        "L’IAS diminue et l’angle d’attaque augmente",
+        "L’IAS reste constante et l’angle d’attaque augmente",
+        "L’IAS diminue et l’angle d’attaque diminue"
+      ],
+      "options_en": [
+        "IAS increases and the angle of attack decreases",
+        "IAS decreases and the angle of attack increases",
+        "IAS remains constant and the angle of attack increases",
+        "IAS decreases and the angle of attack decreases"
+      ],
+      "correct_answer": "L’IAS diminue et l’angle d’attaque augmente",
+      "explanation": "À Mach constant, la pression dynamique est proportionnelle à la pression statique : elle baisse en montée, donc l’IAS aussi. Pour porter le même poids, il faut un CL plus grand, donc un angle d’attaque plus grand. Une IAS en hausse avec un angle en baisse décrit la descente à Mach constant. Un angle constant irait avec une montée à IAS constante.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At constant Mach number, dynamic pressure is proportional to static pressure: it falls in the climb, and so does IAS. To carry the same weight, a greater CL is needed, hence a greater angle of attack. A rising IAS with a falling angle describes the descent at constant Mach. A constant angle would go with a climb at constant IAS.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 3,
+      "question": "Un équipage monte longtemps à IAS constante, puis, au retour, descend longtemps à nombre de Mach constant. Quelle limite risque-t-il de dépasser dans chaque cas ?",
+      "question_en": "A crew climbs for a long time at constant IAS and later, on the way back, descends for a long time at constant Mach number. Which limit may be exceeded in each case?",
+      "options": [
+        "VMO en montée, MMO en descente",
+        "MMO en montée, VMO en descente",
+        "MMO en montée, MMO en descente",
+        "VMO en montée, VMO en descente"
+      ],
+      "options_en": [
+        "VMO in the climb, MMO in the descent",
+        "MMO in the climb, VMO in the descent",
+        "MMO in the climb, MMO in the descent",
+        "VMO in the climb, VMO in the descent"
+      ],
+      "correct_answer": "MMO en montée, VMO en descente",
+      "explanation": "En montée à IAS constante, la TAS augmente et la vitesse du son diminue : le Mach augmente vers MMO. En descente à Mach constant, la pression augmente, donc l’IAS aussi, vers VMO. La grandeur tenue constante ne peut pas dépasser sa propre limite : c’est l’autre qu’il faut surveiller.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "In a climb at constant IAS, TAS increases and the speed of sound decreases: the Mach number increases towards MMO. In a descent at constant Mach, pressure increases, and so does IAS, towards VMO. The quantity held constant cannot exceed its own limit: it is the other one that must be watched.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "concept_title": "Compressibilité et régimes d’écoulement",
+      "level": 1,
+      "question": "Que signifie la compressibilité d’un écoulement d’air, et à partir de quel nombre de Mach environ doit-on en tenir compte ?",
+      "question_en": "What does the compressibility of an airflow mean, and from about which Mach number must it be taken into account?",
+      "options": [
+        "La température totale varie le long d’une ligne de courant, dès Mach 0,4",
+        "La température totale varie le long d’une ligne de courant, dès Mach 1,0",
+        "La masse volumique varie le long d’une ligne de courant, dès Mach 1,0",
+        "La masse volumique varie le long d’une ligne de courant, dès Mach 0,4"
+      ],
+      "options_en": [
+        "Total temperature varies along a streamline, from Mach 0.4",
+        "Total temperature varies along a streamline, from Mach 1.0",
+        "Density varies along a streamline, from Mach 1.0",
+        "Density varies along a streamline, from Mach 0.4"
+      ],
+      "correct_answer": "La masse volumique varie le long d’une ligne de courant, dès Mach 0,4",
+      "explanation": "L’air est compressible quand sa masse volumique change le long d’une ligne de courant. Le programme en tient compte dès Mach 0,4, donc bien avant Mach 1 : le nombre de Mach mesure ce phénomène. Attendre Mach 1 confond compressibilité et écoulement supersonique. La température totale, elle, se conserve en l’absence d’échange de chaleur ou de travail.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "Air is compressible when its density changes along a streamline. The syllabus takes this into account from Mach 0.4, well before Mach 1: the Mach number measures this phenomenon. Waiting for Mach 1 confuses compressibility with supersonic flow. Total temperature, on the other hand, is conserved when there is no exchange of heat or work.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.04.01",
+        "081.02.01.04.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.04.01, 081.02.01.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "concept_title": "Compressibilité et régimes d’écoulement",
+      "level": 2,
+      "question": "À masse et facteur de charge constants, la compressibilité modifie le décrochage d’une aile par rapport à un vol à très faible Mach. Dans quel sens changent la vitesse de décrochage (IAS) et l’angle d’attaque critique (αCRIT) ?",
+      "question_en": "At constant mass and load factor, compressibility changes the stall of a wing compared with flight at a very low Mach number. In which direction do the stall speed (IAS) and the critical angle of attack (αCRIT) change?",
+      "options": [
+        "La vitesse diminue et αCRIT diminue",
+        "La vitesse augmente et αCRIT diminue",
+        "La vitesse augmente et αCRIT augmente",
+        "La vitesse diminue et αCRIT augmente"
+      ],
+      "options_en": [
+        "The speed decreases and αCRIT decreases",
+        "The speed increases and αCRIT decreases",
+        "The speed increases and αCRIT increases",
+        "The speed decreases and αCRIT increases"
+      ],
+      "correct_answer": "La vitesse augmente et αCRIT diminue",
+      "explanation": "La dépression de l’extrados devient plus pointue : l’air doit remonter vers une pression plus forte sur une pente plus raide, et la couche limite se décolle plus tôt. L’angle critique et le CL maximal diminuent, donc la vitesse de décrochage augmente. Associer une vitesse plus grande à un angle plus grand suppose que l’aile décroche plus tard, ce qui est l’effet d’un bec.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "The suction on the upper surface becomes more peaked: the air must return to a higher pressure along a steeper slope, and the boundary layer separates earlier. The critical angle and the maximum CL decrease, so the stall speed increases. Combining a higher speed with a greater angle assumes that the wing stalls later, which is the effect of a slat.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.04.04",
+        "081.02.01.04.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.04.04, 081.02.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "concept_title": "Compressibilité et régimes d’écoulement",
+      "level": 1,
+      "question": "Autour d’un avion en croisière, l’air est subsonique presque partout, mais il atteint Mach 1,2 dans une zone de l’extrados. Quel est ce régime d’écoulement ?",
+      "question_en": "Around an aeroplane in cruise, the air is subsonic almost everywhere, but it reaches Mach 1.2 in an area of the upper surface. Which flow regime is this?",
+      "options": [
+        "Supersonique",
+        "Subsonique incompressible",
+        "Subsonique compressible",
+        "Transsonique"
+      ],
+      "options_en": [
+        "Supersonic",
+        "Incompressible subsonic",
+        "Compressible subsonic",
+        "Transonic"
+      ],
+      "correct_answer": "Transsonique",
+      "explanation": "Le régime transsonique est celui où coexistent des zones subsoniques et des zones supersoniques. Il commence au Mach critique. En régime supersonique, tout l’écoulement, sauf près d’un point d’arrêt, dépasse Mach 1. En régime subsonique, compressible ou non, le Mach local reste partout inférieur à 1.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "The transonic regime is the one in which subsonic and supersonic areas coexist. It begins at the critical Mach number. In the supersonic regime the whole flow, except close to a stagnation point, exceeds Mach 1. In the subsonic regime, compressible or not, the local Mach number stays below 1 everywhere.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.05.01",
+        "081.02.01.05.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.05.01, 081.02.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "concept_title": "Compressibilité et régimes d’écoulement",
+      "level": 2,
+      "question": "Pourquoi certains avions de ligne croisent-ils à un nombre de Mach un peu supérieur à leur Mach critique (MCRIT) ?",
+      "question_en": "Why do some airliners cruise at a Mach number slightly above their critical Mach number (MCRIT)?",
+      "options": [
+        "La traînée totale y diminue, car l’onde de choc accélère l’air",
+        "La hausse de traînée y est encore faible devant le gain de vitesse",
+        "La portance y est produite sans aucune onde de choc sur l’aile",
+        "La vitesse du son y augmente, ce qui éloigne la limite MMO"
+      ],
+      "options_en": [
+        "Total drag decreases there, because the shock wave accelerates the air",
+        "The drag increase there is still small compared with the gain in speed",
+        "Lift is produced there without any shock wave on the wing",
+        "The speed of sound increases there, which moves the MMO limit away"
+      ],
+      "correct_answer": "La hausse de traînée y est encore faible devant le gain de vitesse",
+      "explanation": "Juste au-dessus de MCRIT, la zone supersonique est petite et l’onde faible : la traînée augmente à peine, alors que la vitesse augmente. La distance par kilogramme de carburant y gagne, jusqu’à la forte hausse de traînée. Une onde de choc ralentit l’air et coûte de l’énergie ; elle existe dès que l’on dépasse un peu MCRIT. La vitesse du son ne dépend que de la température.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "Just above MCRIT, the supersonic area is small and the shock weak: drag hardly increases, while speed does. The distance per kilogram of fuel benefits, up to the sharp drag rise. A shock wave slows the air and costs energy; it exists as soon as MCRIT is slightly exceeded. The speed of sound depends only on temperature.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.05.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C04",
+      "concept_title": "L’onde de choc droite",
+      "level": 2,
+      "question": "De l’air traverse une onde de choc droite (normal shock wave). Quelles grandeurs augmentent toutes les trois ?",
+      "question_en": "Air passes through a normal shock wave. Which three quantities all increase?",
+      "options": [
+        "Pression statique, température statique, masse volumique",
+        "Température statique, vitesse du son locale, nombre de Mach",
+        "Température statique, pression totale, vitesse du son locale",
+        "Pression statique, pression totale, masse volumique"
+      ],
+      "options_en": [
+        "Static pressure, static temperature, density",
+        "Static temperature, local speed of sound, Mach number",
+        "Static temperature, total pressure, local speed of sound",
+        "Static pressure, total pressure, density"
+      ],
+      "correct_answer": "Pression statique, température statique, masse volumique",
+      "explanation": "L’onde comprime l’air brutalement : pression statique, température statique et masse volumique augmentent, et la vitesse du son locale avec la température. L’air est freiné, donc la vitesse et le Mach diminuent. La compression n’est pas gratuite : la pression totale baisse, ce qui se traduit en traînée. Croire qu’elle augmente confond pression totale et pression statique.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "The shock compresses the air abruptly: static pressure, static temperature and density increase, and the local speed of sound with temperature. The air is slowed, so velocity and Mach number decrease. The compression is not free: total pressure falls, which shows up as drag. Believing that it increases confuses total pressure with static pressure.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.02.02.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.02.02.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C04",
+      "concept_title": "L’onde de choc droite",
+      "level": 1,
+      "question": "Une onde de choc droite (normal shock wave) se tient sur l’extrados d’une aile. Quelle est son orientation, et quel est l’écoulement juste derrière elle ?",
+      "question_en": "A normal shock wave stands on the upper surface of a wing. What is its orientation, and what is the flow just behind it?",
+      "options": [
+        "Inclinée vers l’arrière, écoulement supersonique",
+        "Inclinée vers l’arrière, écoulement subsonique",
+        "Perpendiculaire à la surface, écoulement supersonique",
+        "Perpendiculaire à la surface, écoulement subsonique"
+      ],
+      "options_en": [
+        "Inclined rearwards, supersonic flow",
+        "Inclined rearwards, subsonic flow",
+        "Perpendicular to the surface, supersonic flow",
+        "Perpendicular to the surface, subsonic flow"
+      ],
+      "correct_answer": "Perpendiculaire à la surface, écoulement subsonique",
+      "explanation": "Une onde droite est perpendiculaire à l’écoulement local, qui longe l’aile : elle est donc perpendiculaire à la surface. L’air y passe brusquement de supersonique à subsonique. Une onde inclinée est une onde oblique, typique du vol supersonique, derrière laquelle l’air peut rester supersonique.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "A normal shock is perpendicular to the local flow, which follows the wing: it is therefore perpendicular to the surface. The air passes abruptly from supersonic to subsonic. An inclined wave is an oblique shock, typical of supersonic flight, behind which the air may remain supersonic.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.02.02.02",
+        "081.02.02.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.02.02.02, 081.02.02.01.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C04",
+      "concept_title": "L’onde de choc droite",
+      "level": 2,
+      "question": "Un avion accélère au-delà de MCRIT, à angle d’attaque positif constant. Comment évoluent les ondes de choc sur son aile ?",
+      "question_en": "An aeroplane accelerates beyond MCRIT, at a constant positive angle of attack. How do the shock waves on its wing develop?",
+      "options": [
+        "Celle de l’extrados se renforce et recule, puis une autre naît à l’intrados",
+        "Celle de l’extrados se renforce et avance, puis une autre naît à l’intrados",
+        "Celle de l’intrados se renforce et avance, puis une autre naît à l’extrados",
+        "Celle de l’intrados se renforce et recule, puis une autre naît à l’extrados"
+      ],
+      "options_en": [
+        "The upper-surface one strengthens and moves aft, then another forms on the lower surface",
+        "The upper-surface one strengthens and moves forward, then another forms on the lower surface",
+        "The lower-surface one strengthens and moves forward, then another forms on the upper surface",
+        "The lower-surface one strengthens and moves aft, then another forms on the upper surface"
+      ],
+      "correct_answer": "Celle de l’extrados se renforce et recule, puis une autre naît à l’intrados",
+      "explanation": "Avec une portance positive, l’air va plus vite à l’extrados : la première onde y apparaît. Quand le Mach de vol augmente, la zone supersonique s’étend vers l’arrière : l’onde se renforce et recule. L’intrados atteint Mach 1 plus tard, d’où une seconde onde. L’onde avance si l’angle d’attaque augmente à Mach constant, ce qui n’est pas le cas ici.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "With positive lift, the air is faster over the upper surface: the first shock appears there. As the flight Mach number increases, the supersonic area extends rearwards: the shock strengthens and moves aft. The lower surface reaches Mach 1 later, hence a second shock. The shock moves forward if the angle of attack increases at constant Mach number, which is not the case here.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.02.02.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C04",
+      "concept_title": "L’onde de choc droite",
+      "level": 2,
+      "question": "Un avion vole un peu au-dessus de MCRIT. Son angle d’attaque augmente à nombre de Mach constant, par exemple en virage. L’onde de choc de l’extrados devient :",
+      "question_en": "An aeroplane is flying slightly above MCRIT. Its angle of attack increases at constant Mach number, for example in a turn. The upper-surface shock wave becomes:",
+      "options": [
+        "moins intense et se déplace vers l’avant",
+        "moins intense et se déplace vers l’arrière",
+        "plus intense et se déplace vers l’avant",
+        "plus intense et se déplace vers l’arrière"
+      ],
+      "options_en": [
+        "weaker and moves forward",
+        "weaker and moves aft",
+        "stronger and moves forward",
+        "stronger and moves aft"
+      ],
+      "correct_answer": "plus intense et se déplace vers l’avant",
+      "explanation": "Un angle d’attaque plus grand accélère davantage l’air près du nez de l’extrados : Mach 1 y est atteint plus en avant et le Mach local devant l’onde est plus élevé. L’onde est donc plus intense et plus avancée. Un déplacement vers l’arrière est l’effet d’une hausse du Mach de vol à angle d’attaque constant.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "A greater angle of attack accelerates the air more close to the nose on the upper surface: Mach 1 is reached further forward and the local Mach number ahead of the shock is higher. The shock is therefore stronger and further forward. Movement aft is the effect of an increase in flight Mach number at constant angle of attack.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.02.02.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.02.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C03",
+      "concept_title": "Compressibilité et régimes d’écoulement",
+      "level": 2,
+      "question": "Avant même l’apparition d’une onde de choc, le CL maximal d’une aile diminue quand le nombre de Mach augmente. Quel effet de la compressibilité l’explique ?",
+      "question_en": "Even before any shock wave appears, the maximum CL of a wing decreases as the Mach number increases. Which effect of compressibility explains this?",
+      "options": [
+        "La viscosité de l’air disparaît dans la couche limite de l’extrados",
+        "La pression dynamique diminue, bien que l’IAS reste la même",
+        "La remontée de pression vers le bord de fuite devient plus raide",
+        "La dépression du bord d’attaque devient plus faible et plus étalée"
+      ],
+      "options_en": [
+        "The viscosity of the air vanishes in the upper-surface boundary layer",
+        "The dynamic pressure decreases, although IAS remains the same",
+        "The rise in pressure towards the trailing edge becomes steeper",
+        "The suction at the leading edge becomes weaker and more spread out"
+      ],
+      "correct_answer": "La remontée de pression vers le bord de fuite devient plus raide",
+      "explanation": "La compressibilité rend le pic de dépression plus fort et plus pointu. L’air doit donc regagner plus de pression jusqu’au bord de fuite : ce gradient défavorable freine la couche limite, qui se décolle à un angle plus petit. Un pic plus faible aurait l’effet inverse. Le CL est un coefficient : une variation de pression dynamique ne le change pas directement.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "Compressibility makes the suction peak stronger and sharper. The air must therefore recover more pressure before the trailing edge: this unfavourable gradient slows the boundary layer, which separates at a smaller angle. A weaker peak would have the opposite effect. CL is a coefficient: a change of dynamic pressure does not alter it directly.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.04.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 3,
+      "question": "Un avion à réaction monte à IAS constante, à masse et configuration pratiquement constantes ; la poussée disponible diminue avec l’altitude. Compressibilité négligée, comment évoluent pente, angle d’attaque (α) et assiette ?",
+      "question_en": "A jet aeroplane climbs at constant IAS, at practically constant mass and configuration; the thrust available decreases with altitude. Neglecting compressibility, how do flight path angle, angle of attack (α) and pitch attitude change?",
+      "options": [
+        "La pente reste constante, α et l’assiette augmentent",
+        "La pente et α diminuent, l’assiette reste constante",
+        "La pente et l’assiette diminuent, α reste constant",
+        "La pente diminue, α augmente, l’assiette reste constante"
+      ],
+      "options_en": [
+        "Flight path angle remains constant, α and pitch attitude increase",
+        "Flight path angle and α decrease, pitch attitude remains constant",
+        "Flight path angle and pitch attitude decrease, α remains constant",
+        "Flight path angle decreases, α increases, pitch attitude remains constant"
+      ],
+      "correct_answer": "La pente et l’assiette diminuent, α reste constant",
+      "explanation": "À IAS constante, la pression dynamique est constante : même poids, même CL, donc même α. La poussée en excès diminue, la pente aussi. Comme l’assiette est la somme de α et de la pente, elle diminue d’autant : le nez s’abaisse peu à peu. Un α en hausse caractérise la montée à Mach constant, où l’IAS diminue.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At constant IAS the dynamic pressure is constant: same weight, same CL, hence same α. Excess thrust decreases, and so does the flight path angle. As pitch attitude is the sum of α and the flight path angle, it decreases by the same amount: the nose gradually goes down. A rising α is typical of the climb at constant Mach number, in which IAS decreases.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C02",
+      "concept_title": "Mach, IAS et TAS en montée et en descente",
+      "level": 2,
+      "question": "Un avion lourd monte vers un niveau élevé en tenant un nombre de Mach constant, nettement plus faible que le Mach de montée prévu. Quel danger approche ?",
+      "question_en": "A heavy aeroplane climbs to a high level while holding a constant Mach number, well below the planned climb Mach number. Which hazard is approaching?",
+      "options": [
+        "Le dépassement de VMO, car la TAS augmente pendant la montée",
+        "La mise en piqué (Mach tuck), car l’onde de choc recule sur l’aile",
+        "Le décrochage à basse vitesse, car l’IAS diminue et α augmente",
+        "Le dépassement de MMO, car la vitesse du son diminue avec l’altitude"
+      ],
+      "options_en": [
+        "Exceeding VMO, because TAS increases during the climb",
+        "Mach tuck, because the shock wave moves aft on the wing",
+        "A low-speed stall, because IAS decreases and α increases",
+        "Exceeding MMO, because the speed of sound decreases with altitude"
+      ],
+      "correct_answer": "Le décrochage à basse vitesse, car l’IAS diminue et α augmente",
+      "explanation": "À Mach constant, la pression dynamique baisse avec l’altitude : l’IAS diminue et il faut un CL, donc un α, toujours plus grand. Partie d’un Mach trop faible et avec une masse élevée, l’aile atteint vite sa limite. MMO ne peut pas être dépassé puisque le Mach est tenu, et VMO concerne l’IAS, qui diminue. La mise en piqué menace à Mach élevé.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At constant Mach number, dynamic pressure falls with altitude: IAS decreases and an ever greater CL, hence α, is needed. Starting from too low a Mach number and with a high mass, the wing soon reaches its limit. MMO cannot be exceeded since the Mach number is held, and VMO concerns IAS, which is decreasing. Mach tuck is a threat at high Mach numbers.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.03.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_109_C01",
+      "concept_title": "Vitesse du son et nombre de Mach",
+      "level": 3,
+      "question": "Un avion descend à Mach 0,60 constant, d’un niveau où il fait −57 °C à un niveau où il fait −17 °C. La vitesse du son, en nœuds, vaut 39 fois la racine carrée de la température en kelvins (K = °C + 273). Entre ces deux niveaux, sa TAS :",
+      "question_en": "An aeroplane descends at a constant Mach 0.60, from a level where the temperature is −57 °C to a level where it is −17 °C. The speed of sound, in knots, equals 39 times the square root of the temperature in kelvins (K = °C + 273). Between these two levels, its TAS:",
+      "options": [
+        "augmente d’environ 30 kt",
+        "augmente d’environ 40 kt",
+        "reste la même, puisque le Mach est constant",
+        "diminue d’environ 30 kt"
+      ],
+      "options_en": [
+        "increases by about 30 kt",
+        "increases by about 40 kt",
+        "stays the same, since the Mach number is constant",
+        "decreases by about 30 kt"
+      ],
+      "correct_answer": "augmente d’environ 30 kt",
+      "explanation": "En haut : T = 216 K, a = 573 kt, TAS = 0,60 × 573 = 344 kt. En bas : T = 256 K, a = 39 × 16 = 624 kt, TAS = 374 kt. La TAS augmente de 30 kt. Prendre l’écart de température, 40 °C, pour un écart de vitesse donne 40 kt ; oublier de multiplier par le Mach donnerait 51 kt. Une baisse serait celle de la montée. Un Mach constant ne donne une TAS constante que si la température ne change pas.\n\n![Coupe d’une aile en croisière rapide, avec une zone supersonique au-dessus de l’extrados terminée par un trait presque vertical : l’onde de choc.](/illustrations/pro-081-109.svg)",
+      "explanation_en": "At the top: T = 216 K, a = 573 kt, TAS = 0.60 × 573 = 344 kt. At the bottom: T = 256 K, a = 39 × 16 = 624 kt, TAS = 374 kt. TAS increases by 30 kt. Taking the temperature difference, 40 °C, for a speed difference gives 40 kt; forgetting to multiply by the Mach number would give 51 kt. A decrease would be that of the climb. A constant Mach number gives a constant TAS only if the temperature does not change.\n\n![Section of a wing in fast cruise, with a supersonic area above the upper surface ended by an almost vertical line: the shock wave.](/illustrations/en/pro-081-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.01.02.01",
+        "081.02.01.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.01.02.01, 081.02.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.60*39*(sqrt(256)-sqrt(216))",
+        "value": 30,
+        "tol": 1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-109-f1.svg",
+      "alt": "Annexe : vitesse vraie de trois montées en fonction du niveau de vol, en atmosphère type",
+      "alt_en": "Appendix: true airspeed of three climbs against flight level, in the standard atmosphere",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse vraie, TAS (kt)",
+          "label_en": "True airspeed, TAS (kt)",
+          "min": 320,
+          "max": 520,
+          "step": 20
+        },
+        "y": {
+          "label": "Niveau de vol",
+          "label_en": "Flight level",
+          "min": 100,
+          "max": 420,
+          "step": 40
+        },
+        "curves": [
+          {
+            "label": "Courbe 1",
+            "label_en": "Curve 1",
+            "pts": [
+              [
+                334.1,
+                100
+              ],
+              [
+                349.0,
+                130
+              ],
+              [
+                364.9,
+                160
+              ],
+              [
+                381.6,
+                190
+              ],
+              [
+                399.3,
+                220
+              ],
+              [
+                418.1,
+                250
+              ],
+              [
+                431.2,
+                270
+              ],
+              [
+                451.7,
+                300
+              ],
+              [
+                473.5,
+                330
+              ],
+              [
+                497.2,
+                361
+              ],
+              [
+                516.7,
+                380
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 2",
+            "label_en": "Curve 2",
+            "pts": [
+              [
+                497.9,
+                100
+              ],
+              [
+                492.4,
+                130
+              ],
+              [
+                486.8,
+                160
+              ],
+              [
+                481.1,
+                190
+              ],
+              [
+                475.4,
+                220
+              ],
+              [
+                469.5,
+                250
+              ],
+              [
+                465.6,
+                270
+              ],
+              [
+                459.7,
+                300
+              ],
+              [
+                453.7,
+                330
+              ],
+              [
+                447.4,
+                361
+              ],
+              [
+                447.4,
+                380
+              ],
+              [
+                447.4,
+                400
+              ],
+              [
+                447.4,
+                420
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 3",
+            "label_en": "Curve 3",
+            "pts": [
+              [
+                400,
+                100
+              ],
+              [
+                400,
+                130
+              ],
+              [
+                400,
+                160
+              ],
+              [
+                400,
+                190
+              ],
+              [
+                400,
+                220
+              ],
+              [
+                400,
+                250
+              ],
+              [
+                400,
+                270
+              ],
+              [
+                400,
+                300
+              ],
+              [
+                400,
+                330
+              ],
+              [
+                400,
+                361
+              ],
+              [
+                400,
+                380
+              ],
+              [
+                400,
+                400
+              ],
+              [
+                400,
+                420
+              ]
+            ]
+          }
+        ],
+        "note": "Atmosphère type",
+        "note_en": "Standard atmosphere"
+      }
+    }
+  ]
+}

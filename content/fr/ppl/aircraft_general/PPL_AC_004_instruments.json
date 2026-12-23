@@ -3,12 +3,11 @@
     "module_id": "PPL_AC_004",
     "program": "PPL",
     "subject": "Aircraft General",
-    "chapter_title": "Instruments de vol",
-    "chapter_title_en": "Flight Instruments",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : pressions et indications; attitude et direction; exemple et limites.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: pressures and indications; attitude and direction; example and limitations.",
+    "chapter_title": "Instruments de base : principe et lecture",
+    "chapter_title_en": "Basic instruments: principle and reading",
+    "learning_objective": "Dire quelle pression ou quelle énergie fait fonctionner chaque instrument de vol, et lire son cadran sans erreur d’aiguille, d’échelle ni de sens.",
+    "learning_objective_en": "State which pressure or energy operates each flight instrument, and read its dial without error of needle, scale or direction.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_AC_001"
     ],
@@ -18,542 +17,840 @@
       "gyro",
       "compass"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-ac-004.svg",
-      "alt": "L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique."
+      "alt": "Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier",
+      "alt_en": "Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case",
+      "title": "Quelle pression arrive où ?",
+      "title_en": "Which pressure goes where?",
+      "subtitle": "La statique alimente les trois instruments, la totale le seul anémomètre.",
+      "subtitle_en": "Static pressure feeds all three instruments; total pressure feeds only the airspeed indicator."
     },
     "exam_subject": "aircraft_general",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 10
   },
   "concepts": [
     {
       "concept_id": "PPL_AC_004_C01",
-      "title": "Pressions et indications",
-      "title_en": "Pressures and indications",
-      "content": "![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)\n\nL'anémomètre exploite la différence entre pression totale et pression statique. L'altimètre utilise la pression statique et son calage pour afficher une altitude barométrique. Le variomètre renseigne sur la variation d'altitude barométrique. Une obstruction peut toucher plusieurs instruments à la fois : trois indications cohérentes en apparence ne sont pas forcément trois mesures indépendantes.",
-      "content_en": "![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)\n\nThe airspeed indicator uses the difference between total and static pressure. The altimeter uses static pressure and its setting to display barometric altitude. The vertical speed indicator shows the rate of change of barometric altitude. A blockage may affect several instruments: three apparently consistent indications are not necessarily three independent measurements.",
+      "title": "Trois instruments, deux pressions",
+      "title_en": "Three instruments, two pressures",
+      "content": "![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)\n\nAltimètre, variomètre et anémomètre n’ont besoin d’aucune énergie : ils comparent des pressions. Savoir quelle pression arrive à chacun permet de prévoir son indication quand une prise se bouche, au lieu de la deviner.\n\n### Deux prises, deux pressions\n\nLa **pression statique** est celle de l’air ambiant, sans effet de la vitesse. Elle entre par de petits orifices sur les côtés du fuselage, souvent un de chaque côté : reliés entre eux, ils compensent l’écart créé par un dérapage.\n\nLa **pression totale** est captée par le **tube de Pitot**, ouvert face au vent relatif. Elle vaut la pression statique plus la **pression dynamique**, due à la vitesse. La pression dynamique vaut **½ × ρ × V²** : ρ est la **masse volumique** de l’air, c’est-à-dire la masse d’un mètre cube, et V la vitesse de l’avion par rapport à l’air. Vitesse double : pression dynamique quatre fois plus forte. Air moins dense, en altitude ou par temps chaud : pression dynamique plus faible à la même vitesse.\n\n### Ce que contient chaque instrument\n\n| Instrument | Dans la capsule | Dans le boîtier | Ce que montre l’aiguille |\n|---|---|---|---|\n| Altimètre | le vide | statique | la pression statique, graduée en altitude |\n| Variomètre | statique, sans délai | statique, retardée | la vitesse de variation de la statique |\n| Anémomètre | totale | statique | l’écart totale − statique |\n\n- **Altimètre** : sa **capsule anéroïde** est scellée et vidée d’air. En montée, la statique du boîtier diminue, la capsule se dilate et l’indication augmente.\n- **Variomètre** : dans le modèle classique, la capsule est reliée directement à la prise statique, le boîtier par un **capillaire**, un tube très fin. En montée, la pression du boîtier baisse avec retard : elle reste plus forte que celle de la capsule, qui se contracte. À vitesse verticale constante, l’écart est à peu près constant, donc l’aiguille est stable. En palier, les deux pressions s’égalisent et l’aiguille revient à zéro.\n- **Anémomètre** : la totale gonfle la capsule, la statique l’entoure. L’indication augmente si la totale augmente ou si la statique diminue. Des trois, lui seul utilise le Pitot.\n\nLa prise statique alimente donc les **trois** instruments. Sur un avion à cabine non pressurisée, la **prise statique de secours** les relie tous les trois à l’air de la cabine quand la prise normale est bouchée. La pression y diffère un peu de l’extérieur : le manuel de vol donne les corrections.\n\n### Exemple chiffré\n\nÀ une même vitesse indiquée (Vi, IAS) correspond une même pression dynamique : environ 23 hPa à 120 kt. À 2 000 ft, la statique vaut 942 hPa et le Pitot reçoit 942 + 23 = 965 hPa. À 6 000 ft, la statique tombe à 812 hPa ; à la même vitesse indiquée, le Pitot reçoit 812 + 23 = 835 hPa.\n\nLe piège est de croire que la pression du Pitot ne dépend que de la vitesse : elle diminue aussi quand l’avion monte.\n\n**À retenir**\n- La statique alimente l’altimètre, le variomètre et l’anémomètre ; la totale alimente l’anémomètre.\n- Dans la capsule : le vide (altimètre), la statique sans délai (variomètre), la totale (anémomètre).\n- Même vitesse indiquée = même écart entre totale et statique, quelle que soit l’altitude.",
+      "content_en": "![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)\n\nThe altimeter, the vertical speed indicator (VSI) and the airspeed indicator (ASI) need no power: they compare pressures. Knowing which pressure reaches each one lets the pilot predict its reading when a port is blocked, instead of guessing.\n\n### Two ports, two pressures\n\n**Static pressure** is the pressure of the surrounding air, with no effect of speed. It enters through small holes on the sides of the fuselage, often one on each side: joined together, they cancel the difference created by a sideslip.\n\n**Total pressure** is sensed by the **pitot tube**, open towards the relative airflow. It equals static pressure plus **dynamic pressure**, which is due to speed. Dynamic pressure is **½ × ρ × V²**: ρ is the **density** of the air, that is, the mass of one cubic metre, and V the speed of the aeroplane relative to the air. Double the speed: four times the dynamic pressure. Less dense air, at altitude or in hot weather: lower dynamic pressure at the same speed.\n\n### What each instrument contains\n\n| Instrument | In the capsule | In the case | What the needle shows |\n|---|---|---|---|\n| Altimeter | vacuum | static | static pressure, marked as altitude |\n| VSI | static, no delay | static, delayed | the rate of change of static pressure |\n| ASI | total | static | the difference total − static |\n\n- **Altimeter**: its **aneroid capsule** is sealed and emptied of air. In a climb, static pressure in the case decreases, the capsule expands and the reading increases.\n- **VSI**: in the conventional type, the capsule is connected directly to the static port, the case through a **capillary**, a very thin tube. In a climb, case pressure falls with a delay: it stays higher than capsule pressure, and the capsule contracts. At a constant rate of climb the difference is roughly constant, so the needle is steady. In level flight the two pressures equalise and the needle returns to zero.\n- **ASI**: total pressure inflates the capsule, static pressure surrounds it. The reading increases if total pressure increases or if static pressure decreases. Of the three, it alone uses the pitot tube.\n\nThe static port therefore feeds all **three** instruments. In an aeroplane with an unpressurised cabin, the **alternate static source** connects all three to cabin air when the normal port is blocked. The pressure there differs slightly from the outside: the flight manual gives the corrections.\n\n### Worked example\n\nThe same indicated airspeed (IAS) always corresponds to the same dynamic pressure: about 23 hPa at 120 kt. At 2,000 ft, static pressure is 942 hPa and the pitot tube senses 942 + 23 = 965 hPa. At 6,000 ft, static pressure drops to 812 hPa; at the same indicated airspeed the pitot tube senses 812 + 23 = 835 hPa.\n\nThe trap is to believe that pitot pressure depends on speed alone: it also decreases as the aeroplane climbs.\n\n**Key points**\n- Static pressure feeds the altimeter, the VSI and the ASI; total pressure feeds the ASI.\n- In the capsule: vacuum (altimeter), static with no delay (VSI), total (ASI).\n- Same indicated airspeed = same difference between total and static, whatever the altitude.",
       "difficulty": "intermediate",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Pressions et indications"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Trois instruments, deux pressions",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures"
     },
     {
       "concept_id": "PPL_AC_004_C02",
-      "title": "Attitude et direction",
-      "title_en": "Attitude and direction",
-      "content": "L'horizon artificiel indique une attitude ; le conservateur de cap ou système équivalent indique une direction. L'alimentation peut être électrique, pneumatique ou intégrée à une centrale électronique. Le compas magnétique est sensible aux accélérations, aux virages et à la déviation propre à l'avion. Les recoupements se font dans des conditions adaptées, conformément au manuel.",
-      "content_en": "The attitude indicator shows attitude; the heading indicator or equivalent system shows direction. Power may be electrical, pneumatic or integrated into an electronic reference system. The magnetic compass is affected by acceleration, turns and aircraft-specific deviation. Cross-checks are made under suitable conditions in accordance with the manual.",
+      "title": "Les gyroscopes et leur source d’énergie",
+      "title_en": "Gyroscopes and their energy source",
+      "content": "Quand l’horizon naturel disparaît, trois instruments gyroscopiques donnent l’assiette, le cap et le virage. Il faut savoir ce qui les entraîne, car une même panne en arrête plusieurs.\n\n### Qui montre quoi, avec quelle énergie\n\nUn **gyroscope** est une roue qui tourne très vite : elle garde son axe dans l’espace, ou réagit de façon mesurable quand on le fait pivoter. L’équipement suivant est courant sur un avion-école classique ; pour un avion donné, le manuel de vol fait foi.\n\n| Instrument | Indication | Source habituelle |\n|---|---|---|\n| Horizon artificiel | assiette et inclinaison, en degrés | dépression |\n| Conservateur de cap | cap, après recalage | dépression |\n| Indicateur ou coordinateur de virage | taux de virage | électricité |\n| Bille | symétrie du vol | aucune |\n\nLa **dépression** vient d’une pompe à vide entraînée par le moteur. Elle aspire l’air à travers les instruments, et ce flux fait tourner les roues. L’indicateur de dépression affiche souvent 4,5 à 5,5 inHg en fonctionnement normal. Si elle est trop faible, les gyroscopes ralentissent et leurs indications ne sont plus sûres.\n\nLes deux sources sont séparées exprès. Si la pompe tombe en panne, l’indicateur de virage permet encore de garder les ailes horizontales. Si l’électricité manque, l’horizon artificiel continue de fonctionner.\n\n### Taux de virage\n\nLe **taux standard** est de 3° par seconde, soit 360° en 2 min. Il est atteint quand l’aile de la maquette du coordinateur s’aligne sur le repère G (gauche) ou D (droite). La durée du virage est l’angle à parcourir divisé par 3. Exemple : du cap 350° au cap 080° par la droite, il y a 90° à parcourir, donc 30 s.\n\nLa maquette du coordinateur s’incline, mais elle **ne donne pas l’inclinaison** de l’avion. Au taux standard, il faut environ 15° d’inclinaison à 100 kt et environ 21° à 140 kt, pour une image identique.\n\n### Recaler le conservateur de cap\n\nLe conservateur ne cherche pas le nord : il garde la direction qu’on lui a donnée, puis dérive lentement. On le recale sur le compas toutes les 10 à 15 min, en vol rectiligne, horizontal et à vitesse constante, car le compas se trompe en virage et en accélération.\n\nExemple : le compas indique 120° et le conservateur 128°. Le conservateur affiche 8° de trop. Suivre 120° sur lui, c’est voler en réalité au 112°.\n\n**À retenir**\n- Dépression : horizon artificiel et conservateur de cap. Électricité : indicateur de virage.\n- Taux standard : 3° par seconde, un tour en 2 min.\n- L’inclinaison se lit sur l’horizon artificiel, pas sur le coordinateur de virage.\n- Conservateur : recalage sur le compas toutes les 10 à 15 min, en vol stabilisé.\n\n![Coordinateur de virage et conservateur de cap, avec leur lecture](/illustrations/ppl-ac-004-f8.svg)",
+      "content_en": "When the natural horizon disappears, three gyroscopic instruments give attitude, heading and turn. The pilot must know what drives them, because a single failure stops several of them.\n\n### What shows what, and with which energy\n\nA **gyroscope** is a wheel spinning very fast: it keeps its axis fixed in space, or reacts in a measurable way when that axis is forced to pivot. The following equipment is common on a conventional training aeroplane; for a given aeroplane, the flight manual is the reference.\n\n| Instrument | Indication | Usual source |\n|---|---|---|\n| Attitude indicator | pitch attitude and bank angle, in degrees | vacuum |\n| Heading indicator | heading, once reset | vacuum |\n| Turn indicator or turn coordinator | rate of turn | electricity |\n| Ball | balance of the flight | none |\n\nThe **vacuum** comes from a pump driven by the engine. It draws air through the instruments, and this flow spins the wheels. The suction gauge often shows 4.5 to 5.5 inHg in normal operation. If suction is too low, the gyros slow down and their indications are no longer reliable.\n\nThe two sources are kept separate on purpose. If the pump fails, the turn indicator still makes it possible to keep the wings level. If electricity is lost, the attitude indicator keeps working.\n\n### Rate of turn\n\nThe **standard rate** is 3° per second, which is 360° in 2 min. It is reached when the wing of the miniature aeroplane on the turn coordinator lines up with the L (left) or R (right) mark. The duration of the turn is the angle to cover divided by 3. Example: turning right from heading 350° to heading 080°, there are 90° to cover, so 30 s.\n\nThe miniature aeroplane of the turn coordinator tilts, but it **does not give the bank angle** of the aeroplane. At standard rate, about 15° of bank is needed at 100 kt and about 21° at 140 kt, for an identical picture.\n\n### Resetting the heading indicator\n\nThe heading indicator does not seek north: it keeps the direction it was given, then slowly drifts. It is reset to the compass every 10 to 15 min, in straight and level flight at constant speed, because the compass is wrong during turns and accelerations.\n\nExample: the compass shows 120° and the heading indicator 128°. The heading indicator reads 8° too high. Following 120° on it means actually flying 112°.\n\n**Key points**\n- Vacuum: attitude indicator and heading indicator. Electricity: turn indicator.\n- Standard rate: 3° per second, one full turn in 2 min.\n- Bank angle is read on the attitude indicator, not on the turn coordinator.\n- Heading indicator: reset to the compass every 10 to 15 min, in steady flight.\n\n![Turn coordinator and heading indicator, with their readings](/illustrations/en/ppl-ac-004-f8.svg)",
       "difficulty": "intermediate",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Attitude et direction"
+      "syllabus_items": [
+        "AGK.21"
+      ],
+      "learning_objective": "Les gyroscopes et leur source d’énergie",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques"
     },
     {
       "concept_id": "PPL_AC_004_C03",
-      "title": "Exemple et limites",
-      "title_en": "Example and limitations",
-      "content": "Avant départ, l'altimètre calé au QNH doit être cohérent avec l'altitude du terrain dans les tolérances applicables. Une vitesse GNSS est une vitesse sol : elle ne remplace pas directement l'anémomètre, car le vent sépare vitesse dans l'air et déplacement au sol. En cas de désaccord, conserver des références fiables et appliquer la procédure d'indications douteuses.",
-      "content_en": "Before departure, an altimeter set to QNH should agree with aerodrome elevation within the applicable tolerances. GNSS speed is groundspeed: it does not directly replace the airspeed indicator, because wind separates movement through the air from movement over the ground. If indications disagree, retain reliable references and apply the unreliable-indications procedure.",
+      "title": "Lire sans se tromper d’aiguille ni d’échelle",
+      "title_en": "Reading the right needle on the right scale",
+      "content": "Une aiguille mal lue peut coûter 1 000 ft. Trois réflexes évitent l’erreur : repérer l’échelle, compter les intervalles entre deux chiffres, vérifier que les aiguilles s’accordent.\n\n### Altimètre à trois aiguilles\n\n- aiguille fine terminée par un triangle : dizaines de milliers de pieds ;\n- aiguille courte et large : milliers de pieds ;\n- aiguille longue : centaines de pieds, 20 ft par petite graduation.\n\nOn lit dans cet ordre. L’aiguille courte avance en même temps que la longue. À 3 900 ft, elle touche presque le 4, mais la longue, sur le 9, montre que ce millier n’est pas terminé : on lit 3 900 ft, pas 4 900 ft. Permuter la courte et la longue est l’autre erreur classique.\n\nSur la figure, le triangle est entre 0 et 1, la courte entre 3 et 4, la longue deux graduations après le 6 : 3 640 ft.\n\n### Variomètre et anémomètre\n\nLe variomètre est gradué en centaines de pieds par minute : le 5 signifie 500 ft/min et chaque petite graduation vaut 100 ft/min. Aiguille au-dessus du zéro : montée ; au-dessous : descente. L’instrument répond avec retard : attendre que l’aiguille se stabilise. Exemple : à 600 ft/min pendant 4 min, l’altitude change de 2 400 ft. Sur les planeurs et certains avions anciens, il est gradué en m/s : 1 m/s ≈ 200 ft/min.\n\nSur l’anémomètre illustré, les chiffres sont espacés de 20 kt, avec quatre intervalles entre deux chiffres : une graduation vaut 5 kt. Compter 1 ou 2 kt par trait est l’erreur courante. Vérifier aussi l’**unité** : certains anémomètres, surtout en France, sont gradués en km/h. 1 kt = 1,852 km/h : 100 km/h ne font que 54 kt.\n\n### Conservateur de cap\n\nLe cap se lit en haut du cadran, sous le repère fixe. Les nombres sont en dizaines de degrés : 3 signifie 030°, 24 signifie 240°. N, E, S et W valent 360°, 090°, 180° et 270°. Sur l’instrument illustré, un grand trait vaut 10° et un petit 5°.\n\n### Horizon artificiel\n\nLa maquette est fixe ; c’est l’horizon qui bouge derrière elle.\n\n- Maquette dans le bleu : assiette à cabrer. Maquette dans le brun : assiette à piquer. Les lignes horizontales donnent la valeur, une tous les 5°.\n- Côté de l’inclinaison : en virage à droite, la ligne d’horizon remonte à droite, et l’aile droite de la maquette est la plus basse par rapport à elle.\n- Valeur de l’inclinaison : le triangle se lit sur l’échelle du haut, repères 10, 20, 30, 45 et 60°. Sur le modèle illustré, il suit le ciel et part donc du côté opposé au virage : il donne la valeur, pas le côté.\n\nL’**assiette** est l’angle entre l’axe de l’avion et l’horizontale. Ce n’est ni la **pente**, angle entre la trajectoire et l’horizontale, ni l’**incidence**, angle entre l’aile et le vent relatif. En vol lent en palier, l’horizon peut montrer 8° à cabrer alors que la pente est nulle. Pour savoir si l’avion monte, il faut l’altimètre et le variomètre.\n\n**À retenir**\n- Altimètre : triangle, courte, longue. Si la longue est sur le 9, la courte touche presque le millier suivant.\n- Avant de lire un cadran, chercher la valeur d’une graduation.\n- Horizon artificiel : la maquette donne le côté, l’échelle donne la valeur.\n- L’assiette n’est ni la pente ni l’incidence.\n\n![Altimètre et variomètre, avec leur lecture](/illustrations/ppl-ac-004-f9.svg)\n\n![Anémomètre et horizon artificiel, avec leur lecture](/illustrations/ppl-ac-004-f10.svg)",
+      "content_en": "A misread needle can cost 1,000 ft. Three habits prevent the error: identify the scale, count the intervals between two figures, check that the needles agree.\n\n### Three-pointer altimeter\n\n- thin needle ending in a triangle: tens of thousands of feet;\n- short, wide needle: thousands of feet;\n- long needle: hundreds of feet, 20 ft per small graduation.\n\nThey are read in that order. The short needle moves along with the long one. At 3,900 ft it almost touches the 4, but the long needle, on the 9, shows that this thousand is not complete: the reading is 3,900 ft, not 4,900 ft. Swapping the short and long needles is the other classic error.\n\nIn the figure, the triangle is between 0 and 1, the short needle between 3 and 4, the long needle two graduations past the 6: 3,640 ft.\n\n### Vertical speed indicator and airspeed indicator\n\nThe VSI is marked in hundreds of feet per minute: the 5 means 500 ft/min and each small graduation is worth 100 ft/min. Needle above zero: climb; below zero: descent. The instrument responds with a delay: wait until the needle is steady. Example: at 600 ft/min for 4 min, altitude changes by 2,400 ft. On gliders and some older aeroplanes, it is marked in m/s: 1 m/s ≈ 200 ft/min.\n\nOn the ASI shown, the figures are 20 kt apart, with four intervals between two figures: one graduation is worth 5 kt. Counting 1 or 2 kt per mark is the common error. Also check the **unit**: some airspeed indicators, mainly in France, are marked in km/h. 1 kt = 1.852 km/h: 100 km/h is only 54 kt.\n\n### Heading indicator\n\nThe heading is read at the top of the dial, under the fixed mark. The numbers are in tens of degrees: 3 means 030°, 24 means 240°. N, E, S and W are 360°, 090°, 180° and 270°. On the instrument shown, a long mark is worth 10° and a short one 5°.\n\n### Attitude indicator\n\nThe miniature aeroplane is fixed; the horizon moves behind it.\n\n- Miniature aeroplane in the blue: nose-up attitude. In the brown: nose-down attitude. The horizontal lines give the value, one every 5°.\n- Side of the bank: in a right turn, the horizon line rises on the right, and the right wing of the miniature aeroplane is the lower one relative to it.\n- Value of the bank: the triangle is read on the upper scale, with marks at 10, 20, 30, 45 and 60°. On the type shown, it follows the sky and so moves to the side opposite the turn: it gives the value, not the side.\n\n**Pitch attitude** is the angle between the axis of the aeroplane and the horizontal. It is neither the **climb angle**, between the flight path and the horizontal, nor the **angle of attack**, between the wing and the relative airflow. In slow level flight, the attitude indicator can show 8° nose up while the climb angle is zero. To know whether the aeroplane is climbing, the altimeter and the VSI are needed.\n\n**Key points**\n- Altimeter: triangle, short, long. If the long needle is on the 9, the short one almost touches the next thousand.\n- Before reading a dial, find the value of one graduation.\n- Attitude indicator: the miniature aeroplane gives the side, the scale gives the value.\n- Pitch attitude is neither the climb angle nor the angle of attack.\n\n![Altimeter and vertical speed indicator, with their readings](/illustrations/en/ppl-ac-004-f9.svg)\n\n![Airspeed indicator and attitude indicator, with their readings](/illustrations/en/ppl-ac-004-f10.svg)",
       "difficulty": "intermediate",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Exemple et limites"
+      "syllabus_items": [
+        "AGK.19",
+        "AGK.21"
+      ],
+      "learning_objective": "Lire sans se tromper d’aiguille ni d’échelle",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures ; Instruments gyroscopiques"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_AC_004_C01",
-      "concept_title": "Pressions et indications",
+      "concept_title": "Trois instruments, deux pressions",
       "level": 1,
-      "question": "Quel instrument utilise pression totale et statique ?",
-      "question_en": "Which instrument uses total and static pressure?",
+      "question": "Un avion-école à cabine non pressurisée possède une prise statique de secours qui débouche dans la cabine. Quand le pilote l’ouvre, quels instruments changent de source de pression ?",
+      "question_en": "A training aeroplane with an unpressurised cabin has an alternate static source that opens into the cabin. When the pilot opens it, which instruments change their pressure source?",
       "options": [
-        "La jauge carburant",
-        "Le compas",
-        "L'anémomètre",
-        "Le compte-tours"
+        "l’anémomètre, mais ni l’altimètre ni le variomètre",
+        "l’altimètre et le variomètre, mais pas l’anémomètre",
+        "l’altimètre, le variomètre et l’anémomètre",
+        "l’horizon artificiel et le conservateur de cap"
       ],
-      "correct_answer": "L'anémomètre",
-      "explanation": "La différence de pression permet d'estimer la vitesse indiquée.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "The pressure difference is used to determine indicated airspeed.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "options_en": [
+        "the airspeed indicator, but neither the altimeter nor the vertical speed indicator",
+        "the altimeter and the vertical speed indicator, but not the airspeed indicator",
+        "the altimeter, the vertical speed indicator and the airspeed indicator",
+        "the attitude indicator and the heading indicator"
+      ],
+      "correct_answer": "l’altimètre, le variomètre et l’anémomètre",
+      "explanation": "Les trois instruments à capsule utilisent la pression statique : l’altimètre et le variomètre n’ont qu’elle, et l’anémomètre la soustrait de la pression totale. La prise de secours la remplace donc pour les trois. Oublier l’anémomètre vient de l’idée qu’il ne dépend que du Pitot. L’horizon artificiel et le conservateur de cap sont des instruments gyroscopiques : ils ne mesurent aucune pression.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "All three capsule instruments use static pressure: the altimeter and the vertical speed indicator use nothing else, and the airspeed indicator subtracts it from total pressure. The alternate source therefore replaces it for all three. Leaving out the airspeed indicator comes from the idea that it depends on the pitot tube alone. The attitude indicator and the heading indicator are gyroscopic: they measure no pressure.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "The fuel gauge",
-        "The compass",
-        "The airspeed indicator",
-        "The tachometer"
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_004_C02",
-      "concept_title": "Attitude et direction",
+      "concept_title": "Les gyroscopes et leur source d’énergie",
       "level": 1,
-      "question": "La vitesse GNSS est principalement une vitesse…",
-      "question_en": "GNSS speed is primarily a speed…",
+      "question": "Sur la plupart des avions-écoles à instruments classiques, la pompe à vide entraînée par le moteur fait fonctionner :",
+      "question_en": "On most training aeroplanes with conventional instruments, the engine-driven vacuum pump operates:",
       "options": [
-        "De rotation moteur",
-        "Par rapport au sol",
-        "Indiquée par le tube Pitot",
-        "De décrochage"
+        "l’horizon artificiel et le conservateur de cap",
+        "le variomètre et l’indicateur de virage",
+        "l’horizon artificiel et l’indicateur de virage",
+        "le variomètre et le conservateur de cap"
       ],
-      "correct_answer": "Par rapport au sol",
-      "explanation": "Le GNSS mesure le déplacement par rapport à la Terre.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "GNSS measures movement relative to the Earth.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "options_en": [
+        "the attitude indicator and the heading indicator",
+        "the vertical speed indicator and the turn indicator",
+        "the attitude indicator and the turn indicator",
+        "the vertical speed indicator and the heading indicator"
+      ],
+      "correct_answer": "l’horizon artificiel et le conservateur de cap",
+      "explanation": "La pompe aspire l’air à travers l’horizon artificiel et le conservateur de cap, et ce flux fait tourner leurs gyroscopes. L’indicateur de virage est en général électrique, pour ne pas dépendre de la même panne. Le variomètre n’a ni gyroscope ni source d’énergie : il mesure la vitesse de variation de la pression statique.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The pump draws air through the attitude indicator and the heading indicator, and this flow spins their gyros. The turn indicator is usually electric, so that it does not depend on the same failure. The vertical speed indicator has neither a gyro nor a power source: it measures the rate of change of static pressure.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Of engine rotation",
-        "Relative to the ground",
-        "Indicated by the Pitot tube",
-        "At the stall"
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_004_C03",
-      "concept_title": "Exemple et limites",
+      "concept_title": "Lire sans se tromper d’aiguille ni d’échelle",
+      "level": 2,
+      "question": "L’altimètre présenté en annexe indique :\n\n![Annexe : altimètre à trois aiguilles](/illustrations/quiz-ppl-ac-004-f3.svg)",
+      "question_en": "The altimeter shown in the appendix reads:\n\n![Appendix: three-pointer altimeter](/illustrations/en/quiz-ppl-ac-004-f3.svg)",
+      "options": [
+        "4 900 ft",
+        "15 900 ft",
+        "9 500 ft",
+        "5 900 ft"
+      ],
+      "options_en": [
+        "4,900 ft",
+        "15,900 ft",
+        "9,500 ft",
+        "5,900 ft"
+      ],
+      "correct_answer": "4 900 ft",
+      "explanation": "L’aiguille fine à triangle reste sous le 1 : l’avion est au-dessous de 10 000 ft. L’aiguille courte est juste avant le 5 et la longue sur le 9 : le cinquième millier n’est pas terminé, on lit 4 900 ft. Lire 5 900 ft arrondit l’aiguille courte au chiffre voisin ; y ajouter une dizaine de milliers à cause du triangle donne 15 900 ft. Permuter la longue et la courte conduit à 9 500 ft.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The thin needle with a triangle is still below the 1: the aeroplane is below 10,000 ft. The short needle is just before the 5 and the long one on the 9: the fifth thousand is not complete, so the reading is 4,900 ft. Reading 5,900 ft rounds the short needle to the nearest figure; adding ten thousand to it because of the triangle gives 15,900 ft. Swapping the long and short needles leads to 9,500 ft.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "4000+900",
+        "value": 4900,
+        "tol": 50
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C01",
+      "concept_title": "Trois instruments, deux pressions",
+      "level": 2,
+      "question": "L’élément sensible d’un altimètre barométrique classique est constitué :",
+      "question_en": "The sensing element of a conventional barometric altimeter consists of:",
+      "options": [
+        "d’une capsule scellée et vidée d’air, dans un boîtier alimenté par un capillaire",
+        "d’une capsule reliée au tube de Pitot, dans un boîtier relié à la prise statique",
+        "d’une capsule reliée à la prise statique, dans un boîtier alimenté par un capillaire",
+        "d’une capsule scellée et vidée d’air, dans un boîtier relié à la prise statique"
+      ],
+      "options_en": [
+        "a sealed capsule emptied of air, inside a case fed through a capillary",
+        "a capsule connected to the pitot tube, inside a case connected to the static port",
+        "a capsule connected to the static port, inside a case fed through a capillary",
+        "a sealed capsule emptied of air, inside a case connected to the static port"
+      ],
+      "correct_answer": "d’une capsule scellée et vidée d’air, dans un boîtier relié à la prise statique",
+      "explanation": "L’altimètre compare la pression statique au vide : sa capsule anéroïde est scellée et le boîtier reçoit la statique. Quand l’avion monte, cette pression diminue, la capsule se dilate et l’indication augmente. Un capillaire à l’entrée du boîtier retarderait l’altitude lue : il équipe le variomètre, dont la capsule est reliée à la statique. La capsule reliée au Pitot est celle de l’anémomètre.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The altimeter compares static pressure with a vacuum: its aneroid capsule is sealed and the case receives static pressure. When the aeroplane climbs, this pressure decreases, the capsule expands and the reading increases. A capillary at the inlet of the case would delay the altitude reading: it belongs to the vertical speed indicator, whose capsule is connected to static pressure. The capsule connected to the pitot tube belongs to the airspeed indicator.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C02",
+      "concept_title": "Les gyroscopes et leur source d’énergie",
+      "level": 2,
+      "question": "Sur beaucoup d’avions légers, l’horizon artificiel fonctionne grâce à la dépression et l’indicateur de virage grâce à l’électricité. Quelle est la raison de ce choix ?",
+      "question_en": "On many light aeroplanes, the attitude indicator is driven by vacuum and the turn indicator by electricity. What is the reason for this choice?",
+      "options": [
+        "un gyroscope électrique supprime les erreurs de l’indicateur de virage en accélération",
+        "la perte d’une des deux sources laisse un instrument pour garder les ailes horizontales",
+        "une pompe à vide ne fournit pas assez d’air pour faire tourner deux gyroscopes à la fois",
+        "un gyroscope électrique mesure l’angle d’inclinaison, ce qu’un gyroscope à air ne fait pas"
+      ],
+      "options_en": [
+        "an electric gyro removes the errors of the turn indicator during acceleration",
+        "losing either source still leaves an instrument for keeping the wings level",
+        "a vacuum pump does not supply enough air to spin two gyros at the same time",
+        "an electric gyro measures the bank angle, which an air-driven gyro does not do"
+      ],
+      "correct_answer": "la perte d’une des deux sources laisse un instrument pour garder les ailes horizontales",
+      "explanation": "Avec deux énergies indépendantes, une seule panne ne prive pas le pilote de toute référence : l’indicateur de virage reste si la pompe s’arrête, l’horizon artificiel reste si l’électricité manque. Le mode d’entraînement ne change pas la grandeur mesurée : l’indicateur de virage montre un taux, pas un angle. Et la pompe alimente couramment deux gyroscopes, l’horizon artificiel et le conservateur de cap.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "With two independent energies, a single failure does not deprive the pilot of every reference: the turn indicator remains if the pump stops, the attitude indicator remains if electricity is lost. The way a gyro is driven does not change what it measures: the turn indicator shows a rate, not an angle. And the pump commonly drives two gyros, the attitude indicator and the heading indicator.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C01",
+      "concept_title": "Trois instruments, deux pressions",
+      "level": 2,
+      "question": "Un variomètre classique possède une capsule reliée directement à la prise statique et un boîtier relié à la même prise par un capillaire. Pendant une montée à vitesse verticale constante, la pression dans le boîtier est :",
+      "question_en": "A conventional vertical speed indicator has a capsule connected directly to the static port and a case connected to the same port through a capillary tube. During a climb at a constant vertical speed, the pressure in the case is:",
+      "options": [
+        "plus forte que dans la capsule, avec un écart à peu près constant",
+        "plus faible que dans la capsule, avec un écart qui grandit jusqu’au palier",
+        "plus forte que dans la capsule, avec un écart qui grandit jusqu’au palier",
+        "plus faible que dans la capsule, avec un écart à peu près constant"
+      ],
+      "options_en": [
+        "higher than in the capsule, with a roughly constant difference",
+        "lower than in the capsule, with a difference that grows until level-off",
+        "higher than in the capsule, with a difference that grows until level-off",
+        "lower than in the capsule, with a roughly constant difference"
+      ],
+      "correct_answer": "plus forte que dans la capsule, avec un écart à peu près constant",
+      "explanation": "En montée, la pression statique baisse. La capsule suit aussitôt, tandis que l’air du boîtier s’échappe lentement par le capillaire : le boîtier garde une pression plus forte. À vitesse verticale constante, ce retard ne change pas, donc l’écart et l’indication restent stables. Un écart qui grandirait avec le temps traduirait l’altitude gagnée, ce qui est le rôle de l’altimètre ; une pression plus faible dans le boîtier correspond à une descente.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "In a climb, static pressure falls. The capsule follows at once, while the air in the case escapes slowly through the capillary: the case keeps a higher pressure. At a constant vertical speed this delay does not change, so the difference and the reading stay steady. A difference growing with time would show the height gained, which is the job of the altimeter; a lower pressure in the case corresponds to a descent.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C01",
+      "concept_title": "Trois instruments, deux pressions",
+      "level": 2,
+      "question": "Toutes choses égales par ailleurs, l’indication d’un anémomètre augmente :",
+      "question_en": "Other things being equal, the reading of an airspeed indicator increases:",
+      "options": [
+        "si la pression totale augmente, ou si la pression statique augmente",
+        "si la pression totale augmente, ou si la pression statique diminue",
+        "si la pression totale diminue, ou si la pression statique diminue",
+        "si la pression totale diminue, ou si la pression statique augmente"
+      ],
+      "options_en": [
+        "if total pressure increases, or if static pressure increases",
+        "if total pressure increases, or if static pressure decreases",
+        "if total pressure decreases, or if static pressure decreases",
+        "if total pressure decreases, or if static pressure increases"
+      ],
+      "correct_answer": "si la pression totale augmente, ou si la pression statique diminue",
+      "explanation": "La capsule de l’anémomètre contient la pression totale et le boîtier la pression statique : l’aiguille traduit leur différence. Cette différence grandit quand on gonfle la capsule (totale en hausse) ou quand on relâche ce qui l’entoure (statique en baisse). Croire que deux pressions en hausse font monter l’indication revient à les additionner au lieu de les soustraire.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The capsule of the airspeed indicator holds total pressure and the case holds static pressure: the needle shows their difference. This difference grows when the capsule is inflated (total rising) or when the pressure around it is relaxed (static falling). Believing that two rising pressures raise the reading amounts to adding them instead of subtracting them.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C01",
+      "concept_title": "Trois instruments, deux pressions",
+      "level": 3,
+      "question": "En palier, la prise statique d’un avion reçoit 908 hPa et le tube de Pitot 924 hPa. L’avion monte jusqu’à une altitude où la pression statique est de 843 hPa, puis retrouve la même vitesse indiquée. La pression dans le tube de Pitot est alors proche de :",
+      "question_en": "In level flight, the static port of an aeroplane senses 908 hPa and the pitot tube 924 hPa. The aeroplane climbs to an altitude where static pressure is 843 hPa, then regains the same indicated airspeed. The pressure in the pitot tube is then close to:",
+      "options": [
+        "989 hPa",
+        "827 hPa",
+        "859 hPa",
+        "924 hPa"
+      ],
+      "options_en": [
+        "989 hPa",
+        "827 hPa",
+        "859 hPa",
+        "924 hPa"
+      ],
+      "correct_answer": "859 hPa",
+      "explanation": "Une même vitesse indiquée correspond à un même écart entre pression totale et pression statique : 924 − 908 = 16 hPa. Plus haut, le Pitot reçoit donc 843 + 16 = 859 hPa. Garder 924 hPa suppose que la pression du Pitot ne dépend que de la vitesse. Retrancher les 16 hPa donne 827 hPa ; ajouter la baisse de 65 hPa au lieu de la retrancher donne 989 hPa.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The same indicated airspeed corresponds to the same difference between total and static pressure: 924 − 908 = 16 hPa. Higher up, the pitot tube therefore senses 843 + 16 = 859 hPa. Keeping 924 hPa assumes that pitot pressure depends on speed alone. Subtracting the 16 hPa gives 827 hPa; adding the 65 hPa drop instead of subtracting it gives 989 hPa.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "843+(924-908)",
+        "value": 859,
+        "tol": 3
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C02",
+      "concept_title": "Les gyroscopes et leur source d’énergie",
+      "level": 3,
+      "question": "Un avion est au cap 310° quand son coordinateur de virage se stabilise comme en annexe. Le pilote garde cette indication jusqu’au cap 205°. La durée du virage est proche de :\n\n![Annexe : coordinateur de virage](/illustrations/quiz-ppl-ac-004-f1.svg)",
+      "question_en": "An aeroplane is on a heading of 310° when its turn coordinator settles as shown in the appendix. The pilot holds this indication until reaching a heading of 205°. The duration of the turn is close to:\n\n![Appendix: turn coordinator](/illustrations/en/quiz-ppl-ac-004-f1.svg)",
+      "options": [
+        "170 s",
+        "35 s",
+        "85 s",
+        "70 s"
+      ],
+      "options_en": [
+        "170 s",
+        "35 s",
+        "85 s",
+        "70 s"
+      ],
+      "correct_answer": "35 s",
+      "explanation": "La maquette est alignée sur le repère de gauche : virage à gauche au taux standard, soit 3° par seconde. De 310° à 205° par la gauche, il y a 105° à parcourir, donc 105 ÷ 3 = 35 s. Tourner à droite représenterait 255° et 85 s. Compter 1,5° par seconde, la moitié du taux standard, conduit à 70 s ou à 170 s.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The miniature aeroplane is lined up with the left mark: a left turn at standard rate, 3° per second. Turning left from 310° to 205°, there are 105° to cover, so 105 ÷ 3 = 35 s. Turning right would mean 255° and 85 s. Counting 1.5° per second, half the standard rate, leads to 70 s or 170 s.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "(310-205)/3",
+        "value": 35,
+        "tol": 3
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C02",
+      "concept_title": "Les gyroscopes et leur source d’énergie",
+      "level": 2,
+      "question": "En vol rectiligne stabilisé, le compas indique 235° (déviation négligeable). Le conservateur de cap, présenté en annexe, n’a pas été recalé depuis 40 min. Il affiche un cap :\n\n![Annexe : conservateur de cap](/illustrations/quiz-ppl-ac-004-f2.svg)",
+      "question_en": "In steady straight flight, the compass shows 235° (negligible deviation). The heading indicator, shown in the appendix, has not been reset for 40 min. The heading it displays is:\n\n![Appendix: heading indicator](/illustrations/en/quiz-ppl-ac-004-f2.svg)",
+      "options": [
+        "trop petit de 15°",
+        "trop grand de 25°",
+        "trop grand de 15°",
+        "trop petit de 25°"
+      ],
+      "options_en": [
+        "15° too low",
+        "25° too high",
+        "15° too high",
+        "25° too low"
+      ],
+      "correct_answer": "trop grand de 15°",
+      "explanation": "Sous le repère du haut, on lit 250° : une longue graduation après le 24, qui signifie 240°. Le conservateur affiche donc 250 − 235 = 15° de trop, et il faut le ramener à 235°. Compter 10° pour chaque petite graduation de 5° fait lire 260°, d’où un écart de 25°. Conclure à un cap trop petit inverse la comparaison : la référence est le compas.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "Under the top index the reading is 250°: one long graduation past the 24, which means 240°. The heading indicator therefore reads 250 − 235 = 15° too high, and it must be brought back to 235°. Counting 10° for each small 5° graduation gives a reading of 260°, hence a difference of 25°. Concluding that the heading is too low reverses the comparison: the compass is the reference.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "250-235",
+        "value": 15,
+        "tol": 3
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C02",
+      "concept_title": "Les gyroscopes et leur source d’énergie",
       "level": 1,
-      "question": "Un défaut de pression statique peut-il affecter plusieurs instruments ?",
-      "question_en": "Can a static pressure fault affect several instruments?",
+      "question": "Quel instrument affiche directement l’angle d’inclinaison de l’avion ?",
+      "question_en": "Which instrument directly displays the bank angle of the aeroplane?",
       "options": [
-        "Oui",
-        "Non",
-        "Seulement la radio",
-        "Seulement le compte-tours"
+        "l’horizon artificiel",
+        "le conservateur de cap",
+        "la bille",
+        "le coordinateur de virage"
       ],
-      "correct_answer": "Oui",
-      "explanation": "Altimètre, variomètre et anémomètre peuvent utiliser la même source statique.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "The altimeter, vertical speed indicator and airspeed indicator may share a static source.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "options_en": [
+        "the attitude indicator",
+        "the heading indicator",
+        "the slip ball",
+        "the turn coordinator"
+      ],
+      "correct_answer": "l’horizon artificiel",
+      "explanation": "L’horizon artificiel porte une échelle graduée en degrés d’inclinaison. La maquette du coordinateur de virage s’incline aussi, mais elle traduit un taux de virage : au taux standard, l’image est la même avec environ 15° d’inclinaison à 100 kt et environ 21° à 140 kt. La bille montre la symétrie du vol, et le conservateur le cap.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The attitude indicator has a scale marked in degrees of bank. The miniature aeroplane of the turn coordinator also tilts, but it shows a rate of turn: at standard rate the picture is the same with about 15° of bank at 100 kt and about 21° at 140 kt. The ball shows whether the flight is balanced, and the heading indicator shows the heading.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes",
-        "No",
-        "Only the radio",
-        "Only the tachometer"
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_AC_004_C01",
-      "concept_title": "Pressions et indications",
-      "level": 2,
-      "question": "Quelle grandeur alimente directement le fonctionnement d'un altimètre barométrique classique ?",
-      "question_en": "Which quantity directly drives a conventional barometric altimeter?",
+      "concept_id": "PPL_AC_004_C03",
+      "concept_title": "Lire sans se tromper d’aiguille ni d’échelle",
+      "level": 3,
+      "question": "Un avion passe 5 200 ft et son variomètre garde pendant 3 min l’indication présentée en annexe. L’altitude atteinte est alors proche de :\n\n![Annexe : variomètre](/illustrations/quiz-ppl-ac-004-f4.svg)",
+      "question_en": "An aeroplane passes 5,200 ft and its vertical speed indicator holds the reading shown in the appendix for 3 min. The altitude reached is then close to:\n\n![Appendix: vertical speed indicator](/illustrations/en/quiz-ppl-ac-004-f4.svg)",
       "options": [
-        "La vitesse sol GNSS",
-        "La pression d'huile",
-        "La pression totale seule",
-        "La pression statique"
+        "3 700 ft",
+        "6 700 ft",
+        "7 300 ft",
+        "3 100 ft"
       ],
-      "correct_answer": "La pression statique",
-      "explanation": "L'altimètre exploite la pression statique et un calage de référence. L'anémomètre, lui, utilise la différence entre pression totale et statique.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "The altimeter uses static pressure and a reference setting. The airspeed indicator uses the difference between total and static pressure.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "options_en": [
+        "3,700 ft",
+        "6,700 ft",
+        "7,300 ft",
+        "3,100 ft"
+      ],
+      "correct_answer": "3 100 ft",
+      "explanation": "L’aiguille est sous le zéro, deux graduations après le 5 : descente à 700 ft/min. En 3 min, l’avion perd 2 100 ft et arrive à 5 200 − 2 100 = 3 100 ft. S’arrêter au chiffre 5, soit 500 ft/min, donne 3 700 ft. Prendre l’indication pour une montée conduit à 7 300 ft ou à 6 700 ft.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The needle is below zero, two graduations past the 5: a descent at 700 ft/min. In 3 min the aeroplane loses 2,100 ft and reaches 5,200 − 2,100 = 3,100 ft. Stopping at the figure 5, or 500 ft/min, gives 3,700 ft. Taking the reading for a climb leads to 7,300 ft or 6,700 ft.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "GNSS groundspeed",
-        "Oil pressure",
-        "Total pressure alone",
-        "Static pressure"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.19",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "5200-700*3",
+        "value": 3100,
+        "tol": 60
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_AC_004_C02",
-      "concept_title": "Attitude et direction",
+      "concept_id": "PPL_AC_004_C03",
+      "concept_title": "Lire sans se tromper d’aiguille ni d’échelle",
       "level": 2,
-      "question": "L'horizon artificiel et le conservateur de cap renseignent respectivement sur…",
-      "question_en": "The attitude indicator and heading indicator respectively show…",
+      "question": "L’horizon artificiel présenté en annexe indique :\n\n![Annexe : horizon artificiel](/illustrations/quiz-ppl-ac-004-f5.svg)",
+      "question_en": "The attitude indicator shown in the appendix indicates:\n\n![Appendix: attitude indicator](/illustrations/en/quiz-ppl-ac-004-f5.svg)",
       "options": [
-        "L'altitude et la masse",
-        "La dérive et le carburant utilisable",
-        "L'attitude et la direction",
-        "La vitesse et la consommation"
+        "une assiette à piquer et une inclinaison à gauche",
+        "une assiette à cabrer et une inclinaison à gauche",
+        "une assiette à piquer et une inclinaison à droite",
+        "une assiette à cabrer et une inclinaison à droite"
       ],
-      "correct_answer": "L'attitude et la direction",
-      "explanation": "L'horizon artificiel représente l'attitude de l'avion. Le conservateur de cap fournit une indication de direction ; ni l'un ni l'autre ne mesure directement la vitesse sol.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "The attitude indicator represents the aircraft's attitude. The heading indicator gives direction; neither directly measures groundspeed.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "options_en": [
+        "a nose-down attitude and a bank to the left",
+        "a nose-up attitude and a bank to the left",
+        "a nose-down attitude and a bank to the right",
+        "a nose-up attitude and a bank to the right"
+      ],
+      "correct_answer": "une assiette à piquer et une inclinaison à droite",
+      "explanation": "La maquette est dans le brun, sous la ligne d’horizon : l’assiette est à piquer. L’horizon remonte du côté droit, donc l’aile droite de la maquette est la plus basse par rapport à lui : l’inclinaison est à droite. Le triangle de l’échelle est parti à gauche avec le ciel ; il trompe ceux qui y cherchent le côté du virage au lieu de sa valeur.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The miniature aeroplane is in the brown, below the horizon line: the attitude is nose down. The horizon rises on the right side, so the right wing of the miniature aeroplane is the lower one relative to it: the bank is to the right. The triangle of the scale has moved left with the sky; it misleads those who look to it for the side of the turn instead of its value.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
-        "instruments",
-        "pitot-static",
-        "gyro",
-        "compass",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Altitude and mass",
-        "Drift and usable fuel",
-        "Attitude and direction",
-        "Speed and consumption"
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C03",
+      "concept_title": "Lire sans se tromper d’aiguille ni d’échelle",
+      "level": 1,
+      "question": "La vitesse affichée par l’anémomètre présenté en annexe est de :\n\n![Annexe : anémomètre](/illustrations/quiz-ppl-ac-004-f6.svg)",
+      "question_en": "The speed displayed by the airspeed indicator shown in the appendix is:\n\n![Appendix: airspeed indicator](/illustrations/en/quiz-ppl-ac-004-f6.svg)",
+      "options": [
+        "110 kt",
+        "115 kt",
+        "103 kt",
+        "106 kt"
+      ],
+      "options_en": [
+        "110 kt",
+        "115 kt",
+        "103 kt",
+        "106 kt"
+      ],
+      "correct_answer": "115 kt",
+      "explanation": "Entre 100 et 120, le cadran compte quatre intervalles : chaque graduation vaut 5 kt. L’aiguille est sur la troisième graduation après 100, donc 100 + 3 × 5 = 115 kt. Compter 1 kt par graduation donne 103 kt, et 2 kt donnent 106 kt. Prendre le milieu entre les deux chiffres conduit à 110 kt.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "Between 100 and 120 the dial has four intervals: each graduation is worth 5 kt. The needle is on the third graduation past 100, so 100 + 3 × 5 = 115 kt. Counting 1 kt per graduation gives 103 kt, and 2 kt gives 106 kt. Taking the midpoint between the two figures leads to 110 kt.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "100+3*5",
+        "value": 115,
+        "tol": 2
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_004_C03",
+      "concept_title": "Lire sans se tromper d’aiguille ni d’échelle",
+      "level": 2,
+      "question": "D’après l’horizon artificiel présenté en annexe, l’avion a :\n\n![Annexe : horizon artificiel](/illustrations/quiz-ppl-ac-004-f7.svg)",
+      "question_en": "According to the attitude indicator shown in the appendix, the aeroplane has:\n\n![Appendix: attitude indicator](/illustrations/en/quiz-ppl-ac-004-f7.svg)",
+      "options": [
+        "une assiette de 20° et une inclinaison de 10°",
+        "une pente de 10° et une inclinaison de 20°",
+        "une pente de 20° et une inclinaison de 10°",
+        "une assiette de 10° et une inclinaison de 20°"
+      ],
+      "options_en": [
+        "a pitch attitude of 20° and a bank angle of 10°",
+        "a climb angle of 10° and a bank angle of 20°",
+        "a climb angle of 20° and a bank angle of 10°",
+        "a pitch attitude of 10° and a bank angle of 20°"
+      ],
+      "correct_answer": "une assiette de 10° et une inclinaison de 20°",
+      "explanation": "Le centre de la maquette est sur la ligne 10 du ciel : l’assiette est de 10° à cabrer. Le triangle est sur le deuxième repère de l’échelle du haut : l’inclinaison est de 20°. Confondre les deux échelles permute les valeurs. L’instrument ne mesure pas la pente, qui est l’angle de la trajectoire : en vol lent, un avion peut garder 10° d’assiette et rester en palier.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "The centre of the miniature aeroplane is on the 10 line of the sky: the pitch attitude is 10° nose up. The triangle is on the second mark of the upper scale: the bank angle is 20°. Confusing the two scales swaps the values. The instrument does not measure the climb angle, which is the angle of the flight path: in slow flight an aeroplane can hold a 10° attitude and stay level.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.21",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_004_C01",
-      "concept_title": "Pressions et indications",
-      "level": 2,
-      "question": "Vrai ou faux ? Le variomètre indique une variation d'altitude barométrique dans le temps.",
-      "question_en": "True or false? The vertical speed indicator shows barometric altitude change over time.",
+      "concept_title": "Trois instruments, deux pressions",
+      "level": 1,
+      "question": "Beaucoup d’avions légers ont une prise statique de chaque côté du fuselage, reliées par un même tuyau. Cette disposition sert :",
+      "question_en": "Many light aeroplanes have a static port on each side of the fuselage, joined by the same tube. This arrangement serves:",
       "options": [
-        "Vrai",
-        "Faux"
+        "à mesurer la pression dynamique entre les deux côtés",
+        "à séparer l’altimètre, à gauche, de l’anémomètre, à droite",
+        "à corriger l’effet de la température sur l’altimètre",
+        "à compenser l’écart de pression créé par un dérapage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "to measure the dynamic pressure between the two sides",
+        "to separate the altimeter, left, from the airspeed indicator, right",
+        "to correct the effect of temperature on the altimeter",
+        "to cancel the pressure difference created by a sideslip"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'anémomètre exploite la différence entre pression totale et pression statique. L'altimètre utilise la pression statique et son calage pour afficher une altitude barométrique. Le variomètre renseigne sur la variation d'altitude barométrique. Une obstruction peut toucher plusieurs instruments à la fois : trois indications cohérentes en apparence ne sont pas forcément trois mesures indépendantes.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is true.\n\nThe airspeed indicator uses the difference between total and static pressure. The altimeter uses static pressure and its setting to display barometric altitude. The vertical speed indicator shows the rate of change of barometric altitude. A blockage may affect several instruments: three apparently consistent indications are not necessarily three independent measurements.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
+      "correct_answer": "à compenser l’écart de pression créé par un dérapage",
+      "explanation": "En dérapage, l’air appuie sur un flanc du fuselage et la pression baisse sur l’autre. Les deux prises étant reliées, les instruments reçoivent une moyenne proche de la vraie pression statique. La pression dynamique demande un tube de Pitot, face au vent relatif. Les deux prises alimentent les mêmes instruments, et aucune ne corrige la température.\n\n![Coupe de l’altimètre, du variomètre et de l’anémomètre : pression présente dans chaque capsule et dans chaque boîtier](/illustrations/ppl-ac-004.svg)",
+      "explanation_en": "In a sideslip, the air presses on one side of the fuselage and the pressure drops on the other. As the two ports are joined, the instruments receive an average close to the true static pressure. Dynamic pressure requires a pitot tube facing the relative airflow. Both ports feed the same instruments, and neither corrects for temperature.\n\n![Cross-section of the altimeter, the vertical speed indicator and the airspeed indicator: pressure inside each capsule and each case](/illustrations/en/ppl-ac-004.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-ac-004-f1.svg",
+      "alt": "Annexe : coordinateur de virage",
+      "alt_en": "Appendix: turn coordinator",
+      "kind": "turn",
+      "params": {
+        "rate": -1,
+        "ball": 0
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C01",
-      "concept_title": "Pressions et indications",
-      "level": 2,
-      "question": "Vrai ou faux ? Trois instruments cohérents constituent toujours trois mesures indépendantes.",
-      "question_en": "True or false? Three consistent instruments always provide three independent measurements.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'anémomètre exploite la différence entre pression totale et pression statique. L'altimètre utilise la pression statique et son calage pour afficher une altitude barométrique. Le variomètre renseigne sur la variation d'altitude barométrique. Une obstruction peut toucher plusieurs instruments à la fois : trois indications cohérentes en apparence ne sont pas forcément trois mesures indépendantes.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is false.\n\nThe airspeed indicator uses the difference between total and static pressure. The altimeter uses static pressure and its setting to display barometric altitude. The vertical speed indicator shows the rate of change of barometric altitude. A blockage may affect several instruments: three apparently consistent indications are not necessarily three independent measurements.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f2.svg",
+      "alt": "Annexe : conservateur de cap",
+      "alt_en": "Appendix: heading indicator",
+      "kind": "heading",
+      "params": {
+        "hdg": 250
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C01",
-      "concept_title": "Pressions et indications",
-      "level": 2,
-      "question": "Vrai ou faux ? Le calage fait partie des éléments qui déterminent l'indication altimétrique.",
-      "question_en": "True or false? The setting is one factor determining the altimeter indication.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'anémomètre exploite la différence entre pression totale et pression statique. L'altimètre utilise la pression statique et son calage pour afficher une altitude barométrique. Le variomètre renseigne sur la variation d'altitude barométrique. Une obstruction peut toucher plusieurs instruments à la fois : trois indications cohérentes en apparence ne sont pas forcément trois mesures indépendantes.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is true.\n\nThe airspeed indicator uses the difference between total and static pressure. The altimeter uses static pressure and its setting to display barometric altitude. The vertical speed indicator shows the rate of change of barometric altitude. A blockage may affect several instruments: three apparently consistent indications are not necessarily three independent measurements.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f3.svg",
+      "alt": "Annexe : altimètre à trois aiguilles",
+      "alt_en": "Appendix: three-pointer altimeter",
+      "kind": "altimeter",
+      "params": {
+        "ft": 4900,
+        "hpa": 1021
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C02",
-      "concept_title": "Attitude et direction",
-      "level": 2,
-      "question": "Vrai ou faux ? L'alimentation de tous les horizons artificiels est obligatoirement pneumatique.",
-      "question_en": "True or false? Every attitude indicator must have pneumatic power.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'horizon artificiel indique une attitude ; le conservateur de cap ou système équivalent indique une direction. L'alimentation peut être électrique, pneumatique ou intégrée à une centrale électronique. Le compas magnétique est sensible aux accélérations, aux virages et à la déviation propre à l'avion. Les recoupements se font dans des conditions adaptées, conformément au manuel.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is false.\n\nThe attitude indicator shows attitude; the heading indicator or equivalent system shows direction. Power may be electrical, pneumatic or integrated into an electronic reference system. The magnetic compass is affected by acceleration, turns and aircraft-specific deviation. Cross-checks are made under suitable conditions in accordance with the manual.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f4.svg",
+      "alt": "Annexe : variomètre",
+      "alt_en": "Appendix: vertical speed indicator",
+      "kind": "vsi",
+      "params": {
+        "fpm": -700
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C02",
-      "concept_title": "Attitude et direction",
-      "level": 2,
-      "question": "Vrai ou faux ? Des accélérations peuvent affecter les indications du compas magnétique.",
-      "question_en": "True or false? Acceleration can affect magnetic compass indications.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'horizon artificiel indique une attitude ; le conservateur de cap ou système équivalent indique une direction. L'alimentation peut être électrique, pneumatique ou intégrée à une centrale électronique. Le compas magnétique est sensible aux accélérations, aux virages et à la déviation propre à l'avion. Les recoupements se font dans des conditions adaptées, conformément au manuel.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is true.\n\nThe attitude indicator shows attitude; the heading indicator or equivalent system shows direction. Power may be electrical, pneumatic or integrated into an electronic reference system. The magnetic compass is affected by acceleration, turns and aircraft-specific deviation. Cross-checks are made under suitable conditions in accordance with the manual.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f5.svg",
+      "alt": "Annexe : horizon artificiel",
+      "alt_en": "Appendix: attitude indicator",
+      "kind": "attitude",
+      "params": {
+        "pitch": -10,
+        "bank": 30
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C02",
-      "concept_title": "Attitude et direction",
-      "level": 2,
-      "question": "Vrai ou faux ? L'indicateur de cap mesure directement la vitesse verticale.",
-      "question_en": "True or false? The heading indicator directly measures vertical speed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'horizon artificiel indique une attitude ; le conservateur de cap ou système équivalent indique une direction. L'alimentation peut être électrique, pneumatique ou intégrée à une centrale électronique. Le compas magnétique est sensible aux accélérations, aux virages et à la déviation propre à l'avion. Les recoupements se font dans des conditions adaptées, conformément au manuel.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is false.\n\nThe attitude indicator shows attitude; the heading indicator or equivalent system shows direction. Power may be electrical, pneumatic or integrated into an electronic reference system. The magnetic compass is affected by acceleration, turns and aircraft-specific deviation. Cross-checks are made under suitable conditions in accordance with the manual.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f6.svg",
+      "alt": "Annexe : anémomètre",
+      "alt_en": "Appendix: airspeed indicator",
+      "kind": "asi",
+      "params": {
+        "vs0": 42,
+        "vs1": 48,
+        "vfe": 85,
+        "vno": 120,
+        "vne": 155,
+        "value": 115
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C03",
-      "concept_title": "Exemple et limites",
-      "level": 2,
-      "question": "Vrai ou faux ? Un contrôle altimétrique au sol doit tenir compte des tolérances applicables.",
-      "question_en": "True or false? A ground altimeter check must account for applicable tolerances.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAvant départ, l'altimètre calé au QNH doit être cohérent avec l'altitude du terrain dans les tolérances applicables. Une vitesse GNSS est une vitesse sol : elle ne remplace pas directement l'anémomètre, car le vent sépare vitesse dans l'air et déplacement au sol. En cas de désaccord, conserver des références fiables et appliquer la procédure d'indications douteuses.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is true.\n\nBefore departure, an altimeter set to QNH should agree with aerodrome elevation within the applicable tolerances. GNSS speed is groundspeed: it does not directly replace the airspeed indicator, because wind separates movement through the air from movement over the ground. If indications disagree, retain reliable references and apply the unreliable-indications procedure.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/quiz-ppl-ac-004-f7.svg",
+      "alt": "Annexe : horizon artificiel",
+      "alt_en": "Appendix: attitude indicator",
+      "kind": "attitude",
+      "params": {
+        "pitch": 10,
+        "bank": -20
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C03",
-      "concept_title": "Exemple et limites",
-      "level": 2,
-      "question": "Vrai ou faux ? Le vent n'intervient jamais dans la différence entre vitesse air et vitesse sol.",
-      "question_en": "True or false? Wind never affects the difference between airspeed and groundspeed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAvant départ, l'altimètre calé au QNH doit être cohérent avec l'altitude du terrain dans les tolérances applicables. Une vitesse GNSS est une vitesse sol : elle ne remplace pas directement l'anémomètre, car le vent sépare vitesse dans l'air et déplacement au sol. En cas de désaccord, conserver des références fiables et appliquer la procédure d'indications douteuses.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is false.\n\nBefore departure, an altimeter set to QNH should agree with aerodrome elevation within the applicable tolerances. GNSS speed is groundspeed: it does not directly replace the airspeed indicator, because wind separates movement through the air from movement over the ground. If indications disagree, retain reliable references and apply the unreliable-indications procedure.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/ppl-ac-004-f8.svg",
+      "alt": "Coordinateur de virage et conservateur de cap, avec leur lecture",
+      "alt_en": "Turn coordinator and heading indicator, with their readings",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "turn",
+            "params": {
+              "rate": 1,
+              "ball": 0
+            },
+            "caption": "Virage à droite, taux standard",
+            "caption_en": "Right turn, standard rate"
+          },
+          {
+            "kind": "heading",
+            "params": {
+              "hdg": 128
+            },
+            "caption": "Conservateur de cap : 128°",
+            "caption_en": "Heading indicator: 128°"
+          }
+        ]
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C03",
-      "concept_title": "Exemple et limites",
-      "level": 2,
-      "question": "Vrai ou faux ? En cas d'indications incohérentes, il faut identifier les références encore fiables.",
-      "question_en": "True or false? When indications disagree, the remaining reliable references must be identified.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAvant départ, l'altimètre calé au QNH doit être cohérent avec l'altitude du terrain dans les tolérances applicables. Une vitesse GNSS est une vitesse sol : elle ne remplace pas directement l'anémomètre, car le vent sépare vitesse dans l'air et déplacement au sol. En cas de désaccord, conserver des références fiables et appliquer la procédure d'indications douteuses.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is true.\n\nBefore departure, an altimeter set to QNH should agree with aerodrome elevation within the applicable tolerances. GNSS speed is groundspeed: it does not directly replace the airspeed indicator, because wind separates movement through the air from movement over the ground. If indications disagree, retain reliable references and apply the unreliable-indications procedure.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/ppl-ac-004-f9.svg",
+      "alt": "Altimètre et variomètre, avec leur lecture",
+      "alt_en": "Altimeter and vertical speed indicator, with their readings",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "altimeter",
+            "params": {
+              "ft": 3640,
+              "hpa": 1013
+            },
+            "caption": "Altimètre : 3 640 ft",
+            "caption_en": "Altimeter: 3,640 ft"
+          },
+          {
+            "kind": "vsi",
+            "params": {
+              "fpm": 600
+            },
+            "caption": "Variomètre : montée, 600 ft/min",
+            "caption_en": "VSI: climb, 600 ft/min"
+          }
+        ]
+      }
     },
     {
-      "concept_id": "PPL_AC_004_C03",
-      "concept_title": "Exemple et limites",
-      "level": 2,
-      "question": "Vrai ou faux ? Une indication GNSS plausible prouve que le circuit statique fonctionne.",
-      "question_en": "True or false? A plausible GNSS indication proves the static system works.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAvant départ, l'altimètre calé au QNH doit être cohérent avec l'altitude du terrain dans les tolérances applicables. Une vitesse GNSS est une vitesse sol : elle ne remplace pas directement l'anémomètre, car le vent sépare vitesse dans l'air et déplacement au sol. En cas de désaccord, conserver des références fiables et appliquer la procédure d'indications douteuses.\n\n![L’anémomètre reçoit pression totale et statique ; l’altimètre et le variomètre utilisent la source statique.](/illustrations/ppl-ac-004.svg)",
-      "explanation_en": "This statement is false.\n\nBefore departure, an altimeter set to QNH should agree with aerodrome elevation within the applicable tolerances. GNSS speed is groundspeed: it does not directly replace the airspeed indicator, because wind separates movement through the air from movement over the ground. If indications disagree, retain reliable references and apply the unreliable-indications procedure.\n\n![Diagram: Flight Instruments](/illustrations/en/ppl-ac-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "src": "/illustrations/ppl-ac-004-f10.svg",
+      "alt": "Anémomètre et horizon artificiel, avec leur lecture",
+      "alt_en": "Airspeed indicator and attitude indicator, with their readings",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "asi",
+            "params": {
+              "vs0": 42,
+              "vs1": 48,
+              "vfe": 85,
+              "vno": 120,
+              "vne": 155,
+              "value": 95
+            },
+            "caption": "Anémomètre : 95 kt",
+            "caption_en": "ASI: 95 kt"
+          },
+          {
+            "kind": "attitude",
+            "params": {
+              "pitch": 5,
+              "bank": 30
+            },
+            "caption": "Horizon : 5° à cabrer, 30° à droite",
+            "caption_en": "Attitude: 5° nose up, 30° right"
+          }
+        ]
+      }
     }
   ]
 }

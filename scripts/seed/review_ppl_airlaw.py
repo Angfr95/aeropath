@@ -119,4 +119,6 @@ Pour une radio embarquée, quel document vérifier lorsqu’il est applicable ?|
 Les marques du certificat ne correspondent pas à l’avion. Quelle action est adaptée ?|The certificate marks do not match the aircraft. What is appropriate?|Clarifier les documents avant le départ~Utiliser le certificat d’un avion similaire~Ignorer l’écart pour un vol court~Modifier le certificat à la main|Resolve the documentation before departure~Use a similar aircraft’s certificate~Ignore it for a short flight~Amend the certificate by hand|Les documents doivent correspondre à l’aéronef effectivement utilisé.|Documents must correspond to the aircraft actually used.''')
     save(path,d,[('DGAC — immatriculation',REG),('EASA — Part-NCO, NCO.GEN.135',NCO),('EASA — navigabilité initiale et maintien','https://www.easa.europa.eu/en/regulations')])
 
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    raise SystemExit('Lot de septembre 2026, déjà appliqué : le relancer remplacerait des chapitres récrits en décembre 2026.')
+    main()

@@ -1,0 +1,1173 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_101",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Capteurs de pression, de température et de carburant",
+    "chapter_title_en": "Pressure, temperature and fuel sensors",
+    "learning_objective": "Lire et convertir une pression, une température ou une quantité de carburant, et reconnaître une indication fausse en la recoupant.",
+    "learning_objective_en": "Read and convert a pressure, a temperature or a fuel quantity, and recognise a false indication by cross-checking it.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 1,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-101.svg",
+      "alt": "Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives",
+      "alt_en": "Section of two tanks, one with a float, the other with capacitance probes",
+      "title": "Deux façons de jauger le carburant",
+      "title_en": "Two ways of gauging fuel",
+      "subtitle": "Le flotteur suit un niveau, la sonde capacitive compare air et carburant",
+      "subtitle_en": "The float follows a level, the capacitance probe compares air and fuel"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_101_C01",
+      "title": "La pression : définitions et unités",
+      "title_en": "Pressure: definitions and units",
+      "content": "![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)\n\nAvant de lire un cadran, il faut savoir par rapport à quoi il mesure. Deux instruments branchés sur le même fluide peuvent afficher des valeurs différentes, et avoir raison tous les deux.\n\n### Définitions\n- **Pression** : force exercée par un fluide sur chaque unité de surface. Pression = force ÷ surface.\n- **Pression absolue** : pression comptée à partir du **vide**. La pression atmosphérique et la pression d’admission d’un moteur à pistons sont des pressions absolues.\n- **Pression différentielle** : écart entre **deux pressions** mesurées. Exemples : pression de la cabine moins pression extérieure, pression totale moins pression statique.\n- **Pression relative** (gauge pressure) : cas particulier de pression différentielle, où la seconde pression est celle de l’**air ambiant**. C’est ce que montre un manomètre d’huile ou un gonfleur de pneu, dont le boîtier est ouvert à l’air.\n\nPression relative = pression absolue − pression ambiante. Exemple : un pneu contient de l’air à 47 psi absolus. L’air ambiant est à 14,7 psi : le manomètre lit 32,3 psi. Si l’air ambiant devient plus faible, la lecture **augmente**, sans que le pneu ait changé.\n\n### Unités\n- **Pascal** (Pa) : 1 newton par mètre carré. Très petit, d’où l’hectopascal (1 hPa = 100 Pa) et le kilopascal (1 kPa = 1 000 Pa).\n- **Bar** : 1 bar = 100 000 Pa = 1 000 hPa = 100 kPa.\n- **Livre par pouce carré** (psi, pounds per square inch) : 1 bar = **14,5 psi**.\n- **Pouce de mercure** (inHg) : hauteur de la colonne de mercure que la pression soutient ; 1 inHg = **33,9 hPa**.\n\nUne même pression, celle de l’atmosphère type au niveau de la mer : **1 013,25 hPa = 1,013 bar = 14,7 psi = 29,92 inHg**.\n\nExemple : 3,6 bar font 3,6 × 14,5 = 52 psi, ou 360 kPa. Piège : le kilopascal n’est pas l’hectopascal. 1 kPa vaut 10 hPa.\n\n**À retenir**\n\n- Absolue : par rapport au vide. Différentielle : entre deux pressions. Relative : par rapport à l’air ambiant.\n- 1 bar = 1 000 hPa = 100 kPa = 14,5 psi ; 1 inHg = 33,9 hPa.",
+      "content_en": "![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)\n\nBefore reading a dial, you must know what it measures against. Two instruments connected to the same fluid can display different values, and both can be right.\n\n### Definitions\n- **Pressure**: force exerted by a fluid on each unit of area. Pressure = force ÷ area.\n- **Absolute pressure**: pressure counted from a **vacuum**. Atmospheric pressure and the manifold pressure of a piston engine are absolute pressures.\n- **Differential pressure**: difference between **two measured pressures**. Examples: cabin pressure minus outside pressure, total pressure minus static pressure.\n- **Gauge pressure**: a special case of differential pressure, in which the second pressure is that of the **ambient air**. This is what an oil pressure gauge or a tyre inflator shows, because its case is open to the air.\n\nGauge pressure = absolute pressure − ambient pressure. Example: a tyre contains air at 47 psi absolute. The ambient air is at 14.7 psi: the gauge reads 32.3 psi. If the ambient pressure falls, the reading **increases**, although the tyre has not changed.\n\n### Units\n- **Pascal** (Pa): 1 newton per square metre. Very small, hence the hectopascal (1 hPa = 100 Pa) and the kilopascal (1 kPa = 1,000 Pa).\n- **Bar**: 1 bar = 100,000 Pa = 1,000 hPa = 100 kPa.\n- **Pound per square inch** (psi): 1 bar = **14.5 psi**.\n- **Inch of mercury** (inHg): height of the mercury column that the pressure supports; 1 inHg = **33.9 hPa**.\n\nOne and the same pressure, that of the standard atmosphere at sea level: **1,013.25 hPa = 1.013 bar = 14.7 psi = 29.92 inHg**.\n\nExample: 3.6 bar is 3.6 × 14.5 = 52 psi, or 360 kPa. Trap: the kilopascal is not the hectopascal. 1 kPa is 10 hPa.\n\n**Key points**\n\n- Absolute: from a vacuum. Differential: between two pressures. Gauge: from the ambient air.\n- 1 bar = 1,000 hPa = 100 kPa = 14.5 psi; 1 inHg = 33.9 hPa.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.01.01.01",
+        "022.01.01.01.02",
+        "022.01.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.01, 022.01.01.01.02, 022.01.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "title": "Capteurs de pression, lectures et pannes",
+      "title_en": "Pressure sensors, readings and failures",
+      "content": "Un capteur de pression transforme une poussée en déplacement. Plus la pression à mesurer est forte, plus la pièce qui se déforme doit être raide.\n\n### Quatre capteurs\n\n| Capteur | Description | Emploi typique |\n|---|---|---|\n| **Capsule anéroïde** (aneroid capsule) | boîte plate et étanche, **vidée de son air** ; s’écrase quand la pression autour d’elle monte | pression absolue de l’air : altimètre, pression d’admission |\n| **Membrane** (diaphragm) | disque mince, souvent ondulé, entre deux chambres ; se bombe vers la plus faible pression | pressions faibles ou petits écarts |\n| **Soufflet** (bellows) | plusieurs capsules empilées en accordéon : déplacement **plus grand** qu’une membrane seule | pressions faibles à moyennes, écarts |\n| **Tube de Bourdon** (Bourdon tube) | tube aplati et courbé, fermé au bout ; il **tend à se redresser** quand la pression intérieure monte | **fortes pressions** de liquide : huile, hydraulique |\n\nLe déplacement entraîne une aiguille, ou un transmetteur électrique : on évite ainsi d’amener du carburant ou de l’huile sous pression dans le poste. Les avions récents emploient des capteurs électroniques, sans pièce mobile.\n\n### Où mesure-t-on une pression ?\n- **Liquides** : carburant, huile, hydraulique.\n- **Air** : prélèvement d’air des moteurs, conditionnement, cabine.\n- **Moteur** : **pression d’admission** (MAP, manifold absolute pressure) d’un moteur à pistons, en inHg absolus ; **rapport de pression moteur** (EPR, engine pressure ratio) d’un réacteur.\n\n### Lire l’indication\nL’arc ou le chiffre **vert** marque la plage normale, l’**ambre** ou le jaune la plage à surveiller, le trait **rouge** la limite.\n\nParticularité de la MAP : moteur **arrêté**, l’air de la tubulure est au repos et l’indicateur montre la **pression ambiante**, pas zéro. À 942 hPa, il montre 942 ÷ 33,9 = 27,8 inHg. Moteur en marche et non suralimenté, le papillon crée une dépression : la valeur est plus faible.\n\n### Quand la mesure est fausse\n- **Perte de la mesure** : capteur, câble ou conduite en panne. L’indication tombe à zéro, se fige ou disparaît, alors que le système fonctionne.\n- **Indication fausse** : l’aiguille reste crédible. C’est le cas le plus dangereux.\n\nLe bon réflexe est de **recouper avec un paramètre indépendant**. Une vraie perte de pression d’huile fait monter **peu à peu la température d’huile**, puis apparaissent bruit et vibrations. Si tout reste normal, le capteur est suspect ; on se prépare pourtant à la vraie panne, selon le manuel. Un mauvais diagnostic coûte cher dans les deux sens : arrêter un moteur sain, ou garder un moteur qui va se bloquer.\n\nPour la MAP, une conduite **débranchée** laisse entrer l’air de la cabine : l’indicateur montre la pression ambiante et ne suit plus la manette, alors que le débit et la vitesse n’ont pas changé. Une conduite **bouchée** fige la valeur du moment.\n\n**À retenir**\n\n- Bourdon : fortes pressions, le tube se redresse. Anéroïde : vide d’air, pression absolue.\n- MAP moteur arrêté = pression ambiante.\n- Avant de croire ou de rejeter une pression, recouper avec température, débit, régime.",
+      "content_en": "A pressure sensor turns a push into a movement. The higher the pressure to be measured, the stiffer the part that deforms must be.\n\n### Four sensors\n\n| Sensor | Description | Typical use |\n|---|---|---|\n| **Aneroid capsule** | flat, sealed box **emptied of its air**; it is squashed when the pressure around it rises | absolute air pressure: altimeter, manifold pressure |\n| **Diaphragm** | thin disc, often corrugated, between two chambers; it bulges towards the lower pressure | low pressures or small differences |\n| **Bellows** | several capsules stacked like an accordion: **larger** movement than a single diaphragm | low to medium pressures, differences |\n| **Bourdon tube** | flattened, curved tube, closed at the end; it **tends to straighten** when the pressure inside rises | **high pressures** of liquids: oil, hydraulics |\n\nThe movement drives a pointer, or an electrical transmitter: this avoids bringing pressurised fuel or oil into the flight deck. Recent aeroplanes use electronic sensors, with no moving parts.\n\n### Where is a pressure measured?\n- **Liquids**: fuel, oil, hydraulics.\n- **Air**: engine bleed air, air conditioning, cabin.\n- **Engine**: **manifold pressure** (MAP, manifold absolute pressure) of a piston engine, in inHg absolute; **engine pressure ratio** (EPR) of a jet engine.\n\n### Reading the indication\nThe **green** arc or figure marks the normal range, **amber** or yellow the range to be watched, the **red** line the limit.\n\nA special feature of MAP: with the engine **stopped**, the air in the manifold is at rest and the gauge shows the **ambient pressure**, not zero. At 942 hPa, it shows 942 ÷ 33.9 = 27.8 inHg. With a normally aspirated engine running, the throttle valve creates a suction: the value is lower.\n\n### When the measurement is wrong\n- **Loss of pressure sensing**: failed sensor, cable or line. The indication drops to zero, freezes or disappears, although the system is working.\n- **Incorrect indication**: the pointer remains believable. This is the most dangerous case.\n\nThe right reflex is to **cross-check with an independent parameter**. A real loss of oil pressure makes the **oil temperature rise gradually**, then noise and vibration appear. If everything stays normal, the sensor is suspect; you nevertheless prepare for the real failure, according to the manual. A wrong diagnosis is costly both ways: shutting down a healthy engine, or keeping an engine that is about to seize.\n\nFor MAP, a **disconnected** line lets cabin air in: the gauge shows ambient pressure and no longer follows the lever, although fuel flow and speed have not changed. A **blocked** line freezes the value of the moment.\n\n**Key points**\n\n- Bourdon: high pressures, the tube straightens. Aneroid: no air inside, absolute pressure.\n- MAP with the engine stopped = ambient pressure.\n- Before trusting or rejecting a pressure, cross-check temperature, flow, rpm.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.01.01.04",
+        "022.01.01.01.05",
+        "022.01.01.01.06",
+        "022.01.01.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.04, 022.01.01.01.05, 022.01.01.01.06, 022.01.01.01.07"
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "title": "La température : unités et mesures",
+      "title_en": "Temperature: units and measurements",
+      "content": "Dépasser une limite de température, même peu de temps, raccourcit la vie d’une turbine. Encore faut-il lire la bonne échelle.\n\n### Ce que mesure une température\nLa **température** traduit l’**agitation moyenne des molécules** d’un corps. Ce n’est pas une quantité de chaleur : un litre d’huile et dix litres d’huile à 80 °C ont la même température, mais pas la même quantité de chaleur. La chaleur passe toujours du corps le plus chaud vers le plus froid.\n\n### Trois échelles\n- **Celsius** (°C) : la glace fond à 0 °C, l’eau bout à 100 °C.\n- **Fahrenheit** (°F) : 32 °F et 212 °F pour les mêmes points.\n- **Kelvin** (K) : même graduation que le Celsius, mais le zéro est l’arrêt de l’agitation. K = °C + 273.\n\n°F = °C × 1,8 + 32, et °C = (°F − 32) ÷ 1,8.\n\nExemple : une huile à 185 °F est à (185 − 32) ÷ 1,8 = 85 °C, soit 358 K.\n\nPiège : pour un **écart** de température, on n’ajoute ni 32 ni 273. Une hausse de 90 °F est une hausse de 90 ÷ 1,8 = 50 °C, donc de 50 K.\n\n### Que mesure-t-on à bord ?\n\n| Famille | Exemples |\n|---|---|\n| **Gaz** | air extérieur, entrée d’air, air prélevé, conditionnement, échappement d’un moteur à pistons, gaz à la sortie de la turbine (EGT, exhaust gas temperature) |\n| **Liquides** | carburant, huile, liquide hydraulique |\n| **Composants** | génératrice, transformateur-redresseur (TRU, transformer rectifier unit), pompes de carburant ou hydrauliques, groupe de transfert hydraulique (PTU, power transfer unit) |\n\nUn composant chaud annonce souvent sa panne : roulement usé, refroidissement perdu, surcharge. Les gaz très chauds se mesurent avec des **thermocouples**, deux métaux soudés qui produisent une petite tension ; les liquides et l’air avec une **résistance** dont la valeur dépend de la température.\n\n### Lire l’indication\nComme pour une pression : vert, ambre, rouge. Une limite peut aussi être un **minimum**. Le carburant des ailes se refroidit pendant une longue croisière ; il doit rester au-dessus de son point de congélation, avec la marge fixée par le manuel. Exemple : point de congélation −40 °C, marge de 3 °C : la limite est −37 °C.\n\n**À retenir**\n\n- K = °C + 273 ; °F = °C × 1,8 + 32.\n- Pour un écart : 1 °C = 1 K = 1,8 °F, sans ajouter 32 ni 273.\n- On surveille des gaz, des liquides et des composants.",
+      "content_en": "Exceeding a temperature limit, even briefly, shortens the life of a turbine. You still have to read the right scale.\n\n### What a temperature measures\n**Temperature** expresses the **average agitation of the molecules** of a body. It is not a quantity of heat: one litre of oil and ten litres of oil at 80 °C have the same temperature, but not the same quantity of heat. Heat always flows from the hotter body to the colder one.\n\n### Three scales\n- **Celsius** (°C): ice melts at 0 °C, water boils at 100 °C.\n- **Fahrenheit** (°F): 32 °F and 212 °F for the same points.\n- **Kelvin** (K): same divisions as Celsius, but zero is where agitation stops. K = °C + 273.\n\n°F = °C × 1.8 + 32, and °C = (°F − 32) ÷ 1.8.\n\nExample: oil at 185 °F is at (185 − 32) ÷ 1.8 = 85 °C, that is 358 K.\n\nTrap: for a temperature **difference**, add neither 32 nor 273. A rise of 90 °F is a rise of 90 ÷ 1.8 = 50 °C, therefore 50 K.\n\n### What is measured on board?\n\n| Family | Examples |\n|---|---|\n| **Gases** | outside air, air inlet, bleed air, air conditioning, exhaust of a piston engine, gas at the turbine outlet (EGT, exhaust gas temperature) |\n| **Liquids** | fuel, oil, hydraulic fluid |\n| **Components** | generator, transformer rectifier unit (TRU), fuel or hydraulic pumps, hydraulic power transfer unit (PTU) |\n\nA hot component often gives advance notice of its failure: worn bearing, lost cooling, overload. Very hot gases are measured with **thermocouples**, two welded metals that produce a small voltage; liquids and air with a **resistor** whose value depends on temperature.\n\n### Reading the indication\nAs for a pressure: green, amber, red. A limit can also be a **minimum**. The fuel in the wings cools during a long cruise; it must stay above its freezing point, with the margin set by the manual. Example: freezing point −40 °C, margin of 3 °C: the limit is −37 °C.\n\n**Key points**\n\n- K = °C + 273; °F = °C × 1.8 + 32.\n- For a difference: 1 °C = 1 K = 1.8 °F, without adding 32 or 273.\n- Gases, liquids and components are monitored.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.02.01.01",
+        "022.01.02.01.02",
+        "022.01.02.01.03",
+        "022.01.02.01.04",
+        "022.01.02.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.01, 022.01.02.01.02, 022.01.02.01.03, 022.01.02.01.04, 022.01.02.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_101_C04",
+      "title": "Mesurer la quantité de carburant",
+      "title_en": "Measuring fuel quantity",
+      "content": "Le camion livre des litres, le moteur brûle des kilogrammes. Un jaugeur peut mesurer l’un ou l’autre, et il faut savoir lequel.\n\n### Volume ou masse\nL’énergie du carburant dépend de sa **masse**. Son **volume**, lui, change avec la température : chaud, il se dilate et sa masse volumique baisse. Le même plein occupe donc plus de litres l’après-midi que le matin.\n\n- Unités de masse : kilogramme (kg), livre (lb). **1 kg = 2,205 lb**.\n- Unités de volume : litre (l), gallon américain (US gal) = **3,785 l**, gallon impérial (imp gal) = **4,546 l**.\n- Masse = volume × masse volumique. Ordres de grandeur : 0,80 kg/l pour le kérosène, 0,72 kg/l pour l’essence d’aviation.\n\nExemple : 300 US gal de kérosène = 300 × 3,785 = 1 136 l, soit 1 136 × 0,80 = 908 kg, ou 2 003 lb.\n\n### Le jaugeur à flotteur\nUn **flotteur** suit la surface du carburant. Son bras déplace un curseur sur une résistance électrique variable ; l’indicateur traduit le courant en quantité. C’est simple et bon marché, mais il mesure un **niveau**, donc un **volume** :\n- il ne corrige pas la température ;\n- il ment quand la surface s’incline ou bouge. En **montée**, le carburant va vers l’arrière : un flotteur placé à l’avant descend et l’indicateur montre **trop peu**. En accélération, l’effet est le même ; en descente ou au freinage, il s’inverse ;\n- un virage bien coordonné change peu la lecture, un dérapage la fausse.\n\n### Le jaugeur capacitif\nDes sondes verticales traversent le réservoir. Chacune est un **condensateur** : deux tubes l’un dans l’autre, séparés par du carburant en bas et de l’air en haut. Sa **capacité** dépend de la **constante diélectrique** de ce qui sépare les tubes. Celle du carburant vaut environ 2,1, celle de l’air et des vapeurs environ 1. Quand le niveau baisse, l’air remplace le carburant et la capacité **diminue**.\n\nAvantages :\n- **aucune pièce mobile** dans le réservoir ;\n- plusieurs sondes branchées **en parallèle** : quand l’avion s’incline, l’une perd ce que l’autre gagne, et la somme reste presque la même ;\n- une indication en **masse**. Un carburant chaud monte plus haut sur la sonde, mais sa constante diélectrique est plus faible : les deux effets se compensent en grande partie. Une **sonde de compensation**, placée au fond et toujours noyée, corrige le reste.\n\nPiège : l’eau a une constante diélectrique très forte. De l’eau autour d’une sonde fait lire **trop** de carburant.\n\nUn troisième type, à **ultrasons**, mesure le temps d’aller et retour d’un son réfléchi par la surface ; le programme l’annonce seulement.\n\n**À retenir**\n\n- Flotteur : niveau, donc volume, sensible à l’assiette et à la température.\n- Capacitif : capacité plus faible quand le niveau baisse ; masse ; sondes en parallèle.\n- 1 US gal = 3,785 l ; 1 imp gal = 4,546 l ; 1 kg = 2,205 lb.",
+      "content_en": "The truck delivers litres, the engine burns kilograms. A fuel gauge can measure either, and you must know which.\n\n### Volume or mass\nThe energy of fuel depends on its **mass**. Its **volume**, however, changes with temperature: when warm, it expands and its density falls. The same fuel load therefore takes up more litres in the afternoon than in the morning.\n\n- Units of mass: kilogram (kg), pound (lb). **1 kg = 2.205 lb**.\n- Units of volume: litre (l), US gallon (US gal) = **3.785 l**, imperial gallon (imp gal) = **4.546 l**.\n- Mass = volume × density. Orders of magnitude: 0.80 kg/l for kerosene, 0.72 kg/l for aviation gasoline.\n\nExample: 300 US gal of kerosene = 300 × 3.785 = 1,136 l, that is 1,136 × 0.80 = 908 kg, or 2,003 lb.\n\n### The float gauge\nA **float** follows the fuel surface. Its arm moves a wiper on a variable electrical resistor; the indicator converts the current into a quantity. It is simple and cheap, but it measures a **level**, therefore a **volume**:\n- it does not correct for temperature;\n- it is misleading when the surface tilts or moves. In a **climb**, the fuel goes towards the rear: a float at the front drops and the indicator shows **too little**. In an acceleration the effect is the same; in a descent or under braking it is reversed;\n- a well coordinated turn hardly changes the reading, a skid makes it wrong.\n\n### The capacitance gauge\nVertical probes run through the tank. Each one is a **capacitor**: two tubes one inside the other, separated by fuel at the bottom and air at the top. Its **capacitance** depends on the **dielectric constant** of what separates the tubes. That of fuel is about 2.1, that of air and vapour about 1. When the level falls, air replaces fuel and the capacitance **decreases**.\n\nAdvantages:\n- **no moving parts** in the tank;\n- several probes connected **in parallel**: when the aeroplane banks, one loses what another gains, and the sum stays almost the same;\n- an indication in **mass**. Warm fuel rises higher on the probe, but its dielectric constant is lower: the two effects largely cancel. A **compensator probe**, placed at the bottom and always covered, corrects the remainder.\n\nTrap: water has a very high dielectric constant. Water around a probe makes the gauge read **too much** fuel.\n\nA third type, using **ultrasound**, measures the travel time of a sound reflected by the surface; the syllabus only announces it.\n\n**Key points**\n\n- Float: level, therefore volume, sensitive to attitude and temperature.\n- Capacitance: lower when the level falls; mass; probes in parallel.\n- 1 US gal = 3.785 l; 1 imp gal = 4.546 l; 1 kg = 2.205 lb.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.03.01.01",
+        "022.01.03.01.02",
+        "022.01.03.01.03",
+        "022.01.03.01.04",
+        "022.01.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.01, 022.01.03.01.02, 022.01.03.01.03, 022.01.03.01.04, 022.01.03.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "title": "Contrôle après avitaillement et débit de carburant",
+      "title_en": "Post-refuelling check and fuel flow",
+      "content": "En 1983, un Boeing 767 est tombé en panne sèche en croisière : ses jaugeurs étaient hors service et les litres avaient été convertis avec un facteur en livres, pris pour des kilogrammes. Le contrôle qui suit existe pour cela.\n\n### Après l’avitaillement\n1. **Noter** la quantité indiquée avant le plein et le **volume** livré, lu sur le bon de livraison.\n2. **Convertir** ce volume dans l’unité des jaugeurs de l’avion, avec la masse volumique du jour.\n3. **Ajouter** à la quantité de départ, puis **comparer** avec la nouvelle indication.\n4. Écart plus grand que la tolérance de l’exploitant : **ne pas partir**. Refaire le calcul (unités, masse volumique, volume livré), puis mesurer chaque réservoir par un moyen indépendant, comme les jauges manuelles sous l’aile. Si l’écart reste, la maintenance intervient.\n\nExemple : reste 2 100 kg ; livré 6 000 l à 0,79 kg/l, soit 4 740 kg. Attendu : 6 840 kg. Les jaugeurs montrent 6 790 kg : l’écart de 50 kg fait moins de 1 %.\n\nPrendre la plus faible des deux valeurs ne règle rien : tant que l’écart n’est pas expliqué, aucune des deux n’est sûre.\n\n### Le débit de carburant\nLe **débit** (fuel flow) est la quantité de carburant qui passe vers le moteur par unité de temps. Il se mesure :\n- en **volume** : litres par heure (l/h), gallons américains ou impériaux par heure ;\n- en **masse** : kilogrammes par heure (kg/h), livres par heure (lb/h). C’est l’usage sur les réacteurs.\n\nExemple : 60 l/h d’essence à 0,72 kg/l font 43,2 kg/h, ou 95 lb/h.\n\n### Où le mesurer ?\nSur la conduite du moteur, à un endroit où il ne passe **que le carburant brûlé par ce moteur**. La pompe haute pression en fournit plus qu’il n’en faut ; le régulateur renvoie l’excédent vers l’entrée de la pompe. Le débitmètre se place donc typiquement **après le régulateur, juste avant les injecteurs**. Placé dans la boucle de retour, il compterait plusieurs fois le même carburant.\n\n### La consommation totale\nLe calculateur **additionne le débit au fil du temps** : débit × durée, instant après instant. C’est le **totalisateur** (fuel used). Il ne mesure pas les réservoirs.\n\nEn vol, on compare : quantité au départ − carburant consommé = quantité que les jaugeurs doivent montrer. S’il en **manque** dans les réservoirs, du carburant est parti sans passer par le débitmètre : penser à une **fuite en amont**. Une fuite **en aval** est comptée comme une consommation : les deux valeurs restent d’accord, mais le débit de ce moteur est anormalement fort.\n\n**À retenir**\n\n- Volume livré, conversion, addition, comparaison ; écart hors tolérance : on ne part pas.\n- Débitmètre après le régulateur ; en kg/h, lb/h, l/h ou gal/h.\n- Consommation totale : somme du débit dans le temps, à comparer aux jaugeurs.",
+      "content_en": "In 1983, a Boeing 767 ran out of fuel in the cruise: its fuel gauges were unserviceable and the litres had been converted with a factor in pounds, mistaken for kilograms. The check below exists for that reason.\n\n### After refuelling\n1. **Record** the quantity indicated before refuelling and the **volume** delivered, read on the delivery receipt.\n2. **Convert** this volume into the unit of the aeroplane’s gauges, with the density of the day.\n3. **Add** it to the initial quantity, then **compare** with the new indication.\n4. Difference greater than the operator’s tolerance: **do not depart**. Redo the calculation (units, density, volume delivered), then measure each tank by an independent means, such as the manual gauges under the wing. If the difference remains, maintenance steps in.\n\nExample: 2,100 kg remaining; 6,000 l delivered at 0.79 kg/l, that is 4,740 kg. Expected: 6,840 kg. The gauges show 6,790 kg: the difference of 50 kg is less than 1 %.\n\nTaking the lower of the two values settles nothing: as long as the difference is unexplained, neither is reliable.\n\n### Fuel flow\n**Fuel flow** is the quantity of fuel passing to the engine per unit of time. It is measured:\n- by **volume**: litres per hour (l/h), US or imperial gallons per hour;\n- by **mass**: kilograms per hour (kg/h), pounds per hour (lb/h). This is the practice on jet engines.\n\nExample: 60 l/h of gasoline at 0.72 kg/l is 43.2 kg/h, or 95 lb/h.\n\n### Where is it measured?\nOn the engine’s line, at a place where **only the fuel burned by that engine** passes. The high-pressure pump supplies more than is needed; the fuel control unit sends the excess back to the pump inlet. The flowmeter is therefore typically placed **after the fuel control unit, just before the nozzles**. Placed in the return loop, it would count the same fuel several times.\n\n### Total consumption\nThe computer **adds up the flow over time**: flow × duration, instant after instant. This is the **fuel used** totaliser. It does not measure the tanks.\n\nIn flight, you compare: quantity at departure − fuel used = quantity the gauges should show. If some is **missing** from the tanks, fuel has left without passing through the flowmeter: think of a **leak upstream**. A leak **downstream** is counted as consumption: the two values still agree, but the flow of that engine is abnormally high.\n\n**Key points**\n\n- Volume delivered, conversion, addition, comparison; difference out of tolerance: no departure.\n- Flowmeter after the fuel control unit; in kg/h, lb/h, l/h or gal/h.\n- Total consumption: sum of the flow over time, to be compared with the gauges.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.03.01.02",
+        "022.01.03.01.03",
+        "022.01.03.01.06",
+        "022.01.04.01.01",
+        "022.01.04.01.02",
+        "022.01.04.01.03",
+        "022.01.04.01.04",
+        "022.01.04.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.02, 022.01.03.01.03, 022.01.03.01.06, 022.01.04.01.01, 022.01.04.01.02, 022.01.04.01.03, 022.01.04.01.04, 022.01.04.01.05"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_101_C01",
+      "concept_title": "La pression : définitions et unités",
+      "level": 2,
+      "question": "Un manomètre d’huile à tube de Bourdon a son boîtier ouvert à l’air ambiant. La pression absolue de l’huile reste de 70 psi. La pression ambiante est de 14 psi au sol, puis de 8 psi en altitude. Que lit le pilote ?",
+      "question_en": "An oil pressure gauge with a Bourdon tube has its case open to the ambient air. The absolute pressure of the oil stays at 70 psi. The ambient pressure is 14 psi on the ground, then 8 psi at altitude. What does the pilot read?",
+      "options": [
+        "56 psi au sol, puis 50 psi",
+        "56 psi au sol, puis 62 psi",
+        "84 psi au sol, puis 78 psi",
+        "70 psi au sol, puis 70 psi"
+      ],
+      "options_en": [
+        "56 psi on the ground, then 50 psi",
+        "56 psi on the ground, then 62 psi",
+        "84 psi on the ground, then 78 psi",
+        "70 psi on the ground, then 70 psi"
+      ],
+      "correct_answer": "56 psi au sol, puis 62 psi",
+      "explanation": "Ce manomètre montre une pression relative : pression absolue moins pression ambiante, soit 70 − 14 = 56 psi au sol et 70 − 8 = 62 psi en altitude. Croire que la lecture suit la baisse de l’air ambiant donne 50 psi. Lire 70 psi suppose un instrument absolu, fermé sur du vide. Ajouter la pression ambiante au lieu de la retrancher donne 84 puis 78 psi.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "This gauge shows a gauge pressure: absolute pressure minus ambient pressure, that is 70 − 14 = 56 psi on the ground and 70 − 8 = 62 psi at altitude. Believing that the reading follows the fall in ambient pressure gives 50 psi. Reading 70 psi assumes an absolute instrument, sealed on a vacuum. Adding ambient pressure instead of subtracting it gives 84 then 78 psi.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.01",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C01",
+      "concept_title": "La pression : définitions et unités",
+      "level": 2,
+      "question": "La pression de l’air prélevé sur un moteur est de 290 kPa. Avec 1 bar = 14,5 psi, elle vaut environ :",
+      "question_en": "The pressure of the air bled from an engine is 290 kPa. Using 1 bar = 14.5 psi, this is about:",
+      "options": [
+        "42 psi",
+        "4,2 psi",
+        "29 psi",
+        "20 psi"
+      ],
+      "options_en": [
+        "42 psi",
+        "4.2 psi",
+        "29 psi",
+        "20 psi"
+      ],
+      "correct_answer": "42 psi",
+      "explanation": "1 bar vaut 100 kPa : 290 kPa = 2,9 bar, et 2,9 × 14,5 = 42 psi. Prendre le kilopascal pour l’hectopascal donne 0,29 bar, soit 4,2 psi. Diviser 290 par 14,5 donne 20. Compter 10 psi par bar, comme s’il s’agissait de newtons par centimètre carré, donne 29.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "1 bar is 100 kPa: 290 kPa = 2.9 bar, and 2.9 × 14.5 = 42 psi. Mistaking the kilopascal for the hectopascal gives 0.29 bar, or 4.2 psi. Dividing 290 by 14.5 gives 20. Counting 10 psi per bar, as if these were newtons per square centimetre, gives 29.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.02",
+        "022.01.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.02, 022.01.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "290/100*14.5",
+        "value": 42,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "concept_title": "Capteurs de pression, lectures et pannes",
+      "level": 1,
+      "question": "Pour mesurer directement la pression d’un circuit hydraulique de 3 000 psi, quel capteur mécanique convient, et comment réagit-il à une hausse de pression ?",
+      "question_en": "To measure directly the pressure of a 3,000 psi hydraulic system, which mechanical sensor is suitable, and how does it react to a rise in pressure?",
+      "options": [
+        "un tube de Bourdon, qui tend à se redresser",
+        "un soufflet, qui tend à se raccourcir",
+        "une capsule anéroïde, qui tend à se dilater",
+        "une membrane, qui tend à s’aplatir"
+      ],
+      "options_en": [
+        "a Bourdon tube, which tends to straighten",
+        "a bellows, which tends to shorten",
+        "an aneroid capsule, which tends to expand",
+        "a diaphragm, which tends to flatten"
+      ],
+      "correct_answer": "un tube de Bourdon, qui tend à se redresser",
+      "explanation": "Le tube de Bourdon est assez raide pour les fortes pressions de liquide ; la pression intérieure tend à redresser le tube courbé, dont l’extrémité entraîne l’aiguille. La capsule anéroïde, vide d’air, sert à la pression absolue de l’air. Soufflet et membrane, minces et souples, servent aux pressions faibles ou aux petits écarts : 3 000 psi les détruirait.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The Bourdon tube is stiff enough for high liquid pressures; the internal pressure tends to straighten the curved tube, whose end drives the pointer. The aneroid capsule, empty of air, is used for the absolute pressure of air. Bellows and diaphragm, thin and flexible, are used for low pressures or small differences: 3,000 psi would destroy them.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.04",
+        "022.01.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.04, 022.01.01.01.05",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "concept_title": "Capteurs de pression, lectures et pannes",
+      "level": 2,
+      "question": "On considère quatre affirmations sur les capteurs de pression. 1. Une capsule anéroïde est vidée de son air et mesure une pression absolue. 2. Un soufflet se déplace moins qu’une membrane seule. 3. Une membrane qui sépare deux chambres mesure une pression différentielle. 4. Le tube de Bourdon est réservé aux pressions les plus faibles. Lesquelles sont exactes ?",
+      "question_en": "Consider four statements about pressure sensors. 1. An aneroid capsule is emptied of its air and measures an absolute pressure. 2. A bellows moves less than a single diaphragm. 3. A diaphragm separating two chambers measures a differential pressure. 4. The Bourdon tube is reserved for the lowest pressures. Which are correct?",
+      "options": [
+        "2 et 3",
+        "1 et 4",
+        "1 et 3",
+        "2 et 4"
+      ],
+      "options_en": [
+        "2 and 3",
+        "1 and 4",
+        "1 and 3",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "La capsule anéroïde est comparée au vide qu’elle contient : la mesure est absolue. La membrane réagit à l’écart entre ses deux faces : la mesure est différentielle. Le soufflet empile plusieurs capsules, ses déplacements s’ajoutent et il bouge donc davantage qu’une membrane seule. Le tube de Bourdon, le plus raide des quatre, sert aux fortes pressions.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The aneroid capsule is compared with the vacuum it contains: the measurement is absolute. The diaphragm reacts to the difference between its two faces: the measurement is differential. The bellows stacks several capsules, their movements add up and it therefore moves more than a single diaphragm. The Bourdon tube, the stiffest of the four, is used for high pressures.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.04",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "concept_title": "Capteurs de pression, lectures et pannes",
+      "level": 2,
+      "question": "Un avion à moteur à pistons est au parking d’un aérodrome d’altitude, moteur arrêté. La pression ambiante y est de 843 hPa. Avec 1 inHg = 33,9 hPa, l’indicateur de pression d’admission (MAP) montre environ :",
+      "question_en": "A piston-engine aeroplane is parked at a high-altitude aerodrome, engine stopped. The ambient pressure there is 843 hPa. Using 1 inHg = 33.9 hPa, the manifold pressure (MAP) gauge shows about:",
+      "options": [
+        "30 inHg",
+        "25 inHg",
+        "5 inHg",
+        "0 inHg"
+      ],
+      "options_en": [
+        "30 inHg",
+        "25 inHg",
+        "5 inHg",
+        "0 inHg"
+      ],
+      "correct_answer": "25 inHg",
+      "explanation": "Moteur arrêté, l’air de la tubulure est à la pression ambiante, et la MAP est une pression absolue : 843 ÷ 33,9 ≈ 25 inHg. Attendre zéro revient à prendre cet instrument pour un manomètre de pression relative. La valeur de 5 inHg est l’écart avec le niveau de la mer (170 hPa). La valeur de 30 inHg n’est juste qu’au niveau de la mer.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "With the engine stopped, the air in the manifold is at ambient pressure, and MAP is an absolute pressure: 843 ÷ 33.9 ≈ 25 inHg. Expecting zero amounts to taking this instrument for a gauge-pressure instrument. The value of 5 inHg is the difference from sea level (170 hPa). The value of 30 inHg is right only at sea level.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.06",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ],
+      "check": {
+        "expr": "843/33.9",
+        "value": 25,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "concept_title": "Capteurs de pression, lectures et pannes",
+      "level": 2,
+      "question": "En croisière, la pression d’huile affichée d’un moteur tombe à zéro. Quelle évolution, dans les minutes qui suivent, confirmerait une vraie perte de pression plutôt qu’une panne du capteur ?",
+      "question_en": "In the cruise, the displayed oil pressure of an engine drops to zero. Which development over the following minutes would confirm a real loss of pressure rather than a sensor failure?",
+      "options": [
+        "la pression de carburant tombe d’un coup à zéro",
+        "le débit de carburant baisse peu à peu",
+        "la température d’huile tombe d’un coup à zéro",
+        "la température d’huile monte peu à peu"
+      ],
+      "options_en": [
+        "the fuel pressure drops to zero at once",
+        "the fuel flow decreases gradually",
+        "the oil temperature drops to zero at once",
+        "the oil temperature rises gradually"
+      ],
+      "correct_answer": "la température d’huile monte peu à peu",
+      "explanation": "Sans pression, l’huile n’emporte plus la chaleur des paliers : sa température monte, puis viennent bruit et vibrations. Une température qui tombe d’un coup à zéro, comme une pression de carburant qui disparaît au même moment, évoque plutôt une panne électrique commune des indicateurs. Le débit de carburant dépend de la puissance demandée et n’informe pas sur le graissage.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Without pressure, the oil no longer carries away the heat of the bearings: its temperature rises, then noise and vibration follow. A temperature that drops to zero at once, like a fuel pressure that disappears at the same moment, points rather to a common electrical failure of the indicators. Fuel flow depends on the power demanded and says nothing about lubrication.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C02",
+      "concept_title": "Capteurs de pression, lectures et pannes",
+      "level": 3,
+      "question": "Un monomoteur à pistons non suralimenté croise à une altitude où la pression ambiante est de 23 inHg, avec une pression d’admission (MAP) de 19 inHg. L’indicateur passe d’un coup à 23 inHg et ne suit plus la manette des gaz. Régime, débit de carburant et vitesse n’ont pas changé. Quelle est la cause la plus probable ?",
+      "question_en": "A normally aspirated piston single cruises at an altitude where the ambient pressure is 23 inHg, with a manifold pressure (MAP) of 19 inHg. The gauge suddenly moves to 23 inHg and no longer follows the throttle lever. Rpm, fuel flow and speed have not changed. What is the most likely cause?",
+      "options": [
+        "la conduite de l’indicateur s’est bouchée",
+        "le papillon des gaz s’est ouvert en grand",
+        "la conduite de l’indicateur s’est débranchée",
+        "l’air de la tubulure est comprimé par le givre"
+      ],
+      "options_en": [
+        "the line to the gauge has become blocked",
+        "the throttle valve has opened fully",
+        "the line to the gauge has come off",
+        "the air in the manifold is compressed by ice"
+      ],
+      "correct_answer": "la conduite de l’indicateur s’est débranchée",
+      "explanation": "La conduite débranchée ne transmet plus que l’air de la cabine : l’indicateur montre la pression ambiante, 23 inHg, quelle que soit la manette. Une conduite bouchée aurait figé la valeur de 19 inHg. Un papillon ouvert en grand donnerait aussi près de 23 inHg, mais la puissance, le débit et la vitesse auraient augmenté. Le givre d’admission gêne le passage de l’air et fait baisser la MAP.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The disconnected line now transmits only cabin air: the gauge shows ambient pressure, 23 inHg, whatever the lever position. A blocked line would have frozen the value of 19 inHg. A fully open throttle valve would also give nearly 23 inHg, but power, fuel flow and speed would have increased. Induction ice hinders the passage of air and lowers the MAP.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.01.01.06",
+        "022.01.01.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.01.01.06, 022.01.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "concept_title": "La température : unités et mesures",
+      "level": 1,
+      "question": "Que traduit la température d’un corps ?",
+      "question_en": "What does the temperature of a body express?",
+      "options": [
+        "la vitesse à laquelle il cède sa chaleur",
+        "le nombre de ses molécules par unité de volume",
+        "l’agitation moyenne de ses molécules",
+        "la quantité totale de chaleur qu’il contient"
+      ],
+      "options_en": [
+        "the rate at which it gives up its heat",
+        "the number of its molecules per unit of volume",
+        "the average agitation of its molecules",
+        "the total quantity of heat it contains"
+      ],
+      "correct_answer": "l’agitation moyenne de ses molécules",
+      "explanation": "La température mesure l’agitation moyenne des molécules. La quantité de chaleur dépend aussi de la masse : un réservoir plein et un verre de carburant à la même température n’en contiennent pas autant. La vitesse des échanges dépend de l’écart de température avec le voisinage. Le nombre de molécules par unité de volume se rapporte à la masse volumique.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Temperature measures the average agitation of the molecules. The quantity of heat also depends on mass: a full tank and a glass of fuel at the same temperature do not contain the same amount. The rate of exchange depends on the temperature difference with the surroundings. The number of molecules per unit of volume relates to density.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "concept_title": "La température : unités et mesures",
+      "level": 2,
+      "question": "La température d’huile d’un moteur est de 194 °F. Exprimée en kelvins, avec K = °C + 273, elle est de :",
+      "question_en": "The oil temperature of an engine is 194 °F. Expressed in kelvins, using K = °C + 273, it is:",
+      "options": [
+        "363 K",
+        "381 K",
+        "349 K",
+        "399 K"
+      ],
+      "options_en": [
+        "363 K",
+        "381 K",
+        "349 K",
+        "399 K"
+      ],
+      "correct_answer": "363 K",
+      "explanation": "(194 − 32) ÷ 1,8 = 90 °C, puis 90 + 273 = 363 K. Diviser d’abord par 1,8 et retrancher 32 ensuite donne 76 °C, soit 349 K. Oublier les 32 donne 108 °C, soit 381 K. Ajouter 32 au lieu de les retrancher donne 126 °C, soit 399 K.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "(194 − 32) ÷ 1.8 = 90 °C, then 90 + 273 = 363 K. Dividing by 1.8 first and subtracting 32 afterwards gives 76 °C, or 349 K. Forgetting the 32 gives 108 °C, or 381 K. Adding 32 instead of subtracting it gives 126 °C, or 399 K.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.02.01.02",
+        "022.01.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.02, 022.01.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(194-32)/1.8+273",
+        "value": 363,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "concept_title": "La température : unités et mesures",
+      "level": 3,
+      "question": "Le manuel d’un moteur à pistons demande une température d’échappement inférieure de 50 °F à la valeur maximale trouvée au réglage du mélange. L’indicateur est gradué en degrés Celsius et cette valeur maximale est de 760 °C. Il faut afficher environ :",
+      "question_en": "The manual of a piston engine calls for an exhaust gas temperature 50 °F below the peak value found when setting the mixture. The indicator is graduated in degrees Celsius and this peak value is 760 °C. The setting should be about:",
+      "options": [
+        "710 °C",
+        "732 °C",
+        "670 °C",
+        "750 °C"
+      ],
+      "options_en": [
+        "710 °C",
+        "732 °C",
+        "670 °C",
+        "750 °C"
+      ],
+      "correct_answer": "732 °C",
+      "explanation": "C’est un écart, pas une température : 50 ÷ 1,8 = 28 °C, donc 760 − 28 = 732 °C. Convertir 50 °F comme une température, en retranchant 32, donne 10 °C et 750 °C : le moteur chaufferait trop. Retrancher 50 sans convertir donne 710 °C. Multiplier par 1,8 au lieu de diviser donne 90 °C d’écart et 670 °C.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "This is a difference, not a temperature: 50 ÷ 1.8 = 28 °C, so 760 − 28 = 732 °C. Converting 50 °F as a temperature, by subtracting 32, gives 10 °C and 750 °C: the engine would run too hot. Subtracting 50 without converting gives 710 °C. Multiplying by 1.8 instead of dividing gives a difference of 90 °C and 670 °C.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.02.01.03",
+        "022.01.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.03, 022.01.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "760-50/1.8",
+        "value": 732,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "concept_title": "La température : unités et mesures",
+      "level": 1,
+      "question": "Quelle liste ne contient que des températures de composants, et ni gaz ni liquide ?",
+      "question_en": "Which list contains only component temperatures, and neither gas nor liquid?",
+      "options": [
+        "génératrice, air prélevé, groupe de transfert hydraulique (PTU)",
+        "huile, sortie de turbine, groupe de transfert hydraulique (PTU)",
+        "entrée d’air, transformateur-redresseur (TRU), pompe à carburant",
+        "génératrice, transformateur-redresseur (TRU), pompe hydraulique"
+      ],
+      "options_en": [
+        "generator, bleed air, hydraulic power transfer unit (PTU)",
+        "oil, turbine outlet, hydraulic power transfer unit (PTU)",
+        "air inlet, transformer rectifier unit (TRU), fuel pump",
+        "generator, transformer rectifier unit (TRU), hydraulic pump"
+      ],
+      "correct_answer": "génératrice, transformateur-redresseur (TRU), pompe hydraulique",
+      "explanation": "Génératrice, transformateur-redresseur et pompes sont des machines : on surveille leur échauffement propre, signe d’un roulement usé ou d’un refroidissement perdu. L’air prélevé, l’entrée d’air et la sortie de turbine sont des mesures de gaz ; l’huile est un liquide. Le piège est la pompe : on mesure la pompe elle-même, et non le liquide qu’elle déplace.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Generator, transformer rectifier unit and pumps are machines: their own heating is monitored, a sign of a worn bearing or lost cooling. Bleed air, air inlet and turbine outlet are gas measurements; oil is a liquid. The trap is the pump: it is the pump itself that is measured, not the liquid it moves.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C03",
+      "concept_title": "La température : unités et mesures",
+      "level": 2,
+      "question": "En croisière, l’indicateur de température du carburant montre −40 °C et baisse de 2 °C par heure. Le carburant utilisé gèle à −47 °C, et le manuel impose de rester au moins 3 °C au-dessus de ce point. À ce rythme, quand la limite sera-t-elle atteinte ?",
+      "question_en": "In the cruise, the fuel temperature indicator shows −40 °C and is falling by 2 °C per hour. The fuel used freezes at −47 °C, and the manual requires staying at least 3 °C above this point. At this rate, when will the limit be reached?",
+      "options": [
+        "dans 2 h",
+        "dans 3 h 30",
+        "dans 5 h",
+        "elle est déjà dépassée"
+      ],
+      "options_en": [
+        "in 2 h",
+        "in 3 h 30",
+        "in 5 h",
+        "it is already exceeded"
+      ],
+      "correct_answer": "dans 2 h",
+      "explanation": "La limite est −47 + 3 = −44 °C. Il reste 4 °C à perdre, à 2 °C par heure : 2 h. Oublier la marge conduit à −47 °C, donc à 3 h 30. Compter la marge du mauvais côté donne −50 °C et 5 h, quand le carburant est déjà gelé. La limite ne serait dépassée qu’avec un carburant qui gèle à −40 °C.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The limit is −47 + 3 = −44 °C. There are 4 °C left to lose, at 2 °C per hour: 2 h. Forgetting the margin leads to −47 °C, hence 3 h 30. Counting the margin on the wrong side gives −50 °C and 5 h, when the fuel is already frozen. The limit would be exceeded only with a fuel that freezes at −40 °C.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.02.01.05",
+        "022.01.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.02.01.05, 022.01.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(-40-(-47+3))/2",
+        "value": 2,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C04",
+      "concept_title": "Mesurer la quantité de carburant",
+      "level": 2,
+      "question": "Un réservoir est équipé de sondes capacitives verticales. Comment évolue la capacité électrique d’une sonde quand le niveau de carburant baisse, et pourquoi ?",
+      "question_en": "A tank is fitted with vertical capacitance probes. How does the electrical capacitance of a probe change when the fuel level falls, and why?",
+      "options": [
+        "elle diminue, car l’air a une constante diélectrique plus forte que le carburant",
+        "elle augmente, car l’air a une constante diélectrique plus faible que le carburant",
+        "elle augmente, car l’air a une constante diélectrique plus forte que le carburant",
+        "elle diminue, car l’air a une constante diélectrique plus faible que le carburant"
+      ],
+      "options_en": [
+        "it decreases, because air has a higher dielectric constant than fuel",
+        "it increases, because air has a lower dielectric constant than fuel",
+        "it increases, because air has a higher dielectric constant than fuel",
+        "it decreases, because air has a lower dielectric constant than fuel"
+      ],
+      "correct_answer": "elle diminue, car l’air a une constante diélectrique plus faible que le carburant",
+      "explanation": "La capacité est proportionnelle à la constante diélectrique de ce qui sépare les deux tubes de la sonde : environ 2,1 pour le carburant, 1 pour l’air. Quand le niveau baisse, l’air remplace le carburant et la capacité diminue. Donner à l’air la constante la plus forte inverse la physique ; faire augmenter la capacité avec un isolant plus faible contredit la proportionnalité.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Capacitance is proportional to the dielectric constant of what separates the two tubes of the probe: about 2.1 for fuel, 1 for air. When the level falls, air replaces fuel and the capacitance decreases. Giving air the higher constant reverses the physics; making the capacitance increase with a weaker insulator contradicts the proportionality.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.05",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C04",
+      "concept_title": "Mesurer la quantité de carburant",
+      "level": 2,
+      "question": "Un avion ravitaillé tôt le matin reste au soleil jusqu’à midi. Le carburant se réchauffe, rien n’est consommé ni perdu. Son réservoir a deux jaugeurs : l’un à flotteur, gradué en litres, l’autre capacitif et compensé, gradué en kilogrammes. Que deviennent leurs indications ?",
+      "question_en": "An aeroplane refuelled early in the morning stays in the sun until noon. The fuel warms up, none is used or lost. Its tank has two gauges: one a float gauge, graduated in litres, the other a compensated capacitance gauge, graduated in kilograms. What happens to their indications?",
+      "options": [
+        "les deux restent presque les mêmes",
+        "la première augmente, la seconde reste presque la même",
+        "les deux augmentent dans la même proportion",
+        "la première reste presque la même, la seconde augmente"
+      ],
+      "options_en": [
+        "both stay almost the same",
+        "the first increases, the second stays almost the same",
+        "both increase in the same proportion",
+        "the first stays almost the same, the second increases"
+      ],
+      "correct_answer": "la première augmente, la seconde reste presque la même",
+      "explanation": "Le carburant chaud se dilate : le niveau monte et le flotteur, qui mesure un volume, indique plus de litres. La masse n’a pas changé. La sonde capacitive est plus noyée, mais le carburant dilaté a une constante diélectrique plus faible, et la sonde de compensation corrige le reste : l’indication en kilogrammes bouge à peine. Attribuer la correction au flotteur inverse les deux principes.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Warm fuel expands: the level rises and the float, which measures a volume, shows more litres. The mass has not changed. The capacitance probe is more deeply covered, but the expanded fuel has a lower dielectric constant, and the compensator probe corrects the remainder: the indication in kilograms hardly moves. Attributing the correction to the float swaps the two principles.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.03.01.01",
+        "022.01.03.01.04",
+        "022.01.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.01, 022.01.03.01.04, 022.01.03.01.05",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C04",
+      "concept_title": "Mesurer la quantité de carburant",
+      "level": 2,
+      "question": "Un avion léger a, dans chaque réservoir, un seul jaugeur à flotteur, placé à l’avant du réservoir. En montée stabilisée, à forte assiette, que montre l’indicateur ?",
+      "question_en": "A light aeroplane has, in each tank, a single float gauge, located at the front of the tank. In a steady climb, at a high pitch attitude, what does the indicator show?",
+      "options": [
+        "plus que la quantité réelle, car le carburant s’est déplacé vers l’arrière",
+        "plus que la quantité réelle, car le carburant s’est déplacé vers l’avant",
+        "moins que la quantité réelle, car le carburant s’est déplacé vers l’arrière",
+        "moins que la quantité réelle, car le carburant s’est déplacé vers l’avant"
+      ],
+      "options_en": [
+        "more than the actual quantity, because the fuel has moved rearwards",
+        "more than the actual quantity, because the fuel has moved forwards",
+        "less than the actual quantity, because the fuel has moved rearwards",
+        "less than the actual quantity, because the fuel has moved forwards"
+      ],
+      "correct_answer": "moins que la quantité réelle, car le carburant s’est déplacé vers l’arrière",
+      "explanation": "Nez haut, le carburant s’accumule à l’arrière du réservoir. Le niveau baisse à l’avant, le flotteur descend et l’indicateur montre trop peu. En descente ou au freinage, le carburant va vers l’avant et la lecture devient trop forte. Un système capacitif à plusieurs sondes en parallèle évite presque cette erreur.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "Nose up, the fuel gathers at the rear of the tank. The level drops at the front, the float goes down and the indicator shows too little. In a descent or under braking, the fuel moves forward and the reading becomes too high. A capacitance system with several probes in parallel almost avoids this error.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.03.01.04",
+        "022.01.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.04, 022.01.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "concept_title": "Contrôle après avitaillement et débit de carburant",
+      "level": 3,
+      "question": "Avant l’avitaillement, les jaugeurs d’un avion, gradués en livres, indiquaient 6 000 lb. Le camion a livré 5 000 l d’un carburant de masse volumique 0,80 kg/l. Avec 1 kg = 2,205 lb, les jaugeurs doivent maintenant montrer environ :",
+      "question_en": "Before refuelling, the gauges of an aeroplane, graduated in pounds, showed 6,000 lb. The truck delivered 5,000 l of a fuel with a density of 0.80 kg/l. Using 1 kg = 2.205 lb, the gauges should now show about:",
+      "options": [
+        "10 000 lb",
+        "17 030 lb",
+        "14 820 lb",
+        "7 810 lb"
+      ],
+      "options_en": [
+        "10,000 lb",
+        "17,030 lb",
+        "14,820 lb",
+        "7,810 lb"
+      ],
+      "correct_answer": "14 820 lb",
+      "explanation": "5 000 × 0,80 = 4 000 kg, soit 4 000 × 2,205 = 8 820 lb ; avec les 6 000 lb de départ, 14 820 lb. Ajouter directement les 4 000 kg à des livres donne 10 000. Diviser par 2,205 au lieu de multiplier donne 7 810 lb. Oublier la masse volumique revient à compter 1 kg par litre et donne 17 030 lb.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "5,000 × 0.80 = 4,000 kg, or 4,000 × 2.205 = 8,820 lb; with the initial 6,000 lb, 14,820 lb. Adding the 4,000 kg directly to pounds gives 10,000. Dividing by 2.205 instead of multiplying gives 7,810 lb. Forgetting density amounts to counting 1 kg per litre and gives 17,030 lb.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.03.01.02",
+        "022.01.03.01.03",
+        "022.01.03.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.02, 022.01.03.01.03, 022.01.03.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "6000+5000*0.80*2.205",
+        "value": 14820,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "concept_title": "Contrôle après avitaillement et débit de carburant",
+      "level": 2,
+      "question": "Après un avitaillement, le calcul donne 8 600 kg à bord et les jaugeurs indiquent 8 050 kg. L’exploitant accepte un écart de 3 %. Que doit faire l’équipage ?",
+      "question_en": "After refuelling, the calculation gives 8,600 kg on board and the gauges show 8,050 kg. The operator accepts a difference of 3 %. What should the crew do?",
+      "options": [
+        "faire ajouter 550 kg, pour que les jaugeurs retrouvent la valeur calculée",
+        "refaire le calcul, puis partir en retenant la plus faible des deux valeurs",
+        "noter l’écart pour la maintenance, puis partir avec la valeur calculée",
+        "refaire le calcul, puis mesurer les réservoirs par un autre moyen avant de partir"
+      ],
+      "options_en": [
+        "have 550 kg added, so that the gauges match the calculated value",
+        "redo the calculation, then depart using the lower of the two values",
+        "record the difference for maintenance, then depart with the calculated value",
+        "redo the calculation, then measure the tanks by another means before departure"
+      ],
+      "correct_answer": "refaire le calcul, puis mesurer les réservoirs par un autre moyen avant de partir",
+      "explanation": "L’écart est de 550 kg, plus de 6 % : aucune des deux valeurs n’est sûre. On cherche d’abord une erreur d’unité, de masse volumique ou de volume livré, puis on vérifie chaque réservoir par un moyen indépendant, comme les jauges manuelles. Garder la plus faible valeur ne dit pas laquelle est juste, et l’écart peut cacher une fuite. Ajouter du carburant pour satisfaire un jaugeur peut-être faux déplace le problème et change la masse.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The difference is 550 kg, more than 6 %: neither value is reliable. First look for an error in the unit, the density or the volume delivered, then check each tank by an independent means, such as the manual gauges. Keeping the lower value does not say which is right, and the difference may hide a leak. Adding fuel to satisfy a gauge that may be wrong shifts the problem and changes the mass.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.03.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.03.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "concept_title": "Contrôle après avitaillement et débit de carburant",
+      "level": 2,
+      "question": "L’annexe montre le circuit d’un réacteur ; le groupe auxiliaire (APU) fonctionne. Le régulateur renvoie une partie du carburant avant la pompe haute pression. En quel point un débitmètre indique-t-il le carburant brûlé par ce réacteur, et rien d’autre ?\n\n![Annexe : circuit de carburant d’un réacteur, avec quatre points de mesure](/illustrations/quiz-pro-022-101-f1.svg)",
+      "question_en": "The appendix shows the fuel system of a jet engine; the auxiliary power unit (APU) is running. The fuel control unit sends part of the fuel back upstream of the high-pressure pump. At which point does a flowmeter show the fuel burned by this engine, and nothing else?\n\n![Appendix: fuel system of a jet engine, with four measuring points](/illustrations/en/quiz-pro-022-101-f1.svg)",
+      "options": [
+        "au point S",
+        "au point R",
+        "au point P",
+        "au point Q"
+      ],
+      "options_en": [
+        "at point S",
+        "at point R",
+        "at point P",
+        "at point Q"
+      ],
+      "correct_answer": "au point S",
+      "explanation": "En S, après le régulateur, il ne passe plus que le carburant qui va aux injecteurs. En P, on compte aussi la consommation de l’APU. En Q, on compte en plus le carburant qui tourne en boucle : le même litre est mesuré plusieurs fois. En R, on ne mesure que l’excédent renvoyé, qui n’est pas brûlé.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "At S, after the fuel control unit, only the fuel going to the nozzles passes. At P, the consumption of the APU is counted too. At Q, the fuel going round the loop is also counted: the same litre is measured several times. At R, only the returned excess is measured, and it is not burned.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "concept_title": "Contrôle après avitaillement et débit de carburant",
+      "level": 2,
+      "question": "Un moteur à pistons consomme 14 gallons américains par heure d’une essence de masse volumique 0,72 kg/l. Avec 1 US gal = 3,785 l et 1 kg = 2,205 lb, son débit est d’environ :",
+      "question_en": "A piston engine uses 14 US gallons per hour of a gasoline with a density of 0.72 kg/l. Using 1 US gal = 3.785 l and 1 kg = 2.205 lb, its fuel flow is about:",
+      "options": [
+        "117 lb/h",
+        "84 lb/h",
+        "38 lb/h",
+        "101 lb/h"
+      ],
+      "options_en": [
+        "117 lb/h",
+        "84 lb/h",
+        "38 lb/h",
+        "101 lb/h"
+      ],
+      "correct_answer": "84 lb/h",
+      "explanation": "14 × 3,785 = 53 l/h ; 53 × 0,72 = 38 kg/h ; 38,2 × 2,205 = 84 lb/h. S’arrêter à 38 donne des kilogrammes par heure. Prendre le gallon impérial (4,546 l) donne 101 lb/h. Oublier la masse volumique donne 117 lb/h.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "14 × 3.785 = 53 l/h; 53 × 0.72 = 38 kg/h; 38.2 × 2.205 = 84 lb/h. Stopping at 38 gives kilograms per hour. Taking the imperial gallon (4.546 l) gives 101 lb/h. Forgetting the density gives 117 lb/h.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.04.01.02",
+        "022.01.04.01.03",
+        "022.01.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.04.01.02, 022.01.04.01.03, 022.01.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "14*3.785*0.72*2.205",
+        "value": 84,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_101_C05",
+      "concept_title": "Contrôle après avitaillement et débit de carburant",
+      "level": 3,
+      "question": "Un avion est parti avec 9 800 kg de carburant. En croisière, ses débitmètres totalisent 3 050 kg consommés et ses jaugeurs indiquent 6 250 kg. Les débitmètres et les jaugeurs sont exacts. Que faut-il en conclure ?",
+      "question_en": "An aeroplane departed with 9,800 kg of fuel. In the cruise, its flowmeters add up to 3,050 kg used and its gauges show 6,250 kg. The flowmeters and the gauges are accurate. What should be concluded?",
+      "options": [
+        "il y a 500 kg de trop : du carburant brûlé n’a pas été compté",
+        "il manque 500 kg : une fuite en aval des débitmètres est possible",
+        "il y a 500 kg de trop : du carburant a été compté deux fois",
+        "il manque 500 kg : une fuite en amont des débitmètres est possible"
+      ],
+      "options_en": [
+        "there are 500 kg too many: some fuel burned was not counted",
+        "500 kg are missing: a leak downstream of the flowmeters is possible",
+        "there are 500 kg too many: some fuel was counted twice",
+        "500 kg are missing: a leak upstream of the flowmeters is possible"
+      ],
+      "correct_answer": "il manque 500 kg : une fuite en amont des débitmètres est possible",
+      "explanation": "Les jaugeurs devraient montrer 9 800 − 3 050 = 6 750 kg : il en manque 500. Ce carburant a quitté les réservoirs sans passer par les débitmètres, donc en amont d’eux. Une fuite en aval aurait été comptée comme une consommation : le débit serait anormalement fort, mais le total et les jaugeurs seraient d’accord. Un excédent supposerait des jaugeurs au-dessus de 6 750 kg.\n\n![Coupe de deux réservoirs, l’un à flotteur, l’autre à sondes capacitives](/illustrations/pro-022-101.svg)",
+      "explanation_en": "The gauges should show 9,800 − 3,050 = 6,750 kg: 500 are missing. This fuel left the tanks without passing through the flowmeters, therefore upstream of them. A leak downstream would have been counted as consumption: the flow would be abnormally high, but the total and the gauges would agree. A surplus would require gauges above 6,750 kg.\n\n![Section of two tanks, one with a float, the other with capacitance probes](/illustrations/en/pro-022-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "9800-3050-6250",
+        "value": 500,
+        "tol": 1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-101-f1.svg",
+      "alt": "Annexe : circuit de carburant d’un réacteur, avec quatre points de mesure",
+      "alt_en": "Appendix: fuel system of a jet engine, with four measuring points",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "T",
+            "type": "tank",
+            "at": [
+              0,
+              1
+            ],
+            "name": "Réservoir",
+            "name_en": "Tank"
+          },
+          {
+            "id": "G",
+            "type": "pump",
+            "at": [
+              1,
+              1
+            ],
+            "name": "Pompe de gavage",
+            "name_en": "Boost pump"
+          },
+          {
+            "id": "P",
+            "type": "junction",
+            "at": [
+              2,
+              1
+            ],
+            "name": "P"
+          },
+          {
+            "id": "J1",
+            "type": "junction",
+            "at": [
+              3,
+              1
+            ]
+          },
+          {
+            "id": "A",
+            "type": "apu",
+            "at": [
+              3,
+              0
+            ],
+            "name": "APU",
+            "name_en": "APU"
+          },
+          {
+            "id": "J2",
+            "type": "box",
+            "at": [
+              3,
+              2
+            ],
+            "name": "Filtre",
+            "name_en": "Filter"
+          },
+          {
+            "id": "Q",
+            "type": "junction",
+            "at": [
+              4,
+              2
+            ],
+            "name": "Q"
+          },
+          {
+            "id": "H",
+            "type": "engine_pump",
+            "at": [
+              5,
+              2
+            ],
+            "name": "Pompe haute pression",
+            "name_en": "High-pressure pump"
+          },
+          {
+            "id": "F",
+            "type": "box",
+            "at": [
+              5,
+              3.5
+            ],
+            "name": "Régulateur",
+            "name_en": "Fuel control unit"
+          },
+          {
+            "id": "R",
+            "type": "junction",
+            "at": [
+              3,
+              3.5
+            ],
+            "name": "R"
+          },
+          {
+            "id": "S",
+            "type": "junction",
+            "at": [
+              5,
+              4.5
+            ],
+            "name": "S"
+          },
+          {
+            "id": "I",
+            "type": "user",
+            "at": [
+              3.5,
+              4.5
+            ],
+            "name": "Injecteurs",
+            "name_en": "Nozzles"
+          }
+        ],
+        "links": [
+          {
+            "kind": "supply",
+            "path": [
+              "T",
+              "G"
+            ]
+          },
+          {
+            "kind": "fuel",
+            "path": [
+              "G",
+              "P",
+              "J1",
+              "J2",
+              "Q",
+              "H",
+              "F",
+              "S",
+              "I"
+            ]
+          },
+          {
+            "kind": "fuel",
+            "path": [
+              "J1",
+              "A"
+            ]
+          },
+          {
+            "kind": "fuel",
+            "path": [
+              "F",
+              "R",
+              "J2"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

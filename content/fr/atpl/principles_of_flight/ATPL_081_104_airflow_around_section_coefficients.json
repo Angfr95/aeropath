@@ -1,0 +1,1220 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Écoulement autour du profil et coefficients",
+    "chapter_title_en": "Airflow around the section and coefficients",
+    "learning_objective": "Le candidat saura décrire l’écoulement et les pressions autour d’un profil, expliquer sa traînée, utiliser la formule de la portance et lire la courbe CL en fonction de α.",
+    "learning_objective_en": "The candidate will be able to describe the flow and pressures around a section, explain its drag, use the lift formula and read the CL against α graph.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 4,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 4 : principes du vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-104.svg",
+      "alt": "Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.",
+      "alt_en": "Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.",
+      "title": "L’air autour d’un profil qui porte",
+      "title_en": "The air around a lifting section",
+      "subtitle": "Petit angle d’attaque, basse vitesse",
+      "subtitle_en": "Small angle of attack, low speed"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_104_C01",
+      "title": "L’air autour du profil",
+      "title_en": "The air around the section",
+      "content": "![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)\n\nUne sonde de décrochage, un dégivrage de bord d’attaque ou un volet ont tous une place précise. Elle se comprend en suivant l’air autour du profil.\n\n### Le tracé des lignes de courant\nPrenons un profil à petit angle d’attaque positif, à basse vitesse. L’air se sépare en deux près du nez.\n- **Au-dessus** de l’avant du profil, les lignes de courant se resserrent : elles **convergent**. L’air accélère et sa pression statique baisse. Vers l’arrière, elles s’écartent : elles **divergent**, l’air ralentit et la pression statique remonte.\n- **Au-dessous**, les lignes sont moins serrées : la vitesse est plus faible et la pression plus forte qu’au-dessus.\n- **Devant** le profil, l’air monte déjà vers la dépression de l’extrados : c’est l’**upwash** (déflexion vers le haut).\n- **Derrière** le bord de fuite, l’air quitte le profil vers le bas : c’est le **downwash** (déflexion vers le bas).\n\n### Le point d’arrêt\nLe **point d’arrêt** (stagnation point) est le point où l’air se partage entre extrados et intrados. La vitesse locale y est **nulle** et la pression statique y est maximale, égale à la pression totale.\n\nÀ portance nulle d’un profil symétrique, il est exactement au bord d’attaque. Quand α augmente, il **recule sous le nez**, le long de l’intrados. Quand α diminue, il revient vers le bord d’attaque. C’est pourquoi une palette de détection de décrochage se place un peu au-dessous du nez : au grand angle, le point d’arrêt passe derrière elle et l’air la soulève.\n\n### D’où vient la portance ?\nL’extrados et l’angle d’attaque **courbent** l’écoulement vers le bas. Pour suivre une trajectoire courbe, l’air doit être poussé vers l’intérieur de la courbe : la pression est donc plus faible contre l’extrados que loin au-dessus. L’air qui entre dans cette zone de basse pression accélère. Le profil dévie ainsi l’air vers le bas, et l’air pousse le profil vers le haut : pressions et troisième loi de Newton décrivent la **même** force.\n\nDeux explications répandues sont **fausses**.\n- « L’air du dessus doit rejoindre celui du dessous au bord de fuite. » Rien ne l’y oblige : il arrive même en avance.\n- « L’extrados forme un demi-venturi. » Aucune paroi ne ferme le passage au-dessus, et une plaque plane inclinée porte aussi. Le resserrement des lignes accompagne l’accélération, il ne l’impose pas de l’extérieur.\n\n**À retenir**\n- Lignes serrées : air rapide, pression statique basse ; lignes écartées : l’inverse.\n- Upwash devant, downwash derrière.\n- Quand α augmente, le point d’arrêt recule sous le nez.",
+      "content_en": "![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)\n\nA stall sensor, a leading-edge de-icer or a flap each have a precise position. It is understood by following the air around the section.\n\n### The streamline pattern\nTake a section at a small positive angle of attack, at low speed. The air divides in two near the nose.\n- **Above** the front of the section, the streamlines come closer together: they **converge**. The air accelerates and its static pressure falls. Towards the rear they move apart: they **diverge**, the air slows down and static pressure rises again.\n- **Below**, the lines are less close: velocity is lower and pressure higher than above.\n- **Ahead** of the section, the air is already rising towards the low pressure of the upper surface: this is **upwash**.\n- **Behind** the trailing edge, the air leaves the section downwards: this is **downwash**.\n\n### The stagnation point\nThe **stagnation point** is the point where the air divides between the upper and lower surfaces. The local velocity is **zero** there and the static pressure is at its maximum, equal to total pressure.\n\nAt zero lift on a symmetrical section, it is exactly at the leading edge. When α increases, it **moves back under the nose**, along the lower surface. When α decreases, it returns towards the leading edge. That is why a stall-warning vane is placed slightly below the nose: at high angle, the stagnation point passes behind it and the air lifts it.\n\n### Where does lift come from?\nThe upper surface and the angle of attack **curve** the flow downwards. To follow a curved path, the air must be pushed towards the inside of the curve: pressure is therefore lower against the upper surface than far above it. The air entering this low-pressure region accelerates. The section thus deflects the air downwards, and the air pushes the section upwards: pressures and Newton’s third law describe the **same** force.\n\nTwo widespread explanations are **wrong**.\n- “The air above has to meet the air below again at the trailing edge.” Nothing forces it to: it even arrives early.\n- “The upper surface forms half a venturi.” No wall closes the passage above, and an inclined flat plate also lifts. The narrowing of the lines goes with the acceleration, it does not impose it from outside.\n\n**Remember**\n- Lines close together: fast air, low static pressure; lines far apart: the opposite.\n- Upwash ahead, downwash behind.\n- When α increases, the stagnation point moves back under the nose.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.02.01.01",
+        "081.01.02.01.02",
+        "081.01.02.01.03",
+        "081.01.02.02.01",
+        "081.01.02.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.01.01, 081.01.02.01.02, 081.01.02.01.03, 081.01.02.02.01, 081.01.02.02.02"
+    },
+    {
+      "concept_id": "ATPL_081_104_C02",
+      "title": "Pressions, centre de poussée et foyer",
+      "title_en": "Pressures, centre of pressure and aerodynamic centre",
+      "content": "L’endroit où la portance s’applique commande l’équilibre de l’avion. Il se lit dans la répartition des pressions.\n\n### La répartition des pressions\nOn compare la pression locale à celle de l’écoulement libre. Aux angles usuels, l’**extrados est en dépression** et fournit la plus grande part de la portance. L’intrados est en légère surpression, ou en faible dépression aux petits angles.\n- **Effet de α** : quand α augmente, le **pic de dépression** de l’extrados s’accentue et **avance** vers le bord d’attaque ; les vitesses locales y augmentent. Au décrochage, l’écoulement se décolle et le pic s’effondre.\n- **Effet de la cambrure** : un profil à cambrure positive porte déjà à α = 0, car l’air va plus vite au-dessus qu’au-dessous ; sa dépression est mieux étalée vers l’arrière. Un profil symétrique à α = 0 a les mêmes pressions sur ses deux faces : sa portance est nulle.\n\n### Le centre de poussée\nLe **centre de poussée** (centre of pressure, CP) est le point de la corde où s’applique la résultante des pressions. Sur un profil à cambrure positive, il **avance** quand α augmente, jusqu’au décrochage, puis il recule. Sur un profil symétrique, il reste pratiquement fixe, vers 25 % de la corde, tant que l’écoulement est collé.\n\n### Le foyer\nLe **foyer**, ou centre aérodynamique (aerodynamic centre, AC), est le point autour duquel le **coefficient de moment ne change pas** avec α. Il est vers **25 % de la corde** en subsonique et ne se déplace pas quand α varie. On peut le voir comme le point où s’applique toute **variation** de portance : une rafale qui augmente α ajoute sa portance au foyer.\n\n| | Centre de poussée | Foyer |\n|---|---|---|\n| définition | point d’application de la résultante | point où le moment ne dépend pas de α |\n| moment autour de ce point | nul | constant, à piquer si cambrure positive |\n| quand α augmente | avance (cambrure positive) | fixe |\n\nPiège : le foyer est fixe, le centre de poussée voyage. Les échanger est l’erreur la plus fréquente de ce chapitre.\n\n**À retenir**\n- Le pic de dépression s’accentue et avance avec α.\n- CP : résultante seule ; il avance avec α sur un profil cambré.\n- AC : moment constant, vers 25 % de la corde.",
+      "content_en": "The place where lift acts governs the balance of the aeroplane. It can be read in the pressure distribution.\n\n### The pressure distribution\nLocal pressure is compared with that of the free stream. At the usual angles, the **upper surface is under suction** and supplies the greater part of the lift. The lower surface has a slight overpressure, or a weak suction at small angles.\n- **Effect of α**: when α increases, the **suction peak** of the upper surface becomes stronger and **moves forward** towards the leading edge; local velocities increase there. At the stall, the flow separates and the peak collapses.\n- **Effect of camber**: a positively cambered section already lifts at α = 0, because the air is faster above than below; its suction is spread further back. A symmetrical section at α = 0 has the same pressures on both faces: its lift is zero.\n\n### The centre of pressure\nThe **centre of pressure** (CP) is the point of the chord line where the resultant of the pressures acts. On a positively cambered section, it **moves forward** when α increases, up to the stall, and then moves back. On a symmetrical section, it remains practically fixed, near 25 % of the chord, as long as the flow is attached.\n\n### The aerodynamic centre\nThe **aerodynamic centre** (AC) is the point about which the **moment coefficient does not change** with α. It is near **25 % of the chord** in subsonic flow and does not move when α varies. It can be seen as the point where any **change** in lift acts: a gust that increases α adds its lift at the aerodynamic centre.\n\n| | Centre of pressure | Aerodynamic centre |\n|---|---|---|\n| definition | point where the resultant acts | point where the moment does not depend on α |\n| moment about this point | zero | constant, nose-down with positive camber |\n| when α increases | moves forward (positive camber) | fixed |\n\nTrap: the aerodynamic centre is fixed, the centre of pressure travels. Swapping them is the most frequent error of this chapter.\n\n**Remember**\n- The suction peak becomes stronger and moves forward with α.\n- CP: resultant alone; it moves forward with α on a cambered section.\n- AC: constant moment, near 25 % of the chord.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.02.03.01",
+        "081.01.02.04.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.03.01, 081.01.02.04.01"
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "title": "Traînée et sillage du profil",
+      "title_en": "Drag and wake of the section",
+      "content": "Du givre à peine visible peut augmenter nettement la traînée d’une aile. Pour comprendre pourquoi, il faut séparer les deux origines de la traînée d’un profil.\n\n### Deux phénomènes\n1. **Le frottement** (skin friction drag). L’air colle à la paroi, et sa viscosité freine une mince **couche limite**. Ce frottement croît avec la surface en contact avec l’air, sa rugosité et la part de couche limite turbulente. Il domine sur un corps mince où l’air reste collé.\n2. **La pression**, ou forme (form drag). Si l’air se décolle avant l’arrière, la pression n’y remonte pas : l’avant est plus poussé que l’arrière. Cette traînée croît avec la **largeur du sillage**, la zone d’air tourbillonnant laissée derrière le corps. Elle domine sur un corps mal profilé et près du décrochage.\n\nLeur somme est la **traînée de profil**. Les tourbillons d’extrémité n’existent pas en deux dimensions.\n\n### Le sillage est une perte d’énergie\nDerrière le profil, l’air du sillage va **moins vite** que l’écoulement libre. Chaque seconde, l’air a donc perdu de la quantité de mouvement (masse × vitesse) dans le sens de l’écoulement, et cette perte par seconde **est égale à la traînée**. L’énergie correspondante finit en tourbillons, puis en chaleur. C’est le moteur qui la fournit.\n\n### La formule\n**D = CD × ½ρV² × S**. En deux dimensions, S est la corde multipliée par un mètre d’envergure. Le **coefficient de traînée** CD (noté cd pour un profil) dépend :\n- de la **forme** : à même surface frontale, un cylindre traîne bien plus, souvent dix fois ou davantage, qu’un corps profilé de même épaisseur ;\n- de la **rugosité** : givre, insectes, peinture abîmée ;\n- de l’angle d’attaque.\n\nLa **surface frontale** (cross-sectional area), section vue de face, augmente la traînée elle-même : à forme égale, deux fois plus de surface frontale donne deux fois plus de traînée, sans changer CD. Agrandir un corps de 10 % dans toutes ses dimensions augmente sa surface de 21 %, car 1,1² = 1,21.\n\n### Exemple\nLa vitesse vraie augmente de 20 % à altitude constante et le CD reste le même : la traînée est multipliée par 1,20² = 1,44. Si la contamination augmente en plus le CD de 50 %, elle est multipliée par 1,44 × 1,5 = 2,16.\n\n**À retenir**\n- Deux causes en 2D : frottement et pression.\n- Profil mince : le frottement domine ; corps mal profilé : la pression.\n- Traînée = quantité de mouvement perdue par seconde dans le sillage.",
+      "content_en": "Barely visible ice can markedly increase the drag of a wing. To understand why, the two origins of the drag of a section must be separated.\n\n### Two phenomena\n1. **Skin friction drag**. Air sticks to the surface, and its viscosity slows down a thin **boundary layer**. This friction grows with the area in contact with the air, its roughness and the share of turbulent boundary layer. It dominates on a slender body where the air remains attached.\n2. **Pressure drag**, or form drag. If the air separates before the rear, the pressure does not rise again there: the front is pushed more than the rear. This drag grows with the **width of the wake**, the region of swirling air left behind the body. It dominates on a poorly streamlined body and near the stall.\n\nTheir sum is **profile drag**. Wing tip vortices do not exist in two dimensions.\n\n### The wake is a loss of energy\nBehind the section, the air of the wake moves **more slowly** than the free stream. Every second the air has therefore lost momentum (mass × velocity) in the direction of the flow, and this loss per second **is equal to the drag**. The corresponding energy ends up in eddies, then in heat. It is the engine that supplies it.\n\n### The formula\n**D = CD × ½ρV² × S**. In two dimensions, S is the chord multiplied by one metre of span. The **drag coefficient** CD (written cd for a section) depends on:\n- **shape**: for the same frontal area, a cylinder has much more drag, often ten times or more, than a streamlined body of the same thickness;\n- **roughness**: ice, insects, damaged paint;\n- angle of attack.\n\nThe **cross-sectional area** (frontal area), the section seen from the front, increases drag itself: for the same shape, twice the frontal area gives twice the drag, without changing CD. Enlarging a body by 10 % in all its dimensions increases its area by 21 %, because 1.1² = 1.21.\n\n### Example\nTrue airspeed increases by 20 % at constant altitude and CD stays the same: drag is multiplied by 1.20² = 1.44. If contamination also increases CD by 50 %, it is multiplied by 1.44 × 1.5 = 2.16.\n\n**Remember**\n- Two causes in 2D: friction and pressure.\n- Slender section: friction dominates; poorly streamlined body: pressure.\n- Drag = momentum lost per second in the wake.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.02.06.01",
+        "081.01.02.06.02",
+        "081.01.02.06.03",
+        "081.01.02.06.04",
+        "081.01.03.03.01",
+        "081.01.03.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.06.01, 081.01.02.06.02, 081.01.02.06.03, 081.01.02.06.04, 081.01.03.03.01, 081.01.03.03.02"
+    },
+    {
+      "concept_id": "ATPL_081_104_C04",
+      "title": "Les coefficients et la formule de la portance",
+      "title_en": "Coefficients and the lift formula",
+      "content": "Une maquette en soufflerie permet de prévoir le vol d’un avion de 60 tonnes. Ce passage n’est possible que grâce aux coefficients.\n\n### Pourquoi des coefficients\nUne force aérodynamique dépend à la fois de la pression dynamique, de la surface, de la forme et de l’angle d’attaque. En divisant la force par ½ρV² × S, on obtient un **nombre sans unité** qui ne garde que l’effet de la forme et de l’angle d’attaque. Il sert à comparer des ailes de tailles différentes, essayées à des vitesses différentes. Restent deux effets secondaires, la viscosité (nombre de Reynolds) et la compressibilité à grande vitesse.\n\n### La formule\n**L = CL × ½ρV² × S**, avec L en newtons, ρ en kg/m³, V (vitesse vraie) en m/s et S en m². Certains textes français écrivent Cz pour CL et Cx pour CD.\n\nPiège : coefficient et force sont deux choses. La portance peut rester constante alors que CL change, si la vitesse change aussi.\n\n### Ce qui fait varier CL\nÀ basse vitesse subsonique, CL dépend de l’**angle d’attaque** et de la **forme** du profil (cambrure, épaisseur, volets sortis). Il ne dépend directement ni de la masse, ni de l’altitude, ni de la vitesse.\n\nEn palier, l’ordre des causes est le suivant : la portance doit égaler le poids ; à une vitesse donnée, cela **exige** un certain CL ; le pilote l’obtient par l’angle d’attaque. D’où, en palier et à altitude constante, un CL proportionnel à la masse et inversement proportionnel au **carré** de la vitesse.\n\n### Exemple\nAvion de 20 000 kg, S = 60 m², ρ = 0,90 kg/m³, vitesse vraie de 120 m/s, en palier.\n- Poids : 20 000 × 9,81 = 196 200 N.\n- Pression dynamique : ½ × 0,90 × 120² = 6 480 Pa.\n- CL = 196 200 ÷ (6 480 × 60) = 0,50.\n\nSi la vitesse est donnée en nœuds, convertissez : V (m/s) = V (kt) × 0,514.\n\n**À retenir**\n- Coefficient : force divisée par ½ρV² × S, sans unité.\n- L = CL × ½ρV² × S : la vitesse compte au carré.\n- CL suit l’angle d’attaque et la forme ; en palier, moins de vitesse exige plus de CL.",
+      "content_en": "A model in a wind tunnel makes it possible to predict the flight of a 60-tonne aeroplane. This step is possible only thanks to coefficients.\n\n### Why coefficients\nAn aerodynamic force depends at the same time on dynamic pressure, area, shape and angle of attack. Dividing the force by ½ρV² × S gives a **number without a unit** that keeps only the effect of shape and angle of attack. It is used to compare wings of different sizes, tested at different speeds. Two secondary effects remain, viscosity (Reynolds number) and compressibility at high speed.\n\n### The formula\n**L = CL × ½ρV² × S**, with L in newtons, ρ in kg/m³, V (true airspeed) in m/s and S in m². Some French texts write Cz for CL and Cx for CD.\n\nTrap: a coefficient and a force are two different things. Lift can remain constant while CL changes, if speed changes as well.\n\n### What makes CL vary\nAt low subsonic speed, CL depends on the **angle of attack** and on the **shape** of the section (camber, thickness, flaps extended). It does not depend directly on mass, altitude or speed.\n\nIn level flight, the order of causes is as follows: lift must equal weight; at a given speed, this **requires** a certain CL; the pilot obtains it with the angle of attack. Hence, in level flight at constant altitude, a CL proportional to mass and inversely proportional to the **square** of speed.\n\n### Example\nAeroplane of 20,000 kg, S = 60 m², ρ = 0.90 kg/m³, true airspeed 120 m/s, in level flight.\n- Weight: 20,000 × 9.81 = 196,200 N.\n- Dynamic pressure: ½ × 0.90 × 120² = 6,480 Pa.\n- CL = 196,200 ÷ (6,480 × 60) = 0.50.\n\nIf speed is given in knots, convert it: V (m/s) = V (kt) × 0.514.\n\n**Remember**\n- Coefficient: force divided by ½ρV² × S, without a unit.\n- L = CL × ½ρV² × S: speed counts squared.\n- CL follows angle of attack and shape; in level flight, less speed requires more CL.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.03.01.01",
+        "081.01.03.02.01",
+        "081.01.03.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.01.01, 081.01.03.02.01, 081.01.03.02.05"
+    },
+    {
+      "concept_id": "ATPL_081_104_C05",
+      "title": "La courbe CL en fonction de α",
+      "title_en": "The CL against α graph",
+      "content": "Cette courbe résume le caractère d’un profil : ce qu’il porte, quand il décroche, à quel avion il convient.\n\n### Lire la courbe\nEn abscisse l’angle d’attaque, en ordonnée CL. Trois points comptent.\n- **Croisement avec l’axe horizontal** (CL = 0) : angle d’attaque de **portance nulle**.\n- **Croisement avec l’axe vertical** (α = 0) : CL à angle d’attaque nul. Il est positif si la cambrure est positive.\n- **Sommet** : **CLMAX**, coefficient de portance maximal, atteint à l’angle d’attaque critique ou de décrochage, **αCRIT**.\n\nEntre la portance nulle et le voisinage du sommet, la courbe est presque droite : CL augmente d’environ 0,1 par degré. Elle s’arrondit ensuite, car l’air commence à se décoller de l’extrados. Au-delà de αCRIT, augmenter α **diminue** CL : la portance chute et la traînée monte.\n\nαCRIT ne dépend ni de la masse ni de l’altitude : à basse vitesse et configuration données, un profil décroche au même angle d’attaque, quelle que soit la vitesse.\n\n### Effet de la cambrure\n\n| Cambrure | α de portance nulle | CL à α = 0 | CLMAX |\n|---|---|---|---|\n| positive | négatif | positif | plus grand |\n| nulle | 0° | nul | intermédiaire |\n| négative | positif | négatif | plus petit |\n\nUne cambrure positive décale la courbe vers le haut et la gauche, sans changer sa pente. À épaisseur comparable, αCRIT est un peu plus faible.\n\n### Avion lent, avion rapide\n- **Profil pour vol lent** : épais, bien cambré, grand rayon de bord d’attaque. CLMAX élevé, sommet arrondi, décrochage progressif.\n- **Profil pour vol rapide** : mince, peu cambré, nez plus pointu. CLMAX faible, atteint à un angle d’attaque plus petit, sommet plus marqué. Il lui faut des dispositifs hypersustentateurs, becs et volets, pour atterrir à vitesse raisonnable.\n\n### Passer de la courbe à la vitesse\nEn palier, à masse et altitude constantes, CL × V² est constant. Un profil donne CL = 0,3 à 2° et CL = 0,9 à 8°. Si l’avion vole à 200 kt de TAS à 2°, il vole à 8° à 200 × √(0,3 ÷ 0,9) = 115 kt.\n\nPiège : la vitesse suit la racine du rapport des **CL**, jamais le rapport des angles.\n\n**À retenir**\n- Axe horizontal : portance nulle ; axe vertical : α = 0 ; sommet : CLMAX et αCRIT.\n- Cambrure positive : courbe plus haute et portance nulle à α négatif.\n- Profil rapide : mince, CLMAX faible ; profil lent : épais, CLMAX fort.",
+      "content_en": "This curve sums up the character of a section: what it lifts, when it stalls, which aeroplane it suits.\n\n### Reading the graph\nAngle of attack on the horizontal axis, CL on the vertical axis. Three points matter.\n- **Crossing of the horizontal axis** (CL = 0): **zero-lift** angle of attack.\n- **Crossing of the vertical axis** (α = 0): CL at zero angle of attack. It is positive if the camber is positive.\n- **Peak**: **CLMAX**, maximum lift coefficient, reached at the critical or stalling angle of attack, **αCRIT**.\n\nBetween zero lift and the neighbourhood of the peak, the curve is almost straight: CL increases by about 0.1 per degree. It then rounds off, because the air begins to separate from the upper surface. Beyond αCRIT, increasing α **reduces** CL: lift drops and drag rises.\n\nαCRIT depends neither on mass nor on altitude: at low speed and in a given configuration, a section stalls at the same angle of attack, whatever the speed.\n\n### Effect of camber\n\n| Camber | Zero-lift α | CL at α = 0 | CLMAX |\n|---|---|---|---|\n| positive | negative | positive | greater |\n| zero | 0° | zero | intermediate |\n| negative | positive | negative | smaller |\n\nPositive camber shifts the curve upwards and to the left, without changing its slope. For a comparable thickness, αCRIT is slightly smaller.\n\n### Slow aeroplane, fast aeroplane\n- **Section for slow flight**: thick, well cambered, large nose radius. High CLMAX, rounded peak, progressive stall.\n- **Section for fast flight**: thin, slightly cambered, sharper nose. Low CLMAX, reached at a smaller angle of attack, more pronounced peak. It needs high-lift devices, slats and flaps, to land at a reasonable speed.\n\n### From the graph to speed\nIn level flight, at constant mass and altitude, CL × V² is constant. A section gives CL = 0.3 at 2° and CL = 0.9 at 8°. If the aeroplane flies at 200 kt TAS at 2°, it flies at 8° at 200 × √(0.3 ÷ 0.9) = 115 kt.\n\nTrap: speed follows the square root of the ratio of the **CL** values, never the ratio of the angles.\n\n**Remember**\n- Horizontal axis: zero lift; vertical axis: α = 0; peak: CLMAX and αCRIT.\n- Positive camber: higher curve and zero lift at a negative α.\n- Fast section: thin, low CLMAX; slow section: thick, high CLMAX.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.02.07.01",
+        "081.01.02.09.01",
+        "081.01.02.09.02",
+        "081.01.03.02.02",
+        "081.01.03.02.03",
+        "081.01.03.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.07.01, 081.01.02.09.01, 081.01.02.09.02, 081.01.03.02.02, 081.01.03.02.03, 081.01.03.02.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_104_C01",
+      "concept_title": "L’air autour du profil",
+      "level": 2,
+      "question": "À basse vitesse, au-dessus de l’avant d’un profil qui porte, l’air est plus rapide que loin devant lui. Laquelle de ces explications est exacte ?",
+      "question_en": "At low speed, above the front of a lifting aerofoil section, the air is faster than far ahead of it. Which of these explanations is correct?",
+      "options": [
+        "L’extrados et l’air calme au-dessus forment les parois d’un venturi",
+        "L’air dévié par l’intrados remonte et pousse celui de l’extrados",
+        "L’air du dessus doit rejoindre celui du dessous au bord de fuite",
+        "L’écoulement courbé crée une dépression, vers laquelle l’air accélère"
+      ],
+      "options_en": [
+        "The upper surface and the still air above form the walls of a venturi",
+        "The air deflected by the lower surface rises and pushes that of the upper surface",
+        "The air above has to meet the air below again at the trailing edge",
+        "The curved flow creates low pressure, towards which the air accelerates"
+      ],
+      "correct_answer": "L’écoulement courbé crée une dépression, vers laquelle l’air accélère",
+      "explanation": "L’air qui contourne le profil suit une trajectoire courbe : la pression est plus faible du côté intérieur, contre l’extrados, et l’air accélère vers cette dépression. Les lignes de courant se resserrent en conséquence. Rien n’oblige les particules à se retrouver au bord de fuite : celles du dessus arrivent en avance. Aucune paroi ne ferme le passage comme dans un venturi, et une plaque plane inclinée porte aussi.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The air going round the section follows a curved path: pressure is lower on the inside, against the upper surface, and the air accelerates towards this low pressure. The streamlines come closer together as a result. Nothing forces the particles to meet again at the trailing edge: those above arrive early. No wall closes the passage as in a venturi, and an inclined flat plate also lifts.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.01.02",
+        "081.01.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.01.02, 081.01.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C01",
+      "concept_title": "L’air autour du profil",
+      "level": 1,
+      "question": "Un profil produit une portance vers le haut. Au voisinage du profil, par rapport à l’écoulement libre, l’air est dévié :",
+      "question_en": "An aerofoil section produces upward lift. In the vicinity of the section, relative to the free stream, the air is deflected:",
+      "options": [
+        "vers le haut devant, vers le bas derrière",
+        "vers le bas devant, vers le haut derrière",
+        "vers le haut devant et derrière",
+        "vers le bas devant et derrière"
+      ],
+      "options_en": [
+        "upwards ahead, downwards behind",
+        "downwards ahead, upwards behind",
+        "upwards both ahead and behind",
+        "downwards both ahead and behind"
+      ],
+      "correct_answer": "vers le haut devant, vers le bas derrière",
+      "explanation": "Devant le profil, l’air est attiré vers la dépression de l’extrados : il monte, c’est l’upwash. Derrière le bord de fuite, il part vers le bas, c’est le downwash : le profil a dévié l’air vers le bas et reçoit en réaction une force vers le haut. L’ordre inverse serait celui d’un profil qui déporte. Une déviation vers le bas dès l’avant oublie que l’air réagit avant d’atteindre le profil.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Ahead of the section, the air is drawn towards the low pressure of the upper surface: it rises, this is upwash. Behind the trailing edge it leaves downwards, this is downwash: the section has deflected the air downwards and in reaction receives an upward force. The reverse order would be that of a section producing a download. A downward deflection from the front forgets that the air reacts before reaching the section.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.01.03",
+        "081.01.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.01.03, 081.01.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C01",
+      "concept_title": "L’air autour du profil",
+      "level": 2,
+      "question": "L’angle d’attaque d’un profil passe de 2° à 10°, sans décrochage. Le point d’arrêt :",
+      "question_en": "The angle of attack of a section goes from 2° to 10°, without stalling. The stagnation point:",
+      "options": [
+        "recule le long de l’intrados, et la pression statique y devient minimale",
+        "recule le long de l’intrados, et la vitesse locale y reste nulle",
+        "recule le long de l’extrados, et la pression statique y devient minimale",
+        "recule le long de l’extrados, et la vitesse locale y reste nulle"
+      ],
+      "options_en": [
+        "moves back along the lower surface, and the static pressure there becomes lowest",
+        "moves back along the lower surface, and the local velocity there remains zero",
+        "moves back along the upper surface, and the static pressure there becomes lowest",
+        "moves back along the upper surface, and the local velocity there remains zero"
+      ],
+      "correct_answer": "recule le long de l’intrados, et la vitesse locale y reste nulle",
+      "explanation": "Le point d’arrêt est l’endroit où l’air se partage entre les deux faces ; il s’y immobilise et la pression statique y est maximale, égale à la pression totale. Quand α augmente, le nez se relève face à l’air, qui aborde le profil par-dessous : ce point recule sous le nez. L’endroit de pression minimale est le pic de dépression, sur l’extrados.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The stagnation point is where the air divides between the two faces; it comes to rest there and static pressure is at its maximum, equal to total pressure. When α increases, the nose rises relative to the air, which meets the section from below: this point moves back under the nose. The place of lowest pressure is the suction peak, on the upper surface.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.02.01",
+        "081.01.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.02.01, 081.01.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C02",
+      "concept_title": "Pressions, centre de poussée et foyer",
+      "level": 2,
+      "question": "L’angle d’attaque d’un profil augmente tout en restant inférieur à αCRIT. Sur l’extrados, le pic de dépression :",
+      "question_en": "The angle of attack of a section increases while remaining below αCRIT. On the upper surface, the suction peak:",
+      "options": [
+        "garde sa valeur et passe sous le nez du profil",
+        "s’étale vers le bord de fuite, sans s’accentuer",
+        "s’accentue et avance vers le bord d’attaque",
+        "s’affaiblit, tandis que la surpression d’intrados augmente"
+      ],
+      "options_en": [
+        "keeps its value and passes under the nose of the section",
+        "spreads towards the trailing edge, without strengthening",
+        "becomes stronger and moves towards the leading edge",
+        "becomes weaker, while the lower-surface overpressure increases"
+      ],
+      "correct_answer": "s’accentue et avance vers le bord d’attaque",
+      "explanation": "À plus grand angle d’attaque, l’air contourne le nez plus vite et plus tôt : la dépression maximale augmente et se rapproche du bord d’attaque. La portance croît donc, et sur un profil cambré le centre de poussée avance. Un pic qui s’affaiblit décrit ce qui se passe au-delà de αCRIT, quand l’écoulement se décolle. Une dépression mieux étalée vers l’arrière est l’effet de la cambrure. C’est le point d’arrêt, et non le pic, qui passe sous le nez.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "At a greater angle of attack, the air goes round the nose faster and earlier: the maximum suction increases and comes closer to the leading edge. Lift therefore grows, and on a cambered section the centre of pressure moves forward. A weakening peak describes what happens beyond αCRIT, when the flow separates. Suction spread further back is the effect of camber. It is the stagnation point, not the peak, that passes under the nose.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C02",
+      "concept_title": "Pressions, centre de poussée et foyer",
+      "level": 2,
+      "question": "En subsonique, l’angle d’attaque d’un profil à cambrure positive augmente, loin du décrochage. Comment se comportent le centre de poussée (CP) et le foyer (AC) ?",
+      "question_en": "In subsonic flow, the angle of attack of a positively cambered section increases, far from the stall. How do the centre of pressure (CP) and the aerodynamic centre (AC) behave?",
+      "options": [
+        "Le CP reste fixe et l’AC avance",
+        "Le CP recule et l’AC reste fixe",
+        "Le CP avance et l’AC reste fixe",
+        "Le CP et l’AC avancent ensemble"
+      ],
+      "options_en": [
+        "The CP remains fixed and the AC moves forward",
+        "The CP moves back and the AC remains fixed",
+        "The CP moves forward and the AC remains fixed",
+        "The CP and the AC move forward together"
+      ],
+      "correct_answer": "Le CP avance et l’AC reste fixe",
+      "explanation": "Le CP est le point où s’applique la résultante : quand le pic de dépression s’accentue vers l’avant, il avance. L’AC est par définition le point autour duquel le coefficient de moment ne varie pas avec l’angle d’attaque ; il reste vers 25 % de la corde. Rendre le CP fixe revient à échanger les deux notions, ou à penser au profil symétrique. Les faire avancer ensemble oublie que l’AC ne dépend pas de l’angle d’attaque. Le CP recule après le décrochage.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The CP is the point where the resultant acts: as the suction peak strengthens towards the front, it moves forward. The AC is by definition the point about which the moment coefficient does not vary with angle of attack; it stays near 25 % of the chord. Making the CP fixed amounts to swapping the two notions, or thinking of a symmetrical section. Making them move forward together forgets that the AC does not depend on angle of attack. The CP moves back after the stall.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "concept_title": "Traînée et sillage du profil",
+      "level": 1,
+      "question": "Un profil mince est placé à petit angle d’attaque dans un écoulement bidimensionnel lent et entièrement collé. L’essentiel de sa traînée vient :",
+      "question_en": "A thin aerofoil section is at a small angle of attack in a slow, fully attached two-dimensional flow. Most of its drag comes from:",
+      "options": [
+        "de la compression de l’air devant le nez",
+        "de la différence de pression entre avant et arrière",
+        "du frottement de l’air dans la couche limite",
+        "des tourbillons formés aux extrémités"
+      ],
+      "options_en": [
+        "the compression of the air ahead of the nose",
+        "the pressure difference between front and rear",
+        "the friction of the air in the boundary layer",
+        "the vortices formed at the tips"
+      ],
+      "correct_answer": "du frottement de l’air dans la couche limite",
+      "explanation": "La traînée d’un profil a deux origines, frottement et pression. Quand l’air reste collé, la pression remonte presque entièrement vers l’arrière et le sillage est mince : le frottement domine. La part de pression prend le dessus avec le décollement. Les tourbillons d’extrémité supposent une aile d’envergure finie, donc trois dimensions ; la compression compte à grande vitesse.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The drag of a section has two origins, friction and pressure. When the air stays attached, pressure rises again almost fully towards the rear and the wake is thin: friction dominates. The pressure part takes over with separation. Tip vortices require a wing of finite span, hence three dimensions; compression matters at high speed.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.06.01",
+        "081.01.02.06.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.06.01, 081.01.02.06.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "concept_title": "Traînée et sillage du profil",
+      "level": 2,
+      "question": "Un mât cylindrique et un mât profilé ont la même épaisseur vue de face. À la même vitesse, le cylindre a une traînée bien plus forte, surtout parce que :",
+      "question_en": "A cylindrical strut and a streamlined strut have the same thickness seen from the front. At the same speed, the cylinder has much more drag, mainly because:",
+      "options": [
+        "sa surface en contact avec l’air est plus grande",
+        "son sillage est plus large et la pression y devient forte",
+        "sa couche limite frotte sur une plus grande longueur",
+        "son sillage est plus large et la pression y reste basse"
+      ],
+      "options_en": [
+        "its area in contact with the air is greater",
+        "its wake is wider and the pressure in it becomes high",
+        "its boundary layer rubs over a greater length",
+        "its wake is wider and the pressure in it remains low"
+      ],
+      "correct_answer": "son sillage est plus large et la pression y reste basse",
+      "explanation": "L’air se décolle tôt des flancs du cylindre : à l’arrière, la pression ne remonte pas, et l’avant est plus poussé que l’arrière. C’est la traînée de pression. Une forte pression à l’arrière pousserait au contraire le mât vers l’avant. Le mât profilé a plus de surface mouillée et une couche limite plus longue, donc plus de frottement, mais il évite le large sillage.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The air separates early from the sides of the cylinder: at the rear, the pressure does not rise again, and the front is pushed more than the rear. This is pressure drag. A high pressure at the rear would on the contrary push the strut forwards. The streamlined strut has more wetted area and a longer boundary layer, hence more friction, but it avoids the wide wake.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.06.03",
+        "081.01.03.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.06.03, 081.01.03.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "concept_title": "Traînée et sillage du profil",
+      "level": 2,
+      "question": "En soufflerie, l’air du sillage d’un profil est plus lent que l’écoulement libre. La quantité de mouvement que l’air perd ainsi chaque seconde, dans le sens de l’écoulement, est égale à :",
+      "question_en": "In a wind tunnel, the air in the wake of a section is slower than the free stream. The momentum that the air thus loses every second, in the direction of the flow, is equal to:",
+      "options": [
+        "la portance du profil",
+        "la traînée du profil",
+        "la puissance dissipée par le profil",
+        "la résultante aérodynamique du profil"
+      ],
+      "options_en": [
+        "the lift of the section",
+        "the drag of the section",
+        "the power dissipated by the section",
+        "the aerodynamic resultant of the section"
+      ],
+      "correct_answer": "la traînée du profil",
+      "explanation": "Le frottement et le décollement ralentissent l’air : le sillage est en retard sur l’écoulement libre. Une perte de quantité de mouvement par seconde dans le sens de l’écoulement est une force dans cette direction : c’est la traînée. La portance correspond à la déviation de l’air vers le bas, perpendiculairement, et la résultante réunit les deux. La puissance dissipée est la traînée multipliée par la vitesse : elle s’exprime en watts, non en newtons.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Friction and separation slow the air down: the wake lags behind the free stream. A loss of momentum per second in the direction of the flow is a force in that direction: it is drag. Lift corresponds to the deflection of the air downwards, at right angles, and the resultant combines the two. The power dissipated is drag multiplied by velocity: it is expressed in watts, not in newtons.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.06.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.06.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "concept_title": "Traînée et sillage du profil",
+      "level": 3,
+      "question": "La vitesse vraie d’un avion est multipliée par 1,5 à altitude constante. En même temps, la rugosité due à la contamination multiplie par 1,25 le coefficient de traînée de son profil d’aile. La traînée de ce profil est multipliée par environ :",
+      "question_en": "The true airspeed of an aeroplane is multiplied by 1.5 at constant altitude. At the same time, roughness due to contamination multiplies the drag coefficient of its wing section by 1.25. The drag of this section is multiplied by about:",
+      "options": [
+        "2,8",
+        "1,9",
+        "2,3",
+        "3,5"
+      ],
+      "options_en": [
+        "2.8",
+        "1.9",
+        "2.3",
+        "3.5"
+      ],
+      "correct_answer": "2,8",
+      "explanation": "D = CD × ½ρV² × S : la vitesse compte au carré et le coefficient à la puissance un. 1,5² × 1,25 = 2,25 × 1,25 = 2,8. Oublier la rugosité donne 2,3. Oublier le carré de la vitesse donne 1,5 × 1,25 = 1,9. Élever aussi le coefficient au carré conduit à 3,5.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "D = CD × ½ρV² × S: speed counts squared and the coefficient to the power of one. 1.5² × 1.25 = 2.25 × 1.25 = 2.8. Forgetting roughness gives 2.3. Forgetting the square of speed gives 1.5 × 1.25 = 1.9. Squaring the coefficient as well leads to 3.5.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.03.01",
+        "081.01.03.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.03.01, 081.01.03.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1.5**2*1.25",
+        "value": 2.8,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_081_104_C04",
+      "concept_title": "Les coefficients et la formule de la portance",
+      "level": 3,
+      "question": "Un avion de 60 000 kg, de surface alaire 120 m², vole en palier au niveau de la mer (ρ = 1,225 kg/m³) à une TAS de 150 kt. Avec g = 9,81 m/s² et 1 kt = 0,514 m/s, son coefficient de portance est proche de :",
+      "question_en": "An aeroplane of 60,000 kg, with a wing area of 120 m², is in level flight at sea level (ρ = 1.225 kg/m³) at a TAS of 150 kt. With g = 9.81 m/s² and 1 kt = 0.514 m/s, its lift coefficient is close to:",
+      "options": [
+        "0,14",
+        "1,35",
+        "0,67",
+        "0,36"
+      ],
+      "options_en": [
+        "0.14",
+        "1.35",
+        "0.67",
+        "0.36"
+      ],
+      "correct_answer": "1,35",
+      "explanation": "Poids : 60 000 × 9,81 = 588 600 N. Vitesse : 150 × 0,514 = 77,1 m/s ; pression dynamique : ½ × 1,225 × 77,1² = 3 641 Pa. CL = 588 600 ÷ (3 641 × 120) = 1,35. Oublier le facteur ½ donne 0,67. Garder la vitesse en nœuds donne 0,36. Prendre la masse à la place du poids conduit à 0,14.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Weight: 60,000 × 9.81 = 588,600 N. Speed: 150 × 0.514 = 77.1 m/s; dynamic pressure: ½ × 1.225 × 77.1² = 3,641 Pa. CL = 588,600 ÷ (3,641 × 120) = 1.35. Forgetting the factor ½ gives 0.67. Keeping the speed in knots gives 0.36. Using mass instead of weight leads to 0.14.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "60000*9.81/(0.5*1.225*(150*0.514)**2*120)",
+        "value": 1.35,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_081_104_C04",
+      "concept_title": "Les coefficients et la formule de la portance",
+      "level": 2,
+      "question": "Un avion vole en palier à masse, altitude et configuration constantes. Sa TAS diminue de 20 %. Pour garder le palier, le coefficient de portance doit augmenter d’environ :",
+      "question_en": "An aeroplane is in level flight at constant mass, altitude and configuration. Its TAS decreases by 20 %. To maintain level flight, the lift coefficient must increase by about:",
+      "options": [
+        "56 %",
+        "25 %",
+        "20 %",
+        "44 %"
+      ],
+      "options_en": [
+        "56 %",
+        "25 %",
+        "20 %",
+        "44 %"
+      ],
+      "correct_answer": "56 %",
+      "explanation": "La portance doit rester égale au poids, donc CL × V² est constant : 1 ÷ 0,80² = 1,56, soit 56 % de plus, obtenus par un angle d’attaque plus grand. Raisonner avec 1,20² donne 44 %. Oublier le carré donne 1 ÷ 0,80 = 1,25, soit 25 %. Une simple compensation de 20 % ignore à la fois le carré et le rapport.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Lift must remain equal to weight, so CL × V² is constant: 1 ÷ 0.80² = 1.56, that is 56 % more, obtained with a greater angle of attack. Reasoning with 1.20² gives 44 %. Forgetting the square gives 1 ÷ 0.80 = 1.25, that is 25 %. A simple compensation of 20 % ignores both the square and the ratio.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.02.05",
+        "081.01.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.02.05, 081.01.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1/0.8**2-1)*100",
+        "value": 56,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_104_C04",
+      "concept_title": "Les coefficients et la formule de la portance",
+      "level": 1,
+      "question": "Quel est l’intérêt principal d’exprimer la portance d’une aile par un coefficient plutôt que par une force ?",
+      "question_en": "What is the main benefit of expressing the lift of a wing as a coefficient rather than as a force?",
+      "options": [
+        "Obtenir une valeur en newtons valable pour toute masse et toute altitude",
+        "Rendre la portance indépendante de la forme et de l’angle d’attaque",
+        "Comparer des formes sans dépendre de la taille ni de la pression dynamique",
+        "Corriger la portance des erreurs de l’anémomètre et de l’altimètre"
+      ],
+      "options_en": [
+        "Obtaining a value in newtons valid for any mass and any altitude",
+        "Making lift independent of shape and angle of attack",
+        "Comparing shapes without depending on size or dynamic pressure",
+        "Correcting lift for the errors of the airspeed indicator and altimeter"
+      ],
+      "correct_answer": "Comparer des formes sans dépendre de la taille ni de la pression dynamique",
+      "explanation": "Le coefficient est la force divisée par ½ρV² × S : l’effet de la vitesse, de la masse volumique et de la surface disparaît, et il reste celui de la forme et de l’angle d’attaque. Un essai de maquette s’applique alors à l’avion réel. Il n’a pas d’unité, donc pas de newtons ; et loin d’effacer la forme et l’angle d’attaque, il les met en évidence.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "The coefficient is the force divided by ½ρV² × S: the effect of speed, density and area disappears, and that of shape and angle of attack remains. A test on a model then applies to the real aeroplane. It has no unit, hence no newtons; and far from removing shape and angle of attack, it brings them out.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C05",
+      "concept_title": "La courbe CL en fonction de α",
+      "level": 2,
+      "question": "Se reporter à l’annexe. Pour ce profil, l’angle d’attaque de portance nulle et l’angle d’attaque critique (αCRIT) sont respectivement de :\n\n![Annexe : coefficient de portance d’un profil en fonction de l’angle d’attaque](/illustrations/quiz-pro-081-104-f1.svg)",
+      "question_en": "Refer to the appendix. For this section, the zero-lift angle of attack and the critical angle of attack (αCRIT) are respectively:\n\n![Appendix: lift coefficient of an aerofoil section against angle of attack](/illustrations/en/quiz-pro-081-104-f1.svg)",
+      "options": [
+        "0° et 16°",
+        "−4° et 20°",
+        "0° et 20°",
+        "−4° et 16°"
+      ],
+      "options_en": [
+        "0° and 16°",
+        "−4° and 20°",
+        "0° and 20°",
+        "−4° and 16°"
+      ],
+      "correct_answer": "−4° et 16°",
+      "explanation": "La portance est nulle là où la courbe coupe l’axe horizontal, CL = 0 : à −4°. À α = 0, le profil a déjà un CL de 0,4, signe d’une cambrure positive ; répondre 0° confond les deux axes. αCRIT est l’angle du sommet de la courbe, 16°, où CL atteint 1,6. À 20°, la courbe s’arrête, mais le profil a déjà décroché.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Lift is zero where the curve crosses the horizontal axis, CL = 0: at −4°. At α = 0 the section already has a CL of 0.4, a sign of positive camber; answering 0° confuses the two axes. αCRIT is the angle at the peak of the curve, 16°, where CL reaches 1.6. At 20° the curve ends, but the section has already stalled.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.09.02",
+        "081.01.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.09.02, 081.01.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C05",
+      "concept_title": "La courbe CL en fonction de α",
+      "level": 3,
+      "question": "Se reporter à l’annexe, qui s’applique à l’aile d’un avion en palier. Masse, altitude et configuration sont constantes. L’angle d’attaque est de 2° à une TAS de 180 kt. À quelle TAS sera-t-il de 8° ?\n\n![Annexe : coefficient de portance d’un profil en fonction de l’angle d’attaque](/illustrations/quiz-pro-081-104-f1.svg)",
+      "question_en": "Refer to the appendix, which applies to the wing of an aeroplane in level flight. Mass, altitude and configuration are constant. The angle of attack is 2° at a TAS of 180 kt. At what TAS will it be 8°?\n\n![Appendix: lift coefficient of an aerofoil section against angle of attack](/illustrations/en/quiz-pro-081-104-f1.svg)",
+      "options": [
+        "127 kt",
+        "90 kt",
+        "104 kt",
+        "45 kt"
+      ],
+      "options_en": [
+        "127 kt",
+        "90 kt",
+        "104 kt",
+        "45 kt"
+      ],
+      "correct_answer": "127 kt",
+      "explanation": "Lecture : CL = 0,6 à 2° et 1,2 à 8°. En palier, CL × V² est constant : V = 180 × √(0,6 ÷ 1,2) = 127 kt. Oublier la racine donne 90 kt. Utiliser le rapport des angles, 2 ÷ 8, au lieu de celui des CL donne 45 kt, ou 90 kt avec la racine. Lire CL = 0,4, valeur à 0°, au lieu de 0,6 conduit à 104 kt.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Reading: CL = 0.6 at 2° and 1.2 at 8°. In level flight, CL × V² is constant: V = 180 × √(0.6 ÷ 1.2) = 127 kt. Forgetting the square root gives 90 kt. Using the ratio of the angles, 2 ÷ 8, instead of that of the CL values gives 45 kt, or 90 kt with the square root. Reading CL = 0.4, the value at 0°, instead of 0.6 leads to 104 kt.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.07.01",
+        "081.01.02.09.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.07.01, 081.01.02.09.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "180*sqrt(0.6/1.2)",
+        "value": 127,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_104_C05",
+      "concept_title": "La courbe CL en fonction de α",
+      "level": 2,
+      "question": "Se reporter à l’annexe. L’un des quatre profils a une cambrure négative ; un autre est mince et peu cambré, conçu pour le vol rapide. Leurs courbes sont, dans cet ordre :\n\n![Annexe : coefficient de portance de quatre profils en fonction de l’angle d’attaque](/illustrations/quiz-pro-081-104-f2.svg)",
+      "question_en": "Refer to the appendix. One of the four sections has negative camber; another is thin with little camber, designed for fast flight. Their curves are, in that order:\n\n![Appendix: lift coefficient of four aerofoil sections against angle of attack](/illustrations/en/quiz-pro-081-104-f2.svg)",
+      "options": [
+        "1 et 2",
+        "1 et 3",
+        "4 et 3",
+        "4 et 2"
+      ],
+      "options_en": [
+        "1 and 2",
+        "1 and 3",
+        "4 and 3",
+        "4 and 2"
+      ],
+      "correct_answer": "4 et 2",
+      "explanation": "Une cambrure négative déplace la portance nulle vers un angle d’attaque positif : c’est la courbe 4, nulle à +3°. La courbe 1, nulle à −4°, est celle d’un profil épais à cambrure positive, pour vol lent. Le profil mince décroche tôt, avec un CLMAX faible : c’est la courbe 2, dont le sommet est vers 10°. La courbe 3 passe par l’origine : profil symétrique.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "Negative camber moves zero lift to a positive angle of attack: this is curve 4, zero at +3°. Curve 1, zero at −4°, is that of a thick, positively cambered section for slow flight. The thin section stalls early, with a low CLMAX: this is curve 2, whose peak is near 10°. Curve 3 passes through the origin: symmetrical section.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.02.02",
+        "081.01.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.02.02, 081.01.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C05",
+      "concept_title": "La courbe CL en fonction de α",
+      "level": 1,
+      "question": "La TAS et l’altitude d’un avion restent constantes. Son angle d’attaque passe de αCRIT à une valeur supérieure de 3°. La portance :",
+      "question_en": "The TAS and altitude of an aeroplane remain constant. Its angle of attack goes from αCRIT to a value 3° greater. Lift:",
+      "options": [
+        "diminue, car l’air se décolle de l’extrados",
+        "diminue, car la pression dynamique baisse avec α",
+        "reste la même, car CL garde sa valeur maximale",
+        "augmente, car CL croît d’environ 0,1 par degré"
+      ],
+      "options_en": [
+        "decreases, because the air separates from the upper surface",
+        "decreases, because dynamic pressure falls with α",
+        "stays the same, because CL keeps its maximum value",
+        "increases, because CL grows by about 0.1 per degree"
+      ],
+      "correct_answer": "diminue, car l’air se décolle de l’extrados",
+      "explanation": "αCRIT est l’angle du sommet de la courbe CL–α. Au-delà, le décollement gagne l’extrados, la dépression s’effondre et CL baisse, donc la portance aussi. La pression dynamique ne dépend que de la masse volumique et de la vitesse, ici constantes. La hausse de 0,1 par degré ne vaut que dans la partie droite de la courbe, et CLMAX n’est atteint qu’à un seul angle.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "αCRIT is the angle at the peak of the CL–α curve. Beyond it, separation spreads over the upper surface, the suction collapses and CL falls, and so does lift. Dynamic pressure depends only on density and speed, constant here. The increase of 0.1 per degree applies only to the straight part of the curve, and CLMAX is reached at one angle only.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.02.07.01",
+        "081.01.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.02.07.01, 081.01.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_104_C03",
+      "concept_title": "Traînée et sillage du profil",
+      "level": 2,
+      "question": "Un réservoir externe est remplacé par un autre de même forme, dont la longueur, la largeur et la hauteur sont doublées. La vitesse, l’altitude et le CD, rapporté à la surface frontale, ne changent pas. La traînée du réservoir est multipliée par :",
+      "question_en": "An external tank is replaced by another of the same shape, whose length, width and height are doubled. Speed, altitude and the CD, based on frontal area, do not change. The drag of the tank is multiplied by:",
+      "options": [
+        "8",
+        "4",
+        "2",
+        "16"
+      ],
+      "options_en": [
+        "8",
+        "4",
+        "2",
+        "16"
+      ],
+      "correct_answer": "4",
+      "explanation": "D = CD × ½ρV² × S, et seule la surface frontale S change : largeur et hauteur doublées donnent 2 × 2 = 4 fois plus de surface, donc quatre fois plus de traînée. Répondre 2 confond une longueur et une surface. Répondre 8 utilise le volume. Élever encore la surface au carré donne 16.\n\n![Profil incliné entouré de lignes de courant, serrées au-dessus de l’avant, avec le point d’arrêt et un sillage mince.](/illustrations/pro-081-104.svg)",
+      "explanation_en": "D = CD × ½ρV² × S, and only the frontal area S changes: doubled width and height give 2 × 2 = 4 times the area, hence four times the drag. Answering 2 confuses a length with an area. Answering 8 uses the volume. Squaring the area again gives 16.\n\n![Inclined section surrounded by streamlines, close together above the front, with the stagnation point and a thin wake.](/illustrations/en/pro-081-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.03.03.02",
+        "081.01.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.03.03.02, 081.01.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "2*2",
+        "value": 4,
+        "tol": 0.1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-104-f1.svg",
+      "alt": "Annexe : coefficient de portance d’un profil en fonction de l’angle d’attaque",
+      "alt_en": "Appendix: lift coefficient of an aerofoil section against angle of attack",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Angle d’attaque α (degrés)",
+          "label_en": "Angle of attack α (degrees)",
+          "min": -8,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "label": "Coefficient de portance CL",
+          "label_en": "Lift coefficient CL",
+          "min": -0.4,
+          "max": 1.8,
+          "step": 0.2
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                -6,
+                -0.2
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                0.2
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                2,
+                0.6
+              ],
+              [
+                4,
+                0.8
+              ],
+              [
+                6,
+                1.0
+              ],
+              [
+                8,
+                1.2
+              ],
+              [
+                10,
+                1.37
+              ],
+              [
+                12,
+                1.49
+              ],
+              [
+                14,
+                1.57
+              ],
+              [
+                16,
+                1.6
+              ],
+              [
+                18,
+                1.54
+              ],
+              [
+                20,
+                1.38
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-081-104-f2.svg",
+      "alt": "Annexe : coefficient de portance de quatre profils en fonction de l’angle d’attaque",
+      "alt_en": "Appendix: lift coefficient of four aerofoil sections against angle of attack",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Angle d’attaque α (degrés)",
+          "label_en": "Angle of attack α (degrees)",
+          "min": -8,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "label": "Coefficient de portance CL",
+          "label_en": "Lift coefficient CL",
+          "min": -0.6,
+          "max": 1.8,
+          "step": 0.2
+        },
+        "curves": [
+          {
+            "label": "Courbe 1",
+            "label_en": "Curve 1",
+            "pts": [
+              [
+                -6,
+                -0.2
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -2,
+                0.2
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                2,
+                0.6
+              ],
+              [
+                4,
+                0.8
+              ],
+              [
+                6,
+                1.0
+              ],
+              [
+                8,
+                1.2
+              ],
+              [
+                10,
+                1.4
+              ],
+              [
+                12,
+                1.55
+              ],
+              [
+                14,
+                1.64
+              ],
+              [
+                15.5,
+                1.66
+              ],
+              [
+                17,
+                1.62
+              ],
+              [
+                19,
+                1.48
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 2",
+            "label_en": "Curve 2",
+            "pts": [
+              [
+                -6,
+                -0.5
+              ],
+              [
+                -4,
+                -0.3
+              ],
+              [
+                -2,
+                -0.1
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                0,
+                0.1
+              ],
+              [
+                2,
+                0.3
+              ],
+              [
+                4,
+                0.5
+              ],
+              [
+                6,
+                0.7
+              ],
+              [
+                8,
+                0.89
+              ],
+              [
+                9.5,
+                1.0
+              ],
+              [
+                10.5,
+                1.02
+              ],
+              [
+                11.5,
+                0.97
+              ],
+              [
+                13,
+                0.82
+              ],
+              [
+                14,
+                0.72
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 3",
+            "label_en": "Curve 3",
+            "pts": [
+              [
+                -5,
+                -0.5
+              ],
+              [
+                -3,
+                -0.3
+              ],
+              [
+                -1,
+                -0.1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0.2
+              ],
+              [
+                4,
+                0.4
+              ],
+              [
+                6,
+                0.6
+              ],
+              [
+                8,
+                0.8
+              ],
+              [
+                10,
+                1.0
+              ],
+              [
+                12,
+                1.19
+              ],
+              [
+                14,
+                1.32
+              ],
+              [
+                16,
+                1.38
+              ],
+              [
+                17.5,
+                1.35
+              ],
+              [
+                19,
+                1.24
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 4",
+            "label_en": "Curve 4",
+            "pts": [
+              [
+                -2,
+                -0.5
+              ],
+              [
+                0,
+                -0.3
+              ],
+              [
+                2,
+                -0.1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0.1
+              ],
+              [
+                6,
+                0.3
+              ],
+              [
+                8,
+                0.5
+              ],
+              [
+                10,
+                0.7
+              ],
+              [
+                12,
+                0.88
+              ],
+              [
+                14,
+                1.02
+              ],
+              [
+                16,
+                1.1
+              ],
+              [
+                18,
+                1.12
+              ],
+              [
+                19,
+                1.1
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

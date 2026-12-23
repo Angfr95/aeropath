@@ -3,12 +3,11 @@
     "module_id": "LAPL_AC_006",
     "program": "LAPL",
     "subject": "Aircraft General",
-    "chapter_title": "Performances (décollage, atterrissage, masse et centrage)",
-    "chapter_title_en": "Performance (Takeoff, Landing, Mass and Balance)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : les conditions du jour; masse et équilibre; exemple de décision.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: conditions on the day; mass and balance; a decision example.",
+    "chapter_title": "Performances : décider avant de décoller",
+    "chapter_title_en": "Performance: deciding before take-off",
+    "learning_objective": "Décider si un décollage ou une escale est possible avec la masse, les conditions et la piste du jour, et trouver la mesure qui le rend possible.",
+    "learning_objective_en": "Decide whether a take-off or a stopover is possible with the mass, the conditions and the runway of the day, and find the measure that makes it possible.",
     "difficulty": "advanced",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_AC_001",
       "PPL_AC_002"
@@ -17,13 +16,38 @@
       "LAPL",
       "aircraft_general"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 10 : masse et centrage",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "title": "FAA — Aeronautical Information Manual (notions générales)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -32,53 +56,70 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-ac-006.svg",
-      "alt": "Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol."
+      "alt": "Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.",
+      "alt_en": "Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.",
+      "title": "Du manuel de vol à la décision",
+      "title_en": "From the flight manual to the decision",
+      "subtitle": "460 m au manuel peuvent ne pas tenir dans 700 m.",
+      "subtitle_en": "460 m in the manual may not fit within 700 m."
     },
-    "exam_subject": "aircraft_general",
+    "exam_subject": "flight_performance_planning",
     "coverage_status": "partial",
+    "teaching_order": 13,
     "derived_from": "PPL_AC_006",
     "quiz_format": "chapter_practice",
-    "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
   },
   "concepts": [
     {
       "concept_id": "LAPL_AC_006_C01",
       "title": "Les conditions du jour",
-      "title_en": "Conditions on the day",
-      "content": "![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)\n\nLes performances publiées dépendent d'hypothèses : masse, température, altitude-pression, vent, pente et état de piste. Une distance de roulement n'est pas une distance de franchissement d'obstacle. Sur un terrain chaud et élevé, la faible densité de l'air dégrade généralement le décollage et la montée. Il faut utiliser les tableaux correspondant à l'avion et à la configuration réelle.",
-      "content_en": "![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)\n\nPublished performance depends on assumptions: mass, temperature, pressure altitude, wind, slope and runway condition. Ground roll distance is not obstacle-clearance distance. At a hot, high aerodrome, low air density generally degrades take-off and climb. Use the tables for the actual aircraft and configuration.",
+      "title_en": "The conditions of the day",
+      "content": "![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)\n\nUne piste suffisante hier peut être trop courte aujourd’hui. Avant chaque départ, on relève les conditions du jour et le **sens** de leur effet.\n\n| Condition | Décollage | Atterrissage |\n|---|---|---|\n| QNH en baisse ou température en hausse | plus long | plus long |\n| Vent arrière | plus long | plus long |\n| Vent de face | plus court | plus court |\n| Pente montante | plus long | plus court |\n| Pente descendante | plus court | plus long |\n\n### L’air\nUne pression plus faible ou une température plus élevée rendent l’air **moins dense** : l’altitude-densité augmente. Le moteur, l’hélice et l’aile perdent en efficacité, et la vitesse propre (Vp, TAS) à atteindre augmente : l’avion roule plus longtemps. L’humidité agit un peu dans le même sens. Les tableaux l’ignorent : par temps chaud et lourd, on garde plus de marge.\n\n### La surface\nL’herbe freine l’avion qui accélère et tient moins bien les pneus qui freinent : les deux distances augmentent, surtout si elle est mouillée. Un sol mou, de la neige ou une herbe haute peuvent même empêcher d’atteindre la vitesse d’envol. Sans donnée fiable pour cet état de piste, on ne part pas.\n\n### Corriger un calcul de la veille\nLa pression a pu changer. On compte environ 28 ft d’altitude-pression par hPa, et environ 10 % de distance de décollage par 1 000 ft. Exemple : de 1 020 à 1 005 hPa, la baisse de 15 hPa vaut 15 × 28 = 420 ft, soit environ 4 %. On part de l’écart entre les **deux QNH**, pas de 1 013 hPa.\n\n### Le vent utile\nSeule la **composante** dans l’axe compte : vitesse du vent × cosinus de l’angle avec la piste. Le cosinus vaut environ 0,9 à 30°, 0,7 à 45° et 0,5 à 60°. Par prudence, on retient la **moitié** du vent de face et **150 %** du vent arrière. Exemple : piste 18, vent du 225° à 20 kt. L’angle est de 45° et la composante de face de 14 kt ; on en compte 7.\n\nL’autre composante, de **travers**, s’obtient avec le sinus : environ 0,5 à 30°, 0,7 à 45° et 0,9 à 60°. Elle vaut ici 20 × 0,7 = 14 kt. Elle pousse l’avion hors de l’axe : on la compare, entière, au **vent de travers démontré** du manuel de vol.\n\n### Vent ou pente ?\nQuand ils s’opposent, on calcule les facteurs pour **chaque sens** de piste. Exemple : × 1,2 pour une pente montante de 4 %, × 1,1 pour un vent arrière de 3 kt. Décoller en descente, vent dans le dos, est ici le plus court. Avec plus de vent ou moins de pente, la conclusion peut s’inverser. À l’atterrissage, pente descendante et vent arrière se multiplient.\n\n**À retenir**\n- Air moins dense ou vent arrière : décollage et atterrissage plus longs.\n- Pente montante : décollage plus long, atterrissage plus court.\n- Vent et pente opposés : calculer les deux sens, sans suivre l’habitude.",
+      "content_en": "![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)\n\nA runway that was long enough yesterday may be too short today. Before each departure, note the conditions on the day and the **direction** of their effect.\n\n| Condition | Take-off | Landing |\n|---|---|---|\n| Falling QNH or rising temperature | longer | longer |\n| Tailwind | longer | longer |\n| Headwind | shorter | shorter |\n| Uphill slope | longer | shorter |\n| Downhill slope | shorter | longer |\n\n### The air\nA lower pressure or a higher temperature makes the air **less dense**: the density altitude increases. The engine, the propeller and the wing lose efficiency, and the true airspeed (TAS) to be reached increases: the aeroplane rolls for longer. Humidity acts slightly in the same direction. The tables ignore it: in hot, muggy weather, keep more margin.\n\n### The surface\nGrass slows down an accelerating aeroplane and gives braking tyres less grip: both distances increase, especially when it is wet. Soft ground, snow or long grass may even prevent the aeroplane from reaching lift-off speed. With no reliable data for this runway condition, do not depart.\n\n### Correcting the previous day’s calculation\nThe pressure may have changed. Count about 28 ft of pressure altitude per hPa, and about 10% of take-off distance per 1,000 ft. Example: from 1,020 to 1,005 hPa, the fall of 15 hPa is worth 15 × 28 = 420 ft, that is about 4%. Start from the difference between the **two QNH values**, not from 1,013 hPa.\n\n### The useful wind\nOnly the **component** along the runway counts: wind speed × cosine of the angle with the runway. The cosine is about 0.9 at 30°, 0.7 at 45° and 0.5 at 60°. To be prudent, count **half** of the headwind and **150%** of the tailwind. Example: runway 18, wind from 225° at 20 kt. The angle is 45° and the headwind component is 14 kt; count 7 of it.\n\nThe other component, the **crosswind**, is found with the sine: about 0.5 at 30°, 0.7 at 45° and 0.9 at 60°. Here it is 20 × 0.7 = 14 kt. It pushes the aeroplane off the centreline: compare it, in full, with the **demonstrated crosswind** in the flight manual.\n\n### Wind or slope?\nWhen they oppose each other, calculate the factors for **each direction** of the runway. Example: × 1.2 for a 4% uphill slope, × 1.1 for a 3 kt tailwind. Taking off downhill, with the wind behind, is the shortest here. With more wind or less slope, the conclusion may be reversed. On landing, downhill slope and tailwind multiply each other.\n\n**Key points**\n- Less dense air or tailwind: longer take-off and landing.\n- Uphill slope: longer take-off, shorter landing.\n- Wind and slope opposed: calculate both directions, without following habit.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Les conditions du jour"
+      "syllabus_items": [
+        "FPP.08"
+      ],
+      "learning_objective": "Les conditions du jour",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     },
     {
       "concept_id": "LAPL_AC_006_C02",
-      "title": "Masse et équilibre",
-      "title_en": "Mass and balance",
-      "content": "La masse totale et la position du centre de gravité doivent toutes deux rester dans l'enveloppe autorisée. Un avion sous la masse maximale peut pourtant être hors centrage. Le chargement de bagages et la consommation de carburant peuvent déplacer le centre de gravité. La fiche de pesée utilisée doit correspondre à l'équipement actuel de l'appareil.",
-      "content_en": "Both total mass and centre-of-gravity position must remain within the approved envelope. An aircraft below maximum mass may still be outside its CG limits. Baggage loading and fuel consumption can move the centre of gravity. The weighing report must match the aircraft's current equipment.",
+      "title": "La masse : limites et compromis",
+      "title_en": "Mass: limits and trade-offs",
+      "content": "La masse est la condition que le pilote choisit. C’est souvent elle qui rend un départ possible.\n\n### Deux limites, la plus basse l’emporte\n- La **masse maximale au décollage** (MTOM) du manuel de vol. Elle ne garantit pas que la piste du jour suffise.\n- La **masse limitée par la piste** : la plus grande masse dont la distance majorée tient dans la distance disponible.\n\nExemple : MTOM de 1 000 kg. Distances majorées : 600 m à 900 kg, 720 m à 1 000 kg. La TODA est de 690 m. À partir de 900 kg, on peut utiliser 90 m sur les 120 m d’écart, soit 75 kg : la masse maximale du jour est de **975 kg**.\n\n### Carburant ou passagers ?\nOn fixe **d’abord** le carburant minimal : étape, réserve et marge du pilote. Le reste de la masse disponible revient aux occupants et aux bagages. Exemple : masse maximale 1 050 kg, masse à vide 650 kg, 60 L nécessaires à 0,72 kg/L, soit 43 kg. Il reste 1 050 − 650 − 43 = 357 kg. Si la charge pèse 380 kg, on laisse 23 kg au sol ou on prévoit une escale. On ne descend pas sous le carburant minimal. Faire le plein par habitude est l’erreur inverse.\n\n### La soute a sa propre limite\nCette limite, en kg et parfois en kg/m², protège le plancher et les points d’arrimage. Elle s’applique **même si** la masse totale et le centrage sont bons. L’excédent reste au sol ou voyage attaché sur un siège libre, si le manuel l’autorise. Dans les deux cas, le chargement a changé : **on refait le devis**.\n\n### Corriger la masse et le centrage\n- **Retirer** une charge réduit la masse et éloigne le centre de gravité de l’endroit vidé.\n- **Déplacer** une charge change le centrage, pas la masse.\n\nUn avion trop lourd et centré trop en avant se corrige donc en débarquant une charge placée à l’avant. Retirer la même masse de la soute aggraverait le centrage.\n\n**À retenir**\n- Masse maximale du jour : la plus faible des limites du manuel et de la piste.\n- Fixer le carburant minimal avant la charge.\n- Chargement modifié : devis refait.",
+      "content_en": "Mass is the condition that the pilot chooses. It is often what makes a departure possible.\n\n### Two limits, the lower one applies\n- The **maximum take-off mass** (MTOM) in the flight manual. It does not guarantee that the runway of the day is long enough.\n- The **runway-limited mass**: the greatest mass for which the factored distance fits within the distance available.\n\nExample: MTOM of 1,000 kg. Factored distances: 600 m at 900 kg, 720 m at 1,000 kg. The TODA is 690 m. Starting from 900 kg, 90 m of the 120 m difference can be used, that is 75 kg: the maximum mass of the day is **975 kg**.\n\n### Fuel or passengers?\nSet the minimum fuel **first**: leg, reserve and pilot’s margin. The rest of the available mass goes to the occupants and the baggage. Example: maximum mass 1,050 kg, empty mass 650 kg, 60 L needed at 0.72 kg/L, that is 43 kg. 1,050 − 650 − 43 = 357 kg remain. If the load weighs 380 kg, leave 23 kg on the ground or plan a stopover. Do not go below the minimum fuel. Filling the tanks out of habit is the opposite error.\n\n### The hold has its own limit\nThis limit, in kg and sometimes in kg/m², protects the floor and the tie-down points. It applies **even if** the total mass and the balance are correct. The excess stays on the ground or travels strapped to a free seat, if the manual allows it. In both cases, the loading has changed: **the mass and balance sheet is redone**.\n\n### Correcting the mass and the balance\n- **Removing** a load reduces the mass and moves the centre of gravity away from the place that was emptied.\n- **Moving** a load changes the balance, not the mass.\n\nAn aeroplane that is too heavy and whose centre of gravity is too far forward is therefore corrected by offloading an item placed at the front. Removing the same mass from the hold would make the balance worse.\n\n**Key points**\n- Maximum mass of the day: the lower of the manual limit and the runway limit.\n- Set the minimum fuel before the load.\n- Loading changed: mass and balance sheet redone.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Masse et équilibre"
+      "syllabus_items": [
+        "FPP.03",
+        "FPP.08"
+      ],
+      "learning_objective": "La masse : limites et compromis",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     },
     {
       "concept_id": "LAPL_AC_006_C03",
-      "title": "Exemple de décision",
-      "title_en": "A decision example",
-      "content": "Un calcul pédagogique donne 620 m de distance nécessaire, tandis que la piste disponible mesure 650 m. La différence de 30 m ne démontre pas une marge opérationnelle suffisante : vérifier hypothèses, facteurs applicables, surface et obstacles. Réduire la charge, choisir un autre horaire ou un autre terrain peut être nécessaire. Ne jamais extrapoler un tableau au-delà de ses limites.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An exercise calculation gives 620 m required against 650 m available. The 30 m difference does not establish an adequate operational margin: check assumptions, applicable factors, surface and obstacles. Reducing load or choosing another time or aerodrome may be necessary. Never extrapolate a table beyond its limits.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Comparer, décider, interrompre",
+      "title_en": "Compare, decide, reject",
+      "content": "Un calcul ne sert que s’il peut conduire à dire non. La décision se prépare avant la mise en puissance.\n\n### Comparer\nLa distance du manuel se multiplie par **chaque** facteur, puis par la marge. Les pourcentages ne s’additionnent pas. Le résultat se compare à la TODA pour décoller, à la LDA pour se poser. Exemple : 460 m au manuel, herbe sèche × 1,2, marge × 1,33. 460 × 1,2 × 1,33 ≈ 734 m. La TODA est de 700 m : le départ ne convient pas, alors que le manuel annonçait 460 m.\n\n### La marge : règle ou conseil ?\nEn vol privé, la **Part-NCO** demande au commandant de bord de s’assurer que les performances suffisent. Elle ne fixe **aucun pourcentage** : la marge relève de son jugement. Les 33 % au décollage sont une recommandation courante. En transport commercial, sur une piste sans prolongement, un avion de classe de performances B doit loger 125 % de sa distance de décollage dans la TORA.\n\n### Rendre le départ possible\nOn cherche la mesure dont l’effet suffit :\n- 10 % de masse en moins : distance divisée par 1,2 environ ;\n- 10 °C ou 2 % de pente montante en moins : divisée par 1,1 ;\n- 10 hPa de plus, soit 280 ft : 3 % de moins seulement.\n\nDans l’exemple, 734 / 1,1 ≈ 667 m : attendre 10 °C de moins suffit. On cherche alors dans le tableau la température la plus élevée qui convient, puis l’heure où elle est prévue.\n\n### L’escale\nPouvoir se poser ne veut pas dire pouvoir repartir. Après le plein, l’avion est plus lourd ; l’après-midi, l’air est plus chaud. On calcule le départ suivant **avant** de s’y poser.\n\n### Le point d’abandon\nAvant de s’aligner, on choisit un repère le long de la piste.\n- **À mi-piste, environ 70 % de la vitesse de rotation.** Cette règle empirique vient des États-Unis. Pour 50 kt, cela fait 35 kt. En dessous, on interrompt : la vitesse augmente de moins en moins vite avec la distance, et l’avion n’atteindra pas la rotation avant le bout. C’est un minimum, pas une marge.\n- **Au point d’envol prévu** : si l’avion roule encore là où il devait quitter le sol, on interrompt sans attendre.\n- **Le dernier point possible** : longueur de piste − distance d’arrêt. Sur 800 m, avec 350 m pour s’arrêter, il se trouve à 450 m du début.\n\n**À retenir**\n- Distance majorée supérieure à la distance déclarée : on change le plan ou on renonce.\n- Part-NCO : performances suffisantes exigées, marge laissée au pilote.\n- Mi-piste sous 70 % de la vitesse de rotation : on s’arrête.\n- Escale : calculer le redécollage avant d’y aller.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "A calculation is only useful if it can lead to saying no. The decision is prepared before power is applied.\n\n### Comparing\nThe distance in the manual is multiplied by **each** factor, then by the margin. Percentages are not added together. The result is compared with the TODA for take-off, and with the LDA for landing. Example: 460 m in the manual, dry grass × 1.2, margin × 1.33. 460 × 1.2 × 1.33 ≈ 734 m. The TODA is 700 m: the departure is not suitable, although the manual gave 460 m.\n\n### The margin: rule or advice?\nOn a private flight, **Part-NCO** requires the pilot-in-command to be sure that the performance is adequate. It sets **no percentage**: the margin is a matter for the pilot’s judgement. The 33% for take-off is a common recommendation. In commercial air transport, on a runway with no stopway or clearway, a performance class B aeroplane must fit 125% of its take-off distance within the TORA.\n\n### Making the departure possible\nLook for the measure whose effect is sufficient:\n- 10% less mass: distance divided by about 1.2;\n- 10 °C or 2% of uphill slope less: divided by 1.1;\n- 10 hPa more, that is 280 ft: only 3% less.\n\nIn the example, 734 / 1.1 ≈ 667 m: waiting for 10 °C less is sufficient. Then look in the table for the highest suitable temperature, and for the time at which it is forecast.\n\n### The stopover\nBeing able to land does not mean being able to leave again. After refuelling, the aeroplane is heavier; in the afternoon, the air is warmer. Calculate the next departure **before** landing there.\n\n### The abort point\nBefore lining up, choose a landmark along the runway.\n- **At mid-runway, about 70% of the rotation speed.** This rule of thumb comes from the United States. For 50 kt, this gives 35 kt. Below it, reject the take-off: the speed increases more and more slowly with distance, and the aeroplane will not reach rotation before the end. It is a minimum, not a margin.\n- **At the planned lift-off point**: if the aeroplane is still rolling where it should have left the ground, reject the take-off without waiting.\n- **The last possible point**: runway length − stopping distance. On 800 m, with 350 m needed to stop, it lies 450 m from the start.\n\n**Key points**\n- Factored distance greater than the declared distance: change the plan or give up.\n- Part-NCO: adequate performance required, margin left to the pilot.\n- Mid-runway below 70% of the rotation speed: stop.\n- Stopover: calculate the next take-off before going there.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Exemple de décision"
+      "syllabus_items": [
+        "FPP.09",
+        "FPP.08"
+      ],
+      "learning_objective": "Comparer, décider, interrompre",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning"
     }
   ],
   "questions": [
@@ -86,501 +127,710 @@
       "concept_id": "LAPL_AC_006_C01",
       "concept_title": "Les conditions du jour",
       "level": 1,
-      "question": "Être sous la masse maximale garantit-il un centrage correct ?",
-      "question_en": "Does being below maximum mass guarantee correct balance?",
+      "question": "Entre la préparation du vol et le départ, le QNH a augmenté de 10 hPa et la température de 8 °C. Quels sont les effets sur la distance de décollage ?",
+      "question_en": "Between the flight preparation and the departure, the QNH has risen by 10 hPa and the temperature by 8 °C. What are the effects on the take-off distance?",
       "options": [
-        "Non",
-        "Oui",
-        "Oui avec deux pilotes",
-        "Oui avec les pleins"
-      ],
-      "correct_answer": "Non",
-      "explanation": "La masse et le centrage sont deux vérifications distinctes.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "Mass and balance are two separate checks.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "performance",
-        "takeoff",
-        "landing",
-        "mass",
-        "balance",
-        "W&B",
-        "exam-mcq",
-        "exam-subject:aircraft_general"
+        "la hausse du QNH la raccourcit, celle de la température aussi",
+        "la hausse du QNH l’allonge, celle de la température la raccourcit",
+        "la hausse du QNH la raccourcit, celle de la température l’allonge",
+        "la hausse du QNH l’allonge, celle de la température l’allonge aussi"
       ],
       "options_en": [
-        "No",
-        "Yes",
-        "Yes, with two pilots",
-        "Yes, with full tanks"
+        "the rise in QNH shortens it, and so does the rise in temperature",
+        "the rise in QNH lengthens it, the rise in temperature shortens it",
+        "the rise in QNH shortens it, the rise in temperature lengthens it",
+        "the rise in QNH lengthens it, and so does the rise in temperature"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
+      "correct_answer": "la hausse du QNH la raccourcit, celle de la température l’allonge",
+      "explanation": "Une pression plus haute rend l’air plus dense : le moteur, l’hélice et l’aile sont plus efficaces, et la distance diminue. Une température plus haute le rend moins dense et allonge la distance. Ici, 10 hPa valent environ 280 ft, soit 3 % de moins, et 8 °C environ 8 % de plus : au total, la distance augmente. Donner le même sens aux deux hausses confond pression et température.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "A higher pressure makes the air denser: the engine, the propeller and the wing are more efficient, and the distance decreases. A higher temperature makes it less dense and lengthens the distance. Here, 10 hPa are worth about 280 ft, that is 3% less, and 8 °C about 8% more: overall, the distance increases. Giving the same direction to both rises confuses pressure and temperature.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C02",
-      "concept_title": "Masse et équilibre",
+      "concept_title": "La masse : limites et compromis",
+      "level": 2,
+      "question": "Un avion a une masse à vide de 690 kg, une masse maximale de 1 100 kg et une soute limitée à 40 kg. Le vol demande au moins 85 L d’AVGAS (0,72 kg/L), réserve comprise. Quel chargement convient ?\n\n| Chargement | Occupants | Soute | Carburant |\n|---|---|---|---|\n| 1 | 320 kg | 25 kg | 110 L |\n| 2 | 320 kg | 15 kg | 100 L |\n| 3 | 245 kg | 50 kg | 105 L |\n| 4 | 320 kg | 35 kg | 75 L |",
+      "question_en": "An aeroplane has an empty mass of 690 kg, a maximum mass of 1,100 kg and a hold limited to 40 kg. The flight requires at least 85 L of AVGAS (0.72 kg/L), including the reserve. Which loading is suitable?\n\n| Loading | Occupants | Hold | Fuel |\n|---|---|---|---|\n| 1 | 320 kg | 25 kg | 110 L |\n| 2 | 320 kg | 15 kg | 100 L |\n| 3 | 245 kg | 50 kg | 105 L |\n| 4 | 320 kg | 35 kg | 75 L |",
+      "options": [
+        "le chargement 2",
+        "le chargement 4",
+        "le chargement 1",
+        "le chargement 3"
+      ],
+      "options_en": [
+        "loading 2",
+        "loading 4",
+        "loading 1",
+        "loading 3"
+      ],
+      "correct_answer": "le chargement 2",
+      "explanation": "Le chargement 2 pèse 690 + 320 + 15 + 100 × 0,72 = 1 097 kg et respecte aussi la soute et le carburant minimal. Le chargement 1 atteint 1 114 kg, au-dessus de la masse maximale. Le chargement 3 est assez léger, mais met 50 kg dans une soute limitée à 40 kg. Le chargement 4 ne tient dans la masse maximale qu’avec 75 L, moins que les 85 L nécessaires.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "Loading 2 weighs 690 + 320 + 15 + 100 × 0.72 = 1,097 kg and also respects the hold limit and the minimum fuel. Loading 1 reaches 1,114 kg, above the maximum mass. Loading 3 is light enough, but puts 50 kg in a hold limited to 40 kg. Loading 4 only fits within the maximum mass with 75 L, less than the 85 L required.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "2 if 690+320+15+72<=1100<690+320+25+79.2 else 0",
+        "value": 2,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C03",
+      "concept_title": "Comparer, décider, interrompre",
+      "level": 3,
+      "question": "Un avion doit partir d’une piste en herbe humide dont la TODA est de 830 m. Le pilote multiplie la distance du tableau par 1,3 pour l’herbe, puis par une marge de 1,33. Il est prévu 17 °C à 8 h 00, 20 °C à 10 h 00, 27 °C à 12 h 00 et 30 °C à 14 h 00. Parmi ces heures de départ, quelle est la plus tardive qui convient ?\n\n| Température | 15 °C | 20 °C | 25 °C | 30 °C |\n|---|---|---|---|---|\n| Distance | 455 m | 475 m | 495 m | 515 m |",
+      "question_en": "An aeroplane is to depart from a damp grass runway with a TODA of 830 m. The pilot multiplies the distance in the table by 1.3 for the grass, then by a margin of 1.33. The forecast is 17 °C at 08:00, 20 °C at 10:00, 27 °C at 12:00 and 30 °C at 14:00. Of these departure times, which is the latest suitable one?\n\n| Temperature | 15 °C | 20 °C | 25 °C | 30 °C |\n|---|---|---|---|---|\n| Distance | 455 m | 475 m | 495 m | 515 m |",
+      "options": [
+        "10 h 00",
+        "14 h 00",
+        "12 h 00",
+        "8 h 00"
+      ],
+      "options_en": [
+        "10:00",
+        "14:00",
+        "12:00",
+        "08:00"
+      ],
+      "correct_answer": "10 h 00",
+      "explanation": "À 20 °C : 475 × 1,3 × 1,33 ≈ 821 m, ce qui tient dans 830 m. À 27 °C, le tableau donne 503 m, soit 870 m une fois majoré : midi ne convient pas. Additionner les pourcentages (+ 63 %) donne 820 m à 27 °C et fait accepter midi à tort. Oublier l’un des deux facteurs fait même accepter 30 °C à 14 h 00. Partir à 8 h 00 convient aussi, mais ce n’est pas la limite.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "At 20 °C: 475 × 1.3 × 1.33 ≈ 821 m, which fits within 830 m. At 27 °C, the table gives 503 m, that is 870 m once factored: midday is not suitable. Adding the percentages (+ 63%) gives 820 m at 27 °C and wrongly makes midday acceptable. Forgetting one of the two factors even makes 30 °C at 14:00 acceptable. Leaving at 08:00 is also suitable, but it is not the limit.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "10 if 475*1.3*1.33<=830<503*1.3*1.33 else 0",
+        "value": 10,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C03",
+      "concept_title": "Comparer, décider, interrompre",
+      "level": 2,
+      "question": "La vitesse de rotation d’un avion est de 60 kt. À la moitié de la longueur de piste, l’anémomètre indique 36 kt. Selon la règle empirique de contrôle à mi-piste, le pilote doit :",
+      "question_en": "The rotation speed of an aeroplane is 60 kt. At half of the runway length, the airspeed indicator shows 36 kt. According to the mid-runway rule of thumb, the pilot must:",
+      "options": [
+        "interrompre le décollage, car il devrait déjà avoir environ 60 kt",
+        "interrompre le décollage, car il devrait déjà avoir environ 42 kt",
+        "poursuivre le décollage, car il a plus de la moitié de 60 kt",
+        "poursuivre le décollage, car il lui reste la moitié de la piste"
+      ],
+      "options_en": [
+        "reject the take-off, because the speed should already be about 60 kt",
+        "reject the take-off, because the speed should already be about 42 kt",
+        "continue the take-off, because the speed is more than half of 60 kt",
+        "continue the take-off, because half of the runway still remains"
+      ],
+      "correct_answer": "interrompre le décollage, car il devrait déjà avoir environ 42 kt",
+      "explanation": "La règle demande environ 70 % de la vitesse de rotation à mi-piste : 0,7 × 60 = 42 kt. À 36 kt, l’accélération est trop faible : l’avion serait loin de 60 kt au bout de la piste, et il reste encore de la place pour s’arrêter. Avoir la moitié de la vitesse à mi-piste ne suffit pas, car la vitesse augmente de moins en moins vite avec la distance.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The rule requires about 70% of the rotation speed at mid-runway: 0.7 × 60 = 42 kt. At 36 kt, the acceleration is too weak: the aeroplane would be far from 60 kt at the end of the runway, and there is still room to stop. Having half of the speed at mid-runway is not enough, because the speed increases more and more slowly with distance.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C01",
+      "concept_title": "Les conditions du jour",
       "level": 1,
-      "question": "Une température plus élevée dégrade généralement…",
-      "question_en": "Higher temperature generally degrades…",
+      "question": "Quelle condition allonge à la fois la distance de décollage et la distance d’atterrissage ?",
+      "question_en": "Which condition lengthens both the take-off distance and the landing distance?",
       "options": [
-        "La longueur physique de piste",
-        "La précision du chronomètre",
-        "Le numéro de piste",
-        "La performance de décollage"
-      ],
-      "correct_answer": "La performance de décollage",
-      "explanation": "L'augmentation de température réduit la densité de l'air.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "Increasing temperature reduces air density.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "performance",
-        "takeoff",
-        "landing",
-        "mass",
-        "balance",
-        "W&B",
-        "exam-mcq",
-        "exam-subject:aircraft_general"
+        "un vent arrière",
+        "une pente descendante",
+        "une pente montante",
+        "un vent de face"
       ],
       "options_en": [
-        "The physical runway length",
-        "Stopwatch accuracy",
-        "The runway number",
-        "Take-off performance"
+        "a tailwind",
+        "a downhill slope",
+        "an uphill slope",
+        "a headwind"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
+      "correct_answer": "un vent arrière",
+      "explanation": "Avec un vent arrière, la vitesse sol est plus élevée pour la même vitesse indiquée, à l’envol comme au toucher des roues : les deux distances augmentent. Une pente montante allonge le décollage, mais aide l’avion à s’arrêter. Une pente descendante fait l’inverse. Un vent de face raccourcit les deux distances.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "With a tailwind, the ground speed is higher for the same indicated airspeed, at lift-off as well as at touchdown: both distances increase. An uphill slope lengthens the take-off, but helps the aeroplane to stop. A downhill slope does the opposite. A headwind shortens both distances.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
+      "concept_id": "LAPL_AC_006_C01",
+      "concept_title": "Les conditions du jour",
+      "level": 2,
+      "question": "Pour préparer son décollage de la piste 30, un pilote ne compte que la moitié du vent de face. La tour annonce un vent du 240° à 16 kt. Quelle valeur de vent de face retient-il ?",
+      "question_en": "To prepare a take-off from runway 30, a pilot counts only half of the headwind. The tower reports a wind from 240° at 16 kt. What headwind value is used?",
+      "options": [
+        "14 kt",
+        "4 kt",
+        "7 kt",
+        "8 kt"
+      ],
+      "options_en": [
+        "14 kt",
+        "4 kt",
+        "7 kt",
+        "8 kt"
+      ],
+      "correct_answer": "4 kt",
+      "explanation": "L’angle entre la piste et le vent est de 300 − 240 = 60°. La composante de face est de 16 × cos 60° = 8 kt, et le pilote en retient la moitié, soit 4 kt. S’arrêter à 8 kt oublie cette précaution. Prendre le sinus donne la composante de travers, 14 kt, dont la moitié vaut 7 kt.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The angle between the runway and the wind is 300 − 240 = 60°. The headwind component is 16 × cos 60° = 8 kt, and the pilot keeps half of it, that is 4 kt. Stopping at 8 kt forgets this precaution. Taking the sine gives the crosswind component, 14 kt, half of which is 7 kt.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "16*cos(radians(300-240))/2",
+        "value": 4,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C01",
+      "concept_title": "Les conditions du jour",
+      "level": 2,
+      "question": "Un calcul de décollage a été fait la veille avec un QNH de 1 025 hPa. Au départ, le QNH est de 997 hPa et la température n’a pas changé. En comptant 28 ft par hPa et 10 % de distance en plus par 1 000 ft, la distance de décollage s’allonge d’environ :",
+      "question_en": "A take-off calculation was made the day before with a QNH of 1,025 hPa. At departure, the QNH is 997 hPa and the temperature has not changed. Counting 28 ft per hPa and 10% more distance per 1,000 ft, the take-off distance increases by about:",
+      "options": [
+        "4 %",
+        "3 %",
+        "28 %",
+        "8 %"
+      ],
+      "options_en": [
+        "4%",
+        "3%",
+        "28%",
+        "8%"
+      ],
+      "correct_answer": "8 %",
+      "explanation": "Le QNH a baissé de 1 025 − 997 = 28 hPa : l’altitude-pression augmente de 28 × 28 = 784 ft, donc la distance d’environ 8 %. Répondre 4 % part de 1 013 hPa, alors que le calcul de la veille était fait pour 1 025 hPa. Répondre 3 % ne compte que la baisse de 1 025 à 1 013 hPa. Répondre 28 % compte 1 % par hPa.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The QNH has fallen by 1,025 − 997 = 28 hPa: the pressure altitude increases by 28 × 28 = 784 ft, so the distance by about 8%. Answering 4% starts from 1,013 hPa, whereas the previous day’s calculation was made for 1,025 hPa. Answering 3% only counts the fall from 1,025 to 1,013 hPa. Answering 28% counts 1% per hPa.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(1025-997)*28/1000*10",
+        "value": 8,
+        "tol": 0.3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C01",
+      "concept_title": "Les conditions du jour",
+      "level": 2,
+      "question": "La piste 02/20 monte de 2 % vers le nord et le vent souffle du 020° à 5 kt. Le pilote compte × 1,1 pour une pente défavorable et × 1,2 pour ce vent quand il est arrière, sans rien retrancher pour les effets favorables. Quelle piste demande la distance la plus courte ?",
+      "question_en": "Runway 02/20 slopes up by 2% towards the north and the wind is from 020° at 5 kt. The pilot counts × 1.1 for an unfavourable slope and × 1.2 for this wind when it is a tailwind, without subtracting anything for the favourable effects. Which runway requires the shortest distance?",
+      "options": [
+        "la piste 20 au décollage et la piste 02 à l’atterrissage",
+        "la piste 02 au décollage et la piste 20 à l’atterrissage",
+        "la piste 02 au décollage et la piste 02 à l’atterrissage",
+        "la piste 20 au décollage et la piste 20 à l’atterrissage"
+      ],
+      "options_en": [
+        "runway 20 for take-off and runway 02 for landing",
+        "runway 02 for take-off and runway 20 for landing",
+        "runway 02 for take-off and runway 02 for landing",
+        "runway 20 for take-off and runway 20 for landing"
+      ],
+      "correct_answer": "la piste 02 au décollage et la piste 02 à l’atterrissage",
+      "explanation": "Au décollage, la piste 02 demande × 1,1 à cause de la pente et la piste 20 × 1,2 à cause du vent arrière : la 02 est plus courte. À l’atterrissage, la 02 n’a aucun facteur défavorable, alors que la 20 cumule 1,1 × 1,2 = 1,32. Décoller en descente par habitude oublie que le vent pèse ici plus que la pente.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "For take-off, runway 02 requires × 1.1 because of the slope and runway 20 × 1.2 because of the tailwind: 02 is shorter. For landing, 02 has no unfavourable factor, whereas 20 combines 1.1 × 1.2 = 1.32. Taking off downhill out of habit forgets that the wind weighs more than the slope here.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C02",
+      "concept_title": "La masse : limites et compromis",
+      "level": 2,
+      "question": "Le devis d’un avion donne 25 kg de trop par rapport à la masse maximale et un centre de gravité situé 1 cm en arrière de la limite arrière. Quelle action peut corriger les deux défauts ?",
+      "question_en": "The mass and balance sheet of an aeroplane shows 25 kg above the maximum mass and a centre of gravity 1 cm behind the aft limit. Which action can correct both faults?",
+      "options": [
+        "transférer 30 kg des places avant vers la soute arrière",
+        "retirer 30 kg de la soute arrière et garder la charge à l’avant",
+        "transférer 30 kg de la soute arrière vers les places avant",
+        "retirer 30 kg à l’avant et garder la charge de la soute arrière"
+      ],
+      "options_en": [
+        "transfer 30 kg from the front seats to the rear hold",
+        "remove 30 kg from the rear hold and keep the load at the front",
+        "transfer 30 kg from the rear hold to the front seats",
+        "remove 30 kg from the front and keep the load in the rear hold"
+      ],
+      "correct_answer": "retirer 30 kg de la soute arrière et garder la charge à l’avant",
+      "explanation": "Seul un retrait réduit la masse : un transfert ne change que le centrage. Retirer 30 kg de la soute allège l’arrière, donc le centre de gravité avance. Les retirer à l’avant règle la masse, mais fait reculer le centre de gravité. Les transférer vers l’avant règle le centrage, mais l’avion reste trop lourd.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "Only a removal reduces the mass: a transfer only changes the balance. Removing 30 kg from the hold makes the rear lighter, so the centre of gravity moves forward. Removing them from the front corrects the mass, but moves the centre of gravity aft. Transferring them to the front corrects the balance, but the aeroplane remains too heavy.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C02",
+      "concept_title": "La masse : limites et compromis",
       "level": 1,
-      "question": "Peut-on assimiler roulement et franchissement d'obstacle ?",
-      "question_en": "Can ground roll and obstacle-clearance distance be treated as equivalent?",
+      "question": "La soute d’un avion est limitée à 25 kg. Avec 32 kg de bagages en soute, la masse totale et le centrage restent dans les limites. Un siège arrière est libre et le manuel permet d’y attacher des bagages. Le pilote doit :",
+      "question_en": "The hold of an aeroplane is limited to 25 kg. With 32 kg of baggage in the hold, the total mass and the balance remain within limits. A rear seat is free and the manual allows baggage to be strapped to it. The pilot must:",
       "options": [
-        "Oui sans vent",
-        "Oui sur piste sèche",
-        "Non",
-        "Oui"
+        "tout garder en soute, puisque le centrage reste correct",
+        "attacher 7 kg de bagages sur ce siège et refaire le devis",
+        "tout garder en soute, puisque la masse totale est respectée",
+        "attacher 7 kg de bagages sur ce siège sans refaire le devis"
       ],
-      "correct_answer": "Non",
-      "explanation": "La distance jusqu'à une hauteur de référence inclut une partie en vol.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "Distance to a reference height includes an airborne segment.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "options_en": [
+        "keep everything in the hold, since the balance is still correct",
+        "strap 7 kg of baggage to this seat and redo the calculation",
+        "keep everything in the hold, since the total mass is correct",
+        "strap 7 kg of baggage to this seat without a new calculation"
+      ],
+      "correct_answer": "attacher 7 kg de bagages sur ce siège et refaire le devis",
+      "explanation": "La limite de soute protège le plancher et les points d’arrimage. Elle s’applique même quand la masse totale et le centrage sont bons. Il faut donc retirer 7 kg de la soute et les attacher ailleurs. Leur bras change, le centrage aussi : le devis doit décrire le chargement réel.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The hold limit protects the floor and the tie-down points. It applies even when the total mass and the balance are correct. 7 kg must therefore be taken out of the hold and strapped elsewhere. Their arm changes, and so does the balance: the calculation must describe the actual loading.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "performance",
-        "takeoff",
-        "landing",
-        "mass",
-        "balance",
-        "W&B",
+        "aircraft_general",
         "exam-mcq",
-        "exam-subject:aircraft_general"
+        "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Yes, without wind",
-        "Yes, on a dry runway",
-        "No",
-        "Yes"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.03",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
-      "level": 2,
-      "question": "Un calcul donne 620 m nécessaires pour une piste de 650 m. Que démontre la différence de 30 m ?",
-      "question_en": "A calculation gives 620 m required for a 650 m runway. What does the 30 m difference show?",
-      "options": [
-        "L'inutilité de vérifier le vent et la surface",
-        "Une différence arithmétique, sans établir à elle seule une marge suffisante",
-        "Une marge toujours suffisante pour tout avion",
-        "Une autorisation automatique de décoller"
       ],
-      "correct_answer": "Une différence arithmétique, sans établir à elle seule une marge suffisante",
-      "explanation": "Le résultat doit être confronté aux hypothèses du tableau, à l'état de piste, aux obstacles et aux facteurs applicables. Une différence positive ne prouve pas à elle seule la faisabilité opérationnelle.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "Compare the result with table assumptions, runway condition, obstacles and applicable factors. A positive difference alone does not demonstrate operational feasibility.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "performance",
-        "takeoff",
-        "landing",
-        "mass",
-        "balance",
-        "W&B",
-        "exam-mcq",
-        "exam-subject:aircraft_general"
-      ],
-      "options_en": [
-        "That checking wind and surface is unnecessary",
-        "An arithmetic difference, not by itself an adequate margin",
-        "A margin always sufficient for every aircraft",
-        "Automatic authorisation to take off"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C01",
-      "concept_title": "Les conditions du jour",
-      "level": 2,
-      "question": "La température réelle dépasse la plage du tableau de performances. Quelle méthode retenir ?",
-      "question_en": "The actual temperature is outside the performance table's range. What should you do?",
-      "options": [
-        "Rechercher une méthode applicable sans extrapoler arbitrairement",
-        "Prolonger la courbe à vue jusqu'à la température souhaitée",
-        "Utiliser la colonne la plus froide pour conserver une marge",
-        "Ignorer la température puisque la masse est connue"
-      ],
-      "correct_answer": "Rechercher une méthode applicable sans extrapoler arbitrairement",
-      "explanation": "Les tableaux ont un domaine d'utilisation. Une extrapolation improvisée peut sous-estimer la distance nécessaire ; il faut résoudre le manque de données avant de décider.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "Tables have a defined range of use. Improvised extrapolation may underestimate the required distance; resolve the missing data before deciding.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "performance",
-        "takeoff",
-        "landing",
-        "mass",
-        "balance",
-        "W&B",
-        "exam-mcq",
-        "exam-subject:aircraft_general"
-      ],
-      "options_en": [
-        "Find an applicable method without arbitrary extrapolation",
-        "Extend the curve by eye to the desired temperature",
-        "Use the coldest column to retain a margin",
-        "Ignore temperature because mass is known"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C01",
-      "concept_title": "Les conditions du jour",
-      "level": 2,
-      "question": "Vrai ou faux ? La pente et l'état de piste font partie des hypothèses de performance.",
-      "question_en": "True or false? Runway slope and condition are performance assumptions.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes performances publiées dépendent d'hypothèses : masse, température, altitude-pression, vent, pente et état de piste. Une distance de roulement n'est pas une distance de franchissement d'obstacle. Sur un terrain chaud et élevé, la faible densité de l'air dégrade généralement le décollage et la montée. Il faut utiliser les tableaux correspondant à l'avion et à la configuration réelle.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is true.\n\nPublished performance depends on assumptions: mass, temperature, pressure altitude, wind, slope and runway condition. Ground roll distance is not obstacle-clearance distance. At a hot, high aerodrome, low air density generally degrades take-off and climb. Use the tables for the actual aircraft and configuration.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C01",
-      "concept_title": "Les conditions du jour",
-      "level": 2,
-      "question": "Vrai ou faux ? La distance de roulement inclut nécessairement tout le franchissement d'obstacle.",
-      "question_en": "True or false? Ground roll necessarily includes the entire obstacle-clearance segment.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes performances publiées dépendent d'hypothèses : masse, température, altitude-pression, vent, pente et état de piste. Une distance de roulement n'est pas une distance de franchissement d'obstacle. Sur un terrain chaud et élevé, la faible densité de l'air dégrade généralement le décollage et la montée. Il faut utiliser les tableaux correspondant à l'avion et à la configuration réelle.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is false.\n\nPublished performance depends on assumptions: mass, temperature, pressure altitude, wind, slope and runway condition. Ground roll distance is not obstacle-clearance distance. At a hot, high aerodrome, low air density generally degrades take-off and climb. Use the tables for the actual aircraft and configuration.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C01",
-      "concept_title": "Les conditions du jour",
-      "level": 2,
-      "question": "Vrai ou faux ? Une faible densité peut dégrader aussi la montée après le décollage.",
-      "question_en": "True or false? Low density can also degrade climb after take-off.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes performances publiées dépendent d'hypothèses : masse, température, altitude-pression, vent, pente et état de piste. Une distance de roulement n'est pas une distance de franchissement d'obstacle. Sur un terrain chaud et élevé, la faible densité de l'air dégrade généralement le décollage et la montée. Il faut utiliser les tableaux correspondant à l'avion et à la configuration réelle.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is true.\n\nPublished performance depends on assumptions: mass, temperature, pressure altitude, wind, slope and runway condition. Ground roll distance is not obstacle-clearance distance. At a hot, high aerodrome, low air density generally degrades take-off and climb. Use the tables for the actual aircraft and configuration.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "regulatory_reference": "NCO.GEN.105(a)(4)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C02",
-      "concept_title": "Masse et équilibre",
-      "level": 2,
-      "question": "Vrai ou faux ? Le rapport de pesée reste pertinent même si l'équipement réel ne correspond plus.",
-      "question_en": "True or false? The weighing report remains applicable even when actual equipment no longer matches it.",
+      "concept_title": "La masse : limites et compromis",
+      "level": 3,
+      "question": "Le tableau donne les distances de décollage d’un avion, toutes corrections et marge comprises, pour les conditions du jour. Sa masse maximale au décollage est de 1 150 kg et la TODA est de 700 m. Par interpolation linéaire, la masse à ne pas dépasser est proche de :\n\n| Masse | 950 kg | 1 050 kg | 1 150 kg |\n|---|---|---|---|\n| Distance | 560 m | 660 m | 780 m |",
+      "question_en": "The table gives the take-off distances of an aeroplane, including all corrections and the margin, for the conditions of the day. Its maximum take-off mass is 1,150 kg and the TODA is 700 m. By linear interpolation, the mass that must not be exceeded is close to:\n\n| Mass | 950 kg | 1,050 kg | 1,150 kg |\n|---|---|---|---|\n| Distance | 560 m | 660 m | 780 m |",
       "options": [
-        "Vrai",
-        "Faux"
+        "1 117 kg",
+        "1 050 kg",
+        "1 083 kg",
+        "1 150 kg"
       ],
       "options_en": [
-        "True",
-        "False"
+        "1,117 kg",
+        "1,050 kg",
+        "1,083 kg",
+        "1,150 kg"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa masse totale et la position du centre de gravité doivent toutes deux rester dans l'enveloppe autorisée. Un avion sous la masse maximale peut pourtant être hors centrage. Le chargement de bagages et la consommation de carburant peuvent déplacer le centre de gravité. La fiche de pesée utilisée doit correspondre à l'équipement actuel de l'appareil.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is false.\n\nBoth total mass and centre-of-gravity position must remain within the approved envelope. An aircraft below maximum mass may still be outside its CG limits. Baggage loading and fuel consumption can move the centre of gravity. The weighing report must match the aircraft's current equipment.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "correct_answer": "1 083 kg",
+      "explanation": "De 1 050 à 1 150 kg, la distance augmente de 120 m pour 100 kg. Il reste 700 − 660 = 40 m, soit 100 × 40 / 120 ≈ 33 kg : la limite est proche de 1 083 kg. Retrancher ces 33 kg de 1 150 kg donne 1 117 kg par erreur. S’en tenir à 1 050 kg est prudent, mais ce n’est pas la limite. À 1 150 kg, l’avion aurait besoin de 780 m.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "From 1,050 to 1,150 kg, the distance increases by 120 m for 100 kg. 700 − 660 = 40 m remain, that is 100 × 40 / 120 ≈ 33 kg: the limit is close to 1,083 kg. Subtracting these 33 kg from 1,150 kg wrongly gives 1,117 kg. Keeping to 1,050 kg is prudent, but it is not the limit. At 1,150 kg, the aeroplane would need 780 m.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.03",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C02",
-      "concept_title": "Masse et équilibre",
-      "level": 2,
-      "question": "Vrai ou faux ? Le chargement des bagages peut modifier le centrage.",
-      "question_en": "True or false? Baggage loading can change the centre of gravity.",
-      "options": [
-        "Vrai",
-        "Faux"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa masse totale et la position du centre de gravité doivent toutes deux rester dans l'enveloppe autorisée. Un avion sous la masse maximale peut pourtant être hors centrage. Le chargement de bagages et la consommation de carburant peuvent déplacer le centre de gravité. La fiche de pesée utilisée doit correspondre à l'équipement actuel de l'appareil.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is true.\n\nBoth total mass and centre-of-gravity position must remain within the approved envelope. An aircraft below maximum mass may still be outside its CG limits. Baggage loading and fuel consumption can move the centre of gravity. The weighing report must match the aircraft's current equipment.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_006_C02",
-      "concept_title": "Masse et équilibre",
-      "level": 2,
-      "question": "Vrai ou faux ? Le centrage est nécessairement constant pendant la consommation du carburant.",
-      "question_en": "True or false? The centre of gravity necessarily remains constant as fuel is consumed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa masse totale et la position du centre de gravité doivent toutes deux rester dans l'enveloppe autorisée. Un avion sous la masse maximale peut pourtant être hors centrage. Le chargement de bagages et la consommation de carburant peuvent déplacer le centre de gravité. La fiche de pesée utilisée doit correspondre à l'équipement actuel de l'appareil.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is false.\n\nBoth total mass and centre-of-gravity position must remain within the approved envelope. An aircraft below maximum mass may still be outside its CG limits. Baggage loading and fuel consumption can move the centre of gravity. The weighing report must match the aircraft's current equipment.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "check": {
+        "expr": "1050+100*(700-660)/(780-660)",
+        "value": 1083,
+        "tol": 1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
+      "concept_title": "Comparer, décider, interrompre",
       "level": 2,
-      "question": "Vrai ou faux ? Dans l'exemple, 650 m moins 620 m laissent une différence de 30 m.",
-      "question_en": "True or false? In the example, 650 m minus 620 m leaves a 30 m difference.",
+      "question": "Un pilote veut se poser le matin sur une piste de 620 m, y faire le plein et repartir l’après-midi. Marges comprises, il lui faut 540 m pour se poser et, avec la masse et la température du matin, 475 m pour décoller. Le plein ajoute 10 % de masse (× 1,2) et l’après-midi sera plus chaud de 10 °C (× 1,1). Que conclure ?",
+      "question_en": "A pilot wants to land in the morning on a 620 m runway, refuel there and depart in the afternoon. Including margins, 540 m are needed to land and, with the morning mass and temperature, 475 m to take off. Refuelling adds 10% of mass (× 1.2) and the afternoon will be 10 °C warmer (× 1.1). What is the conclusion?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’atterrissage est impossible, et le départ prévu aussi",
+        "l’atterrissage est possible, et le départ prévu aussi",
+        "l’atterrissage est possible, mais pas le départ prévu",
+        "le départ prévu est possible, mais pas l’atterrissage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the landing is impossible, and so is the planned departure",
+        "the landing is possible, and so is the planned departure",
+        "the landing is possible, but not the planned departure",
+        "the planned departure is possible, but not the landing"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn calcul pédagogique donne 620 m de distance nécessaire, tandis que la piste disponible mesure 650 m. La différence de 30 m ne démontre pas une marge opérationnelle suffisante : vérifier hypothèses, facteurs applicables, surface et obstacles. Réduire la charge, choisir un autre horaire ou un autre terrain peut être nécessaire. Ne jamais extrapoler un tableau au-delà de ses limites.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is true.\n\nAn exercise calculation gives 620 m required against 650 m available. The 30 m difference does not establish an adequate operational margin: check assumptions, applicable factors, surface and obstacles. Reducing load or choosing another time or aerodrome may be necessary. Never extrapolate a table beyond its limits.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "correct_answer": "l’atterrissage est possible, mais pas le départ prévu",
+      "explanation": "L’atterrissage demande 540 m, moins que les 620 m disponibles. Au départ, les deux effets se multiplient : 475 × 1,2 × 1,1 = 627 m, donc la piste est trop courte. Additionner les pourcentages (+ 30 %) donne 618 m, et un seul des deux facteurs 570 m ou 523 m : on croit alors à tort pouvoir repartir. Il faut prendre moins de carburant, repartir plus tôt ou choisir un autre terrain.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The landing requires 540 m, less than the 620 m available. At departure, the two effects multiply: 475 × 1.2 × 1.1 = 627 m, so the runway is too short. Adding the percentages (+ 30%) gives 618 m, and a single one of the two factors 570 m or 523 m: the pilot then wrongly believes that departure is possible. Take less fuel, leave earlier or choose another airfield.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.09",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
+      "concept_title": "Comparer, décider, interrompre",
       "level": 2,
-      "question": "Vrai ou faux ? Une différence positive entre distance disponible et calculée garantit une marge suffisante.",
-      "question_en": "True or false? A positive difference between available and calculated distance guarantees an adequate margin.",
+      "question": "Une piste mesure 900 m, sans prolongement. Le roulement calculé est de 380 m. Depuis la vitesse de rotation, l’avion a besoin de 330 m pour s’arrêter, marge comprise. À quelle distance du début de la piste se trouve le dernier point d’où il peut encore s’arrêter avant le bout ?",
+      "question_en": "A runway is 900 m long, with no stopway or clearway. The calculated ground roll is 380 m. From the rotation speed, the aeroplane needs 330 m to stop, including a margin. At what distance from the start of the runway is the last point from which it can still stop before the end?",
       "options": [
-        "Vrai",
-        "Faux"
+        "570 m",
+        "380 m",
+        "710 m",
+        "520 m"
       ],
       "options_en": [
-        "True",
-        "False"
+        "570 m",
+        "380 m",
+        "710 m",
+        "520 m"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn calcul pédagogique donne 620 m de distance nécessaire, tandis que la piste disponible mesure 650 m. La différence de 30 m ne démontre pas une marge opérationnelle suffisante : vérifier hypothèses, facteurs applicables, surface et obstacles. Réduire la charge, choisir un autre horaire ou un autre terrain peut être nécessaire. Ne jamais extrapoler un tableau au-delà de ses limites.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is false.\n\nAn exercise calculation gives 620 m required against 650 m available. The 30 m difference does not establish an adequate operational margin: check assumptions, applicable factors, surface and obstacles. Reducing load or choosing another time or aerodrome may be necessary. Never extrapolate a table beyond its limits.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "correct_answer": "570 m",
+      "explanation": "Il faut garder 330 m devant soi pour s’arrêter : 900 − 330 = 570 m. Retrancher le roulement, 380 m, au lieu de la distance d’arrêt donne 520 m. Additionner les deux distances donne 710 m, un point d’où il ne reste que 190 m de piste. À 380 m, l’avion devrait quitter le sol : s’il roule encore, on interrompt sans attendre 570 m, qui n’est que la dernière limite.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "330 m must be kept ahead to stop: 900 − 330 = 570 m. Subtracting the ground roll, 380 m, instead of the stopping distance gives 520 m. Adding the two distances gives 710 m, a point from which only 190 m of runway is left. At 380 m, the aeroplane should leave the ground: if it is still rolling, reject the take-off without waiting for 570 m, which is only the final limit.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.09",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "900-330",
+        "value": 570,
+        "tol": 1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Choisir un autre horaire peut faire partie des solutions à une performance insuffisante.",
-      "question_en": "True or false? Choosing another time can be an option when performance is insufficient.",
+      "concept_title": "Comparer, décider, interrompre",
+      "level": 3,
+      "question": "Marge comprise, il faut 900 m pour décoller d’une piste qui monte de 2 % et dont la TODA est de 800 m. En ordre de grandeur, la distance est multipliée par 1,2 pour 10 % de masse en plus, et par 1,1 pour 10 °C, 1 000 ft d’altitude-pression ou 2 % de pente montante en plus. Quelle mesure suffit à elle seule ?",
+      "question_en": "Including the margin, 900 m are needed to take off from a runway that slopes up by 2% and whose TODA is 800 m. As an order of magnitude, the distance is multiplied by 1.2 for 10% more mass, and by 1.1 for 10 °C, 1,000 ft of pressure altitude or 2% of uphill slope more. Which measure is sufficient on its own?",
       "options": [
-        "Vrai",
-        "Faux"
+        "attendre une température plus basse de 10 °C",
+        "attendre un QNH plus élevé de 10 hPa",
+        "utiliser une piste de même TODA, mais sans pente",
+        "réduire de 10 % la masse au décollage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "wait for a temperature 10 °C lower",
+        "wait for a QNH 10 hPa higher",
+        "use a runway with the same TODA, but no slope",
+        "reduce the take-off mass by 10%"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn calcul pédagogique donne 620 m de distance nécessaire, tandis que la piste disponible mesure 650 m. La différence de 30 m ne démontre pas une marge opérationnelle suffisante : vérifier hypothèses, facteurs applicables, surface et obstacles. Réduire la charge, choisir un autre horaire ou un autre terrain peut être nécessaire. Ne jamais extrapoler un tableau au-delà de ses limites.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is true.\n\nAn exercise calculation gives 620 m required against 650 m available. The 30 m difference does not establish an adequate operational margin: check assumptions, applicable factors, surface and obstacles. Reducing load or choosing another time or aerodrome may be necessary. Never extrapolate a table beyond its limits.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "correct_answer": "réduire de 10 % la masse au décollage",
+      "explanation": "Il faut diviser la distance par au moins 900 / 800 = 1,125. Alléger de 10 % la divise par environ 1,2 : 750 m. Une température plus basse de 10 °C ou une piste sans pente la divise par 1,1 : 818 m, encore trop. Une hausse de 10 hPa vaut environ 280 ft, soit 3 % seulement : la distance reste proche de 875 m.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The distance must be divided by at least 900 / 800 = 1.125. Reducing the mass by 10% divides it by about 1.2: 750 m. A temperature 10 °C lower or a runway with no slope divides it by 1.1: 818 m, still too much. A rise of 10 hPa is worth about 280 ft, that is only 3%: the distance stays close to 875 m.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.09",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_006_C03",
-      "concept_title": "Exemple de décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Une table peut toujours être prolongée au-delà de sa dernière valeur.",
-      "question_en": "True or false? A table can always be extended beyond its final value.",
+      "concept_title": "Comparer, décider, interrompre",
+      "level": 1,
+      "question": "Pour un vol privé en avion léger (Part-NCO), la marge à ajouter à la distance de décollage corrigée est :",
+      "question_en": "For a private flight in a light aeroplane (Part-NCO), the margin to add to the corrected take-off distance is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "fixée à 33 % par le règlement européen",
+        "laissée au jugement du gestionnaire de la piste",
+        "fixée à 25 % par le règlement européen",
+        "laissée au jugement du commandant de bord"
       ],
       "options_en": [
-        "True",
-        "False"
+        "set at 33% by the European regulation",
+        "left to the judgement of the runway operator",
+        "set at 25% by the European regulation",
+        "left to the judgement of the pilot-in-command"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn calcul pédagogique donne 620 m de distance nécessaire, tandis que la piste disponible mesure 650 m. La différence de 30 m ne démontre pas une marge opérationnelle suffisante : vérifier hypothèses, facteurs applicables, surface et obstacles. Réduire la charge, choisir un autre horaire ou un autre terrain peut être nécessaire. Ne jamais extrapoler un tableau au-delà de ses limites.\n\n![Une trajectoire comprend le roulement puis la montée jusqu’à une hauteur de référence ; les performances dépendent des conditions du vol.](/illustrations/lapl-ac-006.svg)",
-      "explanation_en": "This statement is false.\n\nAn exercise calculation gives 620 m required against 650 m available. The 30 m difference does not establish an adequate operational margin: check assumptions, applicable factors, surface and obstacles. Reducing load or choosing another time or aerodrome may be necessary. Never extrapolate a table beyond its limits.\n\n![Diagram: Performance (Takeoff, Landing, Mass and Balance)](/illustrations/en/lapl-ac-006.svg)",
+      "correct_answer": "laissée au jugement du commandant de bord",
+      "explanation": "La Part-NCO demande au commandant de bord de s’assurer que les performances suffisent, sans donner de pourcentage : il choisit sa marge et en répond. Les 25 % viennent du transport commercial en classe de performances B. Les 33 % sont une recommandation courante, pas une obligation. Le gestionnaire de l’aérodrome publie les distances disponibles, pas la marge.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "Part-NCO requires the pilot-in-command to be sure that the performance is adequate, without giving a percentage: the pilot chooses the margin and is answerable for it. The 25% comes from commercial air transport in performance class B. The 33% is a common recommendation, not an obligation. The aerodrome operator publishes the distances available, not the margin.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.09",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "NCO.POL.110",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_006_C01",
+      "concept_title": "Les conditions du jour",
+      "level": 2,
+      "question": "La tour annonce un vent du 360° à 24 kt pour un décollage en piste 30. Par prudence, le pilote ne retient que la moitié du vent de face dans son calcul de distance. Quelle composante de face utilise-t-il, et quelle composante de travers compare-t-il à la valeur démontrée ?",
+      "question_en": "The tower reports a wind from 360° at 24 kt for a take-off on runway 30. To be prudent, the pilot counts only half of the headwind in the distance calculation. Which headwind component is used, and which crosswind component is compared with the demonstrated value?",
+      "options": [
+        "environ 10 kt de face et 12 kt de travers",
+        "environ 21 kt de face et 12 kt de travers",
+        "environ 12 kt de face et 21 kt de travers",
+        "environ 6 kt de face et 21 kt de travers"
+      ],
+      "options_en": [
+        "about 10 kt headwind and 12 kt crosswind",
+        "about 21 kt headwind and 12 kt crosswind",
+        "about 12 kt headwind and 21 kt crosswind",
+        "about 6 kt headwind and 21 kt crosswind"
+      ],
+      "correct_answer": "environ 6 kt de face et 21 kt de travers",
+      "explanation": "L’angle entre la piste (300°) et le vent (360°) est de 60°. Composante de face : 24 × cos 60° = 12 kt, dont la moitié est 6 kt. Composante de travers : 24 × sin 60° ≈ 21 kt, comparée entière à la valeur démontrée. Garder 12 kt de face oublie la prudence ; 12 kt de travers vient d’une inversion du sinus et du cosinus.\n\n![Trois barres comparées à une TODA de 700 m : 460 m au manuel, 552 m avec l’herbe sèche, 734 m avec la marge, donc trop long.](/illustrations/lapl-ac-006.svg)",
+      "explanation_en": "The angle between the runway (300°) and the wind (360°) is 60°. Headwind component: 24 × cos 60° = 12 kt, half of which is 6 kt. Crosswind component: 24 × sin 60° ≈ 21 kt, compared in full with the demonstrated value. Keeping 12 kt of headwind forgets the prudence; 12 kt of crosswind comes from swapping sine and cosine.\n\n![Three bars compared with a TODA of 700 m: 460 m in the manual, 552 m with dry grass, 734 m with the margin, therefore too long.](/illustrations/en/lapl-ac-006.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "24*sin(radians(60))",
+        "value": 21,
+        "tol": 0.3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — flight_performance_planning",
+      "practice_format": "mcq"
     }
   ]
 }

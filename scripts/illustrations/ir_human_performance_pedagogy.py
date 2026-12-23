@@ -13,7 +13,6 @@ def timeline(s,t,en):
         s.text(70,y,time,26,AMBER)
         s.text(200,y,t(fr,eng),22,WHITE)
         s.line(70,y+24,1125,y+24,'#304961',1)
-    s.text(70,589,t('Cause technique = ? · Surveillance à rétablir = ?', 'Technical cause = ? · Monitoring to restore = ?'),22,CYAN)
 
 
 def sources(s,t,en):
@@ -26,9 +25,8 @@ def sources(s,t,en):
         s.text(x+140,482,t('Inclinaison : ','Bank: ')+value,24,CYAN,anchor='middle')
     s.arrow(240,270,210,392);s.arrow(320,270,570,392);s.arrow(920,270,930,392)
     s.text(65,555,t('S et T : sources distinctes ; validité non établie.', 'S and T: separate sources; validity not established.'),23,MUTED)
-    s.text(65,590,t('Source correcte = ? · Vérifications requises = ?', 'Correct source = ? · Required checks = ?'),23,AMBER)
 
 
 if __name__=='__main__':
-    render('IR','IR_040_001_TIMELINE',('IMC : chronologie à interpréter','IMC: interpret the timeline'),timeline)
-    render('IR','IR_040_001_SOURCES',('IMC : suivre les sources','IMC: trace the sources'),sources)
+    render('IR','IR_040_001_TIMELINE',('Chronologie d’un vol en IMC','Timeline of a flight in IMC'),timeline)
+    render('IR','IR_040_001_SOURCES',('Trois afficheurs d’attitude','Three attitude displays'),sources)

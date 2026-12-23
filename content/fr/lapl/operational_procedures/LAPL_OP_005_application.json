@@ -3,12 +3,11 @@
     "module_id": "LAPL_OP_005",
     "program": "LAPL",
     "subject": "Operational Procedures",
-    "chapter_title": "Procédures d'urgence en vol",
-    "chapter_title_en": "In-Flight Emergency Procedures",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : priorités et diagnostic; préserver des options; exemple de gestion.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: priorities and diagnosis; preserving options; a management example.",
+    "chapter_title": "Pannes et urgences en vol",
+    "chapter_title_en": "In-flight failures and emergencies",
+    "learning_objective": "Garder la maîtrise de l’avion après une panne, classer son degré d’urgence et choisir l’action que permet la hauteur disponible.",
+    "learning_objective_en": "Keep control of the aeroplane after a failure, grade its urgency and choose the action that the available height allows.",
     "difficulty": "advanced",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_OP_001"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "operational_procedures"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,8 +25,28 @@
         "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       },
       {
-        "title": "EASA — SERA",
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
         "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "FAA — Aeronautical Information Manual (notions générales)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -35,10 +55,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-op-005.svg",
-      "alt": "Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles."
+      "alt": "Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.",
+      "alt_en": "Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.",
+      "title": "Demi-tour après panne : 240° de virage, pas 180°",
+      "title_en": "Turning back after engine failure: 240° of turn, not 180°",
+      "subtitle": "Exemple : 4 s de réaction, 10° par seconde, 900 ft/min",
+      "subtitle_en": "Example: 4 s to react, 10° per second, 900 ft/min"
     },
     "exam_subject": "operational_procedures",
     "coverage_status": "partial",
+    "teaching_order": 7,
     "derived_from": "PPL_OP_005",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
@@ -46,549 +72,780 @@
   "concepts": [
     {
       "concept_id": "LAPL_OP_005_C01",
-      "title": "Priorités et diagnostic",
-      "title_en": "Priorities and diagnosis",
-      "content": "![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)\n\nFace à une anomalie, préserver d'abord le contrôle de l'avion et une trajectoire sûre. Identifier la situation sans se focaliser sur un seul voyant. Les actions immédiates enseignées et la checklist du manuel sont complémentaires. Une panne ressemble parfois à une autre : une baisse de puissance peut avoir plusieurs causes, et l'altitude disponible limite le temps de recherche.",
-      "content_en": "![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)\n\nFaced with an anomaly, first preserve aircraft control and a safe flight path. Identify the situation without fixating on one warning light. Taught immediate actions and the manual checklist complement each other. One failure may resemble another: reduced power has several possible causes, and available altitude limits troubleshooting time.",
+      "title": "Priorités et panne moteur en vol",
+      "title_en": "Priorities and engine failure in flight",
+      "content": "![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)\n\nQuand le moteur s’arrête, la charge de travail augmente et le temps manque. Un ordre appris d’avance protège l’essentiel : un avion qui reste pilotable.\n\n### Piloter, naviguer, communiquer\n\n**Piloter** : tenir l’assiette et la vitesse. Un avion qui plane arrive au sol maîtrisé ; un avion qui décroche, non. **Naviguer** : choisir où aller et s’y diriger. **Communiquer** : informer, car la radio ne fait pas voler l’avion. Les premières actions se font **de mémoire**. La check-list vient ensuite, si la hauteur le permet.\n\nPour une panne moteur, cela donne : vitesse de plané, champ, recherche de panne, message.\n\n### La vitesse de finesse maximale\n\nLa **vitesse de finesse maximale** donne la plus grande distance en plané, sans vent. C’est la vitesse où la traînée totale est la plus faible. Plus lentement, la traînée induite augmente ; plus vite, c’est la traînée parasite. Dans les deux cas, la pente de descente se raidit. Tirer sur le manche pour « allonger » le plané produit donc l’effet inverse et rapproche du décrochage.\n\nDistance de plané = hauteur × finesse. La **hauteur** se compte au-dessus du sol, pas au-dessus de la mer. Exemple : altimètre 2 800 ft au QNH, sol à 800 ft, finesse 9. Hauteur : 2 000 ft. Distance : 2 000 × 9 = 18 000 ft, soit 18 000 ÷ 6 076 ≈ 3 NM. Un vent de face réduit cette distance, un vent arrière l’augmente.\n\n### Le champ, puis la recherche de panne\n\nLe champ se choisit tôt, bien à l’intérieur de ce rayon : face au **vent**, assez long, sans **obstacle** ni ligne électrique en entrée, **surface** ferme et régulière, **pente** nulle ou montante.\n\nSi la hauteur le permet, on cherche ensuite ce qui prive le moteur de carburant, d’air ou d’étincelle : autre **réservoir** et pompe, **mélange** riche, **réchauffe carburateur**, **magnétos**. La réchauffe se tire sans attendre : son air chaud est pris autour de l’échappement, qui refroidit dès que la combustion cesse.\n\n### Avant de toucher\n\nEssence, mélange et magnétos sont coupés : le moteur ne peut plus alimenter ni allumer un feu. Le **contact général** se coupe une fois les volets sortis, s’ils sont électriques, mais avant le contact avec le sol. Les magnétos, elles, n’utilisent pas la batterie. Les portes sont déverrouillées, car une cellule déformée peut les coincer.\n\n**À retenir**\n\n- Vitesse, champ, recherche de panne, message : dans cet ordre.\n- Sous la vitesse de finesse maximale, on plane moins loin.\n- La distance de plané se calcule avec la hauteur, pas avec l’altitude.\n- Contact général coupé après les volets, avant l’impact.",
+      "content_en": "![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)\n\nWhen the engine stops, workload rises and time runs short. An order learnt in advance protects what matters most: an aeroplane that stays under control.\n\n### Aviate, navigate, communicate\n\n**Aviate**: hold attitude and speed. A gliding aeroplane reaches the ground under control; a stalled one does not. **Navigate**: choose where to go and head there. **Communicate**: tell others, because the radio does not fly the aeroplane. The first actions are done **from memory**. The checklist follows, if height allows.\n\nFor an engine failure this gives: glide speed, field, fault finding, message.\n\n### Best glide speed\n\n**Best glide speed** gives the greatest gliding distance in still air. It is the speed at which total drag is lowest. Slower, induced drag rises; faster, parasite drag rises. In both cases the descent path steepens. Pulling back to “stretch” the glide therefore has the opposite effect and brings the stall closer.\n\nGliding distance = height × glide ratio. **Height** is measured above the ground, not above the sea. Example: altimeter 2,800 ft on QNH, ground at 800 ft, glide ratio 9. Height: 2,000 ft. Distance: 2,000 × 9 = 18,000 ft, or 18,000 ÷ 6,076 ≈ 3 NM. A headwind shortens this distance, a tailwind lengthens it.\n\n### The field, then fault finding\n\nThe field is chosen early, well inside that radius: into **wind**, long enough, with no **obstacle** or power line on the approach, a firm and even **surface**, and a **slope** that is level or uphill.\n\nIf height allows, the pilot then looks for what is depriving the engine of fuel, air or spark: other **tank** and pump, rich **mixture**, **carburettor heat**, **magnetos**. Carburettor heat is applied without delay: its hot air is taken from around the exhaust, which cools as soon as combustion stops.\n\n### Before touchdown\n\nFuel, mixture and magnetos are turned off: the engine can no longer feed or light a fire. The **master switch** is turned off once the flaps are down, if they are electric, but before contact with the ground. The magnetos do not use the battery. The doors are unlatched, because a distorted airframe can jam them.\n\n**Key points**\n\n- Speed, field, fault finding, message: in that order.\n- Below best glide speed, the aeroplane glides less far.\n- Gliding distance is worked out from height, not altitude.\n- Master switch off after the flaps, before impact.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Priorités et diagnostic"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Priorités et panne moteur en vol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_OP_005_C02",
-      "title": "Préserver des options",
-      "title_en": "Preserving options",
-      "content": "Choisir tôt une zone d'atterrissage possible, tenir compte du vent, du relief et des obstacles, puis demander l'aide appropriée. Les vitesses et configurations de panne sont propres à l'avion. Un retour vers la piste après une panne au décollage n'est pas une réponse universelle : il dépend d'une préparation et de conditions très spécifiques.",
-      "content_en": "Choose a possible landing area early, consider wind, terrain and obstacles, then request appropriate help. Emergency speeds and configurations are aircraft-specific. Turning back to the runway after a take-off failure is not a universal response: it depends on preparation and very specific conditions.",
+      "title": "Pannes partielles et degré d’urgence",
+      "title_en": "Partial failures and degree of urgency",
+      "content": "Toutes les pannes ne demandent pas la même hâte. Les classer évite deux erreurs : se poser dans un champ pour un défaut mineur, ou continuer avec un moteur qui va s’arrêter.\n\n### Trois degrés d’urgence\n\n- **Atterrir immédiatement** : poursuivre le vol est plus dangereux que se poser, même hors aérodrome. Exemple : un feu non maîtrisé.\n- **Atterrir dès que possible** : rejoindre l’aérodrome utilisable le plus proche. Exemple : un manque d’huile.\n- **Atterrir dès que réalisable** : le vol peut durer un peu, jusqu’à un aérodrome où l’avion sera dépanné. Exemple : un équipement de confort en panne.\n\nLe manuel de vol fixe la consigne de chaque panne.\n\n### Croiser les instruments\n\nUn instrument isolé peut se tromper ; deux instruments indépendants qui concordent disent vrai. **Pression d’huile en baisse et température d’huile en hausse** : l’huile manque vraiment. Elle n’évacue plus la chaleur et le moteur peut se bloquer en quelques minutes. On se pose dès que possible en gardant un champ à portée. Pression en baisse et température stable : le manomètre est suspect ; se poser pour vérifier reste prudent, mais la menace est moins proche.\n\n### Les cas courants\n\n- **Alternateur** : la batterie alimente seule le réseau, pour environ 20 à 30 minutes, moins si rien n’est coupé. On déleste : une radio, le reste coupé. Le moteur continue, car les **magnétos** produisent leur propre courant. L’anémomètre et l’altimètre continuent aussi : ils fonctionnent par pression. La réchauffe du carburateur est mécanique et les freins sont hydrauliques. À décharge complète, ce sont la radio, le transpondeur et les volets électriques qui disparaissent.\n- **Givrage du carburateur** : perte de tours ou de pression d’admission, puis vibrations. Réchauffe à fond et maintenue, même si le moteur tousse pendant que l’eau de fonte passe.\n- **Volets bloqués rentrés** : la vitesse de décrochage est plus forte, donc la vitesse d’approche aussi. À pente égale, l’assiette est plus cabrée. L’énergie à dissiper est plus grande et la traînée plus faible : le roulage s’allonge. Choisir une piste longue.\n- **Porte entrouverte** : bruit et courant d’air, mais l’avion vole. Le danger est de lâcher le pilotage pour la refermer. On fait un circuit normal et on se pose.\n- **Pitot bouché** : voler avec une assiette et une puissance connues, sans suivre l’anémomètre.\n- **Radio** : vérifier volume, squelch, fréquence et prise du casque. Si la panne persiste en VFR, afficher le code **7600**, rester en conditions météorologiques de vol à vue (VMC), se poser sur l’aérodrome approprié le plus proche et signaler l’arrivée par la voie la plus rapide. Le code 7700 est celui de la situation d’urgence.\n\n### Les oiseaux\n\nLes chocs ont lieu surtout à basse hauteur, sous 2 500 ft environ, et près des aérodromes. Le risque augmente pendant les migrations, au printemps et en automne. Les NOTAM et l’ATIS signalent les concentrations.\n\n- **Oiseaux sur la piste ou tout près** : retarder le décollage.\n- **Oiseaux en finale** : remettre les gaz tôt ; l’approche suivante peut être libre.\n- **Oiseaux devant soi** : passer **au-dessus**, sans approcher du décrochage. Menacés, ils plongent le plus souvent.\n- **Choc pendant le roulement au décollage** : s’arrêter si la piste restante suffit. Sinon, piloter d’abord, puis revenir se poser.\n- **Pare-brise brisé** : réduire la vitesse, pour limiter le vent dans la cabine.\n\nAprès un choc, on se pose dès que possible et on fait inspecter l’avion, même s’il paraît intact. Le pilote signale aux services de la circulation aérienne les chocs et les groupes d’oiseaux dangereux.\n\n**À retenir**\n\n- « Immédiatement » : même dans un champ. « Dès que possible » : l’aérodrome le plus proche.\n- Pression d’huile basse et température haute : le moteur va s’arrêter.\n- Sans alternateur, le moteur tourne ; la radio et les volets électriques sont comptés.\n- Panne radio en VFR : 7600, VMC, aérodrome approprié le plus proche.\n- Oiseaux devant : passer au-dessus. Après un choc : se poser et faire inspecter.",
+      "content_en": "Not all failures call for the same haste. Grading them avoids two mistakes: landing in a field for a minor defect, or carrying on with an engine that is about to stop.\n\n### Three degrees of urgency\n\n- **Land immediately**: continuing the flight is more dangerous than landing, even away from an aerodrome. Example: an uncontrolled fire.\n- **Land as soon as possible**: go to the nearest usable aerodrome. Example: a lack of oil.\n- **Land as soon as practicable**: the flight may last a little longer, to an aerodrome where the aeroplane can be repaired. Example: a comfort item that has failed.\n\nThe flight manual states the instruction for each failure.\n\n### Cross-checking the instruments\n\nA single instrument can be wrong; two independent instruments that agree tell the truth. **Falling oil pressure with rising oil temperature**: oil really is missing. It no longer carries heat away and the engine may seize within minutes. The pilot lands as soon as possible, keeping a field within reach. Falling pressure with a steady temperature: the gauge is suspect; landing to check is still prudent, but the threat is less close.\n\n### Common cases\n\n- **Alternator**: the battery alone feeds the system, for about 20 to 30 minutes, less if nothing is switched off. The load is shed: one radio on, the rest off. The engine keeps running, because the **magnetos** make their own current. The airspeed indicator and altimeter also keep working: they run on pressure. Carburettor heat is mechanical and the brakes are hydraulic. Once the battery is flat, it is the radio, the transponder and electric flaps that are lost.\n- **Carburettor icing**: loss of rpm or manifold pressure, then rough running. Heat fully on and kept on, even if the engine coughs while the melted ice goes through.\n- **Flaps stuck up**: the stalling speed is higher, so the approach speed is too. On the same path the attitude is more nose-up. There is more energy to absorb and less drag: the landing roll gets longer. Choose a long runway.\n- **Door ajar**: noise and draught, but the aeroplane flies. The danger is to stop flying in order to close it. Fly a normal circuit and land.\n- **Blocked pitot tube**: fly a known attitude and power setting, without following the airspeed indicator.\n- **Radio**: check volume, squelch, frequency and headset plug. If the failure persists under VFR, select code **7600**, remain in visual meteorological conditions (VMC), land at the nearest suitable aerodrome and report the arrival by the quickest means. Code 7700 is the one for an emergency.\n\n### Birds\n\nStrikes happen mostly at low height, below about 2,500 ft, and near aerodromes. The risk rises during migrations, in spring and autumn. NOTAMs and the ATIS report concentrations.\n\n- **Birds on or close to the runway**: delay the take-off.\n- **Birds on final**: go around early; the next approach may be clear.\n- **Birds ahead**: pass **above** them, without getting close to the stall. When threatened, they usually dive.\n- **Strike during the take-off run**: stop if enough runway is left. Otherwise, fly the aeroplane first, then return and land.\n- **Broken windscreen**: reduce speed, to limit the wind in the cabin.\n\nAfter a strike, the pilot lands as soon as possible and has the aeroplane inspected, even if it looks undamaged. Strikes and dangerous groups of birds are reported to air traffic services.\n\n**Key points**\n\n- “Immediately”: even in a field. “As soon as possible”: the nearest aerodrome.\n- Low oil pressure with high temperature: the engine is going to stop.\n- Without the alternator, the engine runs; radio and electric flaps are on borrowed time.\n- Radio failure under VFR: 7600, VMC, nearest suitable aerodrome.\n- Birds ahead: pass above them. After a strike: land and have the aeroplane inspected.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Préserver des options"
+      "syllabus_items": [
+        "OPS.09"
+      ],
+      "learning_objective": "Pannes partielles et degré d’urgence",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     },
     {
       "concept_id": "LAPL_OP_005_C03",
-      "title": "Exemple de gestion",
-      "title_en": "A management example",
-      "content": "Une anomalie électrique réduit les moyens de navigation et de communication disponibles. Après application de la procédure, évaluer le besoin d'atterrir, la météo et les équipements réellement restants. Répartir les tâches si un autre pilote est présent et informer les passagers simplement. Ne pas consacrer toute l'attention à rétablir un appareil secondaire pendant que la trajectoire se dégrade.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An electrical anomaly reduces available navigation and communication equipment. After applying the procedure, assess the need to land, weather and the equipment actually remaining. Share tasks if another pilot is present and give passengers simple information. Do not focus entirely on restoring a secondary device while the flight path deteriorates.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Décider pas à pas selon la hauteur",
+      "title_en": "Deciding step by step according to height",
+      "content": "Trois situations reviennent souvent dans les rapports d’accident. Dans chacune, la hauteur restante fixe ce qui est encore possible.\n\n### Panne totale après le décollage\n\nEn montée, la traction équilibre la traînée et une partie du poids. Dès qu’elle disparaît, l’assiette cabrée laisse cette composante du poids freiner l’avion : la vitesse chute en quelques secondes. Le premier geste est donc d’**abaisser le nez** pour retrouver la vitesse de plané. On se pose ensuite devant, dans un secteur d’environ 30° de part et d’autre de l’axe.\n\nLe **demi-tour** vers la piste est le piège mortel de cette panne, pour trois raisons :\n\n- 180° ne suffisent pas. L’avion se retrouve parallèle à la piste mais décalé. Il faut environ 210° dans un sens, puis 30° dans l’autre, soit 240°.\n- En virage, la vitesse de décrochage et le taux de chute augmentent.\n- Le vent, de face au décollage, devient arrière à l’atterrissage.\n\nExemple : 4 s de réaction, puis 240° à 10° par seconde, soit 24 s. Durée totale : 28 s. À 900 ft/min, la perte vaut 900 × 28 ÷ 60 = 420 ft, sans aucune marge. Au-dessous d’une hauteur de sécurité, établie avec un instructeur pour chaque avion, on se pose devant.\n\n### Perte partielle de puissance\n\nLe moteur vibre mais l’avion tient encore le palier. Le piège est de croire que cela va durer. Une **panne partielle** se traite comme une panne totale à venir : garder la vitesse et la hauteur, rejoindre un aérodrome en survolant des zones où l’on peut se poser, même si la route s’allonge de quelques minutes.\n\n### Feu moteur en vol\n\nIci, la recherche de panne n’a plus sa place. Le carburant nourrit le feu : l’essence est **coupée d’emblée**. Le moteur n’est **pas remis en route**, même si les flammes disparaissent, car la fuite est encore là. L’avion descend vers un atterrissage en campagne.\n\n### Le message\n\n- **MAYDAY** : détresse, danger grave et imminent, assistance immédiate nécessaire.\n- **PAN PAN** : urgence, la sécurité est concernée, sans besoin d’assistance immédiate.\n\nLe signal se prononce de préférence trois fois, sur la **fréquence en service**, où quelqu’un écoute déjà. On donne ensuite l’identification, la nature du problème, les intentions, la position. La fréquence 121,500 MHz sert si personne ne répond ; toutes les stations ne la veillent pas. Le transpondeur passe sur **7700**, sauf si le contrôle a déjà demandé un code particulier.\n\n**À retenir**\n\n- Panne après décollage : nez bas, puis devant soi.\n- Un demi-tour demande environ 240° de virage, pas 180°.\n- Panne partielle : route au-dessus de terrains où l’on peut se poser.\n- Feu moteur : essence coupée, moteur jamais relancé.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Three situations keep appearing in accident reports. In each one, the height left decides what is still possible.\n\n### Total failure after take-off\n\nIn a climb, thrust balances drag and part of the weight. As soon as it disappears, the nose-up attitude lets that component of weight slow the aeroplane: speed drops within seconds. The first action is therefore to **lower the nose** to regain glide speed. The landing is then made ahead, within a sector of about 30° either side of the centreline.\n\nThe **turn back** to the runway is the deadly trap of this failure, for three reasons:\n\n- 180° is not enough. The aeroplane ends up parallel to the runway but offset. It takes about 210° one way, then 30° the other way, 240° in all.\n- In a turn, stalling speed and rate of descent both increase.\n- The wind, a headwind on take-off, becomes a tailwind on landing.\n\nExample: 4 s to react, then 240° at 10° per second, or 24 s. Total time: 28 s. At 900 ft/min, the loss is 900 × 28 ÷ 60 = 420 ft, with no margin at all. Below a safe height, established with an instructor for each aeroplane, the landing is made ahead.\n\n### Partial loss of power\n\nThe engine runs rough but the aeroplane still holds level flight. The trap is to believe this will last. A **partial failure** is treated as a total failure to come: keep speed and height, and reach an aerodrome by flying over areas where a landing is possible, even if the route is a few minutes longer.\n\n### Engine fire in flight\n\nHere, fault finding no longer has a place. Fuel feeds the fire: it is **shut off at once**. The engine is **not restarted**, even if the flames disappear, because the leak is still there. The aeroplane descends to a landing in open country.\n\n### The message\n\n- **MAYDAY**: distress, grave and imminent danger, immediate assistance required.\n- **PAN PAN**: urgency, safety is concerned, no immediate assistance required.\n\nThe signal is preferably spoken three times, on the **frequency in use**, where someone is already listening. The identification, the nature of the problem, the intentions and the position follow. The frequency 121.500 MHz is used if nobody answers; not every station monitors it. The transponder is set to **7700**, unless air traffic control has already asked for a particular code.\n\n**Key points**\n\n- Failure after take-off: nose down, then straight ahead.\n- Turning back takes about 240° of turn, not 180°.\n- Partial failure: route over terrain where a landing is possible.\n- Engine fire: fuel off, engine never restarted.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "learning_objective": "Exemple de gestion"
+      "syllabus_items": [
+        "OPS.09",
+        "OPS.04"
+      ],
+      "learning_objective": "Décider pas à pas selon la hauteur",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_OP_005_C01",
-      "concept_title": "Priorités et diagnostic",
+      "concept_title": "Priorités et panne moteur en vol",
       "level": 1,
-      "question": "Quelle priorité conserve-t-on pendant une panne ?",
-      "question_en": "Which priority remains during a failure?",
+      "question": "En croisière, à 3 000 ft au-dessus du sol, le moteur s’arrête. Dans quel ordre le pilote traite-t-il la situation ?",
+      "question_en": "In the cruise, 3,000 ft above the ground, the engine stops. In what order does the pilot deal with the situation?",
       "options": [
-        "La rédaction du compte rendu",
-        "Le redémarrage de la tablette",
-        "Le contrôle de l'avion",
-        "La recherche d'une fréquence parfaite"
+        "Recherche de panne, vitesse de plané, choix du champ, message radio",
+        "Choix du champ, message radio, vitesse de plané, recherche de panne",
+        "Vitesse de plané, choix du champ, recherche de panne, message radio",
+        "Message radio, vitesse de plané, recherche de panne, choix du champ"
       ],
-      "correct_answer": "Le contrôle de l'avion",
-      "explanation": "La trajectoire doit rester maîtrisée pendant le traitement de l'anomalie.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "The flight path must remain controlled while handling the anomaly.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "options_en": [
+        "Fault finding, glide speed, choice of field, radio message",
+        "Choice of field, radio message, glide speed, fault finding",
+        "Glide speed, choice of field, fault finding, radio message",
+        "Radio message, glide speed, fault finding, choice of field"
+      ],
+      "correct_answer": "Vitesse de plané, choix du champ, recherche de panne, message radio",
+      "explanation": "Piloter, naviguer, communiquer : la vitesse de plané garde l’avion maîtrisé, le champ fixe où aller, puis viennent la recherche de panne, si la hauteur le permet, et le message. Commencer par chercher la panne laisse tomber la vitesse pendant que le regard est dans la cabine. Commencer par la radio ou par le champ, sans tenir la vitesse, coûte de la hauteur au moment où elle est la plus précieuse.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Aviate, navigate, communicate: glide speed keeps the aeroplane under control, the field settles where to go, then come fault finding, if height allows, and the message. Starting with fault finding lets the speed decay while the pilot is looking inside. Starting with the radio or the field, without holding speed, costs height just when it is most valuable.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "emergency",
-        "engine failure",
-        "fire",
-        "forced landing",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "Writing the report",
-        "Restarting the tablet",
-        "Aircraft control",
-        "Finding the perfect frequency"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_005_C02",
-      "concept_title": "Préserver des options",
+      "concept_title": "Pannes partielles et degré d’urgence",
       "level": 1,
-      "question": "Les vitesses de panne sont-elles universelles ?",
-      "question_en": "Are emergency speeds universal?",
+      "question": "Pour une panne donnée, le manuel de vol demande d’« atterrir immédiatement » et non d’« atterrir dès que possible ». Cette consigne signifie :",
+      "question_en": "For a given failure, the flight manual says “land immediately” rather than “land as soon as possible”. This instruction means:",
       "options": [
-        "Oui par vent calme",
-        "Non, elles dépendent de l'avion",
-        "Oui pour tout PPL",
-        "Oui à masse maximale"
+        "se poser sans délai, au besoin hors d’un aérodrome",
+        "rejoindre sans délai l’aérodrome utilisable le plus proche",
+        "rejoindre un aérodrome où l’avion pourra être dépanné",
+        "annoncer la panne et demander la priorité à l’atterrissage"
       ],
-      "correct_answer": "Non, elles dépendent de l'avion",
-      "explanation": "Les valeurs doivent être prises dans le manuel du type utilisé.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "Use values from the manual for the aircraft type in use.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "options_en": [
+        "land without delay, away from an aerodrome if need be",
+        "go without delay to the nearest usable aerodrome",
+        "go to an aerodrome where the aeroplane can be repaired",
+        "report the failure and ask for priority to land"
+      ],
+      "correct_answer": "se poser sans délai, au besoin hors d’un aérodrome",
+      "explanation": "« Immédiatement » veut dire que poursuivre le vol est plus dangereux que se poser dans un champ, par exemple avec un feu non maîtrisé. Rejoindre l’aérodrome utilisable le plus proche correspond à « dès que possible ». Choisir un aérodrome où l’avion sera dépanné correspond à « dès que réalisable ». Le message radio accompagne la décision, il ne la remplace pas.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "“Immediately” means that continuing the flight is more dangerous than landing in a field, for example with an uncontrolled fire. Going to the nearest usable aerodrome corresponds to “as soon as possible”. Choosing an aerodrome where the aeroplane can be repaired corresponds to “as soon as practicable”. The radio message goes with the decision; it does not replace it.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "emergency",
-        "engine failure",
-        "fire",
-        "forced landing",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "Yes, in calm wind",
-        "No, they depend on the aircraft",
-        "Yes, for every PPL aircraft",
-        "Yes, at maximum mass"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_005_C03",
-      "concept_title": "Exemple de gestion",
+      "concept_title": "Décider pas à pas selon la hauteur",
+      "level": 2,
+      "question": "Après une panne moteur totale, la vitesse chute plus vite en montée initiale qu’en palier de croisière. Quelle en est la cause principale ?",
+      "question_en": "After a total engine failure, speed drops faster in the initial climb than in level cruise. What is the main cause?",
+      "options": [
+        "La traînée parasite est plus forte à la vitesse de montée",
+        "Une partie du poids freine l’avion, encore cabré",
+        "La portance disparaît en même temps que la traction",
+        "L’hélice en moulinet freine davantage à faible vitesse"
+      ],
+      "options_en": [
+        "Parasite drag is greater at the climb speed",
+        "Part of the weight slows the aeroplane, still nose up",
+        "Lift disappears at the same time as thrust",
+        "A windmilling propeller brakes more at low speed"
+      ],
+      "correct_answer": "Une partie du poids freine l’avion, encore cabré",
+      "explanation": "En montée, la traction équilibre la traînée et une partie du poids. Quand elle disparaît, cette composante du poids s’ajoute à la traînée pour freiner l’avion, d’où l’ordre d’abaisser le nez aussitôt. La traînée parasite et le freinage de l’hélice en moulinet sont au contraire plus faibles à basse vitesse. La portance dépend de la vitesse et de l’incidence, pas directement de la traction.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "In a climb, thrust balances drag and part of the weight. When it disappears, that component of weight adds to drag and slows the aeroplane, which is why the nose must be lowered at once. Parasite drag and the braking effect of a windmilling propeller are, on the contrary, smaller at low speed. Lift depends on speed and angle of attack, not directly on thrust.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C01",
+      "concept_title": "Priorités et panne moteur en vol",
+      "level": 2,
+      "question": "Moteur arrêté, un avion plane à sa vitesse de finesse maximale, sans vent. Le pilote craint d’être trop court, tire sur le manche et perd 10 kt. Par rapport à la trajectoire précédente, l’avion touchera le sol :",
+      "question_en": "With the engine stopped, an aeroplane glides at its best glide speed in still air. Fearing an undershoot, the pilot pulls back and loses 10 kt. Compared with the previous path, the aeroplane will reach the ground:",
+      "options": [
+        "plus près, car la traînée induite augmente à vitesse réduite",
+        "plus près, car la traînée parasite augmente à vitesse réduite",
+        "plus loin, car le taux de chute diminue à vitesse réduite",
+        "plus loin, car la traînée parasite diminue à vitesse réduite"
+      ],
+      "options_en": [
+        "closer, because induced drag rises at reduced speed",
+        "closer, because parasite drag rises at reduced speed",
+        "further, because the rate of descent falls at reduced speed",
+        "further, because parasite drag falls at reduced speed"
+      ],
+      "correct_answer": "plus près, car la traînée induite augmente à vitesse réduite",
+      "explanation": "La finesse n’est maximale qu’à une vitesse précise. Plus lentement, la traînée induite croît davantage que la traînée parasite ne baisse : la pente se raidit et le point de contact se rapproche. La traînée parasite, elle, n’augmente qu’à vitesse plus forte. Le taux de chute peut être un peu plus faible à vitesse réduite, mais l’avion avance aussi moins vite, ce qui trompe le pilote.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "The glide ratio peaks at one particular speed. Slower than that, induced drag grows more than parasite drag shrinks: the path steepens and the touchdown point moves closer. Parasite drag only rises at a higher speed. The rate of descent may be slightly lower at reduced speed, but the aeroplane also covers ground more slowly, which misleads the pilot.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C03",
+      "concept_title": "Décider pas à pas selon la hauteur",
+      "level": 3,
+      "question": "Après une panne moteur à 550 ft sol dans l’axe de décollage, un pilote envisage de revenir sur la piste : 6 s de réaction, puis 240° de virage au total à 8° par seconde. Le taux de chute moyen est de 1 000 ft/min. La hauteur perdue avant d’être aligné est proche de :",
+      "question_en": "After an engine failure at 550 ft above ground on the take-off path, a pilot considers returning to the runway: 6 s to react, then a total of 240° of turn at 8° per second. The average rate of descent is 1,000 ft/min. The height lost before being lined up is close to:",
+      "options": [
+        "500 ft",
+        "850 ft",
+        "360 ft",
+        "600 ft"
+      ],
+      "options_en": [
+        "500 ft",
+        "850 ft",
+        "360 ft",
+        "600 ft"
+      ],
+      "correct_answer": "600 ft",
+      "explanation": "Le virage dure 240 ÷ 8 = 30 s ; avec 6 s de réaction, cela fait 36 s. À 1 000 ft/min, la perte vaut 1 000 × 36 ÷ 60 = 600 ft, plus que les 550 ft disponibles : le demi-tour échoue. Oublier la réaction donne 500 ft. Lire 36 s comme 0,36 min donne 360 ft. Compter un tour complet de 360° donne 850 ft.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "The turn takes 240 ÷ 8 = 30 s; with 6 s to react, that makes 36 s. At 1,000 ft/min, the loss is 1,000 × 36 ÷ 60 = 600 ft, more than the 550 ft available: the turn back fails. Forgetting the reaction time gives 500 ft. Reading 36 s as 0.36 min gives 360 ft. Counting a full 360° turn gives 850 ft.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "1000*(240/8+6)/60",
+        "value": 600,
+        "tol": 10
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C01",
+      "concept_title": "Priorités et panne moteur en vol",
+      "level": 2,
+      "question": "Après un arrêt du moteur en vol, la réchauffe du carburateur doit être tirée sans attendre. Pour quelle raison ?",
+      "question_en": "After an engine stoppage in flight, carburettor heat must be applied without delay. For what reason?",
+      "options": [
+        "L’air chaud vient d’une résistance, qui vide la batterie en quelques minutes",
+        "L’air chaud vient de l’échappement, qui refroidit dès que la combustion cesse",
+        "L’air chaud appauvrit le mélange, ce qui facilite la relance du moteur froid",
+        "L’air chaud vient de la cabine, dont la température baisse pendant le plané"
+      ],
+      "options_en": [
+        "The hot air comes from a heating element, which drains the battery in minutes",
+        "The hot air comes from the exhaust, which cools as soon as combustion stops",
+        "The hot air leans the mixture, which makes a cold engine easier to restart",
+        "The hot air comes from the cabin, whose temperature falls during the glide"
+      ],
+      "correct_answer": "L’air chaud vient de l’échappement, qui refroidit dès que la combustion cesse",
+      "explanation": "Le réchauffeur est une enveloppe placée autour de l’échappement. Moteur arrêté, ce métal refroidit vite et il ne reste bientôt plus assez de chaleur pour fondre la glace. Le système n’est pas électrique : la batterie n’intervient pas. L’air chaud, moins dense, enrichit d’ailleurs le mélange au lieu de l’appauvrir.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "The heater is a shroud around the exhaust. With the engine stopped, that metal cools quickly and there is soon not enough heat left to melt the ice. The system is not electric, so the battery plays no part. Hot air is less dense and in fact enriches the mixture instead of leaning it.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C01",
+      "concept_title": "Priorités et panne moteur en vol",
+      "level": 3,
+      "question": "Un avion de finesse 10 subit une panne moteur. L’altimètre, calé au QNH, indique 4 500 ft et le sol est à 1 000 ft d’altitude. Sans vent, la distance franchissable en plané est proche de :",
+      "question_en": "An aeroplane with a glide ratio of 10 has an engine failure. The altimeter, set to QNH, reads 4,500 ft and the ground is at an elevation of 1,000 ft. In still air, the gliding distance is close to:",
+      "options": [
+        "4,5 NM",
+        "7,4 NM",
+        "5,8 NM",
+        "10,7 NM"
+      ],
+      "options_en": [
+        "4.5 NM",
+        "7.4 NM",
+        "5.8 NM",
+        "10.7 NM"
+      ],
+      "correct_answer": "5,8 NM",
+      "explanation": "Hauteur disponible : 4 500 − 1 000 = 3 500 ft. Distance : 3 500 × 10 = 35 000 ft, soit 35 000 ÷ 6 076 ≈ 5,8 NM. Garder l’altitude sans retrancher celle du sol donne 7,4 NM. Convertir 35 000 ft en kilomètres et lire le résultat en milles nautiques donne 10,7 NM. Compter 1 NM pour 1 000 ft affichés, sans utiliser la finesse annoncée, donne 4,5 NM.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Height available: 4,500 − 1,000 = 3,500 ft. Distance: 3,500 × 10 = 35,000 ft, or 35,000 ÷ 6,076 ≈ 5.8 NM. Using altitude without subtracting ground elevation gives 7.4 NM. Converting 35,000 ft to kilometres and reading the result as nautical miles gives 10.7 NM. Allowing 1 NM per 1,000 ft indicated, ignoring the stated glide ratio, gives 4.5 NM.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(4500-1000)*10/6076",
+        "value": 5.8,
+        "tol": 0.1
+      },
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C01",
+      "concept_title": "Priorités et panne moteur en vol",
+      "level": 2,
+      "question": "Moteur arrêté, un avion à volets électriques est en finale vers un champ. À quel moment le pilote coupe-t-il le contact général ?",
+      "question_en": "With the engine stopped, an aeroplane with electric flaps is on final approach to a field. When does the pilot turn off the master switch?",
+      "options": [
+        "Dès l’arrêt du moteur, car les magnétos vident la batterie",
+        "Après l’arrêt complet, car la radio doit rester alimentée",
+        "Avant la sortie des volets, dont le moteur ferait une étincelle",
+        "Après la sortie des volets, qui ont besoin du réseau électrique"
+      ],
+      "options_en": [
+        "As soon as the engine stops, as the magnetos drain the battery",
+        "After coming to a full stop, as the radio must stay powered",
+        "Before lowering the flaps, whose motor would make a spark",
+        "After lowering the flaps, which need the electrical system"
+      ],
+      "correct_answer": "Après la sortie des volets, qui ont besoin du réseau électrique",
+      "explanation": "Couper le contact général supprime une source d’allumage avant le choc, mais prive aussi les volets électriques de courant : on le coupe donc une fois les volets dans la position voulue, et avant de toucher. Les magnétos produisent leur propre courant et n’utilisent pas la batterie. Garder le réseau sous tension jusqu’à l’arrêt laisse un risque d’étincelle au moment où un réservoir peut se rompre.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Turning off the master switch removes a source of ignition before the impact, but it also cuts power to electric flaps: it is therefore turned off once the flaps are where they are wanted, and before touchdown. The magnetos make their own current and do not use the battery. Keeping the system live until the aeroplane stops leaves a risk of sparks just when a tank may rupture.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
+      "level": 2,
+      "question": "En croisière, la pression d’huile baisse vers le trait rouge pendant que la température d’huile monte. Quelle interprétation et quelle conduite conviennent ?",
+      "question_en": "In the cruise, oil pressure falls towards the red line while oil temperature rises. Which interpretation and which course of action are appropriate?",
+      "options": [
+        "Manque d’huile réel : se poser dès que possible, un champ restant à portée",
+        "Mélange trop riche : appauvrir jusqu’au retour d’une température normale",
+        "Manomètre défaillant : poursuivre vers la destination en surveillant la pression",
+        "Huile fluidifiée par la chaleur : réduire la puissance et poursuivre le vol prévu"
+      ],
+      "options_en": [
+        "Real lack of oil: land as soon as possible, keeping a field within reach",
+        "Mixture too rich: lean until the temperature returns to normal",
+        "Faulty pressure gauge: continue to destination while monitoring the pressure",
+        "Oil thinned by the heat: reduce power and continue the planned flight"
+      ],
+      "correct_answer": "Manque d’huile réel : se poser dès que possible, un champ restant à portée",
+      "explanation": "Deux instruments indépendants qui concordent décrivent une panne réelle : l’huile manque, elle n’évacue plus la chaleur et le moteur peut se bloquer en quelques minutes. Un manomètre défaillant montrerait une pression basse avec une température stable. Réduire la puissance soulage le moteur, mais ne rend pas l’huile perdue : poursuivre le vol prévu reste une erreur. Un mélange riche refroidit le moteur et ne fait pas baisser la pression d’huile.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Two independent instruments that agree describe a real failure: oil is missing, it no longer carries heat away and the engine may seize within minutes. A faulty gauge would show low pressure with a steady temperature. Reducing power eases the engine but does not bring back lost oil: continuing the planned flight is still a mistake. A rich mixture cools the engine and does not lower oil pressure.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
+      "level": 2,
+      "question": "En VFR de jour, l’alternateur d’un monomoteur à magnétos tombe en panne. Si le pilote prolonge le vol jusqu’à la décharge complète de la batterie, il doit s’attendre à perdre :",
+      "question_en": "On a VFR flight by day, the alternator of a single-engine aeroplane with magnetos fails. If the pilot prolongs the flight until the battery is completely flat, the pilot must expect to lose:",
+      "options": [
+        "l’allumage du moteur, qui s’arrête en même temps que la batterie",
+        "la réchauffe du carburateur et les freins, le moteur tournant encore",
+        "la radio et les volets électriques, le moteur tournant encore",
+        "l’anémomètre et l’altimètre, le moteur tournant encore"
+      ],
+      "options_en": [
+        "the engine ignition, which stops at the same time as the battery",
+        "carburettor heat and the brakes, with the engine still running",
+        "the radio and the electric flaps, with the engine still running",
+        "the airspeed indicator and altimeter, with the engine still running"
+      ],
+      "correct_answer": "la radio et les volets électriques, le moteur tournant encore",
+      "explanation": "Les magnétos, entraînées par le moteur, créent leur propre courant : l’allumage ne dépend ni de l’alternateur ni de la batterie. L’anémomètre et l’altimètre fonctionnent par pression. La réchauffe est une commande mécanique et les freins sont hydrauliques. La radio, le transpondeur et les volets électriques disparaissent : il faut se poser avant, ou prévoir une arrivée sans radio ni volets.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "The magnetos, driven by the engine, make their own current: ignition depends on neither the alternator nor the battery. The airspeed indicator and altimeter run on pressure. Carburettor heat is a mechanical control and the brakes are hydraulic. The radio, the transponder and electric flaps are lost: the pilot must land before that, or plan an arrival without radio or flaps.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
       "level": 1,
-      "question": "Pourquoi choisir tôt une option d'atterrissage ?",
-      "question_en": "Why choose a landing option early?",
+      "question": "En VFR, la radio tombe en panne et les vérifications de base ne donnent rien. Le pilote, qui se trouve en VMC, doit y rester et :",
+      "question_en": "Under VFR, the radio fails and the basic checks do not restore it. The pilot, who is in VMC, must remain there and:",
       "options": [
-        "Pour préserver une solution avant de manquer de temps",
-        "Pour éviter toute communication",
-        "Pour garantir une réparation",
-        "Pour annuler les obstacles"
+        "afficher 7700 et poursuivre jusqu’à la destination du plan de vol",
+        "afficher 7600 et se poser sur l’aérodrome approprié le plus proche",
+        "afficher 7600 et poursuivre jusqu’à la destination du plan de vol",
+        "afficher 7700 et se poser sur l’aérodrome approprié le plus proche"
       ],
-      "correct_answer": "Pour préserver une solution avant de manquer de temps",
-      "explanation": "Une préparation anticipée réduit le risque de décision précipitée.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "Early preparation reduces the risk of a rushed decision.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "options_en": [
+        "select 7700 and continue to the destination in the flight plan",
+        "select 7600 and land at the nearest suitable aerodrome",
+        "select 7600 and continue to the destination in the flight plan",
+        "select 7700 and land at the nearest suitable aerodrome"
+      ],
+      "correct_answer": "afficher 7600 et se poser sur l’aérodrome approprié le plus proche",
+      "explanation": "Le code 7600 signale une panne de communication radio, le code 7700 une situation d’urgence. Un vol VFR se poursuit en VMC, atterrit à l’aérodrome approprié le plus proche et signale son arrivée par la voie la plus rapide. Continuer vers la destination du plan de vol transpose au VFR une logique de vol IFR.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Code 7600 indicates a radio communication failure, code 7700 an emergency. A VFR flight continues in VMC, lands at the nearest suitable aerodrome and reports its arrival by the quickest means. Continuing to the destination in the flight plan applies IFR logic to a VFR flight.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "emergency",
-        "engine failure",
-        "fire",
-        "forced landing",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "To preserve an option before time runs out",
-        "To avoid all communication",
-        "To guarantee a repair",
-        "To remove obstacles"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "SERA.14083 c) ; SERA.13005 a)",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_005_C01",
-      "concept_title": "Priorités et diagnostic",
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
       "level": 2,
-      "question": "Une baisse de puissance apparaît. Pourquoi éviter de se fixer immédiatement sur une cause unique ?",
-      "question_en": "Power decreases. Why avoid immediately fixating on one cause?",
+      "question": "Les volets restent bloqués en position rentrée. Par rapport à une approche normale pleins volets, sur la même pente, l’approche se fait avec :",
+      "question_en": "The flaps remain stuck in the up position. Compared with a normal full-flap approach on the same path, the approach is flown with:",
       "options": [
-        "Toutes les baisses de puissance viennent du même composant",
-        "Le diagnostic remplace toujours le maintien de la trajectoire",
-        "Une checklist n'est utile que si le moteur est arrêté",
-        "Plusieurs pannes peuvent produire des symptômes proches"
+        "une vitesse plus faible et une assiette plus cabrée",
+        "une vitesse plus faible et une assiette plus piquée",
+        "une vitesse plus forte et une assiette plus cabrée",
+        "une vitesse plus forte et une assiette plus piquée"
       ],
-      "correct_answer": "Plusieurs pannes peuvent produire des symptômes proches",
-      "explanation": "Les symptômes ne donnent pas toujours un diagnostic unique. Recouper et appliquer la procédure tout en pilotant évite une recherche focalisée qui consommerait le temps disponible.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "Symptoms do not always give a unique diagnosis. Cross-checking and applying the procedure while flying avoids focused troubleshooting consuming all available time.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "options_en": [
+        "a lower speed and a more nose-up attitude",
+        "a lower speed and a more nose-down attitude",
+        "a higher speed and a more nose-up attitude",
+        "a higher speed and a more nose-down attitude"
+      ],
+      "correct_answer": "une vitesse plus forte et une assiette plus cabrée",
+      "explanation": "Sans volets, le coefficient de portance maximal est plus faible : la vitesse de décrochage augmente, donc la vitesse d’approche aussi. Approcher moins vite réduirait la marge avant le décrochage. À pente égale, l’avion vole avec une assiette plus cabrée, qui masque une partie de la piste : l’assiette piquée est celle d’une approche pleins volets. Comme l’énergie à dissiper est plus grande et la traînée plus faible, le roulage s’allonge aussi.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Without flaps, the maximum lift coefficient is lower: the stalling speed rises, and so does the approach speed. Approaching more slowly would reduce the margin above the stall. On the same path, the aeroplane flies with a more nose-up attitude, which hides part of the runway: a nose-down attitude is typical of a full-flap approach. As there is more energy to absorb and less drag, the landing roll gets longer too.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "emergency",
-        "engine failure",
-        "fire",
-        "forced landing",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "All power losses come from the same component",
-        "Diagnosis always replaces maintaining the flight path",
-        "A checklist is useful only if the engine has stopped",
-        "Several failures may produce similar symptoms"
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_005_C03",
-      "concept_title": "Exemple de gestion",
+      "concept_title": "Décider pas à pas selon la hauteur",
       "level": 2,
-      "question": "Une panne électrique réduit les équipements disponibles. Après les actions prévues, que faut-il réévaluer ?",
-      "question_en": "An electrical failure reduces available equipment. After the prescribed actions, what must be reassessed?",
+      "question": "En croisière, des flammes sortent du capot moteur. Quelle différence de conduite y a-t-il avec une panne moteur sans feu ?",
+      "question_en": "In the cruise, flames come out of the engine cowling. How does the course of action differ from that for an engine failure without fire?",
       "options": [
-        "La nécessité de poursuivre coûte que coûte la route initiale",
-        "L'hypothèse que tous les équipements fonctionnent encore",
-        "La poursuite du vol selon météo, moyens restants et possibilités d'atterrissage",
-        "Uniquement l'heure prévue du repas"
+        "L’essence est coupée d’emblée et le moteur n’est pas remis en route",
+        "La puissance est maintenue pour rejoindre plus vite l’aérodrome le plus proche",
+        "Le réservoir est changé d’abord, puis l’essence est coupée si le feu persiste",
+        "L’essence est coupée d’emblée et le moteur est relancé une fois le feu éteint"
       ],
-      "correct_answer": "La poursuite du vol selon météo, moyens restants et possibilités d'atterrissage",
-      "explanation": "La conséquence opérationnelle dépend de ce qui reste réellement utilisable. Le projet doit être réévalué avec la météo, les moyens de navigation et communication, et les options d'atterrissage.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "The operational consequence depends on what remains usable. Reassess the plan against weather, navigation and communication capability, and landing options.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "options_en": [
+        "Fuel is shut off at once and the engine is not restarted",
+        "Power is maintained to reach the nearest aerodrome more quickly",
+        "The tank is changed first, then fuel is shut off if the fire persists",
+        "Fuel is shut off at once and the engine is restarted once the fire is out"
+      ],
+      "correct_answer": "L’essence est coupée d’emblée et le moteur n’est pas remis en route",
+      "explanation": "Le carburant qui fuit nourrit le feu : le couper prive les flammes de combustible, et c’est la première action. Relancer le moteur après extinction rouvrirait la fuite et rallumerait l’incendie. Changer de réservoir appartient à la recherche d’une panne d’alimentation, sans feu. Garder la puissance envoie du carburant sur les flammes pendant tout le trajet.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "Leaking fuel feeds the fire: shutting it off starves the flames, and that is the first action. Restarting the engine after the fire is out would reopen the leak and rekindle the blaze. Changing tanks belongs to fault finding for fuel starvation, without fire. Keeping power on sends fuel to the flames all the way.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "emergency",
-        "engine failure",
-        "fire",
-        "forced landing",
+        "operational_procedures",
         "exam-mcq",
         "exam-subject:operational_procedures"
       ],
-      "options_en": [
-        "The need to continue the original route at all costs",
-        "The assumption that all equipment still works",
-        "Continuation based on weather, remaining equipment and landing options",
-        "Only the planned mealtime"
+      "syllabus_item": "OPS.04",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C01",
-      "concept_title": "Priorités et diagnostic",
-      "level": 2,
-      "question": "Vrai ou faux ? Une seule alarme ne permet pas toujours un diagnostic unique.",
-      "question_en": "True or false? A single warning does not always identify a unique diagnosis.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nFace à une anomalie, préserver d'abord le contrôle de l'avion et une trajectoire sûre. Identifier la situation sans se focaliser sur un seul voyant. Les actions immédiates enseignées et la checklist du manuel sont complémentaires. Une panne ressemble parfois à une autre : une baisse de puissance peut avoir plusieurs causes, et l'altitude disponible limite le temps de recherche.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is true.\n\nFaced with an anomaly, first preserve aircraft control and a safe flight path. Identify the situation without fixating on one warning light. Taught immediate actions and the manual checklist complement each other. One failure may resemble another: reduced power has several possible causes, and available altitude limits troubleshooting time.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C01",
-      "concept_title": "Priorités et diagnostic",
-      "level": 2,
-      "question": "Vrai ou faux ? Les actions immédiates enseignées rendent toutes les checklists inutiles.",
-      "question_en": "True or false? Taught immediate actions make all checklists unnecessary.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nFace à une anomalie, préserver d'abord le contrôle de l'avion et une trajectoire sûre. Identifier la situation sans se focaliser sur un seul voyant. Les actions immédiates enseignées et la checklist du manuel sont complémentaires. Une panne ressemble parfois à une autre : une baisse de puissance peut avoir plusieurs causes, et l'altitude disponible limite le temps de recherche.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is false.\n\nFaced with an anomaly, first preserve aircraft control and a safe flight path. Identify the situation without fixating on one warning light. Taught immediate actions and the manual checklist complement each other. One failure may resemble another: reduced power has several possible causes, and available altitude limits troubleshooting time.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C01",
-      "concept_title": "Priorités et diagnostic",
-      "level": 2,
-      "question": "Vrai ou faux ? L'altitude disponible limite le temps de recherche de panne.",
-      "question_en": "True or false? Available altitude limits troubleshooting time.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nFace à une anomalie, préserver d'abord le contrôle de l'avion et une trajectoire sûre. Identifier la situation sans se focaliser sur un seul voyant. Les actions immédiates enseignées et la checklist du manuel sont complémentaires. Une panne ressemble parfois à une autre : une baisse de puissance peut avoir plusieurs causes, et l'altitude disponible limite le temps de recherche.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is true.\n\nFaced with an anomaly, first preserve aircraft control and a safe flight path. Identify the situation without fixating on one warning light. Taught immediate actions and the manual checklist complement each other. One failure may resemble another: reduced power has several possible causes, and available altitude limits troubleshooting time.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C02",
-      "concept_title": "Préserver des options",
-      "level": 2,
-      "question": "Vrai ou faux ? Revenir à la piste est la réponse universelle à toute panne après décollage.",
-      "question_en": "True or false? Returning to the runway is the universal response to every failure after take-off.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nChoisir tôt une zone d'atterrissage possible, tenir compte du vent, du relief et des obstacles, puis demander l'aide appropriée. Les vitesses et configurations de panne sont propres à l'avion. Un retour vers la piste après une panne au décollage n'est pas une réponse universelle : il dépend d'une préparation et de conditions très spécifiques.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is false.\n\nChoose a possible landing area early, consider wind, terrain and obstacles, then request appropriate help. Emergency speeds and configurations are aircraft-specific. Turning back to the runway after a take-off failure is not a universal response: it depends on preparation and very specific conditions.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C02",
-      "concept_title": "Préserver des options",
-      "level": 2,
-      "question": "Vrai ou faux ? Le choix d'une zone d'atterrissage tient compte du vent et des obstacles.",
-      "question_en": "True or false? Choosing a landing area accounts for wind and obstacles.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nChoisir tôt une zone d'atterrissage possible, tenir compte du vent, du relief et des obstacles, puis demander l'aide appropriée. Les vitesses et configurations de panne sont propres à l'avion. Un retour vers la piste après une panne au décollage n'est pas une réponse universelle : il dépend d'une préparation et de conditions très spécifiques.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is true.\n\nChoose a possible landing area early, consider wind, terrain and obstacles, then request appropriate help. Emergency speeds and configurations are aircraft-specific. Turning back to the runway after a take-off failure is not a universal response: it depends on preparation and very specific conditions.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C02",
-      "concept_title": "Préserver des options",
-      "level": 2,
-      "question": "Vrai ou faux ? La configuration d'urgence doit provenir des données du type.",
-      "question_en": "True or false? Emergency configuration must come from type-specific data.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nChoisir tôt une zone d'atterrissage possible, tenir compte du vent, du relief et des obstacles, puis demander l'aide appropriée. Les vitesses et configurations de panne sont propres à l'avion. Un retour vers la piste après une panne au décollage n'est pas une réponse universelle : il dépend d'une préparation et de conditions très spécifiques.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is true.\n\nChoose a possible landing area early, consider wind, terrain and obstacles, then request appropriate help. Emergency speeds and configurations are aircraft-specific. Turning back to the runway after a take-off failure is not a universal response: it depends on preparation and very specific conditions.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_OP_005_C02",
-      "concept_title": "Préserver des options",
-      "level": 2,
-      "question": "Vrai ou faux ? Demander de l'aide doit toujours attendre la réparation complète.",
-      "question_en": "True or false? Requesting help must always wait until repairs are complete.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nChoisir tôt une zone d'atterrissage possible, tenir compte du vent, du relief et des obstacles, puis demander l'aide appropriée. Les vitesses et configurations de panne sont propres à l'avion. Un retour vers la piste après une panne au décollage n'est pas une réponse universelle : il dépend d'une préparation et de conditions très spécifiques.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is false.\n\nChoose a possible landing area early, consider wind, terrain and obstacles, then request appropriate help. Emergency speeds and configurations are aircraft-specific. Turning back to the runway after a take-off failure is not a universal response: it depends on preparation and very specific conditions.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_005_C03",
-      "concept_title": "Exemple de gestion",
-      "level": 2,
-      "question": "Vrai ou faux ? Un appareil secondaire doit être rétabli même si la trajectoire se dégrade.",
-      "question_en": "True or false? A secondary device must be restored even if the flight path deteriorates.",
+      "concept_title": "Décider pas à pas selon la hauteur",
+      "level": 3,
+      "question": "À 1 500 ft sol, en VMC, le moteur vibre et perd une partie de sa puissance ; l’avion tient encore le palier. Quelle option préserve le mieux la sécurité ?",
+      "question_en": "At 1,500 ft above ground, in VMC, the engine runs rough and loses part of its power; the aeroplane still holds level flight. Which option best preserves safety?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Une montée en attente sur place, jusqu’au retour de la pleine puissance",
+        "Un aérodrome à 8 NM, en suivant une vallée cultivée aux grands champs",
+        "Un aérodrome à 5 NM, en ligne droite au-dessus d’une forêt continue",
+        "L’aérodrome de départ, à 20 NM, en suivant une route déjà reconnue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "A holding climb on the spot, until full power comes back",
+        "An aerodrome 8 NM away, following a farmed valley with large fields",
+        "An aerodrome 5 NM away, in a straight line over continuous forest",
+        "The departure aerodrome, 20 NM away, along a route already flown"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne anomalie électrique réduit les moyens de navigation et de communication disponibles. Après application de la procédure, évaluer le besoin d'atterrir, la météo et les équipements réellement restants. Répartir les tâches si un autre pilote est présent et informer les passagers simplement. Ne pas consacrer toute l'attention à rétablir un appareil secondaire pendant que la trajectoire se dégrade.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is false.\n\nAn electrical anomaly reduces available navigation and communication equipment. After applying the procedure, assess the need to land, weather and the equipment actually remaining. Share tasks if another pilot is present and give passengers simple information. Do not focus entirely on restoring a secondary device while the flight path deteriorates.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "correct_answer": "Un aérodrome à 8 NM, en suivant une vallée cultivée aux grands champs",
+      "explanation": "Une perte partielle annonce souvent une panne totale : chaque minute de vol doit laisser un endroit où se poser. Les 8 NM au-dessus de grands champs coûtent environ 2 minutes de plus, mais un arrêt du moteur y reste gérable. Au-dessus de la forêt, la distance plus courte ne compense pas l’absence de champ. Revenir à 20 NM ou monter sur place prolonge le vol avec un moteur qui peut s’arrêter.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "A partial loss often heralds a total failure: every minute of flight must leave somewhere to land. The 8 NM over large fields cost about 2 minutes more, but an engine stoppage there remains manageable. Over the forest, the shorter distance does not make up for the lack of fields. Going back 20 NM or climbing on the spot prolongs the flight with an engine that may stop.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_OP_005_C03",
-      "concept_title": "Exemple de gestion",
-      "level": 2,
-      "question": "Vrai ou faux ? Un autre pilote à bord peut participer à une répartition des tâches.",
-      "question_en": "True or false? Another pilot aboard can participate in task sharing.",
+      "concept_title": "Décider pas à pas selon la hauteur",
+      "level": 1,
+      "question": "Un avion en contact radio avec un service d’information de vol subit une panne moteur totale au-dessus de la campagne. Comment le pilote commence-t-il son message ?",
+      "question_en": "An aeroplane in radio contact with a flight information service has a total engine failure over open country. How does the pilot begin the message?",
       "options": [
-        "Vrai",
-        "Faux"
+        "« MAYDAY » trois fois, après passage sur 121,500 MHz",
+        "« PAN PAN » trois fois, sur la fréquence en service",
+        "« PAN PAN » trois fois, après passage sur 121,500 MHz",
+        "« MAYDAY » trois fois, sur la fréquence en service"
       ],
       "options_en": [
-        "True",
-        "False"
+        "“MAYDAY” three times, after changing to 121.500 MHz",
+        "“PAN PAN” three times, on the frequency in use",
+        "“PAN PAN” three times, after changing to 121.500 MHz",
+        "“MAYDAY” three times, on the frequency in use"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne anomalie électrique réduit les moyens de navigation et de communication disponibles. Après application de la procédure, évaluer le besoin d'atterrir, la météo et les équipements réellement restants. Répartir les tâches si un autre pilote est présent et informer les passagers simplement. Ne pas consacrer toute l'attention à rétablir un appareil secondaire pendant que la trajectoire se dégrade.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is true.\n\nAn electrical anomaly reduces available navigation and communication equipment. After applying the procedure, assess the need to land, weather and the equipment actually remaining. Share tasks if another pilot is present and give passengers simple information. Do not focus entirely on restoring a secondary device while the flight path deteriorates.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "correct_answer": "« MAYDAY » trois fois, sur la fréquence en service",
+      "explanation": "Une panne totale est un danger grave et imminent qui demande une assistance immédiate : c’est la détresse, donc MAYDAY. PAN PAN signale une urgence sans besoin d’assistance immédiate. Le message part sur la fréquence en service, où quelqu’un écoute déjà : changer de fréquence coûte du temps, et toutes les stations ne veillent pas 121,500 MHz.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "A total failure is a grave and imminent danger that calls for immediate assistance: that is distress, hence MAYDAY. PAN PAN signals an urgency that needs no immediate assistance. The message goes out on the frequency in use, where someone is already listening: changing frequency costs time, and not every station monitors 121.500 MHz.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
       ],
-      "exam_subject": "operational_procedures",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "SERA.14095 a) et b)",
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_OP_005_C03",
-      "concept_title": "Exemple de gestion",
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
       "level": 2,
-      "question": "Vrai ou faux ? Une panne électrique n'impose jamais de réexaminer les conditions météorologiques.",
-      "question_en": "True or false? An electrical failure never calls for reassessing weather conditions.",
+      "question": "En croisière à 1 200 ft, un groupe d’oiseaux apparaît droit devant, à la même hauteur. Quelle manœuvre convient le mieux ?",
+      "question_en": "In cruise at 1,200 ft, a flock of birds appears straight ahead, at the same height. Which manoeuvre is best?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Passer au-dessous avec une marge de vitesse, car ils montent le plus souvent",
+        "Cabrer jusqu’à l’avertisseur de décrochage, car seule la hauteur compte ici",
+        "Garder la trajectoire et la vitesse, car le bruit du moteur les écarte à temps",
+        "Passer au-dessus avec une marge de vitesse, car ils plongent le plus souvent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Pass below them with a speed margin, because they usually climb",
+        "Pitch up to the stall warning, because only height matters here",
+        "Hold the path and the speed, because engine noise moves them away in time",
+        "Pass above them with a speed margin, because they usually dive"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne anomalie électrique réduit les moyens de navigation et de communication disponibles. Après application de la procédure, évaluer le besoin d'atterrir, la météo et les équipements réellement restants. Répartir les tâches si un autre pilote est présent et informer les passagers simplement. Ne pas consacrer toute l'attention à rétablir un appareil secondaire pendant que la trajectoire se dégrade.\n\n![Préserver le pilotage, choisir une trajectoire et une option sûre, puis communiquer et utiliser les ressources disponibles.](/illustrations/lapl-op-005.svg)",
-      "explanation_en": "This statement is false.\n\nAn electrical anomaly reduces available navigation and communication equipment. After applying the procedure, assess the need to land, weather and the equipment actually remaining. Share tasks if another pilot is present and give passengers simple information. Do not focus entirely on restoring a secondary device while the flight path deteriorates.\n\n![Diagram: In-Flight Emergency Procedures](/illustrations/en/lapl-op-005.svg)",
+      "correct_answer": "Passer au-dessus avec une marge de vitesse, car ils plongent le plus souvent",
+      "explanation": "Menacés, les oiseaux plongent le plus souvent : passer au-dessus éloigne l’avion de leur trajectoire. Passer au-dessous mène là où ils descendent. Cabrer jusqu’à l’avertisseur remplace un choc possible par un décrochage à faible hauteur, bien plus grave. Le bruit du moteur ne suffit pas : l’avion arrive trop vite pour qu’ils s’écartent à coup sûr.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "When threatened, birds usually dive: passing above takes the aeroplane away from their path. Passing below leads to where they are descending. Pitching up to the stall warning replaces a possible strike with a stall at low height, which is far more serious. Engine noise is not enough: the aeroplane arrives too fast for them to be sure of moving away.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "operational_procedures",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_OP_005_C02",
+      "concept_title": "Pannes partielles et degré d’urgence",
+      "level": 2,
+      "question": "En croisière par temps doux et humide, le régime d’un moteur à hélice à calage fixe baisse peu à peu. Le pilote tire la réchauffe du carburateur à fond : le moteur tousse, puis le régime remonte. Que s’est-il passé, et que fait le pilote ?",
+      "question_en": "In cruise in mild, humid weather, the rpm of an engine with a fixed-pitch propeller slowly falls. The pilot applies full carburettor heat: the engine coughs, then the rpm rises again. What has happened, and what does the pilot do?",
+      "options": [
+        "Le mélange était trop pauvre : la réchauffe est repoussée",
+        "De la glace a fondu : la réchauffe reste à fond",
+        "Une magnéto a faibli : la réchauffe est repoussée",
+        "De la glace a fondu : la réchauffe passe à mi-course"
+      ],
+      "options_en": [
+        "The mixture was too lean: the heat is pushed back in",
+        "Ice has melted: the heat stays fully on",
+        "A magneto has weakened: the heat is pushed back in",
+        "Ice has melted: the heat is moved to half travel"
+      ],
+      "correct_answer": "De la glace a fondu : la réchauffe reste à fond",
+      "explanation": "Une baisse lente du régime par temps doux et humide signale de la glace dans le carburateur. L’eau de fonte fait tousser le moteur, puis le régime remonte : la réchauffe agit, on la maintient à fond. À mi-course, l’air est moins chaud et la glace peut se reformer. La toux n’est pas une seconde panne : repousser la commande à ce moment laisserait le givrage reprendre.\n\n![Vue de dessus : après une panne au décollage, revenir vers la piste demande 210° de virage puis 30° en sens inverse et coûte 420 ft ; se poser devant reste court et face au vent.](/illustrations/lapl-op-005.svg)",
+      "explanation_en": "A slow fall in rpm in mild, humid weather is a sign of ice in the carburettor. The melted ice makes the engine cough, then the rpm rises: the heat is working, so it is kept fully on. At half travel, the air is less hot and ice may form again. The coughing is not a second failure: pushing the control back in at that moment would let the icing start again.\n\n![Top view: after an engine failure on take-off, returning to the runway takes a 210° turn then 30° the other way and costs 420 ft; landing ahead stays short and into wind.](/illustrations/en/lapl-op-005.svg)",
+      "tags": [
+        "LAPL",
+        "operational_procedures",
+        "exam-mcq",
+        "exam-subject:operational_procedures"
+      ],
+      "syllabus_item": "OPS.09",
       "source_references": [
         "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.caa.co.uk/publication/download/16110",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "operational_procedures",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — operational_procedures",
+      "practice_format": "mcq"
     }
   ]
 }

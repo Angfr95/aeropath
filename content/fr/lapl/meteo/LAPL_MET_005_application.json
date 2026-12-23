@@ -4,11 +4,10 @@
     "program": "LAPL",
     "subject": "Meteorology",
     "chapter_title": "Nuages et précipitations",
-    "chapter_title_en": "Clouds and Precipitation",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : identifier une famille de nuages; précipitations et plafond; exemple de conversion.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: identifying cloud families; precipitation and ceiling; a conversion example.",
+    "chapter_title_en": "Clouds and precipitation",
+    "learning_objective": "Identifier un nuage et la précipitation qui l’accompagne, en déduire l’état de l’air, et convertir une base de nuages en hauteur ou en altitude pour décider d’un vol VFR.",
+    "learning_objective_en": "Identify a cloud and the precipitation that goes with it, deduce the state of the air, and convert a cloud base to height or altitude to decide on a VFR flight.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_003"
     ],
@@ -16,17 +15,26 @@
       "LAPL",
       "meteo"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
+        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
+      {
         "title": "Météo-France — Guide aviation",
         "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
-        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -35,10 +43,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-met-005.svg",
-      "alt": "Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical."
+      "alt": "Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.",
+      "alt_en": "Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.",
+      "title": "Les dix genres de nuages et leurs étages",
+      "title_en": "The ten cloud genera and their levels",
+      "subtitle": "La forme dit si l’air est stable, l’étage dit où chercher la base",
+      "subtitle_en": "The shape tells whether the air is stable, the level tells where to look for the base"
     },
     "exam_subject": "meteorology",
     "coverage_status": "partial",
+    "teaching_order": 7,
     "derived_from": "PPL_MET_005",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
@@ -46,554 +60,737 @@
   "concepts": [
     {
       "concept_id": "LAPL_MET_005_C01",
-      "title": "Identifier une famille de nuages",
-      "title_en": "Identifying cloud families",
-      "content": "![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)\n\nLes nuages stratiformes forment des couches ; les nuages cumuliformes traduisent des développements verticaux plus marqués. On distingue aussi des étages bas, moyens et élevés. La forme donne des indices sur les mouvements de l'air, mais ne suffit pas à estimer la sécurité d'une route. Un cumulonimbus est associé à une convection profonde et à des dangers importants.",
-      "content_en": "![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)\n\nStratiform clouds form layers; cumuliform clouds indicate more pronounced vertical development. Low, middle and high levels are also distinguished. Shape provides clues to air movement but is not enough to assess route safety. A cumulonimbus is associated with deep convection and significant hazards.",
+      "title": "Formation et classification des nuages",
+      "title_en": "Formation and classification of clouds",
+      "content": "![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)\n\nUn nuage dit au pilote si l’air est stable, s’il va pleuvoir et à quelle hauteur il pourra voler. Encore faut-il savoir le nommer.\n\n### Comment naît un nuage\nUn **nuage** est fait de gouttelettes d’eau, de cristaux de glace, ou des deux. Il faut de la vapeur, un refroidissement jusqu’à la saturation et des **noyaux de condensation** (sel, poussières, fumées) sur lesquels l’eau se dépose. Le refroidissement vient presque toujours d’une ascendance :\n- **convective** : le sol chaud fait monter des bulles d’air ;\n- **orographique** : le vent remonte une pente. Le nuage se forme sur le versant **au vent**, en couche si l’air est stable, en cumulus s’il est instable ;\n- **frontale** : l’air chaud est soulevé par l’air froid ;\n- **de convergence** : autour d’une dépression, l’air converge au sol et ne peut que monter ;\n- **turbulente** : le vent brasse les basses couches.\n\nL’air peut aussi se refroidir par le bas, sans monter : air doux et humide qui passe sur une surface plus froide (**advection**), ou sol qui perd sa chaleur la nuit. On obtient alors un stratus bas ou un brouillard.\n\nLe nuage disparaît quand l’air redescend et se réchauffe, ou se mélange à un air plus sec.\n\n### Les dix genres\n\n| Étage | Base habituelle | Genres |\n|---|---|---|\n| Supérieur | environ 20 000 ft et plus, parfois dès 16 500 ft | cirrus (Ci), cirrocumulus (Cc), cirrostratus (Cs) |\n| Moyen | de 6 500 à 20 000 ft environ | altocumulus (Ac), altostratus (As) |\n| Inférieur | au-dessous de 6 500 ft | stratus (St), stratocumulus (Sc) |\n| Plusieurs étages | souvent basse | nimbostratus (Ns), cumulus (Cu), cumulonimbus (Cb) |\n\nCes limites sont souples. Pour l’Organisation météorologique mondiale, dans nos régions, l’étage moyen va de 6 500 à 23 000 ft (2 à 7 km) et l’étage supérieur de 16 500 à 45 000 ft (5 à 13 km) : ils se recouvrent. Le cumulus et le cumulonimbus sont dits **à développement vertical**.\n\nLe nom décrit le nuage : **stratus**, couche étalée (air stable) ; **cumulus**, amas bourgeonnant (air instable) ; **cirrus**, filaments de glace ; **nimbus**, pluie ; **alto**, étage moyen. Piège : « alto » ne veut pas dire « le plus haut », les nuages les plus élevés sont les cirrus.\n\n### Reconnaître une couche au Soleil\n- **Cirrostratus** : voile blanc, Soleil net, souvent entouré d’un **halo**.\n- **Altostratus** : voile gris, Soleil flou comme derrière un **verre dépoli**, sans halo.\n- **Nimbostratus** : couche sombre et épaisse, Soleil invisible, pluie ou neige continue.\n- **Stratus** : couche grise très basse ; si le Soleil apparaît au travers, son contour est net.\n\nDeux altocumulus donnent l’alerte : **castellanus**, en créneaux, annonce l’instabilité ; **lenticularis**, en lentille, signale des ondes de relief.\n\n### Nébulosité et plafond\nLa nébulosité se compte en huitièmes de ciel, les **octas** : FEW 1 à 2, SCT 3 à 4, BKN 5 à 7, OVC 8. Le **plafond** est la hauteur, au-dessus du sol ou de l’eau, de la plus basse couche située au-dessous de 20 000 ft qui couvre **plus de la moitié du ciel**. Une couche BKN est donc un plafond, une couche SCT ne l’est pas.\n\n**À retenir**\n\n- Couche : air stable. Bourgeons : air instable.\n- Halo : cirrostratus. Verre dépoli : altostratus.\n- Plafond : plus de 4 octas, sous 20 000 ft.",
+      "content_en": "![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)\n\nA cloud tells the pilot whether the air is stable, whether it will rain and at what height the flight will be possible. The first step is to be able to name it.\n\n### How a cloud is born\nA **cloud** is made of water droplets, ice crystals, or both. It takes vapour, cooling to saturation and **condensation nuclei** (salt, dust, smoke) on which the water settles. The cooling nearly always comes from ascent:\n- **convective**: the warm ground makes bubbles of air rise;\n- **orographic**: the wind climbs a slope. The cloud forms on the **windward** side, in a layer if the air is stable, as cumulus if it is unstable;\n- **frontal**: warm air is lifted by cold air;\n- **convergent**: around a depression, air converges at the ground and can only rise;\n- **turbulent**: the wind stirs the lower layers.\n\nAir can also cool from below, without rising: mild, humid air passing over a colder surface (**advection**), or ground losing its heat at night. The result is low stratus or fog.\n\nThe cloud disappears when the air sinks back and warms, or mixes with drier air.\n\n### The ten genera\n\n| Level | Usual base | Genera |\n|---|---|---|\n| High | about 20,000 ft and above, sometimes from 16,500 ft | cirrus (Ci), cirrocumulus (Cc), cirrostratus (Cs) |\n| Middle | about 6,500 to 20,000 ft | altocumulus (Ac), altostratus (As) |\n| Low | below 6,500 ft | stratus (St), stratocumulus (Sc) |\n| Several levels | often low | nimbostratus (Ns), cumulus (Cu), cumulonimbus (Cb) |\n\nThese limits are flexible. For the World Meteorological Organization, in our regions, the middle level runs from 6,500 to 23,000 ft (2 to 7 km) and the high level from 16,500 to 45,000 ft (5 to 13 km): they overlap. Cumulus and cumulonimbus are called clouds of **vertical development**.\n\nThe name describes the cloud: **stratus**, a spread-out layer (stable air); **cumulus**, a heaped mass (unstable air); **cirrus**, ice filaments; **nimbus**, rain; **alto**, middle level. Trap: “alto” does not mean “the highest”; the highest clouds are cirrus.\n\n### Recognising a layer by the Sun\n- **Cirrostratus**: white veil, sharp Sun, often surrounded by a **halo**.\n- **Altostratus**: grey veil, Sun blurred as if behind **ground glass**, no halo.\n- **Nimbostratus**: dark, thick layer, Sun invisible, continuous rain or snow.\n- **Stratus**: very low grey layer; if the Sun shows through, its outline is sharp.\n\nTwo altocumulus give a warning: **castellanus**, like battlements, announces instability; **lenticularis**, lens-shaped, points to mountain waves.\n\n### Cloud amount and ceiling\nCloud amount is counted in eighths of the sky, or **oktas**: FEW 1 to 2, SCT 3 to 4, BKN 5 to 7, OVC 8. The **ceiling** is the height above the ground or water of the base of the lowest layer below 20,000 ft covering **more than half the sky**. A BKN layer is therefore a ceiling, a SCT layer is not.\n\n**Key points**\n\n- Layer: stable air. Heaps: unstable air.\n- Halo: cirrostratus. Ground glass: altostratus.\n- Ceiling: more than 4 oktas, below 20,000 ft.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Identifier une famille de nuages"
+      "syllabus_items": [
+        "MET.17"
+      ],
+      "learning_objective": "Formation et classification des nuages",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "title": "Précipitations et plafond",
-      "title_en": "Precipitation and ceiling",
-      "content": "La pluie, la neige et les averses peuvent réduire la visibilité et masquer le relief. Une averse peut modifier rapidement les conditions près d'un aérodrome. Dans un METAR, la base des nuages est généralement exprimée en centaines de pieds au-dessus du niveau de l'aérodrome ; elle n'est pas directement une altitude par rapport à la mer. BKN et OVC participent à la définition du plafond.",
-      "content_en": "Rain, snow and showers can reduce visibility and obscure terrain. A shower may rapidly change conditions near an aerodrome. In a METAR, cloud base is normally expressed in hundreds of feet above aerodrome level, not directly as altitude above sea level. BKN and OVC layers contribute to the definition of ceiling.",
+      "title": "Les précipitations",
+      "title_en": "Precipitation",
+      "content": "Une précipitation réduit la visibilité, contamine la piste, parfois givre l’avion. Elle révèle aussi le nuage dont elle tombe, même quand on ne le voit pas.\n\n### Comment une goutte grossit\nUne gouttelette de nuage est trop petite pour tomber. Deux mécanismes la font grossir.\n- **Coalescence** : les gouttelettes se heurtent et s’unissent. Dans un nuage peu épais, cela donne de la bruine.\n- **Effet Bergeron** : au-dessous de 0 °C, le nuage contient à la fois des cristaux et des **gouttelettes surfondues**, encore liquides. La vapeur se dépose plus facilement sur la glace que sur l’eau : les cristaux grossissent, les gouttelettes s’évaporent. Devenus lourds, les cristaux tombent, puis fondent si l’air est positif plus bas. C’est l’origine de la plupart des pluies de nos régions.\n\nPour donner de grosses gouttes, il faut un nuage épais, souvent plus de 4 000 ft, et une **ascendance** assez forte pour les retenir pendant qu’elles grossissent. La neige, elle, descend souvent 200 à 400 m (700 à 1 300 ft) sous l’isotherme 0 °C avant d’avoir fondu.\n\n### Les types et leurs codes METAR\n\n| Code | Précipitation | Nuage habituel |\n|---|---|---|\n| DZ | bruine, gouttes de moins de 0,5 mm | stratus |\n| RA | pluie | nimbostratus ; cumulus et cumulonimbus en averses |\n| SN | neige | nimbostratus ; cumulonimbus en averses |\n| SG | neige en grains, moins de 1 mm | stratus |\n| PL | granules de glace, gouttes regelées | nimbostratus, altostratus |\n| GS | grésil ou neige roulée, moins de 5 mm | cumulonimbus |\n| GR | grêle, 5 mm et plus | cumulonimbus |\n\nDevant le code, « − » signifie faible, « + » forte, et l’absence de signe modérée. SH signale des averses, FZ une précipitation qui gèle au contact. Piège : SG (neige en grains d’un stratus) et GS (grésil d’un cumulonimbus) ont les mêmes lettres.\n\n### Continue ou en averses\nUn nuage en couche, né dans un air stable, donne une précipitation **continue**, qui commence et finit lentement. Un nuage bourgeonnant, né dans un air instable, donne des **averses** : début et fin brusques, intensité variable, éclaircies entre deux.\n\n### Pluie verglaçante ou granules de glace\nEn hiver, avant un front chaud, une couche d’air positif peut surmonter de l’air négatif. Les flocons y fondent, puis les gouttes retombent dans l’air froid.\n- Air froid peu épais : elles restent liquides, surfondues, et gèlent en touchant l’avion ou le sol. C’est la **pluie verglaçante** (FZRA).\n- Air froid plus épais : elles gèlent en chemin. Ce sont des **granules de glace** (PL).\n\nDes granules de glace au sol annoncent donc de la pluie verglaçante plus haut.\n\n### Grêle et virga\nLa **grêle** naît dans les cumulonimbus : de fortes ascendances retiennent les grêlons, qui grossissent en captant des gouttelettes surfondues.\n\nUne **virga** est une précipitation qui s’évapore avant le sol. L’évaporation refroidit l’air, qui s’alourdit et plonge : il faut s’attendre à des **courants descendants** sous la traînée.\n\n**À retenir**\n\n- Stratus : bruine. Nimbostratus : pluie continue. Cumulonimbus : averses et grêle.\n- Averses : nuage bourgeonnant, air instable.\n- Granules de glace au sol : pluie verglaçante au-dessus.",
+      "content_en": "Precipitation reduces visibility, contaminates the runway and sometimes ices the aeroplane. It also reveals the cloud it falls from, even when that cloud cannot be seen.\n\n### How a drop grows\nA cloud droplet is too small to fall. Two mechanisms make it grow.\n- **Coalescence**: droplets collide and merge. In a thin cloud, this gives drizzle.\n- **Bergeron process**: below 0 °C, the cloud contains both crystals and **supercooled droplets**, still liquid. Vapour settles more easily on ice than on water: the crystals grow, the droplets evaporate. Once heavy, the crystals fall, then melt if the air is above freezing lower down. This is the origin of most rain in our regions.\n\nLarge drops need a thick cloud, often more than 4,000 ft, and an **updraught** strong enough to hold them up while they grow. Snow often falls 200 to 400 m (700 to 1,300 ft) below the 0 °C isotherm before it has melted.\n\n### The types and their METAR codes\n\n| Code | Precipitation | Usual cloud |\n|---|---|---|\n| DZ | drizzle, drops smaller than 0.5 mm | stratus |\n| RA | rain | nimbostratus; cumulus and cumulonimbus in showers |\n| SN | snow | nimbostratus; cumulonimbus in showers |\n| SG | snow grains, smaller than 1 mm | stratus |\n| PL | ice pellets, refrozen drops | nimbostratus, altostratus |\n| GS | small hail or snow pellets, smaller than 5 mm | cumulonimbus |\n| GR | hail, 5 mm and larger | cumulonimbus |\n\nIn front of the code, “−” means light, “+” heavy, and no sign moderate. SH indicates showers, FZ precipitation that freezes on contact. Trap: SG (snow grains from stratus) and GS (small hail from cumulonimbus) have the same letters.\n\n### Continuous or showery\nA layer cloud, born in stable air, gives **continuous** precipitation, which starts and stops slowly. A heaped cloud, born in unstable air, gives **showers**: sudden start and end, variable intensity, clear spells in between.\n\n### Freezing rain or ice pellets\nIn winter, ahead of a warm front, a layer of air above freezing may overlie air below freezing. Snowflakes melt in it, then the drops fall back into the cold air.\n- Thin cold air: they stay liquid, supercooled, and freeze when they touch the aeroplane or the ground. This is **freezing rain** (FZRA).\n- Deeper cold air: they freeze on the way down. These are **ice pellets** (PL).\n\nIce pellets at the ground therefore announce freezing rain higher up.\n\n### Hail and virga\n**Hail** is born in cumulonimbus: strong updraughts hold up the hailstones, which grow by collecting supercooled droplets.\n\n**Virga** is precipitation that evaporates before reaching the ground. Evaporation cools the air, which becomes heavier and plunges: expect **downdraughts** below the trail.\n\n**Key points**\n\n- Stratus: drizzle. Nimbostratus: continuous rain. Cumulonimbus: showers and hail.\n- Showers: heaped cloud, unstable air.\n- Ice pellets at the ground: freezing rain above.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Précipitations et plafond"
+      "syllabus_items": [
+        "MET.19"
+      ],
+      "learning_objective": "Les précipitations",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "title": "Exemple de conversion",
-      "title_en": "A conversion example",
-      "content": "Un terrain à 800 ft d'altitude annonce BKN020. La base de cette couche est à environ 2 000 ft au-dessus du terrain, soit environ 2 800 ft au-dessus du niveau de la mer. Ce calcul ne garantit pas que la base soit identique vingt kilomètres plus loin. Prévoir une marge et vérifier les autres informations disponibles sur la route.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An aerodrome at 800 ft elevation reports BKN020. The layer base is approximately 2,000 ft above the aerodrome, or 2,800 ft above mean sea level. This calculation does not guarantee the same base twenty kilometres away. Allow a margin and check other information for the route.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Lire une base de nuages en vol VFR",
+      "title_en": "Reading a cloud base in VFR flight",
+      "content": "Un METAR et un altimètre ne comptent pas la base d’un nuage depuis le même point. Confondre les deux, c’est croire que l’on passera au-dessus d’une crête déjà dans le nuage.\n\n### Hauteur ou altitude\n- METAR, TAF et plafond : **hauteur** au-dessus de l’aérodrome, en centaines de pieds. BKN014 : 5 à 7 octas à 1 400 ft.\n- Carte TEMSI France et altimètre au QNH : **altitude** au-dessus de la mer.\n\n**Altitude de la base = hauteur de la base + altitude du terrain.**\n\nExemple 1. Terrain à 620 ft, BKN014 : base à 1 400 + 620 = 2 020 ft d’altitude. Une crête à 1 500 ft n’est qu’à 520 ft sous la base : voler 500 ft au-dessus d’elle mettrait l’avion à 20 ft du nuage.\n\nExemple 2. Au-dessus d’un plateau à 800 ft, un pilote relève la base à 2 900 ft au QNH. Un observateur au sol la voit à 2 900 − 800 = 2 100 ft et code 021.\n\nExemple 3. Départ à 900 ft avec OVC010 : base à 1 900 ft d’altitude. Arrivée à 200 ft avec OVC014 : base à 1 600 ft. Piège : la hauteur annoncée augmente de 400 ft, mais l’altitude de la base **diminue** de 300 ft.\n\n### Groupes TCU et CB\nLe METAR ne précise le type de nuage que pour les deux plus dangereux : **TCU**, cumulus congestus, très développé en hauteur, et **CB**, cumulonimbus. SCT035TCU : 3 à 4 octas de cumulus congestus, base à 3 500 ft au-dessus de l’aérodrome.\n\n### L’effet d’une inversion\nUne inversion agit comme un couvercle. L’air d’un cumulus qui y pénètre devient plus froid que l’air voisin : le sommet plafonne, puis s’étale en **stratocumulus**. En hiver, sous un anticyclone, l’humidité enfermée peut entretenir un stratus bas pendant plusieurs jours.\n\nSans inversion et dans un air instable, rien n’arrête le cumulus : il devient congestus, puis cumulonimbus.\n\n### La journée des cumulus\nIls naissent en fin de matinée, quand le sol est assez chaud. Leur base **monte** au fil de la journée, parce que l’écart entre la température et le point de rosée augmente. Ils s’affaissent le soir.\n\n**À retenir**\n\n- METAR : hauteur. Altimètre au QNH : altitude. Ajouter l’altitude du terrain pour passer de l’un à l’autre.\n- Comparer la base au relief en altitude, jamais avec le chiffre brut du METAR.\n- Inversion : les cumulus plafonnent et s’étalent.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "A METAR and an altimeter do not count a cloud base from the same point. Confusing the two means believing that you will clear a ridge that is already in cloud.\n\n### Height or altitude\n- METAR, TAF and ceiling: **height** above the aerodrome, in hundreds of feet. BKN014: 5 to 7 oktas at 1,400 ft.\n- French TEMSI chart and altimeter on QNH: **altitude** above the sea.\n\n**Altitude of the base = height of the base + aerodrome elevation.**\n\nExample 1. Aerodrome at 620 ft, BKN014: base at 1,400 + 620 = 2,020 ft altitude. A ridge at 1,500 ft is only 520 ft below the base: flying 500 ft above it would put the aeroplane 20 ft from the cloud.\n\nExample 2. Over a plateau at 800 ft, a pilot reads the base at 2,900 ft on QNH. An observer on the ground sees it at 2,900 − 800 = 2,100 ft and codes 021.\n\nExample 3. Departure at 900 ft with OVC010: base at 1,900 ft altitude. Arrival at 200 ft with OVC014: base at 1,600 ft. Trap: the reported height increases by 400 ft, but the altitude of the base **falls** by 300 ft.\n\n### TCU and CB groups\nThe METAR gives the cloud type only for the two most dangerous ones: **TCU**, cumulus congestus, of great vertical extent, and **CB**, cumulonimbus. SCT035TCU: 3 to 4 oktas of cumulus congestus, base at 3,500 ft above the aerodrome.\n\n### The effect of an inversion\nAn inversion acts like a lid. The air of a cumulus entering it becomes colder than the surrounding air: the top levels off, then spreads into **stratocumulus**. In winter, under an anticyclone, the trapped moisture can maintain low stratus for several days.\n\nWith no inversion and in unstable air, nothing stops the cumulus: it becomes congestus, then cumulonimbus.\n\n### A day in the life of cumulus\nThey are born in late morning, when the ground is warm enough. Their base **rises** during the day, because the spread between temperature and dew point increases. They collapse in the evening.\n\n**Key points**\n\n- METAR: height. Altimeter on QNH: altitude. Add the aerodrome elevation to go from one to the other.\n- Compare the base with the terrain in altitude, never with the raw METAR figure.\n- Inversion: cumulus tops level off and spread out.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Exemple de conversion"
+      "syllabus_items": [
+        "MET.17"
+      ],
+      "learning_objective": "Lire une base de nuages en vol VFR",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_MET_005_C01",
-      "concept_title": "Identifier une famille de nuages",
-      "level": 1,
-      "question": "Que signifie une base BKN020 dans un METAR usuel ?",
-      "question_en": "What does a BKN020 cloud base mean in a usual METAR?",
+      "concept_title": "Formation et classification des nuages",
+      "level": 2,
+      "question": "Un vent perpendiculaire à une chaîne de montagnes pousse vers elle un air humide et stable. Les nuages dus au soulèvement de cet air se forment :",
+      "question_en": "A wind at right angles to a mountain range pushes humid, stable air towards it. The clouds caused by the lifting of this air form:",
       "options": [
-        "20 ft au-dessus de la mer",
-        "20 000 ft au-dessus du terrain",
-        "2 000 mètres",
-        "2 000 ft au-dessus de l'aérodrome"
+        "en couche, sur le versant au vent",
+        "en cumulus, sur le versant au vent",
+        "en cumulus, sur le versant sous le vent",
+        "en couche, sur le versant sous le vent"
       ],
-      "correct_answer": "2 000 ft au-dessus de l'aérodrome",
-      "explanation": "Le groupe code la base en centaines de pieds au-dessus de l'aérodrome.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "The group gives the base in hundreds of feet above the aerodrome.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "options_en": [
+        "in a layer, on the windward side",
+        "as cumulus, on the windward side",
+        "as cumulus, on the leeward side",
+        "in a layer, on the leeward side"
+      ],
+      "correct_answer": "en couche, sur le versant au vent",
+      "explanation": "L’air se refroidit en montant le long du versant exposé au vent : c’est là qu’il atteint la saturation. Stable, il ne bourgeonne pas et donne une nappe de nuages. De l’autre côté, l’air redescend, se réchauffe et les nuages se dissipent. Les cumulus sur la pente supposeraient un air instable.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "The air cools as it climbs the slope facing the wind: that is where it reaches saturation. Being stable, it does not build up and gives a sheet of cloud. On the other side, the air sinks back, warms and the clouds clear. Cumulus on the slope would require unstable air.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "clouds",
-        "precipitation",
-        "classification",
-        "Cumulus",
-        "Stratus",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "20 ft above the sea",
-        "20,000 ft above the aerodrome",
-        "2,000 metres",
-        "2,000 ft above the aerodrome"
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
+      "concept_title": "Les précipitations",
       "level": 1,
-      "question": "Quel nuage est associé à une convection profonde dangereuse ?",
-      "question_en": "Which cloud is associated with hazardous deep convection?",
+      "question": "Quelle association entre nuage et précipitation est exacte ?",
+      "question_en": "Which association between cloud and precipitation is correct?",
       "options": [
-        "Une trace de condensation",
-        "Toute brume légère",
-        "Le cumulonimbus",
-        "Un cirrus isolé"
+        "Stratus : pluie continue ; nimbostratus : bruine",
+        "Stratus : bruine ; nimbostratus : pluie continue",
+        "Stratus : pluie continue ; nimbostratus : averses",
+        "Stratus : bruine ; nimbostratus : averses"
       ],
-      "correct_answer": "Le cumulonimbus",
-      "explanation": "Le cumulonimbus peut produire turbulence, grêle, foudre et cisaillement.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "Cumulonimbus may produce turbulence, hail, lightning and wind shear.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "options_en": [
+        "Stratus: continuous rain; nimbostratus: drizzle",
+        "Stratus: drizzle; nimbostratus: continuous rain",
+        "Stratus: continuous rain; nimbostratus: showers",
+        "Stratus: drizzle; nimbostratus: showers"
+      ],
+      "correct_answer": "Stratus : bruine ; nimbostratus : pluie continue",
+      "explanation": "Le stratus, mince et sans mouvements verticaux marqués, ne produit que de très petites gouttes : la bruine. Il n’est pas assez épais pour donner une pluie continue. Le nimbostratus, épais et étendu, donne une pluie ou une neige continue pendant des heures. Les averses tombent de nuages bourgeonnants, cumulus développés et cumulonimbus. Le mot « nimbus » signale la pluie, pas forcément l’averse.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "Stratus, thin and without marked vertical movement, produces only very small drops: drizzle. It is not thick enough to give continuous rain. Nimbostratus, thick and extensive, gives continuous rain or snow for hours. Showers fall from heaped clouds, developed cumulus and cumulonimbus. The word “nimbus” indicates rain, not necessarily showers.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "clouds",
-        "precipitation",
-        "classification",
-        "Cumulus",
-        "Stratus",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "A contrail",
-        "Any light mist",
-        "Cumulonimbus",
-        "An isolated cirrus"
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 1,
-      "question": "Terrain à 800 ft et base à 2 000 ft au-dessus du terrain : altitude approximative ?\n\n![Terrain à 800 ft au-dessus du niveau de la mer. Base des nuages à 2000 ft au-dessus du terrain. Altitude de la base à déterminer.](/illustrations/quiz-ppl-met-005-3.svg)",
-      "question_en": "Terrain at 800 ft and a cloud base 2,000 ft above it: what is the approximate base altitude?\n\n![Exercise data: Clouds and Precipitation](/illustrations/en/quiz-ppl-met-005-3.svg)",
+      "concept_title": "Lire une base de nuages en vol VFR",
+      "level": 3,
+      "question": "Un aérodrome est situé à 850 ft d’altitude et son METAR donne BKN012. Une crête voisine culmine à 1 750 ft. Par rapport au sommet de cette crête, la base des nuages se trouve environ :",
+      "question_en": "An aerodrome has an elevation of 850 ft and its METAR gives BKN012. A nearby ridge rises to 1,750 ft. Relative to the top of this ridge, the cloud base is about:",
       "options": [
-        "800 ft",
-        "2 800 ft",
-        "1 200 ft",
-        "2 000 ft"
+        "550 ft au-dessous",
+        "1 400 ft au-dessous",
+        "300 ft au-dessus",
+        "1 200 ft au-dessus"
       ],
-      "correct_answer": "2 800 ft",
-      "explanation": "On additionne l'altitude du terrain à la hauteur de la base.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "Add the terrain elevation to the height of the base.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "options_en": [
+        "550 ft below",
+        "1,400 ft below",
+        "300 ft above",
+        "1,200 ft above"
+      ],
+      "correct_answer": "300 ft au-dessus",
+      "explanation": "BKN012 est une hauteur au-dessus de l’aérodrome : la base est à 850 + 1 200 = 2 050 ft d’altitude, soit 2 050 − 1 750 = 300 ft au-dessus de la crête. Lire 1 200 ft comme une altitude place la base 550 ft sous le sommet, et retrancher l’altitude du terrain la place 1 400 ft dessous. Avec 300 ft, la crête est infranchissable en VFR.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "BKN012 is a height above the aerodrome: the base is at 850 + 1,200 = 2,050 ft altitude, or 2,050 − 1,750 = 300 ft above the ridge. Reading 1,200 ft as an altitude puts the base 550 ft below the summit, and subtracting the aerodrome elevation puts it 1,400 ft below. With 300 ft, the ridge cannot be crossed under VFR.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "clouds",
-        "precipitation",
-        "classification",
-        "Cumulus",
-        "Stratus",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "800 ft",
-        "2,800 ft",
-        "1,200 ft",
-        "2,000 ft"
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "850+1200-1750",
+        "value": 300,
+        "tol": 20
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "concept_title": "Exemple de conversion",
+      "concept_title": "Lire une base de nuages en vol VFR",
       "level": 2,
-      "question": "Un terrain est à 600 ft d'altitude et la base d'une couche à 1 500 ft au-dessus du terrain. Quelle altitude approximative a cette base ?\n\n![Terrain à 600 ft au-dessus du niveau de la mer. Base des nuages à 1500 ft au-dessus du terrain. Altitude de la base à déterminer.](/illustrations/quiz-ppl-met-005-4.svg)",
-      "question_en": "An aerodrome is at 600 ft elevation and a cloud base is 1,500 ft above it. What is its approximate altitude?\n\n![Exercise data: Clouds and Precipitation](/illustrations/en/quiz-ppl-met-005-4.svg)",
+      "question": "Au-dessus d’un plateau situé à 1 100 ft, un pilote relève la base d’une couche continue à 3 400 ft au QNH. Un observateur placé sur ce plateau la coderait :",
+      "question_en": "Over a plateau at an elevation of 1,100 ft, a pilot reads the base of a continuous layer at 3,400 ft on QNH. An observer standing on this plateau would code it:",
       "options": [
-        "2 100 ft",
-        "900 ft",
-        "1 500 ft",
-        "600 ft"
+        "OVC023",
+        "OVC045",
+        "OVC034",
+        "OVC230"
       ],
-      "correct_answer": "2 100 ft",
-      "explanation": "On additionne l'altitude du terrain et la hauteur de la base : 600 + 1 500 = 2 100 ft. Hauteur au-dessus du terrain et altitude ne doivent pas être confondues.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "Add aerodrome elevation and base height: 600 + 1,500 = 2,100 ft. Height above terrain and altitude must not be confused.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "options_en": [
+        "OVC023",
+        "OVC045",
+        "OVC034",
+        "OVC230"
+      ],
+      "correct_answer": "OVC023",
+      "explanation": "L’altimètre au QNH donne une altitude, alors que le code météo donne une hauteur au-dessus du sol, en centaines de pieds : 3 400 − 1 100 = 2 300 ft, soit 023. Coder 034 recopie l’altitude. Coder 045 ajoute le relief au lieu de le retrancher. Coder 230 compte en dizaines de pieds et annoncerait une couche à 23 000 ft.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "The altimeter on QNH gives an altitude, whereas the weather code gives a height above the ground, in hundreds of feet: 3,400 − 1,100 = 2,300 ft, or 023. Coding 034 copies the altitude. Coding 045 adds the terrain instead of subtracting it. Coding 230 counts in tens of feet and would announce a layer at 23,000 ft.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "clouds",
-        "precipitation",
-        "classification",
-        "Cumulus",
-        "Stratus",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "2,100 ft",
-        "900 ft",
-        "1,500 ft",
-        "600 ft"
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "(3400-1100)/100",
+        "value": 23,
+        "tol": 0.5
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
+      "concept_title": "Les précipitations",
       "level": 2,
-      "question": "Une base de nuages est observée sur l'aérodrome de départ. Que peut-on en déduire pour une vallée éloignée ?",
-      "question_en": "A cloud base is observed at the departure aerodrome. What can be inferred about a distant valley?",
+      "question": "Dans un nuage dont la température est comprise entre 0 et −15 °C, la précipitation se forme surtout parce que :",
+      "question_en": "In a cloud whose temperature lies between 0 and −15 °C, precipitation forms mainly because:",
       "options": [
-        "La même hauteur au-dessus du sol est garantie partout",
-        "Tout relief inférieur à cette base est nécessairement visible",
-        "Les précipitations sont exclues sur toute la navigation",
-        "Il faut d'autres informations : la base peut différer sur la route"
+        "les cristaux de glace fondent et se réunissent en gouttes dans l’air négatif",
+        "les gouttelettes gèlent toutes à la fois dès que l’air passe sous 0 °C",
+        "les cristaux de glace grossissent aux dépens des gouttelettes, qui s’évaporent",
+        "les gouttelettes grossissent aux dépens des cristaux de glace, qui se subliment"
       ],
-      "correct_answer": "Il faut d'autres informations : la base peut différer sur la route",
-      "explanation": "Une observation d'aérodrome est locale. Relief, évolution et variations spatiales imposent de compléter l'analyse sur l'ensemble de la route.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "An aerodrome observation is local. Terrain, evolution and spatial variations require analysis across the entire route.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "options_en": [
+        "the ice crystals melt and merge into drops in the sub-zero air",
+        "the droplets all freeze at once as soon as the air drops below 0 °C",
+        "the ice crystals grow at the expense of the droplets, which evaporate",
+        "the droplets grow at the expense of the ice crystals, which sublimate"
+      ],
+      "correct_answer": "les cristaux de glace grossissent aux dépens des gouttelettes, qui s’évaporent",
+      "explanation": "Dans un nuage négatif, cristaux et gouttelettes surfondues coexistent. La vapeur se dépose plus facilement sur la glace que sur l’eau : les cristaux grossissent, les gouttelettes s’évaporent pour les alimenter. C’est l’effet Bergeron. Les gouttelettes ne gèlent pas toutes à 0 °C : elles peuvent rester liquides bien au-dessous, d’où le risque de givrage. La fusion n’intervient que plus bas, dans l’air positif.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "In a sub-zero cloud, crystals and supercooled droplets coexist. Vapour settles more easily on ice than on water: the crystals grow, the droplets evaporate to feed them. This is the Bergeron process. The droplets do not all freeze at 0 °C: they can stay liquid well below, hence the risk of icing. Melting occurs only lower down, in air above freezing.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "clouds",
-        "precipitation",
-        "classification",
-        "Cumulus",
-        "Stratus",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "The same height above ground is guaranteed everywhere",
-        "All terrain below that base must be visible",
-        "Precipitation is excluded throughout the route",
-        "More information is needed: the base may differ along the route"
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C01",
-      "concept_title": "Identifier une famille de nuages",
-      "level": 2,
-      "question": "Vrai ou faux ? Les nuages stratiformes se présentent en couches.",
-      "question_en": "True or false? Stratiform clouds form layers.",
+      "concept_title": "Formation et classification des nuages",
+      "level": 1,
+      "question": "Lequel de ces nuages appartient à l’étage moyen ?",
+      "question_en": "Which of these clouds belongs to the middle level?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Le cirrocumulus",
+        "L’altostratus",
+        "Le cirrostratus",
+        "Le stratocumulus"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Cirrocumulus",
+        "Altostratus",
+        "Cirrostratus",
+        "Stratocumulus"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes nuages stratiformes forment des couches ; les nuages cumuliformes traduisent des développements verticaux plus marqués. On distingue aussi des étages bas, moyens et élevés. La forme donne des indices sur les mouvements de l'air, mais ne suffit pas à estimer la sécurité d'une route. Un cumulonimbus est associé à une convection profonde et à des dangers importants.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is true.\n\nStratiform clouds form layers; cumuliform clouds indicate more pronounced vertical development. Low, middle and high levels are also distinguished. Shape provides clues to air movement but is not enough to assess route safety. A cumulonimbus is associated with deep convection and significant hazards.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "L’altostratus",
+      "explanation": "Le préfixe « alto » désigne l’étage moyen, entre 6 500 et 20 000 ft environ dans nos régions. Il ne signifie pas « le plus haut », malgré son origine latine : les nuages les plus élevés portent le préfixe « cirro ». Le stratocumulus, sans préfixe d’étage, est un nuage bas.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "The prefix “alto” denotes the middle level, between about 6,500 and 20,000 ft in our regions. It does not mean “the highest”, despite its Latin origin: the highest clouds carry the prefix “cirro”. Stratocumulus, with no level prefix, is a low cloud.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C01",
-      "concept_title": "Identifier une famille de nuages",
+      "concept_title": "Formation et classification des nuages",
       "level": 2,
-      "question": "Vrai ou faux ? La forme d'un nuage suffit à garantir la sécurité de toute la route.",
-      "question_en": "True or false? Cloud shape alone guarantees the safety of the whole route.",
+      "question": "Un voile gris couvre le ciel. Le Soleil se devine, flou, comme derrière un verre dépoli, sans halo. Il s’agit :",
+      "question_en": "A grey veil covers the sky. The Sun can be made out, blurred, as if behind ground glass, with no halo. This is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "d’un stratus",
+        "d’un cirrostratus",
+        "d’un nimbostratus",
+        "d’un altostratus"
       ],
       "options_en": [
-        "True",
-        "False"
+        "stratus",
+        "cirrostratus",
+        "nimbostratus",
+        "altostratus"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes nuages stratiformes forment des couches ; les nuages cumuliformes traduisent des développements verticaux plus marqués. On distingue aussi des étages bas, moyens et élevés. La forme donne des indices sur les mouvements de l'air, mais ne suffit pas à estimer la sécurité d'une route. Un cumulonimbus est associé à une convection profonde et à des dangers importants.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is false.\n\nStratiform clouds form layers; cumuliform clouds indicate more pronounced vertical development. Low, middle and high levels are also distinguished. Shape provides clues to air movement but is not enough to assess route safety. A cumulonimbus is associated with deep convection and significant hazards.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "d’un altostratus",
+      "explanation": "Le Soleil flou, sans halo, est la signature de l’altostratus. Le cirrostratus, voile blanc de cristaux de glace, laisse le Soleil net et produit souvent un halo. Le nimbostratus, plus épais, cache entièrement le Soleil. À travers un stratus, le contour du Soleil reste net quand il est visible. L’altostratus annonce souvent l’arrivée de la pluie d’un front chaud.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "A blurred Sun without a halo is the signature of altostratus. Cirrostratus, a white veil of ice crystals, leaves the Sun sharp and often produces a halo. Nimbostratus, thicker, hides the Sun completely. Through stratus, the outline of the Sun stays sharp when it is visible. Altostratus often announces the rain of an approaching warm front.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C01",
-      "concept_title": "Identifier une famille de nuages",
-      "level": 2,
-      "question": "Vrai ou faux ? Les nuages cumuliformes présentent un développement vertical plus marqué.",
-      "question_en": "True or false? Cumuliform clouds show more pronounced vertical development.",
+      "concept_title": "Formation et classification des nuages",
+      "level": 1,
+      "question": "Dans la réglementation européenne, le plafond est la hauteur de la plus basse couche de nuages, au-dessous de 20 000 ft, qui couvre :",
+      "question_en": "In European regulations, the ceiling is the height of the base of the lowest layer of cloud, below 20,000 ft, covering:",
       "options": [
-        "Vrai",
-        "Faux"
+        "plus de la moitié du ciel",
+        "plus du quart du ciel",
+        "la totalité du ciel",
+        "au moins les trois quarts du ciel"
       ],
       "options_en": [
-        "True",
-        "False"
+        "more than half the sky",
+        "more than a quarter of the sky",
+        "the whole sky",
+        "at least three quarters of the sky"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes nuages stratiformes forment des couches ; les nuages cumuliformes traduisent des développements verticaux plus marqués. On distingue aussi des étages bas, moyens et élevés. La forme donne des indices sur les mouvements de l'air, mais ne suffit pas à estimer la sécurité d'une route. Un cumulonimbus est associé à une convection profonde et à des dangers importants.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is true.\n\nStratiform clouds form layers; cumuliform clouds indicate more pronounced vertical development. Low, middle and high levels are also distinguished. Shape provides clues to air movement but is not enough to assess route safety. A cumulonimbus is associated with deep convection and significant hazards.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "plus de la moitié du ciel",
+      "explanation": "La définition retient la première couche qui couvre plus de la moitié du ciel, donc plus de 4 octas : une couche BKN (5 à 7 octas) ou OVC (8 octas) constitue un plafond. Une couche SCT, de 3 à 4 octas, n’en est pas un, même si elle est très basse. Attendre un ciel entièrement couvert ferait ignorer un plafond BKN.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "The definition takes the first layer covering more than half the sky, so more than 4 oktas: a BKN layer (5 to 7 oktas) or an OVC layer (8 oktas) is a ceiling. A SCT layer, 3 to 4 oktas, is not, even if it is very low. Waiting for a fully covered sky would mean ignoring a BKN ceiling.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2(50)",
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
+      "concept_title": "Les précipitations",
       "level": 2,
-      "question": "Vrai ou faux ? Un grain ne peut modifier les conditions d'aérodrome que très lentement.",
-      "question_en": "True or false? A shower can change aerodrome conditions only very slowly.",
+      "question": "Une précipitation commence et cesse brusquement, avec une intensité très variable. Elle provient le plus souvent :",
+      "question_en": "Precipitation starts and stops suddenly, with very variable intensity. It most often comes from:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de nuages stratiformes, dans un air stable",
+        "de nuages cumuliformes, dans un air stable",
+        "de nuages stratiformes, dans un air instable",
+        "de nuages cumuliformes, dans un air instable"
       ],
       "options_en": [
-        "True",
-        "False"
+        "stratiform clouds, in stable air",
+        "cumuliform clouds, in stable air",
+        "stratiform clouds, in unstable air",
+        "cumuliform clouds, in unstable air"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa pluie, la neige et les averses peuvent réduire la visibilité et masquer le relief. Une averse peut modifier rapidement les conditions près d'un aérodrome. Dans un METAR, la base des nuages est généralement exprimée en centaines de pieds au-dessus du niveau de l'aérodrome ; elle n'est pas directement une altitude par rapport à la mer. BKN et OVC participent à la définition du plafond.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is false.\n\nRain, snow and showers can reduce visibility and obscure terrain. A shower may rapidly change conditions near an aerodrome. In a METAR, cloud base is normally expressed in hundreds of feet above aerodrome level, not directly as altitude above sea level. BKN and OVC layers contribute to the definition of ceiling.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "de nuages cumuliformes, dans un air instable",
+      "explanation": "Ce sont des averses. Chacune correspond au passage d’un nuage bourgeonnant isolé, cumulus développé ou cumulonimbus, qui se forme dans un air instable. Une couche étendue, dans un air stable, donne au contraire une précipitation régulière qui dure des heures. Associer cumuliforme et stable est une contradiction : sans instabilité, le nuage ne se développe pas en hauteur.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "These are showers. Each corresponds to the passage of an isolated heaped cloud, developed cumulus or cumulonimbus, which forms in unstable air. An extensive layer in stable air gives, on the contrary, steady precipitation that lasts for hours. Linking cumuliform with stable is a contradiction: without instability, the cloud does not grow vertically.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
-      "level": 2,
-      "question": "Vrai ou faux ? La neige peut réduire la visibilité et masquer le relief.",
-      "question_en": "True or false? Snow can reduce visibility and obscure terrain.",
+      "concept_title": "Les précipitations",
+      "level": 3,
+      "question": "En hiver, un METAR signale des granules de glace (PL) avec une température de −3 °C. En montant, un avion doit s’attendre à rencontrer :",
+      "question_en": "In winter, a METAR reports ice pellets (PL) with a temperature of −3 °C. In the climb, an aeroplane should expect to meet:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de la pluie verglaçante, sous une couche d’air positif",
+        "de la grêle, dans les ascendances d’un cumulonimbus",
+        "de la neige en grains, sous un stratus négatif",
+        "de la neige sèche, dans un air négatif jusqu’au nuage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "freezing rain, below a layer of air above freezing",
+        "hail, in the updraughts of a cumulonimbus",
+        "snow grains, below a stratus colder than freezing",
+        "dry snow, in air below freezing right up to the cloud"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa pluie, la neige et les averses peuvent réduire la visibilité et masquer le relief. Une averse peut modifier rapidement les conditions près d'un aérodrome. Dans un METAR, la base des nuages est généralement exprimée en centaines de pieds au-dessus du niveau de l'aérodrome ; elle n'est pas directement une altitude par rapport à la mer. BKN et OVC participent à la définition du plafond.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is true.\n\nRain, snow and showers can reduce visibility and obscure terrain. A shower may rapidly change conditions near an aerodrome. In a METAR, cloud base is normally expressed in hundreds of feet above aerodrome level, not directly as altitude above sea level. BKN and OVC layers contribute to the definition of ceiling.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "de la pluie verglaçante, sous une couche d’air positif",
+      "explanation": "Un granule de glace est une goutte de pluie qui a gelé en tombant. Pour qu’il y ait eu une goutte, il faut une couche positive en altitude ; entre cette couche et le sol, les gouttes surfondues n’ont pas encore gelé : c’est de la pluie verglaçante, très dangereuse. Un air négatif jusqu’au nuage donnerait de la neige. La grêle et la neige en grains ont d’autres codes, GR et SG, et d’autres nuages.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "An ice pellet is a raindrop that froze as it fell. For there to have been a drop, there must be a layer above freezing aloft; between that layer and the ground, the supercooled drops have not yet frozen: this is freezing rain, which is very dangerous. Air below freezing up to the cloud would give snow. Hail and snow grains have other codes, GR and SG, and other clouds.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
-      "level": 2,
-      "question": "Vrai ou faux ? Toutes les hauteurs de base METAR sont directement des altitudes au-dessus de la mer.",
-      "question_en": "True or false? Every METAR cloud-base height is directly an altitude above sea level.",
+      "concept_title": "Les précipitations",
+      "level": 1,
+      "question": "Dans un METAR, le code GS désigne :",
+      "question_en": "In a METAR, the code GS denotes:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de la neige en grains",
+        "des granules de glace",
+        "de la grêle en gros grêlons",
+        "du grésil ou de la neige roulée"
       ],
       "options_en": [
-        "True",
-        "False"
+        "snow grains",
+        "ice pellets",
+        "hail with large hailstones",
+        "small hail or snow pellets"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa pluie, la neige et les averses peuvent réduire la visibilité et masquer le relief. Une averse peut modifier rapidement les conditions près d'un aérodrome. Dans un METAR, la base des nuages est généralement exprimée en centaines de pieds au-dessus du niveau de l'aérodrome ; elle n'est pas directement une altitude par rapport à la mer. BKN et OVC participent à la définition du plafond.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is false.\n\nRain, snow and showers can reduce visibility and obscure terrain. A shower may rapidly change conditions near an aerodrome. In a METAR, cloud base is normally expressed in hundreds of feet above aerodrome level, not directly as altitude above sea level. BKN and OVC layers contribute to the definition of ceiling.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "du grésil ou de la neige roulée",
+      "explanation": "GS désigne le grésil ou la neige roulée, des grains de moins de 5 mm qui tombent en averses. La grêle, à partir de 5 mm, est codée GR. La neige en grains, qui tombe d’un stratus, est codée SG : c’est la même paire de lettres inversée, d’où la confusion. Les granules de glace sont codés PL.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "GS denotes small hail or snow pellets, grains smaller than 5 mm that fall in showers. Hail, from 5 mm, is coded GR. Snow grains, which fall from stratus, are coded SG: the same pair of letters reversed, hence the confusion. Ice pellets are coded PL.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C02",
-      "concept_title": "Précipitations et plafond",
+      "concept_title": "Les précipitations",
       "level": 2,
-      "question": "Vrai ou faux ? Les couches BKN et OVC interviennent dans la définition du plafond.",
-      "question_en": "True or false? BKN and OVC layers contribute to the definition of ceiling.",
+      "question": "Des traînées de pluie s’évaporent sous un nuage sans atteindre le sol. En passant dessous, le pilote doit s’attendre :",
+      "question_en": "Trails of rain evaporate below a cloud without reaching the ground. When flying underneath, the pilot should expect:",
       "options": [
-        "Vrai",
-        "Faux"
+        "à un air très calme, car l’évaporation amortit les mouvements verticaux",
+        "à des courants descendants, car l’air refroidi par l’évaporation s’alourdit",
+        "à des courants ascendants, car la vapeur d’eau ajoutée allège l’air",
+        "à des courants ascendants, car l’air réchauffé par l’évaporation s’allège"
       ],
       "options_en": [
-        "True",
-        "False"
+        "very smooth air, because evaporation damps vertical movements",
+        "downdraughts, because the air cooled by evaporation becomes heavier",
+        "updraughts, because the added water vapour makes the air lighter",
+        "updraughts, because the air warmed by evaporation becomes lighter"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa pluie, la neige et les averses peuvent réduire la visibilité et masquer le relief. Une averse peut modifier rapidement les conditions près d'un aérodrome. Dans un METAR, la base des nuages est généralement exprimée en centaines de pieds au-dessus du niveau de l'aérodrome ; elle n'est pas directement une altitude par rapport à la mer. BKN et OVC participent à la définition du plafond.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is true.\n\nRain, snow and showers can reduce visibility and obscure terrain. A shower may rapidly change conditions near an aerodrome. In a METAR, cloud base is normally expressed in hundreds of feet above aerodrome level, not directly as altitude above sea level. BKN and OVC layers contribute to the definition of ceiling.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "à des courants descendants, car l’air refroidi par l’évaporation s’alourdit",
+      "explanation": "L’évaporation prend de la chaleur à l’air : il devient plus froid, donc plus dense, et plonge. Ces courants peuvent dépasser le taux de montée d’un avion léger, même si le sol est sec. L’évaporation ne réchauffe pas l’air, c’est la condensation qui le fait. La vapeur ajoutée allège un peu l’air, mais cet effet est bien plus faible que celui du refroidissement.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "Evaporation takes heat from the air: it becomes colder, so denser, and plunges. These currents can exceed the rate of climb of a light aeroplane, even if the ground is dry. Evaporation does not warm the air; condensation does. The added vapour makes the air slightly lighter, but this effect is much weaker than that of the cooling.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "concept_title": "Exemple de conversion",
+      "concept_title": "Lire une base de nuages en vol VFR",
       "level": 2,
-      "question": "Vrai ou faux ? BKN020 à un terrain de 800 ft place la base à 1 200 ft d'altitude.",
-      "question_en": "True or false? BKN020 at an 800 ft aerodrome puts the base at 1,200 ft altitude.",
+      "question": "L’après-midi, des cumulus se développent et leurs sommets atteignent une inversion à 5 000 ft. Que deviennent-ils le plus souvent ?",
+      "question_en": "In the afternoon, cumulus develop and their tops reach an inversion at 5,000 ft. What most often happens to them?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Leurs sommets accélèrent dans l’air chaud et forment des cumulonimbus",
+        "Leurs bases descendent sous l’inversion et forment un stratus",
+        "Leurs sommets plafonnent et s’étalent en une couche de stratocumulus",
+        "Leurs bases montent jusqu’à l’inversion et ils deviennent des altocumulus"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Their tops accelerate in the warm air and form cumulonimbus",
+        "Their bases sink below the inversion and form stratus",
+        "Their tops level off and spread into a layer of stratocumulus",
+        "Their bases rise up to the inversion and they become altocumulus"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn terrain à 800 ft d'altitude annonce BKN020. La base de cette couche est à environ 2 000 ft au-dessus du terrain, soit environ 2 800 ft au-dessus du niveau de la mer. Ce calcul ne garantit pas que la base soit identique vingt kilomètres plus loin. Prévoir une marge et vérifier les autres informations disponibles sur la route.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is false.\n\nAn aerodrome at 800 ft elevation reports BKN020. The layer base is approximately 2,000 ft above the aerodrome, or 2,800 ft above mean sea level. This calculation does not guarantee the same base twenty kilometres away. Allow a margin and check other information for the route.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "Leurs sommets plafonnent et s’étalent en une couche de stratocumulus",
+      "explanation": "Dans l’inversion, l’air voisin est plus chaud que l’air du cumulus : celui-ci perd sa flottabilité, s’arrête et s’étale en stratocumulus. Penser que l’air chaud de l’inversion aide le nuage à monter est l’erreur classique : c’est la chaleur du nuage par rapport à son entourage qui compte. La base, elle, dépend de l’écart entre la température et le point de rosée au sol, pas de l’inversion.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "In the inversion, the surrounding air is warmer than the air of the cumulus: the cumulus loses its buoyancy, stops and spreads into stratocumulus. Thinking that the warm air of the inversion helps the cloud to rise is the classic mistake: what counts is how warm the cloud is compared with its surroundings. The base depends on the spread between temperature and dew point at the ground, not on the inversion.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 2,
-      "question": "Vrai ou faux ? Une conversion hauteur-altitude exige la connaissance de l'élévation de référence.",
-      "question_en": "True or false? Converting height to altitude requires the reference elevation.",
+      "concept_title": "Lire une base de nuages en vol VFR",
+      "level": 1,
+      "question": "Dans un METAR, le groupe FEW025TCU signifie :",
+      "question_en": "In a METAR, the group FEW025TCU means:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 à 4 octas de cumulonimbus, base à 2 500 ft au-dessus de l’aérodrome",
+        "1 à 2 octas de cumulus congestus, base à 2 500 ft au-dessus de l’aérodrome",
+        "1 à 2 octas de cumulonimbus, base à 2 500 ft au-dessus de l’aérodrome",
+        "3 à 4 octas de cumulus congestus, base à 2 500 ft au-dessus de l’aérodrome"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3 to 4 oktas of cumulonimbus, base at 2,500 ft above the aerodrome",
+        "1 to 2 oktas of cumulus congestus, base at 2,500 ft above the aerodrome",
+        "1 to 2 oktas of cumulonimbus, base at 2,500 ft above the aerodrome",
+        "3 to 4 oktas of cumulus congestus, base at 2,500 ft above the aerodrome"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn terrain à 800 ft d'altitude annonce BKN020. La base de cette couche est à environ 2 000 ft au-dessus du terrain, soit environ 2 800 ft au-dessus du niveau de la mer. Ce calcul ne garantit pas que la base soit identique vingt kilomètres plus loin. Prévoir une marge et vérifier les autres informations disponibles sur la route.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is true.\n\nAn aerodrome at 800 ft elevation reports BKN020. The layer base is approximately 2,000 ft above the aerodrome, or 2,800 ft above mean sea level. This calculation does not guarantee the same base twenty kilometres away. Allow a margin and check other information for the route.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "1 à 2 octas de cumulus congestus, base à 2 500 ft au-dessus de l’aérodrome",
+      "explanation": "FEW correspond à 1 ou 2 octas, SCT à 3 ou 4. Les trois chiffres donnent la base en centaines de pieds au-dessus de l’aérodrome, pas de la mer. TCU désigne un cumulus congestus, très développé en hauteur ; le cumulonimbus est codé CB. Même peu étendu, un TCU mérite l’attention : il peut devenir cumulonimbus en moins d’une heure.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "FEW corresponds to 1 or 2 oktas, SCT to 3 or 4. The three digits give the base in hundreds of feet above the aerodrome, not above the sea. TCU denotes cumulus congestus, of great vertical extent; cumulonimbus is coded CB. Even if it covers little of the sky, a TCU deserves attention: it can become a cumulonimbus in less than an hour.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_005_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 2,
-      "question": "Vrai ou faux ? La base observée au terrain garantit la même base vingt kilomètres plus loin.",
-      "question_en": "True or false? The base observed at the aerodrome guarantees the same base twenty kilometres away.",
+      "concept_title": "Lire une base de nuages en vol VFR",
+      "level": 3,
+      "question": "Une couche continue couvre toute la route. L’aérodrome de départ, à 400 ft d’altitude, signale OVC018 ; celui d’arrivée, à 1 300 ft d’altitude, signale OVC015. Du départ à l’arrivée, l’altitude de la base des nuages :",
+      "question_en": "A continuous layer covers the whole route. The departure aerodrome, at an elevation of 400 ft, reports OVC018; the arrival aerodrome, at an elevation of 1,300 ft, reports OVC015. From departure to arrival, the altitude of the cloud base:",
       "options": [
-        "Vrai",
-        "Faux"
+        "baisse de 1 200 ft",
+        "monte de 900 ft",
+        "monte de 600 ft",
+        "baisse de 300 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "falls by 1,200 ft",
+        "rises by 900 ft",
+        "rises by 600 ft",
+        "falls by 300 ft"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn terrain à 800 ft d'altitude annonce BKN020. La base de cette couche est à environ 2 000 ft au-dessus du terrain, soit environ 2 800 ft au-dessus du niveau de la mer. Ce calcul ne garantit pas que la base soit identique vingt kilomètres plus loin. Prévoir une marge et vérifier les autres informations disponibles sur la route.\n\n![Comparaison de nuages en couches, de nuages cumuliformes et d’un cumulonimbus à développement vertical.](/illustrations/lapl-met-005.svg)",
-      "explanation_en": "This statement is false.\n\nAn aerodrome at 800 ft elevation reports BKN020. The layer base is approximately 2,000 ft above the aerodrome, or 2,800 ft above mean sea level. This calculation does not guarantee the same base twenty kilometres away. Allow a margin and check other information for the route.\n\n![Diagram: Clouds and Precipitation](/illustrations/en/lapl-met-005.svg)",
+      "correct_answer": "monte de 600 ft",
+      "explanation": "Au départ, la base est à 400 + 1 800 = 2 200 ft d’altitude ; à l’arrivée, à 1 300 + 1 500 = 2 800 ft. Elle monte donc de 600 ft, alors que les METAR semblent annoncer une baisse. Comparer les deux hauteurs donne une baisse de 300 ft, ne comparer que les terrains une montée de 900 ft, et retrancher les altitudes au lieu de les ajouter une baisse de 1 200 ft.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "At departure, the base is at 400 + 1,800 = 2,200 ft altitude; at arrival, at 1,300 + 1,500 = 2,800 ft. It therefore rises by 600 ft, although the METARs seem to announce a fall. Comparing the two heights gives a fall of 300 ft, comparing only the aerodromes a rise of 900 ft, and subtracting the elevations instead of adding them a fall of 1,200 ft.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(1300+1500)-(400+1800)",
+        "value": 600,
+        "tol": 20
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_005_C03",
+      "concept_title": "Lire une base de nuages en vol VFR",
+      "level": 2,
+      "question": "Le matin, il fait 18 °C au sol ; l’après-midi, 27 °C. Le point de rosée reste à 12 °C. En comptant 400 ft par degré d’écart, la base des cumulus, entre ces deux moments :",
+      "question_en": "In the morning, it is 18 °C at the ground; in the afternoon, 27 °C. The dew point stays at 12 °C. Counting 400 ft per degree of spread, the base of the cumulus, between these two times:",
+      "options": [
+        "s’abaisse d’environ 3 600 ft",
+        "s’abaisse d’environ 6 000 ft",
+        "monte d’environ 6 000 ft",
+        "monte d’environ 3 600 ft"
+      ],
+      "options_en": [
+        "lowers by about 3,600 ft",
+        "lowers by about 6,000 ft",
+        "rises by about 6,000 ft",
+        "rises by about 3,600 ft"
+      ],
+      "correct_answer": "monte d’environ 3 600 ft",
+      "explanation": "Le matin, l’écart est de 18 − 12 = 6 °C, soit une base vers 6 × 400 = 2 400 ft. L’après-midi, il est de 27 − 12 = 15 °C, soit 15 × 400 = 6 000 ft. La base monte donc de 6 000 − 2 400 = 3 600 ft. Répondre 6 000 ft confond la hauteur de la base l’après-midi avec sa variation. La base ne s’abaisse pas : un air plus chaud, sans apport d’eau, doit monter plus haut pour se saturer.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "In the morning, the spread is 18 − 12 = 6 °C, giving a base at about 6 × 400 = 2,400 ft. In the afternoon, it is 27 − 12 = 15 °C, giving 15 × 400 = 6,000 ft. The base therefore rises by 6,000 − 2,400 = 3,600 ft. Answering 6,000 ft confuses the height of the base in the afternoon with its change. The base does not lower: warmer air, with no added water, must rise higher to become saturated.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(27-12)*400-(18-12)*400",
+        "value": 3600,
+        "tol": 1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_005_C02",
+      "concept_title": "Les précipitations",
+      "level": 2,
+      "question": "Pourquoi les gros grêlons viennent-ils des cumulonimbus et non des nuages en couche ?",
+      "question_en": "Why do large hailstones come from cumulonimbus and not from layer clouds?",
+      "options": [
+        "Leur sommet très froid change d’un seul coup les gouttes de pluie en gros grêlons",
+        "Leurs fortes ascendances retiennent les grêlons, qui captent de l’eau surfondue",
+        "Leur base très haute laisse aux gouttes de pluie le temps de geler en tombant",
+        "Leurs fortes descendances accélèrent les grêlons, qui captent davantage d’eau"
+      ],
+      "options_en": [
+        "Their very cold top turns raindrops into large hailstones all at once",
+        "Their strong updraughts hold up the hailstones, which collect supercooled water",
+        "Their very high base gives raindrops the time to freeze as they fall",
+        "Their strong downdraughts speed up the hailstones, which collect more water"
+      ],
+      "correct_answer": "Leurs fortes ascendances retiennent les grêlons, qui captent de l’eau surfondue",
+      "explanation": "Un grêlon grossit couche après couche en captant des gouttelettes surfondues, ce qui demande du temps dans le nuage. Seules les fortes ascendances d’un cumulonimbus peuvent le soutenir pendant qu’il s’alourdit. Une goutte de pluie qui gèle en tombant donne un petit granule de glace, pas un gros grêlon. La base d’un cumulonimbus est souvent basse, et une forte descendance abrège le séjour du grêlon dans le nuage au lieu de le faire grossir.\n\n![Coupe verticale du ciel en trois étages, avec les dix genres de nuages à leur place ; le nimbostratus et le cumulonimbus occupent plusieurs étages.](/illustrations/lapl-met-005.svg)",
+      "explanation_en": "A hailstone grows layer by layer by collecting supercooled droplets, which takes time inside the cloud. Only the strong updraughts of a cumulonimbus can support it as it gets heavier. A raindrop that freezes as it falls gives a small ice pellet, not a large hailstone. The base of a cumulonimbus is often low, and a strong downdraught shortens the time the hailstone spends in the cloud instead of making it grow.\n\n![Vertical section of the sky in three levels, with the ten cloud genera in their place; nimbostratus and cumulonimbus occupy several levels.](/illustrations/en/lapl-met-005.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

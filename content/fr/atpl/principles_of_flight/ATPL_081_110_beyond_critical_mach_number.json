@@ -1,0 +1,1324 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_110",
+    "program": "ATPL",
+    "licences": [
+      "ATPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Au-delà du Mach critique : portance, traînée, moment",
+    "chapter_title_en": "Beyond the critical Mach number: lift, drag, moment",
+    "learning_objective": "Le candidat saura définir le Mach critique et le Mach de divergence, prévoir l’effet du Mach sur la portance, la traînée et le moment, et expliquer flèche, profil supercritique et Mach trim.",
+    "learning_objective_en": "The candidate will be able to define the critical and drag divergence Mach numbers, predict the effect of Mach number on lift, drag and moment, and explain sweep, supercritical aerofoils and Mach trim.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 70,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 10,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-110.svg",
+      "alt": "Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.",
+      "alt_en": "Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.",
+      "title": "Pourquoi la flèche aide à voler vite",
+      "title_en": "Why sweep helps to fly fast",
+      "subtitle": "L’aile ne « sent » que la vitesse perpendiculaire",
+      "subtitle_en": "The wing “feels” only the perpendicular velocity"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_110_C01",
+      "title": "Le Mach critique",
+      "title_en": "The critical Mach number",
+      "content": "![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)\n\nDeux avions identiques volent côte à côte au même Mach. L’un est en air calme, l’autre en virage serré : seul le second a peut-être une onde de choc sur l’aile.\n\n### Définition\nLe **Mach critique** (critical Mach number, MCRIT) est le nombre de Mach **de vol** auquel l’air atteint pour la première fois **Mach 1 en un point** de l’avion, en général sur l’extrados. Ce n’est ni le début du décollement, ni une limite d’exploitation.\n\nL’air accélère en contournant l’aile : le Mach local dépasse celui de l’avion. Plus cette accélération est forte, plus MCRIT est bas.\n\n### Ce qui le fait varier\nPour une aile donnée, c’est l’**angle d’attaque** qui commande : **α plus grand, MCRIT plus petit**, car la dépression de l’extrados est plus forte.\n\n| À même Mach et même altitude | CL et α | MCRIT |\n|---|---|---|\n| masse plus grande | plus grands | diminue |\n| facteur de charge plus grand (virage, ressource) | plus grands | diminue |\n| centre de gravité (CG) plus **avancé** | plus grands | diminue |\n| centre de gravité plus **reculé** | plus petits | augmente |\n\nPourquoi le CG ? L’aile tend à faire piquer l’avion ; l’empennage pousse donc vers le bas. Avec un CG avancé, il doit pousser plus fort, et l’aile doit porter le poids **plus** cette poussée vers le bas.\n\nExemple : en virage horizontal à 40° d’inclinaison, la portance est multipliée par 1 ÷ cos 40° = 1,31. Le CL aussi, à même Mach et même altitude. Un avion qui croisait juste au-dessous de MCRIT peut se retrouver au-dessus sans avoir accéléré.\n\n**À retenir**\n- MCRIT : Mach de vol pour lequel le premier point de l’avion atteint Mach 1.\n- α plus grand, donc MCRIT plus petit.\n- Lourd, en virage ou centré avant : MCRIT diminue.",
+      "content_en": "![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)\n\nTwo identical aeroplanes fly side by side at the same Mach number. One is in calm air, the other in a tight turn: only the second may have a shock wave on its wing.\n\n### Definition\nThe **critical Mach number** (MCRIT) is the **flight** Mach number at which the air first reaches **Mach 1 at some point** on the aeroplane, usually on the upper surface. It is neither the onset of separation nor an operating limit.\n\nThe air accelerates as it flows around the wing: the local Mach number exceeds that of the aeroplane. The stronger this acceleration, the lower MCRIT.\n\n### What makes it vary\nFor a given wing, the **angle of attack** is in command: **greater α, smaller MCRIT**, because the suction on the upper surface is stronger.\n\n| At the same Mach number and altitude | CL and α | MCRIT |\n|---|---|---|\n| greater mass | greater | decreases |\n| greater load factor (turn, pull-up) | greater | decreases |\n| further **forward** centre of gravity (CG) | greater | decreases |\n| further **aft** centre of gravity | smaller | increases |\n\nWhy the CG? The wing tends to pitch the aeroplane down; the tailplane therefore pushes downwards. With a forward CG it must push harder, and the wing must carry the weight **plus** this downward force.\n\nExample: in a level turn at 40° of bank, lift is multiplied by 1 ÷ cos 40° = 1.31. So is CL, at the same Mach number and altitude. An aeroplane cruising just below MCRIT may find itself above it without having accelerated.\n\n**Remember**\n- MCRIT: flight Mach number at which the first point of the aeroplane reaches Mach 1.\n- Greater α, hence smaller MCRIT.\n- Heavy, in a turn or with a forward CG: MCRIT decreases.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.03.01.01",
+        "081.02.03.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.01.01, 081.02.03.01.02"
+    },
+    {
+      "concept_id": "ATPL_081_110_C02",
+      "title": "La portance au-delà du Mach critique",
+      "title_en": "Lift beyond the critical Mach number",
+      "content": "Un avion peut décrocher à une vitesse de croisière tout à fait normale, simplement parce que l’onde de choc décolle l’air.\n\n### CL en fonction du Mach, à α constant\n1. **Du bas subsonique à un peu au-dessus de MCRIT**, le CL **augmente** : la compressibilité renforce la dépression de l’extrados.\n2. Puis l’onde de choc devient assez forte pour **décoller la couche limite** derrière elle. Le CL **chute** : c’est le **décrochage par onde de choc** (shock stall), à un α pourtant modéré.\n3. Vers Mach 1, les ondes ont atteint le bord de fuite, l’air se recolle : le CL remonte en partie.\n\nUne onde faible, juste au-dessus de MCRIT, ne fait donc pas tomber la portance.\n\n### CLMAX et αCRIT\nPrès de l’angle critique, il n’y a pas de phase favorable. Quand le Mach augmente, le décollement survient plus tôt : **CLMAX et αCRIT diminuent**, d’abord lentement, puis vite au-delà de MCRIT. Avant la perte de portance, l’air décollé fait vibrer l’avion : c’est le **tremblement** (buffet) de haute vitesse.\n\n### L’IAS de décrochage et l’altitude\nOn compare à masse, configuration et facteur de charge constants.\n- **À basse altitude**, le Mach au décrochage est faible : l’IAS de décrochage reste **pratiquement constante** quand on monte.\n- **À haute altitude**, la même IAS correspond à un Mach plus grand. CLMAX diminue, donc l’IAS de décrochage **augmente**.\n\nExemple : au décrochage, CLMAX vaut 1,45 près du sol et 1,15 au FL 370. VS est multipliée par √(1,45 ÷ 1,15) = 1,12 : 140 kt deviennent 157 kt. En même temps, l’IAS correspondant à MMO diminue avec l’altitude : la marge se réduit des deux côtés.\n\n**À retenir**\n- À α constant : CL augmente, puis chute quand l’onde décolle l’air.\n- CLMAX et αCRIT diminuent quand le Mach augmente.\n- IAS de décrochage : constante en bas, plus grande à haute altitude.",
+      "content_en": "An aeroplane can stall at a perfectly normal cruise speed, simply because the shock wave separates the flow.\n\n### CL against Mach number, at constant α\n1. **From low subsonic to slightly above MCRIT**, CL **increases**: compressibility strengthens the suction on the upper surface.\n2. Then the shock wave becomes strong enough to **separate the boundary layer** behind it. CL **drops**: this is the **shock stall**, although α is moderate.\n3. Close to Mach 1, the shocks have reached the trailing edge and the air reattaches: CL partly recovers.\n\nA weak shock, just above MCRIT, therefore does not make lift fall.\n\n### CLMAX and αCRIT\nClose to the critical angle there is no favourable phase. As the Mach number increases, separation occurs earlier: **CLMAX and αCRIT decrease**, slowly at first, then quickly beyond MCRIT. Before the loss of lift, the separated air makes the aeroplane vibrate: this is high-speed **buffet**.\n\n### Stall IAS and altitude\nThe comparison is made at constant mass, configuration and load factor.\n- **At low altitude**, the Mach number at the stall is small: the stall IAS remains **practically constant** during the climb.\n- **At high altitude**, the same IAS corresponds to a greater Mach number. CLMAX decreases, so the stall IAS **increases**.\n\nExample: at the stall, CLMAX is 1.45 near the ground and 1.15 at FL 370. VS is multiplied by √(1.45 ÷ 1.15) = 1.12: 140 kt becomes 157 kt. At the same time, the IAS corresponding to MMO decreases with altitude: the margin shrinks from both sides.\n\n**Remember**\n- At constant α: CL increases, then drops when the shock separates the flow.\n- CLMAX and αCRIT decrease as the Mach number increases.\n- Stall IAS: constant low down, greater at high altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.03.02.01",
+        "081.02.03.02.02",
+        "081.02.03.02.03",
+        "081.02.03.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.02.01, 081.02.03.02.02, 081.02.03.02.03, 081.02.03.02.04"
+    },
+    {
+      "concept_id": "ATPL_081_110_C03",
+      "title": "La traînée d’onde et le Mach de divergence",
+      "title_en": "Wave drag and the drag divergence Mach number",
+      "content": "Quelques centièmes de Mach de trop peuvent coûter des tonnes de carburant sur un vol long. La courbe de traînée dit où s’arrêter.\n\n### La traînée d’onde\nLa **traînée d’onde** (wave drag) est la traînée due aux ondes de choc. Elle a deux causes :\n- l’air perd de l’énergie en traversant l’onde : sa pression totale baisse ;\n- la forte pression derrière l’onde épaissit ou **décolle la couche limite**. Quand l’onde est forte, cette part domine.\n\nElle s’ajoute à la traînée parasite et à la traînée induite.\n\n### CD en fonction du Mach, à α constant\n- Jusqu’à MCRIT, le CD est presque constant.\n- Juste au-dessus, il augmente à peine.\n- Puis il monte **brusquement**. Le Mach où commence cette forte hausse est le **Mach de divergence de traînée** (drag divergence Mach number, MDRAG DIVERGENCE ou MDD).\n- Il passe par un maximum vers Mach 1, puis diminue en supersonique.\n\n**MDD est donc plus grand que MCRIT**, de quelques centièmes, soit environ 5 à 10 %. C’est entre les deux que croisent beaucoup d’avions de ligne.\n\n### La polaire\nÀ bas Mach, une seule polaire suffit. À Mach élevé, il en faut une par nombre de Mach : quand il augmente, elle se déplace vers de **plus grands CD**, d’abord aux grands CL, où MCRIT est le plus bas. Le CL maximal diminue et la **finesse maximale diminue**.\n\n### Dépasser MDD : quatre dangers\n- **hausse de traînée** : consommation, impossibilité d’accélérer ;\n- **instabilité** en vitesse : à compensation fixe, l’avion pique quand le Mach augmente, donc accélère encore au lieu de revenir à sa vitesse ; il faut tirer pour voler plus vite, à l’inverse de la normale ;\n- **mise en piqué** (Mach tuck), expliquée plus loin ;\n- **décrochage par onde de choc**, avec tremblement et gouvernes peu efficaces.\n\n**À retenir**\n- Traînée d’onde : perte d’énergie dans l’onde, plus décollement derrière elle.\n- MDD plus grand que MCRIT : c’est là que le CD s’envole.\n- Mach plus grand : polaire vers la droite, finesse plus faible.\n\n![Polaires d’un même avion à trois nombres de Mach](/illustrations/pro-081-110-f3.svg)",
+      "content_en": "A few hundredths of Mach too many can cost tonnes of fuel on a long flight. The drag curve shows where to stop.\n\n### Wave drag\n**Wave drag** is the drag due to shock waves. It has two causes:\n- the air loses energy when crossing the shock: its total pressure falls;\n- the high pressure behind the shock thickens or **separates the boundary layer**. When the shock is strong, this part dominates.\n\nIt is added to parasite drag and induced drag.\n\n### CD against Mach number, at constant α\n- Up to MCRIT, CD is almost constant.\n- Just above, it hardly increases.\n- Then it rises **sharply**. The Mach number at which this strong rise begins is the **drag divergence Mach number** (MDRAG DIVERGENCE or MDD).\n- It passes through a maximum at about Mach 1, then decreases in supersonic flight.\n\n**MDD is therefore greater than MCRIT**, by a few hundredths, that is about 5 to 10 %. Many airliners cruise between the two.\n\n### The polar\nAt low Mach numbers a single polar is enough. At high Mach numbers one is needed for each value: as it increases, the polar moves towards **greater CD**, first at high CL, where MCRIT is lowest. The maximum CL decreases and the **maximum lift-to-drag ratio decreases**.\n\n### Exceeding MDD: four hazards\n- **drag rise**: fuel consumption, inability to accelerate;\n- **instability** with speed: at fixed trim, the aeroplane pitches down as the Mach number increases, and so accelerates further instead of returning to its speed; one must pull to fly faster, the reverse of normal;\n- **Mach tuck**, a nose-down tendency explained below;\n- **shock stall**, with buffet and poorly effective controls.\n\n**Remember**\n- Wave drag: energy loss in the shock, plus separation behind it.\n- MDD greater than MCRIT: this is where CD soars.\n- Greater Mach number: polar to the right, lower lift-to-drag ratio.\n\n![Polars of the same aeroplane at three Mach numbers](/illustrations/en/pro-081-110-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.03.03.01",
+        "081.02.03.03.02",
+        "081.02.03.03.03",
+        "081.02.03.03.04",
+        "081.02.03.03.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.03.01, 081.02.03.03.02, 081.02.03.03.03, 081.02.03.03.04, 081.02.03.03.05"
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "title": "Moment, Mach trim et gouvernes",
+      "title_en": "Pitching moment, Mach trim and controls",
+      "content": "En accélérant, un avion rapide finit par baisser le nez tout seul. Baisser le nez le fait accélérer encore : le piège est là.\n\n### Le centre de poussée recule\nEn subsonique, le foyer et, aux angles usuels, l’essentiel de la portance se trouvent vers **25 %** de la corde. Au-dessus de MCRIT, la zone supersonique s’étend vers l’arrière et y crée de la dépression : le **centre de poussée recule**. En écoulement entièrement supersonique, il est vers **50 %**.\n\n### La mise en piqué (tuck under, Mach tuck)\nDeux effets s’ajoutent, à CG constant :\n1. la portance de l’aile s’applique plus en arrière du CG : moment à **piquer** ;\n2. l’onde réduit la portance près de l’emplanture, donc la **déflexion vers le bas** qui atteint l’empennage. Celui-ci pousse moins vers le bas : le nez descend encore.\n\nLe Mach augmente, le moment à piquer augmente, la vitesse augmente : l’avion est instable en vitesse.\n\n### Le Mach trim\nUn avion soumis à cet effet dans son domaine de vol a besoin d’un **compensateur de Mach** (Mach trim). Ce système automatique mesure le **nombre de Mach** et, quand il augmente, commande une compensation **à cabrer** : il abaisse le bord d’attaque du plan horizontal réglable, ou agit sur la profondeur. L’avion retrouve une réaction normale : pour voler plus vite, il faut pousser.\n\n**S’il tombe en panne**, on réduit le Mach pour rester sous la limite, plus basse que MMO, que fixe le manuel de vol, et on évite les changements brusques. Le pilote automatique peut être soumis à restriction.\n\n### L’efficacité des gouvernes\nEn subsonique, braquer une gouverne change la pression sur **tout** le profil, vers l’avant aussi. Une onde de choc **bloque ce message** : l’air supersonique placé devant elle ne « sent » rien. Le braquage n’agit plus que derrière l’onde, souvent dans un air décollé : l’**efficacité diminue**. L’onde peut aussi faire vibrer la gouverne (buzz).\n\nLes remèdes : plan horizontal entièrement mobile, spoilers à la place des ailerons d’extrémité, commandes hydrauliques, générateurs de tourbillons.\n\n**À retenir**\n- CP : de 25 % vers 50 % de la corde.\n- Mach tuck : CP en arrière et moins de déflexion sur l’empennage.\n- Mach trim : à cabrer, selon le Mach ; en panne, réduire le Mach.",
+      "content_en": "As it accelerates, a fast aeroplane ends up lowering its nose by itself. Lowering the nose makes it accelerate further: that is the trap.\n\n### The centre of pressure moves aft\nIn subsonic flow, the aerodynamic centre and, at usual angles, most of the lift lie at about **25 %** of the chord. Above MCRIT, the supersonic area extends rearwards and creates suction there: the **centre of pressure moves aft**. In fully supersonic flow, it is at about **50 %**.\n\n### Tuck under, or Mach tuck\nTwo effects add up, at constant CG:\n1. the lift of the wing acts further behind the CG: **nose-down** moment;\n2. the shock reduces lift near the root, hence the **downwash** that reaches the tailplane. The tailplane pushes down less: the nose drops further.\n\nThe Mach number increases, the nose-down moment increases, the speed increases: the aeroplane is unstable with speed.\n\n### Mach trim\nAn aeroplane subject to this effect within its flight envelope needs a **Mach trim** system. This automatic system senses the **Mach number** and, as it increases, commands a **nose-up** trim: it lowers the leading edge of the adjustable stabiliser, or acts on the elevator. The aeroplane recovers a normal response: to fly faster, one must push.\n\n**If it fails**, the Mach number is reduced to stay below the limit, lower than MMO, set by the flight manual, and abrupt changes are avoided. The autopilot may be subject to a restriction.\n\n### Control effectiveness\nIn subsonic flow, deflecting a control surface changes the pressure over the **whole** section, forwards as well. A shock wave **blocks this message**: the supersonic air ahead of it “feels” nothing. The deflection acts only behind the shock, often in separated air: **effectiveness decreases**. The shock can also make the surface vibrate (buzz).\n\nThe remedies: all-moving stabiliser, spoilers instead of outboard ailerons, hydraulic controls, vortex generators.\n\n**Remember**\n- CP: from 25 % towards 50 % of the chord.\n- Mach tuck: CP moves aft and less downwash on the tailplane.\n- Mach trim: nose-up, according to Mach number; if it fails, reduce Mach.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.03.04.01",
+        "081.02.03.04.02",
+        "081.02.03.04.03",
+        "081.02.03.04.04",
+        "081.02.03.04.05",
+        "081.02.03.05.01",
+        "081.02.03.03.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.04.01, 081.02.03.04.02, 081.02.03.04.03, 081.02.03.04.04, 081.02.03.04.05, 081.02.03.05.01, 081.02.03.03.04"
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "title": "Dessiner une aile pour le vol rapide",
+      "title_en": "Designing a wing for high-speed flight",
+      "content": "Flèche, minceur, forme du profil : chaque moyen de voler plus vite se paie à basse vitesse.\n\n### La flèche\nL’accélération de l’air dépend surtout de la composante de vitesse **perpendiculaire à la ligne du quart de corde** : M × cos(flèche). La composante parallèle glisse le long de l’aile. On peut dire aussi que, dans le sens du vol, l’épaisseur est la même mais la corde plus longue : l’**épaisseur relative effective** diminue. **MCRIT et MDD augmentent** : à α constant, la forte hausse du CD vient à un Mach plus grand, et elle est plus modérée. La flèche retarde et adoucit la traînée d’onde, sans la supprimer.\n\nSelon cette théorie simple, MCRIT de l’aile = MCRIT du profil ÷ cos(flèche). Exemple : 0,72 et 25° donnent 0,72 ÷ 0,906 = 0,79. Le gain réel est plus faible.\n\n**Le prix, en subsonique** :\n- **CLMAX plus faible**, donc vitesse de décrochage plus grande, à masse et surface égales ;\n- volets et becs **moins efficaces**, alors qu’ils sont **plus nécessaires** ;\n- les **extrémités décrochent d’abord** ; elles sont en arrière du CG, donc l’avion **cabre** (pitch-up) au lieu de piquer ;\n- à longueur d’aile et surface égales, envergure plus petite : **traînée induite plus forte**, à portance et vitesse données.\n\n### Des profils minces et peu cambrés\nUne faible **épaisseur relative** et une faible cambrure accélèrent moins l’air : MCRIT est plus élevé. En contrepartie, CLMAX est faible, la structure plus lourde et le volume de carburant réduit.\n\n### Le profil supercritique\nSon extrados **aplati** et son grand rayon de nez étalent la zone supersonique sans l’accélérer beaucoup : l’onde est **plus faible** et plus en arrière. La cambrure est reportée vers l’arrière. Son but est de **retarder la forte hausse de traînée** : l’écart entre MCRIT et MDD grandit.\n\nOn peut alors croiser au-dessus de MCRIT :\n- **plus vite** pour la même traînée ;\n- avec une **distance par kilogramme** de carburant (specific range) plus grande ;\n- à une **altitude optimale plus élevée** : à CL et masse constants, un Mach plus grand permet de porter le poids dans un air à pression plus faible. La pression dynamique est proportionnelle à p × M², où p est la pression statique : p varie donc comme 1 ÷ M². Exemple : de Mach 0,76 à 0,80, une pression de 300 hPa devient 300 × (0,76 ÷ 0,80)² = 271 hPa.\n\nAutre choix : garder le même Mach avec une aile **plus épaisse**, donc plus légère, avec plus de carburant et moins de flèche.\n\n**Inconvénients** : portance placée en arrière, donc **moment à piquer** plus fort et traînée d’équilibrage ; bord de fuite mince et fragile ; surface à tenir très lisse.\n\n### Les générateurs de tourbillons\nPlacés devant la position de l’onde, ils donnent de l’énergie à la couche limite, qui **résiste au décollement** derrière l’onde. Ils ne relèvent pas MCRIT : ils en limitent les conséquences.\n\n**À retenir**\n- Flèche : MCRIT plus grand ; CLMAX plus faible, tendance à cabrer au décrochage.\n- Mince et peu cambré : MCRIT plus grand.\n- Supercritique : onde plus faible, MDD plus grand, moment à piquer plus fort.",
+      "content_en": "Sweep, thinness, aerofoil shape: every means of flying faster is paid for at low speed.\n\n### Sweep\nThe acceleration of the air depends mainly on the velocity component **perpendicular to the quarter chord line**: M × cos(sweep). The parallel component slides along the wing. It can also be said that, in the direction of flight, the thickness is the same but the chord longer: the **effective thickness-to-chord ratio** decreases. **MCRIT and MDD increase**: at constant α, the sharp rise in CD comes at a greater Mach number, and it is more moderate. Sweep delays and softens wave drag without removing it.\n\nAccording to this simple theory, MCRIT of the wing = MCRIT of the section ÷ cos(sweep). Example: 0.72 and 25° give 0.72 ÷ 0.906 = 0.79. The real gain is smaller.\n\n**The price, in subsonic flight**:\n- **lower CLMAX**, hence a higher stall speed, at equal mass and area;\n- flaps and slats **less efficient**, although **more necessary**;\n- the **tips stall first**; they are behind the CG, so the aeroplane **pitches up** instead of down;\n- at equal wing length and area, smaller span: **greater induced drag**, at given lift and speed.\n\n### Thin aerofoils with little camber\nA low **thickness-to-chord ratio** and little camber accelerate the air less: MCRIT is higher. In return, CLMAX is low, the structure heavier and the fuel volume reduced.\n\n### The supercritical aerofoil\nIts **flattened** upper surface and large nose radius spread out the supersonic area without accelerating it much: the shock is **weaker** and further aft. The camber is moved to the rear. Its purpose is to **delay the sharp drag rise**: the gap between MCRIT and MDD widens.\n\nIt is then possible to cruise above MCRIT:\n- **faster** for the same drag;\n- with a greater **distance per kilogram** of fuel (specific range);\n- at a **higher optimum altitude**: at constant CL and mass, a greater Mach number makes it possible to carry the weight in air at lower pressure. Dynamic pressure is proportional to p × M², where p is the static pressure: p therefore varies as 1 ÷ M². Example: from Mach 0.76 to 0.80, a pressure of 300 hPa becomes 300 × (0.76 ÷ 0.80)² = 271 hPa.\n\nAnother choice: keeping the same Mach number with a **thicker** wing, hence lighter, with more fuel and less sweep.\n\n**Disadvantages**: lift placed towards the rear, hence a stronger **nose-down moment** and trim drag; thin, fragile trailing edge; a surface that must be kept very smooth.\n\n### Vortex generators\nPlaced ahead of the shock position, they give energy to the boundary layer, which **resists separation** behind the shock. They do not raise MCRIT: they limit its consequences.\n\n**Remember**\n- Sweep: greater MCRIT; lower CLMAX, pitch-up tendency at the stall.\n- Thin with little camber: greater MCRIT.\n- Supercritical: weaker shock, greater MDD, stronger nose-down moment.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.02.05.01.01",
+        "081.02.05.01.02",
+        "081.02.05.01.03",
+        "081.02.05.02.01",
+        "081.02.05.02.02",
+        "081.02.05.02.04",
+        "081.02.05.03.01",
+        "081.02.03.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.01.01, 081.02.05.01.02, 081.02.05.01.03, 081.02.05.02.01, 081.02.05.02.02, 081.02.05.02.04, 081.02.05.03.01, 081.02.03.02.05"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_110_C01",
+      "concept_title": "Le Mach critique",
+      "level": 1,
+      "question": "Le Mach critique (MCRIT) d’un avion est le nombre de Mach de vol auquel :",
+      "question_en": "The critical Mach number (MCRIT) of an aeroplane is the flight Mach number at which:",
+      "options": [
+        "l’air atteint pour la première fois Mach 1 en un point de l’avion",
+        "l’air dépasse Mach 1 sur toute la surface supérieure de l’aile",
+        "la couche limite se décolle derrière l’onde de choc de l’aile",
+        "le coefficient de traînée commence sa forte hausse"
+      ],
+      "options_en": [
+        "the air first reaches Mach 1 at some point on the aeroplane",
+        "the air exceeds Mach 1 over the whole upper surface of the wing",
+        "the boundary layer separates behind the shock wave of the wing",
+        "the drag coefficient begins its sharp rise"
+      ],
+      "correct_answer": "l’air atteint pour la première fois Mach 1 en un point de l’avion",
+      "explanation": "MCRIT marque l’apparition du premier point sonique, en général sur l’extrados. À cet instant, il n’y a encore ni onde forte, ni décollement. La forte hausse du CD définit le Mach de divergence de traînée, un peu plus élevé. Le décollement derrière l’onde vient plus tard encore, comme une zone supersonique étendue.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "MCRIT marks the appearance of the first sonic point, usually on the upper surface. At this moment there is not yet any strong shock or separation. The sharp rise of CD defines the drag divergence Mach number, slightly higher. Separation behind the shock comes later still, as does an extensive supersonic area.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C01",
+      "concept_title": "Le Mach critique",
+      "level": 3,
+      "question": "Un avion vole à altitude et nombre de Mach constants. On envisage : 1. une masse plus faible ; 2. un centre de gravité plus avancé ; 3. un virage plus incliné ; 4. un centre de gravité plus reculé. Lesquels de ces changements augmentent son Mach critique ?",
+      "question_en": "An aeroplane flies at constant altitude and Mach number. Consider: 1. a lower mass; 2. a further forward centre of gravity; 3. a steeper turn; 4. a further aft centre of gravity. Which of these changes increase its critical Mach number?",
+      "options": [
+        "1 et 4",
+        "3 et 4",
+        "2 et 3",
+        "1 et 2"
+      ],
+      "options_en": [
+        "1 and 4",
+        "3 and 4",
+        "2 and 3",
+        "1 and 2"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "Le Mach critique augmente quand l’angle d’attaque diminue. Une masse plus faible demande moins de CL (1). Avec un centre de gravité reculé, l’empennage pousse moins vers le bas : l’aile a moins à porter, l’angle est plus petit (4). Le centrage avant et le virage incliné augmentent la portance nécessaire, donc l’angle d’attaque, et abaissent le Mach critique.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The critical Mach number increases when the angle of attack decreases. A lower mass requires less CL (1). With an aft centre of gravity, the tailplane pushes down less: the wing has less to carry and the angle is smaller (4). A forward centre of gravity and a steeper turn increase the lift required, hence the angle of attack, and lower the critical Mach number.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C02",
+      "concept_title": "La portance au-delà du Mach critique",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne le CL d’une aile à angle d’attaque constant. À partir de quel point le décollement derrière l’onde de choc fait-il perdre de la portance (shock stall) ?\n\n![Annexe : coefficient de portance d’une aile en fonction du nombre de Mach, à angle d’attaque constant, avec quatre points P, Q, R et S](/illustrations/quiz-pro-081-110-f1.svg)",
+      "question_en": "Refer to the appendix, which gives the CL of a wing at constant angle of attack. From which point does separation behind the shock wave cause a loss of lift (shock stall)?\n\n![Appendix: lift coefficient of a wing against Mach number, at constant angle of attack, with four points P, Q, R and S](/illustrations/en/quiz-pro-081-110-f1.svg)",
+      "options": [
+        "Du point S",
+        "Du point P",
+        "Du point R",
+        "Du point Q"
+      ],
+      "options_en": [
+        "From point S",
+        "From point P",
+        "From point R",
+        "From point Q"
+      ],
+      "correct_answer": "Du point R",
+      "explanation": "À angle d’attaque constant, le CL augmente avec le Mach, même un peu au-delà du Mach critique. Il chute quand l’onde devient assez forte pour décoller la couche limite : cela commence au sommet, en R. En P et en Q, le CL augmente encore. En S, la perte est à son maximum : le CL va remonter en partie, quand les ondes atteignent le bord de fuite.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "At constant angle of attack, CL increases with Mach number, even slightly beyond the critical Mach number. It drops when the shock becomes strong enough to separate the boundary layer: this begins at the peak, at R. At P and Q, CL is still increasing. At S the loss is at its greatest: CL will partly recover when the shocks reach the trailing edge.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.02.01",
+        "081.02.03.02.02",
+        "081.02.03.03.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.02.01, 081.02.03.02.02, 081.02.03.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C02",
+      "concept_title": "La portance au-delà du Mach critique",
+      "level": 2,
+      "question": "À masse, configuration et facteur de charge constants, comment l’IAS de décrochage d’un avion à réaction évolue-t-elle du niveau de la mer à son plafond ?",
+      "question_en": "At constant mass, configuration and load factor, how does the stall IAS of a jet aeroplane change from sea level to its ceiling?",
+      "options": [
+        "En hausse régulière dès le sol, car la masse volumique diminue",
+        "Presque constante, puis en hausse, car αCRIT diminue avec le Mach",
+        "Presque constante, puis en baisse, car αCRIT augmente avec le Mach",
+        "En baisse régulière dès le sol, car la vitesse vraie augmente"
+      ],
+      "options_en": [
+        "Rising steadily from the ground, because density decreases",
+        "Almost constant, then rising, because αCRIT decreases with Mach number",
+        "Almost constant, then falling, because αCRIT increases with Mach number",
+        "Falling steadily from the ground, because true airspeed increases"
+      ],
+      "correct_answer": "Presque constante, puis en hausse, car αCRIT diminue avec le Mach",
+      "explanation": "À basse altitude, le Mach au décrochage est faible : même CLMAX, donc même IAS. Plus haut, la même IAS correspond à un Mach plus grand ; αCRIT et CLMAX diminuent, et l’IAS de décrochage augmente. La baisse de masse volumique augmente la TAS de décrochage, mais n’a pas d’effet direct sur l’IAS, qui représente déjà la pression dynamique.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "At low altitude, the Mach number at the stall is small: same CLMAX, hence same IAS. Higher up, the same IAS corresponds to a greater Mach number; αCRIT and CLMAX decrease, and the stall IAS increases. The fall in density increases the stall TAS, but has no direct effect on IAS, which already represents dynamic pressure.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.02.03",
+        "081.02.03.02.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.02.03, 081.02.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C03",
+      "concept_title": "La traînée d’onde et le Mach de divergence",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne le CD d’une aile à angle d’attaque constant. Quels points représentent le mieux le Mach critique (MCRIT) et le Mach de divergence de traînée (MDRAG DIVERGENCE) ?\n\n![Annexe : coefficient de traînée d’une aile en fonction du nombre de Mach, à angle d’attaque constant, avec trois points P, Q et R](/illustrations/quiz-pro-081-110-f2.svg)",
+      "question_en": "Refer to the appendix, which gives the CD of a wing at constant angle of attack. Which points best represent the critical Mach number (MCRIT) and the drag divergence Mach number (MDRAG DIVERGENCE)?\n\n![Appendix: drag coefficient of a wing against Mach number, at constant angle of attack, with three points P, Q and R](/illustrations/en/quiz-pro-081-110-f2.svg)",
+      "options": [
+        "MCRIT en Q, divergence en P",
+        "MCRIT en P, divergence en R",
+        "MCRIT en P, divergence en Q",
+        "MCRIT en Q, divergence en R"
+      ],
+      "options_en": [
+        "MCRIT at Q, divergence at P",
+        "MCRIT at P, divergence at R",
+        "MCRIT at P, divergence at Q",
+        "MCRIT at Q, divergence at R"
+      ],
+      "correct_answer": "MCRIT en P, divergence en Q",
+      "explanation": "Au Mach critique, le premier point sonique apparaît et le CD ne change presque pas : c’est P. Le Mach de divergence est celui où commence la forte hausse du CD : c’est Q, un peu plus loin. Il est toujours plus grand que le Mach critique. En R, près de Mach 1, le CD atteint son maximum : la divergence est passée depuis longtemps.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "At the critical Mach number the first sonic point appears and CD hardly changes: this is P. The drag divergence Mach number is the one at which the sharp rise of CD begins: this is Q, slightly further on. It is always greater than the critical Mach number. At R, close to Mach 1, CD reaches its maximum: divergence is long past.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.03.02",
+        "081.02.03.03.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.03.02, 081.02.03.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C03",
+      "concept_title": "La traînée d’onde et le Mach de divergence",
+      "level": 1,
+      "question": "D’où vient la traînée d’onde (wave drag) d’une aile en régime transsonique ?",
+      "question_en": "Where does the wave drag of a wing in transonic flight come from?",
+      "options": [
+        "De l’énergie perdue dans l’onde de choc et du décollement derrière elle",
+        "De la déflexion vers le bas, plus forte quand les tourbillons se renforcent",
+        "De l’énergie gagnée dans l’onde de choc et du recollement derrière elle",
+        "Du frottement laminaire, plus fort quand la vitesse locale dépasse Mach 1"
+      ],
+      "options_en": [
+        "From the energy lost in the shock wave and from separation behind it",
+        "From the downwash, which is stronger when the vortices strengthen",
+        "From the energy gained in the shock wave and from reattachment behind it",
+        "From laminar friction, which is stronger when the local speed exceeds Mach 1"
+      ],
+      "correct_answer": "De l’énergie perdue dans l’onde de choc et du décollement derrière elle",
+      "explanation": "En traversant l’onde, l’air perd de la pression totale, donc de l’énergie utile. La forte pression placée derrière elle épaissit puis décolle la couche limite, ce qui ajoute de la traînée. La déflexion vers le bas explique la traînée induite. Le frottement existe à toute vitesse et n’est pas ce qui caractérise la traînée d’onde.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "When crossing the shock, the air loses total pressure, hence useful energy. The high pressure behind it thickens and then separates the boundary layer, which adds drag. Downwash explains induced drag. Friction exists at any speed and is not what characterises wave drag.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.03.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.03.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C03",
+      "concept_title": "La traînée d’onde et le Mach de divergence",
+      "level": 1,
+      "question": "Quand le nombre de Mach d’un avion dépasse son Mach de divergence de traînée, comment évolue sa polaire CL–CD par rapport à celle de bas Mach ?",
+      "question_en": "When the Mach number of an aeroplane exceeds its drag divergence Mach number, how does its CL–CD polar change compared with that at low Mach number?",
+      "options": [
+        "Vers de plus petits CD, avec une finesse maximale plus forte",
+        "Vers de plus petits CD, avec une finesse maximale plus faible",
+        "Vers de plus grands CD, avec une finesse maximale plus faible",
+        "Vers de plus grands CD, avec une finesse maximale inchangée"
+      ],
+      "options_en": [
+        "Towards smaller CD, with a higher maximum lift-to-drag ratio",
+        "Towards smaller CD, with a lower maximum lift-to-drag ratio",
+        "Towards greater CD, with a lower maximum lift-to-drag ratio",
+        "Towards greater CD, with an unchanged maximum lift-to-drag ratio"
+      ],
+      "correct_answer": "Vers de plus grands CD, avec une finesse maximale plus faible",
+      "explanation": "La traînée d’onde s’ajoute à chaque CL : la courbe se déplace vers la droite. La tangente menée de l’origine devient moins raide, donc la finesse maximale diminue. Elle ne pourrait rester inchangée que si le CL augmentait dans la même proportion que le CD, alors que le CL maximal diminue lui aussi.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "Wave drag is added at each CL: the curve moves to the right. The tangent drawn from the origin becomes less steep, so the maximum lift-to-drag ratio decreases. It could remain unchanged only if CL increased in the same proportion as CD, whereas the maximum CL decreases too.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.03.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "concept_title": "Moment, Mach trim et gouvernes",
+      "level": 2,
+      "question": "Au-dessus de MCRIT, un avion en flèche, à centrage constant, tend à piquer de lui-même quand il accélère (Mach tuck). Quels effets se conjuguent ?",
+      "question_en": "Above MCRIT, a swept-wing aeroplane, at constant centre of gravity, tends to pitch down by itself as it accelerates (Mach tuck). Which effects combine?",
+      "options": [
+        "Le centre de poussée avance et la déflexion sur l’empennage diminue",
+        "Le centre de poussée recule et la déflexion sur l’empennage augmente",
+        "Le centre de poussée avance et la déflexion sur l’empennage augmente",
+        "Le centre de poussée recule et la déflexion sur l’empennage diminue"
+      ],
+      "options_en": [
+        "The centre of pressure moves forward and the downwash at the tailplane decreases",
+        "The centre of pressure moves aft and the downwash at the tailplane increases",
+        "The centre of pressure moves forward and the downwash at the tailplane increases",
+        "The centre of pressure moves aft and the downwash at the tailplane decreases"
+      ],
+      "correct_answer": "Le centre de poussée recule et la déflexion sur l’empennage diminue",
+      "explanation": "La zone supersonique s’étend vers l’arrière du profil : la portance s’applique plus loin derrière le centre de gravité, d’où un moment à piquer. L’onde réduit aussi la portance près de l’emplanture : l’air arrive moins dévié vers le bas sur l’empennage, qui pousse moins vers le bas. Une déflexion plus forte ferait au contraire cabrer.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The supersonic area extends towards the rear of the section: lift acts further behind the centre of gravity, hence a nose-down moment. The shock also reduces lift near the root: the air reaches the tailplane with less downwash, and the tailplane pushes down less. A stronger downwash would, on the contrary, cause a pitch-up.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.04.01",
+        "081.02.03.04.02",
+        "081.02.03.03.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.04.01, 081.02.03.04.02, 081.02.03.03.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "concept_title": "Moment, Mach trim et gouvernes",
+      "level": 1,
+      "question": "Quelle action exerce le système de Mach trim quand l’avion accélère dans le haut de son domaine de vitesse ?",
+      "question_en": "What action does the Mach trim system take as the aeroplane accelerates in the upper part of its speed range?",
+      "options": [
+        "Une compensation à piquer, réglée sur la vitesse sol",
+        "Une compensation à piquer, réglée sur le nombre de Mach",
+        "Une compensation à cabrer, réglée sur la vitesse sol",
+        "Une compensation à cabrer, réglée sur le nombre de Mach"
+      ],
+      "options_en": [
+        "A nose-down trim, scheduled with the ground speed",
+        "A nose-down trim, scheduled with the Mach number",
+        "A nose-up trim, scheduled with the ground speed",
+        "A nose-up trim, scheduled with the Mach number"
+      ],
+      "correct_answer": "Une compensation à cabrer, réglée sur le nombre de Mach",
+      "explanation": "Le recul du centre de poussée fait piquer l’avion à mesure que le Mach augmente. Le système mesure ce Mach et déplace le plan horizontal réglable, ou la profondeur, dans le sens à cabrer, ce qui rend à l’avion sa stabilité en vitesse. Une compensation à piquer aggraverait l’effet. La vitesse sol dépend du vent et ne dit rien des ondes de choc.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The rearward movement of the centre of pressure pitches the aeroplane down as the Mach number increases. The system senses this Mach number and moves the adjustable stabiliser, or the elevator, in the nose-up direction, which restores speed stability. A nose-down trim would make the effect worse. Ground speed depends on wind and says nothing about shock waves.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.04.03",
+        "081.02.03.04.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.04.03, 081.02.03.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "concept_title": "Moment, Mach trim et gouvernes",
+      "level": 2,
+      "question": "Le Mach trim d’un avion de transport tombe en panne en croisière. Quelle est la mesure corrective ?",
+      "question_en": "The Mach trim of a transport aeroplane fails in cruise. What is the corrective action?",
+      "options": [
+        "Descendre à Mach constant, pour retrouver une IAS plus élevée",
+        "Réduire le Mach sous la limite que le manuel de vol fixe pour ce cas",
+        "Sortir un cran de volets, pour ramener vers l’avant le centre de poussée",
+        "Augmenter le Mach vers MMO, où le centre de poussée se stabilise"
+      ],
+      "options_en": [
+        "Descend at constant Mach number, to recover a higher IAS",
+        "Reduce the Mach number below the limit set by the flight manual for this case",
+        "Extend one step of flap, to bring the centre of pressure forward again",
+        "Increase the Mach number towards MMO, where the centre of pressure stabilises"
+      ],
+      "correct_answer": "Réduire le Mach sous la limite que le manuel de vol fixe pour ce cas",
+      "explanation": "Sans compensation automatique, la tendance à piquer n’est plus corrigée : on s’éloigne du domaine où elle apparaît en réduisant le Mach, jusqu’à la limite réduite du manuel de vol. Accélérer vers MMO renforce la tendance. Les volets ne sont pas conçus pour la croisière et feraient reculer le centre de poussée. Descendre à Mach constant laisse le problème entier et rapproche de VMO.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "Without automatic trim, the nose-down tendency is no longer corrected: the crew moves away from the range where it appears by reducing the Mach number, down to the reduced limit in the flight manual. Accelerating towards MMO strengthens the tendency. Flaps are not designed for cruise and would move the centre of pressure aft. Descending at constant Mach leaves the problem unchanged and brings the aeroplane closer to VMO.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.04.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "concept_title": "Moment, Mach trim et gouvernes",
+      "level": 2,
+      "question": "Une onde de choc se tient sur l’aile, juste en amont d’un aileron. À vitesse constante, que devient l’efficacité de cet aileron, et pourquoi ?",
+      "question_en": "A shock wave stands on the wing, just upstream of an aileron. At constant speed, what happens to the effectiveness of this aileron, and why?",
+      "options": [
+        "Elle diminue, car son braquage ne modifie plus la pression devant l’onde",
+        "Elle augmente, car la pression statique est plus forte derrière l’onde",
+        "Elle augmente, car la couche limite gagne de l’énergie dans l’onde",
+        "Elle diminue, car l’air accélère au-delà de Mach 1 en traversant l’onde"
+      ],
+      "options_en": [
+        "It decreases, because its deflection no longer changes the pressure ahead of the shock",
+        "It increases, because the static pressure is greater behind the shock",
+        "It increases, because the boundary layer gains energy in the shock",
+        "It decreases, because the air accelerates beyond Mach 1 when crossing the shock"
+      ],
+      "correct_answer": "Elle diminue, car son braquage ne modifie plus la pression devant l’onde",
+      "explanation": "En subsonique, braquer l’aileron change la pression sur tout le profil. L’influence ne peut pas remonter une zone supersonique : elle s’arrête à l’onde. De plus, l’aileron travaille souvent dans un air décollé. L’onde ralentit l’air, elle ne l’accélère pas, et la couche limite y perd de l’énergie au lieu d’en gagner.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "In subsonic flow, deflecting the aileron changes the pressure over the whole section. The influence cannot travel upstream through a supersonic area: it stops at the shock. Moreover, the aileron often works in separated air. The shock slows the air, it does not accelerate it, and the boundary layer loses energy there instead of gaining it.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.05.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 3,
+      "question": "Un profil a un Mach critique de 0,70 sur une aile sans flèche. Selon la théorie simple de la composante perpendiculaire à la ligne du quart de corde, au même angle d’attaque du profil, celui d’une aile de 30° de flèche serait proche de :",
+      "question_en": "An aerofoil has a critical Mach number of 0.70 on an unswept wing. According to the simple theory of the component perpendicular to the quarter chord line, at the same angle of attack of the section, that of a wing with 30° of sweep would be close to:",
+      "options": [
+        "0,61",
+        "0,35",
+        "0,70",
+        "0,81"
+      ],
+      "options_en": [
+        "0.61",
+        "0.35",
+        "0.70",
+        "0.81"
+      ],
+      "correct_answer": "0,81",
+      "explanation": "Seule compte la composante perpendiculaire : M × cos 30° = 0,70 à la limite, donc M = 0,70 ÷ 0,866 = 0,81. Multiplier par le cosinus donne 0,61, comme si la flèche abaissait le Mach critique. Multiplier par le sinus, qui correspond à la composante parallèle, donne 0,35. Garder 0,70 revient à ignorer la flèche. En réalité, le gain est plus faible que ce que prévoit cette théorie.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "Only the perpendicular component matters: M × cos 30° = 0.70 at the limit, so M = 0.70 ÷ 0.866 = 0.81. Multiplying by the cosine gives 0.61, as if sweep lowered the critical Mach number. Multiplying by the sine, which corresponds to the parallel component, gives 0.35. Keeping 0.70 amounts to ignoring sweep. In reality, the gain is smaller than this theory predicts.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.70/cos(radians(30))",
+        "value": 0.81,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 2,
+      "question": "On compare, à basse vitesse, une aile en forte flèche et une aile droite de mêmes surface, profil et longueur de demi-aile. L’aile en flèche présente : 1. un CLMAX plus faible ; 2. des volets plus efficaces ; 3. une tendance à cabrer au décrochage ; 4. moins de traînée induite, à portance et vitesse égales. Lesquelles de ces affirmations sont exactes ?",
+      "question_en": "At low speed, a highly swept wing is compared with a straight wing of the same area, aerofoil and half-wing length. The swept wing has: 1. a lower CLMAX; 2. more efficient flaps; 3. a tendency to pitch up at the stall; 4. less induced drag, at equal lift and speed. Which of these statements are correct?",
+      "options": [
+        "2 et 4",
+        "1 et 2",
+        "3 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 4",
+        "1 and 2",
+        "3 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "La composante de vitesse utile est plus faible : le CLMAX diminue (1) et les volets perdent de l’efficacité. L’extrémité décroche d’abord ; comme elle est en arrière du centre de gravité, la portance restante, plus avancée, fait cabrer (3). À même longueur de demi-aile, la flèche réduit l’envergure : la traînée induite augmente. L’avantage de la flèche concerne la traînée d’onde, à grande vitesse.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The useful velocity component is smaller: CLMAX decreases (1) and the flaps lose efficiency. The tip stalls first; as it is behind the centre of gravity, the remaining lift, further forward, causes a pitch-up (3). At the same half-wing length, sweep reduces the span: induced drag increases. The advantage of sweep concerns wave drag, at high speed.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.01.02",
+        "081.02.05.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.01.02, 081.02.05.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 2,
+      "question": "À angle d’attaque constant, on envisage quatre modifications d’une aile : 1. ajouter des générateurs de tourbillons ; 2. réduire son épaisseur relative ; 3. augmenter sa flèche ; 4. augmenter la cambrure de son profil. Lesquelles augmentent son Mach critique ?",
+      "question_en": "At a constant angle of attack, four modifications of a wing are considered: 1. adding vortex generators; 2. reducing its thickness-to-chord ratio; 3. increasing its sweep; 4. increasing the camber of its aerofoil. Which ones increase its critical Mach number?",
+      "options": [
+        "1 et 4",
+        "2 et 3",
+        "3 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 3",
+        "3 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "Un profil plus mince accélère moins l’air (2), et la flèche réduit la composante de vitesse perpendiculaire au quart de corde (3) : Mach 1 est atteint plus tard. Plus de cambrure, à même angle d’attaque, accélère l’air de l’extrados et abaisse le Mach critique. Les générateurs de tourbillons agissent après l’apparition de l’onde : ils limitent le décollement, sans retarder le premier point sonique.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "A thinner section accelerates the air less (2), and sweep reduces the velocity component perpendicular to the quarter chord line (3): Mach 1 is reached later. More camber, at the same angle of attack, accelerates the air on the upper surface and lowers the critical Mach number. Vortex generators act after the shock has appeared: they limit separation without delaying the first sonic point.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.02.01",
+        "081.02.05.01.01",
+        "081.02.05.03.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.02.01, 081.02.05.01.01, 081.02.05.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 2,
+      "question": "Par rapport à un profil classique de même épaisseur relative, un profil supercritique apporte surtout un avantage en croisière et un inconvénient d’équilibre. Lesquels ?",
+      "question_en": "Compared with a conventional aerofoil of the same thickness-to-chord ratio, a supercritical aerofoil mainly brings an advantage in cruise and a drawback for balance. Which ones?",
+      "options": [
+        "Croisière sans onde de choc à tout Mach ; moment à cabrer plus fort",
+        "Croisière plus rapide à traînée égale ; moment à cabrer plus fort",
+        "Croisière plus rapide à traînée égale ; moment à piquer plus fort",
+        "Croisière sans onde de choc à tout Mach ; moment à piquer plus fort"
+      ],
+      "options_en": [
+        "Shock-free cruise at any Mach number; stronger nose-up moment",
+        "Faster cruise at equal drag; stronger nose-up moment",
+        "Faster cruise at equal drag; stronger nose-down moment",
+        "Shock-free cruise at any Mach number; stronger nose-down moment"
+      ],
+      "correct_answer": "Croisière plus rapide à traînée égale ; moment à piquer plus fort",
+      "explanation": "L’extrados aplati affaiblit l’onde de choc et retarde la forte hausse de traînée : l’avion croise plus vite, au-dessus de MCRIT, pour une même traînée, avec plus de distance par kilogramme de carburant. L’onde est plus faible, elle n’a pas disparu. La cambrure reportée à l’arrière place la portance plus loin du nez : le moment à piquer augmente et l’équilibrage coûte de la traînée.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The flattened upper surface weakens the shock wave and delays the sharp drag rise: the aeroplane cruises faster, above MCRIT, for the same drag, with more distance per kilogram of fuel. The shock is weaker, it has not disappeared. The camber moved to the rear places lift further from the nose: the nose-down moment increases and trimming costs drag.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.02.02",
+        "081.02.05.02.04",
+        "081.02.03.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.02.02, 081.02.05.02.04, 081.02.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C04",
+      "concept_title": "Moment, Mach trim et gouvernes",
+      "level": 2,
+      "question": "Au-delà du Mach de divergence de traînée, un avion sans Mach trim peut devenir instable en vitesse. À compensation, poussée et centrage constants, comment réagit-il à une petite augmentation de Mach ?",
+      "question_en": "Beyond the drag divergence Mach number, an aeroplane without Mach trim may become unstable with speed. At constant trim, thrust and centre of gravity, how does it react to a small increase in Mach number?",
+      "options": [
+        "Il pique et accélère encore, en s’écartant de sa vitesse de départ",
+        "Il cabre et ralentit, en revenant vers sa vitesse de départ",
+        "Il garde son assiette et accélère, car sa traînée diminue",
+        "Il garde son assiette et ralentit, car son CL maximal augmente"
+      ],
+      "options_en": [
+        "It pitches down and accelerates further, moving away from its original speed",
+        "It pitches up and slows down, returning towards its original speed",
+        "It keeps its pitch attitude and accelerates, because its drag decreases",
+        "It keeps its pitch attitude and slows down, because its maximum CL increases"
+      ],
+      "correct_answer": "Il pique et accélère encore, en s’écartant de sa vitesse de départ",
+      "explanation": "Le Mach augmente, le centre de poussée recule et l’empennage reçoit moins de déflexion : l’avion pique, donc accélère, ce qui renforce l’effet. C’est l’instabilité en vitesse. Cabrer et revenir à la vitesse de départ est la réaction normale d’un avion stable, celle que le Mach trim rétablit. La traînée augmente et le CL maximal diminue au-delà de ce Mach.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The Mach number increases, the centre of pressure moves aft and the tailplane receives less downwash: the aeroplane pitches down and so accelerates, which strengthens the effect. This is instability with speed. Pitching up and returning to the original speed is the normal reaction of a stable aeroplane, the one Mach trim restores. Beyond this Mach number drag increases and the maximum CL decreases.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.03.04",
+        "081.02.03.04.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.03.04, 081.02.03.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 1,
+      "question": "Où place-t-on des générateurs de tourbillons pour limiter le décollement dû à une onde de choc droite, et avec quel effet ?",
+      "question_en": "Where are vortex generators placed in order to limit the separation caused by a normal shock wave, and with what effect?",
+      "options": [
+        "Au bord de fuite, pour repousser l’onde vers le bord d’attaque",
+        "Devant l’onde, pour donner de l’énergie à la couche limite",
+        "Derrière l’onde, pour ramener l’air au-dessus de Mach 1",
+        "Sous l’intrados, pour égaliser les pressions des deux faces"
+      ],
+      "options_en": [
+        "At the trailing edge, to push the shock towards the leading edge",
+        "Ahead of the shock, to give energy to the boundary layer",
+        "Behind the shock, to bring the air back above Mach 1",
+        "Under the lower surface, to equalise the pressures of both sides"
+      ],
+      "correct_answer": "Devant l’onde, pour donner de l’énergie à la couche limite",
+      "explanation": "Le saut de pression à travers l’onde épuise la couche limite. Il faut donc la renforcer avant qu’elle ne l’atteigne : les tourbillons y amènent de l’air rapide, et elle reste collée derrière une onde plus forte. Placées derrière, les lames seraient dans l’air déjà décollé. Elles n’accélèrent pas l’air au-dessus de Mach 1, et égaliser les pressions détruirait la portance.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "The pressure jump across the shock exhausts the boundary layer. It must therefore be strengthened before reaching the shock: the vortices bring fast air to it, and it stays attached behind a stronger shock. Placed behind, the blades would be in air already separated. They do not accelerate the air above Mach 1, and equalising the pressures would destroy lift.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.03.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.03.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 2,
+      "question": "On trace le CD en fonction du nombre de Mach, à angle d’attaque constant, pour une aile droite puis pour une aile en flèche de même profil et de même surface. Que montre la seconde courbe ?",
+      "question_en": "CD is plotted against Mach number, at constant angle of attack, for a straight wing and then for a swept wing with the same aerofoil and area. What does the second curve show?",
+      "options": [
+        "Une hausse au même Mach, mais plus modérée, du CD",
+        "Un CD constant, sans hausse, à tous les Mach",
+        "Une hausse plus tardive, mais plus brutale, du CD",
+        "Une hausse plus tardive et plus modérée du CD"
+      ],
+      "options_en": [
+        "A rise in CD at the same Mach number, but more moderate",
+        "A constant CD, without any rise, at all Mach numbers",
+        "A later but more abrupt rise in CD",
+        "A later and more moderate rise in CD"
+      ],
+      "correct_answer": "Une hausse plus tardive et plus modérée du CD",
+      "explanation": "Seule la composante de vitesse perpendiculaire à la ligne du quart de corde accélère fortement sur l’aile. Mach 1 est donc atteint plus tard, les ondes sont plus faibles : la hausse du CD est retardée et adoucie. Elle ne disparaît pas : la flèche recule la traînée d’onde sans la supprimer.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "Only the velocity component perpendicular to the quarter chord line accelerates strongly over the wing. Mach 1 is therefore reached later and the shocks are weaker: the rise in CD is delayed and softened. It does not disappear: sweep postpones wave drag without removing it.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.05.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.05.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_110_C01",
+      "concept_title": "Le Mach critique",
+      "level": 3,
+      "question": "Le Mach critique d’une aile est de 0,84 à CL = 0,45, de 0,80 à CL = 0,55 et de 0,76 à CL = 0,65. L’avion vole en palier à Mach 0,80 avec CL = 0,45. À masse, altitude et Mach constants, à partir de quelle inclinaison en virage horizontal coordonné atteint-il son Mach critique ?",
+      "question_en": "The critical Mach number of a wing is 0.84 at CL = 0.45, 0.80 at CL = 0.55 and 0.76 at CL = 0.65. The aeroplane is in level flight at Mach 0.80 with CL = 0.45. At constant mass, altitude and Mach number, from which bank angle in a coordinated level turn does it reach its critical Mach number?",
+      "options": [
+        "22°",
+        "55°",
+        "35°",
+        "39°"
+      ],
+      "options_en": [
+        "22°",
+        "55°",
+        "35°",
+        "39°"
+      ],
+      "correct_answer": "35°",
+      "explanation": "À Mach 0,80, la limite est atteinte à CL = 0,55. En virage horizontal, le CL est multiplié par 1 ÷ cos(inclinaison) : cos = 0,45 ÷ 0,55 = 0,818, soit 35°. Prendre le sinus donne 55°, la tangente 39°. Lire les 22 % de CL en plus comme des degrés donne 22°. L’avion n’a pas accéléré : son Mach critique est descendu jusqu’à lui.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "At Mach 0.80 the limit is reached at CL = 0.55. In a level turn, CL is multiplied by 1 ÷ cos(bank angle): cos = 0.45 ÷ 0.55 = 0.818, that is 35°. Taking the sine gives 55°, the tangent 39°. Reading the 22 % increase in CL as degrees gives 22°. The aeroplane has not accelerated: its critical Mach number has come down to it.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(acos(0.45/0.55))",
+        "value": 35,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_110_C05",
+      "concept_title": "Dessiner une aile pour le vol rapide",
+      "level": 3,
+      "question": "Grâce à une aile supercritique, un avion peut croiser à Mach 0,84 au lieu de 0,78, au même CL de croisière optimal. À masse et surface alaire constantes, la pression statique à son altitude optimale, qui était de 250 hPa, devient proche de :",
+      "question_en": "Thanks to a supercritical wing, an aeroplane can cruise at Mach 0.84 instead of 0.78, at the same optimum cruise CL. At constant mass and wing area, the static pressure at its optimum altitude, which was 250 hPa, becomes close to:",
+      "options": [
+        "250 hPa",
+        "216 hPa",
+        "232 hPa",
+        "290 hPa"
+      ],
+      "options_en": [
+        "250 hPa",
+        "216 hPa",
+        "232 hPa",
+        "290 hPa"
+      ],
+      "correct_answer": "216 hPa",
+      "explanation": "Le poids égale CL × S × pression dynamique, et celle-ci est proportionnelle à p × M². À poids, CL et surface constants : p = 250 × (0,78 ÷ 0,84)² = 216 hPa, donc une altitude optimale plus élevée. Oublier le carré donne 232 hPa. Inverser le rapport donne 290 hPa, soit une altitude plus basse. Garder 250 hPa suppose que l’altitude optimale ne dépend pas du Mach.\n\n![Aile en flèche vue de dessus, avec la vitesse de l’air décomposée en une flèche perpendiculaire et une flèche parallèle à la ligne du quart de corde.](/illustrations/pro-081-110.svg)",
+      "explanation_en": "Weight equals CL × S × dynamic pressure, which is proportional to p × M². At constant weight, CL and area: p = 250 × (0.78 ÷ 0.84)² = 216 hPa, hence a higher optimum altitude. Forgetting the square gives 232 hPa. Inverting the ratio gives 290 hPa, that is a lower altitude. Keeping 250 hPa assumes that the optimum altitude does not depend on Mach number.\n\n![Swept wing seen from above, with the velocity of the air split into an arrow perpendicular and an arrow parallel to the quarter chord line.](/illustrations/en/pro-081-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.02.03.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.02.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "250*(0.78/0.84)**2",
+        "value": 216,
+        "tol": 1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-110-f1.svg",
+      "alt": "Annexe : coefficient de portance d’une aile en fonction du nombre de Mach, à angle d’attaque constant, avec quatre points P, Q, R et S",
+      "alt_en": "Appendix: lift coefficient of a wing against Mach number, at constant angle of attack, with four points P, Q, R and S",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Nombre de Mach",
+          "label_en": "Mach number",
+          "min": 0.3,
+          "max": 1.0,
+          "step": 0.1
+        },
+        "y": {
+          "label": "Coefficient de portance CL",
+          "label_en": "Lift coefficient CL",
+          "min": 0.3,
+          "max": 0.65,
+          "step": 0.05
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                0.3,
+                0.4
+              ],
+              [
+                0.4,
+                0.41
+              ],
+              [
+                0.5,
+                0.43
+              ],
+              [
+                0.6,
+                0.455
+              ],
+              [
+                0.7,
+                0.495
+              ],
+              [
+                0.76,
+                0.53
+              ],
+              [
+                0.8,
+                0.56
+              ],
+              [
+                0.83,
+                0.575
+              ],
+              [
+                0.85,
+                0.565
+              ],
+              [
+                0.87,
+                0.52
+              ],
+              [
+                0.89,
+                0.45
+              ],
+              [
+                0.91,
+                0.39
+              ],
+              [
+                0.93,
+                0.365
+              ],
+              [
+                0.95,
+                0.375
+              ],
+              [
+                0.98,
+                0.41
+              ],
+              [
+                1.0,
+                0.42
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            0.6,
+            0.455
+          ],
+          "Q": [
+            0.76,
+            0.53
+          ],
+          "R": [
+            0.83,
+            0.575
+          ],
+          "S": [
+            0.93,
+            0.365
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-081-110-f2.svg",
+      "alt": "Annexe : coefficient de traînée d’une aile en fonction du nombre de Mach, à angle d’attaque constant, avec trois points P, Q et R",
+      "alt_en": "Appendix: drag coefficient of a wing against Mach number, at constant angle of attack, with three points P, Q and R",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Nombre de Mach",
+          "label_en": "Mach number",
+          "min": 0.5,
+          "max": 1.2,
+          "step": 0.1
+        },
+        "y": {
+          "label": "Coefficient de traînée CD",
+          "label_en": "Drag coefficient CD",
+          "min": 0,
+          "max": 0.1,
+          "step": 0.02
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                0.5,
+                0.02
+              ],
+              [
+                0.6,
+                0.02
+              ],
+              [
+                0.68,
+                0.02
+              ],
+              [
+                0.74,
+                0.0202
+              ],
+              [
+                0.78,
+                0.0208
+              ],
+              [
+                0.81,
+                0.0225
+              ],
+              [
+                0.83,
+                0.0265
+              ],
+              [
+                0.85,
+                0.034
+              ],
+              [
+                0.87,
+                0.044
+              ],
+              [
+                0.9,
+                0.059
+              ],
+              [
+                0.94,
+                0.073
+              ],
+              [
+                0.98,
+                0.08
+              ],
+              [
+                1.0,
+                0.081
+              ],
+              [
+                1.04,
+                0.08
+              ],
+              [
+                1.1,
+                0.074
+              ],
+              [
+                1.2,
+                0.064
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            0.74,
+            0.0202
+          ],
+          "Q": [
+            0.82,
+            0.0242
+          ],
+          "R": [
+            1.0,
+            0.081
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/pro-081-110-f3.svg",
+      "alt": "Polaires d’un même avion à trois nombres de Mach",
+      "alt_en": "Polars of the same aeroplane at three Mach numbers",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Coefficient de traînée CD",
+          "label_en": "Drag coefficient CD",
+          "min": 0,
+          "max": 0.1,
+          "step": 0.01
+        },
+        "y": {
+          "label": "Coefficient de portance CL",
+          "label_en": "Lift coefficient CL",
+          "min": 0,
+          "max": 0.9,
+          "step": 0.1
+        },
+        "curves": [
+          {
+            "label": "Bas Mach",
+            "label_en": "Low Mach",
+            "pts": [
+              [
+                0.018,
+                0
+              ],
+              [
+                0.0184,
+                0.1
+              ],
+              [
+                0.0198,
+                0.2
+              ],
+              [
+                0.0221,
+                0.3
+              ],
+              [
+                0.0252,
+                0.4
+              ],
+              [
+                0.0292,
+                0.5
+              ],
+              [
+                0.0342,
+                0.6
+              ],
+              [
+                0.0401,
+                0.7
+              ],
+              [
+                0.0468,
+                0.8
+              ],
+              [
+                0.0544,
+                0.9
+              ]
+            ]
+          },
+          {
+            "label": "Croisière",
+            "label_en": "Cruise",
+            "pts": [
+              [
+                0.019,
+                0
+              ],
+              [
+                0.0195,
+                0.1
+              ],
+              [
+                0.021,
+                0.2
+              ],
+              [
+                0.0235,
+                0.3
+              ],
+              [
+                0.027,
+                0.4
+              ],
+              [
+                0.0319,
+                0.5
+              ],
+              [
+                0.0404,
+                0.6
+              ],
+              [
+                0.0529,
+                0.7
+              ],
+              [
+                0.0694,
+                0.8
+              ]
+            ]
+          },
+          {
+            "label": "Au-delà de MDD",
+            "label_en": "Beyond MDD",
+            "pts": [
+              [
+                0.031,
+                0
+              ],
+              [
+                0.0316,
+                0.1
+              ],
+              [
+                0.0334,
+                0.2
+              ],
+              [
+                0.0364,
+                0.3
+              ],
+              [
+                0.0422,
+                0.4
+              ],
+              [
+                0.0524,
+                0.5
+              ],
+              [
+                0.067,
+                0.6
+              ],
+              [
+                0.086,
+                0.7
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

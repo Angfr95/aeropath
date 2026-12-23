@@ -40,7 +40,18 @@ def build():
                   'quiz_format': 'chapter_practice',
                   'tags': ['IR', 'mcq-four-options'],
                   'illustration': {'src': '/illustrations/ir-062-002.svg',
-                                   'alt': 'ILS : guidage et profil de descente'}},
+                                   'title': 'ILS : deux guidages, une pente de 3°',
+                                   'title_en': 'ILS: two guidance signals, one 3° path',
+                                   'subtitle': 'Le même écart d’aiguille vaut moins de mètres quand on '
+                                               'approche.',
+                                   'subtitle_en': 'The same needle deflection means fewer metres as you get '
+                                                  'closer.',
+                                   'alt': 'En haut, le faisceau du localizer se resserre vers l’antenne. En '
+                                          'bas, le plan de descente gagne 318 ft par NM : 1 590 ft à 5 NM ; un '
+                                          'faux plan plus raide est dessiné en pointillé.',
+                                   'alt_en': 'Top, the localizer beam narrows towards the antenna. Bottom, the '
+                                             'glide path gains 318 ft per NM: 1,590 ft at 5 NM; a steeper '
+                                             'false path is dashed.'}},
      'concepts': [{'concept_id': 'IR_062_002_C01',
                    'title': 'Distinguer les guidages',
                    'title_en': 'Distinguish guidance axes',
@@ -92,24 +103,25 @@ def build():
                   {'concept_id': 'IR_062_002_C02',
                    'title': 'Comprendre la géométrie',
                    'title_en': 'Understand the geometry',
-                   'content': 'Exercice de pente constante 3°, sans arrondi, avec 1 NM = 6 076 ft et tan 3° ≈ '
-                              '0,0524. Le gain de hauteur par NM horizontal vaut environ 318 ft. À 5 NM du point '
-                              'de référence géométrique, la hauteur au-dessus de ce point est environ 1 590 ft. '
-                              'Une altitude AMSL exige d’ajouter l’altitude du point ; ce calcul ne remplace pas '
-                              'les altitudes de la carte. La hauteur de franchissement du seuil doit être '
-                              'traitée explicitement lorsque le seuil est la référence.\n'
+                   'content': 'Prenons une pente constante de 3°, sans compter l’arrondi juste avant '
+                              'l’atterrissage, avec 1 NM = 6 076 ft et tan 3° ≈ 0,0524. Le gain de hauteur par '
+                              'NM horizontal vaut environ 318 ft. À 5 NM du point de référence géométrique, la '
+                              'hauteur au-dessus de ce point est environ 1 590 ft. Une altitude AMSL exige '
+                              'd’ajouter l’altitude du point ; ce calcul ne remplace pas les altitudes de la '
+                              'carte. La hauteur de franchissement du seuil doit être traitée explicitement '
+                              'lorsque le seuil est la référence.\n'
                               '\n'
                               "### Identifier l'origine du profil\n"
                               "Le point où un modèle de pente coupe l'horizontale n'est pas nécessairement le "
-                              'seuil. Pour un profil fictif dont la hauteur au seuil est donnée, écrire : '
-                              'altitude géométrique = altitude du seuil + hauteur du profil au seuil + distance '
+                              'seuil. Quand la hauteur du plan au seuil est donnée, écrire : altitude '
+                              'géométrique = altitude du seuil + hauteur du profil au seuil + distance '
                               'horizontale au seuil × gradient. Le gradient est une variation de hauteur par '
                               'distance, pas un taux par minute. Omettre la hauteur au seuil abaisse tout le '
                               "profil ; omettre l'altitude du seuil confond hauteur et altitude.\n"
                               '\n'
                               'Le modèle concerne un point géométrique de référence, pas la hauteur des roues. '
-                              'Dans un exercice inverse, retrancher altitude du seuil et hauteur au seuil avant '
-                              "de diviser par le gradient. Pour comparer un écart, calculer d'abord l'altitude "
+                              'Pour le calcul inverse, retrancher altitude du seuil et hauteur au seuil avant de '
+                              "diviser par le gradient. Pour comparer un écart, calculer d'abord l'altitude "
                               'modèle au même point : une altitude plus élevée signifie au-dessus du modèle, pas '
                               'une instruction de rattrapage.\n'
                               '\n'
@@ -117,23 +129,23 @@ def build():
                               'géométrie et les hypothèses le permettent. La source, la référence et la '
                               'composante oblique restent à vérifier. Un calcul exact sur la mauvaise distance '
                               'reste faux.',
-                   'content_en': 'Constant 3° slope exercise, without flare, using 1 NM = 6,076 ft and tan 3° ≈ '
-                                 '0.0524. Height change per horizontal NM is approximately 318 ft. At 5 NM from '
-                                 'the geometric reference point, height above that point is approximately 1,590 '
-                                 'ft. AMSL altitude requires adding reference-point elevation; this calculation '
-                                 'does not replace charted altitudes. Threshold crossing height must be treated '
-                                 'explicitly when the threshold is the reference.\n'
+                   'content_en': 'Take a constant 3° slope, leaving out the flare, with 1 NM = 6,076 ft and tan '
+                                 '3° ≈ 0.0524. Height change per horizontal NM is approximately 318 ft. At 5 NM '
+                                 'from the geometric reference point, height above that point is approximately '
+                                 '1,590 ft. AMSL altitude requires adding reference-point elevation; this '
+                                 'calculation does not replace charted altitudes. Threshold crossing height must '
+                                 'be treated explicitly when the threshold is the reference.\n'
                                  '\n'
                                  '### Identify the profile origin\n'
                                  'The point where a slope model meets the horizontal is not necessarily the '
-                                 'threshold. For a fictional profile with stated height at threshold, write: '
+                                 'threshold. When the height of the path at the threshold is given, write: '
                                  'geometric altitude = threshold elevation + profile height at threshold + '
                                  'horizontal distance to threshold × gradient. Gradient is height change per '
                                  'distance, not a rate per minute. Omitting threshold height lowers the whole '
                                  'profile; omitting elevation confuses height with altitude.\n'
                                  '\n'
-                                 'The model concerns a geometric reference point, not wheel height. For an '
-                                 'inverse exercise, subtract threshold elevation and threshold height before '
+                                 'The model concerns a geometric reference point, not wheel height. For the '
+                                 'inverse calculation, subtract threshold elevation and threshold height before '
                                  'dividing by gradient. To compare deviation, first calculate model altitude at '
                                  'the same point: higher altitude means above the model, not an instruction to '
                                  'regain it.\n'
@@ -167,8 +179,7 @@ def build():
                               'Pour plusieurs intervalles de GS constante, calculer chaque distance parcourue et '
                               'chaque perte de hauteur, puis additionner. Une moyenne simple des GS donnerait '
                               'trop de poids à un intervalle court ; une moyenne éventuelle doit être pondérée '
-                              'par les durées. Le changement instantané de GS, lorsqu’il est stipulé dans un '
-                              'exercice, idéalise la transition : ce calcul n’est pas une consigne de pilotage.',
+                              'par les durées.',
                    'content_en': 'To maintain this slope, descent rate in ft/min = groundspeed kt / 60 × 318. At '
                                  '120 kt GS, approximately 636 ft/min is required; at 150 kt, 795 ft/min. The '
                                  'mental GS × 5 rule is a coarser approximation, not the exact value in this '
@@ -188,9 +199,7 @@ def build():
                                  '\n'
                                  'For successive constant-GS intervals, calculate distance travelled and height '
                                  'loss in each, then add. A simple average of GS values would give too much '
-                                 'weight to a short interval; any average must be weighted by time. An '
-                                 'instantaneous GS change, when specified in an exercise, idealises the '
-                                 'transition: this calculation is not a flying instruction.',
+                                 'weight to a short interval; any average must be weighted by time.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062',
                    'tags': ['IR']},
@@ -209,8 +218,14 @@ def build():
                               '### Interpréter les limites sans inventer une procédure\n'
                               "À angle identique, l'écart linéaire est proportionnel à la distance dans un "
                               'modèle local : une demi-distance donne un demi-écart. Une déviation affichée '
-                              "n'est donc pas une distance latérale fixe. L'échelle et l'interprétation réelles "
-                              "dépendent de l'installation.\n"
+                              "n'est donc pas une distance latérale fixe. À l'examen, retenez l'ordre de "
+                              "grandeur : aiguille en butée, l'écart est d'environ 2,5° pour le localizer et "
+                              '0,7° pour le glide path.\n'
+                              '\n'
+                              "On ne commence à descendre sur le glide qu'une fois établi sur le localizer, à "
+                              "moins d'une demi-échelle de l'axe. Au-delà de la demi-échelle sur l'un ou "
+                              "l'autre, la marge au-dessus des obstacles n'est plus garantie : remise des gaz "
+                              'immédiate.\n'
                               '\n'
                               '**Exemple de raisonnement guidé :** une indication apparaît alors que la source '
                               "sélectionnée n'est pas celle du briefing. Comparer source, identification et "
@@ -239,8 +254,13 @@ def build():
                                  '### Interpret limits without inventing procedures\n'
                                  'For identical angles, linear offset is proportional to distance in a local '
                                  'model: half the distance gives half the offset. Displayed deviation is '
-                                 'therefore not a fixed lateral distance. Actual scaling and interpretation '
-                                 'depend on the installation.\n'
+                                 'therefore not a fixed lateral distance. For the exam, remember the order of '
+                                 'magnitude: at full-scale deflection, the deviation is about 2.5° for the '
+                                 'localizer and 0.7° for the glide path.\n'
+                                 '\n'
+                                 'Start descending on the glide path only once established on the localizer, '
+                                 'within half-scale deflection of the centre line. Beyond half-scale on either '
+                                 'one, obstacle clearance is no longer guaranteed: go around immediately.\n'
                                  '\n'
                                  '**Guided reasoning example:** an indication appears while the selected source '
                                  'differs from the briefing. Compare source, identification and procedure before '
@@ -262,9 +282,10 @@ def build():
      'questions': [{'concept_id': 'IR_062_002_C02',
                     'concept_title': 'Comprendre la géométrie',
                     'level': 3,
-                    'question': 'Sur l’annexe, quelle expression donne l’altitude géométrique du profil au point '
-                                'P ?',
-                    'question_en': 'In the annex, which expression gives geometric profile altitude at P?',
+                    'question': 'L’annexe montre un plan de descente. Quel calcul donne l’altitude du plan au '
+                                'point P ?',
+                    'question_en': 'The annex shows a descent path. Which calculation gives the altitude of the '
+                                   'path at point P?',
                     'options': ['520 + 55 − 4,6 × 340',
                                 '520 + 55 + 4,6 × 340',
                                 '520 + 4,6 × 340',
@@ -274,14 +295,16 @@ def build():
                                    '520 + 4.6 × 340',
                                    '55 + 4.6 × 340'],
                     'correct_answer': '520 + 55 + 4,6 × 340',
-                    'explanation': 'L’altitude additionne altitude seuil, hauteur au seuil et élévation du '
-                                   'profil en amont. « 520 + 4,6 × 340 » omet les 55 ft ; « 55 + 4,6 × 340 » '
-                                   'donne une hauteur au-dessus du seuil ; soustraire le produit inverse le sens '
-                                   'du profil. L’annexe est un modèle géométrique fictif.',
-                    'explanation_en': 'Altitude adds threshold elevation, threshold height and upstream profile '
-                                      'rise. “520 + 4.6 × 340” omits 55 ft; “55 + 4.6 × 340” gives height above '
-                                      'threshold; subtracting the product reverses profile direction. The annex '
-                                      'is a fictional geometric model.',
+                    'explanation': 'On part de l’altitude du seuil (520 ft), on ajoute la hauteur du plan au '
+                                   'seuil (55 ft), puis ce qu’il monte en s’éloignant de la piste (4,6 × 340). '
+                                   'Sans les 520 ft, on obtient une hauteur au-dessus du seuil ; sans les 55 ft, '
+                                   'le plan est trop bas ; soustraire le produit ferait descendre le plan en '
+                                   's’éloignant de la piste.',
+                    'explanation_en': 'Start from the threshold elevation (520 ft), add the height of the path '
+                                      'at the threshold (55 ft), then what it rises going away from the runway '
+                                      '(4.6 × 340). Without the 520 ft, you get a height above the threshold; '
+                                      'without the 55 ft, the path is too low; subtracting the product would '
+                                      'make the path descend away from the runway.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -292,10 +315,8 @@ def build():
                    {'concept_id': 'IR_062_002_C01',
                     'concept_title': 'Distinguer les guidages',
                     'level': 3,
-                    'question': 'Quelle association décrit les informations directement fournies par les deux '
-                                'composantes ILS ?',
-                    'question_en': 'Which pair describes information directly supplied by the two ILS '
-                                   'components?',
+                    'question': 'Que donnent le localizer et le glide path d’un ILS ?',
+                    'question_en': 'What do the localizer and the glide path of an ILS provide?',
                     'options': ['Localizer : distance seuil ; glide path : altitude AMSL',
                                 'Localizer : cap avion ; glide path : taux en ft/min',
                                 'Localizer : écart vertical ; glide path : écart latéral',
@@ -305,14 +326,14 @@ def build():
                                    'Localizer: vertical deviation; glide path: lateral deviation',
                                    'Localizer: lateral deviation; glide path: vertical deviation'],
                     'correct_answer': 'Localizer : écart latéral ; glide path : écart vertical',
-                    'explanation': 'Les composantes donnent des écarts par rapport aux axes de guidage. Distance '
-                                   'et altitude exigent d’autres références ; cap et taux sont des paramètres de '
-                                   'l’avion, pas ces écarts ; attribuer le vertical au localizer échange les '
-                                   'deux axes. Une indication ne confirme pas la clairance.',
-                    'explanation_en': 'The components give deviations relative to guidance axes. Distance and '
-                                      'altitude require other references; heading and rate are aircraft '
-                                      'parameters, not these deviations; attributing vertical guidance to '
-                                      'localizer exchanges the axes. An indication does not confirm clearance.',
+                    'explanation': 'Le localizer montre si vous êtes à gauche ou à droite de l’axe, le glide '
+                                   'path si vous êtes au-dessus ou au-dessous du plan. La distance vient du DME '
+                                   'ou des radiobornes, l’altitude de l’altimètre ; le cap et le taux de '
+                                   'descente se lisent sur les instruments de l’avion.',
+                    'explanation_en': 'The localizer shows whether you are left or right of the centre line, the '
+                                      'glide path whether you are above or below the path. Distance comes from '
+                                      'the DME or the markers, altitude from the altimeter; heading and rate of '
+                                      'descent are read on the aircraft instruments.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -323,27 +344,28 @@ def build():
                    {'concept_id': 'IR_062_002_C01',
                     'concept_title': 'Distinguer les guidages',
                     'level': 3,
-                    'question': 'Installation fictive : LOC actif, GS armé, ALT actif en vertical ; les '
-                                'aiguilles sont centrées momentanément. Quel mode vertical est confirmé par '
-                                'cette annonce ?',
-                    'question_en': 'Fictional installation: LOC active, GS armed, ALT active vertically; needles '
-                                   'momentarily centred. Which vertical mode is confirmed by this annunciation?',
-                    'options': ['Suivi du glide path ; armé équivaut à actif',
-                                'Descente à taux fixe ; LOC commande le vertical',
-                                'Maintien d’altitude ; capture GS non confirmée',
-                                'Suivi du glide path ; centrage équivaut à capture'],
-                    'options_en': ['Glide-path tracking; armed equals active',
-                                   'Fixed-rate descent; LOC commands vertical',
-                                   'Altitude hold; GS capture not confirmed',
-                                   'Glide-path tracking; centring equals capture'],
-                    'correct_answer': 'Maintien d’altitude ; capture GS non confirmée',
-                    'explanation': 'ALT est déclaré actif ; GS est seulement armé. Centrage instantané et mode '
-                                   'actif sont distincts ; armé attend les conditions de capture ; LOC est le '
-                                   'guidage latéral. Lire les modes propres à l’installation, puis surveiller la '
-                                   'trajectoire réelle.',
-                    'explanation_en': 'ALT is stated active; GS is only armed. Momentary centring and active '
-                                      'mode differ; armed awaits capture conditions; LOC is lateral guidance. '
-                                      'Read installation-specific modes, then monitor actual flight path.',
+                    'question': 'Le pilote automatique affiche LOC actif, G/S (glide) armé et ALT actif ; les '
+                                'deux aiguilles sont centrées à cet instant. Que fait l’avion dans le plan '
+                                'vertical ?',
+                    'question_en': 'The autopilot shows LOC active, G/S (glide slope) armed and ALT active; both '
+                                   'needles are centred at this moment. What is the aircraft doing vertically?',
+                    'options': ['Il suit le glide, car ce mode est armé',
+                                'Il descend à taux fixe, car LOC est actif',
+                                'Il tient l’altitude, car G/S n’est pas encore actif',
+                                'Il suit le glide, car l’aiguille est centrée'],
+                    'options_en': ['It follows the glide slope, because this mode is armed',
+                                   'It descends at a fixed rate, because LOC is active',
+                                   'It holds altitude, because G/S is not active yet',
+                                   'It follows the glide slope, because the needle is centred'],
+                    'correct_answer': 'Il tient l’altitude, car G/S n’est pas encore actif',
+                    'explanation': 'Un mode armé attend ses conditions de capture : tant que G/S n’est pas '
+                                   'actif, c’est ALT qui commande et l’avion reste en palier. Une aiguille '
+                                   'centrée à un instant ne prouve pas la capture, et LOC ne guide que '
+                                   'latéralement. Vérifiez que G/S passe actif et que l’avion se met à descendre.',
+                    'explanation_en': 'An armed mode waits for its capture conditions: until G/S is active, ALT '
+                                      'is in control and the aircraft stays level. A needle centred for a moment '
+                                      'does not prove capture, and LOC guides only laterally. Check that G/S '
+                                      'becomes active and that the aircraft starts to descend.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -354,29 +376,27 @@ def build():
                    {'concept_id': 'IR_062_002_C01',
                     'concept_title': 'Distinguer les guidages',
                     'level': 3,
-                    'question': 'Guidage identifié et valide, approche préparée, mais aucune clairance '
-                                'd’approche reçue en espace contrôlé. Quelle action traite la condition encore '
-                                'manquante ?',
-                    'question_en': 'Guidance identified and valid, approach briefed, but no approach clearance '
-                                   'received in controlled airspace. Which action addresses the missing '
-                                   'condition?',
-                    'options': ['Obtenir la clairance en conservant les instructions en vigueur',
-                                'Engager la descente dès centrage puis annoncer la capture',
-                                'Considérer l’identification comme validation de la procédure',
-                                'Armer le mode approche pour remplacer la demande ATC'],
-                    'options_en': ['Obtain clearance while retaining current instructions',
-                                   'Start descent on centring then report capture',
-                                   'Treat identification as validation of the procedure',
-                                   'Arm approach mode instead of requesting ATC clearance'],
-                    'correct_answer': 'Obtenir la clairance en conservant les instructions en vigueur',
-                    'explanation': 'L’autorisation manque malgré les conditions techniques fournies. Descendre '
-                                   'puis annoncer inverse l’ordre de la décision ; identification et armement ne '
-                                   'sont pas des autorisations. La trajectoire reste régie par les instructions '
-                                   'applicables jusqu’à modification autorisée.',
-                    'explanation_en': 'Clearance is missing despite the supplied technical conditions. '
-                                      'Descending then reporting reverses the decision order; identification and '
-                                      'arming are not clearances. Applicable instructions continue to govern the '
-                                      'trajectory until authorised change.',
+                    'question': 'En espace contrôlé, l’ILS est identifié et l’approche préparée, mais vous '
+                                'n’avez pas reçu de clairance d’approche. Que faites-vous ?',
+                    'question_en': 'In controlled airspace, the ILS is identified and the approach briefed, but '
+                                   'you have not received an approach clearance. What do you do?',
+                    'options': ['Vous la demandez et gardez les instructions en vigueur',
+                                'Vous descendez au centrage, puis annoncez la capture',
+                                'Vous commencez l’approche, puisque l’ILS est identifié',
+                                'Vous armez le mode approche, qui vaut autorisation'],
+                    'options_en': ['You ask for it and keep to your current instructions',
+                                   'You descend when the needle centres, then report capture',
+                                   'You start the approach, since the ILS is identified',
+                                   'You arm approach mode, which counts as clearance'],
+                    'correct_answer': 'Vous la demandez et gardez les instructions en vigueur',
+                    'explanation': 'Recevoir l’ILS n’est pas être autorisé : sans clairance d’approche, vous '
+                                   'gardez le dernier cap et la dernière altitude assignés, et vous la demandez. '
+                                   'Ni l’identification, ni un mode armé, ni l’annonce d’une capture ne la '
+                                   'remplacent.',
+                    'explanation_en': 'Receiving the ILS is not being cleared: without an approach clearance, '
+                                      'you keep the last assigned heading and altitude, and you ask for it. '
+                                      'Neither identification, nor an armed mode, nor reporting capture replaces '
+                                      'it.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -387,30 +407,31 @@ def build():
                    {'concept_id': 'IR_062_002_C01',
                     'concept_title': 'Distinguer les guidages',
                     'level': 3,
-                    'question': 'Un DME publié est au-delà du seuil, hauteur relative non négligeable. Quelle '
-                                'méthode peut fournir la distance horizontale avion-seuil pour le modèle ?',
-                    'question_en': 'A published DME lies beyond the threshold, with non-negligible relative '
-                                   'height. Which method can provide horizontal aircraft-to-threshold distance '
-                                   'for the model?',
-                    'options': ['Employer la lecture DME comme distance horizontale au seuil',
-                                'Retirer directement la hauteur relative à la lecture DME',
-                                'Traiter l’oblique puis le décalage selon la géométrie publiée',
-                                'Retirer seulement le décalage station-seuil à la lecture DME'],
-                    'options_en': ['Use the DME reading as horizontal threshold distance',
-                                   'Subtract relative height directly from the DME reading',
-                                   'Resolve slant range then offset using published geometry',
-                                   'Subtract only station-threshold offset from the DME reading'],
-                    'correct_answer': 'Traiter l’oblique puis le décalage selon la géométrie publiée',
-                    'explanation': 'Deux différences sont présentes : oblique/horizontale et station/seuil. La '
-                                   'lecture brute ignore les deux ; retirer directement la hauteur remplace un '
-                                   'triangle par une ligne ; retirer seulement le décalage ignore la hauteur non '
-                                   'négligeable. Il faut les positions et références publiées pour effectuer les '
-                                   'transformations.',
-                    'explanation_en': 'Two distinctions apply: slant/horizontal and station/threshold. Raw range '
-                                      'ignores both; directly subtracting height replaces a triangle with a '
-                                      'line; subtracting offset alone ignores the non-negligible height. '
-                                      'Published positions and references are needed to make the '
-                                      'transformations.',
+                    'question': 'Le DME de l’approche, installé après le seuil, donne la distance à sa propre '
+                                'antenne. Vous êtes encore haut : comment obtenir votre distance horizontale au '
+                                'seuil ?',
+                    'question_en': 'The approach DME, installed beyond the threshold, gives the distance to its '
+                                   'own antenna. You are still high: how do you obtain your horizontal distance '
+                                   'from the threshold?',
+                    'options': ['Prendre la distance DME telle quelle',
+                                'Retirer votre hauteur de la distance DME',
+                                'Corriger l’oblique, puis le décalage station-seuil',
+                                'Retirer seulement le décalage station-seuil'],
+                    'options_en': ['Take the DME distance as it is',
+                                   'Subtract your height from the DME distance',
+                                   'Correct for slant range, then for the station offset',
+                                   'Subtract only the station-to-threshold offset'],
+                    'correct_answer': 'Corriger l’oblique, puis le décalage station-seuil',
+                    'explanation': 'Il faut deux corrections : passer de la distance oblique à la distance '
+                                   'horizontale (triangle), puis retirer la distance entre le seuil et '
+                                   'l’antenne, donnée par la carte. Prendre le DME tel quel oublie les deux ; '
+                                   'retirer la hauteur traite un triangle comme une ligne ; retirer seulement le '
+                                   'décalage oublie que vous êtes haut.',
+                    'explanation_en': 'Two corrections are needed: go from slant range to horizontal distance '
+                                      '(triangle), then subtract the distance between the threshold and the '
+                                      'antenna, given by the chart. Taking the DME as it is forgets both; '
+                                      'subtracting height treats a triangle as a line; subtracting only the '
+                                      'offset forgets that you are high.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -421,17 +442,21 @@ def build():
                    {'concept_id': 'IR_062_002_C02',
                     'concept_title': 'Comprendre la géométrie',
                     'level': 3,
-                    'question': 'Annexe : à P, quelle altitude géométrique donne le modèle, en ft AMSL ?',
-                    'question_en': 'Annex: at P, what geometric altitude does the model give, in ft AMSL?',
+                    'question': 'D’après l’annexe, à quelle altitude (AMSL) le plan de descente passe-t-il au '
+                                'point P ?',
+                    'question_en': 'According to the annex, at what altitude (AMSL) does the descent path pass '
+                                   'point P?',
                     'options': ['1 564 ft', '2 139 ft', '2 084 ft', '1 619 ft'],
                     'options_en': ['1,564 ft', '2,139 ft', '2,084 ft', '1,619 ft'],
                     'correct_answer': '2 139 ft',
-                    'explanation': '4,6 × 340 = 1 564 ; ajouter 55 et 520 donne 2 139. 2 084 omet la hauteur au '
-                                   'seuil ; 1 619 omet l’altitude seuil ; 1 564 omet les deux. Le résultat '
-                                   'concerne le point géométrique défini, pas les roues ni un minimum publié.',
-                    'explanation_en': '4.6 × 340 = 1,564; add 55 and 520 to obtain 2,139. 2,084 omits threshold '
-                                      'height; 1,619 omits elevation; 1,564 omits both. The result concerns the '
-                                      'defined geometric point, not wheels or a published minimum.',
+                    'explanation': '4,6 × 340 = 1 564 ft de montée depuis le seuil ; on ajoute la hauteur au '
+                                   'seuil (55 ft) et l’altitude du seuil (520 ft) : 2 139 ft. 2 084 oublie les '
+                                   '55 ft, 1 619 oublie les 520 ft, 1 564 oublie les deux. Ce résultat n’est pas '
+                                   'un minimum publié.',
+                    'explanation_en': '4.6 × 340 = 1,564 ft of rise from the threshold; add the height at the '
+                                      'threshold (55 ft) and the threshold elevation (520 ft): 2,139 ft. 2,084 '
+                                      'forgets the 55 ft, 1,619 forgets the 520 ft, 1,564 forgets both. This '
+                                      'result is not a published minimum.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -442,21 +467,21 @@ def build():
                    {'concept_id': 'IR_062_002_C02',
                     'concept_title': 'Comprendre la géométrie',
                     'level': 3,
-                    'question': 'Même profil fictif : seuil 520 ft AMSL, hauteur au seuil 55 ft, gradient 340 '
-                                'ft/NM. À une altitude géométrique de 1 935 ft, quelle distance horizontale au '
-                                'seuil sur le profil ?',
-                    'question_en': 'Same fictional profile: threshold 520 ft AMSL, threshold height 55 ft, '
-                                   'gradient 340 ft/NM. At geometric altitude 1,935 ft, what horizontal '
-                                   'threshold distance lies on the profile?',
+                    'question': 'Un plan de descente passe au seuil (520 ft AMSL) à une hauteur de 55 ft et '
+                                'monte de 340 ft par NM en s’éloignant de la piste. À quelle distance du seuil '
+                                'passe-t-il à 1 935 ft AMSL ?',
+                    'question_en': 'A descent path crosses the threshold (520 ft AMSL) at a height of 55 ft and '
+                                   'rises 340 ft per NM going away from the runway. How far from the threshold '
+                                   'does it pass 1,935 ft AMSL?',
                     'options': ['4,16 NM', '5,53 NM', '5,69 NM', '4,00 NM'],
                     'options_en': ['4.16 NM', '5.53 NM', '5.69 NM', '4.00 NM'],
                     'correct_answer': '4,00 NM',
-                    'explanation': '(1 935−520−55)/340 = 4. 4,16 omet de retirer 55 ; 5,53 omet 520 ; 5,69 '
-                                   'divise directement l’altitude par le gradient. Vérification : 4 × 340+55+520 '
-                                   '= 1 935. Cela suppose être sur ce profil fictif.',
-                    'explanation_en': '(1,935−520−55)/340 = 4. 4.16 omits subtracting 55; 5.53 omits 520; 5.69 '
-                                      'divides altitude directly by gradient. Check: 4 × 340+55+520 = 1,935. '
-                                      'This assumes position on the fictional profile.',
+                    'explanation': '(1 935 − 520 − 55) / 340 = 4,00 NM. 4,16 oublie les 55 ft ; 5,53 oublie '
+                                   'l’altitude du seuil ; 5,69 divise l’altitude entière. Contrôle : 4 × 340 + '
+                                   '55 + 520 = 1 935 ft.',
+                    'explanation_en': '(1,935 − 520 − 55) / 340 = 4.00 NM. 4.16 forgets the 55 ft; 5.53 forgets '
+                                      'the threshold elevation; 5.69 divides the whole altitude. Check: 4 × 340 '
+                                      '+ 55 + 520 = 1,935 ft.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -467,19 +492,21 @@ def build():
                    {'concept_id': 'IR_062_002_C03',
                     'concept_title': 'Relier vitesse sol et taux de descente',
                     'level': 3,
-                    'question': 'Gradient donné 340 ft/NM, GS 132 kt constante. Valeur positive du taux de '
-                                'descente pour suivre ce gradient ?',
-                    'question_en': 'Given gradient 340 ft/NM, constant GS 132 kt. Positive descent-rate '
-                                   'magnitude to follow this gradient?',
+                    'question': 'Vous suivez un plan de 340 ft/NM à 132 kt de vitesse sol. Quel taux de descente '
+                                'faut-il ?',
+                    'question_en': 'You are following a 340 ft/NM path at a groundspeed of 132 kt. What rate of '
+                                   'descent is needed?',
                     'options': ['748 ft/min', '660 ft/min', '44 880 ft/min', '154,5 ft/min'],
                     'options_en': ['748 ft/min', '660 ft/min', '44,880 ft/min', '154.5 ft/min'],
                     'correct_answer': '748 ft/min',
-                    'explanation': '132/60 = 2,2 NM/min ; ×340 = 748. 660 applique GS × 5 sans respecter le '
-                                   'gradient donné ; 44 880 oublie la conversion horaire ; 154,5 divise par 2,2 '
-                                   'au lieu de multiplier. Un taux calculé ne prouve pas une capture.',
-                    'explanation_en': '132/60 = 2.2 NM/min; ×340 = 748. 660 applies GS × 5 instead of the '
-                                      'supplied gradient; 44,880 omits hourly conversion; 154.5 divides by 2.2 '
-                                      'instead of multiplying. A computed rate does not prove capture.',
+                    'explanation': '132/60 = 2,2 NM par minute ; 2,2 × 340 = 748 ft/min. 660 vient de la règle « '
+                                   'vitesse sol × 5 », valable à peu près pour un plan de 3° (environ 318 '
+                                   'ft/NM), pas pour celui-ci ; 44 880 oublie de passer des heures aux minutes ; '
+                                   '154,5 divise au lieu de multiplier.',
+                    'explanation_en': '132/60 = 2.2 NM per minute; 2.2 × 340 = 748 ft/min. 660 comes from the '
+                                      '“groundspeed × 5” rule, roughly valid for a 3° path (about 318 ft/NM), '
+                                      'not for this one; 44,880 forgets to go from hours to minutes; 154.5 '
+                                      'divides instead of multiplying.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -490,19 +517,19 @@ def build():
                    {'concept_id': 'IR_062_002_C03',
                     'concept_title': 'Relier vitesse sol et taux de descente',
                     'level': 3,
-                    'question': 'Le gradient reste 340 ft/NM, mais la GS passe de 132 à 168 kt. Quel taux '
-                                'positif faut-il maintenant pour conserver le profil ?',
-                    'question_en': 'Gradient stays 340 ft/NM but GS changes from 132 to 168 kt. Which positive '
-                                   'rate is now needed to retain the profile?',
+                    'question': 'Sur un plan de 340 ft/NM, votre vitesse sol passe de 132 à 168 kt. Quel taux de '
+                                'descente faut-il maintenant pour rester sur le plan ?',
+                    'question_en': 'On a 340 ft/NM path, your groundspeed goes from 132 to 168 kt. What rate of '
+                                   'descent is now needed to stay on the path?',
                     'options': ['748 ft/min', '840 ft/min', '588 ft/min', '952 ft/min'],
                     'options_en': ['748 ft/min', '840 ft/min', '588 ft/min', '952 ft/min'],
                     'correct_answer': '952 ft/min',
-                    'explanation': '168/60 ×340 = 952. 748 garde l’ancien taux ; 840 applique GS × 5 ; environ '
-                                   '588 multiplie l’ancien taux par 132/168 au lieu de 168/132. Ce résultat '
-                                   'n’est pas une consigne de rattrapage d’un écart déjà accumulé.',
-                    'explanation_en': '168/60 ×340 = 952. 748 retains the old rate; 840 applies GS × 5; about '
-                                      '588 multiplies old rate by 132/168 instead of 168/132. This is not a '
-                                      'command to recover an already accumulated deviation.',
+                    'explanation': '168/60 × 340 = 952 ft/min : plus la vitesse sol est grande, plus il faut '
+                                   'descendre vite pour rester sur le plan. 748 garde l’ancien taux ; 840 '
+                                   'applique « vitesse sol × 5 » ; 588 réduit le taux au lieu de l’augmenter.',
+                    'explanation_en': '168/60 × 340 = 952 ft/min: the higher the groundspeed, the faster you '
+                                      'must descend to stay on the path. 748 keeps the old rate; 840 applies '
+                                      '“groundspeed × 5”; 588 reduces the rate instead of increasing it.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -513,31 +540,27 @@ def build():
                    {'concept_id': 'IR_062_002_C03',
                     'concept_title': 'Relier vitesse sol et taux de descente',
                     'level': 3,
-                    'question': 'Sur le profil fictif, la GS augmente alors que le taux de descente demeure '
-                                'celui de la GS précédente. Toutes autres conditions identiques, quelle tendance '
-                                'géométrique apparaît ?',
-                    'question_en': 'On the fictional profile, GS increases while descent rate stays at its '
-                                   'previous-GS value. Other conditions unchanged, which geometric trend '
-                                   'appears?',
-                    'options': ['Moins de hauteur perdue par NM ; passage au-dessous',
-                                'Moins de hauteur perdue par NM ; passage au-dessus',
-                                'Plus de hauteur perdue par NM ; passage au-dessous',
-                                'Même hauteur perdue par NM ; maintien du profil'],
-                    'options_en': ['Less height lost per NM; moving below',
-                                   'Less height lost per NM; moving above',
-                                   'More height lost per NM; moving below',
-                                   'Same height lost per NM; remaining on profile'],
-                    'correct_answer': 'Moins de hauteur perdue par NM ; passage au-dessus',
-                    'explanation': 'Plus de distance est parcourue pendant la même perte de hauteur : la pente '
-                                   'réelle s’aplatit. « Plus de hauteur perdue par NM » inverse l’effet ; « même '
-                                   'hauteur » confond taux et pente ; « moins de hauteur / au-dessous » trouve '
-                                   'l’effet mais inverse le côté du plan. Les actions restent celles des '
-                                   'procédures de l’avion.',
-                    'explanation_en': 'More distance is covered during the same height loss: actual slope '
-                                      'becomes shallower. “More height lost per NM” reverses the effect; “same '
-                                      'height” confuses rate and slope; “less height / below” gets the effect '
-                                      'but reverses the side of the path. Actions remain aircraft-procedure '
-                                      'dependent.',
+                    'question': 'Vous êtes sur le plan de descente. Votre vitesse sol augmente, mais vous gardez '
+                                'le même taux de descente. Que se passe-t-il ?',
+                    'question_en': 'You are on the descent path. Your groundspeed increases, but you keep the '
+                                   'same rate of descent. What happens?',
+                    'options': ['Vous perdez moins de hauteur par NM et passez sous le plan',
+                                'Vous perdez moins de hauteur par NM et passez au-dessus',
+                                'Vous perdez plus de hauteur par NM et passez sous le plan',
+                                'Vous perdez autant de hauteur par NM et restez sur le plan'],
+                    'options_en': ['You lose less height per NM and go below the path',
+                                   'You lose less height per NM and go above the path',
+                                   'You lose more height per NM and go below the path',
+                                   'You lose the same height per NM and stay on the path'],
+                    'correct_answer': 'Vous perdez moins de hauteur par NM et passez au-dessus',
+                    'explanation': 'Vous parcourez plus de distance pour la même perte de hauteur : votre pente '
+                                   'devient plus faible que celle du plan, et vous passez au-dessus. « Plus de '
+                                   'hauteur par NM » inverse l’effet ; « autant » confond taux et pente. Pour '
+                                   'rester sur le plan, il faut augmenter le taux de descente.',
+                    'explanation_en': 'You cover more distance for the same height loss: your slope becomes '
+                                      'shallower than the path, and you go above it. “More height per NM” '
+                                      'reverses the effect; “the same” confuses rate and slope. To stay on the '
+                                      'path, the rate of descent must be increased.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -548,29 +571,22 @@ def build():
                    {'concept_id': 'IR_062_002_C03',
                     'concept_title': 'Relier vitesse sol et taux de descente',
                     'level': 3,
-                    'question': 'Modèle fictif à 340 ft/NM : suivi exact du profil, GS de 168 kt pendant 15 s '
-                                'puis 132 kt pendant 30 s, chacune constante sur son intervalle. Transition '
-                                'instantanée idéalisée. Quelle perte totale de hauteur ?',
-                    'question_en': 'Fictional 340 ft/NM model: exact profile tracking, GS 168 kt for 15 s then '
-                                   '132 kt for 30 s, constant in each interval. Idealised instantaneous '
-                                   'transition. What is the total height loss?',
+                    'question': 'Vous suivez exactement un plan de 340 ft/NM, à 168 kt de vitesse sol pendant 15 '
+                                's, puis à 132 kt pendant 30 s. Combien de hauteur perdez-vous en tout ?',
+                    'question_en': 'You follow a 340 ft/NM path exactly, at a groundspeed of 168 kt for 15 s, '
+                                   'then 132 kt for 30 s. How much height do you lose in total?',
                     'options': ['714 ft', '637,5 ft', '612 ft', '561 ft'],
                     'options_en': ['714 ft', '637.5 ft', '612 ft', '561 ft'],
                     'correct_answer': '612 ft',
-                    'explanation': 'Premier intervalle : 168/60 × 340 = 952 ft/min ; perte 952 × 15/60 = 238 ft. '
-                                   'Second : 132/60 × 340 = 748 ft/min ; perte 748 × 30/60 = 374 ft. Total = 612 '
-                                   'ft. Contrôle par la distance : 168 × 15/3 600 + 132 × 30/3 600 = 1,8 NM ; '
-                                   '1,8 × 340 = 612 ft. 714 conserve le taux initial pendant les 45 s ; 561 '
-                                   'applique le taux final pendant toute la durée ; 637,5 utilise la moyenne non '
-                                   'pondérée des vitesses malgré des durées différentes. Cela ne prescrit ni '
-                                   'transition réelle ni rattrapage.',
-                    'explanation_en': 'First interval: 168/60 × 340 = 952 ft/min; loss 952 × 15/60 = 238 ft. '
-                                      'Second: 132/60 × 340 = 748 ft/min; loss 748 × 30/60 = 374 ft. Total = 612 '
-                                      'ft. Distance check: 168 × 15/3,600 + 132 × 30/3,600 = 1.8 NM; 1.8 × 340 = '
-                                      '612 ft. 714 retains the initial rate throughout 45 s; 561 applies the '
-                                      'final rate throughout; 637.5 uses an unweighted speed average despite '
-                                      'unequal durations. This prescribes neither an actual transition nor '
-                                      'deviation recovery.',
+                    'explanation': 'À 168 kt, 952 ft/min pendant 15 s : 238 ft. À 132 kt, 748 ft/min pendant 30 '
+                                   's : 374 ft. Total : 612 ft. Contrôle par la distance : 0,7 + 1,1 = 1,8 NM, '
+                                   'et 1,8 × 340 = 612 ft. 714 garde le premier taux jusqu’au bout, 561 prend le '
+                                   'second dès le début ; 637,5 fait la moyenne des deux vitesses alors que les '
+                                   'durées diffèrent.',
+                    'explanation_en': 'At 168 kt, 952 ft/min for 15 s: 238 ft. At 132 kt, 748 ft/min for 30 s: '
+                                      '374 ft. Total: 612 ft. Distance check: 0.7 + 1.1 = 1.8 NM, and 1.8 × 340 '
+                                      '= 612 ft. 714 keeps the first rate to the end, 561 uses the second from '
+                                      'the start; 637.5 averages the two speeds although the times differ.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -581,20 +597,23 @@ def build():
                    {'concept_id': 'IR_062_002_C04',
                     'concept_title': 'Surveiller la validité et les limites',
                     'level': 3,
-                    'question': 'Modèle angulaire local : même angle d’écart au localizer. À 8 NM de l’émetteur, '
-                                'l’écart latéral vaut 96 m. À 2 NM, quel écart correspond au même angle ?',
-                    'question_en': 'Local angular model: same localizer deviation angle. At 8 NM from '
-                                   'transmitter, lateral offset is 96 m. At 2 NM, what offset corresponds to the '
-                                   'same angle?',
+                    'question': 'À 8 NM de l’antenne du localizer, un certain écart de l’aiguille correspond à '
+                                '96 m à côté de l’axe. À 2 NM, à combien de mètres correspond le même écart '
+                                'd’aiguille ?',
+                    'question_en': 'At 8 NM from the localizer antenna, a given needle deflection corresponds to '
+                                   '96 m off the centre line. At 2 NM, how many metres does the same needle '
+                                   'deflection correspond to?',
                     'options': ['24 m', '96 m', '384 m', '48 m'],
                     'options_en': ['24 m', '96 m', '384 m', '48 m'],
                     'correct_answer': '24 m',
-                    'explanation': '96 ×2/8 = 24. 96 suppose une distance fixe par déviation ; 384 inverse le '
-                                   'rapport des distances ; 48 ne réduit que de moitié au lieu d’un facteur '
-                                   'quatre. Ce modèle ne définit pas une tolérance opérationnelle en mètres.',
-                    'explanation_en': '96 ×2/8 = 24. 96 assumes fixed distance per deviation; 384 reverses the '
-                                      'distance ratio; 48 only halves instead of dividing by four. This model '
-                                      'defines no operational tolerance in metres.',
+                    'explanation': 'L’écart de l’aiguille mesure un angle : quatre fois plus près, il représente '
+                                   'quatre fois moins de mètres, 96 × 2/8 = 24 m. 96 suppose un écart fixe en '
+                                   'mètres ; 384 inverse le rapport ; 48 divise par deux au lieu de quatre. '
+                                   'C’est pourquoi l’aiguille devient plus sensible près de la piste.',
+                    'explanation_en': 'Needle deflection measures an angle: four times closer, it represents '
+                                      'four times fewer metres, 96 × 2/8 = 24 m. 96 assumes a fixed offset in '
+                                      'metres; 384 inverts the ratio; 48 divides by two instead of four. This is '
+                                      'why the needle becomes more sensitive near the runway.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -605,31 +624,29 @@ def build():
                    {'concept_id': 'IR_062_002_C04',
                     'concept_title': 'Surveiller la validité et les limites',
                     'level': 3,
-                    'question': 'Hors géométrie d’interception publiée, une indication verticale devient '
-                                'centrée. Quelle vérification manque pour la considérer comme un guidage '
-                                'approprié à la procédure ?',
-                    'question_en': 'Outside published interception geometry, a vertical indication becomes '
-                                   'centred. Which check is missing before treating it as guidance appropriate '
-                                   'to the procedure?',
-                    'options': ['Présence simultanée d’un signal localizer seul',
-                                'Concordance position/altitude avec la géométrie publiée',
-                                'Stabilité du centrage pendant une seconde observation seule',
-                                'Accord du calcul GS × 5 avec le variomètre seul'],
-                    'options_en': ['Simultaneous presence of a localizer signal alone',
-                                   'Position/altitude consistency with published geometry',
-                                   'Stable centring during a second observation alone',
-                                   'Agreement of GS × 5 with vertical speed alone'],
-                    'correct_answer': 'Concordance position/altitude avec la géométrie publiée',
-                    'explanation': 'Un centrage hors géométrie peut correspondre à une interception inappropriée '
-                                   '; comparer position et altitude aux données publiées. Persistance du '
-                                   'centrage ne valide pas le plan ; le calcul cinématique ne valide pas le '
-                                   'signal ; le localizer ne confirme pas à lui seul le bon guidage vertical. Ne '
-                                   'pas inventer une interception.',
-                    'explanation_en': 'Centring outside the geometry can reflect inappropriate interception; '
-                                      'compare position and altitude with published data. Persistent centring '
-                                      'does not validate the path; a kinematic calculation does not validate '
-                                      'signal; localizer alone does not confirm correct vertical guidance. Do '
-                                      'not invent an interception.',
+                    'question': 'L’aiguille du glide se centre alors que vous n’êtes pas à l’endroit prévu pour '
+                                'l’intercepter. Que devez-vous vérifier avant de la suivre ?',
+                    'question_en': 'The glide-path needle centres although you are not where you should '
+                                   'intercept it. What must you check before following it?',
+                    'options': ['Que le localizer est bien reçu',
+                                'Que votre position et votre altitude correspondent à la carte',
+                                'Que l’aiguille reste centrée pendant quelques secondes',
+                                'Que le variomètre indique cinq fois la vitesse sol'],
+                    'options_en': ['That the localizer is being received',
+                                   'That your position and altitude agree with the chart',
+                                   'That the needle stays centred for a few seconds',
+                                   'That the vertical speed indicator shows five times the groundspeed'],
+                    'correct_answer': 'Que votre position et votre altitude correspondent à la carte',
+                    'explanation': 'Un glide a de faux plans, en général plus raides que le vrai, et l’aiguille '
+                                   's’y centre aussi. Seules votre position et votre altitude, comparées à la '
+                                   'carte (par exemple l’altitude du plan à une distance DME), montrent que '
+                                   'c’est le bon. Une aiguille stable, un localizer reçu ou un bon taux de '
+                                   'descente n’excluent pas un faux plan.',
+                    'explanation_en': 'A glide path has false beams, generally steeper than the real one, and '
+                                      'the needle centres on them too. Only your position and altitude, compared '
+                                      'with the chart (for example the path altitude at a DME distance), show '
+                                      'that it is the right one. A steady needle, a received localizer or a '
+                                      'correct rate of descent does not rule out a false beam.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -640,32 +657,31 @@ def build():
                    {'concept_id': 'IR_062_002_C04',
                     'concept_title': 'Surveiller la validité et les limites',
                     'level': 3,
-                    'question': 'Le guidage vertical devient invalide en approche IMC. Le LOC reste valide ; '
-                                'aucune procédure alternative n’est préparée ni autorisée. Quel raisonnement '
-                                'respecte ces données ?',
-                    'question_en': 'Vertical guidance becomes invalid during an IMC approach. LOC remains valid; '
-                                   'no alternative procedure is briefed or cleared. Which reasoning respects '
-                                   'these inputs?',
-                    'options': ['Adopter les minima LOC trouvés au dernier moment puis poursuivre',
-                                'Poursuivre le profil précédent parce que le LOC est valide',
-                                'Appliquer la procédure d’interruption pertinente ; pas de bascule improvisée',
-                                'Conserver les minima ILS avec un taux géométrique calculé'],
-                    'options_en': ['Adopt LOC minima found at the last moment and continue',
-                                   'Continue the previous profile because LOC remains valid',
-                                   'Follow the relevant discontinuation procedure; no improvised switch',
-                                   'Keep ILS minima with a calculated geometric rate'],
-                    'correct_answer': 'Appliquer la procédure d’interruption pertinente ; pas de bascule '
-                                      'improvisée',
-                    'explanation': 'La validité latérale ne rétablit pas le vertical. Un taux calculé ne '
-                                   'remplace pas le guidage ; lire des minima ne réunit pas préparation et '
-                                   'autorisation ; le profil précédent n’est plus une garantie. Appliquer la '
-                                   'procédure de l’avion et de l’approche adaptée, sans imposer ici une manœuvre '
-                                   'universelle.',
-                    'explanation_en': 'Lateral validity does not restore vertical guidance. A calculated rate '
-                                      'does not replace guidance; reading minima does not establish briefing and '
-                                      'clearance; the previous profile is no longer a guarantee. Follow '
-                                      'applicable aircraft and approach procedures without imposing a universal '
-                                      'manoeuvre here.',
+                    'question': 'En approche ILS dans les nuages, le glide tombe en panne ; le localizer reste '
+                                'valide. Vous n’avez pas préparé d’approche au localizer seul, et elle n’est pas '
+                                'autorisée. Que faites-vous ?',
+                    'question_en': 'On an ILS approach in cloud, the glide path fails; the localizer remains '
+                                   'valid. You have not briefed a localizer-only approach, and it has not been '
+                                   'cleared. What do you do?',
+                    'options': ['Vous lisez les minima du localizer et vous poursuivez',
+                                'Vous poursuivez la descente, car le localizer est valide',
+                                'Vous interrompez l’approche selon la procédure publiée',
+                                'Vous gardez les minima ILS avec un taux de descente calculé'],
+                    'options_en': ['You read the localizer minima and continue',
+                                   'You continue the descent, because the localizer is valid',
+                                   'You discontinue the approach using the published procedure',
+                                   'You keep the ILS minima with a calculated rate of descent'],
+                    'correct_answer': 'Vous interrompez l’approche selon la procédure publiée',
+                    'explanation': 'Sans glide, l’ILS n’est plus complet : un taux calculé ne remplace pas le '
+                                   'guidage et les minima ILS ne s’appliquent plus. L’approche au localizer seul '
+                                   'a ses propres minima ; elle doit être publiée, préparée et autorisée, ce qui '
+                                   'n’est pas le cas ici. Vous interrompez donc l’approche et prévenez le '
+                                   'contrôle.',
+                    'explanation_en': 'Without the glide path, the ILS is no longer complete: a calculated rate '
+                                      'does not replace guidance and ILS minima no longer apply. A '
+                                      'localizer-only approach has its own minima; it must be published, briefed '
+                                      'and cleared, which is not the case here. You therefore discontinue the '
+                                      'approach and inform ATC.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',
@@ -676,35 +692,31 @@ def build():
                    {'concept_id': 'IR_062_002_C02',
                     'concept_title': 'Comprendre la géométrie',
                     'level': 3,
-                    'question': 'Au point P de l’annexe, une vérification géométrique donne 2 139 ft AMSL ; une '
-                                'contrainte publiée applicable à ce même point impose au moins 2 200 ft. Que '
-                                'faire de cette discordance dans la préparation ?',
-                    'question_en': 'At annex point P, a geometric check gives 2,139 ft AMSL; an applicable '
-                                   'published constraint at that same point requires at least 2,200 ft. How '
-                                   'should this discrepancy be handled during planning?',
-                    'options': ['Retenir le résultat géométrique car il est calculé précisément',
-                                'Retirer les 55 ft de hauteur au seuil de la contrainte publiée',
-                                'Limiter la contrainte à la phase précédant la capture du plan',
-                                'Conserver la contrainte et vérifier modèle, point et références'],
-                    'options_en': ['Use the geometric result because it is calculated precisely',
-                                   'Subtract the 55 ft threshold height from the published constraint',
-                                   'Limit the constraint to the phase before glide-path capture',
-                                   'Retain the constraint and check model, point and references'],
-                    'correct_answer': 'Conserver la contrainte et vérifier modèle, point et références',
-                    'explanation': 'La contrainte est donnée comme applicable au point P : conserver au moins 2 '
-                                   '200 ft et résoudre la discordance avant de valider le projet. La précision '
-                                   'du calcul ne lui donne pas priorité ; retrancher 55 ft confond hauteur '
-                                   'géométrique du profil et portée d’un minimum AMSL ; supposer la contrainte '
-                                   'levée après capture ajoute une exception absente du dossier. Vérifier point, '
-                                   'référence et hypothèses ; les données ne désignent pas à elles seules la '
-                                   'source de l’erreur.',
-                    'explanation_en': 'The constraint is stated to apply at P: retain at least 2,200 ft and '
-                                      'resolve the discrepancy before validating the plan. Calculation precision '
-                                      'gives it no priority; subtracting 55 ft confuses profile geometry with '
-                                      'the applicability of an AMSL minimum; assuming the constraint ends after '
-                                      'capture invents an exception absent from the dossier. Check point, '
-                                      'reference and assumptions; the inputs alone do not identify the source of '
-                                      'error.',
+                    'question': 'La carte impose au moins 2 200 ft AMSL au point P de l’annexe, plus que '
+                                'l’altitude calculée du plan à cet endroit. Que faites-vous en préparant '
+                                'l’approche ?',
+                    'question_en': 'The chart requires at least 2,200 ft AMSL at point P of the annex, more than '
+                                   'the calculated altitude of the path there. What do you do when preparing the '
+                                   'approach?',
+                    'options': ['Vous retenez l’altitude calculée, plus précise',
+                                'Vous retirez de ces 2 200 ft la hauteur au seuil',
+                                'Vous gardez 2 200 ft jusqu’à la capture du plan',
+                                'Vous gardez 2 200 ft et vérifiez d’où vient l’écart'],
+                    'options_en': ['You use the calculated altitude, which is more precise',
+                                   'You subtract the threshold height from these 2,200 ft',
+                                   'You keep 2,200 ft until the path is captured',
+                                   'You keep 2,200 ft and check where the difference comes from'],
+                    'correct_answer': 'Vous gardez 2 200 ft et vérifiez d’où vient l’écart',
+                    'explanation': 'Une altitude minimale publiée pour un point reste un minimum, même si votre '
+                                   'calcul donne moins : vous passez P à 2 200 ft ou plus. Vérifiez ensuite le '
+                                   'point, l’altitude de référence et les données du calcul. Un calcul précis ne '
+                                   'prime pas sur la carte, et rien ne dit que ce minimum disparaît à la capture '
+                                   'du plan.',
+                    'explanation_en': 'A minimum altitude published for a point remains a minimum, even if your '
+                                      'calculation gives less: you pass P at 2,200 ft or higher. Then check the '
+                                      'point, the altitude reference and the calculation inputs. A precise '
+                                      'calculation does not override the chart, and nothing says this minimum '
+                                      'disappears when the path is captured.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:062'],
                     'practice_format': 'mcq',

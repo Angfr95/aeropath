@@ -1,0 +1,1201 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_113",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Projections de Lambert et stéréographique polaire",
+    "chapter_title_en": "Lambert and polar stereographic projections",
+    "learning_objective": "Énoncer les propriétés des deux projections et y calculer changements de route, routes initiale et finale, constante du cône et parallèle d’origine.",
+    "learning_objective_en": "State the properties of the two projections and calculate track changes, initial and final tracks, constant of the cone and parallel of origin on them.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 65,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 13,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-113.svg",
+      "alt": "Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.",
+      "alt_en": "Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.",
+      "title": "Cylindre, cône, plan : une seule famille",
+      "title_en": "Cylinder, cone, plane: a single family",
+      "subtitle": "La constante du cône va de 0 à 1",
+      "subtitle_en": "The constant of the cone goes from 0 to 1"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_113_C01",
+      "title": "La projection stéréographique polaire",
+      "title_en": "The polar stereographic projection",
+      "content": "![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)\n\nAu-delà de 80° de latitude, ni la carte de Mercator ni la carte de Lambert ne conviennent. On pose alors un plan sur le pôle.\n\n### Construction\nLe plan est **tangent au pôle**. Chaque point du globe y est projeté depuis le **pôle opposé**. Le pôle est au centre de la carte :\n\n- les **méridiens** sont des droites qui partent du pôle dans toutes les directions, à leurs vrais intervalles angulaires ;\n- les **parallèles** sont des cercles entiers centrés sur le pôle, de plus en plus écartés quand on s’en éloigne.\n\n### Propriétés\n- **Conforme** : les angles sont exacts.\n- **Échelle exacte au pôle**, de plus en plus grande quand on s’en éloigne : environ + 1 % à 78° de latitude, + 3 % à 70°, + 7 % à 60°.\n- **Constante du cône 1** : deux méridiens font sur la carte un angle égal à leur différence de longitude. C’est la convergence terrestre au pôle, et à peu près celle des latitudes voisines.\n- **Grand cercle** : presque une droite près du pôle, exactement une droite s’il passe par le pôle ; sinon, une courbe très légère, creux tourné vers le pôle.\n- **Loxodromie** : une courbe, creux tourné vers le pôle. Un parallèle, cercle autour du pôle, en est l’exemple le plus simple.\n\n**À retenir**\n\n- Plan tangent au pôle, projection depuis le pôle opposé.\n- Méridiens en étoile, parallèles en cercles entiers, constante du cône 1.\n- Échelle exacte au pôle, plus grande ailleurs.",
+      "content_en": "![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)\n\nBeyond 80° of latitude, neither the Mercator nor the Lambert chart is suitable. A plane is then laid on the pole.\n\n### Construction\nThe plane is **tangent at the pole**. Each point of the globe is projected onto it from the **opposite pole**. The pole is at the centre of the chart:\n\n- the **meridians** are straight lines leaving the pole in all directions, at their true angular intervals;\n- the **parallels** are full circles centred on the pole, further and further apart with distance from it.\n\n### Properties\n- **Conformal**: angles are correct.\n- **Scale correct at the pole**, larger and larger away from it: about + 1 % at 78° of latitude, + 3 % at 70°, + 7 % at 60°.\n- **Constant of the cone 1**: two meridians make an angle on the chart equal to their difference of longitude. This is Earth convergence at the pole, and approximately that of nearby latitudes.\n- **Great circle**: almost a straight line near the pole, exactly a straight line if it passes over the pole; otherwise a very slight curve, hollow side towards the pole.\n- **Rhumb line**: a curve, hollow side towards the pole. A parallel, a circle around the pole, is the simplest example.\n\n**Key points**\n\n- Plane tangent at the pole, projected from the opposite pole.\n- Star-shaped meridians, parallels as full circles, constant of the cone 1.\n- Scale correct at the pole, larger elsewhere.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "title": "Routes sur une carte polaire et route grille",
+      "title_en": "Tracks on a polar chart and grid track",
+      "content": "Près du pôle, une ligne droite peut changer de route vraie de 1° par degré de longitude. D’où deux outils : le triangle et la grille.\n\n### Changement de route d’une droite\n**changement de route vraie = différence de longitude** (constante du cône 1)\n\nLe sens suit la règle habituelle : au nord, vers l’est, la route augmente ; une inversion d’hémisphère ou de sens inverse le signe.\n\n**Deux points de même latitude.** La droite forme avec les deux méridiens un triangle isocèle dont le sommet est le pôle. À mi-chemin, la route est exactement 090° ou 270°. La route initiale s’en écarte de la **moitié** de la différence de longitude, **vers le pôle**.\n\nExemple : de 82° N 020° W à 82° N 040° E. Différence 60°, moitié 30°. Route initiale 090 − 30 = 060° ; route finale 090 + 30 = 120°. Au sud, vers l’est, les deux valeurs s’échangent : départ 120°, arrivée 060°.\n\n### La route grille\nSuivre une route vraie qui change sans cesse est impraticable. La **grille** remplace les méridiens par des droites parallèles au méridien de Greenwich. Une droite de la carte garde alors **la même route grille** du début à la fin : on tient une direction constante au gyroscope.\n\n| Grille alignée sur Greenwich | Longitude E | Longitude W |\n|---|---|---|\n| Nord : grille = | vraie − longitude | vraie + longitude |\n| Sud : grille = | vraie + longitude | vraie − longitude |\n\n- Au nord, à 050° E, route vraie 170° : grille 170 − 50 = 120°.\n- Au sud, à 030° W, route grille 200° : vraie = 200 + 30 = 230°. On retourne la formule.\n\nPour passer de la grille au **magnétique**, on passe par le vrai, puis on applique la déclinaison. L’écart total entre le nord grille et le nord magnétique est la **grivation** ; les lignes qui joignent les points de même grivation sont les **isogrives**.\n\n**À retenir**\n\n- Droite sur carte polaire : la route change de toute la différence de longitude.\n- Même latitude : route initiale à une demi-différence de longitude de 090° ou 270°, vers le pôle.\n- Route grille constante ; le signe dépend de l’hémisphère.",
+      "content_en": "Near the pole, a straight line may change true track by 1° per degree of longitude. Hence two tools: the triangle and the grid.\n\n### Track change of a straight line\n**change of true track = difference of longitude** (constant of the cone 1)\n\nThe direction follows the usual rule: in the north, eastbound, the track increases; reversing the hemisphere or the direction reverses the sign.\n\n**Two points at the same latitude.** The straight line forms with the two meridians an isosceles triangle whose apex is the pole. Midway, the track is exactly 090° or 270°. The initial track differs from it by **half** the difference of longitude, **towards the pole**.\n\nExample: from 82° N 020° W to 82° N 040° E. Difference 60°, half 30°. Initial track 090 − 30 = 060°; final track 090 + 30 = 120°. In the south, eastbound, the two values are swapped: departure 120°, arrival 060°.\n\n### Grid track\nFollowing a true track that keeps changing is impractical. The **grid** replaces the meridians by straight lines parallel to the Greenwich meridian. A straight line on the chart then keeps **the same grid track** from beginning to end: a constant direction is held by gyroscope.\n\n| Grid aligned with Greenwich | Longitude E | Longitude W |\n|---|---|---|\n| North: grid = | true − longitude | true + longitude |\n| South: grid = | true + longitude | true − longitude |\n\n- In the north, at 050° E, true track 170°: grid 170 − 50 = 120°.\n- In the south, at 030° W, grid track 200°: true = 200 + 30 = 230°. The formula is turned round.\n\nTo go from grid to **magnetic**, go through true, then apply variation. The total difference between grid north and magnetic north is the **grivation**; lines joining points of equal grivation are **isogrivs**.\n\n**Key points**\n\n- Straight line on a polar chart: the track changes by the whole difference of longitude.\n- Same latitude: initial track half the difference of longitude from 090° or 270°, towards the pole.\n- Constant grid track; the sign depends on the hemisphere.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02"
+    },
+    {
+      "concept_id": "ATPL_061_113_C03",
+      "title": "La projection de Lambert : propriétés et échelle",
+      "title_en": "The Lambert projection: properties and scale",
+      "content": "C’est la carte de presque toute la navigation aux latitudes moyennes : angles justes, droite proche du grand cercle, échelle presque constante.\n\n### Construction\nUn **cône sécant** coupe le globe le long de deux parallèles, les **parallèles standard**. Entre eux, à peu près au milieu, se trouve le **parallèle d’origine**. Une fois le cône déroulé :\n\n- les **méridiens** sont des droites qui convergent vers le pôle, en général hors de la feuille ;\n- les **parallèles** sont des arcs de cercle, creux tourné vers le pôle ;\n- la **constante du cône** est comprise entre 0 et 1 : n = sin (parallèle d’origine).\n\n### L’échelle\n- **Exacte** (celle qui est imprimée) sur les deux parallèles standard.\n- **Un peu plus petite entre eux** : le cône y passe sous la surface. Elle est minimale au parallèle d’origine.\n- **Plus grande au-delà**, de plus en plus vite.\n\nEn partant du parallèle d’origine, l’échelle augmente donc des deux côtés. Entre les parallèles standard, l’écart avec l’échelle imprimée reste **inférieur à 1 %**. Exemple, parallèles standard 33° et 45° : − 0,5 % au milieu, + 1 % environ 4° au-delà.\n\n### Les lignes\n- **Grand cercle** : presque une droite. Au parallèle d’origine, on ne voit pas la différence ; ailleurs, creux très léger vers ce parallèle.\n- **Loxodromie** : courbe, creux tourné vers le **pôle**. Elle passe du côté de l’équateur par rapport à la droite.\n\n### Les trois cartes côte à côte\n\n| | Mercator directe | Lambert | Stéréographique polaire |\n|---|---|---|---|\n| Surface | cylindre | cône sécant | plan |\n| Méridiens | droites parallèles | droites convergentes | droites en étoile |\n| Parallèles | droites | arcs de cercle | cercles entiers |\n| Constante du cône | 0 | entre 0 et 1 | 1 |\n| Échelle exacte | à l’équateur | aux deux parallèles standard | au pôle |\n| Loxodromie | droite | courbe, creux vers le pôle | courbe, creux vers le pôle |\n| Grand cercle | courbe, creux vers l’équateur | presque une droite | presque une droite près du pôle |\n| Emploi | près de l’équateur | latitudes moyennes | au-delà de 80° environ |\n\nLes trois sont conformes.\n\n**À retenir**\n\n- Échelle exacte aux parallèles standard, plus petite entre eux, plus grande au-delà.\n- Droite = grand cercle, à très peu près ; loxodromie du côté de l’équateur.\n- n : 0 Mercator, 1 polaire, entre les deux Lambert.",
+      "content_en": "This is the chart of almost all navigation in middle latitudes: correct angles, a straight line close to the great circle, an almost constant scale.\n\n### Construction\nA **secant cone** cuts the globe along two parallels, the **standard parallels**. Between them, about midway, lies the **parallel of origin**. Once the cone is unrolled:\n\n- the **meridians** are straight lines converging towards the pole, generally off the sheet;\n- the **parallels** are arcs of circles, hollow side towards the pole;\n- the **constant of the cone** lies between 0 and 1: n = sin (parallel of origin).\n\n### The scale\n- **Correct** (as printed) on the two standard parallels.\n- **Slightly smaller between them**: the cone passes below the surface there. It is smallest at the parallel of origin.\n- **Larger outside them**, faster and faster.\n\nStarting from the parallel of origin, the scale therefore increases on both sides. Between the standard parallels, the difference from the printed scale remains **less than 1 %**. Example, standard parallels 33° and 45°: − 0.5 % in the middle, + 1 % about 4° outside.\n\n### The lines\n- **Great circle**: almost a straight line. At the parallel of origin the difference cannot be seen; elsewhere, very slightly hollow towards that parallel.\n- **Rhumb line**: a curve, hollow side towards the **pole**. It runs on the equator side of the straight line.\n\n### The three charts side by side\n\n| | Direct Mercator | Lambert | Polar stereographic |\n|---|---|---|---|\n| Surface | cylinder | secant cone | plane |\n| Meridians | parallel straight lines | converging straight lines | star-shaped straight lines |\n| Parallels | straight lines | arcs of circles | full circles |\n| Constant of the cone | 0 | between 0 and 1 | 1 |\n| Scale correct | at the equator | at the two standard parallels | at the pole |\n| Rhumb line | straight line | curve, hollow towards the pole | curve, hollow towards the pole |\n| Great circle | curve, hollow towards the equator | almost a straight line | almost a straight line near the pole |\n| Use | near the equator | middle latitudes | beyond about 80° |\n\nAll three are conformal.\n\n**Key points**\n\n- Scale correct at the standard parallels, smaller between them, larger outside.\n- Straight line = great circle, very nearly; rhumb line on the equator side.\n- n: 0 Mercator, 1 polar, Lambert in between.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.04.01",
+        "061.04.02.04.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.01, 061.04.02.04.03"
+    },
+    {
+      "concept_id": "ATPL_061_113_C04",
+      "title": "Le changement de route d’une droite sur la carte de Lambert",
+      "title_en": "Track change of a straight line on a Lambert chart",
+      "content": "Une droite tracée d’un bord à l’autre de la feuille n’a pas la même route vraie partout. L’écart se calcule en une ligne.\n\n### La formule\n**changement de route = différence de longitude × n**\n\nn est la constante du cône. Contrairement à la convergence terrestre, la latitude des points ne compte pas : seule compte celle du **parallèle d’origine**. Le sens ne change pas : au nord, vers l’est, la route augmente ; au nord, vers l’ouest, elle diminue ; au sud, c’est l’inverse.\n\nExemple au nord, n = 0,6 : une droite coupe le méridien 005° W au 100°. Au méridien 020° E, 25° plus à l’est : 100 + 25 × 0,6 = 115°.\n\nExemple au sud, parallèle d’origine 30° S (n = 0,5) : une droite coupe 060° W au 250°. Au méridien 080° W, 20° plus à l’ouest : la route augmente, 250 + 20 × 0,5 = 260°.\n\n### Retrouver la longitude\nOn connaît les routes aux deux points et n :\n\n**différence de longitude = changement de route / n**\n\nExemple au nord : une droite part au 040° de 010° E, avec un parallèle d’origine 45° N (n = 0,707). Où sa route vaut-elle 054° ? Changement 14°, 14 / 0,707 = 19,8°. La route augmente, donc l’avion va vers l’est : 010° E + 19,8° = 029,8° E.\n\nLe résultat est toujours plus grand que le changement de route, car n est inférieur à 1.\n\n**À retenir**\n\n- Changement de route = longitude × n, avec le parallèle d’origine et non la latitude moyenne.\n- Longitude = changement de route / n.",
+      "content_en": "A straight line drawn from one edge of the sheet to the other does not have the same true track everywhere. The difference is calculated in one line.\n\n### The formula\n**change of track = difference of longitude × n**\n\nn is the constant of the cone. Unlike Earth convergence, the latitude of the points does not matter: only that of the **parallel of origin** counts. The direction is unchanged: in the north, eastbound, the track increases; in the north, westbound, it decreases; in the south, the opposite.\n\nExample in the north, n = 0.6: a straight line cuts meridian 005° W on 100°. At meridian 020° E, 25° further east: 100 + 25 × 0.6 = 115°.\n\nExample in the south, parallel of origin 30° S (n = 0.5): a straight line cuts 060° W on 250°. At meridian 080° W, 20° further west: the track increases, 250 + 20 × 0.5 = 260°.\n\n### Finding the longitude\nThe tracks at both points and n are known:\n\n**difference of longitude = change of track / n**\n\nExample in the north: a straight line leaves 010° E on 040°, with a parallel of origin of 45° N (n = 0.707). Where is its track 054°? Change 14°, 14 / 0.707 = 19.8°. The track increases, so the aircraft is going east: 010° E + 19.8° = 029.8° E.\n\nThe result is always greater than the change of track, because n is less than 1.\n\n**Key points**\n\n- Change of track = longitude × n, with the parallel of origin and not the mean latitude.\n- Longitude = change of track / n.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.04.02",
+        "061.04.02.04.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.02, 061.04.02.04.07"
+    },
+    {
+      "concept_id": "ATPL_061_113_C05",
+      "title": "Trouver la constante du cône et le parallèle d’origine",
+      "title_en": "Finding the constant of the cone and the parallel of origin",
+      "content": "Quand la légende ne les donne pas, la carte elle-même les révèle.\n\n### Trois chemins\n1. **La légende** donne parfois n, ou les parallèles standard. Le parallèle d’origine est alors très proche de leur **moyenne**. Exemple : 33° et 45° donnent 39°, n = sin 39° = 0,63.\n2. **Une mesure sur la feuille** : l’angle entre deux méridiens divisé par leur différence de longitude. Exemple : deux méridiens séparés de 15° font un angle de 10,5°. n = 10,5 / 15 = 0,70, et le parallèle d’origine est à l’arc sinus de 0,70, soit 44,4°.\n3. **Deux routes d’une même droite** : leur différence est la convergence de la carte. Exemple : 280° à 030° E et 262° à 000° : 18° pour 30° de longitude, n = 0,60, parallèle d’origine 36,9°.\n\n**n = convergence de la carte / différence de longitude**, puis **parallèle d’origine = arc sinus de n**\n\n### Mesurer un angle sans rapporteur\nSi un méridien est vertical et que l’autre s’en rapproche de 2,5 cm pour 10 cm de hauteur, la tangente de leur angle est 2,5 / 10 = 0,25, donc l’angle vaut 14°.\n\n### Les pièges\n- La **latitude moyenne des deux points** n’est pas le parallèle d’origine : elle ne sert qu’à la convergence terrestre.\n- Ne divisez pas la convergence par 2 : l’angle de conversion n’intervient pas ici.\n- n = sinus, pas cosinus. Vérification : plus le parallèle d’origine est près du pôle, plus n est proche de 1.\n\n**À retenir**\n\n- n = convergence de la carte / différence de longitude.\n- Parallèle d’origine = arc sinus de n, environ au milieu des parallèles standard.",
+      "content_en": "When the legend does not give them, the chart itself reveals them.\n\n### Three ways\n1. **The legend** sometimes gives n, or the standard parallels. The parallel of origin is then very close to their **average**. Example: 33° and 45° give 39°, n = sin 39° = 0.63.\n2. **A measurement on the sheet**: the angle between two meridians divided by their difference of longitude. Example: two meridians 15° apart make an angle of 10.5°. n = 10.5 / 15 = 0.70, and the parallel of origin is the arc sine of 0.70, that is 44.4°.\n3. **Two tracks of the same straight line**: their difference is the chart convergence. Example: 280° at 030° E and 262° at 000°: 18° for 30° of longitude, n = 0.60, parallel of origin 36.9°.\n\n**n = chart convergence / difference of longitude**, then **parallel of origin = arc sine of n**\n\n### Measuring an angle without a protractor\nIf one meridian is vertical and the other gets closer to it by 2.5 cm for 10 cm of height, the tangent of their angle is 2.5 / 10 = 0.25, so the angle is 14°.\n\n### The traps\n- The **mean latitude of the two points** is not the parallel of origin: it is only used for Earth convergence.\n- Do not divide the convergence by 2: the conversion angle plays no part here.\n- n = sine, not cosine. Check: the closer the parallel of origin is to the pole, the closer n is to 1.\n\n**Key points**\n\n- n = chart convergence / difference of longitude.\n- Parallel of origin = arc sine of n, about midway between the standard parallels.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.04.05",
+        "061.04.02.04.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.05, 061.04.02.04.06"
+    },
+    {
+      "concept_id": "ATPL_061_113_C06",
+      "title": "Route initiale, route finale et loxodromie entre deux positions",
+      "title_en": "Initial track, final track and rhumb line between two positions",
+      "content": "Deux positions suffisent pour prévoir ce que le rapporteur lira au départ, au milieu et à l’arrivée.\n\n### La règle du milieu\nSur une carte de Lambert, la route vraie d’une droite varie régulièrement. **À mi-parcours, elle est égale à la loxodromie.** Aux deux bouts, elle s’en écarte de la moitié de la convergence de la carte :\n\n**route initiale ou finale = loxodromie ± 1/2 × différence de longitude × n**\n\nAu départ, la droite est du côté du **pôle** ; à l’arrivée, de l’autre côté.\n\n### Trouver la loxodromie depuis les coordonnées\n1. Différence de latitude en minutes : c’est la distance nord-sud en NM.\n2. Différence de longitude en minutes × cos (latitude moyenne) : c’est la distance est-ouest en NM.\n3. Tangente de l’angle avec le nord ou le sud = est-ouest / nord-sud.\n\nSi les deux latitudes sont égales, la loxodromie est 090° ou 270°, sans calcul.\n\n### Exemple complet\nDe 38° N 020° E à 42° N 005° E, parallèle d’origine 40° N (n = 0,643).\n\n1. Nord-sud : 4° = 240 NM. Est-ouest : 900′ × cos 40° = 689 NM, vers l’ouest.\n2. 689 / 240 = 2,87, soit 71° depuis le nord vers l’ouest. Loxodromie : 360 − 71 = 289°.\n3. Demi-convergence : 1/2 × 15 × 0,643 = 5°.\n4. Nord, vers l’ouest : départ vers le pôle, 289 + 5 = 294° ; arrivée 289 − 5 = 284°.\n\n### Le retour\nLa loxodromie du retour est l’inverse exact. La route initiale du retour est l’inverse de la route **finale** de l’aller : ici 284 − 180 = 104°.\n\n**À retenir**\n\n- Route au milieu = loxodromie = moyenne des routes initiale et finale.\n- Demi-convergence de part et d’autre, départ du côté du pôle.",
+      "content_en": "Two positions are enough to predict what the protractor will read at departure, midway and on arrival.\n\n### The midpoint rule\nOn a Lambert chart, the true track of a straight line varies regularly. **Midway, it equals the rhumb-line track.** At both ends, it differs from it by half the chart convergence:\n\n**initial or final track = rhumb line ± 1/2 × difference of longitude × n**\n\nAt departure, the straight line is on the side of the **pole**; on arrival, on the other side.\n\n### Finding the rhumb line from the coordinates\n1. Difference of latitude in minutes: this is the north-south distance in NM.\n2. Difference of longitude in minutes × cos (mean latitude): this is the east-west distance in NM.\n3. Tangent of the angle from north or south = east-west / north-south.\n\nIf the two latitudes are equal, the rhumb line is 090° or 270°, without calculation.\n\n### Complete example\nFrom 38° N 020° E to 42° N 005° E, parallel of origin 40° N (n = 0.643).\n\n1. North-south: 4° = 240 NM. East-west: 900′ × cos 40° = 689 NM, westwards.\n2. 689 / 240 = 2.87, that is 71° from north towards west. Rhumb line: 360 − 71 = 289°.\n3. Half the convergence: 1/2 × 15 × 0.643 = 5°.\n4. North, westbound: departure towards the pole, 289 + 5 = 294°; arrival 289 − 5 = 284°.\n\n### The return flight\nThe return rhumb line is the exact reciprocal. The initial track of the return is the reciprocal of the **final** outbound track: here 284 − 180 = 104°.\n\n**Key points**\n\n- Track at the midpoint = rhumb line = average of the initial and final tracks.\n- Half the convergence either side, departure on the side of the pole.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.04.02.04.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_113_C01",
+      "concept_title": "La projection stéréographique polaire",
+      "level": 1,
+      "question": "La projection stéréographique polaire s’obtient en projetant le globe :",
+      "question_en": "The polar stereographic projection is obtained by projecting the globe:",
+      "options": [
+        "depuis le centre de la Terre, sur un cylindre tangent à l’équateur",
+        "depuis le pôle opposé, sur un plan tangent au pôle représenté",
+        "depuis le centre de la Terre, sur un plan tangent au pôle représenté",
+        "depuis le pôle opposé, sur un cône sécant selon deux parallèles"
+      ],
+      "options_en": [
+        "from the centre of the Earth, onto a cylinder tangent at the equator",
+        "from the opposite pole, onto a plane tangent at the pole shown",
+        "from the centre of the Earth, onto a plane tangent at the pole shown",
+        "from the opposite pole, onto a cone secant along two parallels"
+      ],
+      "correct_answer": "depuis le pôle opposé, sur un plan tangent au pôle représenté",
+      "explanation": "Le plan touche le globe au pôle, et le point de vue est le pôle opposé : c’est ce choix qui rend la carte conforme. Projeter depuis le centre de la Terre donne la projection gnomonique, où les grands cercles sont des droites mais où les angles ne sont pas conservés. Un cône sécant selon deux parallèles est celui de Lambert, un cylindre tangent à l’équateur celui de Mercator.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The plane touches the globe at the pole, and the viewpoint is the opposite pole: this choice makes the chart conformal. Projecting from the centre of the Earth gives the gnomonic projection, on which great circles are straight lines but angles are not preserved. A cone secant along two parallels is that of Lambert, a cylinder tangent at the equator that of Mercator.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C01",
+      "concept_title": "La projection stéréographique polaire",
+      "level": 2,
+      "question": "Sur une carte stéréographique polaire, comment l’échelle varie-t-elle, et de quel côté une loxodromie autre qu’un méridien a-t-elle son creux ?",
+      "question_en": "On a polar stereographic chart, how does the scale vary, and towards which side is a rhumb line other than a meridian hollow?",
+      "options": [
+        "Elle est la même partout ; creux vers l’équateur",
+        "Elle est la plus grande au pôle ; creux vers le pôle",
+        "Elle est la plus petite au pôle ; creux vers l’équateur",
+        "Elle est la plus petite au pôle ; creux vers le pôle"
+      ],
+      "options_en": [
+        "It is the same everywhere; hollow towards the equator",
+        "It is largest at the pole; hollow towards the pole",
+        "It is smallest at the pole; hollow towards the equator",
+        "It is smallest at the pole; hollow towards the pole"
+      ],
+      "correct_answer": "Elle est la plus petite au pôle ; creux vers le pôle",
+      "explanation": "Le plan touche le globe au pôle : l’échelle y est exacte, puis elle augmente avec la distance, de 3 % environ à 70° et de 7 % à 60°. Elle est donc minimale au pôle. Une loxodromie coupe des méridiens en étoile sous un angle constant : elle tourne autour du pôle, creux vers lui, comme un parallèle. Le creux vers l’équateur est celui du grand cercle sur une carte de Mercator.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The plane touches the globe at the pole: the scale is correct there, then increases with distance, by about 3 % at 70° and 7 % at 60°. It is therefore smallest at the pole. A rhumb line cuts star-shaped meridians at a constant angle: it turns around the pole, hollow towards it, like a parallel. The hollow towards the equator is that of the great circle on a Mercator chart.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 3,
+      "question": "Sur une carte stéréographique polaire, une droite relie 75° S 120° E à 75° S 160° W, par le plus court chemin. Quelle est sa route vraie au départ ?",
+      "question_en": "On a polar stereographic chart, a straight line joins 75° S 120° E to 75° S 160° W, by the shortest way. What is its true track at departure?",
+      "options": [
+        "170°",
+        "090°",
+        "050°",
+        "130°"
+      ],
+      "options_en": [
+        "170°",
+        "090°",
+        "050°",
+        "130°"
+      ],
+      "correct_answer": "130°",
+      "explanation": "De 120° E à 160° W, on franchit l’antiméridien vers l’est : 60 + 20 = 80° de longitude. À mi-chemin, la route est 090°. Au départ, la droite s’en écarte de 40° du côté du pôle, donc vers le sud : 130°. Employer le signe de l’hémisphère nord donne 050°, qui est ici la route à l’arrivée. Prendre toute la différence de longitude donne 170°. Le 090° est la route du parallèle.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "From 120° E to 160° W, the anti-meridian is crossed eastwards: 60 + 20 = 80° of longitude. Midway, the track is 090°. At departure, the straight line differs from it by 40° on the side of the pole, hence southwards: 130°. Using the northern hemisphere sign gives 050°, which here is the track on arrival. Taking the whole difference of longitude gives 170°. 090° is the track of the parallel.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "90+0.5*(60+20)",
+        "value": 130,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 2,
+      "question": "Sur une carte stéréographique polaire de l’hémisphère nord, une droite coupe le méridien 030° E avec une route vraie de 100°. Quelle est sa route vraie au méridien 100° E ?",
+      "question_en": "On a polar stereographic chart of the northern hemisphere, a straight line cuts meridian 030° E on a true track of 100°. What is its true track at meridian 100° E?",
+      "options": [
+        "030°",
+        "170°",
+        "100°",
+        "135°"
+      ],
+      "options_en": [
+        "030°",
+        "170°",
+        "100°",
+        "135°"
+      ],
+      "correct_answer": "170°",
+      "explanation": "La constante du cône vaut 1 : la route change de toute la différence de longitude, 70°. Au nord, vers l’est, elle augmente : 100 + 70 = 170°. N’ajouter que la moitié donne 135°, comme si l’on cherchait la route au milieu. Retrancher donne 030°. Garder 100° supposerait des méridiens parallèles, comme sur une carte de Mercator.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The constant of the cone is 1: the track changes by the whole difference of longitude, 70°. In the north, eastbound, it increases: 100 + 70 = 170°. Adding only half gives 135°, as if looking for the track at the midpoint. Subtracting gives 030°. Keeping 100° would imply parallel meridians, as on a Mercator chart.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "100+(100-30)",
+        "value": 170,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 1,
+      "question": "Pourquoi emploie-t-on une route grille plutôt qu’une route vraie pour suivre une droite sur une carte polaire ?",
+      "question_en": "Why is a grid track used rather than a true track to follow a straight line on a polar chart?",
+      "options": [
+        "La droite garde une route grille constante, alors que sa route vraie change à chaque méridien",
+        "La grille supprime la déclinaison magnétique, qui varie vite d’un méridien à l’autre",
+        "La droite garde une route vraie constante, alors que sa route grille change à chaque méridien",
+        "La grille corrige l’échelle, qui augmente vite quand on s’éloigne du pôle"
+      ],
+      "options_en": [
+        "The line keeps a constant grid track, whereas its true track changes at each meridian",
+        "The grid removes magnetic variation, which changes fast from one meridian to the next",
+        "The line keeps a constant true track, whereas its grid track changes at each meridian",
+        "The grid corrects the scale, which increases fast away from the pole"
+      ],
+      "correct_answer": "La droite garde une route grille constante, alors que sa route vraie change à chaque méridien",
+      "explanation": "Les lignes de la grille sont parallèles : une droite les coupe toutes sous le même angle. Les méridiens, eux, convergent si vite que la route vraie change de 1° par degré de longitude. La déclinaison existe toujours : il faut encore l’appliquer pour passer du vrai au magnétique. La grille est tracée sur la carte et n’en modifie pas l’échelle.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The grid lines are parallel: a straight line cuts them all at the same angle. The meridians converge so fast that the true track changes by 1° per degree of longitude. Magnetic variation still exists: it must still be applied to go from true to magnetic. The grid is drawn on the chart and does not change its scale.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 2,
+      "question": "Dans l’Arctique, à 070° W, un avion suit une route vraie de 230°. La grille de sa carte stéréographique polaire est alignée sur le méridien de Greenwich. Quelle est sa route grille ?",
+      "question_en": "In the Arctic, at 070° W, an aircraft follows a true track of 230°. The grid of its polar stereographic chart is aligned with the Greenwich meridian. What is its grid track?",
+      "options": [
+        "265°",
+        "230°",
+        "300°",
+        "160°"
+      ],
+      "options_en": [
+        "265°",
+        "230°",
+        "300°",
+        "160°"
+      ],
+      "correct_answer": "300°",
+      "explanation": "Au nord, avec une longitude ouest : grille = vraie + longitude = 230 + 70 = 300°. Retrancher la longitude, règle des longitudes est ou de l’hémisphère sud, donne 160°. N’ajouter que la moitié, comme pour un angle de conversion, donne 265°. Les routes vraie et grille ne sont égales que sur le méridien de Greenwich.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "In the north, with a west longitude: grid = true + longitude = 230 + 70 = 300°. Subtracting the longitude, the rule for east longitudes or for the southern hemisphere, gives 160°. Adding only half, as for a conversion angle, gives 265°. The true and grid tracks are equal only on the Greenwich meridian.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "230+70",
+        "value": 300,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 3,
+      "question": "Au-dessus de l’Antarctique, un avion suit une route grille de 040°, la grille étant alignée sur le méridien de Greenwich. Quelle est sa route vraie lorsqu’il franchit le méridien 110° E ?",
+      "question_en": "Over Antarctica, an aircraft follows a grid track of 040°, the grid being aligned with the Greenwich meridian. What is its true track when it crosses meridian 110° E?",
+      "options": [
+        "290°",
+        "150°",
+        "345°",
+        "040°"
+      ],
+      "options_en": [
+        "290°",
+        "150°",
+        "345°",
+        "040°"
+      ],
+      "correct_answer": "290°",
+      "explanation": "Au sud, avec une longitude est : grille = vraie + longitude. Donc vraie = 40 − 110 = −70, soit 290°. Appliquer la règle de l’hémisphère nord, vraie = grille + longitude, donne 150°. Ne retrancher que la moitié de la longitude donne 345°. Garder 040° revient à confondre nord grille et nord vrai, ce qui n’est juste que sur le méridien de Greenwich.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "In the south, with an east longitude: grid = true + longitude. So true = 40 − 110 = −70, that is 290°. Applying the northern hemisphere rule, true = grid + longitude, gives 150°. Subtracting only half the longitude gives 345°. Keeping 040° confuses grid north with true north, which is right only on the Greenwich meridian.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "40-110+360",
+        "value": 290,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C02",
+      "concept_title": "Routes sur une carte polaire et route grille",
+      "level": 3,
+      "question": "Dans l’Arctique, à 095° W, un avion suit une route grille de 355°, la grille étant alignée sur le méridien de Greenwich. La déclinaison locale est de 30° W. Quelle est sa route magnétique ?",
+      "question_en": "In the Arctic, at 095° W, an aircraft follows a grid track of 355°, the grid being aligned with the Greenwich meridian. The local variation is 30° W. What is its magnetic track?",
+      "options": [
+        "120°",
+        "230°",
+        "060°",
+        "290°"
+      ],
+      "options_en": [
+        "120°",
+        "230°",
+        "060°",
+        "290°"
+      ],
+      "correct_answer": "290°",
+      "explanation": "Au nord, longitude ouest : grille = vraie + longitude, donc vraie = 355 − 95 = 260°. Déclinaison ouest : magnétique = 260 + 30 = 290°. Retrancher la déclinaison donne 230°. Ajouter la longitude au lieu de la retrancher donne une route vraie de 090°, puis 120°, ou 060° si l’on se trompe aussi sur la déclinaison.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "In the north, west longitude: grid = true + longitude, so true = 355 − 95 = 260°. West variation: magnetic = 260 + 30 = 290°. Subtracting the variation gives 230°. Adding the longitude instead of subtracting it gives a true track of 090°, then 120°, or 060° if the variation is also applied the wrong way.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "355-95+30",
+        "value": 290,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C03",
+      "concept_title": "La projection de Lambert : propriétés et échelle",
+      "level": 1,
+      "question": "Sur une carte de Lambert, comment l’échelle se compare-t-elle à l’échelle imprimée ?",
+      "question_en": "On a Lambert chart, how does the scale compare with the printed scale?",
+      "options": [
+        "Égale entre les parallèles standard, plus grande au-delà",
+        "Plus petite entre les parallèles standard, plus grande au-delà",
+        "Plus grande entre les parallèles standard, plus petite au-delà",
+        "Plus petite entre les parallèles standard, égale au-delà"
+      ],
+      "options_en": [
+        "Equal between the standard parallels, larger outside them",
+        "Smaller between the standard parallels, larger outside them",
+        "Larger between the standard parallels, smaller outside them",
+        "Smaller between the standard parallels, equal outside them"
+      ],
+      "correct_answer": "Plus petite entre les parallèles standard, plus grande au-delà",
+      "explanation": "Le cône coupe le globe aux deux parallèles standard, où l’échelle est exacte. Entre eux, il passe sous la surface : les longueurs sont un peu contractées, de moins de 1 %. Au-delà, il passe au-dessus : elles sont étirées de plus en plus. L’échelle n’est donc constante ni entre les parallèles standard ni à l’extérieur.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The cone cuts the globe at the two standard parallels, where the scale is correct. Between them it passes below the surface: lengths are slightly contracted, by less than 1 %. Outside them it passes above: they are stretched more and more. The scale is therefore constant neither between the standard parallels nor outside them.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C03",
+      "concept_title": "La projection de Lambert : propriétés et échelle",
+      "level": 2,
+      "question": "Une carte de Lambert au 1/1 000 000 a pour parallèles standard 37° N et 43° N. Quelle valeur l’échelle peut-elle avoir au parallèle d’origine, vers 40° N ?",
+      "question_en": "A 1:1 000 000 Lambert chart has standard parallels at 37° N and 43° N. What value can the scale have at the parallel of origin, near 40° N?",
+      "options": [
+        "1/1 001 400",
+        "1/998 600",
+        "1/900 000",
+        "1/1 100 000"
+      ],
+      "options_en": [
+        "1:1,001,400",
+        "1:998,600",
+        "1:900,000",
+        "1:1,100,000"
+      ],
+      "correct_answer": "1/1 001 400",
+      "explanation": "Entre les parallèles standard, l’échelle est un peu plus petite que l’échelle imprimée, de moins de 1 %. Plus petite veut dire que le dénominateur est plus grand : 1 001 400 convient. La valeur 998 600 serait une échelle plus grande, comme au-delà des parallèles standard. Les valeurs 1 100 000 et 900 000 s’écartent de 10 %, bien trop pour cette carte.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Between the standard parallels, the scale is slightly smaller than the printed scale, by less than 1 %. Smaller means that the denominator is larger: 1,001,400 fits. The value 998,600 would be a larger scale, as outside the standard parallels. The values 1,100,000 and 900,000 differ by 10 %, far too much for this chart.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C03",
+      "concept_title": "La projection de Lambert : propriétés et échelle",
+      "level": 2,
+      "question": "Sur une carte de Lambert de l’hémisphère sud, une droite et une loxodromie relient deux points de même latitude. Comment la loxodromie apparaît-elle ?",
+      "question_en": "On a Lambert chart of the southern hemisphere, a straight line and a rhumb line join two points at the same latitude. How does the rhumb line appear?",
+      "options": [
+        "Au sud de la droite, creux vers l’équateur",
+        "Confondue avec la droite, sans courbure",
+        "Au nord de la droite, creux vers le pôle Sud",
+        "Au nord de la droite, creux vers l’équateur"
+      ],
+      "options_en": [
+        "South of the straight line, hollow towards the equator",
+        "Coinciding with the straight line, without curvature",
+        "North of the straight line, hollow towards the South Pole",
+        "North of the straight line, hollow towards the equator"
+      ],
+      "correct_answer": "Au nord de la droite, creux vers le pôle Sud",
+      "explanation": "Entre deux points de même latitude, la loxodromie est le parallèle : un arc de cercle centré sur le pôle Sud, donc creux vers lui. La droite, proche du grand cercle, coupe au plus court du côté du pôle ; la loxodromie passe donc au nord d’elle, du côté de l’équateur. Une courbe au sud de la droite serait plus près du pôle que le grand cercle. La loxodromie n’est une droite que sur une carte de Mercator.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Between two points at the same latitude, the rhumb line is the parallel: an arc of a circle centred on the South Pole, hence hollow towards it. The straight line, close to the great circle, takes the shorter way on the side of the pole; the rhumb line therefore runs north of it, on the equator side. A curve south of the straight line would be closer to the pole than the great circle. The rhumb line is straight only on a Mercator chart.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C03",
+      "concept_title": "La projection de Lambert : propriétés et échelle",
+      "level": 2,
+      "question": "Quelle propriété les cartes de Mercator directe, de Lambert et stéréographique polaire ont-elles en commun ?",
+      "question_en": "Which property do the direct Mercator, Lambert and polar stereographic charts have in common?",
+      "options": [
+        "Les parallèles y sont représentés par des arcs de cercle",
+        "Les loxodromies y sont représentées par des droites",
+        "Les méridiens y coupent les parallèles à angle droit",
+        "Les méridiens y sont des droites qui convergent"
+      ],
+      "options_en": [
+        "Parallels are represented by arcs of circles",
+        "Rhumb lines are represented by straight lines",
+        "The meridians cut the parallels at right angles",
+        "The meridians are converging straight lines"
+      ],
+      "correct_answer": "Les méridiens y coupent les parallèles à angle droit",
+      "explanation": "Les trois projections sont conformes : elles gardent les angles, donc le quadrillage à angle droit du globe. Les méridiens convergent sur les cartes de Lambert et stéréographique, mais ils sont parallèles sur celle de Mercator. Les loxodromies ne sont toutes des droites que sur la carte de Mercator. Les parallèles y sont des droites, alors qu’ils sont courbes sur les deux autres.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "All three projections are conformal: they preserve angles, hence the right-angled graticule of the globe. The meridians converge on the Lambert and stereographic charts, but they are parallel on the Mercator. Rhumb lines are all straight only on the Mercator chart. Parallels are straight there, whereas they are curved on the other two.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.01",
+        "061.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.01, 061.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_113_C04",
+      "concept_title": "Le changement de route d’une droite sur la carte de Lambert",
+      "level": 2,
+      "question": "La constante du cône d’une carte de Lambert de l’hémisphère nord est 0,70. Une droite coupe le méridien 010° E avec une route vraie de 290°. Quelle est sa route vraie au méridien 030° W ?",
+      "question_en": "The constant of the cone of a Lambert chart of the northern hemisphere is 0.70. A straight line cuts meridian 010° E on a true track of 290°. What is its true track at meridian 030° W?",
+      "options": [
+        "276°",
+        "250°",
+        "318°",
+        "262°"
+      ],
+      "options_en": [
+        "276°",
+        "250°",
+        "318°",
+        "262°"
+      ],
+      "correct_answer": "262°",
+      "explanation": "Différence de longitude : 10 + 30 = 40°. Changement de route : 40 × 0,70 = 28°. Au nord, vers l’ouest, la route diminue : 290 − 28 = 262°. Oublier la constante du cône donne 250°, comme sur une carte polaire. Prendre la moitié de la convergence donne 276°, la route au milieu. L’ajouter donne 318°.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Difference of longitude: 10 + 30 = 40°. Change of track: 40 × 0.70 = 28°. In the north, westbound, the track decreases: 290 − 28 = 262°. Forgetting the constant of the cone gives 250°, as on a polar chart. Taking half the convergence gives 276°, the track at the midpoint. Adding it gives 318°.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "290-40*0.7",
+        "value": 262,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C04",
+      "concept_title": "Le changement de route d’une droite sur la carte de Lambert",
+      "level": 3,
+      "question": "Le parallèle d’origine d’une carte de Lambert est 38° S. Une droite coupe le méridien 140° E avec une route vraie de 075°. Quelle est sa route vraie au méridien 165° E ?",
+      "question_en": "The parallel of origin of a Lambert chart is 38° S. A straight line cuts meridian 140° E on a true track of 075°. What is its true track at meridian 165° E?",
+      "options": [
+        "050°",
+        "060°",
+        "067°",
+        "090°"
+      ],
+      "options_en": [
+        "050°",
+        "060°",
+        "067°",
+        "090°"
+      ],
+      "correct_answer": "060°",
+      "explanation": "Constante du cône : sin 38° = 0,616. Changement de route : 25 × 0,616 = 15°. Au sud, vers l’est, la route diminue : 75 − 15 = 060°. Ajouter, comme au nord, donne 090°. Prendre la moitié donne 067°, la route au milieu. Oublier la constante du cône donne 050°.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Constant of the cone: sin 38° = 0.616. Change of track: 25 × 0.616 = 15°. In the south, eastbound, the track decreases: 75 − 15 = 060°. Adding, as in the north, gives 090°. Taking half gives 067°, the track at the midpoint. Forgetting the constant of the cone gives 050°.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "75-25*sin(radians(38))",
+        "value": 60,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C04",
+      "concept_title": "Le changement de route d’une droite sur la carte de Lambert",
+      "level": 3,
+      "question": "Le parallèle d’origine d’une carte de Lambert est 52° N. Une droite coupe le méridien 008° W avec une route vraie de 062°. À quelle longitude sa route vraie est-elle de 080° ?",
+      "question_en": "The parallel of origin of a Lambert chart is 52° N. A straight line cuts meridian 008° W on a true track of 062°. At which longitude is its true track 080°?",
+      "options": [
+        "006° E",
+        "010° E",
+        "015° E",
+        "021° E"
+      ],
+      "options_en": [
+        "006° E",
+        "010° E",
+        "015° E",
+        "021° E"
+      ],
+      "correct_answer": "015° E",
+      "explanation": "Changement de route : 80 − 62 = 18°. Constante du cône : sin 52° = 0,788. Différence de longitude : 18 / 0,788 = 22,8°, vers l’est puisque la route augmente au nord : de 008° W, on arrive à 014,8° E. Oublier la constante donne 010° E. Multiplier au lieu de diviser donne 14,2° et 006° E. Employer le cosinus donne 29,2° et 021° E.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Change of track: 80 − 62 = 18°. Constant of the cone: sin 52° = 0.788. Difference of longitude: 18 / 0.788 = 22.8°, eastwards since the track increases in the north: from 008° W, this leads to 014.8° E. Forgetting the constant gives 010° E. Multiplying instead of dividing gives 14.2° and 006° E. Using the cosine gives 29.2° and 021° E.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(80-62)/sin(radians(52))-8",
+        "value": 15,
+        "tol": 0.4
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C05",
+      "concept_title": "Trouver la constante du cône et le parallèle d’origine",
+      "level": 3,
+      "question": "Sur une carte de Lambert, une droite relie 42° N 012° W à 48° N 016° E. Elle part au 062° vrai et arrive au 084° vrai. Le parallèle d’origine de la carte est proche de :",
+      "question_en": "On a Lambert chart, a straight line joins 42° N 012° W to 48° N 016° E. It leaves on 062° true and arrives on 084° true. The parallel of origin of the chart is close to:",
+      "options": [
+        "52° N",
+        "45° N",
+        "23° N",
+        "38° N"
+      ],
+      "options_en": [
+        "52° N",
+        "45° N",
+        "23° N",
+        "38° N"
+      ],
+      "correct_answer": "52° N",
+      "explanation": "Convergence de la carte : 84 − 62 = 22°. Différence de longitude : 12 + 16 = 28°. Constante du cône : 22 / 28 = 0,786, dont l’arc sinus est 52°. La latitude moyenne des points, 45°, n’entre pas dans le calcul : elle sert à la convergence terrestre. L’arc cosinus donne 38°. Diviser la convergence par 2 donne 23°.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Chart convergence: 84 − 62 = 22°. Difference of longitude: 12 + 16 = 28°. Constant of the cone: 22 / 28 = 0.786, whose arc sine is 52°. The mean latitude of the points, 45°, does not enter the calculation: it is used for Earth convergence. The arc cosine gives 38°. Dividing the convergence by 2 gives 23°.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(asin((84-62)/28))",
+        "value": 52,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C05",
+      "concept_title": "Trouver la constante du cône et le parallèle d’origine",
+      "level": 2,
+      "question": "L’extrait de carte de Lambert en annexe est gradué en centimètres. Les deux droites sont les méridiens 010° E et 030° E. Quel est le parallèle d’origine de la carte ?\n\n![Annexe : extrait de carte de Lambert avec deux méridiens et un parallèle](/illustrations/quiz-pro-061-113-f1.svg)",
+      "question_en": "The Lambert chart extract in the appendix is graduated in centimetres. The two straight lines are the meridians 010° E and 030° E. What is the parallel of origin of the chart?\n\n![Appendix: Lambert chart extract with two meridians and one parallel](/illustrations/en/quiz-pro-061-113-f1.svg)",
+      "options": [
+        "33° N",
+        "25° N",
+        "57° N",
+        "17° N"
+      ],
+      "options_en": [
+        "33° N",
+        "25° N",
+        "57° N",
+        "17° N"
+      ],
+      "correct_answer": "57° N",
+      "explanation": "Le méridien 030° E se rapproche de l’autre de 3 cm, de 13 à 10, pour 10 cm de hauteur : tangente 0,3, angle 16,7°. Constante du cône : 16,7 / 20 = 0,835, dont l’arc sinus est 57°. L’arc cosinus donne 33°. Prendre la moitié de l’angle donne 25°. S’arrêter à l’angle entre les méridiens donne 17°, qui est la convergence et non une latitude.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Meridian 030° E gets closer to the other by 3 cm, from 13 to 10, for 10 cm of height: tangent 0.3, angle 16.7°. Constant of the cone: 16.7 / 20 = 0.835, whose arc sine is 57°. The arc cosine gives 33°. Taking half the angle gives 25°. Stopping at the angle between the meridians gives 17°, which is the convergence and not a latitude.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(asin(degrees(atan(0.3))/20))",
+        "value": 57,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C06",
+      "concept_title": "Route initiale, route finale et loxodromie entre deux positions",
+      "level": 3,
+      "question": "Une carte de Lambert a son parallèle d’origine à 50° N. Une droite y relie 46° N 008° W à 54° N 018° E. Quelle est sa route vraie au départ ?",
+      "question_en": "A Lambert chart has its parallel of origin at 50° N. A straight line on it joins 46° N 008° W to 54° N 018° E. What is its true track at departure?",
+      "options": [
+        "054°",
+        "064°",
+        "044°",
+        "074°"
+      ],
+      "options_en": [
+        "054°",
+        "064°",
+        "044°",
+        "074°"
+      ],
+      "correct_answer": "054°",
+      "explanation": "Vers le nord : 8° = 480 NM. Vers l’est : 26 × 60 × cos 50° = 1 003 NM. Tangente 1 003 / 480 = 2,09 : loxodromie 064°. Demi-convergence : 1/2 × 26 × 0,766 = 10°. Au nord, le départ est du côté du pôle : 64 − 10 = 054°. S’arrêter à 064° donne la route au milieu, l’ajouter donne 074°, la route à l’arrivée. Retrancher toute la convergence donne 044°.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Northwards: 8° = 480 NM. Eastwards: 26 × 60 × cos 50° = 1,003 NM. Tangent 1,003 / 480 = 2.09: rhumb line 064°. Half the convergence: 1/2 × 26 × 0.766 = 10°. In the north, the departure is on the side of the pole: 64 − 10 = 054°. Stopping at 064° gives the track at the midpoint, adding gives 074°, the track on arrival. Subtracting the whole convergence gives 044°.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.04",
+        "061.04.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.04, 061.04.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(atan2(26*60*cos(radians(50)),480))-0.5*26*sin(radians(50))",
+        "value": 54,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C06",
+      "concept_title": "Route initiale, route finale et loxodromie entre deux positions",
+      "level": 2,
+      "question": "Le parallèle d’origine d’une carte de Lambert est 40° S. Une droite y relie 40° S 100° E à 40° S 070° E. Quelle est sa route vraie au départ ?",
+      "question_en": "The parallel of origin of a Lambert chart is 40° S. A straight line on it joins 40° S 100° E to 40° S 070° E. What is its true track at departure?",
+      "options": [
+        "280°",
+        "289°",
+        "251°",
+        "260°"
+      ],
+      "options_en": [
+        "280°",
+        "289°",
+        "251°",
+        "260°"
+      ],
+      "correct_answer": "260°",
+      "explanation": "Même latitude, vers l’ouest : la loxodromie est 270°. Convergence de la carte : 30 × sin 40° = 19,3° ; la moitié est 9,6°. Dans l’hémisphère sud, la droite part du côté du pôle Sud, donc un peu au sud de l’ouest : 270 − 10 = 260°. Se tromper de côté donne 280°, la route à l’arrivée. Prendre toute la convergence donne 251°, ou 289° avec le mauvais signe.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "Same latitude, westbound: the rhumb line is 270°. Chart convergence: 30 × sin 40° = 19.3°; half is 9.6°. In the southern hemisphere, the straight line starts on the side of the South Pole, hence slightly south of west: 270 − 10 = 260°. Choosing the wrong side gives 280°, the track on arrival. Taking the whole convergence gives 251°, or 289° with the wrong sign.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "270-0.5*30*sin(radians(40))",
+        "value": 260,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_113_C06",
+      "concept_title": "Route initiale, route finale et loxodromie entre deux positions",
+      "level": 2,
+      "question": "Sur une carte de Lambert, la droite de A vers B a une route vraie de 048° en A et de 066° en B. Quelle est la route vraie de la loxodromie de B vers A ?",
+      "question_en": "On a Lambert chart, the straight line from A to B has a true track of 048° at A and 066° at B. What is the true track of the rhumb line from B to A?",
+      "options": [
+        "057°",
+        "237°",
+        "246°",
+        "066°"
+      ],
+      "options_en": [
+        "057°",
+        "237°",
+        "246°",
+        "066°"
+      ],
+      "correct_answer": "237°",
+      "explanation": "La loxodromie de A vers B est la moyenne des routes aux deux bouts : (48 + 66) / 2 = 057°. Au retour, on ajoute 180° : 237°. S’arrêter à 057° donne l’aller. Inverser 066° donne 246°, route de la droite au départ de B. Garder 066° prend sa route à l’arrivée en B, sans moyenne ni inversion.\n\n![Trois globes portant un cylindre, un cône sécant et un plan posé sur le pôle, avec sous chacun le quadrillage de la carte obtenue.](/illustrations/pro-061-113.svg)",
+      "explanation_en": "The rhumb line from A to B is the average of the tracks at both ends: (48 + 66) / 2 = 057°. For the return, 180° is added: 237°. Stopping at 057° gives the outbound track. Reversing 066° gives 246°, the track of the straight line leaving B. Keeping 066° takes its track on arrival at B, without averaging or reversing.\n\n![Three globes carrying a cylinder, a secant cone and a plane laid on the pole, with the graticule of the resulting chart beneath each.](/illustrations/en/pro-061-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.04.02.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.04.02.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(48+66)/2+180",
+        "value": 237,
+        "tol": 0.1
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-113-f1.svg",
+      "alt": "Annexe : extrait de carte de Lambert avec deux méridiens et un parallèle",
+      "alt_en": "Appendix: Lambert chart extract with two meridians and one parallel",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Largeur sur la carte (cm)",
+          "label_en": "Width on the chart (cm)",
+          "min": 0,
+          "max": 14,
+          "step": 1
+        },
+        "y": {
+          "label": "Hauteur (cm)",
+          "label_en": "Height (cm)",
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "010° E",
+            "label_en": "010° E",
+            "pts": [
+              [
+                1.0,
+                0
+              ],
+              [
+                1.0,
+                1
+              ],
+              [
+                1.0,
+                2
+              ],
+              [
+                1.0,
+                3
+              ],
+              [
+                1.0,
+                4
+              ],
+              [
+                1.0,
+                5
+              ],
+              [
+                1.0,
+                6
+              ],
+              [
+                1.0,
+                7
+              ],
+              [
+                1.0,
+                8
+              ],
+              [
+                1.0,
+                9
+              ],
+              [
+                1.0,
+                10
+              ]
+            ]
+          },
+          {
+            "label": "030° E",
+            "label_en": "030° E",
+            "pts": [
+              [
+                13.0,
+                0
+              ],
+              [
+                12.7,
+                1
+              ],
+              [
+                12.4,
+                2
+              ],
+              [
+                12.1,
+                3
+              ],
+              [
+                11.8,
+                4
+              ],
+              [
+                11.5,
+                5
+              ],
+              [
+                11.2,
+                6
+              ],
+              [
+                10.9,
+                7
+              ],
+              [
+                10.6,
+                8
+              ],
+              [
+                10.3,
+                9
+              ],
+              [
+                10.0,
+                10
+              ]
+            ]
+          },
+          {
+            "label": "Un parallèle",
+            "label_en": "A parallel",
+            "pts": [
+              [
+                0,
+                2.01
+              ],
+              [
+                1,
+                2.0
+              ],
+              [
+                2,
+                2.01
+              ],
+              [
+                3,
+                2.05
+              ],
+              [
+                4,
+                2.12
+              ],
+              [
+                5,
+                2.21
+              ],
+              [
+                6,
+                2.33
+              ],
+              [
+                7,
+                2.48
+              ],
+              [
+                8,
+                2.65
+              ],
+              [
+                9,
+                2.85
+              ],
+              [
+                10,
+                3.08
+              ],
+              [
+                11,
+                3.34
+              ],
+              [
+                12,
+                3.63
+              ],
+              [
+                13,
+                3.94
+              ],
+              [
+                14,
+                4.29
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

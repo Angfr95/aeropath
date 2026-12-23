@@ -1,0 +1,871 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_105",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Anémomètre : corrections, pannes et vitesse douteuse",
+    "chapter_title_en": "Airspeed indicator: corrections, failures and unreliable airspeed",
+    "learning_objective": "Passer de la vitesse indiquée à la vitesse propre, prévoir l’effet d’un blocage ou d’une fuite, et voler en sécurité quand la vitesse affichée est douteuse.",
+    "learning_objective_en": "Convert indicated airspeed to true airspeed, predict the effect of a blockage or a leak, and fly safely when the displayed airspeed is unreliable.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 5,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-105.svg",
+      "alt": "Coupe d’un anémomètre relié au tube de Pitot et à la prise statique",
+      "alt_en": "Section of an airspeed indicator connected to the pitot tube and the static port",
+      "title": "Un écart de pression devient une vitesse",
+      "title_en": "A pressure difference becomes a speed",
+      "subtitle": "Pt dans la capsule, Ps dans le boîtier",
+      "subtitle_en": "Pt in the capsule, Ps in the case"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_105_C01",
+      "title": "Principe, unités et affichages",
+      "title_en": "Principle, units and displays",
+      "content": "![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)\n\nL’**anémomètre** (ASI) affiche une vitesse, mais il mesure un écart de pression. Toutes ses erreurs viennent de là.\n\n### Les unités\n- 1 **nœud** (kt) = 1 mille marin par heure = **1,852 km/h** = **1,15 mph**.\n- 1 mille terrestre par heure (mph) = 1,609 km/h = 0,87 kt.\n\nExemple : 90 kt = 90 × 1,852 ≈ 167 km/h, ou 90 × 1,15 ≈ 104 mph. Les nombres vont toujours dans cet ordre : kt, puis mph, puis km/h.\n\n### Le mécanisme\nLa **pression totale** (Pt), captée par le tube de Pitot, arrive dans une **capsule**. La **pression statique** (Ps) remplit le **boîtier** étanche. La capsule se dilate sous l’effet de l’écart Pt − Ps, c’est-à-dire de la **pression dynamique**, et entraîne l’aiguille. La pression statique agit des deux côtés de la paroi et s’annule.\n\nLa pression dynamique vaut ½ × masse volumique × vitesse au carré. L’instrument est gradué pour la masse volumique de l’**atmosphère type au niveau de la mer**. Il ne donne donc la vitesse propre que dans ces conditions. Ailleurs, il affiche la **vitesse indiquée** (Vi, IAS) : elle renseigne sur les efforts aérodynamiques, donc sur la portance et le décrochage.\n\nConséquence du carré : doubler la vitesse multiplie l’écart de pression par 4. Vers 100 kt, il n’est que de 16 hPa environ ; à faible vitesse, l’instrument manque de précision.\n\n### Les affichages\n- **Aiguille sur cadran rond** : on voit d’un coup d’œil la valeur, la tendance et les arcs de couleur.\n- **Échelle verticale** : bandeau à gauche de l’écran principal, avec valeur en chiffres, flèche de tendance et limites en couleur.\n- **Valeur en chiffres**, au collimateur tête haute (HUD) : très précise, mais elle montre moins bien la tendance.\n\n**À retenir**\n\n- 1 kt = 1,852 km/h = 1,15 mph.\n- Pression totale dans la capsule, pression statique dans le boîtier.\n- Gradué pour l’air type au niveau de la mer.",
+      "content_en": "![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)\n\nThe **airspeed indicator** (ASI) displays a speed, but it measures a pressure difference. All its errors stem from this.\n\n### Units\n- 1 **knot** (kt) = 1 nautical mile per hour = **1.852 km/h** = **1.15 mph**.\n- 1 statute mile per hour (mph) = 1.609 km/h = 0.87 kt.\n\nExample: 90 kt = 90 × 1.852 ≈ 167 km/h, or 90 × 1.15 ≈ 104 mph. The numbers always go in this order: kt, then mph, then km/h.\n\n### The mechanism\n**Total pressure** (Pt), sensed by the pitot tube, enters a **capsule**. **Static pressure** (Ps) fills the airtight **case**. The capsule expands under the difference Pt − Ps, that is **dynamic pressure**, and drives the pointer. Static pressure acts on both sides of the wall and cancels out.\n\nDynamic pressure is ½ × density × speed squared. The instrument is graduated for the density of the **standard atmosphere at sea level**. It therefore gives true airspeed only in those conditions. Elsewhere, it shows **indicated airspeed** (IAS): this tells you about aerodynamic forces, hence about lift and the stall.\n\nConsequence of the square: doubling the speed multiplies the pressure difference by 4. Around 100 kt, it is only about 16 hPa; at low speed, the instrument lacks accuracy.\n\n### The displays\n- **Pointer on a round dial**: the value, the trend and the coloured arcs are seen at a glance.\n- **Vertical scale**: tape on the left of the primary display, with a digital value, a trend arrow and coloured limits.\n- **Digital value**, on the head-up display (HUD): very precise, but it shows the trend less well.\n\n**Key points**\n\n- 1 kt = 1.852 km/h = 1.15 mph.\n- Total pressure in the capsule, static pressure in the case.\n- Graduated for standard air at sea level.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.06.01.01",
+        "022.02.06.01.03",
+        "022.02.06.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.01, 022.02.06.01.03, 022.02.06.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_105_C02",
+      "title": "De la vitesse indiquée à la vitesse propre",
+      "title_en": "From indicated to true airspeed",
+      "content": "On corrige les erreurs dans l’ordre. Chaque étape donne une vitesse qui porte un nom.\n\n### La chaîne\n\n| On part de | On corrige | On obtient |\n|---|---|---|\n| Vitesse indiquée (Vi, IAS) | instrument et position | Vitesse conventionnelle (Vc, CAS) |\n| Vitesse conventionnelle | compressibilité | Équivalent de vitesse (EV, EAS) |\n| Équivalent de vitesse | densité | Vitesse propre (Vp, TAS) |\n\n- **Erreurs du circuit Pitot et statique, dont l’erreur de position** : la pression captée est faussée par l’écoulement. À considérer surtout à basse vitesse, en forte incidence, volets ou train sortis.\n- **Erreur d’instrument** : fabrication et frottement, propre à chaque appareil, à toutes les vitesses.\n- **Erreur de compressibilité** : à grande vitesse, l’air se comprime dans le tube et la pression monte trop. L’instrument surindique, la correction se **retranche** toujours. Elle est négligeable sur un avion lent et bas ; on en tient compte au-delà d’environ 300 kt de vitesse propre, et d’autant plus que l’avion est haut.\n- **Erreur de densité** : l’air d’altitude est moins dense, il faut aller plus vite pour créer la même pression. Elle compte dès qu’on s’éloigne du niveau de la mer. Règle : la vitesse propre dépasse la vitesse conventionnelle d’environ **2 % par 1 000 ft**.\n\nEn croisière haute et rapide, l’ordre est donc : EAS, puis CAS, puis TAS, de la plus faible à la plus forte.\n\n### Lire une table de correction\nLe manuel de vol donne la correction de position. Vérifiez trois points : le sens (à ajouter à la vitesse lue, ou l’inverse), la ligne (volets, train) et la colonne (vitesse).\n\n| Correction à ajouter à la Vi | 70 kt | 90 kt | 110 kt |\n|---|---|---|---|\n| Volets rentrés | +3 | +1 | 0 |\n| Pleins volets | +6 | +4 | +2 |\n\nExemple : pleins volets, 90 kt lus, à 3 000 ft. Vc = 90 + 4 = 94 kt. Vp ≈ 94 × 1,06 ≈ 100 kt. Entre deux colonnes, on interpole : à 80 kt, +5.\nDans l’autre sens, pour voler à une vitesse conventionnelle donnée, on **retranche** la correction.\n\n**À retenir**\n\n- IAS, CAS, EAS, TAS : instrument et position, puis compressibilité, puis densité.\n- La compressibilité se retranche ; la densité augmente la vitesse.\n- Table : sens, configuration, vitesse.",
+      "content_en": "Errors are corrected in order. Each step gives a speed that has a name.\n\n### The chain\n\n| Start from | Correct for | Obtain |\n|---|---|---|\n| Indicated airspeed (IAS) | instrument and position | Calibrated airspeed (CAS) |\n| Calibrated airspeed | compressibility | Equivalent airspeed (EAS) |\n| Equivalent airspeed | density | True airspeed (TAS) |\n\n- **Pitot/static system errors, including position error**: the sensed pressure is distorted by the airflow. To be considered mainly at low speed, at high angle of attack, with flaps or gear extended.\n- **Instrument error**: manufacture and friction, specific to each instrument, at all speeds.\n- **Compressibility error**: at high speed, the air is compressed in the tube and the pressure rises too much. The instrument over-reads, the correction is always **subtracted**. It is negligible on a slow, low-flying aeroplane; it is taken into account above about 300 kt true airspeed, and all the more so as the aeroplane is high.\n- **Density error**: air at altitude is less dense, so you must go faster to create the same pressure. It matters as soon as you leave sea level. Rule: true airspeed exceeds calibrated airspeed by about **2 % per 1,000 ft**.\n\nIn a high, fast cruise, the order is therefore: EAS, then CAS, then TAS, from lowest to highest.\n\n### Reading a correction table\nThe flight manual gives the position correction. Check three points: the direction (to be added to the speed read, or the reverse), the row (flaps, gear) and the column (speed).\n\n| Correction to add to IAS | 70 kt | 90 kt | 110 kt |\n|---|---|---|---|\n| Flaps up | +3 | +1 | 0 |\n| Full flaps | +6 | +4 | +2 |\n\nExample: full flaps, 90 kt read, at 3,000 ft. CAS = 90 + 4 = 94 kt. TAS ≈ 94 × 1.06 ≈ 100 kt. Between two columns, interpolate: at 80 kt, +5.\nIn the other direction, to fly a given calibrated airspeed, the correction is **subtracted**.\n\n**Key points**\n\n- IAS, CAS, EAS, TAS: instrument and position, then compressibility, then density.\n- Compressibility is subtracted; density increases the speed.\n- Table: direction, configuration, speed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.06.01.02",
+        "022.02.06.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.02, 022.02.06.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_105_C03",
+      "title": "Les repères de couleur (CPL et ATPL)",
+      "title_en": "The colour markings (CPL and ATPL)",
+      "content": "Les couleurs disent sans calcul ce que la vitesse lue permet. Cette notion est au programme du CPL et de l’ATPL.\n\n### Les arcs et les traits\n- **Arc blanc** : plage d’utilisation des volets, de VS0 (décrochage, configuration d’atterrissage) à VFE (vitesse maximale volets sortis).\n- **Arc vert** : plage normale, de VS1 (décrochage, configuration lisse) à VNO (vitesse maximale de croisière).\n- **Arc jaune** : plage de prudence, de VNO à VNE. On n’y vole qu’en **air calme**, sans braquage brusque des gouvernes.\n- **Trait rouge** : **VNE**, à ne jamais dépasser.\n- **Trait bleu**, sur les bimoteurs légers à pistons : vitesse de **meilleur taux de montée avec un moteur arrêté**. À ne pas confondre avec le trait rouge du bas, qui marque la vitesse minimale de contrôle.\n\n### L’aiguille rayée\nUn avion de transport n’a pas de VNE fixe, mais une vitesse et un Mach maximaux en exploitation : **VMO et MMO**. Ils sont montrés par une aiguille ou un bandeau rayé rouge et blanc (barber’s pole), qui **se déplace** :\n- en bas, la limite est VMO, une vitesse indiquée ;\n- plus haut, c’est MMO qui limite. Un même nombre de Mach correspond à une vitesse indiquée de plus en plus faible quand on monte : le repère **descend**.\n\n### Exemple\nVFE 90, VNO 130, VNE 160 kt. À 140 kt, l’avion est dans l’arc jaune : une turbulence est annoncée, on revient sous 130 kt avant d’y entrer. Pour sortir les volets, il faut être sous 90 kt.\n\n**À retenir**\n\n- Blanc : volets. Vert : normal. Jaune : air calme.\n- Bleu : meilleur taux de montée, un moteur arrêté.\n- L’aiguille rayée baisse en altitude, car la limite devient un Mach.",
+      "content_en": "The colours tell, without calculation, what the speed read allows. This topic is in the CPL and ATPL syllabus.\n\n### Arcs and lines\n- **White arc**: flap operating range, from VS0 (stall, landing configuration) to VFE (maximum speed with flaps extended).\n- **Green arc**: normal range, from VS1 (stall, clean configuration) to VNO (maximum cruising speed).\n- **Yellow arc**: caution range, from VNO to VNE. Fly in it only in **smooth air**, without abrupt control inputs.\n- **Red line**: **VNE**, never to be exceeded.\n- **Blue line**, on light piston twins: speed for **best rate of climb with one engine out**. Not to be confused with the lower red line, which marks the minimum control speed.\n\n### The striped pointer\nA transport aeroplane has no fixed VNE, but a maximum operating speed and Mach number: **VMO and MMO**. They are shown by a red and white striped pointer or tape (barber’s pole), which **moves**:\n- low down, the limit is VMO, an indicated airspeed;\n- higher up, MMO is limiting. The same Mach number corresponds to a lower and lower indicated airspeed as you climb: the pointer **moves down**.\n\n### Example\nVFE 90, VNO 130, VNE 160 kt. At 140 kt, the aeroplane is in the yellow arc: turbulence is reported ahead, so you return below 130 kt before entering it. To extend the flaps, you must be below 90 kt.\n\n**Key points**\n\n- White: flaps. Green: normal. Yellow: smooth air.\n- Blue: best rate of climb, one engine out.\n- The striped pointer moves down with altitude, because the limit becomes a Mach number.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.06.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_105_C04",
+      "title": "Blocages et fuites",
+      "title_en": "Blockages and leaks",
+      "content": "Un anémomètre dont une conduite est bouchée peut sembler normal en palier, puis tromper le pilote dès que l’avion change de niveau.\n\n### La méthode\nÉcrivez l’écart Pt − Ps, repérez la pression restée emprisonnée, puis suivez l’autre.\n\n| Panne | En montée | En descente |\n|---|---|---|\n| Prise statique bouchée | sous-indique | surindique |\n| Pitot et drain bouchés | surindique | sous-indique |\n| Pitot bouché, drain libre | tombe vers zéro | tombe vers zéro |\n\n- **Statique bouchée** : le boîtier garde une pression trop forte quand on monte, l’écart diminue. En palier, au niveau du blocage, l’indication reste juste.\n- **Pitot et drain bouchés** : la pression totale est emprisonnée et la statique baisse en montée, l’écart augmente. L’anémomètre se comporte comme un altimètre. En palier, il ne réagit plus à la vitesse.\n- **Pitot bouché, drain libre** : la capsule se vide par le drain jusqu’à la pression ambiante, l’écart devient nul.\n\n### Les fuites\n- **Conduite totale**, avion non pressurisé : la pression de la capsule tombe vers celle de la cabine. L’anémomètre **sous-indique** ; l’altimètre et le variomètre ne sont pas touchés.\n- **Conduite statique**, avion pressurisé : la forte pression de la cabine entre dans le boîtier, il **sous-indique**. Avion non pressurisé : il surindique légèrement.\n\n### Exemple chiffré\nStatique bouchée ; l’avion descend et la pression extérieure augmente de 20 hPa. Sa vitesse réelle donne 30 hPa d’écart. La pression totale a augmenté de 20 hPa, mais le boîtier non : l’instrument reçoit 30 + 20 = 50 hPa et affiche la vitesse correspondante, trop forte.\n\n### Le piège du pilote automatique\nEn montée, en maintien de vitesse indiquée, avec Pitot et drain bouchés : la vitesse lue augmente. Le pilote automatique **cabre** pour la réduire, la vitesse réelle chute et l’avion approche du décrochage, alors que l’instrument annonce une survitesse.\n\n**À retenir**\n\n- Statique bouchée, monter fait sous-indiquer ; Pitot et drain bouchés, monter fait surindiquer.\n- Fuite de la conduite totale : sous-indication.",
+      "content_en": "An airspeed indicator with a blocked line may look normal in level flight, then mislead the pilot as soon as the aeroplane changes level.\n\n### The method\nWrite the difference Pt − Ps, identify the pressure that has remained trapped, then follow the other one.\n\n| Failure | In a climb | In a descent |\n|---|---|---|\n| Static port blocked | under-reads | over-reads |\n| Pitot and drain blocked | over-reads | under-reads |\n| Pitot blocked, drain clear | falls towards zero | falls towards zero |\n\n- **Static blocked**: the case keeps too high a pressure as you climb, the difference decreases. In level flight, at the level of the blockage, the indication remains correct.\n- **Pitot and drain blocked**: total pressure is trapped and static pressure falls in a climb, the difference increases. The airspeed indicator behaves like an altimeter. In level flight, it no longer reacts to speed.\n- **Pitot blocked, drain clear**: the capsule empties through the drain down to ambient pressure, the difference becomes nil.\n\n### Leaks\n- **Total pressure line**, unpressurised aeroplane: the pressure in the capsule falls towards that of the cabin. The airspeed indicator **under-reads**; the altimeter and the vertical speed indicator are not affected.\n- **Static line**, pressurised aeroplane: the high cabin pressure enters the case, it **under-reads**. Unpressurised aeroplane: it over-reads slightly.\n\n### Worked example\nStatic blocked; the aeroplane descends and the outside pressure rises by 20 hPa. Its real speed gives a difference of 30 hPa. Total pressure has risen by 20 hPa, but the case has not: the instrument receives 30 + 20 = 50 hPa and displays the corresponding speed, which is too high.\n\n### The autopilot trap\nIn a climb, in indicated airspeed hold, with pitot and drain blocked: the speed read increases. The autopilot **pitches up** to reduce it, the real speed drops and the aeroplane approaches the stall, while the instrument announces an overspeed.\n\n**Key points**\n\n- Static blocked, climbing causes under-reading; pitot and drain blocked, climbing causes over-reading.\n- Leak in the total pressure line: under-reading.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.06.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.08"
+    },
+    {
+      "concept_id": "ATPL_022_105_C05",
+      "title": "Vitesse douteuse : reconnaître et agir",
+      "title_en": "Unreliable airspeed: recognise and act",
+      "content": "On parle de **vitesse douteuse** (unreliable airspeed) quand la vitesse affichée ne peut plus être crue, sur un ou plusieurs indicateurs. Givrage, eau, insectes, adhésif oublié et calculateur en panne en sont les causes habituelles.\n\n### Les signes\n- Les anémomètres du commandant, du copilote et du secours **diffèrent**.\n- L’avion se comporte de façon **inattendue** : commandes molles, taux de montée anormal.\n- **Tremblements** (buffeting), alors que la vitesse lue paraît normale.\n- **Alarmes** contradictoires : décrochage et survitesse ensemble, ou pilote automatique qui se déconnecte.\n- L’**assiette** et la poussée ne correspondent pas à la vitesse lue.\n\nUn écart entre vitesse indiquée et vitesse propre en altitude est, lui, normal.\n\n### Que faire\n1. **Couper les automatismes** qui utilisent la vitesse : pilote automatique, directeur de vol, automanette.\n2. Afficher une **assiette** et une **poussée** connues, données par la table du manuel pour la masse, le niveau et la configuration. L’avion prend alors la vitesse prévue, sans anémomètre.\n3. Une fois stable, chercher quel indicateur est juste, vérifier le réchauffage, changer de source si l’une est bonne.\n\nL’assiette et la poussée priment. Suivre une vitesse fausse, en cabrant contre une fausse survitesse, mène au décrochage.\n\n### Les aides\n- Le **bruit de l’air** sur la cabine : il croît avec la vitesse. Un bruit qui faiblit quand la vitesse lue augmente dénonce l’instrument.\n- La **vitesse sol du GPS** : indépendante des prises. Mais elle contient le **vent**, et c’est une vitesse vraie : pour estimer la vitesse indiquée, on retire le vent, puis l’effet de densité. Le vent réel est rarement bien connu : c’est un ordre de grandeur, pas un remplacement.\n\nExemple : 8 000 ft, vitesse sol 212 kt, vent arrière 20 kt. Vp = 192 kt ; avec 2 % par 1 000 ft, Vi ≈ 192 ÷ 1,16 ≈ 166 kt.\n\n**À retenir**\n\n- Comparer les indicateurs, l’assiette, la poussée et les alarmes.\n- Automatismes coupés, assiette et poussée de la table.\n- Vitesse GPS : retirer le vent, puis la densité.",
+      "content_en": "**Unreliable airspeed** means that the displayed speed can no longer be trusted, on one or more indicators. Icing, water, insects, forgotten adhesive tape and a failed computer are the usual causes.\n\n### The signs\n- The captain’s, co-pilot’s and standby airspeed indicators **differ**.\n- The aeroplane behaves in an **unexpected** way: soft controls, abnormal rate of climb.\n- **Buffeting**, although the speed read seems normal.\n- Contradictory **warnings**: stall and overspeed together, or the autopilot disconnecting.\n- **Attitude** and thrust do not match the speed read.\n\nA difference between indicated and true airspeed at altitude, on the other hand, is normal.\n\n### What to do\n1. **Disconnect the automatic systems** that use airspeed: autopilot, flight director, autothrottle.\n2. Set a known **attitude** and **thrust**, given by the table in the manual for the mass, level and configuration. The aeroplane then takes up the expected speed, without an airspeed indicator.\n3. Once stable, find out which indicator is right, check the heating, change source if one is good.\n\nAttitude and thrust come first. Following a false speed, by pitching up against a false overspeed, leads to the stall.\n\n### The aids\n- The **noise of the air** on the cabin: it grows with speed. A noise that fades while the speed read increases exposes the instrument.\n- The **GPS ground speed**: independent of the pressure sources. But it includes the **wind**, and it is a true speed: to estimate indicated airspeed, remove the wind, then the density effect. The actual wind is rarely well known: this is an order of magnitude, not a replacement.\n\nExample: 8,000 ft, ground speed 212 kt, tailwind 20 kt. TAS = 192 kt; with 2 % per 1,000 ft, IAS ≈ 192 ÷ 1.16 ≈ 166 kt.\n\n**Key points**\n\n- Compare indicators, attitude, thrust and warnings.\n- Automatic systems off, attitude and thrust from the table.\n- GPS speed: remove the wind, then the density effect.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.06.01.09",
+        "022.02.06.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.09, 022.02.06.01.10"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_105_C01",
+      "concept_title": "Principe, unités et affichages",
+      "level": 1,
+      "question": "Le manuel d’un avion ancien donne une vitesse maximale volets sortis de 240 km/h. Sur un anémomètre gradué en nœuds, cette limite se lit à environ :",
+      "question_en": "The manual of an old aeroplane gives a maximum flaps extended speed of 240 km/h. On an airspeed indicator graduated in knots, this limit is read at about:",
+      "options": [
+        "149 kt",
+        "209 kt",
+        "130 kt",
+        "444 kt"
+      ],
+      "options_en": [
+        "149 kt",
+        "209 kt",
+        "130 kt",
+        "444 kt"
+      ],
+      "correct_answer": "130 kt",
+      "explanation": "Un nœud vaut 1,852 km/h : 240 ÷ 1,852 ≈ 130 kt. Diviser par 1,609 donne 149, mais ce sont des milles terrestres par heure. Diviser par 1,15 traite les km/h comme des mph et donne 209. Multiplier au lieu de diviser donne 444. À vitesse égale, le nombre de nœuds est toujours le plus petit.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "One knot is 1.852 km/h: 240 ÷ 1.852 ≈ 130 kt. Dividing by 1.609 gives 149, but these are statute miles per hour. Dividing by 1.15 treats km/h as mph and gives 209. Multiplying instead of dividing gives 444. For the same speed, the number of knots is always the smallest.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "240/1.852",
+        "value": 130,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_105_C01",
+      "concept_title": "Principe, unités et affichages",
+      "level": 1,
+      "question": "Comment les pressions sont-elles appliquées dans un anémomètre à capsule ?",
+      "question_en": "How are the pressures applied in a capsule-type airspeed indicator?",
+      "options": [
+        "pression totale dans la capsule, vide presque complet dans le boîtier",
+        "pression totale dans la capsule, pression statique dans le boîtier",
+        "vide presque complet dans la capsule, pression statique dans le boîtier",
+        "pression statique dans la capsule, pression totale dans le boîtier"
+      ],
+      "options_en": [
+        "total pressure in the capsule, near vacuum in the case",
+        "total pressure in the capsule, static pressure in the case",
+        "near vacuum in the capsule, static pressure in the case",
+        "static pressure in the capsule, total pressure in the case"
+      ],
+      "correct_answer": "pression totale dans la capsule, pression statique dans le boîtier",
+      "explanation": "La capsule reçoit la pression totale et le boîtier la pression statique : la capsule se dilate selon leur différence, la pression dynamique. Un boîtier vide ferait mesurer la pression totale entière, et l’aiguille bougerait avec l’altitude. Une capsule presque vide dans un boîtier relié à la prise statique décrit un altimètre. Inverser les deux pressions ferait se contracter la capsule quand la vitesse augmente.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The capsule receives total pressure and the case static pressure: the capsule expands according to their difference, dynamic pressure. An empty case would make the instrument measure the whole total pressure, and the pointer would move with altitude. A nearly empty capsule in a case connected to the static port describes an altimeter. Swapping the two pressures would make the capsule contract as speed increases.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C02",
+      "concept_title": "De la vitesse indiquée à la vitesse propre",
+      "level": 2,
+      "question": "Un avion léger vole à 90 kt près du niveau de la mer, dans l’atmosphère type. Un biréacteur vole au FL 350 à 280 kt indiqués. Quelles erreurs de l’anémomètre, négligeables pour le premier, doivent être corrigées pour connaître la vitesse propre du second ?",
+      "question_en": "A light aeroplane flies at 90 kt near sea level, in the standard atmosphere. A twin-jet flies at FL 350 at 280 kt indicated. Which airspeed indicator errors, negligible for the first, must be corrected to know the true airspeed of the second?",
+      "options": [
+        "les erreurs d’instrument et de densité",
+        "les erreurs de compressibilité et de position",
+        "les erreurs de compressibilité et de densité",
+        "les erreurs d’instrument et de position"
+      ],
+      "options_en": [
+        "instrument and density errors",
+        "compressibility and position errors",
+        "compressibility and density errors",
+        "instrument and position errors"
+      ],
+      "correct_answer": "les erreurs de compressibilité et de densité",
+      "explanation": "La compressibilité ne compte qu’à grande vitesse propre, et l’erreur de densité disparaît quand l’air a la masse volumique type du niveau de la mer : les deux sont négligeables pour l’avion léger, importantes au FL 350. L’erreur d’instrument et l’erreur de position existent sur les deux avions ; la seconde est même la plus forte à basse vitesse.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "Compressibility matters only at high true airspeed, and density error disappears when the air has the standard sea level density: both are negligible for the light aeroplane, significant at FL 350. Instrument error and position error exist on both aeroplanes; the latter is even greatest at low speed.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C02",
+      "concept_title": "De la vitesse indiquée à la vitesse propre",
+      "level": 2,
+      "question": "Un avion croise à M 0,80 au FL 350. Comment se classent sa vitesse conventionnelle (CAS), son équivalent de vitesse (EAS) et sa vitesse propre (TAS) ?",
+      "question_en": "An aeroplane cruises at M 0.80 at FL 350. How do its calibrated airspeed (CAS), equivalent airspeed (EAS) and true airspeed (TAS) rank?",
+      "options": [
+        "TAS inférieure à EAS, EAS inférieure à CAS",
+        "CAS inférieure à EAS, EAS inférieure à TAS",
+        "TAS inférieure à CAS, CAS inférieure à EAS",
+        "EAS inférieure à CAS, CAS inférieure à TAS"
+      ],
+      "options_en": [
+        "TAS lower than EAS, EAS lower than CAS",
+        "CAS lower than EAS, EAS lower than TAS",
+        "TAS lower than CAS, CAS lower than EAS",
+        "EAS lower than CAS, CAS lower than TAS"
+      ],
+      "correct_answer": "EAS inférieure à CAS, CAS inférieure à TAS",
+      "explanation": "La compressibilité fait surindiquer l’instrument : on la retranche, donc l’EAS est inférieure à la CAS. L’air du FL 350 est environ trois fois moins dense qu’au niveau de la mer : la TAS est bien plus forte que les deux autres. Placer la CAS sous l’EAS ajoute la correction de compressibilité ; placer la TAS en bas inverse l’effet de la densité.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "Compressibility makes the instrument over-read: it is subtracted, so EAS is lower than CAS. The air at FL 350 is about three times less dense than at sea level: TAS is much higher than the other two. Placing CAS below EAS adds the compressibility correction; placing TAS at the bottom reverses the effect of density.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C02",
+      "concept_title": "De la vitesse indiquée à la vitesse propre",
+      "level": 3,
+      "question": "Le tableau du manuel de vol donne la correction d’erreur de position, en nœuds, à ajouter à la vitesse indiquée. Un avion vole à 5 000 ft, pleins volets, à 120 kt indiqués. Sans erreur d’instrument, et avec 2 % par 1 000 ft, sa vitesse propre est proche de :\n\n| Vitesse indiquée | 80 kt | 100 kt | 120 kt |\n|---|---|---|---|\n| Volets rentrés | +2 | 0 | −2 |\n| Pleins volets | +12 | +10 | +8 |",
+      "question_en": "The flight manual table gives the position error correction, in knots, to be added to the indicated airspeed. An aeroplane flies at 5,000 ft, with full flaps, at 120 kt indicated. With no instrument error, and using 2 % per 1,000 ft, its true airspeed is close to:\n\n| Indicated airspeed | 80 kt | 100 kt | 120 kt |\n|---|---|---|---|\n| Flaps up | +2 | 0 | −2 |\n| Full flaps | +12 | +10 | +8 |",
+      "options": [
+        "123 kt",
+        "130 kt",
+        "141 kt",
+        "116 kt"
+      ],
+      "options_en": [
+        "123 kt",
+        "130 kt",
+        "141 kt",
+        "116 kt"
+      ],
+      "correct_answer": "141 kt",
+      "explanation": "Pleins volets à 120 kt, on ajoute 8 kt : Vc = 128 kt. À 5 000 ft, on ajoute 10 % : 128 × 1,1 ≈ 141 kt. La ligne des volets rentrés donne 118 × 1,1 ≈ 130 kt, et oublier la densité mène presque au même résultat (128 kt). Retrancher la correction de position donne 112 × 1,1 ≈ 123 kt ; diviser par 1,1 au lieu de multiplier donne 116 kt.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "With full flaps at 120 kt, add 8 kt: CAS = 128 kt. At 5,000 ft, add 10 %: 128 × 1.1 ≈ 141 kt. The flaps up row gives 118 × 1.1 ≈ 130 kt, and forgetting density leads to almost the same result (128 kt). Subtracting the position correction gives 112 × 1.1 ≈ 123 kt; dividing by 1.1 instead of multiplying gives 116 kt.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(120+8)*(1+0.02*5)",
+        "value": 141,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_105_C03",
+      "concept_title": "Les repères de couleur (CPL et ATPL)",
+      "level": 2,
+      "question": "Un avion vole à la vitesse indiquée par l’anémomètre présenté en annexe. L’équipage voit une zone de turbulence devant lui. Que doit-il faire avant d’y entrer ?\n\n![Annexe : anémomètre à arcs de couleur](/illustrations/quiz-pro-022-105-f1.svg)",
+      "question_en": "An aeroplane is flying at the speed shown by the airspeed indicator in the appendix. The crew sees an area of turbulence ahead. What must be done before entering it?\n\n![Appendix: airspeed indicator with coloured arcs](/illustrations/en/quiz-pro-022-105-f1.svg)",
+      "options": [
+        "réduire sous 95 kt, car l’arc blanc est la plage de turbulence",
+        "réduire sous 140 kt, car l’arc jaune est réservé à l’air calme",
+        "accélérer vers 175 kt, car la marge au décrochage augmente",
+        "garder 150 kt, car l’arc jaune reste sous le trait rouge"
+      ],
+      "options_en": [
+        "slow down below 95 kt, because the white arc is the turbulence range",
+        "slow down below 140 kt, because the yellow arc is reserved for smooth air",
+        "accelerate towards 175 kt, because the margin to the stall increases",
+        "keep 150 kt, because the yellow arc remains below the red line"
+      ],
+      "correct_answer": "réduire sous 140 kt, car l’arc jaune est réservé à l’air calme",
+      "explanation": "L’aiguille est sur 150 kt, dans l’arc jaune, qui va de VNO (140 kt) à VNE (175 kt) : cette plage n’est permise qu’en air calme. Il faut revenir dans l’arc vert avant la turbulence. L’arc blanc est la plage d’utilisation des volets, sans rapport avec la turbulence. Rester sous le trait rouge ne suffit pas : une rafale à cette vitesse peut dépasser la résistance de la structure.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The pointer is at 150 kt, in the yellow arc, which runs from VNO (140 kt) to VNE (175 kt): this range is permitted only in smooth air. The aeroplane must return to the green arc before the turbulence. The white arc is the flap operating range, unrelated to turbulence. Staying below the red line is not enough: a gust at this speed may exceed the strength of the structure.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C03",
+      "concept_title": "Les repères de couleur (CPL et ATPL)",
+      "level": 1,
+      "question": "Que signale le trait bleu sur l’anémomètre d’un bimoteur léger à pistons ?",
+      "question_en": "What does the blue line on the airspeed indicator of a light piston twin show?",
+      "options": [
+        "la vitesse de meilleur taux de montée avec les deux moteurs",
+        "la vitesse minimale de contrôle avec un moteur arrêté",
+        "la vitesse de meilleure pente de montée avec les deux moteurs",
+        "la vitesse de meilleur taux de montée avec un moteur arrêté"
+      ],
+      "options_en": [
+        "the speed for best rate of climb with both engines",
+        "the minimum control speed with one engine out",
+        "the speed for best angle of climb with both engines",
+        "the speed for best rate of climb with one engine out"
+      ],
+      "correct_answer": "la vitesse de meilleur taux de montée avec un moteur arrêté",
+      "explanation": "Le trait bleu donne la vitesse à tenir après une panne de moteur pour gagner le plus de hauteur par minute avec le moteur restant. Avec deux moteurs, la vitesse de meilleur taux est différente et n’est pas marquée. La vitesse minimale de contrôle est un trait rouge, plus bas sur le cadran : l’erreur est dangereuse, car à cette vitesse l’avion monte mal.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The blue line gives the speed to hold after an engine failure to gain the most height per minute with the remaining engine. With both engines, the best rate speed is different and is not marked. The minimum control speed is a red line, lower on the dial: the confusion is dangerous, because at that speed the aeroplane climbs poorly.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.06",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C03",
+      "concept_title": "Les repères de couleur (CPL et ATPL)",
+      "level": 2,
+      "question": "Pendant la montée d’un avion de transport, l’aiguille rayée (barber’s pole) de l’anémomètre reste fixe, puis descend peu à peu au-dessus d’un certain niveau. Pourquoi ?",
+      "question_en": "During the climb of a transport aeroplane, the striped pointer (barber’s pole) of the airspeed indicator stays fixed, then moves down gradually above a certain level. Why?",
+      "options": [
+        "la limite devient MMO, et un même Mach correspond à une vitesse indiquée plus faible",
+        "la limite reste VMO, et la structure résiste moins bien dans l’air froid",
+        "la limite devient MMO, et un même Mach correspond à une vitesse propre plus forte",
+        "la limite reste VMO, et l’air moins dense fait sous-indiquer l’anémomètre"
+      ],
+      "options_en": [
+        "the limit becomes MMO, and the same Mach number corresponds to a lower indicated airspeed",
+        "the limit remains VMO, and the structure is less resistant in cold air",
+        "the limit becomes MMO, and the same Mach number corresponds to a higher true airspeed",
+        "the limit remains VMO, and the less dense air makes the airspeed indicator under-read"
+      ],
+      "correct_answer": "la limite devient MMO, et un même Mach correspond à une vitesse indiquée plus faible",
+      "explanation": "En bas, la limite est VMO, une vitesse indiquée fixe. Plus haut, le nombre de Mach maximal MMO est atteint en premier. À Mach constant, la pression dynamique diminue avec la pression statique : la vitesse indiquée correspondante baisse, et l’aiguille rayée avec elle. La vitesse propre à Mach constant, elle, n’augmente pas en montée : elle baisse avec la température, puis reste constante dans la stratosphère type.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "Low down, the limit is VMO, a fixed indicated airspeed. Higher up, the maximum Mach number MMO is reached first. At constant Mach, dynamic pressure decreases with static pressure: the corresponding indicated airspeed falls, and the striped pointer with it. True airspeed at constant Mach does not increase in a climb: it falls with temperature, then remains constant in the standard stratosphere.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C04",
+      "concept_title": "Blocages et fuites",
+      "level": 2,
+      "question": "Sur un avion léger non pressurisé, en croisière à 110 kt, la conduite de pression totale se fend derrière le tableau de bord. La conduite statique est intacte. Que montrent l’anémomètre et l’altimètre ?",
+      "question_en": "On an unpressurised light aeroplane cruising at 110 kt, the total pressure line splits behind the instrument panel. The static line is intact. What do the airspeed indicator and the altimeter show?",
+      "options": [
+        "l’anémomètre sous-indique, l’altimètre est exact",
+        "l’anémomètre surindique, l’altimètre est exact",
+        "l’anémomètre surindique, l’altimètre surindique",
+        "l’anémomètre sous-indique, l’altimètre surindique"
+      ],
+      "options_en": [
+        "the airspeed indicator under-reads, the altimeter is correct",
+        "the airspeed indicator over-reads, the altimeter is correct",
+        "the airspeed indicator over-reads, the altimeter over-reads",
+        "the airspeed indicator under-reads, the altimeter over-reads"
+      ],
+      "correct_answer": "l’anémomètre sous-indique, l’altimètre est exact",
+      "explanation": "La pression de la capsule s’échappe vers la cabine, dont la pression est proche de la pression statique : l’écart diminue et l’anémomètre sous-indique. L’altimètre ne reçoit que la pression statique, intacte. Faire surindiquer les deux instruments décrit une fuite de la conduite statique dans une cabine non pressurisée : c’est l’autre conduite.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The pressure in the capsule escapes to the cabin, where the pressure is close to static pressure: the difference decreases and the airspeed indicator under-reads. The altimeter receives static pressure only, which is intact. Making both instruments over-read describes a leak in the static line in an unpressurised cabin: that is the other line.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C04",
+      "concept_title": "Blocages et fuites",
+      "level": 3,
+      "question": "La prise statique d’un avion se bouche en palier. L’avion monte ensuite, et la pression statique extérieure baisse de 30 hPa. Il vole alors à une vitesse qui devrait s’afficher 200 kt. D’après la courbe en annexe, l’anémomètre indique environ :\n\n![Annexe : écart de pression reçu par l’anémomètre et vitesse affichée](/illustrations/quiz-pro-022-105-f2.svg)",
+      "question_en": "The static port of an aeroplane becomes blocked in level flight. The aeroplane then climbs, and the outside static pressure falls by 30 hPa. It is then flying at a speed that should be displayed as 200 kt. According to the curve in the appendix, the airspeed indicator reads about:\n\n![Appendix: pressure difference received by the airspeed indicator and displayed speed](/illustrations/en/quiz-pro-022-105-f2.svg)",
+      "options": [
+        "150 kt",
+        "240 kt",
+        "170 kt",
+        "200 kt"
+      ],
+      "options_en": [
+        "150 kt",
+        "240 kt",
+        "170 kt",
+        "200 kt"
+      ],
+      "correct_answer": "150 kt",
+      "explanation": "À 200 kt, la courbe donne un écart de pression d’environ 66 hPa. Le boîtier garde une pression trop forte de 30 hPa : l’instrument ne reçoit que 66 − 30 = 36 hPa, soit environ 150 kt. Ajouter 30 hPa donne 240 kt, ce qui serait le cas d’une descente. Retrancher 30 directement à la vitesse donne 170 kt et mélange hectopascals et nœuds. Lire 200 kt suppose que le blocage est sans effet.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "At 200 kt, the curve gives a pressure difference of about 66 hPa. The case keeps a pressure that is 30 hPa too high: the instrument receives only 66 − 30 = 36 hPa, that is about 150 kt. Adding 30 hPa gives 240 kt, which would be the case of a descent. Subtracting 30 directly from the speed gives 170 kt and mixes hectopascals with knots. Reading 200 kt assumes that the blockage has no effect.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "661.47*sqrt(5*(((1013.25*((1+0.2*(200/661.47)**2)**3.5-1)-30)/1013.25+1)**(1/3.5)-1))",
+        "value": 150,
+        "tol": 3
+      }
+    },
+    {
+      "concept_id": "ATPL_022_105_C04",
+      "concept_title": "Blocages et fuites",
+      "level": 2,
+      "question": "En montée sous pilote automatique, en maintien de vitesse indiquée, le tube de Pitot et son drain se bouchent avec de la glace. La prise statique reste libre. Que se passe-t-il ?",
+      "question_en": "In a climb on autopilot, in indicated airspeed hold, the pitot tube and its drain become blocked with ice. The static port remains clear. What happens?",
+      "options": [
+        "la vitesse lue diminue, l’avion pique et sa vitesse réelle augmente",
+        "la vitesse lue augmente, l’avion cabre et sa vitesse réelle diminue",
+        "la vitesse lue diminue, l’avion cabre et sa vitesse réelle diminue",
+        "la vitesse lue augmente, l’avion pique et sa vitesse réelle augmente"
+      ],
+      "options_en": [
+        "the speed read decreases, the aeroplane pitches down and its real speed increases",
+        "the speed read increases, the aeroplane pitches up and its real speed decreases",
+        "the speed read decreases, the aeroplane pitches up and its real speed decreases",
+        "the speed read increases, the aeroplane pitches down and its real speed increases"
+      ],
+      "correct_answer": "la vitesse lue augmente, l’avion cabre et sa vitesse réelle diminue",
+      "explanation": "La pression totale est emprisonnée dans la capsule, tandis que la pression statique baisse en montée : l’écart augmente, la vitesse lue aussi. Le pilote automatique cabre pour la ramener à la valeur choisie, et la vitesse réelle chute vers le décrochage. Une vitesse lue qui baisse en montée est le signe d’une prise statique bouchée. Piquer quand la vitesse lue est trop forte serait l’inverse de sa logique.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "Total pressure is trapped in the capsule, while static pressure falls in the climb: the difference increases, and so does the speed read. The autopilot pitches up to bring it back to the selected value, and the real speed drops towards the stall. A speed reading that falls in a climb is the sign of a blocked static port. Pitching down when the speed read is too high would be the opposite of its logic.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C05",
+      "concept_title": "Vitesse douteuse : reconnaître et agir",
+      "level": 1,
+      "question": "Un équipage observe les faits suivants en croisière :\n\n1. les vitesses du commandant et du copilote diffèrent de 40 kt\n2. la vitesse propre dépasse la vitesse indiquée de 180 kt\n3. les alarmes de décrochage et de survitesse retentissent ensemble\n4. l’assiette et la poussée ne correspondent pas à la vitesse lue\n\nLesquels font soupçonner une vitesse douteuse (unreliable airspeed) ?",
+      "question_en": "A crew observes the following facts in cruise:\n\n1. the captain’s and co-pilot’s airspeeds differ by 40 kt\n2. true airspeed exceeds indicated airspeed by 180 kt\n3. the stall and overspeed warnings sound together\n4. attitude and thrust do not match the speed read\n\nWhich ones raise the suspicion of unreliable airspeed?",
+      "options": [
+        "1, 2 et 3",
+        "1, 2 et 4",
+        "1, 3 et 4",
+        "2, 3 et 4"
+      ],
+      "options_en": [
+        "1, 2 and 3",
+        "1, 2 and 4",
+        "1, 3 and 4",
+        "2, 3 and 4"
+      ],
+      "correct_answer": "1, 3 et 4",
+      "explanation": "Un désaccord entre anémomètres, des alarmes contradictoires et une assiette sans rapport avec la vitesse lue sont des signes classiques. Un écart de 180 kt entre vitesse propre et vitesse indiquée est normal en altitude : l’air y est bien moins dense qu’au niveau de la mer. Le compter comme anomalie confond l’erreur de densité avec une panne.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "Disagreement between airspeed indicators, contradictory warnings and an attitude unrelated to the speed read are classic signs. A difference of 180 kt between true and indicated airspeed is normal at altitude: the air there is much less dense than at sea level. Counting it as an anomaly confuses density error with a failure.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C05",
+      "concept_title": "Vitesse douteuse : reconnaître et agir",
+      "level": 1,
+      "question": "Les trois anémomètres d’un avion de transport donnent des valeurs différentes, et rien ne dit laquelle est bonne. Quelle est la première action adaptée ?",
+      "question_en": "The three airspeed indicators of a transport aeroplane give different values, and nothing tells which is right. What is the appropriate first action?",
+      "options": [
+        "couper les automatismes et afficher l’assiette et la poussée de la table",
+        "couper les automatismes et voler à la vitesse la plus faible des trois",
+        "garder les automatismes et régler la poussée d’après la vitesse moyenne",
+        "garder les automatismes et suivre la vitesse sol donnée par le GPS"
+      ],
+      "options_en": [
+        "disconnect the automatic systems and set the attitude and thrust from the table",
+        "disconnect the automatic systems and fly the lowest of the three speeds",
+        "keep the automatic systems and set thrust according to the average speed",
+        "keep the automatic systems and follow the ground speed given by the GPS"
+      ],
+      "correct_answer": "couper les automatismes et afficher l’assiette et la poussée de la table",
+      "explanation": "Le pilote automatique, le directeur de vol et l’automanette peuvent suivre une vitesse fausse : on les coupe. Une assiette et une poussée connues donnent la vitesse prévue sans anémomètre. La plus faible des trois valeurs n’a aucune raison d’être juste, pas plus que leur moyenne. La vitesse sol contient le vent et l’effet d’altitude : elle aide à contrôler, pas à piloter comme une vitesse indiquée.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The autopilot, flight director and autothrottle may follow a false speed: they are disconnected. A known attitude and thrust give the expected speed without an airspeed indicator. The lowest of the three values has no reason to be right, nor has their average. Ground speed includes the wind and the altitude effect: it helps to check, not to fly as if it were an indicated airspeed.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_105_C05",
+      "concept_title": "Vitesse douteuse : reconnaître et agir",
+      "level": 3,
+      "question": "Tous les anémomètres sont en panne. Au FL 100, le GPS affiche une vitesse sol de 264 kt, avec un vent arrière de 24 kt. Avec 2 % par 1 000 ft, la vitesse indiquée devrait être proche de :",
+      "question_en": "All the airspeed indicators have failed. At FL 100, the GPS shows a ground speed of 264 kt, with a tailwind of 24 kt. Using 2 % per 1,000 ft, the indicated airspeed should be close to:",
+      "options": [
+        "240 kt",
+        "220 kt",
+        "288 kt",
+        "200 kt"
+      ],
+      "options_en": [
+        "240 kt",
+        "220 kt",
+        "288 kt",
+        "200 kt"
+      ],
+      "correct_answer": "200 kt",
+      "explanation": "Le vent arrière est compris dans la vitesse sol : vitesse propre = 264 − 24 = 240 kt. À 10 000 ft, elle dépasse la vitesse indiquée d’environ 20 % : 240 ÷ 1,2 = 200 kt. Oublier le vent donne 220 kt. Oublier la densité, ou ajouter le vent avant de diviser, donne 240 kt. Ajouter le vent sans tenir compte de l’altitude donne 288 kt.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "The tailwind is included in the ground speed: true airspeed = 264 − 24 = 240 kt. At 10,000 ft, it exceeds indicated airspeed by about 20 %: 240 ÷ 1.2 = 200 kt. Forgetting the wind gives 220 kt. Forgetting density, or adding the wind before dividing, gives 240 kt. Adding the wind without considering altitude gives 288 kt.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(264-24)/(1+0.02*10)",
+        "value": 200,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_022_105_C05",
+      "concept_title": "Vitesse douteuse : reconnaître et agir",
+      "level": 2,
+      "question": "En montée, la vitesse lue augmente sans arrêt et l’alarme de survitesse retentit. Pourtant, le bruit de l’air faiblit, l’assiette est très cabrée et l’avion commence à trembler. Que faut-il en conclure, et que faire ?",
+      "question_en": "In a climb, the speed read keeps increasing and the overspeed warning sounds. Yet the air noise is fading, the attitude is very nose-up and the aeroplane begins to buffet. What should be concluded, and what should be done?",
+      "options": [
+        "la vitesse réelle est forte : garder l’assiette, car les tremblements viennent de la survitesse",
+        "la vitesse réelle est faible : baisser le nez, puis suivre la table d’assiette et de poussée",
+        "la vitesse réelle est forte : cabrer davantage et réduire la poussée jusqu’à la fin de l’alarme",
+        "la vitesse réelle est faible : garder l’assiette et réduire la poussée jusqu’à la fin de l’alarme"
+      ],
+      "options_en": [
+        "the real speed is high: keep the attitude, because the buffeting comes from the overspeed",
+        "the real speed is low: lower the nose, then follow the attitude and thrust table",
+        "the real speed is high: pitch up further and reduce thrust until the warning stops",
+        "the real speed is low: keep the attitude and reduce thrust until the warning stops"
+      ],
+      "correct_answer": "la vitesse réelle est faible : baisser le nez, puis suivre la table d’assiette et de poussée",
+      "explanation": "Une assiette très cabrée, un bruit d’air qui faiblit et des tremblements annoncent tous un décrochage proche : l’anémomètre est faux, par exemple Pitot et drain givrés. Il faut réduire l’incidence, puis prendre l’assiette et la poussée de la table. Réduire la poussée ou cabrer pour faire taire une fausse alarme de survitesse mène droit au décrochage.\n\n![Coupe d’un anémomètre relié au tube de Pitot et à la prise statique](/illustrations/pro-022-105.svg)",
+      "explanation_en": "A very nose-up attitude, a fading air noise and buffeting all announce an approaching stall: the airspeed indicator is wrong, for example with pitot and drain iced up. The angle of attack must be reduced, then the attitude and thrust of the table set. Reducing thrust or pitching up to silence a false overspeed warning leads straight to the stall.\n\n![Section of an airspeed indicator connected to the pitot tube and the static port](/illustrations/en/pro-022-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.06.01.09",
+        "022.02.06.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.06.01.09, 022.02.06.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-105-f1.svg",
+      "alt": "Annexe : anémomètre à arcs de couleur",
+      "alt_en": "Appendix: airspeed indicator with coloured arcs",
+      "kind": "asi",
+      "params": {
+        "vs0": 48,
+        "vs1": 56,
+        "vfe": 95,
+        "vno": 140,
+        "vne": 175,
+        "value": 150
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-105-f2.svg",
+      "alt": "Annexe : écart de pression reçu par l’anémomètre et vitesse affichée",
+      "alt_en": "Appendix: pressure difference received by the airspeed indicator and displayed speed",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse indiquée (kt)",
+          "label_en": "Indicated airspeed (kt)",
+          "min": 0,
+          "max": 260,
+          "step": 20
+        },
+        "y": {
+          "label": "Pt − Ps reçu (hPa)",
+          "label_en": "Pt − Ps received (hPa)",
+          "min": 0,
+          "max": 120,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "",
+            "pts": [
+              [
+                0,
+                0.0
+              ],
+              [
+                20,
+                0.6
+              ],
+              [
+                40,
+                2.6
+              ],
+              [
+                60,
+                5.8
+              ],
+              [
+                80,
+                10.4
+              ],
+              [
+                100,
+                16.3
+              ],
+              [
+                120,
+                23.5
+              ],
+              [
+                140,
+                32.1
+              ],
+              [
+                160,
+                42.1
+              ],
+              [
+                180,
+                53.5
+              ],
+              [
+                200,
+                66.3
+              ],
+              [
+                220,
+                80.7
+              ],
+              [
+                240,
+                96.5
+              ],
+              [
+                260,
+                113.9
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

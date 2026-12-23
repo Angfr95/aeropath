@@ -1,0 +1,1692 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_102",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Antennes et propagation des ondes radio",
+    "chapter_title_en": "Antennas and radio wave propagation",
+    "learning_objective": "Expliquer comment une antenne rayonne, quel trajet suit chaque bande de fréquences et ce que la propagation change pour la portée et la qualité de réception.",
+    "learning_objective_en": "Explain how an antenna radiates, which path each frequency band follows, and how propagation affects range and reception quality.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 16,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-102.svg",
+      "alt": "Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.",
+      "alt_en": "Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.",
+      "title": "Trois chemins pour une onde radio",
+      "title_en": "Three paths for a radio wave",
+      "subtitle": "Le trajet dépend de la fréquence",
+      "subtitle_en": "The path depends on the frequency"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_102_C01",
+      "title": "L’antenne et l’onde qu’elle rayonne",
+      "title_en": "The antenna and the wave it radiates",
+      "content": "![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)\n\nLa taille et l’orientation d’une antenne ne doivent rien au hasard : elles suivent la fréquence et la polarisation de l’onde à recevoir.\n\n### Le rôle de l’antenne\nUne **antenne** est un dispositif électrique qui transforme une puissance électrique en ondes radio, et inversement. La même antenne peut donc émettre et recevoir.\n\nLa plus simple est le **dipôle** : un fil dont la longueur vaut la **moitié de la longueur d’onde**. Longueur d’onde (m) = 300 ÷ fréquence (MHz).\n\nExemples :\n- Pour 120 MHz : λ = 300 ÷ 120 = 2,5 m, donc un dipôle de 1,25 m.\n- Dans l’autre sens, un dipôle de 1 m correspond à λ = 2 m, donc à 300 ÷ 2 = 150 MHz.\n\nPiège : prendre la longueur du dipôle pour la longueur d’onde. La fréquence trouvée est alors double.\n\n### Deux champs inséparables\nUne onde électromagnétique se compose de deux champs qui oscillent : un champ **électrique** (E) et un champ **magnétique** (H). Ils voyagent ensemble à la vitesse de la lumière.\n- E et H sont **perpendiculaires entre eux**.\n- Tous deux sont **perpendiculaires à la direction de propagation**.\n- Ils sont **en phase** : ils passent par leur maximum et par zéro au même instant.\n\n### La polarisation\nLa **polarisation** est l’orientation du plan dans lequel oscille le champ **électrique**, par rapport à la direction de propagation. Le champ magnétique ne sert pas à la définir.\n\nUne antenne verticale rayonne une onde polarisée verticalement ; une antenne horizontale, une onde polarisée horizontalement. La réception est la meilleure quand l’antenne de réception a la même orientation que l’onde. Le VOR et l’ILS sont polarisés horizontalement, les communications VHF et les NDB verticalement : leurs antennes de bord diffèrent.\n\n**À retenir**\n- Dipôle = une demi-longueur d’onde.\n- E et H : perpendiculaires, en phase, à la vitesse de la lumière.\n- Polarisation = plan du champ électrique.",
+      "content_en": "![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)\n\nThe size and orientation of an antenna are no accident: they follow the frequency and polarisation of the wave to be received.\n\n### What an antenna does\nAn **antenna** is an electrical device that converts electric power into radio waves, and vice versa. The same antenna can therefore transmit and receive.\n\nThe simplest type is the **dipole**: a wire whose length is **one half of the wavelength**. Wavelength (m) = 300 ÷ frequency (MHz).\n\nExamples:\n- For 120 MHz: λ = 300 ÷ 120 = 2.5 m, therefore a dipole of 1.25 m.\n- The other way round, a 1 m dipole corresponds to λ = 2 m, therefore to 300 ÷ 2 = 150 MHz.\n\nTrap: taking the dipole length as the wavelength. The frequency found is then doubled.\n\n### Two inseparable fields\nAn electromagnetic wave consists of two oscillating fields: an **electric** field (E) and a **magnetic** field (H). They travel together at the speed of light.\n- E and H are **perpendicular to each other**.\n- Both are **perpendicular to the direction of propagation**.\n- They are **in phase**: they pass through their maximum and through zero at the same instant.\n\n### Polarisation\n**Polarisation** is the orientation of the plane in which the **electric** field oscillates, with regard to the direction of propagation. The magnetic field is not used to define it.\n\nA vertical antenna radiates a vertically polarised wave; a horizontal antenna, a horizontally polarised wave. Reception is best when the receiving antenna has the same orientation as the wave. VOR and ILS are horizontally polarised, VHF communications and NDBs vertically: their airborne antennas differ.\n\n**Key points**\n- Dipole = half a wavelength.\n- E and H: perpendicular, in phase, at the speed of light.\n- Polarisation = plane of the electric field.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.02.01.01",
+        "062.01.02.01.02",
+        "062.01.02.01.03",
+        "062.01.02.01.04",
+        "062.01.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.01.01, 062.01.02.01.02, 062.01.02.01.03, 062.01.02.01.04, 062.01.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_062_102_C02",
+      "title": "Antennes directives et place des antennes à bord",
+      "title_en": "Directional antennas and antenna placement",
+      "content": "Un DME qui se tait en virage n’est pas forcément en panne : l’avion cache peut-être sa propre antenne.\n\n### Les antennes directives\nUn fil vertical rayonne de la même façon dans toutes les directions horizontales. Une **antenne directive** concentre l’énergie, ou la sensibilité, dans certaines directions. Trois types à connaître :\n- **Antenne cadre** (loop) : une boucle, utilisée dans les anciens récepteurs ADF. Le signal reçu dépend de son orientation, ce qui permet de trouver la direction de la station.\n- **Antenne parabolique** : un réflecteur courbe qui forme un faisceau étroit. Elle équipait les radars météorologiques de bord.\n- **Antenne plane à fentes** (slotted planar array) : un panneau plat percé de fentes. Elle équipe les radars météorologiques plus modernes. Son faisceau est plus net, avec moins d’énergie perdue sur les côtés.\n\n### Le masquage d’antenne\nLe **masquage d’antenne** (antenna shadowing) se produit quand une partie de l’avion, fuselage, aile, empennage ou train, se trouve entre l’antenne et la station. Le signal est affaibli ou coupé.\n\nEn vol en palier, une antenne placée sous le fuselage voit bien les stations au sol. En virage, l’avion s’incline : le ventre se tourne vers l’**extérieur** du virage. Une station située du côté de l’aile basse, donc à l’**intérieur** du virage, est alors cachée par l’aile et le fuselage. Le signal revient ailes horizontales.\n\n### Bien placer une antenne\n- Vers son émetteur : dessus pour les satellites (GPS), dessous pour les stations au sol (DME).\n- Dessus **et** dessous quand il faut être vu de partout : cas courant du transpondeur.\n- Loin des autres antennes, pour éviter les brouillages, et loin des moteurs et des parties qui font écran.\n- Dans le nez, derrière un radôme transparent aux ondes, pour le radar météorologique.\n\n**À retenir**\n- Cadre : anciens ADF. Parabole : radars météo. Plane à fentes : radars météo récents.\n- Masquage : l’avion s’interpose entre l’antenne et la station.\n- En virage, antenne ventrale : le côté de l’aile basse est masqué.",
+      "content_en": "A DME that goes silent in a turn has not necessarily failed: the aircraft may be hiding its own antenna.\n\n### Directional antennas\nA vertical wire radiates equally in all horizontal directions. A **directional antenna** concentrates energy, or sensitivity, in certain directions. Three types to know:\n- **Loop antenna**: a coil used in old ADF receivers. The signal received depends on its orientation, which makes it possible to find the direction of the station.\n- **Parabolic antenna**: a curved reflector that forms a narrow beam. It was fitted to airborne weather radars.\n- **Slotted planar array**: a flat panel with slots. It is fitted to more modern weather radars. Its beam is cleaner, with less energy lost to the sides.\n\n### Antenna shadowing\n**Antenna shadowing** occurs when part of the aircraft, fuselage, wing, tail or landing gear, lies between the antenna and the station. The signal is weakened or cut off.\n\nIn level flight, an antenna under the fuselage has a clear view of ground stations. In a turn the aircraft banks: the belly faces the **outside** of the turn. A station on the side of the lowered wing, that is on the **inside** of the turn, is then hidden by the wing and fuselage. The signal returns with wings level.\n\n### Placing an antenna well\n- Facing its transmitter: on top for satellites (GPS), underneath for ground stations (DME).\n- On top **and** underneath when it must be seen from everywhere: the usual case for the transponder.\n- Away from other antennas, to avoid interference, and away from engines and parts that act as a screen.\n- In the nose, behind a radome transparent to radio waves, for the weather radar.\n\n**Key points**\n- Loop: old ADFs. Parabolic: weather radars. Slotted planar array: recent weather radars.\n- Shadowing: the aircraft comes between the antenna and the station.\n- In a turn with a belly antenna: the lowered-wing side is masked.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.02.03.01",
+        "062.01.02.03.02",
+        "062.01.02.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.03.01, 062.01.02.03.02, 062.01.02.03.03"
+    },
+    {
+      "concept_id": "ATPL_062_102_C03",
+      "title": "Trois trajets : sol, direct, ionosphère",
+      "title_en": "Three paths: ground, space, sky",
+      "content": "Pourquoi un NDB s’entend-il derrière l’horizon alors qu’un VOR se perd ? Parce que leurs ondes ne prennent pas le même chemin.\n\n### Les trois trajets\n- **Onde de sol** (ground wave, surface wave) : elle suit la surface de la Terre et sa courbure.\n- **Onde directe** (space wave) : elle va dans l’air, directement de l’émetteur au récepteur.\n- **Onde ionosphérique** (sky wave) : elle monte et revient au sol après avoir été courbée par l’ionosphère, une couche électrisée de la haute atmosphère.\n\nAttention au vocabulaire : certains textes français appellent « onde d’espace » l’onde ionosphérique. Fiez-vous au terme anglais entre parenthèses.\n\n### Quelle bande prend quel trajet ?\n\n| Bandes | Trajets | Conséquence |\n|---|---|---|\n| LF, MF, HF | onde de sol et onde ionosphérique | réception possible au-delà de l’horizon |\n| VHF, UHF, SHF, EHF | onde directe | portée limitée à peu près à l’horizon |\n\n### L’onde de sol\nElle perd de l’énergie dans le sol. La perte est plus forte quand la fréquence est haute et quand le sol conduit mal. L’onde de sol porte donc loin en LF, moins loin en MF et peu en HF ; elle porte plus loin sur la mer que sur la terre.\n\n### VHF et au-delà\nÀ partir de la VHF, deux secours disparaissent :\n- l’ionosphère ne renvoie pas l’onde : celle-ci la **traverse** et part dans l’espace ;\n- il n’y a **pas d’onde de sol** utile.\n\nIl ne reste que l’onde directe. La portée dépend donc de la hauteur des antennes. Avantage : les stations lointaines ne se gênent pas, de jour comme de nuit. Et c’est parce que l’UHF traverse l’ionosphère que l’on peut recevoir un satellite.\n\n**À retenir**\n- LF, MF, HF : onde de sol et onde ionosphérique.\n- VHF et au-dessus : onde directe, portée à vue.\n- Onde de sol : loin en basse fréquence et sur la mer.",
+      "content_en": "Why can an NDB be heard beyond the horizon when a VOR is lost? Because their waves do not take the same path.\n\n### The three paths\n- **Ground wave** (surface wave): it follows the surface of the Earth and its curvature.\n- **Space wave** (direct wave): it travels through the air directly from the transmitter to the receiver.\n- **Sky wave**: it goes up and returns to the ground after being bent by the ionosphere, an electrified layer of the upper atmosphere.\n\nMind the vocabulary: some French texts call the sky wave “onde d’espace”, which looks like “space wave”. Trust the English term.\n\n### Which band takes which path?\n\n| Bands | Paths | Consequence |\n|---|---|---|\n| LF, MF, HF | ground wave and sky wave | reception possible beyond the horizon |\n| VHF, UHF, SHF, EHF | space wave | range limited roughly to the horizon |\n\n### The ground wave\nIt loses energy in the ground. The loss is greater when the frequency is high and when the ground is a poor conductor. The ground wave therefore reaches far in LF, less far in MF and little in HF; it reaches further over the sea than over land.\n\n### VHF and above\nFrom VHF upwards, two forms of help disappear:\n- the ionosphere does not return the wave: the wave **passes through** it and leaves for space;\n- there is **no useful ground wave**.\n\nOnly the space wave remains. Range therefore depends on antenna height. The advantage: distant stations do not interfere, day or night. And because UHF passes through the ionosphere, satellites can be received.\n\n**Key points**\n- LF, MF, HF: ground wave and sky wave.\n- VHF and above: space wave, line-of-sight range.\n- Ground wave: far at low frequency and over the sea.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.03.02.01",
+        "062.01.03.03.01",
+        "062.01.03.04.01",
+        "062.01.03.04.02",
+        "062.01.03.06.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.02.01, 062.01.03.03.01, 062.01.03.04.01, 062.01.03.04.02, 062.01.03.06.04"
+    },
+    {
+      "concept_id": "ATPL_062_102_C04",
+      "title": "L’ionosphère, jour et nuit",
+      "title_en": "The ionosphere, day and night",
+      "content": "Le même NDB est sage à midi et trompeur à minuit ; la même fréquence HF passe le jour et se tait la nuit. La cause est la même : l’ionosphère change.\n\n### Où et quoi\nL’**ionosphère** est la partie **ionisée** de la haute atmosphère, d’environ **60 à 400 km** d’altitude. Le rayonnement du Soleil y arrache des électrons aux gaz. Ces électrons libres agissent sur les ondes radio.\n\nElle comprend trois couches, de bas en haut : **D, E et F**. Leur épaisseur et leur ionisation varient avec l’heure, la saison et l’activité du Soleil.\n\n| Couche | De jour | De nuit | Effet principal |\n|---|---|---|---|\n| D | présente | disparaît | absorbe LF et MF |\n| E | présente | affaiblie | réfracte vers le sol |\n| F | la plus ionisée | affaiblie mais présente | réfracte la HF vers le sol, à grande distance |\n\n### Réfracter ou absorber\nLes ondes réfractées par les couches **E et F** et revenues au sol sont les **ondes ionosphériques** (sky waves). La couche D, basse et dense, fait surtout perdre de l’énergie.\n\n- **De jour, en LF et MF** : la couche D absorbe l’onde qui monte. On ne reçoit que l’onde de sol : la portée est courte et stable.\n- **De nuit, en LF et MF** : la couche D disparaît. L’onde atteint la couche E et revient. Des stations très lointaines deviennent audibles et brouillent les autres.\n\n### Choisir une fréquence HF\nPlus la fréquence est haute, moins l’onde est courbée ; au-delà d’une certaine fréquence, elle traverse. Plus la couche est ionisée, plus elle courbe.\n\nLa nuit, l’ionisation baisse : une fréquence qui revenait le jour traverse la couche. Il faut donc une fréquence **plus basse la nuit** que le jour, souvent proche de la moitié. Exemple : 10 MHz le jour, 5 MHz la nuit.\n\n**À retenir**\n- Ionosphère : environ 60 à 400 km, couches D, E, F de bas en haut.\n- D absorbe le jour et disparaît la nuit ; E et F renvoient les ondes.\n- HF : fréquence plus basse la nuit.",
+      "content_en": "The same NDB is well behaved at noon and misleading at midnight; the same HF frequency works by day and goes silent at night. The cause is the same: the ionosphere changes.\n\n### Where and what\nThe **ionosphere** is the **ionised** part of the upper atmosphere, from about **60 to 400 km** altitude. Solar radiation tears electrons from the gases there. These free electrons act on radio waves.\n\nIt has three layers, from bottom to top: **D, E and F**. Their depth and ionisation vary with the time of day, the season and solar activity.\n\n| Layer | By day | By night | Main effect |\n|---|---|---|---|\n| D | present | disappears | absorbs LF and MF |\n| E | present | weakened | refracts towards the ground |\n| F | the most ionised | weakened but present | refracts HF towards the ground, at long distance |\n\n### Refracting or absorbing\nWaves refracted by the **E and F** layers and returned to the ground are **sky waves**. The D layer, low and dense, mostly causes a loss of energy.\n\n- **By day, in LF and MF**: the D layer absorbs the rising wave. Only the ground wave is received: range is short and steady.\n- **By night, in LF and MF**: the D layer disappears. The wave reaches the E layer and returns. Very distant stations become audible and interfere with others.\n\n### Choosing an HF frequency\nThe higher the frequency, the less the wave is bent; above a certain frequency it passes through. The more ionised the layer, the more it bends the wave.\n\nAt night ionisation falls: a frequency that returned by day passes through the layer. A **lower frequency is therefore needed at night** than by day, often close to half. Example: 10 MHz by day, 5 MHz at night.\n\n**Key points**\n- Ionosphere: about 60 to 400 km, layers D, E, F from bottom to top.\n- D absorbs by day and disappears at night; E and F return the waves.\n- HF: lower frequency at night.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.03.01.01",
+        "062.01.03.01.02",
+        "062.01.03.01.03",
+        "062.01.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.01.01, 062.01.03.01.02, 062.01.03.01.03, 062.01.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_062_102_C05",
+      "title": "Distance de saut, zone de silence et fading",
+      "title_en": "Skip distance, skip zone and fading",
+      "content": "En HF, une station proche peut être muette alors qu’une station à 800 NM s’entend bien. Deux distances l’expliquent.\n\n### Deux distances à ne pas confondre\n- **Distance de saut** (skip distance) : distance entre l’**émetteur** et le point du sol où arrive le **premier retour** de l’onde ionosphérique.\n- **Zone de silence** (skip zone, dead space) : espace entre la **limite de l’onde de sol** et ce premier retour. On n’y reçoit rien.\n\nZone de silence = distance de saut − portée de l’onde de sol.\n\nExemple : l’onde de sol porte à 70 NM et le premier retour arrive à 450 NM. La distance de saut est de 450 NM ; la zone de silence mesure 450 − 70 = 380 NM. Un avion à 200 NM n’entend rien.\n\n### Ce qui les fait varier\nQuand la fréquence HF **augmente** :\n- l’onde est moins courbée, elle pénètre plus haut et revient plus loin : la distance de saut **augmente** ;\n- l’onde de sol est plus vite absorbée : sa portée **diminue** ;\n- la zone de silence s’agrandit donc des deux côtés ;\n- au-delà d’une certaine fréquence, l’onde traverse l’ionosphère et ne revient plus.\n\nLa nuit, l’ionisation est plus faible : à fréquence égale, la distance de saut augmente aussi.\n\n### Le fading\nLe **fading**, ou évanouissement, apparaît quand un récepteur capte **deux signaux de même fréquence** venus par des trajets différents, par exemple l’onde de sol et l’onde ionosphérique. Ils se renforcent ou s’affaiblissent selon leur phase. Comme l’ionosphère bouge sans cesse, l’intensité et la polarisation du signal varient : le son monte et descend, l’aiguille d’un ADF oscille.\n\n**À retenir**\n- Distance de saut : depuis l’émetteur. Zone de silence : depuis la fin de l’onde de sol.\n- Fréquence HF plus haute : saut plus long, onde de sol plus courte.\n- Fading : deux signaux de même fréquence qui interfèrent.",
+      "content_en": "In HF, a nearby station may be silent while a station 800 NM away is heard clearly. Two distances explain this.\n\n### Two distances not to be confused\n- **Skip distance**: distance between the **transmitter** and the point on the ground where the **first sky wave return** arrives.\n- **Skip zone** (dead space): the space between the **limit of the ground wave** and this first return. Nothing is received there.\n\nSkip zone = skip distance − ground wave range.\n\nExample: the ground wave reaches 70 NM and the first return arrives at 450 NM. The skip distance is 450 NM; the skip zone measures 450 − 70 = 380 NM. An aircraft at 200 NM hears nothing.\n\n### What makes them vary\nWhen the HF frequency **increases**:\n- the wave is bent less, penetrates higher and returns further away: skip distance **increases**;\n- the ground wave is absorbed sooner: its range **decreases**;\n- the skip zone therefore grows on both sides;\n- above a certain frequency the wave passes through the ionosphere and no longer returns.\n\nAt night ionisation is weaker: for the same frequency, skip distance also increases.\n\n### Fading\n**Fading** appears when a receiver picks up **two signals of the same frequency** that arrived by different paths, for example the ground wave and the sky wave. They reinforce or weaken each other according to their phase. As the ionosphere moves constantly, the strength and polarisation of the signal vary: the sound rises and falls, an ADF needle wanders.\n\n**Key points**\n- Skip distance: from the transmitter. Skip zone: from the end of the ground wave.\n- Higher HF frequency: longer skip, shorter ground wave.\n- Fading: two signals of the same frequency interfering.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.03.06.01",
+        "062.01.03.06.02",
+        "062.01.03.06.03",
+        "062.01.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.01, 062.01.03.06.02, 062.01.03.06.03, 062.01.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_062_102_C06",
+      "title": "Ce qui dévie, affaiblit ou décale une onde",
+      "title_en": "What bends, weakens or shifts a wave",
+      "content": "Un relief, une côte, un hangar ou la vitesse de l’avion modifient l’onde reçue. Mettre le bon nom sur le phénomène permet de prévoir l’erreur.\n\n### Cinq phénomènes\n- **Réflexion** : l’onde rebondit sur une surface, comme la lumière sur un miroir. Exemple : relief, bâtiment, mer.\n- **Réfraction** : l’onde change de vitesse, donc de direction, en passant d’un milieu à un autre. Exemple : passage terre-mer, ionosphère.\n- **Diffraction** : l’onde contourne un obstacle ou une arête et atteint la zone située derrière. Elle est plus marquée en basse fréquence.\n- **Absorption** : l’onde perd de l’énergie dans le milieu traversé. Exemple : sol, couche D, pluie pour les ondes très courtes.\n- **Interférence** : deux ondes de même fréquence se superposent et se renforcent ou s’annulent.\n\nPour trancher entre réfraction et diffraction : changement de **milieu** pour la première, **obstacle** pour la seconde.\n\n### Le multitrajet\nIl y a **multitrajet** (multipath) quand le signal parvient au récepteur par plus d’un chemin : directement, et après réflexion sur des surfaces proches du récepteur. Les deux arrivent décalés et interfèrent. Effets : aiguille VOR qui ondule, erreur de distance pour le GPS.\n\n### L’effet Doppler\nL’**effet Doppler** est la variation de la fréquence reçue quand l’émetteur et le récepteur se déplacent l’un par rapport à l’autre.\n- Ils se **rapprochent** : fréquence reçue **plus haute**.\n- Ils s’**éloignent** : fréquence reçue **plus basse**.\n- La distance ne change pas, même un instant : aucun décalage. C’est le cas quand l’avion passe au plus près d’une station.\n\nL’écart dépend de la **vitesse** de rapprochement ou d’éloignement, pas de la distance. Exemple : à 120 MHz et 194 kt (100 m/s) droit vers la station, l’écart est de 100 ÷ 300 000 000 × 120 000 000 = 40 Hz.\n\n**À retenir**\n- Réfraction : changement de milieu. Diffraction : contournement d’un obstacle.\n- Multitrajet : signal direct plus signal réfléchi.\n- Doppler : rapprochement, fréquence plus haute ; éloignement, plus basse.",
+      "content_en": "High ground, a coastline, a hangar or the speed of the aircraft alter the received wave. Giving the phenomenon its right name lets you predict the error.\n\n### Five phenomena\n- **Reflection**: the wave bounces off a surface, like light off a mirror. Example: high ground, building, sea.\n- **Refraction**: the wave changes speed, and so direction, when passing from one medium to another. Example: land-to-sea crossing, ionosphere.\n- **Diffraction**: the wave bends around an obstacle or an edge and reaches the area behind it. It is stronger at low frequency.\n- **Absorption**: the wave loses energy in the medium it crosses. Example: ground, D layer, rain for very short waves.\n- **Interference**: two waves of the same frequency overlap and reinforce or cancel each other.\n\nTo decide between refraction and diffraction: a change of **medium** for the first, an **obstacle** for the second.\n\n### Multipath\nThere is **multipath** when the signal reaches the receiver via more than one path: directly, and after reflection from surfaces near the receiver. The two arrive shifted and interfere. Effects: a VOR needle that wavers, a distance error for GPS.\n\n### The Doppler effect\nThe **Doppler effect** is the change in received frequency when the transmitter and receiver move relative to each other.\n- They **approach** each other: received frequency **higher**.\n- They **move apart**: received frequency **lower**.\n- The distance does not change, even for an instant: no shift. This is the case when the aircraft passes closest to a station.\n\nThe difference depends on the **speed** of approach or departure, not on distance. Example: at 120 MHz and 194 kt (100 m/s) straight towards the station, the shift is 100 ÷ 300,000,000 × 120,000,000 = 40 Hz.\n\n**Key points**\n- Refraction: change of medium. Diffraction: bending around an obstacle.\n- Multipath: direct signal plus reflected signal.\n- Doppler: approaching, higher frequency; moving apart, lower.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.01.03.05.01",
+        "062.01.03.06.05",
+        "062.01.03.06.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.05.01, 062.01.03.06.05, 062.01.03.06.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_102_C01",
+      "concept_title": "L’antenne et l’onde qu’elle rayonne",
+      "level": 2,
+      "question": "Un dipôle demi-onde mesure 45 cm. Pour quelle fréquence est-il accordé ?",
+      "question_en": "A half-wave dipole measures 45 cm. For which frequency is it tuned?",
+      "options": [
+        "Environ 167 MHz",
+        "Environ 667 MHz",
+        "Environ 333 MHz",
+        "Environ 270 MHz"
+      ],
+      "options_en": [
+        "About 167 MHz",
+        "About 667 MHz",
+        "About 333 MHz",
+        "About 270 MHz"
+      ],
+      "correct_answer": "Environ 333 MHz",
+      "explanation": "Le dipôle vaut une demi-longueur d’onde : λ = 2 × 0,45 = 0,90 m, d’où f = 300 ÷ 0,90 = 333 MHz. Prendre 0,45 m pour la longueur d’onde entière donne 667 MHz ; la prendre pour un quart d’onde donne 167 MHz ; multiplier 300 par 0,90 au lieu de diviser donne 270 MHz.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "The dipole is half a wavelength: λ = 2 × 0.45 = 0.90 m, hence f = 300 ÷ 0.90 = 333 MHz. Taking 0.45 m as the full wavelength gives 667 MHz; taking it as a quarter wave gives 167 MHz; multiplying 300 by 0.90 instead of dividing gives 270 MHz.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "300/(2*0.45)",
+        "value": 333,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_102_C01",
+      "concept_title": "L’antenne et l’onde qu’elle rayonne",
+      "level": 1,
+      "question": "Dans une onde électromagnétique, comment sont disposés les champs électrique (E) et magnétique (H) ?",
+      "question_en": "In an electromagnetic wave, how are the electric (E) and magnetic (H) fields arranged?",
+      "options": [
+        "Parallèles entre eux et déphasés de 90°",
+        "Perpendiculaires entre eux et en phase",
+        "Perpendiculaires entre eux et déphasés de 90°",
+        "Parallèles entre eux et en phase"
+      ],
+      "options_en": [
+        "Parallel to each other and 90° out of phase",
+        "Perpendicular to each other and in phase",
+        "Perpendicular to each other and 90° out of phase",
+        "Parallel to each other and in phase"
+      ],
+      "correct_answer": "Perpendiculaires entre eux et en phase",
+      "explanation": "Les deux champs sont perpendiculaires entre eux et à la direction de propagation, et ils passent par leur maximum au même instant : ils sont en phase. Le chiffre de 90° est celui de l’angle entre leurs plans dans l’espace, pas d’un décalage dans le temps.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "The two fields are perpendicular to each other and to the direction of propagation, and they reach their maximum at the same instant: they are in phase. The 90° figure is the angle between their planes in space, not a shift in time.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.02.01.03",
+        "062.01.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.01.03, 062.01.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C01",
+      "concept_title": "L’antenne et l’onde qu’elle rayonne",
+      "level": 2,
+      "question": "Une antenne au sol est constituée d’un fil vertical. Quelle est la polarisation de l’onde rayonnée à l’horizontale, et quel champ la définit ?",
+      "question_en": "A ground antenna consists of a vertical wire. What is the polarisation of the wave radiated horizontally, and which field defines it?",
+      "options": [
+        "Verticale, définie par le champ magnétique",
+        "Horizontale, définie par le champ magnétique",
+        "Verticale, définie par le champ électrique",
+        "Horizontale, définie par le champ électrique"
+      ],
+      "options_en": [
+        "Vertical, defined by the magnetic field",
+        "Horizontal, defined by the magnetic field",
+        "Vertical, defined by the electric field",
+        "Horizontal, defined by the electric field"
+      ],
+      "correct_answer": "Verticale, définie par le champ électrique",
+      "explanation": "La polarisation est l’orientation du plan d’oscillation du champ électrique. Ce champ est parallèle au fil : l’onde est donc polarisée verticalement. Le champ magnétique, perpendiculaire, oscille bien à l’horizontale, mais ce n’est pas lui qui sert à définir la polarisation.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "Polarisation is the orientation of the plane of oscillation of the electric field. This field is parallel to the wire, so the wave is vertically polarised. The magnetic field, perpendicular to it, does oscillate horizontally, but it is not the one used to define polarisation.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C02",
+      "concept_title": "Antennes directives et place des antennes à bord",
+      "level": 1,
+      "question": "Sur les radars météorologiques de bord modernes, l’antenne parabolique a été remplacée par :",
+      "question_en": "On modern airborne weather radars, the parabolic antenna has been replaced by:",
+      "options": [
+        "une antenne plane à fentes",
+        "une antenne fouet verticale",
+        "une antenne dipôle demi-onde",
+        "une antenne cadre tournante"
+      ],
+      "options_en": [
+        "a slotted planar array",
+        "a vertical whip antenna",
+        "a half-wave dipole",
+        "a rotating loop aerial"
+      ],
+      "correct_answer": "une antenne plane à fentes",
+      "explanation": "L’antenne plane à fentes forme un faisceau étroit avec moins de pertes sur les côtés. L’antenne cadre est celle des anciens récepteurs ADF. Un dipôle ou un fouet rayonne dans presque toutes les directions : il ne pourrait pas localiser une averse.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "The slotted planar array forms a narrow beam with less energy lost to the sides. The loop antenna belongs to old ADF receivers. A dipole or a whip radiates in almost all directions: it could not locate a shower.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.02.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C02",
+      "concept_title": "Antennes directives et place des antennes à bord",
+      "level": 3,
+      "question": "L’antenne DME d’un avion est placée sous le fuselage. Pendant un virage à droite très incliné, la distance disparaît ; elle revient dès que les ailes sont horizontales. De quel côté se trouvait la station, et quel est le phénomène ?",
+      "question_en": "The DME antenna of an aircraft is mounted under the fuselage. During a steeply banked right turn the distance disappears; it returns as soon as the wings are level. On which side was the station, and what is the phenomenon?",
+      "options": [
+        "À droite ; effet Doppler",
+        "À droite ; masquage d’antenne",
+        "À gauche ; zone de silence",
+        "À gauche ; masquage d’antenne"
+      ],
+      "options_en": [
+        "On the right; Doppler effect",
+        "On the right; antenna shadowing",
+        "On the left; skip zone",
+        "On the left; antenna shadowing"
+      ],
+      "correct_answer": "À droite ; masquage d’antenne",
+      "explanation": "Dans un virage à droite, l’aile droite s’abaisse et le ventre de l’avion se tourne vers la gauche. Une station à droite est alors cachée par l’aile et le fuselage : c’est le masquage d’antenne. À gauche, l’antenne aurait au contraire été bien exposée. L’effet Doppler ne coupe pas le signal, et la zone de silence concerne l’onde ionosphérique, absente en UHF.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "In a right turn, the right wing goes down and the belly faces left. A station on the right is then hidden by the wing and fuselage: this is antenna shadowing. On the left, the antenna would on the contrary have been well exposed. The Doppler effect does not cut the signal, and the skip zone concerns sky waves, which do not exist in UHF.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.02.03.02",
+        "062.01.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.02.03.02, 062.01.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C03",
+      "concept_title": "Trois trajets : sol, direct, ionosphère",
+      "level": 2,
+      "question": "Lesquelles de ces émissions peuvent atteindre un récepteur par une onde ionosphérique (sky wave) ?\n\n1. Un NDB sur 350 kHz\n2. Une station HF sur 8 900 kHz\n3. Un VOR sur 113,00 MHz\n4. Un transpondeur sur 1 090 MHz\n\nLes émissions :",
+      "question_en": "Which of these transmissions can reach a receiver as a sky wave?\n\n1. An NDB on 350 kHz\n2. An HF station on 8,900 kHz\n3. A VOR on 113.00 MHz\n4. A transponder on 1,090 MHz\n\nTransmissions:",
+      "options": [
+        "2 et 3",
+        "3 et 4",
+        "1 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "2 and 3",
+        "3 and 4",
+        "1 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "1 et 2",
+      "explanation": "Les ondes LF, MF et HF se propagent par onde de sol et par onde ionosphérique : c’est le cas de 350 kHz (MF) et de 8 900 kHz (HF). Le VOR est en VHF et le transpondeur en UHF : leurs ondes directes traversent l’ionosphère sans revenir. Le piège est de lire 8 900 kHz comme une fréquence très élevée ; ce n’est que 8,9 MHz.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "LF, MF and HF waves propagate as ground waves and sky waves: this applies to 350 kHz (MF) and 8,900 kHz (HF). The VOR is in VHF and the transponder in UHF: their space waves pass through the ionosphere without returning. The trap is to read 8,900 kHz as a very high frequency; it is only 8.9 MHz.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.04.02",
+        "062.01.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.04.02, 062.01.03.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C03",
+      "concept_title": "Trois trajets : sol, direct, ionosphère",
+      "level": 2,
+      "question": "Pourquoi la portée d’une émission VHF se limite-t-elle à peu près à l’horizon ?",
+      "question_en": "Why is the range of a VHF transmission limited roughly to the horizon?",
+      "options": [
+        "L’onde traverse l’ionosphère, et l’onde de sol est déviée par la mer",
+        "L’onde est absorbée par la couche D, et il n’y a pas d’onde de sol utile",
+        "L’onde est absorbée par la couche D, et l’onde de sol est déviée par la mer",
+        "L’onde traverse l’ionosphère, et il n’y a pas d’onde de sol utile"
+      ],
+      "options_en": [
+        "The wave passes through the ionosphere, and the ground wave is bent by the sea",
+        "The wave is absorbed by the D layer, and there is no useful ground wave",
+        "The wave is absorbed by the D layer, and the ground wave is bent by the sea",
+        "The wave passes through the ionosphere, and there is no useful ground wave"
+      ],
+      "correct_answer": "L’onde traverse l’ionosphère, et il n’y a pas d’onde de sol utile",
+      "explanation": "À partir de la VHF, l’ionosphère ne renvoie plus l’onde, qui la traverse, et l’onde de sol est inexistante en pratique : il ne reste que l’onde directe, donc la portée à vue. L’absorption par la couche D limite les ondes LF et MF de jour ; la déviation au passage de la côte est une erreur de relèvement des NDB.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "From VHF upwards the ionosphere no longer returns the wave, which passes through it, and there is practically no ground wave: only the space wave remains, hence line-of-sight range. Absorption by the D layer limits LF and MF sky waves by day; bending at the coast is a bearing error of NDBs.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.06.04",
+        "062.01.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.04, 062.01.03.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C04",
+      "concept_title": "L’ionosphère, jour et nuit",
+      "level": 1,
+      "question": "Quelle description de l’ionosphère est exacte ?",
+      "question_en": "Which description of the ionosphere is correct?",
+      "options": [
+        "De 10 à 60 km environ, avec la couche F en bas",
+        "De 60 à 400 km environ, avec la couche F en bas",
+        "De 10 à 60 km environ, avec la couche D en bas",
+        "De 60 à 400 km environ, avec la couche D en bas"
+      ],
+      "options_en": [
+        "From about 10 to 60 km, with the F layer at the bottom",
+        "From about 60 to 400 km, with the F layer at the bottom",
+        "From about 10 to 60 km, with the D layer at the bottom",
+        "From about 60 to 400 km, with the D layer at the bottom"
+      ],
+      "correct_answer": "De 60 à 400 km environ, avec la couche D en bas",
+      "explanation": "L’ionosphère s’étend d’environ 60 à 400 km et ses trois couches sont, de bas en haut, D, E et F. La tranche de 10 à 60 km correspond surtout à la stratosphère, trop dense pour rester fortement ionisée. Placer F en bas inverse l’ordre des couches.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "The ionosphere extends from about 60 to 400 km and its three layers are, from bottom to top, D, E and F. The slice from 10 to 60 km is mostly the stratosphere, too dense to stay strongly ionised. Putting F at the bottom reverses the order of the layers.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.01.01",
+        "062.01.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.01.01, 062.01.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C04",
+      "concept_title": "L’ionosphère, jour et nuit",
+      "level": 2,
+      "question": "La nuit, un récepteur capte une station MF située à 700 NM, inaudible en plein jour. Quelle en est la cause ?",
+      "question_en": "At night, a receiver picks up an MF station 700 NM away that cannot be heard in daytime. What is the cause?",
+      "options": [
+        "La couche D se renforce et réfracte mieux l’onde ionosphérique",
+        "La couche D disparaît et n’absorbe plus l’onde ionosphérique",
+        "La couche F disparaît et n’absorbe plus l’onde ionosphérique",
+        "La couche F se renforce et prolonge la portée de l’onde de sol"
+      ],
+      "options_en": [
+        "The D layer strengthens and refracts the sky wave better",
+        "The D layer disappears and no longer absorbs the sky wave",
+        "The F layer disappears and no longer absorbs the sky wave",
+        "The F layer strengthens and extends the range of the ground wave"
+      ],
+      "correct_answer": "La couche D disparaît et n’absorbe plus l’onde ionosphérique",
+      "explanation": "De jour, la couche D absorbe les ondes LF et MF qui montent. La nuit elle disparaît : l’onde atteint la couche E et revient très loin. Une couche D plus forte absorberait davantage. La couche F s’affaiblit la nuit mais subsiste, et elle n’agit pas sur l’onde de sol.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "By day, the D layer absorbs rising LF and MF waves. At night it disappears: the wave reaches the E layer and returns very far away. A stronger D layer would absorb more. The F layer weakens at night but remains, and it has no effect on the ground wave.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.01.04",
+        "062.01.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.01.04, 062.01.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C04",
+      "concept_title": "L’ionosphère, jour et nuit",
+      "level": 3,
+      "question": "En fin de journée, un équipage perd le contact HF avec une station éloignée sur 11 MHz, alors que l’émetteur fonctionne. Quelle fréquence essayer, et pourquoi ?",
+      "question_en": "At the end of the day, a crew loses HF contact with a distant station on 11 MHz although the transmitter works. Which frequency should be tried, and why?",
+      "options": [
+        "Plus basse : l’ionosphère moins ionisée courbe moins les ondes",
+        "Plus basse : l’ionosphère plus ionisée absorbe moins les ondes",
+        "Plus haute : l’ionosphère moins ionisée courbe moins les ondes",
+        "Plus haute : l’ionosphère plus ionisée absorbe moins les ondes"
+      ],
+      "options_en": [
+        "Lower: the less ionised ionosphere bends the waves less",
+        "Lower: the more ionised ionosphere absorbs the waves less",
+        "Higher: the less ionised ionosphere bends the waves less",
+        "Higher: the more ionised ionosphere absorbs the waves less"
+      ],
+      "correct_answer": "Plus basse : l’ionosphère moins ionisée courbe moins les ondes",
+      "explanation": "Sans soleil, l’ionisation diminue et les couches courbent moins les ondes : 11 MHz traverse au lieu de revenir. Une fréquence plus basse est plus facilement courbée ; la nuit, on prend souvent environ la moitié de la fréquence de jour. Monter en fréquence aggraverait le problème, et l’ionisation n’augmente pas le soir.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "Without sunlight, ionisation falls and the layers bend the waves less: 11 MHz passes through instead of returning. A lower frequency is bent more easily; at night, about half the daytime frequency is often used. Going higher would make matters worse, and ionisation does not increase in the evening.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C05",
+      "concept_title": "Distance de saut, zone de silence et fading",
+      "level": 2,
+      "question": "L’annexe montre les trajets issus d’un émetteur HF. Quelles sont la distance de saut et la longueur de la zone de silence ?\n\n![Annexe : trajets de l’onde de sol et de l’onde ionosphérique d’un émetteur](/illustrations/quiz-pro-062-102-f1.svg)",
+      "question_en": "The appendix shows the paths from an HF transmitter. What are the skip distance and the length of the skip zone?\n\n![Appendix: paths of the ground wave and sky wave of a transmitter](/illustrations/en/quiz-pro-062-102-f1.svg)",
+      "options": [
+        "Saut de 500 NM, silence de 600 NM",
+        "Saut de 600 NM, silence de 500 NM",
+        "Saut de 600 NM, silence de 100 NM",
+        "Saut de 300 NM, silence de 200 NM"
+      ],
+      "options_en": [
+        "Skip distance 500 NM, skip zone 600 NM",
+        "Skip distance 600 NM, skip zone 500 NM",
+        "Skip distance 600 NM, skip zone 100 NM",
+        "Skip distance 300 NM, skip zone 200 NM"
+      ],
+      "correct_answer": "Saut de 600 NM, silence de 500 NM",
+      "explanation": "La distance de saut se compte depuis l’émetteur jusqu’au premier retour : 600 NM. La zone de silence commence où finit l’onde de sol, à 100 NM : 600 − 100 = 500 NM. Permuter les deux valeurs confond les définitions ; 100 NM est la portée de l’onde de sol ; 300 NM est la distance du sommet du trajet, pas celle du retour au sol.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "Skip distance is counted from the transmitter to the first return: 600 NM. The skip zone starts where the ground wave ends, at 100 NM: 600 − 100 = 500 NM. Swapping the two values confuses the definitions; 100 NM is the ground wave range; 300 NM is the distance of the top of the path, not of the return to the ground.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.06.01",
+        "062.01.03.06.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.01, 062.01.03.06.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C05",
+      "concept_title": "Distance de saut, zone de silence et fading",
+      "level": 3,
+      "question": "L’annexe montre trois émissions HF faites au même moment et sous le même angle, sur 6, 10 et 18 MHz. Quelle fréquence correspond à chaque rayon ?\n\n![Annexe : trois rayons émis sous le même angle vers l’ionosphère](/illustrations/quiz-pro-062-102-f2.svg)",
+      "question_en": "The appendix shows three HF transmissions made at the same time and at the same angle, on 6, 10 and 18 MHz. Which frequency corresponds to each ray?\n\n![Appendix: three rays transmitted at the same angle towards the ionosphere](/illustrations/en/quiz-pro-062-102-f2.svg)",
+      "options": [
+        "1 : 10 MHz ; 2 : 6 MHz ; 3 : 18 MHz",
+        "1 : 18 MHz ; 2 : 10 MHz ; 3 : 6 MHz",
+        "1 : 10 MHz ; 2 : 18 MHz ; 3 : 6 MHz",
+        "1 : 6 MHz ; 2 : 10 MHz ; 3 : 18 MHz"
+      ],
+      "options_en": [
+        "1: 10 MHz; 2: 6 MHz; 3: 18 MHz",
+        "1: 18 MHz; 2: 10 MHz; 3: 6 MHz",
+        "1: 10 MHz; 2: 18 MHz; 3: 6 MHz",
+        "1: 6 MHz; 2: 10 MHz; 3: 18 MHz"
+      ],
+      "correct_answer": "1 : 10 MHz ; 2 : 6 MHz ; 3 : 18 MHz",
+      "explanation": "Plus la fréquence est basse, plus l’onde est courbée tôt : le rayon 2, qui revient le plus près, est à 6 MHz. À 10 MHz l’onde pénètre plus haut et revient plus loin : rayon 1. À 18 MHz elle traverse la couche : rayon 3. Croire que la fréquence la plus basse traverse le plus facilement inverse le sens du phénomène.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "The lower the frequency, the sooner the wave is bent: ray 2, which returns closest, is at 6 MHz. At 10 MHz the wave penetrates higher and returns further away: ray 1. At 18 MHz it passes through the layer: ray 3. Believing that the lowest frequency passes through most easily reverses the phenomenon.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.06.01",
+        "062.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.01, 062.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C06",
+      "concept_title": "Ce qui dévie, affaiblit ou décale une onde",
+      "level": 1,
+      "question": "Une onde radio change de vitesse, donc de direction, en passant d’un milieu à un autre. Ce phénomène s’appelle :",
+      "question_en": "A radio wave changes speed, and therefore direction, when passing from one medium to another. This phenomenon is called:",
+      "options": [
+        "l’absorption",
+        "la diffraction",
+        "la réfraction",
+        "la réflexion"
+      ],
+      "options_en": [
+        "absorption",
+        "diffraction",
+        "refraction",
+        "reflection"
+      ],
+      "correct_answer": "la réfraction",
+      "explanation": "La réfraction est liée au changement de milieu : passage de la terre à la mer, entrée dans l’ionosphère. La diffraction est le contournement d’un obstacle ou d’une arête, sans changement de milieu. La réflexion renvoie l’onde sur une surface, et l’absorption lui fait perdre de l’énergie sans la dévier.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "Refraction is linked to a change of medium: crossing from land to sea, entering the ionosphere. Diffraction is bending around an obstacle or an edge, with no change of medium. Reflection sends the wave back off a surface, and absorption makes it lose energy without bending it.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.06.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C06",
+      "concept_title": "Ce qui dévie, affaiblit ou décale une onde",
+      "level": 2,
+      "question": "Un avion passe à côté d’une station en ligne droite. L’annexe montre l’écart entre la fréquence reçue à bord et la fréquence émise. Que fait l’avion au point P, et où est-il au plus près de la station ?\n\n![Annexe : écart de fréquence en fonction du temps lors du passage près d’une station](/illustrations/quiz-pro-062-102-f3.svg)",
+      "question_en": "An aircraft flies past a station in a straight line. The appendix shows the difference between the frequency received on board and the transmitted frequency. What is the aircraft doing at point P, and where is it closest to the station?\n\n![Appendix: frequency difference against time while passing a station](/illustrations/en/quiz-pro-062-102-f3.svg)",
+      "options": [
+        "Il s’éloigne en P et passe au plus près en S",
+        "Il s’éloigne en P et passe au plus près en R",
+        "Il s’approche en P et passe au plus près en R",
+        "Il s’approche en P et passe au plus près en S"
+      ],
+      "options_en": [
+        "It is moving away at P and is closest at S",
+        "It is moving away at P and is closest at R",
+        "It is approaching at P and is closest at R",
+        "It is approaching at P and is closest at S"
+      ],
+      "correct_answer": "Il s’approche en P et passe au plus près en R",
+      "explanation": "En P la fréquence reçue est plus haute que la fréquence émise : la distance diminue, l’avion s’approche. Au plus près, la distance cesse un instant de varier et l’écart est nul : c’est R. En S l’écart est négatif : l’avion s’éloigne. Un écart maximal traduit la plus grande vitesse de rapprochement ou d’éloignement, pas la plus petite distance.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "At P the received frequency is higher than the transmitted one: the distance is decreasing, the aircraft is approaching. At the closest point the distance stops changing for an instant and the difference is zero: this is R. At S the difference is negative: the aircraft is moving away. A maximum difference shows the greatest speed of approach or departure, not the smallest distance.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_102_C06",
+      "concept_title": "Ce qui dévie, affaiblit ou décale une onde",
+      "level": 1,
+      "question": "On parle de multitrajet (multipath) quand le signal :",
+      "question_en": "Multipath is said to occur when the signal:",
+      "options": [
+        "arrive directement et aussi après réflexion près du récepteur",
+        "traverse l’ionosphère et se perd au-delà de la couche F",
+        "contourne un relief et atteint un récepteur situé hors de vue",
+        "arrive affaibli par une partie de l’avion placée devant l’antenne"
+      ],
+      "options_en": [
+        "arrives directly and also after reflection near the receiver",
+        "passes through the ionosphere and is lost beyond the F layer",
+        "bends around high ground and reaches a receiver out of sight",
+        "arrives weakened by a part of the aircraft in front of the antenna"
+      ],
+      "correct_answer": "arrive directement et aussi après réflexion près du récepteur",
+      "explanation": "Le multitrajet est l’arrivée d’un même signal par plusieurs chemins, l’un direct et les autres réfléchis par des surfaces proches du récepteur ; les ondes interfèrent. Le signal caché par l’avion relève du masquage d’antenne, et le contournement d’un relief de la diffraction. Dans ces deux cas, il n’y a qu’un seul trajet.\n\n![Coupe de la Terre courbe avec un émetteur, un avion, un récepteur lointain et l’ionosphère, et trois trajets d’ondes.](/illustrations/pro-062-102.svg)",
+      "explanation_en": "Multipath is the arrival of the same signal along several paths, one direct and the others reflected from surfaces near the receiver; the waves interfere. A signal hidden by the aircraft is antenna shadowing, and bending around high ground is diffraction. In both cases there is only one path.\n\n![Cross-section of the curved Earth with a transmitter, an aircraft, a distant receiver and the ionosphere, and three wave paths.](/illustrations/en/pro-062-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.01.03.06.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.01.03.06.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-102-f1.svg",
+      "alt": "Annexe : trajets de l’onde de sol et de l’onde ionosphérique d’un émetteur",
+      "alt_en": "Appendix: paths of the ground wave and sky wave of a transmitter",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance depuis l’émetteur (NM)",
+          "label_en": "Distance from the transmitter (NM)",
+          "min": 0,
+          "max": 800,
+          "step": 100
+        },
+        "y": {
+          "label": "Altitude (km)",
+          "label_en": "Altitude (km)",
+          "min": 0,
+          "max": 400,
+          "step": 50
+        },
+        "curves": [
+          {
+            "label": "Onde ionosphérique, premier retour",
+            "label_en": "Sky wave, first return",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                50,
+                50
+              ],
+              [
+                75,
+                75
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                125,
+                125
+              ],
+              [
+                150,
+                150
+              ],
+              [
+                175,
+                175
+              ],
+              [
+                200,
+                200
+              ],
+              [
+                210.0,
+                209.5
+              ],
+              [
+                220.0,
+                218.0
+              ],
+              [
+                230.0,
+                225.5
+              ],
+              [
+                240.0,
+                232.0
+              ],
+              [
+                250.0,
+                237.5
+              ],
+              [
+                260.0,
+                242.0
+              ],
+              [
+                270.0,
+                245.5
+              ],
+              [
+                280.0,
+                248.0
+              ],
+              [
+                290.0,
+                249.5
+              ],
+              [
+                300.0,
+                250.0
+              ],
+              [
+                310.0,
+                249.5
+              ],
+              [
+                320.0,
+                248.0
+              ],
+              [
+                330.0,
+                245.5
+              ],
+              [
+                340.0,
+                242.0
+              ],
+              [
+                350.0,
+                237.5
+              ],
+              [
+                360.0,
+                232.0
+              ],
+              [
+                370.0,
+                225.5
+              ],
+              [
+                380.0,
+                218.0
+              ],
+              [
+                390.0,
+                209.5
+              ],
+              [
+                400.0,
+                200.0
+              ],
+              [
+                425,
+                175
+              ],
+              [
+                450,
+                150
+              ],
+              [
+                475,
+                125
+              ],
+              [
+                500,
+                100
+              ],
+              [
+                525,
+                75
+              ],
+              [
+                550,
+                50
+              ],
+              [
+                575,
+                25
+              ],
+              [
+                600,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Onde de sol",
+            "label_en": "Ground wave",
+            "pts": [
+              [
+                0,
+                5
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                20,
+                5
+              ],
+              [
+                30,
+                5
+              ],
+              [
+                40,
+                5
+              ],
+              [
+                50,
+                5
+              ],
+              [
+                60,
+                5
+              ],
+              [
+                70,
+                5
+              ],
+              [
+                80,
+                5
+              ],
+              [
+                90,
+                5
+              ],
+              [
+                100,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-102-f2.svg",
+      "alt": "Annexe : trois rayons émis sous le même angle vers l’ionosphère",
+      "alt_en": "Appendix: three rays transmitted at the same angle towards the ionosphere",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance depuis l’émetteur (NM)",
+          "label_en": "Distance from the transmitter (NM)",
+          "min": 0,
+          "max": 1000,
+          "step": 100
+        },
+        "y": {
+          "label": "Altitude (km)",
+          "label_en": "Altitude (km)",
+          "min": 0,
+          "max": 400,
+          "step": 50
+        },
+        "curves": [
+          {
+            "label": "Rayon 1",
+            "label_en": "Ray 1",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                50,
+                50
+              ],
+              [
+                75,
+                75
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                125,
+                125
+              ],
+              [
+                150,
+                150
+              ],
+              [
+                175,
+                175
+              ],
+              [
+                200,
+                200
+              ],
+              [
+                220.0,
+                219.0
+              ],
+              [
+                240.0,
+                236.0
+              ],
+              [
+                260.0,
+                251.0
+              ],
+              [
+                280.0,
+                264.0
+              ],
+              [
+                300.0,
+                275.0
+              ],
+              [
+                320.0,
+                284.0
+              ],
+              [
+                340.0,
+                291.0
+              ],
+              [
+                360.0,
+                296.0
+              ],
+              [
+                380.0,
+                299.0
+              ],
+              [
+                400.0,
+                300.0
+              ],
+              [
+                420.0,
+                299.0
+              ],
+              [
+                440.0,
+                296.0
+              ],
+              [
+                460.0,
+                291.0
+              ],
+              [
+                480.0,
+                284.0
+              ],
+              [
+                500.0,
+                275.0
+              ],
+              [
+                520.0,
+                264.0
+              ],
+              [
+                540.0,
+                251.0
+              ],
+              [
+                560.0,
+                236.0
+              ],
+              [
+                580.0,
+                219.0
+              ],
+              [
+                600.0,
+                200.0
+              ],
+              [
+                625,
+                175
+              ],
+              [
+                650,
+                150
+              ],
+              [
+                675,
+                125
+              ],
+              [
+                700,
+                100
+              ],
+              [
+                725,
+                75
+              ],
+              [
+                750,
+                50
+              ],
+              [
+                775,
+                25
+              ],
+              [
+                800,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Rayon 2",
+            "label_en": "Ray 2",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                50,
+                50
+              ],
+              [
+                75,
+                75
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                125,
+                125
+              ],
+              [
+                150,
+                150
+              ],
+              [
+                175,
+                175
+              ],
+              [
+                200,
+                200
+              ],
+              [
+                206.0,
+                205.7
+              ],
+              [
+                212.0,
+                210.8
+              ],
+              [
+                218.0,
+                215.3
+              ],
+              [
+                224.0,
+                219.2
+              ],
+              [
+                230.0,
+                222.5
+              ],
+              [
+                236.0,
+                225.2
+              ],
+              [
+                242.0,
+                227.3
+              ],
+              [
+                248.0,
+                228.8
+              ],
+              [
+                254.0,
+                229.7
+              ],
+              [
+                260.0,
+                230.0
+              ],
+              [
+                266.0,
+                229.7
+              ],
+              [
+                272.0,
+                228.8
+              ],
+              [
+                278.0,
+                227.3
+              ],
+              [
+                284.0,
+                225.2
+              ],
+              [
+                290.0,
+                222.5
+              ],
+              [
+                296.0,
+                219.2
+              ],
+              [
+                302.0,
+                215.3
+              ],
+              [
+                308.0,
+                210.8
+              ],
+              [
+                314.0,
+                205.7
+              ],
+              [
+                320.0,
+                200.0
+              ],
+              [
+                345,
+                175
+              ],
+              [
+                370,
+                150
+              ],
+              [
+                395,
+                125
+              ],
+              [
+                420,
+                100
+              ],
+              [
+                445,
+                75
+              ],
+              [
+                470,
+                50
+              ],
+              [
+                495,
+                25
+              ],
+              [
+                520,
+                0
+              ]
+            ]
+          },
+          {
+            "label": "Rayon 3",
+            "label_en": "Ray 3",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                25
+              ],
+              [
+                50,
+                50
+              ],
+              [
+                75,
+                75
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                125,
+                125
+              ],
+              [
+                150,
+                150
+              ],
+              [
+                175,
+                175
+              ],
+              [
+                200,
+                200
+              ],
+              [
+                220,
+                219.7
+              ],
+              [
+                240,
+                238.7
+              ],
+              [
+                260,
+                257.0
+              ],
+              [
+                280,
+                274.7
+              ],
+              [
+                300,
+                291.7
+              ],
+              [
+                320,
+                308.0
+              ],
+              [
+                340,
+                323.7
+              ],
+              [
+                360,
+                338.7
+              ],
+              [
+                380,
+                353.0
+              ],
+              [
+                400,
+                366.7
+              ],
+              [
+                420,
+                379.7
+              ],
+              [
+                440,
+                392.0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-102-f3.svg",
+      "alt": "Annexe : écart de fréquence en fonction du temps lors du passage près d’une station",
+      "alt_en": "Appendix: frequency difference against time while passing a station",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps (min)",
+          "label_en": "Time (min)",
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "label": "Fréquence reçue moins fréquence émise (Hz)",
+          "label_en": "Received minus transmitted frequency (Hz)",
+          "min": -60,
+          "max": 60,
+          "step": 20
+        },
+        "curves": [
+          {
+            "label": "",
+            "pts": [
+              [
+                0.0,
+                39.22
+              ],
+              [
+                0.2,
+                39.16
+              ],
+              [
+                0.4,
+                39.09
+              ],
+              [
+                0.6,
+                39.01
+              ],
+              [
+                0.8,
+                38.91
+              ],
+              [
+                1.0,
+                38.81
+              ],
+              [
+                1.2,
+                38.68
+              ],
+              [
+                1.4,
+                38.54
+              ],
+              [
+                1.6,
+                38.37
+              ],
+              [
+                1.8,
+                38.18
+              ],
+              [
+                2.0,
+                37.95
+              ],
+              [
+                2.2,
+                37.67
+              ],
+              [
+                2.4,
+                37.33
+              ],
+              [
+                2.6,
+                36.92
+              ],
+              [
+                2.8,
+                36.41
+              ],
+              [
+                3.0,
+                35.78
+              ],
+              [
+                3.2,
+                34.97
+              ],
+              [
+                3.4,
+                33.92
+              ],
+              [
+                3.6,
+                32.55
+              ],
+              [
+                3.8,
+                30.73
+              ],
+              [
+                4.0,
+                28.28
+              ],
+              [
+                4.2,
+                24.99
+              ],
+              [
+                4.4,
+                20.58
+              ],
+              [
+                4.6,
+                14.86
+              ],
+              [
+                4.8,
+                7.84
+              ],
+              [
+                5.0,
+                -0.0
+              ],
+              [
+                5.2,
+                -7.84
+              ],
+              [
+                5.4,
+                -14.86
+              ],
+              [
+                5.6,
+                -20.58
+              ],
+              [
+                5.8,
+                -24.99
+              ],
+              [
+                6.0,
+                -28.28
+              ],
+              [
+                6.2,
+                -30.73
+              ],
+              [
+                6.4,
+                -32.55
+              ],
+              [
+                6.6,
+                -33.92
+              ],
+              [
+                6.8,
+                -34.97
+              ],
+              [
+                7.0,
+                -35.78
+              ],
+              [
+                7.2,
+                -36.41
+              ],
+              [
+                7.4,
+                -36.92
+              ],
+              [
+                7.6,
+                -37.33
+              ],
+              [
+                7.8,
+                -37.67
+              ],
+              [
+                8.0,
+                -37.95
+              ],
+              [
+                8.2,
+                -38.18
+              ],
+              [
+                8.4,
+                -38.37
+              ],
+              [
+                8.6,
+                -38.54
+              ],
+              [
+                8.8,
+                -38.68
+              ],
+              [
+                9.0,
+                -38.81
+              ],
+              [
+                9.2,
+                -38.91
+              ],
+              [
+                9.4,
+                -39.01
+              ],
+              [
+                9.6,
+                -39.09
+              ],
+              [
+                9.8,
+                -39.16
+              ],
+              [
+                10.0,
+                -39.22
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            2,
+            37.95
+          ],
+          "R": [
+            5,
+            0
+          ],
+          "S": [
+            8,
+            -37.95
+          ]
+        }
+      }
+    }
+  ]
+}

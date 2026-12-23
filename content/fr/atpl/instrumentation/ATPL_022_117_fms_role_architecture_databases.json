@@ -1,0 +1,859 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_117",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "FMS : rôle, architecture et bases de données",
+    "chapter_title_en": "FMS: role, architecture and databases",
+    "learning_objective": "Expliquer ce que le FMS reçoit et calcule, vérifier ses bases de données et créer un point sans erreur.",
+    "learning_objective_en": "Explain what the FMS receives and computes, check its databases and create a point without error.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 17,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "OACI — Annexe 15 : information aéronautique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/WbmhnD3CcfVn/an15_cons_fr.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-117.svg",
+      "alt": "Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite",
+      "alt_en": "Diagram of the FMS in the centre, with its sources on the left and its users on the right",
+      "title": "Ce que le FMS reçoit, ce qu’il commande",
+      "title_en": "What the FMS receives, what it commands",
+      "subtitle": "Deux bases de données et des capteurs, pour une seule trajectoire",
+      "subtitle_en": "Two databases and sensors, for a single flight path"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_117_C01",
+      "title": "À quoi sert un FMS et avec qui il travaille",
+      "title_en": "What an FMS is for and what it works with",
+      "content": "![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)\n\nAvant le FMS, l’équipage réglait les balises, calculait les estimées et le carburant, puis corrigeait la route à la main. Le **système de gestion du vol** (FMS, flight management system) regroupe ces tâches dans un seul calculateur.\n\n### Son but\nIl aide l’équipage à **naviguer** (route latérale et profil vertical), à **prévoir** (heures, carburant, altitudes) et à **optimiser** (vitesses et niveaux économiques). Il réduit la charge de travail ; il ne décide pas à la place du pilote.\n\n### Ce qu’il reçoit, ce qu’il envoie\n\n| Il reçoit des données de | Il envoie des ordres ou des données à |\n|---|---|\n| GNSS, centrales inertielles, DME, VOR : position | pilote automatique et directeur de vol |\n| centrale aérodynamique (ADC) : altitude, vitesse, température | automanette |\n| jaugeurs et débitmètres : carburant | écran de navigation (ND) et écran principal (PFD) |\n| bases de données et saisies du pilote | son propre écran de saisie, le CDU ou MCDU |\n\n### Selon la complexité\nSur un avion léger, un navigateur GNSS relié au pilote automatique donne la route latérale, l’heure d’arrivée et l’autonomie. Sur un avion de ligne, le FMS gère aussi le profil vertical, la vitesse et la poussée. Plus il est relié, plus il peut calculer ; plus une donnée fausse se propage, aussi.\n\n**À retenir**\n\n- FMS : navigation, prévisions, optimisation, moins de charge de travail.\n- Il croise des capteurs, des bases de données et des saisies.\n- Il guide par le pilote automatique, le directeur de vol et l’automanette.",
+      "content_en": "![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)\n\nBefore the FMS, the crew tuned beacons, worked out estimates and fuel, then corrected the track by hand. The **flight management system** (FMS) brings these tasks together in a single computer.\n\n### Its purpose\nIt helps the crew to **navigate** (lateral route and vertical profile), to **predict** (times, fuel, altitudes) and to **optimise** (economical speeds and levels). It reduces workload; it does not decide instead of the pilot.\n\n### What it receives, what it sends\n\n| It receives data from | It sends commands or data to |\n|---|---|\n| GNSS, inertial systems, DME, VOR: position | autopilot and flight director |\n| air data computer (ADC): altitude, speed, temperature | autothrust |\n| fuel gauges and flow meters: fuel | navigation display (ND) and primary display (PFD) |\n| databases and pilot inputs | its own input screen, the CDU or MCDU |\n\n### Depending on complexity\nIn a light aeroplane, a GNSS navigator linked to the autopilot gives the lateral route, arrival time and endurance. In an airliner, the FMS also manages the vertical profile, speed and thrust. The more it is connected, the more it can compute; and the further a wrong piece of data spreads.\n\n**Key points**\n\n- FMS: navigation, predictions, optimisation, less workload.\n- It combines sensors, databases and inputs.\n- It guides through the autopilot, flight director and autothrust.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.01.01.01",
+        "022.11.01.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.01, 022.11.01.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_117_C02",
+      "title": "Deux FMS côte à côte, et leurs pannes (ATPL)",
+      "title_en": "Two FMS side by side, and their failures (ATPL)",
+      "content": "Un avion de ligne a en général deux systèmes complets. Savoir ce que chaque pièce fait permet de savoir ce que l’on perd.\n\n### L’architecture double\n- **FMC** (flight management computer) : le calculateur, un par côté. Il contient les bases de données et fait tous les calculs.\n- **CDU ou MCDU** : le clavier et l’écran de saisie, un par pilote. Il ne calcule pas la route : c’est l’interface.\n- **Bus d’échange** (cross-talk bus) : la liaison entre les deux FMC. Une saisie faite d’un côté est recopiée de l’autre, et les deux calculateurs **comparent** leurs résultats.\n\n### Les pannes\n\n| Panne | Ce qui continue | Conséquence pour les pilotes |\n|---|---|---|\n| Un FMC | l’autre FMC calcule tout | affichages des deux côtés à basculer sur le FMC valide ; plus de comparaison entre calculateurs |\n| Un CDU | les deux FMC | saisies par l’autre CDU ; un pilote saisit pour deux, l’autre vérifie |\n| Bus d’échange | les deux FMC, chacun pour soi | chaque saisie est à faire **des deux côtés** ; comparer soi-même les deux routes |\n\nPiège : après une panne du bus, rien ne semble arrêté. Mais une modification de route faite à gauche n’existe pas à droite. Si l’on change ensuite de pilote automatique, l’avion peut suivre l’ancienne route.\n\n**À retenir**\n\n- FMC : calcul. CDU : saisie. Bus : échange et comparaison.\n- CDU perdu : aucun calcul perdu.\n- Bus perdu : deux systèmes indépendants, donc doubles saisies.",
+      "content_en": "An airliner usually has two complete systems. Knowing what each part does tells you what is lost.\n\n### The dual architecture\n- **FMC** (flight management computer): the computer, one per side. It holds the databases and does all the calculations.\n- **CDU or MCDU**: the keyboard and input screen, one per pilot. It does not compute the route: it is the interface.\n- **Cross-talk bus**: the link between the two FMCs. An input made on one side is copied to the other, and the two computers **compare** their results.\n\n### The failures\n\n| Failure | What goes on | Consequence for the pilots |\n|---|---|---|\n| One FMC | the other FMC computes everything | displays on both sides to be switched to the valid FMC; no more comparison between computers |\n| One CDU | both FMCs | inputs through the other CDU; one pilot enters for both, the other checks |\n| Cross-talk bus | both FMCs, each on its own | every input must be made **on both sides**; compare the two routes yourself |\n\nTrap: after a bus failure, nothing seems to have stopped. But a route change made on the left does not exist on the right. If the crew then changes autopilot, the aeroplane may follow the old route.\n\n**Key points**\n\n- FMC: calculation. CDU: input. Bus: exchange and comparison.\n- CDU lost: no calculation lost.\n- Bus lost: two independent systems, hence double inputs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.01.01.02",
+        "022.11.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.02, 022.11.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_117_C03",
+      "title": "La base de données de navigation",
+      "title_en": "The navigation database",
+      "content": "Taper à la main les coordonnées de chaque point serait long et source d’erreurs. La **base de données de navigation** les contient toutes, prêtes à l’emploi.\n\n### Son contenu\nPoints de route, balises et fréquences, aérodromes et pistes, voies aériennes, départs (SID), arrivées (STAR), approches, attentes, souvent aussi les routes de la compagnie. Elle ne contient ni la météo ni les NOTAM.\n\n### Le cycle de 28 jours\nLes changements importants de l’information aéronautique entrent en vigueur à des dates communes, tous les **28 jours** : c’est le système **AIRAC** (aeronautical information regulation and control). La base suit ce rythme.\n\nLe FMC garde **deux bases** : une **active** et une **en attente** (standby). On peut ainsi charger la nouvelle avant sa date et changer sans immobiliser l’avion le jour prévu. Mais le changement n’est pas automatique : **le pilote vérifie à chaque vol que la base active est valide à la date du vol**, sur la page d’identification.\n\n### Lire, sans jamais réécrire\nLe pilote **ne peut ni modifier ni effacer** une donnée de la base. Si une procédure chargée diffère de la carte publiée, il ne la corrige pas : il ne l’utilise pas et le signale. De même, on n’ajoute ni ne déplace à la main un point dans un départ, une arrivée ou une approche PBN tirés de la base.\n\n### Changer de base efface tout\nActiver l’autre base **efface la route, les points créés par le pilote et les données saisies**. Conséquences d’une erreur :\n- **au sol** : il faut tout ressaisir, souvent sous pression ; si l’erreur passe inaperçue, l’avion part avec une base périmée, donc des procédures ou des fréquences fausses ;\n- **en vol** : la route disparaît, le guidage latéral aussi. Tenir le cap, naviguer aux données brutes, reconstruire la route.\n\n**À retenir**\n\n- AIRAC : 28 jours. Une base active, une en attente.\n- La base se lit, elle ne se corrige pas.\n- Changer de base efface la route et les saisies : jamais en vol, et au sol avant de saisir la route.",
+      "content_en": "Typing the coordinates of every point by hand would be slow and prone to error. The **navigation database** holds them all, ready to use.\n\n### Its content\nWaypoints, beacons and frequencies, aerodromes and runways, airways, departures (SID), arrivals (STAR), approaches, holding patterns, often company routes as well. It contains neither weather nor NOTAM.\n\n### The 28-day cycle\nImportant changes to aeronautical information take effect on common dates, every **28 days**: this is the **AIRAC** system (aeronautical information regulation and control). The database follows this rhythm.\n\nThe FMC keeps **two databases**: one **active** and one **standby**. The new one can thus be loaded before its date and the change made without grounding the aeroplane on the day. But the change is not automatic: **for every flight the pilot checks that the active database is valid on the date of the flight**, on the identification page.\n\n### Reading, never rewriting\nThe pilot **can neither change nor delete** data in the database. If a loaded procedure differs from the published chart, the pilot does not correct it: the procedure is not used and the error is reported. Likewise, no point is added or moved by hand in a PBN departure, arrival or approach taken from the database.\n\n### Changing the database erases everything\nActivating the other database **erases the route, the pilot-defined points and the data entered**. Consequences of an error:\n- **on the ground**: everything must be entered again, often under pressure; if the error goes unnoticed, the aeroplane leaves with an expired database, hence wrong procedures or frequencies;\n- **in flight**: the route disappears, and so does lateral guidance. Hold the heading, navigate on raw data, rebuild the route.\n\n**Key points**\n\n- AIRAC: 28 days. One active database, one standby.\n- The database is read, it is not corrected.\n- Changing database erases the route and the inputs: never in flight, and on the ground before entering the route.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.02.01.01",
+        "022.11.02.01.02",
+        "022.11.02.01.04",
+        "022.11.02.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.01, 022.11.02.01.02, 022.11.02.01.04, 022.11.02.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_117_C04",
+      "title": "Créer ses propres points",
+      "title_en": "Creating your own points",
+      "content": "« Rappelez 20 NM avant DELTA », « contournez l’orage par le nord » : le point demandé n’est pas dans la base. Le pilote le crée, dans une mémoire séparée et temporaire.\n\n### Quatre façons\n\n| Type | Ce que l’on saisit | Usage typique |\n|---|---|---|\n| **Latitude/longitude** | les coordonnées | route océanique, position publiée par NOTAM |\n| **PBD** (place/bearing/distance) | un lieu, un relèvement, une distance | point décalé, contournement |\n| **PBX** (place/bearing, place/bearing) | deux lieux, un relèvement depuis chacun | croisement de deux radiales |\n| **PD** (place/distance) | un lieu, une distance **le long de la route** | compte rendu ou contrainte avant ou après un point |\n\nLe relèvement se compte **depuis le lieu vers le nouveau point**, comme une radiale. KORAL/120/15 est à 15 NM au sud-est de KORAL ; lire le relèvement à l’envers place le point au nord-ouest.\n\nLa PD n’a pas besoin de relèvement : le FMS connaît déjà la route. Elle ne crée donc pas de virage, alors qu’un PBD mal calculé en crée un.\n\n### Vérifier\nAprès chaque création, on regarde le point sur l’écran de navigation, avec la distance et la route vers le point suivant, avant d’activer. Une seule inversion de chiffres ou de signe (N/S, E/W) déplace le point de très loin.\n\n**À retenir**\n\n- PBD : un lieu, une direction, une distance. PBX : deux lieux, deux directions.\n- PD : sur la route déjà prévue.\n- Ces points sont effacés quand on change de base de données.",
+      "content_en": "“Report 20 NM before DELTA”, “go round the storm to the north”: the requested point is not in the database. The pilot creates it, in a separate, temporary memory.\n\n### Four ways\n\n| Type | What is entered | Typical use |\n|---|---|---|\n| **Latitude/longitude** | the coordinates | oceanic route, position published by NOTAM |\n| **PBD** (place/bearing/distance) | a place, a bearing, a distance | offset point, avoidance |\n| **PBX** (place/bearing, place/bearing) | two places, a bearing from each | crossing of two radials |\n| **PD** (place/distance) | a place, a distance **along the route** | report or constraint before or after a point |\n\nThe bearing is counted **from the place towards the new point**, like a radial. KORAL/120/15 is 15 NM south-east of KORAL; reading the bearing backwards puts the point to the north-west.\n\nPD needs no bearing: the FMS already knows the route. It therefore creates no turn, whereas a badly calculated PBD does.\n\n### Checking\nAfter each creation, look at the point on the navigation display, with the distance and track to the next point, before activating. A single inversion of digits or of sign (N/S, E/W) moves the point a very long way.\n\n**Key points**\n\n- PBD: one place, one direction, one distance. PBX: two places, two directions.\n- PD: on the route already planned.\n- These points are erased when the database is changed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.02.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_117_C05",
+      "title": "La base de performances et l’indice de coût",
+      "title_en": "The performance database and the cost index",
+      "content": "Pour prévoir le carburant et choisir une vitesse, le FMS doit connaître son avion. C’est le rôle de la **base de performances**.\n\n### Son contenu\nUn modèle de l’avion : traînée, poussée et consommation des moteurs selon l’altitude, la masse et la vitesse, vitesses limites, niveaux maximal et optimal. Elle sert aux prévisions de temps et de carburant, au profil vertical et aux vitesses économiques.\n\n### Le bon modèle\nLa base correspond à **une variante d’avion et un type de moteur**. Une flotte peut mélanger plusieurs variantes. Avec le mauvais modèle, tout semble normal, mais carburant, niveau maximal et vitesses sont faux. Le pilote vérifie donc le type d’avion et de moteur sur la page d’identification, avant chaque vol. Il **ne peut pas modifier** cette base : en cas d’erreur, c’est un travail de maintenance.\n\n### Le facteur de performance\nUn avion qui vieillit traîne et consomme plus que le modèle. Le **facteur de performance** (performance factor) corrige l’écart, en pourcentage, sans toucher à la base. L’exploitant le détermine d’après les vols.\n\nExemple : le modèle prévoit 8 000 kg pour l’étape, le facteur est de +2,5 %. Prévision : 8 000 × 1,025 = 8 200 kg. Un facteur oublié rend le FMS trop optimiste : le carburant réel à l’arrivée est inférieur à la prévision.\n\n### L’indice de coût (ATPL)\nL’**indice de coût** (CI, cost index) est le rapport entre le **coût du temps** et le **coût du carburant**.\n- **CI = 0** : seul le carburant compte. Vitesse de consommation minimale par distance (rayon d’action maximal).\n- **CI élevé** : le temps coûte cher. Le FMS vole plus vite, le vol est plus court, il consomme plus.\n- Carburant plus cher, à coût du temps égal : le CI **diminue**, l’avion vole moins vite.\n\nLe CI agit sur les vitesses économiques de montée, de croisière et de descente, et sur le niveau optimal.\n\n**À retenir**\n\n- Base de performances : un modèle, propre à un avion et à un moteur, que le pilote ne modifie pas.\n- Facteur de performance : l’écart entre l’avion réel et le modèle.\n- CI = coût du temps ÷ coût du carburant : plus il monte, plus on vole vite.",
+      "content_en": "To predict fuel and choose a speed, the FMS must know its aeroplane. That is the role of the **performance database**.\n\n### Its content\nA model of the aeroplane: drag, thrust and fuel flow of the engines according to altitude, mass and speed, limiting speeds, maximum and optimum levels. It is used for time and fuel predictions, the vertical profile and the economical speeds.\n\n### The right model\nThe database matches **one aircraft variant and one engine type**. A fleet may mix several variants. With the wrong model, everything looks normal, but fuel, maximum level and speeds are wrong. The pilot therefore checks the aircraft and engine type on the identification page, before every flight. The pilot **cannot modify** this database: if it is wrong, it is a maintenance task.\n\n### The performance factor\nAn ageing aeroplane has more drag and burns more than the model. The **performance factor** corrects the difference, as a percentage, without touching the database. The operator determines it from actual flights.\n\nExample: the model predicts 8,000 kg for the leg, the factor is +2.5 %. Prediction: 8,000 × 1.025 = 8,200 kg. A forgotten factor makes the FMS too optimistic: the actual fuel at arrival is less than predicted.\n\n### The cost index (ATPL)\nThe **cost index** (CI) is the ratio of the **cost of time** to the **cost of fuel**.\n- **CI = 0**: only fuel counts. Speed for minimum fuel per distance (maximum range).\n- **High CI**: time is expensive. The FMS flies faster, the flight is shorter, it burns more.\n- Dearer fuel, with the same cost of time: the CI **decreases**, the aeroplane flies more slowly.\n\nThe CI acts on the economical climb, cruise and descent speeds, and on the optimum level.\n\n**Key points**\n\n- Performance database: a model, specific to one aircraft and one engine, that the pilot does not modify.\n- Performance factor: the difference between the real aeroplane and the model.\n- CI = cost of time ÷ cost of fuel: the higher it is, the faster you fly.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.02.02.01",
+        "022.11.02.02.02",
+        "022.11.02.02.03",
+        "022.11.02.02.04",
+        "022.11.02.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.02.01, 022.11.02.02.02, 022.11.02.02.03, 022.11.02.02.04, 022.11.02.02.05"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_117_C01",
+      "concept_title": "À quoi sert un FMS et avec qui il travaille",
+      "level": 1,
+      "question": "Quelle est la fonction principale d’un système de gestion du vol (FMS) ?",
+      "question_en": "What is the main function of a flight management system (FMS)?",
+      "options": [
+        "aider à éviter le trafic et le relief, par des alertes visuelles et sonores",
+        "aider à naviguer, à prévoir et à optimiser le vol, pour alléger le travail",
+        "détecter les pannes des systèmes et afficher les listes à appliquer",
+        "enregistrer les paramètres du vol, pour les analyser après l’atterrissage"
+      ],
+      "options_en": [
+        "to help avoid traffic and terrain, with visual and aural alerts",
+        "to help navigate, predict and optimise the flight, to reduce workload",
+        "to detect system failures and display the checklists to be applied",
+        "to record the flight parameters, for analysis after landing"
+      ],
+      "correct_answer": "aider à naviguer, à prévoir et à optimiser le vol, pour alléger le travail",
+      "explanation": "Le FMS réunit la route latérale, le profil vertical, les prévisions d’heure et de carburant et les vitesses économiques : l’équipage calcule moins et surveille mieux. Le trafic et le relief sont l’affaire de l’ACAS et du GPWS. Les pannes sont affichées par le système d’alarme centralisé, et les paramètres sont conservés par l’enregistreur de vol.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The FMS brings together the lateral route, the vertical profile, time and fuel predictions and economical speeds: the crew calculates less and monitors better. Traffic and terrain are the business of ACAS and GPWS. Failures are displayed by the centralised warning system, and parameters are kept by the flight recorder.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.01",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C01",
+      "concept_title": "À quoi sert un FMS et avec qui il travaille",
+      "level": 1,
+      "question": "On considère quatre équipements reliés à un FMS.\n1. La centrale aérodynamique (ADC).\n2. L’écran de navigation (ND).\n3. L’automanette.\n4. Le récepteur GNSS.\nLesquels lui fournissent des mesures pour ses calculs ?",
+      "question_en": "Consider four items of equipment connected to an FMS.\n1. The air data computer (ADC).\n2. The navigation display (ND).\n3. The autothrust.\n4. The GNSS receiver.\nWhich ones supply it with measurements for its calculations?",
+      "options": [
+        "1 et 4",
+        "2 et 3",
+        "2 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 3",
+        "2 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "L’ADC fournit l’altitude, la vitesse et la température ; le récepteur GNSS fournit la position. L’écran de navigation reçoit la route calculée pour la montrer, et l’automanette reçoit une vitesse ou une poussée à tenir : ce sont des destinataires. Confondre l’affichage d’une donnée avec sa mesure est l’erreur habituelle.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The ADC supplies altitude, speed and temperature; the GNSS receiver supplies position. The navigation display receives the computed route in order to show it, and autothrust receives a speed or thrust to hold: they are users. Confusing the display of a value with its measurement is the usual error.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C02",
+      "concept_title": "Deux FMS côte à côte, et leurs pannes (ATPL)",
+      "level": 2,
+      "question": "Sur un avion équipé de deux FMC, le bus d’échange (cross-talk bus) tombe en panne ; tout le reste fonctionne. Que doit en attendre l’équipage ?",
+      "question_en": "On an aeroplane with two FMCs, the cross-talk bus fails; everything else works. What must the crew expect?",
+      "options": [
+        "un FMC s’arrête, et chaque saisie est à faire sur le côté restant",
+        "un FMC s’arrête, et ses saisies sont reprises par l’autre côté",
+        "les deux FMC calculent, et chaque saisie est à faire des deux côtés",
+        "les deux FMC calculent, et chaque saisie est recopiée de l’autre côté"
+      ],
+      "options_en": [
+        "one FMC stops, and every input must be made on the remaining side",
+        "one FMC stops, and its inputs are taken over by the other side",
+        "both FMCs compute, and every input must be made on both sides",
+        "both FMCs compute, and every input is copied to the other side"
+      ],
+      "correct_answer": "les deux FMC calculent, et chaque saisie est à faire des deux côtés",
+      "explanation": "Le bus ne calcule rien : il transmet les saisies d’un FMC à l’autre et leur permet de comparer leurs résultats. Sans lui, les deux calculateurs continuent, mais chacun pour soi. Une route modifiée d’un seul côté crée deux plans de vol différents. L’équipage saisit donc deux fois et compare lui-même.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The bus computes nothing: it passes inputs from one FMC to the other and lets them compare their results. Without it, both computers go on, but each on its own. A route changed on one side only creates two different flight plans. So the crew enters data twice and does the comparison itself.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.03",
+        "022.11.01.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.03, 022.11.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C02",
+      "concept_title": "Deux FMS côte à côte, et leurs pannes (ATPL)",
+      "level": 2,
+      "question": "En croisière, l’écran et le clavier du CDU de gauche s’éteignent. Les deux FMC et leur bus d’échange fonctionnent. Quelle est la conséquence ?",
+      "question_en": "In the cruise, the screen and keyboard of the left CDU go blank. Both FMCs and their cross-talk bus work. What is the consequence?",
+      "options": [
+        "la route n’est plus calculée à gauche ; on saisit au CDU de droite",
+        "la route n’est plus calculée à gauche ; aucune saisie n’est possible",
+        "la route reste calculée des deux côtés ; aucune saisie n’est possible",
+        "la route reste calculée des deux côtés ; on saisit au CDU de droite"
+      ],
+      "options_en": [
+        "the route is no longer computed on the left; inputs are made on the right CDU",
+        "the route is no longer computed on the left; no input is possible",
+        "the route is still computed on both sides; no input is possible",
+        "the route is still computed on both sides; inputs are made on the right CDU"
+      ],
+      "correct_answer": "la route reste calculée des deux côtés ; on saisit au CDU de droite",
+      "explanation": "Le CDU n’est que l’interface : le calcul se fait dans le FMC, qui continue. Une saisie faite à droite passe par le bus d’échange et atteint aussi le FMC de gauche. Croire que le calcul de gauche s’arrête confond le clavier avec le calculateur. En pratique, un pilote saisit et l’autre vérifie sur l’écran de navigation.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The CDU is only the interface: the calculation takes place in the FMC, which goes on. An input made on the right travels through the cross-talk bus and also reaches the left FMC. Believing that the left calculation stops confuses the keyboard with the computer. In practice, one pilot enters and the other checks on the navigation display.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C03",
+      "concept_title": "La base de données de navigation",
+      "level": 1,
+      "question": "À quel rythme la base de données de navigation d’un FMS est-elle mise à jour, et pourquoi ?",
+      "question_en": "How often is the navigation database of an FMS updated, and why?",
+      "options": [
+        "tous les 56 jours, au rythme des dates AIRAC communes",
+        "tous les 56 jours, au rythme des visites de maintenance",
+        "tous les 28 jours, au rythme des visites de maintenance",
+        "tous les 28 jours, au rythme des dates AIRAC communes"
+      ],
+      "options_en": [
+        "every 56 days, in step with the common AIRAC dates",
+        "every 56 days, in step with maintenance checks",
+        "every 28 days, in step with maintenance checks",
+        "every 28 days, in step with the common AIRAC dates"
+      ],
+      "correct_answer": "tous les 28 jours, au rythme des dates AIRAC communes",
+      "explanation": "Dans le système AIRAC, les changements importants (routes, procédures, balises) entrent en vigueur à des dates communes, espacées de 28 jours : la base suit ce cycle pour rester conforme aux cartes. La maintenance charge la base, mais elle n’en fixe pas le rythme. Une base utilisée pendant 56 jours aurait un cycle de retard.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "In the AIRAC system, important changes (routes, procedures, beacons) take effect on common dates, 28 days apart: the database follows this cycle to stay consistent with the charts. Maintenance loads the database, but does not set the rhythm. A database used for 56 days would be one cycle out of date.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.02",
+        "022.11.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.02, 022.11.02.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/WbmhnD3CcfVn/an15_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 15, 6.2.1"
+    },
+    {
+      "concept_id": "ATPL_022_117_C03",
+      "concept_title": "La base de données de navigation",
+      "level": 2,
+      "question": "Au parking, la route, les données de performances et un point créé par le pilote sont saisis. Un pilote active alors par erreur la base de navigation en attente. Que reste-t-il dans le FMS ?",
+      "question_en": "At the stand, the route, the performance data and a pilot-defined point have been entered. A pilot then activates the standby navigation database by mistake. What is left in the FMS?",
+      "options": [
+        "la route et le point créé : il suffit de remettre la bonne base, puis de vérifier",
+        "le point créé, mais pas la route : il faut remettre la bonne base et la ressaisir",
+        "ni la route ni le point créé : il faut remettre la bonne base et tout ressaisir",
+        "la route, mais pas le point créé : il faut remettre la bonne base et le ressaisir"
+      ],
+      "options_en": [
+        "the route and the created point: just restore the right database, then check",
+        "the created point, but not the route: restore the right database and re-enter the route",
+        "neither the route nor the created point: restore the right database and re-enter it all",
+        "the route, but not the created point: restore the right database and re-enter the point"
+      ],
+      "correct_answer": "ni la route ni le point créé : il faut remettre la bonne base et tout ressaisir",
+      "explanation": "Une route est une suite de références à la base active : quand la base change, elles n’ont plus de support, et le FMS efface la route, les points du pilote et les données saisies. Revenir à la première base ne les fait pas réapparaître. Le danger est double : ressaisir sous pression, ou ne pas remarquer que la base active est périmée.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "A route is a series of references to the active database: when the database changes, they have nothing to rest on, and the FMS erases the route, the pilot’s points and the data entered. Going back to the first database does not bring them back. The danger is twofold: re-entering under pressure, or not noticing that the active database has expired.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.04",
+        "022.11.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.04, 022.11.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C03",
+      "concept_title": "La base de données de navigation",
+      "level": 3,
+      "question": "Vol du 26 décembre. La page d’identification du FMS indique : base active « 26 NOV – 23 DEC », base en attente « 24 DEC – 20 JAN ». La route est déjà saisie. Que doit faire l’équipage ?",
+      "question_en": "Flight on 26 December. The FMS identification page shows: active database “26 NOV – 23 DEC”, standby database “24 DEC – 20 JAN”. The route has already been entered. What must the crew do?",
+      "options": [
+        "activer la base en attente, puis ressaisir la route",
+        "activer la base en attente, la route étant conservée",
+        "garder la base active, valable 28 jours après sa fin",
+        "garder la base active, le FMS changera seul en vol"
+      ],
+      "options_en": [
+        "activate the standby database, then re-enter the route",
+        "activate the standby database, the route being kept",
+        "keep the active database, valid for 28 days after its end",
+        "keep the active database, the FMS will change it in flight"
+      ],
+      "correct_answer": "activer la base en attente, puis ressaisir la route",
+      "explanation": "Le 26 décembre, la base active est périmée depuis trois jours, et celle en attente est valide. Le changement est à faire par le pilote, au sol. Il efface la route : il faut la ressaisir et la vérifier, d’où l’intérêt de contrôler les dates avant toute saisie. Il n’existe pas de délai de grâce de 28 jours, et le FMS ne change pas de base de lui-même.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "On 26 December, the active database expired three days ago, and the standby one is valid. The change is to be made by the pilot, on the ground. It erases the route, which must be re-entered and checked: hence the value of checking the dates before entering anything. There is no 28-day period of grace, and the FMS does not change database by itself.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.02",
+        "022.11.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.02, 022.11.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C03",
+      "concept_title": "La base de données de navigation",
+      "level": 2,
+      "question": "La carte publiée d’un départ RNAV 1 donne : ANDOL vers BIRKA, route 090°, 20 NM ; BIRKA vers CORVO, route 180°, 15 NM. L’écran en annexe, nord en haut, montre ce départ chargé depuis la base de navigation. Que doit faire l’équipage ?\n\n![Annexe : écran de navigation en mode PLAN](/illustrations/quiz-pro-022-117-f1.svg)",
+      "question_en": "The published chart of an RNAV 1 departure gives: ANDOL to BIRKA, track 090°, 20 NM; BIRKA to CORVO, track 180°, 15 NM. The display in the appendix, north up, shows this departure loaded from the navigation database. What must the crew do?\n\n![Appendix: navigation display in PLAN mode](/illustrations/en/quiz-pro-022-117-f1.svg)",
+      "options": [
+        "il diffère de la carte : ne pas l’utiliser et signaler l’erreur",
+        "il diffère de la carte : corriger CORVO dans la base de données",
+        "il est conforme à la carte : l’utiliser et créer CORVO à la main",
+        "il est conforme à la carte : l’utiliser et surveiller l’écart de route"
+      ],
+      "options_en": [
+        "it differs from the chart: do not use it and report the error",
+        "it differs from the chart: correct CORVO in the database",
+        "it agrees with the chart: use it and create CORVO by hand",
+        "it agrees with the chart: use it and monitor the track deviation"
+      ],
+      "correct_answer": "il diffère de la carte : ne pas l’utiliser et signaler l’erreur",
+      "explanation": "Sur l’écran, CORVO est au nord de BIRKA, alors que la carte le place au sud (route 180°). Le pilote ne peut pas modifier la base, et l’on ne déplace pas à la main un point d’un départ tiré de la base. Il faut donc une autre procédure ou une autre navigation, et un compte rendu. Le premier tronçon est juste, ce qui rend l’erreur facile à manquer.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "On the display, CORVO is north of BIRKA, whereas the chart puts it to the south (track 180°). The pilot cannot modify the database, and a point of a departure taken from the database is not moved by hand. So another procedure or another means of navigation is needed, and a report. The first leg is correct, which makes the error easy to miss.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 et AMC3 CAT.OP.MPA.126"
+    },
+    {
+      "concept_id": "ATPL_022_117_C04",
+      "concept_title": "Créer ses propres points",
+      "level": 1,
+      "question": "Le contrôle demande : « Rappelez 15 NM avant DOLMA », point de la route active. Quel type de point le pilote crée-t-il le plus simplement, sans modifier la trajectoire ?",
+      "question_en": "ATC asks: “Report 15 NM before DOLMA”, a point on the active route. Which type of point does the pilot create most simply, without changing the flight path?",
+      "options": [
+        "PBD : DOLMA, un relèvement et une distance",
+        "PD : DOLMA et une distance seulement",
+        "PBX : DOLMA et une balise, un relèvement depuis chacun",
+        "latitude/longitude : les coordonnées du point demandé"
+      ],
+      "options_en": [
+        "PBD: DOLMA, a bearing and a distance",
+        "PD: DOLMA and a distance only",
+        "PBX: DOLMA and a beacon, a bearing from each",
+        "latitude/longitude: the coordinates of the point requested"
+      ],
+      "correct_answer": "PD : DOLMA et une distance seulement",
+      "explanation": "Le type PD (place/distance) place le point sur la route déjà connue du FMS : une distance suffit, et la trajectoire ne change pas. Avec un PBD, il faudrait calculer le relèvement exact ; quelques degrés d’erreur créeraient un détour. PBX et coordonnées demandent encore plus de calculs. Ils servent pour des points hors de la route.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The PD type (place/distance) puts the point on the route already known to the FMS: a distance is enough, and the flight path does not change. With a PBD, the exact bearing would have to be worked out; a few degrees of error would create a detour. PBX and coordinates need even more calculation. They are used for points off the route.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C04",
+      "concept_title": "Créer ses propres points",
+      "level": 2,
+      "question": "L’écran en annexe est orienté au nord ; la déclinaison est nulle. Quelle saisie PBD (place/bearing/distance) a créé le point en rose ?\n\n![Annexe : écran de navigation en mode PLAN](/illustrations/quiz-pro-022-117-f2.svg)",
+      "question_en": "The display in the appendix is oriented north up; variation is zero. Which PBD (place/bearing/distance) entry created the point shown in pink?\n\n![Appendix: navigation display in PLAN mode](/illustrations/en/quiz-pro-022-117-f2.svg)",
+      "options": [
+        "KORAL/060/40",
+        "KORAL/240/20",
+        "KORAL/060/20",
+        "KORAL/240/40"
+      ],
+      "options_en": [
+        "KORAL/060/40",
+        "KORAL/240/20",
+        "KORAL/060/20",
+        "KORAL/240/40"
+      ],
+      "correct_answer": "KORAL/060/20",
+      "explanation": "Le relèvement se compte depuis KORAL vers le nouveau point : il est à l’est-nord-est, au 060°. Le point se trouve sur le cercle en pointillés, à 20 NM ; le cercle extérieur vaut 40 NM. Écrire 240° revient à donner la direction du point vers KORAL et placerait le point du côté opposé.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The bearing is counted from KORAL towards the new point: it lies east-north-east, at 060°. The point is on the dashed circle, at 20 NM; the outer circle is 40 NM. Writing 240° gives the direction from the point to KORAL and would place the point on the opposite side.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C04",
+      "concept_title": "Créer ses propres points",
+      "level": 3,
+      "question": "Le pilote crée un point PBX à partir des deux VOR de la carte en annexe : KORAL/030 et BALMA/300. La déclinaison est nulle et l’échelle est la même dans toutes les directions. Quel point obtient-il ?\n\n![Annexe : carte avec deux VOR et quatre points](/illustrations/quiz-pro-022-117-f3.svg)",
+      "question_en": "The pilot creates a PBX point from the two VORs on the chart in the appendix: KORAL/030 and BALMA/300. Variation is zero and the scale is the same in all directions. Which point is obtained?\n\n![Appendix: chart with two VORs and four points](/illustrations/en/quiz-pro-022-117-f3.svg)",
+      "options": [
+        "le point Q",
+        "le point S",
+        "le point P",
+        "le point R"
+      ],
+      "options_en": [
+        "point Q",
+        "point S",
+        "point P",
+        "point R"
+      ],
+      "correct_answer": "le point Q",
+      "explanation": "Un relèvement de 030° part de KORAL à 30° seulement à droite du nord ; un relèvement de 300° part de BALMA à 60° à gauche du nord, donc assez à plat. Les deux droites se coupent en Q. Compter l’angle de KORAL depuis l’est mène à S, celui de BALMA depuis l’ouest mène à P, et les deux erreurs ensemble mènent à R.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "A bearing of 030° leaves KORAL only 30° to the right of north; a bearing of 300° leaves BALMA 60° to the left of north, so fairly flat. The two lines cross at Q. Counting the KORAL angle from east leads to S, counting the BALMA angle from west leads to P, and both errors together lead to R.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C05",
+      "concept_title": "La base de performances et l’indice de coût",
+      "level": 1,
+      "question": "Que contient typiquement la base de données de performances d’un FMS ?",
+      "question_en": "What does the performance database of an FMS typically contain?",
+      "options": [
+        "la masse, le centrage et le carburant du vol du jour",
+        "la traînée, la consommation et les vitesses limites de l’avion",
+        "les vents, les températures et les orages prévus sur la route",
+        "les pistes, les départs et les approches des aérodromes"
+      ],
+      "options_en": [
+        "the mass, balance and fuel of the flight of the day",
+        "the drag, fuel flow and limiting speeds of the aeroplane",
+        "the winds, temperatures and storms forecast on the route",
+        "the runways, departures and approaches of the aerodromes"
+      ],
+      "correct_answer": "la traînée, la consommation et les vitesses limites de l’avion",
+      "explanation": "La base de performances est un modèle permanent de l’avion et de ses moteurs, qui sert à prévoir temps, carburant et altitudes. Les pistes et les procédures sont dans l’autre base, celle de navigation. La masse et le carburant du jour sont saisis par l’équipage, comme les vents : ils changent à chaque vol et ne sont dans aucune base.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The performance database is a permanent model of the aeroplane and its engines, used to predict time, fuel and altitudes. Runways and procedures are in the other database, the navigation one. The mass and fuel of the day are entered by the crew, as are the winds: they change with every flight and are in neither database.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C05",
+      "concept_title": "La base de performances et l’indice de coût",
+      "level": 2,
+      "question": "Avant le départ, la page d’identification du FMS montre un type de moteur différent de celui monté sur l’avion. Quelle est la conséquence, et que faire ?",
+      "question_en": "Before departure, the FMS identification page shows an engine type different from the one fitted to the aeroplane. What is the consequence, and what should be done?",
+      "options": [
+        "les prévisions seront fausses ; corriger soi-même la base de performances",
+        "la navigation latérale sera fausse ; le signaler à la maintenance avant le vol",
+        "les prévisions seront fausses ; le signaler à la maintenance avant le vol",
+        "la navigation latérale sera fausse ; corriger soi-même le type de moteur"
+      ],
+      "options_en": [
+        "predictions will be wrong; correct the performance database yourself",
+        "lateral navigation will be wrong; report it to maintenance before the flight",
+        "predictions will be wrong; report it to maintenance before the flight",
+        "lateral navigation will be wrong; correct the engine type yourself"
+      ],
+      "correct_answer": "les prévisions seront fausses ; le signaler à la maintenance avant le vol",
+      "explanation": "La base de performances est propre à une variante et à un moteur : avec le mauvais modèle, consommation, niveau maximal et vitesses économiques sont faux, sans aucune alarme. Le pilote ne peut pas la modifier : la correction revient à la maintenance. La route latérale vient de la base de navigation et de la position, que le type de moteur ne change pas.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The performance database is specific to one variant and one engine: with the wrong model, fuel flow, maximum level and economical speeds are wrong, with no warning. The pilot cannot modify it: the correction is up to maintenance. The lateral route comes from the navigation database and the position, which the engine type does not change.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.02.02",
+        "022.11.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.02.02, 022.11.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_117_C05",
+      "concept_title": "La base de performances et l’indice de coût",
+      "level": 3,
+      "question": "Le modèle d’un FMS prévoit une consommation de 5 200 kg/h. L’avion a un facteur de performance de +3 %. Pour 2 h 30 min de croisière, le FMS prévoit une consommation de :",
+      "question_en": "The model of an FMS predicts a fuel flow of 5,200 kg/h. The aeroplane has a performance factor of +3 %. For 2 h 30 min of cruise, the FMS predicts a fuel burn of:",
+      "options": [
+        "13 000 kg",
+        "13 390 kg",
+        "12 320 kg",
+        "12 610 kg"
+      ],
+      "options_en": [
+        "13,000 kg",
+        "13,390 kg",
+        "12,320 kg",
+        "12,610 kg"
+      ],
+      "correct_answer": "13 390 kg",
+      "explanation": "Le facteur positif signifie que l’avion réel consomme plus que le modèle : 5 200 × 1,03 = 5 356 kg/h, puis × 2,5 h = 13 390 kg. Oublier le facteur donne 13 000 kg, le retrancher 12 610 kg. Lire 2 h 30 min comme 2,3 h conduit à environ 12 320 kg.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "A positive factor means that the real aeroplane burns more than the model: 5,200 × 1.03 = 5,356 kg/h, then × 2.5 h = 13,390 kg. Forgetting the factor gives 13,000 kg, subtracting it 12,610 kg. Reading 2 h 30 min as 2.3 h leads to about 12,320 kg.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "5200*1.03*2.5",
+        "value": 13390,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_117_C05",
+      "concept_title": "La base de performances et l’indice de coût",
+      "level": 2,
+      "question": "Le prix du carburant double, le coût du temps ne change pas. Comment l’indice de coût (cost index) doit-il évoluer, et avec quel effet sur la croisière calculée par le FMS ?",
+      "question_en": "The price of fuel doubles, the cost of time does not change. How must the cost index change, and with what effect on the cruise computed by the FMS?",
+      "options": [
+        "il diminue, et la vitesse de croisière augmente",
+        "il augmente, et la vitesse de croisière augmente",
+        "il augmente, et la vitesse de croisière diminue",
+        "il diminue, et la vitesse de croisière diminue"
+      ],
+      "options_en": [
+        "it decreases, and the cruise speed increases",
+        "it increases, and the cruise speed increases",
+        "it increases, and the cruise speed decreases",
+        "it decreases, and the cruise speed decreases"
+      ],
+      "correct_answer": "il diminue, et la vitesse de croisière diminue",
+      "explanation": "L’indice de coût est le coût du temps divisé par le coût du carburant. Le dénominateur double, donc l’indice est divisé par deux. Un indice plus faible donne plus d’importance au carburant : le FMS choisit une vitesse plus basse, plus proche de celle du rayon d’action maximal. Inverser le rapport conduit à voler plus vite au moment où le carburant est le plus cher.\n\n![Schéma du FMS au centre, avec ses sources à gauche et ses destinataires à droite](/illustrations/pro-022-117.svg)",
+      "explanation_en": "The cost index is the cost of time divided by the cost of fuel. The denominator doubles, so the index is halved. A lower index gives more weight to fuel: the FMS chooses a lower speed, closer to the maximum-range speed. Inverting the ratio leads to flying faster just when fuel is most expensive.\n\n![Diagram of the FMS in the centre, with its sources on the left and its users on the right](/illustrations/en/pro-022-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.02.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.02.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-117-f1.svg",
+      "alt": "Annexe : écran de navigation en mode PLAN",
+      "alt_en": "Appendix: navigation display in PLAN mode",
+      "kind": "nd",
+      "params": {
+        "mode": "PLAN",
+        "hdg": 0,
+        "range_nm": 40,
+        "wpts": [
+          {
+            "name": "ANDOL",
+            "brg": 270,
+            "dist": 20
+          },
+          {
+            "name": "BIRKA",
+            "brg": 0,
+            "dist": 0
+          },
+          {
+            "name": "CORVO",
+            "brg": 0,
+            "dist": 15
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-117-f2.svg",
+      "alt": "Annexe : écran de navigation en mode PLAN",
+      "alt_en": "Appendix: navigation display in PLAN mode",
+      "kind": "nd",
+      "params": {
+        "mode": "PLAN",
+        "hdg": 0,
+        "range_nm": 40,
+        "wpts": [
+          {
+            "name": "KORAL",
+            "brg": 0,
+            "dist": 0
+          },
+          {
+            "name": "PBD01",
+            "brg": 60,
+            "dist": 20,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-117-f3.svg",
+      "alt": "Annexe : carte avec deux VOR et quatre points",
+      "alt_en": "Appendix: chart with two VORs and four points",
+      "kind": "enroute",
+      "params": {
+        "points": [
+          {
+            "id": "KORAL",
+            "type": "vordme",
+            "x": 30,
+            "y": 52,
+            "freq": "113.40",
+            "ident": "KOR"
+          },
+          {
+            "id": "BALMA",
+            "type": "vordme",
+            "x": 70,
+            "y": 52,
+            "freq": "115.20",
+            "ident": "BAL"
+          },
+          {
+            "id": "P",
+            "type": "wpt",
+            "x": 50,
+            "y": 17.4
+          },
+          {
+            "id": "Q",
+            "type": "wpt",
+            "x": 40,
+            "y": 34.7
+          },
+          {
+            "id": "R",
+            "type": "wpt",
+            "x": 60,
+            "y": 34.7
+          },
+          {
+            "id": "S",
+            "type": "wpt",
+            "x": 50,
+            "y": 40.5
+          }
+        ],
+        "airways": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "metadata": {
+    "module_id": "LAPL_MET_015",
+    "program": "LAPL",
+    "subject": "Meteorology",
+    "chapter_title": "Observations et cartes : TEMSI, WINTEM, isobares",
+    "chapter_title_en": "Observations and charts: SIGWX, wind/temperature and surface charts",
+    "learning_objective": "Choisir le bon moyen d’observation, lire une carte isobarique, une carte TEMSI et une carte WINTEM, puis en tirer une hauteur libre, une tranche de givrage, une vitesse sol ou la position future d’un front.",
+    "learning_objective_en": "Choose the right source of observation, read a surface chart, a significant weather chart and a wind/temperature chart, then derive a terrain clearance, an icing layer, a ground speed or the future position of a front.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "meteo"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-met-015.svg",
+      "alt": "À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.",
+      "alt_en": "On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.",
+      "title": "De la carte TEMSI à la coupe verticale",
+      "title_en": "From the TEMSI chart to the vertical cross-section",
+      "subtitle": "Sommet sur base, en altitude : on retranche le relief et l’on repère l’isotherme 0 °C.",
+      "subtitle_en": "Top over base, in altitude: subtract the terrain and locate the 0 °C isotherm."
+    },
+    "exam_subject": "meteorology",
+    "coverage_status": "partial",
+    "teaching_order": 14,
+    "derived_from": "PPL_MET_015",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_MET_015_C01",
+      "title": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "title_en": "Observing the atmosphere: surface, balloon, satellite, radar",
+      "content": "![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)\n\nChaque moyen d’observation ne voit qu’une partie du temps. Connaître ses angles morts évite de prendre une image vide pour un ciel clair.\n\n### Au sol\n\nLes stations mesurent dans des conditions normalisées, pour que leurs valeurs soient comparables :\n\n- le **vent moyen**, à 10 m de hauteur et sur 10 minutes, ce qui limite l’effet des obstacles et efface les rafales ;\n- la **température sous abri**, à l’ombre et à l’air libre, et le point de rosée ;\n- la pression, la visibilité, la quantité de nuages et la hauteur de leur base.\n\nLa direction du vent se lit par rapport au **nord vrai** dans les messages et sur les cartes. À la radio, la tour la donne par rapport au **nord magnétique**, comme l’orientation de la piste.\n\n### En altitude\n\nUn **radiosondage** est un ballon qui emporte une sonde. Elle mesure la pression, la température et l’humidité ; sa dérive donne le vent. Le profil se trace sur un **émagramme**, un diagramme gradué en pression et en température. On y lit l’altitude de l’isotherme 0 °C, les inversions, les couches humides et la stabilité de l’air. Là où les courbes de température et de point de rosée se rapprochent, l’air est presque saturé : un nuage est probable. Limite : peu de stations, et environ deux lâchers par jour.\n\n### Depuis l’espace\n\n| Canal du satellite | Ce qu’il mesure | La nuit | Piège |\n| --- | --- | --- | --- |\n| Visible | La lumière du soleil réfléchie : un nuage épais est très blanc | Inutilisable | La neige au sol ressemble à un nuage |\n| Infrarouge | Le rayonnement émis, donc la température du sommet : un sommet froid, donc élevé, est blanc | Utilisable | Un stratus ou un brouillard, presque aussi chaud que le sol, passe inaperçu |\n\nDans les deux cas, la couche la plus haute cache ce qui se trouve dessous.\n\n### Par radar\n\nLe **radar météorologique** reçoit l’écho des gouttes de pluie, des flocons et des grêlons. Il montre où il précipite et avec quelle intensité. Il ne montre ni un nuage sans précipitations, ni le brouillard, ni la turbulence. Une image sans écho ne dit donc rien du plafond. Comme une image satellite, elle ne vaut qu’à l’heure inscrite dessus : elle n’annonce pas la suite.\n\n### Par les équipages\n\nLe **compte rendu d’aéronef** (AIREP, souvent appelé PIREP) signale ce que les appareils au sol mesurent mal : givrage, turbulence, base et sommet réels des nuages.\n\n**À retenir**\n\n- Vent : vrai dans les messages, magnétique à la radio.\n- Visible : lumière réfléchie, de jour. Infrarouge : température du sommet, jour et nuit.\n- Radar : précipitations à l’heure de l’image, sans information sur le plafond.",
+      "content_en": "![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)\n\nEach observing tool sees only part of the weather. Knowing its blind spots prevents an empty picture from being taken for a clear sky.\n\n### At the surface\n\nStations measure under standard conditions, so that their values can be compared:\n\n- the **mean wind**, 10 m above the ground and over 10 minutes, which limits the effect of obstacles and smooths out gusts;\n- the **screen temperature**, in the shade and in free air, and the dew point;\n- pressure, visibility, cloud amount and the height of the cloud base.\n\nWind direction is referred to **true north** in reports and on charts. Over the radio, the tower gives it relative to **magnetic north**, like the runway direction.\n\n### Aloft\n\nA **radiosonde** is an instrument package carried up by a balloon. It measures pressure, temperature and humidity; its drift gives the wind. The profile is plotted on a **thermodynamic diagram** (in French, émagramme), with pressure and temperature scales. It shows the altitude of the 0 °C isotherm, inversions, moist layers and the stability of the air. Where the temperature and dew point curves come close together, the air is almost saturated: cloud is likely. Its limit: few stations, and about two launches a day.\n\n### From space\n\n| Satellite channel | What it measures | At night | Trap |\n| --- | --- | --- | --- |\n| Visible | Reflected sunlight: a thick cloud is very white | Unusable | Snow on the ground looks like cloud |\n| Infrared | Emitted radiation, hence the temperature of the top: a cold, therefore high, top is white | Usable | Stratus or fog, almost as warm as the ground, goes unnoticed |\n\nIn both cases, the highest layer hides what lies beneath it.\n\n### By radar\n\n**Weather radar** receives the echo of raindrops, snowflakes and hailstones. It shows where precipitation is falling and how heavy it is. It does not show cloud without precipitation, fog or turbulence. A picture with no echo therefore says nothing about the ceiling. Like a satellite picture, it is valid only at the time printed on it: it does not announce what comes next.\n\n### By crews\n\nAn **aircraft report** (AIREP, often called PIREP) gives what ground equipment measures poorly: icing, turbulence, the actual base and tops of clouds.\n\n**Key points**\n\n- Wind: true in reports, magnetic on the radio.\n- Visible: reflected light, by day. Infrared: temperature of the top, day and night.\n- Radar: precipitation at the time of the picture, with no information on the ceiling.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.30"
+      ],
+      "learning_objective": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C02",
+      "title": "La carte isobarique et les fronts",
+      "title_en": "The surface pressure chart and fronts",
+      "content": "Cette carte montre la situation générale : où sont les perturbations, d’où vient l’air, où le vent sera fort.\n\n### Les isobares\n\nUne **isobare** relie les points de même pression **ramenée au niveau moyen de la mer**. Sans cette correction, la carte dessinerait surtout le relief, car la pression baisse d’environ 1 hPa tous les 28 ft.\n\n**Exemple résolu.** Une station située à 840 ft mesure 990 hPa. L’air compris entre elle et le niveau de la mer représente 840 / 28 = 30 hPa : la station est placée sur l’isobare 1 020 hPa. Dans l’autre sens, on retranche ces 30 hPa de l’isobare pour retrouver la pression du terrain.\n\n- **A** (H sur les cartes en anglais) marque un anticyclone, **D** (L en anglais) une dépression.\n- Des isobares serrées signalent une pression qui varie vite avec la distance, donc un vent fort.\n\n### Les fronts\n\nLes signes sont dessinés du côté vers lequel le front avance.\n\n| Front | Signes sur la ligne |\n| --- | --- |\n| Froid | Triangles |\n| Chaud | Demi-cercles |\n| Occlusion | Triangles et demi-cercles alternés, du même côté |\n| Quasi stationnaire | Triangles d’un côté, demi-cercles de l’autre |\n\nLe front quasi stationnaire n’avance presque pas : ses signes s’opposent pour le montrer.\n\n### Les limites\n\nLa carte des fronts du dossier français est une prévision à grande échelle, pour une échéance de 12 ou 24 h. Elle n’indique ni base de nuages, ni visibilité, ni givrage, et elle ne se superpose pas à une carte TEMSI. Elle aide à comprendre ; la décision se prend avec les cartes TEMSI et WINTEM.\n\n**À retenir**\n\n- Isobare : pression ramenée au niveau de la mer, pas celle du terrain.\n- Signes du même côté : occlusion. Signes opposés : quasi stationnaire.\n- Carte d’ensemble : ni plafond, ni givrage.\n\n![Les quatre symboles de fronts, avec leur nom](/illustrations/ppl-met-015-ff.svg)",
+      "content_en": "This chart shows the general situation: where the disturbances are, where the air comes from, where the wind will be strong.\n\n### Isobars\n\nAn **isobar** joins points with the same pressure **reduced to mean sea level**. Without this correction the chart would mostly draw the terrain, because pressure falls by about 1 hPa every 28 ft.\n\n**Worked example.** A station at 840 ft measures 990 hPa. The air between it and sea level accounts for 840 / 28 = 30 hPa: the station is placed on the 1,020 hPa isobar. The other way round, these 30 hPa are subtracted from the isobar to find the pressure at the site.\n\n- **H** (A on French charts) marks an anticyclone, **L** (D on French charts) a depression.\n- Closely spaced isobars mean that pressure changes quickly with distance, hence a strong wind.\n\n### Fronts\n\nThe marks are drawn on the side towards which the front is moving.\n\n| Front | Marks on the line |\n| --- | --- |\n| Cold | Triangles |\n| Warm | Semicircles |\n| Occlusion | Alternating triangles and semicircles, on the same side |\n| Quasi-stationary | Triangles on one side, semicircles on the other |\n\nA quasi-stationary front hardly moves: its marks face opposite ways to show it.\n\n### Limits\n\nThe fronts chart in the French briefing is a large-scale forecast, 12 or 24 h ahead. It shows neither cloud base, nor visibility, nor icing, and it cannot be overlaid on a TEMSI chart. It helps to understand; the decision is made with the TEMSI and WINTEM charts.\n\n**Key points**\n\n- Isobar: pressure reduced to sea level, not the pressure at the site.\n- Marks on the same side: occlusion. Marks on opposite sides: quasi-stationary.\n- Overview chart: neither ceiling nor icing.\n\n![The four front symbols, with their names](/illustrations/en/ppl-met-015-ff.svg)",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.31"
+      ],
+      "learning_objective": "La carte isobarique et les fronts",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "title": "La carte TEMSI",
+      "title_en": "The significant weather chart (TEMSI)",
+      "content": "La carte **TEMSI** (temps significatif, en anglais SIGWX) montre si la route, entre les aérodromes, restera praticable en VFR.\n\n### Une prévision à heure fixe\n\nMarquée 12 UTC, elle décrit la situation attendue à 12 UTC, et non une période. La carte **TEMSI France** couvre l’atmosphère jusqu’à 15 000 ft.\n\n- Un contour en **festons** délimite chaque zone. Son texte vaut pour toute la zone, sauf mention locale : MON (montagnes), VAL (vallées), COT (côtes), MAR (en mer), LAN (à l’intérieur des terres), LOC (par endroits).\n- Un tireté épais entoure une zone de turbulence, ou de vent de plus de 30 kt.\n- Sur un front, la **flèche** montre vers où il se déplace et le nombre donne sa vitesse en nœuds. SLW : lent. STNR : stationnaire.\n\n### Lire les nuages\n\nOn lit d’abord la quantité (FEW 1 à 2 octas, SCT 3 à 4, BKN 5 à 7, OVC 8) et le type. Suivent deux nombres séparés par une barre : **sommet au-dessus, base en dessous**. Ils sont en **centaines de pieds au-dessus du niveau moyen de la mer**. C’est une altitude et non une hauteur : il faut retrancher le relief. « xxx » indique un sommet plus haut que la limite de la carte. La carte **TEMSI EUROC**, destinée aux vols plus hauts, va de la surface au FL 450. Elle emploie des niveaux de vol et ne montre que les masses nuageuses BKN ou OVC : un ciel SCT n’y apparaît pas.\n\nPour les cumulonimbus (CB) et les cumulus bourgeonnants (TCU) :\n\n- ISOL : moins de 50 % de la zone ; OCNL : de 50 à 75 % ; FRQ : plus de 75 % ;\n- EMBD : CB **noyés** dans la masse nuageuse, donc invisibles à distance.\n\nLe sigle **CB sous-entend** l’orage, la grêle, ainsi qu’un givrage et une turbulence modérés ou forts. La carte ne répète pas leurs symboles.\n\n### Isotherme 0 °C et visibilité\n\nL’altitude de l’isotherme 0 °C est donnée en centaines de pieds ; la carte TEMSI France y ajoute celle de l’isotherme −10 °C. Le givrage de cellule exige deux conditions réunies : être **dans le nuage** et **au-dessus de l’isotherme 0 °C**. Le risque est le plus grand entre 0 et −15 °C environ. La pluie se congelant fait exception : elle givre sous le nuage.\n\nLa visibilité en surface est codée. V0 : moins de 1,5 km. V1,5 : de 1,5 à 5 km. V5 : de 5 à 8 km. V8 : 8 km ou plus.\n\n**Exemple résolu.** Zone « OVC SC 070/025 » (sommet 7 000 ft, base 2 500 ft), isotherme 0 °C à 5 000 ft, crête à 1 800 ft d’altitude.\n\n- Hauteur libre au-dessus de la crête : 2 500 − 1 800 = 700 ft.\n- Givrage possible de 5 000 à 7 000 ft. Plus bas, le nuage est à température positive ; plus haut, l’air est froid mais sans nuage.\n\n### Les symboles\n\n- Givrage : un arc traversé de barres verticales, 2 pour modéré, 3 pour fort.\n- Turbulence : un chevron, simple pour modérée, double pour forte.\n- Brouillard : 3 traits horizontaux. Brume : 2 traits.\n- Pluie : traits obliques. Bruine : virgule. Neige : étoile. Averses : triangle pointe en bas.\n- Orage : éclair terminé par une flèche.\n\n**À retenir**\n\n- Heure fixe ; sommet sur base ; centaines de pieds ; altitude.\n- CB : givrage et turbulence sous-entendus.\n- Givrage : dans le nuage et au-dessus de l’isotherme 0 °C.\n\n![Neuf symboles de temps significatif d’une carte TEMSI, avec leur nom](/illustrations/ppl-met-015-fs.svg)",
+      "content_en": "The **TEMSI** chart (significant weather, SIGWX) shows whether the route, between aerodromes, will remain flyable under VFR.\n\n### A fixed-time forecast\n\nMarked 12 UTC, it describes the situation expected at 12 UTC, not a period. The **TEMSI France** chart covers the atmosphere up to 15,000 ft.\n\n- A **scalloped** line encloses each area. Its text applies to the whole area, unless a local mention is given: MON (mountains), VAL (valleys), COT (coasts), MAR (at sea), LAN (inland), LOC (in places).\n- A thick dashed line encloses an area of turbulence, or of wind above 30 kt.\n- On a front, the **arrow** shows where it is moving to and the number gives its speed in knots. SLW: slow. STNR: stationary.\n\n### Reading the clouds\n\nFirst come the amount (FEW 1 to 2 oktas, SCT 3 to 4, BKN 5 to 7, OVC 8) and the type. Two numbers separated by a bar follow: **top above, base below**. They are in **hundreds of feet above mean sea level**. This is an altitude, not a height: the terrain must be subtracted. “xxx” means a top higher than the limit of the chart. The **TEMSI EUROC** chart, intended for higher flights, runs from the surface to FL 450. It uses flight levels and shows only BKN or OVC cloud masses: a SCT sky does not appear on it.\n\nFor cumulonimbus (CB) and towering cumulus (TCU):\n\n- ISOL: less than 50% of the area; OCNL: 50 to 75%; FRQ: more than 75%;\n- EMBD: CB **embedded** in the cloud mass, therefore invisible from a distance.\n\nThe abbreviation **CB implies** thunderstorm, hail, and moderate or severe icing and turbulence. The chart does not repeat their symbols.\n\n### 0 °C isotherm and visibility\n\nThe altitude of the 0 °C isotherm is given in hundreds of feet; the TEMSI France chart adds that of the −10 °C isotherm. Airframe icing needs two conditions together: being **in cloud** and **above the 0 °C isotherm**. The risk is greatest between 0 and about −15 °C. Freezing rain is the exception: it causes icing below the cloud.\n\nSurface visibility is coded. V0: less than 1.5 km. V1.5: from 1.5 to 5 km. V5: from 5 to 8 km. V8: 8 km or more.\n\n**Worked example.** Area “OVC SC 070/025” (top 7,000 ft, base 2,500 ft), 0 °C isotherm at 5,000 ft, ridge at an altitude of 1,800 ft.\n\n- Clearance above the ridge: 2,500 − 1,800 = 700 ft.\n- Icing possible from 5,000 to 7,000 ft. Lower down, the cloud is above freezing; higher up, the air is cold but cloud-free.\n\n### Symbols\n\n- Icing: an arc crossed by vertical bars, 2 for moderate, 3 for severe.\n- Turbulence: a chevron, single for moderate, double for severe.\n- Fog: 3 horizontal lines. Mist: 2 lines.\n- Rain: slanting strokes. Drizzle: comma. Snow: star. Showers: triangle pointing down.\n- Thunderstorm: lightning bolt ending in an arrow.\n\n**Key points**\n\n- Fixed time; top over base; hundreds of feet; altitude.\n- CB: icing and turbulence implied.\n- Icing: in cloud and above the 0 °C isotherm.\n\n![Nine significant weather symbols from a TEMSI chart, with their names](/illustrations/en/ppl-met-015-fs.svg)",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.31"
+      ],
+      "learning_objective": "La carte TEMSI",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C04",
+      "title": "La carte WINTEM et l’usage du dossier",
+      "title_en": "The wind/temperature chart and using the briefing",
+      "content": "La carte **WINTEM** (vent et température) fournit le vent, qui fixe la vitesse sol, et la température, qui situe le gel.\n\n### Lire un point\n\nIl existe une carte par niveau de vol, elle aussi à heure fixe. La série France couvre les FL 020, 050 et 100.\n\n- La **hampe** part du point et se dirige vers **l’origine du vent**. Tendue vers l’ouest, elle indique un vent du 270°, qui souffle vers l’est.\n- Les signes s’ajoutent : demi-barbule 5 kt, barbule 10 kt, triangle 50 kt.\n- Une température **sans signe est négative**. Une valeur positive porte le signe +.\n\n**Exemple résolu.** Hampe vers le nord, un triangle et une barbule, nombre « 12 » : vent du 360° pour 60 kt, température −12 °C.\n\n### Du vent à la vitesse sol\n\nUn vent arrière s’ajoute à la vitesse propre (Vp, TAS), un vent de face s’en retranche. Avec une Vp de 110 kt et un vent du 360° pour 15 kt, la vitesse sol (Vs, GS) vaut 95 kt sur la route 360° et 125 kt sur la route 180°. Les directions de la carte sont vraies, comme la route mesurée sur une carte de navigation.\n\n### Situer l’isotherme 0 °C entre deux cartes\n\n**Exemple résolu.** « +4 » au FL 050 et « 6 » au FL 100, soit −6 °C. La température baisse de 10 °C en 5 000 ft, donc de 2 °C par 1 000 ft. Pour perdre 4 °C, il faut monter de 2 000 ft : l’isotherme est vers le FL 070. Lire +6 °C ferait croire qu’il ne gèle nulle part. Ce gradient se calcule chaque fois : il n’est pas toujours de 2 °C par 1 000 ft.\n\n### Extrapoler et recouper\n\nLes cartes TEMSI et WINTEM France paraissent toutes les 3 h, chacune pour une heure fixe. Entre deux cartes, c’est au pilote de déplacer les fronts et les zones, sur 3 h au plus.\n\n**Exemple résolu.** Sur la carte de 12 UTC, un front porte une flèche vers le nord-est et le nombre 25. À 14 h 00 UTC, il sera environ 2 × 25 = 50 NM plus au nord-est.\n\nUn feston n’est pas une frontière : on lit aussi la zone voisine. On recoupe enfin avec les TAF pour l’arrivée, les SIGMET pour les dangers en route et l’image radar pour les averses du moment.\n\n**À retenir**\n\n- Hampe vers l’origine du vent ; signes de 5, 10 et 50 kt.\n- Température sans signe : négative.\n- Carte à heure fixe : déplacer les phénomènes jusqu’à l’heure du passage.\n\n![Trois symboles de vent avec leur lecture](/illustrations/ppl-met-015-fw.svg)\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The **WINTEM** chart (wind and temperature) gives the wind, which sets the ground speed, and the temperature, which locates freezing conditions.\n\n### Reading one point\n\nThere is one chart per flight level, also for a fixed time. The France series covers FL 020, 050 and 100.\n\n- The **shaft** starts at the point and extends towards **where the wind comes from**. Extending to the west, it shows a wind from 270°, which blows towards the east.\n- The marks add up: half barb 5 kt, full barb 10 kt, triangle 50 kt.\n- A temperature **without a sign is negative**. A positive value carries a + sign.\n\n**Worked example.** Shaft to the north, one triangle and one full barb, number “12”: wind from 360° at 60 kt, temperature −12 °C.\n\n### From wind to ground speed\n\nA tailwind is added to the true airspeed (TAS), a headwind is subtracted from it. With a TAS of 110 kt and a wind from 360° at 15 kt, the ground speed (GS) is 95 kt on track 360° and 125 kt on track 180°. Directions on the chart are true, like the track measured on a navigation chart.\n\n### Locating the 0 °C isotherm between two charts\n\n**Worked example.** “+4” at FL 050 and “6” at FL 100, that is −6 °C. The temperature falls by 10 °C in 5,000 ft, so by 2 °C per 1,000 ft. To lose 4 °C, a climb of 2,000 ft is needed: the isotherm is near FL 070. Reading +6 °C would suggest that it freezes nowhere. Work out this rate each time: it is not always 2 °C per 1,000 ft.\n\n### Extrapolating and cross-checking\n\nThe TEMSI and WINTEM France charts are issued every 3 h, each for a fixed time. Between two charts, it is up to the pilot to move the fronts and areas, over 3 h at most.\n\n**Worked example.** On the 12 UTC chart, a front carries an arrow to the north-east and the number 25. At 14:00 UTC, it will be about 2 × 25 = 50 NM further north-east.\n\nA scalloped line is not a border: the neighbouring area must be read too. Finally, cross-check with the TAFs for the arrival, the SIGMETs for hazards en route and the radar picture for current showers.\n\n**Key points**\n\n- Shaft towards the origin of the wind; marks of 5, 10 and 50 kt.\n- Temperature without a sign: negative.\n- Fixed-time chart: move the phenomena on to the time of passage.\n\n![Three wind symbols with their reading](/illustrations/en/ppl-met-015-fw.svg)\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.31",
+        "MET.34"
+      ],
+      "learning_objective": "La carte WINTEM et l’usage du dossier",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_MET_015_C01",
+      "concept_title": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "level": 1,
+      "question": "Un profil vertical de température et d’humidité est tracé sur un émagramme. Les mesures proviennent :",
+      "question_en": "A vertical profile of temperature and humidity is plotted on a thermodynamic diagram. The measurements come from:",
+      "options": [
+        "d’une station automatique au sol",
+        "d’un radar météorologique",
+        "d’un radiosondage par ballon",
+        "d’une image satellite infrarouge"
+      ],
+      "options_en": [
+        "an automatic surface station",
+        "a weather radar",
+        "a balloon-borne radiosonde",
+        "an infrared satellite picture"
+      ],
+      "correct_answer": "d’un radiosondage par ballon",
+      "explanation": "La sonde emportée par le ballon mesure la pression, la température et l’humidité pendant toute la montée : elle fournit donc un profil complet, où se lisent les inversions, la stabilité et l’isotherme 0 °C. Le radar ne repère que les précipitations. L’image infrarouge donne la température des sommets de nuages ou du sol, et la station au sol ne mesure qu’à un seul niveau.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The sonde carried by the balloon measures pressure, temperature and humidity throughout the climb, so it gives a complete profile showing inversions, stability and the 0 °C isotherm. Radar detects only precipitation. The infrared picture gives the temperature of cloud tops or of the ground, and the surface station measures at a single level.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.30",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Observations en altitude : radiosondage",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C01",
+      "concept_title": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "level": 2,
+      "question": "Avant un vol VFR, la dernière image radar ne montre aucun écho sur la route prévue. Le pilote peut en déduire :",
+      "question_en": "Before a VFR flight, the latest radar picture shows no echo along the planned route. The pilot can conclude that:",
+      "options": [
+        "qu’aucune précipitation notable n’était détectée à l’heure de l’image",
+        "qu’aucun nuage bas n’est attendu sur la route pendant la durée du vol",
+        "qu’aucune précipitation notable n’est attendue pendant la durée du vol",
+        "qu’aucun nuage bas n’était présent sur la route à l’heure de l’image"
+      ],
+      "options_en": [
+        "significant precipitation was not being detected at the time of the picture",
+        "low cloud is not expected along the route for the duration of the flight",
+        "significant precipitation is not expected for the duration of the flight",
+        "low cloud was not present along the route at the time of the picture"
+      ],
+      "correct_answer": "qu’aucune précipitation notable n’était détectée à l’heure de l’image",
+      "explanation": "Le radar reçoit l’écho des gouttes, des flocons et des grêlons : sans écho, on sait que rien de notable ne tombait à cet instant. Un stratus qui ne donne pas de pluie ne renvoie pas d’écho : l’image ne renseigne donc pas sur les nuages bas. Étendre la conclusion à la durée du vol revient à prendre une observation pour une prévision.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Radar receives the echo of raindrops, snowflakes and hailstones: with no echo, we know that nothing significant was falling at that moment. Stratus that gives no rain returns no echo, so the picture says nothing about low cloud. Extending the conclusion to the duration of the flight means taking an observation for a forecast.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.30",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 15",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C01",
+      "concept_title": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "level": 2,
+      "question": "De nuit, un stratus étendu couvre la région de destination, mais il passe inaperçu sur l’image satellite infrarouge. Cela s’explique ainsi :",
+      "question_en": "At night, extensive stratus covers the destination area, but it goes unnoticed on the infrared satellite picture. The explanation is that:",
+      "options": [
+        "le canal infrarouge détecte les nuages à partir de leurs précipitations",
+        "le sommet du stratus est presque à la même température que le sol",
+        "la couche de stratus est trop mince pour réfléchir le rayonnement reçu",
+        "le canal infrarouge a besoin de la lumière du soleil pour fonctionner"
+      ],
+      "options_en": [
+        "the infrared channel detects clouds through their precipitation",
+        "the top of the stratus is almost as warm as the ground",
+        "the stratus layer is too thin to reflect the radiation received",
+        "the infrared channel needs sunlight in order to work properly"
+      ],
+      "correct_answer": "le sommet du stratus est presque à la même température que le sol",
+      "explanation": "Le canal infrarouge mesure le rayonnement émis, qui dépend de la température. Le sommet d’un stratus est bas, donc à peine différent du sol en température : faute de contraste, la nappe se confond avec lui. La lumière du soleil et la réflexion concernent le canal visible, et la détection des précipitations est le rôle du radar.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The infrared channel measures emitted radiation, which depends on temperature. The top of stratus is low, so its temperature hardly differs from that of the ground: with no contrast, the layer blends in with it. Sunlight and reflection concern the visible channel, and detecting precipitation is the job of radar.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.30",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 14",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C01",
+      "concept_title": "Observer l’atmosphère : sol, ballon, satellite, radar",
+      "level": 1,
+      "question": "La direction du vent lue dans un METAR et celle que la tour annonce par radio avant l’atterrissage sont données par rapport :",
+      "question_en": "The wind direction read in a METAR and the one announced by the tower on the radio before landing are given relative to:",
+      "options": [
+        "au nord magnétique dans le METAR comme dans l’annonce de la tour",
+        "au nord magnétique dans le METAR, au nord vrai par la tour",
+        "au nord vrai dans le METAR comme dans l’annonce de la tour",
+        "au nord vrai dans le METAR, au nord magnétique par la tour"
+      ],
+      "options_en": [
+        "magnetic north in the METAR as well as by the tower",
+        "magnetic north in the METAR, true north by the tower",
+        "true north in the METAR as well as by the tower",
+        "true north in the METAR, magnetic north by the tower"
+      ],
+      "correct_answer": "au nord vrai dans le METAR, au nord magnétique par la tour",
+      "explanation": "Les messages météorologiques donnent la direction par rapport au nord vrai, comme les cartes. La tour l’annonce par rapport au nord magnétique, pour que le pilote la compare directement au QFU de la piste, qui est magnétique. Prendre les deux valeurs dans la même référence fausse l’angle entre le vent et la piste de la valeur de la déclinaison.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Meteorological reports give the direction relative to true north, as charts do. The tower announces it relative to magnetic north, so that the pilot can compare it directly with the runway QFU, which is magnetic. Taking both values in the same reference distorts the angle between wind and runway by the amount of the variation.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.30",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, glossaire « Vent moyen »",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C02",
+      "concept_title": "La carte isobarique et les fronts",
+      "level": 2,
+      "question": "Sur une carte de surface, l’isobare 1 005 hPa passe sur un aérodrome situé à 700 ft d’altitude. En prenant 28 ft par hPa, la pression mesurée au même moment sur l’aérodrome est proche de :",
+      "question_en": "On a surface chart, the 1,005 hPa isobar passes over an aerodrome at an elevation of 700 ft. Using 28 ft per hPa, the pressure measured at the aerodrome at the same time is close to:",
+      "options": [
+        "988 hPa",
+        "1 005 hPa",
+        "980 hPa",
+        "1 030 hPa"
+      ],
+      "options_en": [
+        "988 hPa",
+        "1,005 hPa",
+        "980 hPa",
+        "1,030 hPa"
+      ],
+      "correct_answer": "980 hPa",
+      "explanation": "Les isobares sont tracées avec la pression ramenée au niveau moyen de la mer. À 700 ft, la pression réelle est plus basse de 700 / 28 = 25 hPa, soit 1 005 − 25 = 980 hPa. Répondre 1 005 hPa revient à prendre l’isobare pour une mesure faite sur place ; 1 030 hPa ajoute la correction au lieu de la retrancher ; 988 hPa part des 1 013 hPa de l’atmosphère type au lieu de l’isobare.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Isobars are drawn with pressure reduced to mean sea level. At 700 ft, the actual pressure is lower by 700 / 28 = 25 hPa, so 1,005 − 25 = 980 hPa. Answering 1,005 hPa takes the isobar for a measurement made on site; 1,030 hPa adds the correction instead of subtracting it; 988 hPa starts from the 1,013 hPa of the standard atmosphere instead of the isobar.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 13 (carte des fronts)",
+      "check": {
+        "expr": "1005-700/28",
+        "value": 980,
+        "tol": 2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C02",
+      "concept_title": "La carte isobarique et les fronts",
+      "level": 1,
+      "question": "Quatre symboles de fronts figurent en annexe. Le symbole S représente :\n\n![Annexe : quatre symboles de fronts, repérés P, Q, R et S](/illustrations/quiz-ppl-met-015-f1.svg)",
+      "question_en": "Four front symbols are shown in the appendix. Symbol S represents:\n\n![Appendix: four front symbols, labelled P, Q, R and S](/illustrations/en/quiz-ppl-met-015-f1.svg)",
+      "options": [
+        "un front occlus",
+        "un front froid",
+        "un front chaud",
+        "un front quasi stationnaire"
+      ],
+      "options_en": [
+        "an occluded front",
+        "a cold front",
+        "a warm front",
+        "a quasi-stationary front"
+      ],
+      "correct_answer": "un front occlus",
+      "explanation": "Sur le symbole S, triangles et demi-cercles alternent du même côté de la ligne : le front froid a rattrapé le front chaud et l’ensemble avance dans une seule direction. Sur un front quasi stationnaire, les triangles sont d’un côté et les demi-cercles de l’autre, car aucune des deux masses d’air ne progresse nettement. Des triangles sans demi-cercles marquent un front froid, des demi-cercles sans triangles un front chaud.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "On symbol S, triangles and semicircles alternate on the same side of the line: the cold front has caught up with the warm front and the whole system moves in one direction. On a quasi-stationary front, the triangles are on one side and the semicircles on the other, because neither air mass makes clear progress. Triangles without semicircles mark a cold front, semicircles without triangles a warm front.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 9 et 13",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 1,
+      "question": "Les deux symboles présentés en annexe, repérés P et Q, proviennent d’une carte TEMSI. Ils signalent :\n\n![Annexe : deux symboles de carte TEMSI, repérés P et Q](/illustrations/quiz-ppl-met-015-f2.svg)",
+      "question_en": "The two symbols shown in the appendix, labelled P and Q, come from a significant weather chart (TEMSI). They indicate:\n\n![Appendix: two symbols from a significant weather chart, labelled P and Q](/illustrations/en/quiz-ppl-met-015-f2.svg)",
+      "options": [
+        "une turbulence modérée en P et un givrage fort en Q",
+        "un givrage modéré en P et une turbulence forte en Q",
+        "une turbulence forte en P et un givrage modéré en Q",
+        "un givrage fort en P et une turbulence modérée en Q"
+      ],
+      "options_en": [
+        "moderate turbulence at P and severe icing at Q",
+        "moderate icing at P and severe turbulence at Q",
+        "severe turbulence at P and moderate icing at Q",
+        "severe icing at P and moderate turbulence at Q"
+      ],
+      "correct_answer": "un givrage fort en P et une turbulence modérée en Q",
+      "explanation": "Le givrage est représenté par un arc traversé de barres verticales : deux pour modéré, trois pour fort. La turbulence est représentée par un chevron, simple pour modérée et double pour forte. Le symbole P porte trois barres, le symbole Q un simple chevron. Confondre les deux dessins inverse les phénomènes ; mal compter les barres fait passer un givrage fort pour un givrage modéré.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Icing is shown by an arc crossed by vertical bars: two for moderate, three for severe. Turbulence is shown by a chevron, single for moderate and double for severe. Symbol P has three bars, symbol Q a single chevron. Confusing the two drawings swaps the phenomena; miscounting the bars makes severe icing look like moderate icing.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 8",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 2,
+      "question": "La route traverse la zone 1 de la carte TEMSI France présentée en annexe et franchit une crête située à 1 600 ft d’altitude. À l’heure de la carte, la hauteur libre entre la crête et la base des nuages est de :\n\n![Annexe : extrait simplifié d’une carte TEMSI France, avec trois zones numérotées et l’isotherme 0 °C](/illustrations/quiz-ppl-met-015-f3.svg)",
+      "question_en": "The route crosses area 1 of the TEMSI France chart shown in the appendix and passes over a ridge at an altitude of 1,600 ft. At the time of the chart, the vertical space between the ridge and the cloud base is:\n\n![Appendix: simplified extract from a TEMSI France chart, with three numbered areas and the 0 °C isotherm](/illustrations/en/quiz-ppl-met-015-f3.svg)",
+      "options": [
+        "1 000 ft",
+        "1 400 ft",
+        "3 000 ft",
+        "2 400 ft"
+      ],
+      "options_en": [
+        "1,000 ft",
+        "1,400 ft",
+        "3,000 ft",
+        "2,400 ft"
+      ],
+      "correct_answer": "1 400 ft",
+      "explanation": "Le nombre placé sous la barre donne la base en centaines de pieds au-dessus du niveau moyen de la mer : 030, soit 3 000 ft d’altitude. Il reste 3 000 − 1 600 = 1 400 ft au-dessus de la crête. Répondre 3 000 ft revient à prendre cette altitude pour une hauteur au-dessus du sol ; 2 400 ft part du sommet des nuages, à 4 000 ft, au lieu de leur base ; 1 000 ft est l’épaisseur de la couche.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The number below the bar gives the base in hundreds of feet above mean sea level: 030, that is an altitude of 3,000 ft. This leaves 3,000 − 1,600 = 1,400 ft above the ridge. Answering 3,000 ft takes this altitude for a height above the ground; 2,400 ft starts from the cloud top, at 4,000 ft, instead of the base; 1,000 ft is the thickness of the layer.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 7 et 10",
+      "check": {
+        "expr": "30*100-1600",
+        "value": 1400,
+        "tol": 10
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 3,
+      "question": "La zone 2 de la carte TEMSI France présentée en annexe annonce un givrage modéré (MOD ICE) sans en préciser l’altitude. Dans quelle tranche faut-il l’attendre ?\n\n![Annexe : extrait simplifié d’une carte TEMSI France, avec trois zones numérotées et l’isotherme 0 °C](/illustrations/quiz-ppl-met-015-f3.svg)",
+      "question_en": "Area 2 of the TEMSI France chart shown in the appendix forecasts moderate icing (MOD ICE) without giving its altitude. In which layer should it be expected?\n\n![Appendix: simplified extract from a TEMSI France chart, with three numbered areas and the 0 °C isotherm](/illustrations/en/quiz-ppl-met-015-f3.svg)",
+      "options": [
+        "de 5 000 à 12 000 ft",
+        "de 12 000 à 15 000 ft",
+        "de 5 000 à 7 000 ft",
+        "de 7 000 à 12 000 ft"
+      ],
+      "options_en": [
+        "from 5,000 to 12,000 ft",
+        "from 12,000 to 15,000 ft",
+        "from 5,000 to 7,000 ft",
+        "from 7,000 to 12,000 ft"
+      ],
+      "correct_answer": "de 7 000 à 12 000 ft",
+      "explanation": "Le givrage de cellule demande des gouttelettes à température négative. Il faut donc être dans le nuage, de 5 000 à 12 000 ft, et au-dessus de l’isotherme 0 °C, placée à 7 000 ft : les deux conditions sont réunies de 7 000 à 12 000 ft. Entre 5 000 et 7 000 ft, le nuage est à température positive. Retenir toute la couche oublie l’isotherme ; choisir la tranche située au-dessus du sommet oublie qu’il faut du nuage.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Airframe icing requires droplets below freezing. The aircraft must therefore be in cloud, from 5,000 to 12,000 ft, and above the 0 °C isotherm, located at 7,000 ft: both conditions are met from 7,000 to 12,000 ft. Between 5,000 and 7,000 ft, the cloud is above freezing. Taking the whole layer forgets the isotherm; choosing the layer above the top forgets that cloud is needed.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 8 et 10",
+      "check": {
+        "expr": "max(5000,7000)",
+        "value": 7000,
+        "tol": 10
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 2,
+      "question": "Dans la zone 3 de la carte TEMSI France présentée en annexe, ni le givrage ni la turbulence ne sont mentionnés. Le pilote doit considérer que ces deux phénomènes :\n\n![Annexe : extrait simplifié d’une carte TEMSI France, avec trois zones numérotées et l’isotherme 0 °C](/illustrations/quiz-ppl-met-015-f3.svg)",
+      "question_en": "In area 3 of the TEMSI France chart shown in the appendix, neither icing nor turbulence is mentioned. The pilot must consider that these two phenomena are:\n\n![Appendix: simplified extract from a TEMSI France chart, with three numbered areas and the 0 °C isotherm](/illustrations/en/quiz-ppl-met-015-f3.svg)",
+      "options": [
+        "sont sous-entendus par le type de nuage annoncé",
+        "sont prévus au-dessus de la limite de la carte",
+        "sont signalés par les TAF des aérodromes voisins",
+        "sont prévus trop faibles pour être signalés"
+      ],
+      "options_en": [
+        "implied by the type of cloud forecast",
+        "expected above the upper limit of the chart",
+        "reported in the TAFs of nearby aerodromes",
+        "expected to be too weak to be reported"
+      ],
+      "correct_answer": "sont sous-entendus par le type de nuage annoncé",
+      "explanation": "La zone 3 contient des cumulonimbus. Par convention, l’abréviation CB sous-entend l’orage, la grêle, ainsi qu’un givrage et une turbulence modérés ou forts ; la carte ne les répète pas. Croire ces phénomènes faibles, ou placés plus haut parce que le sommet est noté xxx, conduit droit dans la zone la plus dangereuse. Un TAF décrit les abords de son aérodrome, pas la route.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Area 3 contains cumulonimbus. By convention, the abbreviation CB implies thunderstorm, hail, and moderate or severe icing and turbulence; the chart does not repeat them. Believing these phenomena to be weak, or located higher up because the top is marked xxx, leads straight into the most dangerous area. A TAF describes the surroundings of its aerodrome, not the route.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "MET.TR.275(c)(4)(iii)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 1,
+      "question": "Sur une carte TEMSI, la mention « EMBD CB » signale des cumulonimbus :",
+      "question_en": "On a significant weather chart (TEMSI), “EMBD CB” indicates cumulonimbus clouds that are:",
+      "options": [
+        "disposés en ligne de grains",
+        "noyés dans la masse nuageuse",
+        "isolés les uns des autres",
+        "couvrant plus de 75 % de la zone"
+      ],
+      "options_en": [
+        "arranged in a squall line",
+        "hidden within other cloud layers",
+        "isolated from one another",
+        "covering more than 75% of the area"
+      ],
+      "correct_answer": "noyés dans la masse nuageuse",
+      "explanation": "EMBD (embedded) signifie que les cumulonimbus sont enveloppés par d’autres nuages : le pilote ne les voit pas venir et ne peut pas les contourner à vue. Une couverture supérieure à 75 % de la zone se note FRQ, et des nuages séparés couvrant moins de 50 % se notent ISOL. Une ligne de grains a son propre symbole.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "EMBD (embedded) means that the cumulonimbus are wrapped in other clouds: the pilot does not see them coming and cannot avoid them visually. A coverage of more than 75% of the area is written FRQ, and separate clouds covering less than 50% are written ISOL. A squall line has its own symbol.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 8",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C04",
+      "concept_title": "La carte WINTEM et l’usage du dossier",
+      "level": 2,
+      "question": "Sur l’extrait de carte WINTEM présenté en annexe, valable au FL 050, le vent et la température prévus au point de gauche sont :\n\n![Annexe : extrait de carte WINTEM au FL 050, avec deux points](/illustrations/quiz-ppl-met-015-f4.svg)",
+      "question_en": "On the WINTEM chart extract shown in the appendix, valid at FL 050, the wind and temperature forecast at the left-hand point are:\n\n![Appendix: WINTEM chart extract at FL 050, with two points](/illustrations/en/quiz-ppl-met-015-f4.svg)",
+      "options": [
+        "vent du 060° pour 15 kt, température −3 °C",
+        "vent du 060° pour 15 kt, température +3 °C",
+        "vent du 240° pour 15 kt, température −3 °C",
+        "vent du 240° pour 15 kt, température +3 °C"
+      ],
+      "options_en": [
+        "wind from 060° at 15 kt, temperature −3 °C",
+        "wind from 060° at 15 kt, temperature +3 °C",
+        "wind from 240° at 15 kt, temperature −3 °C",
+        "wind from 240° at 15 kt, temperature +3 °C"
+      ],
+      "correct_answer": "vent du 240° pour 15 kt, température −3 °C",
+      "explanation": "La hampe se dirige vers l’origine du vent, ici le sud-ouest, donc 240°. Une barbule et une demi-barbule donnent 10 + 5 = 15 kt. Sans signe, la température est négative ; une valeur positive porte le signe +, comme au point de droite. Répondre 060° donne la direction vers laquelle le vent souffle ; lire +3 °C ferait oublier le risque de givrage dans les nuages.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The shaft extends towards the origin of the wind, here the south-west, so 240°. One full barb and one half barb give 10 + 5 = 15 kt. Without a sign, the temperature is negative; a positive value carries a + sign, as at the right-hand point. Answering 060° gives the direction towards which the wind blows; reading +3 °C would hide the risk of icing in cloud.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 13",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C04",
+      "concept_title": "La carte WINTEM et l’usage du dossier",
+      "level": 2,
+      "question": "Le symbole de vent présenté en annexe est relevé sur une carte WINTEM, nord en haut, le long de la route. Pour une route vraie 090° et une vitesse propre de 100 kt, la vitesse sol est proche de :\n\n![Annexe : symbole de vent relevé sur une carte WINTEM, nord en haut](/illustrations/quiz-ppl-met-015-f5.svg)",
+      "question_en": "The wind symbol shown in the appendix is taken from a WINTEM chart, north up, along the route. For a true track of 090° and a true airspeed of 100 kt, the ground speed is close to:\n\n![Appendix: wind symbol taken from a WINTEM chart, north up](/illustrations/en/quiz-ppl-met-015-f5.svg)",
+      "options": [
+        "80 kt",
+        "120 kt",
+        "90 kt",
+        "110 kt"
+      ],
+      "options_en": [
+        "80 kt",
+        "120 kt",
+        "90 kt",
+        "110 kt"
+      ],
+      "correct_answer": "120 kt",
+      "explanation": "La hampe se dirige vers l’ouest : le vent vient du 270° et souffle vers l’est. Deux barbules entières valent 2 × 10 = 20 kt. Sur une route 090°, ce vent est arrière : 100 + 20 = 120 kt. Croire que la hampe montre où va le vent en fait un vent de face, soit 80 kt ; compter 5 kt par barbule entière donne 110 kt, et cumuler les deux erreurs donne 90 kt.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The shaft extends to the west: the wind comes from 270° and blows towards the east. Two full barbs are worth 2 × 10 = 20 kt. On a 090° track this is a tailwind: 100 + 20 = 120 kt. Believing that the shaft shows where the wind is going makes it a headwind, hence 80 kt; counting 5 kt per full barb gives 110 kt, and combining both errors gives 90 kt.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 13",
+      "check": {
+        "expr": "100+2*10",
+        "value": 120,
+        "tol": 2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C04",
+      "concept_title": "La carte WINTEM et l’usage du dossier",
+      "level": 3,
+      "question": "Au même endroit, la carte WINTEM du FL 050 indique « +3 » et celle du FL 100 indique « 2 ». Si la température varie régulièrement entre ces deux niveaux, l’isotherme 0 °C se trouve vers le :",
+      "question_en": "At the same place, the WINTEM chart for FL 050 shows “+3” and the one for FL 100 shows “2”. If the temperature changes steadily between these two levels, the 0 °C isotherm is near:",
+      "options": [
+        "FL 080",
+        "FL 065",
+        "FL 075",
+        "FL 090"
+      ],
+      "options_en": [
+        "FL 080",
+        "FL 065",
+        "FL 075",
+        "FL 090"
+      ],
+      "correct_answer": "FL 080",
+      "explanation": "Sans signe, la température du FL 100 est négative : −2 °C. Elle baisse donc de 5 °C en 5 000 ft, soit 1 °C par 1 000 ft, et il faut monter de 3 000 ft au-dessus du FL 050 pour passer de +3 à 0 °C : FL 080. Le FL 065 applique les 2 °C par 1 000 ft de l’atmosphère type sans utiliser la carte du FL 100 ; le FL 090 fait la même erreur en partant du FL 100. Le FL 075 est le milieu des deux niveaux, sans tenir compte des températures.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "Without a sign, the temperature at FL 100 is negative: −2 °C. It therefore falls by 5 °C in 5,000 ft, or 1 °C per 1,000 ft, and a climb of 3,000 ft above FL 050 is needed to go from +3 to 0 °C: FL 080. FL 065 applies the 2 °C per 1,000 ft of the standard atmosphere without using the FL 100 chart; FL 090 makes the same mistake starting from FL 100. FL 075 is the middle of the two levels, ignoring the temperatures.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 13",
+      "check": {
+        "expr": "50+50*3/(3+2)",
+        "value": 80,
+        "tol": 2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C04",
+      "concept_title": "La carte WINTEM et l’usage du dossier",
+      "level": 3,
+      "question": "Une carte TEMSI France marquée 09 UTC place un front froid à l’ouest de la route prévue, avec une flèche dirigée vers l’est et le nombre 20. À 11 h 00 UTC, où faut-il s’attendre à trouver ce front ?",
+      "question_en": "A TEMSI France chart marked 09 UTC places a cold front to the west of the planned route, with an arrow pointing east and the number 20. At 11:00 UTC, where should this front be expected?",
+      "options": [
+        "environ 60 NM plus à l’est que sur la carte",
+        "environ 40 NM plus à l’ouest que sur la carte",
+        "environ 40 NM plus à l’est que sur la carte",
+        "environ 60 NM plus à l’ouest que sur la carte"
+      ],
+      "options_en": [
+        "about 60 NM further east than on the chart",
+        "about 40 NM further west than on the chart",
+        "about 40 NM further east than on the chart",
+        "about 60 NM further west than on the chart"
+      ],
+      "correct_answer": "environ 40 NM plus à l’est que sur la carte",
+      "explanation": "La carte TEMSI décrit la situation prévue à une heure fixe, ici 09 UTC ; ensuite, le pilote déplace lui-même les fronts. La flèche montre le sens du déplacement et le nombre sa vitesse en nœuds : 20 × 2 h = 40 NM vers l’est. Compter les 3 h qui séparent deux cartes donne 60 NM, soit la position du front à 12 UTC. Lire la flèche comme une origine, à la manière du vent, inverse le sens.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "The TEMSI chart describes the situation forecast for a fixed time, here 09 UTC; after that, the pilot moves the fronts. The arrow shows the direction of movement and the number its speed in knots: 20 × 2 h = 40 NM to the east. Counting the 3 h between two charts gives 60 NM, the position of the front at 12 UTC. Reading the arrow as an origin, as for wind, reverses the direction.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 9 et 12",
+      "check": {
+        "expr": "20*2",
+        "value": 40,
+        "tol": 2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_015_C03",
+      "concept_title": "La carte TEMSI",
+      "level": 1,
+      "question": "Sur une carte TEMSI, la zone traversée par la route porte la mention « OCNL CB ». Le pilote doit en conclure que les cumulonimbus :",
+      "question_en": "On a TEMSI chart, the area crossed by the route is marked “OCNL CB”. The pilot must conclude that the cumulonimbus:",
+      "options": [
+        "couvrent moins de 50 % de la zone",
+        "couvrent plus de 75 % de la zone",
+        "sont noyés dans d’autres nuages",
+        "couvrent de 50 à 75 % de la zone"
+      ],
+      "options_en": [
+        "cover less than 50% of the area",
+        "cover more than 75% of the area",
+        "are embedded in other cloud",
+        "cover 50 to 75% of the area"
+      ],
+      "correct_answer": "couvrent de 50 à 75 % de la zone",
+      "explanation": "OCNL (occasional) indique une couverture de 50 à 75 % de la zone : passer entre les cumulonimbus devient très difficile. Le mot trompe, car « occasionnel » fait penser à quelques nuages isolés ; moins de 50 % se note ISOL. Plus de 75 % se note FRQ, et EMBD signale des cumulonimbus noyés dans la masse nuageuse, donc invisibles de loin.\n\n![À gauche, une zone festonnée de carte TEMSI ; à droite, la coupe verticale du même nuage avec l’isotherme 0 °C, la tranche de givrage et une crête.](/illustrations/lapl-met-015.svg)",
+      "explanation_en": "OCNL (occasional) means that 50 to 75% of the area is covered: passing between the cumulonimbus becomes very difficult. The word is misleading, because “occasional” suggests a few isolated clouds; less than 50% is written ISOL. More than 75% is written FRQ, and EMBD reports cumulonimbus embedded in the cloud mass, so invisible from a distance.\n\n![On the left, a scalloped area of a TEMSI chart; on the right, the vertical cross-section of the same cloud with the 0 °C isotherm, the icing layer and a ridge.](/illustrations/en/lapl-met-015.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.31",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 8",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    }
+  ]
+}

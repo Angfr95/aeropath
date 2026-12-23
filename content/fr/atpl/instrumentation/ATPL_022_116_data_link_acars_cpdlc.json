@@ -1,0 +1,884 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_116",
+    "program": "ATPL",
+    "licences": [
+      "ATPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Liaison de données : ACARS, CPDLC, ADS-C et FANS",
+    "chapter_title_en": "Data link: ACARS, CPDLC, ADS-C and FANS",
+    "learning_objective": "Choisir entre la voix et la liaison de données, reconnaître chaque message et son auteur, et traiter à deux une clairance écrite sans erreur.",
+    "learning_objective_en": "Choose between voice and data link, recognise each message and its author, and handle a written clearance as a crew without error.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 16,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-116.svg",
+      "alt": "Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle",
+      "alt_en": "An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control",
+      "title": "Qui écrit à qui ?",
+      "title_en": "Who writes to whom?",
+      "subtitle": "Un avion, trois liaisons, deux correspondants",
+      "subtitle_en": "One aeroplane, three links, two correspondents"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_116_C01",
+      "title": "Écrire plutôt que parler",
+      "title_en": "Writing instead of speaking",
+      "content": "![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)\n\nAu-dessus de l’Atlantique, vingt équipages ont longtemps attendu leur tour sur une fréquence HF pleine de souffle pour épeler une position. La liaison de données a été créée pour supprimer cette file d’attente.\n\n### Le but\nUne **transmission par liaison de données** (data link) échange des **messages numériques** entre l’avion et le sol. Elle sert à la fois à la **compagnie** (exploitation, maintenance) et au **contrôle** (clairances, comptes rendus). Elle peut envoyer des données sans que personne ne les tape.\n\n### Voix ou données ?\n\n| | Voix | Liaison de données |\n|---|---|---|\n| **Erreurs** | mal entendu, accent, indicatif confondu | erreur de frappe ou de lecture |\n| **Trace** | à noter à la main | message gardé, relu, parfois chargé dans le FMS |\n| **Fréquence** | une seule personne parle à la fois | plusieurs échanges en même temps |\n| **Délai** | réponse immédiate, ton de l’urgence perceptible | plusieurs secondes, parfois minutes |\n| **Écoute partagée** | on entend les autres avions | **perdue** : chacun ne voit que ses messages |\n| **Regard** | dehors ou sur les instruments | tête baissée |\n\nDeux conséquences pratiques. D’abord, la voix garde l’**urgent** et tout ce qui est près du sol ou en évolution rapide. Ensuite, vous perdez une source d’information : à la voix, « turbulence forte au FL 370 » adressé à un autre avion vous prévenait aussi.\n\nDans le poste, une transmission vocale est entendue par les deux pilotes. Un message écrit peut n’être lu que par un seul : il faut une méthode pour que les deux le lisent.\n\n**À retenir**\n\n- But : échanger des messages numériques avec la compagnie et le contrôle.\n- Gains : clarté, trace, fréquences moins chargées.\n- Pertes : délai, écoute partagée, regard dans le poste.",
+      "content_en": "![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)\n\nOver the Atlantic, twenty crews long waited their turn on a hissing HF frequency to spell out a position. Data link was created to remove that queue.\n\n### The purpose\nA **data link** exchanges **digital messages** between the aeroplane and the ground. It serves both the **airline** (operations, maintenance) and **air traffic control** (clearances, reports). It can send data without anybody typing them.\n\n### Voice or data?\n\n| | Voice | Data link |\n|---|---|---|\n| **Errors** | misheard, accent, confused call sign | typing or reading error |\n| **Record** | to be written down by hand | message kept, reread, sometimes loaded into the FMS |\n| **Frequency** | one person at a time speaks | several exchanges at the same time |\n| **Delay** | immediate answer, urgency can be heard | several seconds, sometimes minutes |\n| **Shared listening** | other aircraft are heard | **lost**: each sees only its own messages |\n| **Eyes** | outside or on the instruments | head down |\n\nTwo practical consequences. First, voice keeps what is **urgent** and everything near the ground or changing fast. Next, you lose a source of information: by voice, \"severe turbulence at FL 370\" addressed to another aircraft warned you too.\n\nIn the flight deck, a voice transmission is heard by both pilots. A written message may be read by one alone: a method is needed so that both read it.\n\n**Key points**\n\n- Purpose: exchange digital messages with the airline and with control.\n- Gains: clarity, record, less congested frequencies.\n- Losses: delay, shared listening, eyes inside.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.01.01.01",
+        "022.10.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.01, 022.10.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_116_C02",
+      "title": "Trois liaisons, deux sens",
+      "title_en": "Three links, two directions",
+      "content": "Le même message peut partir par trois chemins. L’équipement choisit en général seul le meilleur, mais c’est vous qui constaterez qu’aucun ne marche.\n\n| Liaison | Portée | Qualité et débit | Limites |\n|---|---|---|---|\n| **VHF** | à vue directe : environ 200 NM en altitude | rapide et fiable | rien au milieu d’un océan ni d’un désert |\n| **HF** | très grande, par réflexion sur l’**ionosphère**, pôles compris | lente, qualité variable selon l’heure et l’activité solaire | bruit, évanouissements |\n| **SATCOM** | presque mondiale | bonne, avec un léger délai | coût ; satellites **géostationnaires** invisibles près des pôles, au-delà d’environ 80° de latitude |\n\nLes satellites géostationnaires tournent au-dessus de l’équateur : vus de très haute latitude, ils sont à l’horizon ou dessous. D’autres constellations, en orbite basse, couvrent les pôles.\n\nExemple : un vol Europe - Amérique du Nord. VHF jusqu’à la côte, SATCOM sur l’océan, HF en réserve, VHF de nouveau à l’arrivée. Le passage de l’une à l’autre se fait souvent sans que l’équipage le remarque.\n\n### Montant et descendant\n- **Uplink**, liaison montante : du **sol** vers l’**avion**.\n- **Downlink**, liaison descendante : de l’**avion** vers le **sol**.\n\nLe mot ne dit rien de l’importance ni de l’auteur : une demande de l’équipage est descendante, comme un relevé moteur envoyé tout seul. Une clairance est montante, comme une météo que vous avez demandée.\n\n**À retenir**\n\n- VHF : rapide, à vue. HF : lointaine, pôles compris, irrégulière. SATCOM : bonne, sauf pôles si géostationnaire.\n- Uplink monte vers l’avion ; downlink descend vers le sol.",
+      "content_en": "The same message may leave by three paths. The equipment generally picks the best one by itself, but you are the one who will find out that none is working.\n\n| Link | Range | Quality and rate | Limits |\n|---|---|---|---|\n| **VHF** | line of sight: about 200 NM at altitude | fast and reliable | nothing in the middle of an ocean or a desert |\n| **HF** | very long, by reflection from the **ionosphere**, poles included | slow, quality varying with time of day and solar activity | noise, fading |\n| **SATCOM** | almost worldwide | good, with a slight delay | cost; **geostationary** satellites cannot be seen near the poles, beyond about 80° of latitude |\n\nGeostationary satellites orbit above the equator: seen from a very high latitude, they are on the horizon or below it. Other constellations, in low orbit, cover the poles.\n\nExample: a flight from Europe to North America. VHF as far as the coast, SATCOM over the ocean, HF in reserve, VHF again on arrival. The change from one to another often takes place unnoticed by the crew.\n\n### Up and down\n- **Uplink**: from the **ground** to the **aeroplane**.\n- **Downlink**: from the **aeroplane** to the **ground**.\n\nThe word says nothing about importance or author: a crew request is a downlink, like an engine report sent automatically. A clearance is an uplink, like a weather report you asked for.\n\n**Key points**\n\n- VHF: fast, line of sight. HF: far-reaching, poles included, irregular. SATCOM: good, except at the poles if geostationary.\n- Uplink goes up to the aeroplane; downlink comes down to the ground.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.01.01.03",
+        "022.10.01.01.04",
+        "022.10.01.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.03, 022.10.01.01.04, 022.10.01.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_116_C03",
+      "title": "À bord : réseau, applications et écrans",
+      "title_en": "On board: network, applications and displays",
+      "content": "Un message arrive au poste. Vient-il de votre compagnie ou du contrôle ? La réponse décide de ce que vous avez le droit d’en faire.\n\n### L’ACARS\nL’**ACARS** (aircraft communications addressing and reporting system) est un **réseau numérique** d’échange de messages courts entre avions et sol. Des **prestataires** exploitent les stations et acheminent chaque message jusqu’à la bonne adresse : compagnie, centre de contrôle ou motoriste.\n\n### Deux familles d’applications\nLe calculateur de communication de bord, souvent appelé **ATSU** (air traffic service unit), héberge deux familles :\n\n- **AOC** (aeronautical operational control) : messages avec la **compagnie** ;\n- **ATC** : messages avec le **contrôle**.\n\n| AOC, avec la compagnie | ATC, avec le contrôle |\n|---|---|\n| heures de départ, décollage, atterrissage, arrivée (OOOI : out, off, on, in), envoyées seules | clairance de départ (DCL) |\n| devis de masse et centrage (load sheet) | clairance océanique |\n| informations sur les passagers | ATIS numérique (D-ATIS) |\n| météo : METAR, TAF, SIGMET | dialogue contrôleur-pilote (CPDLC) |\n| maintenance et données techniques | |\n| texte libre | |\n\nUne route proposée par la compagnie est une **information**. Elle ne devient volable qu’après une clairance du contrôle.\n\n### Les équipements\n\n| Équipement | Rôle |\n|---|---|\n| **Calculateur ATSU** | gère les liaisons et les applications |\n| **CDU** ou **MCDU** | écran à clavier du FMS : préparer les demandes, la connexion, les messages AOC |\n| **DCDU** | petit écran réservé aux messages du contrôle : lire, répondre |\n| **Voyant ATC MSG** | annonce, avec un son, l’arrivée d’un message du contrôle |\n| **Imprimante** | copie pour les messages longs ; ne remplace pas l’écran pour vérifier une clairance |\n\n**À retenir**\n\n- ACARS : le réseau. AOC : la compagnie. ATC : le contrôle.\n- OOOI part seul ; le devis de masse arrive.\n- Voyant ATC MSG : un message du contrôle attend.",
+      "content_en": "A message arrives in the flight deck. Is it from your airline or from control? The answer decides what you are entitled to do with it.\n\n### ACARS\n**ACARS** (aircraft communications addressing and reporting system) is a **digital network** for exchanging short messages between aircraft and the ground. **Service providers** operate the stations and route each message to the right address: airline, control centre or engine manufacturer.\n\n### Two families of applications\nThe on-board communication computer, often called **ATSU** (air traffic service unit), hosts two families:\n\n- **AOC** (aeronautical operational control): messages with the **airline**;\n- **ATC**: messages with **control**.\n\n| AOC, with the airline | ATC, with control |\n|---|---|\n| times of departure, take-off, landing, arrival (OOOI: out, off, on, in), sent automatically | departure clearance (DCL) |\n| load sheet | oceanic clearance |\n| passenger information | digital ATIS (D-ATIS) |\n| weather: METAR, TAF, SIGMET | controller-pilot dialogue (CPDLC) |\n| maintenance and technical data | |\n| free text | |\n\nA route proposed by the airline is **information**. It may be flown only after a clearance from control.\n\n### The equipment\n\n| Equipment | Role |\n|---|---|\n| **ATSU computer** | manages the links and the applications |\n| **CDU** or **MCDU** | FMS display with keyboard: prepare requests, the logon, AOC messages |\n| **DCDU** | small display reserved for control messages: read, answer |\n| **ATC MSG annunciator** | announces, with a sound, the arrival of a control message |\n| **Printer** | copy for long messages; does not replace the display for checking a clearance |\n\n**Key points**\n\n- ACARS: the network. AOC: the airline. ATC: control.\n- OOOI leaves automatically; the load sheet arrives.\n- ATC MSG annunciator: a control message is waiting.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.01.02.01",
+        "022.10.01.02.02",
+        "022.10.01.02.03",
+        "022.10.01.02.04",
+        "022.10.01.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.02.01, 022.10.01.02.02, 022.10.01.02.03, 022.10.01.02.04, 022.10.01.02.05"
+    },
+    {
+      "concept_id": "ATPL_022_116_C04",
+      "title": "FANS et connexion : se présenter au centre",
+      "title_en": "FANS and logon: introducing yourself to the centre",
+      "content": "Avoir l’équipement ne suffit pas : l’avion et le centre doivent parler la même langue, puis se reconnaître.\n\n### CNS/ATM et FANS\n**CNS/ATM** réunit **C**ommunication, **N**avigation et **S**urveillance au service de la gestion du trafic (air traffic management). **FANS** (future air navigation system) en est la version de bord : il ajoute aux systèmes de l’avion des échanges directs avec le contrôle.\n\n| | **FANS A/1** | **FANS B** |\n|---|---|---|\n| Réseau | **ACARS** | ACARS **et ATN** (réseau de télécommunications aéronautiques) |\n| Emploi typique | océans, régions isolées | espace continental chargé, en Europe |\n\nLes deux ne sont pas interchangeables. En France, l’AIP n’accepte pour le CPDLC que l’ATN sur VHF et rejette les connexions FANS 1/A. L’équipage reste alors simplement à la voix.\n\n### Trois applications\n- **AFN** (ATS facilities notification) : se présenter au centre.\n- **CPDLC** : dialoguer par messages écrits.\n- **ADS**, ou ADS-C : envoyer automatiquement des comptes rendus.\n\nL’AFN vient **en premier** : sans lui, le centre ne sait pas quel avion appeler. Ensuite, le centre utilise **l’ADS seul, le CPDLC seul, ou les deux**, selon ses moyens. Une connexion réussie ne prouve donc pas que le CPDLC est disponible.\n\n### La connexion AFN (logon)\n1. L’équipage saisit l’**adresse** du centre et vérifie son identification.\n2. L’avion envoie, en général : **identification du vol**, **immatriculation**, position, applications disponibles.\n3. Le centre **compare** avec le plan de vol : identification de la case 7, immatriculation de la case 18. Pour le réseau ATN, c’est l’adresse 24 bits de l’avion, elle aussi en case 18, qui sert.\n4. Si tout concorde, il accepte et ouvre les applications voulues. Sinon, la connexion échoue.\n\nAu passage au centre suivant, le transfert est normalement automatique. S’il échoue, ou si le centre suivant utilise l’autre réseau (de la France vers Shanwick, par exemple), l’équipage fait lui-même la connexion.\n\n**À retenir**\n\n- FANS A/1 : ACARS. FANS B : ACARS et ATN.\n- AFN d’abord ; ensuite ADS, CPDLC, ou les deux.\n- Identification et immatriculation doivent concorder avec le plan de vol.",
+      "content_en": "Having the equipment is not enough: the aeroplane and the centre must speak the same language, then recognise each other.\n\n### CNS/ATM and FANS\n**CNS/ATM** brings together **C**ommunication, **N**avigation and **S**urveillance in the service of air traffic management. **FANS** (future air navigation system) is its airborne version: it adds direct exchanges with control to the aeroplane systems.\n\n| | **FANS A/1** | **FANS B** |\n|---|---|---|\n| Network | **ACARS** | ACARS **and ATN** (aeronautical telecommunication network) |\n| Typical use | oceans, remote regions | busy continental airspace, in Europe |\n\nThe two are not interchangeable. In France, the AIP accepts for CPDLC only ATN over VHF and rejects FANS 1/A logons. The crew then simply stays on voice.\n\n### Three applications\n- **AFN** (ATS facilities notification): introduce yourself to the centre.\n- **CPDLC**: hold a dialogue with written messages.\n- **ADS**, or ADS-C: send reports automatically.\n\nAFN comes **first**: without it, the centre does not know which aeroplane to call. The centre then uses **ADS alone, CPDLC alone, or both**, depending on its facilities. A successful logon therefore does not prove that CPDLC is available.\n\n### The AFN logon\n1. The crew enters the **address** of the centre and checks its identification.\n2. The aeroplane sends, in general: **flight identification**, **registration**, position, available applications.\n3. The centre **compares** with the flight plan: identification in item 7, registration in item 18. For the ATN network, it is the 24-bit address of the aeroplane, also in item 18, that is used.\n4. If everything matches, it accepts and opens the applications wanted. If not, the logon fails.\n\nOn changing to the next centre, the transfer is normally automatic. If it fails, or if the next centre uses the other network (from France to Shanwick, for example), the crew logs on manually.\n\n**Key points**\n\n- FANS A/1: ACARS. FANS B: ACARS and ATN.\n- AFN first; then ADS, CPDLC, or both.\n- Identification and registration must match the flight plan.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.02.01.01",
+        "022.10.02.01.02",
+        "022.10.02.01.03",
+        "022.10.02.01.05",
+        "022.10.02.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.01, 022.10.02.01.02, 022.10.02.01.03, 022.10.02.01.05, 022.10.02.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_116_C05",
+      "title": "Le CPDLC au poste : une méthode à deux",
+      "title_en": "CPDLC in the flight deck: a two-person method",
+      "content": "Une clairance écrite est nette, polie, silencieuse, et facile à lire de travers. La méthode compte plus que la technique.\n\n### Les types de messages\n- **Montants** : clairances et instructions, demandes de compte rendu ou de confirmation, informations, gestion de la fréquence (CONTACT, MONITOR).\n- **Descendants** : réponses, demandes, comptes rendus, urgence.\n\nLe contenu vient d’une liste de **messages préformatés**. Le texte libre reste l’exception.\n\n### Répondre\n\n| Réponse | Sens |\n|---|---|\n| **WILCO** | compris, je l’exécute |\n| **UNABLE** | je ne peux pas, même pour un seul élément du message |\n| **AFFIRM**, **NEGATIVE** | réponse à une question |\n| **ROGER** | reçu, sans rien à exécuter |\n| **STANDBY** | j’ai lu, il me faut du temps ; **le message reste ouvert** |\n\nSTANDBY n’est pas une réponse définitive : une réponse qui **clôt** le message doit suivre. Une réponse tardive ou absente renvoie à la voix. Le délai dépend du réseau : en France, l’AIP donne 100 s au plus à bord pour répondre à une instruction. Au-dessus de l’océan, l’équipage dispose en général de plus de temps.\n\n### La méthode\n1. Chacun des deux pilotes lit le message **en silence, sur l’écran**.\n2. Ils en parlent et vérifient que l’avion peut le faire.\n3. La réponse est préparée par l’un, vérifiée par l’autre, puis envoyée.\n4. On exécute **après** l’envoi de WILCO, et l’on contrôle le résultat.\n\nLire à voix haute d’abord installe chez l’autre une idée qu’il ne vérifie plus.\n\n### Trois pièges\n- **La clairance différée.** « AT TIME 0915 DESCEND TO FL 310 » : la condition vient en tête. Répondre WILCO à 0850 n’autorise pas à descendre à 0850. Avant 0915, on ne quitte pas son niveau.\n- **La voix et l’écrit se contredisent.** On n’exécute pas l’écrit à l’aveugle : on fait **préciser à la voix**. Pour annuler un message écrit, le contrôleur dit « DISREGARD CPDLC… MESSAGE, BREAK », puis donne la bonne clairance. Si la question se règle à la voix, on envoie quand même une réponse écrite adaptée, pour que le message ne reste pas ouvert au sol comme à bord.\n- **Le message ancien.** Un message affiché tard, ou après un changement de centre, se fait confirmer.\n\n**À retenir**\n\n- Lire chacun pour soi, en parler, répondre, exécuter.\n- STANDBY laisse le message ouvert.\n- Contradiction : voix pour clarifier, puis clôture par écrit.",
+      "content_en": "A written clearance is clear, polite, silent, and easy to misread. The method matters more than the technology.\n\n### The types of messages\n- **Uplinks**: clearances and instructions, requests for a report or a confirmation, information, frequency management (CONTACT, MONITOR).\n- **Downlinks**: answers, requests, reports, emergency.\n\nThe content comes from a list of **preformatted messages**. Free text remains the exception.\n\n### Answering\n\n| Answer | Meaning |\n|---|---|\n| **WILCO** | understood, I will comply |\n| **UNABLE** | I cannot, even for a single element of the message |\n| **AFFIRM**, **NEGATIVE** | answer to a question |\n| **ROGER** | received, nothing to carry out |\n| **STANDBY** | I have read it, I need time; **the message stays open** |\n\nSTANDBY is not a final answer: an answer that **closes** the message must follow. A late or missing answer leads back to voice. The time allowed depends on the network: in France, the AIP gives 100 s at most on board to answer an instruction. Over the ocean, the crew generally has more time.\n\n### The method\n1. Each of the two pilots reads the message **silently, on the display**.\n2. They discuss it and check that the aeroplane can do it.\n3. The answer is prepared by one, checked by the other, then sent.\n4. It is carried out **after** WILCO has been sent, and the result is checked.\n\nReading aloud first plants an idea in the other pilot, who no longer checks it.\n\n### Three pitfalls\n- **The deferred clearance.** \"AT TIME 0915 DESCEND TO FL 310\": the condition comes first. Answering WILCO at 0850 does not authorise a descent at 0850. Before 0915, you do not leave your level.\n- **Voice and text contradict each other.** Do not carry out the text blindly: have it **clarified by voice**. To cancel a written message, the controller says \"DISREGARD CPDLC… MESSAGE, BREAK\", then gives the correct clearance. If the matter is settled by voice, still send an appropriate written answer, so that the message does not stay open on the ground and on board.\n- **The old message.** A message displayed late, or after a change of centre, should be confirmed.\n\n**Key points**\n\n- Each reads alone, discuss, answer, carry out.\n- STANDBY leaves the message open.\n- Contradiction: voice to clarify, then written closure.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.02.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.07"
+    },
+    {
+      "concept_id": "ATPL_022_116_C06",
+      "title": "L’ADS : l’avion rend compte tout seul",
+      "title_en": "ADS: the aeroplane reports by itself",
+      "content": "Là où aucun radar ne voit l’avion, le contrôle a longtemps vécu de positions dictées tous les dix degrés de longitude. L’**ADS** (automatic dependent surveillance), sous sa forme **ADS-C** (contract), fait envoyer ces données par l’avion lui-même.\n\n### ADS et radar secondaire, CPDLC et VHF\n\n| | Radar secondaire (SSR) | ADS-C |\n|---|---|---|\n| Qui mesure la position ? | le **radar** au sol | la **navigation de l’avion** |\n| Rythme | quelques secondes | souvent plusieurs minutes |\n| Où ? | à portée d’une antenne | partout où une liaison existe, océans compris |\n| Contenu | code, altitude | position, altitude, heure, points suivants prévus, vent |\n\nLe CPDLC complète la VHF de la même façon : il porte plus loin et laisse une trace, mais il est plus lent.\n\nL’ADS-C a deux faiblesses : une erreur de navigation de l’avion devient une erreur du contrôle, et la position **vieillit** entre deux comptes rendus. Exemple : à 420 kt, avec un compte rendu toutes les 20 min, l’avion parcourt 140 NM sans être revu.\n\n### Quatre sortes de contrats\nLe **contrat** (ADS contract) est l’accord, établi **par le système du centre**, qui dit quand et quoi envoyer. L’équipage n’a rien à taper.\n\n| Contrat | L’avion envoie |\n|---|---|\n| **Périodique** (periodic) | à intervalle fixe, choisi par le sol |\n| **À la demande** (on demand) | un compte rendu unique, tout de suite |\n| **Sur événement** (on event) | quand un fait défini se produit : point de cheminement franchi, écart latéral, sortie d’une plage de niveau, vitesse verticale inhabituelle |\n| **Urgence** (emergency mode) | des comptes rendus périodiques **marqués urgence** |\n\nUn contrat sur événement complète un contrat périodique : il prévient sans attendre le prochain compte rendu.\n\n### Le mode urgence\nIl est activé **par l’équipage**, et sur certains avions par l’envoi d’un message d’urgence CPDLC. Il attire l’attention du contrôle et rend la position régulière pour les secours. Il dure jusqu’à ce que **l’équipage l’annule**.\n\nDifférence avec les autres : c’est le bord qui le déclenche, et non le sol. Il ne remplace pas l’appel de détresse à la voix.\n\n**À retenir**\n\n- ADS-C : la position vient de l’avion, et elle vieillit.\n- Périodique, à la demande, sur événement : établis par le sol.\n- Urgence : déclenchée et annulée par l’équipage.",
+      "content_en": "Where no radar sees the aeroplane, control long lived on positions dictated every ten degrees of longitude. **ADS** (automatic dependent surveillance), in its **ADS-C** (contract) form, has these data sent by the aeroplane itself.\n\n### ADS and secondary radar, CPDLC and VHF\n\n| | Secondary radar (SSR) | ADS-C |\n|---|---|---|\n| Who measures the position? | the **radar** on the ground | the **navigation of the aeroplane** |\n| Rate | a few seconds | often several minutes |\n| Where? | within range of an antenna | wherever a link exists, oceans included |\n| Content | code, altitude | position, altitude, time, next points expected, wind |\n\nCPDLC complements VHF in the same way: it reaches further and leaves a record, but it is slower.\n\nADS-C has two weaknesses: a navigation error of the aeroplane becomes an error for control, and the position **grows old** between two reports. Example: at 420 kt, with a report every 20 min, the aeroplane covers 140 NM without being seen again.\n\n### Four kinds of contract\nThe **ADS contract** is the agreement, set up **by the centre’s system**, that says when and what to send. The crew has nothing to type.\n\n| Contract | The aeroplane sends |\n|---|---|\n| **Periodic** | at a fixed interval, chosen by the ground |\n| **On demand** | a single report, at once |\n| **On event** | when a defined event occurs: waypoint passed, lateral deviation, departure from a level range, unusual vertical speed |\n| **Emergency mode** | periodic reports **marked as emergency** |\n\nAn event contract complements a periodic contract: it alerts without waiting for the next report.\n\n### Emergency mode\nIt is activated **by the crew**, and on some aeroplanes by sending a CPDLC emergency message. It draws the attention of control and makes the position regular for the rescue services. It lasts until **the crew cancels it**.\n\nThe difference from the others: it is triggered on board, not by the ground. It does not replace the distress call by voice.\n\n**Key points**\n\n- ADS-C: the position comes from the aeroplane, and it grows old.\n- Periodic, on demand, on event: set up by the ground.\n- Emergency: triggered and cancelled by the crew.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.10.02.01.04",
+        "022.10.02.01.08",
+        "022.10.02.01.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.04, 022.10.02.01.08, 022.10.02.01.09"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_116_C01",
+      "concept_title": "Écrire plutôt que parler",
+      "level": 2,
+      "question": "Un centre de contrôle passe une partie de ses échanges de la voix à la liaison de données. Quatre affirmations :\n\n1. L’équipage peut relire la clairance pendant tout le vol.\n2. Les autres équipages reçoivent aussi la clairance.\n3. Plusieurs échanges peuvent se faire en même temps.\n4. La réponse arrive plus vite que par la voix.\n\nLesquelles sont exactes ?",
+      "question_en": "A control centre moves part of its exchanges from voice to data link. Four statements:\n\n1. The crew can reread the clearance throughout the flight.\n2. Other crews receive the clearance as well.\n3. Several exchanges can take place at the same time.\n4. The answer arrives faster than by voice.\n\nWhich are correct?",
+      "options": [
+        "2 et 4",
+        "1 et 3",
+        "1 et 2",
+        "3 et 4"
+      ],
+      "options_en": [
+        "2 and 4",
+        "1 and 3",
+        "1 and 2",
+        "3 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le message reste en mémoire, et chaque avion a son dialogue : la fréquence n’est plus occupée par une seule personne à la fois. En revanche, le message n’est adressé qu’à un avion, donc l’écoute partagée disparaît. Entre l’envoi, la lecture à deux et la réponse, il faut souvent plusieurs dizaines de secondes : la voix reste plus rapide.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "The message stays in memory, and each aeroplane has its own dialogue: the frequency is no longer occupied by one person at a time. On the other hand, the message is addressed to one aeroplane, so shared listening disappears. Between sending, reading by two pilots and answering, several tens of seconds are often needed: voice remains faster.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.01.01",
+        "022.10.01.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.01, 022.10.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C01",
+      "concept_title": "Écrire plutôt que parler",
+      "level": 1,
+      "question": "Dans un secteur, les clairances de niveau sont maintenant envoyées par CPDLC. Quelle information un équipage perd-il par rapport à la voix ?",
+      "question_en": "In a sector, level clearances are now sent by CPDLC. What information does a crew lose compared with voice?",
+      "options": [
+        "les niveaux que le contrôle attribue aux avions voisins",
+        "le niveau que le contrôle vient de lui attribuer",
+        "l’heure à laquelle sa propre clairance a été émise",
+        "le nom du centre qui a envoyé sa propre clairance"
+      ],
+      "options_en": [
+        "the levels that control assigns to neighbouring aircraft",
+        "the level that control has just assigned to it",
+        "the time at which its own clearance was issued",
+        "the name of the centre that sent its own clearance"
+      ],
+      "correct_answer": "les niveaux que le contrôle attribue aux avions voisins",
+      "explanation": "À la voix, tout l’équipage entend les échanges des autres et se fait une image du trafic. Un message CPDLC n’apparaît que chez son destinataire. Les données de sa propre clairance sont au contraire mieux gardées : niveau, heure et centre émetteur restent affichés. Il faut donc surveiller le trafic par d’autres moyens.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "With voice, the whole crew hears the exchanges of others and builds a picture of the traffic. A CPDLC message appears at its addressee alone. The data of one’s own clearance are on the contrary better kept: level, time and sending centre stay displayed. Traffic must therefore be monitored by other means.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C02",
+      "concept_title": "Trois liaisons, deux sens",
+      "level": 3,
+      "question": "Un avion vole au FL 360 par 86° de latitude nord. La station au sol la plus proche est à 700 NM. Il a trois liaisons de données : VHF, HF et SATCOM par satellites géostationnaires. Laquelle peut-il espérer utiliser ?",
+      "question_en": "An aeroplane is flying at FL 360 at latitude 86° north. The nearest ground station is 700 NM away. It has three data links: VHF, HF and SATCOM through geostationary satellites. Which one can it hope to use?",
+      "options": [
+        "le SATCOM : ses satellites sont au-dessus de ces latitudes",
+        "la VHF : l’altitude porte sa vue directe à cette distance",
+        "la HF : son onde revient au sol bien au-delà de l’horizon",
+        "la HF ou le SATCOM : seule la VHF est limitée par la vue"
+      ],
+      "options_en": [
+        "SATCOM: its satellites are above these latitudes",
+        "VHF: the altitude extends its line of sight to that distance",
+        "HF: its wave returns to the ground well beyond the horizon",
+        "HF or SATCOM: VHF alone is limited by line of sight"
+      ],
+      "correct_answer": "la HF : son onde revient au sol bien au-delà de l’horizon",
+      "explanation": "Au FL 360, la portée VHF est d’environ 230 NM : très loin de 700 NM. Un satellite géostationnaire tourne au-dessus de l’équateur : au-delà d’environ 80° de latitude, il passe sous l’horizon, donc le SATCOM a lui aussi besoin d’une vue directe. Reste la HF, renvoyée par l’ionosphère, lente et irrégulière mais utilisable jusqu’aux pôles.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "At FL 360, the VHF range is about 230 NM: far short of 700 NM. A geostationary satellite orbits above the equator: beyond about 80° of latitude it drops below the horizon, so SATCOM needs a line of sight too. What remains is HF, returned by the ionosphere, slow and irregular but usable up to the poles.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.01.03",
+        "022.10.01.01.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.03, 022.10.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C02",
+      "concept_title": "Trois liaisons, deux sens",
+      "level": 1,
+      "question": "Quatre messages passent par la liaison de données d’un avion de ligne :\n\n1. le devis de masse et centrage définitif\n2. l’heure de décollage, transmise automatiquement\n3. une clairance de départ\n4. un code de panne destiné à la maintenance\n\nLesquels sont des messages descendants (downlink) ?",
+      "question_en": "Four messages pass through the data link of an airliner:\n\n1. the final load sheet\n2. the take-off time, sent automatically\n3. a departure clearance\n4. a fault code intended for maintenance\n\nWhich are downlink messages?",
+      "options": [
+        "2 et 3",
+        "2 et 4",
+        "1 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 3",
+        "2 and 4",
+        "1 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "Descendant veut dire de l’avion vers le sol : l’heure de décollage et le code de panne partent du bord, souvent sans action de l’équipage. Le devis de masse est préparé par la compagnie et la clairance par le contrôle : les deux montent vers l’avion. Le sens ne dépend ni du correspondant, compagnie ou contrôle, ni de l’importance du message.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "Downlink means from the aeroplane to the ground: the take-off time and the fault code leave from on board, often without crew action. The load sheet is prepared by the airline and the clearance by control: both go up to the aeroplane. The direction depends neither on the correspondent, airline or control, nor on the importance of the message.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.01.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C03",
+      "concept_title": "À bord : réseau, applications et écrans",
+      "level": 1,
+      "question": "Qu’est-ce que l’ACARS ?",
+      "question_en": "What is ACARS?",
+      "options": [
+        "un service vocal par satellite entre les avions et le sol",
+        "un réseau numérique de messages entre les avions et le sol",
+        "un radar du sol qui interroge les avions à tour de rôle",
+        "un réseau numérique de messages entre les avions voisins"
+      ],
+      "options_en": [
+        "a satellite voice service between aircraft and the ground",
+        "a digital network for messages between aircraft and the ground",
+        "a ground radar that interrogates aircraft in turn",
+        "a digital network for messages between neighbouring aircraft"
+      ],
+      "correct_answer": "un réseau numérique de messages entre les avions et le sol",
+      "explanation": "L’ACARS achemine des messages courts entre un avion et un destinataire au sol : compagnie, contrôle ou motoriste, par l’intermédiaire de prestataires. Il transporte du texte et des données, pas de la voix, et peut emprunter la VHF, la HF ou un satellite. L’échange direct entre avions voisins est l’affaire d’autres systèmes, comme l’anti-abordage.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "ACARS carries short messages between an aircraft and an addressee on the ground: airline, control or engine manufacturer, through service providers. It carries text and data, not voice, and may use VHF, HF or a satellite. Direct exchange between neighbouring aircraft is a matter for other systems, such as collision avoidance.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.02.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C03",
+      "concept_title": "À bord : réseau, applications et écrans",
+      "level": 2,
+      "question": "En croisière, l’équipage reçoit de sa compagnie, par l’application AOC, une route plus courte calculée avec les derniers vents. Que peut-il en faire ?",
+      "question_en": "In the cruise, the crew receives from its airline, through the AOC application, a shorter route computed with the latest winds. What can it do with it?",
+      "options": [
+        "demander cette route au contrôle, et la suivre après clairance",
+        "suivre cette route, et en informer le contrôle au point suivant",
+        "suivre cette route, car la compagnie l’a déjà coordonnée",
+        "l’écarter, car une route ne peut venir que du contrôle"
+      ],
+      "options_en": [
+        "request this route from control, and follow it after clearance",
+        "follow this route, and inform control at the next point",
+        "follow this route, because the airline has already coordinated it",
+        "discard it, because a route can come from control alone"
+      ],
+      "correct_answer": "demander cette route au contrôle, et la suivre après clairance",
+      "explanation": "AOC désigne les échanges avec la compagnie : ils informent et proposent. Le droit de changer de route vient du contrôle, à la voix ou par CPDLC. Rien n’indique une coordination, et un simple compte rendu ne remplace pas une clairance. La proposition reste utile : elle permet de formuler une demande précise.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "AOC refers to exchanges with the airline: they inform and propose. The right to change route comes from control, by voice or by CPDLC. Nothing indicates any coordination, and a mere report does not replace a clearance. The proposal remains useful: it allows a precise request to be made.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.02.02",
+        "022.10.01.02.04",
+        "022.10.01.02.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.02.02, 022.10.01.02.04, 022.10.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C03",
+      "concept_title": "À bord : réseau, applications et écrans",
+      "level": 1,
+      "question": "Un voyant ATC MSG s’allume devant chaque pilote, avec un signal sonore. Que signale-t-il ?",
+      "question_en": "An ATC MSG annunciator lights up in front of each pilot, with an aural signal. What does it indicate?",
+      "options": [
+        "le centre appelle l’équipage sur la fréquence vocale",
+        "un message de la compagnie attend d’être imprimé",
+        "un message du contrôle attend d’être lu à l’écran",
+        "la réponse de l’équipage a été reçue par le centre"
+      ],
+      "options_en": [
+        "the centre is calling the crew on the voice frequency",
+        "a message from the airline is waiting to be printed",
+        "a message from control is waiting to be read on the display",
+        "the crew’s answer has been received by the centre"
+      ],
+      "correct_answer": "un message du contrôle attend d’être lu à l’écran",
+      "explanation": "Une clairance écrite arrive sans bruit : ce voyant et son alarme attirent l’attention des deux pilotes, puis le message se lit sur l’écran dédié (DCDU) ou sur le CDU. Les messages de la compagnie ont leur propre signalisation, plus discrète. Un appel vocal est signalé par le sélecteur d’appel (SELCAL) ou par la fréquence elle-même.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "A written clearance arrives silently: this annunciator and its sound draw the attention of both pilots, then the message is read on the dedicated display (DCDU) or on the CDU. Airline messages have their own, more discreet indication. A voice call is signalled by selective calling (SELCAL) or by the frequency itself.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.01.02.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C04",
+      "concept_title": "FANS et connexion : se présenter au centre",
+      "level": 1,
+      "question": "Dans le concept CNS/ATM, à quelle fonction se rattachent, dans l’ordre, le CPDLC, la position donnée par satellites (GNSS) et l’ADS ?",
+      "question_en": "In the CNS/ATM concept, to which function do CPDLC, position from satellites (GNSS) and ADS belong, in that order?",
+      "options": [
+        "navigation, surveillance, communication",
+        "communication, navigation, surveillance",
+        "communication, surveillance, navigation",
+        "surveillance, navigation, communication"
+      ],
+      "options_en": [
+        "navigation, surveillance, communication",
+        "communication, navigation, surveillance",
+        "communication, surveillance, navigation",
+        "surveillance, navigation, communication"
+      ],
+      "correct_answer": "communication, navigation, surveillance",
+      "explanation": "CNS réunit communication, navigation et surveillance, trois moyens au service de la gestion du trafic (ATM). Le CPDLC transmet clairances et demandes : communication. Le GNSS dit à l’avion où il est : navigation. L’ADS dit au contrôle où est l’avion : surveillance. L’ADS utilise la position de navigation, mais son rôle est de renseigner le sol.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "CNS brings together communication, navigation and surveillance, three means in the service of air traffic management (ATM). CPDLC carries clearances and requests: communication. GNSS tells the aeroplane where it is: navigation. ADS tells control where the aeroplane is: surveillance. ADS uses the navigation position, but its role is to inform the ground.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C04",
+      "concept_title": "FANS et connexion : se présenter au centre",
+      "level": 2,
+      "question": "Un avion équipé FANS A/1 seul arrive d’un océan, où il utilisait le CPDLC. Il entre dans un espace continental dont le CPDLC passe uniquement par le réseau ATN. À quoi l’équipage doit-il s’attendre ?",
+      "question_en": "An aeroplane equipped with FANS A/1 alone arrives from an ocean, where it was using CPDLC. It enters continental airspace whose CPDLC works solely over the ATN network. What should the crew expect?",
+      "options": [
+        "CPDLC conservé, car le réseau ACARS relaie vers l’ATN",
+        "CPDLC limité aux demandes : les clairances passent à la voix",
+        "pas de CPDLC avec ce centre : les échanges se font à la voix",
+        "CPDLC conservé, à condition de refaire la connexion AFN"
+      ],
+      "options_en": [
+        "CPDLC kept, because the ACARS network relays to the ATN",
+        "CPDLC limited to requests: clearances are passed by voice",
+        "no CPDLC with this centre: exchanges take place by voice",
+        "CPDLC kept, provided that the AFN logon is repeated"
+      ],
+      "correct_answer": "pas de CPDLC avec ce centre : les échanges se font à la voix",
+      "explanation": "FANS A/1 utilise le réseau ACARS ; FANS B peut utiliser l’ACARS et l’ATN. Ce sont deux langages : refaire la connexion ne change pas l’équipement de l’avion. L’AIP France, par exemple, précise que les connexions FANS 1/A sont rejetées. Cela n’interdit pas le vol en soi : la voix reste le moyen principal, sous réserve des exigences d’équipement de l’espace.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "FANS A/1 uses the ACARS network; FANS B can use ACARS and ATN. They are two languages: repeating the logon does not change the equipment of the aeroplane. The French AIP, for example, states that FANS 1/A logons are rejected. This does not in itself prohibit the flight: voice remains the primary means, subject to the equipment requirements of the airspace.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.02",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP France, GEN 3.4"
+    },
+    {
+      "concept_id": "ATPL_022_116_C04",
+      "concept_title": "FANS et connexion : se présenter au centre",
+      "level": 1,
+      "question": "Un équipage vient de réussir sa connexion AFN avec un centre de contrôle. Quelles applications ce centre peut-il ensuite utiliser avec l’avion ?",
+      "question_en": "A crew has just completed its AFN logon with a control centre. Which applications can this centre then use with the aeroplane?",
+      "options": [
+        "l’ADS, le CPDLC ou les deux, selon ses moyens",
+        "le CPDLC, puis l’ADS si l’équipage l’accepte",
+        "l’ADS et le CPDLC ensemble, car ils sont liés",
+        "l’ADS, puis le CPDLC si l’équipage le demande"
+      ],
+      "options_en": [
+        "ADS, CPDLC or both, depending on its facilities",
+        "CPDLC, then ADS if the crew accepts it",
+        "ADS and CPDLC together, because they are linked",
+        "ADS, then CPDLC if the crew requests it"
+      ],
+      "correct_answer": "l’ADS, le CPDLC ou les deux, selon ses moyens",
+      "explanation": "L’AFN ne fait que présenter l’avion et ses possibilités. Le centre ouvre ensuite ce dont il est équipé : l’ADS seul, le CPDLC seul, ou les deux. Elles sont indépendantes, et c’est le sol qui les établit, sans accord de l’équipage pour l’ADS. Après une connexion réussie, on ne suppose donc pas que le CPDLC est disponible.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "AFN merely introduces the aeroplane and its capabilities. The centre then opens what it is equipped for: ADS alone, CPDLC alone, or both. They are independent, and the ground sets them up, without crew agreement for ADS. After a successful logon, one therefore does not assume that CPDLC is available.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.03",
+        "022.10.02.01.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.03, 022.10.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_116_C04",
+      "concept_title": "FANS et connexion : se présenter au centre",
+      "level": 3,
+      "question": "Avant un vol océanique, la compagnie remplace l’avion prévu par un autre du même type, avec les mêmes équipements. Le numéro de vol ne change pas, et le plan de vol n’est pas modifié. L’équipage se connecte par AFN avec la bonne adresse. Quel est le résultat le plus probable ?",
+      "question_en": "Before an oceanic flight, the airline replaces the planned aeroplane with another of the same type, with the same equipment. The flight number does not change, and the flight plan is not amended. The crew logs on through AFN with the correct address. What is the most likely result?",
+      "options": [
+        "un échec : l’immatriculation ne correspond pas au plan de vol",
+        "un échec : l’adresse du centre dépend de l’avion utilisé",
+        "un succès : seule l’identification du vol est comparée",
+        "un succès : seuls le type et l’équipement sont comparés"
+      ],
+      "options_en": [
+        "a failure: the registration does not match the flight plan",
+        "a failure: the address of the centre depends on the aeroplane used",
+        "a success: the flight identification alone is compared",
+        "a success: the type and the equipment alone are compared"
+      ],
+      "correct_answer": "un échec : l’immatriculation ne correspond pas au plan de vol",
+      "explanation": "La connexion transmet l’identification du vol et l’immatriculation. Le centre compare la première à la case 7, la seconde à la rubrique REG de la case 18, restée celle de l’ancien avion. La liaison risquerait sinon d’être ouverte avec le mauvais appareil. Il faut donc modifier le plan de vol. L’adresse, elle, est celle du centre, quel que soit l’avion.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "The logon transmits the flight identification and the registration. The centre compares the former with item 7, the latter with the REG entry in item 18, which is still that of the old aeroplane. Otherwise the link might be opened with the wrong aircraft. The flight plan must therefore be amended. The address is that of the centre, whatever the aeroplane.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.06"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "SERA.15001 ; Doc 4444, 4.15.2, 4.15.4.2"
+    },
+    {
+      "concept_id": "ATPL_022_116_C05",
+      "concept_title": "Le CPDLC au poste : une méthode à deux",
+      "level": 2,
+      "question": "Une clairance CPDLC arrive en croisière. Quelle méthode donne le plus de chances qu’une erreur de lecture soit découverte avant la réponse ?",
+      "question_en": "A CPDLC clearance arrives in the cruise. Which method gives the best chance of a reading error being discovered before the answer?",
+      "options": [
+        "chaque pilote lit l’écran à voix haute, l’un après l’autre",
+        "un pilote lit l’écran en silence, répond, puis informe le second",
+        "chaque pilote lit l’écran en silence, puis ils en parlent",
+        "un pilote lit l’écran à voix haute, puis l’autre confirme"
+      ],
+      "options_en": [
+        "each pilot reads the display aloud, one after the other",
+        "one pilot reads the display silently, answers, then informs the second",
+        "each pilot reads the display silently, then they discuss it",
+        "one pilot reads the display aloud, then the other confirms"
+      ],
+      "correct_answer": "chaque pilote lit l’écran en silence, puis ils en parlent",
+      "explanation": "Deux lectures indépendantes ont peu de chances de contenir la même erreur. Si l’un lit à voix haute, l’autre entend d’abord l’erreur et tend à la confirmer, même s’il lit à son tour. Informer après la réponse vient trop tard : l’erreur est déjà partie vers le centre.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "Two independent readings are unlikely to contain the same error. If one reads aloud, the other hears the error first and tends to confirm it, even when reading in turn. Informing after the answer comes too late: the error has already gone to the centre.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "Global Operational Data Link Document (GOLD), 2013, 5.1.2.5"
+    },
+    {
+      "concept_id": "ATPL_022_116_C05",
+      "concept_title": "Le CPDLC au poste : une méthode à deux",
+      "level": 2,
+      "question": "À 1305, un avion au FL 350 reçoit par CPDLC : « AT TIME 1330 CLIMB TO FL 370 ». L’équipage peut l’exécuter et répond WILCO à 1306. Quand quitte-t-il le FL 350 ?",
+      "question_en": "At 1305, an aeroplane at FL 350 receives by CPDLC: \"AT TIME 1330 CLIMB TO FL 370\". The crew can comply and answers WILCO at 1306. When does it leave FL 350?",
+      "options": [
+        "à 1330, après avoir obtenu une nouvelle clairance",
+        "à 1306, dès que la réponse WILCO est envoyée",
+        "avant 1330, de façon à atteindre le FL 370 à 1330",
+        "à 1330, sans nouvel échange avec le centre"
+      ],
+      "options_en": [
+        "at 1330, after obtaining a new clearance",
+        "at 1306, as soon as the WILCO answer is sent",
+        "before 1330, so as to reach FL 370 at 1330",
+        "at 1330, with no further message to the centre"
+      ],
+      "correct_answer": "à 1330, sans nouvel échange avec le centre",
+      "explanation": "La condition placée en tête fixe le début de la montée : 1330. WILCO accepte toute la clairance, condition comprise ; il n’avance pas l’heure et rend inutile une seconde clairance. Pour atteindre le niveau à une heure donnée, le message le dirait autrement. Oublier la condition est une erreur connue : les deux pilotes la relisent et mettent un rappel.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "The condition placed first sets the start of the climb: 1330. WILCO accepts the whole clearance, condition included; it does not bring the time forward and makes a second clearance unnecessary. To reach the level at a given time, the message would say so differently. Forgetting the condition is a known error: both pilots reread it and set a reminder.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, app. 5, LVLU-9"
+    },
+    {
+      "concept_id": "ATPL_022_116_C05",
+      "concept_title": "Le CPDLC au poste : une méthode à deux",
+      "level": 3,
+      "question": "Un avion est au FL 340. Le message CPDLC « CLIMB TO FL 360 » s’affiche. Avant toute réponse, le contrôleur dit à la voix : « Maintenez FL 340, trafic. » Que fait l’équipage ?",
+      "question_en": "An aeroplane is at FL 340. The CPDLC message \"CLIMB TO FL 360\" is displayed. Before any answer, the controller says by voice: \"Maintain FL 340 due to traffic.\" What does the crew do?",
+      "options": [
+        "répondre WILCO au message écrit, puis rester au FL 340 selon la voix",
+        "rester au FL 340 selon la voix, et laisser le message écrit sans réponse",
+        "répondre WILCO au message écrit, qui prime sur la voix, puis monter",
+        "rester au FL 340, faire préciser à la voix, puis clore le message écrit"
+      ],
+      "options_en": [
+        "answer WILCO to the written message, then stay at FL 340 as told by voice",
+        "stay at FL 340 as told by voice, and leave the written message unanswered",
+        "answer WILCO to the written message, which overrides voice, then climb",
+        "stay at FL 340, have it clarified by voice, then close the written message"
+      ],
+      "correct_answer": "rester au FL 340, faire préciser à la voix, puis clore le message écrit",
+      "explanation": "Deux ordres se contredisent : on garde la situation sûre et l’on clarifie à la voix, le moyen le plus rapide. L’écrit ne prime pas. Pour l’annuler, le contrôleur aurait dû dire « DISREGARD CPDLC… » : sans ces mots, on fait préciser. SERA et le Doc 4444 demandent ensuite de clore par une réponse adaptée un message réglé à la voix ; resté ouvert, il pourrait être exécuté plus tard. WILCO annoncerait une montée qui n’aura pas lieu.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "Two orders contradict each other: keep the safe situation and clarify by voice, the quickest means. The written message does not take precedence. To cancel it, the controller should have said \"DISREGARD CPDLC…\": without these words, the crew asks for clarification. SERA and Doc 4444 then require a message settled by voice to be closed with an appropriate response; left open, it might be carried out later. WILCO would announce a climb that will not take place.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.15025 ; Doc 4444, 14.3.1.4"
+    },
+    {
+      "concept_id": "ATPL_022_116_C05",
+      "concept_title": "Le CPDLC au poste : une méthode à deux",
+      "level": 2,
+      "question": "En croisière au-dessus de l’océan, l’équipage reçoit par CPDLC la clairance « CLIMB TO FL 390 ». Il doit d’abord calculer si la masse le permet, ce qui prendra quelques minutes. Quelle suite de réponses convient ?",
+      "question_en": "In the cruise over the ocean, the crew receives the CPDLC clearance \"CLIMB TO FL 390\". It must first work out whether the mass allows it, which will take a few minutes. Which sequence of answers is suitable?",
+      "options": [
+        "WILCO tout de suite, puis UNABLE si le calcul est défavorable",
+        "STANDBY tout de suite, puis WILCO ou UNABLE une fois le calcul fait",
+        "ROGER tout de suite, puis WILCO une fois la montée commencée",
+        "STANDBY tout de suite, sans autre réponse, car le message est alors clos"
+      ],
+      "options_en": [
+        "WILCO at once, then UNABLE if the calculation is unfavourable",
+        "STANDBY at once, then WILCO or UNABLE when the calculation is done",
+        "ROGER at once, then WILCO once the climb has begun",
+        "STANDBY at once, with no other answer, as the message is then closed"
+      ],
+      "correct_answer": "STANDBY tout de suite, puis WILCO ou UNABLE une fois le calcul fait",
+      "explanation": "STANDBY dit au contrôleur que le message est lu et qu’une réponse suivra ; le dialogue reste ouvert et doit être clos par WILCO ou UNABLE. WILCO engage l’équipage : le contrôleur compterait aussitôt sur la montée et pourrait attribuer l’ancien niveau. ROGER dit seulement « reçu » et ne répond pas à une clairance. Sans réponse, le centre finirait par appeler à la voix.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "STANDBY tells the controller that the message has been read and that an answer will follow; the dialogue stays open and must be closed with WILCO or UNABLE. WILCO commits the crew: the controller would at once count on the climb and might assign the old level. ROGER merely says \"received\" and does not answer a clearance. Without an answer, the centre would end up calling by voice.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 14.3.2.2, app. 5"
+    },
+    {
+      "concept_id": "ATPL_022_116_C06",
+      "concept_title": "L’ADS : l’avion rend compte tout seul",
+      "level": 2,
+      "question": "Un centre océanique reçoit un compte rendu ADS-C toutes les 18 min. Il veut aussi être prévenu dès qu’un avion s’écarte latéralement de sa route. Que met-il en place ?",
+      "question_en": "An oceanic centre receives an ADS-C report every 18 min. It also wants to be alerted as soon as an aeroplane deviates laterally from its route. What does it set up?",
+      "options": [
+        "un contrat à la demande, en plus du contrat périodique",
+        "un contrat sur événement, que l’équipage doit accepter",
+        "un contrat à la demande, que l’équipage doit accepter",
+        "un contrat sur événement, en plus du contrat périodique"
+      ],
+      "options_en": [
+        "a demand contract, in addition to the periodic contract",
+        "an event contract, which the crew has to accept",
+        "a demand contract, which the crew has to accept",
+        "an event contract, in addition to the periodic contract"
+      ],
+      "correct_answer": "un contrat sur événement, en plus du contrat périodique",
+      "explanation": "Le contrat sur événement déclenche un compte rendu quand un fait défini se produit, ici un écart latéral, sans attendre l’échéance de 18 min. Il coexiste avec le contrat périodique. Une demande ne donne qu’une position, au moment où le centre la réclame. Tous ces contrats sont établis par le système au sol, sans acceptation de l’équipage.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "The event contract triggers a report when a defined event occurs, here a lateral deviation, without waiting for the 18 min to elapse. It coexists with the periodic contract. A demand gives one position, at the moment the centre asks for it. All these contracts are set up by the ground system, without crew acceptance.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.08"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.08",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 13.4.3.4.1, 13.4.3.4.3"
+    },
+    {
+      "concept_id": "ATPL_022_116_C06",
+      "concept_title": "L’ADS : l’avion rend compte tout seul",
+      "level": 2,
+      "question": "Au-dessus de l’océan, un équipage active le mode urgence de l’ADS-C. En quoi ce mode diffère-t-il d’un contrat périodique ordinaire ?",
+      "question_en": "Over the ocean, a crew activates the ADS-C emergency mode. How does this mode differ from an ordinary periodic contract?",
+      "options": [
+        "il est lancé à bord, et il envoie un seul compte rendu détaillé",
+        "il est lancé par le sol, et il envoie un seul compte rendu détaillé",
+        "il est lancé par le sol, et ses comptes rendus sont marqués urgence",
+        "il est lancé à bord, et ses comptes rendus sont marqués urgence"
+      ],
+      "options_en": [
+        "it is started on board, and it sends a single detailed report",
+        "it is started by the ground, and it sends a single detailed report",
+        "it is started by the ground, and its reports are marked as emergency",
+        "it is started on board, and its reports are marked as emergency"
+      ],
+      "correct_answer": "il est lancé à bord, et ses comptes rendus sont marqués urgence",
+      "explanation": "Les contrats périodiques, à la demande et sur événement viennent du centre. Le mode urgence vient de l’avion, par action de l’équipage : la position part à intervalle régulier avec une marque d’urgence, jusqu’à son annulation à bord. Il alerte et facilite les recherches, mais ne transmet pas la voix : l’appel de détresse reste à faire.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "Periodic, demand and event contracts come from the centre. Emergency mode comes from the aeroplane, through crew action: the position is sent at a regular interval with an emergency mark, until it is cancelled on board. It alerts and helps the search, but carries no voice: the distress call still has to be made.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.09"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.09",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 13.4.3.4.5"
+    },
+    {
+      "concept_id": "ATPL_022_116_C06",
+      "concept_title": "L’ADS : l’avion rend compte tout seul",
+      "level": 3,
+      "question": "Hors de portée radar, un avion envoie un compte rendu ADS-C toutes les 14 min. Sa vitesse sol est de 480 kt. Quelle distance parcourt-il entre deux comptes rendus ?",
+      "question_en": "Out of radar range, an aeroplane sends an ADS-C report every 14 min. Its ground speed is 480 kt. What distance does it cover between two reports?",
+      "options": [
+        "112 NM",
+        "67 NM",
+        "34 NM",
+        "207 NM"
+      ],
+      "options_en": [
+        "112 NM",
+        "67 NM",
+        "34 NM",
+        "207 NM"
+      ],
+      "correct_answer": "112 NM",
+      "explanation": "480 kt font 8 NM par minute, et 8 × 14 = 112 NM. Un radar secondaire rafraîchit la position toutes les quelques secondes ; ici, le contrôle travaille avec une position vieille de 14 min au plus, d’où des espacements plus grands. 67 NM vient de 14 min prises pour 0,14 h, 34 NM de 480 ÷ 14, et 207 est la distance en kilomètres.\n\n![Un avion relié au sol par VHF, HF et satellite ; un réseau distribue les messages vers la compagnie et le contrôle](/illustrations/pro-022-116.svg)",
+      "explanation_en": "480 kt is 8 NM per minute, and 8 × 14 = 112 NM. A secondary radar refreshes the position every few seconds; here, control works with a position up to 14 min old, hence larger spacing. 67 NM comes from taking 14 min as 0.14 h, 34 NM from 480 ÷ 14, and 207 is the distance in kilometres.\n\n![An aeroplane linked to the ground by VHF, HF and satellite; a network distributes messages to the airline and to control](/illustrations/en/pro-022-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.10.02.01.04",
+        "022.10.02.01.08"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.10.02.01.04, 022.10.02.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "480/60*14",
+        "value": 112,
+        "tol": 0.5
+      }
+    }
+  ]
+}

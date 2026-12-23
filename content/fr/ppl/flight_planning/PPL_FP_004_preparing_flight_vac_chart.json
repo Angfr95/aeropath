@@ -1,0 +1,974 @@
+{
+  "metadata": {
+    "module_id": "PPL_FP_004",
+    "program": "PPL",
+    "subject": "Flight Planning",
+    "chapter_title": "Préparer le vol : carte VAC, AIP, NOTAM et espaces",
+    "chapter_title_en": "Preparing the flight: VAC chart, AIP, NOTAM and airspace",
+    "learning_objective": "Lire une carte VAC, décoder un NOTAM, traiter une zone active et réunir le dossier d’un vol VFR.",
+    "learning_objective_en": "Read a VAC chart, decode a NOTAM, deal with an active area and assemble the file for a VFR flight.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "flight_planning",
+      "PPL"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "reference_checked_on": "2026-12-22",
+    "scope": "PPL(A), France / cadre européen",
+    "sources": [
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "Règlement (UE) 2020/469 — information aéronautique et NOTAM",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/ppl-fp-004.svg",
+      "alt": "Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.",
+      "alt_en": "An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.",
+      "title": "Un NOTAM ligne par ligne",
+      "title_en": "A NOTAM line by line",
+      "subtitle": "Message d’exercice : dates en AAMMJJHHMM, heures en UTC.",
+      "subtitle_en": "Exercise message: dates as YYMMDDHHMM, times in UTC."
+    },
+    "exam_subject": "flight_performance_planning",
+    "coverage_status": "partial",
+    "teaching_order": 1
+  },
+  "concepts": [
+    {
+      "concept_id": "PPL_FP_004_C01",
+      "title": "Lire une carte VAC",
+      "title_en": "Reading a VAC chart",
+      "content": "![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)\n\nLa carte **VAC** (carte d’approche et d’atterrissage à vue) dit au pilote VFR comment arriver sur un aérodrome, s’y poser et en repartir.\n\n### Ce qu’elle contient\n\n| Rubrique | Ce qu’on y lit |\n|---|---|\n| **En-tête** | Altitude de l’aérodrome (ALT AD), coordonnées, fréquences |\n| **Pistes** | QFU, dimensions, surface, distances déclarées |\n| **Circuit** | Côté et hauteur |\n| **Dessin** | Points VFR, obstacles, villages à ne pas survoler |\n| **Texte** (TXT) | Horaires, avitaillement, douane, consignes |\n\n### De la hauteur à l’altitude\n\nL’**altitude de l’aérodrome** est celle du point le plus élevé de l’aire d’atterrissage. La hauteur du circuit est publiée en **ASFC**, au-dessus du sol. L’altimètre calé au QNH donne une altitude :\n\n**altitude du circuit = ALT AD + hauteur publiée**\n\nExemple de la figure : 460 + 1 000 = 1 460 ft au QNH. À 1 000 ft d’altitude, l’avion ne serait qu’à 540 ft du sol. La hauteur de 1 000 ft est courante, mais il en existe d’autres : lire la carte.\n\n### Le côté du circuit\n\nLe **QFU** est l’orientation magnétique de la piste, dans le sens utilisé. On retient d’abord celui qui fait face au vent. Sans consigne, les virages se font à gauche. La carte peut fixer un côté, pour épargner un village ou éviter un relief : le sens des virages dépend alors du QFU. Avec un circuit au sud d’une piste 09/27 :\n\n- en 27, l’avion en vent arrière a la piste à sa gauche : **main gauche** ;\n- en 09, il longe le même côté en sens inverse, la piste à sa droite : **main droite**.\n\n### Les distances déclarées\n\n- **TORA** : longueur utilisable pour le roulement au décollage.\n- **TODA** : TORA plus prolongement dégagé.\n- **ASDA** : TORA plus prolongement d’arrêt.\n- **LDA** : longueur utilisable à l’atterrissage.\n\nUn **seuil décalé** réduit la LDA du sens où l’on franchit ce seuil, pas celle du sens opposé. Sur la figure, la piste mesure 1 200 m et le seuil 27 est décalé de 300 m : la LDA vaut 900 m en 27 et 1 200 m en 09.\n\n**À retenir**\n\n- Altitude au QNH = altitude de l’aérodrome + hauteur ASFC.\n- Côté publié et QFU donnent le sens des virages.\n- Comparer la distance nécessaire à la LDA du QFU utilisé.\n\n![Carte VAC fictive : altitude 460 ft, piste 09/27 de 1 200 m, seuil 27 décalé, circuit au sud à 1 000 ft ASFC](/illustrations/ppl-fp-004-v0.svg)",
+      "content_en": "![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)\n\nThe **VAC** chart (visual approach and landing chart) tells the VFR pilot how to arrive at an aerodrome, land there and leave again.\n\n### What it contains\n\n| Section | What it tells you |\n|---|---|\n| **Heading** | Aerodrome elevation (AD ELEV), coordinates, frequencies |\n| **Runways** | QFU, dimensions, surface, declared distances |\n| **Circuit** | Side and height |\n| **Drawing** | VFR points, obstacles, villages not to be overflown |\n| **Text** (TXT) | Hours, refuelling, customs, instructions |\n\n### From height to altitude\n\nThe **aerodrome elevation** is that of the highest point of the landing area. The circuit height is published in **ASFC** (or AGL), above the surface. With QNH set, the altimeter gives an altitude:\n\n**circuit altitude = aerodrome elevation + published height**\n\nExample from the figure: 460 + 1,000 = 1,460 ft on QNH. At an altitude of 1,000 ft, the aeroplane would be only 540 ft above the ground. A height of 1,000 ft is common, but others exist: read the chart.\n\n### The side of the circuit\n\nThe **QFU** is the magnetic direction of the runway, in the direction of use. First choose the one into wind. Without instructions, turns are made to the left. The chart may set a side, to spare a village or avoid high ground: the direction of the turns then depends on the QFU. With a circuit south of runway 09/27:\n\n- on 27, the aeroplane on downwind has the runway on its left: **left-hand**;\n- on 09, it follows the same side the other way, with the runway on its right: **right-hand**.\n\n### Declared distances\n\n- **TORA**: length available for the take-off run.\n- **TODA**: TORA plus clearway.\n- **ASDA**: TORA plus stopway.\n- **LDA**: length available for landing.\n\nA **displaced threshold** reduces the LDA in the direction in which that threshold is crossed, not in the opposite direction. In the figure, the runway is 1,200 m long and threshold 27 is displaced by 300 m: the LDA is 900 m on 27 and 1,200 m on 09.\n\n**Key points**\n\n- Altitude on QNH = aerodrome elevation + ASFC height.\n- The published side and the QFU give the direction of the turns.\n- Compare the distance required with the LDA of the QFU in use.\n\n![Fictitious VAC chart: elevation 460 ft, runway 09/27 of 1,200 m, displaced threshold 27, circuit to the south at 1,000 ft AGL](/illustrations/en/ppl-fp-004-v0.svg)",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.12"
+      ],
+      "learning_objective": "Lire une carte VAC",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications"
+    },
+    {
+      "concept_id": "PPL_FP_004_C02",
+      "title": "Le bon document et la bonne heure",
+      "title_en": "The right document and the right time",
+      "content": "Avant de partir, il faut savoir dans quel document chercher, et à quelle heure ce qu’on y lit s’applique.\n\n### Quel document pour quelle question\n\n| Question | Document |\n|---|---|\n| Consignes, horaires, carburant d’un aérodrome | AIP, partie **AD** : carte VAC et son texte |\n| Zones, espaces, règles en route | AIP, partie **ENR** |\n| Points de passage frontaliers, heures du soleil | AIP, partie **GEN** |\n| Changement temporaire, avec un texte long ou une carte | **SUP AIP** |\n| Changement court ou connu tard | **NOTAM** |\n\nLes **AIC** donnent des explications et des conseils. Quand un SUP AIP ou un NOTAM modifie la carte VAC, c’est lui qui s’applique.\n\n### Des heures UTC d’hiver\n\nL’AIP publie ses horaires en UTC, pour la période d’**hiver**. La mention « ETE : −1 HR » demande de retirer 1 h en été. Exemple : « 0900-1700 UTC (ETE : −1 HR) ».\n\n| Période | Heures UTC | Heure légale |\n|---|---|---|\n| Hiver (UTC + 1) | 0900-1700 | 10 h 00 à 18 h 00 |\n| Été (UTC + 2) | 0800-1600 | 10 h 00 à 18 h 00 |\n\nLe service garde ainsi la même heure légale toute l’année. En juillet, un pilote qui arrive à 17 h 15 dispose encore de 45 min.\n\nDeux erreurs fréquentes :\n\n- lire 1700 comme une heure légale, et croire le service déjà fermé à 17 h 15 ;\n- ajouter 2 h sans retirer 1 h, et le croire ouvert jusqu’à 19 h 00.\n\n**À retenir**\n\n- AD pour l’aérodrome, ENR pour la route, GEN pour les généralités.\n- Horaire publié = UTC d’hiver ; en été, retirer 1 h.",
+      "content_en": "Before leaving, you need to know which document to search, and at what time the information in it applies.\n\n### Which document for which question\n\n| Question | Document |\n|---|---|\n| Instructions, hours, fuel at an aerodrome | AIP, **AD** part: VAC chart and its text |\n| Areas, airspace, en-route rules | AIP, **ENR** part |\n| Border crossing points, sunrise and sunset times | AIP, **GEN** part |\n| Temporary change, with a long text or a map | **AIP SUP** |\n| Change that is short or known late | **NOTAM** |\n\n**AICs** give explanations and advice. When an AIP SUP or a NOTAM changes the VAC chart, it is the one that applies.\n\n### Winter UTC times\n\nThe AIP publishes its hours in UTC, for the **winter** period. The note “SUM: −1 HR” (“ETE” in the French text) means that 1 h must be subtracted in summer. Example: “0900-1700 UTC (SUM: −1 HR)”.\n\n| Period | UTC times | Legal time |\n|---|---|---|\n| Winter (UTC + 1) | 0900-1700 | 10:00 to 18:00 |\n| Summer (UTC + 2) | 0800-1600 | 10:00 to 18:00 |\n\nThe service thus keeps the same legal hours all year round. In July, a pilot arriving at 17:15 still has 45 min.\n\nTwo frequent mistakes:\n\n- reading 1700 as a legal time, and believing the service already closed at 17:15;\n- adding 2 h without subtracting 1 h, and believing it open until 19:00.\n\n**Key points**\n\n- AD for the aerodrome, ENR for the route, GEN for general matters.\n- Published hours = winter UTC; in summer, subtract 1 h.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.14"
+      ],
+      "learning_objective": "Le bon document et la bonne heure",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "title": "Décoder un NOTAM",
+      "title_en": "Decoding a NOTAM",
+      "content": "Un **NOTAM** est un message court et codé. Une date mal lue suffit à trouver une piste fermée à l’arrivée. Un **NOTAMN** est nouveau, un **NOTAMR** en remplace un autre, un **NOTAMC** en annule un.\n\n### Les lignes\n\n| Ligne | Exemple d’exercice | Sens |\n|---|---|---|\n| **Q)** | LFXX/QWPLW/IV/M/W/000/065/4710N00140E004 | Résumé codé |\n| **A)** | LFXX | Aérodrome ou région concernée |\n| **B)** | 2704100800 | Début |\n| **C)** | 2704251200 | Fin |\n| **D)** | SAT SUN 0800-1200 | Jours et heures d’activité |\n| **E)** | PARACHUTAGES | Texte |\n| **F) G)** | SFC, FL065 | Limites basse et haute |\n\n### Les dates\n\nDix chiffres : année, mois, jour, heures, minutes (**AAMMJJHHMM**), en UTC. 2704100800 se découpe en 27-04-10 et 0800 : le 10 avril 2027 à 0800 UTC, soit 10 h 00 en heure légale d’été.\n\n- **PERM** à la ligne C : changement permanent.\n- **EST** après la date de fin : fin **estimée**. Un autre NOTAM doit annuler ou remplacer celui-ci. Tant qu’il n’est pas paru, on ne suppose pas que la situation est terminée.\n- Sans ligne D, l’activité dure de B à C sans interruption. Avec une ligne D, elle se limite aux créneaux indiqués, eux aussi en UTC.\n\nDans l’exemple, rien ne se passe le mercredi 14 avril. Le samedi 17 avril, la zone est active de 10 h 00 à 14 h 00, heure légale.\n\n### La ligne Q\n\nAprès la région, un code de cinq lettres. Après le Q, deux lettres pour le sujet, deux pour l’état :\n\n- QMRLC : piste (MR) fermée (LC) ;\n- QWPLW : parachutages (WP) prévus (LW) ;\n- QRTCA : zone réglementée temporaire (RT) activée (CA).\n\nLa fin de la ligne donne le volume. 000/065 : du sol au **niveau de vol** FL 065, soit environ 6 500 ft. 4710N00140E004 : un point, puis un rayon de 4 **NM**.\n\n**À retenir**\n\n- AAMMJJHHMM, en UTC.\n- EST : fin estimée, à vérifier. PERM : permanent.\n- La ligne D découpe la période de B à C.\n- Ligne Q : limites en FL, rayon en NM.",
+      "content_en": "A **NOTAM** is a short coded message. One misread date is enough to find a closed runway on arrival. A **NOTAMN** is new, a **NOTAMR** replaces another one, a **NOTAMC** cancels one.\n\n### The lines\n\n| Line | Exercise example | Meaning |\n|---|---|---|\n| **Q)** | LFXX/QWPLW/IV/M/W/000/065/4710N00140E004 | Coded summary |\n| **A)** | LFXX | Aerodrome or region concerned |\n| **B)** | 2704100800 | Start |\n| **C)** | 2704251200 | End |\n| **D)** | SAT SUN 0800-1200 | Days and hours of activity |\n| **E)** | PARACHUTE JUMPING | Text |\n| **F) G)** | SFC, FL065 | Lower and upper limits |\n\n### Dates\n\nTen figures: year, month, day, hours, minutes (**YYMMDDHHMM**), in UTC. 2704100800 splits into 27-04-10 and 0800: 10 April 2027 at 0800 UTC, or 10:00 in summer legal time.\n\n- **PERM** in line C: permanent change.\n- **EST** after the end date: **estimated** end. Another NOTAM must cancel or replace this one. Until it appears, do not assume that the situation is over.\n- Without line D, the activity lasts from B to C without a break. With line D, it is limited to the periods shown, also in UTC.\n\nIn the example, nothing happens on Wednesday 14 April. On Saturday 17 April, the area is active from 10:00 to 14:00, legal time.\n\n### Line Q\n\nAfter the region comes a five-letter code. After the Q, two letters give the subject and two the condition:\n\n- QMRLC: runway (MR) closed (LC);\n- QWPLW: parachute jumping (WP) will take place (LW);\n- QRTCA: temporary restricted area (RT) activated (CA).\n\nThe end of the line gives the volume. 000/065: from the ground to **flight level** FL 065, about 6,500 ft. 4710N00140E004: a point, then a radius of 4 **NM**.\n\n**Key points**\n\n- YYMMDDHHMM, in UTC.\n- EST: estimated end, to be checked. PERM: permanent.\n- Line D divides up the period from B to C.\n- Line Q: limits in FL, radius in NM.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.14"
+      ],
+      "learning_objective": "Décoder un NOTAM",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo"
+    },
+    {
+      "concept_id": "PPL_FP_004_C04",
+      "title": "Zones réglementées et réseau très basse altitude",
+      "title_en": "Restricted areas and the very low altitude network",
+      "content": "Une zone qui coupe la route se traite avant le vol : quel est son statut, quand est-elle active, entre quelles altitudes ?\n\nUne zone **P** est interdite. Une zone **R** est réglementée : ses conditions sont publiées dans l’AIP, partie ENR 5.1. Une zone **D** signale une activité dangereuse. Les zones temporaires paraissent par NOTAM ou par SUP AIP.\n\n### Le réseau très basse altitude\n\nDans le **RTBA** (réseau très basse altitude), des avions militaires s’entraînent très vite et très bas, souvent dès le sol. Leurs pilotes **n’assurent pas la prévention des collisions**. On a peu de chances de les voir à temps. Pendant l’activité, le contournement est donc **obligatoire** : à côté, ou au-dessus de la limite haute.\n\n- Les cartes **AZBA**, en ligne sur le site du SIA et sur SOFIA-Briefing, donnent les créneaux d’activation.\n- En vol, le SIV fait connaître l’activité réelle. Il informe, il n’autorise pas à entrer et ne sépare pas les avions.\n\n### Choisir une altitude\n\n- Exprimer toutes les limites en altitude. Une limite **ASFC** s’ajoute à l’altitude du sol ; une limite **AMSL** est déjà une altitude.\n- Passer au-dessus de la zone active. En espace de classe C ou D, il faut une **clairance**, l’autorisation du contrôle ; sans elle, rester en dehors, le plus souvent dessous. Une **RMZ** demande un contact radio, une **TMZ** un transpondeur.\n- Vérifier ensuite les nuages et la hauteur minimale de vol.\n- À plus de 3 000 ft au-dessus du sol, en croisière, prendre un niveau de la règle semi-circulaire : FL 035, 055 ou 075 pour une route magnétique de 000° à 179°, FL 045, 065 ou 085 de 180° à 359°.\n\nExemple : zone active SFC – 1 000 ft ASFC, sol le plus élevé à 700 ft. Son sommet est à 700 + 1 000 = 1 700 ft d’altitude. Une **TMA**, espace contrôlé autour d’un grand aérodrome, commence à 3 000 ft AMSL. Le passage se fait entre 1 700 ft et 3 000 ft, par exemple à 2 400 ft.\n\n**À retenir**\n\n- RTBA actif : on contourne, même en contact radio.\n- AZBA : les créneaux prévus. SIV : l’activité réelle.\n- Convertir les limites ASFC en altitude avant de comparer.",
+      "content_en": "An area that cuts across the route is dealt with before the flight: what is its status, when is it active, between which altitudes?\n\nA **P** area is prohibited. An **R** area is restricted: its conditions are published in the AIP, part ENR 5.1. A **D** area indicates a dangerous activity. Temporary areas are published by NOTAM or by AIP SUP.\n\n### The very low altitude network\n\nIn the **RTBA** (French very low altitude network), military aeroplanes train very fast and very low, often from the ground up. Their pilots **do not provide collision avoidance**. There is little chance of seeing them in time. During activity, avoidance is therefore **mandatory**: to one side, or above the upper limit.\n\n- **AZBA** charts, online on the SIA website and on SOFIA-Briefing, give the activation periods.\n- In flight, the SIV (flight information service) reports the actual activity. It informs; it does not authorise entry and does not separate aircraft.\n\n### Choosing an altitude\n\n- Express all limits as altitudes. An **ASFC** limit is added to the ground elevation; an **AMSL** limit is already an altitude.\n- Pass above the active area. In class C or D airspace, you need a **clearance**, the authorisation of air traffic control; without it, stay outside, usually below. An **RMZ** requires radio contact, a **TMZ** a transponder.\n- Then check the clouds and the minimum flight height.\n- More than 3,000 ft above the ground, in the cruise, take a level from the semicircular rule: FL 035, 055 or 075 for a magnetic track from 000° to 179°, FL 045, 065 or 085 from 180° to 359°.\n\nExample: active area SFC – 1,000 ft ASFC, highest ground at 700 ft. Its top is at 700 + 1,000 = 1,700 ft altitude. A **TMA**, controlled airspace around a major aerodrome, starts at 3,000 ft AMSL. The crossing is made between 1,700 ft and 3,000 ft, for example at 2,400 ft.\n\n**Key points**\n\n- Active RTBA: go around it, even when in radio contact.\n- AZBA: planned periods. SIV: actual activity.\n- Convert ASFC limits into altitudes before comparing.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.14",
+        "FPP.12"
+      ],
+      "learning_objective": "Zones réglementées et réseau très basse altitude",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo ; Plan de navigation VFR : cartes, altitudes, aérodromes, communications"
+    },
+    {
+      "concept_id": "PPL_FP_004_C05",
+      "title": "Assembler le dossier de vol",
+      "title_en": "Assembling the flight file",
+      "content": "Le dossier est prêt quand chaque document a répondu à une question, pour la destination comme pour le terrain de dégagement.\n\n### Ai-je le droit de m’y poser ?\n\n- **Usage restreint** : l’aérodrome est réservé, selon le cas, aux aéronefs basés, à ceux des aérodromes voisins ou à certaines activités. Un autre pilote demande **avant le vol** une autorisation exceptionnelle, au moins 4 jours ouvrables à l’avance pour un vol occasionnel.\n- **PPR** : accord préalable de l’exploitant, parfois avec un préavis.\n- **Frontière** : un vol direct vers un État hors de l’espace **Schengen**, ou en provenance d’un tel État, part d’un aérodrome **point de passage frontalier** (PPF) ou s’y pose, pendant les heures du service de contrôle. Ces heures figurent dans le texte de la carte VAC ou dans un NOTAM. Le plan de vol est exigé en plus ; il ne remplace pas ce contrôle.\n\n### Le terrain de dégagement\n\nIl reçoit les mêmes vérifications que la destination : LDA, vent, horaires, carburant, NOTAM, météo à l’heure d’arrivée.\n\n### La liste\n\n| Partie | Contenu |\n|---|---|\n| Météo | METAR, TAF, TEMSI, WINTEM : route et heures de passage |\n| Information aéronautique | NOTAM, SUP AIP, cartes AZBA |\n| Cartes | 1/500 000 ; VAC du départ, de la destination, des dégagements |\n| Radio | Fréquences et indicatifs : départ, SIV de la route, destination, dégagement ; moyens de radionavigation |\n| Calculs | Journal de navigation, carburant, masse et centrage, performances |\n| Formalités | Plan de vol, autorisations, documents |\n\nLa météo et les NOTAM se vérifient une dernière fois juste avant le départ. Un vol VFR ne commence que si la dernière météo permet le VFR sur la route et à destination, aux heures de passage prévues.\n\nChaque document météo répond à une question :\n\n- **METAR** : le temps observé sur un aérodrome ; **TAF** : le temps prévu sur un aérodrome ;\n- **TEMSI** : les nuages et les phénomènes prévus en route ; **WINTEM** : le vent et la température en altitude ;\n- **SIGMET** : l’alerte sur un phénomène dangereux en route.\n\nUn vol qui s’éloigne du voisinage du départ demande aussi une **solution de rechange**, au cas où la météo empêcherait de le finir comme prévu (NCO.OP.135).\n\n**À retenir**\n\n- Usage restreint : autorisation exceptionnelle avant le vol.\n- Hors Schengen : par un PPF, aux heures du contrôle.",
+      "content_en": "The flight file is ready when each document has answered a question, for the destination and for the alternate aerodrome alike.\n\n### Am I allowed to land there?\n\n- **Restricted use**: the aerodrome is reserved, as the case may be, for based aircraft, for those from neighbouring aerodromes or for certain activities. Any other pilot requests an exceptional authorisation **before the flight**, at least 4 working days in advance for an occasional flight.\n- **PPR**: prior permission from the operator, sometimes with notice.\n- **Border**: a direct flight to a State outside the **Schengen** area, or coming from such a State, leaves from or lands at a **border crossing point** aerodrome (PPF), during the hours of the control service. These hours appear in the text of the VAC chart or in a NOTAM. The flight plan is required in addition; it does not replace this control.\n\n### The alternate aerodrome\n\nIt receives the same checks as the destination: LDA, wind, hours, fuel, NOTAM, weather at the time of arrival.\n\n### The list\n\n| Part | Contents |\n|---|---|\n| Weather | METAR, TAF, TEMSI, WINTEM: route and times of passage |\n| Aeronautical information | NOTAM, AIP SUP, AZBA charts |\n| Charts | 1:500,000; VAC for departure, destination, alternates |\n| Radio | Frequencies and call signs: departure, SIVs along the route, destination, alternate; radio navigation aids |\n| Calculations | Navigation log, fuel, mass and balance, performance |\n| Formalities | Flight plan, authorisations, documents |\n\nWeather and NOTAM are checked one last time just before departure. A VFR flight starts only if the latest weather allows VFR along the route and at the destination, at the planned times of passage.\n\nEach weather document answers one question:\n\n- **METAR**: the weather observed at an aerodrome; **TAF**: the weather forecast at an aerodrome;\n- **TEMSI**: the clouds and phenomena forecast along the route; **WINTEM**: the wind and temperature at altitude;\n- **SIGMET**: the warning of a dangerous phenomenon along the route.\n\nA flight that leaves the vicinity of the departure also needs an **alternative course of action**, in case the weather prevents it from being completed as planned (NCO.OP.135).\n\n**Key points**\n\n- Restricted use: exceptional authorisation before the flight.\n- Outside Schengen: through a PPF, during control hours.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.14",
+        "FPP.12"
+      ],
+      "learning_objective": "Assembler le dossier de vol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo ; Plan de navigation VFR : cartes, altitudes, aérodromes, communications"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "PPL_FP_004_C01",
+      "concept_title": "Lire une carte VAC",
+      "level": 1,
+      "question": "En tête d’une carte VAC, l’altitude de l’aérodrome (ALT AD) est celle :",
+      "question_en": "At the top of a VAC chart, the aerodrome elevation (AD ELEV) is that of:",
+      "options": [
+        "de l’aire de stationnement, devant la tour",
+        "du seuil de la piste en service au moment du vol",
+        "du milieu de la piste la plus longue de l’aérodrome",
+        "du point le plus élevé de l’aire d’atterrissage"
+      ],
+      "options_en": [
+        "the parking area, in front of the tower",
+        "the threshold of the runway in use at the time",
+        "the middle of the longest runway of the aerodrome",
+        "the highest point of the landing area"
+      ],
+      "correct_answer": "du point le plus élevé de l’aire d’atterrissage",
+      "explanation": "L’altitude de l’aérodrome est celle du point le plus élevé de l’aire d’atterrissage : une seule valeur, qui ne dépend pas de la piste en service. Le milieu de la piste fait plutôt penser au point de référence, dont la carte donne les coordonnées. Un seuil peut être plus bas, surtout sur une piste en pente.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The aerodrome elevation is that of the highest point of the landing area: a single value, which does not depend on the runway in use. The middle of the runway is closer to the idea of the reference point, whose coordinates are given on the chart. A threshold may be lower, especially on a sloping runway.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, annexe III, appendice 1",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C01",
+      "concept_title": "Lire une carte VAC",
+      "level": 2,
+      "question": "L’annexe montre la carte de l’aérodrome de destination. L’altimètre est calé au QNH. Le pilote veut passer à la verticale du terrain 500 ft au-dessus du circuit. Quelle altitude doit-il lire ?\n\n![Annexe : carte VAC fictive de l’aérodrome d’Aubremont](/illustrations/quiz-ppl-fp-004-v1.svg)",
+      "question_en": "The appendix shows the chart of the destination aerodrome. The altimeter is set to QNH. The pilot wants to pass overhead the aerodrome 500 ft above the circuit. Which altitude must be read?\n\n![Appendix: fictitious VAC chart of Aubremont aerodrome](/illustrations/en/quiz-ppl-fp-004-v1.svg)",
+      "options": [
+        "1 950 ft",
+        "2 450 ft",
+        "2 650 ft",
+        "1 300 ft"
+      ],
+      "options_en": [
+        "1,950 ft",
+        "2,450 ft",
+        "2,650 ft",
+        "1,300 ft"
+      ],
+      "correct_answer": "2 450 ft",
+      "explanation": "Circuit : 1 150 + 800 = 1 950 ft au QNH ; 500 ft plus haut, on lit 2 450 ft. Le résultat de 1 300 ft additionne deux hauteurs et oublie l’altitude du terrain : l’avion passerait à 150 ft du sol. À 1 950 ft, il serait à l’altitude du circuit. Les 2 650 ft supposent un circuit à 1 000 ft, alors que la carte publie 800 ft.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Circuit: 1,150 + 800 = 1,950 ft on QNH; 500 ft higher, the reading is 2,450 ft. The result of 1,300 ft adds two heights and forgets the aerodrome elevation: the aeroplane would pass 150 ft above the ground. At 1,950 ft, it would be at circuit altitude. The 2,650 ft assumes a 1,000 ft circuit, whereas the chart publishes 800 ft.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AD 2 (cartes VAC)",
+      "check": {
+        "expr": "1150+800+500",
+        "value": 2450,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C01",
+      "concept_title": "Lire une carte VAC",
+      "level": 3,
+      "question": "Le vent souffle du 230° pour 14 kt. D’après la carte de l’annexe, quelle piste choisir et quel circuit suivre ?\n\n![Annexe : carte VAC fictive de l’aérodrome de Chanterive](/illustrations/quiz-ppl-fp-004-v2.svg)",
+      "question_en": "The wind is from 230° at 14 kt. According to the chart in the appendix, which runway should be chosen and which circuit followed?\n\n![Appendix: fictitious VAC chart of Chanterive aerodrome](/illustrations/en/quiz-ppl-fp-004-v2.svg)",
+      "options": [
+        "piste 24, main droite",
+        "piste 06, main droite",
+        "piste 06, main gauche",
+        "piste 24, main gauche"
+      ],
+      "options_en": [
+        "runway 24, right-hand",
+        "runway 06, right-hand",
+        "runway 06, left-hand",
+        "runway 24, left-hand"
+      ],
+      "correct_answer": "piste 24, main droite",
+      "explanation": "Avec un vent du 230°, on se pose face au vent, en piste 24. La carte place le circuit au nord-ouest pour les deux sens. En vent arrière de la 24, au cap 060°, la piste est donc à droite de l’avion : main droite. Les flèches dessinées concernent la 06, qui longe le même côté main gauche. Un circuit main gauche en 24 passerait au sud-est.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "With the wind from 230°, the landing is made into wind, on runway 24. The chart places the circuit to the north-west for both directions. On the downwind leg for 24, heading 060°, the runway is therefore to the right of the aeroplane: right-hand. The arrows drawn are for 06, which follows the same side left-hand. A left-hand circuit on 24 would pass to the south-east.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.3225 c) et d)",
+      "check": {
+        "expr": "(60+180)/10",
+        "value": 24,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C01",
+      "concept_title": "Lire une carte VAC",
+      "level": 2,
+      "question": "Sans vent et marges comprises, un avion a besoin de 790 m pour se poser. D’après la carte de l’annexe, dans quel sens le peut-il ?\n\n![Annexe : carte VAC fictive de l’aérodrome de Valserre](/illustrations/quiz-ppl-fp-004-v3.svg)",
+      "question_en": "In still air and with margins included, an aeroplane needs 790 m to land. According to the chart in the appendix, in which direction can it do so?\n\n![Appendix: fictitious VAC chart of Valserre aerodrome](/illustrations/en/quiz-ppl-fp-004-v3.svg)",
+      "options": [
+        "en piste 11 seulement",
+        "dans aucun des deux sens",
+        "en piste 29 seulement",
+        "dans les deux sens"
+      ],
+      "options_en": [
+        "on runway 11 only",
+        "in neither direction",
+        "on runway 29 only",
+        "in both directions"
+      ],
+      "correct_answer": "en piste 11 seulement",
+      "explanation": "Le seuil 29 est décalé de 260 m : la LDA en 29 n’est que de 980 − 260 = 720 m, moins que les 790 m nécessaires. En 11, on franchit l’autre seuil et les 980 m restent utilisables. Comparer 790 m à la longueur de la piste ferait accepter les deux sens ; attribuer le décalage à la piste 11 inverse la conclusion.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Threshold 29 is displaced by 260 m: the LDA on 29 is only 980 − 260 = 720 m, less than the 790 m needed. On 11, the other threshold is crossed and the 980 m remain usable. Comparing 790 m with the runway length would accept both directions; assigning the displacement to runway 11 reverses the conclusion.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AD 2 (cartes VAC)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C02",
+      "concept_title": "Le bon document et la bonne heure",
+      "level": 1,
+      "question": "Un pilote prépare une escale. Il cherche les horaires d’avitaillement et ceux du service de douane de l’aérodrome. Où les trouve-t-il ?",
+      "question_en": "A pilot is preparing a stopover. The pilot is looking for the refuelling hours and the customs hours of the aerodrome. Where are they found?",
+      "options": [
+        "dans la partie ENR de l’AIP",
+        "sur la carte au 1/500 000, près du symbole",
+        "dans la partie texte de la carte VAC",
+        "dans le message ATIS de l’aérodrome"
+      ],
+      "options_en": [
+        "in the ENR part of the AIP",
+        "on the 1:500,000 chart, next to the symbol",
+        "in the text part of the VAC chart",
+        "in the ATIS message of the aerodrome"
+      ],
+      "correct_answer": "dans la partie texte de la carte VAC",
+      "explanation": "Le texte (TXT) associé à la carte VAC donne les horaires, l’avitaillement, la douane et les consignes de l’aérodrome. La partie ENR traite des règles et des espaces en route. L’ATIS diffuse la météo et la piste en service, pas les services au sol. La carte au 1/500 000 situe l’aérodrome, mais ne donne pas ces horaires.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The text (TXT) attached to the VAC chart gives the hours, refuelling, customs and instructions of the aerodrome. The ENR part deals with en-route rules and airspace. The ATIS broadcasts the weather and the runway in use, not ground services. The 1:500,000 chart locates the aerodrome but does not give these hours.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "ENR 1.1.4",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C02",
+      "concept_title": "Le bon document et la bonne heure",
+      "level": 2,
+      "question": "En juillet, en France métropolitaine, un pilote se pose à 1600 UTC sur l’aérodrome de l’annexe. L’avitaillement est alors :\n\n![Annexe : carte VAC fictive de l’aérodrome d’Aubremont](/illustrations/quiz-ppl-fp-004-v1.svg)",
+      "question_en": "In July, in metropolitan France, a pilot lands at 1600 UTC at the aerodrome in the appendix. Refuelling is then:\n\n![Appendix: fictitious VAC chart of Aubremont aerodrome](/illustrations/en/quiz-ppl-fp-004-v1.svg)",
+      "options": [
+        "fermé depuis 30 min",
+        "ouvert encore 30 min",
+        "fermé depuis 1 h 30",
+        "ouvert encore 1 h 30"
+      ],
+      "options_en": [
+        "closed for the past 30 min",
+        "open for another 30 min",
+        "closed for the past 1 h 30",
+        "open for another 1 h 30"
+      ],
+      "correct_answer": "fermé depuis 30 min",
+      "explanation": "En été, on retire 1 h à l’horaire publié : 1630 devient 1530 UTC. À 1600 UTC, l’avitaillement est donc fermé depuis 30 min. Oublier la mention ETE laisse croire qu’il reste 30 min. Comparer l’arrivée en heure légale, 18 h 00, à 1630 lu sans conversion donne une fermeture depuis 1 h 30. Comparer 1600 UTC à la fermeture en heure légale, 17 h 30, laisse croire qu’il reste 1 h 30.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "In summer, 1 h is subtracted from the published time: 1630 becomes 1530 UTC. At 1600 UTC, refuelling has therefore been closed for 30 min. Forgetting the SUM note suggests that 30 min are left. Comparing the arrival in legal time, 18:00, with 1630 read without conversion gives a closure 1 h 30 earlier. Comparing 1600 UTC with the closing time in legal time, 17:30, suggests that 1 h 30 is left.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 2.1.2",
+      "check": {
+        "expr": "(16-(16.5-1))*60",
+        "value": 30,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "concept_title": "Décoder un NOTAM",
+      "level": 2,
+      "question": "Un NOTAM d’exercice contient : A) XXAB B) 2704020600 C) 2705041800 E) RWY 09/27 CLOSED. En France métropolitaine, quand la piste doit-elle rouvrir, en heure légale ?",
+      "question_en": "An exercise NOTAM reads: A) XXAB B) 2704020600 C) 2705041800 E) RWY 09/27 CLOSED. In metropolitan France, when is the runway due to reopen, in legal time?",
+      "options": [
+        "le 4 mai à 18 h 00",
+        "le 5 avril à 18 h 00",
+        "le 4 mai à 20 h 00",
+        "le 5 avril à 20 h 00"
+      ],
+      "options_en": [
+        "on 4 May at 18:00",
+        "on 5 April at 18:00",
+        "on 4 May at 20:00",
+        "on 5 April at 20:00"
+      ],
+      "correct_answer": "le 4 mai à 20 h 00",
+      "explanation": "La ligne C donne la fin dans l’ordre année, mois, jour, heure : 27-05-04, 1800, soit le 4 mai 2027 à 1800 UTC. En heure d’été, l’heure légale est UTC + 2 : 20 h 00. Lire le jour avant le mois donne le 5 avril. Garder 18 h 00 revient à prendre une heure UTC pour une heure légale.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Line C gives the end in the order year, month, day, time: 27-05-04, 1800, that is 4 May 2027 at 1800 UTC. In summer time, legal time is UTC + 2: 20:00. Reading the day before the month gives 5 April. Keeping 18:00 means taking a UTC time for a legal time.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      ],
+      "regulatory_reference": "Règlement (UE) 2020/469, format NOTAM, cases B et C",
+      "check": {
+        "expr": "18+2",
+        "value": 20,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "concept_title": "Décoder un NOTAM",
+      "level": 3,
+      "question": "Un vol VFR en France métropolitaine traverse le centre de la zone de ce NOTAM d’exercice, à 2 500 ft, le mercredi 9 juin 2027. Quelle heure légale de passage tombe pendant l’activité ?\n\n| NOTAM R0417/27 |\n|---|\n| Q) LFXX/QRTCA/IV/BO/W/000/045/4730N00215E010 |\n| A) LFXX B) 2706070900 C) 2706181500 |\n| D) MON-FRI 0900-1000 1400-1500 |\n| E) ZONE REGLEMENTEE TEMPORAIRE ACTIVEE |\n| F) SFC G) FL045 |",
+      "question_en": "A VFR flight in metropolitan France crosses the centre of the area in this exercise NOTAM, at 2,500 ft, on Wednesday 9 June 2027. Which legal time of passage falls within the activity?\n\n| NOTAM R0417/27 |\n|---|\n| Q) LFXX/QRTCA/IV/BO/W/000/045/4730N00215E010 |\n| A) LFXX B) 2706070900 C) 2706181500 |\n| D) MON-FRI 0900-1000 1400-1500 |\n| E) TEMPORARY RESTRICTED AREA ACTIVATED |\n| F) SFC G) FL045 |",
+      "options": [
+        "10 h 30",
+        "7 h 30",
+        "9 h 30",
+        "11 h 30"
+      ],
+      "options_en": [
+        "10:30",
+        "7:30",
+        "9:30",
+        "11:30"
+      ],
+      "correct_answer": "11 h 30",
+      "explanation": "La ligne D limite l’activité à deux créneaux UTC du lundi au vendredi. En juin, l’heure légale est UTC + 2 : la zone est active de 11 h 00 à 12 h 00, puis de 16 h 00 à 17 h 00. À 11 h 30, il est 0930 UTC. Choisir 9 h 30, c’est lire les créneaux en heure légale ; 10 h 30 n’ajoute que 1 h, comme en hiver ; 7 h 30 retire 2 h au lieu de les ajouter.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Line D limits the activity to two UTC periods from Monday to Friday. In June, legal time is UTC + 2: the area is active from 11:00 to 12:00, then from 16:00 to 17:00. At 11:30, it is 0930 UTC. Choosing 9:30 means reading the periods in legal time; 10:30 adds only 1 h, as in winter; 7:30 subtracts 2 h instead of adding them.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      ],
+      "regulatory_reference": "Règlement (UE) 2020/469, format NOTAM, case D",
+      "check": {
+        "expr": "(9.5+2)*60-11*60",
+        "value": 30,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "concept_title": "Décoder un NOTAM",
+      "level": 1,
+      "question": "Un NOTAM d’exercice ferme une piste : B) 2703020600 C) 2703121600 EST. Un pilote prévoit de s’y poser le 12 mars 2027 à 1800 UTC. Que doit-il en conclure ?",
+      "question_en": "An exercise NOTAM closes a runway: B) 2703020600 C) 2703121600 EST. A pilot plans to land there on 12 March 2027 at 1800 UTC. What should the pilot conclude?",
+      "options": [
+        "La fin est estimée : la réouverture reste à vérifier",
+        "La fermeture est estimée : elle peut ne pas avoir lieu",
+        "La fin est en heure locale : la piste sera rouverte depuis 3 h",
+        "La fin est fixée : la piste sera rouverte depuis 2 h"
+      ],
+      "options_en": [
+        "The end is estimated: the reopening remains to be checked",
+        "The closure is estimated: it may not take place",
+        "The end is in local time: the runway will have been open for 3 h",
+        "The end is fixed: the runway will have been open for 2 h"
+      ],
+      "correct_answer": "La fin est estimée : la réouverture reste à vérifier",
+      "explanation": "EST (estimated) porte sur la fin : l’heure de 1600 UTC n’est qu’une prévision, et les travaux peuvent durer. Un autre NOTAM doit annuler ou remplacer celui-ci ; tant qu’il n’est pas paru, on ne compte pas sur la piste. EST ne désigne pas une heure locale, car les heures d’un NOTAM sont en UTC. Le début, lui, est ferme.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "EST (estimated) applies to the end: 1600 UTC is only a forecast, and the work may last longer. Another NOTAM must cancel or replace this one; until it appears, the runway cannot be relied on. EST does not mean a local time, since NOTAM times are in UTC. The start is firm.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      ],
+      "regulatory_reference": "Règlement (UE) 2020/469, format NOTAM, case C",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "concept_title": "Décoder un NOTAM",
+      "level": 2,
+      "question": "La ligne Q d’un NOTAM d’exercice annonçant des parachutages se lit : LFXX/QWPLW/IV/M/W/000/095/4742N00152E005. Quel volume décrit-elle ?",
+      "question_en": "Line Q of an exercise NOTAM announcing parachute jumping reads: LFXX/QWPLW/IV/M/W/000/095/4742N00152E005. Which volume does it describe?",
+      "options": [
+        "du sol à 950 ft, dans un rayon de 5 km",
+        "du sol au FL 095, dans un rayon de 5 NM",
+        "du sol à 950 ft, dans un rayon de 5 NM",
+        "du sol au FL 095, dans un rayon de 5 km"
+      ],
+      "options_en": [
+        "from the ground to 950 ft, within a radius of 5 km",
+        "from the ground to FL 095, within a radius of 5 NM",
+        "from the ground to 950 ft, within a radius of 5 NM",
+        "from the ground to FL 095, within a radius of 5 km"
+      ],
+      "correct_answer": "du sol au FL 095, dans un rayon de 5 NM",
+      "explanation": "Les deux groupes 000/095 sont des niveaux de vol : du sol au FL 095, soit environ 9 500 ft. Les trois derniers chiffres, après les coordonnées, donnent le rayon en milles nautiques : 5 NM. Lire 950 ft divise la hauteur par dix et ferait passer dans l’activité. Compter en kilomètres réduit le rayon de près de moitié.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The two groups 000/095 are flight levels: from the ground to FL 095, about 9,500 ft. The last three figures, after the coordinates, give the radius in nautical miles: 5 NM. Reading 950 ft divides the height by ten and would lead into the activity. Counting in kilometres nearly halves the radius.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      ],
+      "regulatory_reference": "Règlement (UE) 2020/469, format NOTAM, case Q",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C04",
+      "concept_title": "Zones réglementées et réseau très basse altitude",
+      "level": 1,
+      "question": "Avant un vol VFR, un pilote consulte la carte AZBA. Elle lui fait connaître :",
+      "question_en": "Before a VFR flight, a pilot consults the AZBA chart. It shows:",
+      "options": [
+        "les hauteurs minimales de survol des villes et des rassemblements",
+        "les créneaux d’activation des zones de parachutage et de voltige",
+        "les créneaux d’activation du réseau militaire très basse altitude",
+        "les hauteurs minimales de vol à respecter en région de montagne"
+      ],
+      "options_en": [
+        "the minimum heights for flying over towns and gatherings of people",
+        "the activation periods of parachute jumping and aerobatic areas",
+        "the activation periods of the military very low altitude network",
+        "the minimum heights to be observed in mountainous regions"
+      ],
+      "correct_answer": "les créneaux d’activation du réseau militaire très basse altitude",
+      "explanation": "La carte AZBA donne les créneaux pendant lesquels les zones du réseau très basse altitude sont activées : le pilote sait ainsi quand les contourner. Les activités de parachutage et de voltige paraissent ailleurs, dans l’AIP ou par NOTAM. Les hauteurs minimales sont des règles permanentes, qu’aucune carte d’activité ne donne.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The AZBA chart gives the periods during which the areas of the very low altitude network are activated: the pilot thus knows when to go around them. Parachute jumping and aerobatics are published elsewhere, in the AIP or by NOTAM. Minimum heights are permanent rules, which no activity chart gives.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "ENR 5.1",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C04",
+      "concept_title": "Zones réglementées et réseau très basse altitude",
+      "level": 2,
+      "question": "En classe G, un pilote VFR est en contact avec le SIV. Celui-ci confirme qu’une zone du réseau très basse altitude, sur sa route, est active. Que fait le pilote ?",
+      "question_en": "In class G, a VFR pilot is in contact with the SIV (flight information service), which confirms that an area of the very low altitude network, on the route, is active. What does the pilot do?",
+      "options": [
+        "il la traverse à vue : en classe G, chacun voit et évite l’autre",
+        "il la traverse : le SIV le sépare des avions militaires",
+        "il la contourne, sauf si le SIV lui donne une clairance de traversée",
+        "il la contourne : les équipages militaires n’y évitent pas les autres avions"
+      ],
+      "options_en": [
+        "crosses it visually: in class G, everyone sees and avoids the other",
+        "crosses it: the SIV separates the flight from military aircraft",
+        "goes around it, unless the SIV gives a clearance to cross",
+        "goes around it: military crews do not avoid other aircraft there"
+      ],
+      "correct_answer": "il la contourne : les équipages militaires n’y évitent pas les autres avions",
+      "explanation": "Le contournement est obligatoire pendant l’activité : les avions y volent très vite et très bas, et leurs pilotes n’assurent pas la prévention des collisions. Le SIV informe et alerte ; il ne délivre pas de clairance et ne sépare pas les vols. Compter sur « voir et éviter » suppose que l’autre peut manœuvrer à temps, ce qui n’est pas le cas ici.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Avoidance is mandatory during the activity: the aeroplanes fly very fast and very low there, and their pilots do not provide collision avoidance. The SIV informs and alerts; it issues no clearances and does not separate flights. Relying on “see and avoid” assumes that the other can manoeuvre in time, which is not the case here.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "ENR 5.1",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C04",
+      "concept_title": "Zones réglementées et réseau très basse altitude",
+      "level": 3,
+      "question": "Une zone réglementée active s’étend de SFC à 800 ft ASFC ; le sol y culmine à 1 150 ft d’altitude. Au-dessus, une TMA de classe D commence à 2 500 ft AMSL et le pilote n’a pas de clairance. Entre quelles altitudes peut-il survoler la zone ?",
+      "question_en": "An active restricted area extends from SFC to 800 ft ASFC; the highest ground there is at an elevation of 1,150 ft. Above it, a class D TMA starts at 2,500 ft AMSL and the pilot has no clearance. Between which altitudes can the area be overflown?",
+      "options": [
+        "entre 1 950 et 3 650 ft",
+        "entre 1 950 et 2 500 ft",
+        "entre 800 et 2 500 ft",
+        "entre 800 et 3 650 ft"
+      ],
+      "options_en": [
+        "between 1,950 and 3,650 ft",
+        "between 1,950 and 2,500 ft",
+        "between 800 and 2,500 ft",
+        "between 800 and 3,650 ft"
+      ],
+      "correct_answer": "entre 1 950 et 2 500 ft",
+      "explanation": "La limite de 800 ft ASFC se compte à partir du sol : 1 150 + 800 = 1 950 ft d’altitude. Le plancher de la TMA est en AMSL, donc déjà une altitude : 2 500 ft. Prendre 800 ft pour une altitude ferait voler dans la zone, voire plus bas que le relief. Ajouter 1 150 ft au plancher donne 3 650 ft et conduit dans la TMA sans clairance.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The 800 ft ASFC limit is counted from the ground: 1,150 + 800 = 1,950 ft altitude. The TMA floor is in AMSL, so it is already an altitude: 2,500 ft. Taking 800 ft as an altitude would lead into the area, or even lower than the terrain. Adding 1,150 ft to the floor gives 3,650 ft and leads into the TMA without a clearance.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "ENR 5.1",
+      "check": {
+        "expr": "1150+800",
+        "value": 1950,
+        "tol": 0
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C05",
+      "concept_title": "Assembler le dossier de vol",
+      "level": 1,
+      "question": "Un aérodrome est agréé à usage restreint, réservé aux aéronefs basés sur place et sur les aérodromes voisins. Un pilote basé à 150 NM veut s’y poser. Que doit-il obtenir ?",
+      "question_en": "An aerodrome is approved for restricted use, reserved for aircraft based there and at neighbouring aerodromes. A pilot based 150 NM away wants to land there. What must the pilot obtain?",
+      "options": [
+        "l’acceptation de son plan de vol par le contrôle",
+        "une autorisation donnée par radio, à l’arrivée",
+        "une autorisation exceptionnelle, demandée avant le vol",
+        "l’accord d’un aéro-club basé sur l’aérodrome"
+      ],
+      "options_en": [
+        "acceptance of the flight plan by air traffic control",
+        "an authorisation given by radio, on arrival",
+        "an exceptional authorisation, requested before the flight",
+        "the agreement of a flying club based at the aerodrome"
+      ],
+      "correct_answer": "une autorisation exceptionnelle, demandée avant le vol",
+      "explanation": "Les aéronefs qui ne sont pas basés dans le voisinage n’utilisent cet aérodrome que sur autorisation exceptionnelle préalable, demandée à l’aviation civile. Un message radio ou un plan de vol accepté ne crée pas ce droit. L’accord d’un club peut être utile, mais ce n’est pas lui qui délivre l’autorisation.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "Aircraft not based in the neighbourhood may use this aerodrome only with a prior exceptional authorisation, requested from the civil aviation authority. A radio message or an accepted flight plan does not create this right. The agreement of a club may be useful, but the club does not issue the authorisation.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AD 1.1.1.5",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C05",
+      "concept_title": "Assembler le dossier de vol",
+      "level": 2,
+      "question": "Un aéro-club est installé sur un aérodrome sans service de contrôle aux frontières. Un de ses pilotes veut aller au Royaume-Uni, hors de l’espace Schengen. Par où et quand quitter la France ?",
+      "question_en": "A flying club is based at an aerodrome with no border control service. One of its pilots wants to go to the United Kingdom, outside the Schengen area. Where and when should the pilot leave France?",
+      "options": [
+        "de son aérodrome, à toute heure, avec un plan de vol",
+        "par un point de passage frontalier, aux heures du contrôle",
+        "par un point de passage frontalier, à toute heure",
+        "de l’aérodrome contrôlé le plus proche, aux heures de la tour"
+      ],
+      "options_en": [
+        "from the home aerodrome, at any time, with a flight plan",
+        "from a border crossing point, during control hours",
+        "from a border crossing point, at any time",
+        "from the nearest controlled aerodrome, during tower hours"
+      ],
+      "correct_answer": "par un point de passage frontalier, aux heures du contrôle",
+      "explanation": "Un vol direct vers un État hors de l’espace Schengen part d’un aérodrome qui est un point de passage frontalier, pendant les heures d’ouverture du service de contrôle. Le plan de vol est exigé en plus, mais ne remplace pas ce contrôle. Une tour de contrôle assure la circulation aérienne, pas le contrôle aux frontières.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "A direct flight to a State outside the Schengen area leaves from an aerodrome that is a border crossing point, during the opening hours of the control service. The flight plan is required in addition but does not replace this control. A control tower handles air traffic, not border control.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "ENR 1.1.4",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C04",
+      "concept_title": "Zones réglementées et réseau très basse altitude",
+      "level": 3,
+      "question": "Un vol VFR suivra la route magnétique 215°, au-dessus d’un sol qui culmine à 2 000 ft. Le pilote veut rester à plus de 3 000 ft de hauteur. Une TMA de classe D commence au FL 075 et il n’aura pas de clairance. Le QNH est de 1 013 hPa. Quel niveau de croisière choisir ?",
+      "question_en": "A VFR flight will follow the magnetic track 215°, over ground rising to 2,000 ft. The pilot wants to stay more than 3,000 ft above the ground. A class D TMA starts at FL 075 and there will be no clearance. The QNH is 1,013 hPa. Which cruising level should be chosen?",
+      "options": [
+        "FL 085",
+        "FL 045",
+        "FL 055",
+        "FL 065"
+      ],
+      "options_en": [
+        "FL 085",
+        "FL 045",
+        "FL 055",
+        "FL 065"
+      ],
+      "correct_answer": "FL 065",
+      "explanation": "À plus de 3 000 ft de hauteur, une route magnétique de 180° à 359° demande un niveau pair suivi de 5 : FL 045, 065 ou 085. Le relief demande plus de 2 000 + 3 000 = 5 000 ft et la TMA oblige à rester sous le FL 075 : il reste le FL 065. Le FL 055 convient aux routes de 000° à 179° ; le FL 045 est trop près du sol ; le FL 085 est dans la TMA.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "More than 3,000 ft above the ground, a magnetic track from 180° to 359° requires an even level followed by 5: FL 045, 065 or 085. The terrain requires more than 2,000 + 3,000 = 5,000 ft and the TMA requires staying below FL 075: FL 065 remains. FL 055 suits tracks from 000° to 179°; FL 045 is too close to the ground; FL 085 is inside the TMA.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.12",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005(g)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Plan de navigation VFR : cartes, altitudes, aérodromes, communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C03",
+      "concept_title": "Décoder un NOTAM",
+      "level": 2,
+      "question": "Le dossier d’un vol vers XXAB contient un NOTAM d’exercice, A1520/27 NOTAMN : piste 14/32 fermée. Un message plus récent porte : A1587/27 NOTAMC A1520/27. Que doit en conclure le pilote ?",
+      "question_en": "The file for a flight to XXAB contains an exercise NOTAM, A1520/27 NOTAMN: runway 14/32 closed. A more recent message reads: A1587/27 NOTAMC A1520/27. What should the pilot conclude?",
+      "options": [
+        "la fermeture continue : le second message complète le premier",
+        "la fermeture continue : le second message confirme le premier",
+        "la fermeture change de dates : le second message remplace le premier",
+        "la fermeture ne s’applique plus : le second message annule le premier"
+      ],
+      "options_en": [
+        "the closure continues: the second message completes the first",
+        "the closure continues: the second message confirms the first",
+        "the closure has new dates: the second message replaces the first",
+        "the closure no longer applies: the second message cancels the first"
+      ],
+      "correct_answer": "la fermeture ne s’applique plus : le second message annule le premier",
+      "explanation": "La lettre finale donne la nature du message : N pour nouveau, R pour remplacement, C pour annulation (cancel). Le NOTAMC met donc fin au premier message, et la fermeture ne s’applique plus. De nouvelles dates paraîtraient dans un NOTAMR. Lire le C comme une confirmation ou un complément ferait renoncer à une piste ouverte.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The last letter gives the nature of the message: N for new, R for replacement, C for cancellation. The NOTAMC therefore ends the first message, and the closure no longer applies. New dates would appear in a NOTAMR. Reading the C as a confirmation or a completion would mean giving up an open runway.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://eur-lex.europa.eu/eli/reg_impl/2020/469/oj"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_004_C05",
+      "concept_title": "Assembler le dossier de vol",
+      "level": 1,
+      "question": "Pour un vol VFR de 2 h, un pilote cherche d’abord les nuages prévus entre les deux aérodromes, puis le temps prévu à destination à son heure d’arrivée. Quels documents consulte-t-il, dans cet ordre ?",
+      "question_en": "For a VFR flight of 2 h, a pilot looks first for the clouds forecast between the two aerodromes, then for the weather forecast at the destination at the time of arrival. Which documents are consulted, in this order?",
+      "options": [
+        "la carte WINTEM, puis le TAF",
+        "la carte TEMSI, puis le TAF",
+        "la carte TEMSI, puis le METAR",
+        "la carte WINTEM, puis le METAR"
+      ],
+      "options_en": [
+        "the WINTEM chart, then the TAF",
+        "the TEMSI chart, then the TAF",
+        "the TEMSI chart, then the METAR",
+        "the WINTEM chart, then the METAR"
+      ],
+      "correct_answer": "la carte TEMSI, puis le TAF",
+      "explanation": "La carte TEMSI montre les nuages et les phénomènes prévus en route, et le TAF prévoit le temps sur un aérodrome. Le METAR décrit le temps observé à l’heure du message, pas celui de l’arrivée. La carte WINTEM donne le vent et la température en altitude, sans les nuages.\n\n![Un NOTAM d’exercice sur une fiche. Chaque ligne est reliée à son sens : piste 09/27 fermée, du 12 avril au 23 avril 2027, du lundi au vendredi de 0800 à 1200 UTC, fin estimée.](/illustrations/ppl-fp-004.svg)",
+      "explanation_en": "The TEMSI chart shows the clouds and phenomena forecast along the route, and the TAF forecasts the weather at an aerodrome. The METAR describes the weather observed at the time of the message, not at arrival. The WINTEM chart gives the wind and temperature at altitude, without the clouds.\n\n![An exercise NOTAM on a card. Each line is linked to its meaning: runway 09/27 closed, from 12 April to 23 April 2027, Monday to Friday from 0800 to 1200 UTC, estimated end.](/illustrations/en/ppl-fp-004.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.14",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Préparation du vol : AIP, NOTAM, terrains, espaces, météo",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/ppl-fp-004-v0.svg",
+      "alt": "Carte VAC fictive : altitude 460 ft, piste 09/27 de 1 200 m, seuil 27 décalé, circuit au sud à 1 000 ft ASFC",
+      "alt_en": "Fictitious VAC chart: elevation 460 ft, runway 09/27 of 1,200 m, displaced threshold 27, circuit to the south at 1,000 ft AGL",
+      "kind": "vac",
+      "params": {
+        "name": "LES AULNES",
+        "elev_ft": 460,
+        "freq": "A/A 123.500 MHz",
+        "runways": [
+          {
+            "qfu": "09/27",
+            "length_m": 1200,
+            "width_m": 30,
+            "surface": "revêtue",
+            "surface_en": "paved",
+            "lda": {
+              "09": 1200,
+              "27": 900
+            }
+          }
+        ],
+        "circuit": {
+          "rwy": "27",
+          "side": "S",
+          "height_ft": 1000
+        },
+        "notes": [
+          "Seuil 27 décalé de 300 m",
+          "Circuit au sud. B : entrée VFR",
+          "A : village, survol interdit"
+        ],
+        "notes_en": [
+          "Threshold 27 displaced by 300 m",
+          "Circuit south. B: VFR entry",
+          "A: village, do not overfly"
+        ],
+        "points": {
+          "A": [
+            62,
+            78
+          ],
+          "B": [
+            10,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-ppl-fp-004-v1.svg",
+      "alt": "Annexe : carte VAC fictive de l’aérodrome d’Aubremont",
+      "alt_en": "Appendix: fictitious VAC chart of Aubremont aerodrome",
+      "kind": "vac",
+      "params": {
+        "name": "AUBREMONT",
+        "elev_ft": 1150,
+        "freq": "A/A 118.500 MHz",
+        "runways": [
+          {
+            "qfu": "18/36",
+            "length_m": 900,
+            "width_m": 25,
+            "surface": "revêtue",
+            "surface_en": "paved"
+          }
+        ],
+        "circuit": {
+          "rwy": "36",
+          "side": "W",
+          "height_ft": 800
+        },
+        "notes": [
+          "Circuit à l’ouest pour les deux QFU",
+          "100LL : 0800-1100, 1300-1630 UTC (ETE : -1 HR)"
+        ],
+        "notes_en": [
+          "Circuit to the west for both QFU",
+          "100LL: 0800-1100, 1300-1630 UTC (SUM: -1 HR)"
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-ppl-fp-004-v2.svg",
+      "alt": "Annexe : carte VAC fictive de l’aérodrome de Chanterive",
+      "alt_en": "Appendix: fictitious VAC chart of Chanterive aerodrome",
+      "kind": "vac",
+      "params": {
+        "name": "CHANTERIVE",
+        "elev_ft": 320,
+        "freq": "A/A 119.700 MHz",
+        "runways": [
+          {
+            "qfu": "06/24",
+            "length_m": 850,
+            "width_m": 60,
+            "surface": "herbe",
+            "surface_en": "grass"
+          }
+        ],
+        "circuit": {
+          "rwy": "06",
+          "side": "NW",
+          "height_ft": 1000
+        },
+        "notes": [
+          "Circuit au nord-ouest pour les deux QFU"
+        ],
+        "notes_en": [
+          "Circuit to the north-west for both QFU"
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-ppl-fp-004-v3.svg",
+      "alt": "Annexe : carte VAC fictive de l’aérodrome de Valserre",
+      "alt_en": "Appendix: fictitious VAC chart of Valserre aerodrome",
+      "kind": "vac",
+      "params": {
+        "name": "VALSERRE",
+        "elev_ft": 740,
+        "freq": "A/A 122.900 MHz",
+        "runways": [
+          {
+            "qfu": "11/29",
+            "length_m": 980,
+            "width_m": 30,
+            "surface": "revêtue",
+            "surface_en": "paved"
+          }
+        ],
+        "circuit": {
+          "rwy": "29",
+          "side": "S",
+          "height_ft": 1000
+        },
+        "notes": [
+          "Seuil 29 décalé de 260 m",
+          "Pas de prolongement d’arrêt ni dégagé"
+        ],
+        "notes_en": [
+          "Threshold 29 displaced by 260 m",
+          "No stopway, no clearway"
+        ]
+      }
+    }
+  ]
+}

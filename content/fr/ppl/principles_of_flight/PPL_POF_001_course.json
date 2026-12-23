@@ -3,537 +3,686 @@
     "module_id": "PPL_POF_001",
     "program": "PPL",
     "subject": "Principles of Flight",
-    "chapter_title": "Portance, traînée et équilibre du vol",
-    "chapter_title_en": "Lift, drag and flight equilibrium",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: four forces and equilibrium; angle of attack and lift; example and drag.",
+    "chapter_title": "Lois de base et forces aérodynamiques",
+    "chapter_title_en": "Basic laws and aerodynamic forces",
+    "learning_objective": "Appliquer les lois de Newton et de Bernoulli au vol, distinguer incidence, assiette et pente, et prévoir l’effet de la vitesse, de la surface et de la masse volumique sur la portance.",
+    "learning_objective_en": "Apply Newton’s and Bernoulli’s laws to flight, tell angle of attack, pitch attitude and flight path angle apart, and predict how speed, wing area and air density affect lift.",
     "difficulty": "beginner",
     "prerequisites": [],
     "tags": [
       "principles_of_flight",
       "PPL"
     ],
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : quatre forces et équilibre; incidence et portance; exemple et traînée.",
-    "estimated_duration_minutes": 10,
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
+        "title": "FAA — PHAK, chapitre 4 : principes du vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      },
+      {
         "title": "FAA — PHAK, chapitre 5 : aérodynamique",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-pof-001.svg",
-      "alt": "En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée."
+      "alt": "Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.",
+      "alt_en": "Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.",
+      "title": "Les quatre forces en palier stabilisé",
+      "title_en": "The four forces in steady level flight",
+      "subtitle": "Vitesse constante, altitude constante : les forces s’annulent deux à deux.",
+      "subtitle_en": "Constant speed, constant altitude: the forces cancel out in pairs."
     },
     "exam_subject": "principles_of_flight",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 1
   },
   "concepts": [
     {
       "concept_id": "PPL_POF_001_C01",
-      "title": "Quatre forces et équilibre",
-      "title_en": "Four forces and equilibrium",
-      "content": "![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)\n\nLes quatre forces principales sont le poids, la portance, la traînée et la traction. En vol rectiligne horizontal stabilisé sans accélération, leur résultante est nulle : la portance équilibre approximativement le poids et la traction la traînée. Une force déséquilibrée provoque une accélération, qui peut modifier la vitesse ou la direction du mouvement.",
-      "content_en": "![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)\n\nThe four main forces are weight, lift, drag and thrust. In steady straight-and-level flight without acceleration, their resultant is zero: lift approximately balances weight and thrust balances drag. An unbalanced force causes acceleration, which can change speed or direction of motion.",
+      "title": "Unités, lois de Newton et masse volumique",
+      "title_en": "Units, Newton’s laws and air density",
+      "content": "![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)\n\nCes bases expliquent pourquoi l’avion garde sa vitesse en palier, ce qui le fait accélérer et pourquoi ses performances baissent par temps chaud.\n\n### Unités à maîtriser\n\n| Grandeur | Unités | Conversion |\n|---|---|---|\n| Vitesse | kt, km/h, m/s | 1 kt = 1,852 km/h ≈ 0,51 m/s |\n| Distance | NM, km | 1 NM = 1 852 m |\n| Altitude | ft, m | 1 ft ≈ 0,305 m |\n| Pression | hPa, Pa | 1 Pa = 1 N/m² ; 1 hPa = 100 Pa |\n| Force | N, daN | 1 daN = 10 N |\n| Puissance | W, kW | 1 kW = 1 000 W |\n\nEn calcul mental, la vitesse en m/s est proche de la moitié de la vitesse en kt. Exemple : 80 kt = 148 km/h ≈ 41 m/s.\n\n### Masse et poids\n\nLa **masse** (en kg) est la quantité de matière. Le **poids** est la force avec laquelle la Terre attire cette masse : poids = m × g, en newtons (N), avec g = 9,81 m/s². Une masse de 1 000 kg pèse donc 9 810 N. Confondre les deux fausse tous les calculs de portance.\n\n### Les trois lois de Newton\n\n- **Première loi (inertie)** : si la résultante des forces est nulle, la vitesse reste constante en valeur et en direction. En palier rectiligne stabilisé, la **portance** équilibre le **poids** et la **traction** équilibre la **traînée**, à 90 kt comme à 130 kt. Une montée ou une descente en ligne droite à vitesse constante obéit à la même loi : la résultante y est nulle aussi. Il faut une force pour commencer à monter, pas pour continuer.\n- **Deuxième loi** : F = m × a, avec F la résultante des forces (N), m la masse (kg) et a l’accélération (m/s²). Exemple : un avion de 1 200 kg a une traction de 3 000 N et une traînée de 2 640 N. F = 360 N, donc a = 360 ÷ 1 200 = 0,3 m/s².\n- **Troisième loi (action et réaction)** : si un corps en pousse un autre, celui-ci le repousse avec une force égale et opposée. L’aile pousse l’air vers le bas, l’air pousse l’aile vers le haut. L’hélice rejette l’air vers l’arrière, l’air la tire vers l’avant.\n\nPiège : portance et poids ne sont pas action et réaction. Ces deux forces s’appliquent au même avion ; elles s’équilibrent seulement s’il n’accélère pas verticalement.\n\n### La masse volumique de l’air\n\nLa **masse volumique** ρ est la masse d’air contenue dans 1 m³. En atmosphère standard au niveau de la mer (1 013,25 hPa, 15 °C), elle vaut 1,225 kg/m³. Elle diminue quand :\n\n- la pression baisse, car l’air se détend ;\n- la température monte, car l’air se dilate ;\n- l’humidité augmente, car la vapeur d’eau est plus légère que l’air sec qu’elle remplace.\n\nEn montée, la baisse de pression l’emporte sur le refroidissement : ρ diminue avec l’altitude.\n\n**À retenir**\n\n- Vitesse constante en palier : traction = traînée, quelle que soit la vitesse.\n- La réaction à la portance est la poussée de l’aile sur l’air, vers le bas.\n- L’air chaud, humide ou à basse pression est moins dense.",
+      "content_en": "![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)\n\nThese basics explain why an aeroplane keeps its speed in level flight, what makes it accelerate and why its performance drops in hot weather.\n\n### Units to master\n\n| Quantity | Units | Conversion |\n|---|---|---|\n| Speed | kt, km/h, m/s | 1 kt = 1.852 km/h ≈ 0.51 m/s |\n| Distance | NM, km | 1 NM = 1,852 m |\n| Altitude | ft, m | 1 ft ≈ 0.305 m |\n| Pressure | hPa, Pa | 1 Pa = 1 N/m²; 1 hPa = 100 Pa |\n| Force | N, daN | 1 daN = 10 N |\n| Power | W, kW | 1 kW = 1,000 W |\n\nAs a quick mental check, the speed in m/s is close to half the speed in kt. Example: 80 kt = 148 km/h ≈ 41 m/s.\n\n### Mass and weight\n\n**Mass** (in kg) is the quantity of matter. **Weight** is the force with which the Earth attracts that mass: weight = m × g, in newtons (N), with g = 9.81 m/s². A mass of 1,000 kg therefore weighs 9,810 N. Confusing the two spoils every lift calculation.\n\n### Newton’s three laws\n\n- **First law (inertia)**: if the resultant of the forces is zero, velocity stays constant in magnitude and direction. In steady straight and level flight, **lift** balances **weight** and **thrust** balances **drag**, at 90 kt as well as at 130 kt. A climb or a descent in a straight line at constant speed obeys the same law: the resultant is zero there too. A force is needed to start climbing, not to keep climbing.\n- **Second law**: F = m × a, where F is the resultant force (N), m the mass (kg) and a the acceleration (m/s²). Example: a 1,200 kg aeroplane has 3,000 N of thrust and 2,640 N of drag. F = 360 N, so a = 360 ÷ 1,200 = 0.3 m/s².\n- **Third law (action and reaction)**: if one body pushes another, the second pushes back with an equal and opposite force. The wing pushes the air down, the air pushes the wing up. The propeller throws air backwards, the air pulls it forwards.\n\nTrap: lift and weight are not action and reaction. Both forces act on the same aeroplane; they balance only if it is not accelerating vertically.\n\n### Air density\n\n**Density** ρ is the mass of air contained in 1 m³. In the standard atmosphere at sea level (1,013.25 hPa, 15 °C), it is 1.225 kg/m³. It decreases when:\n\n- pressure falls, because the air expands;\n- temperature rises, because warm air expands;\n- humidity increases, because water vapour is lighter than the dry air it replaces.\n\nIn a climb, the fall in pressure outweighs the cooling: ρ decreases with altitude.\n\n**Key points**\n\n- Constant speed in level flight: thrust = drag, whatever the speed.\n- The reaction to lift is the push of the wing on the air, downwards.\n- Warm, humid or low-pressure air is less dense.",
       "difficulty": "beginner",
       "tags": [
         "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Quatre forces et équilibre"
+      "syllabus_items": [
+        "POF.01"
+      ],
+      "learning_objective": "Unités, lois de Newton et masse volumique",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "title": "Incidence et portance",
-      "title_en": "Angle of attack and lift",
-      "content": "L'incidence est l'angle entre une référence de l'aile, souvent la corde, et le vent relatif. Elle n'est pas l'assiette de l'avion par rapport à l'horizon. La portance dépend notamment de la densité, de la vitesse, de la surface et du coefficient de portance lié au profil et à l'incidence. Augmenter l'incidence augmente généralement la portance jusqu'à une limite critique.",
-      "content_en": "Angle of attack is the angle between a wing reference, usually the chord, and the relative airflow. It is not the aircraft's pitch attitude relative to the horizon. Lift depends on density, speed, area and the lift coefficient associated with aerofoil shape and angle of attack. Increasing angle of attack generally increases lift up to a critical limit.",
+      "title": "Pressions, vitesses et incidence",
+      "title_en": "Pressures, airspeeds and angle of attack",
+      "content": "L’anémomètre, le carburateur et l’aile reposent sur la même loi : quand l’air accélère, sa pression statique baisse.\n\n### Continuité et Venturi\n\nUn **filet d’air** est le chemin suivi par une particule dans un écoulement régulier. À faible vitesse, l’air ne se comprime presque pas : le même débit traverse chaque section d’un tube, donc section × vitesse reste constant. C’est l’**équation de continuité**. Section divisée par 2, vitesse multipliée par 2. Des filets qui se resserrent signalent donc une accélération.\n\n### Le théorème de Bernoulli\n\n- **Pression statique** : pression de l’air ambiant, exercée dans toutes les directions. Elle est captée par la **prise statique**, un petit orifice sur le côté du fuselage.\n- **Pression dynamique** : q = ½ × ρ × V², due au mouvement (ρ en kg/m³, V en m/s, q en N/m²).\n- **Pression totale** : statique + dynamique ; c’est celle que reçoit le tube de Pitot.\n\nSans frottement, la pression totale reste la même tout le long d’un filet d’air, car l’énergie se conserve. Au col d’un **tube de Venturi**, la vitesse augmente, la part dynamique aussi, donc la pression statique diminue. Piège : l’air n’est pas « comprimé » dans le rétrécissement.\n\nExemple : pression statique 980 hPa, vitesse 50 m/s, ρ = 1,225 kg/m³. q = ½ × 1,225 × 50² = 1 531 N/m², soit 15 hPa ; la pression totale vaut 995 hPa. À vitesse double, q est multipliée par 4 (61 hPa) : la pression totale atteint 980 + 61 = 1 041 hPa.\n\n### Vitesse indiquée et vitesse propre\n\nL’anémomètre mesure q, c’est-à-dire la pression totale moins la pression statique, et la convertit en vitesse comme si ρ valait 1,225 kg/m³. Il donne la **vitesse indiquée** (Vi, IAS). La **vitesse propre** (Vp, TAS) est la vitesse réelle de l’avion dans l’air. Au niveau de la mer en atmosphère standard, les deux sont égales. Plus haut, ou dans un air plus chaud, ρ est plus faible : pour garder le même q, donc la même Vi, l’avion doit aller plus vite. L’écart est d’environ 2 % par 1 000 ft : à 5 000 ft, 100 kt indiqués correspondent à environ 110 kt de Vp.\n\n### Incidence, assiette, pente\n\nLe **vent relatif** est l’écoulement que reçoit l’avion : parallèle à sa trajectoire dans l’air, de sens opposé. La **corde** est la droite qui joint le bord d’attaque au bord de fuite de l’aile.\n\n| Angle | Mesuré entre |\n|---|---|\n| **Incidence** (angle of attack) | la corde et le vent relatif |\n| **Assiette** (pitch attitude) | l’axe longitudinal et l’horizontale |\n| **Pente** (flight path angle) | la trajectoire et l’horizontale |\n\nEn négligeant le calage de l’aile (l’angle fixe entre la corde et l’axe longitudinal), assiette = pente + incidence, la pente étant négative en descente.\n\n- Montée : pente +5°, assiette +9°, incidence 4°.\n- Descente : pente −8°, assiette −3°, incidence 5°. Le nez est bas, et pourtant l’incidence est plus forte qu’en montée.\n\n**À retenir**\n\n- L’air accélère : la pression statique baisse, la pression totale ne change pas.\n- À Vi constante, la Vp augmente avec l’altitude et avec la température.\n- L’incidence se mesure par rapport au vent relatif, pas par rapport à l’horizon.",
+      "content_en": "The airspeed indicator, the carburettor and the wing all rely on the same law: when air speeds up, its static pressure falls.\n\n### Continuity and the venturi\n\nA **streamline** is the path followed by a particle in a steady flow. At low speed, air is hardly compressed at all: the same flow passes through every section of a tube, so section × speed stays constant. This is the **continuity equation**. Section divided by 2, speed multiplied by 2. Streamlines that crowd together therefore indicate an acceleration.\n\n### Bernoulli’s theorem\n\n- **Static pressure**: pressure of the ambient air, acting in all directions. It is picked up by the **static port**, a small hole in the side of the fuselage.\n- **Dynamic pressure**: q = ½ × ρ × V², due to motion (ρ in kg/m³, V in m/s, q in N/m²).\n- **Total pressure**: static + dynamic; it is what the pitot tube receives.\n\nWithout friction, total pressure stays the same all along a streamline, because energy is conserved. At the throat of a **venturi tube**, speed increases, and so does the dynamic share, so static pressure decreases. Trap: the air is not “compressed” in the narrow section.\n\nExample: static pressure 980 hPa, speed 50 m/s, ρ = 1.225 kg/m³. q = ½ × 1.225 × 50² = 1,531 N/m², or 15 hPa; total pressure is 995 hPa. At double the speed, q is multiplied by 4 (61 hPa): total pressure reaches 980 + 61 = 1,041 hPa.\n\n### Indicated and true airspeed\n\nThe airspeed indicator measures q, that is, total pressure minus static pressure, and converts it into a speed as if ρ were 1.225 kg/m³. It gives the **indicated airspeed** (IAS). The **true airspeed** (TAS) is the actual speed of the aeroplane through the air. At sea level in the standard atmosphere, the two are equal. Higher up, or in warmer air, ρ is lower: to keep the same q, hence the same IAS, the aeroplane must fly faster. The difference is about 2% per 1,000 ft: at 5,000 ft, 100 kt indicated corresponds to about 110 kt TAS.\n\n### Angle of attack, pitch attitude, flight path angle\n\nThe **relative airflow** is the flow that meets the aeroplane: parallel to its path through the air, in the opposite direction. The **chord line** is the straight line joining the leading edge to the trailing edge of the wing.\n\n| Angle | Measured between |\n|---|---|\n| **Angle of attack** | the chord line and the relative airflow |\n| **Pitch attitude** | the longitudinal axis and the horizontal |\n| **Flight path angle** | the flight path and the horizontal |\n\nIgnoring the wing setting angle (the fixed angle between the chord line and the longitudinal axis), pitch attitude = flight path angle + angle of attack, the flight path angle being negative in a descent.\n\n- Climb: flight path +5°, attitude +9°, angle of attack 4°.\n- Descent: flight path −8°, attitude −3°, angle of attack 5°. The nose is low, yet the angle of attack is greater than in the climb.\n\n**Key points**\n\n- Air speeds up: static pressure falls, total pressure does not change.\n- At constant IAS, TAS increases with altitude and with temperature.\n- Angle of attack is measured against the relative airflow, not against the horizon.",
       "difficulty": "beginner",
       "tags": [
         "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Incidence et portance"
+      "syllabus_items": [
+        "POF.01",
+        "POF.02"
+      ],
+      "learning_objective": "Pressions, vitesses et incidence",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS ; Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "title": "Exemple et traînée",
-      "title_en": "Example and drag",
-      "content": "À faible vitesse en palier, il faut généralement une incidence plus élevée pour soutenir le même poids. La traînée induite augmente alors ; à grande vitesse, la traînée parasite devient importante. Tirer davantage ne crée pas une réserve illimitée de portance. Comprendre cette relation aide à distinguer gestion de vitesse, puissance et trajectoire.",
-      "content_en": "At low speed in level flight, a higher angle of attack is generally needed to support the same weight. Induced drag then increases; at high speed, parasite drag becomes important. Pulling farther back does not create an unlimited supply of lift. This relationship helps distinguish management of speed, power and flight path.",
+      "title": "La résultante aérodynamique : portance et traînée",
+      "title_en": "The aerodynamic resultant: lift and drag",
+      "content": "Le pilote règle la portance avec deux moyens : la vitesse et l’incidence. Savoir ce que chacun apporte évite les corrections à contresens.\n\n### D’où vient la portance\n\nL’extrados (dessus de l’aile) oblige l’air à suivre une trajectoire courbe. Pour que l’air tourne ainsi, la pression doit être plus basse contre l’aile que loin d’elle. Attiré par cette zone de basse pression, l’air accélère et les filets se resserrent : masse et énergie se conservent. Sous l’intrados (dessous), l’air est ralenti et la pression est un peu plus forte. L’écart de pression pousse l’aile vers le haut, et l’air repart dévié vers le bas.\n\nIdée fausse : l’air de l’extrados accélérerait pour « rattraper » celui de l’intrados au bord de fuite. Aucune loi ne l’impose, et les mesures montrent qu’il arrive le premier.\n\n### Deux composantes\n\nLa **résultante aérodynamique** est la somme des forces de pression et de frottement sur l’avion. Elle se décompose par rapport au vent relatif :\n\n- la **portance** (Rz, lift) est perpendiculaire au vent relatif ;\n- la **traînée** (Rx, drag) est parallèle au vent relatif et s’oppose au mouvement.\n\nLa référence n’est ni l’aile, ni le fuselage, ni l’horizon. En montée, la portance penche un peu vers l’arrière ; en descente, vers l’avant. En descente, la traînée suit la trajectoire à contresens : vers l’arrière et vers le haut.\n\n### Ce qui fait varier la portance\n\nÀ incidence constante, la portance est proportionnelle à ρ × V² × S, où V est la vitesse propre et S la surface de l’aile.\n\n| Changement | Portance |\n|---|---|\n| V multipliée par 2 | multipliée par 4 |\n| V augmentée de 20 % | multipliée par 1,44 |\n| S augmentée de 10 % | augmentée de 10 % |\n| ρ diminuée de 10 % | diminuée de 10 % |\n\nExemple : une aile de 15 m² porte 9 000 N. Avec 18 m² et une masse volumique inférieure de 5 %, à la même vitesse et à la même incidence : 9 000 × (18 ÷ 15) × 0,95 = 10 260 N.\n\nLa portance augmente aussi avec l’incidence, jusqu’à l’incidence critique. En palier, elle doit rester égale au poids : si l’avion ralentit, le pilote augmente l’incidence ; s’il accélère, il la réduit.\n\n**À retenir**\n\n- Portance perpendiculaire et traînée parallèle au vent relatif.\n- La portance varie comme le carré de la vitesse.\n- En palier, moins de vitesse demande plus d’incidence.",
+      "content_en": "The pilot controls lift in two ways: speed and angle of attack. Knowing what each one brings avoids corrections in the wrong direction.\n\n### Where lift comes from\n\nThe upper surface of the wing forces the air to follow a curved path. For the air to turn this way, pressure must be lower next to the wing than far from it. Drawn towards this low-pressure area, the air speeds up and the streamlines crowd together: mass and energy are conserved. Under the lower surface, the air is slowed and pressure is slightly higher. The pressure difference pushes the wing up, and the air leaves deflected downwards.\n\nFalse idea: air over the upper surface speeds up to “catch up” with the air below at the trailing edge. No law requires it, and measurements show that it arrives first.\n\n### Two components\n\nThe **aerodynamic resultant** is the sum of the pressure and friction forces on the aeroplane. It is resolved relative to the relative airflow:\n\n- **lift** (L) is perpendicular to the relative airflow;\n- **drag** (D) is parallel to the relative airflow and opposes the motion.\n\nThe reference is neither the wing, nor the fuselage, nor the horizon. In a climb, lift leans slightly backwards; in a descent, forwards. In a descent, drag acts back along the flight path: backwards and upwards.\n\n### What makes lift change\n\nAt constant angle of attack, lift is proportional to ρ × V² × S, where V is the true airspeed and S the wing area.\n\n| Change | Lift |\n|---|---|\n| V multiplied by 2 | multiplied by 4 |\n| V increased by 20% | multiplied by 1.44 |\n| S increased by 10% | increased by 10% |\n| ρ reduced by 10% | reduced by 10% |\n\nExample: a 15 m² wing carries 9,000 N. With 18 m² and an air density 5% lower, at the same speed and the same angle of attack: 9,000 × (18 ÷ 15) × 0.95 = 10,260 N.\n\nLift also increases with angle of attack, up to the critical angle. In level flight it must stay equal to weight: if the aeroplane slows down, the pilot increases the angle of attack; if it speeds up, the pilot reduces it.\n\n**Key points**\n\n- Lift is perpendicular and drag parallel to the relative airflow.\n- Lift varies with the square of speed.\n- In level flight, less speed requires more angle of attack.",
       "difficulty": "beginner",
       "tags": [
         "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Exemple et traînée"
+      "syllabus_items": [
+        "POF.02"
+      ],
+      "learning_objective": "La résultante aérodynamique : portance et traînée",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_POF_001_C01",
-      "concept_title": "Quatre forces et équilibre",
+      "concept_title": "Unités, lois de Newton et masse volumique",
       "level": 1,
-      "question": "En palier rectiligne stabilisé, la résultante des forces est…",
-      "question_en": "In steady straight-and-level flight, the resultant force is…",
+      "question": "Un avion de 900 kg vole en palier rectiligne stabilisé à 90 kt. En prenant g = 9,81 m/s², sa portance et sa vitesse valent environ :",
+      "question_en": "A 900 kg aeroplane flies straight and level at a steady 90 kt. Taking g = 9.81 m/s², its lift and its speed are approximately:",
       "options": [
-        "Nulle",
-        "Toujours vers le haut",
-        "Toujours vers l'avant",
-        "Égale à la masse en kg"
+        "900 N et 46 m/s",
+        "8 830 N et 46 m/s",
+        "900 N et 167 m/s",
+        "8 830 N et 167 m/s"
       ],
-      "correct_answer": "Nulle",
-      "explanation": "L'absence d'accélération correspond à un équilibre des forces.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "No acceleration corresponds to balanced forces.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "options_en": [
+        "900 N and 46 m/s",
+        "8,830 N and 46 m/s",
+        "900 N and 167 m/s",
+        "8,830 N and 167 m/s"
+      ],
+      "correct_answer": "8 830 N et 46 m/s",
+      "explanation": "En palier stabilisé, la portance équilibre le poids : 900 × 9,81 ≈ 8 830 N. La vitesse vaut 90 × 1,852 = 167 km/h, soit 167 ÷ 3,6 ≈ 46 m/s. Retenir 900 N revient à prendre la masse en kilogrammes pour un poids en newtons ; retenir 167 oublie de passer des km/h aux m/s.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "In steady level flight, lift balances weight: 900 × 9.81 ≈ 8,830 N. Speed is 90 × 1.852 = 167 km/h, or 167 ÷ 3.6 ≈ 46 m/s. Choosing 900 N means taking the mass in kilograms for a weight in newtons; choosing 167 forgets to convert km/h into m/s.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
         "principles_of_flight",
         "PPL",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "options_en": [
-        "Zero",
-        "Always upward",
-        "Always forward",
-        "Equal to mass in kg"
-      ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.01",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "concept_title": "Incidence et portance",
+      "concept_title": "Pressions, vitesses et incidence",
       "level": 1,
-      "question": "L'incidence est-elle identique à l'assiette ?",
-      "question_en": "Is angle of attack identical to pitch attitude?",
+      "question": "De l’air traverse un tube de Venturi à faible vitesse et sans frottement. Au col, par rapport à l’entrée :",
+      "question_en": "Air flows through a venturi tube at low speed and without friction. At the throat, compared with the inlet:",
       "options": [
-        "Oui",
-        "Oui en virage",
-        "Oui au sol",
-        "Non"
+        "la pression statique est plus basse, la pression totale l’est aussi",
+        "la pression statique est plus haute, la pression totale est la même",
+        "la pression statique est plus haute, la pression totale l’est aussi",
+        "la pression statique est plus basse, la pression totale est la même"
       ],
-      "correct_answer": "Non",
-      "explanation": "L'incidence se mesure par rapport au vent relatif, l'assiette par rapport à l'horizon.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "Angle of attack is measured against relative airflow; pitch attitude is measured against the horizon.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "options_en": [
+        "static pressure is lower, and so is total pressure",
+        "static pressure is higher, total pressure is the same",
+        "static pressure is higher, and so is total pressure",
+        "static pressure is lower, total pressure is the same"
+      ],
+      "correct_answer": "la pression statique est plus basse, la pression totale est la même",
+      "explanation": "Le même débit passe dans une section plus petite : l’air accélère au col et sa pression dynamique augmente. L’énergie se conserve, donc la pression totale ne change pas et c’est la pression statique qui baisse. Imaginer l’air « comprimé » par le rétrécissement conduit à l’erreur inverse ; une baisse de la pression totale supposerait des pertes par frottement.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "The same flow passes through a smaller section: the air speeds up at the throat and its dynamic pressure rises. Energy is conserved, so total pressure does not change and it is static pressure that falls. Imagining the air “compressed” by the narrow section leads to the opposite mistake; a drop in total pressure would require friction losses.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
         "principles_of_flight",
         "PPL",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "options_en": [
-        "Yes",
-        "Yes, in a turn",
-        "Yes, on the ground",
-        "No"
+      "syllabus_item": "POF.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
       ],
       "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "concept_title": "Exemple et traînée",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
       "level": 1,
-      "question": "À faible vitesse en palier, l'incidence doit généralement…",
-      "question_en": "At low speed in level flight, angle of attack generally has to…",
+      "question": "Par définition, la portance est la composante de la résultante aérodynamique perpendiculaire :",
+      "question_en": "By definition, lift is the component of the aerodynamic resultant that is perpendicular to:",
       "options": [
-        "Disparaître",
-        "Rester obligatoirement identique",
-        "Augmenter",
-        "Devenir toujours nulle"
+        "au vent relatif",
+        "à l’horizontale",
+        "à l’axe longitudinal",
+        "à la corde de profil"
       ],
-      "correct_answer": "Augmenter",
-      "explanation": "Une incidence plus élevée compense la moindre vitesse jusqu'aux limites aérodynamiques.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "A higher angle of attack compensates for reduced speed up to the aerodynamic limits.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "options_en": [
+        "the relative airflow",
+        "the horizontal",
+        "the longitudinal axis",
+        "the chord line"
+      ],
+      "correct_answer": "au vent relatif",
+      "explanation": "La portance et la traînée sont définies par rapport au vent relatif : la première lui est perpendiculaire, la seconde parallèle. Une force perpendiculaire à l’horizontale serait verticale, ce qui n’est le cas de la portance qu’en palier rectiligne. La corde et l’axe longitudinal servent à mesurer l’incidence et l’assiette, pas à décomposer la résultante.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Lift and drag are defined relative to the relative airflow: the first is perpendicular to it, the second parallel. A force perpendicular to the horizontal would be vertical, which is the case for lift only in straight and level flight. The chord line and the longitudinal axis are used to measure angle of attack and attitude, not to resolve the resultant.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
         "principles_of_flight",
         "PPL",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "options_en": [
-        "Disappear",
-        "Necessarily remain unchanged",
-        "Increase",
-        "Always become zero"
-      ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C01",
-      "concept_title": "Quatre forces et équilibre",
+      "concept_title": "Unités, lois de Newton et masse volumique",
       "level": 2,
-      "question": "En vol rectiligne horizontal stabilisé dans le modèle simplifié de la leçon, quelle force équilibre la traînée ?",
-      "question_en": "In the lesson's simplified model of steady straight-and-level flight, which force balances drag?",
+      "question": "Un avion vole en palier rectiligne à 100 kt constants, puis au même niveau à 130 kt constants. Par rapport à la traînée, la traction est :",
+      "question_en": "An aeroplane flies straight and level at a constant 100 kt, then at the same level at a constant 130 kt. Compared with drag, thrust is:",
       "options": [
-        "Une force centrifuge indépendante",
-        "La traction",
-        "Le poids",
-        "La seule composante verticale de la portance"
+        "égale dans le premier cas, supérieure dans le second",
+        "égale dans les deux cas",
+        "supérieure dans le premier cas, égale dans le second",
+        "supérieure dans les deux cas"
       ],
-      "correct_answer": "La traction",
-      "explanation": "Sans accélération dans ce modèle, la traction équilibre la traînée et la portance équilibre approximativement le poids. Un déséquilibre produit une accélération.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "Without acceleration in this model, thrust balances drag and lift approximately balances weight. An imbalance produces acceleration.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "options_en": [
+        "equal in the first case, greater in the second",
+        "equal in both cases",
+        "greater in the first case, equal in the second",
+        "greater in both cases"
+      ],
+      "correct_answer": "égale dans les deux cas",
+      "explanation": "À vitesse constante, l’accélération est nulle : les forces qui s’exercent le long de la trajectoire s’équilibrent, donc traction = traînée. La traînée n’a pas la même valeur aux deux vitesses, mais la traction s’y ajuste. Un excès de traction n’existe que pendant l’accélération de 100 à 130 kt ; croire qu’il en faut un en permanence pour avancer oublie l’inertie.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "At constant speed, acceleration is zero: the forces acting along the flight path balance, so thrust = drag. Drag does not have the same value at both speeds, but thrust is adjusted to it. Excess thrust exists only while accelerating from 100 to 130 kt; believing that it is needed permanently to keep moving ignores inertia.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
         "principles_of_flight",
         "PPL",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "options_en": [
-        "An independent centrifugal force",
-        "Thrust",
-        "Weight",
-        "Only the vertical component of lift"
-      ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.01",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "concept_title": "Exemple et traînée",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
       "level": 2,
-      "question": "À masse constante, réduire la vitesse tout en maintenant le palier demande généralement quoi avant le décrochage ?",
-      "question_en": "At constant mass, what is generally required when reducing speed while maintaining level flight before the stall?",
+      "question": "À incidence et altitude constantes, la vitesse propre d’un avion passe de 80 kt à 120 kt. Sa portance est multipliée par environ :",
+      "question_en": "At constant angle of attack and altitude, an aeroplane’s true airspeed goes from 80 kt to 120 kt. Its lift is multiplied by about:",
       "options": [
-        "Une incidence plus élevée, avec davantage de traînée induite",
-        "Une incidence systématiquement nulle",
-        "La disparition de la portance",
-        "Une diminution illimitée de la traînée induite"
+        "1,50",
+        "3,38",
+        "2,25",
+        "1,22"
       ],
-      "correct_answer": "Une incidence plus élevée, avec davantage de traînée induite",
-      "explanation": "À plus faible vitesse, le coefficient de portance nécessaire augmente pour soutenir le même poids. L'incidence et la traînée induite augmentent généralement, jusqu'aux limites aérodynamiques.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "At lower speed, a higher lift coefficient is required to support the same weight. Angle of attack and induced drag generally increase, up to the aerodynamic limits.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "options_en": [
+        "1.50",
+        "3.38",
+        "2.25",
+        "1.22"
+      ],
+      "correct_answer": "2,25",
+      "explanation": "La portance varie comme le carré de la vitesse : (120 ÷ 80)² = 1,5² = 2,25. Le rapport simple des vitesses, 1,50, oublie le carré. Prendre la racine carrée de ce rapport donne 1,22 et le cube donne 3,38 : la racine sert pour la vitesse de décrochage, le cube pour la puissance, pas pour la portance.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Lift varies with the square of speed: (120 ÷ 80)² = 1.5² = 2.25. The simple speed ratio, 1.50, forgets the square. Taking the square root of that ratio gives 1.22 and the cube gives 3.38: the root is used for stalling speed, the cube for power, not for lift.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
         "principles_of_flight",
         "PPL",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "options_en": [
-        "A higher angle of attack with more induced drag",
-        "Always zero angle of attack",
-        "The disappearance of lift",
-        "An unlimited reduction in induced drag"
-      ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "check": {
+        "expr": "(120/80)**2",
+        "value": 2.25,
+        "tol": 0.05
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C01",
-      "concept_title": "Quatre forces et équilibre",
+      "concept_title": "Unités, lois de Newton et masse volumique",
       "level": 2,
-      "question": "Vrai ou faux ? Une force résultante non nulle produit une accélération.",
-      "question_en": "True or false? A non-zero resultant force produces acceleration.",
+      "question": "Un avion est en montée stabilisée : sa vitesse, sa pente et son cap ne varient pas. La résultante des forces qui s’exercent sur lui est :",
+      "question_en": "An aeroplane is in a steady climb: its speed, climb angle and heading do not vary. The resultant of the forces acting on it is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "dirigée vers l’avant, car la traction dépasse la traînée",
+        "nulle, car la portance est à tout instant égale au poids",
+        "nulle, car l’avion n’accélère dans aucune direction",
+        "dirigée vers le haut, car l’avion gagne de l’altitude"
       ],
       "options_en": [
-        "True",
-        "False"
+        "forwards, because thrust exceeds drag during the climb",
+        "zero, because lift is equal to weight at every moment",
+        "zero, because the aeroplane is not accelerating at all",
+        "upwards, because the aeroplane keeps gaining altitude"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes quatre forces principales sont le poids, la portance, la traînée et la traction. En vol rectiligne horizontal stabilisé sans accélération, leur résultante est nulle : la portance équilibre approximativement le poids et la traction la traînée. Une force déséquilibrée provoque une accélération, qui peut modifier la vitesse ou la direction du mouvement.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe four main forces are weight, lift, drag and thrust. In steady straight-and-level flight without acceleration, their resultant is zero: lift approximately balances weight and thrust balances drag. An unbalanced force causes acceleration, which can change speed or direction of motion.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "nulle, car l’avion n’accélère dans aucune direction",
+      "explanation": "D’après la première loi de Newton, une vitesse constante en valeur et en direction signifie que les forces se compensent : leur résultante est nulle, en montée comme en palier. Ce n’est pas parce que la portance égale le poids : en montée, elle lui est un peu inférieure, et la traction, qui dépasse la traînée, porte le reste. L’erreur fréquente est de croire qu’il faut une force vers le haut pour continuer à monter : elle ne sert qu’à commencer.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "By Newton’s first law, a velocity constant in magnitude and direction means that the forces cancel out: their resultant is zero, in a climb as in level flight. This is not because lift equals weight: in a climb it is slightly less, and thrust, which exceeds drag, carries the rest. The common mistake is to think that an upward force is needed to keep climbing: it is needed only to start.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.01",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C01",
-      "concept_title": "Quatre forces et équilibre",
+      "concept_title": "Unités, lois de Newton et masse volumique",
       "level": 2,
-      "question": "Vrai ou faux ? Une accélération ne peut changer que la vitesse, jamais la direction.",
-      "question_en": "True or false? Acceleration can change only speed, never direction.",
+      "question": "D’après la troisième loi de Newton, la réaction à la portance exercée par l’air sur l’aile est :",
+      "question_en": "According to Newton’s third law, the reaction to the lift exerted by the air on the wing is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la force vers le bas exercée par l’aile sur l’air",
+        "la force vers l’arrière exercée par l’air sur l’aile",
+        "la force vers le bas exercée par la Terre sur l’avion",
+        "la force vers l’arrière exercée par l’hélice sur l’air"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the downward force exerted by the wing on the air",
+        "the rearward force exerted by the air on the wing",
+        "the downward force exerted by the Earth on the aeroplane",
+        "the rearward force exerted by the propeller on the air"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes quatre forces principales sont le poids, la portance, la traînée et la traction. En vol rectiligne horizontal stabilisé sans accélération, leur résultante est nulle : la portance équilibre approximativement le poids et la traction la traînée. Une force déséquilibrée provoque une accélération, qui peut modifier la vitesse ou la direction du mouvement.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe four main forces are weight, lift, drag and thrust. In steady straight-and-level flight without acceleration, their resultant is zero: lift approximately balances weight and thrust balances drag. An unbalanced force causes acceleration, which can change speed or direction of motion.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "la force vers le bas exercée par l’aile sur l’air",
+      "explanation": "L’action et la réaction s’exercent entre les deux mêmes corps, en sens inverse : l’air pousse l’aile vers le haut, l’aile pousse l’air vers le bas. Le poids, exercé par la Terre, équilibre la portance en palier mais n’en est pas la réaction, car les deux forces s’appliquent au même corps. La traînée est une autre force exercée par l’air sur l’aile, et la poussée de l’hélice sur l’air est la réaction à la traction.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Action and reaction act between the same two bodies, in opposite directions: the air pushes the wing up, the wing pushes the air down. Weight, exerted by the Earth, balances lift in level flight but is not its reaction, because both forces act on the same body. Drag is another force exerted by the air on the wing, and the push of the propeller on the air is the reaction to thrust.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
       ],
       "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C01",
-      "concept_title": "Quatre forces et équilibre",
-      "level": 2,
-      "question": "Vrai ou faux ? Le poids est une des quatre forces du modèle.",
-      "question_en": "True or false? Weight is one of the model's four forces.",
+      "concept_title": "Unités, lois de Newton et masse volumique",
+      "level": 3,
+      "question": "En palier, un avion de 1 250 kg (poids 12 260 N) reçoit une traction de 3 200 N alors que sa traînée est de 2 200 N. Son accélération est proche de :",
+      "question_en": "In level flight, a 1,250 kg aeroplane (weight 12,260 N) receives 3,200 N of thrust while its drag is 2,200 N. Its acceleration is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "2,6 m/s²",
+        "0,8 m/s²",
+        "0,08 m/s²",
+        "4,3 m/s²"
       ],
       "options_en": [
-        "True",
-        "False"
+        "2.6 m/s²",
+        "0.8 m/s²",
+        "0.08 m/s²",
+        "4.3 m/s²"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes quatre forces principales sont le poids, la portance, la traînée et la traction. En vol rectiligne horizontal stabilisé sans accélération, leur résultante est nulle : la portance équilibre approximativement le poids et la traction la traînée. Une force déséquilibrée provoque une accélération, qui peut modifier la vitesse ou la direction du mouvement.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe four main forces are weight, lift, drag and thrust. In steady straight-and-level flight without acceleration, their resultant is zero: lift approximately balances weight and thrust balances drag. An unbalanced force causes acceleration, which can change speed or direction of motion.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "0,8 m/s²",
+      "explanation": "Résultante le long de la trajectoire : 3 200 − 2 200 = 1 000 N. a = F ÷ m = 1 000 ÷ 1 250 = 0,8 m/s². Oublier la traînée donne 2,6 m/s² ; l’ajouter à la traction au lieu de la retrancher donne 4,3 m/s² ; diviser par le poids en newtons au lieu de la masse en kilogrammes donne 0,08 m/s².\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Resultant along the flight path: 3,200 − 2,200 = 1,000 N. a = F ÷ m = 1,000 ÷ 1,250 = 0.8 m/s². Forgetting drag gives 2.6 m/s²; adding it to thrust instead of subtracting it gives 4.3 m/s²; dividing by the weight in newtons instead of the mass in kilograms gives 0.08 m/s².\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.01",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      ],
+      "check": {
+        "expr": "(3200-2200)/1250",
+        "value": 0.8,
+        "tol": 0.02
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "concept_title": "Incidence et portance",
-      "level": 2,
-      "question": "Vrai ou faux ? L'incidence est définie uniquement par rapport à l'horizon.",
-      "question_en": "True or false? Angle of attack is defined only relative to the horizon.",
+      "concept_title": "Pressions, vitesses et incidence",
+      "level": 3,
+      "question": "En palier, la prise statique d’un avion mesure 950 hPa et son tube de Pitot 960 hPa. Si la vitesse double à la même altitude, le tube de Pitot mesure :",
+      "question_en": "In level flight, an aeroplane’s static port senses 950 hPa and its pitot tube 960 hPa. If speed doubles at the same altitude, the pitot tube senses:",
       "options": [
-        "Vrai",
-        "Faux"
+        "990 hPa",
+        "970 hPa",
+        "980 hPa",
+        "1 000 hPa"
       ],
       "options_en": [
-        "True",
-        "False"
+        "990 hPa",
+        "970 hPa",
+        "980 hPa",
+        "1,000 hPa"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'incidence est l'angle entre une référence de l'aile, souvent la corde, et le vent relatif. Elle n'est pas l'assiette de l'avion par rapport à l'horizon. La portance dépend notamment de la densité, de la vitesse, de la surface et du coefficient de portance lié au profil et à l'incidence. Augmenter l'incidence augmente généralement la portance jusqu'à une limite critique.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is false.\n\nAngle of attack is the angle between a wing reference, usually the chord, and the relative airflow. It is not the aircraft's pitch attitude relative to the horizon. Lift depends on density, speed, area and the lift coefficient associated with aerofoil shape and angle of attack. Increasing angle of attack generally increases lift up to a critical limit.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "990 hPa",
+      "explanation": "Pression dynamique de départ : 960 − 950 = 10 hPa. Elle varie comme le carré de la vitesse : 10 × 4 = 40 hPa. La pression statique ne change pas, donc la pression totale devient 950 + 40 = 990 hPa. Doubler simplement la pression dynamique donne 970 hPa ; ajouter à la statique la seule augmentation de 30 hPa donne 980 hPa ; ajouter 40 hPa à l’ancienne pression totale donne 1 000 hPa.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Initial dynamic pressure: 960 − 950 = 10 hPa. It varies with the square of speed: 10 × 4 = 40 hPa. Static pressure does not change, so total pressure becomes 950 + 40 = 990 hPa. Merely doubling the dynamic pressure gives 970 hPa; adding only the 30 hPa increase to the static pressure gives 980 hPa; adding 40 hPa to the old total pressure gives 1,000 hPa.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.01",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "950+(960-950)*2**2",
+        "value": 990,
+        "tol": 1
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "concept_title": "Incidence et portance",
+      "concept_title": "Pressions, vitesses et incidence",
       "level": 2,
-      "question": "Vrai ou faux ? La densité de l'air intervient dans la portance.",
-      "question_en": "True or false? Air density affects lift.",
+      "question": "Un avion monte à vitesse indiquée constante en atmosphère standard. Sa vitesse propre :",
+      "question_en": "An aeroplane climbs at constant indicated airspeed in the standard atmosphere. Its true airspeed:",
       "options": [
-        "Vrai",
-        "Faux"
+        "diminue, car la température de l’air diminue",
+        "augmente, car la pression dynamique augmente",
+        "reste constante, car la pression dynamique est constante",
+        "augmente, car la masse volumique de l’air diminue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "decreases, because air temperature decreases",
+        "increases, because dynamic pressure increases",
+        "stays constant, because dynamic pressure is constant",
+        "increases, because air density decreases"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'incidence est l'angle entre une référence de l'aile, souvent la corde, et le vent relatif. Elle n'est pas l'assiette de l'avion par rapport à l'horizon. La portance dépend notamment de la densité, de la vitesse, de la surface et du coefficient de portance lié au profil et à l'incidence. Augmenter l'incidence augmente généralement la portance jusqu'à une limite critique.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is true.\n\nAngle of attack is the angle between a wing reference, usually the chord, and the relative airflow. It is not the aircraft's pitch attitude relative to the horizon. Lift depends on density, speed, area and the lift coefficient associated with aerofoil shape and angle of attack. Increasing angle of attack generally increases lift up to a critical limit.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "augmente, car la masse volumique de l’air diminue",
+      "explanation": "À vitesse indiquée constante, la pression dynamique ½ × ρ × V² est constante ; comme ρ diminue en montée, V doit augmenter, d’environ 2 % par 1 000 ft. La pression dynamique, elle, n’augmente pas, sinon l’anémomètre indiquerait davantage. À pression égale, un air plus froid est plus dense, mais en montée la baisse de pression l’emporte sur le refroidissement. Croire la vitesse propre constante confond la lecture de l’anémomètre avec la vitesse réelle dans l’air.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "At constant indicated airspeed, dynamic pressure ½ × ρ × V² is constant; as ρ decreases in the climb, V must increase, by about 2% per 1,000 ft. Dynamic pressure itself does not increase, otherwise the airspeed indicator would read more. At the same pressure, colder air is denser, but in a climb the fall in pressure outweighs the cooling. Believing true airspeed to be constant confuses the instrument reading with the actual speed through the air.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       ],
       "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Lois et définitions : unités, Newton, Bernoulli, Venturi, pressions, masse volumique, IAS et TAS",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "concept_title": "Incidence et portance",
-      "level": 2,
-      "question": "Vrai ou faux ? La surface alaire intervient aussi dans la portance.",
-      "question_en": "True or false? Wing area also affects lift.",
+      "concept_title": "Pressions, vitesses et incidence",
+      "level": 1,
+      "question": "L’incidence d’une aile est l’angle compris entre :",
+      "question_en": "The angle of attack of a wing is the angle between:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la trajectoire et l’horizontale",
+        "l’axe longitudinal et l’horizontale",
+        "la corde de profil et le vent relatif",
+        "l’axe longitudinal et le vent relatif"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the flight path and the horizontal",
+        "the longitudinal axis and the horizontal",
+        "the chord line and the relative airflow",
+        "the longitudinal axis and the relative airflow"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'incidence est l'angle entre une référence de l'aile, souvent la corde, et le vent relatif. Elle n'est pas l'assiette de l'avion par rapport à l'horizon. La portance dépend notamment de la densité, de la vitesse, de la surface et du coefficient de portance lié au profil et à l'incidence. Augmenter l'incidence augmente généralement la portance jusqu'à une limite critique.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is true.\n\nAngle of attack is the angle between a wing reference, usually the chord, and the relative airflow. It is not the aircraft's pitch attitude relative to the horizon. Lift depends on density, speed, area and the lift coefficient associated with aerofoil shape and angle of attack. Increasing angle of attack generally increases lift up to a critical limit.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "la corde de profil et le vent relatif",
+      "explanation": "L’incidence compare l’aile à l’air qui arrive sur elle : corde et vent relatif. L’angle entre l’axe longitudinal et l’horizontale est l’assiette, celui entre la trajectoire et l’horizontale est la pente. Partir de l’axe longitudinal au lieu de la corde oublie le calage, l’angle fixe qui sépare ces deux lignes. Un avion peut avoir le nez bas et une forte incidence.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Angle of attack compares the wing with the air that meets it: chord line and relative airflow. The angle between the longitudinal axis and the horizontal is the pitch attitude, the one between the flight path and the horizontal is the flight path angle. Starting from the longitudinal axis instead of the chord line forgets the wing setting angle, the fixed angle between these two lines. An aeroplane can have its nose low and a high angle of attack.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C02",
-      "concept_title": "Incidence et portance",
+      "concept_title": "Pressions, vitesses et incidence",
       "level": 2,
-      "question": "Vrai ou faux ? La portance augmente sans limite avec l'incidence.",
-      "question_en": "True or false? Lift increases without limit with angle of attack.",
+      "question": "En approche, un avion descend sur une pente de 3° avec une assiette de 2° à cabrer. En négligeant le calage de l’aile, son incidence est de :",
+      "question_en": "On approach, an aeroplane descends on a 3° flight path with a 2° nose-up attitude. Ignoring the wing setting angle, its angle of attack is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "2°",
+        "1°",
+        "5°",
+        "3°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "2°",
+        "1°",
+        "5°",
+        "3°"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'incidence est l'angle entre une référence de l'aile, souvent la corde, et le vent relatif. Elle n'est pas l'assiette de l'avion par rapport à l'horizon. La portance dépend notamment de la densité, de la vitesse, de la surface et du coefficient de portance lié au profil et à l'incidence. Augmenter l'incidence augmente généralement la portance jusqu'à une limite critique.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is false.\n\nAngle of attack is the angle between a wing reference, usually the chord, and the relative airflow. It is not the aircraft's pitch attitude relative to the horizon. Lift depends on density, speed, area and the lift coefficient associated with aerofoil shape and angle of attack. Increasing angle of attack generally increases lift up to a critical limit.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "5°",
+      "explanation": "Assiette = pente + incidence, avec une pente de −3° en descente : incidence = 2 − (−3) = 5°. Soustraire les deux valeurs sans tenir compte du signe donne 1°. Répondre 2° confond l’incidence avec l’assiette, répondre 3° la confond avec la pente.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Pitch attitude = flight path angle + angle of attack, with a flight path angle of −3° in the descent: angle of attack = 2 − (−3) = 5°. Subtracting the two values without regard to sign gives 1°. Answering 2° confuses angle of attack with attitude, answering 3° confuses it with the flight path angle.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "check": {
+        "expr": "2-(-3)",
+        "value": 5,
+        "tol": 0.1
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "concept_title": "Exemple et traînée",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
       "level": 2,
-      "question": "Vrai ou faux ? La traînée parasite est toujours négligeable à grande vitesse.",
-      "question_en": "True or false? Parasite drag is always negligible at high speed.",
+      "question": "Au-dessus de l’extrados d’une aile qui porte, l’air va plus vite que loin devant l’aile. Cela s’explique par le fait que :",
+      "question_en": "Over the upper surface of a lifting wing, the air moves faster than far ahead of the wing. The explanation is that:",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’écoulement se courbe et crée une basse pression contre l’aile",
+        "le frottement sur le revêtement entraîne l’air vers l’arrière",
+        "l’air doit rejoindre au bord de fuite celui passé par l’intrados",
+        "la pression statique y est plus forte que loin devant l’aile"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the flow curves and creates low pressure against the wing",
+        "friction on the skin carries the air rearwards",
+        "the air must meet the lower-surface air at the trailing edge",
+        "static pressure there is higher than far ahead of the wing"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ faible vitesse en palier, il faut généralement une incidence plus élevée pour soutenir le même poids. La traînée induite augmente alors ; à grande vitesse, la traînée parasite devient importante. Tirer davantage ne crée pas une réserve illimitée de portance. Comprendre cette relation aide à distinguer gestion de vitesse, puissance et trajectoire.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is false.\n\nAt low speed in level flight, a higher angle of attack is generally needed to support the same weight. Induced drag then increases; at high speed, parasite drag becomes important. Pulling farther back does not create an unlimited supply of lift. This relationship helps distinguish management of speed, power and flight path.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "l’écoulement se courbe et crée une basse pression contre l’aile",
+      "explanation": "Pour suivre la courbure de l’extrados, l’air doit rencontrer une pression plus basse du côté de l’aile. Il accélère vers cette zone, et les filets se resserrent. Aucune loi n’oblige deux particules séparées au bord d’attaque à se rejoindre : celle de l’extrados arrive en fait la première. Le frottement ralentit l’air, et une pression plus forte le freinerait aussi.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "To follow the curved upper surface, the air must meet a lower pressure on the wing side. It accelerates towards that area, and the streamlines crowd together. No law forces two particles separated at the leading edge to meet again: the upper one actually arrives first. Friction slows the air, and a higher pressure would also hold it back.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
       ],
       "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "concept_title": "Exemple et traînée",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
       "level": 2,
-      "question": "Vrai ou faux ? La gestion de puissance et de trajectoire doit tenir compte de la traînée.",
-      "question_en": "True or false? Power and flight-path management must account for drag.",
+      "question": "En descente rectiligne stabilisée, la traînée est dirigée :",
+      "question_en": "In a steady straight descent, drag acts:",
       "options": [
-        "Vrai",
-        "Faux"
+        "selon la trajectoire, vers l’arrière et vers le bas",
+        "selon la trajectoire, vers l’arrière et vers le haut",
+        "selon l’axe longitudinal, directement vers la queue",
+        "selon l’horizontale, directement vers l’arrière"
       ],
       "options_en": [
-        "True",
-        "False"
+        "along the flight path, backwards and downwards",
+        "along the flight path, backwards and upwards",
+        "along the longitudinal axis, directly towards the tail",
+        "along the horizontal, directly backwards"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nÀ faible vitesse en palier, il faut généralement une incidence plus élevée pour soutenir le même poids. La traînée induite augmente alors ; à grande vitesse, la traînée parasite devient importante. Tirer davantage ne crée pas une réserve illimitée de portance. Comprendre cette relation aide à distinguer gestion de vitesse, puissance et trajectoire.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is true.\n\nAt low speed in level flight, a higher angle of attack is generally needed to support the same weight. Induced drag then increases; at high speed, parasite drag becomes important. Pulling farther back does not create an unlimited supply of lift. This relationship helps distinguish management of speed, power and flight path.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "selon la trajectoire, vers l’arrière et vers le haut",
+      "explanation": "La traînée est parallèle au vent relatif et opposée au mouvement. En descente, l’avion se déplace vers l’avant et vers le bas : la traînée pointe donc vers l’arrière et vers le haut, le long de la trajectoire. L’horizontale et l’axe longitudinal ne servent pas de référence. Vers l’arrière et vers le bas, c’est le sens de la traînée en montée.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "Drag is parallel to the relative airflow and opposes the motion. In a descent, the aeroplane moves forwards and downwards: drag therefore points backwards and upwards, along the flight path. The horizontal and the longitudinal axis are not used as references. Backwards and downwards is the direction of drag in a climb.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_001_C03",
-      "concept_title": "Exemple et traînée",
-      "level": 2,
-      "question": "Vrai ou faux ? À masse identique, ralentir en palier exige toujours de réduire l'incidence.",
-      "question_en": "True or false? At the same mass, slowing in level flight always requires reducing angle of attack.",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
+      "level": 3,
+      "question": "Une aile de 12 m² produit 6 000 N de portance. Une aile de même forme, mais de 16 m², vole à la même incidence et à la même vitesse propre dans un air de masse volumique inférieure de 10 %. Elle produit environ :",
+      "question_en": "A 12 m² wing produces 6,000 N of lift. A wing of the same shape, but of 16 m², flies at the same angle of attack and the same true airspeed in air whose density is 10% lower. It produces about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "8 900 N",
+        "9 600 N",
+        "8 000 N",
+        "7 200 N"
       ],
       "options_en": [
-        "True",
-        "False"
+        "8,900 N",
+        "9,600 N",
+        "8,000 N",
+        "7,200 N"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ faible vitesse en palier, il faut généralement une incidence plus élevée pour soutenir le même poids. La traînée induite augmente alors ; à grande vitesse, la traînée parasite devient importante. Tirer davantage ne crée pas une réserve illimitée de portance. Comprendre cette relation aide à distinguer gestion de vitesse, puissance et trajectoire.\n\n![En vol rectiligne horizontal stabilisé, portance et poids s’équilibrent approximativement, de même que traction et traînée.](/illustrations/ppl-pof-001.svg)",
-      "explanation_en": "This statement is false.\n\nAt low speed in level flight, a higher angle of attack is generally needed to support the same weight. Induced drag then increases; at high speed, parasite drag becomes important. Pulling farther back does not create an unlimited supply of lift. This relationship helps distinguish management of speed, power and flight path.\n\n![Diagram: Lift, drag and flight equilibrium](/illustrations/en/ppl-pof-001.svg)",
+      "correct_answer": "7 200 N",
+      "explanation": "À incidence et vitesse égales, la portance est proportionnelle à ρ × S : 6 000 × (16 ÷ 12) × 0,9 = 7 200 N. Oublier la masse volumique donne 8 000 N. Diviser par 0,9 au lieu de multiplier donne 8 900 N. Élever au carré le rapport des surfaces, comme on le fait pour les vitesses, donne 9 600 N.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "At equal angle of attack and speed, lift is proportional to ρ × S: 6,000 × (16 ÷ 12) × 0.9 = 7,200 N. Forgetting density gives 8,000 N. Dividing by 0.9 instead of multiplying gives 8,900 N. Squaring the ratio of the areas, as is done for speeds, gives 9,600 N.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "POF.02",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "check": {
+        "expr": "6000*16/12*0.9",
+        "value": 7200,
+        "tol": 50
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_001_C03",
+      "concept_title": "La résultante aérodynamique : portance et traînée",
+      "level": 2,
+      "question": "Deux avions identiques volent à la même pression, à la même vitesse propre et à la même incidence. Le premier traverse un air chaud et humide, le second un air froid et sec. La portance du premier est :",
+      "question_en": "Two identical aeroplanes fly at the same pressure, the same true airspeed and the same angle of attack. The first crosses warm, humid air, the second cold, dry air. The lift of the first one is:",
+      "options": [
+        "plus forte, car la masse volumique de son air est plus forte",
+        "plus forte, car la masse volumique de son air est plus faible",
+        "plus faible, car la masse volumique de son air est plus forte",
+        "plus faible, car la masse volumique de son air est plus faible"
+      ],
+      "options_en": [
+        "greater, because the density of its air is higher",
+        "greater, because the density of its air is lower",
+        "smaller, because the density of its air is higher",
+        "smaller, because the density of its air is lower"
+      ],
+      "correct_answer": "plus faible, car la masse volumique de son air est plus faible",
+      "explanation": "À pression égale, l’air chaud est dilaté et la vapeur d’eau est plus légère que l’air sec qu’elle remplace : la masse volumique est plus faible. À vitesse propre et incidence égales, la portance est proportionnelle à cette masse volumique, donc elle diminue. L’erreur courante est de croire que l’air humide est plus lourd que l’air sec.\n\n![Avion vu de profil, nez à droite. Portance vers le haut et poids vers le bas, de même longueur. Traction vers l’avant et traînée vers l’arrière, de même longueur et plus courtes.](/illustrations/ppl-pof-001.svg)",
+      "explanation_en": "At equal pressure, warm air is expanded and water vapour is lighter than the dry air it replaces: density is lower. At the same true airspeed and angle of attack, lift is proportional to this density, so it decreases. The common mistake is to believe that humid air is heavier than dry air.\n\n![Aircraft seen from the side, nose to the right. Lift upwards and weight downwards, of equal length. Thrust forwards and drag backwards, of equal length and shorter.](/illustrations/en/ppl-pof-001.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Écoulement et forces aérodynamiques : filets d’air, résultante, portance, traînée, incidence",
+      "practice_format": "mcq"
     }
   ]
 }

@@ -1,0 +1,728 @@
+{
+  "metadata": {
+    "module_id": "PPL_PERF_003",
+    "program": "PPL",
+    "subject": "Performance",
+    "chapter_title": "Décollage et atterrissage : distances, facteurs et marges",
+    "chapter_title_en": "Take-off and landing: distances, factors and margins",
+    "learning_objective": "Définir les distances de l’avion et celles de la piste, estimer l’effet de chaque condition et calculer une distance majorée.",
+    "learning_objective_en": "Define the distances of the aeroplane and those of the runway, estimate the effect of each condition and calculate a distance with margin.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "performance",
+      "PPL"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-12-22",
+    "scope": "PPL(A), France / cadre européen",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/ppl-perf-003.svg",
+      "alt": "Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.",
+      "alt_en": "800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.",
+      "title": "Les quatre distances déclarées d’une piste",
+      "title_en": "The four declared distances of a runway",
+      "subtitle": "Chaque distance a son début, sa fin et son usage.",
+      "subtitle_en": "Each distance has its start, its end and its use."
+    },
+    "exam_subject": "flight_performance_planning",
+    "coverage_status": "partial",
+    "teaching_order": 2
+  },
+  "concepts": [
+    {
+      "concept_id": "PPL_PERF_003_C01",
+      "title": "Distances et vitesses de l’avion",
+      "title_en": "Distances and speeds of the aeroplane",
+      "content": "![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)\n\nLe manuel de vol part de définitions précises. Les connaître évite de comparer un roulement à une distance totale.\n\n### Les distances de l’avion\n- **Roulement au décollage** : du lâcher des freins jusqu’au moment où les roues quittent le sol.\n- **Distance de décollage** : du lâcher des freins jusqu’à 15 m (50 ft) de hauteur. Elle comprend le roulement.\n- **Distance d’atterrissage** : du passage à 15 m de hauteur jusqu’à l’arrêt **complet**. Elle comprend l’arrondi, le toucher et le roulement.\n\n### Les vitesses\n- **VS1** : vitesse de décrochage dans une configuration donnée ; **VS0** : en configuration d’atterrissage.\n- **VR** : vitesse de rotation. Le pilote lève le nez, au-dessus de VS1 pour garder une marge.\n- **VLOF** : vitesse d’envol. Les roues quittent le sol, juste après VR.\n- **VREF** : vitesse d’approche au passage des 15 m, **1,3 × VS0**. Avec une VS0 de 46 kt : 1,3 × 46 ≈ 60 kt.\n\n### La vitesse se paie au carré\nL’énergie à donner au décollage, ou à dissiper à l’atterrissage, varie comme le **carré de la vitesse**. Toucher 5 % trop vite : 1,05² ≈ 1,10, soit 10 % de roulement en plus. Toucher 20 % trop vite : 1,2² = 1,44, soit 44 %.\n\n### La classe de performance\nLe règlement européen range en **classe B** les avions à hélice d’au plus 9 sièges passagers et 5 700 kg. Tous les monomoteurs légers à pistons en font partie. La **classe A** réunit les multiréacteurs et les gros avions à plusieurs turbopropulseurs ; la **classe C**, les gros avions à moteurs à pistons. « Gros » veut dire ici plus de 9 sièges passagers ou plus de 5 700 kg. Les distances de décollage d’un monomoteur ne prévoient pas la panne du moteur : elle se traite en se posant devant soi.\n\n**À retenir**\n- Décollage : jusqu’à 15 m. Atterrissage : depuis 15 m, jusqu’à l’arrêt complet.\n- VS1, puis VR, puis VLOF.\n- Le roulement suit le carré de la vitesse.",
+      "content_en": "![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)\n\nThe flight manual starts from precise definitions. Knowing them avoids comparing a ground roll with a total distance.\n\n### The distances of the aeroplane\n- **Take-off ground roll**: from brake release until the wheels leave the ground.\n- **Take-off distance**: from brake release up to a height of 15 m (50 ft). It includes the ground roll.\n- **Landing distance**: from a height of 15 m to a **complete** stop. It includes the flare, the touchdown and the ground roll.\n\n### The speeds\n- **VS1**: stall speed in a given configuration; **VS0**: in the landing configuration.\n- **VR**: rotation speed. The pilot raises the nose, above VS1 to keep a margin.\n- **VLOF**: lift-off speed. The wheels leave the ground, just after VR.\n- **VREF**: approach speed when passing 15 m, **1.3 × VS0**. With a VS0 of 46 kt: 1.3 × 46 ≈ 60 kt.\n\n### Speed is paid for by its square\nThe energy to be supplied at take-off, or dissipated on landing, varies as the **square of the speed**. Touching down 5% too fast: 1.05² ≈ 1.10, that is 10% more ground roll. Touching down 20% too fast: 1.2² = 1.44, that is 44%.\n\n### The performance class\nThe European regulation places in **class B** propeller aeroplanes with no more than 9 passenger seats and 5,700 kg. All light single-engine piston aeroplanes belong to it. **Class A** covers multi-engine jets and large aeroplanes with several turboprops; **class C** covers large piston aeroplanes. “Large” here means more than 9 passenger seats or more than 5,700 kg. The take-off distances of a single-engine aeroplane do not allow for an engine failure: it is dealt with by landing ahead.\n\n**Key points**\n- Take-off: up to 15 m. Landing: from 15 m, to a complete stop.\n- VS1, then VR, then VLOF.\n- The ground roll follows the square of the speed.",
+      "difficulty": "intermediate",
+      "tags": [
+        "performance",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.09",
+        "FPP.08"
+      ],
+      "learning_objective": "Distances et vitesses de l’avion",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol ; Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C02",
+      "title": "Les distances déclarées de la piste",
+      "title_en": "The declared distances of the runway",
+      "content": "Le pilote calcule ce dont l’avion a besoin ; l’aérodrome publie ce que la piste offre. Encore faut-il comparer les bons nombres.\n\n### Quatre longueurs publiées\n- **TORA**, distance de roulement utilisable au décollage : la piste sur laquelle on peut rouler et décoller.\n- **TODA**, distance utilisable au décollage : TORA + **prolongement dégagé** (clearway), une zone sans obstacle au-dessus de laquelle l’avion finit de monter à 15 m.\n- **ASDA**, distance utilisable pour l’accélération-arrêt : TORA + **prolongement d’arrêt** (stopway), une surface qui porte l’avion **après un décollage interrompu**. Elle ne sert ni à allonger la course ni à poser les roues.\n- **LDA**, distance utilisable à l’atterrissage : du **seuil** à la fin de la piste.\n\n### Le seuil décalé\nUn **seuil décalé** se trouve après le début de la piste, souvent à cause d’un obstacle en approche. La partie qui le précède sert à commencer un décollage, pas à toucher. La LDA perd donc la longueur du décalage ; la TORA ne la perd pas.\n\n### Exemple\nPiste de 800 m, seuil décalé de 100 m, prolongement d’arrêt de 50 m, prolongement dégagé de 120 m :\n- TORA 800 m ; ASDA 800 + 50 = 850 m ;\n- TODA 800 + 120 = 920 m ; LDA 800 − 100 = 700 m.\n\n### Comparer au bon nombre\nAu décollage, **deux** conditions : roulement ≤ TORA **et** passage des 15 m ≤ TODA. À l’atterrissage : distance ≤ LDA.\n\nSur la piste de l’exemple, marges comprises, 500 m de roulement et 880 m jusqu’à 15 m conviennent : 500 ≤ 800 et 880 ≤ 920. Un atterrissage de 750 m ne convient pas, car la LDA est de 700 m. Un long prolongement dégagé ne rattrape pas une TORA trop courte.\n\n**À retenir**\n- TODA : prolongement dégagé compris. ASDA : prolongement d’arrêt compris.\n- Seuil décalé : LDA réduite, TORA entière.\n- Décollage : vérifier la TORA **et** la TODA.",
+      "content_en": "The pilot calculates what the aeroplane needs; the aerodrome publishes what the runway offers. The right numbers must still be compared.\n\n### Four published lengths\n- **TORA**, take-off run available: the runway on which one can roll and take off.\n- **TODA**, take-off distance available: TORA + **clearway**, an obstacle-free area above which the aeroplane finishes its climb to 15 m.\n- **ASDA**, accelerate-stop distance available: TORA + **stopway**, a surface that bears the aeroplane **after a rejected take-off**. It is used neither to lengthen the run nor to touch down.\n- **LDA**, landing distance available: from the **threshold** to the end of the runway.\n\n### The displaced threshold\nA **displaced threshold** is located after the start of the runway, often because of an obstacle on the approach. The part before it can be used to begin a take-off, not to touch down. The LDA therefore loses the length of the displacement; the TORA does not lose it.\n\n### Example\n800 m runway, 100 m displaced threshold, 50 m stopway, 120 m clearway:\n- TORA 800 m; ASDA 800 + 50 = 850 m;\n- TODA 800 + 120 = 920 m; LDA 800 − 100 = 700 m.\n\n### Comparing with the right number\nFor take-off, **two** conditions: ground roll ≤ TORA **and** distance to 15 m ≤ TODA. For landing: distance ≤ LDA.\n\nOn the runway of the example, margins included, a 500 m ground roll and 880 m to a height of 15 m are acceptable: 500 ≤ 800 and 880 ≤ 920. A 750 m landing is not acceptable, because the LDA is 700 m. A long clearway does not make up for a TORA that is too short.\n\n**Key points**\n- TODA: clearway included. ASDA: stopway included.\n- Displaced threshold: reduced LDA, full TORA.\n- Take-off: check the TORA **and** the TODA.",
+      "difficulty": "intermediate",
+      "tags": [
+        "performance",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.09"
+      ],
+      "learning_objective": "Les distances déclarées de la piste",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C03",
+      "title": "Masse, air et vent",
+      "title_en": "Mass, air and wind",
+      "content": "Quand le manuel ne détaille pas une condition, des ordres de grandeur permettent d’estimer son effet. S’il donne une valeur, **elle s’applique**.\n\n| Variation | Décollage | Atterrissage |\n|---|---|---|\n| Masse + 10 % | × 1,20 | × 1,10 |\n| Altitude + 1 000 ft | × 1,10 | × 1,05 |\n| Température + 10 °C | × 1,10 | × 1,05 |\n| Vent arrière égal à 10 % de la vitesse d’envol | × 1,20 | × 1,20 |\n\n### La masse\nPlus lourd, l’avion doit atteindre une vitesse plus élevée **et** il accélère moins : les deux effets s’ajoutent au décollage. À l’atterrissage, la vitesse de toucher augmente aussi, mais les roues plus chargées freinent mieux. L’allongement est deux fois plus faible.\n\n### L’air moins dense\nAu décollage, le moteur et l’hélice faiblissent, et la vitesse propre à atteindre augmente. À l’atterrissage, le moteur est au ralenti : il reste un seul effet. Pour la même vitesse **indiquée**, la vitesse propre, donc la **vitesse sol** au toucher, est plus élevée. La vitesse indiquée d’approche, elle, ne change pas.\n\n### Le vent\nLes roues ne connaissent que la vitesse sol. Un avion qui s’envole à 60 kt doit atteindre :\n- avec 6 kt de vent arrière, 66 kt par rapport au sol : (66 / 60)² = 1,21, soit environ + 20 % ;\n- avec 6 kt de vent de face, 54 kt : (54 / 60)² = 0,81, soit environ − 20 %.\n\nLe vent mesuré n’est qu’une moyenne. Le règlement du transport commercial (CAT.POL.A.305) limite donc le bénéfice : **50 % au plus** du vent de face, **150 % au moins** du vent arrière. Un pilote privé gagne à faire de même : 10 kt de face comptent 5 kt, 4 kt arrière comptent 6 kt.\n\n**À retenir**\n- Masse + 10 % : + 20 % au décollage, + 10 % à l’atterrissage.\n- Altitude et chaleur : effet deux fois plus fort au décollage.\n- Quelques nœuds de vent arrière suffisent à ajouter 20 %.",
+      "content_en": "When the manual does not detail a condition, orders of magnitude make it possible to estimate its effect. If it gives a value, **that value applies**.\n\n| Change | Take-off | Landing |\n|---|---|---|\n| Mass + 10% | × 1.20 | × 1.10 |\n| Altitude + 1,000 ft | × 1.10 | × 1.05 |\n| Temperature + 10 °C | × 1.10 | × 1.05 |\n| Tailwind equal to 10% of lift-off speed | × 1.20 | × 1.20 |\n\n### Mass\nWhen heavier, the aeroplane must reach a higher speed **and** it accelerates less: the two effects add up at take-off. On landing, the touchdown speed increases as well, but the more heavily loaded wheels brake better. The lengthening is half as large.\n\n### Less dense air\nAt take-off, the engine and the propeller weaken, and the true airspeed to be reached increases. On landing, the engine is at idle: a single effect remains. For the same **indicated** airspeed, the true airspeed, therefore the **ground speed** at touchdown, is higher. The indicated approach speed does not change.\n\n### Wind\nThe wheels only know the ground speed. An aeroplane that lifts off at 60 kt must reach:\n- with a 6 kt tailwind, 66 kt relative to the ground: (66 / 60)² = 1.21, that is about + 20%;\n- with a 6 kt headwind, 54 kt: (54 / 60)² = 0.81, that is about − 20%.\n\nThe measured wind is only an average. The commercial air transport rule (CAT.POL.A.305) therefore limits the benefit: **at most 50%** of the headwind, **at least 150%** of the tailwind. A private pilot has every reason to do the same: a 10 kt headwind counts as 5 kt, a 4 kt tailwind counts as 6 kt.\n\n**Key points**\n- Mass + 10%: + 20% for take-off, + 10% for landing.\n- Altitude and heat: effect twice as strong at take-off.\n- A few knots of tailwind are enough to add 20%.",
+      "difficulty": "intermediate",
+      "tags": [
+        "performance",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.08"
+      ],
+      "learning_objective": "Masse, air et vent",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C04",
+      "title": "Pente, surface et volets",
+      "title_en": "Slope, surface and flaps",
+      "content": "Deux pistes de même longueur ne se valent pas : l’une monte, l’autre est mouillée.\n\n| Piste | Décollage | Atterrissage |\n|---|---|---|\n| Pente de 2 % défavorable | × 1,10 (montante) | × 1,10 (descendante) |\n| Herbe sèche | × 1,20 | × 1,15 |\n| Herbe mouillée | × 1,30 | × 1,35 |\n| Revêtement dur mouillé | inchangé | × 1,15 |\n| Sol mou ou neige | × 1,25 ou plus | × 1,25 ou plus |\n\n### La pente\nSur une piste **montante**, une partie du poids tire vers l’arrière : l’avion accélère moins, mais il s’arrête mieux. Le décollage s’allonge et l’atterrissage raccourcit. Une piste descendante fait l’inverse.\n\nLa pente se calcule avec l’altitude des deux seuils : **pente (%) = différence d’altitude / longueur × 100**, dans la même unité. Exemple : seuils à 492 ft et 525 ft, piste de 500 m. L’écart est de 33 ft, soit 10 m : 10 / 500 × 100 = 2 %.\n\n### L’herbe et l’eau\nAu décollage, l’herbe **retient** les roues : l’accélération baisse. À l’atterrissage, le freinage dépend de l’**adhérence** des pneus, plus faible que sur du dur. Mouillée, l’herbe devient glissante et les roues freinées patinent. Le pire cas est une herbe **très courte, mouillée, sur un sol ferme** : le facteur peut atteindre × 1,6. La vitesse de toucher, elle, ne dépend pas de la surface.\n\nUn sol mou peut retenir l’avion au point qu’il n’atteigne pas sa vitesse d’envol. Pour une herbe haute ou un sol détrempé, il n’existe pas de facteur fiable : on ne décolle pas.\n\n### Les volets\nAu décollage, un braquage modéré, celui du manuel, abaisse la vitesse de décrochage : l’avion s’envole plus tôt et le **roulement raccourcit**. La traînée ajoutée réduit ensuite la **pente de montée**. Utile sur un terrain court ou mou, ce réglage l’est moins si un obstacle se dresse dans l’axe.\n\nÀ l’atterrissage, les pleins volets abaissent la vitesse de décrochage, donc VREF, et raccourcissent la distance.\n\n**À retenir**\n- Pente montante : décollage plus long, atterrissage plus court.\n- Herbe mouillée : c’est le freinage qui manque.\n- Volets de décollage : roulement plus court, montée plus plate.",
+      "content_en": "Two runways of the same length are not equal: one slopes up, the other is wet.\n\n| Runway | Take-off | Landing |\n|---|---|---|\n| Unfavourable 2% slope | × 1.10 (uphill) | × 1.10 (downhill) |\n| Dry grass | × 1.20 | × 1.15 |\n| Wet grass | × 1.30 | × 1.35 |\n| Wet paved surface | unchanged | × 1.15 |\n| Soft ground or snow | × 1.25 or more | × 1.25 or more |\n\n### Slope\nOn an **uphill** runway, part of the weight pulls backwards: the aeroplane accelerates less, but it stops better. The take-off becomes longer and the landing shorter. A downhill runway does the opposite.\n\nThe slope is worked out from the elevations of the two thresholds: **slope (%) = difference in elevation / length × 100**, in the same unit. Example: thresholds at 492 ft and 525 ft, runway of 500 m. The difference is 33 ft, that is 10 m: 10 / 500 × 100 = 2%.\n\n### Grass and water\nAt take-off, the grass **holds back** the wheels: the acceleration drops. On landing, braking depends on tyre **grip**, which is lower than on a paved surface. When wet, grass becomes slippery and the braked wheels skid. The worst case is **very short, wet grass on firm ground**: the factor can reach × 1.6. The touchdown speed does not depend on the surface.\n\nSoft ground can hold the aeroplane back so much that it does not reach its lift-off speed. For long grass or waterlogged ground, there is no reliable factor: do not take off.\n\n### Flaps\nAt take-off, a moderate setting, the one in the manual, lowers the stall speed: the aeroplane lifts off sooner and the **ground roll becomes shorter**. The added drag then reduces the **climb gradient**. Useful on a short or soft field, this setting is less so if an obstacle stands in the climb path.\n\nOn landing, full flap lowers the stall speed, therefore VREF, and shortens the distance.\n\n**Key points**\n- Uphill slope: longer take-off, shorter landing.\n- Wet grass: it is the braking that is missing.\n- Take-off flap: shorter ground roll, flatter climb.",
+      "difficulty": "intermediate",
+      "tags": [
+        "performance",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.08"
+      ],
+      "learning_objective": "Pente, surface et volets",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C05",
+      "title": "Distance majorée et terrain court",
+      "title_en": "Distance with margin and short fields",
+      "content": "La distance du manuel est un record. La distance **majorée** est celle sur laquelle un pilote ordinaire peut compter.\n\n### La méthode\n**Distance majorée = distance du manuel × facteurs × marge**. Pour les vols privés, l’aviation civile britannique recommande une marge de × 1,33 au décollage et de × 1,43 à l’atterrissage. En transport commercial européen, l’avion doit s’arrêter dans 70 % de la LDA, ce qui revient aussi à × 1,43.\n\nExemple : 320 m lus à l’atterrissage, herbe sèche × 1,15, marge × 1,43. 320 × 1,15 × 1,43 ≈ 526 m.\n\n### Raisonner à l’envers\nQuelle distance du manuel une piste autorise-t-elle ? On **divise** la distance disponible par le produit des facteurs. Avec une LDA de 600 m en herbe sèche : 600 / (1,15 × 1,43) ≈ 365 m. Retrancher les pourcentages (600 − 58 %) donnerait 252 m, ce qui est faux.\n\n### Ce qui dépense la marge\nLa distance publiée suppose un passage à 15 m, à VREF, au-dessus du seuil.\n- **Trop haut** : sur une pente de 5 % (3°), l’avion descend de 5 m tous les 100 m. Chaque excès de 10 m au seuil repousse le toucher de 10 / 0,05 = 200 m.\n- **Trop vite** : 10 % de vitesse en trop ajoutent environ 20 % de roulement, plus un long palier avant le toucher.\n- **Trop tard** : un freinage retardé laisse filer la piste à pleine vitesse.\n\nSi le point de toucher prévu est dépassé, la remise de gaz est la bonne décision.\n\n### Terrain court\n- Décollage : toute la longueur, pleine puissance avant le lâcher des freins, volets du manuel, rotation à VR, puis VX jusqu’à l’obstacle franchi.\n- Atterrissage : VREF stable, point de toucher choisi à l’avance, freinage dès que les roues portent.\n\nLa piste la plus longue n’est pas toujours la meilleure : une courte piste en dur et sèche peut battre une longue piste en herbe mouillée.\n\n**À retenir**\n- Multiplier pour majorer, diviser pour connaître la limite.\n- Trop haut ou trop vite au seuil : la marge disparaît.\n- Comparer les pistes après majoration.",
+      "content_en": "The distance in the manual is a record. The distance **with margin** is the one an ordinary pilot can rely on.\n\n### The method\n**Distance with margin = manual distance × factors × margin**. For private flights, the UK Civil Aviation Authority recommends a margin of × 1.33 for take-off and × 1.43 for landing. In European commercial air transport, the aeroplane must stop within 70% of the LDA, which also amounts to × 1.43.\n\nExample: 320 m read for landing, dry grass × 1.15, margin × 1.43. 320 × 1.15 × 1.43 ≈ 526 m.\n\n### Reasoning backwards\nWhat manual distance does a runway allow? The distance available is **divided** by the product of the factors. With an LDA of 600 m on dry grass: 600 / (1.15 × 1.43) ≈ 365 m. Subtracting the percentages (600 − 58%) would give 252 m, which is wrong.\n\n### What uses up the margin\nThe published distance assumes passing 15 m, at VREF, over the threshold.\n- **Too high**: on a 5% slope (3°), the aeroplane descends 5 m every 100 m. Each excess of 10 m at the threshold pushes the touchdown 10 / 0.05 = 200 m further.\n- **Too fast**: 10% of excess speed add about 20% of ground roll, plus a long float before touchdown.\n- **Too late**: delayed braking lets the runway slip by at full speed.\n\nIf the planned touchdown point is passed, going around is the right decision.\n\n### Short field\n- Take-off: the whole length, full power before brake release, flaps as in the manual, rotation at VR, then VX until the obstacle is cleared.\n- Landing: stable VREF, touchdown point chosen in advance, braking as soon as the wheels carry weight.\n\nThe longest runway is not always the best: a short, dry paved runway can beat a long runway of wet grass.\n\n**Key points**\n- Multiply to add the margin, divide to find the limit.\n- Too high or too fast at the threshold: the margin disappears.\n- Compare runways after applying the factors.",
+      "difficulty": "intermediate",
+      "tags": [
+        "performance",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.08",
+        "FPP.09"
+      ],
+      "learning_objective": "Distance majorée et terrain court",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes ; Décollage et atterrissage : définitions, exploitation du manuel de vol"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "PPL_PERF_003_C01",
+      "concept_title": "Distances et vitesses de l’avion",
+      "level": 1,
+      "question": "La distance d’atterrissage donnée par un manuel de vol se mesure :",
+      "question_en": "The landing distance given by a flight manual is measured:",
+      "options": [
+        "du toucher des roues jusqu’à l’arrêt complet",
+        "du passage à 15 m de hauteur jusqu’à l’arrêt complet",
+        "du toucher des roues jusqu’à la vitesse de roulage",
+        "du passage à 15 m de hauteur jusqu’à la vitesse de roulage"
+      ],
+      "options_en": [
+        "from wheel touchdown to a complete stop",
+        "from a height of 15 m to a complete stop",
+        "from wheel touchdown to taxi speed",
+        "from a height of 15 m to taxi speed"
+      ],
+      "correct_answer": "du passage à 15 m de hauteur jusqu’à l’arrêt complet",
+      "explanation": "La distance d’atterrissage part du passage à 15 m (50 ft) et finit à l’arrêt complet : elle comprend la fin de l’approche, l’arrondi et le roulement. Compter à partir du toucher ne donne que le roulement, souvent moins de la moitié du total. Atteindre la vitesse de roulage ne suffit pas : l’avion avance encore.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The landing distance starts at a height of 15 m (50 ft) and ends at a complete stop: it includes the end of the approach, the flare and the ground roll. Counting from touchdown only gives the ground roll, often less than half of the total. Reaching taxi speed is not enough: the aeroplane is still moving.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C01",
+      "concept_title": "Distances et vitesses de l’avion",
+      "level": 1,
+      "question": "VS1 est la vitesse de décrochage en configuration de décollage, VR la vitesse de rotation et VLOF la vitesse d’envol. Lors d’un décollage normal, l’avion les atteint dans l’ordre :",
+      "question_en": "VS1 is the stall speed in the take-off configuration, VR the rotation speed and VLOF the lift-off speed. During a normal take-off, the aeroplane reaches them in the order:",
+      "options": [
+        "VR, puis VS1, puis VLOF",
+        "VS1, puis VLOF, puis VR",
+        "VS1, puis VR, puis VLOF",
+        "VR, puis VLOF, puis VS1"
+      ],
+      "options_en": [
+        "VR, then VS1, then VLOF",
+        "VS1, then VLOF, then VR",
+        "VS1, then VR, then VLOF",
+        "VR, then VLOF, then VS1"
+      ],
+      "correct_answer": "VS1, puis VR, puis VLOF",
+      "explanation": "L’avion dépasse d’abord VS1, la vitesse à partir de laquelle l’aile peut le porter. Le pilote lève ensuite le nez à VR, un peu plus élevée pour garder une marge, et les roues quittent le sol juste après, à VLOF. Placer VLOF avant VR ferait envoler l’avion avant la rotation. Placer VR sous VS1 supprimerait la marge au-dessus du décrochage.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The aeroplane first exceeds VS1, the speed from which the wing can carry it. The pilot then raises the nose at VR, slightly higher to keep a margin, and the wheels leave the ground just after, at VLOF. Placing VLOF before VR would make the aeroplane lift off before rotation. Placing VR below VS1 would remove the margin above the stall.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C01",
+      "concept_title": "Distances et vitesses de l’avion",
+      "level": 2,
+      "question": "Un avion touche à 66 kt au lieu de 60 kt, à la même masse et avec le même freinage. Son roulement à l’atterrissage augmente d’environ :",
+      "question_en": "An aeroplane touches down at 66 kt instead of 60 kt, at the same mass and with the same braking. Its landing ground roll increases by about:",
+      "options": [
+        "5 %",
+        "10 %",
+        "33 %",
+        "21 %"
+      ],
+      "options_en": [
+        "5%",
+        "10%",
+        "33%",
+        "21%"
+      ],
+      "correct_answer": "21 %",
+      "explanation": "L’énergie à dissiper varie comme le carré de la vitesse : 66 / 60 = 1,1 et 1,1² = 1,21, soit 21 % de plus. Répondre 10 % suppose une distance proportionnelle à la vitesse. Répondre 5 % prend la racine carrée au lieu du carré, et 33 % prend le cube, qui vaut pour la puissance consommée par la traînée parasite.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The energy to be dissipated varies as the square of the speed: 66 / 60 = 1.1 and 1.1² = 1.21, that is 21% more. Answering 10% assumes a distance proportional to the speed. Answering 5% takes the square root instead of the square, and 33% takes the cube, which is valid for the power absorbed by parasite drag.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "((66/60)**2-1)*100",
+        "value": 21,
+        "tol": 1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C02",
+      "concept_title": "Les distances déclarées de la piste",
+      "level": 2,
+      "question": "Marges comprises, un avion demande 480 m de roulement au décollage et 690 m jusqu’à 15 m de hauteur. De quel terrain peut-il décoller ?\n\n| Terrain | TORA | TODA | LDA |\n|---|---|---|---|\n| P | 500 m | 660 m | 700 m |\n| Q | 460 m | 800 m | 460 m |\n| R | 560 m | 700 m | 480 m |\n| S | 680 m | 680 m | 680 m |",
+      "question_en": "Margins included, an aeroplane needs a 480 m take-off ground roll and 690 m to a height of 15 m. From which field can it take off?\n\n| Field | TORA | TODA | LDA |\n|---|---|---|---|\n| P | 500 m | 660 m | 700 m |\n| Q | 460 m | 800 m | 460 m |\n| R | 560 m | 700 m | 480 m |\n| S | 680 m | 680 m | 680 m |",
+      "options": [
+        "le terrain P",
+        "le terrain Q",
+        "le terrain S",
+        "le terrain R"
+      ],
+      "options_en": [
+        "field P",
+        "field Q",
+        "field S",
+        "field R"
+      ],
+      "correct_answer": "le terrain R",
+      "explanation": "Deux conditions : le roulement doit tenir dans la TORA et le passage des 15 m dans la TODA. Le terrain R les remplit : 480 ≤ 560 et 690 ≤ 700. P et S ont une TODA trop courte, et la LDA de P, plus longue, ne concerne que l’atterrissage. Q offre une grande TODA, mais sa TORA de 460 m ne contient pas le roulement.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "Two conditions: the ground roll must fit within the TORA and the distance to 15 m within the TODA. Field R meets them: 480 ≤ 560 and 690 ≤ 700. P and S have a TODA that is too short, and the longer LDA of P only concerns landing. Q offers a large TODA, but its TORA of 460 m does not contain the ground roll.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C02",
+      "concept_title": "Les distances déclarées de la piste",
+      "level": 1,
+      "question": "Une piste est suivie d’un prolongement d’arrêt. Cette surface est prévue pour :",
+      "question_en": "A runway is followed by a stopway. This surface is intended for:",
+      "options": [
+        "s’arrêter après un décollage interrompu",
+        "allonger la course jusqu’à la rotation",
+        "finir la montée jusqu’à 15 m de hauteur",
+        "toucher avant le seuil opposé de la piste"
+      ],
+      "options_en": [
+        "stopping after a rejected take-off",
+        "lengthening the run up to rotation",
+        "finishing the climb to a height of 15 m",
+        "touching down before the opposite threshold"
+      ],
+      "correct_answer": "s’arrêter après un décollage interrompu",
+      "explanation": "Le prolongement d’arrêt porte un avion qui freine après un décollage interrompu : il augmente l’ASDA, pas la TORA. La course et la rotation doivent donc tenir sur la piste. Finir de monter à 15 m est le rôle du prolongement dégagé, compté dans la TODA. Le toucher se fait toujours après le seuil, dans la LDA.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The stopway bears an aeroplane braking after a rejected take-off: it increases the ASDA, not the TORA. The run and the rotation must therefore fit on the runway. Finishing the climb to 15 m is the role of the clearway, counted in the TODA. Touchdown is always made after the threshold, within the LDA.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C02",
+      "concept_title": "Les distances déclarées de la piste",
+      "level": 2,
+      "question": "Une piste de 900 m, sans prolongement, a un seuil décalé de 150 m. Marges comprises, un avion demande 820 m jusqu’à 15 m au décollage et 800 m à l’atterrissage. Dans ce sens de piste, il peut :",
+      "question_en": "A 900 m runway, with no stopway or clearway, has a threshold displaced by 150 m. Margins included, an aeroplane needs 820 m to a height of 15 m at take-off and 800 m for landing. In this runway direction, it can:",
+      "options": [
+        "y décoller, mais pas s’y poser",
+        "s’y poser, mais pas y décoller",
+        "ni y décoller, ni s’y poser",
+        "y décoller et s’y poser"
+      ],
+      "options_en": [
+        "take off, but not land",
+        "land, but not take off",
+        "neither take off nor land",
+        "take off and land"
+      ],
+      "correct_answer": "y décoller, mais pas s’y poser",
+      "explanation": "Au décollage, la partie située avant le seuil décalé est utilisable : 900 m suffisent aux 820 m demandés. À l’atterrissage, la distance se compte à partir du seuil : 900 − 150 = 750 m, moins que les 800 m nécessaires. Oublier le décalage fait croire que l’atterrissage est possible. Le retrancher aussi au décollage fait croire que l’avion ne peut pas partir.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "For take-off, the part before the displaced threshold can be used: 900 m are enough for the 820 m required. For landing, the distance is counted from the threshold: 900 − 150 = 750 m, less than the 800 m needed. Forgetting the displacement suggests that landing is possible. Subtracting it for take-off as well suggests that the aeroplane cannot leave.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C03",
+      "concept_title": "Masse, air et vent",
+      "level": 1,
+      "question": "En ordre de grandeur, une masse supérieure de 10 % allonge les distances d’un avion léger d’environ :",
+      "question_en": "As an order of magnitude, a mass 10% higher lengthens the distances of a light aeroplane by about:",
+      "options": [
+        "20 % au décollage et 10 % à l’atterrissage",
+        "20 % au décollage et 20 % à l’atterrissage",
+        "10 % au décollage et 10 % à l’atterrissage",
+        "10 % au décollage et 20 % à l’atterrissage"
+      ],
+      "options_en": [
+        "20% for take-off and 10% for landing",
+        "20% for take-off and 20% for landing",
+        "10% for take-off and 10% for landing",
+        "10% for take-off and 20% for landing"
+      ],
+      "correct_answer": "20 % au décollage et 10 % à l’atterrissage",
+      "explanation": "Au décollage, deux effets s’ajoutent : la vitesse à atteindre est plus élevée et l’accélération plus faible, d’où environ 20 %. À l’atterrissage, la vitesse de toucher augmente aussi, mais les roues plus chargées freinent mieux : l’allongement est d’environ 10 %. Prendre le même pourcentage dans les deux cas oublie l’accélération plus faible ou le meilleur freinage.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "At take-off, two effects add up: the speed to be reached is higher and the acceleration lower, hence about 20%. On landing, the touchdown speed increases as well, but the more heavily loaded wheels brake better: the lengthening is about 10%. Taking the same percentage in both cases forgets the lower acceleration or the better braking.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C03",
+      "concept_title": "Masse, air et vent",
+      "level": 2,
+      "question": "Moteur au ralenti, un avion se pose à sa vitesse indiquée habituelle sur un aérodrome d’altitude, par temps chaud. Sa distance d’atterrissage est plus longue qu’au niveau de la mer, car :",
+      "question_en": "With the engine at idle, an aeroplane lands at its usual indicated airspeed on a high-altitude aerodrome, in hot weather. Its landing distance is longer than at sea level, because:",
+      "options": [
+        "sa vitesse sol au toucher des roues est plus élevée",
+        "l’adhérence de ses pneus baisse dans l’air peu dense",
+        "la traction de son hélice augmente dans l’air peu dense",
+        "sa vitesse indiquée de décrochage est plus élevée"
+      ],
+      "options_en": [
+        "its ground speed at wheel touchdown is higher",
+        "the grip of its tyres drops in less dense air",
+        "the thrust of its propeller increases in less dense air",
+        "its indicated stall speed is higher"
+      ],
+      "correct_answer": "sa vitesse sol au toucher des roues est plus élevée",
+      "explanation": "Dans un air moins dense, la même vitesse indiquée correspond à une vitesse propre, donc à une vitesse sol, plus élevée : il y a plus d’énergie à dissiper. La vitesse indiquée de décrochage ne change pas avec l’altitude. L’adhérence dépend du pneu et du sol, pas de la densité de l’air, et une hélice au ralenti ne tire pas davantage dans un air peu dense.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "In less dense air, the same indicated airspeed corresponds to a higher true airspeed, therefore a higher ground speed: there is more energy to dissipate. The indicated stall speed does not change with altitude. Grip depends on the tyre and the ground, not on air density, and a propeller at idle does not pull harder in less dense air.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C03",
+      "concept_title": "Masse, air et vent",
+      "level": 2,
+      "question": "Sans vent, un avion quitte le sol à 50 kt après 400 m de roulement. Avec 5 kt de vent arrière, ce roulement est proche de :",
+      "question_en": "In calm wind, an aeroplane leaves the ground at 50 kt after a 400 m ground roll. With a 5 kt tailwind, this ground roll is close to:",
+      "options": [
+        "320 m",
+        "440 m",
+        "480 m",
+        "420 m"
+      ],
+      "options_en": [
+        "320 m",
+        "440 m",
+        "480 m",
+        "420 m"
+      ],
+      "correct_answer": "480 m",
+      "explanation": "L’avion doit atteindre 55 kt par rapport au sol au lieu de 50 : (55 / 50)² = 1,21, soit environ 20 % de plus, donc 480 m. Répondre 440 m augmente la distance comme la vitesse, sans le carré. Répondre 420 m prend 5 kt pour 5 %. Répondre 320 m applique l’effet d’un vent de face.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The aeroplane must reach 55 kt relative to the ground instead of 50: (55 / 50)² = 1.21, that is about 20% more, so 480 m. Answering 440 m increases the distance like the speed, without the square. Answering 420 m takes 5 kt for 5%. Answering 320 m applies the effect of a headwind.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "check": {
+        "expr": "400*((50+5)/50)**2",
+        "value": 480,
+        "tol": 6
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C04",
+      "concept_title": "Pente, surface et volets",
+      "level": 1,
+      "question": "Par rapport à une piste horizontale, une piste montante dans le sens d’utilisation :",
+      "question_en": "Compared with a level runway, a runway that slopes up in the direction of use:",
+      "options": [
+        "raccourcit le décollage et raccourcit l’atterrissage",
+        "allonge le décollage et raccourcit l’atterrissage",
+        "allonge le décollage et allonge l’atterrissage",
+        "raccourcit le décollage et allonge l’atterrissage"
+      ],
+      "options_en": [
+        "shortens the take-off and shortens the landing",
+        "lengthens the take-off and shortens the landing",
+        "lengthens the take-off and lengthens the landing",
+        "shortens the take-off and lengthens the landing"
+      ],
+      "correct_answer": "allonge le décollage et raccourcit l’atterrissage",
+      "explanation": "En montée, une partie du poids tire l’avion vers l’arrière. Elle s’oppose à l’accélération, donc le décollage s’allonge, et elle aide le freinage, donc l’atterrissage raccourcit. Une piste descendante produit l’effet inverse. Croire que la pente pénalise les deux manœuvres oublie que le poids aide toujours l’une des deux.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "Going uphill, part of the weight pulls the aeroplane backwards. It opposes the acceleration, so the take-off becomes longer, and it helps braking, so the landing becomes shorter. A downhill runway has the opposite effect. Believing that the slope penalises both manoeuvres forgets that the weight always helps one of the two.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C04",
+      "concept_title": "Pente, surface et volets",
+      "level": 2,
+      "question": "Sur une herbe très courte et mouillée, au sol ferme, la distance d’atterrissage peut augmenter de plus de moitié. La raison principale est que :",
+      "question_en": "On very short, wet grass with firm ground, the landing distance can increase by more than half. The main reason is that:",
+      "options": [
+        "la vitesse de toucher augmente et l’énergie à dissiper aussi",
+        "l’effet de sol est renforcé et le toucher des roues est retardé",
+        "les pneus adhèrent mal et le freinage perd son efficacité",
+        "l’herbe retient les roues et la résistance au roulement augmente"
+      ],
+      "options_en": [
+        "the touchdown speed increases and so does the energy to dissipate",
+        "ground effect is stronger and wheel touchdown is delayed",
+        "the tyres grip poorly and braking loses its effectiveness",
+        "the grass holds back the wheels and the rolling resistance increases"
+      ],
+      "correct_answer": "les pneus adhèrent mal et le freinage perd son efficacité",
+      "explanation": "Une herbe courte et mouillée est glissante : les roues freinées patinent et ne ralentissent presque plus l’avion. Une forte résistance au roulement allongerait le décollage, mais elle aiderait à s’arrêter. La surface ne change ni l’effet de sol, qui dépend de la hauteur et de l’envergure, ni la vitesse de toucher, qui dépend de la masse et de la configuration.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "Short, wet grass is slippery: the braked wheels skid and hardly slow the aeroplane any more. A high rolling resistance would lengthen the take-off, but it would help to stop. The surface changes neither ground effect, which depends on height and wingspan, nor the touchdown speed, which depends on mass and configuration.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "GM1 CAT.POL.A.335",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C04",
+      "concept_title": "Pente, surface et volets",
+      "level": 2,
+      "question": "Comparé à un décollage volets rentrés, un décollage avec le braquage modéré prévu par le manuel se fait en général avec :",
+      "question_en": "Compared with a take-off with flaps up, a take-off with the moderate setting given in the manual is generally made with:",
+      "options": [
+        "un roulement plus long et une pente de montée plus faible",
+        "un roulement plus court et une pente de montée plus forte",
+        "un roulement plus long et une pente de montée plus forte",
+        "un roulement plus court et une pente de montée plus faible"
+      ],
+      "options_en": [
+        "a longer ground roll and a lower climb gradient",
+        "a shorter ground roll and a higher climb gradient",
+        "a longer ground roll and a higher climb gradient",
+        "a shorter ground roll and a lower climb gradient"
+      ],
+      "correct_answer": "un roulement plus court et une pente de montée plus faible",
+      "explanation": "Les volets abaissent la vitesse de décrochage : l’avion s’envole à une vitesse plus faible, donc après un roulement plus court. En montée, leur traînée réduit l’excédent de traction et la pente diminue. Penser que la traînée allonge le roulement néglige l’effet dominant, la vitesse d’envol plus basse. Attendre une meilleure pente confond portance et excédent de traction.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "Flaps lower the stall speed: the aeroplane lifts off at a lower speed, therefore after a shorter ground roll. In the climb, their drag reduces the excess thrust and the gradient decreases. Thinking that the drag lengthens the ground roll neglects the dominant effect, the lower lift-off speed. Expecting a better gradient confuses lift with excess thrust.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C05",
+      "concept_title": "Distance majorée et terrain court",
+      "level": 3,
+      "question": "Un pilote veut décoller d’une piste en herbe sèche dont la TODA est de 800 m. Il applique × 1,2 pour l’herbe et une marge de × 1,33. La distance de décollage lue dans le manuel, pour une piste en dur, ne doit pas dépasser environ :",
+      "question_en": "A pilot wants to take off from a dry grass runway with a TODA of 800 m, applying × 1.2 for the grass and a margin of × 1.33. The take-off distance read in the manual, for a paved runway, must not exceed about:",
+      "options": [
+        "602 m",
+        "501 m",
+        "523 m",
+        "376 m"
+      ],
+      "options_en": [
+        "602 m",
+        "501 m",
+        "523 m",
+        "376 m"
+      ],
+      "correct_answer": "501 m",
+      "explanation": "La distance lue, multipliée par les deux facteurs, doit rester sous 800 m : 800 / (1,2 × 1,33) = 800 / 1,596 ≈ 501 m. Diviser par la seule marge donne 602 m : le facteur de l’herbe est oublié. Additionner les pourcentages (+ 53 %) et diviser par 1,53 donne 523 m, une limite trop élevée. Retrancher 53 % donne 376 m, une limite trop basse : diviser par 1,596 ne retire que 37 %.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The distance read, multiplied by the two factors, must stay below 800 m: 800 / (1.2 × 1.33) = 800 / 1.596 ≈ 501 m. Dividing by the margin alone gives 602 m: the grass factor is forgotten. Adding the percentages (+ 53%) and dividing by 1.53 gives 523 m, a limit that is too high. Subtracting 53% gives 376 m, a limit that is too low: dividing by 1.596 takes off only 37%.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "check": {
+        "expr": "800/(1.2*1.33)",
+        "value": 501,
+        "tol": 3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C05",
+      "concept_title": "Distance majorée et terrain court",
+      "level": 3,
+      "question": "En finale sur une pente de 5 %, un avion franchit le seuil à 30 m de hauteur au lieu des 15 m prévus par le manuel. S’il garde la même pente jusqu’au sol, sa distance d’atterrissage depuis le seuil s’allonge d’environ :",
+      "question_en": "On final approach on a 5% slope, an aeroplane crosses the threshold at a height of 30 m instead of the 15 m assumed by the manual. If it keeps the same slope down to the ground, its landing distance from the threshold becomes longer by about:",
+      "options": [
+        "75 m",
+        "15 m",
+        "300 m",
+        "600 m"
+      ],
+      "options_en": [
+        "75 m",
+        "15 m",
+        "300 m",
+        "600 m"
+      ],
+      "correct_answer": "300 m",
+      "explanation": "Les 15 m de trop se perdent sur la pente de 5 %, soit 5 m de descente pour 100 m parcourus : 15 / 0,05 = 300 m. Répondre 600 m compte les 30 m entiers, alors que le manuel prévoit déjà 15 m. Répondre 75 m multiplie par 5 au lieu de diviser par 0,05, et 15 m confond hauteur et distance.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "The extra 15 m are lost on the 5% slope, that is 5 m of descent for every 100 m covered: 15 / 0.05 = 300 m. Answering 600 m counts the whole 30 m, although the manual already allows for 15 m. Answering 75 m multiplies by 5 instead of dividing by 0.05, and 15 m confuses height with distance.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(30-15)/0.05",
+        "value": 300,
+        "tol": 5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C05",
+      "concept_title": "Distance majorée et terrain court",
+      "level": 3,
+      "question": "Pour les conditions du jour, le manuel donne une distance d’atterrissage de 350 m sur piste en dur sèche. Facteurs : herbe sèche × 1,15 ; dur mouillé × 1,15 ; herbe mouillée × 1,35 ; marge × 1,43. Sur quelle piste la distance majorée tient-elle dans la LDA ?\n\n| Piste | Surface | LDA |\n|---|---|---|\n| K | herbe sèche | 560 m |\n| L | dur sec | 520 m |\n| M | dur mouillé | 570 m |\n| N | herbe mouillée | 650 m |",
+      "question_en": "For the conditions of the day, the manual gives a landing distance of 350 m on a dry paved runway. Factors: dry grass × 1.15; wet paved × 1.15; wet grass × 1.35; margin × 1.43. On which runway does the distance with margin fit within the LDA?\n\n| Runway | Surface | LDA |\n|---|---|---|\n| K | dry grass | 560 m |\n| L | dry paved | 520 m |\n| M | wet paved | 570 m |\n| N | wet grass | 650 m |",
+      "options": [
+        "la piste M",
+        "la piste L",
+        "la piste N",
+        "la piste K"
+      ],
+      "options_en": [
+        "runway M",
+        "runway L",
+        "runway N",
+        "runway K"
+      ],
+      "correct_answer": "la piste L",
+      "explanation": "Avec la marge seule, la piste L demande 350 × 1,43 ≈ 501 m pour 520 m disponibles. K et M demandent 501 × 1,15 ≈ 576 m, plus que leurs 560 et 570 m. N demande 501 × 1,35 ≈ 676 m pour 650 m. Oublier la marge ou additionner les pourcentages fait accepter les quatre pistes et choisir à tort la plus longue.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "With the margin alone, runway L requires 350 × 1.43 ≈ 501 m for 520 m available. K and M require 501 × 1.15 ≈ 576 m, more than their 560 and 570 m. N requires 501 × 1.35 ≈ 676 m for 650 m. Forgetting the margin or adding the percentages makes all four runways acceptable and leads to wrongly choosing the longest.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_PERF_003_C01",
+      "concept_title": "Distances et vitesses de l’avion",
+      "level": 2,
+      "question": "Un manuel de vol donne une vitesse de décrochage de 48 kt en configuration d’atterrissage et de 55 kt volets rentrés. La vitesse d’approche VREF, au passage des 15 m, est proche de :",
+      "question_en": "A flight manual gives a stall speed of 48 kt in the landing configuration and 55 kt with flaps up. The approach speed VREF, when passing 15 m, is close to:",
+      "options": [
+        "72 kt",
+        "66 kt",
+        "58 kt",
+        "62 kt"
+      ],
+      "options_en": [
+        "72 kt",
+        "66 kt",
+        "58 kt",
+        "62 kt"
+      ],
+      "correct_answer": "62 kt",
+      "explanation": "VREF vaut 1,3 × VS0, et VS0 est la vitesse de décrochage en configuration d’atterrissage : 1,3 × 48 ≈ 62 kt. Prendre la vitesse volets rentrés donne 72 kt, une approche trop rapide qui allonge l’atterrissage. Les valeurs de 58 kt et de 66 kt viennent du coefficient 1,2 au lieu de 1,3.\n\n![Piste de 800 m avec seuil décalé de 100 m, prolongement d’arrêt de 50 m et prolongement dégagé de 120 m : TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/ppl-perf-003.svg)",
+      "explanation_en": "VREF is 1.3 × VS0, and VS0 is the stall speed in the landing configuration: 1.3 × 48 ≈ 62 kt. Taking the flaps-up speed gives 72 kt, an approach that is too fast and lengthens the landing. The values of 58 kt and 66 kt come from the factor 1.2 instead of 1.3.\n\n![800 m runway with a 100 m displaced threshold, a 50 m stopway and a 120 m clearway: TORA 800 m, ASDA 850 m, TODA 920 m, LDA 700 m.](/illustrations/en/ppl-perf-003.svg)",
+      "tags": [
+        "performance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "1.3*48",
+        "value": 62,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Décollage et atterrissage : définitions, exploitation du manuel de vol",
+      "practice_format": "mcq"
+    }
+  ]
+}

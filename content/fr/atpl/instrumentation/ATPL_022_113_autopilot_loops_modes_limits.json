@@ -1,0 +1,960 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_113",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Pilote automatique : boucles, modes et limites",
+    "chapter_title_en": "Autopilot: loops, modes and limits",
+    "learning_objective": "Expliquer comment le pilote automatique mesure, compare et corrige, ce que commande chaque mode, et reconnaître quand il faut le débrayer.",
+    "learning_objective_en": "Explain how the autopilot measures, compares and corrects, what each mode controls, and recognise when it must be disengaged.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 13,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-113.svg",
+      "alt": "Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille",
+      "alt_en": "Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates",
+      "title": "Corriger, mais pas trop",
+      "title_en": "Correcting, but not too much",
+      "subtitle": "Trois réglages du même pilote automatique après la même rafale",
+      "subtitle_en": "Three settings of the same autopilot after the same gust"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_113_C01",
+      "title": "Boucle ouverte, boucle fermée",
+      "title_en": "Open loop, closed loop",
+      "content": "![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)\n\nUn pilote automatique (PA, AP) ne fait que répéter, plusieurs fois par seconde, ce que vous faites à la main : regarder, comparer, corriger. Savoir où se place chaque étape aide à comprendre pourquoi il se trompe quand un capteur ment.\n\n### Deux principes\n- En **boucle ouverte** (open loop), l’ordre part et personne ne vérifie le résultat. Exemple : un grille-pain chauffe pendant la durée réglée, que le pain soit brûlé ou non.\n- En **boucle fermée** (closed loop), le résultat obtenu est mesuré, renvoyé à l’entrée et comparé au résultat voulu. Exemple : le régulateur de température d’une cabine.\n\nUne boucle ouverte est simple, mais une perturbation (rafale, changement de masse) y laisse un écart que rien ne corrige. Le PA travaille donc en boucle fermée.\n\n### Les cinq éléments\nLa figure montre la tenue d’altitude d’un avion en palier.\n\n| Élément | Rôle | Dans la tenue d’altitude |\n|---|---|---|\n| **Signal d’entrée** (input signal) | dire ce qui est voulu | altitude à tenir |\n| **Détecteur d’écart** (error detector) | soustraire le mesuré du voulu | « il manque 40 ft » |\n| **Processeur de signal** (signal processor) | transformer l’écart en ordre, selon une loi | « assiette +0,5° » |\n| **Organe de commande** (control element) | exécuter l’ordre | vérin de profondeur |\n| **Signal de retour** (feedback signal) | rapporter le résultat au détecteur | altitude mesurée |\n\nQuand l’écart devient nul, l’ordre s’arrête. Le détecteur est souvent un simple calcul dans l’ordinateur du PA.\n\n### Ce que la boucle ne sait pas faire\nLa boucle ramène à zéro l’écart **mesuré**, pas l’écart réel. Si le signal de retour est faux, elle conduit l’avion à une valeur fausse. S’il reste bloqué, elle continue de corriger sans fin. D’où l’intérêt, pour vous, de comparer avec un instrument qui utilise une autre source.\n\n**À retenir**\n\n- Ouverte : aucun retour. Fermée : le résultat revient et se compare à la demande.\n- Entrée, détecteur d’écart, processeur, organe de commande, retour.\n- La boucle annule l’écart mesuré : un capteur faux la trompe.\n\n![Schéma : boucle fermée de tenue d’altitude, du signal d’entrée au vérin, avec le retour de l’altitude mesurée](/illustrations/pro-022-113-c1.svg)",
+      "content_en": "![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)\n\nAn autopilot (AP) merely repeats, several times per second, what you do by hand: look, compare, correct. Knowing where each step sits helps to understand why it goes wrong when a sensor lies.\n\n### Two principles\n- In an **open loop**, the order is sent and nobody checks the result. Example: a toaster heats for the time that was set, whether the bread is burnt or not.\n- In a **closed loop**, the result obtained is measured, sent back to the input and compared with the result wanted. Example: the temperature controller of a cabin.\n\nAn open loop is simple, but a disturbance (a gust, a change of mass) leaves an error that nothing corrects. The AP therefore works in a closed loop.\n\n### The five elements\nThe figure shows altitude hold for an aeroplane in level flight.\n\n| Element | Role | In altitude hold |\n|---|---|---|\n| **Input signal** | say what is wanted | altitude to hold |\n| **Error detector** | subtract the measured value from the wanted one | \"40 ft are missing\" |\n| **Signal processor** | turn the error into an order, according to a law | \"pitch +0.5°\" |\n| **Control element** | carry out the order | elevator actuator |\n| **Feedback signal** | report the result to the detector | measured altitude |\n\nWhen the error becomes zero, the order stops. The detector is often a simple calculation inside the AP computer.\n\n### What the loop cannot do\nThe loop brings the **measured** error to zero, not the real error. If the feedback signal is wrong, it takes the aeroplane to a wrong value. If it is stuck, the loop goes on correcting without end. That is why it pays to compare with an instrument that uses another source.\n\n**Key points**\n\n- Open: no feedback. Closed: the result comes back and is compared with the request.\n- Input, error detector, processor, control element, feedback.\n- The loop cancels the measured error: a wrong sensor deceives it.\n\n![Diagram: closed loop for altitude hold, from the input signal to the actuator, with the measured altitude fed back](/illustrations/en/pro-022-113-c1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.01.01.03",
+        "022.06.01.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.03, 022.06.01.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_113_C02",
+      "title": "Quand la boucle oscille",
+      "title_en": "When the loop oscillates",
+      "content": "Un automatisme censé stabiliser l’avion peut devenir la cause du mouvement. Il faut alors le reconnaître en quelques secondes, car l’amplitude peut croître plus vite que votre surprise.\n\n### Le mécanisme\nEntre l’écart et la réponse de l’avion, il s’écoule un petit retard : le temps de mesurer, de calculer, de braquer la gouverne, puis de faire bouger la masse de l’avion. Si la correction est trop forte pour ce retard, l’avion a déjà dépassé la valeur voulue quand l’ordre s’annule. L’écart change de signe, la correction aussi, et l’avion dépasse dans l’autre sens. La boucle **surcompense** (overcompensates) et entretient elle-même le mouvement : c’est l’**oscillation auto-entretenue** (self-induced oscillation).\n\nVous connaissez la même chose à la main : c’est l’oscillation induite par le pilote, quand il corrige trop et trop tard.\n\n### La reconnaître\n- Un mouvement **régulier**, qui change de sens à **rythme constant**, autour de la valeur demandée.\n- Une amplitude qui se maintient ou qui **grandit**.\n- Aucun lien avec le temps qu’il fait : la turbulence, elle, est irrégulière.\n- L’arrêt du mouvement après le débrayage.\n\n### Ses effets\n- **Contrôle** : la gouverne est occupée par l’oscillation et peut arriver en butée. Il reste moins de débattement pour manœuvrer.\n- **Sécurité** : écarts d’altitude ou d’axe, facteur de charge qui varie, blessés en cabine, efforts sur la structure ; près du sol, plus de marge du tout.\n\n### Agir à temps\nPlus vous attendez, plus l’avion que vous reprenez est loin de son assiette. Donc :\n\n- **Débrayer** l’automatisme en cause, sans chercher d’abord la panne.\n- **Tenir une assiette moyenne** connue et une poussée connue, par des actions **petites et douces**. Poursuivre chaque oscillation la relance.\n- Laisser l’amortissement naturel de l’avion agir, puis compenser.\n- Ne réengager ensuite que si la cause est comprise et si les procédures le permettent.\n\n**À retenir**\n\n- Correction trop forte ou trop tardive : dépassement, puis oscillation.\n- Signature : régulière, centrée sur la valeur demandée, parfois croissante.\n- Débrayer tôt, tenir une assiette, agir doucement.",
+      "content_en": "An automatic system meant to stabilise the aeroplane can become the cause of the motion. It must then be recognised within seconds, because the amplitude may grow faster than your surprise fades.\n\n### The mechanism\nBetween the error and the response of the aeroplane there is a short delay: time to measure, to compute, to deflect the control surface, then to move the mass of the aeroplane. If the correction is too strong for that delay, the aeroplane has already gone past the wanted value when the order drops to zero. The error changes sign, so does the correction, and the aeroplane overshoots the other way. The loop **overcompensates** and keeps the motion going by itself: this is **self-induced oscillation**.\n\nYou know the same thing in manual flight: pilot-induced oscillation, when the pilot corrects too much and too late.\n\n### Recognising it\n- A **regular** motion that reverses at a **constant rhythm**, around the requested value.\n- An amplitude that is maintained or that **grows**.\n- No link with the weather: turbulence is irregular.\n- The motion stops after disengagement.\n\n### Its effects\n- **Controllability**: the control surface is busy with the oscillation and may reach its stop. Less travel is left for manoeuvring.\n- **Safety**: deviations in altitude or course, a varying load factor, injuries in the cabin, loads on the structure; near the ground, no margin left at all.\n\n### Acting in time\nThe longer you wait, the further from its attitude is the aeroplane you take over. Therefore:\n\n- **Disengage** the system at fault, without looking for the failure first.\n- **Hold a known mean attitude** and a known thrust, with **small, smooth** inputs. Chasing each oscillation starts it again.\n- Let the natural damping of the aeroplane work, then trim.\n- Re-engage later only if the cause is understood and procedures allow it.\n\n**Key points**\n\n- Correction too strong or too late: overshoot, then oscillation.\n- Signature: regular, centred on the requested value, sometimes growing.\n- Disengage early, hold an attitude, act smoothly.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.01.01.05",
+        "022.06.01.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.05, 022.06.01.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_113_C03",
+      "title": "Axes, organes et manche mobile ou immobile",
+      "title_en": "Axes, components and moving or static controls",
+      "content": "Avant de confier l’avion au PA, il faut savoir ce qu’il commande vraiment, et surtout ce qu’il vous laisse.\n\n### Trois canaux, trois types de PA\nUn **canal** (channel) est la chaîne qui commande une rotation : **tangage** (pitch), **roulis** (roll), **lacet** (yaw).\n\n| Type | Canaux | Ce qui vous reste |\n|---|---|---|\n| **1 axe** | roulis | l’altitude et la symétrie du vol |\n| **2 axes** | roulis et tangage | la symétrie du vol, donc le palonnier |\n| **3 axes** | roulis, tangage et lacet | la surveillance |\n\n### Quatre organes\n- Le **panneau de sélection** (FCU ou MCP) : vous y choisissez les modes et les valeurs.\n- Le **calculateur** (autopilot computer) : il compare, applique ses lois et envoie les ordres.\n- Le **vérin** (actuator, servo) : il transforme l’ordre électrique en mouvement de gouverne.\n- Les **annonces de modes** (FMA) : elles disent quels modes sont réellement engagés.\n\n### Ce qui entre et ce qui sort\n\n| Information | À quoi elle sert |\n|---|---|\n| Attitude | stabiliser l’avion autour de son centre de gravité |\n| Trajectoire (cap, altitude, écart radio) | guider |\n| Position de la gouverne | vérifier que le vérin a exécuté l’ordre |\n| Vitesse air | doser les braquages |\n| Configuration (volets, train) | adapter les lois et les limites |\n| Sélections FCU ou MCP | savoir ce que veut l’équipage |\n| Annonces de modes, en sortie | dire à l’équipage ce que fait le système |\n\n### Le manche bouge, ou ne bouge pas\nSelon l’avion, PA engagé :\n\n- les **commandes bougent** avec les gouvernes. Vous voyez et sentez chaque ordre du PA, même du coin de l’œil. En reprenant les commandes, vous les trouvez déjà à la bonne place.\n- les **commandes restent immobiles**. Le poste est dégagé, mais le PA agit sans rien montrer. Un vérin qui approche de sa butée ne se devine pas au manche.\n\nDans les deux cas, la preuve est aux instruments : assiette, vitesse, trajectoire, FMA. Avec des commandes immobiles, il n’y a tout simplement rien d’autre.\n\n**À retenir**\n\n- 1 axe : roulis. 2 axes : plus le tangage. 3 axes : plus le lacet.\n- La position de gouverne revient au calculateur pour contrôler le vérin.\n- Commandes mobiles : un indice de plus, pas une preuve.",
+      "content_en": "Before handing the aeroplane to the AP, you must know what it really controls, and above all what it leaves to you.\n\n### Three channels, three types of AP\nA **channel** is the chain that controls one rotation: **pitch**, **roll** or **yaw**.\n\n| Type | Channels | What is left to you |\n|---|---|---|\n| **1 axis** | roll | altitude and coordination |\n| **2 axes** | roll and pitch | coordination, hence the rudder pedals |\n| **3 axes** | roll, pitch and yaw | monitoring |\n\n### Four components\n- The **selection panel** (FCU or MCP): there you choose modes and values.\n- The **autopilot computer**: it compares, applies its laws and sends the orders.\n- The **actuator** (servo): it turns the electrical order into movement of the control surface.\n- The **flight mode annunciator** (FMA): it says which modes are really engaged.\n\n### What goes in and what comes out\n\n| Information | What it is for |\n|---|---|\n| Attitude | stabilising the aeroplane about its centre of gravity |\n| Flight path (heading, altitude, radio deviation) | guidance |\n| Control surface position | checking that the actuator has carried out the order |\n| Airspeed | scaling the deflections |\n| Configuration (flaps, gear) | adapting the laws and limits |\n| FCU or MCP selections | knowing what the crew wants |\n| Mode annunciations, as an output | telling the crew what the system is doing |\n\n### Controls that move, or do not\nDepending on the aeroplane, with the AP engaged:\n\n- the **controls move** with the control surfaces. You see and feel each AP order, even out of the corner of your eye. When you take over, you find them already in the right place.\n- the **controls remain static**. The flight deck is uncluttered, but the AP acts without showing anything. An actuator nearing its stop cannot be guessed from the stick.\n\nIn both cases the proof is on the instruments: attitude, speed, flight path, FMA. With static controls there is simply nothing else.\n\n**Key points**\n\n- 1 axis: roll. 2 axes: plus pitch. 3 axes: plus yaw.\n- Control surface position goes back to the computer to check the actuator.\n- Moving controls: one more clue, not a proof.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.01",
+        "022.06.02.01.02",
+        "022.06.02.01.03",
+        "022.06.02.01.09",
+        "022.06.02.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.01, 022.06.02.01.02, 022.06.02.01.03, 022.06.02.01.09, 022.06.02.01.10"
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "title": "Les modes : ce que chacun commande",
+      "title_en": "Modes: what each one controls",
+      "content": "Un même bouton peut faire monter l’avion en gardant sa vitesse, ou en l’oubliant. Pour chaque mode, posez une question : **que tient-il, et qu’est-ce qu’il ne tient pas ?**\n\n### Les lois de commande\nUne **loi de commande** (control law) est la règle de calcul qui passe de l’écart à l’ordre : écart de cap vers inclinaison, écart d’altitude vers assiette. Elle fixe aussi des **limites**, par exemple une inclinaison et un taux de roulis maximaux, pour le confort et la sécurité.\n\n### Modes latéraux\n\n| Mode | Ce qu’il tient | Attention |\n|---|---|---|\n| **HDG** | le cap affiché | le vent fait dériver l’avion |\n| **TRK** | la route sol affichée | le cap change avec le vent |\n| **VOR**, **LOC** | un axe radio | faisceau qui se resserre ; signal inutilisable au-dessus du VOR |\n| **LNAV** ou **NAV** | la route programmée dans le système de gestion du vol (FMS) | suit une route fausse si elle est mal saisie |\n\n### Modes verticaux\n\n| Mode | L’assiette tient | Attention |\n|---|---|---|\n| **V/S** | une vitesse verticale | vitesse air non tenue par l’assiette |\n| **FPA** | un angle de trajectoire | même remarque |\n| **LVL CHG**, **OP CLB**, **OP DES** | la **vitesse air**, avec une poussée fixe | le taux de montée ou de descente est un résultat |\n| **SRS** | une vitesse de référence après le décollage ou une remise de gaz | l’avion prend l’assiette que permet la poussée |\n| **ALT** | une altitude | |\n| **VNAV**, **CLB** ou **DES** gérés | le profil du FMS, avec ses contraintes d’altitude et de vitesse | suppose un plan de vol exact |\n| **G/S** | l’alignement de descente d’un ILS | |\n\n### Modes mixtes\nUne seule action y commande **deux axes à la fois** :\n\n- **Décollage** : en tangage, une vitesse de référence ; en latéral, l’axe de piste ou le cap.\n- **Remise de gaz** : poussée de remise de gaz, assiette de montée, puis tenue du cap ou de la route. Les modes d’approche sont abandonnés.\n- **APP** : arme puis engage LOC et G/S.\n\nExemple : OP CLB à 280 kt, poussée de montée. À forte masse, l’avion monte à 1 200 ft/min ; plus léger, à 2 600 ft/min. La vitesse est la même : seul le taux change.\n\n**À retenir**\n\n- La loi de commande transforme l’écart en ordre, avec des limites.\n- V/S tient un taux ; LVL CHG, OP CLB et SRS tiennent une vitesse.\n- Décollage, remise de gaz, APP : un geste, deux axes.",
+      "content_en": "One and the same button may make the aeroplane climb while keeping its speed, or while forgetting it. For each mode, ask one question: **what does it hold, and what does it not hold?**\n\n### Control laws\nA **control law** is the calculation rule that goes from the error to the order: heading error to bank angle, altitude error to pitch. It also sets **limits**, for example a maximum bank angle and roll rate, for comfort and safety.\n\n### Lateral modes\n\n| Mode | What it holds | Beware |\n|---|---|---|\n| **HDG** | the selected heading | the wind makes the aeroplane drift |\n| **TRK** | the selected ground track | heading changes with the wind |\n| **VOR**, **LOC** | a radio course | converging beam; signal unusable overhead the VOR |\n| **LNAV** or **NAV** | the route programmed in the flight management system (FMS) | follows a wrong route if it was entered wrongly |\n\n### Vertical modes\n\n| Mode | Pitch holds | Beware |\n|---|---|---|\n| **V/S** | a vertical speed | airspeed not held by pitch |\n| **FPA** | a flight path angle | same remark |\n| **LVL CHG**, **OP CLB**, **OP DES** | **airspeed**, with a fixed thrust | the rate of climb or descent is a result |\n| **SRS** | a reference speed after take-off or go-around | the aeroplane takes the pitch that thrust allows |\n| **ALT** | an altitude | |\n| **VNAV**, managed **CLB** or **DES** | the FMS profile, with its altitude and speed constraints | assumes an accurate flight plan |\n| **G/S** | the glideslope of an ILS | |\n\n### Mixed modes\nHere a single action controls **two axes at once**:\n\n- **Take-off**: in pitch, a reference speed; laterally, the runway axis or the heading.\n- **Go-around**: go-around thrust, climb attitude, then heading or track hold. The approach modes are abandoned.\n- **APP**: arms, then engages LOC and G/S.\n\nExample: OP CLB at 280 kt, climb thrust. At a high mass the aeroplane climbs at 1,200 ft/min; when lighter, at 2,600 ft/min. The speed is the same: only the rate changes.\n\n**Key points**\n\n- The control law turns the error into an order, with limits.\n- V/S holds a rate; LVL CHG, OP CLB and SRS hold a speed.\n- Take-off, go-around, APP: one action, two axes.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.04",
+        "022.06.02.01.06",
+        "022.06.02.01.08",
+        "022.06.02.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.04, 022.06.02.01.06, 022.06.02.01.08, 022.06.02.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_113_C05",
+      "title": "Doser, engager, piloter à travers le PA",
+      "title_en": "Scaling, engaging, flying through the AP",
+      "content": "Un bon réglage à une vitesse est mauvais à une autre, et un avion mal compensé attend l’engagement du PA pour le montrer. Voici ce qui se joue au moment d’appuyer sur le bouton.\n\n### Doser le braquage : le gain\nLe **gain** est l’ampleur de l’ordre pour un écart donné. L’efficacité d’une gouverne croît à peu près comme le **carré de la vitesse**. Exemple : de 125 kt à 250 kt, la vitesse double et la même déflexion produit environ quatre fois plus d’effort ; il faut donc un braquage quatre fois plus petit.\n\nLe PA adapte le gain à trois informations :\n\n- la **vitesse**, pour l’efficacité des gouvernes ;\n- la **configuration**, car les volets changent la réponse de l’avion ;\n- la **phase de vol** : près d’une piste, il faut plus de précision ; en croisière, plus de douceur. Sur un axe LOC ou VOR, il réduit aussi le gain à l’approche de l’émetteur, car le faisceau se resserre.\n\nC’est un compromis : gain **trop fort**, le PA est précis mais nerveux, et il peut osciller ; gain **trop faible**, il est stable mais mou, et les écarts durent.\n\n### Engager : la synchronisation\nAvant l’engagement, le PA est en attente. La **synchronisation** (synchronisation function) fait suivre à ses ordres l’attitude et les gouvernes du moment. Au moment d’engager, il part donc de la situation présente, **sans à-coup**.\n\nElle ne remplace pas la compensation. Si vous teniez un effort au manche, le vérin doit le reprendre d’un coup : à-coup possible, vérin déjà chargé, et surprise au débrayage. Certains PA refusent d’ailleurs de s’engager tant que le pilote force sur le manche ; d’autres l’acceptent. Engagez donc un avion **compensé**, stable, proche de ce que demandent les modes choisis.\n\n### Le CWS\nLe **CWS** (control wheel steering) est un **mode du PA** : vous manœuvrez à la main, mais votre effort sur le volant passe par le **calculateur** puis par les **vérins** du PA.\n\n- **Qui décide de la trajectoire ?** Vous. Volant relâché, le PA garde en général l’attitude obtenue ; il ne part pas de lui-même vers un cap, une altitude ou un axe. Le détail varie : certains avions remettent les ailes à l’horizontale si l’inclinaison est faible, ou capturent l’altitude affichée s’ils l’approchent.\n- **Protections** : celles qu’offrent les autres modes, comme la capture d’une altitude ou la tenue d’une vitesse, peuvent manquer. La documentation de l’avion fait foi.\n- **Phases exclues** : on ne l’utilise pas au décollage, ni en approche de précision couplée, ni pour un atterrissage automatique.\n- **Sensations** : l’effort et la réponse peuvent différer du vol manuel, car un calculateur s’intercale.\n\n**À retenir**\n\n- Plus vite : braquage plus petit. Gain trop fort : oscillation ; trop faible : mollesse.\n- Synchroniser évite l’à-coup ; compenser d’abord reste votre travail.\n- CWS : vous décidez, le calculateur et les vérins exécutent.",
+      "content_en": "A setting that is right at one speed is wrong at another, and an aeroplane that is out of trim waits for AP engagement to show it. Here is what happens when you press the button.\n\n### Scaling the deflection: gain\n**Gain** is the size of the order for a given error. The effectiveness of a control surface grows roughly as the **square of the speed**. Example: from 125 kt to 250 kt, speed doubles and the same deflection produces about four times the force; the deflection must therefore be four times smaller.\n\nThe AP adapts the gain to three pieces of information:\n\n- **speed**, for control effectiveness;\n- **configuration**, because flaps change the response of the aeroplane;\n- the **flight phase**: near a runway, more precision is needed; in the cruise, more smoothness. On a LOC or VOR course, it also reduces the gain when nearing the transmitter, because the beam converges.\n\nIt is a compromise: with **too high** a gain, the AP is precise but nervous, and it may oscillate; with **too low** a gain, it is stable but sluggish, and errors last.\n\n### Engaging: synchronisation\nBefore engagement, the AP is on standby. The **synchronisation function** makes its orders follow the present attitude and control surfaces. On engagement it therefore starts from the present situation, **without a jerk**.\n\nIt does not replace trimming. If you were holding a force on the control column, the actuator has to take it over at once: possible jerk, actuator already loaded, and a surprise at disengagement. Some APs in fact refuse to engage while the pilot is applying a force to the stick; others accept it. So engage an aeroplane that is **in trim**, stable, and close to what the chosen modes demand.\n\n### CWS\n**CWS** (control wheel steering) is an **AP mode**: you manoeuvre by hand, but your force on the control wheel goes through the AP **computer** and then the AP **actuators**.\n\n- **Who decides the flight path?** You do. With the wheel released, the AP generally holds the attitude reached; it does not go by itself to a heading, an altitude or a course. Details vary: some aeroplanes level the wings if the bank is small, or capture the selected altitude if they come close to it.\n- **Protections**: those offered by other modes, such as capturing an altitude or holding a speed, may be missing. The aeroplane documentation prevails.\n- **Excluded phases**: it is not used for take-off, for a coupled precision approach, or for an automatic landing.\n- **Feel**: force and response may differ from manual flight, because a computer sits in between.\n\n**Key points**\n\n- Faster: smaller deflection. Gain too high: oscillation; too low: sluggishness.\n- Synchronising avoids the jerk; trimming first remains your job.\n- CWS: you decide, the computer and the actuators carry out.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.06.02.01.07",
+        "022.06.02.01.11",
+        "022.06.02.01.12",
+        "022.06.02.01.13"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.07, 022.06.02.01.11, 022.06.02.01.12, 022.06.02.01.13"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_113_C01",
+      "concept_title": "Boucle ouverte, boucle fermée",
+      "level": 1,
+      "question": "Un automatisme ancien répond à toute demande de virage par le même ordre : ailerons braqués de 4° pendant 3 s, puis ramenés au neutre. Aucune mesure n’intervient. Une rafale survient pendant la manœuvre. De quel type de commande s’agit-il, et que devient l’écart dû à la rafale ?",
+      "question_en": "An early automatic system answers any turn request with the same order: ailerons deflected 4° for 3 s, then returned to neutral. No measurement is involved. A gust occurs during the manoeuvre. What type of control is this, and what happens to the error caused by the gust?",
+      "options": [
+        "boucle ouverte : l’écart subsiste",
+        "boucle ouverte : l’écart est corrigé",
+        "boucle fermée : l’écart subsiste",
+        "boucle fermée : l’écart est corrigé"
+      ],
+      "options_en": [
+        "open loop: the error remains",
+        "open loop: the error is corrected",
+        "closed loop: the error remains",
+        "closed loop: the error is corrected"
+      ],
+      "correct_answer": "boucle ouverte : l’écart subsiste",
+      "explanation": "Le résultat obtenu n’est ni mesuré ni renvoyé à l’entrée : c’est une boucle ouverte. L’ordre de 4° pendant 3 s est le même avec ou sans rafale, donc l’inclinaison finale est fausse et rien ne la rattrape. Une boucle fermée mesurerait l’inclinaison, la comparerait à la demande et prolongerait ou réduirait l’ordre.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "The result is neither measured nor sent back to the input: this is an open loop. The order of 4° for 3 s is the same with or without a gust, so the final bank is wrong and nothing makes up for it. A closed loop would measure the bank, compare it with the request and lengthen or reduce the order.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C01",
+      "concept_title": "Boucle ouverte, boucle fermée",
+      "level": 1,
+      "question": "Le schéma en annexe représente le canal de roulis d’un pilote automatique. Quelle est la fonction de l’organe R ?\n\n![Annexe : schéma du canal de roulis d’un pilote automatique, avec un organe repéré R](/illustrations/quiz-pro-022-113-f1.svg)",
+      "question_en": "The diagram in the appendix shows the roll channel of an autopilot. What is the function of component R?\n\n![Appendix: diagram of the roll channel of an autopilot, with a component marked R](/illustrations/en/quiz-pro-022-113-f1.svg)",
+      "options": [
+        "convertir l’écart d’inclinaison en un ordre de braquage selon une loi",
+        "mesurer l’inclinaison de l’avion et la transmettre sous forme électrique",
+        "déplacer les ailerons de la quantité ordonnée, puis les immobiliser",
+        "calculer la différence entre l’inclinaison demandée et l’inclinaison mesurée"
+      ],
+      "options_en": [
+        "convert the bank error into a deflection order according to a law",
+        "measure the bank of the aeroplane and transmit it in electrical form",
+        "move the ailerons by the amount ordered, then hold them there",
+        "calculate the difference between the requested bank and the measured bank"
+      ],
+      "correct_answer": "calculer la différence entre l’inclinaison demandée et l’inclinaison mesurée",
+      "explanation": "Deux flèches entrent dans R : la demande et la mesure qui revient du capteur. Une seule en sort, vers le calculateur : l’écart. R est le détecteur d’écart. Transformer cet écart en ordre de braquage est le travail du calculateur (processeur de signal), mesurer l’inclinaison celui du capteur, déplacer les ailerons celui du vérin.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "Two arrows enter R: the request and the measurement coming back from the sensor. Only one leaves it, towards the computer: the error. R is the error detector. Turning that error into a deflection order is the job of the computer (signal processor), measuring the bank that of the sensor, moving the ailerons that of the actuator.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C01",
+      "concept_title": "Boucle ouverte, boucle fermée",
+      "level": 3,
+      "question": "Sur le pilote automatique en annexe, on demande 20° d’inclinaison à droite, ailes horizontales au départ. Le capteur d’inclinaison reste bloqué sur 5° à droite, sans que la panne soit détectée. Que fait l’avion si personne n’intervient ?\n\n![Annexe : schéma du canal de roulis d’un pilote automatique, avec un organe repéré R](/illustrations/quiz-pro-022-113-f1.svg)",
+      "question_en": "On the autopilot in the appendix, 20° of right bank is requested, starting from wings level. The bank sensor remains stuck at 5° right, and the failure is not detected. What does the aeroplane do if nobody intervenes?\n\n![Appendix: diagram of the roll channel of an autopilot, with a component marked R](/illustrations/en/quiz-pro-022-113-f1.svg)",
+      "options": [
+        "il s’incline à droite, puis revient à 0°",
+        "il s’incline à droite et dépasse 20°",
+        "il s’incline à droite et se stabilise à 5°",
+        "il s’incline à droite et se stabilise à 20°"
+      ],
+      "options_en": [
+        "it banks right, then returns to 0°",
+        "it banks right and goes beyond 20°",
+        "it banks right and settles at 5°",
+        "it banks right and settles at 20°"
+      ],
+      "correct_answer": "il s’incline à droite et dépasse 20°",
+      "explanation": "Le détecteur calcule toujours 20° − 5° = 15° d’écart, quelle que soit l’inclinaison réelle. Le calculateur maintient donc un ordre de roulis à droite, et l’avion passe 20° sans que rien l’arrête. Il ne se stabiliserait à 20° que si la mesure suivait l’avion. La valeur de 5° n’est pas une consigne : c’est une fausse mesure.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "The detector keeps calculating 20° − 5° = 15° of error, whatever the real bank. The computer therefore maintains an order to roll right, and the aeroplane passes 20° with nothing to stop it. It would settle at 20° only if the measurement followed the aeroplane. The value of 5° is not a target: it is a false measurement.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.03",
+        "022.06.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.03, 022.06.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C02",
+      "concept_title": "Quand la boucle oscille",
+      "level": 2,
+      "question": "Pilote automatique engagé en maintien d’altitude, un équipage observe l’assiette. Quelle observation fait soupçonner une oscillation entretenue par le pilote automatique lui-même ?",
+      "question_en": "With the autopilot engaged in altitude hold, a crew watches the pitch attitude. Which observation suggests an oscillation kept going by the autopilot itself?",
+      "options": [
+        "elle augmente de 2° en 6 min, sans changer de sens, en air calme",
+        "elle s’écarte de 2° après une rafale, puis revient en 6 s",
+        "elle varie de ±1° à ±2°, à intervalles inégaux, en air agité",
+        "elle varie de ±1°, puis de ±2°, toutes les 6 s, en air calme"
+      ],
+      "options_en": [
+        "it increases by 2° in 6 min, without reversing, in calm air",
+        "it departs by 2° after a gust, then returns within 6 s",
+        "it varies by ±1° to ±2°, at uneven intervals, in rough air",
+        "it varies by ±1°, then ±2°, every 6 s, in calm air"
+      ],
+      "correct_answer": "elle varie de ±1°, puis de ±2°, toutes les 6 s, en air calme",
+      "explanation": "La boucle corrige trop fort ou trop tard : elle dépasse la valeur voulue, puis corrige dans l’autre sens. La signature est un rythme constant, une amplitude qui tient ou grandit, et aucune cause extérieure. Des intervalles inégaux en air agité signent la turbulence. Une assiette qui monte lentement dans un seul sens évoque une perte de vitesse compensée, et un écart unique vite repris est une correction normale.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "The loop corrects too strongly or too late: it overshoots the wanted value, then corrects the other way. The signature is a constant rhythm, an amplitude that holds or grows, and no outside cause. Uneven intervals in rough air point to turbulence. A pitch attitude that slowly increases in one direction suggests a loss of speed being made up for, and a single error quickly removed is a normal correction.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.05",
+        "022.06.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.05, 022.06.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C02",
+      "concept_title": "Quand la boucle oscille",
+      "level": 2,
+      "question": "En croisière, l’avion se met à osciller en tangage à rythme régulier. L’amplitude grandit et le pilote automatique est engagé. Quelle est la conduite adaptée ?",
+      "question_en": "In the cruise, the aeroplane starts to oscillate in pitch at a regular rhythm. The amplitude is growing and the autopilot is engaged. What is the appropriate action?",
+      "options": [
+        "débrayer, puis contrer chaque mouvement par une action opposée",
+        "rester engagé, puis essayer un autre mode vertical pour comparer",
+        "rester engagé, puis amortir le mouvement en retenant le manche",
+        "débrayer, puis tenir une assiette moyenne par de petites actions"
+      ],
+      "options_en": [
+        "disengage, then counter each movement with an opposite input",
+        "stay engaged, then try another vertical mode for comparison",
+        "stay engaged, then damp the movement by restraining the stick",
+        "disengage, then hold a mean attitude with small inputs"
+      ],
+      "correct_answer": "débrayer, puis tenir une assiette moyenne par de petites actions",
+      "explanation": "L’automatisme entretient le mouvement : il faut le retirer tôt, avant que l’amplitude rende la reprise difficile. Une assiette moyenne tenue avec de petites actions laisse l’avion s’amortir. Contrer chaque mouvement revient à surcorriger à votre tour, avec retard : l’oscillation repart. Changer de mode garde la même boucle de tangage, et retenir le manche oppose le pilote au vérin.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "The automatic system keeps the motion going: it must be removed early, before the amplitude makes the takeover difficult. A mean attitude held with small inputs lets the aeroplane damp itself. Countering each movement means overcorrecting in your turn, with a delay: the oscillation starts again. Changing mode keeps the same pitch loop, and restraining the stick sets the pilot against the actuator.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C03",
+      "concept_title": "Axes, organes et manche mobile ou immobile",
+      "level": 1,
+      "question": "Un bimoteur à pistons a un pilote automatique à deux axes, engagé en palier. Le pilote augmente nettement la puissance et la bille part sur le côté. À qui revient de la recentrer ?",
+      "question_en": "A piston twin has a two-axis autopilot, engaged in level flight. The pilot increases power markedly and the ball moves to one side. Who has to centre it?",
+      "options": [
+        "au pilote, car ce pilote automatique agit en roulis seulement",
+        "au pilote automatique, car il agit en tangage et en lacet",
+        "au pilote, car ce pilote automatique agit en roulis et en tangage",
+        "au pilote automatique, car il agit en roulis et en lacet"
+      ],
+      "options_en": [
+        "the pilot, because this autopilot acts in roll alone",
+        "the autopilot, because it acts in pitch and in yaw",
+        "the pilot, because this autopilot acts in roll and in pitch",
+        "the autopilot, because it acts in roll and in yaw"
+      ],
+      "correct_answer": "au pilote, car ce pilote automatique agit en roulis et en tangage",
+      "explanation": "Un pilote automatique à deux axes commande le roulis et le tangage. Il n’agit pas sur la direction : la symétrie du vol reste au pilote, au palonnier ou au compensateur de direction. Le modèle qui n’agit qu’en roulis est celui à un axe. Il faut un troisième axe, le lacet, pour que l’automatisme s’occupe de la direction.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "A two-axis autopilot controls roll and pitch. It does not act on the rudder: coordination remains with the pilot, using the rudder pedals or the rudder trim. The type that acts in roll alone is the single-axis one. A third axis, yaw, is needed for the automatic system to look after the rudder.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.01",
+        "022.06.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.01, 022.06.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C03",
+      "concept_title": "Axes, organes et manche mobile ou immobile",
+      "level": 2,
+      "question": "Pilote automatique engagé, les commandes de l’avion P suivent les gouvernes ; celles de l’avion Q restent immobiles.\n\n1. Sur P, une main posée sur le volant sent les ordres du pilote automatique.\n2. Sur Q, un manche immobile indique que les gouvernes le sont aussi.\n3. Sur Q, les ordres se contrôlent par l’assiette, la trajectoire et les annonces de modes.\n4. Sur P, le mouvement du volant renseigne sur le mode engagé.\n\nQuelles affirmations sont exactes ?",
+      "question_en": "With the autopilot engaged, the controls of aeroplane P follow the control surfaces; those of aeroplane Q remain static.\n\n1. On P, a hand resting on the control wheel feels the autopilot orders.\n2. On Q, a motionless stick indicates that the control surfaces are motionless too.\n3. On Q, the orders are checked through attitude, flight path and mode annunciations.\n4. On P, the movement of the control wheel tells which mode is engaged.\n\nWhich statements are correct?",
+      "options": [
+        "1 et 4",
+        "2 et 4",
+        "1 et 3",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 4",
+        "1 and 3",
+        "2 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Sur P, le volant recopie les ordres : on les voit et on les sent. Il montre un braquage, pas un mode : un même mouvement peut venir de HDG ou de LOC, et seules les annonces de modes le disent. Sur Q, les gouvernes bougent alors que le manche ne bouge pas : la surveillance passe entièrement par les instruments.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "On P, the control wheel copies the orders: they can be seen and felt. It shows a deflection, not a mode: the same movement may come from HDG or from LOC, and only the mode annunciations tell which. On Q, the control surfaces move while the stick does not: monitoring relies entirely on the instruments.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.09",
+        "022.06.02.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.09, 022.06.02.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "concept_title": "Les modes : ce que chacun commande",
+      "level": 2,
+      "question": "En mode HDG, un pilote automatique incline l’avion de 25° pour un changement de cap de 60° comme pour un changement de 150°. Comment l’expliquer ?",
+      "question_en": "In HDG mode, an autopilot banks the aeroplane 25° for a heading change of 60° as well as for a change of 150°. What explains this?",
+      "options": [
+        "la vitesse impose le même rayon aux deux virages",
+        "le vérin d’ailerons est arrivé en butée mécanique",
+        "la loi de roulis plafonne l’inclinaison demandée",
+        "la loi de roulis ignore l’écart de cap restant"
+      ],
+      "options_en": [
+        "the speed imposes the same radius on both turns",
+        "the aileron actuator has reached its mechanical stop",
+        "the roll law caps the bank that is requested",
+        "the roll law disregards the remaining heading error"
+      ],
+      "correct_answer": "la loi de roulis plafonne l’inclinaison demandée",
+      "explanation": "La loi de commande transforme l’écart de cap en inclinaison, mais avec une limite : ici, 25° dès que l’écart est grand. Elle n’ignore pas l’écart : près du cap affiché, l’inclinaison diminue avec lui, sans quoi l’avion dépasserait. Un vérin en butée donnerait un roulis continu, pas une inclinaison stable. Et le rayon égal est la conséquence de l’inclinaison égale, non sa cause.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "The control law turns the heading error into a bank angle, but with a limit: here, 25° as soon as the error is large. It does not disregard the error: near the selected heading, bank decreases with it, otherwise the aeroplane would overshoot. An actuator at its stop would give a continuous roll, not a steady bank. And the equal radius is the consequence of the equal bank, not its cause.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "concept_title": "Les modes : ce que chacun commande",
+      "level": 2,
+      "question": "Un avion suit un radial en mode VOR et passe à la verticale de la station. Comment un pilote automatique conçu pour ce mode se comporte-t-il pendant le passage ?",
+      "question_en": "An aeroplane is tracking a radial in VOR mode and passes overhead the station. How does an autopilot designed for this mode behave during the passage?",
+      "options": [
+        "il abandonne le mode VOR et vole ensuite au cap affiché",
+        "il garde un moment son cap ou sa route, sans suivre le signal",
+        "il se met en attente au-dessus de la station, à inclinaison fixe",
+        "il suit le signal de plus près, avec des corrections plus fortes"
+      ],
+      "options_en": [
+        "it abandons VOR mode and then flies the heading set on the panel",
+        "it holds its heading or track for a while, ignoring the signal",
+        "it holds overhead the station, at a constant bank angle",
+        "it follows the signal more closely, with stronger corrections"
+      ],
+      "correct_answer": "il garde un moment son cap ou sa route, sans suivre le signal",
+      "explanation": "Au-dessus de la station, l’écart radio varie vite et n’a plus de sens : le suivre donnerait des virages brusques. Le système garde donc le dernier cap ou la dernière route corrigée du vent, puis reprend le signal de l’autre côté. Il baisse déjà le gain en approchant, car le faisceau se resserre : des corrections plus fortes feraient serpenter l’avion. Le mode reste engagé pendant tout le passage.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "Overhead the station, the radio deviation changes quickly and has no meaning: following it would give abrupt turns. The system therefore keeps the last heading, or the last wind-corrected track, then picks up the signal on the other side. It already lowers the gain when getting closer, because the beam converges: stronger corrections would make the aeroplane weave. The mode stays engaged during the whole passage.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "concept_title": "Les modes : ce que chacun commande",
+      "level": 3,
+      "question": "Le plan de vol du FMS impose de passer le point R au FL 160 ou plus haut. L’avion est au FL 240, 25 NM avant R, quand le contrôle demande : « Descendez FL 120, contrainte à R maintenue. » L’équipage affiche FL 120 et engage OP DES : poussée au ralenti, l’assiette tient la vitesse affichée. L’avion perd 1 000 ft tous les 3 NM. Que se passe-t-il à R ?",
+      "question_en": "The FMS flight plan requires point R to be crossed at FL 160 or above. The aeroplane is at FL 240, 25 NM before R, when ATC says: \"Descend to FL 120, restriction at R remains.\" The crew selects FL 120 and engages OP DES: idle thrust, pitch holds the selected speed. The aeroplane loses 1,000 ft every 3 NM. What happens at R?",
+      "options": [
+        "il passe R sous le FL 160, car OP DES ignore la contrainte",
+        "il passe R sous le FL 160, car OP DES tient un taux fixe",
+        "il passe R au FL 160, car OP DES suit le plan de vol",
+        "il passe R au-dessus du FL 160, car il descend trop peu"
+      ],
+      "options_en": [
+        "it passes R below FL 160, because OP DES ignores the constraint",
+        "it passes R below FL 160, because OP DES holds a fixed rate",
+        "it passes R at FL 160, because OP DES follows the flight plan",
+        "it passes R above FL 160, because it descends too slowly"
+      ],
+      "correct_answer": "il passe R sous le FL 160, car OP DES ignore la contrainte",
+      "explanation": "En 25 NM, l’avion perd environ 25 ÷ 3 × 1 000 ≈ 8 300 ft : il passe R vers FL 157, sous FL 160. OP DES tient une vitesse avec une poussée au ralenti, jusqu’à l’altitude affichée : il ne lit pas les contraintes du FMS. Le taux n’est pas fixe : il résulte de la vitesse tenue. Un mode géré (VNAV, DES) les respecte. Avec OP DES, l’équipage affiche d’abord FL 160 ou surveille lui-même le passage.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "In 25 NM, the aeroplane loses about 25 ÷ 3 × 1,000 ≈ 8,300 ft: it passes R at about FL 157, below FL 160. OP DES holds a speed at idle thrust, down to the selected altitude: it does not read the FMS constraints. The rate is not fixed: it results from the speed being held. A managed mode (VNAV, DES) complies with them. With OP DES, the crew first selects FL 160 or monitors the crossing itself.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "concept_title": "Les modes : ce que chacun commande",
+      "level": 1,
+      "question": "Après le décollage, un avion de ligne suit le mode SRS, manettes à la poussée de décollage. Que commande ce mode ?",
+      "question_en": "After take-off, an airliner follows SRS mode, with the thrust levers at take-off thrust. What does this mode control?",
+      "options": [
+        "l’assiette, pour tenir une pente de montée fixe",
+        "l’assiette, pour tenir une vitesse de référence",
+        "la poussée, pour tenir une pente de montée fixe",
+        "la poussée, pour tenir une vitesse de référence"
+      ],
+      "options_en": [
+        "pitch, to hold a fixed climb gradient",
+        "pitch, to hold a reference speed",
+        "thrust, to hold a fixed climb gradient",
+        "thrust, to hold a reference speed"
+      ],
+      "correct_answer": "l’assiette, pour tenir une vitesse de référence",
+      "explanation": "SRS signifie système de référence de vitesse. La poussée est fixée par le décollage ; il ne reste que l’assiette pour tenir la vitesse calculée, voisine de V2 plus une marge. Après une panne moteur, l’assiette diminue donc et la pente aussi : la pente est un résultat. La viser fixe ferait perdre de la vitesse dès que la poussée manque.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "SRS stands for speed reference system. Thrust is set by the take-off; only pitch is left to hold the computed speed, close to V2 plus a margin. After an engine failure, pitch therefore decreases and so does the gradient: the gradient is a result. Aiming for a fixed gradient would lose speed as soon as thrust is lacking.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C04",
+      "concept_title": "Les modes : ce que chacun commande",
+      "level": 1,
+      "question": "Pourquoi le mode APP d’un pilote automatique est-il appelé mode mixte ?",
+      "question_en": "Why is the APP mode of an autopilot called a mixed mode?",
+      "options": [
+        "une seule sélection concerne le guidage latéral et vertical",
+        "il laisse au pilote le tangage et garde pour lui le roulis",
+        "une seule sélection engage deux pilotes automatiques à la fois",
+        "il combine le signal de l’ILS avec la position du FMS"
+      ],
+      "options_en": [
+        "a single selection covers lateral and vertical guidance",
+        "it leaves pitch to the pilot and keeps roll for itself",
+        "a single selection engages two autopilots at the same time",
+        "it combines the ILS signal with the FMS position"
+      ],
+      "correct_answer": "une seule sélection concerne le guidage latéral et vertical",
+      "explanation": "Une seule pression arme un mode latéral, LOC, et un mode vertical, G/S. Décollage et remise de gaz sont mixtes pour la même raison. Un second pilote automatique peut être engagé en approche, mais par une action à part. Le guidage APP d’un ILS vient du signal radio seul, et il commande le tangage autant que le roulis.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "One press arms a lateral mode, LOC, and a vertical mode, G/S. Take-off and go-around are mixed for the same reason. A second autopilot may be engaged on approach, but by a separate action. APP guidance on an ILS comes from the radio signal alone, and it controls pitch as well as roll.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C05",
+      "concept_title": "Doser, engager, piloter à travers le PA",
+      "level": 3,
+      "question": "Un avion descend à 300 kt, pilote automatique engagé. La vitesse transmise au calculateur du pilote automatique reste bloquée à 140 kt, sans alarme. Quel est l’effet le plus probable sur la tenue de l’inclinaison ?",
+      "question_en": "An aeroplane is descending at 300 kt with the autopilot engaged. The speed sent to the autopilot computer remains stuck at 140 kt, without any warning. What is the most likely effect on bank holding?",
+      "options": [
+        "des corrections trop faibles, avec un risque d’oscillation",
+        "des corrections trop fortes, avec des écarts plus durables",
+        "des corrections trop fortes, avec un risque d’oscillation",
+        "des corrections trop faibles, avec des écarts plus durables"
+      ],
+      "options_en": [
+        "corrections that are too weak, with a risk of oscillation",
+        "corrections that are too strong, with longer-lasting errors",
+        "corrections that are too strong, with a risk of oscillation",
+        "corrections that are too weak, with longer-lasting errors"
+      ],
+      "correct_answer": "des corrections trop fortes, avec un risque d’oscillation",
+      "explanation": "À 140 kt, les gouvernes sont peu efficaces : le calculateur commande de grands braquages. Or l’avion vole à 300 kt, où l’efficacité est (300 ÷ 140)² ≈ 4,6 fois plus grande. Chaque correction dépasse son but : la boucle peut osciller. Des corrections trop faibles et des écarts durables seraient l’effet inverse, celui d’une vitesse transmise plus grande que la vraie.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "At 140 kt, the control surfaces are not very effective: the computer orders large deflections. But the aeroplane is flying at 300 kt, where effectiveness is (300 ÷ 140)² ≈ 4.6 times greater. Each correction overshoots its aim: the loop may oscillate. Corrections that are too weak and errors that last would be the opposite effect, that of a transmitted speed greater than the true one.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C05",
+      "concept_title": "Doser, engager, piloter à travers le PA",
+      "level": 2,
+      "question": "Un pilote maintient une forte traction sur le manche d’un avion mal compensé, puis engage le pilote automatique. Celui-ci accepte l’engagement et se synchronise normalement. Quel risque demeure ?",
+      "question_en": "A pilot is holding a strong pull on the stick of an aeroplane that is out of trim, then engages the autopilot. It accepts the engagement and synchronises normally. What risk remains?",
+      "options": [
+        "les annonces de modes restent celles d’avant l’engagement",
+        "le vérin reprend l’effort d’un coup, avec un à-coup possible",
+        "le calculateur part d’une assiette fausse et cherche le palier",
+        "la capture d’altitude s’arme sans que l’équipage l’ait choisie"
+      ],
+      "options_en": [
+        "the mode annunciations remain those shown before engagement",
+        "the actuator takes over the force at once, with a possible jerk",
+        "the computer starts from a wrong attitude and seeks level flight",
+        "altitude capture arms without having been chosen by the crew"
+      ],
+      "correct_answer": "le vérin reprend l’effort d’un coup, avec un à-coup possible",
+      "explanation": "La synchronisation aligne les ordres du calculateur sur l’attitude du moment : le départ se fait de la bonne assiette. Mais elle n’enlève pas l’effort que tenait le pilote. Le vérin le reçoit d’un coup : l’avion peut sursauter, et le vérin travaille déjà près de sa limite. On compense donc d’abord, on engage ensuite. Ni la capture ni les annonces ne dépendent de la compensation.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "Synchronisation aligns the computer orders with the present attitude: the start is made from the right attitude. But it does not remove the force that the pilot was holding. The actuator receives it all at once: the aeroplane may jump, and the actuator is already working near its limit. So trim first, engage next. Neither the capture nor the annunciations depend on trim.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_113_C05",
+      "concept_title": "Doser, engager, piloter à travers le PA",
+      "level": 2,
+      "question": "Quatre affirmations portent sur le mode CWS (control wheel steering) :\n\n1. L’effort du pilote sur le volant passe par le calculateur et les vérins du pilote automatique.\n2. Le pilote automatique est débrayé tant que le pilote tient le volant.\n3. Volant relâché en palier, l’avion monte ou descend de lui-même vers l’altitude affichée au panneau.\n4. La sensation au volant peut différer de celle du vol manuel.\n\nLesquelles sont exactes ?",
+      "question_en": "Four statements concern CWS (control wheel steering) mode:\n\n1. The pilot’s force on the control wheel goes through the autopilot computer and actuators.\n2. The autopilot is disengaged as long as the pilot holds the control wheel.\n3. With the control wheel released in level flight, the aeroplane climbs or descends by itself to the altitude selected on the panel.\n4. The feel at the control wheel may differ from that of manual flight.\n\nWhich are correct?",
+      "options": [
+        "1 et 4",
+        "2 et 4",
+        "2 et 3",
+        "1 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 4",
+        "2 and 3",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "CWS est un mode du pilote automatique, qui reste engagé : le volant sert d’entrée au calculateur, et les vérins exécutent. Un calculateur s’intercale donc, et la sensation peut changer. Le pilote décide de la trajectoire : au relâchement en palier, l’avion garde l’attitude obtenue et ne rejoint aucune altitude de lui-même. Certains avions capturent l’altitude affichée s’ils l’approchent, d’autres non : on ne compte pas dessus.\n\n![Trois trajectoires après une rafale : correction molle, correction bien dosée, correction trop forte qui oscille](/illustrations/pro-022-113.svg)",
+      "explanation_en": "CWS is an autopilot mode and the autopilot stays engaged: the control wheel feeds the computer, and the actuators carry out. A computer therefore sits in between, and the feel may change. The pilot decides the flight path: on release in level flight, the aeroplane keeps the attitude reached and does not go to any altitude by itself. Some aeroplanes capture the selected altitude if they come close to it, others do not: it must not be relied upon.\n\n![Three flight paths after a gust: sluggish correction, well-scaled correction, excessive correction that oscillates](/illustrations/en/pro-022-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.06.02.01.12",
+        "022.06.02.01.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.06.02.01.12, 022.06.02.01.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-022-113-c1.svg",
+      "alt": "Schéma : boucle fermée de tenue d’altitude, du signal d’entrée au vérin, avec le retour de l’altitude mesurée",
+      "alt_en": "Diagram: closed loop for altitude hold, from the input signal to the actuator, with the measured altitude fed back",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "E",
+            "type": "box",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Altitude à tenir",
+            "name_en": "Altitude to hold"
+          },
+          {
+            "id": "D",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Détecteur d’écart",
+            "name_en": "Error detector"
+          },
+          {
+            "id": "P",
+            "type": "box",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Processeur de signal",
+            "name_en": "Signal processor"
+          },
+          {
+            "id": "V",
+            "type": "box",
+            "at": [
+              4.5,
+              0
+            ],
+            "name": "Vérin de profondeur",
+            "name_en": "Elevator actuator"
+          },
+          {
+            "id": "A",
+            "type": "box",
+            "at": [
+              4.5,
+              1.5
+            ],
+            "name": "Avion",
+            "name_en": "Aeroplane"
+          },
+          {
+            "id": "S",
+            "type": "box",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Altitude mesurée",
+            "name_en": "Measured altitude"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "E",
+              "D",
+              "P",
+              "V"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "V",
+              "A"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A",
+              "S",
+              "D"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-113-f1.svg",
+      "alt": "Annexe : schéma du canal de roulis d’un pilote automatique, avec un organe repéré R",
+      "alt_en": "Appendix: diagram of the roll channel of an autopilot, with a component marked R",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "E",
+            "type": "box",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Inclinaison demandée",
+            "name_en": "Requested bank"
+          },
+          {
+            "id": "R",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "R",
+            "name_en": "R"
+          },
+          {
+            "id": "P",
+            "type": "box",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Calculateur",
+            "name_en": "Computer"
+          },
+          {
+            "id": "V",
+            "type": "box",
+            "at": [
+              4.5,
+              0
+            ],
+            "name": "Vérin",
+            "name_en": "Actuator"
+          },
+          {
+            "id": "G",
+            "type": "user",
+            "at": [
+              4.5,
+              1.5
+            ],
+            "name": "Ailerons",
+            "name_en": "Ailerons"
+          },
+          {
+            "id": "A",
+            "type": "box",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Avion",
+            "name_en": "Aeroplane"
+          },
+          {
+            "id": "S",
+            "type": "box",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "Capteur d’inclinaison",
+            "name_en": "Bank sensor"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "E",
+              "R",
+              "P",
+              "V"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "V",
+              "G",
+              "A",
+              "S"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "S",
+              "R"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    }
+  ]
+}

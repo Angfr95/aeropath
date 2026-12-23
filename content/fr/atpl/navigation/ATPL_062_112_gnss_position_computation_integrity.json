@@ -1,0 +1,1129 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_112",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "GNSS : calcul de la position, intégrité et erreurs",
+    "chapter_title_en": "GNSS: position computation, integrity and errors",
+    "learning_objective": "Expliquer comment un récepteur GNSS calcule position, vitesse et heure, ce que garantit le RAIM, et estimer l’effet des erreurs et de la géométrie sur la précision.",
+    "learning_objective_en": "Explain how a GNSS receiver computes position, speed and time, what RAIM guarantees, and estimate the effect of errors and geometry on accuracy.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 26,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "GPS.gov — le système GPS et ses performances",
+        "url": "https://www.gps.gov/"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-112.svg",
+      "alt": "Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.",
+      "alt_en": "Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.",
+      "title": "Quatre distances, une position",
+      "title_en": "Four ranges, one position",
+      "subtitle": "Le quatrième satellite règle l’horloge du récepteur",
+      "subtitle_en": "The fourth satellite sets the receiver clock"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_112_C01",
+      "title": "Du temps à la distance",
+      "title_en": "From time to distance",
+      "content": "![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)\n\nUn récepteur GNSS (global navigation satellite system) ne reçoit pas une position : il reçoit des heures de départ. Tout le reste est du calcul.\n\n### Mesurer un trajet\nLe satellite date son signal. Le récepteur note l’heure d’arrivée. La différence donne la durée du trajet, puis la distance :\n\ndistance = 300 000 km/s × (heure de réception − heure d’émission).\n\nExemple : une durée de 0,08 s donne 300 000 × 0,08 = 24 000 km.\n\nLe trajet est un **aller simple** : on ne divise pas par deux, contrairement au radar et au DME (équipement de mesure de distance).\n\n### Pourquoi « pseudo-distance » ?\nPour que ce calcul soit juste, les deux horloges devraient donner la même heure. Or :\n- le satellite a une horloge atomique ;\n- le récepteur a une horloge à **quartz**, qui avance ou retarde.\n\nLa première distance calculée est donc fausse. On l’appelle **pseudo-distance** (pseudo-range). L’erreur est **la même pour tous les satellites**, puisqu’elle vient de la même horloge.\n\nExemple : l’horloge du récepteur retarde de 2 µs (microsecondes). L’heure d’arrivée notée est trop petite, donc toutes les distances sont trop **courtes** de 2 × 300 = 600 m.\n\n### Une distance, une sphère\nLe message du satellite donne sa position. Connaître la distance à un satellite place l’avion quelque part sur une **sphère centrée sur ce satellite**.\n- Deux sphères se coupent selon un cercle.\n- Une troisième ne laisse que deux points, dont un seul est plausible.\n\nComparez avec le DME : à une hauteur donnée, on y raisonne sur un cercle autour d’une station au sol.\n\n**À retenir**\n- Distance = vitesse de la lumière × durée du trajet, aller simple.\n- Pseudo-distance : distance faussée par l’écart d’horloge du récepteur.\n- Une distance = une sphère centrée sur le satellite.",
+      "content_en": "![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)\n\nA GNSS receiver (global navigation satellite system) does not receive a position: it receives departure times. All the rest is calculation.\n\n### Measuring a path\nThe satellite dates its signal. The receiver notes the time of arrival. The difference gives the travel time, then the distance:\n\ndistance = 300,000 km/s × (time of reception − time of transmission).\n\nExample: a travel time of 0.08 s gives 300,000 × 0.08 = 24,000 km.\n\nThe path is **one way**: there is no division by two, unlike radar and DME (distance measuring equipment).\n\n### Why \"pseudo-range\"?\nFor this calculation to be right, both clocks would have to show the same time. But:\n- the satellite has an atomic clock;\n- the receiver has a **quartz** clock, which runs fast or slow.\n\nThe first distance calculated is therefore wrong. It is called a **pseudo-range**. The error is **the same for all satellites**, since it comes from the same clock.\n\nExample: the receiver clock is slow by 2 µs (microseconds). The recorded time of arrival is too small, so all distances are too **short** by 2 × 300 = 600 m.\n\n### One distance, one sphere\nThe satellite’s message gives its position. Knowing the distance to a satellite places the aircraft somewhere on a **sphere centred on that satellite**.\n- Two spheres intersect along a circle.\n- A third leaves only two points, only one of which is plausible.\n\nCompare with DME: at a given height, one reasons with a circle around a ground station.\n\n**Key points**\n- Distance = speed of light × travel time, one way.\n- Pseudo-range: distance made wrong by the receiver clock error.\n- One distance = one sphere centred on the satellite.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.15",
+        "062.06.01.02.16",
+        "062.06.01.02.17"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.15, 062.06.01.02.16, 062.06.01.02.17"
+    },
+    {
+      "concept_id": "ATPL_062_112_C02",
+      "title": "Quatre satellites pour quatre inconnues",
+      "title_en": "Four satellites for four unknowns",
+      "content": "« Trois distances suffisent pour trois coordonnées » : c’est vrai en géométrie, faux avec une horloge à quartz.\n\n### Quatre inconnues\nLe récepteur cherche :\n- **x, y et z**, ses trois coordonnées ;\n- **Δt**, l’erreur de sa propre horloge.\n\nQuatre inconnues demandent quatre équations, donc les distances de **quatre satellites différents**. Avec une mauvaise valeur de Δt, les quatre sphères ne se coupent pas en un même point. Le récepteur ajuste Δt jusqu’à ce qu’elles se rejoignent.\n\nRésultat : avec quatre satellites, le récepteur se **synchronise** sur le temps du système. Son quartz bon marché donne alors une heure presque aussi exacte que l’horloge du satellite.\n\n### Ce que fournit un GNSS\n- une **position en trois dimensions** : latitude, longitude, hauteur ;\n- la **vitesse** ;\n- une **référence de temps** précise.\n\nLa hauteur est rapportée à un ellipsoïde, un modèle de la Terre : ce n’est pas l’altitude au QNH de l’altimètre.\n\n### La vitesse sol\nLe récepteur la calcule de deux façons :\n- par l’**effet Doppler** : la fréquence reçue de chaque satellite change selon la vitesse relative de l’avion et du satellite ;\n- par la **variation de la position** au cours du temps.\n\nExemple : l’avion passe d’une position à une autre, 2,4 NM plus loin, en 20 s. Sa vitesse sol vaut 2,4 ÷ 20 × 3 600 = 432 kt.\n\nLe GNSS donne une vitesse **sol** et une **route**. Il ne mesure ni la vitesse par rapport à l’air, ni le cap de l’avion.\n\n**À retenir**\n- Quatre inconnues : x, y, z et Δt ; donc quatre satellites.\n- Avec quatre satellites, l’horloge du récepteur est synchronisée.\n- Vitesse sol : effet Doppler ou variation de position.",
+      "content_en": "\"Three distances are enough for three coordinates\": true in geometry, false with a quartz clock.\n\n### Four unknowns\nThe receiver is looking for:\n- **x, y and z**, its three coordinates;\n- **Δt**, the error of its own clock.\n\nFour unknowns require four equations, hence the ranges to **four different satellites**. With a wrong value of Δt, the four spheres do not meet at a single point. The receiver adjusts Δt until they do.\n\nResult: with four satellites, the receiver **synchronises** to system time. Its cheap quartz clock then gives a time almost as accurate as the satellite clock.\n\n### What a GNSS provides\n- a **three-dimensional position**: latitude, longitude, height;\n- **speed**;\n- a precise **time reference**.\n\nThe height is referred to an ellipsoid, a model of the Earth: it is not the altimeter’s altitude on QNH.\n\n### Ground speed\nThe receiver computes it in two ways:\n- from the **Doppler effect**: the frequency received from each satellite changes with the relative speed of the aircraft and the satellite;\n- from the **change in position** over time.\n\nExample: the aircraft goes from one position to another, 2.4 NM further on, in 20 s. Its ground speed is 2.4 ÷ 20 × 3,600 = 432 kt.\n\nGNSS gives a **ground** speed and a **track**. It measures neither the speed relative to the air nor the heading of the aircraft.\n\n**Key points**\n- Four unknowns: x, y, z and Δt; hence four satellites.\n- With four satellites, the receiver clock is synchronised.\n- Ground speed: Doppler effect or change in position.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.14",
+        "062.06.01.02.18",
+        "062.06.01.02.19",
+        "062.06.01.02.20"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.14, 062.06.01.02.18, 062.06.01.02.19, 062.06.01.02.20"
+    },
+    {
+      "concept_id": "ATPL_062_112_C03",
+      "title": "Le RAIM : vérifier sans aide extérieure",
+      "title_en": "RAIM: checking without outside help",
+      "content": "Un satellite peut envoyer des données fausses pendant quelque temps avant que le sol ne le déclare hors service. En approche, ce délai est trop long : le récepteur doit se méfier tout seul.\n\n### L’intégrité\nL’**intégrité** est la confiance que l’on peut avoir dans l’information, y compris la capacité d’**alerter à temps** quand elle devient fausse. Ce n’est pas la précision : une position peut être très précise un instant et fausse le suivant, sans avertissement.\n\n### Le principe du RAIM\nLe **RAIM** (receiver autonomous integrity monitoring, contrôle autonome de l’intégrité par le récepteur) est une technique qui assure l’intégrité au moyen de **mesures redondantes**.\n\nLe récepteur reçoit plus de satellites que nécessaire. Il compare les distances entre elles : c’est un **contrôle de cohérence**. Si toutes les mesures sont bonnes, elles mènent au même point. Si l’une est fausse, elles se contredisent.\n\n### Combien de satellites ?\n\n| Satellites utilisables | Ce que le récepteur peut faire |\n|---|---|\n| 4 | position en trois dimensions, **sans contrôle** |\n| **5** | **détecter** une anomalie, sans savoir quel satellite est en cause |\n| **6** | détecter, **isoler** le satellite fautif et l’écarter du calcul |\n\nPourquoi six ? Avec cinq, on voit que les mesures se contredisent, mais plusieurs explications restent possibles. Il en faut une de plus pour désigner le coupable.\n\nSur certains récepteurs, l’altitude de l’altimètre remplace une mesure de distance : c’est l’**aide barométrique** (baro-aiding). Il faut alors un satellite de moins.\n\n### Utilisable ne veut pas dire visible\nUn satellite ne compte que s’il est en bon état, au-dessus de l’**angle de masquage** (hauteur minimale sur l’horizon, souvent 5°) et non caché par l’avion ou le relief. Exemple : 9 satellites au-dessus de l’horizon, 2 sous l’angle de masquage et 1 hors service. Il en reste 6.\n\n### Deux messages différents\n- **RAIM indisponible** : pas assez de satellites pour contrôler. La position est peut-être bonne, mais rien ne le garantit.\n- **Alerte RAIM** : une erreur dépassant la limite est détectée. La position ne doit plus servir.\n\n**À retenir**\n- RAIM : intégrité par comparaison de mesures redondantes.\n- 4 pour la position, 5 pour détecter, 6 pour isoler.\n- Seuls comptent les satellites utilisables.",
+      "content_en": "A satellite can send wrong data for some time before the ground declares it unhealthy. On approach, this delay is too long: the receiver must be suspicious on its own.\n\n### Integrity\n**Integrity** is the trust that can be placed in the information, including the ability to **give timely warning** when it becomes wrong. It is not accuracy: a position can be very accurate one moment and wrong the next, without warning.\n\n### The principle of RAIM\n**RAIM** (receiver autonomous integrity monitoring) is a technique that ensures integrity by means of **redundant measurements**.\n\nThe receiver receives more satellites than necessary. It compares the ranges with each other: this is a **consistency check**. If all measurements are good, they lead to the same point. If one is wrong, they contradict each other.\n\n### How many satellites?\n\n| Usable satellites | What the receiver can do |\n|---|---|\n| 4 | three-dimensional position, **without a check** |\n| **5** | **detect** an anomaly, without knowing which satellite is at fault |\n| **6** | detect, **isolate** the faulty satellite and remove it from the computation |\n\nWhy six? With five, you can see that the measurements contradict each other, but several explanations remain possible. One more is needed to name the culprit.\n\nOn some receivers, the altimeter altitude replaces one range measurement: this is **baro-aiding**. One satellite fewer is then needed.\n\n### Usable does not mean visible\nA satellite counts only if it is healthy, above the **mask angle** (minimum elevation above the horizon, often 5°) and not hidden by the aircraft or terrain. Example: 9 satellites above the horizon, 2 below the mask angle and 1 unhealthy. That leaves 6.\n\n### Two different messages\n- **RAIM unavailable**: not enough satellites to check. The position may be good, but nothing guarantees it.\n- **RAIM alert**: an error exceeding the limit has been detected. The position must no longer be used.\n\n**Key points**\n- RAIM: integrity by comparing redundant measurements.\n- 4 for the position, 5 to detect, 6 to isolate.\n- Only usable satellites count.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.21",
+        "062.06.01.02.22",
+        "062.06.01.02.23"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.21, 062.06.01.02.22, 062.06.01.02.23"
+    },
+    {
+      "concept_id": "ATPL_062_112_C04",
+      "title": "Utiliser plusieurs systèmes ensemble",
+      "title_en": "Using several systems together",
+      "content": "Plus de satellites, c’est mieux, à condition que les systèmes parlent la même langue.\n\n### Des accords\nDes accords ont été conclus entre les organismes responsables, notamment pour NAVSTAR GPS et GLONASS. Ils visent deux choses :\n- la **compatibilité** : un système ne brouille pas l’autre ;\n- l’**interopérabilité** : un utilisateur agréé peut employer les deux ensemble.\n\n### Trois différences à gérer\nLes GNSS n’utilisent pas les mêmes données pour :\n- le **système de référence** : le GPS utilise le **WGS-84**, GLONASS le **PZ-90**, Galileo le GTRF. Ce sont des modèles de la Terre qui donnent leur sens à la latitude et à la longitude ;\n- les **données d’orbite** : chaque message décrit la position des satellites à sa façon ;\n- les **services de navigation** : noms, niveaux et signaux diffèrent. Chaque système a aussi sa propre échelle de temps.\n\n### Le travail du récepteur\nUn récepteur multiconstellation :\n1. calcule la position de chaque satellite avec les données de **son** système ;\n2. **convertit** les coordonnées dans une référence commune. En aviation, la position fournie à l’utilisateur est exprimée en **WGS-84** ;\n3. tient compte de l’écart entre les échelles de temps, ce qui demande une information de plus.\n\nSans conversion, des distances justes donneraient une position décalée. Aujourd’hui, l’écart entre ces références est très faible, mais la règle demeure.\n\n**À retenir**\n- Accords : compatibilité et interopérabilité.\n- GPS : WGS-84 ; GLONASS : PZ-90.\n- Différences : référence, orbites, services.",
+      "content_en": "More satellites are better, provided that the systems speak the same language.\n\n### Agreements\nAgreements have been concluded between the responsible agencies, notably for NAVSTAR GPS and GLONASS. They have two aims:\n- **compatibility**: one system does not interfere with the other;\n- **interoperability**: an approved user can use both together.\n\n### Three differences to manage\nThe GNSSs do not use the same data for:\n- the **reference system**: GPS uses **WGS-84**, GLONASS **PZ-90**, Galileo the GTRF. These are models of the Earth that give latitude and longitude their meaning;\n- the **orbital data**: each message describes the position of the satellites in its own way;\n- the **navigation services**: names, levels and signals differ. Each system also has its own time scale.\n\n### The receiver’s work\nA multi-constellation receiver:\n1. computes the position of each satellite with the data of **its own** system;\n2. **converts** the coordinates into a common reference. In aviation, the position given to the user is expressed in **WGS-84**;\n3. takes account of the difference between the time scales, which requires one more piece of information.\n\nWithout conversion, correct ranges would give a shifted position. Today the difference between these references is very small, but the rule remains.\n\n**Key points**\n- Agreements: compatibility and interoperability.\n- GPS: WGS-84; GLONASS: PZ-90.\n- Differences: reference, orbits, services.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.24",
+        "062.06.01.02.25"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.24, 062.06.01.02.25"
+    },
+    {
+      "concept_id": "ATPL_062_112_C05",
+      "title": "Les sources d’erreur",
+      "title_en": "Sources of error",
+      "content": "Quelques mètres d’erreur viennent de l’atmosphère, d’autres du satellite, d’autres du hangar voisin. Chaque cause a son remède.\n\n### Les cinq facteurs principaux\n\n| Facteur | Cause | Remède |\n|---|---|---|\n| **Retard ionosphérique** | l’ionosphère, couche électrisée, retarde le signal | modèle, ou deux fréquences |\n| **Dilution de la précision** | satellites mal répartis dans le ciel | plus de satellites, mieux répartis |\n| **Erreur d’horloge du satellite** | légère dérive de l’horloge atomique | correction dans le message |\n| **Variations d’orbite** | le satellite n’est pas exactement où il le dit | mise à jour des éphémérides |\n| **Multitrajet** | le signal arrive aussi après une réflexion | place et type d’antenne |\n\n### Le plus important : l’ionosphère\nLe **retard ionosphérique** est l’erreur **la plus forte**. Le retard allonge la distance mesurée. Il est plus grand pour un satellite **bas sur l’horizon**, car le signal traverse la couche en biais, et il varie avec l’activité du Soleil.\n\nDeux façons de le réduire :\n- un **modèle** de l’ionosphère, reçu dans le message : l’erreur est **réduite** ;\n- **deux fréquences** : le retard dépend de la fréquence ; en comparant les deux signaux, on le calcule et on l’élimine **presque entièrement**.\n\n### Les orbites\nLes satellites suivent une orbite très régulière, mais deux causes les écartent un peu :\n- le **vent solaire**, flux de particules émis par le Soleil ;\n- l’**attraction du Soleil et de la Lune**.\n\nLa traînée de l’air n’est pas en cause : à 20 200 km environ, il n’y a presque plus d’air.\n\n### Le multitrajet\nUn signal réfléchi par un bâtiment, une aile ou le relief parcourt un chemin plus long et arrive après le signal direct. La mesure est faussée. L’effet est surtout sensible près du sol et des hangars.\n\n**À retenir**\n- Ionosphère : première erreur ; modèle = réduite, deux fréquences = presque éliminée.\n- Orbites : vent solaire, attraction du Soleil et de la Lune.\n- Multitrajet : signal réfléchi, trop long.",
+      "content_en": "A few metres of error come from the atmosphere, others from the satellite, others from the nearby hangar. Each cause has its remedy.\n\n### The five main factors\n\n| Factor | Cause | Remedy |\n|---|---|---|\n| **Ionospheric delay** | the ionosphere, an electrified layer, delays the signal | model, or two frequencies |\n| **Dilution of precision** | satellites badly spread across the sky | more satellites, better spread |\n| **Satellite clock error** | slight drift of the atomic clock | correction in the message |\n| **Orbital variations** | the satellite is not exactly where it says | updating of the ephemerides |\n| **Multipath** | the signal also arrives after a reflection | position and type of antenna |\n\n### The most important: the ionosphere\n**Ionospheric delay** is the **largest** error. The delay lengthens the measured distance. It is greater for a satellite **low on the horizon**, because the signal crosses the layer at an angle, and it varies with solar activity.\n\nTwo ways of reducing it:\n- a **model** of the ionosphere, received in the message: the error is **reduced**;\n- **two frequencies**: the delay depends on the frequency; by comparing the two signals, it is calculated and **almost entirely** eliminated.\n\n### Orbits\nSatellites follow a very regular orbit, but two causes push them slightly off it:\n- the **solar wind**, a flow of particles emitted by the Sun;\n- the **gravitation of the Sun and the Moon**.\n\nAir drag is not the cause: at about 20,200 km, there is almost no air left.\n\n### Multipath\nA signal reflected by a building, a wing or terrain travels a longer path and arrives after the direct signal. The measurement is disturbed. The effect is felt mostly near the ground and hangars.\n\n**Key points**\n- Ionosphere: largest error; model = reduced, two frequencies = almost eliminated.\n- Orbits: solar wind, gravitation of the Sun and the Moon.\n- Multipath: reflected signal, too long.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.03.01",
+        "062.06.01.03.03",
+        "062.06.01.03.04",
+        "062.06.01.03.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.01, 062.06.01.03.03, 062.06.01.03.04, 062.06.01.03.07"
+    },
+    {
+      "concept_id": "ATPL_062_112_C06",
+      "title": "UERE et GDOP : estimer la précision",
+      "title_en": "UERE and GDOP: estimating accuracy",
+      "content": "Deux avions reçoivent des signaux de même qualité ; l’un connaît sa position à 8 m, l’autre à 40 m. La différence tient à la place des satellites.\n\n### L’erreur sur la distance : UERE\nL’**UERE** (user equivalent range error, erreur de distance équivalente pour l’utilisateur) réunit en un seul nombre toutes les erreurs qui touchent la **mesure de distance** : ionosphère, horloge, orbite, multitrajet.\n\nCes erreurs sont indépendantes : elles ne s’additionnent pas simplement, car elles se compensent en partie. On prend la **racine carrée de la somme des carrés**.\n\nExemple : 8 m, 4 m et 1 m. √(64 + 16 + 1) = √81 = 9 m, et non 13 m.\n\n### L’effet de la géométrie : GDOP\nLe **GDOP** (geometric dilution of precision, dilution géométrique de la précision) dépend du **nombre** de satellites reçus et de leur **répartition** dans le ciel. C’est un nombre sans unité.\n- Satellites **bien écartés** : les sphères se coupent franchement. GDOP **faible**, bonne précision.\n- Satellites **groupés** : les sphères se coupent en biais. GDOP **élevé**, mauvaise précision.\n\nLa meilleure disposition de quatre satellites : un près de la verticale, trois assez bas sur l’horizon et bien répartis en azimut.\n\nAttention au vocabulaire : un GDOP **élevé** est **mauvais**.\n\n### Réunir les deux\n**Erreur de position ≈ UERE × GDOP.**\n\nExemple : UERE de 9 m, GDOP de 3 : erreur d’environ 9 × 3 = 27 m. Une heure plus tard, la géométrie s’améliore et le GDOP vaut 1,5 : 9 × 1,5 = 13,5 m. Les signaux n’ont pas changé ; les satellites ont bougé.\n\nUn signal réfléchi ou retardé agit sur l’UERE. Un satellite caché par une montagne agit sur le GDOP.\n\n**À retenir**\n- UERE : erreur sur la distance, par la racine de la somme des carrés.\n- GDOP : nombre et répartition des satellites ; faible = bon.\n- Erreur de position ≈ UERE × GDOP.",
+      "content_en": "Two aircraft receive signals of the same quality; one knows its position to within 8 m, the other to within 40 m. The difference lies in where the satellites are.\n\n### The error on the range: UERE\nThe **UERE** (user equivalent range error) brings together in a single number all the errors affecting the **range measurement**: ionosphere, clock, orbit, multipath.\n\nThese errors are independent: they do not simply add up, because they partly compensate each other. The **square root of the sum of the squares** is used.\n\nExample: 8 m, 4 m and 1 m. √(64 + 16 + 1) = √81 = 9 m, and not 13 m.\n\n### The effect of geometry: GDOP\nThe **GDOP** (geometric dilution of precision) depends on the **number** of satellites received and on their **distribution** across the sky. It is a number without a unit.\n- Satellites **well spread**: the spheres intersect cleanly. **Low** GDOP, good accuracy.\n- Satellites **bunched together**: the spheres intersect at a shallow angle. **High** GDOP, poor accuracy.\n\nThe best arrangement of four satellites: one near the vertical, three fairly low on the horizon and well distributed in azimuth.\n\nMind the vocabulary: a **high** GDOP is **bad**.\n\n### Bringing the two together\n**Position error ≈ UERE × GDOP.**\n\nExample: UERE of 9 m, GDOP of 3: error of about 9 × 3 = 27 m. One hour later, the geometry improves and the GDOP is 1.5: 9 × 1.5 = 13.5 m. The signals have not changed; the satellites have moved.\n\nA reflected or delayed signal acts on the UERE. A satellite hidden by a mountain acts on the GDOP.\n\n**Key points**\n- UERE: error on the range, from the root of the sum of the squares.\n- GDOP: number and distribution of satellites; low = good.\n- Position error ≈ UERE × GDOP.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.03.02",
+        "062.06.01.03.05",
+        "062.06.01.03.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.02, 062.06.01.03.05, 062.06.01.03.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_112_C01",
+      "concept_title": "Du temps à la distance",
+      "level": 2,
+      "question": "Un récepteur GPS mesure 0,075 s entre l’émission d’un signal par un satellite et sa réception. Avec une vitesse de propagation de 300 000 km/s, à quelle distance se trouve ce satellite ?",
+      "question_en": "A GPS receiver measures 0.075 s between the transmission of a signal by a satellite and its reception. Using a propagation speed of 300,000 km/s, how far away is this satellite?",
+      "options": [
+        "2 250 km",
+        "11 250 km",
+        "22 500 km",
+        "45 000 km"
+      ],
+      "options_en": [
+        "2,250 km",
+        "11,250 km",
+        "22,500 km",
+        "45,000 km"
+      ],
+      "correct_answer": "22 500 km",
+      "explanation": "300 000 × 0,075 = 22 500 km. Le signal ne fait qu’un aller : diviser par deux, comme pour un radar ou un DME, donne 11 250 km. Multiplier par deux donne 45 000 km, et une erreur d’un facteur dix 2 250 km. L’ordre de grandeur aide : un satellite GPS est à plus de 20 000 km.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "300,000 × 0.075 = 22,500 km. The signal travels one way only: dividing by two, as for a radar or a DME, gives 11,250 km. Multiplying by two gives 45,000 km, and a factor-of-ten error 2,250 km. The order of magnitude helps: a GPS satellite is more than 20,000 km away.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "300000*0.075",
+        "value": 22500,
+        "tol": 50
+      }
+    },
+    {
+      "concept_id": "ATPL_062_112_C01",
+      "concept_title": "Du temps à la distance",
+      "level": 1,
+      "question": "Pourquoi la première distance calculée jusqu’à un satellite est-elle appelée pseudo-distance ?",
+      "question_en": "Why is the first distance calculated to a satellite called a pseudo-range?",
+      "options": [
+        "La distance tient compte de l’aller et du retour du signal",
+        "L’horloge du récepteur n’est pas encore accordée à celle du satellite",
+        "La distance est mesurée jusqu’au sol, et non jusqu’à l’avion",
+        "Le signal civil est volontairement moins précis que le signal militaire"
+      ],
+      "options_en": [
+        "The distance includes the outward and return paths of the signal",
+        "The receiver clock is not yet matched to that of the satellite",
+        "The distance is measured to the ground, and not to the aircraft",
+        "The civilian signal is deliberately less accurate than the military one"
+      ],
+      "correct_answer": "L’horloge du récepteur n’est pas encore accordée à celle du satellite",
+      "explanation": "La distance vient d’une différence d’heures lues sur deux horloges qui ne sont pas synchronisées : elle est donc d’abord fausse. L’erreur disparaît quand le récepteur calcule son écart d’horloge avec quatre satellites. Le signal ne fait qu’un aller, et le nom n’a pas de rapport avec les services civil et militaire.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The distance comes from a difference between times read on two clocks that are not synchronised: it is therefore wrong at first. The error disappears when the receiver computes its clock offset with four satellites. The signal travels one way only, and the name has nothing to do with the civilian and military services.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.16",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.1, « pseudodistance »"
+    },
+    {
+      "concept_id": "ATPL_062_112_C01",
+      "concept_title": "Du temps à la distance",
+      "level": 3,
+      "question": "L’horloge d’un récepteur GPS avance de 1 µs sur le temps du système. Avec une vitesse de propagation de 300 m par µs, comment sont les distances mesurées avant toute correction ?",
+      "question_en": "The clock of a GPS receiver is 1 µs fast on system time. Using a propagation speed of 300 m per µs, how do the measured distances stand before any correction?",
+      "options": [
+        "Toutes trop courtes de 300 m",
+        "Toutes trop longues de 300 m",
+        "Toutes trop longues de 150 m",
+        "Toutes trop courtes de 150 m"
+      ],
+      "options_en": [
+        "All too short by 300 m",
+        "All too long by 300 m",
+        "All too long by 150 m",
+        "All too short by 150 m"
+      ],
+      "correct_answer": "Toutes trop longues de 300 m",
+      "explanation": "Une horloge en avance note une heure d’arrivée trop grande : la durée du trajet paraît trop longue, donc la distance aussi. L’écart vaut 1 × 300 = 300 m, le même pour tous les satellites, puisqu’il vient d’une seule horloge. Trouver 150 m revient à diviser par deux comme pour un aller-retour. Une horloge en retard donnerait des distances trop courtes.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "A fast clock records a time of arrival that is too large: the travel time appears too long, hence so does the distance. The difference is 1 × 300 = 300 m, the same for all satellites, since it comes from a single clock. Finding 150 m means dividing by two as for an out-and-back path. A slow clock would give distances that are too short.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.16",
+        "062.06.01.02.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.16, 062.06.01.02.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "300*1",
+        "value": 300,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_112_C01",
+      "concept_title": "Du temps à la distance",
+      "level": 1,
+      "question": "Un récepteur connaît sa distance exacte à un seul satellite, et la position de ce satellite. Où peut-il se trouver ?",
+      "question_en": "A receiver knows its exact distance to a single satellite, and the position of that satellite. Where can it be?",
+      "options": [
+        "Sur une sphère centrée sur la Terre",
+        "Sur une sphère centrée sur le satellite",
+        "Sur un cercle centré sous le satellite",
+        "Sur une hyperbole ayant la Terre pour foyer"
+      ],
+      "options_en": [
+        "On a sphere centred on the Earth",
+        "On a sphere centred on the satellite",
+        "On a circle centred below the satellite",
+        "On a hyperbola with the Earth as its focus"
+      ],
+      "correct_answer": "Sur une sphère centrée sur le satellite",
+      "explanation": "Tous les points situés à une même distance d’un point donné forment une sphère, ici centrée sur le satellite. Le cercle convient à une distance DME ramenée au sol, ou à l’intersection de deux sphères. La sphère centrée sur la Terre décrit une altitude constante. Une hyperbole vient d’une différence de distances.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "All the points at the same distance from a given point form a sphere, here centred on the satellite. A circle suits a DME distance projected onto the ground, or the intersection of two spheres. A sphere centred on the Earth describes a constant altitude. A hyperbola comes from a difference in distances.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C02",
+      "concept_title": "Quatre satellites pour quatre inconnues",
+      "level": 1,
+      "question": "Quelles sont les quatre inconnues qu’un récepteur GNSS résout avec les distances de quatre satellites ?",
+      "question_en": "What are the four unknowns that a GNSS receiver solves with the ranges to four satellites?",
+      "options": [
+        "Ses trois coordonnées et le retard ionosphérique",
+        "Sa latitude, sa longitude, sa route et sa vitesse sol",
+        "Ses trois coordonnées et l’erreur de son horloge",
+        "Sa latitude, sa longitude, sa hauteur et son cap"
+      ],
+      "options_en": [
+        "Its three coordinates and the ionospheric delay",
+        "Its latitude, longitude, track and ground speed",
+        "Its three coordinates and its clock error",
+        "Its latitude, longitude, height and heading"
+      ],
+      "correct_answer": "Ses trois coordonnées et l’erreur de son horloge",
+      "explanation": "Les inconnues sont x, y, z et Δt, l’écart de l’horloge du récepteur, commun à toutes les mesures. Le retard ionosphérique diffère d’un satellite à l’autre : il se corrige par un modèle ou avec deux fréquences. La route et la vitesse se déduisent ensuite. Le cap n’est pas mesuré par le GNSS.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The unknowns are x, y, z and Δt, the receiver clock offset, common to all measurements. The ionospheric delay differs from one satellite to another: it is corrected by a model or with two frequencies. Track and speed are derived afterwards. Heading is not measured by GNSS.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.18"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.18",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C02",
+      "concept_title": "Quatre satellites pour quatre inconnues",
+      "level": 2,
+      "question": "Un récepteur GNSS n’a qu’une horloge à quartz. À partir de quel moment peut-il fournir une heure très précise ?",
+      "question_en": "A GNSS receiver has only a quartz clock. From what moment can it supply a very accurate time?",
+      "options": [
+        "Dès qu’il reçoit quatre satellites et calcule son écart d’horloge",
+        "Dès que le pilote règle l’horloge sur l’heure UTC exacte",
+        "Dès qu’il reçoit un satellite et recopie l’heure de son message",
+        "Dès qu’il reçoit deux satellites et compare leurs horloges"
+      ],
+      "options_en": [
+        "As soon as it receives four satellites and computes its clock offset",
+        "As soon as the pilot sets the clock to the exact UTC time",
+        "As soon as it receives one satellite and copies the time in its message",
+        "As soon as it receives two satellites and compares their clocks"
+      ],
+      "correct_answer": "Dès qu’il reçoit quatre satellites et calcule son écart d’horloge",
+      "explanation": "Le signal met un temps inconnu pour arriver : recopier l’heure d’un seul satellite laisserait une erreur de plusieurs centièmes de seconde. Il faut connaître à la fois la position et l’écart d’horloge, donc quatre mesures. Comparer deux satellites ne donne pas cet écart. Un réglage manuel est bien trop grossier.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The signal takes an unknown time to arrive: copying the time of a single satellite would leave an error of several hundredths of a second. Both the position and the clock offset must be known, hence four measurements. Comparing two satellites does not give this offset. Manual setting is far too coarse.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C02",
+      "concept_title": "Quatre satellites pour quatre inconnues",
+      "level": 1,
+      "question": "Quelles informations un GNSS fournit-il directement ?",
+      "question_en": "Which information does a GNSS supply directly?",
+      "options": [
+        "Position en deux dimensions, vitesse propre et cap",
+        "Position en deux dimensions, vitesse sol et cap",
+        "Position en trois dimensions, vitesse propre et heure",
+        "Position en trois dimensions, vitesse sol et heure"
+      ],
+      "options_en": [
+        "Two-dimensional position, true airspeed and heading",
+        "Two-dimensional position, ground speed and heading",
+        "Three-dimensional position, true airspeed and time",
+        "Three-dimensional position, ground speed and time"
+      ],
+      "correct_answer": "Position en trois dimensions, vitesse sol et heure",
+      "explanation": "Avec quatre satellites, le GNSS donne latitude, longitude et hauteur, la vitesse par rapport au sol et une référence de temps. La vitesse propre est mesurée par rapport à l’air : elle demande une centrale aérodynamique. Le cap vient d’un compas ou d’une centrale inertielle ; le GNSS donne la route suivie.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "With four satellites, GNSS gives latitude, longitude and height, the speed relative to the ground and a time reference. True airspeed is measured relative to the air: it requires an air data computer. Heading comes from a compass or an inertial system; GNSS gives the track flown.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C02",
+      "concept_title": "Quatre satellites pour quatre inconnues",
+      "level": 2,
+      "question": "De quelles façons un récepteur GNSS peut-il calculer la vitesse sol de l’avion ?",
+      "question_en": "In what ways can a GNSS receiver compute the ground speed of the aircraft?",
+      "options": [
+        "Par la puissance des signaux, ou par la vitesse propre corrigée du vent",
+        "Par l’effet Doppler, ou par la vitesse propre corrigée du vent calculé",
+        "Par l’effet Doppler, ou par le changement de position au cours du temps",
+        "Par la puissance des signaux, ou par le changement de position"
+      ],
+      "options_en": [
+        "From the strength of the signals, or from true airspeed corrected for wind",
+        "From the Doppler effect, or from true airspeed corrected for computed wind",
+        "From the Doppler effect, or from the change in position over time",
+        "From the strength of the signals, or from the change in position"
+      ],
+      "correct_answer": "Par l’effet Doppler, ou par le changement de position au cours du temps",
+      "explanation": "Le mouvement relatif de l’avion et du satellite décale la fréquence reçue : c’est l’effet Doppler. La distance entre deux positions, divisée par le temps, donne aussi la vitesse sol. La puissance d’un signal ne renseigne pas sur la vitesse. Le récepteur ne connaît ni la vitesse propre ni le vent : c’est l’inverse, le vent se déduit de la vitesse sol.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The relative motion of the aircraft and the satellite shifts the received frequency: this is the Doppler effect. The distance between two positions, divided by the time, also gives the ground speed. The strength of a signal says nothing about speed. The receiver knows neither the true airspeed nor the wind: it is the other way round, wind is derived from ground speed.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.20"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C03",
+      "concept_title": "Le RAIM : vérifier sans aide extérieure",
+      "level": 1,
+      "question": "Qu’est-ce que le RAIM ?",
+      "question_en": "What is RAIM?",
+      "options": [
+        "Une amélioration de la précision au sol, transmise à l’avion en VHF",
+        "Une amélioration de la précision à bord, par l’usage de deux fréquences",
+        "Un contrôle de l’intégrité au sol, transmis à l’avion par satellite",
+        "Un contrôle de l’intégrité à bord, par comparaison de mesures redondantes"
+      ],
+      "options_en": [
+        "An improvement in accuracy on the ground, sent to the aircraft on VHF",
+        "An improvement in accuracy on board, by using two frequencies",
+        "An integrity check on the ground, sent to the aircraft by satellite",
+        "An integrity check on board, by comparing redundant measurements"
+      ],
+      "correct_answer": "Un contrôle de l’intégrité à bord, par comparaison de mesures redondantes",
+      "explanation": "Le A de RAIM signifie autonome : le récepteur se contrôle seul, en vérifiant que des mesures en surnombre sont cohérentes. Il ne rend pas la position plus précise, il dit si l’on peut s’y fier. Un contrôle fait au sol et transmis par satellite, ou des corrections envoyées en VHF, décrivent les systèmes de renforcement.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The A in RAIM stands for autonomous: the receiver checks itself, by verifying that surplus measurements are consistent. It does not make the position more accurate, it says whether it can be trusted. A check made on the ground and sent by satellite, or corrections sent on VHF, describe augmentation systems.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.21",
+        "062.06.01.02.22"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.21, 062.06.01.02.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C03",
+      "concept_title": "Le RAIM : vérifier sans aide extérieure",
+      "level": 1,
+      "question": "Sans aide barométrique, combien de satellites faut-il au minimum pour une position en trois dimensions, pour détecter une anomalie par RAIM, et pour isoler le satellite fautif ?",
+      "question_en": "Without baro-aiding, what is the minimum number of satellites needed for a three-dimensional position, to detect an anomaly by RAIM, and to isolate the faulty satellite?",
+      "options": [
+        "4, 6 et 7",
+        "3, 4 et 5",
+        "4, 5 et 6",
+        "3, 5 et 6"
+      ],
+      "options_en": [
+        "4, 6 and 7",
+        "3, 4 and 5",
+        "4, 5 and 6",
+        "3, 5 and 6"
+      ],
+      "correct_answer": "4, 5 et 6",
+      "explanation": "Quatre inconnues, dont l’erreur d’horloge, demandent 4 satellites. Une mesure de plus permet de constater une incohérence : 5. Une autre encore permet de trouver le satellite en cause et de l’écarter : 6. Partir de 3 oublie l’horloge du récepteur. Partir de 6 pour la détection confond détecter et isoler.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "Four unknowns, including the clock error, require 4 satellites. One more measurement allows an inconsistency to be noticed: 5. Yet another allows the satellite at fault to be found and excluded: 6. Starting from 3 forgets the receiver clock. Starting from 6 for detection confuses detecting with isolating.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.23"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C03",
+      "concept_title": "Le RAIM : vérifier sans aide extérieure",
+      "level": 3,
+      "question": "Un récepteur sans aide barométrique a un angle de masquage de 5°. Il y a 9 satellites au-dessus de l’horizon : 3 sont à moins de 5° de hauteur et 1 autre est déclaré hors service. Que peut faire le récepteur si un satellite utilisé envoie des données fausses ?",
+      "question_en": "A receiver without baro-aiding has a mask angle of 5°. There are 9 satellites above the horizon: 3 are at less than 5° of elevation and 1 other is declared unhealthy. What can the receiver do if a satellite in use sends wrong data?",
+      "options": [
+        "Détecter l’anomalie, sans pouvoir désigner le satellite",
+        "Calculer une position, sans pouvoir détecter l’anomalie",
+        "Détecter l’anomalie, puis écarter le satellite du calcul",
+        "Ne plus calculer de position en trois dimensions"
+      ],
+      "options_en": [
+        "Detect the anomaly, without being able to name the satellite",
+        "Compute a position, without being able to detect the anomaly",
+        "Detect the anomaly, then exclude the satellite from the computation",
+        "No longer compute a three-dimensional position"
+      ],
+      "correct_answer": "Détecter l’anomalie, sans pouvoir désigner le satellite",
+      "explanation": "Satellites utilisables : 9 − 3 − 1 = 5. Avec 5, le RAIM constate que les mesures se contredisent, mais ne sait pas laquelle est fausse. Oublier le satellite hors service en laisse 6 et fait croire à une exclusion possible. Une position sans contrôle correspond à 4 satellites, et l’absence de position en trois dimensions à 3.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "Usable satellites: 9 − 3 − 1 = 5. With 5, RAIM notices that the measurements contradict each other, but does not know which is wrong. Forgetting the unhealthy satellite leaves 6 and suggests that exclusion is possible. A position without a check corresponds to 4 satellites, and no three-dimensional position to 3.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.23"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C04",
+      "concept_title": "Utiliser plusieurs systèmes ensemble",
+      "level": 2,
+      "question": "Un récepteur combine des satellites GPS et GLONASS. Pourquoi doit-il convertir des coordonnées ?",
+      "question_en": "A receiver combines GPS and GLONASS satellites. Why must it convert coordinates?",
+      "options": [
+        "GLONASS donne la position magnétique et le GPS la vraie",
+        "GLONASS donne des distances en NM et le GPS en km",
+        "GLONASS utilise le PZ-90 et le GPS le WGS-84",
+        "GLONASS utilise le WGS-84 et le GPS le PZ-90"
+      ],
+      "options_en": [
+        "GLONASS gives magnetic positions and GPS true ones",
+        "GLONASS gives distances in NM and GPS in km",
+        "GLONASS uses PZ-90 and GPS uses WGS-84",
+        "GLONASS uses WGS-84 and GPS uses PZ-90"
+      ],
+      "correct_answer": "GLONASS utilise le PZ-90 et le GPS le WGS-84",
+      "explanation": "Chaque système décrit la position de ses satellites dans son propre modèle de la Terre : PZ-90 pour GLONASS, WGS-84 pour le GPS. Il faut les ramener à une référence commune, le WGS-84 en aviation. Un satellite ne transmet pas de distance : le récepteur la mesure. Une position n’est ni vraie ni magnétique, ces mots s’appliquent aux directions.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "Each system describes the position of its satellites in its own model of the Earth: PZ-90 for GLONASS, WGS-84 for GPS. They must be brought to a common reference, WGS-84 in aviation. A satellite does not transmit a distance: the receiver measures it. A position is neither true nor magnetic; these words apply to directions.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.25"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.25",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.2.3 et 3.7.3.1.2.12"
+    },
+    {
+      "concept_id": "ATPL_062_112_C04",
+      "concept_title": "Utiliser plusieurs systèmes ensemble",
+      "level": 1,
+      "question": "Quel est le but des accords conclus entre les organismes responsables de NAVSTAR GPS et de GLONASS ?",
+      "question_en": "What is the purpose of the agreements concluded between the agencies responsible for NAVSTAR GPS and GLONASS?",
+      "options": [
+        "Permettre aux utilisateurs agréés d’employer les deux systèmes ensemble",
+        "Imposer aux deux systèmes la même fréquence et le même code",
+        "Remplacer les deux systèmes par une seule constellation commune",
+        "Réserver chaque système aux avions de la région du monde concernée"
+      ],
+      "options_en": [
+        "Allow approved users to employ the two systems together",
+        "Impose the same frequency and the same code on both systems",
+        "Replace the two systems with a single common constellation",
+        "Reserve each system for aircraft in the region of the world concerned"
+      ],
+      "correct_answer": "Permettre aux utilisateurs agréés d’employer les deux systèmes ensemble",
+      "explanation": "Les accords portent sur la compatibilité (pas de brouillage mutuel) et l’interopérabilité (emploi commun par tout utilisateur agréé). Les deux constellations restent distinctes, avec leurs signaux, leurs références et leurs échelles de temps. Toutes deux ont une couverture mondiale.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The agreements concern compatibility (no mutual interference) and interoperability (joint use by any approved user). The two constellations remain distinct, with their own signals, references and time scales. Both have worldwide coverage.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.24"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.24",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C05",
+      "concept_title": "Les sources d’erreur",
+      "level": 1,
+      "question": "Parmi ces facteurs, lequel produit en général la plus forte erreur sur la distance mesurée par un récepteur GPS qui n’utilise que L1 ?",
+      "question_en": "Which of these factors generally produces the largest error in the distance measured by a GPS receiver using only L1?",
+      "options": [
+        "Le retard ionosphérique",
+        "L’erreur d’horloge du satellite",
+        "Le multitrajet en croisière",
+        "Les variations d’orbite"
+      ],
+      "options_en": [
+        "The ionospheric delay",
+        "The satellite clock error",
+        "Multipath in cruise",
+        "The orbital variations"
+      ],
+      "correct_answer": "Le retard ionosphérique",
+      "explanation": "Le retard dans l’ionosphère est l’erreur la plus importante : il varie avec l’heure, l’activité solaire et la hauteur du satellite. L’horloge et l’orbite sont surveillées par le segment de contrôle et corrigées dans le message. Le multitrajet est surtout sensible près du sol et des bâtiments, peu en croisière.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The delay in the ionosphere is the most important error: it varies with time of day, solar activity and satellite elevation. The clock and the orbit are monitored by the control segment and corrected in the message. Multipath is felt mainly near the ground and buildings, little in cruise.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.01",
+        "062.06.01.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.01, 062.06.01.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C05",
+      "concept_title": "Les sources d’erreur",
+      "level": 2,
+      "question": "Que gagne un récepteur qui reçoit deux fréquences, par rapport à un récepteur à une seule fréquence aidé d’un modèle ?",
+      "question_en": "What does a receiver using two frequencies gain, compared with a single-frequency receiver aided by a model?",
+      "options": [
+        "Le retard ionosphérique est seulement réduit, et non plus éliminé",
+        "Le retard ionosphérique est presque éliminé, et non plus seulement réduit",
+        "Le multitrajet près des bâtiments est presque éliminé, et non plus réduit",
+        "La dilution de la précision est presque éliminée, quel que soit le ciel"
+      ],
+      "options_en": [
+        "The ionospheric delay is merely reduced, and no longer eliminated",
+        "The ionospheric delay is almost eliminated, and no longer merely reduced",
+        "Multipath near buildings is almost eliminated, and no longer reduced",
+        "Dilution of precision is almost eliminated, whatever the sky"
+      ],
+      "correct_answer": "Le retard ionosphérique est presque éliminé, et non plus seulement réduit",
+      "explanation": "L’ionosphère retarde chaque fréquence d’une quantité différente. Comparer les deux signaux permet de calculer le retard réel et de l’enlever presque en totalité ; un modèle n’en donne qu’une estimation. Le multitrajet vient de réflexions locales et la dilution de la précision dépend de la géométrie : deux fréquences ne les suppriment pas.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The ionosphere delays each frequency by a different amount. Comparing the two signals makes it possible to calculate the actual delay and remove almost all of it; a model gives only an estimate. Multipath comes from local reflections and dilution of precision depends on geometry: two frequencies do not remove them.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C05",
+      "concept_title": "Les sources d’erreur",
+      "level": 2,
+      "question": "Quelles sont les causes principales des écarts entre l’orbite prévue et l’orbite réelle d’un satellite GPS ?",
+      "question_en": "What are the main causes of the differences between the predicted and actual orbits of a GPS satellite?",
+      "options": [
+        "Le vent solaire et l’attraction du Soleil et de la Lune",
+        "Le vent solaire et la traînée des hautes couches de l’air",
+        "Les courants-jets et l’attraction du Soleil et de la Lune",
+        "Les courants-jets et la traînée des hautes couches de l’air"
+      ],
+      "options_en": [
+        "The solar wind and the gravitation of the Sun and the Moon",
+        "The solar wind and the drag of the upper layers of the air",
+        "The jet streams and the gravitation of the Sun and the Moon",
+        "The jet streams and the drag of the upper layers of the air"
+      ],
+      "correct_answer": "Le vent solaire et l’attraction du Soleil et de la Lune",
+      "explanation": "À environ 20 200 km d’altitude, il n’y a presque plus d’air : ni traînée sensible, ni courant-jet, phénomène situé vers 10 km. Restent la poussée du vent solaire et l’attraction du Soleil et de la Lune, qui déforment légèrement l’orbite. Le segment de contrôle mesure ces écarts et met à jour les éphémérides.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "At about 20,200 km altitude there is almost no air left: neither noticeable drag nor jet stream, a phenomenon found at around 10 km. What remains is the push of the solar wind and the gravitation of the Sun and the Moon, which slightly distort the orbit. The control segment measures these differences and updates the ephemerides.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C05",
+      "concept_title": "Les sources d’erreur",
+      "level": 2,
+      "question": "Un avion est à l’arrêt devant un grand hangar métallique. Le GPS reçoit 9 satellites en bon état et bien répartis, mais la position affichée se déplace de plusieurs mètres. Roulé à l’écart des bâtiments, l’avion retrouve une position stable. Quelle erreur est en cause ?",
+      "question_en": "An aircraft is stationary in front of a large metal hangar. The GPS receives 9 healthy, well-spread satellites, but the displayed position moves by several metres. Once taxied away from the buildings, the aircraft recovers a stable position. Which error is involved?",
+      "options": [
+        "La dilution de la précision",
+        "L’erreur d’orbite",
+        "Le retard ionosphérique",
+        "Le multitrajet"
+      ],
+      "options_en": [
+        "Dilution of precision",
+        "Orbital error",
+        "Ionospheric delay",
+        "Multipath"
+      ],
+      "correct_answer": "Le multitrajet",
+      "explanation": "Le hangar réfléchit les signaux : ils arrivent par plusieurs chemins et la distance est faussée. Loin des surfaces réfléchissantes, l’erreur disparaît. Les satellites sont nombreux et bien répartis : la géométrie est bonne. L’ionosphère et les orbites toucheraient de la même façon tous les points de l’aérodrome.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "The hangar reflects the signals: they arrive by several paths and the distance is disturbed. Away from reflecting surfaces, the error disappears. The satellites are numerous and well spread: the geometry is good. The ionosphere and the orbits would affect every point of the aerodrome in the same way.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C06",
+      "concept_title": "UERE et GDOP : estimer la précision",
+      "level": 3,
+      "question": "L’annexe donne l’azimut et la hauteur des satellites reçus. Un récepteur à quatre canaux, avec un angle de masquage de 5°, doit en choisir quatre. Quel groupe donne la plus faible dilution de la précision ?\n\n![Annexe : azimut et hauteur sur l’horizon de huit satellites, de A à H](/illustrations/quiz-pro-062-112-f1.svg)",
+      "question_en": "The appendix gives the azimuth and elevation of the satellites received. A four-channel receiver with a mask angle of 5° must choose four of them. Which group gives the lowest dilution of precision?\n\n![Appendix: azimuth and elevation above the horizon of eight satellites, A to H](/illustrations/en/quiz-pro-062-112-f1.svg)",
+      "options": [
+        "A, B, C, G",
+        "A, D, E, F",
+        "A, D, F, H",
+        "B, C, F, G"
+      ],
+      "options_en": [
+        "A, B, C, G",
+        "A, D, E, F",
+        "A, D, F, H",
+        "B, C, F, G"
+      ],
+      "correct_answer": "A, D, E, F",
+      "explanation": "La bonne géométrie réunit un satellite haut et trois satellites assez bas, bien répartis en azimut : F est presque à la verticale, A, D et E sont vers 20°, 140° et 230°. A, B, C et G sont groupés au nord-est, et leur ajouter F n’écarte guère les directions. H, vers 260°, serait encore mieux placé que E, mais il est à 3° de hauteur, sous l’angle de masquage : il n’est pas utilisé.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "Good geometry combines one high satellite and three fairly low ones, well distributed in azimuth: F is almost overhead, A, D and E are at about 20°, 140° and 230°. A, B, C and G are bunched to the north-east, and adding F to them hardly spreads the directions. H, at about 260°, would be even better placed than E, but it is at 3° of elevation, below the mask angle: it is not used.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_112_C06",
+      "concept_title": "UERE et GDOP : estimer la précision",
+      "level": 3,
+      "question": "Pour un récepteur, les erreurs indépendantes sur la distance sont : ionosphère 6 m, orbite 2 m, horloge du satellite 3 m. Le GDOP est de 4. L’UERE étant la racine carrée de la somme des carrés, quelle erreur de position peut-on estimer ?",
+      "question_en": "For a receiver, the independent errors on the range are: ionosphere 6 m, orbit 2 m, satellite clock 3 m. The GDOP is 4. The UERE being the square root of the sum of the squares, what position error can be estimated?",
+      "options": [
+        "Environ 44 m",
+        "Environ 2 m",
+        "Environ 11 m",
+        "Environ 28 m"
+      ],
+      "options_en": [
+        "About 44 m",
+        "About 2 m",
+        "About 11 m",
+        "About 28 m"
+      ],
+      "correct_answer": "Environ 28 m",
+      "explanation": "UERE = √(6² + 2² + 3²) = √49 = 7 m, puis erreur de position ≈ 7 × 4 = 28 m. Additionner simplement les trois erreurs donne 11 m, et 44 m après multiplication par le GDOP : c’est oublier qu’elles se compensent en partie. Diviser l’UERE par le GDOP donne environ 2 m, comme si une valeur élevée était un avantage.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "UERE = √(6² + 2² + 3²) = √49 = 7 m, then position error ≈ 7 × 4 = 28 m. Simply adding the three errors gives 11 m, and 44 m after multiplying by the GDOP: this forgets that they partly compensate each other. Dividing the UERE by the GDOP gives about 2 m, as if a high value were an advantage.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.02",
+        "062.06.01.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.02, 062.06.01.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(6**2+2**2+3**2)*4",
+        "value": 28,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_112_C06",
+      "concept_title": "UERE et GDOP : estimer la précision",
+      "level": 2,
+      "question": "En vallée, le relief cache plusieurs satellites. L’UERE reste de 6 m, mais le GDOP passe de 2 à 5. Que devient l’erreur de position estimée ?",
+      "question_en": "In a valley, terrain hides several satellites. The UERE remains 6 m, but the GDOP goes from 2 to 5. What happens to the estimated position error?",
+      "options": [
+        "Elle passe d’environ 3 m à 1 m",
+        "Elle passe d’environ 30 m à 12 m",
+        "Elle passe d’environ 8 m à 11 m",
+        "Elle passe d’environ 12 m à 30 m"
+      ],
+      "options_en": [
+        "It goes from about 3 m to 1 m",
+        "It goes from about 30 m to 12 m",
+        "It goes from about 8 m to 11 m",
+        "It goes from about 12 m to 30 m"
+      ],
+      "correct_answer": "Elle passe d’environ 12 m à 30 m",
+      "explanation": "Erreur de position ≈ UERE × GDOP : 6 × 2 = 12 m, puis 6 × 5 = 30 m. La qualité de chaque mesure n’a pas changé, mais la géométrie s’est dégradée. Un GDOP qui augmente n’est pas une amélioration : inverser le sens donne 30 m puis 12 m. Ajouter les deux nombres donne 8 m et 11 m ; les diviser, 3 m et environ 1 m.\n\n![Quatre satellites autour d’un avion, chacun avec une portion de sphère passant près de l’avion.](/illustrations/pro-062-112.svg)",
+      "explanation_en": "Position error ≈ UERE × GDOP: 6 × 2 = 12 m, then 6 × 5 = 30 m. The quality of each measurement has not changed, but the geometry has deteriorated. A rising GDOP is not an improvement: reversing the direction gives 30 m then 12 m. Adding the two numbers gives 8 m and 11 m; dividing them, 3 m and about 1 m.\n\n![Four satellites around an aircraft, each with a portion of a sphere passing close to the aircraft.](/illustrations/en/pro-062-112.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.03.05",
+        "062.06.01.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.03.05, 062.06.01.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-112-f1.svg",
+      "alt": "Annexe : azimut et hauteur sur l’horizon de huit satellites, de A à H",
+      "alt_en": "Appendix: azimuth and elevation above the horizon of eight satellites, A to H",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Azimut (°)",
+          "label_en": "Azimuth (°)",
+          "min": 0,
+          "max": 360,
+          "step": 30
+        },
+        "y": {
+          "label": "Hauteur au-dessus de l’horizon (°)",
+          "label_en": "Elevation above the horizon (°)",
+          "min": 0,
+          "max": 90,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "Masquage 5°",
+            "label_en": "Mask 5°",
+            "pts": [
+              [
+                0,
+                5
+              ],
+              [
+                30,
+                5
+              ],
+              [
+                60,
+                5
+              ],
+              [
+                90,
+                5
+              ],
+              [
+                120,
+                5
+              ],
+              [
+                150,
+                5
+              ],
+              [
+                180,
+                5
+              ],
+              [
+                210,
+                5
+              ],
+              [
+                240,
+                5
+              ],
+              [
+                270,
+                5
+              ],
+              [
+                300,
+                5
+              ],
+              [
+                330,
+                5
+              ],
+              [
+                360,
+                5
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "A": [
+            20,
+            20
+          ],
+          "B": [
+            45,
+            40
+          ],
+          "C": [
+            70,
+            25
+          ],
+          "D": [
+            140,
+            20
+          ],
+          "E": [
+            230,
+            25
+          ],
+          "F": [
+            200,
+            80
+          ],
+          "G": [
+            20,
+            55
+          ],
+          "H": [
+            260,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

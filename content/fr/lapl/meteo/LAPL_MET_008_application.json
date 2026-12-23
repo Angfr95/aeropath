@@ -3,12 +3,11 @@
     "module_id": "LAPL_MET_008",
     "program": "LAPL",
     "subject": "Meteorology",
-    "chapter_title": "Phénomènes dangereux (orage, givre, cisaillement)",
-    "chapter_title_en": "Hazardous Weather (Thunderstorms, Icing, Wind Shear)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : convection et cisaillement; givrage et relief; exemple de décision.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: convection and wind shear; icing and terrain; a decision example.",
+    "chapter_title": "Orage, givrage et cisaillement : reconnaître le danger",
+    "chapter_title_en": "Thunderstorm, icing and wind shear: recognising the hazard",
+    "learning_objective": "Reconnaître les conditions d’un orage, d’un givrage et d’un cisaillement de vent, et décider à temps de contourner, d’attendre ou de renoncer.",
+    "learning_objective_en": "Recognise the conditions for a thunderstorm, icing and wind shear, and decide in time to go around, to wait or to give up.",
     "difficulty": "advanced",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_005",
       "PPL_MET_007"
@@ -17,17 +16,34 @@
       "LAPL",
       "meteo"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "Météo-France — Guide aviation",
-        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
-      },
-      {
         "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -36,10 +52,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-met-008.svg",
-      "alt": "Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques."
+      "alt": "Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux",
+      "alt_en": "Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents",
+      "title": "Les trois stades d’une cellule orageuse",
+      "title_en": "The three stages of a thunderstorm cell",
+      "subtitle": "Le sens des courants verticaux dit où en est l’orage",
+      "subtitle_en": "The direction of the vertical currents shows which stage the storm has reached"
     },
     "exam_subject": "meteorology",
     "coverage_status": "partial",
+    "teaching_order": 11,
     "derived_from": "PPL_MET_008",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
@@ -47,554 +69,677 @@
   "concepts": [
     {
       "concept_id": "LAPL_MET_008_C01",
-      "title": "Convection et cisaillement",
-      "title_en": "Convection and wind shear",
-      "content": "![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)\n\nUn orage peut réunir turbulence forte, grêle, foudre, précipitations intenses et courants descendants. Une zone claire sous un nuage n'est pas un passage garanti. Le cisaillement est une variation rapide du vent dans l'espace ; près du sol, il peut modifier brutalement la vitesse et la trajectoire avec peu de hauteur disponible pour réagir.",
-      "content_en": "![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)\n\nA thunderstorm can combine severe turbulence, hail, lightning, heavy precipitation and downdraughts. A clear-looking area beneath a cloud is not a guaranteed passage. Wind shear is a rapid spatial change in wind; near the ground it can abruptly change airspeed and flight path with little height available to react.",
+      "title": "Orage et cisaillement : d’où vient le danger",
+      "title_en": "Thunderstorm and wind shear: where the hazard comes from",
+      "content": "![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)\n\nUn orage réunit turbulence, grêle, foudre, givrage et vent violent. Savoir quand il naît permet de ne pas se trouver là.\n\n### Trois conditions\n- **Humidité** : assez de vapeur d’eau dans les basses couches.\n- **Instabilité** : sur une grande épaisseur, la température décroît assez vite avec l’altitude pour que l’air soulevé continue à monter.\n- **Soulèvement** : un déclencheur. Sol chauffé, relief, front, convergence, brise de mer.\n\nS’il en manque une, le cumulonimbus (Cb) ne se forme pas. Une inversion marquée, par exemple, arrête l’air soulevé.\n\n### Les trois stades d’une cellule\nUne cellule isolée vit environ 30 à 60 min.\n\n| Stade | Courants dans le nuage | Signes |\n|---|---|---|\n| Cumulus | ascendants partout | nuage qui grandit vite, pas encore de pluie au sol |\n| Maturité | ascendants et descendants côte à côte | la pluie atteint le sol ; éclairs, grêle, rafales ; danger maximal |\n| Dissipation | descendants presque partout | pluie qui faiblit, enclume étalée ; rafales et foudre encore possibles |\n\nPiège : « dissipation » ne veut pas dire « terminé ». L’air froid continue de descendre et s’étale au sol en rafales. Il peut même déclencher une cellule voisine.\n\n### Le cisaillement de vent\nLe **cisaillement de vent** (wind shear) est une variation marquée de la direction ou de la vitesse du vent sur une courte distance. Il est **vertical** quand le vent change avec la hauteur, **horizontal** quand il change d’un point à un autre à la même hauteur.\n\nUn avion a de l’inertie. Quand le vent change d’un coup, la vitesse sol reste d’abord la même : c’est la vitesse indiquée (Vi, IAS) qui varie.\n\n- Le vent de face tombe ou un vent arrière apparaît : la Vi **chute** et l’avion s’enfonce.\n- Le vent de face augmente : la Vi **monte** et l’avion passe au-dessus de sa trajectoire.\n\nLe cisaillement est le plus dangereux **près du sol**, au-dessous de 1 600 ft (500 m) environ, au décollage et en approche : la hauteur manque pour retrouver la vitesse perdue.\n\nSituations typiques :\n\n- **Inversion nocturne** : air calme au sol, vent de 20 à 40 kt au-dessus de l’inversion, parfois dès quelques centaines de pieds. Le cisaillement se concentre à son sommet.\n- **Orage** : air froid qui descend et s’étale loin du nuage.\n- **Front** : vent différent de part et d’autre de la surface frontale.\n- **Front de brise** : près de la côte, le vent tourne d’un coup quand la brise de mer arrive.\n- **Obstacles** : hangars, arbres ou colline au vent de la piste.\n\n**À retenir**\n- Humidité, instabilité, soulèvement : les trois ensemble.\n- Maturité : la pluie atteint le sol. Dissipation : le danger continue.\n- Vent arrière soudain ou vent de face qui tombe : la Vi chute. Près du sol, la hauteur manque pour la reprendre.",
+      "content_en": "![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)\n\nA thunderstorm combines turbulence, hail, lightning, icing and violent wind. Knowing when it forms allows you not to be there.\n\n### Three conditions\n- **Moisture**: enough water vapour in the lower layers.\n- **Instability**: through a great depth, temperature falls fast enough with altitude for lifted air to keep rising.\n- **Lifting**: a trigger. Heated ground, high ground, front, convergence, sea breeze.\n\nIf one of them is missing, the cumulonimbus (Cb) does not form. A marked inversion, for example, stops the lifted air.\n\n### The three stages of a cell\nAn isolated cell lives for about 30 to 60 min.\n\n| Stage | Currents in the cloud | Signs |\n|---|---|---|\n| Cumulus | updraughts everywhere | cloud growing fast, no rain at the ground yet |\n| Mature | updraughts and downdraughts side by side | rain reaches the ground; lightning, hail, gusts; greatest danger |\n| Dissipating | downdraughts almost everywhere | rain weakening, anvil spread out; gusts and lightning still possible |\n\nTrap: “dissipating” does not mean “finished”. The cold air keeps sinking and spreads out over the ground in gusts. It may even trigger a neighbouring cell.\n\n### Wind shear\n**Wind shear** is a marked change in the direction or speed of the wind over a short distance. It is **vertical** when the wind changes with height, **horizontal** when it changes from one point to another at the same height.\n\nAn aeroplane has inertia. When the wind changes suddenly, ground speed at first stays the same: it is indicated airspeed (IAS) that varies.\n\n- The headwind drops or a tailwind appears: IAS **falls** and the aeroplane sinks.\n- The headwind increases: IAS **rises** and the aeroplane goes above its path.\n\nWind shear is most dangerous **near the ground**, below about 1,600 ft (500 m), on take-off and on approach: there is not enough height to regain the lost speed.\n\nTypical situations:\n\n- **Night-time inversion**: calm air at the ground, wind of 20 to 40 kt above the inversion, sometimes from a few hundred feet. The shear is concentrated at its top.\n- **Thunderstorm**: cold air that sinks and spreads out far from the cloud.\n- **Front**: different winds on either side of the frontal surface.\n- **Sea-breeze front**: near the coast, the wind changes direction suddenly when the sea breeze arrives.\n- **Obstacles**: hangars, trees or a hill upwind of the runway.\n\n**Key points**\n- Moisture, instability, lifting: all three together.\n- Mature: rain reaches the ground. Dissipating: the danger continues.\n- Sudden tailwind or falling headwind: IAS falls. Near the ground, there is not enough height to regain it.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Convection et cisaillement"
+      "syllabus_items": [
+        "MET.27",
+        "MET.26"
+      ],
+      "learning_objective": "Orage et cisaillement : d’où vient le danger",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "title": "Givrage et relief",
-      "title_en": "Icing and terrain",
-      "content": "Des gouttelettes surfondues peuvent geler sur l'avion. La glace modifie le profil, augmente la traînée, dégrade les performances et peut perturber les instruments. Le givre au sol doit également être traité : une aile contaminée ne possède plus les caractéristiques attendues. Les ondes et rotors de relief constituent d'autres sources de mouvements verticaux et de turbulence sévère.",
-      "content_en": "Supercooled droplets may freeze on the aircraft. Ice alters the aerofoil, increases drag, degrades performance and may disrupt instruments. Ground frost must also be addressed: a contaminated wing no longer has its expected characteristics. Mountain waves and rotors are other sources of vertical movement and severe turbulence.",
+      "title": "Givrage : reconnaître les conditions",
+      "title_en": "Icing: recognising the conditions",
+      "content": "La plupart des avions légers n’ont aucun moyen d’enlever la glace : il faut voir le risque avant d’y entrer.\n\n### De l’eau liquide en dessous de 0 °C\nDans un nuage, beaucoup de gouttelettes restent liquides en dessous de 0 °C : elles sont **surfondues**. Elles gèlent en touchant l’avion. Le givrage de la cellule demande donc **deux conditions** :\n\n- de l’eau liquide : nuage, pluie ou bruine ;\n- une surface de l’avion à 0 °C ou moins.\n\nLe risque est le plus fort entre 0 et −15 °C environ. Les cristaux de glace, eux, rebondissent presque sans coller.\n\nExemple : la prévision annonce des stratocumulus de 2 500 à 6 500 ft et l’isotherme 0 °C à 3 500 ft. La zone de givrage se trouve dans le nuage et au-dessus de l’isotherme : de 3 500 à 6 500 ft. Plus bas, l’air du nuage est positif. Au-dessus du nuage, il fait froid, mais l’eau manque.\n\n### Trois dépôts\n- **Givre blanc**, ou opaque (rime) : petites gouttelettes, froid assez vif, stratus et stratocumulus. Gel immédiat, air emprisonné : dépôt blanc, rugueux, cassant.\n- **Givre transparent** (clear ice) : grosses gouttes, surtout de 0 à −10 °C, cumulus, cumulonimbus, pluie verglaçante. L’eau s’étale avant de geler : dépôt lisse ou bosselé, dur, lourd, difficile à voir.\n- **Gelée blanche** (hoar frost) : la vapeur d’eau devient directement glace sur une surface froide, sans nuage. C’est le dépôt d’un avion garé dehors par nuit claire.\n\n### Effets\nLa glace déforme et rend rugueux le profil de l’aile. La portance maximale diminue, la traînée augmente, et l’aile décroche à une **incidence plus faible**. La masse augmente aussi. La **vitesse de décrochage est donc plus élevée**, et l’avertisseur peut ne pas prévenir à temps. Une couche mince, rugueuse comme du papier de verre, suffit.\n\nLe règlement interdit de décoller avec un dépôt qui pourrait dégrader les performances ou la maniabilité, sauf si le manuel de vol le permet (NCO.OP.165). La gelée blanche s’enlève entièrement avant le vol.\n\n### Sources d’alerte et relief\nCarte TEMSI (nuages, isotherme 0 °C, symbole de givrage), SIGMET de givrage fort, comptes rendus d’équipages, thermomètre de bord.\n\nLe relief aggrave tout. Au vent, l’air soulevé de force condense davantage d’eau et se refroidit : le même nuage givre plus qu’en plaine, et l’isotherme 0 °C s’y abaisse. Le sol interdit en même temps de descendre.\n\n**À retenir**\n- Eau liquide et surface à 0 °C ou moins : les deux ensemble.\n- Blanc et opaque : petites gouttes. Lisse et transparent : grosses gouttes.\n- Givre : vitesse de décrochage plus élevée, incidence de décrochage plus faible.",
+      "content_en": "Most light aeroplanes have no means of removing ice: the risk must be seen before entering it.\n\n### Liquid water below 0 °C\nIn a cloud, many droplets stay liquid below 0 °C: they are **supercooled**. They freeze when they touch the aeroplane. Airframe icing therefore needs **two conditions**:\n\n- liquid water: cloud, rain or drizzle;\n- an aeroplane surface at 0 °C or below.\n\nThe risk is greatest between 0 and about −15 °C. Ice crystals, on the other hand, bounce off with hardly any sticking.\n\nExample: the forecast gives stratocumulus from 2,500 to 6,500 ft and the 0 °C isotherm at 3,500 ft. The icing zone lies in the cloud and above the isotherm: from 3,500 to 6,500 ft. Lower down, the air in the cloud is above freezing. Above the cloud it is cold, but there is no water.\n\n### Three deposits\n- **Rime ice**, white or opaque: small droplets, fairly sharp cold, stratus and stratocumulus. Immediate freezing, trapped air: white, rough, brittle deposit.\n- **Clear ice**: large drops, mostly from 0 to −10 °C, cumulus, cumulonimbus, freezing rain. The water spreads before freezing: smooth or lumpy deposit, hard, heavy, difficult to see.\n- **Hoar frost**: water vapour turns directly into ice on a cold surface, without cloud. This is the deposit on an aeroplane parked outside on a clear night.\n\n### Effects\nIce distorts and roughens the wing section. Maximum lift decreases, drag increases, and the wing stalls at a **lower angle of attack**. Weight increases too. The **stalling speed is therefore higher**, and the stall warning may not sound in time. A thin layer, rough as sandpaper, is enough.\n\nThe regulation forbids take-off with a deposit that might degrade performance or controllability, unless the flight manual permits it (NCO.OP.165). Hoar frost is removed completely before flight.\n\n### Warning sources and high ground\nTEMSI chart (clouds, 0 °C isotherm, icing symbol), SIGMET for severe icing, crew reports, outside air thermometer.\n\nHigh ground makes everything worse. On the windward side, air forced to rise condenses more water and cools: the same cloud gives more icing than over the plain, and the 0 °C isotherm is lower there. At the same time the ground prevents a descent.\n\n**Key points**\n- Liquid water and a surface at 0 °C or below: both together.\n- White and opaque: small drops. Smooth and clear: large drops.\n- Ice: higher stalling speed, lower stalling angle of attack.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Givrage et relief"
+      "syllabus_items": [
+        "MET.25"
+      ],
+      "learning_objective": "Givrage : reconnaître les conditions",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_008_C03",
-      "title": "Exemple de décision",
-      "title_en": "A decision example",
-      "content": "Une ligne d'averses actives coupe la route d'un avion léger non équipé pour le givrage. Évaluer un large contournement, un report ou un déroutement avec suffisamment de carburant et de marge. Une image radar datée ne décrit pas exactement la situation actuelle. L'objectif est d'éviter l'exposition, pas de tester la capacité de l'avion à traverser le phénomène.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "A line of active showers crosses the route of a light aircraft not equipped for icing. Assess a wide detour, postponement or diversion while sufficient fuel and margins remain. A dated radar image does not describe the exact current situation. The aim is to avoid exposure, not test the aircraft's ability to cross the phenomenon.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Décider : contourner, attendre, renoncer",
+      "title_en": "Deciding: go around, wait, give up",
+      "content": "Face à ces dangers, la bonne décision se prend tôt, quand plusieurs issues restent ouvertes.\n\n### Contourner un cumulonimbus\n- **Distance** : au moins 10 NM environ, 20 NM si l’orage est violent (éclairs fréquents, sommet très élevé).\n- **Côté** : au vent du nuage, à l’opposé de l’enclume. L’enclume s’étire dans le sens du vent d’altitude. L’orage se déplace en général de ce côté, et la grêle peut y tomber en air clair.\n- **Dessous** : à proscrire, même si le ciel clair est visible de l’autre côté. Un courant descendant peut dépasser les capacités de montée de l’avion, et une averse ou la grêle masquer la sortie en quelques secondes.\n- **Dessus** : le sommet grandit plus vite qu’un avion léger ne monte.\n\n### Calculer le temps disponible\nUne ligne d’orages est à 70 NM de la destination et avance vers elle à 25 kt. Pour garder 20 NM de marge, elle ne doit pas parcourir plus de 70 − 20 = 50 NM. Temps disponible : 50 ÷ 25 = 2 h, soit 120 min. Si l’arrivée est prévue plus tard, se dérouter ou attendre au sol que la ligne soit passée.\n\n### Traverser une inversion ou un front\nQuand le vent annoncé à quelques centaines de pieds diffère beaucoup du vent au sol, prévoir une variation de Vi en montée initiale et en finale. Choisir la piste la mieux orientée pour les deux vents et garder une marge de vitesse.\n\n### Quitter une zone givrante\nPremiers signes : dépôt sur la sonde de température, le pare-brise ou les haubans ; vitesse qui baisse à puissance constante. Sortir aussitôt : demi-tour vers l’air connu, ou changement de niveau si l’air positif est accessible au-dessus du relief.\n\n### Renoncer avant le départ\nCroiser quatre données : plafond, isotherme 0 °C, altitude de sécurité, nature des nuages.\n\n- Plafond sous l’altitude de sécurité : aucun passage à vue.\n- Isotherme 0 °C sous l’altitude de sécurité : aucune descente possible pour faire fondre la glace.\n- Cumulonimbus **noyés** dans la couche (EMBD) : aucun contournement à vue.\n\nUn front froid se déplace vite. Retarder le départ de quelques heures suffit souvent. Attendre la fin d’une seule cellule ne suffit pas : le front en forme sans cesse de nouvelles.\n\n**À retenir**\n- Passer au vent de l’orage, à 10 NM au moins, ni dessous ni dessus.\n- Temps disponible = (distance − marge) ÷ vitesse de l’orage.\n- Sans issue connue vers le bas ou vers l’arrière, ne pas partir.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Facing these hazards, the right decision is made early, while several ways out remain open.\n\n### Going around a cumulonimbus\n- **Distance**: at least about 10 NM, 20 NM if the storm is violent (frequent lightning, very high top).\n- **Side**: upwind of the cloud, opposite the anvil. The anvil stretches in the direction of the upper wind. The storm generally moves towards that side, and hail may fall there in clear air.\n- **Below**: not an option, even if clear sky is visible on the other side. A downdraught may exceed the climb capability of the aeroplane, and a shower or hail may hide the way out within seconds.\n- **Above**: the top grows faster than a light aeroplane climbs.\n\n### Working out the time available\nA line of thunderstorms is 70 NM from the destination and moving towards it at 25 kt. To keep a margin of 20 NM, it must not cover more than 70 − 20 = 50 NM. Time available: 50 ÷ 25 = 2 h, or 120 min. If arrival is planned later, divert or wait on the ground until the line has passed.\n\n### Crossing an inversion or a front\nWhen the wind reported at a few hundred feet differs greatly from the surface wind, expect a change in IAS during the initial climb and on final. Choose the runway best aligned for both winds and keep a speed margin.\n\n### Leaving an icing zone\nFirst signs: deposit on the temperature probe, the windscreen or the wing struts; speed falling at constant power. Leave at once: turn back towards known air, or change level if air above freezing can be reached above the high ground.\n\n### Giving up before departure\nCompare four items: ceiling, 0 °C isotherm, safe altitude, type of cloud.\n\n- Ceiling below the safe altitude: no way through in sight of the ground.\n- 0 °C isotherm below the safe altitude: no possible descent to melt the ice.\n- Cumulonimbus **embedded** in the layer (EMBD): no way of going around them visually.\n\nA cold front moves fast. Delaying departure by a few hours is often enough. Waiting for a single cell to die out is not: the front keeps forming new ones.\n\n**Key points**\n- Pass upwind of the storm, at 10 NM or more, neither below nor above.\n- Time available = (distance − margin) ÷ speed of the storm.\n- Without a known way out downwards or backwards, do not depart.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "advanced",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Exemple de décision"
+      "syllabus_items": [
+        "MET.25",
+        "MET.26",
+        "MET.27"
+      ],
+      "learning_objective": "Décider : contourner, attendre, renoncer",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_MET_008_C01",
-      "concept_title": "Convection et cisaillement",
+      "concept_title": "Orage et cisaillement : d’où vient le danger",
       "level": 1,
-      "question": "Une aile contaminée par du givre garde-t-elle ses performances habituelles ?",
-      "question_en": "Does a frost-contaminated wing retain its normal performance?",
+      "question": "Les trois conditions qui permettent la formation d’un orage sont :",
+      "question_en": "The three conditions that allow a thunderstorm to form are:",
       "options": [
-        "Non",
-        "Oui si le givre est blanc",
-        "Oui à faible masse",
-        "Oui moteur chaud"
+        "un air humide, une forte épaisseur stable et un vent fort en altitude",
+        "un air humide, une forte épaisseur instable et un soulèvement",
+        "un air sec, une forte épaisseur instable et un vent fort en altitude",
+        "un air sec, une forte épaisseur stable et un soulèvement"
       ],
-      "correct_answer": "Non",
-      "explanation": "La contamination modifie l'écoulement et dégrade la portance.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "Contamination alters airflow and degrades lift.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "options_en": [
+        "moist air, a deep stable layer and a strong wind aloft",
+        "moist air, a deep unstable layer and a lifting mechanism",
+        "dry air, a deep unstable layer and a strong wind aloft",
+        "dry air, a deep stable layer and a lifting mechanism"
+      ],
+      "correct_answer": "un air humide, une forte épaisseur instable et un soulèvement",
+      "explanation": "La vapeur d’eau fournit l’énergie, libérée quand elle se condense ; l’instabilité permet à l’air soulevé de continuer à monter ; le soulèvement (sol chauffé, relief, front) lance le mouvement. Un air sec n’apporte pas cette énergie, et une couche stable arrête l’air qui s’élève. Le vent fort en altitude peut renforcer et organiser un orage, mais il n’est pas nécessaire à sa naissance.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Water vapour supplies the energy, released when it condenses; instability lets the lifted air keep rising; lifting (heated ground, high ground, front) starts the movement. Dry air does not supply this energy, and a stable layer stops rising air. A strong wind aloft may strengthen and organise a thunderstorm, but it is not needed for it to form.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "thunderstorm",
-        "icing",
-        "wind shear",
-        "turbulence",
-        "CB",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "No",
-        "Yes, if the frost is white",
-        "Yes, at low mass",
-        "Yes, with a warm engine"
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
+      "concept_title": "Givrage : reconnaître les conditions",
       "level": 1,
-      "question": "Qu'est-ce qu'un cisaillement du vent ?",
-      "question_en": "What is wind shear?",
+      "question": "Dans un nuage dont la température est de −8 °C, l’eau se trouve le plus souvent sous forme :",
+      "question_en": "In a cloud whose temperature is −8 °C, water is most often found in the form:",
       "options": [
-        "Une pression identique partout",
-        "Une panne de compas",
-        "Une variation de quantité carburant",
-        "Une variation rapide du vent dans l'espace"
+        "de cristaux de glace, qui fondent sur l’avion et le mouillent",
+        "de gouttelettes liquides, qui gèlent en touchant l’avion",
+        "de gouttelettes liquides, qui glissent sur l’avion sans geler",
+        "de cristaux de glace, qui se collent à l’avion et s’accumulent"
       ],
-      "correct_answer": "Une variation rapide du vent dans l'espace",
-      "explanation": "Il peut provoquer un changement rapide de vitesse et de trajectoire.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "It may cause a rapid change in airspeed and flight path.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "options_en": [
+        "of ice crystals, which melt on the aeroplane and wet it",
+        "of liquid droplets, which freeze on touching the aeroplane",
+        "of liquid droplets, which run over the aeroplane without freezing",
+        "of ice crystals, which stick to the aeroplane and build up"
+      ],
+      "correct_answer": "de gouttelettes liquides, qui gèlent en touchant l’avion",
+      "explanation": "Sans support pour geler, les gouttelettes d’un nuage restent liquides bien en dessous de 0 °C : elles sont surfondues. Le contact avec l’avion les fait geler, c’est le givrage. Croire que tout est déjà glace sous 0 °C conduit à mal juger le risque : les cristaux dominent à des températures bien plus basses et rebondissent presque sans coller.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "With nothing to freeze onto, cloud droplets stay liquid well below 0 °C: they are supercooled. Contact with the aeroplane makes them freeze, and this is icing. Believing that everything is already ice below 0 °C leads to misjudging the risk: crystals dominate at much lower temperatures and bounce off with hardly any sticking.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "thunderstorm",
-        "icing",
-        "wind shear",
-        "turbulence",
-        "CB",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Identical pressure everywhere",
-        "A compass failure",
-        "A change in fuel quantity",
-        "A rapid spatial change in wind"
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C03",
-      "concept_title": "Exemple de décision",
+      "concept_title": "Décider : contourner, attendre, renoncer",
+      "level": 2,
+      "question": "Un cumulonimbus isolé barre la route. Le vent d’altitude est de sud-ouest et l’enclume s’étire vers le nord-est. Pour contourner ce nuage, il vaut mieux passer :",
+      "question_en": "An isolated cumulonimbus blocks the route. The upper wind is south-westerly and the anvil stretches towards the north-east. To go around this cloud, it is better to pass:",
+      "options": [
+        "au nord-est, à bonne distance, en devançant le nuage",
+        "au nord-est, sous l’enclume, là où il ne pleut pas encore",
+        "au sud-ouest, à bonne distance, du côté au vent du nuage",
+        "au sud-ouest, au plus près du nuage, dans l’air qui monte"
+      ],
+      "options_en": [
+        "to the north-east, at a good distance, ahead of the cloud",
+        "to the north-east, under the anvil, where it is not raining yet",
+        "to the south-west, at a good distance, on the upwind side of the cloud",
+        "to the south-west, as close as possible to the cloud, in the rising air"
+      ],
+      "correct_answer": "au sud-ouest, à bonne distance, du côté au vent du nuage",
+      "explanation": "L’enclume montre où souffle le vent d’altitude : l’orage se déplace en général vers le nord-est, et la grêle peut tomber sous l’enclume, même en air clair. Le côté au vent, au sud-ouest, est donc le plus sûr, à condition de rester à une dizaine de milles nautiques au moins. Passer devant le nuage expose à être rattrapé, et longer le nuage de près place l’avion dans ses courants verticaux.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "The anvil shows where the upper wind is blowing: the storm generally moves towards the north-east, and hail may fall under the anvil, even in clear air. The upwind side, to the south-west, is therefore the safest, provided the aeroplane stays at least some ten nautical miles away. Passing ahead of the cloud means the risk of being caught up, and flying close alongside puts the aeroplane in its vertical currents.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_008_C01",
+      "concept_title": "Orage et cisaillement : d’où vient le danger",
       "level": 1,
-      "question": "Une image radar ancienne garantit-elle un passage libre ?",
-      "question_en": "Does an old radar image guarantee a clear passage?",
+      "question": "Une cellule orageuse atteint son stade de maturité quand :",
+      "question_en": "A thunderstorm cell reaches its mature stage when:",
       "options": [
-        "Oui de jour",
-        "Oui à basse altitude",
-        "Non",
-        "Oui"
+        "la pluie touche le sol, avec des courants ascendants et descendants côte à côte",
+        "le sommet s’étale en enclume, avec des courants verticaux devenus négligeables",
+        "la pluie faiblit au sol, avec des courants descendants dans presque toute sa masse",
+        "le nuage grandit rapidement, avec des courants ascendants dans toute sa masse"
       ],
-      "correct_answer": "Non",
-      "explanation": "Les cellules évoluent et se déplacent entre observation et utilisation.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "Cells evolve and move between observation and use.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "options_en": [
+        "rain reaches the ground, with updraughts and downdraughts side by side",
+        "the top spreads into an anvil, with vertical currents that have become negligible",
+        "rain weakens at the ground, with downdraughts through almost its whole mass",
+        "the cloud grows rapidly, with updraughts throughout its mass"
+      ],
+      "correct_answer": "la pluie touche le sol, avec des courants ascendants et descendants côte à côte",
+      "explanation": "Quand les gouttes et la grêle deviennent trop lourdes pour l’ascendance, elles tombent et entraînent de l’air froid : la pluie atteint le sol et un courant descendant s’installe à côté du courant ascendant. C’est la phase la plus dangereuse. Des courants ascendants partout, sans pluie au sol, décrivent le stade cumulus. Des courants descendants presque partout, avec une pluie qui faiblit, décrivent la dissipation.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "When drops and hail become too heavy for the updraught, they fall and drag cold air down: rain reaches the ground and a downdraught sets in beside the updraught. This is the most dangerous phase. Updraughts everywhere, without rain at the ground, describe the cumulus stage. Downdraughts almost everywhere, with weakening rain, describe dissipation.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "thunderstorm",
-        "icing",
-        "wind shear",
-        "turbulence",
-        "CB",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Yes, by day",
-        "Yes, at low altitude",
-        "No",
-        "Yes"
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_MET_008_C01",
-      "concept_title": "Convection et cisaillement",
+      "concept_id": "LAPL_MET_008_C02",
+      "concept_title": "Givrage : reconnaître les conditions",
       "level": 2,
-      "question": "Pourquoi un cisaillement près du sol peut-il être particulièrement dangereux ?",
-      "question_en": "Why can wind shear near the ground be particularly dangerous?",
+      "question": "La prévision annonce une couche de stratocumulus soudés de 2 000 à 7 000 ft et l’isotherme 0 °C à 4 000 ft. Le givrage de la cellule est à craindre :",
+      "question_en": "The forecast gives an overcast stratocumulus layer from 2,000 to 7,000 ft and the 0 °C isotherm at 4,000 ft. Airframe icing is to be feared:",
       "options": [
-        "Il ne peut se produire qu'en croisière élevée",
-        "Il peut modifier rapidement vitesse et trajectoire avec peu de hauteur disponible",
-        "Il ne change que l'indication de température",
-        "Il garantit une augmentation de portance durable"
+        "dans les nuages, de 2 000 à 7 000 ft",
+        "dans les nuages, de 2 000 à 4 000 ft",
+        "au-dessus de 4 000 ft, nuages ou non",
+        "dans les nuages, de 4 000 à 7 000 ft"
       ],
-      "correct_answer": "Il peut modifier rapidement vitesse et trajectoire avec peu de hauteur disponible",
-      "explanation": "Une variation rapide du vent modifie les conditions aérodynamiques. Près du sol, la faible hauteur limite le temps et la marge disponibles.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "A rapid wind change alters aerodynamic conditions. Near the ground, limited height restricts available time and margin.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "options_en": [
+        "in cloud, from 2,000 to 7,000 ft",
+        "in cloud, from 2,000 to 4,000 ft",
+        "above 4,000 ft, in cloud or not",
+        "in cloud, from 4,000 to 7,000 ft"
+      ],
+      "correct_answer": "dans les nuages, de 4 000 à 7 000 ft",
+      "explanation": "Deux conditions sont nécessaires : de l’eau liquide, donc le nuage, et une température négative, donc une altitude supérieure à 4 000 ft. Leur partie commune va de 4 000 à 7 000 ft. De 2 000 à 4 000 ft, l’eau est liquide mais l’air est positif. Retenir toute la couche oublie la température ; retenir tout ce qui dépasse 4 000 ft oublie que l’air clair ne contient pas de gouttelettes.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Two conditions are needed: liquid water, hence the cloud, and a temperature below freezing, hence an altitude above 4,000 ft. Their common part runs from 4,000 to 7,000 ft. From 2,000 to 4,000 ft the water is liquid but the air is above freezing. Taking the whole layer overlooks temperature; taking everything above 4,000 ft overlooks the fact that clear air contains no droplets.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "thunderstorm",
-        "icing",
-        "wind shear",
-        "turbulence",
-        "CB",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "It can occur only at high cruising altitude",
-        "It can rapidly change speed and flight path with little height available",
-        "It changes only temperature indication",
-        "It guarantees a sustained lift increase"
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
+      "concept_id": "LAPL_MET_008_C01",
+      "concept_title": "Orage et cisaillement : d’où vient le danger",
       "level": 2,
-      "question": "Quel effet aérodynamique peut avoir la glace sur une aile ?",
-      "question_en": "What aerodynamic effect can ice have on a wing?",
+      "question": "Un orage au stade de dissipation se trouve encore au-dessus de l’aérodrome de destination, et la pluie y faiblit. Le pilote, arrivé à proximité, doit :",
+      "question_en": "A thunderstorm in the dissipating stage is still over the destination aerodrome, and the rain there is weakening. The pilot, now close by, should:",
       "options": [
-        "Modifier le profil et dégrader portance et traînée",
-        "Améliorer systématiquement la finesse",
-        "Augmenter seulement la masse sans toucher au profil",
-        "Préserver exactement les caractéristiques de décrochage"
+        "attendre à distance, car les courants ascendants sont alors les plus forts",
+        "se poser sans tarder, car les courants ascendants, les plus dangereux, ont cessé",
+        "attendre à distance, car l’air qui descend donne encore rafales et cisaillement",
+        "se poser sans tarder, car une pluie qui faiblit annonce un vent calme au sol"
       ],
-      "correct_answer": "Modifier le profil et dégrader portance et traînée",
-      "explanation": "La contamination altère l'écoulement autour du profil et les performances. Elle ne se réduit pas à un supplément de masse ; les caractéristiques attendues de l'aile ne sont plus garanties.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "Contamination alters airflow around the aerofoil and performance. It is not simply extra mass; expected wing characteristics are no longer assured.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "options_en": [
+        "wait at a distance, because the updraughts are then at their strongest",
+        "land without delay, because the updraughts, the most dangerous ones, have ceased",
+        "wait at a distance, because the sinking air still produces gusts and shear",
+        "land without delay, because weakening rain announces a calm surface wind"
+      ],
+      "correct_answer": "attendre à distance, car l’air qui descend donne encore rafales et cisaillement",
+      "explanation": "En dissipation, les courants descendants occupent presque tout le nuage : l’air froid s’étale au sol en rafales, avec un cisaillement dangereux près du sol, et la foudre reste possible. La pluie qui faiblit ne dit rien du vent. Les courants ascendants les plus forts appartiennent aux stades cumulus et maturité ; leur disparition ne supprime pas le danger pour un avion en approche.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "During dissipation, downdraughts occupy almost the whole cloud: the cold air spreads out over the ground in gusts, with dangerous shear near the ground, and lightning remains possible. Weakening rain says nothing about the wind. The strongest updraughts belong to the cumulus and mature stages; their disappearance does not remove the danger for an aeroplane on approach.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "thunderstorm",
-        "icing",
-        "wind shear",
-        "turbulence",
-        "CB",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Alter the aerofoil and degrade lift and drag characteristics",
-        "Always improve glide ratio",
-        "Only increase mass without affecting the profile",
-        "Preserve the exact stall characteristics"
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C01",
-      "concept_title": "Convection et cisaillement",
-      "level": 2,
-      "question": "Vrai ou faux ? Un orage peut combiner grêle, éclairs et fortes précipitations.",
-      "question_en": "True or false? A thunderstorm can combine hail, lightning and heavy precipitation.",
+      "concept_title": "Orage et cisaillement : d’où vient le danger",
+      "level": 1,
+      "question": "Le cisaillement de vent est :",
+      "question_en": "Wind shear is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "un vent fort et régulier, de même direction sur toute la hauteur du circuit",
+        "une variation lente du vent, en direction ou en vitesse, au cours de la journée",
+        "un vent de travers dont la vitesse dépasse la valeur démontrée pour l’avion",
+        "une variation marquée du vent, en direction ou en vitesse, sur une courte distance"
       ],
       "options_en": [
-        "True",
-        "False"
+        "a strong, steady wind, from the same direction through the height of the circuit",
+        "a slow change in the wind, in direction or in speed, during the day",
+        "a crosswind whose speed exceeds the value demonstrated for the aeroplane",
+        "a marked change in the wind, in direction or in speed, over a short distance"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn orage peut réunir turbulence forte, grêle, foudre, précipitations intenses et courants descendants. Une zone claire sous un nuage n'est pas un passage garanti. Le cisaillement est une variation rapide du vent dans l'espace ; près du sol, il peut modifier brutalement la vitesse et la trajectoire avec peu de hauteur disponible pour réagir.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is true.\n\nA thunderstorm can combine severe turbulence, hail, lightning, heavy precipitation and downdraughts. A clear-looking area beneath a cloud is not a guaranteed passage. Wind shear is a rapid spatial change in wind; near the ground it can abruptly change airspeed and flight path with little height available to react.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "une variation marquée du vent, en direction ou en vitesse, sur une courte distance",
+      "explanation": "Le cisaillement est un changement de vent dans l’espace : quelques centaines de pieds en hauteur, ou quelques centaines de mètres à l’horizontale. Ce qui compte est la brusquerie du changement, pas la force du vent : un vent fort mais régulier ne cisaille pas. Le vent de travers relève des limites de l’avion, et l’évolution au fil de la journée laisse tout le temps de s’adapter.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Shear is a change of wind in space: a few hundred feet in height, or a few hundred metres horizontally. What matters is how sudden the change is, not how strong the wind is: a strong but steady wind has no shear. Crosswind is a matter of aeroplane limits, and a change over the day leaves plenty of time to adapt.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.26",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C01",
-      "concept_title": "Convection et cisaillement",
-      "level": 2,
-      "question": "Vrai ou faux ? Une zone claire sous un cumulonimbus garantit un passage sans danger.",
-      "question_en": "True or false? A clear area beneath a cumulonimbus guarantees safe passage.",
+      "concept_title": "Orage et cisaillement : d’où vient le danger",
+      "level": 3,
+      "question": "À l’aube, par ciel clair, un avion décolle en piste 06 avec un vent calme au sol. À 600 ft, il franchit le sommet d’une inversion, au-dessus duquel le vent est du 240° pour 30 kt. À cet instant, sa vitesse indiquée :",
+      "question_en": "At dawn, in clear sky, an aeroplane takes off from runway 06 with a calm surface wind. At 600 ft it passes through the top of an inversion, above which the wind is 240° at 30 kt. At that moment, its indicated airspeed:",
       "options": [
-        "Vrai",
-        "Faux"
+        "augmente brusquement, car le vent arrière pousse l’avion vers l’avant",
+        "reste la même, car une inversion change la température de l’air et non le vent",
+        "reste la même, car un changement de vent agit sur la vitesse sol",
+        "chute brusquement, car le vent arrière apparaît avant que l’avion n’ait accéléré"
       ],
       "options_en": [
-        "True",
-        "False"
+        "increases suddenly, because the tailwind pushes the aeroplane forwards",
+        "stays the same, because an inversion changes the air temperature and not the wind",
+        "stays the same, because a change of wind acts on ground speed",
+        "drops suddenly, because the tailwind appears before the aeroplane has accelerated"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn orage peut réunir turbulence forte, grêle, foudre, précipitations intenses et courants descendants. Une zone claire sous un nuage n'est pas un passage garanti. Le cisaillement est une variation rapide du vent dans l'espace ; près du sol, il peut modifier brutalement la vitesse et la trajectoire avec peu de hauteur disponible pour réagir.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is false.\n\nA thunderstorm can combine severe turbulence, hail, lightning, heavy precipitation and downdraughts. A clear-looking area beneath a cloud is not a guaranteed passage. Wind shear is a rapid spatial change in wind; near the ground it can abruptly change airspeed and flight path with little height available to react.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "chute brusquement, car le vent arrière apparaît avant que l’avion n’ait accéléré",
+      "explanation": "L’avion vole au cap 060° et le vent vient du 240° : c’est un vent arrière de 30 kt qui apparaît d’un coup. Par inertie, la vitesse sol ne change pas aussitôt ; la vitesse par rapport à l’air, elle, chute de près de 30 kt, à faible hauteur. Dire que le vent agit seulement sur la vitesse sol est vrai pour un vent établi, pas pendant un changement brusque. L’air calme et l’air rapide sont séparés justement par l’inversion.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "The aeroplane is heading 060° and the wind comes from 240°: a 30 kt tailwind appears all at once. Through inertia, ground speed does not change immediately; speed relative to the air, however, drops by nearly 30 kt, at low height. Saying that wind acts only on ground speed is true for a steady wind, not during a sudden change. It is precisely the inversion that separates the calm air from the fast air.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.26",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_MET_008_C01",
-      "concept_title": "Convection et cisaillement",
-      "level": 2,
-      "question": "Vrai ou faux ? Une variation rapide du vent peut modifier la vitesse air.",
-      "question_en": "True or false? A rapid wind change can alter airspeed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn orage peut réunir turbulence forte, grêle, foudre, précipitations intenses et courants descendants. Une zone claire sous un nuage n'est pas un passage garanti. Le cisaillement est une variation rapide du vent dans l'espace ; près du sol, il peut modifier brutalement la vitesse et la trajectoire avec peu de hauteur disponible pour réagir.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is true.\n\nA thunderstorm can combine severe turbulence, hail, lightning, heavy precipitation and downdraughts. A clear-looking area beneath a cloud is not a guaranteed passage. Wind shear is a rapid spatial change in wind; near the ground it can abruptly change airspeed and flight path with little height available to react.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
-      "level": 2,
-      "question": "Vrai ou faux ? Le givre affecte uniquement l'esthétique de l'avion.",
-      "question_en": "True or false? Ice affects only the aircraft's appearance.",
+      "concept_title": "Givrage : reconnaître les conditions",
+      "level": 1,
+      "question": "Dans un stratus à −12 °C, un dépôt blanc, opaque et rugueux se forme sur les bords d’attaque. Il s’agit :",
+      "question_en": "In stratus at −12 °C, a white, opaque, rough deposit forms on the leading edges. It is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de givre transparent, dû à de grosses gouttes qui s’étalent avant de geler",
+        "de givre blanc, dû à de petites gouttelettes qui gèlent aussitôt",
+        "de gelée blanche, due à la vapeur d’eau qui devient directement glace",
+        "de givre blanc, dû à de grosses gouttes qui s’étalent avant de geler"
       ],
       "options_en": [
-        "True",
-        "False"
+        "clear ice, due to large drops that spread before freezing",
+        "rime ice, due to small droplets that freeze at once",
+        "hoar frost, due to water vapour that turns directly into ice",
+        "rime ice, due to large drops that spread before freezing"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDes gouttelettes surfondues peuvent geler sur l'avion. La glace modifie le profil, augmente la traînée, dégrade les performances et peut perturber les instruments. Le givre au sol doit également être traité : une aile contaminée ne possède plus les caractéristiques attendues. Les ondes et rotors de relief constituent d'autres sources de mouvements verticaux et de turbulence sévère.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is false.\n\nSupercooled droplets may freeze on the aircraft. Ice alters the aerofoil, increases drag, degrades performance and may disrupt instruments. Ground frost must also be addressed: a contaminated wing no longer has its expected characteristics. Mountain waves and rotors are other sources of vertical movement and severe turbulence.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "de givre blanc, dû à de petites gouttelettes qui gèlent aussitôt",
+      "explanation": "Un stratus contient de petites gouttelettes ; à −12 °C, chacune gèle dès l’impact et emprisonne de l’air, d’où l’aspect blanc, opaque et rugueux. Les grosses gouttes qui s’étalent chassent l’air et donnent au contraire un dépôt lisse et transparent. La gelée blanche est blanche elle aussi, mais elle se forme sans nuage, à partir de la vapeur, sur une surface très froide.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Stratus contains small droplets; at −12 °C each one freezes on impact and traps air, hence the white, opaque, rough look. Large drops that spread drive the air out and, on the contrary, give a smooth, clear deposit. Hoar frost is white too, but it forms without cloud, from vapour, on a very cold surface.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
+      "concept_title": "Givrage : reconnaître les conditions",
       "level": 2,
-      "question": "Vrai ou faux ? Des gouttelettes surfondues peuvent geler sur la cellule.",
-      "question_en": "True or false? Supercooled droplets can freeze on the airframe.",
+      "question": "Par rapport à une aile propre, à masse égale, un dépôt de givre sur l’aile a pour effet :",
+      "question_en": "Compared with a clean wing, at the same weight, a deposit of ice on the wing has the effect of:",
       "options": [
-        "Vrai",
-        "Faux"
+        "d’augmenter la vitesse de décrochage et d’augmenter l’incidence de décrochage",
+        "d’augmenter la vitesse de décrochage et de réduire l’incidence de décrochage",
+        "de réduire la vitesse de décrochage et d’augmenter l’incidence de décrochage",
+        "de réduire la vitesse de décrochage et de réduire l’incidence de décrochage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "increasing the stalling speed and increasing the stalling angle of attack",
+        "increasing the stalling speed and reducing the stalling angle of attack",
+        "reducing the stalling speed and increasing the stalling angle of attack",
+        "reducing the stalling speed and reducing the stalling angle of attack"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDes gouttelettes surfondues peuvent geler sur l'avion. La glace modifie le profil, augmente la traînée, dégrade les performances et peut perturber les instruments. Le givre au sol doit également être traité : une aile contaminée ne possède plus les caractéristiques attendues. Les ondes et rotors de relief constituent d'autres sources de mouvements verticaux et de turbulence sévère.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is true.\n\nSupercooled droplets may freeze on the aircraft. Ice alters the aerofoil, increases drag, degrades performance and may disrupt instruments. Ground frost must also be addressed: a contaminated wing no longer has its expected characteristics. Mountain waves and rotors are other sources of vertical movement and severe turbulence.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "d’augmenter la vitesse de décrochage et de réduire l’incidence de décrochage",
+      "explanation": "Le givre rend le profil rugueux et irrégulier : les filets d’air se décollent plus tôt, donc à une incidence plus faible, et la portance maximale diminue. Pour porter la même masse, il faut alors voler plus vite : la vitesse de décrochage augmente. Une masse plus forte augmenterait aussi la vitesse de décrochage, mais sans changer l’incidence de décrochage ; ici, c’est le profil lui-même qui est dégradé.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Ice makes the wing section rough and uneven: the airflow separates earlier, that is at a lower angle of attack, and maximum lift decreases. To carry the same weight, the aeroplane must then fly faster: the stalling speed increases. A higher weight would also raise the stalling speed, but without changing the stalling angle; here it is the wing section itself that is degraded.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
+      "concept_title": "Givrage : reconnaître les conditions",
       "level": 2,
-      "question": "Vrai ou faux ? Les rotors peuvent être une source de forte turbulence.",
-      "question_en": "True or false? Rotors can be a source of severe turbulence.",
+      "question": "Au matin d’une nuit claire, une mince pellicule de gelée blanche couvre les ailes d’un avion garé dehors. Avant le décollage, le pilote doit :",
+      "question_en": "On the morning after a clear night, a thin film of hoar frost covers the wings of an aeroplane parked outside. Before take-off, the pilot must:",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’enlever sur toute l’aile, car sa rugosité dégrade la portance",
+        "la laisser en place, car sa masse est négligeable sur un avion léger",
+        "la laisser en place, car l’air la détachera pendant le roulement",
+        "l’enlever du bord d’attaque, car le reste de l’aile porte peu"
       ],
       "options_en": [
-        "True",
-        "False"
+        "remove it from the whole wing, because its roughness degrades lift",
+        "leave it in place, because its weight is negligible on a light aeroplane",
+        "leave it in place, because the air will detach it during the take-off run",
+        "remove it from the leading edge, because the rest of the wing gives little lift"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDes gouttelettes surfondues peuvent geler sur l'avion. La glace modifie le profil, augmente la traînée, dégrade les performances et peut perturber les instruments. Le givre au sol doit également être traité : une aile contaminée ne possède plus les caractéristiques attendues. Les ondes et rotors de relief constituent d'autres sources de mouvements verticaux et de turbulence sévère.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is true.\n\nSupercooled droplets may freeze on the aircraft. Ice alters the aerofoil, increases drag, degrades performance and may disrupt instruments. Ground frost must also be addressed: a contaminated wing no longer has its expected characteristics. Mountain waves and rotors are other sources of vertical movement and severe turbulence.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "l’enlever sur toute l’aile, car sa rugosité dégrade la portance",
+      "explanation": "La gelée blanche pèse peu, mais sa rugosité freine et décolle les filets d’air : la portance baisse, la distance de décollage et la vitesse de décrochage augmentent. Le règlement exige un avion débarrassé de tout dépôt susceptible de dégrader ses performances ou sa maniabilité, sauf si le manuel de vol le permet. Elle adhère trop pour partir pendant le roulement, et l’extrados entier produit de la portance.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Hoar frost weighs little, but its roughness slows and separates the airflow: lift drops, take-off distance and stalling speed increase. The regulation requires an aeroplane clear of any deposit that might degrade its performance or controllability, unless the flight manual permits it. It sticks too firmly to come off during the take-off run, and the whole upper surface produces lift.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "NCO.OP.165",
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C02",
-      "concept_title": "Givrage et relief",
+      "concept_title": "Givrage : reconnaître les conditions",
       "level": 2,
-      "question": "Vrai ou faux ? Le givrage ne peut jamais perturber les instruments.",
-      "question_en": "True or false? Icing can never disrupt instruments.",
+      "question": "Une couche nuageuse à température négative est poussée contre une montagne par un vent soutenu. Par rapport à la même couche en plaine, le givrage du côté au vent est :",
+      "question_en": "A cloud layer below freezing is pushed against a mountain by a sustained wind. Compared with the same layer over the plain, icing on the windward side is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "plus fort, car l’air soulevé condense davantage d’eau surfondue",
+        "identique, car le type de nuage et la température sont les mêmes",
+        "plus faible, car l’eau est tombée en pluie avant le relief",
+        "plus faible, car l’air soulevé se réchauffe en se comprimant"
       ],
       "options_en": [
-        "True",
-        "False"
+        "stronger, because the lifted air condenses more supercooled water",
+        "identical, because the cloud type and the temperature are the same",
+        "weaker, because the water has fallen as rain before the high ground",
+        "weaker, because the lifted air warms as it is compressed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDes gouttelettes surfondues peuvent geler sur l'avion. La glace modifie le profil, augmente la traînée, dégrade les performances et peut perturber les instruments. Le givre au sol doit également être traité : une aile contaminée ne possède plus les caractéristiques attendues. Les ondes et rotors de relief constituent d'autres sources de mouvements verticaux et de turbulence sévère.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is false.\n\nSupercooled droplets may freeze on the aircraft. Ice alters the aerofoil, increases drag, degrades performance and may disrupt instruments. Ground frost must also be addressed: a contaminated wing no longer has its expected characteristics. Mountain waves and rotors are other sources of vertical movement and severe turbulence.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "plus fort, car l’air soulevé condense davantage d’eau surfondue",
+      "explanation": "L’air forcé de monter se détend, se refroidit et condense sans arrêt de nouvelles gouttelettes : le nuage s’enrichit en eau surfondue et le dépôt est plus rapide qu’en plaine. L’isotherme 0 °C s’y abaisse aussi. La compression et le réchauffement concernent l’air qui descend, du côté sous le vent. Ajoutée à la présence du sol, qui empêche de descendre, cette situation est l’une des plus dangereuses.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Air forced to rise expands, cools and continuously condenses new droplets: the cloud becomes richer in supercooled water and ice builds up faster than over the plain. The 0 °C isotherm is also lower there. Compression and warming concern sinking air, on the lee side. Added to the presence of the ground, which prevents a descent, this situation is among the most dangerous.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.25",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C03",
-      "concept_title": "Exemple de décision",
+      "concept_title": "Décider : contourner, attendre, renoncer",
       "level": 2,
-      "question": "Vrai ou faux ? Un avion non équipé devrait tester un passage avant de décider un contournement.",
-      "question_en": "True or false? An unequipped aircraft should test a passage before deciding to detour.",
+      "question": "La base d’un cumulonimbus est à 4 000 ft au-dessus du sol et le ciel clair est visible de l’autre côté. Il faut pourtant renoncer à passer dessous, surtout parce que :",
+      "question_en": "The base of a cumulonimbus is 4,000 ft above the ground and clear sky is visible on the other side. Passing below it must nevertheless be ruled out, mainly because:",
       "options": [
-        "Vrai",
-        "Faux"
+        "les règles de l’air interdisent le vol à vue à moins de 1 500 m au-dessous de ces nuages",
+        "la pression y chute au point que l’altimètre indique une altitude très inférieure à la réalité",
+        "un courant descendant ou une averse de grêle peut y surprendre l’avion en quelques secondes",
+        "le givrage de la cellule y est maximal, juste sous la base, même quand l’air est positif"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the rules of the air forbid visual flight less than 1,500 m below these clouds",
+        "pressure falls there so much that the altimeter shows an altitude much lower than the real one",
+        "a downdraught or a hail shower may catch the aeroplane there within seconds",
+        "airframe icing is at its greatest there, just below the base, even when the air is above freezing"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne ligne d'averses actives coupe la route d'un avion léger non équipé pour le givrage. Évaluer un large contournement, un report ou un déroutement avec suffisamment de carburant et de marge. Une image radar datée ne décrit pas exactement la situation actuelle. L'objectif est d'éviter l'exposition, pas de tester la capacité de l'avion à traverser le phénomène.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is false.\n\nA line of active showers crosses the route of a light aircraft not equipped for icing. Assess a wide detour, postponement or diversion while sufficient fuel and margins remain. A dated radar image does not describe the exact current situation. The aim is to avoid exposure, not test the aircraft's ability to cross the phenomenon.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "un courant descendant ou une averse de grêle peut y surprendre l’avion en quelques secondes",
+      "explanation": "Sous un cumulonimbus, l’air froid descend parfois plus vite que l’avion ne monte, et la pluie ou la grêle peut masquer la sortie en un instant : la visibilité du moment ne garantit rien. La distance de 1 500 m est une distance horizontale aux nuages, pas une règle propre aux orages. La cellule ne givre pas dans un air positif, et une pression plus basse ferait surestimer l’altitude, pas la sous-estimer.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "Below a cumulonimbus, cold air sometimes sinks faster than the aeroplane climbs, and rain or hail may hide the way out in an instant: the visibility of the moment guarantees nothing. The 1,500 m distance is a horizontal distance from cloud, not a rule specific to thunderstorms. The airframe does not ice up in air above freezing, and a lower pressure would make the altimeter over-read, not under-read.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C03",
-      "concept_title": "Exemple de décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Un contournement doit être envisagé tant que carburant et marges restent suffisants.",
-      "question_en": "True or false? A detour should be considered while fuel and margins remain sufficient.",
+      "concept_title": "Décider : contourner, attendre, renoncer",
+      "level": 3,
+      "question": "Un avion sans équipement contre le givre doit partir en VFR au-dessus de collines où l’altitude de sécurité est de 3 500 ft. Un front froid actif coupe la route ; il sera passé dans 4 h. Prévision jusque-là : base des nuages à 2 000 ft, isotherme 0 °C à 3 000 ft, cumulonimbus noyés dans la couche. La meilleure décision est de :",
+      "question_en": "An aeroplane without ice protection is to depart VFR over hills where the safe altitude is 3,500 ft. An active cold front cuts the route; it will have passed in 4 h. Forecast until then: cloud base at 2,000 ft, 0 °C isotherm at 3,000 ft, cumulonimbus embedded in the layer. The best decision is to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "reporter le départ d’une heure, le temps que les cellules se dissipent",
+        "partir en restant à 1 800 ft, sous les nuages et sous l’isotherme 0 °C",
+        "reporter le départ après le passage du front, puis réexaminer la situation",
+        "partir en montant à 3 500 ft, puis contourner à vue les cumulonimbus"
       ],
       "options_en": [
-        "True",
-        "False"
+        "postpone departure by one hour, long enough for the cells to dissipate",
+        "depart and stay at 1,800 ft, below the cloud and below the 0 °C isotherm",
+        "postpone departure until the front has passed, then review the situation",
+        "depart and climb to 3,500 ft, then go around the cumulonimbus visually"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne ligne d'averses actives coupe la route d'un avion léger non équipé pour le givrage. Évaluer un large contournement, un report ou un déroutement avec suffisamment de carburant et de marge. Une image radar datée ne décrit pas exactement la situation actuelle. L'objectif est d'éviter l'exposition, pas de tester la capacité de l'avion à traverser le phénomène.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is true.\n\nA line of active showers crosses the route of a light aircraft not equipped for icing. Assess a wide detour, postponement or diversion while sufficient fuel and margins remain. A dated radar image does not describe the exact current situation. The aim is to avoid exposure, not test the aircraft's ability to cross the phenomenon.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "reporter le départ après le passage du front, puis réexaminer la situation",
+      "explanation": "La base des nuages (2 000 ft) est sous l’altitude de sécurité (3 500 ft) : aucun passage à vue avec la marge voulue. À 1 800 ft, on évite nuages et givre, mais pas les collines. À 3 500 ft, on vole dans le nuage, au-dessus de l’isotherme 0 °C, donc dans le givrage, et des cumulonimbus noyés ne se voient pas. Une cellule s’éteint en général en moins d’une heure, mais le front en forme sans cesse de nouvelles : il faut attendre son passage, dans 4 h.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "The cloud base (2,000 ft) is below the safe altitude (3,500 ft): there is no way through visually with the desired margin. At 1,800 ft the aeroplane avoids cloud and ice, but not the hills. At 3,500 ft it flies in cloud, above the 0 °C isotherm, hence in icing, and embedded cumulonimbus cannot be seen. A cell generally dies out in less than an hour, but the front keeps forming new ones: the pilot must wait for it to pass, in 4 h.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_008_C03",
-      "concept_title": "Exemple de décision",
-      "level": 2,
-      "question": "Vrai ou faux ? Une image radar conserve la même valeur quel que soit son âge.",
-      "question_en": "True or false? A radar image remains equally useful regardless of its age.",
+      "concept_title": "Décider : contourner, attendre, renoncer",
+      "level": 3,
+      "question": "Une ligne d’orages se trouve à 60 NM de l’aérodrome de destination et s’en approche à 30 kt. Le pilote veut s’être posé avant qu’elle ne soit à moins de 20 NM de l’aérodrome. Il dispose au plus de :",
+      "question_en": "A line of thunderstorms is 60 NM from the destination aerodrome and approaching it at 30 kt. The pilot wants to have landed before it comes within 20 NM of the aerodrome. The time available is at most:",
       "options": [
-        "Vrai",
-        "Faux"
+        "80 min",
+        "40 min",
+        "160 min",
+        "120 min"
       ],
       "options_en": [
-        "True",
-        "False"
+        "80 min",
+        "40 min",
+        "160 min",
+        "120 min"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne ligne d'averses actives coupe la route d'un avion léger non équipé pour le givrage. Évaluer un large contournement, un report ou un déroutement avec suffisamment de carburant et de marge. Une image radar datée ne décrit pas exactement la situation actuelle. L'objectif est d'éviter l'exposition, pas de tester la capacité de l'avion à traverser le phénomène.\n\n![Convection avec orage, contamination du profil par le givre et variation rapide de vent illustrent trois dangers météorologiques.](/illustrations/lapl-met-008.svg)",
-      "explanation_en": "This statement is false.\n\nA line of active showers crosses the route of a light aircraft not equipped for icing. Assess a wide detour, postponement or diversion while sufficient fuel and margins remain. A dated radar image does not describe the exact current situation. The aim is to avoid exposure, not test the aircraft's ability to cross the phenomenon.\n\n![Diagram: Hazardous Weather (Thunderstorms, Icing, Wind Shear)](/illustrations/en/lapl-met-008.svg)",
+      "correct_answer": "80 min",
+      "explanation": "La ligne peut parcourir 60 − 20 = 40 NM avant d’entrer dans la marge. À 30 kt : 40 ÷ 30 = 1,33 h, soit 80 min. Oublier la marge donne 60 ÷ 30 = 2 h, soit 120 min, au moment où l’orage est sur le terrain. Ajouter la marge au lieu de la retrancher conduit à 160 min. Calculer le temps de parcours de la seule marge, 20 NM, donne 40 min.\n\n![Trois coupes d’un nuage d’orage : stade cumulus, stade de maturité et stade de dissipation, avec les courants verticaux](/illustrations/lapl-met-008.svg)",
+      "explanation_en": "The line can cover 60 − 20 = 40 NM before entering the margin. At 30 kt: 40 ÷ 30 = 1.33 h, or 80 min. Forgetting the margin gives 60 ÷ 30 = 2 h, or 120 min, when the storm is over the aerodrome. Adding the margin instead of subtracting it leads to 160 min. Working out the time to cover the margin alone, 20 NM, gives 40 min.\n\n![Three sections of a storm cloud: cumulus stage, mature stage and dissipating stage, with the vertical currents](/illustrations/en/lapl-met-008.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.27",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(60-20)/30*60",
+        "value": 80,
+        "tol": 3
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

@@ -1,0 +1,821 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_108",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Gyroscopes, horizon artificiel et directionnel",
+    "chapter_title_en": "Gyroscopes, attitude indicator and directional gyro",
+    "learning_objective": "Prévoir ce qu’indiquent un horizon et un directionnel en vol accéléré, en virage, après une panne d’énergie ou avec le temps, et recaler le directionnel.",
+    "learning_objective_en": "Predict what an attitude indicator and a directional gyro show in accelerated flight, in a turn, after a power failure or over time, and realign the directional gyro.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 8,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-108.svg",
+      "alt": "Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal",
+      "alt_en": "Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis",
+      "title": "Deux gyroscopes, deux directions gardées",
+      "title_en": "Two gyroscopes, two directions kept",
+      "subtitle": "L’axe vertical pour l’assiette, l’axe horizontal pour le cap",
+      "subtitle_en": "The vertical axis for attitude, the horizontal axis for heading"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_108_C01",
+      "title": "Ce que fait une toupie",
+      "title_en": "What a spinning rotor does",
+      "content": "![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)\n\nSans repère extérieur, c’est un rotor qui garde la mémoire de l’horizontale et du cap. Ses deux propriétés expliquent toutes ses erreurs.\n\n### Le gyroscope\nUn **gyroscope** est une masse (rotor) qui tourne vite autour d’un axe, montée dans un ou deux cadres articulés, les **cardans** (gimbals).\n\n### Deux propriétés\n- **Rigidité** : l’axe garde sa direction **dans l’espace**, et non par rapport à la Terre. Elle croît avec la vitesse de rotation, la masse et sa répartition loin de l’axe.\n- **Précession** : si une force cherche à incliner l’axe, celui-ci ne cède pas là où elle s’applique, mais **90° plus loin dans le sens de rotation**. La vitesse de précession est proportionnelle à la force et inversement proportionnelle à la vitesse du rotor.\n\nExemple : la même force, sur un rotor deux fois plus lent, fait précessionner l’axe deux fois plus vite. Un rotor qui ralentit devient donc sensible aux frottements.\n\n### Les degrés de liberté\nOn compte les axes autour desquels l’axe du rotor peut s’orienter, **sans compter la rotation du rotor elle-même** :\n- **deux degrés** : deux cardans, l’axe garde sa direction quels que soient les mouvements de l’avion (horizon, directionnel) ;\n- **un degré** : un seul cardan ; l’avion entraîne l’axe dans ses virages, et la précession mesure une **vitesse de rotation** (indicateur de virage).\n\nPiège : d’autres ouvrages comptent aussi la rotation propre et annoncent donc un degré de plus.\n\n### L’errance\nTout écart de l’axe par rapport à la direction voulue est une **errance** (wander) :\n- **dérive** (drift) : l’axe tourne dans le plan **horizontal** ;\n- **basculement** (topple) : l’axe s’incline dans le plan **vertical**.\n\n**À retenir**\n\n- Rigidité : direction fixe dans l’espace.\n- Précession : effet décalé de 90° dans le sens de rotation.\n- Horizontal : dérive. Vertical : basculement.",
+      "content_en": "![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)\n\nWithout an outside reference, it is a rotor that keeps the memory of the horizontal and of heading. Its two properties explain all its errors.\n\n### The gyroscope\nA **gyroscope** is a mass (rotor) spinning fast about an axis, mounted in one or two hinged frames, the **gimbals**.\n\n### Two properties\n- **Rigidity**: the axis keeps its direction **in space**, not relative to the Earth. It increases with rotational speed, mass and its distribution far from the axis.\n- **Precession**: if a force tries to tilt the axis, the axis does not yield where the force is applied, but **90° further on in the direction of rotation**. The rate of precession is proportional to the force and inversely proportional to rotor speed.\n\nExample: the same force, on a rotor running at half the speed, makes the axis precess twice as fast. A rotor that slows down therefore becomes sensitive to friction.\n\n### Degrees of freedom\nCount the axes about which the rotor axis can change direction, **without counting the spin of the rotor itself**:\n- **two degrees**: two gimbals, the axis keeps its direction whatever the movements of the aeroplane (horizon, directional gyro);\n- **one degree**: a single gimbal; the aeroplane carries the axis round in its turns, and precession measures a **rate of rotation** (turn indicator).\n\nTrap: other books also count the spin itself and therefore state one degree more.\n\n### Wander\nAny departure of the axis from the desired direction is **wander**:\n- **drift**: the axis turns in the **horizontal** plane;\n- **topple**: the axis tilts in the **vertical** plane.\n\n**Key points**\n\n- Rigidity: fixed direction in space.\n- Precession: effect shifted by 90° in the direction of rotation.\n- Horizontal: drift. Vertical: topple.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.01.01.01",
+        "022.04.01.01.02",
+        "022.04.01.01.03",
+        "022.04.01.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.01, 022.04.01.01.02, 022.04.01.01.03, 022.04.01.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_108_C02",
+      "title": "Errance réelle, apparente et de transport",
+      "title_en": "Real, apparent and transport wander",
+      "content": "Un directionnel parfait se dérègle quand même : la Terre tourne sous lui. Savoir de combien permet de distinguer le normal de la panne.\n\n### Trois causes\n- **Errance réelle** (real wander) : l’axe bouge vraiment dans l’espace. Causes : frottements des paliers, rotor mal équilibré.\n- **Errance apparente** (apparent wander) : l’axe ne bouge pas dans l’espace, c’est la **rotation de la Terre** qui change la direction du nord local.\n- **Errance de transport** (transport wander) : elle vient du **déplacement de l’avion** vers l’est ou l’ouest, car les méridiens ne sont pas parallèles.\n\n### Combien\nPour un gyroscope à axe horizontal :\n- dérive apparente (°/h) = 15 × sin(latitude) ; nulle à l’équateur, 15°/h aux pôles ;\n- basculement apparent maximal (°/h) = 15 × cos(latitude) ;\n- dérive de transport (°/h) = vitesse sol est-ouest (kt) ÷ 60 × tan(latitude). Un vol plein nord ou plein sud n’en crée pas.\n\n### Dans quel sens\n\n| | Hémisphère nord | Hémisphère sud |\n|---|---|---|\n| Rotation de la Terre | l’indication diminue | l’indication augmente |\n| Vol vers l’est | s’ajoute à la rotation | s’ajoute à la rotation |\n| Vol vers l’ouest | s’y oppose | s’y oppose |\n\nVoler vers l’est, c’est tourner avec la Terre, donc un peu plus vite qu’elle.\n\n### Exemple\nLatitude 50° N, vol vers l’est à 180 kt, directionnel sans correction (sin 50° = 0,77 ; tan 50° = 1,19).\n- Rotation de la Terre : 15 × 0,77 = 11,5°/h.\n- Transport : 180 ÷ 60 × 1,19 = 3,6°/h, de même sens.\n- Total : l’indication diminue d’environ 15°/h.\n\nUne dérive nettement différente de ce calcul révèle une errance réelle, donc un instrument à faire contrôler.\n\n**À retenir**\n\n- Réelle : défaut mécanique. Apparente : la Terre tourne. De transport : l’avion se déplace.\n- Au nord de l’équateur, un directionnel non corrigé lit de moins en moins.\n- Vers l’est on ajoute, vers l’ouest on retranche.",
+      "content_en": "A perfect directional gyro still goes out of adjustment: the Earth turns beneath it. Knowing by how much makes it possible to tell normal behaviour from a failure.\n\n### Three causes\n- **Real wander**: the axis really moves in space. Causes: bearing friction, badly balanced rotor.\n- **Apparent wander**: the axis does not move in space, it is the **rotation of the Earth** that changes the direction of local north.\n- **Transport wander**: it comes from the **movement of the aeroplane** eastwards or westwards, because the meridians are not parallel.\n\n### How much\nFor a gyroscope with a horizontal axis:\n- apparent drift (°/h) = 15 × sin(latitude); zero at the equator, 15°/h at the poles;\n- maximum apparent topple (°/h) = 15 × cos(latitude);\n- transport drift (°/h) = east-west ground speed (kt) ÷ 60 × tan(latitude). A flight due north or due south creates none.\n\n### In which direction\n\n| | Northern hemisphere | Southern hemisphere |\n|---|---|---|\n| Rotation of the Earth | the reading decreases | the reading increases |\n| Flight eastwards | adds to the rotation | adds to the rotation |\n| Flight westwards | opposes it | opposes it |\n\nFlying east means turning with the Earth, hence a little faster than it does.\n\n### Example\nLatitude 50° N, flight eastwards at 180 kt, directional gyro without correction (sin 50° = 0.77; tan 50° = 1.19).\n- Rotation of the Earth: 15 × 0.77 = 11.5°/h.\n- Transport: 180 ÷ 60 × 1.19 = 3.6°/h, in the same direction.\n- Total: the reading decreases by about 15°/h.\n\nA drift clearly different from this calculation reveals real wander, hence an instrument to be checked.\n\n**Key points**\n\n- Real: mechanical fault. Apparent: the Earth turns. Transport: the aeroplane moves.\n- North of the equator, an uncorrected directional gyro reads less and less.\n- Eastwards add, westwards subtract.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.01.01.05",
+        "022.04.04.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.05, 022.04.04.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_108_C03",
+      "title": "Entraîner le rotor",
+      "title_en": "Driving the rotor",
+      "content": "Un gyroscope qui perd son énergie ne s’arrête pas d’un coup : il ment d’abord doucement. Il faut savoir ce qui le trahit.\n\n### Par l’air\nUne **pompe à vide** entraînée par le moteur aspire l’air à travers l’instrument ; un jet frappe les ailettes du rotor. Certains avions utilisent au contraire une pompe de pression.\n- Contrôle : l’**indicateur de dépression** (suction gauge), environ **4,5 à 5,5 inHg** ; la plage exacte est dans le manuel de vol.\n- Trop faible : le rotor ralentit, la rigidité baisse, l’instrument répond mal et dérive.\n- Trop forte : le rotor tourne trop vite, les paliers s’usent.\n\nUn horizon ou un directionnel simple entraîné par l’air n’a souvent **aucun drapeau**. Après une panne de pompe, le rotor met plusieurs minutes à ralentir : l’indication devient fausse peu à peu.\n\n### Par l’électricité\nLe rotor est celui d’un moteur électrique. Il tourne en général plus vite, donc il est plus rigide, et il ne dépend ni de l’altitude ni de la propreté de l’air.\n- Contrôle : un **drapeau d’alarme** (OFF ou GYRO) apparaît si l’alimentation manque.\n- Le drapeau signale l’alimentation. Il ne prouve pas à lui seul que l’indication est juste.\n\n### Répartir les sources\nSur beaucoup d’avions légers, l’horizon et le directionnel sont à dépression et l’indicateur de virage est électrique. Une seule panne ne supprime donc pas tout. En cas de doute, on compare les instruments, puis on ignore, voire on masque, celui qui est en panne.\n\n**À retenir**\n\n- Air : surveiller l’indicateur de dépression. Électricité : surveiller le drapeau.\n- Panne de dépression : fausseté lente, souvent sans alarme sur l’instrument.\n- Deux sources d’énergie différentes pour ne pas tout perdre.",
+      "content_en": "A gyroscope that loses its power does not stop at once: it first lies gently. You need to know what gives it away.\n\n### By air\nA **vacuum pump** driven by the engine draws air through the instrument; a jet strikes the vanes of the rotor. Some aeroplanes use a pressure pump instead.\n- Check: the **suction gauge**, about **4.5 to 5.5 inHg**; the exact range is in the flight manual.\n- Too low: the rotor slows down, rigidity decreases, the instrument responds poorly and drifts.\n- Too high: the rotor spins too fast, the bearings wear.\n\nA simple air-driven horizon or directional gyro often has **no flag**. After a pump failure, the rotor takes several minutes to slow down: the indication becomes wrong little by little.\n\n### By electricity\nThe rotor is that of an electric motor. It generally spins faster, so it is more rigid, and it depends neither on altitude nor on the cleanliness of the air.\n- Check: a **warning flag** (OFF or GYRO) appears if the supply is missing.\n- The flag monitors the supply. It does not by itself prove that the indication is correct.\n\n### Sharing the sources\nOn many light aeroplanes, the horizon and the directional gyro are suction-driven and the turn indicator is electric. A single failure therefore does not remove everything. In case of doubt, compare the instruments, then ignore, or even cover, the one that has failed.\n\n**Key points**\n\n- Air: monitor the suction gauge. Electricity: monitor the flag.\n- Suction failure: slow falsehood, often without a warning on the instrument.\n- Two different power sources so as not to lose everything.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.01.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_108_C04",
+      "title": "L’horizon artificiel",
+      "title_en": "The attitude indicator",
+      "content": "Dans les nuages, c’est lui qui remplace l’horizon naturel. C’est l’instrument central du vol sans visibilité.\n\n### Rôle et types\nIl montre directement l’**assiette** (tangage) et l’**inclinaison** (roulis).\n- **AI** (attitude indicator) : l’assiette et l’inclinaison seules.\n- **ADI** (attitude director indicator) : les mêmes, plus les **barres du directeur de vol**, qui donnent l’ordre à suivre. Il peut montrer aussi des écarts de radioguidage.\n\n### Son gyroscope\nL’axe du rotor est **vertical**, avec **deux degrés de liberté**. L’avion bouge autour de lui. Un **système d’érection** le ramène sans cesse à la verticale, en se servant de la pesanteur. Il corrige ainsi le basculement dû à la Terre.\n\n### Lire l’affichage\nLa maquette d’avion est fixe ; l’horizon bouge derrière elle.\n- Maquette au-dessus de la ligne, dans le bleu : assiette à **cabrer**. En dessous, dans le brun : à **piquer**.\n- L’aile la plus proche du sol montre le côté de l’inclinaison.\n- L’échelle d’inclinaison porte en général des repères à 10, 20, 30, 45 et 60°.\n\nCabré ne veut pas dire montée : il faut lire aussi la vitesse et l’altitude.\n\n### Quand il se trompe\nLe système d’érection ne distingue pas la pesanteur d’une accélération : il suit la **verticale apparente**.\n- **Accélération** : fausse indication à **cabrer**.\n- **Décélération** : fausse indication à **piquer**.\n- **Virage prolongé** : le rotor est ramené vers une fausse verticale. Après le retour en ligne droite, il reste une petite erreur d’assiette et d’inclinaison, qui s’efface en une minute environ.\n\nLe danger est de corriger une erreur qui n’existe pas. Exemple : au décollage de nuit, l’avion accélère, l’horizon montre trop de cabré ; en poussant pour retrouver l’assiette habituelle, on descend vers le sol. Certains systèmes coupent l’érection pendant les virages et les accélérations pour réduire ces erreurs.\n\n**À retenir**\n\n- Axe vertical, deux degrés de liberté, érection par la pesanteur.\n- Accélérer : faux cabré. Ralentir : faux piqué.\n- ADI = horizon + barres du directeur de vol.\n\n![Deux horizons artificiels : cabré 10° ; incliné 20° à droite](/illustrations/pro-022-108-f1.svg)",
+      "content_en": "In cloud, it is what replaces the natural horizon. It is the central instrument of flight without visibility.\n\n### Purpose and types\nIt shows **pitch** attitude and **bank** directly.\n- **AI** (attitude indicator): pitch and bank only.\n- **ADI** (attitude director indicator): the same, plus the **flight director bars**, which give the command to follow. It may also show radio guidance deviations.\n\n### Its gyroscope\nThe rotor axis is **vertical**, with **two degrees of freedom**. The aeroplane moves around it. An **erection system** continuously brings it back to the vertical, using gravity. It thus corrects the topple due to the Earth.\n\n### Reading the display\nThe aeroplane symbol is fixed; the horizon moves behind it.\n- Symbol above the line, in the blue: **nose-up** attitude. Below it, in the brown: **nose-down**.\n- The wing closer to the ground shows the side of the bank.\n- The bank scale generally has marks at 10, 20, 30, 45 and 60°.\n\nNose-up does not mean climbing: speed and altitude must be read as well.\n\n### When it is wrong\nThe erection system cannot tell gravity from an acceleration: it follows the **apparent vertical**.\n- **Acceleration**: false **nose-up** indication.\n- **Deceleration**: false **nose-down** indication.\n- **Prolonged turn**: the rotor is brought towards a false vertical. After the return to straight flight, a small pitch and bank error remains, which fades in about one minute.\n\nThe danger is correcting an error that does not exist. Example: on take-off at night, the aeroplane accelerates, the horizon shows too much nose-up; by pushing to regain the usual attitude, you descend towards the ground. Some systems cut out the erection during turns and accelerations to reduce these errors.\n\n**Key points**\n\n- Vertical axis, two degrees of freedom, erection by gravity.\n- Speeding up: false nose-up. Slowing down: false nose-down.\n- ADI = horizon + flight director bars.\n\n![Two attitude indicators: 10° nose-up; 20° bank to the right](/illustrations/en/pro-022-108-f1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.03.01.01",
+        "022.04.03.01.02",
+        "022.04.03.01.03",
+        "022.04.03.01.04",
+        "022.04.03.01.05",
+        "022.04.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.03.01.01, 022.04.03.01.02, 022.04.03.01.03, 022.04.03.01.04, 022.04.03.01.05, 022.04.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_108_C05",
+      "title": "Le directionnel",
+      "title_en": "The directional gyro",
+      "content": "Il donne un cap stable, lisible en virage, là où le compas s’affole. En échange, il ne sait pas où est le nord : c’est à vous de le lui dire.\n\n### Rôle et types\nL’axe du rotor est **horizontal**, avec deux degrés de liberté. Seul, il ne cherche pas le nord : il garde la direction qu’on lui a donnée.\n- **Indicateur de cap** (direction indicator, DI) : une rose de cap et un bouton de réglage.\n- **HSI** (horizontal situation indicator) : la rose de cap, plus une **route sélectionnée** et l’**écart** par rapport à elle, donné par la radionavigation. Son cap est en général recalé seul par une vanne de flux, le capteur magnétique à distance.\n\n### Pourquoi il s’écarte du compas\n- **Rotation de la Terre** et **déplacement** de l’avion : dérives calculables.\n- **Frottements** : errance réelle.\n- **Manœuvres** : quand l’avion s’incline, les cardans ne sont plus à angle droit. L’indication est alors fausse de quelques degrés : c’est l’**erreur de cardan** (gimbal error), qui disparaît ailes horizontales. Au-delà des limites de l’instrument, le rotor bascule et la rose tourne ; il faut le recaler.\n\n### Le recaler sur le compas\nEnviron toutes les **15 minutes**, et avant une approche :\n1. voler **en ligne droite, en palier, à vitesse constante**, et attendre que le compas soit stable ;\n2. lire le compas et appliquer la **déviation** du tableau : on obtient le cap magnétique ;\n3. pousser le bouton, afficher ce cap, relâcher en vérifiant que la rose est libre ;\n4. contrôler que le cap n’a pas changé pendant l’opération.\n\nExemple : compas 214°, déviation +3. On affiche 217°, même si le directionnel indiquait 209° : il avait perdu 8°.\n\nPièges : recaler en virage ou en accélération copie l’erreur du compas ; appliquer la déviation à l’ancienne lecture du directionnel n’a pas de sens ; la déclinaison n’intervient pas, puisqu’on affiche un cap magnétique.\n\n**À retenir**\n\n- Stable, mais ne cherche pas le nord.\n- Recalage : vol stabilisé, compas corrigé de la déviation, toutes les 15 minutes environ.\n- HSI = cap + écart de route.",
+      "content_en": "It gives a steady heading, readable in a turn, where the compass goes wild. In return, it does not know where north is: you have to tell it.\n\n### Purpose and types\nThe rotor axis is **horizontal**, with two degrees of freedom. On its own, it does not seek north: it keeps the direction it was given.\n- **Direction indicator** (DI): a heading card and a setting knob.\n- **HSI** (horizontal situation indicator): the heading card, plus a **selected course** and the **deviation** from it, given by radio navigation. Its heading is generally corrected automatically by a flux valve, the remote magnetic sensor.\n\n### Why it departs from the compass\n- **Rotation of the Earth** and **movement** of the aeroplane: drifts that can be calculated.\n- **Friction**: real wander.\n- **Manoeuvres**: when the aeroplane banks, the gimbals are no longer at right angles. The indication is then wrong by a few degrees: this is **gimbal error**, which disappears with wings level. Beyond the limits of the instrument, the rotor topples and the card spins; it must be reset.\n\n### Aligning it with the compass\nAbout every **15 minutes**, and before an approach:\n1. fly **straight and level at constant speed**, and wait for the compass to be steady;\n2. read the compass and apply the **deviation** from the card: this gives magnetic heading;\n3. push the knob, set this heading, release while checking that the card is free;\n4. check that the heading has not changed during the operation.\n\nExample: compass 214°, deviation +3. Set 217°, even if the directional gyro was reading 209°: it had lost 8°.\n\nTraps: aligning in a turn or while accelerating copies the compass error; applying deviation to the old reading of the directional gyro makes no sense; variation plays no part, since a magnetic heading is being set.\n\n**Key points**\n\n- Steady, but does not seek north.\n- Alignment: steady flight, compass corrected for deviation, about every 15 minutes.\n- HSI = heading + course deviation.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.04.01.01",
+        "022.04.04.01.02",
+        "022.04.04.01.03",
+        "022.04.04.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.04.01.01, 022.04.04.01.02, 022.04.04.01.03, 022.04.04.01.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_108_C01",
+      "concept_title": "Ce que fait une toupie",
+      "level": 2,
+      "question": "Le rotor d’un gyroscope a perdu la moitié de sa vitesse de rotation. Les frottements de ses cardans, eux, n’ont pas changé. Quel est l’effet ?",
+      "question_en": "The rotor of a gyroscope has lost half of its rotational speed. The friction of its gimbals, however, has not changed. What is the effect?",
+      "options": [
+        "la rigidité augmente et l’axe précessionne deux fois moins vite",
+        "la rigidité augmente et l’axe précessionne deux fois plus vite",
+        "la rigidité diminue et l’axe précessionne deux fois plus vite",
+        "la rigidité diminue et l’axe précessionne deux fois moins vite"
+      ],
+      "options_en": [
+        "rigidity increases and the axis precesses half as fast",
+        "rigidity increases and the axis precesses twice as fast",
+        "rigidity decreases and the axis precesses twice as fast",
+        "rigidity decreases and the axis precesses half as fast"
+      ],
+      "correct_answer": "la rigidité diminue et l’axe précessionne deux fois plus vite",
+      "explanation": "La rigidité vient de la rotation : un rotor lent tient moins bien sa direction. À force égale, la vitesse de précession varie à l’inverse de la vitesse du rotor : moitié moins de tours, deux fois plus de précession. C’est pourquoi un gyroscope mal alimenté dérive avant même de s’arrêter.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Rigidity comes from the spin: a slow rotor holds its direction less well. For the same force, the rate of precession varies inversely with rotor speed: half the revolutions, twice the precession. This is why a poorly powered gyroscope drifts even before it stops.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.02",
+        "022.04.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.02, 022.04.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C01",
+      "concept_title": "Ce que fait une toupie",
+      "level": 1,
+      "question": "Un rotor est monté dans un seul cardan, fixé à la cellule. Sans compter la rotation propre du rotor, combien ce gyroscope a-t-il de degrés de liberté, et que peut-il mesurer ?",
+      "question_en": "A rotor is mounted in a single gimbal attached to the airframe. Not counting the spin of the rotor itself, how many degrees of freedom does this gyroscope have, and what can it measure?",
+      "options": [
+        "deux degrés : une assiette en tangage",
+        "un degré : une vitesse de rotation",
+        "deux degrés : une vitesse de rotation",
+        "un degré : une assiette en tangage"
+      ],
+      "options_en": [
+        "two degrees: a pitch attitude",
+        "one degree: a rate of rotation",
+        "two degrees: a rate of rotation",
+        "one degree: a pitch attitude"
+      ],
+      "correct_answer": "un degré : une vitesse de rotation",
+      "explanation": "Un seul cardan laisse un seul axe libre : un degré de liberté. L’avion entraîne le rotor quand il tourne, et la précession qui en résulte est proportionnelle à la vitesse de rotation : c’est le principe de l’indicateur de virage. Mesurer une assiette demande un axe qui garde sa direction, donc deux cardans et deux degrés de liberté.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "A single gimbal leaves a single free axis: one degree of freedom. The aeroplane carries the rotor round when it turns, and the resulting precession is proportional to the rate of rotation: this is the principle of the turn indicator. Measuring an attitude requires an axis that keeps its direction, hence two gimbals and two degrees of freedom.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C01",
+      "concept_title": "Ce que fait une toupie",
+      "level": 1,
+      "question": "L’axe horizontal d’un gyroscope s’incline peu à peu, une extrémité vers le haut et l’autre vers le bas. Ce mouvement s’appelle :",
+      "question_en": "The horizontal axis of a gyroscope gradually tilts, one end up and the other end down. This movement is called:",
+      "options": [
+        "la dérive (drift)",
+        "le basculement (topple)",
+        "la rigidité (rigidity)",
+        "l’érection (erection)"
+      ],
+      "options_en": [
+        "drift",
+        "topple",
+        "rigidity",
+        "erection"
+      ],
+      "correct_answer": "le basculement (topple)",
+      "explanation": "L’errance se décompose selon le plan du mouvement : dans le plan vertical, c’est le basculement ; dans le plan horizontal, la dérive. La rigidité est la propriété qui s’oppose à ces écarts. L’érection est l’action d’un système qui ramène l’axe dans la position voulue.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Wander is broken down according to the plane of the movement: in the vertical plane it is topple; in the horizontal plane, drift. Rigidity is the property that opposes these departures. Erection is the action of a system that brings the axis back to the desired position.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C02",
+      "concept_title": "Errance réelle, apparente et de transport",
+      "level": 2,
+      "question": "Un directionnel non corrigé s’écarte peu à peu du cap réel. On relève trois causes : 1. un frottement dans les paliers ; 2. la rotation de la Terre ; 3. un rotor mal équilibré. Lesquelles produisent une errance réelle ?",
+      "question_en": "An uncorrected directional gyro gradually departs from the actual heading. Three causes are identified: 1. friction in the bearings; 2. rotation of the Earth; 3. a badly balanced rotor. Which of them produce real wander?",
+      "options": [
+        "1 et 3",
+        "1 et 2",
+        "2 seulement",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 3",
+        "1 and 2",
+        "2 only",
+        "2 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "L’errance est réelle quand l’axe change vraiment de direction dans l’espace : il faut une force, donc un défaut mécanique comme un frottement ou un déséquilibre. La rotation de la Terre n’agit pas sur l’axe : c’est le nord local qui tourne, et l’errance est dite apparente.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Wander is real when the axis actually changes direction in space: this takes a force, hence a mechanical fault such as friction or imbalance. The rotation of the Earth does not act on the axis: it is local north that turns, and the wander is called apparent.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C02",
+      "concept_title": "Errance réelle, apparente et de transport",
+      "level": 3,
+      "question": "À la latitude 45° N, un avion vole plein ouest à une vitesse sol de 240 kt pendant 1 h 30 min. Son directionnel est parfait, mais sans aucune correction. Avec sin 45° = 0,71 et tan 45° = 1, comment son indication a-t-elle évolué, à cap constant ?",
+      "question_en": "At latitude 45° N, an aeroplane flies due west at a ground speed of 240 kt for 1 h 30 min. Its directional gyro is perfect, but has no correction at all. With sin 45° = 0.71 and tan 45° = 1, how has its reading changed, at constant heading?",
+      "options": [
+        "augmenté d’environ 22°",
+        "diminué d’environ 22°",
+        "augmenté d’environ 10°",
+        "diminué d’environ 10°"
+      ],
+      "options_en": [
+        "increased by about 22°",
+        "decreased by about 22°",
+        "increased by about 10°",
+        "decreased by about 10°"
+      ],
+      "correct_answer": "diminué d’environ 10°",
+      "explanation": "Rotation de la Terre : 15 × 0,71 = 10,65°/h, l’indication diminue dans l’hémisphère nord. Transport : 240 ÷ 60 × 1 = 4°/h, en sens opposé car le vol est vers l’ouest. Reste 6,65°/h, soit environ 10° en 1,5 h, en diminution. Trouver 22° revient à ajouter les deux effets, comme pour un vol vers l’est. Une augmentation serait le sens de l’hémisphère sud.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Rotation of the Earth: 15 × 0.71 = 10.65°/h, the reading decreases in the northern hemisphere. Transport: 240 ÷ 60 × 1 = 4°/h, in the opposite direction because the flight is westwards. This leaves 6.65°/h, that is about 10° in 1.5 h, decreasing. Finding 22° amounts to adding the two effects, as for a flight eastwards. An increase would be the direction in the southern hemisphere.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.05",
+        "022.04.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.05, 022.04.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(15*0.71-240/60*1)*1.5",
+        "value": 10,
+        "tol": 0.3
+      }
+    },
+    {
+      "concept_id": "ATPL_022_108_C02",
+      "concept_title": "Errance réelle, apparente et de transport",
+      "level": 2,
+      "question": "Un avion reste 2 h au parking à la latitude 30° S, directionnel en marche, sans erreur mécanique et sans correction. Avec sin 30° = 0,5 et cos 30° = 0,87, comment l’indication de cap évolue-t-elle ?",
+      "question_en": "An aeroplane remains parked for 2 h at latitude 30° S, with its directional gyro running, without mechanical error and without correction. With sin 30° = 0.5 and cos 30° = 0.87, how does the heading reading change?",
+      "options": [
+        "elle augmente de 15°",
+        "elle diminue de 15°",
+        "elle diminue de 26°",
+        "elle augmente de 26°"
+      ],
+      "options_en": [
+        "it increases by 15°",
+        "it decreases by 15°",
+        "it decreases by 26°",
+        "it increases by 26°"
+      ],
+      "correct_answer": "elle augmente de 15°",
+      "explanation": "La dérive apparente vaut 15 × sin(latitude) par heure, soit 15 × 0,5 = 7,5°/h et 15° en 2 h. Dans l’hémisphère sud, l’indication augmente ; elle diminuerait au nord. Le résultat de 26° utilise le cosinus, qui sert au basculement et non à la dérive.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Apparent drift is 15 × sin(latitude) per hour, that is 15 × 0.5 = 7.5°/h and 15° in 2 h. In the southern hemisphere, the reading increases; it would decrease in the north. The result of 26° uses the cosine, which applies to topple and not to drift.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.05",
+        "022.04.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.05, 022.04.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "15*0.5*2",
+        "value": 15,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_108_C03",
+      "concept_title": "Entraîner le rotor",
+      "level": 1,
+      "question": "Dans un avion léger dont l’horizon est entraîné par une pompe à vide, quel instrument permet de surveiller l’énergie fournie à son rotor ?",
+      "question_en": "In a light aeroplane whose attitude indicator is driven by a vacuum pump, which instrument is used to monitor the power supplied to its rotor?",
+      "options": [
+        "l’indicateur de pression d’admission",
+        "le voltmètre de la batterie",
+        "l’indicateur de dépression",
+        "l’ampèremètre du circuit de bord"
+      ],
+      "options_en": [
+        "the manifold pressure gauge",
+        "the voltmeter of the battery",
+        "the suction gauge",
+        "the ammeter of the electrical system"
+      ],
+      "correct_answer": "l’indicateur de dépression",
+      "explanation": "La pompe crée une dépression qui fait passer l’air sur les ailettes du rotor : l’indicateur de dépression montre si elle est dans la plage du manuel de vol. La pression d’admission concerne le remplissage des cylindres. L’ampèremètre et le voltmètre renseignent sur les instruments à moteur électrique, pas sur ceux qu’entraîne l’air.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "The pump creates a suction that makes air flow over the vanes of the rotor: the suction gauge shows whether it is within the range of the flight manual. Manifold pressure concerns the filling of the cylinders. The ammeter and voltmeter give information on instruments with electric motors, not on those driven by air.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.06",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C03",
+      "concept_title": "Entraîner le rotor",
+      "level": 2,
+      "question": "En nuage, la pompe à vide tombe en panne. L’horizon et le directionnel sont à dépression et n’ont pas de drapeau ; l’indicateur de virage est électrique. Que faut-il attendre dans les minutes qui suivent ?",
+      "question_en": "In cloud, the vacuum pump fails. The attitude indicator and the directional gyro are suction-driven and have no flag; the turn indicator is electric. What should be expected in the following minutes?",
+      "options": [
+        "l’horizon et le directionnel se figent aussitôt, l’indicateur de virage montre un drapeau",
+        "l’horizon et le directionnel se figent aussitôt, l’indicateur de virage reste utilisable",
+        "l’horizon et le directionnel deviennent faux peu à peu, l’indicateur de virage reste utilisable",
+        "l’horizon et le directionnel deviennent faux peu à peu, l’indicateur de virage montre un drapeau"
+      ],
+      "options_en": [
+        "the attitude indicator and directional gyro freeze at once, the turn indicator shows a flag",
+        "the attitude indicator and directional gyro freeze at once, the turn indicator remains usable",
+        "the attitude indicator and directional gyro gradually become wrong, the turn indicator remains usable",
+        "the attitude indicator and directional gyro gradually become wrong, the turn indicator shows a flag"
+      ],
+      "correct_answer": "l’horizon et le directionnel deviennent faux peu à peu, l’indicateur de virage reste utilisable",
+      "explanation": "Privés d’air, les rotors ralentissent en plusieurs minutes : la rigidité baisse et l’indication s’écarte lentement, sans alarme sur l’instrument. C’est plus trompeur qu’un arrêt net. L’indicateur de virage, électrique, n’est pas touché et n’a aucune raison de montrer un drapeau : avec l’anémomètre et l’altimètre, il permet de garder le contrôle.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Deprived of air, the rotors slow down over several minutes: rigidity decreases and the indication departs slowly, without a warning on the instrument. This is more misleading than a sudden stop. The electric turn indicator is not affected and has no reason to show a flag: with the airspeed indicator and altimeter, it makes it possible to keep control.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C04",
+      "concept_title": "L’horizon artificiel",
+      "level": 2,
+      "question": "L’horizon artificiel en annexe est en bon état et l’avion est en vol stabilisé. Que montre-t-il ?\n\n![Horizon artificiel à lire](/illustrations/quiz-pro-022-108-f2.svg)",
+      "question_en": "The attitude indicator in the appendix is serviceable and the aeroplane is in steady flight. What does it show?\n\n![Attitude indicator to be read](/illustrations/en/quiz-pro-022-108-f2.svg)",
+      "options": [
+        "cabré 5°, inclinaison 30° à gauche",
+        "piqué 5°, inclinaison 30° à gauche",
+        "cabré 5°, inclinaison 30° à droite",
+        "piqué 5°, inclinaison 30° à droite"
+      ],
+      "options_en": [
+        "5° nose-up, 30° bank to the left",
+        "5° nose-down, 30° bank to the left",
+        "5° nose-up, 30° bank to the right",
+        "5° nose-down, 30° bank to the right"
+      ],
+      "correct_answer": "piqué 5°, inclinaison 30° à gauche",
+      "explanation": "La maquette est fixe et l’horizon bouge derrière elle. Son centre est sous la ligne d’horizon, dans la partie brune : l’avion est à piquer. L’aile gauche est la plus proche du sol : l’inclinaison est à gauche. Lire une inclinaison à droite revient à suivre la pente de la ligne d’horizon au lieu de regarder l’aile basse.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "The aeroplane symbol is fixed and the horizon moves behind it. Its centre is below the horizon line, in the brown part: the aeroplane is nose-down. The left wing is closer to the ground: the bank is to the left. Reading a bank to the right amounts to following the slope of the horizon line instead of looking at the low wing.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C04",
+      "concept_title": "L’horizon artificiel",
+      "level": 3,
+      "question": "En palier dans les nuages, un pilote réduit fortement la puissance : l’avion ralentit vite. Le pilote ne regarde que son horizon à érection par la pesanteur et y maintient l’assiette d’avant. Quel est le risque ?",
+      "question_en": "In level flight in cloud, a pilot reduces power sharply: the aeroplane slows down quickly. The pilot looks only at an attitude indicator erected by gravity and holds the previous attitude on it. What is the risk?",
+      "options": [
+        "l’horizon montre un faux piqué, et l’avion se retrouve trop cabré",
+        "l’horizon montre un faux piqué, et l’avion se retrouve trop piqué",
+        "l’horizon montre un faux cabré, et l’avion se retrouve trop piqué",
+        "l’horizon montre un faux cabré, et l’avion se retrouve trop cabré"
+      ],
+      "options_en": [
+        "the indicator shows a false nose-down, and the aeroplane ends up too nose-up",
+        "the indicator shows a false nose-down, and the aeroplane ends up too nose-down",
+        "the indicator shows a false nose-up, and the aeroplane ends up too nose-down",
+        "the indicator shows a false nose-up, and the aeroplane ends up too nose-up"
+      ],
+      "correct_answer": "l’horizon montre un faux piqué, et l’avion se retrouve trop cabré",
+      "explanation": "En décélération, le système d’érection suit une fausse verticale et l’instrument indique un piqué qui n’existe pas. Le pilote tire pour effacer cet écart : l’assiette réelle devient trop cabrée, alors que la vitesse baisse déjà. Le faux cabré, qui conduit à pousser, est l’erreur de l’accélération. La parade est de croiser avec l’altimètre, le variomètre et l’anémomètre.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "In deceleration, the erection system follows a false vertical and the instrument shows a nose-down attitude that does not exist. The pilot pulls to remove this difference: the real attitude becomes too nose-up, while speed is already falling. False nose-up, which leads to pushing, is the acceleration error. The defence is to cross-check with the altimeter, vertical speed indicator and airspeed indicator.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C04",
+      "concept_title": "L’horizon artificiel",
+      "level": 1,
+      "question": "Quelle information un ADI apporte-t-il en plus d’un simple horizon artificiel ?",
+      "question_en": "What information does an ADI provide in addition to a simple attitude indicator?",
+      "options": [
+        "l’inclinaison, sur une échelle en arc de cercle",
+        "l’assiette en tangage, sur une échelle graduée",
+        "les ordres du directeur de vol, sous forme de barres",
+        "le cap magnétique, sur une rose complète"
+      ],
+      "options_en": [
+        "the bank, on a scale in the form of an arc",
+        "the pitch attitude, on a graduated scale",
+        "the flight director commands, in the form of bars",
+        "the magnetic heading, on a full card"
+      ],
+      "correct_answer": "les ordres du directeur de vol, sous forme de barres",
+      "explanation": "Les deux instruments montrent l’assiette et l’inclinaison. L’ADI y ajoute les barres du directeur de vol, qui indiquent la correction à faire pour suivre la trajectoire choisie. La rose de cap complète appartient à l’indicateur de cap ou au HSI, placé en général juste au-dessous.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Both instruments show pitch attitude and bank. The ADI adds the flight director bars, which show the correction to make in order to follow the chosen path. The full heading card belongs to the direction indicator or HSI, generally placed just below.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C04",
+      "concept_title": "L’horizon artificiel",
+      "level": 1,
+      "question": "Le gyroscope d’un horizon artificiel classique a un axe de rotation :",
+      "question_en": "The gyroscope of a conventional attitude indicator has a spin axis that is:",
+      "options": [
+        "horizontal, et deux degrés de liberté",
+        "vertical, et un degré de liberté",
+        "horizontal, et un degré de liberté",
+        "vertical, et deux degrés de liberté"
+      ],
+      "options_en": [
+        "horizontal, with two degrees of freedom",
+        "vertical, with one degree of freedom",
+        "horizontal, with one degree of freedom",
+        "vertical, with two degrees of freedom"
+      ],
+      "correct_answer": "vertical, et deux degrés de liberté",
+      "explanation": "Pour mesurer à la fois le tangage et le roulis, il faut un axe qui reste vertical pendant que l’avion bouge autour de lui, donc deux degrés de liberté, sans compter la rotation propre. Un axe horizontal à deux degrés est celui du directionnel ; à un degré, celui de l’indicateur de virage.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "To measure both pitch and roll, the axis must remain vertical while the aeroplane moves around it, hence two degrees of freedom, not counting the spin itself. A horizontal axis with two degrees is that of the directional gyro; with one degree, that of the turn indicator.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.03.01.03",
+        "022.04.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.03.01.03, 022.04.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C05",
+      "concept_title": "Le directionnel",
+      "level": 2,
+      "question": "L’indicateur de cap (DI) d’un avion est remplacé par un HSI recalé par une vanne de flux. Qu’est-ce qui change pour le pilote ?",
+      "question_en": "The direction indicator (DI) of an aeroplane is replaced by an HSI slaved to a flux valve. What changes for the pilot?",
+      "options": [
+        "l’écart de route s’affiche sur la rose, et le cap se recale seul",
+        "l’assiette s’affiche sur la rose, et le cap se recale seul",
+        "l’écart de route s’affiche sur la rose, mais le cap se recale à la main",
+        "l’assiette s’affiche sur la rose, mais le cap se recale à la main"
+      ],
+      "options_en": [
+        "course deviation appears on the card, and the heading corrects itself",
+        "attitude appears on the card, and the heading corrects itself",
+        "course deviation appears on the card, but the heading is reset by hand",
+        "attitude appears on the card, but the heading is reset by hand"
+      ],
+      "correct_answer": "l’écart de route s’affiche sur la rose, et le cap se recale seul",
+      "explanation": "Le HSI réunit la rose de cap, la route sélectionnée et l’écart donné par la radionavigation : la situation se lit d’un coup d’œil. La vanne de flux lui fournit le nord magnétique et supprime le recalage périodique, qu’exigeait l’indicateur de cap simple. L’assiette reste affichée par l’horizon ou l’ADI.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "The HSI combines the heading card, the selected course and the deviation given by radio navigation: the situation is read at a glance. The flux valve supplies it with magnetic north and removes the periodic resetting that the simple direction indicator required. Attitude is still displayed by the attitude indicator or ADI.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_108_C05",
+      "concept_title": "Le directionnel",
+      "level": 3,
+      "question": "En vol rectiligne stabilisé, le compas indique 142° et le directionnel 131°. Pour ce cap, le tableau donne une déviation de −4° (ouest). La déclinaison est de 3° E. Quel cap faut-il afficher sur le directionnel ?",
+      "question_en": "In steady straight flight, the compass reads 142° and the directional gyro 131°. For this heading, the card gives a deviation of −4° (west). The variation is 3° E. Which heading must be set on the directional gyro?",
+      "options": [
+        "146°",
+        "138°",
+        "127°",
+        "141°"
+      ],
+      "options_en": [
+        "146°",
+        "138°",
+        "127°",
+        "141°"
+      ],
+      "correct_answer": "138°",
+      "explanation": "On affiche le cap magnétique : cap compas + déviation = 142 − 4 = 138°. Ajouter 4 donne 146° : le signe ouest est oublié. Trouver 141° ajoute la déclinaison et donne le cap vrai. Trouver 127° applique la déviation à l’ancienne lecture du directionnel, qui a dérivé et ne sert plus à rien.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "Magnetic heading is set: compass heading + deviation = 142 − 4 = 138°. Adding 4 gives 146°: the west sign is forgotten. Finding 141° adds the variation and gives true heading. Finding 127° applies deviation to the old reading of the directional gyro, which has drifted and is no longer of any use.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "142-4",
+        "value": 138,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_108_C05",
+      "concept_title": "Le directionnel",
+      "level": 2,
+      "question": "Pendant un virage très incliné, un directionnel s’écarte de quelques degrés du cap réel. Ailes de nouveau horizontales, il est juste. Quelle est l’explication ?",
+      "question_en": "During a steeply banked turn, a directional gyro departs by a few degrees from the actual heading. With wings level again, it is correct. What is the explanation?",
+      "options": [
+        "la rotation de la Terre, normale : aucun recalage n’est nécessaire",
+        "la rotation de la Terre, normale : il faut recaler avant de redresser",
+        "l’erreur de cardan, normale : il faut recaler avant de redresser",
+        "l’erreur de cardan, normale : aucun recalage n’est nécessaire"
+      ],
+      "options_en": [
+        "rotation of the Earth, normal: no resetting is necessary",
+        "rotation of the Earth, normal: it must be reset before rolling out",
+        "gimbal error, normal: it must be reset before rolling out",
+        "gimbal error, normal: no resetting is necessary"
+      ],
+      "correct_answer": "l’erreur de cardan, normale : aucun recalage n’est nécessaire",
+      "explanation": "Quand l’avion s’incline, les cardans ne sont plus à angle droit et la rose ne tourne plus exactement comme l’avion. L’erreur disparaît avec l’inclinaison. Recaler en virage serait une faute : le compas y est lui-même faux. La rotation de la Terre crée au contraire un écart qui s’accumule et ne s’efface pas ailes horizontales.\n\n![Deux rotors dans leurs cardans, l’un à axe vertical, l’autre à axe horizontal](/illustrations/pro-022-108.svg)",
+      "explanation_en": "When the aeroplane banks, the gimbals are no longer at right angles and the card no longer turns exactly like the aeroplane. The error disappears with the bank. Resetting in the turn would be a mistake: the compass itself is wrong there. The rotation of the Earth, by contrast, creates a difference that builds up and does not vanish with wings level.\n\n![Two rotors in their gimbals, one with a vertical axis, the other with a horizontal axis](/illustrations/en/pro-022-108.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.04.01.03",
+        "022.04.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.04.01.03, 022.04.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-022-108-f1.svg",
+      "alt": "Deux horizons artificiels : cabré 10° ; incliné 20° à droite",
+      "alt_en": "Two attitude indicators: 10° nose-up; 20° bank to the right",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "attitude",
+            "params": {
+              "pitch": 10,
+              "bank": 0
+            },
+            "caption": "Cabré 10°, ailes horizontales",
+            "caption_en": "10° nose-up, wings level"
+          },
+          {
+            "kind": "attitude",
+            "params": {
+              "pitch": 0,
+              "bank": 20
+            },
+            "caption": "Assiette nulle, incliné 20° à droite",
+            "caption_en": "Zero pitch, 20° bank to the right"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-108-f2.svg",
+      "alt": "Horizon artificiel à lire",
+      "alt_en": "Attitude indicator to be read",
+      "kind": "attitude",
+      "params": {
+        "pitch": -5,
+        "bank": -30
+      }
+    }
+  ]
+}

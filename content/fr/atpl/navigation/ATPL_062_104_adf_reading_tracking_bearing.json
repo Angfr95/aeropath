@@ -1,0 +1,1112 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "ADF : lire, suivre un relèvement, connaître ses erreurs",
+    "chapter_title_en": "ADF: reading, tracking a bearing and knowing its errors",
+    "learning_objective": "Tirer d’un ADF le QDM, le QDR et le relèvement vrai, suivre et intercepter un axe avec du vent, et reconnaître les limites et les erreurs du système.",
+    "learning_objective_en": "Obtain QDM, QDR and true bearing from an ADF, track and intercept a course in wind, and recognise the limits and errors of the system.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 18,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Doc 8168, volume I : procédures de vol (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-104.svg",
+      "alt": "Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.",
+      "alt_en": "Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.",
+      "title": "De l’aiguille ADF à la position",
+      "title_en": "From ADF needle to position",
+      "subtitle": "Cap + gisement = QDM",
+      "subtitle_en": "Heading + relative bearing = QDM"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_104_C01",
+      "title": "Lire les indicateurs ADF",
+      "title_en": "Reading ADF indicators",
+      "content": "![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)\n\nL’aiguille d’un ADF pointe **vers la station**. Ce qu’elle dit de plus dépend du cadran placé derrière elle.\n\n### Trois angles\n- **Gisement** (relative bearing, RB) : angle entre l’avant de l’avion et la station, de 000° à 360° dans le sens horaire. Gisement 090° : la station est à droite.\n- **QDM** : relèvement magnétique vers la station.\n- **QDR** : relèvement magnétique depuis la station.\n\n**QDM = cap magnétique + gisement** (on retranche 360 si le total dépasse 360). **QDR = QDM ± 180°**.\n\n### Les indicateurs\n\n| Indicateur | Ce qu’on voit en haut | Ce que donne la pointe |\n|---|---|---|\n| Cadran fixe (RBI, radio compass) | 0 | le gisement |\n| Cadran mobile (moving card) | le cap réglé **à la main** | le QDM, si le cap est à jour |\n| RMI (radio magnetic indicator) | le cap magnétique, **automatique** | le QDM ; la queue donne le QDR |\n| Écran électronique (EFIS) | le cap magnétique, automatique | le QDM ; la queue donne le QDR |\n\n### Exemple avec un cadran fixe\nCap magnétique 320°, gisement 100°.\n- QDM = 320 + 100 = 420, puis 420 − 360 = 060°.\n- QDR = 060 + 180 = 240° : l’avion est au sud-ouest de la station.\n\n### Le piège du cadran mobile\nSi l’avion a tourné sans que le pilote remette la rose au cap, le QDM lu est faux. On revient alors au gisement : gisement = valeur lue − cap affiché, puis QDM = cap réel + gisement.\n\nExemple : rose restée sur 200°, pointe sur 230°, cap réel 220°. Gisement = 30° ; QDM = 220 + 30 = 250°, et non 230°.\n\n**À retenir**\n- L’aiguille montre la station, quel que soit le cadran.\n- QDM = cap magnétique + gisement.\n- RMI et écran : QDM à la pointe, QDR à la queue, sans calcul.\n\n![Le même relèvement lu sur un cadran fixe et sur un RMI](/illustrations/pro-062-104-f5.svg)",
+      "content_en": "![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)\n\nAn ADF needle points **to the station**. What else it says depends on the card behind it.\n\n### Three angles\n- **Relative bearing** (RB): angle between the nose of the aircraft and the station, from 000° to 360° clockwise. Relative bearing 090°: the station is on the right.\n- **QDM**: magnetic bearing to the station.\n- **QDR**: magnetic bearing from the station.\n\n**QDM = magnetic heading + relative bearing** (subtract 360 if the total exceeds 360). **QDR = QDM ± 180°**.\n\n### The indicators\n\n| Indicator | What is at the top | What the head gives |\n|---|---|---|\n| Fixed card (RBI, radio compass) | 0 | the relative bearing |\n| Moving card | the heading set **by hand** | the QDM, if the heading is up to date |\n| RMI (radio magnetic indicator) | the magnetic heading, **automatic** | the QDM; the tail gives the QDR |\n| Electronic display (EFIS) | the magnetic heading, automatic | the QDM; the tail gives the QDR |\n\n### Example with a fixed card\nMagnetic heading 320°, relative bearing 100°.\n- QDM = 320 + 100 = 420, then 420 − 360 = 060°.\n- QDR = 060 + 180 = 240°: the aircraft is south-west of the station.\n\n### The moving-card trap\nIf the aircraft has turned and the pilot has not reset the card to the heading, the QDM read is wrong. Go back to the relative bearing: relative bearing = value read − heading set, then QDM = actual heading + relative bearing.\n\nExample: card left on 200°, head on 230°, actual heading 220°. Relative bearing = 30°; QDM = 220 + 30 = 250°, not 230°.\n\n**Key points**\n- The needle shows the station, whatever the card.\n- QDM = magnetic heading + relative bearing.\n- RMI and display: QDM at the head, QDR at the tail, no calculation.\n\n![The same bearing read on a fixed card and on an RMI](/illustrations/en/pro-062-104-f5.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.02.01",
+        "062.02.02.02.02",
+        "062.02.02.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.01, 062.02.02.02.02, 062.02.02.02.03"
+    },
+    {
+      "concept_id": "ATPL_062_104_C02",
+      "title": "Du compas au relèvement vrai",
+      "title_en": "From compass to true bearing",
+      "content": "Une carte se trace par rapport au nord vrai ; un compas indique autre chose. Une erreur de signe suffit à placer l’avion sur une autre vallée.\n\n### Trois nords, deux corrections\n- **Déviation** (deviation) : écart entre le nord du compas et le nord magnétique, dû aux masses métalliques de l’avion.\n- **Déclinaison** (variation) : écart entre le nord magnétique et le nord vrai, lu sur la carte.\n\nEn allant du compas vers le vrai, on **ajoute une valeur Est** et on **retranche une valeur Ouest** :\n\ncompas → (± déviation) → magnétique → (± déclinaison) → vrai\n\nCela vaut pour un cap comme pour un relèvement.\n\n### Du cap compas au relèvement vrai\nRelèvement vrai = cap vrai + gisement.\n\nExemple : cap compas 100°, déviation 2° E, déclinaison 5° W, gisement 060°.\n- Cap magnétique : 100 + 2 = 102°.\n- Cap vrai : 102 − 5 = 097°.\n- Relèvement vrai de la station : 97 + 60 = 157°.\n\n### D’un relèvement compas au trait sur la carte\nExemple : relèvement compas de la station 200°, déviation 3° W, déclinaison 7° E.\n- Relèvement magnétique : 200 − 3 = 197°.\n- Relèvement vrai vers la station : 197 + 7 = 204°.\n- Depuis la station : 204 − 180 = 024°. C’est **ce trait** que l’on dessine, en partant de la balise.\n\n### Pièges\n- La déviation dépend du **cap** de l’avion, pas du gisement.\n- Pour un ADF, la déclinaison à employer est celle **du lieu de l’avion** : c’est là que se mesure l’angle. Pour un VOR, c’est celle de la station.\n\n**À retenir**\n- Vers le vrai : Est s’ajoute, Ouest se retranche.\n- Relèvement vrai = cap vrai + gisement.\n- On trace depuis la station : ± 180°.",
+      "content_en": "A chart is plotted with respect to true north; a compass shows something else. One sign error is enough to put the aircraft over another valley.\n\n### Three norths, two corrections\n- **Deviation**: difference between compass north and magnetic north, caused by metal parts of the aircraft.\n- **Variation**: difference between magnetic north and true north, read on the chart.\n\nGoing from compass to true, **add an East value** and **subtract a West value**:\n\ncompass → (± deviation) → magnetic → (± variation) → true\n\nThis applies to a heading as well as to a bearing.\n\n### From compass heading to true bearing\nTrue bearing = true heading + relative bearing.\n\nExample: compass heading 100°, deviation 2° E, variation 5° W, relative bearing 060°.\n- Magnetic heading: 100 + 2 = 102°.\n- True heading: 102 − 5 = 097°.\n- True bearing of the station: 97 + 60 = 157°.\n\n### From a compass bearing to the line on the chart\nExample: compass bearing of the station 200°, deviation 3° W, variation 7° E.\n- Magnetic bearing: 200 − 3 = 197°.\n- True bearing to the station: 197 + 7 = 204°.\n- From the station: 204 − 180 = 024°. **This is the line** to draw, starting from the beacon.\n\n### Traps\n- Deviation depends on the aircraft’s **heading**, not on the relative bearing.\n- For an ADF, use the variation **at the aircraft’s position**: that is where the angle is measured. For a VOR, use that of the station.\n\n**Key points**\n- Towards true: East is added, West is subtracted.\n- True bearing = true heading + relative bearing.\n- Draw from the station: ± 180°.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.02.04",
+        "062.02.02.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.04, 062.02.02.02.05"
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "title": "Voler avec un ADF",
+      "title_en": "Flying with an ADF",
+      "content": "Garder l’aiguille devant soi mène à la station, mais pas par la route prévue. Suivre un axe demande de tenir compte du vent.\n\n### Homing ou tracking\n- **Homing** : on garde le gisement à 000°. Avec un vent de travers, l’avion est déporté sous le vent, et il faut tourner sans cesse vers le vent pour garder la station devant. La trajectoire au sol est **courbe**. Le cap change du côté d’où vient le vent : s’il augmente, le vent vient de la droite.\n- **Tracking** : on garde un **QDM constant** avec une correction de dérive. La trajectoire est droite.\n\n### Le gisement attendu sur l’axe\nGisement = QDM − cap.\n- En rapprochement au QDM 120°, vent de droite, cap 130° : gisement 120 − 130 = −10, soit 350°.\n- En éloignement au QDR 050° (QDM 230°), vent de gauche, cap 044° : gisement 230 − 44 = 186°.\n\n### De quel côté est l’axe ?\nEn rapprochement :\n- QDM **plus grand** que prévu : l’avion est à **gauche** de la route, il corrige à droite.\n- QDM **plus petit** : l’avion est à **droite**, il corrige à gauche.\n\n### Intercepter ou changer d’axe\nLa méthode est la même pour rejoindre un axe ou passer d’un QDM à un autre.\n- **En rapprochement** : partir du QDM voulu et aller, de l’angle d’interception, **du côté du QDM actuel**. Actuel 200°, voulu 180°, angle 40° : cap 180 + 40 = 220°. L’angle doit dépasser l’écart entre les deux QDM, sinon on atteint la station avant l’axe.\n- **En éloignement** : partir du QDR voulu et **s’écarter du QDR actuel**. Actuel 100°, voulu 120°, angle 30° : cap 120 + 30 = 150°.\n\nL’axe est atteint quand gisement = QDM de l’axe − cap. Dans le second exemple, le QDM vaut 300° : 300 − 150 = 150°. On anticipe un peu le virage.\n\n### Verticale et travers\n- **Verticale** : l’aiguille devient instable, puis bascule vers l’arrière. On note l’heure quand elle se stabilise vers 180°.\n- **Travers** (abeam) : la station est à 90° de la **route**, pas du nez. Route 200°, cap 206°, station à droite : QDM 290°, donc gisement 290 − 206 = 084°.\n\n**À retenir**\n- Homing : gisement 000°, trajectoire courbe. Tracking : QDM constant, trajectoire droite.\n- QDM plus grand : avion à gauche de la route.\n- Travers : QDM = route ± 90°.",
+      "content_en": "Keeping the needle ahead leads to the station, but not along the planned track. Following a course requires allowing for the wind.\n\n### Homing or tracking\n- **Homing**: keep the relative bearing at 000°. With a crosswind the aircraft is carried downwind, and you must keep turning towards the wind to keep the station ahead. The ground track is **curved**. The heading changes towards the side the wind comes from: if it increases, the wind is from the right.\n- **Tracking**: keep a **constant QDM** with a drift correction. The track is straight.\n\n### Expected relative bearing on the axis\nRelative bearing = QDM − heading.\n- Inbound on QDM 120°, wind from the right, heading 130°: relative bearing 120 − 130 = −10, that is 350°.\n- Outbound on QDR 050° (QDM 230°), wind from the left, heading 044°: relative bearing 230 − 44 = 186°.\n\n### On which side is the axis?\nInbound:\n- QDM **greater** than planned: the aircraft is **left** of track, it corrects to the right.\n- QDM **smaller**: the aircraft is **right** of track, it corrects to the left.\n\n### Intercepting or changing course\nThe method is the same for joining a course or changing from one QDM to another.\n- **Inbound**: start from the desired QDM and move, by the interception angle, **towards the present QDM**. Present 200°, desired 180°, angle 40°: heading 180 + 40 = 220°. The angle must exceed the difference between the two QDMs, otherwise the station is reached before the axis.\n- **Outbound**: start from the desired QDR and move **away from the present QDR**. Present 100°, desired 120°, angle 30°: heading 120 + 30 = 150°.\n\nThe axis is reached when relative bearing = QDM of the axis − heading. In the second example the QDM is 300°: 300 − 150 = 150°. Start the turn slightly early.\n\n### Overhead and abeam\n- **Station passage**: the needle becomes unstable, then swings to the rear. Note the time when it settles near 180°.\n- **Abeam**: the station is at 90° to the **track**, not to the nose. Track 200°, heading 206°, station on the right: QDM 290°, so relative bearing 290 − 206 = 084°.\n\n**Key points**\n- Homing: relative bearing 000°, curved track. Tracking: constant QDM, straight track.\n- Greater QDM: aircraft left of track.\n- Abeam: QDM = track ± 90°.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.02.06",
+        "062.02.02.02.02",
+        "062.02.02.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06, 062.02.02.02.02, 062.02.02.02.03"
+    },
+    {
+      "concept_id": "ATPL_062_104_C04",
+      "title": "Portée d’un NDB et trajet de ses ondes",
+      "title_en": "NDB range and wave path",
+      "content": "La portée publiée d’un NDB n’est pas une limite de réception : c’est la distance jusqu’à laquelle on peut se fier à l’aiguille.\n\n### La puissance fixe la portée\nContrairement au VOR, limité par l’horizon, le NDB est limité par la **puissance de son émetteur**. La portée varie comme la **racine carrée** de la puissance :\n- portée **doublée** : puissance multipliée par **4** ;\n- portée triplée : puissance multipliée par 9.\n\nExemple : 50 W portent à 40 NM. Pour 80 NM, il faut 50 × 4 = 200 W.\n\nLa nature du sol compte aussi : l’onde de sol porte plus loin sur la mer que sur la terre.\n\n### Deux trajets\n- **Onde de sol** (ground wave) : elle suit la surface de la Terre. C’est **elle** qui donne un relèvement juste. Elle dépasse l’horizon.\n- **Onde ionosphérique** (sky wave) : elle monte et revient de l’**ionosphère**, la partie électrisée de la haute atmosphère. Elle arrive d’en haut, avec une phase et une polarisation variables.\n\n### Le jour et la nuit\n- **De jour**, la couche D, la plus basse, absorbe l’onde qui monte. Seule l’onde de sol arrive : la réception est stable.\n- **De nuit**, la couche D disparaît. L’onde ionosphérique revient au sol et rencontre l’onde de sol.\n\nLes deux ondes ont la même fréquence mais pas la même phase : elles se renforcent puis s’affaiblissent. C’est le **fading**, ou évanouissement : l’indicatif devient fort, puis faible, et l’aiguille oscille. Près de la station, l’onde de sol domine et l’effet est négligeable ; loin, les deux ondes ont une force voisine.\n\n**À retenir**\n- Portée proportionnelle à la racine carrée de la puissance.\n- De jour : onde de sol. De nuit : onde de sol et onde ionosphérique.\n- Fading : interférence entre ces deux ondes.",
+      "content_en": "The published range of an NDB is not a reception limit: it is the distance up to which the needle can be trusted.\n\n### Power sets the range\nUnlike the VOR, limited by the horizon, the NDB is limited by the **power of its transmitter**. Range varies as the **square root** of power:\n- range **doubled**: power multiplied by **4**;\n- range tripled: power multiplied by 9.\n\nExample: 50 W reach 40 NM. For 80 NM, 50 × 4 = 200 W are needed.\n\nThe nature of the ground also matters: the ground wave reaches further over the sea than over land.\n\n### Two paths\n- **Ground wave**: it follows the surface of the Earth. **This** is the wave that gives a correct bearing. It goes beyond the horizon.\n- **Sky wave**: it goes up and returns from the **ionosphere**, the electrified part of the upper atmosphere. It arrives from above, with varying phase and polarisation.\n\n### Day and night\n- **By day**, the D layer, the lowest one, absorbs the rising wave. Only the ground wave arrives: reception is steady.\n- **By night**, the D layer disappears. The sky wave returns to the ground and meets the ground wave.\n\nThe two waves have the same frequency but not the same phase: they reinforce, then weaken each other. This is **fading**: the identifier becomes loud, then faint, and the needle wanders. Close to the station the ground wave dominates and the effect is negligible; far away, the two waves have similar strength.\n\n**Key points**\n- Range proportional to the square root of power.\n- By day: ground wave. By night: ground wave and sky wave.\n- Fading: interference between these two waves.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.03.01",
+        "062.02.02.03.02",
+        "062.02.02.03.03",
+        "062.02.02.03.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.01, 062.02.02.03.02, 062.02.02.03.03, 062.02.02.03.04"
+    },
+    {
+      "concept_id": "ATPL_062_104_C05",
+      "title": "L’ADF en approche : tolérance et panne",
+      "title_en": "ADF on approach: tolerance and failure",
+      "content": "En approche NDB, deux règles protègent du relief : savoir quand on est sur l’axe, et savoir que la balise fonctionne encore.\n\n### Être « établi »\nLe Doc 8168 de l’OACI (procédures de vol) considère l’avion comme **établi** sur la trajectoire :\n- avec un **NDB** : à **± 5°** au plus du relèvement voulu ;\n- avec un VOR ou un ILS : à une demi-déviation au plus.\n\nTant que l’avion n’est pas établi en rapprochement, il ne poursuit pas la descente : les marges au-dessus des obstacles ne valent que près de l’axe.\n\nExemple : rapprochement au QDM 062°. L’avion est établi pour un QDM compris entre 057° et 067°. S’il lit 070°, il manque encore 3° : il garde son altitude.\n\nPiège : la tolérance porte sur le **relèvement**, pas sur le cap ni sur le gisement. Avec 12° de correction de dérive, le nez n’est pas dans l’axe et l’avion peut pourtant être établi.\n\n### Aucune alarme de panne\nUn VOR ou un ILS montre un drapeau quand le signal manque. L’ADF classique n’a **aucun avertissement** en cas de panne du NDB. L’aiguille peut rester là où elle était, ou tourner lentement : rien n’attire l’attention.\n\nL’indice fiable est l’**indicatif Morse** : si la balise s’arrête, il disparaît. On laisse donc l’écoute ouverte, à faible volume, pendant toute l’approche. S’il se tait, on interrompt l’usage du NDB ; en finale, sans autre guidage permis, on remet les gaz.\n\n**À retenir**\n- NDB : établi à ± 5° du relèvement voulu.\n- Pas établi : pas de descente.\n- Pas de drapeau : on surveille l’indicatif en continu.",
+      "content_en": "On an NDB approach, two rules protect from high ground: knowing when you are on the axis, and knowing that the beacon is still working.\n\n### Being “established”\nICAO Doc 8168 (flight procedures) considers the aircraft **established** on the track:\n- with an **NDB**: within **± 5°** of the required bearing;\n- with a VOR or an ILS: within half-scale deflection.\n\nUntil the aircraft is established inbound, it does not continue the descent: obstacle clearance is only assured close to the axis.\n\nExample: inbound on QDM 062°. The aircraft is established for a QDM between 057° and 067°. If it reads 070°, 3° are still missing: it keeps its altitude.\n\nTrap: the tolerance applies to the **bearing**, not to the heading or to the relative bearing. With 12° of drift correction the nose is not on the axis, yet the aircraft may be established.\n\n### No failure warning\nA VOR or an ILS shows a flag when the signal is missing. The conventional ADF gives **no warning** if the NDB fails. The needle may stay where it was, or turn slowly: nothing attracts attention.\n\nThe reliable clue is the **Morse identifier**: if the beacon stops, it disappears. So the audio is left on, at low volume, throughout the approach. If it goes silent, stop using the NDB; on final, with no other permitted guidance, go around.\n\n**Key points**\n- NDB: established within ± 5° of the required bearing.\n- Not established: no descent.\n- No flag: monitor the identifier continuously.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.03.05",
+        "062.02.02.03.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.05, 062.02.02.03.06"
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "title": "Les erreurs de l’ADF",
+      "title_en": "ADF errors",
+      "content": "L’aiguille d’un ADF suit l’onde la plus forte, d’où qu’elle vienne. Chaque erreur a une cause, un moment et un remède.\n\n### La réfraction côtière\nUne onde de sol va plus vite sur l’eau que sur la terre. Quand elle franchit la côte **en oblique**, le front d’onde **accélère sur l’eau** et tourne : la direction de l’onde se rapproche de la côte. L’aiguille montre une direction fausse. Si l’on trace ce relèvement depuis la balise, la position obtenue est **plus près de la côte** que la vraie position.\n\nL’erreur est faible si l’onde coupe la côte à 90°, si le NDB est proche du rivage ou si l’avion vole haut.\n\n### L’effet de nuit\nL’**effet de nuit**, ou de crépuscule (night, twilight effect), vient de l’arrivée simultanée de l’**onde de sol** et de l’**onde ionosphérique**, avec une **phase** et une **polarisation** différentes. L’aiguille oscille, surtout vers le lever et le coucher du soleil. Remèdes : choisir un NDB proche, rester dans la portée publiée, recouper avec un autre moyen.\n\n### Les brouillages de nuit\nLa nuit, un **NDB lointain sur la même fréquence** peut être reçu par onde ionosphérique. Signe : deux indicatifs superposés et une aiguille hésitante. La portée publiée protège surtout de jour.\n\n### L’effet de montagne\nEn relief, l’onde est **diffractée** par les arêtes (elle les contourne) et réfléchie par les pentes. Plusieurs ondes arrivent de directions différentes. Remède : **monter**, car l’effet diminue avec la hauteur.\n\n### Les orages\nUn **cumulonimbus** rayonne une énergie électrique forte dans les bandes LF et MF. L’aiguille peut se tourner **vers l’orage**, surtout lors des éclairs. On n’utilise alors pas le NDB.\n\n### L’inclinaison\nEn virage, le cadre de l’antenne est incliné : le relèvement affiché est faux. C’est l’**erreur d’inclinaison** (dip error). On lit l’aiguille **ailes horizontales**.\n\n**À retenir**\n- Côte : onde plus rapide sur l’eau, position tracée trop près de la côte.\n- Nuit : onde de sol et onde ionosphérique mêlées ; NDB lointains de même fréquence.\n- Relief : monter. Orage : ne pas s’y fier. Virage : attendre les ailes horizontales.",
+      "content_en": "An ADF needle follows the strongest wave, wherever it comes from. Each error has a cause, a time and a remedy.\n\n### Coastal refraction\nA ground wave travels faster over water than over land. When it crosses the coast **at an oblique angle**, the wave front **speeds up over the water** and turns: the direction of the wave moves closer to the coast. The needle shows a wrong direction. If this bearing is drawn from the beacon, the position obtained is **closer to the coast** than the actual position.\n\nThe error is small if the wave crosses the coast at 90°, if the NDB is close to the shore or if the aircraft is high.\n\n### Night effect\n**Night effect**, or twilight effect, comes from the simultaneous arrival of the **ground wave** and the **sky wave** with a different **phase** and **polarisation**. The needle wanders, especially around sunrise and sunset. Remedies: choose a nearby NDB, stay within the published range, cross-check with another aid.\n\n### Interference at night\nAt night, a **distant NDB on the same frequency** may be received by sky wave. Sign: two identifiers superimposed and a hesitant needle. The published range protects mainly by day.\n\n### Mountain effect\nOver high ground, the wave is **diffracted** by ridges (it bends around them) and reflected by slopes. Several waves arrive from different directions. Remedy: **climb**, because the effect decreases with height.\n\n### Thunderstorms\nA **cumulonimbus** radiates strong electrical energy in the LF and MF bands. The needle may turn **towards the storm**, especially during lightning. The NDB is then not used.\n\n### Bank angle\nIn a turn, the loop of the antenna is tilted: the bearing displayed is wrong. This is **dip error**. Read the needle with **wings level**.\n\n**Key points**\n- Coast: faster wave over water, plotted position too close to the coast.\n- Night: ground wave and sky wave mixed; distant NDBs on the same frequency.\n- High ground: climb. Thunderstorm: do not trust it. Turn: wait for wings level.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.04.01",
+        "062.02.02.04.02",
+        "062.02.02.04.03",
+        "062.02.02.05.01",
+        "062.02.02.05.02",
+        "062.02.02.05.03",
+        "062.02.02.03.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.04.01, 062.02.02.04.02, 062.02.02.04.03, 062.02.02.05.01, 062.02.02.05.02, 062.02.02.05.03, 062.02.02.03.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_104_C01",
+      "concept_title": "Lire les indicateurs ADF",
+      "level": 2,
+      "question": "Un avion vole au cap magnétique 070°. Son ADF à cadran fixe est représenté en annexe. Quel est son QDR ?\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-pro-062-104-f1.svg)",
+      "question_en": "An aircraft flies on magnetic heading 070°. Its fixed-card ADF is shown in the appendix. What is its QDR?\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-pro-062-104-f1.svg)",
+      "options": [
+        "310°",
+        "020°",
+        "200°",
+        "120°"
+      ],
+      "options_en": [
+        "310°",
+        "020°",
+        "200°",
+        "120°"
+      ],
+      "correct_answer": "020°",
+      "explanation": "Le cadran fixe donne le gisement : 130°. QDM = 70 + 130 = 200°, donc QDR = 200 − 180 = 020°. S’arrêter à 200° donne le QDM. Prendre l’inverse du gisement sans ajouter le cap donne 310°. Retrancher le gisement du cap (70 − 130 = 300°) puis inverser donne 120°.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The fixed card gives the relative bearing: 130°. QDM = 70 + 130 = 200°, so QDR = 200 − 180 = 020°. Stopping at 200° gives the QDM. Taking the reciprocal of the relative bearing without adding the heading gives 310°. Subtracting the relative bearing from the heading (70 − 130 = 300°) and then reversing gives 120°.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.02",
+        "062.02.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.02, 062.02.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(70+130+180)%360",
+        "value": 20,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C01",
+      "concept_title": "Lire les indicateurs ADF",
+      "level": 3,
+      "question": "L’ADF à cadran mobile en annexe a été réglé à la main sur le cap 090°. L’avion a ensuite viré au cap magnétique 120° sans que la rose soit remise à jour. Quel est le QDM réel ?\n\n![Annexe : indicateur ADF à cadran mobile](/illustrations/quiz-pro-062-104-f2.svg)",
+      "question_en": "The moving-card ADF in the appendix was set by hand to heading 090°. The aircraft then turned to magnetic heading 120° without the card being updated. What is the actual QDM?\n\n![Appendix: moving-card ADF indicator](/illustrations/en/quiz-pro-062-104-f2.svg)",
+      "options": [
+        "150°",
+        "060°",
+        "120°",
+        "180°"
+      ],
+      "options_en": [
+        "150°",
+        "060°",
+        "120°",
+        "180°"
+      ],
+      "correct_answer": "180°",
+      "explanation": "Le gisement est l’angle entre le haut du cadran et l’aiguille : 150 − 90 = 60°. QDM = cap réel + gisement = 120 + 60 = 180°. Lire directement 150° suppose la rose à jour. Retrancher les 30° de virage au lieu de les ajouter donne 120°. 060° est le gisement seul.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The relative bearing is the angle between the top of the card and the needle: 150 − 90 = 60°. QDM = actual heading + relative bearing = 120 + 60 = 180°. Reading 150° directly assumes that the card is up to date. Subtracting the 30° of turn instead of adding it gives 120°. 060° is the relative bearing alone.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.02",
+        "062.02.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.02, 062.02.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "120+(150-90)",
+        "value": 180,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C02",
+      "concept_title": "Du compas au relèvement vrai",
+      "level": 3,
+      "question": "Un avion vole au cap compas 215°. La déviation est de 3° W, la déclinaison de 8° W et le gisement d’un NDB de 290°. Quel est le relèvement vrai du NDB depuis l’avion ?",
+      "question_en": "An aircraft flies on compass heading 215°. Deviation is 3° W, variation 8° W and the relative bearing of an NDB is 290°. What is the true bearing of the NDB from the aircraft?",
+      "options": [
+        "140°",
+        "150°",
+        "156°",
+        "134°"
+      ],
+      "options_en": [
+        "140°",
+        "150°",
+        "156°",
+        "134°"
+      ],
+      "correct_answer": "134°",
+      "explanation": "Cap magnétique : 215 − 3 = 212°. Cap vrai : 212 − 8 = 204°. Relèvement vrai : 204 + 290 = 494, soit 134°. Ajouter la déviation Ouest donne 140° ; ajouter la déclinaison Ouest donne 150° ; ajouter les deux donne 156°. En allant du compas vers le vrai, une valeur Ouest se retranche.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "Magnetic heading: 215 − 3 = 212°. True heading: 212 − 8 = 204°. True bearing: 204 + 290 = 494, that is 134°. Adding the West deviation gives 140°; adding the West variation gives 150°; adding both gives 156°. Going from compass to true, a West value is subtracted.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(215-3-8+290)%360",
+        "value": 134,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C02",
+      "concept_title": "Du compas au relèvement vrai",
+      "level": 3,
+      "question": "Le relèvement compas d’un NDB, pris de l’avion, est de 096°. La déviation est de 4° E et la déclinaison de 12° E. Quel relèvement vrai faut-il tracer sur la carte à partir du NDB ?",
+      "question_en": "The compass bearing of an NDB, taken from the aircraft, is 096°. Deviation is 4° E and variation 12° E. Which true bearing must be drawn on the chart from the NDB?",
+      "options": [
+        "284°",
+        "268°",
+        "292°",
+        "112°"
+      ],
+      "options_en": [
+        "284°",
+        "268°",
+        "292°",
+        "112°"
+      ],
+      "correct_answer": "292°",
+      "explanation": "Relèvement magnétique : 96 + 4 = 100°. Relèvement vrai vers la balise : 100 + 12 = 112°. Depuis la balise : 112 + 180 = 292°. Tracer 112° depuis la balise place l’avion du côté opposé. Retrancher la déviation Est donne 284° ; retrancher la déclinaison Est donne 268°.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "Magnetic bearing: 96 + 4 = 100°. True bearing to the beacon: 100 + 12 = 112°. From the beacon: 112 + 180 = 292°. Drawing 112° from the beacon puts the aircraft on the opposite side. Subtracting the East deviation gives 284°; subtracting the East variation gives 268°.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "96+4+12+180",
+        "value": 292,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 2,
+      "question": "Un pilote rejoint un NDB en gardant l’aiguille de son cadran fixe sur 000°. Son cap passe peu à peu de 080° à 095°. D’où vient le vent, et quelle est la forme de la trajectoire au sol ?",
+      "question_en": "A pilot flies to an NDB keeping the needle of the fixed card on 000°. The heading gradually changes from 080° to 095°. Where does the wind come from, and what is the shape of the ground track?",
+      "options": [
+        "De la droite ; trajectoire courbe",
+        "De la gauche ; trajectoire droite",
+        "De la gauche ; trajectoire courbe",
+        "De la droite ; trajectoire droite"
+      ],
+      "options_en": [
+        "From the right; curved track",
+        "From the left; straight track",
+        "From the left; curved track",
+        "From the right; straight track"
+      ],
+      "correct_answer": "De la droite ; trajectoire courbe",
+      "explanation": "C’est du homing, sans correction de dérive. Le vent de droite pousse l’avion vers la gauche : la station se décale à droite et il faut augmenter le cap pour la garder devant. La trajectoire se courbe donc. Un vent de gauche ferait diminuer le cap. Une trajectoire droite exige un QDM constant, c’est-à-dire du tracking.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "This is homing, without drift correction. Wind from the right pushes the aircraft left: the station shifts to the right and the heading must be increased to keep it ahead. The track is therefore curved. Wind from the left would make the heading decrease. A straight track requires a constant QDM, that is tracking.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 3,
+      "question": "Un avion doit rejoindre un NDB sur le QDM 090°. Il vole au cap 080° pour corriger la dérive, et son ADF à cadran fixe est celui de l’annexe. Quelle est sa situation ?\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-pro-062-104-f3.svg)",
+      "question_en": "An aircraft is to fly to an NDB on QDM 090°. It is heading 080° to correct for drift, and its fixed-card ADF is the one in the appendix. What is its situation?\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-pro-062-104-f3.svg)",
+      "options": [
+        "À gauche de la route, au QDM 097°",
+        "À gauche de la route, au QDM 063°",
+        "À droite de la route, au QDM 097°",
+        "À droite de la route, au QDM 063°"
+      ],
+      "options_en": [
+        "Left of track, on QDM 097°",
+        "Left of track, on QDM 063°",
+        "Right of track, on QDM 097°",
+        "Right of track, on QDM 063°"
+      ],
+      "correct_answer": "À gauche de la route, au QDM 097°",
+      "explanation": "QDM = 80 + 17 = 097°. Il est plus grand que 090° : la station est plus à droite que prévu, donc l’avion est à gauche de la route. Placer l’avion du côté de l’aiguille inverse la situation. Le QDM de 063° vient de 80 − 17. Sur l’axe, le gisement serait de 010°.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "QDM = 80 + 17 = 097°. It is greater than 090°: the station is further right than planned, so the aircraft is left of track. Putting the aircraft on the side of the needle reverses the situation. The QDM of 063° comes from 80 − 17. On the axis, the relative bearing would be 010°.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06",
+        "062.02.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06, 062.02.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "80+17",
+        "value": 97,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 2,
+      "question": "Un avion s’éloigne d’un NDB sur le QDR 270°. Il tient le cap 278° pour corriger la dérive. Quel gisement indique son ADF quand il est exactement sur l’axe ?",
+      "question_en": "An aircraft flies away from an NDB on QDR 270°. It holds heading 278° to correct for drift. What relative bearing does its ADF show when it is exactly on the axis?",
+      "options": [
+        "172°",
+        "352°",
+        "188°",
+        "008°"
+      ],
+      "options_en": [
+        "172°",
+        "352°",
+        "188°",
+        "008°"
+      ],
+      "correct_answer": "172°",
+      "explanation": "La station est derrière : son QDM est de 090°. Gisement = 90 − 278 = −188, soit 172°. Ajouter les 8° de correction à 180° au lieu de les retrancher donne 188°. Utiliser le QDR à la place du QDM (270 − 278) donne 352°, qui mettrait la station devant ; 008° cumule les deux erreurs.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The station is behind: its QDM is 090°. Relative bearing = 90 − 278 = −188, that is 172°. Adding the 8° of correction to 180° instead of subtracting it gives 188°. Using the QDR instead of the QDM (270 − 278) gives 352°, which would put the station ahead; 008° combines both errors.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(90-278)%360",
+        "value": 172,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 3,
+      "question": "Le RMI d’un avion est représenté en annexe. Sans vent, le pilote veut rejoindre le QDM 090° en rapprochement avec un angle d’interception de 45°. Quel cap doit-il prendre ?\n\n![Annexe : indicateur RMI](/illustrations/quiz-pro-062-104-f4.svg)",
+      "question_en": "The RMI of an aircraft is shown in the appendix. In still air, the pilot wants to join QDM 090° inbound with an interception angle of 45°. Which heading should be taken?\n\n![Appendix: RMI](/illustrations/en/quiz-pro-062-104-f4.svg)",
+      "options": [
+        "135°",
+        "025°",
+        "115°",
+        "045°"
+      ],
+      "options_en": [
+        "135°",
+        "025°",
+        "115°",
+        "045°"
+      ],
+      "correct_answer": "045°",
+      "explanation": "Le QDM actuel est de 070°, plus petit que 090° : l’avion est au sud de l’axe et doit se diriger vers le nord. Cap = 90 − 45 = 045°, du côté du QDM actuel. À 135°, il s’écarterait de l’axe. Appliquer l’angle au QDM actuel (70 − 45 ou 70 + 45) donne 025° ou 115°, qui ne coupent pas l’axe à 45°.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The present QDM is 070°, smaller than 090°: the aircraft is south of the axis and must go north. Heading = 90 − 45 = 045°, on the side of the present QDM. At 135° it would move away from the axis. Applying the angle to the present QDM (70 − 45 or 70 + 45) gives 025° or 115°, which do not cross the axis at 45°.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06",
+        "062.02.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06, 062.02.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "90-45",
+        "value": 45,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 2,
+      "question": "Un avion au cap 200° va intercepter le QDR 240° d’un NDB pour s’en éloigner. Quel gisement lit-il sur son cadran fixe au moment où il coupe l’axe ?",
+      "question_en": "An aircraft on heading 200° is about to intercept QDR 240° from an NDB, outbound. What relative bearing does it read on its fixed card as it crosses the axis?",
+      "options": [
+        "040°",
+        "220°",
+        "140°",
+        "320°"
+      ],
+      "options_en": [
+        "040°",
+        "220°",
+        "140°",
+        "320°"
+      ],
+      "correct_answer": "220°",
+      "explanation": "Sur le QDR 240°, le QDM est de 060°. Gisement = 60 − 200 = −140, soit 220° : la station est derrière, à gauche. Faire la soustraction dans l’autre sens (200 − 60) donne 140°. Utiliser le QDR à la place du QDM donne 240 − 200 = 040°, ou 320° si l’on inverse aussi la soustraction : la station serait alors devant.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "On QDR 240°, the QDM is 060°. Relative bearing = 60 − 200 = −140, that is 220°: the station is behind, on the left. Subtracting the other way round (200 − 60) gives 140°. Using the QDR instead of the QDM gives 240 − 200 = 040°, or 320° if the subtraction is also reversed: the station would then be ahead.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(60-200)%360",
+        "value": 220,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C03",
+      "concept_title": "Voler avec un ADF",
+      "level": 2,
+      "question": "Un avion suit une route magnétique de 070° au cap 062°. Un NDB se trouve à droite de la route. Quel gisement indique que l’avion est au travers de la station ?",
+      "question_en": "An aircraft follows a magnetic track of 070° on heading 062°. An NDB lies to the right of the track. Which relative bearing shows that the aircraft is abeam the station?",
+      "options": [
+        "090°",
+        "082°",
+        "278°",
+        "098°"
+      ],
+      "options_en": [
+        "090°",
+        "082°",
+        "278°",
+        "098°"
+      ],
+      "correct_answer": "098°",
+      "explanation": "Au travers, la station est perpendiculaire à la route : QDM = 70 + 90 = 160°. Gisement = 160 − 62 = 098°. Attendre 090° oublie que le nez n’est pas dans l’axe de la route. Appliquer la dérive dans le mauvais sens donne 082°. 278° serait le travers d’une station située à gauche.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "Abeam, the station is perpendicular to the track: QDM = 70 + 90 = 160°. Relative bearing = 160 − 62 = 098°. Waiting for 090° forgets that the nose is not aligned with the track. Applying drift the wrong way gives 082°. 278° would be abeam a station on the left.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "70+90-62",
+        "value": 98,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C04",
+      "concept_title": "Portée d’un NDB et trajet de ses ondes",
+      "level": 2,
+      "question": "Un NDB de 100 W a une portée de 60 NM. Toutes choses égales par ailleurs, quelle puissance faut-il pour une portée de 120 NM ?",
+      "question_en": "A 100 W NDB has a range of 60 NM. All else being equal, what power is needed for a range of 120 NM?",
+      "options": [
+        "200 W",
+        "800 W",
+        "400 W",
+        "140 W"
+      ],
+      "options_en": [
+        "200 W",
+        "800 W",
+        "400 W",
+        "140 W"
+      ],
+      "correct_answer": "400 W",
+      "explanation": "La portée varie comme la racine carrée de la puissance : pour la doubler, il faut quatre fois plus de puissance, soit 400 W. Doubler la puissance (200 W) ne multiplie la portée que par 1,4 environ. 140 W applique la racine carrée dans le mauvais sens, et 800 W suppose une loi au cube.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "Range varies as the square root of power: to double it, four times the power is needed, that is 400 W. Doubling the power (200 W) multiplies the range only by about 1.4. 140 W applies the square root the wrong way round, and 800 W assumes a cube law.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.03.01",
+        "062.02.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.01, 062.02.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "100*(120/60)**2",
+        "value": 400,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_104_C04",
+      "concept_title": "Portée d’un NDB et trajet de ses ondes",
+      "level": 2,
+      "question": "En plein jour, un avion à basse hauteur reçoit nettement un NDB de 380 kHz situé derrière l’horizon. Par quel trajet, et pourquoi ?",
+      "question_en": "In full daylight, an aircraft at low height clearly receives a 380 kHz NDB located beyond the horizon. By which path, and why?",
+      "options": [
+        "Par l’onde ionosphérique ; l’onde de sol s’arrête à l’horizon",
+        "Par l’onde de sol ; l’autre onde est renvoyée par la couche D",
+        "Par l’onde de sol ; l’autre onde est absorbée par la couche D",
+        "Par l’onde ionosphérique ; l’onde de sol est absorbée en mer"
+      ],
+      "options_en": [
+        "By the sky wave; the ground wave stops at the horizon",
+        "By the ground wave; the other wave is returned by the D layer",
+        "By the ground wave; the other wave is absorbed by the D layer",
+        "By the sky wave; the ground wave is absorbed over the sea"
+      ],
+      "correct_answer": "Par l’onde de sol ; l’autre onde est absorbée par la couche D",
+      "explanation": "En LF et MF, l’onde de sol suit la courbure de la Terre et dépasse l’horizon. De jour, la couche D absorbe l’onde qui monte vers l’ionosphère : il n’y a donc pratiquement pas d’onde ionosphérique. La couche D ne renvoie pas les ondes, elle les affaiblit. La mer conduit bien et favorise l’onde de sol.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "In LF and MF the ground wave follows the curvature of the Earth and goes beyond the horizon. By day, the D layer absorbs the wave rising towards the ionosphere: there is therefore practically no sky wave. The D layer does not return waves, it weakens them. The sea is a good conductor and helps the ground wave.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C05",
+      "concept_title": "L’ADF en approche : tolérance et panne",
+      "level": 1,
+      "question": "Pour une approche NDB dont la route finale est de 134° vers la balise, entre quels QDM l’avion est-il considéré comme établi selon le Doc 8168 ?",
+      "question_en": "For an NDB approach with a final track of 134° to the beacon, between which QDMs is the aircraft considered established according to Doc 8168?",
+      "options": [
+        "129° et 139°",
+        "131,5° et 136,5°",
+        "132° et 136°",
+        "124° et 144°"
+      ],
+      "options_en": [
+        "129° and 139°",
+        "131.5° and 136.5°",
+        "132° and 136°",
+        "124° and 144°"
+      ],
+      "correct_answer": "129° et 139°",
+      "explanation": "Avec un NDB, l’avion est réputé établi à ± 5° au plus du relèvement voulu : de 129° à 139°. Un écart de 10° (124° à 144°) est trop large : c’est la pleine échelle habituelle d’un VOR. Un écart de 2° est la précision d’un relèvement VDF de classe A, et 2,5° revient à compter 5° pour la largeur totale.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "With an NDB, the aircraft is considered established within ± 5° of the required bearing: from 129° to 139°. A margin of 10° (124° to 144°) is too wide: it is the usual full scale of a VOR. A margin of 2° is the accuracy of a class A VDF bearing, and 2.5° amounts to counting 5° as the total width.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.05",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume I, partie II, section 5, chapitre 3, 3.3.4"
+    },
+    {
+      "concept_id": "ATPL_062_104_C05",
+      "concept_title": "L’ADF en approche : tolérance et panne",
+      "level": 1,
+      "question": "Pendant une approche, le NDB utilisé cesse d’émettre. Que constate le pilote sur un ADF classique ?",
+      "question_en": "During an approach, the NDB in use stops transmitting. What does the pilot observe on a conventional ADF?",
+      "options": [
+        "Un drapeau rouge apparaît et l’indicatif continue",
+        "L’aiguille peut rester en place et l’indicatif disparaît",
+        "L’aiguille peut rester en place et l’indicatif continue",
+        "Un drapeau rouge apparaît et l’indicatif disparaît"
+      ],
+      "options_en": [
+        "A red flag appears and the identifier continues",
+        "The needle may stay in place and the identifier disappears",
+        "The needle may stay in place and the identifier continues",
+        "A red flag appears and the identifier disappears"
+      ],
+      "correct_answer": "L’aiguille peut rester en place et l’indicatif disparaît",
+      "explanation": "L’ADF n’a pas d’avertissement de panne du NDB : l’aiguille peut garder sa position, ce qui est trompeur. L’indicatif est émis par la balise : il s’arrête avec elle. C’est pourquoi on l’écoute pendant toute l’approche. Le drapeau rouge est celui d’un VOR ou d’un ILS.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The ADF has no warning of NDB failure: the needle may keep its position, which is misleading. The identifier is transmitted by the beacon: it stops with it. This is why it is monitored throughout the approach. The red flag belongs to a VOR or an ILS.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 2,
+      "question": "Un avion vole au large. Il relève un NDB situé loin à l’intérieur des terres, dont l’onde franchit la côte en oblique. Si le relèvement est tracé sans correction, la position obtenue est :",
+      "question_en": "An aircraft is flying offshore. It takes a bearing on an NDB far inland, whose wave crosses the coast at an oblique angle. If the bearing is plotted without correction, the position obtained is:",
+      "options": [
+        "trop loin de la côte, car l’onde ralentit au-dessus de l’eau",
+        "trop près de la côte, car l’onde ralentit au-dessus de l’eau",
+        "trop près de la côte, car l’onde accélère au-dessus de l’eau",
+        "trop loin de la côte, car l’onde accélère au-dessus de l’eau"
+      ],
+      "options_en": [
+        "too far from the coast, because the wave slows down over water",
+        "too close to the coast, because the wave slows down over water",
+        "too close to the coast, because the wave speeds up over water",
+        "too far from the coast, because the wave speeds up over water"
+      ],
+      "correct_answer": "trop près de la côte, car l’onde accélère au-dessus de l’eau",
+      "explanation": "L’onde de sol va plus vite sur l’eau que sur la terre. En franchissant la côte en oblique, elle tourne et sa direction se rapproche de celle du rivage. Le relèvement mesuré, reporté depuis la balise, passe donc entre l’avion et la côte. Si l’onde ralentissait sur l’eau, elle s’écarterait au contraire du rivage. L’erreur serait nulle à 90° de la côte.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The ground wave travels faster over water than over land. When crossing the coast obliquely it turns, and its direction moves closer to that of the shore. The measured bearing, plotted from the beacon, therefore passes between the aircraft and the coast. If the wave slowed down over water, it would instead bend away from the shore. The error would be zero at 90° to the coast.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 1,
+      "question": "Au crépuscule, en plaine et par ciel clair, l’aiguille d’un ADF réglé sur un NDB éloigné oscille et l’indicatif devient tantôt fort, tantôt faible. Quelle en est la cause ?",
+      "question_en": "At dusk, over a plain and in clear sky, the needle of an ADF tuned to a distant NDB wanders and the identifier is sometimes loud, sometimes faint. What is the cause?",
+      "options": [
+        "La diffraction de l’onde de sol par les arêtes montagneuses",
+        "L’interférence entre l’onde directe et l’onde réfléchie par le relief",
+        "La réfraction de l’onde de sol lors du franchissement de la côte",
+        "L’interférence entre l’onde de sol et l’onde ionosphérique"
+      ],
+      "options_en": [
+        "Diffraction of the ground wave by mountain ridges",
+        "Interference between the space wave and the wave reflected by high ground",
+        "Refraction of the ground wave as it crosses the coast",
+        "Interference between the ground wave and the sky wave"
+      ],
+      "correct_answer": "L’interférence entre l’onde de sol et l’onde ionosphérique",
+      "explanation": "C’est l’effet de nuit ou de crépuscule : la couche D s’efface, l’onde ionosphérique revient au sol et se mêle à l’onde de sol avec une phase et une polarisation différentes. En plaine, il n’y a ni relief pour réfléchir ou diffracter l’onde, ni côte pour la réfracter ; ces causes ne dépendraient d’ailleurs pas de l’heure.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "This is night or twilight effect: the D layer fades, the sky wave returns to the ground and mixes with the ground wave with a different phase and polarisation. Over a plain there is neither high ground to reflect or diffract the wave, nor a coast to refract it; nor would these causes depend on the time of day.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 2,
+      "question": "La nuit, dans la portée publiée d’un NDB, un pilote entend deux indicatifs superposés et voit l’aiguille hésiter entre deux directions. Quelle est l’explication la plus probable ?",
+      "question_en": "At night, within the published range of an NDB, a pilot hears two identifiers superimposed and sees the needle hesitate between two directions. What is the most likely explanation?",
+      "options": [
+        "Un écho du même NDB, reçu après réflexion sur la couche D",
+        "Un second émetteur de secours du même NDB, reçu par onde de sol",
+        "Un NDB lointain de même fréquence, reçu par onde ionosphérique",
+        "Un NDB lointain de même fréquence, reçu par onde directe"
+      ],
+      "options_en": [
+        "An echo of the same NDB, received after reflection from the D layer",
+        "A second standby transmitter of the same NDB, received by ground wave",
+        "A distant NDB on the same frequency, received by sky wave",
+        "A distant NDB on the same frequency, received by space wave"
+      ],
+      "correct_answer": "Un NDB lointain de même fréquence, reçu par onde ionosphérique",
+      "explanation": "Deux indicatifs signifient deux stations. La nuit, l’onde ionosphérique d’un NDB éloigné sur la même fréquence peut arriver jusqu’à l’avion. Une onde directe ne dépasse pas l’horizon. Un émetteur de secours ou un écho porterait le même indicatif et, la nuit, la couche D a disparu.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "Two identifiers mean two stations. At night, the sky wave of a distant NDB on the same frequency can reach the aircraft. A space wave does not go beyond the horizon. A standby transmitter or an echo would carry the same identifier and, at night, the D layer has disappeared.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.04.03",
+        "062.02.02.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.04.03, 062.02.02.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 2,
+      "question": "De jour, un avion vole plus bas que les crêtes voisines et l’aiguille de son ADF fluctue. Aucun orage n’est présent. Que peut faire le pilote pour améliorer l’indication, et pourquoi ?",
+      "question_en": "By day, an aircraft flies lower than the nearby ridges and its ADF needle fluctuates. There is no thunderstorm. What can the pilot do to improve the indication, and why?",
+      "options": [
+        "Monter : l’onde est réfractée par la couche E de l’ionosphère",
+        "Monter : l’onde est diffractée et réfléchie par le relief",
+        "Descendre : l’onde est diffractée et réfléchie par le relief",
+        "Descendre : l’onde est réfractée par la couche E de l’ionosphère"
+      ],
+      "options_en": [
+        "Climb: the wave is refracted by the E layer of the ionosphere",
+        "Climb: the wave is diffracted and reflected by the high ground",
+        "Descend: the wave is diffracted and reflected by the high ground",
+        "Descend: the wave is refracted by the E layer of the ionosphere"
+      ],
+      "correct_answer": "Monter : l’onde est diffractée et réfléchie par le relief",
+      "explanation": "C’est l’effet de montagne : l’onde contourne les arêtes et rebondit sur les pentes, si bien que plusieurs ondes arrivent de directions différentes. L’effet diminue avec la hauteur, donc on monte. Descendre l’aggraverait. Le retour ionosphérique est un phénomène de nuit, car la couche D absorbe l’onde pendant le jour.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "This is mountain effect: the wave bends around ridges and bounces off slopes, so several waves arrive from different directions. The effect decreases with height, so climb. Descending would make it worse. The sky wave return is a night phenomenon, because the D layer absorbs the wave by day.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 1,
+      "question": "Un cumulonimbus actif se trouve à gauche de la route, le NDB est droit devant. Que peut faire l’aiguille de l’ADF ?",
+      "question_en": "An active cumulonimbus lies to the left of track, the NDB is straight ahead. What may the ADF needle do?",
+      "options": [
+        "Se placer à 180°, comme après la verticale",
+        "Dévier vers la gauche, en direction du nuage",
+        "Rester droit devant, avec un drapeau visible",
+        "Dévier vers la droite, à l’opposé du nuage"
+      ],
+      "options_en": [
+        "Move to 180°, as after station passage",
+        "Swing to the left, towards the cloud",
+        "Stay straight ahead, with a flag visible",
+        "Swing to the right, away from the cloud"
+      ],
+      "correct_answer": "Dévier vers la gauche, en direction du nuage",
+      "explanation": "Les décharges d’un cumulonimbus rayonnent une énergie forte dans les bandes LF et MF. L’ADF la traite comme un signal et l’aiguille peut se tourner vers le nuage, ici à gauche. Elle n’est pas repoussée. L’ADF n’a pas de drapeau pour signaler ce brouillage, et le basculement vers 180° ne se produit qu’après le passage de la station.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "The discharges of a cumulonimbus radiate strong energy in the LF and MF bands. The ADF treats it as a signal and the needle may turn towards the cloud, here to the left. It is not pushed away. The ADF has no flag to signal this interference, and the swing to 180° occurs only after passing the station.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_104_C06",
+      "concept_title": "Les erreurs de l’ADF",
+      "level": 2,
+      "question": "Pendant un virage à 25° d’inclinaison, le relèvement ADF s’écarte de plusieurs degrés de la valeur attendue ; l’écart disparaît en ligne droite. Quelle est la cause, et que faire ?",
+      "question_en": "During a turn with 25° of bank, the ADF bearing differs by several degrees from the expected value; the difference disappears in straight flight. What is the cause, and what should be done?",
+      "options": [
+        "L’erreur d’inclinaison ; lire l’aiguille ailes horizontales",
+        "L’erreur d’inclinaison ; ajouter 25° au relèvement affiché",
+        "L’effet de montagne ; ajouter 25° au relèvement affiché",
+        "L’effet de montagne ; lire l’aiguille ailes horizontales"
+      ],
+      "options_en": [
+        "Dip error; read the needle with wings level",
+        "Dip error; add 25° to the bearing displayed",
+        "Mountain effect; add 25° to the bearing displayed",
+        "Mountain effect; read the needle with wings level"
+      ],
+      "correct_answer": "L’erreur d’inclinaison ; lire l’aiguille ailes horizontales",
+      "explanation": "En virage, l’antenne s’incline avec l’avion et ne reçoit plus l’onde comme en palier : c’est l’erreur d’inclinaison (dip error). Elle varie avec la direction de la station, donc aucune correction fixe ne convient : on attend les ailes horizontales. L’effet de montagne dépend du relief et de la hauteur, pas de l’inclinaison.\n\n![Vue de dessus d’un avion et d’un NDB, avec le cap, le gisement, le QDM et le QDR.](/illustrations/pro-062-104.svg)",
+      "explanation_en": "In a turn, the antenna banks with the aircraft and no longer receives the wave as in level flight: this is dip error. It varies with the direction of the station, so no fixed correction works: wait for wings level. Mountain effect depends on terrain and height, not on bank.\n\n![Top view of an aircraft and an NDB, with heading, relative bearing, QDM and QDR.](/illustrations/en/pro-062-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-104-f1.svg",
+      "alt": "Annexe : indicateur ADF à cadran fixe",
+      "alt_en": "Appendix: fixed-card ADF indicator",
+      "kind": "rbi",
+      "params": {
+        "rb": 130
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-104-f2.svg",
+      "alt": "Annexe : indicateur ADF à cadran mobile",
+      "alt_en": "Appendix: moving-card ADF indicator",
+      "kind": "rmi",
+      "params": {
+        "hdg": 90,
+        "adf": 150
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-104-f3.svg",
+      "alt": "Annexe : indicateur ADF à cadran fixe",
+      "alt_en": "Appendix: fixed-card ADF indicator",
+      "kind": "rbi",
+      "params": {
+        "rb": 17
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-104-f4.svg",
+      "alt": "Annexe : indicateur RMI",
+      "alt_en": "Appendix: RMI",
+      "kind": "rmi",
+      "params": {
+        "hdg": 0,
+        "adf": 70
+      }
+    },
+    {
+      "src": "/illustrations/pro-062-104-f5.svg",
+      "alt": "Le même relèvement lu sur un cadran fixe et sur un RMI",
+      "alt_en": "The same bearing read on a fixed card and on an RMI",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "rbi",
+            "params": {
+              "rb": 100
+            },
+            "caption": "Cadran fixe, avion au cap 320° : gisement 100°",
+            "caption_en": "Fixed card, aircraft heading 320°: relative bearing 100°"
+          },
+          {
+            "kind": "rmi",
+            "params": {
+              "hdg": 320,
+              "adf": 60
+            },
+            "caption": "RMI au même instant : QDM 060°, QDR 240°",
+            "caption_en": "RMI at the same instant: QDM 060°, QDR 240°"
+          }
+        ]
+      }
+    }
+  ]
+}

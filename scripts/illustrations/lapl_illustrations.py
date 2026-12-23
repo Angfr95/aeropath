@@ -13,8 +13,10 @@ def main():
         original=meta['derived_from'];source_name=sources[original]['metadata']['illustration']['src'].rsplit('/',1)[1]
         target=meta['illustration']['src'].rsplit('/',1)[1]
         for directory in [assets, assets / 'en']:
-            source=(directory/source_name).read_text(encoding='utf-8')
-            (directory/target).write_text(source.replace(original,meta['module_id']).replace('AEROPATH / PPL /','AEROPATH / LAPL /'),encoding='utf-8')
+            drawing=(directory/source_name).read_text(encoding='utf-8')
+            for name in [str,lambda module:module.replace('_',' ')]:  # The chapter code is written with or without underscores.
+                drawing=drawing.replace(name(original),name(meta['module_id']))
+            (directory/target).write_text(drawing.replace('AEROPATH / PPL /','AEROPATH / LAPL /'),encoding='utf-8')
 
 
 if __name__ == '__main__':

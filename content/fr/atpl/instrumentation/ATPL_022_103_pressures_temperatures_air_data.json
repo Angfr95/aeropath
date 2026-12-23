@@ -1,0 +1,873 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_103",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Pressions, températures et centrale aérodynamique (ADC)",
+    "chapter_title_en": "Pressures, temperatures and the air-data computer (ADC)",
+    "learning_objective": "Prévoir l’effet d’une erreur ou d’une panne des prises de pression, des sondes de température ou de la centrale aérodynamique, et convertir une TAT en SAT.",
+    "learning_objective_en": "Predict the effect of an error or a failure of the pressure sources, temperature probes or air-data computer, and convert TAT to SAT.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 3,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-103.svg",
+      "alt": "Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes",
+      "alt_en": "Measurement chain: probes, air-data computer, displays and systems",
+      "title": "Des sondes aux écrans",
+      "title_en": "From probes to displays",
+      "subtitle": "Une mesure, un calcul, plusieurs utilisateurs",
+      "subtitle_en": "One measurement, one computation, several users"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_103_C01",
+      "title": "Trois pressions, deux prises",
+      "title_en": "Three pressures, two sources",
+      "content": "![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)\n\nL’altitude, la vitesse et le taux de montée viennent tous de mesures de pression. Comprendre ce que chaque prise capte permet de prévoir ce que fera chaque instrument en panne.\n\n### Les définitions\n- **Pression statique** (Ps) : pression de l’air ambiant au niveau de vol, sans aucun effet du mouvement. Elle baisse quand on monte.\n- **Pression dynamique** (q) : supplément de pression dû au mouvement de l’avion dans l’air. À basse vitesse, q = ½ × masse volumique × vitesse propre au carré.\n- **Pression totale** (Pt) : pression de l’air freiné jusqu’à l’arrêt devant une ouverture.\n\nLa relation à savoir : **Pt = Ps + q**, donc **q = Pt − Ps**. Aucune prise ne mesure directement la pression dynamique : on l’obtient par différence.\n\n### Les capteurs\n- **Prise statique** : petits trous affleurants, percés perpendiculairement à la peau de l’avion, là où l’écoulement glisse parallèlement à la surface. Ils captent Ps et rien de la vitesse.\n- **Tube de Pitot** : tube ouvert vers l’avant, face au vent relatif. L’air s’y arrête : on capte Pt. Un trou de drainage évacue l’eau, une résistance le réchauffe.\n- **Sonde combinée** (Pitot et statique) : l’orifice avant capte Pt ; des trous percés sur les côtés du tube, parallèles à l’écoulement, captent Ps dans une seconde chambre.\n\n### Exemple\nUn avion en palier capte Pt = 560 hPa et Ps = 500 hPa : q = 60 hPa. S’il accélère en palier jusqu’à q = 90 hPa, Ps reste à 500 hPa et Pt passe à 590 hPa. Piège : en palier, c’est la pression totale qui varie avec la vitesse, pas la pression statique.\n\n**À retenir**\n\n- Pt = Ps + q ; le tube de Pitot capte Pt, pas q.\n- L’altitude vient de Ps seule, la vitesse de l’écart Pt − Ps.",
+      "content_en": "![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)\n\nAltitude, airspeed and rate of climb all come from pressure measurements. Knowing what each source senses lets you predict what each instrument will do when something fails.\n\n### Definitions\n- **Static pressure** (Ps): pressure of the ambient air at the flight level, free of any effect of motion. It falls as you climb.\n- **Dynamic pressure** (q): extra pressure due to the movement of the aeroplane through the air. At low speed, q = ½ × density × true airspeed squared.\n- **Total pressure** (Pt): pressure of the air brought to rest in front of an opening.\n\nThe relationship to know: **Pt = Ps + q**, so **q = Pt − Ps**. No source measures dynamic pressure directly: it is obtained by difference.\n\n### The sensors\n- **Static port**: small flush holes drilled at right angles to the aircraft skin, where the airflow slides parallel to the surface. They sense Ps and nothing of the speed.\n- **Pitot tube**: a tube open at the front, facing the relative wind. The air comes to rest in it: Pt is sensed. A drain hole removes water and a heating element warms the tube.\n- **Combined probe** (pitot and static): the front opening senses Pt; holes in the sides of the tube, parallel to the airflow, sense Ps in a second chamber.\n\n### Example\nAn aeroplane in level flight senses Pt = 560 hPa and Ps = 500 hPa: q = 60 hPa. If it accelerates in level flight until q = 90 hPa, Ps stays at 500 hPa and Pt becomes 590 hPa. Trap: in level flight it is total pressure that varies with speed, not static pressure.\n\n**Key points**\n\n- Pt = Ps + q; the pitot tube senses Pt, not q.\n- Altitude comes from Ps alone, airspeed from the difference Pt − Ps.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.01.01.01",
+        "022.02.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.01.01, 022.02.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_022_103_C02",
+      "title": "Erreurs des prises et prise statique de secours",
+      "title_en": "Source errors and the alternate static source",
+      "content": "Un avion perturbe l’air dont il mesure la pression. Il faut savoir quand l’indication est fausse, et dans quel sens.\n\n### Où placer les prises\nLes prises statiques sont sur les flancs du fuselage, en un point trouvé par essais en vol où la pression locale est proche de la pression ambiante ; sur certains avions, elles sont sur la sonde combinée. Le tube de Pitot est sous l’aile, à l’avant du fuselage ou sur la dérive : hors de la couche limite, du souffle d’hélice et des sillages.\n\n### Trois familles d’erreurs\n- **Erreur de position** : la pression captée diffère de la vraie, car l’écoulement est modifié autour de l’avion. Elle vient surtout de la prise statique et varie avec la vitesse, l’incidence, les volets et le train. On la réduit par le choix de l’emplacement, puis on la corrige par un tableau du manuel de vol ou par calculateur.\n- **Erreur d’instrument** : tolérances de fabrication, frottements, élasticité des capsules. On la réduit par l’étalonnage.\n- **Erreur d’écoulement oblique** : en forte incidence ou en dérapage, l’air n’arrive plus dans l’axe. Un tube de Pitot tolère une dizaine de degrés environ ; la prise statique est plus sensible. L’**erreur due aux manœuvres** en est la forme passagère : l’incidence, le dérapage, les volets ou le train changent, et la pression locale aussi, pendant quelques secondes.\n\nContre le dérapage, on place **une prise de chaque côté, reliées entre elles**. Un côté subit une surpression, l’autre une dépression : dans le circuit commun, les deux écarts se compensent en grande partie.\n\n### La prise statique de secours\nElle remplace la prise normale bouchée ou givrée. Sur un avion **non pressurisé**, elle s’ouvre dans la cabine. L’air qui s’écoule autour du fuselage aspire celui de la cabine : la pression y est un peu **plus faible** que dehors. Donc :\n- l’altimètre surindique ;\n- l’anémomètre surindique, car Pt − Ps augmente ;\n- le variomètre montre une montée brève, puis revient à zéro.\n\nExemple : cabine à 2 hPa au-dessous de la pression extérieure, 30 ft par hPa. L’altimètre lit 60 ft de trop. Pour être réellement à 5 000 ft, il faut voler à 5 060 ft indiqués, et garder une vitesse indiquée un peu plus forte que d’habitude. Le manuel de vol donne les corrections.\n\nSur un avion **pressurisé**, la cabine est à une pression bien plus forte que l’extérieur : la prise de secours est donc placée hors de la partie pressurisée.\n\n**À retenir**\n\n- L’erreur de position vient surtout de la prise statique et dépend de la configuration.\n- Deux prises statiques reliées entre elles compensent le dérapage.\n- Prise de secours en cabine non pressurisée : altimètre et anémomètre surindiquent.",
+      "content_en": "An aeroplane disturbs the very air whose pressure it measures. You must know when the indication is wrong, and in which direction.\n\n### Where to put the sources\nStatic ports are on the sides of the fuselage, at a point found by flight testing where local pressure is close to ambient pressure; on some aeroplanes they are on the combined probe. The pitot tube is under the wing, on the forward fuselage or on the fin: clear of the boundary layer, the propeller slipstream and wakes.\n\n### Three families of errors\n- **Position error**: the sensed pressure differs from the true one because the airflow is altered around the aeroplane. It comes mainly from the static source and varies with speed, angle of attack, flaps and landing gear. It is reduced by the choice of location, then corrected with a flight manual table or by a computer.\n- **Instrument error**: manufacturing tolerances, friction, elasticity of the capsules. It is reduced by calibration.\n- **Oblique flow error**: at high angle of attack or in a sideslip, the air no longer arrives along the axis. A pitot tube tolerates about ten degrees; the static port is more sensitive. The **manoeuvre-induced error** is its temporary form: angle of attack, sideslip, flaps or gear change, and so does the local pressure, for a few seconds.\n\nAgainst sideslip, **one port is fitted on each side and the two are connected**. One side undergoes an increase in pressure, the other a decrease: in the common line, the two differences largely cancel out.\n\n### The alternate static source\nIt replaces a normal port that is blocked or iced. In an **unpressurised** aeroplane, it opens into the cabin. The air flowing around the fuselage draws air out of the cabin: the pressure there is slightly **lower** than outside. Therefore:\n- the altimeter over-reads;\n- the airspeed indicator over-reads, because Pt − Ps increases;\n- the vertical speed indicator shows a brief climb, then returns to zero.\n\nExample: cabin 2 hPa below outside pressure, 30 ft per hPa. The altimeter reads 60 ft too high. To be actually at 5,000 ft, you must fly at 5,060 ft indicated, and keep an indicated airspeed slightly higher than usual. The flight manual gives the corrections.\n\nIn a **pressurised** aeroplane, the cabin is at a much higher pressure than the outside: the alternate source is therefore placed outside the pressurised area.\n\n**Key points**\n\n- Position error comes mainly from the static source and depends on configuration.\n- Two interconnected static ports compensate for sideslip.\n- Alternate source in an unpressurised cabin: altimeter and airspeed indicator over-read.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.01.02.02",
+        "022.02.01.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.02, 022.02.01.02.06"
+    },
+    {
+      "concept_id": "ATPL_022_103_C03",
+      "title": "Le circuit : sorties, réchauffage, redondance",
+      "title_en": "The system: outputs, heating, redundancy",
+      "content": "Savoir qui est alimenté par quoi, c’est savoir quels instruments tombent ensemble.\n\n### Qui reçoit quoi\n\n| Utilisateur | Pression totale | Pression statique |\n|---|---|---|\n| Anémomètre | oui | oui |\n| Machmètre | oui | oui |\n| Altimètre | non | oui |\n| Variomètre | non | oui |\n| Centrale aérodynamique | oui | oui |\n\nLe **machmètre** indique le rapport entre la vitesse propre et la vitesse du son. Un Pitot givré trompe donc l’anémomètre et le machmètre ; une prise statique bouchée trompe les quatre instruments.\n\n### Le réchauffage\nDes résistances empêchent la **glace** et l’humidité de boucher le tube de Pitot, et souvent les prises statiques. Au sol, sans air pour le refroidir, un tube chauffé peut surchauffer : on limite la durée, ou le système réduit seul la puissance. En transport commercial, un avion exploité en IFR doit avoir un moyen d’éviter les pannes d’anémomètre dues au givre, et une alarme de panne de ce moyen sur les avions récents ou lourds.\n\n### Redondance d’un avion de transport\n- Trois ensembles séparés : commandant, copilote, secours. Chacun a son tube de Pitot et ses prises statiques.\n- Dans chaque ensemble, les prises gauche et droite sont **reliées**.\n- Entre ensembles, les circuits restent **séparés** : une fuite ou un bouchon n’atteint qu’un côté. Un sélecteur permet, en panne, de passer sur une autre source.\n- En IFR ou de nuit, le règlement impose **deux circuits statiques indépendants**. Exception : un avion à hélices de 5 700 kg au plus peut avoir un seul circuit et une prise statique de secours.\n\n### Les modules près des sondes\nSur un avion moderne, un **module de données aérodynamiques** (ADM) est monté tout près de chaque sonde. Son capteur à semi-conducteur transforme la pression en signal numérique, envoyé par câble aux calculateurs. Les tuyauteries deviennent très courtes : moins de masse, de retard, de fuites et d’eau piégée. La sonde, elle, garde son erreur de position et son besoin de réchauffage.\n\n**À retenir**\n\n- Pitot bouché : vitesse et Mach. Statique bouchée : tout.\n- Gauche et droite reliées dans un circuit ; circuits séparés entre eux.\n- L’ADM numérise la pression près de la sonde ; il ne supprime pas la sonde.",
+      "content_en": "Knowing what feeds what means knowing which instruments fail together.\n\n### Who receives what\n\n| User | Total pressure | Static pressure |\n|---|---|---|\n| Airspeed indicator | yes | yes |\n| Machmeter | yes | yes |\n| Altimeter | no | yes |\n| Vertical speed indicator | no | yes |\n| Air-data computer | yes | yes |\n\nThe **Machmeter** shows the ratio of true airspeed to the speed of sound. An iced pitot tube therefore misleads the airspeed indicator and the Machmeter; a blocked static port misleads all four instruments.\n\n### Heating\nHeating elements prevent **ice** and moisture from blocking the pitot tube, and often the static ports. On the ground, with no airflow to cool it, a heated tube may overheat: its use is kept short, or the system reduces power by itself. In commercial air transport, an aeroplane operated under IFR must have a means of preventing airspeed failures due to icing, and a warning that this means has failed on recent or heavy aeroplanes.\n\n### Redundancy in a transport aeroplane\n- Three separate sets: captain, co-pilot, standby. Each has its own pitot tube and static ports.\n- Within each set, the left and right ports are **interconnected**.\n- Between sets, the lines stay **separate**: a leak or a blockage affects one side only. After a failure, a selector allows a change to another source.\n- Under IFR or at night, the regulation requires **two independent static pressure systems**. Exception: a propeller-driven aeroplane of 5,700 kg or less may have a single system and an alternate static source.\n\n### Modules near the probes\nOn a modern aeroplane, an **air data module** (ADM) is mounted very close to each probe. Its solid-state sensor turns pressure into a digital signal, sent by wire to the computers. Pneumatic lines become very short: less weight, lag, leakage and trapped water. The probe itself keeps its position error and its need for heating.\n\n**Key points**\n\n- Pitot blocked: airspeed and Mach. Static blocked: everything.\n- Left and right connected within a system; systems separate from each other.\n- The ADM digitises pressure near the probe; it does not replace the probe.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.01.02.03",
+        "022.02.01.02.04",
+        "022.02.01.02.05",
+        "022.02.01.02.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.03, 022.02.01.02.04, 022.02.01.02.05, 022.02.01.02.07"
+    },
+    {
+      "concept_id": "ATPL_022_103_C04",
+      "title": "Température : OAT, SAT, TAT",
+      "title_en": "Temperature: OAT, SAT, TAT",
+      "content": "La température sert à calculer la vitesse propre, à choisir la poussée et à prévoir le givrage. Mais une sonde qui avance vite ne lit pas la température de l’air.\n\n### Les définitions\n- **OAT** (température extérieure) : température de l’air ambiant.\n- **SAT** (température statique) : température de l’air non perturbé. C’est la même grandeur que l’OAT.\n- **TAT** (température totale) : température de l’air freiné jusqu’à l’arrêt, donc échauffé par compression.\n- **Échauffement cinétique** (ram rise) : l’écart TAT − SAT. Il croît avec le carré du nombre de Mach, et disparaît à l’arrêt.\n\n### Convertir la TAT en SAT\nAvec des températures en **kelvins** (°C + 273) :\n\nSAT = TAT ÷ (1 + 0,2 × k × M²)\n\nLe **facteur de récupération** k dit quelle part de l’échauffement la sonde capte vraiment ; il vaut presque 1 sur une bonne sonde.\n\nExemple : M 0,78, TAT −20 °C, k = 1. TAT = 253 K ; 1 + 0,2 × 0,6084 = 1,1217 ; SAT = 253 ÷ 1,1217 = 225,6 K, soit environ −47 °C. L’échauffement est de 27 °C. Pièges : calculer en degrés Celsius, oublier le carré, multiplier au lieu de diviser.\n\n### Pourquoi afficher la TAT\nC’est la grandeur qu’une sonde peut mesurer en vol rapide : l’air s’arrête forcément sur elle. C’est donc la TAT qui **entre** dans la centrale aérodynamique, laquelle en déduit la SAT. Elle intéresse aussi le pilote : c’est la température que rencontrent l’entrée d’air et le bord d’attaque, utile pour la poussée et l’antigivrage.\n\n### Les sondes\n- **Lecture directe**, sur avion léger : thermomètre à lame bimétallique dont la tige traverse le pare-brise ou la paroi, à l’abri du soleil.\n- **Lecture à distance** : sonde à résistance électrique, sous l’aile ou à l’avant du fuselage, hors de la couche limite et loin des gaz chauds.\n\nL’**erreur de position** vient d’un emplacement où l’air n’est pas représentatif : soleil, chaleur du moteur, couche limite. L’**erreur d’instrument** vient des tolérances de fabrication.\n\n### Le réchauffage de la sonde\nIl évite que la glace bouche ou recouvre la sonde. Sans compensation automatique, il fait lire une température **trop forte**, surtout à faible vitesse, quand peu d’air emporte la chaleur. La SAT calculée est alors trop forte, donc la vitesse propre aussi. Le nombre de Mach, calculé avec les seules pressions, reste juste.\n\n**À retenir**\n\n- SAT = OAT ; TAT = SAT + échauffement cinétique.\n- Conversion en kelvins, avec M au carré.\n- La sonde mesure la TAT, la centrale calcule la SAT.\n\n![Échauffement cinétique en fonction du nombre de Mach](/illustrations/pro-022-103-f1.svg)",
+      "content_en": "Temperature is used to calculate true airspeed, choose thrust and anticipate icing. But a probe moving fast does not read the temperature of the air.\n\n### Definitions\n- **OAT** (outside air temperature): temperature of the ambient air.\n- **SAT** (static air temperature): temperature of the undisturbed air. It is the same quantity as OAT.\n- **TAT** (total air temperature): temperature of air brought to rest, and therefore warmed by compression.\n- **Ram rise**: the difference TAT − SAT. It grows with the square of the Mach number, and disappears at rest.\n\n### Converting TAT to SAT\nWith temperatures in **kelvins** (°C + 273):\n\nSAT = TAT ÷ (1 + 0.2 × k × M²)\n\nThe **recovery factor** k tells how much of the ram rise the probe really senses; it is almost 1 for a good probe.\n\nExample: M 0.78, TAT −20 °C, k = 1. TAT = 253 K; 1 + 0.2 × 0.6084 = 1.1217; SAT = 253 ÷ 1.1217 = 225.6 K, that is about −47 °C. The ram rise is 27 °C. Traps: calculating in degrees Celsius, forgetting the square, multiplying instead of dividing.\n\n### Why TAT is displayed\nIt is the quantity a probe can measure in fast flight: the air inevitably comes to rest on it. TAT is therefore the **input** to the air-data computer, which derives SAT from it. It also matters to the pilot: it is the temperature met by the engine intake and the leading edge, useful for thrust and anti-icing.\n\n### The probes\n- **Direct reading**, on light aeroplanes: bimetallic thermometer whose stem passes through the windscreen or the skin, shielded from the sun.\n- **Remote reading**: electrical resistance probe, under the wing or on the forward fuselage, clear of the boundary layer and far from hot gases.\n\n**Position error** comes from a location where the air is not representative: sun, engine heat, boundary layer. **Instrument error** comes from manufacturing tolerances.\n\n### Probe heating\nIt prevents ice from blocking or covering the probe. Without automatic compensation, it makes the reading **too high**, especially at low speed, when little air carries the heat away. The computed SAT is then too high, and so is the true airspeed. The Mach number, computed from pressures alone, remains correct.\n\n**Key points**\n\n- SAT = OAT; TAT = SAT + ram rise.\n- Convert in kelvins, with M squared.\n- The probe measures TAT, the computer calculates SAT.\n\n![Ram rise as a function of Mach number](/illustrations/en/pro-022-103-f1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.02.01.01",
+        "022.02.02.01.02",
+        "022.02.02.01.03",
+        "022.02.02.02.01",
+        "022.02.02.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.02.01.01, 022.02.02.01.02, 022.02.02.01.03, 022.02.02.02.01, 022.02.02.02.02"
+    },
+    {
+      "concept_id": "ATPL_022_103_C05",
+      "title": "La centrale aérodynamique (ADC)",
+      "title_en": "The air-data computer (ADC)",
+      "content": "Au lieu de donner à chaque instrument son mécanisme, un calculateur mesure une fois, corrige, puis distribue. C’est la **centrale aérodynamique** (ADC, air-data computer).\n\n### Entrées, calcul, sorties\n- **Entrées** : pression statique, pression totale, température mesurée (TAT), incidence, position des volets, position du train, et données de l’avion gardées en mémoire.\n- **Sorties** : vitesse indiquée, vitesse propre, SAT, TAT, nombre de Mach, incidence, altitude, vitesse verticale, repère mobile de vitesse maximale (VMO/MMO).\n\nDes capteurs changent les pressions en signaux électriques. L’altitude vient de Ps, la vitesse verticale de la variation de Ps, la vitesse indiquée de Pt − Ps, le nombre de Mach du rapport de Pt − Ps à Ps.\n\n### Quatre erreurs, quatre corrections\n\n| Erreur | Ce que la centrale utilise |\n|---|---|\n| Position | loi en mémoire, selon Mach, incidence, volets, train |\n| Instrument | étalonnage de ses propres capteurs |\n| Compressibilité | pressions et nombre de Mach |\n| Densité | pression statique et température statique |\n\nL’**erreur de compressibilité** vient de l’air comprimé dans le tube à grande vitesse. L’**erreur de densité** vient de l’air moins dense qu’au niveau de la mer. Une fois les quatre corrigées, on obtient la **vitesse propre** (Vp, TAS).\n\nEn pratique, la centrale calcule Vp = Mach × vitesse du son, et la vitesse du son dépend seulement de la SAT : environ 39 × √SAT, en nœuds, avec la SAT en kelvins. Exemple : M 0,70 et SAT −48 °C (225 K, racine 15) donnent 0,70 × 39 × 15 ≈ 410 kt.\n\n### Qui se sert de ces données\nÉcrans de vol, pilote automatique et directeur de vol, automanette, système de gestion du vol, transpondeur (altitude transmise), pressurisation, avertisseurs de survitesse et de proximité du sol, enregistreur. Le **radioaltimètre**, lui, mesure sa hauteur par ondes radio : il ne dépend pas de la centrale.\n\n**À retenir**\n\n- Pressions, température, incidence et configuration entrent ; vitesses, Mach, altitude et SAT sortent.\n- La position se corrige par une loi en mémoire ; la densité, par Ps et SAT.",
+      "content_en": "Instead of giving each instrument its own mechanism, one computer measures once, corrects, then distributes. This is the **air-data computer** (ADC).\n\n### Inputs, computation, outputs\n- **Inputs**: static pressure, total pressure, measured temperature (TAT), angle of attack, flap position, landing gear position, and stored aircraft data.\n- **Outputs**: indicated airspeed, true airspeed, SAT, TAT, Mach number, angle of attack, altitude, vertical speed, moving maximum speed pointer (VMO/MMO).\n\nSensors change pressures into electrical signals. Altitude comes from Ps, vertical speed from the change of Ps, indicated airspeed from Pt − Ps, Mach number from the ratio of Pt − Ps to Ps.\n\n### Four errors, four corrections\n\n| Error | What the computer uses |\n|---|---|\n| Position | stored law, depending on Mach, angle of attack, flaps, gear |\n| Instrument | calibration of its own sensors |\n| Compressibility | pressures and Mach number |\n| Density | static pressure and static temperature |\n\n**Compressibility error** comes from air being compressed in the tube at high speed. **Density error** comes from air being less dense than at sea level. Once all four are corrected, the result is **true airspeed** (TAS).\n\nIn practice, the computer calculates TAS = Mach × speed of sound, and the speed of sound depends only on SAT: about 39 × √SAT, in knots, with SAT in kelvins. Example: M 0.70 and SAT −48 °C (225 K, square root 15) give 0.70 × 39 × 15 ≈ 410 kt.\n\n### Who uses these data\nFlight displays, autopilot and flight director, autothrottle, flight management system, transponder (transmitted altitude), pressurisation, overspeed and ground proximity warnings, flight recorder. The **radio altimeter** measures its height by radio waves: it does not depend on the computer.\n\n**Key points**\n\n- Pressures, temperature, angle of attack and configuration go in; speeds, Mach, altitude and SAT come out.\n- Position error is corrected by a stored law; density error, by Ps and SAT.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.08.01.01",
+        "022.02.08.01.02",
+        "022.02.08.01.03",
+        "022.02.08.01.04",
+        "022.02.08.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.01, 022.02.08.01.02, 022.02.08.01.03, 022.02.08.01.04, 022.02.08.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_103_C06",
+      "title": "ADIRU, architecture et pannes",
+      "title_en": "ADIRU, architecture and failures",
+      "content": "Quand un écran perd ses données, le bon geste dépend de l’élément en panne. Le mauvais geste peut supprimer une source saine.\n\n### Deux architectures\n- **Instruments autonomes** : chaque boîtier contient sa capsule et son mécanisme, relié aux tuyauteries. La panne d’un mécanisme ne prive que d’**un** instrument.\n- **Chaîne à centrale** : sondes, puis calculateur, puis écrans. Tout est cohérent et corrigé, mais la panne d’une centrale prive d’un coup le côté concerné de la vitesse, de l’altitude, de la vitesse verticale et du Mach, ainsi que les systèmes qui s’en servent. L’attitude et le cap, issus d’autres capteurs, restent.\n\nC’est pourquoi un avion de transport a au moins deux centrales, un sélecteur de source et des **instruments de secours** indépendants.\n\nReconnaître la panne : si vitesse et altitude disparaissent ensemble d’un seul côté, l’autre côté et le secours restant d’accord entre eux, la centrale de ce côté est en cause. On sélectionne l’autre centrale. Les deux pilotes lisent alors la même source : la comparaison se fait avec le secours.\n\n### L’ADIRU\nUne **ADIRU** (air-data inertial reference unit) réunit dans un boîtier :\n- une partie **ADR** : la centrale aérodynamique ;\n- une partie **IR** : la référence inertielle, qui donne attitude, cap, position et vitesse sol à partir de gyromètres et d’accéléromètres.\n\nChaque partie a sa **commande séparée**. L’une peut tomber en panne et l’autre rester bonne : on coupe seulement la partie en défaut.\n\nLe piège est l’erreur de sélection. L’IR s’**aligne** au sol, avion immobile. Si on la coupe en vol par erreur, la navigation inertielle de cette unité est perdue pour le reste du vol, car l’alignement complet est impossible en mouvement ; au mieux, un mode dégradé rend l’attitude. Donc : lire le message, identifier l’unité **et** la partie, faire confirmer par l’autre pilote, puis agir.\n\n**À retenir**\n\n- Mécanisme en panne : un instrument. Centrale en panne : toutes les données aérodynamiques d’un côté.\n- ADR et IR ont des commandes séparées ; couper l’IR en vol peut être irréversible.",
+      "content_en": "When a display loses its data, the right action depends on which element has failed. The wrong action may remove a healthy source.\n\n### Two architectures\n- **Stand-alone instruments**: each case contains its own capsule and mechanism, connected to the pneumatic lines. The failure of a mechanism removes only **one** instrument.\n- **Computer-based chain**: probes, then computer, then displays. Everything is consistent and corrected, but the failure of one computer removes at a stroke airspeed, altitude, vertical speed and Mach on the side concerned, and affects the systems that use them. Attitude and heading, which come from other sensors, remain.\n\nThis is why a transport aeroplane has at least two computers, a source selector and independent **standby instruments**.\n\nRecognising the failure: if airspeed and altitude disappear together on one side only, while the other side and the standby agree with each other, the computer on that side is at fault. The other computer is selected. Both pilots then read the same source: comparison is made with the standby.\n\n### The ADIRU\nAn **ADIRU** (air-data inertial reference unit) combines in one box:\n- an **ADR** part: the air-data computer;\n- an **IR** part: the inertial reference, which gives attitude, heading, position and ground speed from gyros and accelerometers.\n\nEach part has its **separate control**. One may fail while the other remains good: only the faulty part is switched off.\n\nThe trap is the selection error. The IR is **aligned** on the ground, with the aeroplane stationary. If it is switched off in flight by mistake, the inertial navigation of that unit is lost for the rest of the flight, because a full alignment is impossible while moving; at best, a degraded mode restores attitude. So: read the message, identify the unit **and** the part, have it confirmed by the other pilot, then act.\n\n**Key points**\n\n- Mechanism failed: one instrument. Computer failed: all the air data on one side.\n- ADR and IR have separate controls; switching the IR off in flight may be irreversible.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.02.08.01.06",
+        "022.02.08.01.07",
+        "022.02.08.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.06, 022.02.08.01.07, 022.02.08.01.08"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_103_C01",
+      "concept_title": "Trois pressions, deux prises",
+      "level": 2,
+      "question": "Sur un avion en palier, la pression totale captée est de 742 hPa et la pression dynamique de 45 hPa. L’avion accélère au même niveau jusqu’à ce que la pression dynamique double. Les pressions statique et totale valent alors :",
+      "question_en": "On an aeroplane in level flight, the sensed total pressure is 742 hPa and the dynamic pressure is 45 hPa. The aeroplane accelerates at the same level until the dynamic pressure doubles. The static and total pressures are then:",
+      "options": [
+        "697 hPa et 787 hPa",
+        "697 hPa et 832 hPa",
+        "742 hPa et 832 hPa",
+        "652 hPa et 742 hPa"
+      ],
+      "options_en": [
+        "697 hPa and 787 hPa",
+        "697 hPa and 832 hPa",
+        "742 hPa and 832 hPa",
+        "652 hPa and 742 hPa"
+      ],
+      "correct_answer": "697 hPa et 787 hPa",
+      "explanation": "La pression statique est la pression totale moins la pression dynamique : 742 − 45 = 697 hPa. Elle ne change pas en palier. La nouvelle pression totale est 697 + 90 = 787 hPa. Ajouter 90 à l’ancienne pression totale donne 832 hPa ; garder la pression totale constante et faire baisser la statique donne 652 hPa ; prendre 742 hPa pour la pression statique confond les deux prises.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "Static pressure is total pressure minus dynamic pressure: 742 − 45 = 697 hPa. It does not change in level flight. The new total pressure is 697 + 90 = 787 hPa. Adding 90 to the old total pressure gives 832 hPa; keeping total pressure constant and letting static fall gives 652 hPa; taking 742 hPa as the static pressure confuses the two sources.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "742-45+2*45",
+        "value": 787,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_103_C01",
+      "concept_title": "Trois pressions, deux prises",
+      "level": 1,
+      "question": "Une sonde combinée Pitot et statique est montée sous l’aile d’un avion. Que captent son orifice avant et les trous percés sur ses côtés ?",
+      "question_en": "A combined pitot/static probe is mounted under the wing of an aeroplane. What do its front opening and the holes in its sides sense?",
+      "options": [
+        "l’orifice avant la pression dynamique, les trous latéraux la pression statique",
+        "l’orifice avant la pression totale, les trous latéraux la pression statique",
+        "l’orifice avant la pression totale, les trous latéraux la pression dynamique",
+        "l’orifice avant la pression statique, les trous latéraux la pression totale"
+      ],
+      "options_en": [
+        "the front opening dynamic pressure, the side holes static pressure",
+        "the front opening total pressure, the side holes static pressure",
+        "the front opening total pressure, the side holes dynamic pressure",
+        "the front opening static pressure, the side holes total pressure"
+      ],
+      "correct_answer": "l’orifice avant la pression totale, les trous latéraux la pression statique",
+      "explanation": "L’air s’arrête devant l’orifice avant : il y exerce la pression totale, c’est-à-dire la pression statique augmentée de la pression dynamique. Les trous latéraux sont parallèles à l’écoulement et ne captent que la pression statique. Dire que l’avant capte la pression dynamique est l’erreur la plus courante : cette pression n’est captée nulle part, on l’obtient par différence dans l’instrument.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The air comes to rest in front of the front opening: it exerts total pressure there, that is static pressure plus dynamic pressure. The side holes are parallel to the airflow and sense static pressure only. Saying that the front senses dynamic pressure is the most common mistake: that pressure is not sensed anywhere, it is obtained by difference inside the instrument.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C02",
+      "concept_title": "Erreurs des prises et prise statique de secours",
+      "level": 2,
+      "question": "Un avion a une prise statique de chaque côté du fuselage, reliées à la même conduite. En dérapage, la pression monte à une prise et baisse à l’autre. Quel est l’effet sur l’altimètre ?",
+      "question_en": "An aeroplane has one static port on each side of the fuselage, connected to the same line. In a sideslip, the pressure rises at one port and falls at the other. What is the effect on the altimeter?",
+      "options": [
+        "un effet faible, car une prise affleurante ne réagit pas à la direction de l’écoulement",
+        "un effet marqué, car l’altimètre suit la prise où la pression est la plus forte",
+        "un effet marqué, car les deux écarts s’ajoutent dans la conduite commune",
+        "un effet faible, car les deux écarts se compensent en grande partie dans la conduite"
+      ],
+      "options_en": [
+        "a small effect, because a flush port does not react to the direction of the airflow",
+        "a marked effect, because the altimeter follows the port where the pressure is higher",
+        "a marked effect, because the two differences add up in the common line",
+        "a small effect, because the two differences largely cancel out in the line"
+      ],
+      "correct_answer": "un effet faible, car les deux écarts se compensent en grande partie dans la conduite",
+      "explanation": "La conduite commune prend une pression intermédiaire : la hausse d’un côté est compensée en grande partie par la baisse de l’autre. C’est la raison d’être des deux prises reliées. Une prise affleurante réagit bel et bien au dérapage, l’énoncé le dit ; ce n’est donc pas elle qui explique le faible effet. Des écarts de sens contraire ne s’ajoutent pas, et l’altimètre ne choisit pas une prise.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The common line takes an intermediate pressure: the rise on one side is largely offset by the fall on the other. This is the very purpose of the two connected ports. A flush port does react to sideslip, as the question states, so that cannot explain the small effect. Differences of opposite sign do not add up, and the altimeter does not choose one port.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C02",
+      "concept_title": "Erreurs des prises et prise statique de secours",
+      "level": 3,
+      "question": "La prise statique d’un avion léger non pressurisé est givrée. Le pilote ouvre la prise de secours, dans la cabine, où la pression est inférieure de 3 hPa à celle de l’extérieur. Avec 30 ft par hPa, pour être réellement à 3 000 ft avec sa vitesse habituelle, il doit tenir :",
+      "question_en": "The static port of an unpressurised light aeroplane is iced. The pilot opens the alternate source, in the cabin, where the pressure is 3 hPa lower than outside. Using 30 ft per hPa, to be actually at 3,000 ft at the usual speed, the pilot must hold:",
+      "options": [
+        "2 910 ft indiqués, avec une vitesse indiquée plus forte que d’habitude",
+        "2 910 ft indiqués, avec une vitesse indiquée plus faible que d’habitude",
+        "3 090 ft indiqués, avec une vitesse indiquée plus forte que d’habitude",
+        "3 090 ft indiqués, avec une vitesse indiquée plus faible que d’habitude"
+      ],
+      "options_en": [
+        "2,910 ft indicated, with an indicated airspeed higher than usual",
+        "2,910 ft indicated, with an indicated airspeed lower than usual",
+        "3,090 ft indicated, with an indicated airspeed higher than usual",
+        "3,090 ft indicated, with an indicated airspeed lower than usual"
+      ],
+      "correct_answer": "3 090 ft indiqués, avec une vitesse indiquée plus forte que d’habitude",
+      "explanation": "Une pression captée trop faible de 3 hPa fait lire 3 × 30 = 90 ft de trop : pour être à 3 000 ft, il faut lire 3 090 ft. L’écart entre pression totale et pression statique grandit aussi, donc l’anémomètre surindique : à vitesse réelle égale, l’aiguille est plus haut que d’habitude. Tenir 2 910 ft ajoute l’erreur au lieu de la corriger et place l’avion 180 ft trop bas ; réduire la vitesse indiquée fait voler trop lentement.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "A sensed pressure that is 3 hPa too low makes the altimeter read 3 × 30 = 90 ft too high: to be at 3,000 ft, you must read 3,090 ft. The difference between total and static pressure also grows, so the airspeed indicator over-reads: for the same real speed, the pointer is higher than usual. Holding 2,910 ft adds the error instead of correcting it and puts the aeroplane 180 ft too low; reducing the indicated airspeed makes it fly too slowly.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      ],
+      "check": {
+        "expr": "3000+3*30",
+        "value": 3090,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_103_C03",
+      "concept_title": "Le circuit : sorties, réchauffage, redondance",
+      "level": 1,
+      "question": "Un biréacteur de 70 tonnes est exploité en transport commercial, en IFR. Que lui impose le règlement européen pour la mesure de la pression statique ?",
+      "question_en": "A twin-jet of 70 tonnes is operated in commercial air transport under IFR. What does the European regulation require for static pressure measurement?",
+      "options": [
+        "deux prises statiques raccordées à un même circuit",
+        "un circuit statique complété par l’altitude du GPS",
+        "un circuit statique complété par une prise de secours",
+        "deux circuits statiques indépendants l’un de l’autre"
+      ],
+      "options_en": [
+        "two static ports connected to one and the same system",
+        "one static system supplemented by the GPS altitude",
+        "one static system supplemented by an alternate source",
+        "two static pressure systems independent of each other"
+      ],
+      "correct_answer": "deux circuits statiques indépendants l’un de l’autre",
+      "explanation": "Le point CAT.IDE.A.130 exige deux circuits de pression statique indépendants. Un seul circuit avec une prise de secours n’est admis que pour un avion à hélices de 5 700 kg au plus. Deux prises sur un même circuit compensent le dérapage, mais une fuite les rend fausses ensemble : ce n’est pas une redondance. L’altitude du GPS n’est pas une pression.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "Point CAT.IDE.A.130 requires two independent static pressure systems. A single system with an alternate source is accepted only for a propeller-driven aeroplane of 5,700 kg or less. Two ports on the same system compensate for sideslip, but a leak makes both wrong together: that is not redundancy. GPS altitude is not a pressure.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.IDE.A.130 f) et g)"
+    },
+    {
+      "concept_id": "ATPL_022_103_C03",
+      "concept_title": "Le circuit : sorties, réchauffage, redondance",
+      "level": 2,
+      "question": "Un avion à instruments classiques vole en palier dans un nuage givrant. Le réchauffage du tube de Pitot est en panne, celui des prises statiques fonctionne. Quels instruments risquent de devenir faux ?",
+      "question_en": "An aeroplane with conventional instruments is in level flight in icing cloud. The pitot tube heating has failed, the static port heating is working. Which instruments may become wrong?",
+      "options": [
+        "l’anémomètre et le machmètre",
+        "le machmètre et le variomètre",
+        "l’anémomètre et l’altimètre",
+        "l’altimètre et le variomètre"
+      ],
+      "options_en": [
+        "the airspeed indicator and the Machmeter",
+        "the Machmeter and the vertical speed indicator",
+        "the airspeed indicator and the altimeter",
+        "the altimeter and the vertical speed indicator"
+      ],
+      "correct_answer": "l’anémomètre et le machmètre",
+      "explanation": "Le givre bouche le tube de Pitot : seuls les instruments qui reçoivent la pression totale sont touchés, soit l’anémomètre et le machmètre. L’altimètre et le variomètre ne reçoivent que la pression statique, ici protégée. Les associer à la panne revient à croire que le tube de Pitot alimente tous les instruments.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "Ice blocks the pitot tube: only the instruments that receive total pressure are affected, namely the airspeed indicator and the Machmeter. The altimeter and the vertical speed indicator receive static pressure only, which is protected here. Linking them to the failure amounts to believing that the pitot tube feeds every instrument.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.03",
+        "022.02.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.03, 022.02.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C03",
+      "concept_title": "Le circuit : sorties, réchauffage, redondance",
+      "level": 2,
+      "question": "Sur un avion récent, des modules à semi-conducteurs placés contre les sondes changent la pression en données numériques, envoyées aux calculateurs. Quel avantage cette disposition apporte-t-elle ?",
+      "question_en": "On a recent aeroplane, solid-state modules placed next to the probes turn pressure into digital data sent to the computers. What advantage does this arrangement bring?",
+      "options": [
+        "des écrans reliés directement aux sondes, donc moins de calculateurs",
+        "des sondes sans réchauffage, donc une moindre consommation électrique",
+        "des conduites d’air très courtes, donc moins de retard et de fuites",
+        "des prises statiques exactes, donc plus de correction de position"
+      ],
+      "options_en": [
+        "displays connected directly to the probes, hence fewer computers",
+        "probes without heating, hence lower electrical consumption",
+        "very short air lines, hence less lag and less leakage",
+        "static ports that are exact, hence no more position correction"
+      ],
+      "correct_answer": "des conduites d’air très courtes, donc moins de retard et de fuites",
+      "explanation": "La pression n’a plus que quelques centimètres à parcourir avant d’être numérisée : moins de retard, de fuites, d’eau piégée et de masse. La sonde reste exposée à l’air : elle garde son besoin de réchauffage et son erreur de position, que le calculateur corrige. L’énoncé précise d’ailleurs que les données vont aux calculateurs, qui ne sont donc pas supprimés.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "Pressure has only a few centimetres to travel before being digitised: less lag, leakage, trapped water and weight. The probe is still exposed to the air: it keeps its need for heating and its position error, which the computer corrects. The question also states that the data go to the computers, which have therefore not been removed.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.01.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.01.02.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C04",
+      "concept_title": "Température : OAT, SAT, TAT",
+      "level": 2,
+      "question": "Un avion accélère de M 0,70 à M 0,82 au FL 350, dans une masse d’air de température uniforme. Que deviennent la température totale (TAT) et la température statique (SAT) ?",
+      "question_en": "An aeroplane accelerates from M 0.70 to M 0.82 at FL 350, in an air mass of uniform temperature. What happens to total air temperature (TAT) and static air temperature (SAT)?",
+      "options": [
+        "la TAT reste constante et la SAT augmente",
+        "la TAT augmente et la SAT augmente aussi",
+        "la TAT augmente et la SAT reste constante",
+        "la TAT reste constante et la SAT diminue"
+      ],
+      "options_en": [
+        "TAT remains constant and SAT increases",
+        "TAT increases and SAT increases too",
+        "TAT increases and SAT remains constant",
+        "TAT remains constant and SAT decreases"
+      ],
+      "correct_answer": "la TAT augmente et la SAT reste constante",
+      "explanation": "La SAT est la température de l’air non perturbé : elle ne dépend pas de la vitesse de l’avion. La TAT lui ajoute l’échauffement cinétique, qui croît avec le carré du nombre de Mach : elle augmente. Garder la TAT constante confond les deux grandeurs ; faire monter la SAT suppose que l’avion réchauffe l’atmosphère qu’il traverse.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "SAT is the temperature of the undisturbed air: it does not depend on the speed of the aeroplane. TAT adds the ram rise to it, which grows with the square of the Mach number: it increases. Keeping TAT constant confuses the two quantities; making SAT rise assumes that the aeroplane warms the atmosphere it flies through.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C04",
+      "concept_title": "Température : OAT, SAT, TAT",
+      "level": 3,
+      "question": "En croisière à M 0,80, la sonde mesure une température totale (TAT) de −25 °C. Avec un facteur de récupération de 1, la température statique (SAT) est proche de :",
+      "question_en": "In cruise at M 0.80, the probe measures a total air temperature (TAT) of −25 °C. With a recovery factor of 1, the static air temperature (SAT) is close to:",
+      "options": [
+        "−59 °C",
+        "+7 °C",
+        "−22 °C",
+        "−53 °C"
+      ],
+      "options_en": [
+        "−59 °C",
+        "+7 °C",
+        "−22 °C",
+        "−53 °C"
+      ],
+      "correct_answer": "−53 °C",
+      "explanation": "TAT = 273 − 25 = 248 K ; 1 + 0,2 × 0,8² = 1,128 ; SAT = 248 ÷ 1,128 ≈ 220 K, soit −53 °C. Diviser directement les degrés Celsius donne −22 °C, valeur plus chaude que la TAT, ce qui est impossible. Multiplier au lieu de diviser donne +7 °C. Oublier d’élever M au carré mène à −59 °C.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "TAT = 273 − 25 = 248 K; 1 + 0.2 × 0.8² = 1.128; SAT = 248 ÷ 1.128 ≈ 220 K, that is −53 °C. Dividing the Celsius value directly gives −22 °C, warmer than TAT, which is impossible. Multiplying instead of dividing gives +7 °C. Forgetting to square M leads to −59 °C.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(273-25)/(1+0.2*0.8**2)-273",
+        "value": -53,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_103_C04",
+      "concept_title": "Température : OAT, SAT, TAT",
+      "level": 3,
+      "question": "Le réchauffage de la sonde de température totale fausse la mesure et n’est pas compensé. Les prises de pression sont normales. Que valent les données calculées par la centrale aérodynamique (ADC) ?",
+      "question_en": "The heating of the total air temperature probe distorts the measurement and is not compensated for. The pressure sources are normal. What are the data calculated by the air-data computer (ADC) like?",
+      "options": [
+        "la SAT est trop faible, la vitesse propre et le nombre de Mach sont trop forts",
+        "la SAT et la vitesse propre sont trop fortes, le nombre de Mach est exact",
+        "la SAT est trop faible, la vitesse propre et le nombre de Mach sont exacts",
+        "la SAT et le nombre de Mach sont trop forts, la vitesse propre est exacte"
+      ],
+      "options_en": [
+        "SAT is too low, true airspeed and the Mach number are too high",
+        "SAT and true airspeed are too high, the Mach number is correct",
+        "SAT is too low, true airspeed and the Mach number are correct",
+        "SAT and the Mach number are too high, true airspeed is correct"
+      ],
+      "correct_answer": "la SAT et la vitesse propre sont trop fortes, le nombre de Mach est exact",
+      "explanation": "La résistance chauffe la sonde : la TAT mesurée est trop forte, donc la SAT calculée aussi. La vitesse du son, qui dépend de la SAT, est surestimée, et avec elle la vitesse propre. Le nombre de Mach vient des seules pressions : il reste exact. Le croire trop fort confond ses entrées avec celles de la vitesse propre ; annoncer une SAT trop faible inverse le sens de l’erreur.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The heating element warms the probe: the measured TAT is too high, and so is the computed SAT. The speed of sound, which depends on SAT, is overestimated, and true airspeed with it. The Mach number comes from pressures alone: it remains correct. Believing it too high confuses its inputs with those of true airspeed; announcing a SAT that is too low reverses the direction of the error.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.02.02.02",
+        "022.02.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.02.02.02, 022.02.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C05",
+      "concept_title": "La centrale aérodynamique (ADC)",
+      "level": 1,
+      "question": "Quelle liste ne contient que des données d’entrée d’une centrale aérodynamique (ADC) ?",
+      "question_en": "Which list contains input data of an air-data computer (ADC) and nothing else?",
+      "options": [
+        "incidence, nombre de Mach, température totale, position du train",
+        "altitude, pression statique, température statique, position du train",
+        "pression totale, pression statique, température totale, position des volets",
+        "pression statique, vitesse propre, incidence, position des volets"
+      ],
+      "options_en": [
+        "angle of attack, Mach number, total air temperature, gear position",
+        "altitude, static pressure, static air temperature, gear position",
+        "total pressure, static pressure, total air temperature, flap position",
+        "static pressure, true airspeed, angle of attack, flap position"
+      ],
+      "correct_answer": "pression totale, pression statique, température totale, position des volets",
+      "explanation": "La centrale reçoit les pressions, la température mesurée, l’incidence et la configuration (volets, train). Le nombre de Mach, la vitesse propre, l’altitude et la température statique sont calculés : ce sont des sorties. Chaque liste fausse contient au moins une de ces sorties. La position des volets et du train surprend, mais elle sert à corriger l’erreur de position.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The computer receives the pressures, the measured temperature, the angle of attack and the configuration (flaps, gear). Mach number, true airspeed, altitude and static air temperature are calculated: they are outputs. Each wrong list contains at least one of these outputs. Flap and gear position may seem surprising, but they are used to correct position error.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.08.01.02",
+        "022.02.08.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.02, 022.02.08.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C05",
+      "concept_title": "La centrale aérodynamique (ADC)",
+      "level": 2,
+      "question": "Pour obtenir la vitesse propre, une centrale aérodynamique (ADC) corrige plusieurs erreurs. Sur quelles données s’appuie-t-elle pour corriger l’erreur de densité ?",
+      "question_en": "To obtain true airspeed, an air-data computer (ADC) corrects several errors. Which data does it rely on to correct the density error?",
+      "options": [
+        "la pression statique et la température statique",
+        "la pression statique et la position des volets",
+        "l’incidence et la température statique",
+        "l’incidence et la position des volets"
+      ],
+      "options_en": [
+        "static pressure and static air temperature",
+        "static pressure and flap position",
+        "angle of attack and static air temperature",
+        "angle of attack and flap position"
+      ],
+      "correct_answer": "la pression statique et la température statique",
+      "explanation": "La masse volumique de l’air dépend de sa pression et de sa température : la centrale les tire de la prise statique et de la SAT calculée. L’incidence et la position des volets servent à une autre correction, celle de l’erreur de position, car elles modifient l’écoulement autour de la prise statique.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "Air density depends on its pressure and temperature: the computer takes them from the static source and from the computed SAT. Angle of attack and flap position are used for another correction, that of position error, because they alter the airflow around the static port.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.08.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C05",
+      "concept_title": "La centrale aérodynamique (ADC)",
+      "level": 1,
+      "question": "Parmi ces équipements d’un avion de transport, lesquels utilisent des données de la centrale aérodynamique (ADC) ?\n\n1. le transpondeur, pour l’altitude transmise\n2. le radioaltimètre, pour la hauteur mesurée\n3. le pilote automatique, en maintien d’altitude\n4. la commande automatique de pressurisation\n\nRéponse exacte :",
+      "question_en": "Among these items of equipment of a transport aeroplane, which use data from the air-data computer (ADC)?\n\n1. the transponder, for the transmitted altitude\n2. the radio altimeter, for the measured height\n3. the autopilot, in altitude hold\n4. the automatic pressurisation control\n\nCorrect answer:",
+      "options": [
+        "1, 2 et 3",
+        "1, 3 et 4",
+        "2, 3 et 4",
+        "1, 2 et 4"
+      ],
+      "options_en": [
+        "1, 2 and 3",
+        "1, 3 and 4",
+        "2, 3 and 4",
+        "1, 2 and 4"
+      ],
+      "correct_answer": "1, 3 et 4",
+      "explanation": "Le transpondeur transmet l’altitude-pression, le pilote automatique la maintient et la pressurisation règle l’altitude cabine d’après elle : tous trois la reçoivent de la centrale. Le radioaltimètre mesure le temps de retour d’une onde réfléchie par le sol : il ne dépend d’aucune pression. Le retenir confond altitude barométrique et hauteur radio.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The transponder transmits pressure altitude, the autopilot holds it and pressurisation sets the cabin altitude according to it: all three receive it from the computer. The radio altimeter measures the return time of a wave reflected by the ground: it depends on no pressure. Including it confuses barometric altitude with radio height.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.08.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C06",
+      "concept_title": "ADIRU, architecture et pannes",
+      "level": 2,
+      "question": "En croisière, la partie aérodynamique (ADR) d’une ADIRU tombe en panne ; sa partie inertielle (IR) fonctionne. Par erreur, le pilote coupe la partie inertielle de cette unité. Quelle est la conséquence ?",
+      "question_en": "In cruise, the air-data part (ADR) of an ADIRU fails; its inertial part (IR) is working. By mistake, the pilot switches off the inertial part of this unit. What is the consequence?",
+      "options": [
+        "sa navigation inertielle continue, car elle reste alimentée par les données de pression",
+        "sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile",
+        "sa navigation inertielle est coupée, mais elle se réaligne si l’avion reste en palier",
+        "sa partie aérodynamique se rétablit, car les deux parties partagent une seule commande"
+      ],
+      "options_en": [
+        "its inertial navigation continues, because it is still fed by pressure data",
+        "its inertial navigation is lost, because full alignment requires a stationary aeroplane",
+        "its inertial navigation is cut off, but it realigns if the aeroplane stays in level flight",
+        "its air-data part recovers, because the two parts share a single control"
+      ],
+      "correct_answer": "sa navigation inertielle est perdue, car l’alignement complet demande un avion immobile",
+      "explanation": "Les deux parties ont des commandes séparées : il fallait couper la partie aérodynamique et garder l’autre. Une référence inertielle s’aligne avion immobile ; coupée en vol, elle ne retrouve pas sa position, et au mieux un mode dégradé rend l’attitude. Compter sur un réalignement en palier est l’illusion dangereuse. Les pressions n’alimentent pas la partie inertielle, qui repose sur des gyromètres et des accéléromètres.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "The two parts have separate controls: the air-data part should have been switched off and the other kept. An inertial reference aligns with the aeroplane stationary; switched off in flight, it does not recover its position, and at best a degraded mode restores attitude. Counting on a realignment in level flight is the dangerous illusion. Pressures do not feed the inertial part, which relies on gyros and accelerometers.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.08.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_103_C06",
+      "concept_title": "ADIRU, architecture et pannes",
+      "level": 2,
+      "question": "Sur l’écran du commandant, la vitesse, l’altitude et la vitesse verticale disparaissent au même instant ; l’attitude et le cap restent. L’écran du copilote et les instruments de secours concordent. Quelle est la cause probable, et que fait l’équipage ?",
+      "question_en": "On the captain’s display, airspeed, altitude and vertical speed disappear at the same instant; attitude and heading remain. The co-pilot’s display and the standby instruments agree. What is the probable cause, and what does the crew do?",
+      "options": [
+        "la centrale aérodynamique de ce côté : sélectionner l’autre centrale",
+        "la centrale aérodynamique de ce côté : couper la référence inertielle",
+        "une prise statique bouchée de ce côté : ouvrir la prise de secours",
+        "le givrage du tube de Pitot de ce côté : vérifier le réchauffage"
+      ],
+      "options_en": [
+        "the air-data computer on that side: select the other computer",
+        "the air-data computer on that side: switch off the inertial reference",
+        "a blocked static port on that side: open the alternate source",
+        "icing of the pitot tube on that side: check the heating"
+      ],
+      "correct_answer": "la centrale aérodynamique de ce côté : sélectionner l’autre centrale",
+      "explanation": "Toutes les données aérodynamiques d’un seul côté disparaissent ensemble, alors que l’attitude et le cap restent : la centrale de ce côté est en panne, et le sélecteur permet d’utiliser l’autre. Couper la référence inertielle supprimerait l’attitude et le cap, encore bons. Un Pitot givré fausserait la vitesse sans toucher à l’altitude ; une prise statique bouchée donnerait des valeurs fausses ou figées, pas une disparition.\n\n![Chaîne de mesure : sondes, centrale aérodynamique, écrans et systèmes](/illustrations/pro-022-103.svg)",
+      "explanation_en": "All the air data on one side disappear together, while attitude and heading remain: the computer on that side has failed, and the selector allows the other one to be used. Switching off the inertial reference would remove attitude and heading, which are still good. An iced pitot tube would distort airspeed without affecting altitude; a blocked static port would give wrong or frozen values, not a disappearance.\n\n![Measurement chain: probes, air-data computer, displays and systems](/illustrations/en/pro-022-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.02.08.01.07",
+        "022.02.08.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.02.08.01.07, 022.02.08.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-022-103-f1.svg",
+      "alt": "Échauffement cinétique en fonction du nombre de Mach",
+      "alt_en": "Ram rise as a function of Mach number",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Nombre de Mach",
+          "label_en": "Mach number",
+          "min": 0,
+          "max": 0.9,
+          "step": 0.1
+        },
+        "y": {
+          "label": "Échauffement TAT − SAT (°C)",
+          "label_en": "Ram rise TAT − SAT (°C)",
+          "min": 0,
+          "max": 40,
+          "step": 5
+        },
+        "curves": [
+          {
+            "label": "SAT −55 °C",
+            "label_en": "SAT −55 °C",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.2,
+                1.7
+              ],
+              [
+                0.3,
+                3.9
+              ],
+              [
+                0.4,
+                7.0
+              ],
+              [
+                0.5,
+                10.9
+              ],
+              [
+                0.6,
+                15.7
+              ],
+              [
+                0.7,
+                21.4
+              ],
+              [
+                0.8,
+                27.9
+              ],
+              [
+                0.9,
+                35.3
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

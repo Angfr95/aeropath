@@ -3,12 +3,11 @@
     "module_id": "PPL_INS_002",
     "program": "PPL",
     "subject": "Instrumentation",
-    "chapter_title": "Recouper les instruments et reconnaître une indication douteuse",
-    "chapter_title_en": "Cross-checking instruments and unreliable indications",
-    "learning_objective": "Relier les instruments à leurs sources et éviter de prendre plusieurs affichages communs pour des mesures indépendantes.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: trace the source; understanding static blockage; making a consistent cross-check; case study.",
+    "chapter_title": "Recouper les instruments et détecter une panne",
+    "chapter_title_en": "Cross-checking instruments and detecting failures",
+    "learning_objective": "À partir d’indications contradictoires, trouver la source en panne, écarter l’instrument faux et dire ce que fait réellement l’avion.",
+    "learning_objective_en": "From contradictory indications, find the failed source, discard the wrong instrument and state what the aeroplane is really doing.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_AC_004"
     ],
@@ -16,540 +15,688 @@
       "instrumentation",
       "PPL"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-16",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — Instrument Flying Handbook, systèmes Pitot-statiques",
+        "title": "FAA — Instrument Flying Handbook",
         "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-ins-002.svg",
-      "alt": "Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé."
+      "alt": "Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune",
+      "alt_en": "Four sources linked to the instruments they operate; the compass and the ball are linked to none",
+      "title": "Chercher la source commune",
+      "title_en": "Look for the common source",
+      "subtitle": "Des instruments faux ensemble partagent une source ; le compas et la bille n’en ont pas besoin.",
+      "subtitle_en": "Instruments that are wrong together share a source; the compass and the ball need none."
     },
     "exam_subject": "aircraft_general",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 6
   },
   "concepts": [
     {
       "concept_id": "PPL_INS_002_C01",
-      "title": "Remonter à la source",
-      "title_en": "Trace the source",
-      "content": "![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)\n\nUn instrument affiche une information issue d'un capteur, d'une alimentation et parfois d'un calculateur. L'altimètre, le variomètre et l'anémomètre peuvent partager la même source statique. Deux écrans peuvent exploiter la même centrale de données. Leur accord apparent ne constitue donc pas nécessairement une vérification indépendante. Pour connaître les dépendances, utiliser la description de l'installation réelle et ses suppléments, surtout après une modification avionique.",
-      "content_en": "![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)\n\nAn instrument displays information from a sensor, a power supply and sometimes a computer. The altimeter, vertical speed indicator and airspeed indicator may share one static source. Two displays may use the same air data computer. Their apparent agreement is therefore not necessarily an independent check. Identify dependencies using the actual installation description and supplements, particularly after an avionics modification.",
+      "title": "Remonter à la source commune",
+      "title_en": "Tracing back to the common source",
+      "content": "![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)\n\nQuand des instruments se contredisent, la première question n’est pas « lequel est faux ? », mais « lesquels partagent la même source ? ». Une seule panne peut fausser plusieurs cadrans à la fois.\n\n### Quatre sources\n\n| Source | Instruments touchés | Contrôle |\n|---|---|---|\n| Prise statique | altimètre, variomètre, anémomètre | prise statique de secours |\n| Tube de Pitot | anémomètre | assiette et puissance |\n| Dépression | horizon artificiel, conservateur de cap | indicateur de dépression |\n| Électricité | indicateur ou coordinateur de virage, radios, jaugeurs | ampèremètre, voltmètre |\n\nC’est l’équipement le plus courant ; le manuel de vol précise celui de chaque avion. Le **compas** et la **bille** n’ont besoin d’aucune source : ce sont des témoins précieux.\n\n### La méthode\n\n- Relever les instruments douteux.\n- Chercher la source qu’ils ont en commun.\n- Vérifier que les instruments des autres sources sont normaux.\n- Confirmer par le contrôle de cette source.\n\nExemple : en croisière, l’anémomètre tombe à zéro, alors que l’altimètre et le variomètre suivent normalement l’avion. Ces deux instruments prouvent que la prise statique est bonne. Le doute se limite donc au tube de Pitot.\n\nSi un instrument est seul à être faux alors que toutes ses sources sont bonnes, c’est l’instrument lui-même qui est en cause.\n\n### Un témoin indépendant\n\nDeux instruments branchés sur la même prise se trompent ensemble : leur accord ne prouve rien. Un second altimètre, le variomètre et le codeur du transpondeur (mode C) partagent en général la même prise statique. Le GNSS, lui, n’utilise pas la pression de l’air. Son altitude diffère de l’altitude au QNH, surtout quand l’air est très froid ou très chaud, mais elle suffit à révéler une erreur grossière. Elle ne remplace pas l’altimètre : les limites d’espace et la séparation entre avions reposent sur la pression.\n\n**À retenir**\n- Plusieurs instruments faux ensemble : chercher la source commune.\n- L’accord entre deux instruments de même source ne prouve rien.\n- Compas et bille : aucune source à perdre.",
+      "content_en": "![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)\n\nWhen instruments contradict each other, the first question is not “which one is wrong?” but “which ones share the same source?”. A single failure can make several dials wrong at once.\n\n### Four sources\n\n| Source | Instruments affected | Check |\n|---|---|---|\n| Static port | altimeter, vertical speed indicator, airspeed indicator | alternate static source |\n| Pitot tube | airspeed indicator | attitude and power |\n| Vacuum | attitude indicator, heading indicator | suction gauge |\n| Electricity | turn indicator or turn coordinator, radios, fuel gauges | ammeter, voltmeter |\n\nThis is the most common equipment; the flight manual gives that of each aeroplane. The **compass** and the **ball** need no source: they are valuable witnesses.\n\n### The method\n\n- List the doubtful instruments.\n- Look for the source they have in common.\n- Check that the instruments of the other sources are normal.\n- Confirm by checking that source.\n\nExample: in the cruise, the airspeed indicator drops to zero, while the altimeter and the vertical speed indicator follow the aeroplane normally. These two instruments prove that the static port is good. The doubt is therefore limited to the pitot tube.\n\nIf one instrument alone is wrong while all its sources are good, the instrument itself is at fault.\n\n### An independent witness\n\nTwo instruments connected to the same port are wrong together: their agreement proves nothing. A second altimeter, the vertical speed indicator and the transponder encoder (mode C) generally share the same static port. The GNSS does not use air pressure. Its altitude differs from the altitude on QNH, especially when the air is very cold or very warm, but it is enough to reveal a gross error. It does not replace the altimeter: airspace limits and the separation between aircraft rely on pressure.\n\n**Key points**\n- Several instruments wrong together: look for the common source.\n- Agreement between two instruments with the same source proves nothing.\n- Compass and ball: no source to lose.",
       "difficulty": "intermediate",
       "tags": [
         "instrumentation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Remonter à la source"
+      "syllabus_items": [
+        "AGK.19",
+        "AGK.21",
+        "AGK.18"
+      ],
+      "learning_objective": "Remonter à la source commune",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures ; Instruments gyroscopiques ; Indicateurs moteur et systèmes : pression, température, jaugeurs, débitmètre, tachymètre"
     },
     {
       "concept_id": "PPL_INS_002_C02",
-      "title": "Comprendre un blocage statique",
-      "title_en": "Understanding static blockage",
-      "content": "Dans le modèle classique d'une source statique totalement bloquée, la pression reste enfermée. L'altimètre conserve approximativement l'indication du moment du blocage et le variomètre revient vers zéro après son transitoire. L'anémomètre est lui aussi affecté, car il compare pression totale et statique. Ces symptômes ne couvrent pas les obstructions partielles, fuites ou architectures particulières : apprendre un tableau de panne ne permet pas de diagnostiquer avec certitude chaque installation.",
-      "content_en": "In the classic model of a completely blocked static source, pressure is trapped. The altimeter approximately retains its indication at blockage, and the vertical speed indicator returns towards zero after its transient response. The airspeed indicator is also affected because it compares total and static pressure. These symptoms do not cover partial blockages, leaks or specific architectures: memorising a failure table cannot diagnose every installation with certainty.",
+      "title": "Blocages : du symptôme à la cause",
+      "title_en": "Blockages: from symptom to cause",
+      "content": "Un blocage se reconnaît à une combinaison d’indications, jamais à un seul cadran. Le premier regard va à l’altimètre : s’il suit l’avion, la prise statique est bonne et le doute porte sur le tube de Pitot.\n\n### La signature de chaque panne\n\n| Altimètre et variomètre | Anémomètre | Cause probable |\n|---|---|---|\n| normaux | retombe vers zéro | Pitot bouché, drain libre |\n| normaux | augmente en montée, baisse en descente | Pitot et drain bouchés |\n| normaux, en palier | figé, même si la puissance change | Pitot et drain bouchés |\n| figés | baisse en montée, augmente en descente | prise statique bouchée |\n| figés | figé aussi, même si la vitesse change | Pitot, drain et prises statiques bouchés |\n\nSi l’altimètre est figé, le mouvement réel se déduit de l’assiette, de la puissance ou de l’altitude GNSS. L’anémomètre aide aussi : s’il augmente sans raison, l’avion descend.\n\n### Confirmer avec la prise statique de secours\n\nSi l’altimètre et l’anémomètre changent nettement à l’ouverture, la prise normale était bouchée. S’ils bougent à peine alors que l’avion a changé d’altitude, elle ne l’était pas.\n\nExemple : l’altimètre est figé sur 5 500 ft et l’anémomètre affiche 118 kt. À l’ouverture, on lit 5 200 ft et 90 kt. L’avion avait donc perdu 300 ft depuis le blocage, et sa vitesse réelle était de 28 kt inférieure à la vitesse affichée.\n\n### Les oublis de la visite avant vol\n\n- **Adhésif sur les prises statiques** : l’anémomètre est normal au roulement, puis baisse dès que l’avion monte. L’altimètre et le variomètre restent immobiles.\n- **Cache-Pitot en place** : l’anémomètre reste à zéro dès le roulement. On interrompt le décollage.\n\nUn drain bouché seul ne se voit pas : tant que l’entrée est libre, la mesure reste juste.\n\n**À retenir**\n- Altimètre d’abord : figé, c’est la statique ; vivant, c’est le Pitot.\n- Anémomètre qui suit l’altitude : Pitot et drain bouchés.\n- La prise de secours sert aussi de test.",
+      "content_en": "A blockage is recognised by a combination of indications, never by a single dial. The altimeter comes first: if it follows the aeroplane, the static port is good and the doubt concerns the pitot tube.\n\n### The signature of each failure\n\n| Altimeter and vertical speed indicator | Airspeed indicator | Probable cause |\n|---|---|---|\n| normal | drops towards zero | pitot blocked, drain clear |\n| normal | increases in a climb, falls in a descent | pitot and drain blocked |\n| normal, in level flight | frozen, even if power changes | pitot and drain blocked |\n| frozen | falls in a climb, increases in a descent | static port blocked |\n| frozen | frozen too, even if the speed changes | pitot, drain and static ports blocked |\n\nIf the altimeter is frozen, the real movement is deduced from attitude, power or GNSS altitude. The airspeed indicator helps too: if it increases for no reason, the aeroplane is descending.\n\n### Confirming with the alternate static source\n\nIf the altimeter and the airspeed indicator change clearly when it is opened, the normal port was blocked. If they hardly move although the aeroplane has changed altitude, it was not.\n\nExample: the altimeter is frozen at 5,500 ft and the airspeed indicator shows 118 kt. When the source is opened, the readings are 5,200 ft and 90 kt. The aeroplane had therefore lost 300 ft since the blockage, and its real speed was 28 kt lower than the speed displayed.\n\n### Items forgotten during the pre-flight inspection\n\n- **Tape on the static ports**: the airspeed indicator is normal during the take-off roll, then falls as soon as the aeroplane climbs. The altimeter and the vertical speed indicator do not move.\n- **Pitot cover in place**: the airspeed indicator stays at zero from the start of the roll. The take-off is rejected.\n\nA blocked drain alone cannot be seen: as long as the inlet is clear, the measurement stays correct.\n\n**Key points**\n- Altimeter first: frozen, suspect the static port; moving, suspect the pitot tube.\n- Airspeed indicator following altitude: pitot and drain blocked.\n- The alternate source also serves as a test.",
       "difficulty": "intermediate",
       "tags": [
         "instrumentation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Comprendre un blocage statique"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Blocages : du symptôme à la cause",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures"
     },
     {
       "concept_id": "PPL_INS_002_C03",
-      "title": "Faire un contrôle cohérent",
-      "title_en": "Making a consistent cross-check",
-      "content": "Au sol, confronter l'altimètre calé au QNH à l'altitude connue du terrain, dans les tolérances applicables. En vol, comparer l'attitude, la puissance, la trajectoire visible et les informations réellement indépendantes. Une vitesse sol n'est pas une vitesse indiquée de secours interchangeable. Une altitude GNSS n'utilise pas la même référence qu'une altitude barométrique. Le contrôle croisé doit tenir compte de ces différences au lieu d'attendre des nombres forcément identiques.",
-      "content_en": "On the ground, compare the QNH-set altimeter with known aerodrome elevation within applicable tolerances. In flight, compare attitude, power, visible flight path and genuinely independent information. Groundspeed is not an interchangeable backup for indicated airspeed. GNSS altitude does not use the same reference as barometric altitude. Cross-checking must account for these differences instead of expecting identical numbers.",
+      "title": "Le contrôle croisé",
+      "title_en": "Cross-checking",
+      "content": "Contrôler les instruments, c’est comparer sans cesse ce que disent des sources différentes.\n\n### Assiette + puissance = performance\n\nÀ masse et configuration données, une assiette et une puissance connues donnent une vitesse et une vitesse verticale connues. Si l’anémomètre contredit ce couple alors que l’altitude est tenue, c’est lui qu’on soupçonne. Le réflexe : **garder l’assiette et la puissance**, puis chercher la panne (réchauffage Pitot, prise statique de secours). Piquer ou tirer pour corriger une indication fausse crée un vrai danger.\n\n### Comparer les témoins du virage\n\nQuatre indications parlent du virage : l’inclinaison à l’horizon artificiel, le taux au coordinateur, le cap au conservateur et au compas. En vol coordonné, bille centrée, un avion incliné à droite vire à droite et son cap augmente. L’instrument qui contredit les trois autres est écarté, puis masqué.\n\nÀ l’horizon artificiel, le côté de l’inclinaison se lit sur la maquette : c’est celui de l’aile la plus basse par rapport à la ligne d’horizon. Le compas se trompe pendant le virage : on compare les caps avant et après, en vol stabilisé.\n\n### Panne de la pompe à vide\n\nLes gyroscopes ne s’arrêtent pas net : leur rotor ralentit pendant plusieurs minutes. L’horizon artificiel s’incline peu à peu et le conservateur se décale. Le danger est de suivre l’horizon sans s’en apercevoir. L’indicateur de dépression donne l’alerte le premier, quand les deux instruments paraissent encore justes. De nuit, le règlement exige d’ailleurs un moyen de signaler une alimentation insuffisante des gyroscopes.\n\nOn cesse alors d’utiliser l’horizon et le conservateur, même recalé, et on les masque. Il reste l’indicateur ou le coordinateur de virage électrique pour garder les ailes horizontales, le compas pour le cap, l’altimètre et l’anémomètre pour contrôler l’assiette. En VFR, la priorité est de garder ou de retrouver les références extérieures.\n\n**À retenir**\n- Vitesse incohérente : garder l’assiette et la puissance, puis chercher.\n- Un instrument contre trois de sources différentes : écarter celui qui est isolé.\n- Pompe à vide arrêtée : dérive lente, pas d’arrêt net.",
+      "content_en": "Checking the instruments means constantly comparing what different sources say.\n\n### Attitude + power = performance\n\nAt a given mass and configuration, a known attitude and a known power give a known speed and a known vertical speed. If the airspeed indicator contradicts this pair while altitude is being held, it is the one to suspect. The reflex: **keep attitude and power**, then look for the failure (pitot heat, alternate static source). Pushing or pulling to correct a false indication creates a real danger.\n\n### Comparing the witnesses of a turn\n\nFour indications describe the turn: the bank on the attitude indicator, the rate on the turn coordinator, the heading on the heading indicator and on the compass. In balanced flight, with the ball centred, an aeroplane banked to the right turns right and its heading increases. The instrument that contradicts the other three is discarded, then covered.\n\nOn the attitude indicator, the side of the bank is read on the miniature aeroplane: it is that of the lower wing relative to the horizon line. The compass is wrong during the turn: headings are compared before and after it, in steady flight.\n\n### Vacuum pump failure\n\nThe gyros do not stop dead: their rotor slows down over several minutes. The attitude indicator tilts little by little and the heading indicator drifts. The danger is to follow the attitude indicator without realising it. The suction gauge gives the first warning, when the two instruments still look correct. At night, the rules also require a means of showing that the supply to the gyros is inadequate.\n\nThe attitude indicator and the heading indicator, even if reset, are then no longer used, and they are covered. What remains is the electric turn indicator or turn coordinator to keep the wings level, the compass for heading, the altimeter and the airspeed indicator to check the pitch attitude. In VFR, the priority is to keep or regain outside references.\n\n**Key points**\n- Inconsistent speed: keep attitude and power, then investigate.\n- One instrument against three with different sources: discard the isolated one.\n- Vacuum pump stopped: slow drift, no dead stop.",
       "difficulty": "intermediate",
       "tags": [
         "instrumentation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Faire un contrôle cohérent"
+      "syllabus_items": [
+        "AGK.21",
+        "AGK.19"
+      ],
+      "learning_objective": "Le contrôle croisé",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques ; Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures"
     },
     {
       "concept_id": "PPL_INS_002_C04",
-      "title": "Étude de cas",
-      "title_en": "Case study",
-      "content": "Pendant une montée visuellement confirmée, l'altimètre semble figé et le variomètre revient à zéro. La première conclusion est que les indications sont douteuses, pas qu'il faut augmenter fortement l'assiette. Maintenir le pilotage avec les références utilisables, puis appliquer la procédure correspondant au type. Une source statique de secours, lorsqu'elle existe, s'utilise selon le manuel avec ses corrections éventuelles. Ne pas improviser une manipulation destructive d'instrument à partir d'une explication théorique.",
-      "content_en": "During a visually confirmed climb, the altimeter appears frozen and the vertical speed indicator returns to zero. The first conclusion is that the indications are suspect, not that pitch attitude should be increased sharply. Maintain control using available references, then apply the type-specific procedure. If fitted, an alternate static source is used according to the manual, including any corrections. Do not improvise destructive instrument manipulation from a theoretical explanation.",
+      "title": "Études de cas",
+      "title_en": "Case studies",
+      "content": "Devant plusieurs relevés, trois questions : quelles indications concordent ? Quelle panne unique les explique toutes ? Que fait réellement l’avion ?\n\n### Quand tout concorde\n\nDes instruments de sources différentes qui racontent la même histoire disent vrai. Exemple : l’horizon artificiel montre 15° à cabrer, la vitesse passe de 90 à 60 kt, l’altimètre gagne 300 ft. Ces trois relevés viennent de trois sources et s’accordent : un nez aussi haut fait perdre de la vitesse. L’avion approche vraiment du décrochage. Il faut piloter l’avion, pas chercher une panne.\n\nLe **virage engagé** se reconnaît de la même façon : l’inclinaison augmente, le cap défile, la vitesse croît et l’altitude chute. En vrille, au contraire, la vitesse affichée reste faible.\n\n### Une hypothèse doit tout expliquer\n\nUne panne supposée doit rendre compte de chaque relevé. « Prise statique bouchée » fige l’altimètre : si l’altimètre bouge, l’hypothèse tombe, même si l’anémomètre paraît faux. « Pompe à vide en panne » ne touche ni le coordinateur électrique, ni l’altimètre.\n\n### Les instruments du moteur\n\nLa même logique s’applique.\n\n- Une pression peut chuter d’un coup.\n- Une **température réelle change lentement**, car il faut chauffer ou refroidir toute une masse d’huile ou de métal. Une aiguille de température qui saute en une seconde désigne la sonde ou son circuit.\n- Une vraie panne laisse des traces ailleurs : pompe à huile arrêtée, la pression tombe ; perte de puissance, le régime et la température de culasse baissent.\n- Un jaugeur se compare à la consommation calculée depuis le départ.\n\n**À retenir**\n- Tout concorde : croire les instruments et piloter l’avion.\n- Une bonne hypothèse explique tous les relevés.\n- Température qui saute : sonde. Température qui glisse : moteur.",
+      "content_en": "Faced with several readings, three questions: which indications agree? Which single failure explains them all? What is the aeroplane really doing?\n\n### When everything agrees\n\nInstruments with different sources that tell the same story are telling the truth. Example: the attitude indicator shows 15° nose up, the speed goes from 90 to 60 kt, the altimeter gains 300 ft. These three readings come from three sources and agree: such a high nose makes the speed fall. The aeroplane is really approaching the stall. The priority is to fly the aeroplane, not to look for a failure.\n\nThe **spiral dive** is recognised in the same way: bank increases, heading changes fast, speed rises and altitude drops. In a spin, by contrast, the displayed speed stays low.\n\n### A hypothesis must explain everything\n\nA supposed failure must account for every reading. “Static port blocked” freezes the altimeter: if the altimeter moves, the hypothesis is ruled out, even if the airspeed indicator looks wrong. “Vacuum pump failure” affects neither the electric turn coordinator nor the altimeter.\n\n### The engine instruments\n\nThe same logic applies.\n\n- A pressure can drop all at once.\n- A **real temperature changes slowly**, because a whole mass of oil or metal must be heated or cooled. A temperature needle that jumps within one second points to the probe or its circuit.\n- A real failure leaves traces elsewhere: oil pump stopped, the pressure falls; loss of power, engine speed and cylinder head temperature decrease.\n- A fuel gauge is compared with the fuel burn calculated since departure.\n\n**Key points**\n- Everything agrees: believe the instruments and fly the aeroplane.\n- A good hypothesis explains all the readings.\n- Temperature that jumps: probe. Temperature that slides: engine.",
       "difficulty": "intermediate",
       "tags": [
         "instrumentation",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Étude de cas"
+      "syllabus_items": [
+        "AGK.18",
+        "AGK.19",
+        "AGK.21"
+      ],
+      "learning_objective": "Études de cas",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Indicateurs moteur et systèmes : pression, température, jaugeurs, débitmètre, tachymètre ; Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures ; Instruments gyroscopiques"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_INS_002_C01",
-      "concept_title": "Remonter à la source",
-      "level": 2,
-      "question": "Deux écrans peuvent-ils partager une même source de données défaillante ?",
-      "question_en": "Can two displays share the same failed data source?",
+      "concept_title": "Remonter à la source commune",
+      "level": 1,
+      "question": "Dans un avion léger à instruments classiques, l’horizon artificiel s’incline lentement et le conservateur de cap se décale. Le compas, le coordinateur de virage électrique et l’altimètre montrent un vol rectiligne en palier. Quelle indication confirme le plus directement la cause ?",
+      "question_en": "In a light aeroplane with conventional instruments, the attitude indicator tilts slowly and the heading indicator drifts. The compass, the electric turn coordinator and the altimeter show straight and level flight. Which indication most directly confirms the cause?",
       "options": [
-        "Seulement à l'arrêt",
-        "Seulement s'ils affichent des cartes",
-        "Oui",
-        "Non, ils sont toujours indépendants"
+        "celle de l’indicateur de dépression",
+        "celle de l’ampèremètre de bord",
+        "celle de la bille du coordinateur",
+        "celle du variomètre"
       ],
-      "correct_answer": "Oui",
-      "explanation": "L'indépendance dépend des capteurs, calculateurs et alimentations réellement utilisés.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "Independence depends on the actual sensors, computers and power supplies used.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "options_en": [
+        "that of the suction gauge",
+        "that of the ammeter",
+        "that of the turn coordinator ball",
+        "that of the vertical speed indicator"
+      ],
+      "correct_answer": "celle de l’indicateur de dépression",
+      "explanation": "Deux instruments se trompent ensemble et les autres concordent : il faut chercher ce que les deux premiers ont en commun. L’horizon artificiel et le conservateur de cap sont en général entraînés par la dépression, que son indicateur mesure directement. L’ampèremètre contrôle le circuit électrique, qui alimente ici le coordinateur, resté normal. Le variomètre et la bille ne renseignent pas sur cette source.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Two instruments are wrong together and the others agree: the question is what the first two have in common. The attitude indicator and the heading indicator are generally driven by vacuum, which the suction gauge measures directly. The ammeter checks the electrical circuit, which here supplies the turn coordinator, still normal. The vertical speed indicator and the ball say nothing about this source.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
         "instrumentation",
         "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Only when stopped",
-        "Only if they display maps",
-        "Yes",
-        "No, they are always independent"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.21",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C02",
-      "concept_title": "Comprendre un blocage statique",
+      "concept_title": "Blocages : du symptôme à la cause",
       "level": 2,
-      "question": "Avec une source statique totalement bloquée, l'altimètre classique tend à…",
-      "question_en": "With a completely blocked static source, a conventional altimeter tends to…",
+      "question": "En montée à assiette et puissance constantes, l’altimètre passe de 1 500 à 1 900 ft et le variomètre indique une montée régulière. Pendant ce temps, l’anémomètre passe de 80 à 122 kt. Quelle est la cause la plus probable ?",
+      "question_en": "In a climb at constant attitude and power, the altimeter goes from 1,500 to 1,900 ft and the vertical speed indicator shows a steady climb. Meanwhile, the airspeed indicator goes from 80 to 122 kt. What is the most likely cause?",
       "options": [
-        "Indiquer la hauteur GNSS",
-        "Rester à l'indication du blocage",
-        "Indiquer systématiquement zéro",
-        "Monter de 1 000 ft par minute"
+        "le tube de Pitot est bouché et son drain est libre",
+        "la prise statique est bouchée et le tube de Pitot est libre",
+        "l’avion accélère vraiment et aucune prise n’est bouchée",
+        "le tube de Pitot et son drain sont bouchés"
       ],
-      "correct_answer": "Rester à l'indication du blocage",
-      "explanation": "Une pression emprisonnée ne traduit plus correctement les changements d'altitude.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "Trapped pressure no longer correctly represents altitude changes.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "options_en": [
+        "the pitot tube is blocked and its drain is clear",
+        "the static port is blocked and the pitot tube is clear",
+        "the aeroplane is really accelerating and no port is blocked",
+        "the pitot tube and its drain are blocked"
+      ],
+      "correct_answer": "le tube de Pitot et son drain sont bouchés",
+      "explanation": "L’altimètre et le variomètre suivent la montée : la prise statique est bonne. À assiette et puissance constantes, la vitesse réelle ne gagne pas 42 kt en montant. Une indication qui augmente avec l’altitude trahit une pression totale piégée, entrée et drain bouchés. Drain libre, l’aiguille serait retombée vers zéro ; prise statique bouchée, l’altimètre serait figé.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "The altimeter and the vertical speed indicator follow the climb: the static port is good. At constant attitude and power, the real speed does not gain 42 kt while climbing. A reading that increases with altitude reveals trapped total pressure, with inlet and drain blocked. With the drain clear, the needle would have dropped towards zero; with the static port blocked, the altimeter would be frozen.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
         "instrumentation",
         "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Show GNSS height",
-        "Remain at its indication when blockage occurred",
-        "Always indicate zero",
-        "Climb by 1,000 ft per minute"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C02",
-      "concept_title": "Comprendre un blocage statique",
+      "concept_title": "Blocages : du symptôme à la cause",
       "level": 2,
-      "question": "Source statique totalement bloquée sur un variomètre classique : après le transitoire, son indication tend vers…",
-      "question_en": "With a completely blocked static source on a conventional vertical speed indicator, after the transient its indication tends towards…",
+      "question": "Le pilote réduit la puissance et prend une assiette à piquer. L’altimètre reste sur 2 400 ft et le variomètre à zéro, tandis que l’anémomètre augmente régulièrement. Quelle situation explique l’ensemble ?",
+      "question_en": "The pilot reduces power and sets a nose-down attitude. The altimeter stays at 2,400 ft and the vertical speed indicator at zero, while the airspeed indicator increases steadily. Which situation explains everything?",
       "options": [
-        "Zéro",
-        "La vitesse sol",
-        "La vitesse indiquée",
-        "Le QNH"
+        "la prise statique est bouchée et l’avion reste en palier",
+        "la prise statique est bouchée et l’avion descend",
+        "le Pitot et son drain sont bouchés et l’avion descend",
+        "le Pitot et son drain sont bouchés et l’avion reste en palier"
       ],
-      "correct_answer": "Zéro",
-      "explanation": "La pression reçue ne varie plus, donc le système n'indique plus de variation verticale.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "Received pressure no longer changes, so the system no longer indicates vertical change.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "options_en": [
+        "the static port is blocked and the aeroplane stays level",
+        "the static port is blocked and the aeroplane is descending",
+        "the pitot tube and its drain are blocked and the aeroplane is descending",
+        "the pitot tube and its drain are blocked and the aeroplane stays level"
+      ],
+      "correct_answer": "la prise statique est bouchée et l’avion descend",
+      "explanation": "L’altimètre figé et le variomètre à zéro désignent la prise statique : un Pitot bouché les laisserait justes. L’avion descend, et la pression totale augmente face à une statique piégée : l’anémomètre surindique de plus en plus. En palier avec moins de puissance, il indiquerait une vitesse en baisse. Se croire en palier parce que l’altimètre ne bouge pas est l’erreur à éviter.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "The frozen altimeter and the vertical speed indicator at zero point to the static port: a blocked pitot tube would leave them correct. The aeroplane is descending, and total pressure increases against a trapped static pressure: the airspeed indicator over-reads more and more. In level flight with less power, it would show a decreasing speed. Believing the flight is level because the altimeter does not move is the error to avoid.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
         "instrumentation",
         "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Zero",
-        "Groundspeed",
-        "Indicated airspeed",
-        "QNH"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C03",
-      "concept_title": "Faire un contrôle cohérent",
-      "level": 2,
-      "question": "Une altitude GNSS doit-elle être exactement égale à l'altitude barométrique ?",
-      "question_en": "Must GNSS altitude exactly equal barometric altitude?",
+      "concept_title": "Le contrôle croisé",
+      "level": 3,
+      "question": "L’horizon artificiel donne l’indication présentée en annexe. Au même moment, la bille est centrée, le coordinateur de virage électrique montre un virage à droite, et le cap passe de 080° à 110° au conservateur comme au compas. Que faut-il en conclure ?\n\n![Annexe : horizon artificiel](/illustrations/quiz-ppl-ins-002-f1.svg)",
+      "question_en": "The attitude indicator gives the indication shown in the appendix. At the same time, the ball is centred, the electric turn coordinator shows a turn to the right, and the heading goes from 080° to 110° on both the heading indicator and the compass. What should be concluded?\n\n![Appendix: attitude indicator](/illustrations/en/quiz-ppl-ins-002-f1.svg)",
       "options": [
-        "Oui, toujours",
-        "Oui si le QNH est standard",
-        "Oui au-dessus de tout terrain",
-        "Non, les références et erreurs diffèrent"
+        "les deux indications de cap sont fausses, et l’avion vire à gauche",
+        "les quatre instruments concordent, et l’avion vire à droite",
+        "l’horizon artificiel est faux, et l’avion vire à droite",
+        "le coordinateur de virage est faux, et l’avion vire à gauche"
       ],
-      "correct_answer": "Non, les références et erreurs diffèrent",
-      "explanation": "Il faut comprendre les références avant d'interpréter un écart.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "Understand the references before interpreting a discrepancy.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "options_en": [
+        "both heading indications are wrong, and the aeroplane is turning left",
+        "the four instruments agree, and the aeroplane is turning right",
+        "the attitude indicator is wrong, and the aeroplane is turning right",
+        "the turn coordinator is wrong, and the aeroplane is turning left"
+      ],
+      "correct_answer": "l’horizon artificiel est faux, et l’avion vire à droite",
+      "explanation": "L’horizon artificiel montre une inclinaison à gauche : l’aile gauche de la maquette est la plus basse par rapport à la ligne d’horizon. Le coordinateur et les deux caps, qui augmentent, montrent un virage à droite, avec des sources différentes : c’est l’horizon qu’il faut écarter et masquer. Lire le côté du virage sur le triangle, parti à droite avec le ciel, fait croire que tout concorde. Suivre l’horizon seul conduirait à incliner encore plus à droite.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "The attitude indicator shows a bank to the left: the left wing of the miniature aeroplane is the lower one relative to the horizon line. The turn coordinator and both headings, which are increasing, show a turn to the right, with different sources: the attitude indicator is the one to discard and cover. Reading the side of the turn on the triangle, which has moved right with the sky, makes everything seem to agree. Following the attitude indicator alone would lead to banking even more to the right.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
         "instrumentation",
         "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, always",
-        "Yes, with standard QNH",
-        "Yes, above any terrain",
-        "No, references and errors differ"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.21",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C04",
-      "concept_title": "Étude de cas",
+      "concept_title": "Études de cas",
       "level": 2,
-      "question": "Un altimètre douteux pendant une montée justifie-t-il de tirer fortement pour le faire monter ?",
-      "question_en": "Does a suspect altimeter during a climb justify pulling sharply to make it rise?",
+      "question": "En croisière, l’aiguille de température d’huile passe en une seconde du milieu de l’arc vert au bas du cadran. La pression d’huile, la température de culasse et le régime n’ont pas changé. Quelle explication s’accorde avec tous ces relevés ?",
+      "question_en": "In the cruise, the oil temperature needle goes within one second from the middle of the green arc to the bottom of the dial. Oil pressure, cylinder head temperature and engine speed have not changed. Which explanation fits all these readings?",
       "options": [
-        "Oui si le variomètre est aussi à zéro",
-        "Oui avec le moteur à plein régime",
-        "Non, il faut préserver le pilotage et recouper",
-        "Oui, jusqu'au déplacement de l'aiguille"
+        "le radiateur d’huile est trop efficace : l’huile a refroidi d’un coup",
+        "la pompe à huile est arrêtée : l’huile ne passe plus devant la sonde",
+        "la sonde ou son circuit est en défaut : l’huile ne refroidit pas si vite",
+        "le moteur perd sa puissance : il chauffe moins l’huile qu’avant"
       ],
-      "correct_answer": "Non, il faut préserver le pilotage et recouper",
-      "explanation": "Réagir à une indication erronée peut aggraver la situation.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "Reacting to an erroneous indication may make the situation worse.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "options_en": [
+        "the oil cooler is too effective: the oil has cooled all at once",
+        "the oil pump has stopped: oil no longer flows past the probe",
+        "the probe or its circuit is faulty: oil does not cool down so fast",
+        "the engine is losing power: it heats the oil less than before"
+      ],
+      "correct_answer": "la sonde ou son circuit est en défaut : l’huile ne refroidit pas si vite",
+      "explanation": "Une température réelle change lentement, car il faut refroidir toute la masse d’huile : une chute en une seconde est un défaut de mesure. Si la pompe s’était arrêtée, la pression d’huile serait tombée. Si le moteur perdait sa puissance, le régime et la température de culasse baisseraient. Un radiateur trop efficace ferait glisser l’aiguille en plusieurs minutes, sans saut.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "A real temperature changes slowly, because the whole mass of oil must cool down: a drop within one second is a measurement fault. If the pump had stopped, oil pressure would have fallen. If the engine were losing power, engine speed and cylinder head temperature would decrease. An excessively effective cooler would make the needle slide over several minutes, without a jump.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
         "instrumentation",
         "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, if vertical speed also reads zero",
-        "Yes, at full engine power",
-        "No; preserve aircraft control and cross-check",
-        "Yes, until the needle moves"
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Indicateurs moteur et systèmes : pression, température, jaugeurs, débitmètre, tachymètre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C01",
-      "concept_title": "Remonter à la source",
-      "level": 2,
-      "question": "Vrai ou faux ? Une indication peut dépendre d'un capteur, d'une alimentation et d'un calculateur.",
-      "question_en": "True or false? An indication may depend on a sensor, power supply and computer.",
+      "concept_title": "Remonter à la source commune",
+      "level": 1,
+      "question": "Dans un avion à instruments classiques, l’altimètre, le variomètre et l’anémomètre deviennent faux en même temps. Les instruments gyroscopiques et le moteur sont normaux. Quel élément commun faut-il soupçonner d’abord ?",
+      "question_en": "In an aeroplane with conventional instruments, the altimeter, the vertical speed indicator and the airspeed indicator become wrong at the same time. The gyroscopic instruments and the engine are normal. Which common element should be suspected first?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’alternateur",
+        "la prise statique",
+        "le tube de Pitot",
+        "la pompe à vide"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the alternator",
+        "the static port",
+        "the pitot tube",
+        "the vacuum pump"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn instrument affiche une information issue d'un capteur, d'une alimentation et parfois d'un calculateur. L'altimètre, le variomètre et l'anémomètre peuvent partager la même source statique. Deux écrans peuvent exploiter la même centrale de données. Leur accord apparent ne constitue donc pas nécessairement une vérification indépendante. Pour connaître les dépendances, utiliser la description de l'installation réelle et ses suppléments, surtout après une modification avionique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is true.\n\nAn instrument displays information from a sensor, a power supply and sometimes a computer. The altimeter, vertical speed indicator and airspeed indicator may share one static source. Two displays may use the same air data computer. Their apparent agreement is therefore not necessarily an independent check. Identify dependencies using the actual installation description and supplements, particularly after an avionics modification.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "la prise statique",
+      "explanation": "Ces trois instruments ont un seul point commun : la pression statique. Le tube de Pitot sert à l’anémomètre ; bouché, il laisserait l’altimètre et le variomètre justes. La pompe à vide et l’alternateur alimentent les instruments gyroscopiques, qui sont ici normaux.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "These three instruments have a single point in common: static pressure. The pitot tube serves the airspeed indicator; if blocked, it would leave the altimeter and the vertical speed indicator correct. The vacuum pump and the alternator supply the gyroscopic instruments, which are normal here.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C01",
-      "concept_title": "Remonter à la source",
+      "concept_title": "Remonter à la source commune",
       "level": 2,
-      "question": "Vrai ou faux ? Deux écrans garantissent deux calculateurs de données air distincts.",
-      "question_en": "True or false? Two displays guarantee two separate air data computers.",
+      "question": "Un pilote doute de son altimètre. L’avion a une seule prise statique, qui alimente tous les appareils sensibles à la pression. Quelle information permet un contrôle vraiment indépendant ?",
+      "question_en": "A pilot doubts the altimeter. The aeroplane has a single static port, which feeds all the pressure-sensitive devices. Which information gives a truly independent check?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’altitude affichée par le GNSS",
+        "l’altitude lue sur un second altimètre",
+        "la variation d’altitude lue au variomètre",
+        "l’altitude transmise par le transpondeur en mode C"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the altitude displayed by the GNSS",
+        "the altitude read on a second altimeter",
+        "the change of altitude read on the vertical speed indicator",
+        "the altitude transmitted by the transponder in mode C"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn instrument affiche une information issue d'un capteur, d'une alimentation et parfois d'un calculateur. L'altimètre, le variomètre et l'anémomètre peuvent partager la même source statique. Deux écrans peuvent exploiter la même centrale de données. Leur accord apparent ne constitue donc pas nécessairement une vérification indépendante. Pour connaître les dépendances, utiliser la description de l'installation réelle et ses suppléments, surtout après une modification avionique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is false.\n\nAn instrument displays information from a sensor, a power supply and sometimes a computer. The altimeter, vertical speed indicator and airspeed indicator may share one static source. Two displays may use the same air data computer. Their apparent agreement is therefore not necessarily an independent check. Identify dependencies using the actual installation description and supplements, particularly after an avionics modification.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "l’altitude affichée par le GNSS",
+      "explanation": "Des appareils branchés sur la même prise se trompent ensemble, et leur accord ne prouve rien : c’est le cas du second altimètre, du codeur du transpondeur et du variomètre. Le GNSS calcule l’altitude à partir des satellites, sans mesurer la pression de l’air. Sa valeur diffère de l’altitude au QNH, mais elle suffit à révéler une erreur grossière.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Devices connected to the same port are wrong together, and their agreement proves nothing: this is the case of the second altimeter, the transponder encoder and the vertical speed indicator. The GNSS works out altitude from satellites, without measuring air pressure. Its value differs from the altitude on QNH, but it is enough to reveal a gross error.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C01",
-      "concept_title": "Remonter à la source",
+      "concept_title": "Remonter à la source commune",
       "level": 2,
-      "question": "Vrai ou faux ? Une modification avionique peut changer les dépendances entre instruments.",
-      "question_en": "True or false? An avionics modification may change instrument dependencies.",
+      "question": "En croisière, les deux jaugeurs de carburant tombent à zéro au même instant, le coordinateur de virage s’arrête et la radio devient muette. Le moteur à magnétos, l’horizon artificiel et l’altimètre fonctionnent normalement. Quelle est l’explication la plus probable ?",
+      "question_en": "In the cruise, both fuel gauges drop to zero at the same moment, the turn coordinator stops and the radio goes silent. The magneto-ignition engine, the attitude indicator and the altimeter work normally. What is the most likely explanation?",
       "options": [
-        "Vrai",
-        "Faux"
+        "trois pannes séparées, car une radio et un jaugeur n’ont rien en commun",
+        "une panne électrique, car ces appareils partagent cette source",
+        "une panne de dépression, car le coordinateur de virage s’est arrêté",
+        "une fuite de carburant, car les deux jaugeurs disent la même chose"
       ],
       "options_en": [
-        "True",
-        "False"
+        "three separate failures, because a radio and a fuel gauge have nothing in common",
+        "an electrical failure, because these devices share this source",
+        "a vacuum failure, because the turn coordinator has stopped",
+        "a fuel leak, because both gauges say the same thing"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn instrument affiche une information issue d'un capteur, d'une alimentation et parfois d'un calculateur. L'altimètre, le variomètre et l'anémomètre peuvent partager la même source statique. Deux écrans peuvent exploiter la même centrale de données. Leur accord apparent ne constitue donc pas nécessairement une vérification indépendante. Pour connaître les dépendances, utiliser la description de l'installation réelle et ses suppléments, surtout après une modification avionique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is true.\n\nAn instrument displays information from a sensor, a power supply and sometimes a computer. The altimeter, vertical speed indicator and airspeed indicator may share one static source. Two displays may use the same air data computer. Their apparent agreement is therefore not necessarily an independent check. Identify dependencies using the actual installation description and supplements, particularly after an avionics modification.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "une panne électrique, car ces appareils partagent cette source",
+      "explanation": "Des jaugeurs, un coordinateur de virage et une radio ont en commun leur alimentation électrique : une seule panne explique les trois. La dépression entraîne l’horizon artificiel, qui est ici normal. Une fuite ne viderait pas deux réservoirs au même instant et n’arrêterait pas la radio. L’accord des deux jaugeurs ne prouve rien, puisqu’ils ont la même source.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Fuel gauges, a turn coordinator and a radio have their electrical supply in common: a single failure explains all three. Vacuum drives the attitude indicator, which is normal here. A leak would not empty two tanks at the same moment and would not stop the radio. The agreement of the two gauges proves nothing, since they have the same source.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Indicateurs moteur et systèmes : pression, température, jaugeurs, débitmètre, tachymètre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C02",
-      "concept_title": "Comprendre un blocage statique",
+      "concept_title": "Blocages : du symptôme à la cause",
       "level": 2,
-      "question": "Vrai ou faux ? Une table de pannes simple décrit exactement toutes les fuites et obstructions partielles.",
-      "question_en": "True or false? A simple failure table exactly describes every leak and partial blockage.",
+      "question": "L’altimètre semble figé sur 4 500 ft et l’anémomètre affiche 115 kt. Le pilote ouvre la prise statique de secours : il lit aussitôt 4 200 ft et 85 kt. Que faut-il en conclure ?",
+      "question_en": "The altimeter seems frozen at 4,500 ft and the airspeed indicator shows 115 kt. The pilot opens the alternate static source and at once reads 4,200 ft and 85 kt. What should be concluded?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le tube de Pitot était bouché, et l’avion est monté depuis",
+        "la prise normale était bouchée, et l’avion est descendu depuis",
+        "le tube de Pitot était bouché, et l’avion est descendu depuis",
+        "la prise normale était bouchée, et l’avion est monté depuis"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the pitot tube was blocked, and the aeroplane has climbed since",
+        "the normal port was blocked, and the aeroplane has descended since",
+        "the pitot tube was blocked, and the aeroplane has descended since",
+        "the normal port was blocked, and the aeroplane has climbed since"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans le modèle classique d'une source statique totalement bloquée, la pression reste enfermée. L'altimètre conserve approximativement l'indication du moment du blocage et le variomètre revient vers zéro après son transitoire. L'anémomètre est lui aussi affecté, car il compare pression totale et statique. Ces symptômes ne couvrent pas les obstructions partielles, fuites ou architectures particulières : apprendre un tableau de panne ne permet pas de diagnostiquer avec certitude chaque installation.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is false.\n\nIn the classic model of a completely blocked static source, pressure is trapped. The altimeter approximately retains its indication at blockage, and the vertical speed indicator returns towards zero after its transient response. The airspeed indicator is also affected because it compares total and static pressure. These symptoms do not cover partial blockages, leaks or specific architectures: memorising a failure table cannot diagnose every installation with certainty.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "la prise normale était bouchée, et l’avion est descendu depuis",
+      "explanation": "Les deux instruments changent nettement dès qu’ils reçoivent une autre pression statique : la prise normale était bouchée. L’altimètre était figé à l’altitude du blocage, et l’avion a perdu 300 ft depuis. L’anémomètre le confirme : en descente, statique piégée, il surindiquait de 30 kt. Un Pitot bouché n’aurait pas figé l’altimètre, et changer de prise statique ne l’aurait pas débouché.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Both instruments change clearly as soon as they receive another static pressure: the normal port was blocked. The altimeter was frozen at the altitude of the blockage, and the aeroplane has lost 300 ft since. The airspeed indicator confirms it: in a descent, with trapped static pressure, it was over-reading by 30 kt. A blocked pitot tube would not have frozen the altimeter, and changing the static source would not have cleared it.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C02",
-      "concept_title": "Comprendre un blocage statique",
+      "concept_title": "Blocages : du symptôme à la cause",
       "level": 2,
-      "question": "Vrai ou faux ? Une obstruction statique peut aussi affecter l'anémomètre.",
-      "question_en": "True or false? A static blockage may also affect the airspeed indicator.",
+      "question": "Au décollage d’un aérodrome situé à 650 ft, l’anémomètre est normal pendant le roulement. Après l’envol, à assiette et puissance de montée, il baisse sans arrêt, l’altimètre reste sur 650 ft et le variomètre à zéro. Quel oubli de la visite avant vol l’explique ?",
+      "question_en": "During take-off from an aerodrome at 650 ft, the airspeed indicator is normal during the roll. After lift-off, with climb attitude and power, it keeps falling, the altimeter stays at 650 ft and the vertical speed indicator at zero. Which item forgotten during the pre-flight inspection explains this?",
       "options": [
-        "Vrai",
-        "Faux"
+        "un adhésif laissé sur les prises statiques",
+        "une prise statique de secours laissée ouverte",
+        "un bouchon d’eau laissé dans le drain du Pitot",
+        "un cache laissé sur le tube de Pitot"
       ],
       "options_en": [
-        "True",
-        "False"
+        "tape left on the static ports",
+        "an alternate static source left open",
+        "a plug of water left in the pitot drain",
+        "a cover left on the pitot tube"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans le modèle classique d'une source statique totalement bloquée, la pression reste enfermée. L'altimètre conserve approximativement l'indication du moment du blocage et le variomètre revient vers zéro après son transitoire. L'anémomètre est lui aussi affecté, car il compare pression totale et statique. Ces symptômes ne couvrent pas les obstructions partielles, fuites ou architectures particulières : apprendre un tableau de panne ne permet pas de diagnostiquer avec certitude chaque installation.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is true.\n\nIn the classic model of a completely blocked static source, pressure is trapped. The altimeter approximately retains its indication at blockage, and the vertical speed indicator returns towards zero after its transient response. The airspeed indicator is also affected because it compares total and static pressure. These symptoms do not cover partial blockages, leaks or specific architectures: memorising a failure table cannot diagnose every installation with certainty.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "un adhésif laissé sur les prises statiques",
+      "explanation": "Au roulement, l’avion reste au niveau du terrain : la pression piégée sous l’adhésif est encore juste, et l’anémomètre paraît normal. Dès la montée, l’altimètre et le variomètre restent immobiles et l’anémomètre sous-indique de plus en plus. Un cache-Pitot aurait laissé l’anémomètre à zéro dès le roulement. Un drain bouché seul ne fausse pas la mesure, et une prise de secours ouverte ne crée que de légères erreurs.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "During the roll, the aeroplane stays at aerodrome level: the pressure trapped under the tape is still correct, and the airspeed indicator looks normal. As soon as it climbs, the altimeter and the vertical speed indicator do not move and the airspeed indicator under-reads more and more. A pitot cover would have left the airspeed indicator at zero from the start of the roll. A blocked drain alone does not distort the measurement, and an open alternate source creates only slight errors.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C03",
-      "concept_title": "Faire un contrôle cohérent",
+      "concept_title": "Le contrôle croisé",
       "level": 2,
-      "question": "Vrai ou faux ? Une vitesse sol peut toujours remplacer une vitesse indiquée sans interprétation.",
-      "question_en": "True or false? Groundspeed can always replace indicated airspeed without interpretation.",
+      "question": "En vol, l’indicateur de dépression tombe à zéro. Une minute plus tard, l’horizon artificiel et le conservateur de cap, tous deux à dépression, paraissent encore normaux. Quelle conclusion est la plus sûre ?",
+      "question_en": "In flight, the suction gauge drops to zero. One minute later, the attitude indicator and the heading indicator, both vacuum-driven, still look normal. Which conclusion is the safest?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’indicateur est sans doute faux, car une panne les aurait renversés aussitôt",
+        "l’indicateur est sans doute faux, car une panne les aurait figés aussitôt",
+        "la pompe est sans doute arrêtée, mais ces instruments resteront justes si on les recale",
+        "la pompe est sans doute arrêtée, et ces instruments vont dériver peu à peu"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the gauge is probably wrong, because a failure would have toppled them at once",
+        "the gauge is probably wrong, because a failure would have frozen them at once",
+        "the pump has probably stopped, but these instruments will stay correct if they are reset",
+        "the pump has probably stopped, and these instruments will drift little by little"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAu sol, confronter l'altimètre calé au QNH à l'altitude connue du terrain, dans les tolérances applicables. En vol, comparer l'attitude, la puissance, la trajectoire visible et les informations réellement indépendantes. Une vitesse sol n'est pas une vitesse indiquée de secours interchangeable. Une altitude GNSS n'utilise pas la même référence qu'une altitude barométrique. Le contrôle croisé doit tenir compte de ces différences au lieu d'attendre des nombres forcément identiques.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is false.\n\nOn the ground, compare the QNH-set altimeter with known aerodrome elevation within applicable tolerances. In flight, compare attitude, power, visible flight path and genuinely independent information. Groundspeed is not an interchangeable backup for indicated airspeed. GNSS altitude does not use the same reference as barometric altitude. Cross-checking must account for these differences instead of expecting identical numbers.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "la pompe est sans doute arrêtée, et ces instruments vont dériver peu à peu",
+      "explanation": "Un rotor lancé à grande vitesse tourne encore plusieurs minutes après l’arrêt de la pompe : les indications restent crédibles, puis dérivent peu à peu. L’indicateur de dépression donne donc l’alerte avant les instruments. Attendre un blocage ou un renversement brutal pour croire à la panne laisse le pilote suivre un horizon qui s’incline lentement. Un recalage ne remplace pas l’énergie qui manque.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "A rotor spinning at high speed keeps turning for several minutes after the pump stops: the indications remain believable, then drift little by little. The suction gauge therefore gives the warning before the instruments do. Waiting for a sudden freeze or toppling before believing in the failure lets the pilot follow an attitude indicator that tilts slowly. Resetting does not replace the missing energy.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.21",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C03",
-      "concept_title": "Faire un contrôle cohérent",
-      "level": 2,
-      "question": "Vrai ou faux ? L'assiette et la puissance peuvent participer au contrôle croisé.",
-      "question_en": "True or false? Attitude and power can contribute to cross-checking.",
+      "concept_title": "Le contrôle croisé",
+      "level": 1,
+      "question": "En croisière en palier, l’anémomètre tombe de 105 à 20 kt en quelques secondes. L’assiette, le régime du moteur et l’altitude n’ont pas changé. Que fait le pilote en premier ?",
+      "question_en": "In level cruise, the airspeed indicator falls from 105 to 20 kt in a few seconds. Attitude, engine speed and altitude have not changed. What does the pilot do first?",
       "options": [
-        "Vrai",
-        "Faux"
+        "prendre une assiette à piquer, puis chercher la panne",
+        "afficher la pleine puissance, puis chercher la panne",
+        "réduire la puissance et descendre, puis chercher la panne",
+        "garder l’assiette et la puissance, puis chercher la panne"
       ],
       "options_en": [
-        "True",
-        "False"
+        "set a nose-down attitude, then look for the failure",
+        "set full power, then look for the failure",
+        "reduce power and descend, then look for the failure",
+        "keep attitude and power, then look for the failure"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAu sol, confronter l'altimètre calé au QNH à l'altitude connue du terrain, dans les tolérances applicables. En vol, comparer l'attitude, la puissance, la trajectoire visible et les informations réellement indépendantes. Une vitesse sol n'est pas une vitesse indiquée de secours interchangeable. Une altitude GNSS n'utilise pas la même référence qu'une altitude barométrique. Le contrôle croisé doit tenir compte de ces différences au lieu d'attendre des nombres forcément identiques.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is true.\n\nOn the ground, compare the QNH-set altimeter with known aerodrome elevation within applicable tolerances. In flight, compare attitude, power, visible flight path and genuinely independent information. Groundspeed is not an interchangeable backup for indicated airspeed. GNSS altitude does not use the same reference as barometric altitude. Cross-checking must account for these differences instead of expecting identical numbers.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "garder l’assiette et la puissance, puis chercher la panne",
+      "explanation": "Une assiette et une puissance inchangées donnent la même vitesse : altitude tenue, une perte réelle de 85 kt en quelques secondes est impossible. C’est l’anémomètre qui est faux, sans doute à cause d’un Pitot givré dont le drain reste libre. On garde donc ce qui fonctionne, puis on met le réchauffage Pitot. Piquer ou ajouter de la puissance répond à une vitesse fausse et crée un vrai danger de survitesse.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Unchanged attitude and power give the same speed: with altitude held, a real loss of 85 kt in a few seconds is impossible. It is the airspeed indicator that is wrong, probably because of an iced pitot tube whose drain is still clear. The pilot therefore keeps what works, then switches pitot heat on. Diving or adding power responds to a false speed and creates a real danger of overspeed.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C04",
-      "concept_title": "Étude de cas",
-      "level": 2,
-      "question": "Vrai ou faux ? Un altimètre figé justifie de tirer jusqu'à faire bouger l'aiguille.",
-      "question_en": "True or false? A frozen altimeter justifies pulling until the needle moves.",
+      "concept_title": "Études de cas",
+      "level": 3,
+      "question": "Sans visibilité, un pilote relève deux fois ses instruments. L’horizon artificiel et le conservateur de cap sont à dépression, le coordinateur de virage est électrique. Quelle interprétation explique tous les relevés du tableau ?\n\n| Instrument | Début | 10 s plus tard |\n|---|---|---|\n| Horizon artificiel | 20° à gauche | 40° à gauche, à piquer |\n| Coordinateur de virage | virage à gauche | virage à gauche, plus serré |\n| Conservateur de cap | 200° | 140° |\n| Anémomètre | 95 kt | 120 kt |\n| Altimètre | 3 500 ft | 3 100 ft |",
+      "question_en": "Without visibility, a pilot takes two sets of readings. The attitude indicator and the heading indicator are vacuum-driven, the turn coordinator is electric. Which interpretation explains all the readings in the table?\n\n| Instrument | Start | 10 s later |\n|---|---|---|\n| Attitude indicator | 20° left | 40° left, nose down |\n| Turn coordinator | turn to the left | turn to the left, tighter |\n| Heading indicator | 200° | 140° |\n| Airspeed indicator | 95 kt | 120 kt |\n| Altimeter | 3,500 ft | 3,100 ft |",
       "options": [
-        "Vrai",
-        "Faux"
+        "aucune panne : l’avion est réellement en vrille",
+        "prise statique bouchée : l’anémomètre surindique en descente",
+        "aucune panne : l’avion est réellement en virage engagé",
+        "pompe à vide en panne : l’horizon et le conservateur dérivent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "nothing has failed: the aeroplane is really in a spin",
+        "static port blocked: the airspeed indicator over-reads in a descent",
+        "nothing has failed: the aeroplane is really in a spiral dive",
+        "vacuum pump failure: the attitude and heading indicators are drifting"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPendant une montée visuellement confirmée, l'altimètre semble figé et le variomètre revient à zéro. La première conclusion est que les indications sont douteuses, pas qu'il faut augmenter fortement l'assiette. Maintenir le pilotage avec les références utilisables, puis appliquer la procédure correspondant au type. Une source statique de secours, lorsqu'elle existe, s'utilise selon le manuel avec ses corrections éventuelles. Ne pas improviser une manipulation destructive d'instrument à partir d'une explication théorique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is false.\n\nDuring a visually confirmed climb, the altimeter appears frozen and the vertical speed indicator returns to zero. The first conclusion is that the indications are suspect, not that pitch attitude should be increased sharply. Maintain control using available references, then apply the type-specific procedure. If fitted, an alternate static source is used according to the manual, including any corrections. Do not improvise destructive instrument manipulation from a theoretical explanation.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "aucune panne : l’avion est réellement en virage engagé",
+      "explanation": "Les instruments à dépression, électrique et à pression racontent la même histoire : inclinaison qui augmente, cap qui défile, vitesse en hausse, altitude en baisse. C’est un virage engagé bien réel ; en vrille, la vitesse resterait faible. Une panne de dépression n’expliquerait ni l’indication du coordinateur électrique, ni la perte de 400 ft. Une prise statique bouchée figerait l’altimètre.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "The vacuum, electric and pressure instruments tell the same story: bank increasing, heading changing fast, speed rising, altitude falling. This is a genuine spiral dive; in a spin, the speed would stay low. A vacuum failure would explain neither the indication of the electric turn coordinator nor the loss of 400 ft. A blocked static port would freeze the altimeter.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.21",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C04",
-      "concept_title": "Étude de cas",
-      "level": 2,
-      "question": "Vrai ou faux ? Une source statique alternative s'utilise avec les corrections éventuellement prescrites.",
-      "question_en": "True or false? An alternate static source is used with any prescribed corrections.",
+      "concept_title": "Études de cas",
+      "level": 3,
+      "question": "En palier, le pilote réduit nettement la puissance et lève peu à peu le nez pour garder son altitude. L’altimètre et le GNSS montrent tous deux une altitude constante, mais l’anémomètre reste sur 100 kt. Quelle est la situation réelle ?",
+      "question_en": "In level flight, the pilot reduces power markedly and gradually raises the nose to hold altitude. The altimeter and the GNSS both show a constant altitude, but the airspeed indicator stays at 100 kt. What is the real situation?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la prise statique est bouchée, et la vitesse réelle diminue",
+        "la prise statique est bouchée, mais la vitesse réelle est de 100 kt",
+        "le Pitot et son drain sont bouchés, et la vitesse réelle diminue",
+        "le Pitot et son drain sont bouchés, mais la vitesse réelle est de 100 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the static port is blocked, and the real speed is decreasing",
+        "the static port is blocked, but the real speed is 100 kt",
+        "the pitot tube and its drain are blocked, and the real speed is decreasing",
+        "the pitot tube and its drain are blocked, but the real speed is 100 kt"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nPendant une montée visuellement confirmée, l'altimètre semble figé et le variomètre revient à zéro. La première conclusion est que les indications sont douteuses, pas qu'il faut augmenter fortement l'assiette. Maintenir le pilotage avec les références utilisables, puis appliquer la procédure correspondant au type. Une source statique de secours, lorsqu'elle existe, s'utilise selon le manuel avec ses corrections éventuelles. Ne pas improviser une manipulation destructive d'instrument à partir d'une explication théorique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is true.\n\nDuring a visually confirmed climb, the altimeter appears frozen and the vertical speed indicator returns to zero. The first conclusion is that the indications are suspect, not that pitch attitude should be increased sharply. Maintain control using available references, then apply the type-specific procedure. If fitted, an alternate static source is used according to the manual, including any corrections. Do not improvise destructive instrument manipulation from a theoretical explanation.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "le Pitot et son drain sont bouchés, et la vitesse réelle diminue",
+      "explanation": "Moins de puissance à altitude constante : la vitesse réelle diminue, et le nez qui se lève le confirme. Une aiguille immobile signifie que la pression totale est piégée, alors que la statique ne change pas à altitude constante. Avec une prise statique bouchée à cette altitude, l’anémomètre suivrait encore la baisse de vitesse, puisque le Pitot serait libre. Croire les 100 kt affichés mène au décrochage.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Less power at constant altitude: the real speed is decreasing, and the rising nose confirms it. A needle that does not move means that total pressure is trapped, while static pressure does not change at constant altitude. With a static port blocked at this altitude, the airspeed indicator would still follow the loss of speed, since the pitot tube would be clear. Believing the 100 kt displayed leads to a stall.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.19",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments anémobarométriques : altimètre, variomètre, anémomètre, températures",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_INS_002_C04",
-      "concept_title": "Étude de cas",
-      "level": 2,
-      "question": "Vrai ou faux ? Une explication théorique autorise une manipulation destructrice improvisée d'un instrument.",
-      "question_en": "True or false? A theoretical explanation authorises improvised destructive instrument manipulation.",
+      "concept_title": "Études de cas",
+      "level": 1,
+      "question": "La pompe à vide d’un avion léger tombe en panne. Son indicateur de virage est électrique. Sans référence extérieure, quels instruments permettent encore de tenir un cap ?",
+      "question_en": "The vacuum pump of a light aeroplane fails. Its turn indicator is electric. Without outside references, which instruments still make it possible to hold a heading?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’indicateur de virage et le compas",
+        "l’horizon artificiel et le compas",
+        "l’indicateur de virage et le conservateur de cap",
+        "l’horizon artificiel et le conservateur de cap"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the turn indicator and the compass",
+        "the attitude indicator and the compass",
+        "the turn indicator and the heading indicator",
+        "the attitude indicator and the heading indicator"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPendant une montée visuellement confirmée, l'altimètre semble figé et le variomètre revient à zéro. La première conclusion est que les indications sont douteuses, pas qu'il faut augmenter fortement l'assiette. Maintenir le pilotage avec les références utilisables, puis appliquer la procédure correspondant au type. Une source statique de secours, lorsqu'elle existe, s'utilise selon le manuel avec ses corrections éventuelles. Ne pas improviser une manipulation destructive d'instrument à partir d'une explication théorique.\n\n![Une source statique bloquée affecte plusieurs instruments : altimètre approximativement figé, variomètre revenant à zéro et anémomètre perturbé.](/illustrations/ppl-ins-002.svg)",
-      "explanation_en": "This statement is false.\n\nDuring a visually confirmed climb, the altimeter appears frozen and the vertical speed indicator returns to zero. The first conclusion is that the indications are suspect, not that pitch attitude should be increased sharply. Maintain control using available references, then apply the type-specific procedure. If fitted, an alternate static source is used according to the manual, including any corrections. Do not improvise destructive instrument manipulation from a theoretical explanation.\n\n![Diagram: Cross-checking instruments and unreliable indications](/illustrations/en/ppl-ins-002.svg)",
+      "correct_answer": "l’indicateur de virage et le compas",
+      "explanation": "La pompe à vide entraîne l’horizon artificiel et le conservateur de cap : tous deux deviennent faux à mesure que leur rotor ralentit. L’indicateur de virage électrique permet de garder les ailes horizontales, et le compas, qui n’a besoin d’aucune source, donne le cap en vol stabilisé. Conserver l’un des deux instruments à dépression revient à suivre une indication qui dérive.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "The vacuum pump drives the attitude indicator and the heading indicator: both become wrong as their rotors slow down. The electric turn indicator makes it possible to keep the wings level, and the compass, which needs no source, gives the heading in steady flight. Keeping either of the two vacuum instruments means following an indication that drifts.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
       "tags": [
+        "instrumentation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.21",
       "source_references": [
         "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Instruments gyroscopiques",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_INS_002_C04",
+      "concept_title": "Études de cas",
+      "level": 2,
+      "question": "En croisière, la pression d’huile descend lentement sous l’arc vert. Dix minutes plus tard, la température d’huile approche du trait rouge. Quelle conclusion et quelle conduite conviennent ?",
+      "question_en": "In the cruise, oil pressure slowly falls below the green arc. Ten minutes later, oil temperature is approaching the red line. Which conclusion and action are appropriate?",
+      "options": [
+        "la panne d’huile est réelle : finir l’étape prévue à puissance réduite",
+        "le manomètre est en panne : poursuivre en surveillant la température",
+        "la sonde de température est en panne : poursuivre en surveillant la pression",
+        "la panne d’huile est réelle : réduire la puissance et se poser au plus tôt"
+      ],
+      "options_en": [
+        "the oil problem is real: complete the planned leg at reduced power",
+        "the pressure gauge has failed: continue while monitoring the temperature",
+        "the temperature probe has failed: continue while monitoring the pressure",
+        "the oil problem is real: reduce power and land as soon as possible"
+      ],
+      "correct_answer": "la panne d’huile est réelle : réduire la puissance et se poser au plus tôt",
+      "explanation": "Deux capteurs indépendants racontent la même histoire : moins d’huile en circulation, donc plus de frottement et de chaleur. Deux pannes d’indicateur qui se confirment ainsi sont très peu probables. Le moteur peut s’arrêter en quelques minutes : réduire la puissance fait gagner du temps, mais pas assez pour finir l’étape.\n\n![Quatre sources reliées aux instruments qu’elles font fonctionner ; le compas et la bille ne sont reliés à aucune](/illustrations/ppl-ins-002.svg)",
+      "explanation_en": "Two independent sensors tell the same story: less oil in circulation, so more friction and heat. Two gauge failures confirming each other in this way are very unlikely. The engine may stop within minutes: reducing power gains time, but not enough to complete the leg.\n\n![Four sources linked to the instruments they operate; the compass and the ball are linked to none](/illustrations/en/ppl-ins-002.svg)",
+      "tags": [
+        "instrumentation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Indicateurs moteur et systèmes : pression, température, jaugeurs, débitmètre, tachymètre",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-ins-002-f1.svg",
+      "alt": "Annexe : horizon artificiel",
+      "alt_en": "Appendix: attitude indicator",
+      "kind": "attitude",
+      "params": {
+        "pitch": 0,
+        "bank": -30
+      }
     }
   ]
 }

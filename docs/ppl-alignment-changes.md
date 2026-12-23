@@ -60,25 +60,30 @@ pas à eux seuls tous les objectifs de formation d’un ATO/DTO.
 
 ## Régénération et validation
 
-Les JSON restent éditables. Les scripts `review_ppl_airlaw.py` et
-`ppl_alignment_lessons.py` sont des lots éditoriaux datés : les rejouer écrase
-les chapitres concernés. Après une modification manuelle, préférer régénérer
-uniquement les artefacts nécessaires.
+Les JSON sont la source : les modifier directement, puis relancer la chaîne ci-dessous.
 
-Ordre si l’on rejoue l’ensemble de ce lot :
+`review_ppl_airlaw.py`, `ppl_alignment_lessons.py` et `ppl_airlaw_application_lot.py`
+refusent maintenant de démarrer : ces lots de septembre 2026 remplaceraient les chapitres
+récrits en décembre.
+
+Supprimés en décembre 2026, récupérables dans l’historique Git :
+- `ppl_standalone_questions.py` et `ppl_quiz_illustrations.py` réécrivaient des questions
+  retrouvées par leur position, qui contiennent maintenant autre chose ;
+- `ppl_illustrations.py`, `ppl_illustrations_en.py`, `ppl_alignment_diagrams.py` et leurs
+  données (`ppl_diagrams.json`, `ppl_svg_en.json`) dessinaient les anciens schémas, comme
+  `ir_illustrations.py`, `cpl_illustrations.py`, `atpl_illustrations.py` et
+  `communications_diagram.py` : tous les chapitres sont maintenant dessinés par
+  `scripts/illustrations/chapters/`.
 
 ```powershell
-python scripts/seed/review_ppl_airlaw.py
-python scripts/seed/ppl_alignment_lessons.py
-python scripts/seed/ppl_standalone_questions.py
-python scripts/seed/ppl_exam_index.py
-python scripts/illustrations/ppl_alignment_diagrams.py
-python scripts/illustrations/ppl_illustrations.py
-python scripts/illustrations/ppl_illustrations_en.py
-python scripts/illustrations/ppl_quiz_illustrations.py
+python scripts/seed/ppl_exam_index.py                       # matière et rubrique de chaque question
+python scripts/seed/lapl_content.py                         # le LAPL reprend le contenu PPL
+python scripts/illustrations/lesson_images.py               # schémas de chapters/ et annexes de figures/
+python scripts/illustrations/ppl_altimetry_pedagogy.py      # annexe d’une question de PPL_MET_002
+python scripts/illustrations/lapl_illustrations.py
 node scripts/illustrations/ppl_unit_variants.mjs
-python scripts/seed/test_ppl_alignment.py
-python scripts/seed/ppl_content.py
+python scripts/seed/ppl_content.py                          # SQL
+python -m unittest discover -s scripts/seed -p "test_*.py"
 ```
 
 Importer ensuite le SQL transactionnel après sauvegarde. Il conserve les
@@ -117,3 +122,8 @@ Import local après sauvegarde, conservation des identifiants de questions et de
 données personnelles vérifiée. Les 30 questions ajoutées ont été contrôlées via
 l’API avec une réponse correcte et une incorrecte chacune en mode invité.
 Les neuf épreuves renvoient les 128 questions attendues sans exposer les réponses.
+
+## Lot du 22 décembre 2026 — programme complet
+
+123 leçons, 1 964 QCM d’examen et 70 vrai/faux : les 187 rubriques du programme commun
+PPL/LAPL sont traitées. Détail et limites dans [le contenu PPL](ppl-content.md).

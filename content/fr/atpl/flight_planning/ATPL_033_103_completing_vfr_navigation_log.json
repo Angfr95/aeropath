@@ -1,0 +1,1337 @@
+{
+  "metadata": {
+    "module_id": "ATPL_033_103",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "flight_planning",
+    "chapter_title": "Remplir le journal de navigation à vue",
+    "chapter_title_en": "Completing the VFR navigation log",
+    "learning_objective": "Calculer la vitesse propre, la correction de dérive, la vitesse sol et les temps cumulés jusqu’à la destination et au dégagement.",
+    "learning_objective_en": "Calculate true airspeed, wind correction angle, ground speed and accumulated times to destination and alternate.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "033",
+    "teaching_order": 3,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 033",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-033-103.svg",
+      "alt": "Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.",
+      "alt_en": "Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.",
+      "title": "Une branche du journal, de gauche à droite",
+      "title_en": "One leg of the log, from left to right",
+      "subtitle": "Chaque case se calcule avec les précédentes",
+      "subtitle_en": "Each box is calculated from the previous ones"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "title": "Trouver la vitesse propre",
+      "title_en": "Finding the true airspeed",
+      "content": "![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)\n\nLe journal commence par la **vitesse propre** (Vp, TAS), vitesse de l’avion par rapport à l’air. Une TAS fausse de 5 % fausse toutes les heures de passage de 5 %.\n\n### Entrer avec les bonnes données\nLes tableaux de croisière s’ouvrent avec l’**altitude-pression**, non avec l’altitude au QNH. Altitude-pression = altitude + (1 013 − QNH) × 30 ft. Exemple : 4 500 ft avec un QNH de 1 003 hPa : 4 500 + 300 = 4 800 ft.\n\nL’**écart ISA** est la température extérieure (OAT) moins la température type, qui vaut 15 °C au niveau de la mer et baisse de 2 °C par 1 000 ft. À 9 000 ft, elle vaut −3 °C ; s’il fait +2 °C, l’écart est de +5 °C. Erreur fréquente : entrer l’OAT dans une colonne qui attend un écart ISA.\n\n### Tableau ou graphique du manuel\nDans un tableau, on interpole **en proportion**, d’abord en altitude, puis en écart ISA. À un quart de l’intervalle, on prend un quart de la différence. Dans un graphique, on part de l’altitude-pression, on va jusqu’à la courbe du **régime** choisi, puis on lit la TAS.\n\nLes **notes** comptent autant que les nombres : masse, carénages de roues, réglage de richesse. Une correction de 5 kt oubliée coûte 2 min par heure de vol environ.\n\n### Depuis la vitesse conventionnelle\nLa **vitesse conventionnelle** (Vc, CAS) est la vitesse lue, corrigée des erreurs d’instrument et de position. L’air moins dense en altitude oblige l’avion à aller plus vite pour produire la même pression sur le badin :\n\nTAS = CAS ÷ √σ, où σ est la densité relative de l’air.\n\nAu calculateur, on place l’altitude-pression en face de l’OAT : c’est lui qui trouve σ. En altitude, la TAS est donc **supérieure** à la CAS. Air plus chaud que la température type : densité plus faible, TAS encore plus grande. La règle de 2 % par 1 000 ft ne donne qu’un ordre de grandeur. Exemple : CAS 110 kt à 6 000 ft en atmosphère type, TAS 120 kt.\n\nLe calcul inverse sert en vol : quelle CAS faut-il lire pour tenir la TAS du plan ? On multiplie par √σ au lieu de diviser : la CAS cherchée est plus petite.\n\n**À retenir**\n\n- Entrer en altitude-pression et en écart ISA.\n- Interpoler en proportion, lire les notes du manuel.\n- En altitude : TAS supérieure à CAS.",
+      "content_en": "![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)\n\nThe log starts with the **true airspeed** (TAS), the speed of the aeroplane relative to the air. A TAS that is wrong by 5 % makes every passage time wrong by 5 %.\n\n### Entering with the right data\nCruise tables are entered with **pressure altitude**, not with altitude on QNH. Pressure altitude = altitude + (1,013 − QNH) × 30 ft. Example: 4,500 ft with a QNH of 1,003 hPa: 4,500 + 300 = 4,800 ft.\n\nThe **ISA deviation** is the outside air temperature (OAT) minus the standard temperature, which is 15 °C at sea level and falls by 2 °C per 1,000 ft. At 9,000 ft it is −3 °C; if it is +2 °C, the deviation is +5 °C. A frequent error: entering the OAT in a column that expects an ISA deviation.\n\n### Table or graph in the manual\nIn a table, interpolate **in proportion**, first for altitude, then for ISA deviation. At one quarter of the interval, take one quarter of the difference. In a graph, start from the pressure altitude, go to the curve for the chosen **power**, then read the TAS.\n\nThe **notes** matter as much as the numbers: mass, wheel fairings, mixture setting. A forgotten correction of 5 kt costs about 2 min per hour of flight.\n\n### From calibrated airspeed\n**Calibrated airspeed** (CAS) is the speed read, corrected for instrument and position errors. The less dense air at altitude forces the aeroplane to go faster to produce the same pressure on the airspeed indicator:\n\nTAS = CAS ÷ √σ, where σ is the relative density of the air.\n\nOn the flight computer, set pressure altitude against OAT: the computer finds σ. At altitude, TAS is therefore **higher** than CAS. Air warmer than standard: lower density, even higher TAS. The rule of 2 % per 1,000 ft gives only an order of magnitude. Example: CAS 110 kt at 6,000 ft in the standard atmosphere, TAS 120 kt.\n\nThe reverse calculation is useful in flight: what CAS must be read to hold the planned TAS? Multiply by √σ instead of dividing: the CAS sought is smaller.\n\n**Key points**\n\n- Enter with pressure altitude and ISA deviation.\n- Interpolate in proportion, read the notes in the manual.\n- At altitude: TAS higher than CAS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01"
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "title": "Dérive, correction et vitesse sol",
+      "title_en": "Drift, correction and ground speed",
+      "content": "Une fois la TAS connue, le vent prévu donne le cap à tenir et la **vitesse sol** (Vs, GS), celle qui fait avancer sur la carte.\n\n### Deux angles opposés\n- La **dérive** (drift) va du cap vers la route suivie : le vent de droite pousse à gauche, la dérive est à gauche.\n- La **correction de dérive** (WCA, wind correction angle) va de la route voulue vers le cap : on met le nez **dans le vent**. Vent de droite : correction à droite, comptée +. Vent de gauche : comptée −.\n\nMême valeur ou presque, sens contraires.\n\n### Le calcul\nA est l’angle entre la route et la direction d’où vient le vent.\n1. sin WCA = vent × sin A ÷ TAS.\n2. Cap vrai = route vraie + WCA.\n3. GS = TAS × cos WCA − vent × cos A.\n\nExemple : route vraie 200°, TAS 130 kt, vent du 240° pour 20 kt. A = 40° à droite. WCA : 20 × 0,643 ÷ 130, soit +6° ; cap vrai 206°. GS = 129 − 15 = 114 kt.\n\n### Même référence partout\nLe vent des prévisions en altitude est donné par rapport au nord **vrai**. On travaille en vrai jusqu’au cap, puis on passe en magnétique : déclinaison W, on ajoute ; déclinaison E, on retranche. Mélanger une route magnétique et un vent vrai fausse A.\n\n### Trois cas à reconnaître\n- **Vent plein travers** : il ralentit quand même. Le nez dans le vent, une partie de la TAS sert à lutter contre la dérive : GS = √(TAS² − vent²).\n- **Retour** par la même route : la correction change de signe, garde sa valeur, et la composante de face devient arrière.\n- **Aucune correction** : au bout d’un temps donné, l’avion est décalé de vent traversier × temps, du côté où souffle le vent.\n\n### Choisir le niveau\nPlus haut, la TAS augmente, mais le vent change. Seule la **GS** décide du temps : on la calcule pour chaque niveau possible.\n\n**À retenir**\n\n- Dérive : du cap vers la route. Correction : de la route vers le cap, dans le vent.\n- Vent vrai avec route vraie, puis conversion du cap.\n- Un vent plein travers réduit la vitesse sol.",
+      "content_en": "Once the TAS is known, the forecast wind gives the heading to hold and the **ground speed** (GS), the one that moves you along the chart.\n\n### Two opposite angles\n- **Drift** goes from the heading to the track followed: wind from the right pushes to the left, the drift is left.\n- The **wind correction angle** (WCA) goes from the desired track to the heading: point the nose **into the wind**. Wind from the right: correction to the right, counted +. Wind from the left: counted −.\n\nThe same value or nearly so, opposite directions.\n\n### The calculation\nA is the angle between the track and the direction the wind comes from.\n1. sin WCA = wind × sin A ÷ TAS.\n2. True heading = true track + WCA.\n3. GS = TAS × cos WCA − wind × cos A.\n\nExample: true track 200°, TAS 130 kt, wind from 240° at 20 kt. A = 40° to the right. WCA: 20 × 0.643 ÷ 130, that is +6°; true heading 206°. GS = 129 − 15 = 114 kt.\n\n### The same reference throughout\nThe wind in upper-air forecasts is given relative to **true** north. Work in true up to the heading, then convert to magnetic: W variation, add; E variation, subtract. Mixing a magnetic track with a true wind makes A wrong.\n\n### Three cases to recognise\n- **Full crosswind**: it still slows you down. With the nose into the wind, part of the TAS is used to fight the drift: GS = √(TAS² − wind²).\n- **Return** along the same route: the correction changes sign, keeps its value, and the headwind component becomes a tailwind.\n- **No correction**: after a given time, the aeroplane is displaced by crosswind × time, to the side towards which the wind blows.\n\n### Choosing the level\nHigher up, TAS increases, but the wind changes. Only the **GS** decides the time: calculate it for each possible level.\n\n**Key points**\n\n- Drift: from heading to track. Correction: from track to heading, into the wind.\n- True wind with true track, then convert the heading.\n- A full crosswind reduces the ground speed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02"
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "title": "Temps de chaque branche et temps cumulés",
+      "title_en": "Time for each leg and accumulated times",
+      "content": "En vol, le pilote ne regarde qu’une colonne : l’heure de passage au prochain repère. Elle vaut ce que valent les additions faites au sol.\n\n### Le temps d’une branche\n**Temps (min) = distance (NM) × 60 ÷ GS (kt).** Exemple : 49 NM à 98 kt, 30 min. On prend la GS de **cette** branche, pas la TAS ni une moyenne.\n\n### Heures décimales\nUn calculateur donne souvent des heures décimales : 2,40 h ne font pas 2 h 40. La partie décimale se multiplie par 60 : 0,40 × 60 = 24, donc 2 h 24. C’est l’erreur la plus fréquente du journal.\n\n### La branche de montée\nLa première branche mélange montée et croisière. On prend le temps de montée tel quel, on retire la distance déjà parcourue, puis on calcule le reste à la GS de croisière. Exemple : branche de 40 NM ; montée 10 min et 13 NM ; reste 27 NM à 108 kt, soit 15 min. Total 25 min.\n\n### Cumuler\nLe **temps cumulé** est la somme des temps depuis le départ. Le cumul se fait sur les **temps** : diviser la distance totale par la moyenne des GS donne un résultat faux, car on passe plus de temps sur les branches lentes.\n\n| Branche | Distance | GS | Temps | Cumul |\n|---|---|---|---|---|\n| 1 | 24 NM | 96 kt | 15 min | 15 min |\n| 2 | 44 NM | 132 kt | 20 min | 35 min |\n| 3 | 26 NM | 104 kt | 15 min | 50 min |\n\nHeure de passage = heure de décollage + cumul. Une erreur sur une branche se retrouve dans **tous** les cumuls suivants.\n\n### À rebours\nPour une heure d’arrivée imposée, on retranche tout : vol, tour de piste, roulage. On convertit d’abord en **UTC**, temps universel des plans de vol : heure locale UTC + 1, on retranche 1 h.\n\n**À retenir**\n\n- Temps = distance × 60 ÷ GS de la branche.\n- Décimales d’heure × 60 = minutes.\n- On additionne des temps, jamais des vitesses.",
+      "content_en": "In flight the pilot looks at a single column: the time over the next landmark. It is worth what the additions made on the ground are worth.\n\n### Time for one leg\n**Time (min) = distance (NM) × 60 ÷ GS (kt).** Example: 49 NM at 98 kt, 30 min. Use the GS of **that** leg, not the TAS nor an average.\n\n### Decimal hours\nA calculator often gives decimal hours: 2.40 h is not 2 h 40. Multiply the decimal part by 60: 0.40 × 60 = 24, so 2 h 24. This is the most frequent error in the log.\n\n### The climb leg\nThe first leg mixes climb and cruise. Take the climb time as it is, remove the distance already covered, then calculate the rest at the cruise GS. Example: leg of 40 NM; climb 10 min and 13 NM; remaining 27 NM at 108 kt, that is 15 min. Total 25 min.\n\n### Accumulating\nThe **accumulated time** is the sum of the times since departure. Accumulate the **times**: dividing the total distance by the average of the GS values gives a wrong result, because more time is spent on the slow legs.\n\n| Leg | Distance | GS | Time | Accumulated |\n|---|---|---|---|---|\n| 1 | 24 NM | 96 kt | 15 min | 15 min |\n| 2 | 44 NM | 132 kt | 20 min | 35 min |\n| 3 | 26 NM | 104 kt | 15 min | 50 min |\n\nTime over a point = take-off time + accumulated time. An error on one leg is found in **all** the following accumulated times.\n\n### Working backwards\nFor an imposed arrival time, subtract everything: flight, circuit, taxi. First convert to **UTC**, the universal time used in flight plans: local time UTC + 1, subtract 1 h.\n\n**Key points**\n\n- Time = distance × 60 ÷ GS of the leg.\n- Decimals of an hour × 60 = minutes.\n- Add times, never speeds.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03"
+    },
+    {
+      "concept_id": "ATPL_033_103_C04",
+      "title": "Aller jusqu’au dégagement",
+      "title_en": "Going as far as the alternate",
+      "content": "Le journal ne s’arrête pas à la destination. Si l’on ne peut pas s’y poser, la branche vers l’**aérodrome de dégagement** commence, souvent sous un plafond bas et avec peu de carburant. Elle doit être déjà calculée.\n\n### Une vraie branche\nLa branche de dégagement a sa propre route, donc sa propre correction et sa propre GS. Reprendre la GS de la dernière branche est faux dès que la route change.\n\n### Ce que l’on additionne\n1. Temps cumulé jusqu’à la destination.\n2. Temps perdu sur place : approche interrompue ou passage à la verticale, remontée.\n3. Temps de la branche de la destination au dégagement.\n\nLa distance part de la **destination**, et non du départ : l’avion y est d’abord allé.\n\nExemple : destination à 1 h 10 ; remise de gaz et montée 5 min ; dégagement à 30 NM, GS 90 kt, soit 20 min. Temps cumulé au dégagement : 1 h 35.\n\n### Choisir le dégagement\nLe plus proche en milles n’est pas toujours le plus proche en **minutes**. Avec un vent fort, un aérodrome plus éloigné mais sous le vent peut être atteint d’abord. Exemple avec TAS 100 kt et 25 kt de vent dans l’axe : 20 NM face au vent demandent 16 min ; 25 NM vent arrière n’en demandent que 12.\n\n### Relire le journal\nAvant de fermer le journal, on refait un contrôle par branche :\n- GS plausible : comprise entre TAS − vent et TAS + vent ;\n- temps plausible : à 120 kt, 2 NM par minute ;\n- cumuls refaits depuis le début, et non à partir de la dernière ligne.\n\n**À retenir**\n\n- Dégagement : nouvelle route, nouvelle GS.\n- Cumul : destination + remise de gaz + branche de dégagement.\n- Comparer les dégagements en minutes, pas en milles.",
+      "content_en": "The log does not stop at the destination. If a landing is not possible there, the leg to the **alternate aerodrome** begins, often under a low ceiling and with little fuel. It must already be calculated.\n\n### A real leg\nThe leg to the alternate has its own track, hence its own correction and its own GS. Reusing the GS of the last leg is wrong as soon as the track changes.\n\n### What to add up\n1. Accumulated time to the destination.\n2. Time lost there: missed approach or overhead pass, climb back.\n3. Time for the leg from the destination to the alternate.\n\nThe distance starts from the **destination**, not from the departure: the aeroplane went there first.\n\nExample: destination at 1 h 10; go-around and climb 5 min; alternate at 30 NM, GS 90 kt, that is 20 min. Accumulated time at the alternate: 1 h 35.\n\n### Choosing the alternate\nThe closest in miles is not always the closest in **minutes**. In a strong wind, an aerodrome that is further away but downwind may be reached first. Example with TAS 100 kt and 25 kt of wind along the track: 20 NM into the wind take 16 min; 25 NM with a tailwind take only 12.\n\n### Rereading the log\nBefore closing the log, check each leg again:\n- plausible GS: between TAS − wind and TAS + wind;\n- plausible time: at 120 kt, 2 NM per minute;\n- accumulated times recalculated from the beginning, not from the last line.\n\n**Key points**\n\n- Alternate: new track, new GS.\n- Accumulated time: destination + go-around + alternate leg.\n- Compare alternates in minutes, not in miles.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.01.01.05.03",
+        "033.01.01.05.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03, 033.01.01.05.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "concept_title": "Trouver la vitesse propre",
+      "level": 3,
+      "question": "Avion à turbopropulseur, altitude-pression 18 000 ft, température extérieure (OAT) −16 °C. En interpolant dans ce tableau de croisière, la vitesse propre (TAS) est proche de :\n\n| Altitude-pression | ISA | ISA +20 |\n|---|---|---|\n| 12 000 ft | 236 kt | 212 kt |\n| 20 000 ft | 268 kt | 240 kt |",
+      "question_en": "Turboprop aeroplane, pressure altitude 18,000 ft, outside air temperature (OAT) −16 °C. Interpolating in this cruise table, the true airspeed (TAS) is close to:\n\n| Pressure altitude | ISA | ISA +20 |\n|---|---|---|\n| 12,000 ft | 236 kt | 212 kt |\n| 20,000 ft | 268 kt | 240 kt |",
+      "options": [
+        "233 kt",
+        "239 kt",
+        "260 kt",
+        "253 kt"
+      ],
+      "options_en": [
+        "233 kt",
+        "239 kt",
+        "260 kt",
+        "253 kt"
+      ],
+      "correct_answer": "253 kt",
+      "explanation": "À 18 000 ft, la température type est de 15 − 36 = −21 °C : l’écart est ISA +5. En altitude, on est aux trois quarts : 260 kt en ISA et 233 kt en ISA +20. À un quart de l’écart de température : 260 − 27 ÷ 4 = 253 kt. S’arrêter à 260 kt ignore la température ; 233 kt est la colonne ISA +20 ; la simple moyenne des quatre valeurs donne 239 kt.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "At 18,000 ft the standard temperature is 15 − 36 = −21 °C: the deviation is ISA +5. In altitude, we are three quarters of the way: 260 kt in ISA and 233 kt in ISA +20. At one quarter of the temperature interval: 260 − 27 ÷ 4 = 253 kt. Stopping at 260 kt ignores the temperature; 233 kt is the ISA +20 column; the simple average of the four values gives 239 kt.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(236+0.75*32)-0.25*((236+0.75*32)-(212+0.75*28))",
+        "value": 253,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "concept_title": "Trouver la vitesse propre",
+      "level": 2,
+      "question": "La vitesse conventionnelle (CAS) prévue est de 150 kt, à 10 000 ft d’altitude-pression, avec une température extérieure (OAT) de −25 °C. Au calculateur, la vitesse propre (TAS) est proche de :",
+      "question_en": "The planned calibrated airspeed (CAS) is 150 kt, at 10,000 ft pressure altitude, with an outside air temperature (OAT) of −25 °C. On the flight computer, the true airspeed (TAS) is close to:",
+      "options": [
+        "168 kt",
+        "134 kt",
+        "174 kt",
+        "180 kt"
+      ],
+      "options_en": [
+        "168 kt",
+        "134 kt",
+        "174 kt",
+        "180 kt"
+      ],
+      "correct_answer": "168 kt",
+      "explanation": "Au calculateur, 10 000 ft en face de −25 °C donne une densité relative de 0,80, soit 150 ÷ √0,80 = 168 kt. La valeur de 174 kt correspond à la température type, −5 °C : l’air réel, plus froid, est plus dense, donc la TAS est moindre. La règle de 2 % par 1 000 ft donne 180 kt, trop approchée ici. Multiplier par √0,80 au lieu de diviser mène à 134 kt.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "On the computer, 10,000 ft against −25 °C gives a relative density of 0.80, that is 150 ÷ √0.80 = 168 kt. The value 174 kt corresponds to the standard temperature, −5 °C: the actual air, being colder, is denser, so the TAS is lower. The rule of 2 % per 1,000 ft gives 180 kt, too approximate here. Multiplying by √0.80 instead of dividing leads to 134 kt.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "150/sqrt((1-6.8756e-6*10000)**5.2559*288.15/(-25+273.15))",
+        "value": 168,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "concept_title": "Trouver la vitesse propre",
+      "level": 1,
+      "question": "Un vol VFR est prévu à 6 500 ft au QNH de 993 hPa. Avec 30 ft par hPa, à quelle altitude faut-il entrer dans le tableau de croisière du manuel pour lire la vitesse propre (TAS) ?",
+      "question_en": "A VFR flight is planned at 6,500 ft on a QNH of 993 hPa. Using 30 ft per hPa, at what altitude should the cruise table in the manual be entered to read the true airspeed (TAS)?",
+      "options": [
+        "7 100 ft",
+        "5 900 ft",
+        "6 500 ft",
+        "6 700 ft"
+      ],
+      "options_en": [
+        "7,100 ft",
+        "5,900 ft",
+        "6,500 ft",
+        "6,700 ft"
+      ],
+      "correct_answer": "7 100 ft",
+      "explanation": "Le tableau attend une altitude-pression, comptée depuis 1 013 hPa. Le QNH est plus bas de 20 hPa : l’altitude-pression est plus grande de 600 ft, soit 7 100 ft. Retrancher ces 600 ft donne 5 900 ft. Garder 6 500 ft revient à supposer un QNH de 1 013 hPa. La valeur de 6 700 ft vient de 10 ft par hPa au lieu de 30.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The table expects a pressure altitude, counted from 1,013 hPa. The QNH is 20 hPa lower: the pressure altitude is 600 ft greater, that is 7,100 ft. Subtracting those 600 ft gives 5,900 ft. Keeping 6,500 ft amounts to assuming a QNH of 1,013 hPa. The value 6,700 ft comes from 10 ft per hPa instead of 30.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "6500+(1013-993)*30",
+        "value": 7100,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "concept_title": "Trouver la vitesse propre",
+      "level": 2,
+      "question": "Se reporter au graphique en annexe. Un avion sans carénages de roues vole à 8 000 ft d’altitude-pression, en atmosphère type, au régime de 65 %. Quelle vitesse propre (TAS) porter au journal ?\n\n![Annexe : vitesse propre selon l’altitude-pression et le régime](/illustrations/quiz-pro-033-103-f1.svg)",
+      "question_en": "Refer to the graph in the appendix. An aeroplane without wheel fairings flies at 8,000 ft pressure altitude, in the standard atmosphere, at 65 % power. What true airspeed (TAS) should be entered in the log?\n\n![Appendix: true airspeed against pressure altitude and power](/illustrations/en/quiz-pro-033-103-f1.svg)",
+      "options": [
+        "145 kt",
+        "126 kt",
+        "139 kt",
+        "149 kt"
+      ],
+      "options_en": [
+        "145 kt",
+        "126 kt",
+        "139 kt",
+        "149 kt"
+      ],
+      "correct_answer": "139 kt",
+      "explanation": "À 8 000 ft, la courbe de 65 % donne environ 145 kt. La note demande de retrancher 6 kt sans carénages de roues : 139 kt. S’arrêter à 145 kt, c’est oublier la note. La courbe de 75 % donne 155 kt, soit 149 kt après correction ; celle de 55 % donne 132 kt, soit 126 kt. Le régime et les notes se vérifient avant la lecture.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "At 8,000 ft the 65 % curve gives about 145 kt. The note requires subtracting 6 kt without wheel fairings: 139 kt. Stopping at 145 kt means forgetting the note. The 75 % curve gives 155 kt, that is 149 kt after correction; the 55 % curve gives 132 kt, that is 126 kt. Power and notes are checked before reading.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "130+1.85*8-6",
+        "value": 139,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C01",
+      "concept_title": "Trouver la vitesse propre",
+      "level": 2,
+      "question": "Le journal est établi pour une vitesse propre (TAS) de 155 kt, à 8 000 ft d’altitude-pression, avec une température extérieure (OAT) de −23 °C. Quelle vitesse conventionnelle (CAS) faut-il tenir, au calculateur ?",
+      "question_en": "The log is based on a true airspeed (TAS) of 155 kt, at 8,000 ft pressure altitude, with an outside air temperature (OAT) of −23 °C. What calibrated airspeed (CAS) must be flown, using the flight computer?",
+      "options": [
+        "175 kt",
+        "143 kt",
+        "137 kt",
+        "168 kt"
+      ],
+      "options_en": [
+        "175 kt",
+        "143 kt",
+        "137 kt",
+        "168 kt"
+      ],
+      "correct_answer": "143 kt",
+      "explanation": "À 8 000 ft et −23 °C, la densité relative est d’environ 0,86. On cherche la CAS : 155 × √0,86 = 143 kt. En altitude, la CAS est plus petite que la TAS. Prendre la température type, −1 °C, donne 137 kt : l’air réel, plus froid, est plus dense, donc la CAS est plus forte. Diviser par la racine au lieu de multiplier donne 168 kt. Faire les deux erreurs mène à 175 kt.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "At 8,000 ft and −23 °C the relative density is about 0.86. We are looking for the CAS: 155 × √0.86 = 143 kt. At altitude, CAS is lower than TAS. Using the standard temperature, −1 °C, gives 137 kt: the actual air, being colder, is denser, so the CAS is higher. Dividing by the root instead of multiplying gives 168 kt. Making both errors leads to 175 kt.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "155*sqrt((1-6.8756e-6*8000)**5.2559*288.15/(-23+273.15))",
+        "value": 143,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 3,
+      "question": "Une branche suit la route vraie 055°, avec une vitesse propre de 110 kt. Le vent prévu vient du 120° vrai pour 25 kt et la déclinaison est de 4° E. Quels cap magnétique et vitesse sol porter au journal ?",
+      "question_en": "A leg follows true track 055° at a true airspeed of 110 kt. The forecast wind is from 120° true at 25 kt and the variation is 4° E. Which magnetic heading and ground speed should be entered in the log?",
+      "options": [
+        "047° et 118 kt",
+        "039° et 118 kt",
+        "071° et 97 kt",
+        "063° et 97 kt"
+      ],
+      "options_en": [
+        "047° and 118 kt",
+        "039° and 118 kt",
+        "071° and 97 kt",
+        "063° and 97 kt"
+      ],
+      "correct_answer": "063° et 97 kt",
+      "explanation": "Le vent vient de la droite, à 65° de la route. Correction : 25 × sin 65° ÷ 110, soit +12° ; cap vrai 067°. Déclinaison est : on retranche 4°, cap magnétique 063°. GS = 110 × cos 12° − 25 × cos 65° = 97 kt. Ajouter la déclinaison donne 071°. Lire le vent comme la direction où il va le place à l’arrière gauche : 039° ou 047°, et 118 kt.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The wind comes from the right, at 65° to the track. Correction: 25 × sin 65° ÷ 110, that is +12°; true heading 067°. East variation: subtract 4°, magnetic heading 063°. GS = 110 × cos 12° − 25 × cos 65° = 97 kt. Adding the variation gives 071°. Reading the wind as the direction it blows to puts it behind and to the left: 039° or 047°, and 118 kt.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "55+degrees(asin(25*sin(radians(65))/110))-4",
+        "value": 63,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 1,
+      "question": "Un avion tient le cap 100° et suit la route 094°. Le pilote voulait suivre la route 100°. Comment décrire la dérive, et quelle correction appliquer à la route voulue ?",
+      "question_en": "An aeroplane holds heading 100° and follows track 094°. The pilot wanted to follow track 100°. How is the drift described, and which correction should be applied to the desired track?",
+      "options": [
+        "Dérive de 6° à gauche ; correction d’environ 6° à droite",
+        "Dérive de 6° à gauche ; correction d’environ 6° à gauche",
+        "Dérive de 6° à droite ; correction d’environ 6° à droite",
+        "Dérive de 6° à droite ; correction d’environ 6° à gauche"
+      ],
+      "options_en": [
+        "Drift 6° left; correction about 6° to the right",
+        "Drift 6° left; correction about 6° to the left",
+        "Drift 6° right; correction about 6° to the right",
+        "Drift 6° right; correction about 6° to the left"
+      ],
+      "correct_answer": "Dérive de 6° à gauche ; correction d’environ 6° à droite",
+      "explanation": "La dérive va du cap vers la route suivie : de 100° à 094°, elle est de 6° à gauche. Le vent vient donc de la droite, et il faut mettre le nez dans le vent : cap d’environ 106° pour suivre la route 100°. Corriger à gauche doublerait l’écart. Nommer la dérive d’après le côté d’où vient le vent est la confusion habituelle.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "Drift goes from the heading to the track followed: from 100° to 094°, it is 6° to the left. The wind therefore comes from the right, and the nose must be turned into the wind: a heading of about 106° to follow track 100°. Correcting to the left would double the error. Naming the drift after the side the wind comes from is the usual confusion.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 3,
+      "question": "À l’aller, avec une vitesse propre de 120 kt, un avion tient sa route avec une correction de dérive de +8° et une vitesse sol de 96 kt. Il revient par la route inverse, au même niveau, avec le même vent et la même vitesse propre. Que prévoir au retour ?",
+      "question_en": "Outbound, with a true airspeed of 120 kt, an aeroplane holds its track with a wind correction angle of +8° and a ground speed of 96 kt. It returns on the reciprocal track, at the same level, with the same wind and true airspeed. What should be planned for the return?",
+      "options": [
+        "Correction de −8°, vitesse sol de 96 kt",
+        "Correction de −8°, vitesse sol de 142 kt",
+        "Correction de +8°, vitesse sol de 96 kt",
+        "Correction de +8°, vitesse sol de 142 kt"
+      ],
+      "options_en": [
+        "Correction of −8°, ground speed of 96 kt",
+        "Correction of −8°, ground speed of 142 kt",
+        "Correction of +8°, ground speed of 96 kt",
+        "Correction of +8°, ground speed of 142 kt"
+      ],
+      "correct_answer": "Correction de −8°, vitesse sol de 142 kt",
+      "explanation": "À l’aller, 120 × cos 8° = 119 kt le long de la route ; la vitesse sol est de 96 kt, donc le vent de face vaut 23 kt. Au retour, il devient arrière : 119 + 23 = 142 kt. Le vent, qui venait de la droite, vient de la gauche : la correction garde sa valeur et change de signe. Garder 96 kt suppose que le vent a tourné avec l’avion.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "Outbound, 120 × cos 8° = 119 kt along the track; the ground speed is 96 kt, so the headwind is 23 kt. On the return it becomes a tailwind: 119 + 23 = 142 kt. The wind, which came from the right, comes from the left: the correction keeps its value and changes sign. Keeping 96 kt assumes that the wind has turned with the aeroplane.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "2*120*cos(radians(8))-96",
+        "value": 142,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 2,
+      "question": "Une branche suit la route vraie 320°, vitesse propre 120 kt. Le vent prévu vient du 230° vrai pour 30 kt. Quelles valeurs porter au journal pour la correction de dérive (WCA) et la vitesse sol ?",
+      "question_en": "A leg follows true track 320°, true airspeed 120 kt. The forecast wind is from 230° true at 30 kt. Which values should be entered in the log for the wind correction angle (WCA) and the ground speed?",
+      "options": [
+        "+14° et 120 kt",
+        "−14° et 116 kt",
+        "−14° et 120 kt",
+        "+14° et 116 kt"
+      ],
+      "options_en": [
+        "+14° and 120 kt",
+        "−14° and 116 kt",
+        "−14° and 120 kt",
+        "+14° and 116 kt"
+      ],
+      "correct_answer": "−14° et 116 kt",
+      "explanation": "Le vent arrive exactement de la gauche : le nez va à gauche, la correction est négative. sin WCA = 30 ÷ 120, soit 14°. La vitesse sol est 120 × cos 14° = 116 kt : une partie de la vitesse propre sert à lutter contre la dérive. Écrire 120 kt suppose qu’un vent de travers ne ralentit pas. Le signe + éloignerait encore l’avion de sa route.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The wind comes exactly from the left: the nose goes to the left, the correction is negative. sin WCA = 30 ÷ 120, that is 14°. The ground speed is 120 × cos 14° = 116 kt: part of the true airspeed is used to fight the drift. Writing 120 kt assumes that a crosswind does not slow the aeroplane down. The + sign would take the aeroplane even further from its track.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(120**2-30**2)",
+        "value": 116,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 2,
+      "question": "Un vol suit la route vraie 090°. Les quatre niveaux du tableau sont permis et le vent prévu est donné par rapport au nord vrai. À quel niveau l’étape sera-t-elle la plus courte en temps ?\n\n| Niveau | Vitesse propre | Vent |\n|---|---|---|\n| FL 035 | 106 kt | 270°/12 kt |\n| FL 055 | 110 kt | 290°/22 kt |\n| FL 075 | 114 kt | 350°/34 kt |\n| FL 095 | 118 kt | 030°/44 kt |",
+      "question_en": "A flight follows true track 090°. The four levels in the table are allowed and the forecast wind is given relative to true north. At which level will the leg take the least time?\n\n| Level | True airspeed | Wind |\n|---|---|---|\n| FL 035 | 106 kt | 270°/12 kt |\n| FL 055 | 110 kt | 290°/22 kt |\n| FL 075 | 114 kt | 350°/34 kt |\n| FL 095 | 118 kt | 030°/44 kt |",
+      "options": [
+        "FL 055",
+        "FL 095",
+        "FL 035",
+        "FL 075"
+      ],
+      "options_en": [
+        "FL 055",
+        "FL 095",
+        "FL 035",
+        "FL 075"
+      ],
+      "correct_answer": "FL 055",
+      "explanation": "Seule la vitesse sol compte. Au FL 035, le vent est arrière : 106 + 12 = 118 kt. Au FL 055, il est presque arrière : environ 110 + 21 = 130 kt, le maximum. Au FL 075, le vent est surtout de travers : environ 115 kt. Au FL 095, la vitesse propre est la plus forte, mais le vent vient de l’avant gauche : moins de 90 kt. Un vent fort n’aide que s’il pousse.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "Only the ground speed counts. At FL 035 the wind is a tailwind: 106 + 12 = 118 kt. At FL 055 it is almost a tailwind: about 110 + 21 = 130 kt, the highest. At FL 075 the wind is mostly across: about 115 kt. At FL 095 the true airspeed is highest, but the wind comes from ahead on the left: less than 90 kt. A strong wind helps only if it pushes.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_103_C02",
+      "concept_title": "Dérive, correction et vitesse sol",
+      "level": 2,
+      "question": "Un pilote oublie la correction de dérive. Il tient le cap vrai 360° pendant 45 min, à 100 kt de vitesse propre, avec un vent vrai du 270° pour 20 kt. Où se trouve-t-il par rapport à la route prévue, plein nord ?",
+      "question_en": "A pilot forgets the wind correction. The aeroplane holds true heading 360° for 45 min at a true airspeed of 100 kt, with a true wind from 270° at 20 kt. Where is it relative to the planned route, due north?",
+      "options": [
+        "À 20 NM à droite",
+        "À 15 NM à gauche",
+        "À 15 NM à droite",
+        "À 20 NM à gauche"
+      ],
+      "options_en": [
+        "20 NM to the right",
+        "15 NM to the left",
+        "15 NM to the right",
+        "20 NM to the left"
+      ],
+      "correct_answer": "À 15 NM à droite",
+      "explanation": "Le vent vient de l’ouest et pousse l’avion vers l’est, donc à droite d’une route vers le nord. En 45 min, il le déplace de 20 × 0,75 = 15 NM. La valeur de 20 NM serait celle d’une heure entière. Placer l’avion à gauche, c’est croire qu’il va du côté d’où vient le vent. La vitesse propre n’intervient pas dans cet écart latéral.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The wind comes from the west and pushes the aeroplane to the east, so to the right of a northbound route. In 45 min it moves it by 20 × 0.75 = 15 NM. The value 20 NM would be that of a full hour. Placing the aeroplane to the left means believing that it goes to the side the wind comes from. The true airspeed plays no part in this lateral displacement.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "20*45/60",
+        "value": 15,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "concept_title": "Temps de chaque branche et temps cumulés",
+      "level": 1,
+      "question": "Un calculateur affiche 1,35 h pour la durée d’un vol. Quel temps faut-il inscrire au journal de navigation ?",
+      "question_en": "A calculator shows 1.35 h for the duration of a flight. What time should be entered in the navigation log?",
+      "options": [
+        "1 h 21",
+        "1 h 58",
+        "1 h 35",
+        "2 h 15"
+      ],
+      "options_en": [
+        "1 h 21",
+        "1 h 58",
+        "1 h 35",
+        "2 h 15"
+      ],
+      "correct_answer": "1 h 21",
+      "explanation": "La partie décimale est une fraction d’heure : 0,35 × 60 = 21 min, soit 1 h 21. Écrire 1 h 35 prend des centièmes pour des minutes : 14 min d’erreur, donc un repère cherché bien trop tard. Diviser 35 par 60 au lieu de multiplier donne 0,58, lu 58 min. Lire 135 min au lieu de 1,35 h conduit à 2 h 15.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The decimal part is a fraction of an hour: 0.35 × 60 = 21 min, that is 1 h 21. Writing 1 h 35 takes hundredths for minutes: a 14 min error, so a landmark looked for far too late. Dividing 35 by 60 instead of multiplying gives 0.58, read as 58 min. Reading 135 min instead of 1.35 h leads to 2 h 15.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.35*60",
+        "value": 21,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "concept_title": "Temps de chaque branche et temps cumulés",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe. Un avion passe TARN à 10:47 en route directe vers BREVIN. Sa vitesse propre est de 135 kt et sa vitesse sol de 108 kt. À quelle heure passera-t-il BREVIN ?\n\n![Annexe : carte à vue avec les aérodromes TARN et BREVIN](/illustrations/quiz-pro-033-103-f2.svg)",
+      "question_en": "Refer to the chart in the appendix. An aeroplane passes TARN at 10:47 flying direct to BREVIN. Its true airspeed is 135 kt and its ground speed 108 kt. At what time will it pass BREVIN?\n\n![Appendix: visual chart with the aerodromes TARN and BREVIN](/illustrations/en/quiz-pro-033-103-f2.svg)",
+      "options": [
+        "11:41",
+        "11:37",
+        "11:11",
+        "11:17"
+      ],
+      "options_en": [
+        "11:41",
+        "11:37",
+        "11:11",
+        "11:17"
+      ],
+      "correct_answer": "11:17",
+      "explanation": "À l’échelle de la carte, la distance est d’environ 54 NM. À 108 kt de vitesse sol : 54 ÷ 108 = 0,5 h, soit 30 min, donc 11:17. Employer la vitesse propre donne 24 min et 11:11. Lire 0,50 h comme 50 min mène à 11:37. Prendre 54 NM pour 54 min, ce qui n’est vrai qu’à 60 kt, conduit à 11:41.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "On the scale of the chart, the distance is about 54 NM. At a ground speed of 108 kt: 54 ÷ 108 = 0.5 h, that is 30 min, so 11:17. Using the true airspeed gives 24 min and 11:11. Reading 0.50 h as 50 min leads to 11:37. Taking 54 NM as 54 min, which is true only at 60 kt, leads to 11:41.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "47+hypot(63.4,23.1)*0.8/108*60-60",
+        "value": 17,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "concept_title": "Temps de chaque branche et temps cumulés",
+      "level": 2,
+      "question": "Un avion décolle à 09:52 et passe aussitôt en route. D’après ce journal, à quelle heure arrive-t-il à la fin de la troisième branche ?\n\n| Branche | Distance | Vitesse sol |\n|---|---|---|\n| 1 | 60 NM | 90 kt |\n| 2 | 20 NM | 120 kt |\n| 3 | 45 NM | 135 kt |",
+      "question_en": "An aeroplane takes off at 09:52 and is immediately on track. According to this log, at what time does it reach the end of the third leg?\n\n| Leg | Distance | Ground speed |\n|---|---|---|\n| 1 | 60 NM | 90 kt |\n| 2 | 20 NM | 120 kt |\n| 3 | 45 NM | 135 kt |",
+      "options": [
+        "10:42",
+        "11:02",
+        "10:57",
+        "11:09"
+      ],
+      "options_en": [
+        "10:42",
+        "11:02",
+        "10:57",
+        "11:09"
+      ],
+      "correct_answer": "11:02",
+      "explanation": "Les temps sont de 40, 10 et 20 min : 70 min au total, soit 1 h 10, donc 11:02. Diviser 125 NM par la moyenne des vitesses, 115 kt, donne 65 min et 10:57 : l’avion passe en fait plus de temps sur la branche lente. S’arrêter à la deuxième branche donne 10:42. Lire 1,17 h comme 1 h 17 conduit à 11:09.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The times are 40, 10 and 20 min: 70 min in total, that is 1 h 10, so 11:02. Dividing 125 NM by the average of the speeds, 115 kt, gives 65 min and 10:57: the aeroplane actually spends more time on the slow leg. Stopping at the second leg gives 10:42. Reading 1.17 h as 1 h 17 leads to 11:09.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "52+60/90*60+20/120*60+45/135*60-120",
+        "value": 2,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "concept_title": "Temps de chaque branche et temps cumulés",
+      "level": 2,
+      "question": "La première branche mesure 45 NM. La montée dure 12 min et couvre 17 NM au sol. Le reste se fait en croisière, à 112 kt de vitesse sol. Quel temps inscrire pour cette branche ?",
+      "question_en": "The first leg is 45 NM long. The climb takes 12 min and covers 17 NM over the ground. The remainder is flown in cruise at a ground speed of 112 kt. What time should be entered for this leg?",
+      "options": [
+        "36 min",
+        "15 min",
+        "27 min",
+        "24 min"
+      ],
+      "options_en": [
+        "36 min",
+        "15 min",
+        "27 min",
+        "24 min"
+      ],
+      "correct_answer": "27 min",
+      "explanation": "Après la montée, il reste 45 − 17 = 28 NM, soit 28 ÷ 112 × 60 = 15 min. Avec les 12 min de montée : 27 min. Donner 15 min oublie la montée. Compter toute la branche à la vitesse de croisière donne 24 min : trop optimiste. Ajouter 12 min à ces 24 min compte deux fois la distance parcourue en montée et mène à 36 min.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "After the climb, 45 − 17 = 28 NM remain, that is 28 ÷ 112 × 60 = 15 min. With the 12 min of climb: 27 min. Giving 15 min forgets the climb. Counting the whole leg at cruise speed gives 24 min: too optimistic. Adding 12 min to those 24 min counts the distance covered in the climb twice and leads to 36 min.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "12+(45-17)/112*60",
+        "value": 27,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C03",
+      "concept_title": "Temps de chaque branche et temps cumulés",
+      "level": 2,
+      "question": "Un avion doit être arrêté au parking à 17:30, heure locale (UTC + 1). Le journal prévoit 1 h 38 de vol, 5 min de tour de piste et 10 min de roulage en tout. À quelle heure UTC doit-il quitter le parking de départ, au plus tard ?",
+      "question_en": "An aeroplane must be stopped on the apron at 17:30 local time (UTC + 1). The log gives 1 h 38 of flight, 5 min in the circuit and 10 min of taxiing in all. At what time UTC must it leave the departure apron at the latest?",
+      "options": [
+        "14:47",
+        "16:37",
+        "14:37",
+        "15:47"
+      ],
+      "options_en": [
+        "14:47",
+        "16:37",
+        "14:37",
+        "15:47"
+      ],
+      "correct_answer": "14:37",
+      "explanation": "17:30 locale correspond à 16:30 UTC, puisque l’heure locale est en avance d’une heure. Durée totale : 1 h 38 + 5 + 10 = 1 h 53. 16:30 − 1 h 53 = 14:37 UTC. Oublier le roulage donne 14:47. Oublier le roulage et rester en heure locale donne 15:47. Ajouter l’heure de décalage au lieu de la retrancher mène à 16:37.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "17:30 local corresponds to 16:30 UTC, since local time is one hour ahead. Total duration: 1 h 38 + 5 + 10 = 1 h 53. 16:30 − 1 h 53 = 14:37 UTC. Forgetting the taxiing gives 14:47. Forgetting the taxiing and staying in local time gives 15:47. Adding the time difference instead of subtracting it leads to 16:37.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(17.5-1)*60-(98+5+10)-14*60",
+        "value": 37,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C04",
+      "concept_title": "Aller jusqu’au dégagement",
+      "level": 3,
+      "question": "Un équipage relit ce journal et trouve un temps de branche faux, reporté ensuite dans les cumuls. Après correction, quel est le temps cumulé à l’arrivée ?\n\n| Branche | Distance | Vitesse sol | Temps | Cumul |\n|---|---|---|---|---|\n| 1 | 36 NM | 108 kt | 20 min | 20 min |\n| 2 | 42 NM | 105 kt | 24 min | 44 min |\n| 3 | 28 NM | 120 kt | 23 min | 67 min |\n| 4 | 45 NM | 90 kt | 30 min | 97 min |",
+      "question_en": "A crew rereads this log and finds one wrong leg time, which was then carried into the accumulated times. After correction, what is the accumulated time on arrival?\n\n| Leg | Distance | Ground speed | Time | Accumulated |\n|---|---|---|---|---|\n| 1 | 36 NM | 108 kt | 20 min | 20 min |\n| 2 | 42 NM | 105 kt | 24 min | 44 min |\n| 3 | 28 NM | 120 kt | 23 min | 67 min |\n| 4 | 45 NM | 90 kt | 30 min | 97 min |",
+      "options": [
+        "74 min",
+        "83 min",
+        "106 min",
+        "88 min"
+      ],
+      "options_en": [
+        "74 min",
+        "83 min",
+        "106 min",
+        "88 min"
+      ],
+      "correct_answer": "88 min",
+      "explanation": "La branche 3 est fausse : 28 ÷ 120 = 0,23 h, soit 14 min et non 23 min. Il faut retirer 9 min : 97 − 9 = 88 min. Les ajouter mène à 106 min. Retrancher les 14 min justes au lieu de l’écart donne 83 min. Supprimer les 23 min fausses sans les remplacer donne 74 min.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "Leg 3 is wrong: 28 ÷ 120 = 0.23 h, that is 14 min and not 23 min. 9 min must be removed: 97 − 9 = 88 min. Adding them leads to 106 min. Subtracting the correct 14 min instead of the difference gives 83 min. Deleting the wrong 23 min without replacing them gives 74 min.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(36/108+42/105+28/120+45/90)*60",
+        "value": 88,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C04",
+      "concept_title": "Aller jusqu’au dégagement",
+      "level": 3,
+      "question": "Se reporter à la carte en annexe. Un vol va de TARN à BREVIN à 96 kt de vitesse sol. Il y interrompt son approche, ce qui prend 4 min, puis rejoint le dégagement SOLDA à 84 kt de vitesse sol. Quel est le temps cumulé jusqu’à SOLDA ?\n\n![Annexe : carte à vue avec trois aérodromes](/illustrations/quiz-pro-033-103-f3.svg)",
+      "question_en": "Refer to the chart in the appendix. A flight goes from TARN to BREVIN at a ground speed of 96 kt. There it breaks off its approach, which takes 4 min, then flies to the alternate SOLDA at a ground speed of 84 kt. What is the accumulated time to SOLDA?\n\n![Appendix: visual chart with three aerodromes](/illustrations/en/quiz-pro-033-103-f3.svg)",
+      "options": [
+        "67 min",
+        "54 min",
+        "36 min",
+        "50 min"
+      ],
+      "options_en": [
+        "67 min",
+        "54 min",
+        "36 min",
+        "50 min"
+      ],
+      "correct_answer": "54 min",
+      "explanation": "Sur la carte, TARN–BREVIN mesure environ 48 NM, soit 30 min à 96 kt. BREVIN–SOLDA mesure environ 28 NM, soit 20 min à 84 kt. Avec les 4 min sur place : 54 min. Oublier ces 4 min donne 50 min. Mesurer la ligne directe de TARN à SOLDA conduit à 36 min. Lire 0,33 h comme 33 min pour la seconde branche mène à 67 min.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "On the chart, TARN–BREVIN measures about 48 NM, that is 30 min at 96 kt. BREVIN–SOLDA measures about 28 NM, that is 20 min at 84 kt. With the 4 min spent there: 54 min. Forgetting those 4 min gives 50 min. Measuring the direct line from TARN to SOLDA leads to 36 min. Reading 0.33 h as 33 min for the second leg leads to 67 min.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "hypot(59.4,34.3)*0.7/96*60+4+hypot(13.7,37.6)*0.7/84*60",
+        "value": 54,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C04",
+      "concept_title": "Aller jusqu’au dégagement",
+      "level": 3,
+      "question": "Le journal place la destination à 1 h 24 du départ. L’approche interrompue prend 4 min. Le dégagement est à 52 NM, route vraie 130°, vitesse propre 115 kt, vent du 190° vrai pour 25 kt. Quel est le temps cumulé jusqu’au dégagement ?",
+      "question_en": "The log places the destination 1 h 24 from departure. The missed approach takes 4 min. The alternate is 52 NM away, true track 130°, true airspeed 115 kt, wind from 190° true at 25 kt. What is the accumulated time to the alternate?",
+      "options": [
+        "1 h 55",
+        "1 h 51",
+        "1 h 53",
+        "1 h 59"
+      ],
+      "options_en": [
+        "1 h 55",
+        "1 h 51",
+        "1 h 53",
+        "1 h 59"
+      ],
+      "correct_answer": "1 h 59",
+      "explanation": "Le vent vient de l’avant droit, à 60° de la route : correction +11°, vitesse sol 115 × cos 11° − 25 × cos 60° = 100 kt. 52 NM demandent 31 min : 1 h 24 + 4 + 31 = 1 h 59. Oublier l’approche interrompue, ou employer la vitesse propre, donne 1 h 55 ; faire les deux erreurs, 1 h 51. Prendre la composante comme un vent arrière donne 1 h 53.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "The wind comes from ahead on the right, at 60° to the track: correction +11°, ground speed 115 × cos 11° − 25 × cos 60° = 100 kt. 52 NM take 31 min: 1 h 24 + 4 + 31 = 1 h 59. Forgetting the missed approach, or using the true airspeed, gives 1 h 55; making both errors, 1 h 51. Taking the component as a tailwind gives 1 h 53.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.03",
+        "033.01.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.03, 033.01.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "24+4+52/(115*cos(asin(25*sin(radians(60))/115))-25*cos(radians(60)))*60",
+        "value": 59,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_103_C04",
+      "concept_title": "Aller jusqu’au dégagement",
+      "level": 3,
+      "question": "Se reporter à la carte en annexe. Un avion en X doit se dérouter. Sa vitesse propre est de 110 kt et le vent vrai vient du 270° pour 30 kt. Lequel des quatre aérodromes atteindra-t-il le plus vite ?\n\n![Annexe : carte avec la position X d’un avion et quatre aérodromes P, Q, R et S](/illustrations/quiz-pro-033-103-f4.svg)",
+      "question_en": "Refer to the chart in the appendix. An aeroplane at X has to divert. Its true airspeed is 110 kt and the true wind is from 270° at 30 kt. Which of the four aerodromes will it reach soonest?\n\n![Appendix: chart with the position X of an aeroplane and four aerodromes P, Q, R and S](/illustrations/en/quiz-pro-033-103-f4.svg)",
+      "options": [
+        "L’aérodrome S",
+        "L’aérodrome P",
+        "L’aérodrome R",
+        "L’aérodrome Q"
+      ],
+      "options_en": [
+        "Aerodrome S",
+        "Aerodrome P",
+        "Aerodrome R",
+        "Aerodrome Q"
+      ],
+      "correct_answer": "L’aérodrome R",
+      "explanation": "R est le plus éloigné, environ 40 NM, mais le vent est arrière : 140 kt, soit 17 min. P est le plus proche, environ 30 NM, mais face au vent : 80 kt, soit 22 à 23 min. Q et S sont à 36 et 37 NM, avec un vent surtout de travers : environ 106 et 98 kt, soit 20 et 23 min. Il faut comparer des minutes, et non des milles.\n\n![Chaîne de six cases : altitude et température, vitesse propre, vent, cap et vitesse sol, temps de la branche, temps cumulé.](/illustrations/pro-033-103.svg)",
+      "explanation_en": "R is the furthest, about 40 NM, but the wind is behind: 140 kt, that is 17 min. P is the closest, about 30 NM, but into the wind: 80 kt, that is 22 to 23 min. Q and S are at 36 and 37 NM, with a wind mostly across: about 106 and 98 kt, that is 20 and 23 min. Compare minutes, not miles.\n\n![Chain of six boxes: altitude and temperature, true airspeed, wind, heading and ground speed, leg time, accumulated time.](/illustrations/en/pro-033-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.01.01.05.02",
+        "033.01.01.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.01.01.05.02, 033.01.01.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-033-103-f1.svg",
+      "alt": "Annexe : vitesse propre selon l’altitude-pression et le régime",
+      "alt_en": "Appendix: true airspeed against pressure altitude and power",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Altitude-pression (ft)",
+          "label_en": "Pressure altitude (ft)",
+          "min": 0,
+          "max": 12000,
+          "step": 2000
+        },
+        "y": {
+          "label": "Vitesse propre (kt)",
+          "label_en": "True airspeed (kt)",
+          "min": 110,
+          "max": 170,
+          "step": 5
+        },
+        "curves": [
+          {
+            "label": "75 %",
+            "label_en": "75 %",
+            "pts": [
+              [
+                0,
+                139.0
+              ],
+              [
+                2000,
+                143.0
+              ],
+              [
+                4000,
+                147.0
+              ],
+              [
+                6000,
+                151.0
+              ],
+              [
+                8000,
+                155.0
+              ]
+            ]
+          },
+          {
+            "label": "65 %",
+            "label_en": "65 %",
+            "pts": [
+              [
+                0,
+                130.0
+              ],
+              [
+                2000,
+                133.7
+              ],
+              [
+                4000,
+                137.4
+              ],
+              [
+                6000,
+                141.1
+              ],
+              [
+                8000,
+                144.8
+              ],
+              [
+                10000,
+                148.5
+              ],
+              [
+                12000,
+                152.2
+              ]
+            ]
+          },
+          {
+            "label": "55 %",
+            "label_en": "55 %",
+            "pts": [
+              [
+                0,
+                119.0
+              ],
+              [
+                2000,
+                122.2
+              ],
+              [
+                4000,
+                125.4
+              ],
+              [
+                6000,
+                128.6
+              ],
+              [
+                8000,
+                131.8
+              ],
+              [
+                10000,
+                135.0
+              ],
+              [
+                12000,
+                138.2
+              ]
+            ]
+          }
+        ],
+        "note": "Atmosphère type. Sans carénages de roues : retrancher 6 kt",
+        "note_en": "Standard atmosphere. Without wheel fairings: subtract 6 kt"
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-033-103-f2.svg",
+      "alt": "Annexe : carte à vue avec les aérodromes TARN et BREVIN",
+      "alt_en": "Appendix: visual chart with the aerodromes TARN and BREVIN",
+      "kind": "map",
+      "params": {
+        "width_nm": 80,
+        "features": [
+          {
+            "t": "aerodrome",
+            "x": 10,
+            "y": 14,
+            "label": "TARN"
+          },
+          {
+            "t": "aerodrome",
+            "x": 73.4,
+            "y": 37.1,
+            "label": "BREVIN"
+          },
+          {
+            "t": "river",
+            "pts": [
+              [
+                0,
+                40
+              ],
+              [
+                18,
+                36
+              ],
+              [
+                34,
+                42
+              ],
+              [
+                52,
+                38
+              ],
+              [
+                60,
+                50
+              ],
+              [
+                76,
+                60
+              ]
+            ]
+          },
+          {
+            "t": "motorway",
+            "pts": [
+              [
+                40,
+                0
+              ],
+              [
+                44,
+                14
+              ],
+              [
+                56,
+                22
+              ],
+              [
+                86,
+                20
+              ],
+              [
+                100,
+                26
+              ]
+            ]
+          },
+          {
+            "t": "forest",
+            "x": 26,
+            "y": 50,
+            "r": 6
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-033-103-f3.svg",
+      "alt": "Annexe : carte à vue avec trois aérodromes",
+      "alt_en": "Appendix: visual chart with three aerodromes",
+      "kind": "map",
+      "params": {
+        "width_nm": 70,
+        "features": [
+          {
+            "t": "aerodrome",
+            "x": 12,
+            "y": 16,
+            "label": "TARN"
+          },
+          {
+            "t": "aerodrome",
+            "x": 71.4,
+            "y": 50.3,
+            "label": "BREVIN"
+          },
+          {
+            "t": "aerodrome",
+            "x": 85.1,
+            "y": 12.7,
+            "label": "SOLDA"
+          },
+          {
+            "t": "railway",
+            "pts": [
+              [
+                0,
+                44
+              ],
+              [
+                20,
+                40
+              ],
+              [
+                40,
+                46
+              ],
+              [
+                54,
+                56
+              ],
+              [
+                60,
+                60
+              ]
+            ]
+          },
+          {
+            "t": "lake",
+            "x": 44,
+            "y": 14,
+            "r": 5
+          },
+          {
+            "t": "town",
+            "x": 26,
+            "y": 52
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-033-103-f4.svg",
+      "alt": "Annexe : carte avec la position X d’un avion et quatre aérodromes P, Q, R et S",
+      "alt_en": "Appendix: chart with the position X of an aeroplane and four aerodromes P, Q, R and S",
+      "kind": "map",
+      "params": {
+        "width_nm": 150,
+        "features": [
+          {
+            "t": "spot_height",
+            "x": 56,
+            "y": 31,
+            "label": "X"
+          },
+          {
+            "t": "aerodrome",
+            "x": 36,
+            "y": 31,
+            "label": "P"
+          },
+          {
+            "t": "aerodrome",
+            "x": 56,
+            "y": 55,
+            "label": "Q"
+          },
+          {
+            "t": "aerodrome",
+            "x": 82.7,
+            "y": 31,
+            "label": "R"
+          },
+          {
+            "t": "aerodrome",
+            "x": 49.6,
+            "y": 7.1,
+            "label": "S"
+          },
+          {
+            "t": "river",
+            "pts": [
+              [
+                0,
+                48
+              ],
+              [
+                14,
+                44
+              ],
+              [
+                30,
+                46
+              ],
+              [
+                44,
+                40
+              ],
+              [
+                70,
+                44
+              ],
+              [
+                100,
+                42
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

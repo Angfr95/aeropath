@@ -3,12 +3,11 @@
     "module_id": "LAPL_AC_003",
     "program": "LAPL",
     "subject": "Aircraft General",
-    "chapter_title": "Systèmes de bord (électrique, carburant, hydraulique)",
-    "chapter_title_en": "Aircraft Systems (Electrical, Fuel, Hydraulic)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : alimentation et disponibilité; électricité et hydraulique; exemple et méthode.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: supply and availability; electrical and hydraulic systems; example and method.",
+    "chapter_title": "Circuits carburant, électrique et hydraulique",
+    "chapter_title_en": "Fuel, electrical and hydraulic systems",
+    "learning_objective": "Suivre le carburant et le courant dans l’avion, reconnaître une panne aux indications du tableau de bord et choisir la première action utile.",
+    "learning_objective_en": "Follow the fuel and the current through the aeroplane, recognise a failure from the instrument panel and choose the first useful action.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_AC_001"
     ],
@@ -16,13 +15,30 @@
       "LAPL",
       "aircraft_general"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "title": "BEA — enquêtes de sécurité",
+        "url": "https://bea.aero/"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -31,10 +47,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-ac-003.svg",
-      "alt": "Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins."
+      "alt": "Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.",
+      "alt_en": "Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.",
+      "title": "Le carburant, du réservoir au moteur",
+      "title_en": "Fuel, from the tank to the engine",
+      "subtitle": "Aile basse : trois endroits où le carburant peut s’arrêter en chemin.",
+      "subtitle_en": "Low wing: three places where the fuel may stop on its way."
     },
     "exam_subject": "aircraft_general",
     "coverage_status": "partial",
+    "teaching_order": 9,
     "derived_from": "PPL_AC_003",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
@@ -42,534 +64,786 @@
   "concepts": [
     {
       "concept_id": "LAPL_AC_003_C01",
-      "title": "Alimentation et disponibilité",
-      "title_en": "Supply and availability",
-      "content": "![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)\n\nLe circuit carburant comprend réservoirs, mises à l'air, conduites, sélecteur et éventuellement pompes. La quantité totale n'est pas la quantité utilisable. Une mauvaise sélection de réservoir ou une mise à l'air obstruée peut interrompre l'alimentation malgré du carburant à bord. La vérification prévol recoupe documents, quantité mesurée et indications de jauge selon le type d'avion.",
-      "content_en": "![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)\n\nThe fuel system includes tanks, vents, lines, a selector and possibly pumps. Total fuel is not the same as usable fuel. Incorrect tank selection or a blocked vent can interrupt supply despite fuel remaining on board. Preflight checks reconcile documentation, measured quantity and gauge indications as appropriate to the aircraft type.",
+      "title": "Le circuit carburant, du réservoir au moteur",
+      "title_en": "The fuel system, from tank to engine",
+      "content": "![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)\n\nBeaucoup de pannes d’alimentation surviennent avec du carburant à bord : il n’arrivait plus au moteur. Connaître le chemin suivi aide à trouver où il s’est arrêté.\n\n### Le chemin\n- **Réservoir** : au point bas, l’eau et les impuretés se déposent ; une purge permet de les retirer. On purge avant le premier vol du jour et après chaque plein, quand l’eau a eu le temps de descendre.\n- **Mise à l’air** (vent) : ce tube laisse entrer l’air qui remplace le carburant consommé. S’il est bouché par un insecte ou de la glace, une dépression se crée dans le réservoir, le débit faiblit, puis le moteur s’arrête.\n- **Sélecteur** : il choisit le réservoir ou ferme le circuit. S’il est resté fermé, le moteur démarre quand même sur l’essence de la tuyauterie et du carburateur, puis s’arrête, parfois en plein décollage. S’il faut choisir un seul réservoir, on décolle et on se pose sur **le plus plein**, sauf autre consigne du manuel. En croisière, on change à intervalles réguliers pour garder l’avion équilibré, sans attendre qu’un réservoir soit vide.\n- **Filtre** : il retient les impuretés avant le moteur et se purge lui aussi.\n\n### Gravité ou pompes\n\n| | Aile haute, moteur à carburateur | Aile basse |\n|---|---|---|\n| Alimentation | souvent par gravité | pompe entraînée par le moteur, et pompe électrique |\n| Sélecteur | souvent une position « BOTH » (les deux) | gauche ou droite |\n\nPourquoi pas les deux réservoirs à la fois sur une aile basse ? La pompe aspire. Si l’un des réservoirs est vide, elle avale son air au lieu du carburant de l’autre, et le moteur s’arrête. Avec la gravité, le carburant descend de lui-même et l’autre réservoir continue d’alimenter.\n\n### La pompe électrique\nElle maintient la pression si la pompe entraînée par le moteur tombe en panne. On la met donc en marche quand une perte de puissance serait la plus grave : au décollage, à l’atterrissage et pendant un changement de réservoir. Une pompe mécanique en panne n’arrête pas le moteur si la pompe électrique tourne.\n\n### Le bouchon de vapeur\nL’essence bout plus facilement quand elle est chaude et que sa pression est faible. Dans une tuyauterie chaude, du côté où la pompe aspire, des bulles peuvent se former : c’est le **bouchon de vapeur** (vapor lock). La pression oscille et le moteur a des ratés. La pompe électrique, placée en amont, relève la pression et chasse la vapeur.\n\n### Le carburant inutilisable\nUn peu de carburant reste au fond du réservoir sans pouvoir alimenter le moteur dans toutes les positions de vol : c’est le **carburant inutilisable**. Il ne compte pas dans l’autonomie.\n\nExemple : 2 réservoirs de 60 L, dont 4 L inutilisables chacun, consommation de 28 L/h, réserve de 30 min. Carburant utilisable : 120 − 8 = 112 L. Autonomie : 112/28 = 4 h. En gardant la réserve : 3 h 30.\n\n**À retenir**\n- Mise à l’air bouchée : dépression, puis arrêt du moteur.\n- Aile basse : un réservoir à la fois. Sélecteur fermé : le moteur démarre, puis s’arrête.\n- Pompe électrique : décollage, atterrissage, changement de réservoir.\n- Décollage et atterrissage : sur le réservoir le plus plein.\n- Autonomie : retirer l’inutilisable de chaque réservoir.",
+      "content_en": "![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)\n\nMany fuel supply failures happen with fuel on board: it was no longer reaching the engine. Knowing the path it follows helps to find where it stopped.\n\n### The path\n- **Tank**: water and dirt settle at the lowest point; a drain makes it possible to remove them. Draining is done before the first flight of the day and after each refuelling, once the water has had time to sink.\n- **Vent**: this tube lets in the air that replaces the fuel used. If it is blocked by an insect or ice, a partial vacuum forms in the tank, the flow weakens, then the engine stops.\n- **Selector**: it chooses the tank or shuts off the system. If it has been left closed, the engine still starts on the fuel in the pipes and the carburettor, then stops, sometimes in the middle of the take-off. If a single tank has to be chosen, take-off and landing are made on the **fullest** one, unless the manual says otherwise. In cruise, the tank is changed at regular intervals to keep the aeroplane balanced, without waiting for one to run dry.\n- **Filter**: it holds back dirt before the engine and is drained too.\n\n### Gravity or pumps\n\n| | High wing, carburettor engine | Low wing |\n|---|---|---|\n| Supply | often by gravity | engine-driven pump, and electric pump |\n| Selector | often a “BOTH” position | left or right |\n\nWhy not both tanks at once on a low wing? The pump sucks. If one of the tanks is empty, it swallows the air from it instead of the fuel from the other, and the engine stops. With gravity, the fuel comes down by itself and the other tank keeps feeding.\n\n### The electric pump\nIt maintains the pressure if the engine-driven pump fails. It is therefore switched on when a loss of power would be most serious: at take-off, at landing and during a change of tank. A failed mechanical pump does not stop the engine if the electric pump is running.\n\n### Vapour lock\nPetrol boils more easily when it is hot and its pressure is low. In a hot pipe, on the side where the pump sucks, bubbles may form: this is **vapour lock**. The pressure fluctuates and the engine misfires. The electric pump, placed upstream, raises the pressure and drives the vapour out.\n\n### Unusable fuel\nA little fuel remains at the bottom of the tank without being able to feed the engine in every flight attitude: this is the **unusable fuel**. It does not count towards endurance.\n\nExample: 2 tanks of 60 L, 4 L of each unusable, consumption of 28 L/h, reserve of 30 min. Usable fuel: 120 − 8 = 112 L. Endurance: 112/28 = 4 h. Keeping the reserve: 3 h 30.\n\n**Key points**\n- Blocked vent: partial vacuum, then engine stoppage.\n- Low wing: one tank at a time. Selector closed: the engine starts, then stops.\n- Electric pump: take-off, landing, change of tank.\n- Take-off and landing: on the fullest tank.\n- Endurance: subtract the unusable fuel of each tank.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Alimentation et disponibilité"
+      "syllabus_items": [
+        "AGK.07"
+      ],
+      "learning_objective": "Le circuit carburant, du réservoir au moteur",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "title": "Électricité et hydraulique",
-      "title_en": "Electrical and hydraulic systems",
-      "content": "La batterie permet notamment le démarrage ; l'alternateur ou la génératrice fournit ensuite l'énergie et recharge la batterie. Après une panne de production, l'autonomie électrique dépend de la charge et de l'état de la batterie. Les freins utilisent souvent un circuit hydraulique. Une fuite, une pédale anormale ou une dissymétrie doit être analysée avant le départ.",
-      "content_en": "The battery supports starting, among other functions; the alternator or generator then supplies power and recharges it. After a generation failure, electrical endurance depends on load and battery condition. Brakes often use a hydraulic circuit. A leak, abnormal pedal feel or asymmetry must be assessed before departure.",
+      "title": "Le circuit électrique vu du tableau de bord",
+      "title_en": "The electrical system as seen from the panel",
+      "content": "Un moteur à magnétos continue de tourner sans électricité. Le reste s’éteint quand la batterie est vide : la panne d’alternateur laisse donc un délai, à condition de la voir.\n\n### Qui alimente quoi\n- **Batterie** : elle lance le démarreur, puis alimente le réseau si l’alternateur s’arrête.\n- **Alternateur** : entraîné par le moteur, il alimente le réseau et recharge la batterie. Il débite sous environ 14 V pour une batterie de 12 V (28 V pour 24 V), car il faut une tension plus forte que celle de la batterie pour la charger.\n- **Barre bus** : elle distribue le courant à chaque circuit, à travers un disjoncteur ou un fusible. Radios et écrans ont souvent la leur, la **barre avionique**. On la coupe avant de lancer ou d’arrêter le moteur : les à-coups de tension de ces deux moments peuvent abîmer l’électronique.\n- **Contacteur général** : il a souvent deux moitiés. BAT relie la batterie au réseau ; ALT met l’alternateur en service. Si ALT est coupé, la batterie alimente seule le réseau et se vide.\n\n### Lire l’ampèremètre et le voltmètre\nUn **ampèremètre à zéro central**, placé dans le circuit de la batterie, montre si elle se charge ou se décharge. Valeurs pour une batterie de 12 V :\n\n| Situation | Ampèremètre | Tension |\n|---|---|---|\n| Après le démarrage | forte charge, qui diminue peu à peu | environ 14 V |\n| Croisière normale | près de zéro, faible charge | environ 14 V |\n| Alternateur en panne | décharge | vers 12 V, puis moins |\n| Surtension | forte charge, qui ne diminue pas | nettement plus de 14 V |\n\nLa forte charge du début est normale : la batterie récupère l’énergie donnée au démarreur.\n\n### Le démarreur\nIl chauffe vite : on l’actionne quelques secondes, puis on le laisse refroidir, selon les durées du manuel. Si son voyant reste allumé une fois le moteur lancé, le démarreur est resté engagé : son relais est collé, ou son pignon ne s’est pas dégagé du moteur. Un relais collé surcharge le circuit et peut faire brûler un câble ; dans les deux cas, le démarreur se détruit vite. On arrête aussitôt le moteur, puis on coupe le contacteur général. Si le manuel de vol donne un autre ordre, on le suit. L’avion ne vole pas avant l’avis d’un mécanicien.\n\n### Panne d’alternateur\nUn voyant s’allume, l’ampèremètre passe en décharge.\n- Réarmer une fois, comme le prévoit le manuel de vol : couper ALT, puis le remettre. Une protection contre la surtension a pu isoler l’alternateur.\n- Si la panne persiste, **délester** : couper ce qui n’est pas nécessaire. Ce qui chauffe, éclaire fort ou fait tourner un moteur consomme le plus : réchauffage du tube de Pitot (hors givrage), phare d’atterrissage. La radio et le transpondeur consomment bien moins et restent utiles.\n- Se poser sur un aérodrome approprié proche. Ne pas compter sur plus de 30 min de batterie, moins encore si elle est âgée ou si l’on déleste tard. Prévoir une arrivée sans radio ni volets électriques.\n\nLe piège est de continuer parce que le moteur tourne bien.\n\n**À retenir**\n- Alternateur en panne : décharge, et tension vers 12 V au lieu de 14 V.\n- Un réarmement, puis délestage et atterrissage proche.\n- Gros consommateurs : chauffage, phare, moteurs électriques.\n- Voyant du démarreur resté allumé : arrêter le moteur, couper le contacteur général.",
+      "content_en": "An engine with magnetos keeps running without electricity. Everything else goes off when the battery is flat: an alternator failure therefore leaves some time, provided it is noticed.\n\n### What feeds what\n- **Battery**: it drives the starter, then feeds the system if the alternator stops.\n- **Alternator**: driven by the engine, it feeds the system and recharges the battery. It delivers about 14 V for a 12 V battery (28 V for 24 V), because a voltage higher than that of the battery is needed to charge it.\n- **Bus bar**: it distributes the current to each circuit, through a circuit breaker or a fuse. Radios and displays often have their own, the **avionics bus**. It is switched off before starting or stopping the engine: the voltage surges at these two moments can damage the electronics.\n- **Master switch**: it often has two halves. BAT connects the battery to the system; ALT puts the alternator into service. If ALT is switched off, the battery alone feeds the system and runs down.\n\n### Reading the ammeter and the voltmeter\nA **centre-zero ammeter**, fitted in the battery circuit, shows whether the battery is charging or discharging. Values for a 12 V battery:\n\n| Situation | Ammeter | Voltage |\n|---|---|---|\n| After start-up | strong charge, gradually decreasing | about 14 V |\n| Normal cruise | near zero, slight charge | about 14 V |\n| Alternator failed | discharge | towards 12 V, then less |\n| Overvoltage | strong charge that does not decrease | well above 14 V |\n\nThe strong initial charge is normal: the battery recovers the energy given to the starter.\n\n### The starter\nIt heats up quickly: it is operated for a few seconds, then left to cool, for the times given in the manual. If its warning light stays on once the engine is running, the starter is still engaged: its relay has stuck, or its pinion has not disengaged from the engine. A stuck relay overloads the circuit and may burn a cable; in both cases, the starter is soon destroyed. The engine is stopped at once, then the master switch is turned off. If the flight manual gives a different order, follow it. The aeroplane does not fly until a mechanic has checked it.\n\n### Alternator failure\nA warning light comes on, the ammeter shows a discharge.\n- Reset once, as laid down in the flight manual: switch ALT off, then on again. An overvoltage protection may have isolated the alternator.\n- If the failure persists, **shed loads**: switch off whatever is not needed. Anything that heats, gives strong light or turns a motor uses the most: pitot heat (outside icing), landing light. The radio and the transponder use far less and remain useful.\n- Land at a suitable aerodrome nearby. Do not count on more than 30 min of battery, even less if it is old or if loads are shed late. Plan for an arrival without radio or electric flaps.\n\nThe trap is to carry on because the engine is running well.\n\n**Key points**\n- Alternator failed: discharge, and voltage towards 12 V instead of 14 V.\n- One reset, then load shedding and a landing nearby.\n- Heavy consumers: heating, landing light, electric motors.\n- Starter light still on: stop the engine, turn the master switch off.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Électricité et hydraulique"
+      "syllabus_items": [
+        "AGK.10"
+      ],
+      "learning_objective": "Le circuit électrique vu du tableau de bord",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_AC_003_C03",
-      "title": "Exemple et méthode",
-      "title_en": "Example and method",
-      "content": "Le voyant de charge s'allume en croisière. Maintenir le pilotage, confirmer l'anomalie avec les autres indications puis suivre la checklist. Les équipements réellement disponibles dépendent de l'architecture de l'avion : certains moteurs continuent sans alternateur, d'autres dépendent de l'électricité. Retenir que connaître le chemin de l'énergie et du carburant aide à interpréter une panne, mais ne remplace pas la procédure.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "The charging warning illuminates in cruise. Maintain aircraft control, confirm the anomaly using other indications, then follow the checklist. Equipment availability depends on aircraft design: some engines continue without an alternator, while others depend on electricity. Understanding the paths of energy and fuel helps interpret a failure but does not replace the procedure.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Quand les indices se contredisent : la méthode",
+      "title_en": "When the clues disagree: the method",
+      "content": "Devant une indication anormale, la même méthode sert pour tous les circuits : piloter d’abord, croiser deux indices, revenir sur la dernière action, puis décider.\n\n### Jauge électrique et jauge à main\nUne jauge électrique est peu précise. Avant le vol, on mesure le carburant dans le réservoir avec une **jauge à main**, avion à plat. Si les deux valeurs diffèrent, on retient la mesure directe, et la moyenne n’a aucun sens. En vol, une jauge qui baisse plus vite que prévu ne s’ignore pas : elle peut révéler une fuite.\n\n### Pression de carburant basse\nSur un avion à pompes, une pression qui chute avec des ratés indique que le carburant n’arrive plus bien : pompe mécanique en panne, réservoir vide ou bouchon de vapeur. On met la pompe électrique en marche et on change de réservoir. Un givrage du carburateur donne aussi des ratés, mais sans chute de la pression.\n\n### Ratés après un changement de réservoir\nLa dernière action est la première suspecte. Le nouveau réservoir peut être vide, sa mise à l’air bouchée, ou le sélecteur mal placé entre deux positions. On revient au réservoir précédent, qui alimentait bien le moteur, avec la pompe électrique en marche. La puissance revient en quelques secondes.\n\n### Un disjoncteur saute\nUn courant trop fort a parcouru ce circuit.\n- Circuit inutile au vol : laisser le disjoncteur sorti.\n- Circuit utile : laisser refroidir, puis réenclencher une fois. S’il saute encore, ne plus y toucher.\n- Ne pas le maintenir enfoncé : selon le modèle, il ne protège plus, et le câble peut chauffer jusqu’à prendre feu.\n\n### Un liquide sous l’avion\n\n| Aspect | Liquide |\n|---|---|\n| Bleu, forte odeur | essence 100LL |\n| Rouge, gras | huile hydraulique des freins |\n| Brun à noir, gras | huile du moteur |\n\nSur un avion léger, les freins sont souvent le seul circuit hydraulique. Une tache rouge sous une roue et une pédale qui s’enfonce du même côté désignent une fuite. Le frein opposé marche encore, mais il ferait pivoter l’avion : on ne part pas.\n\n**À retenir**\n- Jauge à main contre jauge électrique : retenir la mesure directe.\n- Pression basse : pompe électrique, autre réservoir.\n- Ratés après un changement : revenir en arrière.\n- Disjoncteur : une fois au plus, et si le circuit est utile.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Faced with an abnormal indication, the same method works for every system: fly the aeroplane first, compare two clues, go back over the last action, then decide.\n\n### Electric gauge and dipstick\nAn electric fuel gauge is not very accurate. Before the flight, the fuel is measured in the tank with a **dipstick**, with the aeroplane level. If the two values differ, the direct measurement is used, and the average makes no sense. In flight, a gauge that drops faster than expected is not ignored: it may reveal a leak.\n\n### Low fuel pressure\nOn an aeroplane with pumps, a falling pressure together with misfiring shows that the fuel is no longer arriving properly: failed mechanical pump, empty tank or vapour lock. The electric pump is switched on and the tank is changed. Carburettor icing also causes misfiring, but with no drop in pressure.\n\n### Misfiring after a change of tank\nThe last action is the first suspect. The new tank may be empty, its vent blocked, or the selector badly placed between two positions. The pilot goes back to the previous tank, which was feeding the engine well, with the electric pump on. Power returns within a few seconds.\n\n### A circuit breaker trips\nToo strong a current has passed through this circuit.\n- Circuit not needed for the flight: leave the circuit breaker out.\n- Useful circuit: let it cool, then reset it once. If it trips again, do not touch it any more.\n- Do not hold it in: depending on the model, it no longer protects, and the cable may heat up until it catches fire.\n\n### A liquid under the aeroplane\n\n| Appearance | Liquid |\n|---|---|\n| Blue, strong smell | 100LL petrol |\n| Red, oily | hydraulic oil from the brakes |\n| Brown to black, oily | engine oil |\n\nOn a light aeroplane, the brakes are often the only hydraulic circuit. A red stain under a wheel and a pedal that sinks on the same side point to a leak. The opposite brake still works, but it would swing the aeroplane round: the flight does not leave.\n\n**Key points**\n- Dipstick against electric gauge: use the direct measurement.\n- Low pressure: electric pump, other tank.\n- Misfiring after a change: go back.\n- Circuit breaker: once at most, and if the circuit is useful.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Exemple et méthode"
+      "syllabus_items": [
+        "AGK.07",
+        "AGK.10",
+        "AGK.03"
+      ],
+      "learning_objective": "Quand les indices se contredisent : la méthode",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_AC_003_C01",
-      "concept_title": "Alimentation et disponibilité",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
       "level": 1,
-      "question": "Quelle quantité utiliser pour calculer l'autonomie ?",
-      "question_en": "Which quantity should be used to calculate endurance?",
+      "question": "La mise à l’air d’un réservoir rigide, placé dans l’aile, se bouche complètement en vol. Que se passe-t-il peu à peu ?",
+      "question_en": "The vent of a rigid tank, fitted in the wing, becomes completely blocked in flight. What gradually happens?",
       "options": [
-        "La capacité totale uniquement",
-        "La masse à vide",
-        "Le volume des bagages",
-        "Le carburant utilisable"
+        "une surpression se crée dans le réservoir et le moteur reçoit trop de carburant",
+        "une surpression se crée dans le réservoir et le carburant sort par le bouchon",
+        "une dépression se crée dans le réservoir et la jauge indique trop de carburant",
+        "une dépression se crée dans le réservoir et le débit de carburant faiblit"
       ],
-      "correct_answer": "Le carburant utilisable",
-      "explanation": "Le carburant inutilisable ne peut pas être compté pour alimenter le moteur.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "Unusable fuel cannot be counted on to supply the engine.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "options_en": [
+        "excess pressure builds up in the tank and the engine receives too much fuel",
+        "excess pressure builds up in the tank and fuel comes out of the filler cap",
+        "a partial vacuum forms in the tank and the gauge shows too much fuel",
+        "a partial vacuum forms in the tank and the fuel flow to the engine weakens"
+      ],
+      "correct_answer": "une dépression se crée dans le réservoir et le débit de carburant faiblit",
+      "explanation": "L’air doit remplacer le carburant consommé. Si la mise à l’air est bouchée, le niveau baisse dans un volume fermé : la pression tombe au-dessus du carburant, qui s’écoule de moins en moins. Le moteur peut s’arrêter avec un réservoir encore bien rempli. Une surpression demanderait que quelque chose entre dans le réservoir, alors que le carburant en sort. La jauge, elle, continue de mesurer le niveau.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "Air must replace the fuel used. If the vent is blocked, the level drops in a closed volume: the pressure falls above the fuel, which flows less and less. The engine may stop with a tank still well filled. Excess pressure would require something to enter the tank, whereas fuel is leaving it. The gauge, for its part, keeps measuring the level.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "systems",
-        "electrical",
-        "fuel",
-        "hydraulic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Only total capacity",
-        "Empty mass",
-        "Baggage volume",
-        "Usable fuel"
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "CS 23.975",
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "concept_title": "Électricité et hydraulique",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
+      "level": 2,
+      "question": "Un avion a une batterie de 12 V et un ampèremètre à zéro central placé dans le circuit de la batterie. En croisière, l’alternateur cesse de débiter. Qu’indiquent alors les instruments ?",
+      "question_en": "An aeroplane has a 12 V battery and a centre-zero ammeter fitted in the battery circuit. In cruise, the alternator stops delivering current. What do the instruments then show?",
+      "options": [
+        "une forte charge, et une tension qui dépasse 14 V",
+        "une décharge, et une tension qui reste à 14 V",
+        "un courant nul, et une tension qui tombe vers 12 V",
+        "une décharge, et une tension qui tombe vers 12 V"
+      ],
+      "options_en": [
+        "a strong charge, and a voltage exceeding 14 V",
+        "a discharge, and a voltage staying at 14 V",
+        "zero current, and a voltage falling towards 12 V",
+        "a discharge, and a voltage falling towards 12 V"
+      ],
+      "correct_answer": "une décharge, et une tension qui tombe vers 12 V",
+      "explanation": "Les 14 V viennent de l’alternateur. Quand il s’arrête, la batterie alimente seule le réseau : l’ampèremètre passe en décharge et la tension tombe vers celle de la batterie, environ 12 V. Garder 14 V supposerait que l’alternateur débite encore. Un courant nul voudrait dire que plus rien ne consomme. Une forte charge avec une tension élevée est le signe d’une surtension.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The 14 V comes from the alternator. When it stops, the battery alone feeds the system: the ammeter shows a discharge and the voltage falls towards that of the battery, about 12 V. Keeping 14 V would mean that the alternator is still delivering. Zero current would mean that nothing is using power any more. A strong charge with a high voltage is the sign of an overvoltage.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C03",
+      "concept_title": "Quand les indices se contredisent : la méthode",
+      "level": 2,
+      "question": "Un vol demande 70 L de carburant utilisable. La jauge électrique indique 80 L. La jauge à main, lue deux fois avion à plat, donne 50 L au total. Que doit décider le pilote ?",
+      "question_en": "A flight requires 70 L of usable fuel. The electric gauge shows 80 L. The dipstick, read twice with the aeroplane level, gives 50 L in total. What should the pilot decide?",
+      "options": [
+        "retenir 65 L, la moyenne, et prévoir une escale en route",
+        "retenir 50 L et partir en appauvrissant davantage le mélange",
+        "retenir 50 L et compléter le plein avant de partir",
+        "retenir 80 L, car la jauge électrique mesure en continu"
+      ],
+      "options_en": [
+        "use 65 L, the average, and plan a stop on the way",
+        "use 50 L and leave with a leaner mixture than usual",
+        "use 50 L and add fuel before departure",
+        "use 80 L, because the electric gauge measures continuously"
+      ],
+      "correct_answer": "retenir 50 L et compléter le plein avant de partir",
+      "explanation": "La mesure directe dans le réservoir, refaite et concordante, l’emporte sur une jauge électrique peu précise. Avec 50 L pour 70 L nécessaires, il faut ajouter du carburant. Mesurer en continu ne rend pas une jauge plus exacte. La moyenne de deux valeurs dont l’une est fausse est fausse aussi. Appauvrir ne compense pas 20 L manquants.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The direct measurement in the tank, repeated and consistent, outweighs an inaccurate electric gauge. With 50 L for 70 L required, fuel must be added. Measuring continuously does not make a gauge more accurate. The average of two values, one of which is wrong, is wrong too. Leaning the mixture does not make up for 20 L missing.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C01",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
+      "level": 2,
+      "question": "Sur beaucoup d’avions à aile basse, le sélecteur alimente le moteur avec le réservoir gauche ou le réservoir droit, mais pas avec les deux à la fois. Pourquoi ?",
+      "question_en": "On many low-wing aeroplanes, the selector feeds the engine from the left tank or the right tank, but not from both at once. Why?",
+      "options": [
+        "le débit des deux réservoirs réunis noierait le carburateur à faible puissance",
+        "la pompe aspirerait l’air d’un réservoir vide au lieu du carburant de l’autre",
+        "le carburant passerait d’une aile à l’autre par gravité pendant les virages",
+        "la pompe manquerait de force pour aspirer dans deux réservoirs pleins"
+      ],
+      "options_en": [
+        "the combined flow of both tanks would flood the carburettor at low power",
+        "the pump would suck air from an empty tank instead of fuel from the other",
+        "the fuel would flow from one wing to the other by gravity in turns",
+        "the pump would lack the strength to suck from two full tanks"
+      ],
+      "correct_answer": "la pompe aspirerait l’air d’un réservoir vide au lieu du carburant de l’autre",
+      "explanation": "Sous une aile basse, le carburant est plus bas que le moteur : une pompe doit l’aspirer. Reliée à deux réservoirs dont l’un est vide, elle avale l’air, plus facile à déplacer, et le moteur s’arrête malgré le carburant de l’autre côté. Sur une aile haute, la gravité évite ce piège, d’où la position « BOTH ». Le débit ne dépend pas du nombre de réservoirs, mais de ce que le moteur consomme.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "In a low wing, the fuel is lower than the engine: a pump has to suck it up. Connected to two tanks of which one is empty, it swallows the air, which is easier to move, and the engine stops despite the fuel on the other side. On a high wing, gravity avoids this trap, hence the “BOTH” position. The flow does not depend on the number of tanks, but on what the engine uses.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.951(b)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C02",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
+      "level": 2,
+      "question": "Juste après la mise en route, l’ampèremètre à zéro central indique une forte charge, qui diminue peu à peu pendant le roulage. Comment interpréter cette indication ?",
+      "question_en": "Just after start-up, the centre-zero ammeter shows a strong charge, which gradually decreases while taxiing. How should this indication be interpreted?",
+      "options": [
+        "normale : la batterie récupère l’énergie donnée au démarreur",
+        "normale : le réseau consomme moins à mesure que le moteur chauffe",
+        "anormale : le régulateur laisse passer une tension trop forte",
+        "anormale : l’alternateur faiblit et cessera bientôt de débiter"
+      ],
+      "options_en": [
+        "normal: the battery recovers the energy given to the starter",
+        "normal: the system uses less as the engine warms up",
+        "abnormal: the regulator is letting too high a voltage through",
+        "abnormal: the alternator is weakening and will soon stop delivering"
+      ],
+      "correct_answer": "normale : la batterie récupère l’énergie donnée au démarreur",
+      "explanation": "Le démarreur a demandé un courant très fort à la batterie ; l’alternateur la recharge, d’abord beaucoup, puis de moins en moins à mesure qu’elle se remplit. En cas de surtension, la charge resterait forte au lieu de diminuer. Un alternateur qui lâche ferait passer l’aiguille en décharge. La consommation du réseau ne dépend pas de la température du moteur.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The starter drew a very strong current from the battery; the alternator recharges it, strongly at first, then less and less as it fills up. In the event of an overvoltage, the charge would remain strong instead of decreasing. A failing alternator would move the needle to the discharge side. The consumption of the system does not depend on engine temperature.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C01",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
       "level": 1,
-      "question": "Que se passe-t-il souvent après une panne d'alternateur ?",
-      "question_en": "What often happens after an alternator failure?",
+      "question": "Un avion à aile basse a une pompe à carburant entraînée par le moteur et une pompe électrique. Pourquoi la pompe électrique est-elle mise en marche pour le décollage et l’atterrissage ?",
+      "question_en": "A low-wing aeroplane has an engine-driven fuel pump and an electric pump. Why is the electric pump switched on for take-off and landing?",
       "options": [
-        "La batterie se recharge plus vite",
-        "Le carburant augmente",
-        "La batterie alimente temporairement les équipements",
-        "Tous les moteurs s'arrêtent immédiatement"
+        "pour enrichir le mélange et obtenir la puissance maximale",
+        "pour égaliser le niveau du carburant dans les deux réservoirs",
+        "pour garder la pression si la pompe entraînée par le moteur lâche",
+        "pour aider la pompe entraînée par le moteur, faible à plein régime"
       ],
-      "correct_answer": "La batterie alimente temporairement les équipements",
-      "explanation": "La durée disponible dépend de l'installation et de la consommation électrique.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "Available time depends on the installation and electrical consumption.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "options_en": [
+        "to enrich the mixture and obtain maximum power",
+        "to even out the fuel level in the two tanks",
+        "to keep up the pressure if the engine-driven pump fails",
+        "to assist the engine-driven pump, which is weak at full throttle"
+      ],
+      "correct_answer": "pour garder la pression si la pompe entraînée par le moteur lâche",
+      "explanation": "La pompe électrique double la pompe mécanique : si celle-ci s’arrête près du sol, la pression se maintient et le moteur continue de tourner. La pompe entraînée par le moteur suffit à pleine puissance : l’autre est là en secours. Le dosage du mélange dépend du carburateur et de la commande de richesse, pas de la pompe. Le sélecteur, et non la pompe, choisit le réservoir.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The electric pump backs up the mechanical pump: if the latter stops near the ground, the pressure is maintained and the engine keeps running. The engine-driven pump is sufficient at full power: the other one is there as a back-up. The mixture strength depends on the carburettor and the mixture control, not on the pump. The selector, not the pump, chooses the tank.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "systems",
-        "electrical",
-        "fuel",
-        "hydraulic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "The battery charges faster",
-        "Fuel increases",
-        "The battery temporarily powers the equipment",
-        "All engines stop immediately"
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "CS 23.991",
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_AC_003_C03",
-      "concept_title": "Exemple et méthode",
+      "concept_id": "LAPL_AC_003_C01",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
       "level": 1,
-      "question": "À quoi sert une mise à l'air de réservoir ?",
-      "question_en": "What is a fuel tank vent for?",
+      "question": "Dans quelles conditions un bouchon de vapeur se forme-t-il le plus facilement dans une tuyauterie d’essence ?",
+      "question_en": "Under which conditions does vapour lock form most easily in a petrol line?",
       "options": [
-        "Chauffer les freins",
-        "Permettre l'équilibrage de pression",
-        "Augmenter l'indice d'octane",
-        "Mesurer la vitesse"
+        "essence chaude et pression élevée",
+        "essence chaude et pression faible",
+        "essence froide et pression faible",
+        "essence froide et pression élevée"
       ],
-      "correct_answer": "Permettre l'équilibrage de pression",
-      "explanation": "Une ventilation correcte permet l'écoulement normal du carburant.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "Correct venting allows normal fuel flow.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "options_en": [
+        "hot fuel and high pressure",
+        "hot fuel and low pressure",
+        "cold fuel and low pressure",
+        "cold fuel and high pressure"
+      ],
+      "correct_answer": "essence chaude et pression faible",
+      "explanation": "Un liquide bout d’autant plus facilement qu’il est chaud et que la pression est faible. Le bouchon de vapeur apparaît donc surtout dans une tuyauterie chauffée par le moteur, du côté où la pompe aspire. Une pression élevée empêche l’ébullition : c’est pour cela que la pompe électrique, placée en amont, fait disparaître le phénomène.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "A liquid boils more easily the hotter it is and the lower the pressure. Vapour lock therefore appears mainly in a pipe heated by the engine, on the side where the pump sucks. High pressure prevents boiling: this is why the electric pump, placed upstream, makes the phenomenon disappear.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "systems",
-        "electrical",
-        "fuel",
-        "hydraulic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Heating the brakes",
-        "Allowing pressure equalisation",
-        "Increasing octane rating",
-        "Measuring speed"
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "CS 23.961",
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C01",
-      "concept_title": "Alimentation et disponibilité",
-      "level": 2,
-      "question": "Du carburant reste à bord, mais le moteur n'est plus alimenté. Quelle cause est possible ?",
-      "question_en": "Fuel remains on board but no longer reaches the engine. What is a possible cause?",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
+      "level": 3,
+      "question": "Le sélecteur de carburant est resté fermé par oubli. La tuyauterie et la cuve du carburateur contiennent encore 0,4 L d’essence. Le moteur consomme 8 L/h pendant 2 minutes de roulage, puis 36 L/h à pleins gaz. Combien de temps après la mise des gaz va-t-il s’arrêter ?",
+      "question_en": "The fuel selector has been left closed by mistake. The pipes and the carburettor bowl still hold 0.4 L of fuel. The engine uses 8 L/h during 2 minutes of taxiing, then 36 L/h at full throttle. How long after full throttle is applied will it stop?",
       "options": [
-        "Une mauvaise sélection de réservoir",
-        "Une erreur de calage QNH",
-        "Une fréquence radio incorrecte",
-        "Une mauvaise orientation de la carte"
+        "environ 13 secondes",
+        "environ 60 secondes",
+        "environ 3 minutes",
+        "environ 40 secondes"
       ],
-      "correct_answer": "Une mauvaise sélection de réservoir",
-      "explanation": "La présence de carburant ne garantit pas son acheminement. Sélecteur, conduites, pompes et mises à l'air font partie de la chaîne à connaître et à vérifier selon la checklist.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "Fuel being present does not guarantee delivery. The selector, lines, pumps and vents form a system to understand and check according to the checklist.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "options_en": [
+        "about 13 seconds",
+        "about 60 seconds",
+        "about 3 minutes",
+        "about 40 seconds"
+      ],
+      "correct_answer": "environ 13 secondes",
+      "explanation": "Au roulage, le moteur brûle 8 × 2/60 ≈ 0,27 L. Il reste 0,13 L, soit 13 secondes à 36 L/h : l’arrêt survient pendant la course au décollage. Oublier le roulage donne 40 secondes. Garder la consommation du roulage donne 60 secondes, et 3 minutes si les deux erreurs s’ajoutent. Un démarrage réussi ne prouve donc pas que le sélecteur est ouvert.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "While taxiing, the engine burns 8 × 2/60 ≈ 0.27 L. This leaves 0.13 L, or 13 seconds at 36 L/h: it stops during the take-off roll. Forgetting the taxiing gives 40 seconds. Keeping the taxi fuel flow gives 60 seconds, and 3 minutes if both mistakes are made. A successful start therefore does not prove that the selector is open.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "systems",
-        "electrical",
-        "fuel",
-        "hydraulic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Incorrect tank selection",
-        "An incorrect QNH setting",
-        "An incorrect radio frequency",
-        "Incorrect chart orientation"
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "CS 23.995",
+      "check": {
+        "expr": "(0.4-8*2/60)/36*3600",
+        "value": 13,
+        "tol": 1
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "concept_title": "Électricité et hydraulique",
-      "level": 2,
-      "question": "Après une panne d'alternateur, de quoi dépend notamment le temps d'alimentation restant sur batterie ?",
-      "question_en": "After an alternator failure, what particularly affects remaining battery supply time?",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
+      "level": 1,
+      "question": "Le contact général d’un avion léger à magnétos a deux moitiés, BAT et ALT. En vol, le pilote ne coupe que la moitié ALT. Que se passe-t-il ?",
+      "question_en": "The master switch of a light aeroplane with magnetos has two halves, BAT and ALT. In flight, the pilot switches off only the ALT half. What happens?",
       "options": [
-        "Uniquement de la quantité de carburant",
-        "Uniquement de l'altitude affichée",
-        "D'une durée universelle identique sur tous les avions",
-        "De l'état de la batterie et de la charge électrique"
+        "les magnétos ne sont plus alimentées et le moteur s’arrête",
+        "le réseau est coupé, mais le moteur continue de tourner",
+        "l’alternateur alimente seul le réseau, sans charger la batterie",
+        "la batterie alimente seule le réseau et se décharge"
       ],
-      "correct_answer": "De l'état de la batterie et de la charge électrique",
-      "explanation": "La batterie contient une énergie limitée. Sa condition et la consommation des équipements déterminent l'autonomie disponible ; les actions à réaliser dépendent de l'installation.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "The battery stores limited energy. Its condition and equipment consumption determine available endurance; required actions depend on the installation.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "options_en": [
+        "the magnetos are no longer supplied and the engine stops",
+        "the system is cut off, but the engine keeps running",
+        "the alternator alone feeds the system, without charging the battery",
+        "the battery alone feeds the system and runs down"
+      ],
+      "correct_answer": "la batterie alimente seule le réseau et se décharge",
+      "explanation": "La moitié ALT met l’alternateur en service. Coupée seule, elle laisse la batterie reliée au réseau : tout fonctionne encore, mais sur la seule réserve de la batterie. Pour couper le réseau entier, il faudrait couper aussi BAT. Les magnétos produisent leur propre courant à partir de la rotation du moteur : ni l’alternateur ni la batterie ne les alimentent.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The ALT half puts the alternator into service. Switched off on its own, it leaves the battery connected to the system: everything still works, but on the battery’s reserve alone. To cut off the whole system, BAT would have to be switched off too. Magnetos produce their own current from the rotation of the engine: neither the alternator nor the battery supplies them.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "systems",
-        "electrical",
-        "fuel",
-        "hydraulic",
+        "aircraft_general",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Only the fuel quantity",
-        "Only indicated altitude",
-        "A universal duration identical for all aircraft",
-        "Battery condition and electrical load"
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C01",
-      "concept_title": "Alimentation et disponibilité",
-      "level": 2,
-      "question": "Vrai ou faux ? Le carburant total et le carburant utilisable sont deux quantités différentes.",
-      "question_en": "True or false? Total fuel and usable fuel are different quantities.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe circuit carburant comprend réservoirs, mises à l'air, conduites, sélecteur et éventuellement pompes. La quantité totale n'est pas la quantité utilisable. Une mauvaise sélection de réservoir ou une mise à l'air obstruée peut interrompre l'alimentation malgré du carburant à bord. La vérification prévol recoupe documents, quantité mesurée et indications de jauge selon le type d'avion.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuel system includes tanks, vents, lines, a selector and possibly pumps. Total fuel is not the same as usable fuel. Incorrect tank selection or a blocked vent can interrupt supply despite fuel remaining on board. Preflight checks reconcile documentation, measured quantity and gauge indications as appropriate to the aircraft type.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C01",
-      "concept_title": "Alimentation et disponibilité",
-      "level": 2,
-      "question": "Vrai ou faux ? Une mise à l'air obstruée ne peut jamais interrompre l'alimentation moteur.",
-      "question_en": "True or false? A blocked tank vent can never interrupt engine fuel supply.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe circuit carburant comprend réservoirs, mises à l'air, conduites, sélecteur et éventuellement pompes. La quantité totale n'est pas la quantité utilisable. Une mauvaise sélection de réservoir ou une mise à l'air obstruée peut interrompre l'alimentation malgré du carburant à bord. La vérification prévol recoupe documents, quantité mesurée et indications de jauge selon le type d'avion.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is false.\n\nThe fuel system includes tanks, vents, lines, a selector and possibly pumps. Total fuel is not the same as usable fuel. Incorrect tank selection or a blocked vent can interrupt supply despite fuel remaining on board. Preflight checks reconcile documentation, measured quantity and gauge indications as appropriate to the aircraft type.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C01",
-      "concept_title": "Alimentation et disponibilité",
-      "level": 2,
-      "question": "Vrai ou faux ? La vérification carburant confronte les indications aux quantités mesurées selon le type.",
-      "question_en": "True or false? Fuel checks compare indications with measured quantities as appropriate to type.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe circuit carburant comprend réservoirs, mises à l'air, conduites, sélecteur et éventuellement pompes. La quantité totale n'est pas la quantité utilisable. Une mauvaise sélection de réservoir ou une mise à l'air obstruée peut interrompre l'alimentation malgré du carburant à bord. La vérification prévol recoupe documents, quantité mesurée et indications de jauge selon le type d'avion.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuel system includes tanks, vents, lines, a selector and possibly pumps. Total fuel is not the same as usable fuel. Incorrect tank selection or a blocked vent can interrupt supply despite fuel remaining on board. Preflight checks reconcile documentation, measured quantity and gauge indications as appropriate to the aircraft type.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "concept_title": "Électricité et hydraulique",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
       "level": 2,
-      "question": "Vrai ou faux ? L'alternateur sert uniquement au démarrage et jamais à la recharge.",
-      "question_en": "True or false? The alternator serves only starting and never recharges the battery.",
+      "question": "L’alternateur est en panne et le vol se poursuit en VFR de jour, hors givrage. Quels équipements faut-il couper d’abord pour ménager la batterie ?",
+      "question_en": "The alternator has failed and the flight continues in day VFR, outside icing conditions. Which equipment should be switched off first to spare the battery?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la radio en réception et l’éclairage des instruments",
+        "le réchauffage du tube de Pitot et le phare d’atterrissage",
+        "l’allumage par magnétos et la radio de bord",
+        "le transpondeur et le voyant de panne d’alternateur"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the radio on receive and the instrument lighting",
+        "the pitot heat and the landing light",
+        "the magneto ignition and the on-board radio",
+        "the transponder and the alternator warning light"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa batterie permet notamment le démarrage ; l'alternateur ou la génératrice fournit ensuite l'énergie et recharge la batterie. Après une panne de production, l'autonomie électrique dépend de la charge et de l'état de la batterie. Les freins utilisent souvent un circuit hydraulique. Une fuite, une pédale anormale ou une dissymétrie doit être analysée avant le départ.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is false.\n\nThe battery supports starting, among other functions; the alternator or generator then supplies power and recharges it. After a generation failure, electrical endurance depends on load and battery condition. Brakes often use a hydraulic circuit. A leak, abnormal pedal feel or asymmetry must be assessed before departure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "correct_answer": "le réchauffage du tube de Pitot et le phare d’atterrissage",
+      "explanation": "Ce qui chauffe ou éclaire fort consomme le plus : le réchauffage du tube de Pitot et le phare d’atterrissage demandent plusieurs ampères chacun. Une radio en réception, un transpondeur ou un voyant demandent bien moins, et les deux premiers servent à préparer l’arrivée. Les magnétos ne sont pas alimentées par le réseau : les couper arrêterait le moteur.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "Whatever heats or gives strong light uses the most: the pitot heat and the landing light draw several amperes each. A radio on receive, a transponder or a warning light draw far less, and the first two help to prepare the arrival. The magnetos are not supplied by the system: switching them off would stop the engine.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "concept_title": "Électricité et hydraulique",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
       "level": 2,
-      "question": "Vrai ou faux ? Une sensation anormale à une pédale de frein mérite une évaluation avant le départ.",
-      "question_en": "True or false? Abnormal brake pedal feel warrants assessment before departure.",
+      "question": "En VFR de jour, le voyant d’alternateur s’allume. Le pilote réarme l’alternateur une fois, comme le prévoit le manuel de vol, et le voyant se rallume. Quelle suite donner au vol ?",
+      "question_en": "In day VFR, the alternator warning light comes on. The pilot resets the alternator once, as laid down in the flight manual, and the light comes on again. How should the flight continue?",
       "options": [
-        "Vrai",
-        "Faux"
+        "couper le contact général et poursuivre jusqu’à destination",
+        "réarmer toutes les 5 minutes pour recharger la batterie",
+        "délester et se poser sur un aérodrome approprié proche",
+        "délester et poursuivre, car les magnétos suffisent au moteur"
       ],
       "options_en": [
-        "True",
-        "False"
+        "switch off the master switch and carry on to the destination",
+        "reset every 5 minutes to recharge the battery",
+        "shed loads and land at a suitable aerodrome nearby",
+        "shed loads and carry on, since the magnetos are enough for the engine"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa batterie permet notamment le démarrage ; l'alternateur ou la génératrice fournit ensuite l'énergie et recharge la batterie. Après une panne de production, l'autonomie électrique dépend de la charge et de l'état de la batterie. Les freins utilisent souvent un circuit hydraulique. Une fuite, une pédale anormale ou une dissymétrie doit être analysée avant le départ.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is true.\n\nThe battery supports starting, among other functions; the alternator or generator then supplies power and recharges it. After a generation failure, electrical endurance depends on load and battery condition. Brakes often use a hydraulic circuit. A leak, abnormal pedal feel or asymmetry must be assessed before departure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "correct_answer": "délester et se poser sur un aérodrome approprié proche",
+      "explanation": "Un seul réarmement est raisonnable : s’il échoue, le défaut est réel et chaque nouvel essai risque d’endommager le circuit. La batterie ne tient qu’un temps limité, souvent moins de 30 minutes, d’où le délestage et un atterrissage proche. Le moteur tourne bien, et c’est ce qui pousse à continuer. Mais la radio, le transpondeur et les volets électriques finiraient par manquer.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "A single reset is reasonable: if it fails, the fault is real and each new attempt may damage the system. The battery lasts only for a limited time, often less than 30 minutes, hence the load shedding and a landing nearby. The engine is running well, and that is what tempts the pilot to carry on. But the radio, the transponder and the electric flaps would eventually be lost.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C03",
+      "concept_title": "Quand les indices se contredisent : la méthode",
+      "level": 2,
+      "question": "Sur un avion à aile basse, la pression de carburant chute en croisière et le moteur a des ratés. Quelle est la première action utile ?",
+      "question_en": "On a low-wing aeroplane, the fuel pressure drops in cruise and the engine misfires. What is the first useful action?",
+      "options": [
+        "réduire la puissance et appauvrir le mélange",
+        "couper une magnéto après l’autre pour trouver la mauvaise",
+        "mettre la pompe électrique en marche et changer de réservoir",
+        "tirer la réchauffe du carburateur et attendre son effet"
+      ],
+      "options_en": [
+        "reduce power and lean the mixture",
+        "switch off one magneto after the other to find the bad one",
+        "switch on the electric pump and change tanks",
+        "pull the carburettor heat and wait for its effect"
+      ],
+      "correct_answer": "mettre la pompe électrique en marche et changer de réservoir",
+      "explanation": "La pression qui chute montre que le carburant n’arrive plus : la pompe électrique remplace une pompe mécanique défaillante ou chasse la vapeur, et l’autre réservoir écarte le cas du réservoir vide. Un givrage du carburateur ou une magnéto défaillante donnent aussi des ratés, mais la pression reste normale. Appauvrir priverait encore plus le moteur de carburant.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The falling pressure shows that fuel is no longer arriving: the electric pump replaces a failing mechanical pump or drives out vapour, and the other tank rules out an empty tank. Carburettor icing or a faulty magneto also cause misfiring, but the pressure stays normal. Leaning would starve the engine of fuel even more.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C03",
+      "concept_title": "Quand les indices se contredisent : la méthode",
+      "level": 3,
+      "question": "En croisière, sur un avion à aile basse, le pilote passe du réservoir gauche au réservoir droit. Environ 20 secondes plus tard, la pression de carburant baisse et le moteur a des ratés. Quelle explication et quelle action conviennent ?",
+      "question_en": "In cruise, on a low-wing aeroplane, the pilot switches from the left tank to the right tank. About 20 seconds later, the fuel pressure drops and the engine misfires. Which explanation and which action are appropriate?",
+      "options": [
+        "le réservoir droit alimente mal : revenir au réservoir gauche",
+        "la pompe mécanique a lâché : couper aussi la pompe électrique",
+        "le réservoir droit alimente mal : y rester et enrichir le mélange",
+        "le carburateur givre : tirer la réchauffe et rester à droite"
+      ],
+      "options_en": [
+        "the right tank is feeding badly: go back to the left tank",
+        "the mechanical pump has failed: switch the electric pump off as well",
+        "the right tank is feeding badly: stay on it and enrich the mixture",
+        "the carburettor is icing up: pull the heat and stay on the right"
+      ],
+      "correct_answer": "le réservoir droit alimente mal : revenir au réservoir gauche",
+      "explanation": "La panne suit de près le changement de réservoir : c’est la première cause à soupçonner. Le réservoir droit peut être vide, sa mise à l’air bouchée ou le sélecteur mal placé ; le gauche alimentait bien, on y revient, pompe électrique en marche. Le délai vient du carburant resté dans la tuyauterie. Un givrage ne ferait pas baisser la pression, et enrichir ne crée pas de débit.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The failure closely follows the change of tank: this is the first cause to suspect. The right tank may be empty, its vent blocked or the selector badly placed; the left one was feeding well, so the pilot goes back to it, with the electric pump on. The delay comes from the fuel left in the pipes. Icing would not lower the pressure, and enriching does not create any flow.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.955(e)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C03",
+      "concept_title": "Quand les indices se contredisent : la méthode",
+      "level": 2,
+      "question": "En VFR de jour, le disjoncteur du phare d’atterrissage saute. Quelle conduite présente le moins de risque ?",
+      "question_en": "In day VFR, the landing light circuit breaker trips. Which course of action carries the least risk?",
+      "options": [
+        "le maintenir enfoncé le temps de l’atterrissage",
+        "le laisser sorti et poursuivre sans phare",
+        "le réenclencher aussitôt et surveiller l’ampèremètre",
+        "le réenclencher deux fois avant de le croire en panne"
+      ],
+      "options_en": [
+        "hold it in for the duration of the landing",
+        "leave it out and continue without the landing light",
+        "reset it at once and watch the ammeter",
+        "reset it twice before deciding that it is faulty"
+      ],
+      "correct_answer": "le laisser sorti et poursuivre sans phare",
+      "explanation": "Le disjoncteur a coupé parce qu’un courant trop fort a parcouru le circuit. De jour, le phare n’est pas nécessaire : le remettre sous tension ferait courir un risque d’échauffement pour rien. Un réenclenchement unique, après refroidissement, se réserve à un circuit utile. Maintenir le bouton enfoncé peut supprimer la protection, selon le modèle : le câble risque alors de chauffer jusqu’à prendre feu.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The circuit breaker opened because too strong a current passed through the circuit. By day, the landing light is not necessary: powering it again would create a risk of overheating for nothing. A single reset, after cooling, is reserved for a useful circuit. Holding the button in may remove the protection, depending on the model: the cable may then heat up until it catches fire.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C03",
+      "concept_title": "Quand les indices se contredisent : la méthode",
+      "level": 2,
+      "question": "Au pré-vol, une tache rouge et grasse s’étend sous la roue principale droite, et la pédale de frein droite s’enfonce sans résistance. Quelle conclusion et quelle décision conviennent ?",
+      "question_en": "During the pre-flight inspection, a red, oily stain is spreading under the right main wheel, and the right brake pedal sinks without resistance. Which conclusion and which decision are appropriate?",
+      "options": [
+        "fuite du frein droit : renoncer au vol jusqu’à la réparation",
+        "fuite de carburant : partir après avoir complété le plein",
+        "fuite du frein droit : partir, car le frein gauche suffit",
+        "fuite de carburant : renoncer au vol jusqu’à la réparation"
+      ],
+      "options_en": [
+        "right brake leak: give up the flight until it is repaired",
+        "fuel leak: leave after topping up the tank",
+        "right brake leak: leave, because the left brake is enough",
+        "fuel leak: give up the flight until it is repaired"
+      ],
+      "correct_answer": "fuite du frein droit : renoncer au vol jusqu’à la réparation",
+      "explanation": "Le rouge et l’aspect gras désignent l’huile hydraulique, et la pédale sans résistance confirme que le circuit droit ne tient plus la pression. Le frein gauche agit encore, mais il ferait pivoter l’avion à gauche au lieu de l’arrêter droit. L’essence 100LL est bleue, fluide et s’évapore vite. Partir avec une fuite, quelle qu’elle soit, revient à parier sur son débit.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The red colour and oily look point to hydraulic oil, and the pedal without resistance confirms that the right circuit no longer holds pressure. The left brake still works, but it would swing the aeroplane to the left instead of stopping it straight. 100LL petrol is blue, thin and evaporates quickly. Leaving with a leak, whatever it is, amounts to betting on its flow rate.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C01",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
+      "level": 2,
+      "question": "Un avion à aile basse a 30 L d’essence à gauche et 55 L à droite. Le manuel de vol n’impose aucun réservoir. Lequel choisir pour le décollage, et pourquoi ?",
+      "question_en": "A low-wing aeroplane has 30 L of fuel on the left and 55 L on the right. The flight manual does not specify a tank. Which one should be selected for take-off, and why?",
+      "options": [
+        "les deux ensemble : chacun fournit la moitié du débit à pleins gaz",
+        "le gauche : le vider d’abord garde le droit intact pour la suite du vol",
+        "le gauche : moins rempli, il contient moins d’eau de condensation",
+        "le droit : le plus plein éloigne le risque d’une panne d’essence près du sol"
+      ],
+      "options_en": [
+        "both together: each one supplies half of the flow at full throttle",
+        "the left one: emptying it first keeps the right one intact for the rest of the flight",
+        "the left one: being less full, it contains less water from condensation",
+        "the right one: the fullest tank makes fuel starvation near the ground less likely"
+      ],
+      "correct_answer": "le droit : le plus plein éloigne le risque d’une panne d’essence près du sol",
+      "explanation": "Une panne d’alimentation juste après l’envol laisse très peu de choix : sauf autre consigne du manuel, on décolle donc sur le réservoir le plus plein. Commencer par le moins plein rapproche au contraire cette panne du sol. Un réservoir peu rempli contient plus d’air humide, donc plus d’eau de condensation, et sur une aile basse la pompe ne puise pas dans deux réservoirs à la fois.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "A fuel supply failure just after lift-off leaves very few options: unless the manual says otherwise, take-off is therefore made on the fullest tank. Starting with the less full one brings this failure closer to the ground. A tank that is not very full contains more humid air, hence more water from condensation, and on a low wing the pump does not draw from two tanks at once.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_003_C01",
+      "concept_title": "Le circuit carburant, du réservoir au moteur",
+      "level": 1,
+      "question": "Après un plein, pourquoi laisse-t-on l’avion immobile quelques minutes avant de purger les réservoirs ?",
+      "question_en": "After refuelling, why is the aeroplane left still for a few minutes before the tanks are drained?",
+      "options": [
+        "l’eau, plus légère que l’essence, remonte et s’évapore",
+        "l’eau, plus lourde que l’essence, descend vers le point bas",
+        "l’essence, refroidie par le plein, reprend son volume",
+        "l’essence, remuée par le plein, finit de dissoudre l’eau"
+      ],
+      "options_en": [
+        "water, lighter than petrol, rises and evaporates",
+        "water, heavier than petrol, sinks to the low point",
+        "petrol, cooled by the refuelling, returns to its normal volume",
+        "petrol, stirred by the refuelling, finishes dissolving the water"
+      ],
+      "correct_answer": "l’eau, plus lourde que l’essence, descend vers le point bas",
+      "explanation": "Le plein brasse l’essence et peut apporter de l’eau. Plus lourde et presque insoluble dans l’essence, l’eau met un peu de temps à se rassembler au point bas, là où se trouve la purge : purger trop tôt la laisserait dans le réservoir. Elle ne remonte pas à la surface. Compter sur l’essence pour la dissoudre est faux aussi : le moteur finirait par l’avaler.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "Refuelling stirs up the petrol and may bring in water. Heavier than petrol and almost insoluble in it, the water takes some time to gather at the low point, where the drain is: draining too early would leave it in the tank. It does not rise to the surface. Relying on the petrol to dissolve it is wrong too: the engine would end up swallowing it.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AC_003_C02",
-      "concept_title": "Électricité et hydraulique",
+      "concept_title": "Le circuit électrique vu du tableau de bord",
       "level": 2,
-      "question": "Vrai ou faux ? Une fuite hydraulique peut être ignorée si le frein opposé fonctionne.",
-      "question_en": "True or false? A hydraulic leak may be ignored if the opposite brake works.",
+      "question": "Le moteur vient de partir et tourne rond, la clé est relâchée, mais le voyant du démarreur reste allumé. Quelle interprétation et quelle conduite conviennent ?",
+      "question_en": "The engine has just started and runs smoothly, the key has been released, but the starter warning light stays on. Which interpretation and which action are appropriate?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le démarreur est resté engagé : monter en régime jusqu’à ce qu’il se dégage",
+        "la batterie se recharge : rouler jusqu’au point d’attente et contrôler de nouveau",
+        "l’alternateur ne débite pas : le réarmer une fois, puis couper ce qui est inutile",
+        "le démarreur est resté engagé : arrêter le moteur et couper le contacteur général"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the starter is still engaged: increase rpm until it disengages by itself",
+        "the battery is recharging: taxi to the holding point and check again",
+        "the alternator is not delivering: reset it once, then switch off what is not needed",
+        "the starter is still engaged: stop the engine and turn the master switch off"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa batterie permet notamment le démarrage ; l'alternateur ou la génératrice fournit ensuite l'énergie et recharge la batterie. Après une panne de production, l'autonomie électrique dépend de la charge et de l'état de la batterie. Les freins utilisent souvent un circuit hydraulique. Une fuite, une pédale anormale ou une dissymétrie doit être analysée avant le départ.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is false.\n\nThe battery supports starting, among other functions; the alternator or generator then supplies power and recharges it. After a generation failure, electrical endurance depends on load and battery condition. Brakes often use a hydraulic circuit. A leak, abnormal pedal feel or asymmetry must be assessed before departure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
+      "correct_answer": "le démarreur est resté engagé : arrêter le moteur et couper le contacteur général",
+      "explanation": "Le voyant montre que le démarreur est resté engagé : relais collé ou pignon non dégagé. Entraîné sans arrêt, il se détruit, et un relais collé surcharge le circuit au point de pouvoir brûler un câble. Il faut donc arrêter aussitôt le moteur, puis couper le contacteur général. Monter en régime le fait tourner encore plus vite sans le libérer. La recharge de la batterie se lit à l’ampèremètre, et la panne d’alternateur a son propre voyant.\n\n![Circuit carburant d’un avion à aile basse, avec deux réservoirs, un sélecteur, une pompe électrique, une pompe mécanique et le moteur, et trois points de panne repérés.](/illustrations/lapl-ac-003.svg)",
+      "explanation_en": "The light shows that the starter is still engaged: stuck relay or pinion not disengaged. Driven without a break, it is destroyed, and a stuck relay overloads the circuit enough to burn a cable. The engine must therefore be stopped at once, then the master switch turned off. Increasing rpm spins it even faster without freeing it. Battery charging is read on the ammeter, and an alternator failure has its own warning light.\n\n![Fuel system of a low-wing aeroplane, with two tanks, a selector, an electric pump, a mechanical pump and the engine, and three failure points marked.](/illustrations/en/lapl-ac-003.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "https://bea.aero/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C03",
-      "concept_title": "Exemple et méthode",
-      "level": 2,
-      "question": "Vrai ou faux ? Un voyant de charge se confronte aux autres indications avant d'appliquer la procédure.",
-      "question_en": "True or false? A charging warning is cross-checked with other indications before applying the procedure.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe voyant de charge s'allume en croisière. Maintenir le pilotage, confirmer l'anomalie avec les autres indications puis suivre la checklist. Les équipements réellement disponibles dépendent de l'architecture de l'avion : certains moteurs continuent sans alternateur, d'autres dépendent de l'électricité. Retenir que connaître le chemin de l'énergie et du carburant aide à interpréter une panne, mais ne remplace pas la procédure.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is true.\n\nThe charging warning illuminates in cruise. Maintain aircraft control, confirm the anomaly using other indications, then follow the checklist. Equipment availability depends on aircraft design: some engines continue without an alternator, while others depend on electricity. Understanding the paths of energy and fuel helps interpret a failure but does not replace the procedure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C03",
-      "concept_title": "Exemple et méthode",
-      "level": 2,
-      "question": "Vrai ou faux ? Toute panne d'alternateur entraîne exactement les mêmes conséquences sur tous les moteurs.",
-      "question_en": "True or false? An alternator failure has exactly the same consequences on every engine.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe voyant de charge s'allume en croisière. Maintenir le pilotage, confirmer l'anomalie avec les autres indications puis suivre la checklist. Les équipements réellement disponibles dépendent de l'architecture de l'avion : certains moteurs continuent sans alternateur, d'autres dépendent de l'électricité. Retenir que connaître le chemin de l'énergie et du carburant aide à interpréter une panne, mais ne remplace pas la procédure.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is false.\n\nThe charging warning illuminates in cruise. Maintain aircraft control, confirm the anomaly using other indications, then follow the checklist. Equipment availability depends on aircraft design: some engines continue without an alternator, while others depend on electricity. Understanding the paths of energy and fuel helps interpret a failure but does not replace the procedure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C03",
-      "concept_title": "Exemple et méthode",
-      "level": 2,
-      "question": "Vrai ou faux ? Comprendre le circuit aide au diagnostic sans remplacer la checklist.",
-      "question_en": "True or false? Understanding the system helps diagnosis without replacing the checklist.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe voyant de charge s'allume en croisière. Maintenir le pilotage, confirmer l'anomalie avec les autres indications puis suivre la checklist. Les équipements réellement disponibles dépendent de l'architecture de l'avion : certains moteurs continuent sans alternateur, d'autres dépendent de l'électricité. Retenir que connaître le chemin de l'énergie et du carburant aide à interpréter une panne, mais ne remplace pas la procédure.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is true.\n\nThe charging warning illuminates in cruise. Maintain aircraft control, confirm the anomaly using other indications, then follow the checklist. Equipment availability depends on aircraft design: some engines continue without an alternator, while others depend on electricity. Understanding the paths of energy and fuel helps interpret a failure but does not replace the procedure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AC_003_C03",
-      "concept_title": "Exemple et méthode",
-      "level": 2,
-      "question": "Vrai ou faux ? Rétablir l'alimentation électrique prime toujours sur le contrôle de la trajectoire.",
-      "question_en": "True or false? Restoring electrical power always takes priority over controlling the flight path.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe voyant de charge s'allume en croisière. Maintenir le pilotage, confirmer l'anomalie avec les autres indications puis suivre la checklist. Les équipements réellement disponibles dépendent de l'architecture de l'avion : certains moteurs continuent sans alternateur, d'autres dépendent de l'électricité. Retenir que connaître le chemin de l'énergie et du carburant aide à interpréter une panne, mais ne remplace pas la procédure.\n\n![Trois circuits simplifiés : carburant du réservoir au moteur, électricité des sources aux équipements et hydraulique de la commande aux freins.](/illustrations/lapl-ac-003.svg)",
-      "explanation_en": "This statement is false.\n\nThe charging warning illuminates in cruise. Maintain aircraft control, confirm the anomaly using other indications, then follow the checklist. Equipment availability depends on aircraft design: some engines continue without an alternator, while others depend on electricity. Understanding the paths of energy and fuel helps interpret a failure but does not replace the procedure.\n\n![Diagram: Aircraft Systems (Electrical, Fuel, Hydraulic)](/illustrations/en/lapl-ac-003.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

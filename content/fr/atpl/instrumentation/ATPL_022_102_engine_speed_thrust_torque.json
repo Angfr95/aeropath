@@ -1,0 +1,1207 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_102",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Capteurs de régime, de poussée, de couple et de vibrations",
+    "chapter_title_en": "Engine speed, thrust, torque and vibration sensors",
+    "learning_objective": "Expliquer ce que mesurent N1, EPR, couple et vibrations, et repérer un paramètre faux en le recoupant avec les autres.",
+    "learning_objective_en": "Explain what N1, EPR, torque and vibration measure, and spot a false parameter by cross-checking it with the others.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 2,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-102.svg",
+      "alt": "Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR",
+      "alt_en": "Section of a turbofan with the measuring points of N1 and EPR",
+      "title": "Deux paramètres pour une poussée",
+      "title_en": "Two parameters for one thrust",
+      "subtitle": "N1 compte des tours, l’EPR compare deux pressions",
+      "subtitle_en": "N1 counts revolutions, EPR compares two pressures"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_102_C01",
+      "title": "Mesurer un régime : les tachymètres",
+      "title_en": "Measuring engine speed: tachometers",
+      "content": "![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)\n\nLe régime d’un moteur se surveille du démarrage à l’arrêt. Selon le tachymètre, une panne électrique le laisse visible ou l’efface.\n\n### Trois principes\n**1. Mécanique, à aimant tournant** (rotating magnet). Un câble souple, entraîné par le moteur, fait tourner un **aimant** dans une **coupelle d’aluminium**. L’aimant ne la touche pas : il y fait naître des **courants induits** (courants de Foucault), qui entraînent la coupelle et l’aiguille. Un ressort spiral la retient ; plus l’aimant tourne vite, plus l’aiguille va loin. Emploi : avion léger, moteur proche du tableau de bord.\n\n**2. Électrique, à génératrice tachymétrique triphasée** (three-phase tacho-generator). Le moteur entraîne une petite génératrice. La **fréquence** de son courant est proportionnelle au régime. Dans l’indicateur, un moteur synchrone tourne à cette même fréquence et entraîne un aimant et une coupelle, comme ci-dessus. Une chute de tension dans un long câble ne fausse donc pas la mesure. Emploi : multimoteurs, moteurs éloignés du poste.\n\n**3. Électronique, à sonde et roue phonique** (speed probe and phonic wheel). Une roue dentée tourne avec l’arbre devant une **sonde** fixe. Chaque dent modifie le champ magnétique et donne une **impulsion**. Un calculateur compte les impulsions :\n\n**régime (tr/min) = fréquence (Hz) × 60 ÷ nombre de dents**\n\nExemple : 60 dents et 2 000 Hz donnent 2 000 tr/min. Avec 30 dents, la même fréquence donne 4 000 tr/min. Emploi : réacteurs ; il n’y a aucune pièce en contact, et le signal sert aussi au régulateur et aux enregistreurs.\n\n### Les unités\n- Moteur à pistons : **tours par minute** (tr/min, rpm).\n- Turbine : **pourcentage** d’un régime de référence. Les arbres tournent à des régimes très différents, de quelques milliers à plusieurs dizaines de milliers de tours par minute ; un pourcentage se lit d’un coup d’œil. La référence de 100 % est choisie par le constructeur : ce n’est pas forcément la limite, qui peut être de 102 ou 104 %.\n\n### Et sans électricité ?\n- Le tachymètre **mécanique** n’a besoin d’aucun courant.\n- La **génératrice tachymétrique** produit elle-même le courant de son indicateur : elle continue aussi.\n- L’indicateur **électronique**, avec son module de traitement et son écran, a besoin du **réseau de bord**.\n\n**À retenir**\n\n- Aimant tournant : courants induits et ressort. Triphasé : la fréquence. Sonde : le nombre d’impulsions.\n- Pistons en tr/min, turbines en %.\n- L’indicateur électronique s’éteint avec son alimentation.",
+      "content_en": "![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)\n\nEngine speed is monitored from start-up to shutdown. Depending on the tachometer, an electrical failure leaves it visible or wipes it out.\n\n### Three principles\n**1. Mechanical, with a rotating magnet.** A flexible cable, driven by the engine, turns a **magnet** inside an **aluminium cup**. The magnet does not touch it: it creates **induced currents** (eddy currents) in it, which drag the cup and the pointer round. A hairspring holds it back; the faster the magnet turns, the further the pointer goes. Use: light aeroplanes, engine close to the instrument panel.\n\n**2. Electrical, with a three-phase tacho-generator.** The engine drives a small generator. The **frequency** of its current is proportional to engine speed. In the indicator, a synchronous motor turns at that same frequency and drives a magnet and a cup, as above. A voltage drop in a long cable therefore does not falsify the measurement. Use: multi-engine aeroplanes, engines far from the flight deck.\n\n**3. Electronic, with a speed probe and phonic wheel.** A toothed wheel turns with the shaft in front of a fixed **probe**. Each tooth alters the magnetic field and gives a **pulse**. A computer counts the pulses:\n\n**speed (rpm) = frequency (Hz) × 60 ÷ number of teeth**\n\nExample: 60 teeth and 2,000 Hz give 2,000 rpm. With 30 teeth, the same frequency gives 4,000 rpm. Use: jet engines; no parts are in contact, and the signal is also used by the engine control unit and the recorders.\n\n### Units\n- Piston engine: **revolutions per minute** (rpm).\n- Turbine: **percentage** of a reference speed. The shafts turn at very different speeds, from a few thousand to several tens of thousands of revolutions per minute; a percentage is read at a glance. The 100 % reference is chosen by the manufacturer: it is not necessarily the limit, which may be 102 or 104 %.\n\n### And without electricity?\n- The **mechanical** tachometer needs no current at all.\n- The **tacho-generator** itself produces the current of its indicator: it carries on too.\n- The **electronic** indicator, with its processing module and its screen, needs the **aircraft electrical system**.\n\n**Key points**\n\n- Rotating magnet: induced currents and a spring. Three-phase: frequency. Probe: number of pulses.\n- Pistons in rpm, turbines in %.\n- The electronic indicator goes off with its power supply.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.05.01.01",
+        "022.01.05.01.02",
+        "022.01.05.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.05.01.01, 022.01.05.01.02, 022.01.05.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "title": "Représenter la poussée : N1 et EPR",
+      "title_en": "Representing thrust: N1 and EPR",
+      "content": "Aucun instrument ne pèse la poussée en vol. On règle donc un paramètre qui la suit de près, et il faut savoir ce qui peut le fausser.\n\n### N1\nUn réacteur à deux corps a deux arbres indépendants :\n- **N1** : régime du corps **basse pression**, celui qui porte la **soufflante** (fan) ;\n- **N2** : régime du corps **haute pression**, qui entraîne les accessoires.\n\nSur un moteur à grand taux de dilution, la soufflante fournit la plus grande partie de la poussée : N1 la représente bien. C’est une mesure simple et robuste. Mais la poussée obtenue pour un même N1 dépend de l’altitude, de la température et du Mach : on se sert donc de tables ou d’un calculateur.\n\n### EPR\nLe **rapport de pression moteur** (EPR, engine pressure ratio) compare deux pressions **totales** :\n\n**EPR = pression à la sortie de la turbine ÷ pression à l’entrée du compresseur**\n\nExemple : 24,0 psi à la sortie et 15,0 psi à l’entrée donnent 1,60. C’est un rapport, sans unité, proche de 1 au ralenti. Certains constructeurs y ajoutent la pression de sortie de la soufflante ; le principe ne change pas. Le pilote, ou le calculateur, règle la manette pour atteindre l’EPR prévu.\n\n### Quand l’EPR ment\nIl dépend de deux petites prises de pression. Si la **prise d’entrée** est bouchée par la glace, elle transmet une pression **trop faible** : le dénominateur baisse et l’EPR affiché est **trop fort**. L’équipage qui atteint sa valeur prévue a en réalité **trop peu de poussée**. Une prise de **sortie** bouchée ou qui fuit donne l’effet contraire : EPR trop faible, et danger de trop pousser.\n\nLa défense est de **recouper** : N1, N2, température des gaz (EGT) et débit de carburant doivent correspondre à l’EPR affiché.\n\n### Le mode N1\nQuand l’EPR manque ou devient incohérent, le calculateur du moteur passe en **mode N1**, seul ou sur action de l’équipage selon l’avion. La manette commande alors un régime de soufflante, réglé d’après une table. Conséquences usuelles :\n- on place aussi l’autre moteur en mode N1, pour régler et comparer les deux sur le **même paramètre** ;\n- l’automanette peut devenir indisponible ;\n- la protection contre un excès de poussée peut être réduite : manettes déplacées avec soin.\n\nOn n’avance jamais une manette pour « rattraper » un EPR perdu.\n\n### L’affichage\nCadran rond avec aiguille et valeur numérique, ou ruban vertical. On y trouve la valeur **réelle**, un **repère de consigne** (la valeur à atteindre), une zone ambre éventuelle et un trait **rouge** de limite.\n\n**À retenir**\n\n- N1 : corps basse pression et soufflante. EPR : sortie de turbine ÷ entrée du compresseur (prise placée à l’avant du moteur).\n- Prise d’entrée givrée : EPR trop fort, poussée réelle trop faible.\n- EPR perdu : mode N1, sur les deux moteurs, avec la table.",
+      "content_en": "No instrument weighs thrust in flight. A parameter that follows it closely is therefore set, and you must know what can falsify it.\n\n### N1\nA two-spool jet engine has two independent shafts:\n- **N1**: speed of the **low-pressure** spool, the one that carries the **fan**;\n- **N2**: speed of the **high-pressure** spool, which drives the accessories.\n\nOn an engine with a high bypass ratio, the fan supplies most of the thrust: N1 represents it well. It is a simple, robust measurement. But the thrust obtained for a given N1 depends on altitude, temperature and Mach number: tables or a computer are therefore used.\n\n### EPR\nThe **engine pressure ratio** (EPR) compares two **total** pressures:\n\n**EPR = pressure at the turbine outlet ÷ pressure at the compressor inlet**\n\nExample: 24.0 psi at the outlet and 15.0 psi at the inlet give 1.60. It is a ratio, with no unit, close to 1 at idle. Some manufacturers add the fan outlet pressure; the principle does not change. The pilot, or the computer, sets the lever to reach the planned EPR.\n\n### When EPR is misleading\nIt depends on two small pressure probes. If the **inlet probe** is blocked by ice, it transmits a pressure that is **too low**: the denominator falls and the displayed EPR is **too high**. The crew that reaches its planned value in fact has **too little thrust**. An **outlet** probe that is blocked or leaking has the opposite effect: EPR too low, and a danger of too much thrust.\n\nThe defence is to **cross-check**: N1, N2, exhaust gas temperature (EGT) and fuel flow must match the displayed EPR.\n\n### N1 mode\nWhen EPR is missing or becomes inconsistent, the engine computer reverts to **N1 mode**, by itself or by crew action depending on the aeroplane. The lever then commands a fan speed, set from a table. Usual consequences:\n- the other engine is also placed in N1 mode, to set and compare both on the **same parameter**;\n- the autothrust may become unavailable;\n- protection against excess thrust may be reduced: levers are moved with care.\n\nYou never advance a lever to “recover” a lost EPR.\n\n### The display\nA round dial with a pointer and a digital value, or a vertical tape. It shows the **actual** value, a **target marker** (the value to be reached), possibly an amber zone and a **red** limit line.\n\n**Key points**\n\n- N1: low-pressure spool and fan. EPR: turbine outlet ÷ compressor inlet (probe at the front of the engine).\n- Iced inlet probe: EPR too high, actual thrust too low.\n- EPR lost: N1 mode, on both engines, with the table.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.06.01.01",
+        "022.01.06.01.02",
+        "022.01.06.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.01, 022.01.06.01.02, 022.01.06.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "title": "Le couple et les couplemètres",
+      "title_en": "Torque and torquemeters",
+      "content": "Sur un turbopropulseur, la puissance va à l’hélice par un arbre. On la connaît en mesurant l’effort de torsion sur cet arbre et son régime.\n\n### Définition et unités\nLe **couple** (torque) est l’effort qui fait tourner : **force × bras de levier**, le bras étant la distance entre l’axe et la ligne d’action de la force. Une force de 50 N au bout d’une clé de 0,30 m donne 15 N·m.\n\nUnités : le **newton mètre** (N·m), la **livre-pied** (lb·ft) et la **livre-pouce** (lb·in).\n- 1 lb·ft = 12 lb·in.\n- 1 lb·ft = 1,356 N·m ; 1 lb·in = 0,113 N·m.\n\n### Puissance, couple et régime\n**puissance (W) = couple (N·m) × vitesse angulaire (rad/s)**\n\navec vitesse angulaire = 2π × tr/min ÷ 60. Exemple : 5 000 N·m à 1 000 tr/min, soit 104,7 rad/s, font 523 600 W, donc 524 kW.\n\n- À **régime constant**, la puissance suit le couple.\n- À **puissance constante**, si l’on réduit le régime de l’hélice, le couple **augmente** dans le rapport inverse. Un régime ramené à 80 % de sa valeur multiplie le couple par 1 ÷ 0,80 = 1,25. On peut ainsi dépasser la limite de couple sans toucher à la manette de puissance.\n\n### L’affichage\nSouvent en **pourcentage** d’un couple de référence, avec arc vert, zone ambre parfois limitée dans le temps, et trait rouge. On trouve aussi des cadrans en lb·ft, en N·m ou, sur d’anciens systèmes, en psi de pression d’huile.\n\n### Couplemètre mécanique\nDans le réducteur, des engrenages à denture **oblique** tendent à glisser de côté quand ils transmettent un couple. Des **pistons remplis d’huile** les retiennent. Plus le couple est fort, plus la **pression d’huile** nécessaire est élevée : on la mesure et on la gradue en couple. Il faut un engrenage mobile, des cylindres, une pompe et des conduites.\n\n### Couplemètre électronique\nUn arbre qui transmet un couple **se tord** de quelques fractions de degré. On place une **roue dentée** à chaque bout, devant une sonde. Les deux roues tournent au même régime, donc leurs signaux ont la même fréquence ; mais la torsion crée un **décalage** entre eux, proportionnel au couple. D’autres modèles collent sur l’arbre des **jauges de contrainte**, dont la résistance change quand la surface se déforme.\n\n### Comparaison\n\n| | Mécanique | Électronique |\n|---|---|---|\n| Construction | engrenage mobile, pistons, huile sous pression | sondes, câbles, calculateur |\n| Masse | plus **lourd** | plus **léger** |\n| Précision et signal | moyenne, à transformer | bonne, signal prêt pour les calculateurs |\n\n**À retenir**\n\n- Couple = force × bras ; puissance = couple × vitesse angulaire.\n- Puissance constante et régime plus bas : couple plus fort.\n- Mécanique : pression d’huile. Électronique : torsion de l’arbre, plus léger.",
+      "content_en": "On a turboprop, power goes to the propeller through a shaft. It is found by measuring the twisting effort on that shaft and its speed.\n\n### Definition and units\n**Torque** is the effort that makes something turn: **force × lever arm**, the arm being the distance between the axis and the line of action of the force. A force of 50 N at the end of a 0.30 m spanner gives 15 N·m.\n\nUnits: the **newton metre** (N·m), the **foot-pound** (lb·ft) and the **inch-pound** (lb·in).\n- 1 lb·ft = 12 lb·in.\n- 1 lb·ft = 1.356 N·m; 1 lb·in = 0.113 N·m.\n\n### Power, torque and rpm\n**power (W) = torque (N·m) × angular speed (rad/s)**\n\nwith angular speed = 2π × rpm ÷ 60. Example: 5,000 N·m at 1,000 rpm, that is 104.7 rad/s, make 523,600 W, therefore 524 kW.\n\n- At **constant rpm**, power follows torque.\n- At **constant power**, if the propeller rpm is reduced, torque **increases** in the inverse ratio. An rpm brought down to 80 % of its value multiplies torque by 1 ÷ 0.80 = 1.25. The torque limit can thus be exceeded without touching the power lever.\n\n### The display\nOften as a **percentage** of a reference torque, with a green arc, an amber zone sometimes limited in time, and a red line. There are also dials in lb·ft, in N·m or, on old systems, in psi of oil pressure.\n\n### Mechanical torquemeter\nIn the reduction gearbox, gears with **helical** teeth tend to slide sideways when they transmit torque. **Pistons filled with oil** hold them back. The higher the torque, the higher the **oil pressure** needed: it is measured and graduated as torque. A movable gear, cylinders, a pump and pipes are required.\n\n### Electronic torquemeter\nA shaft transmitting torque **twists** by a few fractions of a degree. A **toothed wheel** is placed at each end, in front of a probe. The two wheels turn at the same speed, so their signals have the same frequency; but the twist creates a **shift** between them, proportional to torque. Other models have **strain gauges** bonded to the shaft, whose resistance changes when the surface deforms.\n\n### Comparison\n\n| | Mechanical | Electronic |\n|---|---|---|\n| Construction | movable gear, pistons, pressurised oil | probes, cables, computer |\n| Mass | **heavier** | **lighter** |\n| Accuracy and signal | average, needs converting | good, signal ready for computers |\n\n**Key points**\n\n- Torque = force × arm; power = torque × angular speed.\n- Constant power and lower rpm: higher torque.\n- Mechanical: oil pressure. Electronic: twist of the shaft, lighter.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.07.01.01",
+        "022.01.07.01.02",
+        "022.01.07.01.03",
+        "022.01.07.01.04",
+        "022.01.07.01.05",
+        "022.01.07.01.06",
+        "022.01.07.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.01, 022.01.07.01.02, 022.01.07.01.03, 022.01.07.01.04, 022.01.07.01.05, 022.01.07.01.06, 022.01.07.01.07"
+    },
+    {
+      "concept_id": "ATPL_022_102_C04",
+      "title": "Le synchroscope",
+      "title_en": "The synchroscope",
+      "content": "Deux hélices qui tournent à 1 000 et 1 010 tr/min produisent un battement : un bruit qui enfle et retombe sans cesse, et une vibration qui fatigue passagers et cellule. Il disparaît si les régimes sont égaux.\n\n### But\nLe **synchroscope** montre l’**écart de régime entre deux moteurs**, pour que le pilote le supprime. L’oreille y arrive à peu près ; l’instrument est plus précis.\n\nNe pas confondre :\n- le **synchroscope** : il **montre** l’écart, le pilote agit ;\n- le **synchroniseur** : il **égalise lui-même** les régimes ;\n- la **mise en phase** (synchrophasing) : elle règle en plus la **position angulaire** des pales d’une hélice par rapport à l’autre.\n\n### Principe\nLes génératrices tachymétriques des deux moteurs alimentent un petit moteur électrique dans l’indicateur. Régimes égaux : les deux champs se neutralisent, il reste **immobile**. Régimes différents : il tourne dans le sens imposé par le moteur le plus rapide, d’autant plus vite que l’écart est grand.\n\nIl ne donne donc **aucun régime** : deux moteurs réglés trop bas, mais égaux, laissent l’aiguille arrêtée.\n\n### Lecture\nUn moteur sert de **référence** (master). L’aiguille, ou une petite hélice dessinée, montre l’**autre** moteur : rotation vers FAST, il tourne plus vite que la référence ; vers SLOW, il tourne moins vite. On corrige le moteur qui n’est pas la référence jusqu’à l’arrêt de l’aiguille. Sur un quadrimoteur, il y a une aiguille par moteur réglé.\n\n**À retenir**\n\n- Il montre un écart de régime, pas un régime.\n- Aiguille immobile : régimes égaux.\n- FAST ou SLOW concerne le moteur comparé, par rapport à la référence.",
+      "content_en": "Two propellers turning at 1,000 and 1,010 rpm produce a beat: a noise that keeps swelling and fading, and a vibration that tires passengers and airframe. It disappears if the speeds are equal.\n\n### Purpose\nThe **synchroscope** shows the **difference in speed between two engines**, so that the pilot can remove it. The ear can more or less do this; the instrument is more accurate.\n\nDo not confuse:\n- the **synchroscope**: it **shows** the difference, the pilot acts;\n- the **synchroniser**: it **equalises** the speeds **by itself**;\n- **synchrophasing**: it also adjusts the **angular position** of the blades of one propeller relative to the other.\n\n### Principle\nThe tacho-generators of the two engines feed a small electric motor in the indicator. Equal speeds: the two fields cancel out, it stays **still**. Different speeds: it turns in the direction imposed by the faster engine, and the greater the difference, the faster it turns.\n\nIt therefore gives **no engine speed**: two engines set too low, but equal, leave the pointer stopped.\n\n### Reading it\nOne engine serves as the **reference** (master). The pointer, or a small drawn propeller, shows the **other** engine: rotation towards FAST, it is turning faster than the reference; towards SLOW, it is turning slower. The engine that is not the reference is corrected until the pointer stops. On a four-engine aeroplane, there is one pointer per adjusted engine.\n\n**Key points**\n\n- It shows a difference in speed, not a speed.\n- Pointer still: equal speeds.\n- FAST or SLOW refers to the compared engine, relative to the reference.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.08.01.01",
+        "022.01.08.01.02",
+        "022.01.08.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.08.01.01, 022.01.08.01.02, 022.01.08.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_102_C05",
+      "title": "Vibrations du réacteur et horloge de bord",
+      "title_en": "Jet engine vibration and on-board clock",
+      "content": "Un rotor de réacteur tourne si vite qu’un déséquilibre de quelques grammes le secoue. Le voir tôt évite une rupture.\n\n### But\nLe système de surveillance des vibrations détecte le **déséquilibre d’un rotor** : aube de soufflante abîmée par un oiseau, glace accumulée, roulement usé, aube de turbine rompue. La réglementation des avions de transport l’exige pour les turboréacteurs (CS 25.1305).\n\n### Deux capteurs, fixés sur le carter\n- **À cristal piézoélectrique** : la vibration comprime un **cristal**, qui produit une **charge électrique** proportionnelle à l’effort. Petit, sans pièce mobile, il supporte bien la chaleur ; c’est le plus courant.\n- **À aimant** : un **aimant** est suspendu entre deux ressorts, au milieu d’une **bobine** solidaire du carter. Quand le carter vibre, l’aimant reste presque immobile. Ce mouvement relatif fait naître une **tension** dans la bobine.\n\nLe signal est amplifié, puis **filtré** : on ne garde que la fréquence de rotation de N1, ou de N2, pour savoir quel rotor est en cause.\n\n### Un nombre sans unité\nL’indication n’a **pas d’unité propre** : c’est un nombre sur une échelle fixée par le constructeur, par exemple de 0 à 5. Elle se juge par rapport à un **seuil** donné dans le manuel, et par rapport à la **tendance** du moteur. Un seuil lu sur un type de moteur ne vaut pas pour un autre. Un niveau stable, même assez haut, inquiète souvent moins qu’un niveau qui grimpe.\n\n### Affichage et action\nValeur numérique ou petit ruban pour chaque rotor, sur l’écran des paramètres moteur ; elle change de couleur ou apparaît d’elle-même au-dessus du seuil. En vol, on suit le manuel : en général, réduire la poussée du moteur touché, et le dégivrer si la glace est probable.\n\n### L’horloge de bord\nL’horloge de l’avion ne sert pas qu’au pilote. Elle fournit une **référence de temps commune** à plusieurs systèmes :\n- l’**ACARS** (aircraft communications addressing and reporting system), qui date ses messages : départ du parking, décollage, atterrissage ;\n- la **maintenance** des moteurs et des systèmes : une panne et les paramètres enregistrés à la même heure peuvent être rapprochés ;\n- les enregistreurs de vol.\n\nRéglée en temps universel (UTC), elle est souvent recalée par le GPS. Une horloge fausse mélange l’ordre des événements.\n\n**À retenir**\n\n- But : détecter le déséquilibre d’un rotor.\n- Cristal : charge électrique. Aimant suspendu : tension dans une bobine.\n- Pas d’unité : seuil du constructeur et tendance.\n- L’horloge date l’ACARS et les données de maintenance.",
+      "content_en": "A jet engine rotor turns so fast that an imbalance of a few grams shakes it. Seeing it early prevents a failure.\n\n### Purpose\nThe vibration-monitoring system detects the **imbalance of a rotor**: fan blade damaged by a bird, accumulated ice, worn bearing, broken turbine blade. The rules for transport aeroplanes require it for turbojet engines (CS 25.1305).\n\n### Two sensors, fixed to the casing\n- **Piezoelectric crystal**: the vibration squeezes a **crystal**, which produces an **electric charge** proportional to the force. Small, with no moving parts, it withstands heat well; it is the most common.\n- **Magnet**: a **magnet** is suspended between two springs, in the middle of a **coil** attached to the casing. When the casing vibrates, the magnet stays almost still. This relative movement creates a **voltage** in the coil.\n\nThe signal is amplified, then **filtered**: only the rotation frequency of N1, or of N2, is kept, to know which rotor is involved.\n\n### A number without a unit\nThe indication has **no unit of its own**: it is a number on a scale set by the manufacturer, for example from 0 to 5. It is judged against a **threshold** given in the manual, and against the **trend** of the engine. A threshold read for one engine type does not apply to another. A stable level, even a fairly high one, is often less worrying than a climbing level.\n\n### Display and action\nA digital value or a small tape for each rotor, on the engine parameter screen; it changes colour or pops up by itself above the threshold. In flight, follow the manual: generally, reduce the thrust of the affected engine, and de-ice it if ice is likely.\n\n### The on-board clock\nThe aeroplane’s clock is not only for the pilot. It provides a **common time reference** for several systems:\n- the **ACARS** (aircraft communications addressing and reporting system), which time-stamps its messages: off-blocks, take-off, landing;\n- the **maintenance** of engines and systems: a failure and the parameters recorded at the same time can be matched;\n- the flight recorders.\n\nSet to universal time (UTC), it is often updated by GPS. A wrong clock scrambles the order of events.\n\n**Key points**\n\n- Purpose: to detect the imbalance of a rotor.\n- Crystal: electric charge. Suspended magnet: voltage in a coil.\n- No unit: manufacturer’s threshold and trend.\n- The clock time-stamps ACARS and maintenance data.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.01.09.01.01",
+        "022.01.09.01.02",
+        "022.01.09.01.03",
+        "022.01.09.01.04",
+        "022.01.10.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.09.01.01, 022.01.09.01.02, 022.01.09.01.03, 022.01.09.01.04, 022.01.10.01.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_102_C01",
+      "concept_title": "Mesurer un régime : les tachymètres",
+      "level": 1,
+      "question": "Dans un tachymètre mécanique à aimant tournant, qu’est-ce qui entraîne l’aiguille ?",
+      "question_en": "In a mechanical tachometer with a rotating magnet, what drives the pointer?",
+      "options": [
+        "la tension que l’aimant produit dans une bobine de cuivre",
+        "les courants que l’aimant induit dans une coupelle d’aluminium",
+        "l’attraction d’une coupelle de fer par les pôles de l’aimant",
+        "le frottement de l’aimant contre une coupelle d’aluminium"
+      ],
+      "options_en": [
+        "the voltage that the magnet produces in a copper coil",
+        "the currents that the magnet induces in an aluminium cup",
+        "the attraction of an iron cup by the poles of the magnet",
+        "the friction of the magnet against an aluminium cup"
+      ],
+      "correct_answer": "les courants que l’aimant induit dans une coupelle d’aluminium",
+      "explanation": "L’aimant tourne dans la coupelle sans la toucher. Son champ y fait naître des courants de Foucault, qui l’entraînent ; un ressort limite sa rotation, d’autant plus grande que le régime est élevé. L’aluminium n’est pas attiré par un aimant, et une coupelle de fer serait simplement collée aux pôles. La tension dans une bobine est le principe d’une génératrice ou d’une sonde électronique.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The magnet turns inside the cup without touching it. Its field creates eddy currents there, which drag it round; a spring limits its rotation, which is greater the higher the speed. Aluminium is not attracted by a magnet, and an iron cup would simply stick to the poles. Voltage in a coil is the principle of a generator or an electronic probe.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.05.01.01",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C01",
+      "concept_title": "Mesurer un régime : les tachymètres",
+      "level": 2,
+      "question": "Un moteur entraîne une génératrice tachymétrique triphasée, reliée à un indicateur à moteur synchrone. Quelle caractéristique du courant transmet le régime à l’indicateur ?",
+      "question_en": "An engine drives a three-phase tacho-generator, connected to an indicator with a synchronous motor. Which characteristic of the current transmits the engine speed to the indicator?",
+      "options": [
+        "sa tension",
+        "son nombre de phases",
+        "son intensité",
+        "sa fréquence"
+      ],
+      "options_en": [
+        "its voltage",
+        "its number of phases",
+        "its amperage",
+        "its frequency"
+      ],
+      "correct_answer": "sa fréquence",
+      "explanation": "La fréquence est proportionnelle au régime, et le moteur synchrone de l’indicateur tourne à cette fréquence. La tension augmente aussi avec le régime, mais elle baisse dans un long câble : s’y fier donnerait une lecture fausse. L’intensité dépend de la résistance du circuit. Le nombre de phases est fixé par la construction ; il sert à créer un champ tournant.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "Frequency is proportional to engine speed, and the synchronous motor of the indicator turns at that frequency. Voltage also increases with speed, but it drops in a long cable: relying on it would give a false reading. Amperage depends on the resistance of the circuit. The number of phases is fixed by construction; it serves to create a rotating field.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C01",
+      "concept_title": "Mesurer un régime : les tachymètres",
+      "level": 3,
+      "question": "Une sonde est placée devant une roue phonique de 40 dents, qui tourne à la vitesse de l’arbre N2. Elle délivre 9 000 impulsions par seconde. Pour ce moteur, 100 % de N2 correspondent à 15 000 tr/min. L’indicateur affiche :",
+      "question_en": "A probe is placed in front of a phonic wheel with 40 teeth, turning at the speed of the N2 shaft. It delivers 9,000 pulses per second. For this engine, 100 % N2 corresponds to 15,000 rpm. The indicator shows:",
+      "options": [
+        "40 %",
+        "90 %",
+        "60 %",
+        "1,5 %"
+      ],
+      "options_en": [
+        "40 %",
+        "90 %",
+        "60 %",
+        "1.5 %"
+      ],
+      "correct_answer": "90 %",
+      "explanation": "9 000 ÷ 40 = 225 tours par seconde, soit 225 × 60 = 13 500 tr/min ; 13 500 ÷ 15 000 = 90 %. Prendre les 9 000 impulsions pour des tours par minute donne 60 %, ce qui n’est vrai qu’avec 60 dents. Multiplier par 40 et diviser par 60 donne 6 000 tr/min, soit 40 %. S’arrêter aux 225 tours par seconde et les comparer à 15 000 donne 1,5 %.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "9,000 ÷ 40 = 225 revolutions per second, or 225 × 60 = 13,500 rpm; 13,500 ÷ 15,000 = 90 %. Taking the 9,000 pulses for revolutions per minute gives 60 %, which is true only with 60 teeth. Multiplying by 40 and dividing by 60 gives 6,000 rpm, or 40 %. Stopping at 225 revolutions per second and comparing them with 15,000 gives 1.5 %.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.05.01.01",
+        "022.01.05.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.05.01.01, 022.01.05.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "9000/40*60/15000*100",
+        "value": 90,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_102_C01",
+      "concept_title": "Mesurer un régime : les tachymètres",
+      "level": 2,
+      "question": "Un avion perd toute son alimentation électrique de bord ; ses moteurs tournent. On considère quatre tachymètres. 1. Mécanique, à aimant tournant. 2. À génératrice triphasée et moteur synchrone. 3. À sonde et roue phonique, avec module de traitement. 4. À valeur calculée, affichée sur un écran. Lesquels continuent d’indiquer le régime ?",
+      "question_en": "An aeroplane loses all its on-board electrical supply; its engines are running. Consider four tachometers. 1. Mechanical, with a rotating magnet. 2. With a three-phase generator and synchronous motor. 3. With a speed probe and phonic wheel, and a processing module. 4. With a computed value, displayed on a screen. Which ones still indicate engine speed?",
+      "options": [
+        "2 et 4",
+        "1 et 3",
+        "1 et 2",
+        "3 et 4"
+      ],
+      "options_en": [
+        "2 and 4",
+        "1 and 3",
+        "1 and 2",
+        "3 and 4"
+      ],
+      "correct_answer": "1 et 2",
+      "explanation": "Le tachymètre mécanique n’utilise aucun courant. La génératrice triphasée, entraînée par le moteur, produit elle-même le courant de son indicateur. La sonde donne bien des impulsions, mais le module qui les compte et l’écran qui affiche le résultat ont besoin du réseau de bord : ils s’éteignent.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The mechanical tachometer uses no current. The three-phase generator, driven by the engine, itself produces the current of its indicator. The probe does give pulses, but the module that counts them and the screen that displays the result need the on-board supply: they go off.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.05.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.05.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "concept_title": "Représenter la poussée : N1 et EPR",
+      "level": 1,
+      "question": "Sur un turboréacteur à deux corps et à grand taux de dilution, que désigne N1, et pourquoi ce paramètre représente-t-il bien la poussée ?",
+      "question_en": "On a two-spool turbofan with a high bypass ratio, what does N1 denote, and why does this parameter represent thrust well?",
+      "options": [
+        "le régime du corps haute pression, qui entraîne les accessoires",
+        "le régime du corps basse pression, qui entraîne la soufflante",
+        "le régime du corps basse pression, qui entraîne les accessoires",
+        "le régime du corps haute pression, qui entraîne la soufflante"
+      ],
+      "options_en": [
+        "the speed of the high-pressure spool, which drives the accessories",
+        "the speed of the low-pressure spool, which drives the fan",
+        "the speed of the low-pressure spool, which drives the accessories",
+        "the speed of the high-pressure spool, which drives the fan"
+      ],
+      "correct_answer": "le régime du corps basse pression, qui entraîne la soufflante",
+      "explanation": "N1 est le régime du corps basse pression, qui porte la soufflante. Sur ce type de moteur, la soufflante fournit la plus grande partie de la poussée. Le corps haute pression, N2, entraîne les accessoires : pompes et alternateur. L’erreur courante est de donner la soufflante au corps haute pression, ou de confondre les deux arbres.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "N1 is the speed of the low-pressure spool, which carries the fan. On this type of engine, the fan supplies most of the thrust. The high-pressure spool, N2, drives the accessories: pumps and generator. The common mistake is to give the fan to the high-pressure spool, or to confuse the two shafts.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "concept_title": "Représenter la poussée : N1 et EPR",
+      "level": 2,
+      "question": "Le tableau donne des pressions relevées sur un réacteur. Selon la définition usuelle, l’EPR (engine pressure ratio) est proche de :\n\n| Endroit | Pression |\n|---|---|\n| Air ambiant, pression statique | 13,2 psi |\n| Entrée du compresseur, pression totale | 14,0 psi |\n| Sortie du compresseur, pression totale | 350 psi |\n| Sortie de la turbine, pression totale | 21,7 psi |",
+      "question_en": "The table gives pressures measured on a jet engine. According to the usual definition, the EPR (engine pressure ratio) is close to:\n\n| Location | Pressure |\n|---|---|\n| Ambient air, static pressure | 13.2 psi |\n| Compressor inlet, total pressure | 14.0 psi |\n| Compressor outlet, total pressure | 350 psi |\n| Turbine outlet, total pressure | 21.7 psi |",
+      "options": [
+        "0,65",
+        "25",
+        "1,55",
+        "1,64"
+      ],
+      "options_en": [
+        "0.65",
+        "25",
+        "1.55",
+        "1.64"
+      ],
+      "correct_answer": "1,55",
+      "explanation": "EPR = pression totale à la sortie de la turbine ÷ pression totale à l’entrée du compresseur = 21,7 ÷ 14,0 = 1,55. Le rapport inverse donne 0,65. Diviser par la pression ambiante donne 1,64. La valeur de 25 est le taux de compression du compresseur (350 ÷ 14,0), qui ne représente pas la poussée.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "EPR = total pressure at the turbine outlet ÷ total pressure at the compressor inlet = 21.7 ÷ 14.0 = 1.55. The inverse ratio gives 0.65. Dividing by ambient pressure gives 1.64. The value of 25 is the pressure ratio of the compressor (350 ÷ 14.0), which does not represent thrust.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "21.7/14.0",
+        "value": 1.55,
+        "tol": 0.02
+      }
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "concept_title": "Représenter la poussée : N1 et EPR",
+      "level": 3,
+      "question": "Au décollage par temps neigeux, de la glace bouche la prise de pression d’entrée d’un réacteur, qui transmet alors une pression trop faible. L’équipage règle les manettes pour lire l’EPR prévu. Quel est le résultat ?",
+      "question_en": "On take-off in snowy weather, ice blocks the inlet pressure probe of a jet engine, which then transmits a pressure that is too low. The crew sets the levers to read the planned EPR. What is the result?",
+      "options": [
+        "l’EPR est surestimé : la poussée réelle est plus faible que prévu",
+        "l’EPR est surestimé : la poussée réelle est plus forte que prévu",
+        "l’EPR est sous-estimé : la poussée réelle est plus forte que prévu",
+        "l’EPR est sous-estimé : la poussée réelle est plus faible que prévu"
+      ],
+      "options_en": [
+        "the EPR is overstated: the actual thrust is lower than planned",
+        "the EPR is overstated: the actual thrust is higher than planned",
+        "the EPR is understated: the actual thrust is higher than planned",
+        "the EPR is understated: the actual thrust is lower than planned"
+      ],
+      "correct_answer": "l’EPR est surestimé : la poussée réelle est plus faible que prévu",
+      "explanation": "L’EPR divise la pression de sortie par la pression d’entrée. Un dénominateur trop faible donne un rapport trop fort : la valeur prévue apparaît alors que le moteur pousse moins. N1, EGT et débit de carburant, plus bas que d’habitude, révèlent l’erreur. Un EPR sous-estimé viendrait d’une prise de sortie bouchée ou qui fuit ; le danger serait alors une poussée excessive.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "EPR divides the outlet pressure by the inlet pressure. A denominator that is too low gives a ratio that is too high: the planned value appears while the engine is producing less. N1, EGT and fuel flow, lower than usual, reveal the error. An understated EPR would come from an outlet probe that is blocked or leaking; the danger would then be excessive thrust.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "concept_title": "Représenter la poussée : N1 et EPR",
+      "level": 2,
+      "question": "En croisière, l’EPR du moteur 1 d’un biréacteur n’est plus disponible et son calculateur passe en mode N1. Le manuel demande de placer aussi le moteur 2 en mode N1. Pourquoi ?",
+      "question_en": "In the cruise, the EPR of engine 1 of a twin jet is no longer available and its computer reverts to N1 mode. The manual calls for engine 2 to be placed in N1 mode as well. Why?",
+      "options": [
+        "car le mode N1 abaisse la température des turbines",
+        "car l’EPR du moteur 2 dépend des sondes du moteur 1",
+        "pour comparer les deux moteurs sur un même paramètre",
+        "pour rendre la poussée indépendante de l’altitude"
+      ],
+      "options_en": [
+        "because N1 mode lowers the temperature of the turbines",
+        "because the EPR of engine 2 depends on the probes of engine 1",
+        "to compare the two engines on one and the same parameter",
+        "to make thrust independent of altitude"
+      ],
+      "correct_answer": "pour comparer les deux moteurs sur un même paramètre",
+      "explanation": "Avec un moteur réglé en EPR et l’autre en N1, la même position des manettes ne donnerait plus la même poussée, et la comparaison serait impossible. Chaque moteur a ses propres sondes : la panne de l’un ne fausse pas l’EPR de l’autre. Le mode N1 ne ménage pas les turbines, et la poussée obtenue pour un N1 donné change avec l’altitude, d’où l’usage d’une table.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "With one engine set by EPR and the other by N1, the same lever position would no longer give the same thrust, and comparison would be impossible. Each engine has its own probes: the failure of one does not falsify the EPR of the other. N1 mode does not spare the turbines, and the thrust obtained for a given N1 changes with altitude, hence the use of a table.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C02",
+      "concept_title": "Représenter la poussée : N1 et EPR",
+      "level": 3,
+      "question": "En croisière stabilisée, manettes alignées, l’écran moteur montre soudain les valeurs du tableau. Comment les interpréter, et que faire ?\n\n| | Moteur 1 | Moteur 2 |\n|---|---|---|\n| EPR | 1,42 | 1,00 |\n| N1 | 88 % | 88 % |\n| EGT | 540 °C | 541 °C |\n| Débit de carburant | 2 450 kg/h | 2 460 kg/h |",
+      "question_en": "In steady cruise, levers aligned, the engine display suddenly shows the values in the table. How should they be interpreted, and what should be done?\n\n| | Engine 1 | Engine 2 |\n|---|---|---|\n| EPR | 1.42 | 1.00 |\n| N1 | 88 % | 88 % |\n| EGT | 540 °C | 541 °C |\n| Fuel flow | 2,450 kg/h | 2,460 kg/h |",
+      "options": [
+        "la mesure d’EPR du moteur 2 est perdue : avancer sa manette jusqu’à 1,42",
+        "la mesure d’EPR du moteur 2 est perdue : régler sa poussée avec N1",
+        "le moteur 2 ne pousse plus : avancer sa manette jusqu’à 1,42",
+        "le moteur 2 ne pousse plus : appliquer la procédure d’arrêt"
+      ],
+      "options_en": [
+        "the EPR measurement of engine 2 is lost: advance its lever to 1.42",
+        "the EPR measurement of engine 2 is lost: set its thrust with N1",
+        "engine 2 is no longer producing thrust: advance its lever to 1.42",
+        "engine 2 is no longer producing thrust: apply the shutdown procedure"
+      ],
+      "correct_answer": "la mesure d’EPR du moteur 2 est perdue : régler sa poussée avec N1",
+      "explanation": "N1, EGT et débit sont identiques sur les deux moteurs : le moteur 2 pousse normalement, seule sa mesure d’EPR a disparu. On règle donc sa poussée avec N1. Avancer la manette pour « retrouver » 1,42 ferait dépasser les limites sans que l’EPR bouge. Un moteur qui ne pousse plus aurait un N1, une EGT et un débit effondrés.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "N1, EGT and fuel flow are the same on both engines: engine 2 is producing thrust normally, only its EPR measurement has disappeared. Its thrust is therefore set with N1. Advancing the lever to “recover” 1.42 would exceed the limits without moving the EPR. An engine that no longer produces thrust would have a collapsed N1, EGT and fuel flow.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.06.01.03",
+        "022.01.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.06.01.03, 022.01.06.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 1,
+      "question": "Le couple qu’une force exerce sur un arbre est :",
+      "question_en": "The torque that a force exerts on a shaft is:",
+      "options": [
+        "le produit de la force par la distance entre sa ligne d’action et l’axe",
+        "le produit de la force par le chemin parcouru pendant un tour",
+        "le produit de la force par la vitesse de rotation de l’arbre",
+        "le quotient de la force par la distance entre sa ligne d’action et l’axe"
+      ],
+      "options_en": [
+        "the product of the force and the distance between its line of action and the axis",
+        "the product of the force and the distance travelled during one revolution",
+        "the product of the force and the speed of rotation of the shaft",
+        "the quotient of the force and the distance between its line of action and the axis"
+      ],
+      "correct_answer": "le produit de la force par la distance entre sa ligne d’action et l’axe",
+      "explanation": "Le couple est une force multipliée par son bras de levier : la même force agit deux fois plus sur une clé deux fois plus longue, ce qui exclut la division. Une force multipliée par un chemin est un travail, donc une énergie. La vitesse de rotation n’entre en jeu que dans la puissance : c’est le couple, et non la force, que l’on multiplie alors.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "Torque is a force multiplied by its lever arm: the same force acts twice as strongly on a spanner twice as long, which rules out division. A force multiplied by a distance travelled is work, therefore energy. Rotation speed comes in only for power: it is then torque, not force, that is multiplied.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 3,
+      "question": "L’arbre d’hélice d’un turbopropulseur transmet un couple de 6 500 N·m à 1 400 tr/min. La puissance transmise est proche de :",
+      "question_en": "The propeller shaft of a turboprop transmits a torque of 6,500 N·m at 1,400 rpm. The power transmitted is close to:",
+      "options": [
+        "152 kW",
+        "953 kW",
+        "9 100 kW",
+        "476 kW"
+      ],
+      "options_en": [
+        "152 kW",
+        "953 kW",
+        "9,100 kW",
+        "476 kW"
+      ],
+      "correct_answer": "953 kW",
+      "explanation": "Vitesse angulaire : 2π × 1 400 ÷ 60 = 146,6 rad/s. Puissance : 6 500 × 146,6 = 953 000 W, soit 953 kW. Multiplier directement le couple par les tours par minute donne 9 100 kW. Employer des tours par seconde (23,3) sans le facteur 2π donne 152 kW. Compter π radians par tour au lieu de 2π donne 476 kW.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "Angular speed: 2π × 1,400 ÷ 60 = 146.6 rad/s. Power: 6,500 × 146.6 = 953,000 W, or 953 kW. Multiplying torque directly by revolutions per minute gives 9,100 kW. Using revolutions per second (23.3) without the factor 2π gives 152 kW. Counting π radians per revolution instead of 2π gives 476 kW.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "6500*2*pi*1400/60/1000",
+        "value": 953,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 2,
+      "question": "Un turbopropulseur vole avec un couple affiché de 60 % et une hélice à 1 500 tr/min. Le pilote ramène l’hélice à 1 000 tr/min ; la puissance transmise ne change pas. L’indicateur de couple montre alors :",
+      "question_en": "A turboprop is flying with a displayed torque of 60 % and the propeller at 1,500 rpm. The pilot reduces the propeller to 1,000 rpm; the power transmitted does not change. The torque indicator then shows:",
+      "options": [
+        "90 %",
+        "60 %",
+        "80 %",
+        "40 %"
+      ],
+      "options_en": [
+        "90 %",
+        "60 %",
+        "80 %",
+        "40 %"
+      ],
+      "correct_answer": "90 %",
+      "explanation": "Puissance = couple × régime : à puissance constante, le couple varie à l’inverse du régime. 60 × 1 500 ÷ 1 000 = 90 %. Le faire varier dans le même sens que le régime donne 40 %. Garder 60 % revient à confondre couple et puissance. Ajouter un tiers, parce que le régime a baissé d’un tiers, donne 80 % : la baisse et la hausse ne se calculent pas sur la même base.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "Power = torque × rpm: at constant power, torque varies inversely with rpm. 60 × 1,500 ÷ 1,000 = 90 %. Making it vary in the same direction as rpm gives 40 %. Keeping 60 % amounts to confusing torque with power. Adding one third, because rpm has fallen by one third, gives 80 %: the decrease and the increase are not calculated on the same base.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.02",
+        "022.01.07.01.04",
+        "022.01.07.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.02, 022.01.07.01.04, 022.01.07.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "60*1500/1000",
+        "value": 90,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 2,
+      "question": "Le manuel d’un moteur fixe un couple maximal de 1 500 livres-pieds. Sachant que 1 livre-pouce vaut 0,113 N·m, cette limite est proche de :",
+      "question_en": "An engine manual sets a maximum torque of 1,500 foot-pounds. Given that 1 inch-pound is 0.113 N·m, this limit is close to:",
+      "options": [
+        "14 N·m",
+        "1 106 N·m",
+        "2 034 N·m",
+        "170 N·m"
+      ],
+      "options_en": [
+        "14 N·m",
+        "1,106 N·m",
+        "2,034 N·m",
+        "170 N·m"
+      ],
+      "correct_answer": "2 034 N·m",
+      "explanation": "Un pied vaut 12 pouces : 1 500 livres-pieds = 18 000 livres-pouces, et 18 000 × 0,113 = 2 034 N·m. Appliquer 0,113 aux livres-pieds, sans passer par les pouces, donne 170 N·m. Diviser par 12 au lieu de multiplier donne 14 N·m. La valeur de 1 106 vient d’une division par 1,356, le facteur de la livre-pied, au lieu d’une multiplication.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "One foot is 12 inches: 1,500 foot-pounds = 18,000 inch-pounds, and 18,000 × 0.113 = 2,034 N·m. Applying 0.113 to foot-pounds, without going through inches, gives 170 N·m. Dividing by 12 instead of multiplying gives 14 N·m. The value of 1,106 comes from dividing by 1.356, the foot-pound factor, instead of multiplying.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1500*12*0.113",
+        "value": 2034,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 2,
+      "question": "Un couplemètre électronique compare les signaux de deux roues dentées, fixées aux deux bouts d’un arbre de transmission. À régime constant, le couple augmente. Que détecte le système ?",
+      "question_en": "An electronic torquemeter compares the signals of two toothed wheels, fixed to the two ends of a transmission shaft. At constant rpm, torque increases. What does the system detect?",
+      "options": [
+        "un décalage plus grand entre les deux signaux, car l’arbre se tord davantage",
+        "une fréquence plus forte des deux signaux, car l’arbre tourne plus vite",
+        "une amplitude plus forte des deux signaux, car l’arbre s’allonge",
+        "une fréquence différente aux deux bouts, car l’un tourne plus vite"
+      ],
+      "options_en": [
+        "a larger shift between the two signals, because the shaft twists more",
+        "a higher frequency of both signals, because the shaft turns faster",
+        "a larger amplitude of both signals, because the shaft stretches",
+        "a different frequency at the two ends, because one turns faster"
+      ],
+      "correct_answer": "un décalage plus grand entre les deux signaux, car l’arbre se tord davantage",
+      "explanation": "Le couple tord l’arbre : la roue d’un bout prend un peu d’avance sur l’autre, et ce décalage, stable, est proportionnel au couple. Le régime est constant dans l’énoncé, donc la fréquence ne change pas. Les deux bouts appartiennent au même arbre et tournent à la même vitesse, sinon il se romprait. Un couple tord un arbre, il ne l’allonge pas.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "Torque twists the shaft: the wheel at one end gets slightly ahead of the other, and this steady shift is proportional to torque. The rpm is constant in the question, so the frequency does not change. The two ends belong to the same shaft and turn at the same speed, otherwise it would break. Torque twists a shaft, it does not stretch it.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C03",
+      "concept_title": "Le couple et les couplemètres",
+      "level": 1,
+      "question": "Pourquoi un couplemètre électronique est-il plus léger qu’un couplemètre mécanique à pression d’huile ?",
+      "question_en": "Why is an electronic torquemeter lighter than a mechanical torquemeter using oil pressure?",
+      "options": [
+        "il remplace le réducteur entre la turbine et l’hélice",
+        "il mesure la poussée de l’hélice, sans passer par l’arbre",
+        "il se contente d’un seul piston au lieu d’une série",
+        "il se passe d’engrenage mobile, de pistons et de conduites"
+      ],
+      "options_en": [
+        "it replaces the reduction gearbox between turbine and propeller",
+        "it measures the propeller thrust, without using the shaft",
+        "it makes do with a single piston instead of a set",
+        "it does without a movable gear, pistons and pipes"
+      ],
+      "correct_answer": "il se passe d’engrenage mobile, de pistons et de conduites",
+      "explanation": "Le système mécanique équilibre la poussée latérale d’un engrenage oblique avec des pistons remplis d’huile : pièces, pompe et conduites pèsent. Le système électronique lit la torsion de l’arbre avec des sondes ou des jauges de contrainte et un calculateur. Il mesure toujours un couple, pas une poussée ; le réducteur reste nécessaire pour ralentir l’hélice, et il n’y a plus de piston.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The mechanical system balances the side thrust of a helical gear with oil-filled pistons: parts, pump and pipes are heavy. The electronic system reads the twist of the shaft with probes or strain gauges and a computer. It still measures a torque, not a thrust; the reduction gearbox remains necessary to slow down the propeller, and there is no longer any piston.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.07.01.06",
+        "022.01.07.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.07.01.06, 022.01.07.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C04",
+      "concept_title": "Le synchroscope",
+      "level": 1,
+      "question": "Quel est le rôle d’un synchroscope sur un avion multimoteur ?",
+      "question_en": "What is the purpose of a synchroscope on a multi-engine aeroplane?",
+      "options": [
+        "montrer l’écart de régime entre les moteurs, pour que le pilote le corrige",
+        "régler la position des pales d’une hélice par rapport à l’autre",
+        "égaliser les régimes des moteurs, sans intervention du pilote",
+        "indiquer le régime de chaque moteur, en pourcentage du maximum"
+      ],
+      "options_en": [
+        "show the speed difference between the engines, so that the pilot corrects it",
+        "adjust the position of the blades of one propeller relative to the other",
+        "equalise the speeds of the engines, without any action by the pilot",
+        "indicate the speed of each engine, as a percentage of the maximum"
+      ],
+      "correct_answer": "montrer l’écart de régime entre les moteurs, pour que le pilote le corrige",
+      "explanation": "Le synchroscope est un indicateur : il montre l’écart, le pilote le supprime, et le battement des hélices disparaît. L’égalisation automatique est le travail d’un synchroniseur. Le réglage de la position des pales est la mise en phase. Le régime de chaque moteur se lit sur les tachymètres : le synchroscope n’en donne aucun.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The synchroscope is an indicator: it shows the difference, the pilot removes it, and the propeller beat disappears. Automatic equalisation is the job of a synchroniser. Adjusting the blade position is synchrophasing. The speed of each engine is read on the tachometers: the synchroscope gives none.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.08.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.08.01.01",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C04",
+      "concept_title": "Le synchroscope",
+      "level": 2,
+      "question": "Sur un bimoteur, le moteur gauche sert de référence et le synchroscope montre le moteur droit. L’aiguille tourne lentement vers FAST. Que signifie cette indication, et que faut-il faire ?",
+      "question_en": "On a twin, the left engine is the reference and the synchroscope shows the right engine. The pointer turns slowly towards FAST. What does this indication mean, and what should be done?",
+      "options": [
+        "le moteur droit tourne trop lentement : augmenter son régime",
+        "le moteur gauche tourne trop vite : réduire son régime",
+        "les deux moteurs tournent à la même vitesse : ne rien changer",
+        "le moteur droit tourne trop vite : réduire son régime"
+      ],
+      "options_en": [
+        "the right engine is turning too slowly: increase its rpm",
+        "the left engine is turning too fast: reduce its rpm",
+        "both engines are turning at the same speed: change nothing",
+        "the right engine is turning too fast: reduce its rpm"
+      ],
+      "correct_answer": "le moteur droit tourne trop vite : réduire son régime",
+      "explanation": "L’aiguille compare le moteur droit à la référence : FAST veut dire qu’il tourne plus vite qu’elle. On réduit son régime jusqu’à l’arrêt de l’aiguille. SLOW aurait signifié l’inverse. Réduire le moteur gauche, déjà le plus lent, augmenterait l’écart. À régimes égaux, l’aiguille serait immobile : une rotation, même lente, révèle un écart.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The pointer compares the right engine with the reference: FAST means that it is turning faster than the reference. Its rpm is reduced until the pointer stops. SLOW would have meant the opposite. Reducing the left engine, already the slower one, would increase the difference. With equal speeds the pointer would be still: a rotation, even a slow one, reveals a difference.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.08.01.02",
+        "022.01.08.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.08.01.02, 022.01.08.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C05",
+      "concept_title": "Vibrations du réacteur et horloge de bord",
+      "level": 2,
+      "question": "Un capteur de vibrations de type à aimant est fixé au carter d’un réacteur. Comment produit-il son signal ?",
+      "question_en": "A magnet-type vibration sensor is fixed to the casing of a jet engine. How does it produce its signal?",
+      "options": [
+        "l’aimant tourne avec le rotor devant une bobine : sa fréquence donne le niveau",
+        "le carter comprime l’aimant à chaque oscillation : une charge y naît",
+        "l’aimant freine le rotor quand il se décentre : le courant induit est mesuré",
+        "la bobine vibre avec le carter autour d’un aimant suspendu : une tension y naît"
+      ],
+      "options_en": [
+        "the magnet turns with the rotor in front of a coil: its frequency gives the level",
+        "the casing squeezes the magnet at each oscillation: a charge arises in it",
+        "the magnet brakes the rotor when it goes off-centre: the induced current is measured",
+        "the coil vibrates with the casing around a suspended magnet: a voltage arises in it"
+      ],
+      "correct_answer": "la bobine vibre avec le carter autour d’un aimant suspendu : une tension y naît",
+      "explanation": "L’aimant, suspendu entre deux ressorts, reste presque immobile tandis que la bobine suit le carter. Ce mouvement relatif crée une tension, d’autant plus forte que la vibration est rapide et ample. Une charge née d’une compression est le principe du cristal piézoélectrique. Un élément qui tourne avec le rotor devant une bobine mesure un régime, comme un tachymètre à sonde.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The magnet, suspended between two springs, stays almost still while the coil follows the casing. This relative movement creates a voltage, which is greater the faster and wider the vibration. A charge created by squeezing is the principle of the piezoelectric crystal. An element turning with the rotor in front of a coil measures a speed, like a probe tachometer.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.09.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.09.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C05",
+      "concept_title": "Vibrations du réacteur et horloge de bord",
+      "level": 3,
+      "question": "L’annexe montre le niveau de vibration des rotors N1 d’un quadriréacteur sur onze vols. Le manuel demande de signaler un moteur si son niveau dépasse 4,0, ou s’il augmente de plus de 1,5 en dix vols. Quel moteur faut-il signaler ?\n\n![Annexe : niveau de vibration N1 de quatre moteurs au fil de onze vols](/illustrations/quiz-pro-022-102-f1.svg)",
+      "question_en": "The appendix shows the vibration level of the N1 rotors of a four-engine jet over eleven flights. The manual requires an engine to be reported if its level exceeds 4.0, or if it rises by more than 1.5 in ten flights. Which engine should be reported?\n\n![Appendix: N1 vibration level of four engines over eleven flights](/illustrations/en/quiz-pro-022-102-f1.svg)",
+      "options": [
+        "le moteur S",
+        "le moteur R",
+        "le moteur Q",
+        "le moteur P"
+      ],
+      "options_en": [
+        "engine S",
+        "engine R",
+        "engine Q",
+        "engine P"
+      ],
+      "correct_answer": "le moteur P",
+      "explanation": "Aucun moteur ne dépasse 4,0. Le moteur P passe de 0,5 à 2,5, soit 2,0 de plus : un déséquilibre se développe, il faut le signaler. Le moteur Q a le niveau le plus élevé, mais il est stable et sous le seuil. Le moteur R n’augmente que de 1,0. Le moteur S diminue. L’indication n’a pas d’unité : elle se juge par rapport au seuil du constructeur et à la tendance.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "No engine exceeds 4.0. Engine P goes from 0.5 to 2.5, an increase of 2.0: an imbalance is developing, it must be reported. Engine Q has the highest level, but it is stable and below the threshold. Engine R increases by only 1.0. Engine S is decreasing. The indication has no unit: it is judged against the manufacturer’s threshold and the trend.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.09.01.01",
+        "022.01.09.01.03",
+        "022.01.09.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.09.01.01, 022.01.09.01.03, 022.01.09.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_102_C05",
+      "concept_title": "Vibrations du réacteur et horloge de bord",
+      "level": 1,
+      "question": "En plus d’afficher l’heure au pilote, à quoi sert l’horloge de bord d’un avion de transport ?",
+      "question_en": "Besides displaying the time to the pilot, what is the on-board clock of a transport aeroplane used for?",
+      "options": [
+        "à donner aux satellites GPS leur référence de temps",
+        "à régler la fréquence des alternateurs entraînés par les moteurs",
+        "à dater les messages ACARS et les données de maintenance",
+        "à cadencer les réponses du transpondeur aux radars"
+      ],
+      "options_en": [
+        "to give the GPS satellites their time reference",
+        "to set the frequency of the engine-driven generators",
+        "to time-stamp ACARS messages and maintenance data",
+        "to pace the transponder’s replies to radars"
+      ],
+      "correct_answer": "à dater les messages ACARS et les données de maintenance",
+      "explanation": "L’horloge est la référence de temps commune de plusieurs systèmes : l’ACARS date le départ, le décollage et l’atterrissage, et la maintenance rapproche une panne des paramètres enregistrés à la même heure. La fréquence des alternateurs vient de leur vitesse de rotation. Les satellites ont leurs horloges atomiques ; c’est eux qui recalent l’horloge de bord. Le transpondeur répond quand il est interrogé.\n\n![Coupe d’un turboréacteur à double flux avec les points de mesure de N1 et de l’EPR](/illustrations/pro-022-102.svg)",
+      "explanation_en": "The clock is the common time reference of several systems: ACARS time-stamps departure, take-off and landing, and maintenance matches a failure with the parameters recorded at the same time. The frequency of the generators comes from their speed of rotation. The satellites have their own atomic clocks; they are the ones that update the on-board clock. The transponder replies when it is interrogated.\n\n![Section of a turbofan with the measuring points of N1 and EPR](/illustrations/en/pro-022-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.01.10.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.01.10.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-102-f1.svg",
+      "alt": "Annexe : niveau de vibration N1 de quatre moteurs au fil de onze vols",
+      "alt_en": "Appendix: N1 vibration level of four engines over eleven flights",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Numéro du vol",
+          "label_en": "Flight number",
+          "min": 1,
+          "max": 11,
+          "step": 1
+        },
+        "y": {
+          "label": "Niveau de vibration N1 (échelle du constructeur)",
+          "label_en": "N1 vibration level (manufacturer’s scale)",
+          "min": 0,
+          "max": 5,
+          "step": 0.5
+        },
+        "curves": [
+          {
+            "label": "P",
+            "pts": [
+              [
+                1,
+                0.5
+              ],
+              [
+                2,
+                0.6
+              ],
+              [
+                3,
+                0.7
+              ],
+              [
+                4,
+                0.9
+              ],
+              [
+                5,
+                1.1
+              ],
+              [
+                6,
+                1.3
+              ],
+              [
+                7,
+                1.6
+              ],
+              [
+                8,
+                1.8
+              ],
+              [
+                9,
+                2.1
+              ],
+              [
+                10,
+                2.3
+              ],
+              [
+                11,
+                2.5
+              ]
+            ]
+          },
+          {
+            "label": "Q",
+            "pts": [
+              [
+                1,
+                3.5
+              ],
+              [
+                2,
+                3.6
+              ],
+              [
+                3,
+                3.5
+              ],
+              [
+                4,
+                3.4
+              ],
+              [
+                5,
+                3.5
+              ],
+              [
+                6,
+                3.6
+              ],
+              [
+                7,
+                3.5
+              ],
+              [
+                8,
+                3.5
+              ],
+              [
+                9,
+                3.4
+              ],
+              [
+                10,
+                3.5
+              ],
+              [
+                11,
+                3.5
+              ]
+            ]
+          },
+          {
+            "label": "R",
+            "pts": [
+              [
+                1,
+                2.0
+              ],
+              [
+                2,
+                2.1
+              ],
+              [
+                3,
+                2.2
+              ],
+              [
+                4,
+                2.3
+              ],
+              [
+                5,
+                2.4
+              ],
+              [
+                6,
+                2.5
+              ],
+              [
+                7,
+                2.6
+              ],
+              [
+                8,
+                2.7
+              ],
+              [
+                9,
+                2.8
+              ],
+              [
+                10,
+                2.9
+              ],
+              [
+                11,
+                3.0
+              ]
+            ]
+          },
+          {
+            "label": "S",
+            "pts": [
+              [
+                1,
+                1.7
+              ],
+              [
+                2,
+                1.6
+              ],
+              [
+                3,
+                1.6
+              ],
+              [
+                4,
+                1.5
+              ],
+              [
+                5,
+                1.4
+              ],
+              [
+                6,
+                1.4
+              ],
+              [
+                7,
+                1.3
+              ],
+              [
+                8,
+                1.2
+              ],
+              [
+                9,
+                1.2
+              ],
+              [
+                10,
+                1.1
+              ],
+              [
+                11,
+                1.0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

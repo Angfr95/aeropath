@@ -1,0 +1,1146 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_109",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Radar au sol et radar météorologique de bord",
+    "chapter_title_en": "Ground radar and airborne weather radar",
+    "learning_objective": "Expliquer ce que mesure un radar primaire au sol, régler le radar météorologique de bord, interpréter son image et l’utiliser pour éviter un orage.",
+    "learning_objective_en": "Explain what a ground primary radar measures, set up the airborne weather radar, interpret its picture and use it to avoid a thunderstorm.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 23,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-109.svg",
+      "alt": "Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.",
+      "alt_en": "Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.",
+      "title": "Ce que le faisceau voit et ne voit pas",
+      "title_en": "What the beam sees and does not see",
+      "subtitle": "Le tilt choisit la partie de l’orage qui s’affiche",
+      "subtitle_en": "The tilt selects the part of the storm that is displayed"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_109_C01",
+      "title": "Le radar au sol",
+      "title_en": "Ground radar",
+      "content": "![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)\n\nQuand le contrôleur annonce un « trafic inconnu, sans altitude », il voit un écho, pas une réponse. Savoir d’où vient chaque information aide à comprendre ce qu’il peut faire pour vous.\n\n### Le radar primaire\nUn **radar primaire** envoie de brèves impulsions radio et écoute l’**écho**, c’est-à-dire la petite partie de l’onde renvoyée par la cible. Il donne deux informations :\n- le **relèvement** : c’est la direction de l’antenne au moment où l’écho arrive. L’antenne tourne et son faisceau est étroit en azimut ;\n- la **distance** : c’est le temps d’aller-retour de l’impulsion, divisé par deux et multiplié par la vitesse de la lumière.\n\nLa puissance de l’écho ne sert pas à mesurer la distance : elle dépend aussi de la taille et de la forme de la cible.\n\n### Pourquoi le garder ?\nLa cible n’a rien à faire : elle réfléchit. Le radar primaire sert donc à détecter les avions **sans transpondeur**, ou dont le transpondeur est en panne. Le **transpondeur** est l’émetteur-récepteur de bord qui répond au radar secondaire.\n\nEn contrepartie, le radar primaire de surveillance ne donne ni identité ni altitude. Il reçoit aussi des échos parasites : relief, bâtiments, pluie.\n\n### Ce que voit le contrôleur\nLes systèmes modernes du contrôle de la circulation aérienne (ATC) combinent **plusieurs capteurs** : radar primaire, radar secondaire, surveillance dépendante automatique en mode diffusion (ADS-B, position envoyée par l’avion), multilatération (position calculée par plusieurs récepteurs au sol). Un calculateur en tire une seule position par avion, avec une étiquette. L’écran n’est donc plus l’image brute d’une antenne.\n\n**À retenir**\n- Relèvement : direction de l’antenne. Distance : temps d’aller-retour.\n- Le radar primaire voit les avions sans transpondeur, mais sans identité ni altitude.\n- L’affichage ATC moderne réunit plusieurs capteurs.",
+      "content_en": "![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)\n\nWhen the controller reports \"unknown traffic, no height information\", they see an echo, not a reply. Knowing where each piece of information comes from helps you understand what the controller can do for you.\n\n### Primary radar\nA **primary radar** sends short radio pulses and listens for the **echo**, that is the small part of the wave returned by the target. It gives two pieces of information:\n- the **bearing**: the direction of the antenna when the echo arrives. The antenna rotates and its beam is narrow in azimuth;\n- the **distance**: the out-and-back time of the pulse, divided by two and multiplied by the speed of light.\n\nThe power of the echo is not used to measure distance: it also depends on the size and shape of the target.\n\n### Why keep it?\nThe target has nothing to do: it reflects. Primary radar is therefore used to detect aircraft **without a transponder**, or whose transponder has failed. The **transponder** is the airborne transmitter-receiver that replies to the secondary radar.\n\nOn the other hand, primary surveillance radar gives neither identity nor altitude. It also receives unwanted echoes: terrain, buildings, rain.\n\n### What the controller sees\nModern air traffic control (ATC) systems combine **several sensors**: primary radar, secondary radar, automatic dependent surveillance — broadcast (ADS-B, position sent by the aircraft), multilateration (position computed by several ground receivers). A computer derives a single position for each aircraft, with a label. The screen is therefore no longer the raw picture from one antenna.\n\n**Key points**\n- Bearing: direction of the antenna. Distance: out-and-back time.\n- Primary radar sees aircraft without a transponder, but without identity or altitude.\n- The modern ATC display brings together several sensors.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.02.01.01",
+        "062.03.02.01.02",
+        "062.03.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.02.01.01, 062.03.02.01.02, 062.03.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_062_109_C02",
+      "title": "Le radar météorologique de bord : principe",
+      "title_en": "Airborne weather radar: principle",
+      "content": "Le **radar météorologique de bord** (AWR, airborne weather radar) est un radar primaire logé dans le nez de l’avion. Il sert à voir ce que l’œil ne voit pas, de nuit ou dans les nuages.\n\n### Deux tâches\n- **Météo** : détecter les précipitations, donc les orages, et les situer.\n- **Navigation** : cartographier le sol (côtes, lacs, relief).\n\nIl ne remplace ni l’anticollision ni l’alerte de proximité du sol.\n\n### Pourquoi 3 cm ?\nLe radar émet vers 9 375 MHz. La longueur d’onde vaut 300 ÷ 9 375 = 0,032 m, soit environ **3 cm**. C’est un compromis : une onde beaucoup plus longue traverserait la pluie sans écho, une onde beaucoup plus courte serait absorbée dès les premières gouttes.\n\nL’écho dépend surtout de l’**eau liquide**. Par réflectivité décroissante :\n1. **grêle mouillée**, qui donne l’écho le plus fort ;\n2. pluie ;\n3. neige mouillée ;\n4. grêle sèche, neige sèche, cristaux de glace : écho faible ou nul.\n\nLe radar ne montre donc pas le nuage lui-même, ni le brouillard, ni la turbulence en air clair.\n\n### Une antenne stabilisée\nL’antenne balaie de gauche à droite. Elle est **stabilisée par rapport au plan horizontal** grâce aux signaux d’assiette et d’inclinaison du système de référence de l’avion. En virage ou en montée, le balayage reste donc parallèle à l’horizon.\n\nSans stabilisation, en virage à droite, le faisceau viserait le sol à droite et le ciel à gauche.\n\n### Un faisceau en pinceau\nPour la météo, le faisceau est un **cône étroit de 3 à 5° environ**. Sa largeur grandit avec la distance :\n\nlargeur (NM) = distance (NM) × angle (°) ÷ 60.\n\nExemple : un faisceau de 3° à 100 NM mesure 100 × 3 ÷ 60 = 5 NM. Deux averses plus proches l’une de l’autre que cette largeur se confondent en un seul écho. De près, elles se séparent.\n\n**À retenir**\n- Deux tâches : orages et cartographie.\n- Longueur d’onde d’environ 3 cm ; meilleur réflecteur : la grêle mouillée.\n- Antenne stabilisée à l’horizontale ; cône de 3 à 5°, qui s’élargit avec la distance.",
+      "content_en": "The **airborne weather radar** (AWR) is a primary radar housed in the nose of the aircraft. It is used to see what the eye cannot, at night or in cloud.\n\n### Two tasks\n- **Weather**: detect precipitation, hence thunderstorms, and locate it.\n- **Navigation**: map the ground (coastlines, lakes, terrain).\n\nIt replaces neither collision avoidance nor ground proximity warning.\n\n### Why 3 cm?\nThe radar transmits at about 9,375 MHz. The wavelength is 300 ÷ 9,375 = 0.032 m, or about **3 cm**. It is a compromise: a much longer wave would pass through rain without an echo, a much shorter wave would be absorbed by the first drops.\n\nThe echo depends mainly on **liquid water**. In decreasing order of reflectivity:\n1. **wet hail**, which gives the strongest echo;\n2. rain;\n3. wet snow;\n4. dry hail, dry snow, ice crystals: weak echo or none.\n\nThe radar therefore does not show the cloud itself, nor fog, nor clear-air turbulence.\n\n### A stabilised antenna\nThe antenna sweeps from left to right. It is **stabilised with respect to the horizontal plane** by means of pitch and bank signals from the aircraft’s reference system. In a turn or a climb, the sweep therefore stays parallel to the horizon.\n\nWithout stabilisation, in a right turn, the beam would point at the ground on the right and at the sky on the left.\n\n### A pencil beam\nFor weather, the beam is a **narrow cone of about 3 to 5°**. Its width grows with distance:\n\nwidth (NM) = distance (NM) × angle (°) ÷ 60.\n\nExample: a 3° beam at 100 NM is 100 × 3 ÷ 60 = 5 NM wide. Two showers closer to each other than this width merge into a single echo. At close range, they separate.\n\n**Key points**\n- Two tasks: thunderstorms and mapping.\n- Wavelength of about 3 cm; best reflector: wet hail.\n- Antenna stabilised in the horizontal; cone of 3 to 5°, widening with distance.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.03.01.01",
+        "062.03.03.01.02",
+        "062.03.03.01.03",
+        "062.03.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.01.01, 062.03.03.01.02, 062.03.03.01.03, 062.03.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_062_109_C03",
+      "title": "Commandes, couleurs et repères de l’écran",
+      "title_en": "Controls, colours and display markers",
+      "content": "Un radar mal réglé donne une image propre et fausse. Quatre commandes suffisent à l’éviter.\n\n### Le panneau de commande\n- **Marche/arrêt** (ON/OFF) : met le radar en service ou l’arrête.\n- **Sélecteur de fonction** :\n  - **WX** (weather) : intensité des précipitations ;\n  - **WX+T** (weather + turbulence) : la même image, plus les zones de turbulence dans les précipitations ;\n  - **MAP** : cartographie du sol.\n- **Gain** : sensibilité du récepteur. En **AUTO** (ou CAL), le gain est étalonné : les couleurs correspondent aux intensités prévues. En manuel, la même pluie change de couleur.\n- **Inclinaison d’antenne** (**tilt**) : angle entre l’horizon et le centre du faisceau, positif vers le haut. En **autotilt**, le système le calcule d’après l’altitude, la distance affichée et parfois une base de données du relief.\n\n### Bien se servir du gain\nOn travaille en AUTO. Devant une grande tache rouge, on réduit le gain un instant : le rouge passe au jaune, le jaune au vert. **La dernière zone encore rouge est la partie la plus active.** On revient ensuite en AUTO, sinon une cellule dangereuse paraîtrait modérée.\n\n### Les couleurs\nPar intensité **croissante** : **vert, jaune, rouge, magenta**. Le noir signifie « pas d’écho reçu », ce qui ne veut pas dire « pas de danger ». En WX+T, beaucoup de radars utilisent le magenta pour la turbulence : il peut alors apparaître au milieu d’une zone verte.\n\nDes couleurs très rapprochées signalent un fort gradient de précipitations, donc une forte turbulence probable.\n\n### Se repérer\n- Les **lignes d’azimut** partent de l’avion : elles donnent le **gisement**, angle entre l’axe de l’avion et l’orage.\n- Les **arcs de distance** (range lines) donnent l’éloignement.\n\nSur un écran gradué en caps, le gisement se calcule. Exemple : cap 120°, orage vu sur la graduation 145° : 145 − 120 = 25° à droite. Sur une échelle de 160 NM, l’arc du milieu vaut 80 NM ; un orage à mi-chemin entre cet arc et le bord est à 120 NM.\n\n**À retenir**\n- WX, WX+T, MAP ; gain en AUTO, tilt adapté.\n- Vert, jaune, rouge, magenta : de plus en plus intense.\n- Ligne d’azimut : gisement. Arc : distance.",
+      "content_en": "A badly set radar gives a picture that is clean and wrong. Four controls are enough to avoid that.\n\n### The control panel\n- **On/off switch**: puts the radar into operation or stops it.\n- **Function switch**:\n  - **WX** (weather): intensity of precipitation;\n  - **WX+T** (weather + turbulence): the same picture, plus the areas of turbulence within precipitation;\n  - **MAP**: ground mapping.\n- **Gain**: sensitivity of the receiver. In **AUTO** (or CAL), the gain is calibrated: the colours match the intended intensities. In manual, the same rain changes colour.\n- **Antenna tilt** (**tilt**): angle between the horizon and the centre of the beam, positive upwards. In **autotilt**, the system computes it from the altitude, the displayed range and sometimes a terrain database.\n\n### Using the gain well\nWork in AUTO. In front of a large red area, reduce the gain for a moment: red turns to yellow, yellow to green. **The last area still red is the most active part.** Then return to AUTO, otherwise a dangerous cell would look moderate.\n\n### The colours\nIn order of **increasing** intensity: **green, yellow, red, magenta**. Black means \"no echo received\", which does not mean \"no danger\". In WX+T, many radars use magenta for turbulence: it can then appear in the middle of a green area.\n\nColours very close together indicate a steep precipitation gradient, hence probable strong turbulence.\n\n### Finding your bearings\n- The **azimuth lines** start from the aircraft: they give the **relative bearing**, the angle between the aircraft axis and the storm.\n- The **range lines** (arcs) give the distance.\n\nOn a display graduated in headings, the relative bearing is calculated. Example: heading 120°, storm seen on the 145° graduation: 145 − 120 = 25° to the right. On a 160 NM range, the middle arc is worth 80 NM; a storm halfway between this arc and the edge is at 120 NM.\n\n**Key points**\n- WX, WX+T, MAP; gain in AUTO, suitable tilt.\n- Green, yellow, red, magenta: increasingly intense.\n- Azimuth line: relative bearing. Arc: distance.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.03.02.01",
+        "062.03.03.02.02",
+        "062.03.03.02.03",
+        "062.03.03.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.02.01, 062.03.03.02.02, 062.03.03.02.03, 062.03.03.03.01"
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "title": "Tilt, distance affichée et mode MAP",
+      "title_en": "Tilt, displayed range and MAP mode",
+      "content": "Le radar ne montre que ce que le faisceau coupe. Un orage peut être droit devant et absent de l’écran : tout dépend du **tilt**.\n\n### Viser la partie humide\nUn cumulonimbus mûr a deux étages :\n- en bas, sous le niveau de congélation et un peu au-dessus, de l’eau et de la grêle mouillée : **écho fort** ;\n- en haut, des cristaux de glace : **écho faible**, alors que la turbulence y reste violente.\n\n**Tilt trop haut** : le faisceau passe au-dessus de l’orage ou n’en touche que le sommet glacé. L’écran reste noir ou vert pâle : l’orage est sous-estimé ou manqué.\n**Tilt trop bas** : les échos de sol envahissent l’écran et cachent la pluie.\n\n### Le réglage selon l’altitude\n- **Au décollage et en montée initiale** : antenne vers le haut, pour voir les cellules situées au-dessus de l’avion.\n- **Plus l’avion monte**, plus on **abaisse** le tilt, pour continuer à viser la partie humide.\n- **En croisière** : bon repère, quelques échos de sol visibles tout au bord supérieur de l’écran.\n- **En descente** : on relève progressivement.\n\nQuand on change l’échelle de distance, on règle de nouveau le tilt. Un pilote surveille loin, l’autre près : une route qui semble libre sur 40 NM peut être une impasse vue sur 160 NM.\n\n### Calculer la hauteur visée\n**1° représente environ 100 ft par NM.** À 40 NM, 1° vaut donc 4 000 ft. Le bas du faisceau est à : tilt − demi-largeur du faisceau.\n\nExemple : FL 300, faisceau de 4°. Un écho à 50 NM disparaît quand le tilt atteint +4°. Le bas du faisceau est à 4 − 2 = +2°, soit 2 × 100 × 50 = 10 000 ft au-dessus de l’avion. Le sommet de l’écho est vers 40 000 ft. Le nuage, lui, monte souvent plus haut.\n\n### Le mode MAP\nEn **MAP**, on abaisse l’antenne pour éclairer le sol et l’on règle le gain pour garder du contraste. L’image se lit ainsi :\n- **relief et villes** : échos forts ; derrière une montagne, une ombre noire ;\n- **eau calme** : zone sombre, car la surface lisse renvoie l’onde vers l’avant, loin de l’avion ;\n- **côtes** : limite nette entre les deux, donc bon repère.\n\nLe gisement et la distance d’un repère connu donnent alors une position. C’est une aide de recoupement, pas un moyen d’éviter le relief.\n\n**À retenir**\n- Tilt trop haut : orage manqué. L’avion monte : tilt vers le bas.\n- 1° = 100 ft par NM ; penser à la demi-largeur du faisceau.\n- MAP : eau calme sombre, relief clair.",
+      "content_en": "The radar shows only what the beam cuts. A thunderstorm can be straight ahead and missing from the screen: everything depends on the **tilt**.\n\n### Aim at the wet part\nA mature cumulonimbus has two storeys:\n- at the bottom, below the freezing level and slightly above it, water and wet hail: **strong echo**;\n- at the top, ice crystals: **weak echo**, although turbulence is still violent there.\n\n**Tilt too high**: the beam passes above the storm or touches only its icy top. The screen stays black or pale green: the storm is underestimated or missed.\n**Tilt too low**: ground returns flood the screen and hide the rain.\n\n### Setting according to altitude\n- **At take-off and in the initial climb**: antenna up, to see the cells above the aircraft.\n- **The higher the aircraft climbs**, the more the tilt is **lowered**, to keep aiming at the wet part.\n- **In cruise**: a good guide is a few ground returns visible right at the top edge of the screen.\n- **In descent**: raise it progressively.\n\nWhen the displayed range is changed, the tilt is set again. One pilot looks far ahead, the other close in: a track that looks clear on 40 NM may be a blind alley seen on 160 NM.\n\n### Calculating the height aimed at\n**1° represents about 100 ft per NM.** At 40 NM, 1° is therefore worth 4,000 ft. The bottom of the beam is at: tilt − half the beam width.\n\nExample: FL 300, 4° beam. An echo at 50 NM disappears when the tilt reaches +4°. The bottom of the beam is at 4 − 2 = +2°, that is 2 × 100 × 50 = 10,000 ft above the aircraft. The top of the echo is at about 40,000 ft. The cloud itself often goes higher.\n\n### MAP mode\nIn **MAP**, the antenna is lowered to illuminate the ground and the gain is set to keep contrast. The picture reads as follows:\n- **terrain and towns**: strong echoes; behind a mountain, a black shadow;\n- **calm water**: dark area, because the smooth surface sends the wave forwards, away from the aircraft;\n- **coastlines**: sharp boundary between the two, hence a good landmark.\n\nThe relative bearing and distance of a known landmark then give a position. It is a cross-check, not a means of avoiding terrain.\n\n**Key points**\n- Tilt too high: storm missed. The aircraft climbs: tilt down.\n- 1° = 100 ft per NM; remember half the beam width.\n- MAP: calm water dark, terrain bright.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.03.03.01",
+        "062.03.03.05.02",
+        "062.03.03.05.03",
+        "062.03.03.06.01",
+        "062.03.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.03.01, 062.03.03.05.02, 062.03.03.05.03, 062.03.03.06.01, 062.03.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_062_109_C05",
+      "title": "Deux pièges : le sol et la zone d’ombre",
+      "title_en": "Two traps: the ground and the shadow area",
+      "content": "Le même faisceau peut blesser un mécanicien au parking et cacher un orage en croisière.\n\n### Au sol : extrême prudence\nLe faisceau est étroit et puissant. À quelques mètres devant le nez :\n- il peut **blesser** : les yeux et les tissus peu irrigués s’échauffent ;\n- il peut **enflammer des vapeurs de carburant** pendant un avitaillement proche ;\n- réfléchi par un hangar ou un autre avion, il peut **endommager le récepteur**.\n\nOn n’émet donc pas au parking, ni face à des personnes, à un bâtiment ou à un avitaillement. On met le radar en marche à l’alignement, ou dans une zone dégagée, antenne vers le haut, selon les procédures de l’exploitant. Beaucoup de radars offrent un test qui vérifie l’affichage.\n\n### En vol : la zone d’ombre\nLa pluie très forte absorbe et réfléchit presque toute l’énergie. L’onde ne ressort pas de l’autre côté, ou l’écho ne revient pas. C’est l’**atténuation** : derrière la cellule, l’écran devient noir.\n\nCette **zone d’ombre** (shadow area) est un trou d’information, pas un ciel clair :\n- la cellule peut être bien plus **épaisse** que la bande colorée ;\n- une **seconde cellule**, plus forte encore, peut se cacher derrière.\n\nUn indice : une tache rouge dont le bord éloigné est net ou creusé, suivie de noir, alors qu’on voyait des échos de sol à la même distance de chaque côté.\n\nLa règle : ne jamais choisir une route qui passe dans la zone noire située derrière un écho fort. On contourne largement, puis on regarde de nouveau sous un autre angle.\n\n**À retenir**\n- Au sol : danger pour les personnes, le carburant et le matériel.\n- Noir derrière un écho rouge = radar aveugle, danger possible.",
+      "content_en": "The same beam can injure a mechanic on the stand and hide a thunderstorm in cruise.\n\n### On the ground: extreme caution\nThe beam is narrow and powerful. A few metres in front of the nose:\n- it can **injure**: the eyes and tissues with little blood flow heat up;\n- it can **ignite fuel vapour** during nearby refuelling;\n- reflected by a hangar or another aircraft, it can **damage the receiver**.\n\nSo the radar does not transmit on the stand, nor towards people, a building or a refuelling operation. It is switched on at line-up, or in a clear area, antenna up, in accordance with the operator’s procedures. Many radars have a test function that checks the display.\n\n### In flight: the shadow area\nVery heavy rain absorbs and reflects almost all the energy. The wave does not come out on the other side, or the echo does not come back. This is **attenuation**: behind the cell, the screen turns black.\n\nThis **shadow area** is a gap in information, not a clear sky:\n- the cell may be much **thicker** than the coloured band;\n- a **second cell**, even stronger, may be hidden behind it.\n\nA clue: a red area whose far edge is sharp or hollowed, followed by black, while ground returns were visible at the same distance on either side.\n\nThe rule: never choose a track that passes through the black area behind a strong echo. Go well around it, then look again from another angle.\n\n**Key points**\n- On the ground: danger to people, fuel and equipment.\n- Black behind a red echo = blind radar, possible danger.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.03.04.01",
+        "062.03.03.05.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.04.01, 062.03.03.05.01"
+    },
+    {
+      "concept_id": "ATPL_062_109_C06",
+      "title": "Éviter l’orage, la turbulence et le cisaillement",
+      "title_en": "Avoiding thunderstorms, turbulence and wind shear",
+      "content": "Le radar sert à **éviter** un orage, pas à se glisser entre deux cellules.\n\n### Contourner un cumulonimbus (Cb)\n1. **Décider tôt**, à 40 NM ou plus : la déviation est petite et la clairance facile à obtenir.\n2. **Passer large** : à **20 NM au moins** d’un écho intense en altitude.\n3. **Passer au vent**, c’est-à-dire du côté d’où vient le vent en altitude. La grêle et la turbulence sont emportées sous l’enclume, du côté **sous le vent**.\n4. **Éviter** les échos rouges ou magenta, les couleurs serrées, les formes en crochet, en doigt ou en U, et tout écho qui change vite.\n5. **Ne pas passer dessous**, ni juste au-dessus : le nuage dépasse l’écho.\n\nExemple : cap 360°, vent en altitude du 270°. Le vent vient de la gauche : on contourne par la gauche.\n\n### Détecter la turbulence\nUn radar moderne mesure l’**effet Doppler** : la fréquence de l’écho change quand les gouttes se rapprochent ou s’éloignent. Si, dans une même zone, les gouttes ont des vitesses très différentes, l’air est turbulent.\n\nDeux limites :\n- il faut des **précipitations** : la turbulence en air clair (CAT, clear air turbulence) reste invisible ;\n- la mesure porte moins loin que l’image météo, environ 40 NM sur la plupart des radars.\n\n### Détecter le cisaillement de vent\nLe **cisaillement de vent** (wind shear) est une variation rapide du vent sur une courte distance. Sous une rafale descendante, l’air s’étale au ras du sol : l’avion rencontre d’abord un vent de face, puis un vent arrière.\n\nPrès du sol, au décollage et en approche, le radar compare par effet Doppler la vitesse des gouttes devant l’avion. Des gouttes qui viennent **vers** l’avion, puis, juste derrière, des gouttes qui **s’éloignent** : c’est la signature d’une rafale descendante. Le système alerte **avant** l’entrée dans la zone ; on parle de détection **prédictive**. Là encore, il faut des particules qui réfléchissent l’onde.\n\n**À retenir**\n- 20 NM au moins, du côté au vent, décision dès 40 NM.\n- Turbulence : écart de vitesse entre gouttes, par effet Doppler ; pas de CAT.\n- Cisaillement : vitesses opposées sur une courte distance, alerte prédictive.",
+      "content_en": "The radar is used to **avoid** a thunderstorm, not to slip between two cells.\n\n### Going around a cumulonimbus (Cb)\n1. **Decide early**, at 40 NM or more: the deviation is small and the clearance easy to obtain.\n2. **Keep well clear**: at least **20 NM** from an intense echo at altitude.\n3. **Pass upwind**, that is on the side from which the wind at altitude is blowing. Hail and turbulence are carried under the anvil, on the **downwind** side.\n4. **Avoid** red or magenta echoes, tightly packed colours, hook, finger or U shapes, and any echo that changes quickly.\n5. **Do not pass underneath**, nor just above: the cloud extends beyond the echo.\n\nExample: heading 360°, wind at altitude from 270°. The wind comes from the left: go around to the left.\n\n### Detecting turbulence\nA modern radar measures the **Doppler effect**: the frequency of the echo changes when the drops move closer or further away. If, within one area, the drops have very different speeds, the air is turbulent.\n\nTwo limits:\n- **precipitation** is needed: clear air turbulence (CAT) remains invisible;\n- the measurement does not reach as far as the weather picture, about 40 NM on most radars.\n\n### Detecting wind shear\n**Wind shear** is a rapid change of wind over a short distance. Under a downburst, the air spreads out along the ground: the aircraft first meets a headwind, then a tailwind.\n\nNear the ground, on take-off and approach, the radar uses the Doppler effect to compare the speed of the drops ahead of the aircraft. Drops coming **towards** the aircraft and, just behind them, drops moving **away**: this is the signature of a downburst. The system warns **before** entry into the area; this is called **predictive** detection. Here too, particles that reflect the wave are needed.\n\n**Key points**\n- At least 20 NM, on the upwind side, decision from 40 NM.\n- Turbulence: difference in speed between drops, by Doppler effect; no CAT.\n- Wind shear: opposite speeds over a short distance, predictive warning.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.03.03.06.02",
+        "062.03.03.06.03",
+        "062.03.03.06.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.06.02, 062.03.03.06.03, 062.03.03.06.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_109_C01",
+      "concept_title": "Le radar au sol",
+      "level": 1,
+      "question": "Comment un radar primaire de surveillance détermine-t-il le relèvement et la distance d’un avion ?",
+      "question_en": "How does a primary surveillance radar determine the bearing and distance of an aircraft?",
+      "options": [
+        "Direction de l’antenne pour le relèvement, puissance de l’écho reçu pour la distance",
+        "Direction de l’antenne pour le relèvement, temps d’aller-retour de l’écho pour la distance",
+        "Décalage de fréquence de l’écho pour le relèvement, temps d’aller-retour pour la distance",
+        "Décalage de fréquence de l’écho pour le relèvement, puissance reçue pour la distance"
+      ],
+      "options_en": [
+        "Antenna direction for the bearing, power of the received echo for the distance",
+        "Antenna direction for the bearing, out-and-back time of the echo for the distance",
+        "Frequency shift of the echo for the bearing, out-and-back time for the distance",
+        "Frequency shift of the echo for the bearing, received power for the distance"
+      ],
+      "correct_answer": "Direction de l’antenne pour le relèvement, temps d’aller-retour de l’écho pour la distance",
+      "explanation": "Le faisceau est étroit : la direction de l’antenne quand l’écho revient donne le relèvement. La moitié du temps d’aller-retour, multipliée par la vitesse de la lumière, donne la distance. La puissance reçue dépend aussi de la taille de la cible et ne mesure rien. Le décalage de fréquence renseigne sur la vitesse radiale, pas sur la direction.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The beam is narrow: the direction of the antenna when the echo returns gives the bearing. Half the out-and-back time, multiplied by the speed of light, gives the distance. The received power also depends on the size of the target and measures nothing. The frequency shift tells you about radial speed, not direction.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C01",
+      "concept_title": "Le radar au sol",
+      "level": 2,
+      "question": "Le transpondeur d’un avion léger tombe en panne en vol. L’avion est à portée d’un radar primaire et d’un radar secondaire. Que peut encore obtenir le contrôleur avec ces radars ?",
+      "question_en": "The transponder of a light aircraft fails in flight. The aircraft is within range of a primary radar and a secondary radar. What can the controller still obtain with these radars?",
+      "options": [
+        "Une étiquette avec code et position, sans altitude",
+        "Une étiquette avec code et altitude, sans position actualisée",
+        "Un écho avec relèvement et distance, sans code ni altitude",
+        "Un écho avec relèvement et altitude, sans code ni distance"
+      ],
+      "options_en": [
+        "A label with code and position, without altitude",
+        "A label with code and altitude, without an updated position",
+        "An echo with bearing and distance, without code or altitude",
+        "An echo with bearing and altitude, without code or distance"
+      ],
+      "correct_answer": "Un écho avec relèvement et distance, sans code ni altitude",
+      "explanation": "Le radar secondaire a besoin d’une réponse : sans transpondeur, il ne reçoit plus rien, ni code ni altitude. Le radar primaire reçoit toujours l’écho de la cellule et donne relèvement et distance. L’altitude ne vient pas du radar primaire. Garder le code sans l’altitude correspondrait à une panne de la seule transmission d’altitude.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Secondary radar needs a reply: without a transponder it receives nothing, neither code nor altitude. Primary radar still receives the echo from the airframe and gives bearing and distance. Altitude does not come from primary radar. Keeping the code without the altitude would correspond to a failure of altitude reporting alone.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.02.01.02",
+        "062.03.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.02.01.02, 062.03.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C01",
+      "concept_title": "Le radar au sol",
+      "level": 1,
+      "question": "Sur un écran moderne du contrôle de la circulation aérienne, d’où viennent les positions et les étiquettes affichées ?",
+      "question_en": "On a modern air traffic control display, where do the displayed positions and labels come from?",
+      "options": [
+        "Du radar secondaire, dont l’image brute est projetée sur une carte de l’espace",
+        "Du radar primaire, complété à la main d’après les comptes rendus des pilotes",
+        "De plusieurs capteurs, dont les radars et l’ADS-B, combinés par un calculateur",
+        "Des positions satellitaires des avions, les radars étant réservés aux pannes"
+      ],
+      "options_en": [
+        "From secondary radar, whose raw picture is projected onto an airspace map",
+        "From primary radar, completed by hand using pilots’ position reports",
+        "From several sensors, including radars and ADS-B, combined by a computer",
+        "From the aircraft’s satellite positions, radars being reserved for failures"
+      ],
+      "correct_answer": "De plusieurs capteurs, dont les radars et l’ADS-B, combinés par un calculateur",
+      "explanation": "Les systèmes modernes combinent radars primaires et secondaires, ADS-B et multilatération, puis affichent une position calculée et une étiquette. Limiter l’écran à une seule antenne décrit les systèmes anciens. Les positions satellitaires reçues par ADS-B sont une source parmi d’autres : les radars continuent de fournir des données en temps normal.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Modern systems combine primary and secondary radars, ADS-B and multilateration, then display a computed position and a label. Limiting the screen to a single antenna describes older systems. Satellite positions received through ADS-B are one source among others: radars continue to provide data in normal operation.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.02.02.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 8.1.7 et 8.2.3"
+    },
+    {
+      "concept_id": "ATPL_062_109_C02",
+      "concept_title": "Le radar météorologique de bord : principe",
+      "level": 1,
+      "question": "Quelles sont les deux tâches principales du radar météorologique de bord ?",
+      "question_en": "What are the two main tasks of the airborne weather radar?",
+      "options": [
+        "Détecter le givrage et surveiller le trafic",
+        "Détecter les précipitations et cartographier le sol",
+        "Détecter le givrage et cartographier le sol",
+        "Détecter les précipitations et surveiller le trafic"
+      ],
+      "options_en": [
+        "Detecting icing and monitoring traffic",
+        "Detecting precipitation and mapping the ground",
+        "Detecting icing and mapping the ground",
+        "Detecting precipitation and monitoring traffic"
+      ],
+      "correct_answer": "Détecter les précipitations et cartographier le sol",
+      "explanation": "Le radar de bord situe les zones de précipitations, donc les orages, et peut dessiner le sol en mode MAP. La surveillance du trafic revient à l’anticollision embarquée. Le givrage vient de gouttelettes surfondues très petites, qui donnent peu d’écho : le radar ne le signale pas.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The airborne radar locates areas of precipitation, hence thunderstorms, and can draw the ground in MAP mode. Monitoring traffic is the role of the airborne collision avoidance system. Icing comes from very small supercooled droplets, which give little echo: the radar does not indicate it.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C02",
+      "concept_title": "Le radar météorologique de bord : principe",
+      "level": 2,
+      "question": "Un radar météorologique de bord émet sur 9 375 MHz. Quelle est sa longueur d’onde, et quel hydrométéore lui renvoie l’écho le plus fort ?",
+      "question_en": "An airborne weather radar transmits on 9,375 MHz. What is its wavelength, and which hydrometeor returns the strongest echo?",
+      "options": [
+        "Environ 3 cm ; la grêle mouillée",
+        "Environ 3 cm ; les cristaux de glace",
+        "Environ 30 cm ; la grêle mouillée",
+        "Environ 30 cm ; les cristaux de glace"
+      ],
+      "options_en": [
+        "About 3 cm; wet hail",
+        "About 3 cm; ice crystals",
+        "About 30 cm; wet hail",
+        "About 30 cm; ice crystals"
+      ],
+      "correct_answer": "Environ 3 cm ; la grêle mouillée",
+      "explanation": "300 ÷ 9 375 = 0,032 m, soit environ 3 cm ; trouver 30 cm vient d’une erreur d’un facteur dix. La grêle mouillée, grosse et couverte d’eau, réfléchit le mieux cette onde. Les cristaux de glace la réfléchissent très mal : c’est pourquoi le sommet d’un orage paraît faible à l’écran.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "300 ÷ 9,375 = 0.032 m, or about 3 cm; finding 30 cm comes from a factor-of-ten error. Wet hail, large and coated with water, reflects this wave best. Ice crystals reflect it very poorly: that is why the top of a thunderstorm looks weak on the screen.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C02",
+      "concept_title": "Le radar météorologique de bord : principe",
+      "level": 3,
+      "question": "La stabilisation de l’antenne du radar météorologique de bord tombe en panne : l’antenne suit désormais l’inclinaison de l’avion. Que montre l’écran pendant un virage à gauche incliné à 25° ?",
+      "question_en": "The antenna stabilisation of the airborne weather radar fails: the antenna now follows the bank of the aircraft. What does the screen show during a left turn at 25° of bank?",
+      "options": [
+        "Un balayage trop haut des deux côtés, et des échos de sol devant",
+        "Des échos de sol des deux côtés, et un balayage correct devant",
+        "Des échos de sol à droite, et un balayage trop haut à gauche",
+        "Des échos de sol à gauche, et un balayage trop haut à droite"
+      ],
+      "options_en": [
+        "A sweep that is too high on both sides, and ground returns ahead",
+        "Ground returns on both sides, and a correct sweep ahead",
+        "Ground returns on the right, and a sweep that is too high on the left",
+        "Ground returns on the left, and a sweep that is too high on the right"
+      ],
+      "correct_answer": "Des échos de sol à gauche, et un balayage trop haut à droite",
+      "explanation": "Sans stabilisation, le plan de balayage s’incline avec l’avion. En virage à gauche, l’aile gauche est basse : le faisceau dirigé à gauche frappe le sol, celui dirigé à droite part vers le ciel. Inverser les côtés correspond à un virage à droite. Un effet identique des deux côtés viendrait d’un mauvais réglage du tilt ou de l’assiette, pas de l’inclinaison.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Without stabilisation, the sweep plane tilts with the aircraft. In a left turn, the left wing is low: the beam pointing left hits the ground, the beam pointing right goes towards the sky. Reversing the sides corresponds to a right turn. An identical effect on both sides would come from a wrong tilt setting or from pitch, not from bank.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C02",
+      "concept_title": "Le radar météorologique de bord : principe",
+      "level": 2,
+      "question": "Le faisceau d’un radar météorologique de bord a une largeur de 4°. Avec la règle du 1 pour 60, quelle est sa largeur à 90 NM de l’avion ?",
+      "question_en": "The beam of an airborne weather radar is 4° wide. Using the 1 in 60 rule, how wide is it 90 NM from the aircraft?",
+      "options": [
+        "3 NM",
+        "23 NM",
+        "12 NM",
+        "6 NM"
+      ],
+      "options_en": [
+        "3 NM",
+        "23 NM",
+        "12 NM",
+        "6 NM"
+      ],
+      "correct_answer": "6 NM",
+      "explanation": "Largeur = 90 × 4 ÷ 60 = 6 NM. Deux averses séparées de moins de 6 NM en azimut se confondent donc à cette distance. Utiliser la demi-largeur de 2° donne 3 NM, compter 4° de chaque côté de l’axe donne 12 NM, et diviser simplement 90 par 4 donne 23 NM.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Width = 90 × 4 ÷ 60 = 6 NM. Two showers less than 6 NM apart in azimuth therefore merge at this distance. Using the half-width of 2° gives 3 NM, counting 4° on each side of the axis gives 12 NM, and simply dividing 90 by 4 gives 23 NM.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "90*4/60",
+        "value": 6,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_109_C03",
+      "concept_title": "Commandes, couleurs et repères de l’écran",
+      "level": 2,
+      "question": "Un équipage veut d’abord reconnaître une côte avec le radar de bord, puis savoir si une averse située à 30 NM est turbulente. Quels modes choisit-il, dans cet ordre ?",
+      "question_en": "A crew first wants to recognise a coastline with the airborne radar, then find out whether a shower 30 NM away is turbulent. Which modes do they select, in this order?",
+      "options": [
+        "MAP, puis WX",
+        "MAP, puis WX+T",
+        "WX+T, puis MAP",
+        "WX, puis WX+T"
+      ],
+      "options_en": [
+        "MAP, then WX",
+        "MAP, then WX+T",
+        "WX+T, then MAP",
+        "WX, then WX+T"
+      ],
+      "correct_answer": "MAP, puis WX+T",
+      "explanation": "MAP est le mode de cartographie du sol. WX+T ajoute à l’image des précipitations les zones de turbulence qu’elles contiennent. WX seul montre l’intensité de la pluie, sans information directe sur la turbulence. À 30 NM, l’averse est dans la portée habituelle de la fonction turbulence, environ 40 NM.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "MAP is the ground-mapping mode. WX+T adds to the precipitation picture the areas of turbulence it contains. WX alone shows the intensity of the rain, without direct information on turbulence. At 30 NM, the shower is within the usual range of the turbulence function, about 40 NM.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C03",
+      "concept_title": "Commandes, couleurs et repères de l’écran",
+      "level": 1,
+      "question": "En mode WX, quel est l’ordre des couleurs d’un radar météorologique de bord, de l’intensité la plus faible à la plus forte ?",
+      "question_en": "In WX mode, what is the order of colours on an airborne weather radar, from the lowest to the highest intensity?",
+      "options": [
+        "Vert, jaune, magenta, rouge",
+        "Jaune, vert, rouge, magenta",
+        "Jaune, vert, magenta, rouge",
+        "Vert, jaune, rouge, magenta"
+      ],
+      "options_en": [
+        "Green, yellow, magenta, red",
+        "Yellow, green, red, magenta",
+        "Yellow, green, magenta, red",
+        "Green, yellow, red, magenta"
+      ],
+      "correct_answer": "Vert, jaune, rouge, magenta",
+      "explanation": "L’intensité croît du vert au jaune, puis au rouge, puis au magenta. L’erreur classique est de placer le rouge au sommet de l’échelle, comme pour une alarme : le magenta est au-delà. Le noir signifie qu’aucun écho n’est reçu, ce qui ne garantit pas l’absence de danger.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Intensity increases from green to yellow, then red, then magenta. The classic mistake is to put red at the top of the scale, as for a warning: magenta is beyond it. Black means that no echo is received, which does not guarantee the absence of danger.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.02.02",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C03",
+      "concept_title": "Commandes, couleurs et repères de l’écran",
+      "level": 2,
+      "question": "L’écran présenté en annexe est gradué en caps magnétiques. Le symbole CB marque le centre d’un orage. Quels sont son gisement et sa distance ?\n\n![Annexe : écran radar en arc, avec le symbole d’un orage](/illustrations/quiz-pro-062-109-f1.svg)",
+      "question_en": "The display shown in the appendix is graduated in magnetic headings. The symbol CB marks the centre of a thunderstorm. What are its relative bearing and distance?\n\n![Appendix: arc-type radar display with a thunderstorm symbol](/illustrations/en/quiz-pro-062-109-f1.svg)",
+      "options": [
+        "20° à droite, environ 65 NM",
+        "30° à gauche, environ 32 NM",
+        "30° à gauche, environ 65 NM",
+        "20° à droite, environ 32 NM"
+      ],
+      "options_en": [
+        "20° to the right, about 65 NM",
+        "30° to the left, about 32 NM",
+        "30° to the left, about 65 NM",
+        "20° to the right, about 32 NM"
+      ],
+      "correct_answer": "30° à gauche, environ 65 NM",
+      "explanation": "Le cap est 050° et l’orage est aligné avec la graduation 020° : il est à 50 − 20 = 30° à gauche. L’arc intérieur vaut 40 NM et le bord 80 NM ; le symbole est un peu au-delà de la moitié de l’intervalle, donc vers 65 NM. Lire 020° comme un gisement place l’orage à droite. Trouver 32 NM revient à prendre le bord de l’écran pour 40 NM.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The heading is 050° and the storm is in line with the 020° graduation: it is 50 − 20 = 30° to the left. The inner arc is worth 40 NM and the edge 80 NM; the symbol is slightly beyond the middle of the interval, hence at about 65 NM. Reading 020° as a relative bearing puts the storm on the right. Finding 32 NM means taking the edge of the screen for 40 NM.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C03",
+      "concept_title": "Commandes, couleurs et repères de l’écran",
+      "level": 2,
+      "question": "À basse altitude, en air très humide, l’écran du radar de bord montre une grande zone rouge uniforme. L’équipage réduit lentement le gain. Que représente la dernière zone encore rouge ?",
+      "question_en": "At low altitude, in very humid air, the airborne radar screen shows a large uniform red area. The crew slowly reduces the gain. What does the last area still red represent?",
+      "options": [
+        "Un écho de sol, que le réglage du gain ne peut pas modifier",
+        "Une zone de pluie faible, que l’air humide fait paraître forte",
+        "La partie la plus active de l’averse, à éviter en priorité",
+        "La partie la plus proche de l’avion, à contourner en premier"
+      ],
+      "options_en": [
+        "A ground return, which the gain setting cannot change",
+        "An area of light rain, which the humid air makes look heavy",
+        "The most active part of the shower, to be avoided first",
+        "The part closest to the aircraft, to be passed around first"
+      ],
+      "correct_answer": "La partie la plus active de l’averse, à éviter en priorité",
+      "explanation": "Réduire le gain affaiblit tous les échos : le rouge passe au jaune, puis au vert. Ce qui reste rouge le plus longtemps renvoie l’écho le plus fort, donc correspond au cœur de la cellule. La distance n’est pas le critère. Une pluie faible perd sa couleur la première, et les échos de sol varient eux aussi avec le gain. On revient ensuite en AUTO.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Reducing the gain weakens all echoes: red turns to yellow, then green. What stays red longest returns the strongest echo, and so corresponds to the core of the cell. Distance is not the criterion. Light rain loses its colour first, and ground returns also vary with gain. The gain is then returned to AUTO.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.02.01",
+        "062.03.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.02.01, 062.03.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "concept_title": "Tilt, distance affichée et mode MAP",
+      "level": 3,
+      "question": "Un avion vole au FL 310. Son radar a un faisceau de 3° de largeur. Un écho d’orage situé à 40 NM disparaît de l’écran quand le tilt atteint +3°. Avec 1° pour 100 ft par NM, le sommet de l’écho est proche de :",
+      "question_en": "An aircraft is flying at FL 310. Its radar has a beam 3° wide. A thunderstorm echo at 40 NM disappears from the screen when the tilt reaches +3°. Using 1° for 100 ft per NM, the top of the echo is close to:",
+      "options": [
+        "49 000 ft",
+        "31 000 ft",
+        "43 000 ft",
+        "37 000 ft"
+      ],
+      "options_en": [
+        "49,000 ft",
+        "31,000 ft",
+        "43,000 ft",
+        "37,000 ft"
+      ],
+      "correct_answer": "37 000 ft",
+      "explanation": "Au moment où l’écho disparaît, c’est le bas du faisceau qui rase son sommet : 3 − 1,5 = 1,5° au-dessus de l’horizon. À 40 NM, 1,5 × 100 × 40 = 6 000 ft, donc 31 000 + 6 000 = 37 000 ft. Utiliser l’axe du faisceau donne 43 000 ft, ajouter la demi-largeur donne 49 000 ft, et retrancher la largeur entière ramène à 31 000 ft.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "When the echo disappears, it is the bottom of the beam that grazes its top: 3 − 1.5 = 1.5° above the horizon. At 40 NM, 1.5 × 100 × 40 = 6,000 ft, hence 31,000 + 6,000 = 37,000 ft. Using the beam axis gives 43,000 ft, adding the half-width gives 49,000 ft, and subtracting the full width brings you back to 31,000 ft.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.05.02",
+        "062.03.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.05.02, 062.03.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "31000+(3-3/2)*100*40",
+        "value": 37000,
+        "tol": 100
+      }
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "concept_title": "Tilt, distance affichée et mode MAP",
+      "level": 3,
+      "question": "L’annexe montre, vu de côté, le faisceau du radar d’un avion au FL 350. Les points P, Q, R et S sont les parties très pluvieuses de quatre orages, dans l’axe de l’avion. Lesquelles apparaissent à l’écran avec ce tilt ?\n\n![Annexe : vue de côté du faisceau radar et de quatre points P, Q, R et S](/illustrations/quiz-pro-062-109-f2.svg)",
+      "question_en": "The appendix shows, seen from the side, the radar beam of an aircraft at FL 350. Points P, Q, R and S are the very rainy parts of four thunderstorms, on the aircraft’s axis. Which ones appear on the screen with this tilt?\n\n![Appendix: side view of the radar beam and four points P, Q, R and S](/illustrations/en/quiz-pro-062-109-f2.svg)",
+      "options": [
+        "P et Q",
+        "R et S",
+        "Q et R",
+        "P et S"
+      ],
+      "options_en": [
+        "P and Q",
+        "R and S",
+        "Q and R",
+        "P and S"
+      ],
+      "correct_answer": "Q et R",
+      "explanation": "Le radar n’affiche que ce que le faisceau coupe. À 60 NM, le faisceau s’étend de 20 000 à 38 000 ft : Q, à 25 000 ft, y est. À 90 NM, il s’étend de 12 500 à 39 500 ft : R, à 22 500 ft, y est aussi. P, à 40 NM, est sous le bord bas, à 25 000 ft ; S, à 30 NM, est au-dessus du bord haut. Ces deux orages existent sans être affichés.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The radar displays only what the beam cuts. At 60 NM, the beam extends from 20,000 to 38,000 ft: Q, at 25,000 ft, is inside. At 90 NM, it extends from 12,500 to 39,500 ft: R, at 22,500 ft, is also inside. P, at 40 NM, is below the lower edge, which is at 25,000 ft; S, at 30 NM, is above the upper edge. Those two storms exist without being displayed.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.03.01",
+        "062.03.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.03.01, 062.03.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "concept_title": "Tilt, distance affichée et mode MAP",
+      "level": 2,
+      "question": "En croisière au FL 360, un orage mûr se trouve droit devant, mais l’écran du radar n’affiche qu’une faible tache verte. Le tilt est réglé trop haut. Pourquoi l’écho est-il si faible ?",
+      "question_en": "In cruise at FL 360, a mature thunderstorm is straight ahead, but the radar screen shows only a faint green patch. The tilt is set too high. Why is the echo so weak?",
+      "options": [
+        "Le faisceau traverse la grêle mouillée, qui réfléchit mal l’onde",
+        "Le faisceau ne touche que le sommet glacé, qui réfléchit mal l’onde",
+        "Le faisceau ne touche que la base pluvieuse, qui absorbe toute l’onde",
+        "Le faisceau touche le sol, dont l’écho recouvre celui de l’orage"
+      ],
+      "options_en": [
+        "The beam passes through wet hail, which reflects the wave poorly",
+        "The beam touches only the icy top, which reflects the wave poorly",
+        "The beam touches only the rainy base, which absorbs the whole wave",
+        "The beam touches the ground, whose echo covers that of the storm"
+      ],
+      "correct_answer": "Le faisceau ne touche que le sommet glacé, qui réfléchit mal l’onde",
+      "explanation": "Trop haut, le faisceau passe au-dessus de la partie humide et ne rencontre que des cristaux de glace, très peu réfléchissants. Il faut abaisser le tilt. La base pluvieuse et la grêle mouillée donnent au contraire les échos les plus forts. Des échos de sol gênants apparaissent avec un tilt trop bas.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "When too high, the beam passes above the wet part and meets only ice crystals, which reflect very little. The tilt must be lowered. The rainy base and wet hail, on the contrary, give the strongest echoes. Troublesome ground returns appear when the tilt is too low.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.05.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.05.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "concept_title": "Tilt, distance affichée et mode MAP",
+      "level": 2,
+      "question": "Un avion monte de 5 000 ft au FL 350 avec un radar à tilt manuel. L’équipage veut continuer à détecter les orages situés devant lui. Comment doit-il faire évoluer le tilt pendant la montée ?",
+      "question_en": "An aircraft climbs from 5,000 ft to FL 350 with a manual-tilt radar. The crew wants to keep detecting the thunderstorms ahead. How should they change the tilt during the climb?",
+      "options": [
+        "Le laisser inchangé, car l’antenne est stabilisée par rapport à l’horizon",
+        "L’abaisser, pour que le faisceau atteigne encore la partie humide des orages",
+        "Le relever, pour que le faisceau atteigne le sommet des orages les plus hauts",
+        "Le relever, pour que les échos de sol disparaissent entièrement de l’écran"
+      ],
+      "options_en": [
+        "Leave it unchanged, because the antenna is stabilised to the horizon",
+        "Lower it, so that the beam still reaches the wet part of the storms",
+        "Raise it, so that the beam reaches the top of the highest storms",
+        "Raise it, so that ground returns disappear entirely from the screen"
+      ],
+      "correct_answer": "L’abaisser, pour que le faisceau atteigne encore la partie humide des orages",
+      "explanation": "La partie réfléchissante d’un orage reste dans les couches basses et moyennes : plus l’avion est haut, plus il faut viser vers le bas. En croisière, quelques échos de sol au bord supérieur de l’écran sont un bon repère. Relever le tilt mène au sommet glacé, peu visible. La stabilisation corrige l’assiette et l’inclinaison, pas l’altitude.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The reflective part of a storm stays in the lower and middle layers: the higher the aircraft, the further down you must aim. In cruise, a few ground returns at the top edge of the screen are a good guide. Raising the tilt leads to the icy top, which is hardly visible. Stabilisation corrects for pitch and bank, not for altitude.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.05.02",
+        "062.03.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.05.02, 062.03.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C04",
+      "concept_title": "Tilt, distance affichée et mode MAP",
+      "level": 2,
+      "question": "En mode MAP, un avion approche d’une côte par temps calme, mer lisse. Comment la mer apparaît-elle par rapport à la terre, et pourquoi ?",
+      "question_en": "In MAP mode, an aircraft approaches a coastline in calm weather, with a smooth sea. How does the sea appear compared with the land, and why?",
+      "options": [
+        "Plus sombre, car elle renvoie l’onde vers l’avant, loin de l’avion",
+        "Plus sombre, car elle laisse l’onde pénétrer jusqu’au fond",
+        "Plus claire, car l’eau est le meilleur réflecteur à 3 cm",
+        "Plus claire, car elle renvoie l’onde droit vers l’avion"
+      ],
+      "options_en": [
+        "Darker, because it sends the wave forwards, away from the aircraft",
+        "Darker, because it lets the wave penetrate down to the seabed",
+        "Brighter, because water is the best reflector at 3 cm",
+        "Brighter, because it sends the wave straight back to the aircraft"
+      ],
+      "correct_answer": "Plus sombre, car elle renvoie l’onde vers l’avant, loin de l’avion",
+      "explanation": "Une surface lisse agit comme un miroir : l’onde arrive en biais et repart vers l’avant. Peu d’énergie revient, la mer est sombre et la côte se dessine nettement. L’eau réfléchit bien l’onde, ce qui rend la pluie visible, mais ici elle la réfléchit dans la mauvaise direction. L’onde ne pénètre pas en profondeur.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "A smooth surface acts like a mirror: the wave arrives at an angle and leaves forwards. Little energy returns, the sea is dark and the coastline stands out clearly. Water does reflect the wave well, which makes rain visible, but here it reflects it in the wrong direction. The wave does not penetrate deeply.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.06.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.06.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C05",
+      "concept_title": "Deux pièges : le sol et la zone d’ombre",
+      "level": 1,
+      "question": "Pourquoi le radar météorologique de bord ne doit-il pas émettre au parking pendant l’avitaillement d’un avion voisin ?",
+      "question_en": "Why must the airborne weather radar not transmit on the stand while a neighbouring aircraft is being refuelled?",
+      "options": [
+        "Il peut blesser des personnes et enflammer des vapeurs de carburant",
+        "Il peut fausser les jaugeurs et enflammer les pneus de l’avion voisin",
+        "Il peut décharger les batteries et blesser des personnes à l’arrière",
+        "Il peut brouiller les radars du sol et dérégler les pompes à carburant"
+      ],
+      "options_en": [
+        "It can injure people and ignite fuel vapour",
+        "It can disturb the fuel gauges and ignite the tyres of the other aircraft",
+        "It can drain the batteries and injure people behind",
+        "It can jam ground radars and upset the fuel pumps"
+      ],
+      "correct_answer": "Il peut blesser des personnes et enflammer des vapeurs de carburant",
+      "explanation": "Près de l’antenne, l’énergie du faisceau échauffe les tissus, surtout les yeux, et peut enflammer des vapeurs de carburant. Elle peut aussi revenir d’un hangar et endommager le récepteur. Le faisceau part vers l’avant : le danger n’est pas à l’arrière. Les autres effets cités ne sont pas la raison de cette interdiction.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Close to the antenna, the energy of the beam heats body tissue, especially the eyes, and can ignite fuel vapour. It can also bounce back from a hangar and damage the receiver. The beam goes forwards: the danger is not behind. The other effects quoted are not the reason for this prohibition.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C05",
+      "concept_title": "Deux pièges : le sol et la zone d’ombre",
+      "level": 2,
+      "question": "L’écran du radar de bord montre à 50 NM une bande rouge très intense. Juste derrière, l’écran est noir, alors que des échos de sol apparaissent à la même distance de chaque côté. Quelle interprétation retenir ?",
+      "question_en": "The airborne radar screen shows a very intense red band at 50 NM. Just behind it, the screen is black, while ground returns appear at the same distance on either side. Which interpretation should be adopted?",
+      "options": [
+        "La pluie absorbe l’onde : d’autres cellules peuvent se cacher derrière",
+        "La pluie absorbe l’onde : la cellule est mince et l’arrière est dégagé",
+        "L’air est sec derrière la bande : la zone noire offre un bon passage",
+        "L’onde passe au-dessus du sol : il suffit de relever le tilt pour voir"
+      ],
+      "options_en": [
+        "The rain absorbs the wave: other cells may be hidden behind",
+        "The rain absorbs the wave: the cell is thin and the area behind is clear",
+        "The air is dry behind the band: the black area offers a good passage",
+        "The wave passes above the ground: raising the tilt is enough to see"
+      ],
+      "correct_answer": "La pluie absorbe l’onde : d’autres cellules peuvent se cacher derrière",
+      "explanation": "Les échos de sol visibles sur les côtés mais absents derrière la bande prouvent que l’onde ne traverse pas : c’est une zone d’ombre. La cellule peut être bien plus épaisse que la bande rouge, et une autre peut se trouver derrière. Prendre le noir pour un ciel dégagé est l’erreur la plus dangereuse. Relever le tilt n’aiderait pas l’onde à traverser la pluie.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "Ground returns visible on the sides but absent behind the band prove that the wave does not get through: this is a shadow area. The cell may be much thicker than the red band, and another may be behind it. Taking black for clear sky is the most dangerous mistake. Raising the tilt would not help the wave get through the rain.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.05.01",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_109_C06",
+      "concept_title": "Éviter l’orage, la turbulence et le cisaillement",
+      "level": 2,
+      "question": "Un avion vole au FL 350, cap 090°, avec un vent du 180° pour 60 kt. Un Cb isolé donne un écho rouge intense droit devant, à 80 NM. Quel contournement est le plus sûr ?",
+      "question_en": "An aircraft is flying at FL 350, heading 090°, with a wind from 180° at 60 kt. An isolated Cb gives an intense red echo straight ahead at 80 NM. Which way round is the safest?",
+      "options": [
+        "Par la droite, à 20 NM au moins de l’écho",
+        "Par la gauche, à 20 NM au moins de l’écho",
+        "Par la gauche, à 5 NM au moins de l’écho",
+        "Par la droite, à 5 NM au moins de l’écho"
+      ],
+      "options_en": [
+        "To the right, at least 20 NM from the echo",
+        "To the left, at least 20 NM from the echo",
+        "To the left, at least 5 NM from the echo",
+        "To the right, at least 5 NM from the echo"
+      ],
+      "correct_answer": "Par la droite, à 20 NM au moins de l’écho",
+      "explanation": "Le vent vient du sud, donc de la droite pour un avion au cap 090° : passer à droite, c’est passer au vent. Du côté sous le vent, à gauche, la grêle et la turbulence sont emportées sous l’enclume. En altitude, on garde au moins 20 NM avec un écho intense ; 5 NM laisserait l’avion dans la zone de turbulence et de grêle.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The wind comes from the south, hence from the right for an aircraft heading 090°: passing to the right means passing upwind. On the downwind side, to the left, hail and turbulence are carried under the anvil. At altitude, keep at least 20 NM from an intense echo; 5 NM would leave the aircraft in the area of turbulence and hail.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.06.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.06.02",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "regulatory_reference": "Instrument Flying Handbook, p. 10-23"
+    },
+    {
+      "concept_id": "ATPL_062_109_C06",
+      "concept_title": "Éviter l’orage, la turbulence et le cisaillement",
+      "level": 3,
+      "question": "Un radar météorologique de bord moderne utilise l’effet Doppler. On considère les affirmations suivantes :\n\n1. La turbulence se détecte par l’écart de vitesse entre gouttes d’une même zone.\n2. La turbulence en air clair se détecte jusqu’à 40 NM environ.\n3. Le cisaillement se détecte par des vitesses de gouttes opposées sur une courte distance.\n4. Le cisaillement se détecte par la couleur rouge des échos proches du sol.\n\nLesquelles sont exactes ?",
+      "question_en": "A modern airborne weather radar uses the Doppler effect. Consider the following statements:\n\n1. Turbulence is detected by the difference in speed between drops in the same area.\n2. Clear air turbulence is detected out to about 40 NM.\n3. Wind shear is detected by opposite drop speeds over a short distance.\n4. Wind shear is detected by the red colour of echoes near the ground.\n\nWhich ones are correct?",
+      "options": [
+        "1 et 4",
+        "2 et 4",
+        "2 et 3",
+        "1 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 4",
+        "2 and 3",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le radar mesure la vitesse des gouttes. Des vitesses très différentes dans une même zone révèlent la turbulence ; des gouttes qui approchent puis, juste derrière, des gouttes qui s’éloignent révèlent un cisaillement. Sans précipitations, il n’y a pas d’écho à mesurer : la turbulence en air clair reste invisible. La couleur rouge indique l’intensité de la pluie, pas le vent.\n\n![Avion en croisière dont le faisceau radar est dirigé vers un cumulonimbus, avec une partie humide et un sommet glacé.](/illustrations/pro-062-109.svg)",
+      "explanation_en": "The radar measures the speed of the drops. Very different speeds in the same area reveal turbulence; approaching drops and, just behind them, receding drops reveal wind shear. Without precipitation there is no echo to measure: clear air turbulence remains invisible. The red colour indicates the intensity of the rain, not the wind.\n\n![Aircraft in cruise with its radar beam pointed at a cumulonimbus, with a wet part and an icy top.](/illustrations/en/pro-062-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.03.03.06.03",
+        "062.03.03.06.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.03.03.06.03, 062.03.03.06.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-109-f1.svg",
+      "alt": "Annexe : écran radar en arc, avec le symbole d’un orage",
+      "alt_en": "Appendix: arc-type radar display with a thunderstorm symbol",
+      "kind": "nd",
+      "params": {
+        "mode": "ARC",
+        "hdg": 50,
+        "range_nm": 80,
+        "wpts": [
+          {
+            "name": "CB",
+            "brg": 20,
+            "dist": 65
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-109-f2.svg",
+      "alt": "Annexe : vue de côté du faisceau radar et de quatre points P, Q, R et S",
+      "alt_en": "Appendix: side view of the radar beam and four points P, Q, R and S",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance devant l’avion (NM)",
+          "label_en": "Distance ahead of the aeroplane (NM)",
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "y": {
+          "label": "Altitude (ft)",
+          "label_en": "Altitude (ft)",
+          "min": 0,
+          "max": 50000,
+          "step": 5000
+        },
+        "curves": [
+          {
+            "label": "Bord haut du faisceau",
+            "label_en": "Upper beam edge",
+            "pts": [
+              [
+                0,
+                35000
+              ],
+              [
+                10,
+                35500
+              ],
+              [
+                20,
+                36000
+              ],
+              [
+                30,
+                36500
+              ],
+              [
+                40,
+                37000
+              ],
+              [
+                50,
+                37500
+              ],
+              [
+                60,
+                38000
+              ],
+              [
+                70,
+                38500
+              ],
+              [
+                80,
+                39000
+              ],
+              [
+                90,
+                39500
+              ],
+              [
+                100,
+                40000
+              ]
+            ]
+          },
+          {
+            "label": "Bord bas du faisceau",
+            "label_en": "Lower beam edge",
+            "pts": [
+              [
+                0,
+                35000
+              ],
+              [
+                10,
+                32500
+              ],
+              [
+                20,
+                30000
+              ],
+              [
+                30,
+                27500
+              ],
+              [
+                40,
+                25000
+              ],
+              [
+                50,
+                22500
+              ],
+              [
+                60,
+                20000
+              ],
+              [
+                70,
+                17500
+              ],
+              [
+                80,
+                15000
+              ],
+              [
+                90,
+                12500
+              ],
+              [
+                100,
+                10000
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            40,
+            15000
+          ],
+          "Q": [
+            60,
+            25000
+          ],
+          "R": [
+            90,
+            22500
+          ],
+          "S": [
+            30,
+            42500
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1066 @@
+{
+  "metadata": {
+    "module_id": "ATPL_090_107",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "communications",
+    "chapter_title": "Météo à la radio et code Morse",
+    "chapter_title_en": "Weather by radio and Morse code",
+    "learning_objective": "Lire un bulletin d’aérodrome et ses unités, choisir et décoder ATIS, D-ATIS et VOLMET, transmettre ses observations et identifier une aide radio en Morse.",
+    "learning_objective_en": "Read an aerodrome report and its units, choose and decode ATIS, D-ATIS and VOLMET, report your observations and identify a radio aid in Morse.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "090",
+    "teaching_order": 7,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 090",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Annexe 11 : services de la circulation aérienne",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-090-107.svg",
+      "alt": "Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.",
+      "alt_en": "Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.",
+      "title": "Trois sources de météo en vol",
+      "title_en": "Three sources of weather in flight",
+      "subtitle": "Quelle source, à quel moment du vol",
+      "subtitle_en": "Which source, at which point of the flight"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "title": "Le bulletin de l’aérodrome, élément par élément",
+      "title_en": "The aerodrome report, item by item",
+      "content": "![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)\n\nAvant l’approche, chaque chiffre du bulletin sert à une décision : piste, minimums, calage.\n\n### Les éléments et leurs unités\n\n| Élément | Unité |\n|---|---|\n| Vent : direction puis vitesse | degrés, nœuds (kt) |\n| Visibilité | mètres, ou kilomètres (km) |\n| **RVR** (portée visuelle de piste) | mètres |\n| Temps présent | en mots : pluie, brume… |\n| Nuages : quantité, base | octas, pieds (ft) **au-dessus de l’aérodrome** |\n| Température, point de rosée | degrés Celsius |\n| QNH, QFE | hectopascals (hPa) |\n\n- **Vent** : la direction est celle d’où il **vient**. Elle est **vraie** dans le METAR et **magnétique** quand l’ATC ou l’ATIS la donne, pour se comparer à la piste. Exemple : METAR 180°, déclinaison 6° E, la tour annonce 174°, soit environ 170°.\n- **Variations** : les rafales sont données si elles dépassent le vent moyen de 10 kt ou plus. Les deux directions extrêmes le sont si l’écart atteint 60°.\n- **Nuages** : **FEW** 1 à 2 octas, **SCATTERED** 3 à 4, **BROKEN** 5 à 7, **OVERCAST** 8. Seuls les types **CB** (cumulonimbus) et **TCU** (cumulus bourgeonnant) sont nommés. Le **plafond** est la plus basse couche BROKEN ou OVERCAST.\n- **QNH** : l’altimètre lit l’altitude. **QFE** : il lit la hauteur au-dessus de l’aérodrome.\n\n### CAVOK\n**CAVOK** (cloud and visibility OK), prononcé CAV-O-KAY, remplace la visibilité, le temps présent et les nuages. Trois conditions **ensemble** :\n\n- visibilité de **10 km ou plus** ;\n- aucun nuage sous **5 000 ft**, ou sous l’altitude minimale de secteur la plus élevée si elle est **supérieure**, et ni CB ni TCU, quelle que soit leur base ;\n- aucun temps significatif.\n\nCAVOK ne veut donc pas dire ciel clair.\n\n### Les renseignements supplémentaires\nIls suivent le temps : piste en service, avertissement de **cisaillement du vent**, travaux, obstacles, longueur ou largeur réduite, état de la piste. **RUNWAY SURFACE CONDITION CODE** 5, 3, 2 donne un code par **tiers de piste**, dans le sens d’utilisation : 5 pour le premier tiers. Le code va de **6** (sec) à **0** (le plus mauvais). La profondeur du dépôt est en millimètres.\n\n**À retenir**\n\n- Vent de la tour : magnétique. Vent du METAR : vrai.\n- Base des nuages au-dessus de l’aérodrome.\n- CAVOK : 10 km, 5 000 ft ou secteur, pas de CB.",
+      "content_en": "![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)\n\nBefore the approach, each figure in the report serves a decision: runway, minima, setting.\n\n### The items and their units\n\n| Item | Unit |\n|---|---|\n| Wind: direction then speed | degrees, knots (kt) |\n| Visibility | metres, or kilometres (km) |\n| **RVR** (runway visual range) | metres |\n| Present weather | in words: rain, mist… |\n| Cloud: amount, base | oktas, feet (ft) **above the aerodrome** |\n| Temperature, dew point | degrees Celsius |\n| QNH, QFE | hectopascals (hPa) |\n\n- **Wind**: the direction is that from which it **blows**. It is **true** in the METAR and **magnetic** when given by ATC or the ATIS, for comparison with the runway. Example: METAR 180°, variation 6° E, the tower gives 174°, about 170°.\n- **Variations**: gusts are given if they exceed the mean wind by 10 kt or more. The two extreme directions are given if the difference reaches 60°.\n- **Cloud**: **FEW** 1 to 2 oktas, **SCATTERED** 3 to 4, **BROKEN** 5 to 7, **OVERCAST** 8. Only the types **CB** (cumulonimbus) and **TCU** (towering cumulus) are named. The **ceiling** is the lowest BROKEN or OVERCAST layer.\n- **QNH**: the altimeter reads altitude. **QFE**: it reads height above the aerodrome.\n\n### CAVOK\n**CAVOK** (cloud and visibility OK), pronounced CAV-O-KAY, replaces visibility, present weather and cloud. Three conditions **together**:\n\n- visibility of **10 km or more**;\n- no cloud below **5,000 ft**, or below the highest minimum sector altitude if that is **higher**, and neither CB nor TCU, whatever their base;\n- no significant weather.\n\nCAVOK therefore does not mean clear sky.\n\n### Supplementary information\nIt follows the weather: runway in use, **wind shear** warning, work in progress, obstructions, reduced length or width, runway condition. **RUNWAY SURFACE CONDITION CODE** 5, 3, 2 gives one code per **runway third**, in the direction of use: 5 for the first third. The code runs from **6** (dry) to **0** (worst). The depth of the deposit is in millimetres.\n\n**Key points**\n\n- Tower wind: magnetic. METAR wind: true.\n- Cloud base above the aerodrome.\n- CAVOK: 10 km, 5,000 ft or sector, no CB.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01"
+    },
+    {
+      "concept_id": "ATPL_090_107_C02",
+      "title": "ATIS, D-ATIS et VOLMET",
+      "title_en": "ATIS, D-ATIS and VOLMET",
+      "content": "Choisir la bonne source évite d’occuper le contrôleur pour une information déjà diffusée.\n\n### Trois sigles\n- **ATIS** (automatic terminal information service, service automatique d’information de région terminale) : message enregistré, répété en continu, sur **un aérodrome**.\n- **D-ATIS** (data link ATIS) : la même information reçue par **liaison de données**, sous forme de texte affiché ou imprimé.\n- **VOLMET** : renseignements météorologiques pour les aéronefs **en vol**, sur **plusieurs aérodromes** à la suite.\n\n### Quand s’en servir\n\n| Source | Situation normale | Contenu |\n|---|---|---|\n| **ATIS** | Avant le roulage, avant la descente ou l’approche | Météo **et** exploitation : piste, approche, niveau de transition |\n| **D-ATIS** | Les mêmes moments, mais aussi loin de l’aérodrome, hors de portée VHF de l’ATIS | Le même |\n| **VOLMET** | **En croisière**, pour suivre destination et dégagements | Météo seule |\n\nLe VOLMET VHF diffuse en continu des **METAR** et des **SPECI** avec leur **tendance**. En HF, portée longue, il suit un horaire et peut ajouter des **TAF** et des **SIGMET**. Il n’annonce ni piste en service ni type d’approche. Tous les pays ne l’assurent pas : l’AIP français, par exemple, indique que le service n’est pas fourni.\n\nExemple : à 400 NM de l’arrivée, l’équipage compare trois dégagements au VOLMET. Avant la descente, il prend l’ATIS de sa destination.\n\n**À retenir**\n\n- ATIS : un aérodrome, météo et exploitation.\n- VOLMET : plusieurs aérodromes, météo seule.\n- Le D de D-ATIS : data link.",
+      "content_en": "Choosing the right source avoids occupying the controller for information already broadcast.\n\n### Three acronyms\n- **ATIS** (automatic terminal information service): a recorded message, continuously repeated, about **one aerodrome**.\n- **D-ATIS** (data link ATIS): the same information received by **data link**, as text displayed or printed.\n- **VOLMET**: meteorological information for aircraft **in flight**, about **several aerodromes** in turn.\n\n### When to use them\n\n| Source | Normal situation | Contents |\n|---|---|---|\n| **ATIS** | Before taxi, before descent or approach | Weather **and** operations: runway, approach, transition level |\n| **D-ATIS** | The same moments, but also far from the aerodrome, beyond the VHF range of the ATIS | The same |\n| **VOLMET** | **In the cruise**, to follow destination and alternates | Weather only |\n\nVHF VOLMET continuously broadcasts **METAR** and **SPECI** with their **trend**. On HF, with long range, it follows a schedule and may add **TAF** and **SIGMET**. It gives neither runway in use nor type of approach. Not all countries provide it: the French AIP, for example, states that the service is not provided.\n\nExample: 400 NM from arrival, the crew compares three alternates on VOLMET. Before descent, it takes the ATIS of its destination.\n\n**Key points**\n\n- ATIS: one aerodrome, weather and operations.\n- VOLMET: several aerodromes, weather only.\n- The D in D-ATIS: data link.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.03.01.02.01",
+        "090.03.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.01, 090.03.01.02.02"
+    },
+    {
+      "concept_id": "ATPL_090_107_C03",
+      "title": "Décoder un ATIS et un D-ATIS",
+      "title_en": "Decoding an ATIS and a D-ATIS",
+      "content": "Un ATIS noté dans l’ordre se décode en une seule écoute.\n\n### L’ordre du message\n- aérodrome, puis arrivée ou départ ;\n- pour le D-ATIS, le **type de contrat** ;\n- **lettre** d’identification et heure d’observation ;\n- approche prévue, piste, état de la piste, attente ;\n- **niveau de transition** ;\n- vent, visibilité, RVR, temps présent, nuages, température, point de rosée, calage ;\n- phénomènes, tendance, consignes.\n\nLe **contrat** est la forme de la demande D-ATIS : une fois, ou avec envoi automatique de chaque mise à jour. Une émission vocale n’en a pas besoin.\n\n### Exemple vocal décodé\n« INFORMATION HOTEL, TIME 0720, RNP APPROACH RUNWAY 31, TRANSITION LEVEL 60, WIND 290 DEGREES 12 KNOTS, VISIBILITY 6 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 800 FEET, OVERCAST 2 000 FEET, TEMPERATURE 7, DEW POINT 5, QNH 998 »\n\nObservation de 0720 UTC, approche RNP piste 31, vent magnétique du 290° pour 12 kt, 6 km sous pluie faible. Plafond : **2 000 ft**, car SCATTERED ne compte pas.\n\n### Exemple D-ATIS décodé\nLe texte abrège : « VIS 1200M FG », visibilité 1 200 m, brouillard ; « BKN 300FT », plafond 300 ft ; « T04 DP04 », température 4 °C, point de rosée 4 °C.\n\n| Abréviation | Sens |\n|---|---|\n| **BR** | brume |\n| **FG** | brouillard |\n| **HZ** | brume sèche |\n| **RA**, **SN**, **DZ** | pluie, neige, bruine |\n| **TS**, **SH** | orage, averse |\n| **G** | rafales |\n| **TRL** | niveau de transition |\n| **NOSIG** | pas de changement significatif prévu |\n\nUn texte affiché ne prouve pas qu’il est à jour : vérifiez la **lettre** et l’**heure**.\n\n### Au premier contact\nL’équipage annonce la **lettre** reçue. L’organisme lui donne **quand même le calage altimétrique**, car une erreur de calage fausse l’altitude. Si la lettre est périmée, il transmet ce qui a changé ou demande de reprendre l’ATIS.\n\n**À retenir**\n\n- Plafond : première couche BROKEN ou OVERCAST.\n- Lettre annoncée au premier contact, calage toujours transmis.\n- BR brume, FG brouillard.",
+      "content_en": "An ATIS written down in order is decoded in one listening.\n\n### The order of the message\n- aerodrome, then arrival or departure;\n- for D-ATIS, the **contract type**;\n- identification **letter** and time of observation;\n- expected approach, runway, runway condition, holding;\n- **transition level**;\n- wind, visibility, RVR, present weather, cloud, temperature, dew point, altimeter setting;\n- phenomena, trend, instructions.\n\nThe **contract** is the form of the D-ATIS request: once, or with each update sent automatically. A voice broadcast does not need it.\n\n### Voice example decoded\n“INFORMATION HOTEL, TIME 0720, RNP APPROACH RUNWAY 31, TRANSITION LEVEL 60, WIND 290 DEGREES 12 KNOTS, VISIBILITY 6 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 800 FEET, OVERCAST 2,000 FEET, TEMPERATURE 7, DEW POINT 5, QNH 998”\n\nObservation at 0720 UTC, RNP approach runway 31, magnetic wind from 290° at 12 kt, 6 km in light rain. Ceiling: **2,000 ft**, because SCATTERED does not count.\n\n### D-ATIS example decoded\nThe text is abbreviated: “VIS 1200M FG”, visibility 1,200 m, fog; “BKN 300FT”, ceiling 300 ft; “T04 DP04”, temperature 4 °C, dew point 4 °C.\n\n| Abbreviation | Meaning |\n|---|---|\n| **BR** | mist |\n| **FG** | fog |\n| **HZ** | haze |\n| **RA**, **SN**, **DZ** | rain, snow, drizzle |\n| **TS**, **SH** | thunderstorm, shower |\n| **G** | gusts |\n| **TRL** | transition level |\n| **NOSIG** | no significant change expected |\n\nA displayed text is not proof that it is up to date: check the **letter** and the **time**.\n\n### At first contact\nThe crew states the **letter** received. The unit **still gives the altimeter setting**, because a wrong setting falsifies altitude. If the letter is out of date, the unit sends what has changed or asks the crew to take the ATIS again.\n\n**Key points**\n\n- Ceiling: first BROKEN or OVERCAST layer.\n- Letter stated at first contact, setting always transmitted.\n- BR mist, FG fog.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.03.01.02.03",
+        "090.03.01.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.03, 090.03.01.02.04"
+    },
+    {
+      "concept_id": "ATPL_090_107_C04",
+      "title": "Les observations faites par l’avion",
+      "title_en": "Observations made by the aircraft",
+      "content": "Votre compte rendu protège l’avion qui vous suit et améliore la prévision.\n\n### Les observations régulières\nD’après l’annexe 3 de l’OACI, les **observations régulières** se font pendant la **montée initiale** et **en route**. Elles partent **automatiquement**, par liaison de données. Un avion **sans liaison de données air-sol** en est **exempté**. En Europe, le règlement SERA n’impose plus que les observations spéciales et non régulières.\n\n### Les observations spéciales\n**Tous** les avions les font, dans **n’importe quelle phase**, dès qu’ils rencontrent ou observent :\n\n- turbulence ou givrage, **modérés ou forts** ;\n- onde orographique **forte** ;\n- orages obscurcis, noyés, étendus ou en ligne de grains, avec ou sans grêle ;\n- forte tempête de poussière ou de sable ;\n- cendres volcaniques, activité volcanique ;\n- freinage **moins bon** que celui annoncé.\n\nD’autres conditions dangereuses, comme le **cisaillement du vent**, sont signalées elles aussi. On ajoute alors le **type d’avion**.\n\n### Quand transmettre\nOn transmet **au moment** de l’observation, ou **dès que possible** ensuite. On n’attend ni le point suivant ni l’atterrissage. Exemple : ICING SEVERE, FL 110, avec la position et l’heure.\n\n**À retenir**\n\n- Régulières : montée initiale et croisière, par liaison de données.\n- Spéciales : tous les avions, toutes les phases.\n- Tout de suite, ou dès que possible.",
+      "content_en": "Your report protects the aircraft behind you and improves the forecast.\n\n### Routine observations\nAccording to ICAO Annex 3, **routine observations** are made during the **climb-out** and **en route**. They are sent **automatically**, by data link. An aircraft **without air-ground data link** is **exempt**. In Europe, the SERA regulation now requires only special and other non-routine observations.\n\n### Special observations\n**All** aircraft make them, in **any phase**, as soon as they encounter or observe:\n\n- **moderate or severe** turbulence or icing;\n- **severe** mountain wave;\n- thunderstorms that are obscured, embedded, widespread or in squall lines, with or without hail;\n- heavy dust storm or sandstorm;\n- volcanic ash, volcanic activity;\n- braking action **worse** than reported.\n\nOther hazardous conditions, such as **wind shear**, are reported too. The **aircraft type** is then added.\n\n### When to transmit\nTransmit **at the time** of the observation, or **as soon as possible** afterwards. Do not wait for the next point or for landing. Example: ICING SEVERE, FL 110, with position and time.\n\n**Key points**\n\n- Routine: climb-out and cruise, by data link.\n- Special: all aircraft, all phases.\n- At once, or as soon as possible.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.07.01.01.01",
+        "090.07.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.01.01, 090.07.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_090_107_C05",
+      "title": "Le code Morse",
+      "title_en": "The Morse code",
+      "content": "Une aide radio se nomme en Morse : trois lettres à reconnaître avant de la suivre.\n\n### Points et traits\nLe **code Morse** représente chaque lettre par des signaux **courts** (points) et **longs** (traits). Un trait dure **trois points**. Un silence d’un point sépare les signaux d’une lettre, un silence de trois points sépare deux lettres.\n\n| Lettre | Code | Lettre | Code | Lettre | Code |\n|---|---|---|---|---|---|\n| A | ·− | B | −··· | C | −·−· |\n| D | −·· | E | · | F | ··−· |\n| G | −−· | H | ···· | I | ·· |\n| J | ·−−− | K | −·− | L | ·−·· |\n| M | −− | N | −· | O | −−− |\n| P | ·−−· | Q | −−·− | R | ·−· |\n| S | ··· | T | − | U | ··− |\n| V | ···− | W | ·−− | X | −··− |\n| Y | −·−− | Z | −−·· | | |\n\nLes chiffres ont **cinq signaux** : 1 ·−−−−, 2 ··−−−, 3 ···−−, 4 ····−, 5 ·····, 6 −····, 7 −−···, 8 −−−··, 9 −−−−·, 0 −−−−−.\n\n### Des familles pour mémoriser\n- points seuls : E, I, S, H ;\n- traits seuls : T, M, O ;\n- lettres **inversées** : A et N, D et U, G et W, F et L.\n\nExemple : « −−   ·−   ·−·· » donne M, A, L, donc MAL. L’erreur classique est de lire une lettre à l’envers.\n\n**À retenir**\n\n- Un trait vaut trois points.\n- Chiffre : cinq signaux.\n- L’ordre compte : ·− est A, −· est N.",
+      "content_en": "A radio aid gives its name in Morse: three letters to recognise before following it.\n\n### Dots and dashes\n**Morse code** represents each letter by **short** (dots) and **long** signals (dashes). A dash lasts **three dots**. A silence of one dot separates the signals of a letter, a silence of three dots separates two letters.\n\n| Letter | Code | Letter | Code | Letter | Code |\n|---|---|---|---|---|---|\n| A | ·− | B | −··· | C | −·−· |\n| D | −·· | E | · | F | ··−· |\n| G | −−· | H | ···· | I | ·· |\n| J | ·−−− | K | −·− | L | ·−·· |\n| M | −− | N | −· | O | −−− |\n| P | ·−−· | Q | −−·− | R | ·−· |\n| S | ··· | T | − | U | ··− |\n| V | ···− | W | ·−− | X | −··− |\n| Y | −·−− | Z | −−·· | | |\n\nDigits have **five signals**: 1 ·−−−−, 2 ··−−−, 3 ···−−, 4 ····−, 5 ·····, 6 −····, 7 −−···, 8 −−−··, 9 −−−−·, 0 −−−−−.\n\n### Families to help memory\n- dots only: E, I, S, H;\n- dashes only: T, M, O;\n- **reversed** letters: A and N, D and U, G and W, F and L.\n\nExample: “−−   ·−   ·−··” gives M, A, L, hence MAL. The classic error is reading a letter backwards.\n\n**Key points**\n\n- A dash equals three dots.\n- Digit: five signals.\n- Order matters: ·− is A, −· is N.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.07.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_090_107_C06",
+      "title": "Trouver l’indicatif sur la carte",
+      "title_en": "Finding the identifier on the chart",
+      "content": "Une aiguille stable ne prouve rien tant que la station n’est pas identifiée.\n\n### Où le lire\nSur les cartes aéronautiques, un **cadre** près du symbole donne le **nom** de l’aide, sa **fréquence**, son **indicatif** en lettres et, sur beaucoup de cartes, le **Morse** de cet indicatif.\n\n| Aide | Fréquence | Indicatif |\n|---|---|---|\n| **VOR** | en MHz | souvent trois lettres |\n| **DME** associé à un VOR ou à un ILS | celle du VOR ou de l’ILS, ou un canal | le même que l’aide associée |\n| **NDB** | en kHz | deux ou trois lettres |\n| **ILS** | en MHz, sur la carte d’approche | commence souvent par **I** (··) |\n\nLe nom et l’indicatif peuvent **différer** : la station VALMER peut émettre VLR. C’est l’**indicatif** qui passe en Morse, pas le début du nom.\n\n### Régler, écouter, comparer\n- **Régler** la fréquence du cadre.\n- **Écouter** le Morse.\n- **Comparer** avec le Morse imprimé.\n\nSi le Morse est celui d’une **autre** station, la fréquence affichée est fausse : on revient au cadre de la station voulue. S’il **manque**, l’aide n’est pas utilisable : elle peut être en panne ou en maintenance.\n\n**À retenir**\n\n- Le cadre de la carte donne nom, fréquence, indicatif et Morse.\n- L’indicatif n’est pas toujours le début du nom.\n- Pas d’indicatif reconnu, pas d’utilisation.",
+      "content_en": "A steady needle proves nothing until the station has been identified.\n\n### Where to read it\nOn aeronautical charts, a **box** near the symbol gives the **name** of the aid, its **frequency**, its **identifier** in letters and, on many charts, the **Morse** of that identifier.\n\n| Aid | Frequency | Identifier |\n|---|---|---|\n| **VOR** | in MHz | often three letters |\n| **DME** associated with a VOR or an ILS | that of the VOR or ILS, or a channel | the same as the associated aid |\n| **NDB** | in kHz | two or three letters |\n| **ILS** | in MHz, on the approach chart | often starts with **I** (··) |\n\nThe name and the identifier may **differ**: the station VALMER may transmit VLR. It is the **identifier** that is sent in Morse, not the start of the name.\n\n### Tune, listen, compare\n- **Tune** the frequency in the box.\n- **Listen** to the Morse.\n- **Compare** it with the printed Morse.\n\nIf the Morse is that of **another** station, the frequency set is wrong: go back to the box of the wanted station. If it is **missing**, the aid is not usable: it may have failed or be under maintenance.\n\n**Key points**\n\n- The chart box gives name, frequency, identifier and Morse.\n- The identifier is not always the start of the name.\n- No recognised identifier, no use.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "090.07.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "concept_title": "Le bulletin de l’aérodrome, élément par élément",
+      "level": 1,
+      "question": "Dans un bulletin d’aérodrome OACI, quelles sont les unités de la RVR, de la base des nuages et du QNH, dans cet ordre ?",
+      "question_en": "In an ICAO aerodrome report, what are the units of RVR, cloud base and QNH, in this order?",
+      "options": [
+        "mètres, pieds, pouces de mercure",
+        "mètres, pieds, hectopascals",
+        "pieds, mètres, hectopascals",
+        "pieds, pieds, pouces de mercure"
+      ],
+      "options_en": [
+        "metres, feet, inches of mercury",
+        "metres, feet, hectopascals",
+        "feet, metres, hectopascals",
+        "feet, feet, inches of mercury"
+      ],
+      "correct_answer": "mètres, pieds, hectopascals",
+      "explanation": "La portée visuelle de piste se donne en mètres, la base des nuages en pieds au-dessus de l’aérodrome, le calage en hectopascals. Les pieds pour la RVR et les pouces de mercure sont l’usage nord-américain. Inverser mètres et pieds fausserait le plafond d’un facteur supérieur à 3.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "Runway visual range is given in metres, cloud base in feet above the aerodrome, the setting in hectopascals. Feet for RVR and inches of mercury are North American practice. Swapping metres and feet would falsify the ceiling by a factor of more than 3.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 4"
+    },
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "concept_title": "Le bulletin de l’aérodrome, élément par élément",
+      "level": 2,
+      "question": "Le METAR donne un vent du 250°. La déclinaison magnétique est de 10° E. Quelle direction la tour annonce-t-elle à l’équipage ?",
+      "question_en": "The METAR gives a wind from 250°. The magnetic variation is 10° E. Which direction does the tower give to the crew?",
+      "options": [
+        "260°",
+        "070°",
+        "240°",
+        "250°"
+      ],
+      "options_en": [
+        "260°",
+        "070°",
+        "240°",
+        "250°"
+      ],
+      "correct_answer": "240°",
+      "explanation": "Le METAR emploie le nord vrai, la tour le nord magnétique. Avec une déclinaison est, la direction magnétique est plus petite : 250 − 10 = 240°. Ajouter 10° inverse le signe, et garder 250° confond les deux nords. 070° est la direction vers laquelle il souffle, pas celle d’où il vient.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The METAR uses true north, the tower magnetic north. With easterly variation, the magnetic direction is smaller: 250 − 10 = 240°. Adding 10° reverses the sign, and keeping 250° confuses the two norths. 070° is the direction towards which it blows, not the one it comes from.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "11.4.3.2.3",
+      "check": {
+        "expr": "250-10",
+        "value": 240,
+        "tol": 0
+      }
+    },
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "concept_title": "Le bulletin de l’aérodrome, élément par élément",
+      "level": 3,
+      "question": "L’altitude minimale de secteur la plus élevée d’un aérodrome situé au niveau de la mer est de 4 200 ft. L’ATIS annonce CAV-O-KAY. Quel nuage peut tout de même être présent ?",
+      "question_en": "The highest minimum sector altitude of an aerodrome at sea level is 4,200 ft. The ATIS gives CAV-O-KAY. Which cloud may still be present?",
+      "options": [
+        "FEW à 3 000 ft",
+        "BROKEN à 5 600 ft",
+        "SCATTERED à 4 500 ft",
+        "FEW CB à 8 000 ft"
+      ],
+      "options_en": [
+        "FEW at 3,000 ft",
+        "BROKEN at 5,600 ft",
+        "SCATTERED at 4,500 ft",
+        "FEW CB at 8,000 ft"
+      ],
+      "correct_answer": "BROKEN à 5 600 ft",
+      "explanation": "Le seuil est la plus grande des deux valeurs : 5 000 ft et l’altitude de secteur, ici 4 200 ft. Il vaut donc 5 000 ft. Une couche à 4 500 ft passe au-dessus du secteur mais reste sous ce seuil. Un CB exclut CAVOK quelle que soit sa base.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The threshold is the greater of the two values: 5,000 ft and the sector altitude, here 4,200 ft. It is therefore 5,000 ft. A layer at 4,500 ft is above the sector value but still below this threshold. A CB rules out CAVOK whatever its base.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, point 53 ; SERA.9010",
+      "check": {
+        "expr": "max(5000,4200)+600",
+        "value": 5600,
+        "tol": 0
+      }
+    },
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "concept_title": "Le bulletin de l’aérodrome, élément par élément",
+      "level": 1,
+      "question": "L’ATIS annonce « SCATTERED 2 500 FEET ». Que comprenez-vous ?",
+      "question_en": "The ATIS gives “SCATTERED 2,500 FEET”. What do you understand?",
+      "options": [
+        "3 à 4 octas, base à 2 500 ft au-dessus de l’aérodrome",
+        "3 à 4 octas, base à 2 500 ft au-dessus de la mer",
+        "5 à 7 octas, base à 2 500 ft au-dessus de l’aérodrome",
+        "5 à 7 octas, base à 2 500 ft au-dessus de la mer"
+      ],
+      "options_en": [
+        "3 to 4 oktas, base 2,500 ft above the aerodrome",
+        "3 to 4 oktas, base 2,500 ft above the sea",
+        "5 to 7 oktas, base 2,500 ft above the aerodrome",
+        "5 to 7 oktas, base 2,500 ft above the sea"
+      ],
+      "correct_answer": "3 à 4 octas, base à 2 500 ft au-dessus de l’aérodrome",
+      "explanation": "SCATTERED couvre 3 à 4 huitièmes du ciel ; 5 à 7 octas se disent BROKEN. La base des nuages est une hauteur au-dessus de l’aérodrome. La prendre pour une altitude tromperait le pilote sur un terrain élevé.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "SCATTERED covers 3 to 4 eighths of the sky; 5 to 7 oktas are called BROKEN. The cloud base is a height above the aerodrome. Taking it as an altitude would mislead the pilot at an elevated aerodrome.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, MET.TR.210 e) 4) ; Météo-France, Guide aviation (FEW, SCT, BKN, OVC)"
+    },
+    {
+      "concept_id": "ATPL_090_107_C01",
+      "concept_title": "Le bulletin de l’aérodrome, élément par élément",
+      "level": 2,
+      "question": "Avant l’atterrissage, la tour annonce : « RUNWAY 24, SURFACE CONDITION CODE 5, 5, 3 ». Où l’équipage doit-il s’attendre au freinage le plus faible ?",
+      "question_en": "Before landing, the tower gives: “RUNWAY 24, SURFACE CONDITION CODE 5, 5, 3”. Where should the crew expect the weakest braking?",
+      "options": [
+        "Sur le tiers central",
+        "Sur le premier tiers, dès le toucher",
+        "Sur les deux premiers tiers",
+        "Sur le dernier tiers, en fin de roulement"
+      ],
+      "options_en": [
+        "On the middle third",
+        "On the first third, from touchdown",
+        "On the first two thirds",
+        "On the last third, at the end of the roll"
+      ],
+      "correct_answer": "Sur le dernier tiers, en fin de roulement",
+      "explanation": "Un code est donné par tiers de piste, dans le sens de l’atterrissage. Il décroît de 6, piste sèche, à 0. Le chiffre 3 est donc le plus mauvais et il concerne le dernier tiers. Croire qu’un grand chiffre signale un mauvais freinage conduit aux deux premiers.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "One code is given per runway third, in the direction of landing. It decreases from 6, dry runway, to 0. The figure 3 is therefore the worst and it concerns the last third. Believing that a high figure means poor braking leads to the first two.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "AMC1 SERA.14001, 1.1.11 ; Doc 4444, 11.4.3.4.3"
+    },
+    {
+      "concept_id": "ATPL_090_107_C02",
+      "concept_title": "ATIS, D-ATIS et VOLMET",
+      "level": 1,
+      "question": "Que désigne le mot VOLMET ?",
+      "question_en": "What does the word VOLMET designate?",
+      "options": [
+        "Des renseignements météorologiques destinés aux aéronefs en vol",
+        "Des cartes météorologiques remises à l’équipage avant le vol",
+        "Des renseignements d’exploitation sur un aérodrome d’arrivée",
+        "Des comptes rendus météorologiques transmis par les équipages"
+      ],
+      "options_en": [
+        "Meteorological information intended for aircraft in flight",
+        "Meteorological charts given to the crew before flight",
+        "Operational information about an arrival aerodrome",
+        "Meteorological reports transmitted by flight crews"
+      ],
+      "correct_answer": "Des renseignements météorologiques destinés aux aéronefs en vol",
+      "explanation": "VOLMET associe le vol et la météorologie : le sol informe les avions déjà partis. Les renseignements d’exploitation, comme la piste en service, relèvent de l’ATIS. Les observations des équipages circulent dans l’autre sens, de l’avion vers le sol.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "VOLMET combines flight and meteorology: the ground informs aircraft already airborne. Operational information, such as the runway in use, belongs to the ATIS. Crew observations travel the other way, from aircraft to ground.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_090_107_C02",
+      "concept_title": "ATIS, D-ATIS et VOLMET",
+      "level": 1,
+      "question": "Dans le sigle D-ATIS, que signifie la lettre D ?",
+      "question_en": "In the acronym D-ATIS, what does the letter D mean?",
+      "options": [
+        "Direct : sans enregistrement",
+        "Delayed : en différé",
+        "Departure : départ",
+        "Data link : liaison de données"
+      ],
+      "options_en": [
+        "Direct, without recording",
+        "Delayed",
+        "Departure",
+        "Data link"
+      ],
+      "correct_answer": "Data link : liaison de données",
+      "explanation": "Le D-ATIS transmet par liaison de données le texte de l’ATIS, à lire à bord. Il existe à l’arrivée comme au départ : la lettre ne désigne donc pas le départ. Le message reste enregistré et mis à jour, comme celui de l’émission vocale.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "D-ATIS sends the text of the ATIS by data link, to be read on board. It exists for arrival as well as departure: the letter therefore does not designate departure. The message is still recorded and updated, like that of the voice broadcast.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/q5pNzgbPZhc4/an11_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 11, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_090_107_C02",
+      "concept_title": "ATIS, D-ATIS et VOLMET",
+      "level": 2,
+      "question": "Un équipage a deux besoins successifs :\n1. à 500 NM de l’arrivée, comparer le temps de quatre dégagements ;\n2. avant la descente, connaître la piste et l’approche en service à destination.\nQuelles diffusions conviennent, dans cet ordre ?",
+      "question_en": "A crew has two successive needs:\n1. 500 NM from arrival, compare the weather at four alternates;\n2. before descent, know the runway and approach in use at destination.\nWhich broadcasts are suitable, in this order?",
+      "options": [
+        "VOLMET, puis VOLMET",
+        "VOLMET, puis ATIS",
+        "ATIS, puis ATIS",
+        "ATIS, puis VOLMET"
+      ],
+      "options_en": [
+        "VOLMET, then VOLMET",
+        "VOLMET, then ATIS",
+        "ATIS, then ATIS",
+        "ATIS, then VOLMET"
+      ],
+      "correct_answer": "VOLMET, puis ATIS",
+      "explanation": "Le VOLMET lit la météo de plusieurs aérodromes, sur une grande zone. Il ne dit rien de la piste ni de l’approche : ces éléments sont dans l’ATIS. L’ATIS ne traite que d’un aérodrome et sa portée VHF est limitée.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "VOLMET reads out the weather of several aerodromes, over a large area. It says nothing about runway or approach: these items are in the ATIS. An ATIS covers a single aerodrome and its VHF range is limited.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 11"
+    },
+    {
+      "concept_id": "ATPL_090_107_C02",
+      "concept_title": "ATIS, D-ATIS et VOLMET",
+      "level": 2,
+      "question": "On propose quatre éléments :\n1. le type d’approche en service\n2. un METAR récent\n3. le niveau de transition\n4. une prévision de tendance\nLesquels peut-on entendre sur un VOLMET VHF ?",
+      "question_en": "Four items are proposed:\n1. the type of approach in use\n2. a recent METAR\n3. the transition level\n4. a trend forecast\nWhich ones can be heard on a VHF VOLMET?",
+      "options": [
+        "2 et 4",
+        "3 et 4",
+        "1 et 2",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 4",
+        "3 and 4",
+        "1 and 2",
+        "1 and 3"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "Le VOLMET VHF diffuse des METAR et des SPECI, avec leur prévision de tendance. Le type d’approche et le niveau de transition sont des données d’exploitation : elles se trouvent dans l’ATIS. La règle simple : VOLMET, météo seule.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "VHF VOLMET broadcasts METAR and SPECI, with their trend forecast. The type of approach and the transition level are operational data: they are found in the ATIS. The simple rule: VOLMET, weather only.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 11"
+    },
+    {
+      "concept_id": "ATPL_090_107_C03",
+      "concept_title": "Décoder un ATIS et un D-ATIS",
+      "level": 2,
+      "question": "Vous notez cet ATIS : « INFORMATION KILO, TIME 1420, ILS APPROACH RUNWAY 26, WIND 240 DEGREES 14 KNOTS, MAXIMUM 26 KNOTS, VISIBILITY 8 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 900 FEET, BROKEN 1 400 FEET, OVERCAST 3 000 FEET, QNH 1004 ».\nQuels sont le plafond et la vitesse des rafales ?",
+      "question_en": "You write down this ATIS: “INFORMATION KILO, TIME 1420, ILS APPROACH RUNWAY 26, WIND 240 DEGREES 14 KNOTS, MAXIMUM 26 KNOTS, VISIBILITY 8 KILOMETRES, LIGHT RAIN, CLOUD SCATTERED 900 FEET, BROKEN 1,400 FEET, OVERCAST 3,000 FEET, QNH 1004”.\nWhat are the ceiling and the gust speed?",
+      "options": [
+        "1 400 ft et 26 kt",
+        "1 400 ft et 14 kt",
+        "900 ft et 26 kt",
+        "3 000 ft et 14 kt"
+      ],
+      "options_en": [
+        "1,400 ft and 26 kt",
+        "1,400 ft and 14 kt",
+        "900 ft and 26 kt",
+        "3,000 ft and 14 kt"
+      ],
+      "correct_answer": "1 400 ft et 26 kt",
+      "explanation": "Le plafond est la plus basse couche BROKEN ou OVERCAST : 1 400 ft. SCATTERED laisse la moitié du ciel libre et ne compte pas. Attendre OVERCAST ferait oublier la couche la plus gênante. Le vent moyen est de 14 kt, le maximum de 26 kt.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The ceiling is the lowest BROKEN or OVERCAST layer: 1,400 ft. SCATTERED leaves half the sky free and does not count. Waiting for OVERCAST would miss the most restrictive layer. The mean wind is 14 kt, the maximum 26 kt.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.9010"
+    },
+    {
+      "concept_id": "ATPL_090_107_C03",
+      "concept_title": "Décoder un ATIS et un D-ATIS",
+      "level": 1,
+      "question": "Au premier contact, vous annoncez avoir reçu l’information KILO, qui est à jour. Quel élément l’approche vous donne-t-elle tout de même ?",
+      "question_en": "At first contact, you report having received information KILO, which is current. Which item does approach still give you?",
+      "options": [
+        "Le niveau de transition",
+        "Le vent de surface",
+        "Le calage altimétrique",
+        "La visibilité"
+      ],
+      "options_en": [
+        "The transition level",
+        "The surface wind",
+        "The altimeter setting",
+        "The visibility"
+      ],
+      "correct_answer": "Le calage altimétrique",
+      "explanation": "Le QNH conditionne la marge au-dessus du relief : il est donc transmis à chaque avion, même si l’ATIS le contient. Les autres éléments sont tenus pour connus dès que la lettre annoncée est la bonne. Ils ne sont repris que s’ils ont changé.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The QNH determines the margin above terrain: it is therefore sent to each aircraft, even if the ATIS contains it. The other items are considered known as soon as the letter stated is the right one. They are repeated only if they have changed.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.9010"
+    },
+    {
+      "concept_id": "ATPL_090_107_C03",
+      "concept_title": "Décoder un ATIS et un D-ATIS",
+      "level": 3,
+      "question": "Extrait d’un D-ATIS :\nARR ATIS P 0950Z – EXP RNP APCH RWY 08 – TRL 60 – WIND 070/09KT – VIS 3000M BR – CLD FEW 400FT BKN 900FT – T08 DP07 – QNH 1021\nQuel temps l’équipage doit-il prévoir ?",
+      "question_en": "Extract from a D-ATIS:\nARR ATIS P 0950Z – EXP RNP APCH RWY 08 – TRL 60 – WIND 070/09KT – VIS 3000M BR – CLD FEW 400FT BKN 900FT – T08 DP07 – QNH 1021\nWhat weather should the crew expect?",
+      "options": [
+        "Brouillard, avec un plafond à 900 ft",
+        "Brouillard, avec un plafond à 400 ft",
+        "Brume, avec un plafond à 400 ft",
+        "Brume, avec un plafond à 900 ft"
+      ],
+      "options_en": [
+        "Fog, with a ceiling at 900 ft",
+        "Fog, with a ceiling at 400 ft",
+        "Mist, with a ceiling at 400 ft",
+        "Mist, with a ceiling at 900 ft"
+      ],
+      "correct_answer": "Brume, avec un plafond à 900 ft",
+      "explanation": "BR désigne la brume, FG le brouillard. FEW ne couvre que 1 à 2 octas : ce n’est pas un plafond. La première couche BROKEN est à 900 ft. L’erreur habituelle est de retenir la couche la plus basse sans regarder sa quantité.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "BR means mist, FG fog. FEW covers only 1 to 2 oktas: it is not a ceiling. The first BROKEN layer is at 900 ft. The usual error is to take the lowest layer without looking at its amount.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.9010"
+    },
+    {
+      "concept_id": "ATPL_090_107_C03",
+      "concept_title": "Décoder un ATIS et un D-ATIS",
+      "level": 1,
+      "question": "Quel élément figure dans un message D-ATIS, mais pas dans l’émission ATIS vocale du même aérodrome ?",
+      "question_en": "Which item appears in a D-ATIS message, but not in the voice ATIS broadcast of the same aerodrome?",
+      "options": [
+        "La lettre d’identification",
+        "L’heure d’observation",
+        "Le type de contrat",
+        "Le niveau de transition"
+      ],
+      "options_en": [
+        "The identification letter",
+        "The time of observation",
+        "The contract type",
+        "The transition level"
+      ],
+      "correct_answer": "Le type de contrat",
+      "explanation": "Le contrat précise si le texte est envoyé une fois ou à chaque mise à jour : il n’a de sens qu’avec une liaison de données. La lettre, l’heure et le niveau de transition figurent dans les deux formes. Ce sont eux qui permettent de vérifier que le texte est valable.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The contract specifies whether the text is sent once or at each update: it only makes sense with a data link. The letter, time and transition level appear in both forms. The letter and time make it possible to check that the text is valid.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.03.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.03.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.9010"
+    },
+    {
+      "concept_id": "ATPL_090_107_C04",
+      "concept_title": "Les observations faites par l’avion",
+      "level": 1,
+      "question": "D’après l’annexe 3 de l’OACI, pendant quelles phases du vol les observations régulières d’aéronef sont-elles faites ?",
+      "question_en": "According to ICAO Annex 3, during which phases of flight are routine aircraft observations made?",
+      "options": [
+        "Pendant la descente et l’approche",
+        "Pendant la croisière et l’approche",
+        "Pendant la montée initiale et la croisière",
+        "Pendant le roulage et la montée initiale"
+      ],
+      "options_en": [
+        "During descent and approach",
+        "During cruise and approach",
+        "During climb-out and cruise",
+        "During taxi and climb-out"
+      ],
+      "correct_answer": "Pendant la montée initiale et la croisière",
+      "explanation": "L’annexe 3 fixe deux phases : la montée initiale et la route. La descente et l’approche n’en font pas partie, bien que les données y seraient utiles : un phénomène dangereux y déclenche une observation spéciale.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "Annex 3 sets two phases: climb-out and en route. Descent and approach are not included, although data would be useful there: a hazardous phenomenon in those phases triggers a special observation.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 5"
+    },
+    {
+      "concept_id": "ATPL_090_107_C04",
+      "concept_title": "Les observations faites par l’avion",
+      "level": 2,
+      "question": "Un avion n’a pas de liaison de données air-sol. Selon l’annexe 3 de l’OACI, quelles observations doit-il faire ?",
+      "question_en": "An aircraft has no air-ground data link. Under ICAO Annex 3, which observations must it make?",
+      "options": [
+        "Ni les unes ni les autres",
+        "Les spéciales, mais pas les régulières",
+        "Les régulières et les spéciales",
+        "Les régulières, mais pas les spéciales"
+      ],
+      "options_en": [
+        "Neither the one nor the other",
+        "The special ones, but not the routine ones",
+        "Both the routine and the special ones",
+        "The routine ones, but not the special ones"
+      ],
+      "correct_answer": "Les spéciales, mais pas les régulières",
+      "explanation": "Les observations régulières sont automatiques : sans équipement, l’avion en est exempté. Une observation spéciale signale un danger, et la voix suffit pour la transmettre : elle concerne donc tous les avions. L’exemption ne s’étend pas à elle.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "Routine observations are automatic: without the equipment, the aircraft is exempt. A special observation reports a hazard, and voice is enough to send it: it therefore concerns all aircraft. The exemption does not extend to it.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.01.01",
+        "090.07.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.01.01, 090.07.01.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 5"
+    },
+    {
+      "concept_id": "ATPL_090_107_C04",
+      "concept_title": "Les observations faites par l’avion",
+      "level": 2,
+      "question": "En montée, vous traversez une turbulence forte. À quel moment transmettez-vous votre compte rendu ?",
+      "question_en": "In the climb, you pass through severe turbulence. When do you transmit your report?",
+      "options": [
+        "Une fois en palier au niveau de croisière",
+        "Après l’atterrissage, sur le formulaire prévu",
+        "Au prochain point de compte rendu de position",
+        "Aussitôt, ou dès que la charge de travail le permet"
+      ],
+      "options_en": [
+        "Once level at cruising level",
+        "After landing, on the form provided",
+        "At the next position reporting point",
+        "At once, or as soon as workload permits"
+      ],
+      "correct_answer": "Aussitôt, ou dès que la charge de travail le permet",
+      "explanation": "L’observation est spéciale : elle se transmet au moment où elle est faite, ou dès que possible. L’avion suivant peut traverser la même zone quelques minutes plus tard. Attendre un point, le palier ou le sol rend l’avertissement inutile.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The observation is special: it is transmitted when it is made, or as soon as possible. The next aircraft may cross the same area a few minutes later. Waiting for a point, level flight or the ground makes the warning useless.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA.12015"
+    },
+    {
+      "concept_id": "ATPL_090_107_C05",
+      "concept_title": "Le code Morse",
+      "level": 1,
+      "question": "Quelle lettre correspond au signal Morse « ··−· » ?",
+      "question_en": "Which letter corresponds to the Morse signal “··−·”?",
+      "options": [
+        "L",
+        "V",
+        "F",
+        "U"
+      ],
+      "options_en": [
+        "L",
+        "V",
+        "F",
+        "U"
+      ],
+      "correct_answer": "F",
+      "explanation": "Deux points, un trait, un point : c’est la lettre F. L est son image inversée, un point, un trait, deux points. U s’arrête après le trait. V commence par trois points. Compter les signaux et noter la place du trait évite ces confusions.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "Two dots, one dash, one dot: this is the letter F. L is its reversed image, one dot, one dash, two dots. U stops after the dash. V starts with three dots. Counting the signals and noting the position of the dash avoids these confusions.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_090_107_C05",
+      "concept_title": "Le code Morse",
+      "level": 2,
+      "question": "Un VOR émet l’indicatif « −   ·−·   −· ». Quelles lettres entendez-vous ?",
+      "question_en": "A VOR transmits the identifier “−   ·−·   −·”. Which letters do you hear?",
+      "options": [
+        "T, R, N",
+        "E, R, A",
+        "T, R, A",
+        "T, K, N"
+      ],
+      "options_en": [
+        "T, R, N",
+        "E, R, A",
+        "T, R, A",
+        "T, K, N"
+      ],
+      "correct_answer": "T, R, N",
+      "explanation": "Le trait seul est T. Point, trait, point donne R ; K est l’inverse, trait, point, trait. Trait puis point donne N, alors que A commence par le point. Lire les signaux dans l’ordre d’arrivée suffit pour éliminer ces erreurs.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The single dash is T. Dot, dash, dot gives R; K is the opposite, dash, dot, dash. Dash then dot gives N, whereas A starts with the dot. Reading the signals in the order in which they arrive is enough to eliminate these errors.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_090_107_C06",
+      "concept_title": "Trouver l’indicatif sur la carte",
+      "level": 2,
+      "question": "D’après la carte en annexe, vous réglez la fréquence de la station BALMER. Quel signal Morse confirme que vous la recevez ?\n\n![Carte en route fictive avec deux VOR/DME, KORAL et BALMER, et un NDB, SOLEY ; chaque cadre porte le nom, la fréquence, l’indicatif et le Morse.](/illustrations/quiz-pro-090-107-f1.svg)",
+      "question_en": "According to the chart in the appendix, you tune the frequency of the BALMER station. Which Morse signal confirms that you are receiving it?\n\n![Fictitious en-route chart with two VOR/DMEs, KORAL and BALMER, and one NDB, SOLEY; each box shows name, frequency, identifier and Morse.](/illustrations/en/quiz-pro-090-107-f1.svg)",
+      "options": [
+        "−·−   ·−·   ·−··",
+        "−···   −−   ·−·",
+        "···   −·−−",
+        "−···   ·−   ·−··"
+      ],
+      "options_en": [
+        "−·−   ·−·   ·−··",
+        "−···   −−   ·−·",
+        "···   −·−−",
+        "−···   ·−   ·−··"
+      ],
+      "correct_answer": "−···   −−   ·−·",
+      "explanation": "Le cadre de BALMER donne l’indicatif BMR et son Morse. Le signal commençant par B puis A épelle BAL, le début du nom, qui n’est pas émis. Les deux autres signaux sont ceux de KORAL et de SOLEY, imprimés dans leurs propres cadres.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The BALMER box gives the identifier BMR and its Morse. The signal starting with B then A spells BAL, the start of the name, which is not transmitted. The other two signals are those of KORAL and SOLEY, printed in their own boxes.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_090_107_C06",
+      "concept_title": "Trouver l’indicatif sur la carte",
+      "level": 3,
+      "question": "Vous voulez suivre la station BALMER de la carte en annexe. Vous entendez « −·−   ·−·   ·−·· ». Quelles sont la station reçue et l’action correcte ?\n\n![Carte en route fictive avec deux VOR/DME, KORAL et BALMER, et un NDB, SOLEY ; chaque cadre porte le nom, la fréquence, l’indicatif et le Morse.](/illustrations/quiz-pro-090-107-f1.svg)",
+      "question_en": "You want to follow the BALMER station on the chart in the appendix. You hear “−·−   ·−·   ·−··”. Which station is received, and what is the correct action?\n\n![Fictitious en-route chart with two VOR/DMEs, KORAL and BALMER, and one NDB, SOLEY; each box shows name, frequency, identifier and Morse.](/illustrations/en/quiz-pro-090-107-f1.svg)",
+      "options": [
+        "KORAL ; afficher 113,40 MHz",
+        "SOLEY ; afficher 115,20 MHz",
+        "SOLEY ; afficher 396 kHz",
+        "KORAL ; afficher 115,20 MHz"
+      ],
+      "options_en": [
+        "KORAL; set 113.40 MHz",
+        "SOLEY; set 115.20 MHz",
+        "SOLEY; set 396 kHz",
+        "KORAL; set 115.20 MHz"
+      ],
+      "correct_answer": "KORAL ; afficher 115,20 MHz",
+      "explanation": "Le signal épelle KRL, l’indicatif de KORAL. Le récepteur est donc resté sur 113,40 MHz, et il faut afficher la fréquence du cadre de BALMER, 115,20 MHz. SOLEY est un NDB d’indicatif SY, à deux lettres. Suivre l’aiguille sans écouter mènerait à la mauvaise station.\n\n![Profil d’un vol avec trois sources d’information : VOLMET en croisière, D-ATIS par liaison de données et ATIS avant la descente.](/illustrations/pro-090-107.svg)",
+      "explanation_en": "The signal spells KRL, the identifier of KORAL. The receiver is therefore still on 113.40 MHz, and the frequency in the BALMER box, 115.20 MHz, must be set. SOLEY is an NDB with the two-letter identifier SY. Following the needle without listening would lead to the wrong station.\n\n![Profile of a flight with three information sources: VOLMET in the cruise, D-ATIS by data link and ATIS before descent.](/illustrations/en/pro-090-107.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:090",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "090.07.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 090.07.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-090-107-f1.svg",
+      "alt": "Carte en route fictive avec deux VOR/DME, KORAL et BALMER, et un NDB, SOLEY ; chaque cadre porte le nom, la fréquence, l’indicatif et le Morse.",
+      "alt_en": "Fictitious en-route chart with two VOR/DMEs, KORAL and BALMER, and one NDB, SOLEY; each box shows name, frequency, identifier and Morse.",
+      "kind": "enroute",
+      "params": {
+        "points": [
+          {
+            "id": "KORAL",
+            "type": "vordme",
+            "x": 14,
+            "y": 48,
+            "freq": "113.40",
+            "ident": "KRL   −·−   ·−·   ·−··"
+          },
+          {
+            "id": "BALMER",
+            "type": "vordme",
+            "x": 70,
+            "y": 22,
+            "freq": "115.20",
+            "ident": "BMR   −···   −−   ·−·"
+          },
+          {
+            "id": "SOLEY",
+            "type": "ndb",
+            "x": 18,
+            "y": 12,
+            "freq": "396",
+            "ident": "SY   ···   −·−−"
+          }
+        ],
+        "airways": [
+          {
+            "name": "V 21",
+            "from": "KORAL",
+            "to": "BALMER",
+            "track": 65,
+            "dist": 120,
+            "min": "FL 080"
+          }
+        ],
+        "notes": [
+          "Carte fictive. Dans chaque cadre : nom, fréquence, indicatif et Morse. VOR en MHz, NDB en kHz."
+        ],
+        "notes_en": [
+          "Fictitious chart. In each box: name, frequency, identifier and Morse. VOR in MHz, NDB in kHz."
+        ]
+      }
+    }
+  ]
+}

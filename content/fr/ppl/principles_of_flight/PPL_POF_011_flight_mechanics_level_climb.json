@@ -1,0 +1,691 @@
+{
+  "metadata": {
+    "module_id": "PPL_POF_011",
+    "program": "PPL",
+    "subject": "Principles of Flight",
+    "chapter_title": "Mécanique du vol : palier, montée, descente, plané, virage",
+    "chapter_title_en": "Flight mechanics: level, climb, descent, glide and turn",
+    "learning_objective": "Écrire l’équilibre des forces dans chaque phase de vol et en tirer une pente, un taux, une distance de plané ou un temps de virage.",
+    "learning_objective_en": "State the balance of forces in each phase of flight and derive a gradient, a rate, a glide distance or a turning time from it.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "principles_of_flight",
+      "PPL"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-12-22",
+    "scope": "PPL(A), France / cadre européen",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/ppl-pof-011.svg",
+      "alt": "Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire",
+      "alt_en": "Climbing aeroplane with the four forces and the weight resolved along the flight path",
+      "title": "Montée stabilisée : la traction porte une part du poids",
+      "title_en": "Steady climb: thrust carries part of the weight",
+      "subtitle": "Pente ≈ (traction − traînée)/poids = 800/8 000 = 10 %.",
+      "subtitle_en": "Gradient ≈ (thrust − drag)/weight = 800/8,000 = 10%."
+    },
+    "exam_subject": "principles_of_flight",
+    "coverage_status": "partial",
+    "teaching_order": 9
+  },
+  "concepts": [
+    {
+      "concept_id": "PPL_POF_011_C01",
+      "title": "Le palier",
+      "title_en": "Level flight",
+      "content": "![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)\n\nEn palier à vitesse constante, rien n’accélère : la somme des forces est nulle. C’est la référence pour comprendre la montée, la descente et le virage.\n\n### L’équilibre\n- Verticalement : **portance = poids**.\n- Horizontalement : **traction = traînée**.\n\nLa portance est ici celle de l’avion entier, déportance de l’empennage comprise.\n\nLe piège est de croire que la traction doit dépasser la traînée pour que l’avion avance. C’est vrai pour **accélérer**, pas pour garder une vitesse constante. Pour ralentir, la traction passe au contraire au-dessous de la traînée. Dans les deux cas, la portance reste égale au poids tant que l’altitude est tenue.\n\n### Changer de vitesse en palier\nLa portance doit rester égale au poids, donc le produit du coefficient de portance (Cz) par V² reste constant. Moins de vitesse demande plus de Cz, donc plus d’incidence.\n\nExemple : de 110 à 88 kt, le Cz est multiplié par (110/88)² ≈ 1,56. En pratique, le pilote réduit la puissance, lève progressivement le nez pour tenir l’altitude, puis compense.\n\n### Force et puissance\nLa **traction** est une force. La **puissance** est le produit d’une force par la vitesse : elle mesure l’énergie fournie chaque seconde. Cette différence explique pourquoi la pente et le taux de montée ne sont pas maximaux à la même vitesse.\n\n**À retenir**\n- Palier stabilisé : portance = poids, traction = traînée.\n- Plus lent en palier : le Cz augmente comme 1/V².\n- Puissance = force × vitesse.",
+      "content_en": "![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)\n\nIn level flight at constant speed, nothing accelerates: the sum of the forces is zero. This is the reference for understanding climb, descent and turns.\n\n### The balance\n- Vertically: **lift = weight**.\n- Horizontally: **thrust = drag**.\n\nLift here is that of the whole aeroplane, including the downforce of the tailplane.\n\nThe trap is to believe that thrust must exceed drag for the aeroplane to move forward. This is true for **accelerating**, not for keeping a constant speed. To slow down, on the contrary, thrust falls below drag. In both cases, lift remains equal to weight as long as altitude is held.\n\n### Changing speed in level flight\nLift must remain equal to weight, so the product of the lift coefficient (CL) and V² stays constant. Less speed requires more CL, and so a larger angle of attack.\n\nExample: from 110 to 88 kt, CL is multiplied by (110/88)² ≈ 1.56. In practice, the pilot reduces power, gradually raises the nose to hold altitude, then trims.\n\n### Force and power\n**Thrust** is a force. **Power** is the product of a force and the speed: it measures the energy supplied each second. This difference explains why climb gradient and rate of climb are not at their maximum at the same speed.\n\n**Key points**\n- Steady level flight: lift = weight, thrust = drag.\n- Slower in level flight: CL increases as 1/V².\n- Power = force × speed.",
+      "difficulty": "intermediate",
+      "tags": [
+        "principles_of_flight",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "POF.20"
+      ],
+      "learning_objective": "Le palier",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné"
+    },
+    {
+      "concept_id": "PPL_POF_011_C02",
+      "title": "La montée : pente, taux et plafonds",
+      "title_en": "The climb: gradient, rate and ceilings",
+      "content": "Un avion ne monte pas parce que sa portance dépasse son poids, mais parce que sa traction dépasse sa traînée.\n\n### Les forces en montée\nEn montée rectiligne à vitesse constante, le poids se décompose en deux parties :\n- l’une, perpendiculaire à la trajectoire, est équilibrée par la portance, qui est donc **un peu inférieure au poids** ;\n- l’autre, parallèle à la trajectoire et dirigée vers l’arrière, s’ajoute à la traînée : **traction = traînée + composante du poids**.\n\n### La pente\n**Pente ≈ (traction − traînée)/poids.** C’est l’excédent de traction qui compte.\n\nExemple : poids 8 000 N, traction 1 900 N, traînée 1 100 N. Pente = 800/8 000 = 10 %, soit environ 6°.\n\n### Le taux\n**Taux de montée = excédent de puissance/poids**, soit pente × vitesse. Règle pratique : taux (ft/min) ≈ pente (%) × vitesse (kt). Ainsi, 100 ft/min à 100 kt font environ 1 %. L’avion précédent, à 75 kt : 10 × 75 = 750 ft/min. Le piège est de multiplier la vitesse par des degrés.\n\n### VX, VY et plafonds\n\n| Vitesse | Maximum | Excédent maximal | Emploi |\n|---|---|---|---|\n| **VX** | pente | traction | franchir un obstacle |\n| **VY** | taux | puissance | gagner vite de l’altitude |\n\nSur un avion léger à hélice, VX est inférieure à VY. Sans suralimentation, quand l’altitude augmente, VX augmente et VY diminue en vitesse indiquée (Vi, IAS). Elles se rejoignent au **plafond absolu**, où le taux est nul. C’est un moyen de retrouver le sens : VX, plus faible au départ, doit augmenter pour rejoindre VY. Le **plafond pratique** est l’altitude où le taux maximal n’est plus que de 100 ft/min. Une masse plus faible améliore la pente, le taux et le plafond.\n\n**À retenir**\n- En montée : portance un peu inférieure au poids, traction supérieure à la traînée.\n- Pente : excédent de traction. Taux : excédent de puissance.\n- Avec l’altitude, VX augmente et VY diminue.",
+      "content_en": "An aeroplane does not climb because its lift exceeds its weight, but because its thrust exceeds its drag.\n\n### The forces in a climb\nIn a straight climb at constant speed, weight is resolved into two parts:\n- one, perpendicular to the flight path, is balanced by lift, which is therefore **slightly less than weight**;\n- the other, parallel to the flight path and directed backwards, adds to drag: **thrust = drag + component of weight**.\n\n### The gradient\n**Gradient ≈ (thrust − drag)/weight.** It is excess thrust that counts.\n\nExample: weight 8,000 N, thrust 1,900 N, drag 1,100 N. Gradient = 800/8,000 = 10%, or about 6°.\n\n### The rate\n**Rate of climb = excess power/weight**, that is gradient × speed. Rule of thumb: rate (ft/min) ≈ gradient (%) × speed (kt). So 100 ft/min at 100 kt is about 1%. The previous aeroplane, at 75 kt: 10 × 75 = 750 ft/min. The trap is to multiply speed by degrees.\n\n### VX, VY and ceilings\n\n| Speed | Maximum | Largest excess | Use |\n|---|---|---|---|\n| **VX** | gradient | thrust | clearing an obstacle |\n| **VY** | rate | power | gaining altitude quickly |\n\nOn a light propeller aeroplane, VX is lower than VY. Without supercharging, as altitude increases, VX increases and VY decreases in indicated airspeed (IAS). They meet at the **absolute ceiling**, where the rate is zero. This is a way to work out the direction: VX, lower at first, has to increase to meet VY. The **service ceiling** is the altitude at which the maximum rate is only 100 ft/min. A lower mass improves gradient, rate and ceiling.\n\n**Key points**\n- In a climb: lift slightly less than weight, thrust greater than drag.\n- Gradient: excess thrust. Rate: excess power.\n- With altitude, VX increases and VY decreases.",
+      "difficulty": "intermediate",
+      "tags": [
+        "principles_of_flight",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "POF.20"
+      ],
+      "learning_objective": "La montée : pente, taux et plafonds",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné"
+    },
+    {
+      "concept_id": "PPL_POF_011_C03",
+      "title": "Descente et plané",
+      "title_en": "Descent and glide",
+      "content": "En descente, une composante du poids aide la traction. En plané, elle la remplace.\n\n### La descente au moteur\nLa composante du poids parallèle à la trajectoire agit cette fois vers l’avant. À vitesse constante, **traînée = traction + composante du poids** : la traction est donc inférieure à la traînée. La portance reste un peu inférieure au poids.\n\n### Le plané\nSans traction, il reste la portance et la traînée. Leur somme, la **résultante aérodynamique**, est verticale, égale et opposée au poids.\n\nLa pente de plané vaut **1/finesse** : avec une finesse de 12, environ 8,3 %. Elle ne dépend pas de la masse. Plus lourd, l’avion suit la même pente, mais plus vite.\n\n### Distance de plané avec du vent\n- Distance dans l’air = hauteur × finesse.\n- Distance au sol = distance dans l’air × vitesse sol/vitesse propre.\n\nExemple : hauteur 3 000 ft, finesse 12, vitesse propre (Vp, TAS) 75 kt, vent de face 15 kt.\n- Dans l’air : 3 000 × 12 = 36 000 ft, soit 36 000/6 076 ≈ 5,9 NM.\n- Vitesse sol (Vs, GS) : 75 − 15 = 60 kt. Au sol : 5,9 × 60/75 ≈ 4,7 NM.\n\n### Plan et taux de descente\nUn plan de **5 %** correspond à environ **3°**. Le taux (ft/min) ≈ pente (%) × **vitesse sol** (kt). À 5 % et 70 kt de vitesse sol : 350 ft/min.\n\nAvec un vent de face, la vitesse sol diminue, donc le taux à tenir sur le même plan aussi. Les pièges : employer la vitesse propre, ou des degrés à la place des %.\n\n**À retenir**\n- Descente au moteur : traction inférieure à la traînée.\n- Plané : la résultante de la portance et de la traînée équilibre le poids.\n- 5 % ≈ 3° ; taux ≈ pente (%) × vitesse sol (kt).",
+      "content_en": "In a descent, a component of weight helps thrust. In a glide, it replaces it.\n\n### Powered descent\nThe component of weight parallel to the flight path now acts forwards. At constant speed, **drag = thrust + component of weight**: thrust is therefore less than drag. Lift remains slightly less than weight.\n\n### The glide\nWithout thrust, lift and drag remain. Their sum, the **total aerodynamic reaction**, is vertical, equal and opposite to weight.\n\nThe glide gradient is **1/glide ratio**: with a glide ratio of 12, about 8.3%. It does not depend on mass. When heavier, the aeroplane follows the same path, but faster.\n\n### Glide distance with wind\n- Distance through the air = height × glide ratio.\n- Distance over the ground = distance through the air × ground speed/true airspeed.\n\nExample: height 3,000 ft, glide ratio 12, true airspeed (TAS) 75 kt, headwind 15 kt.\n- Through the air: 3,000 × 12 = 36,000 ft, or 36,000/6,076 ≈ 5.9 NM.\n- Ground speed (GS): 75 − 15 = 60 kt. Over the ground: 5.9 × 60/75 ≈ 4.7 NM.\n\n### Approach path and rate of descent\nA **5%** path corresponds to about **3°**. The rate (ft/min) ≈ gradient (%) × **ground speed** (kt). At 5% and a ground speed of 70 kt: 350 ft/min.\n\nWith a headwind, ground speed decreases, and so does the rate needed to stay on the same path. The traps: using true airspeed, or degrees instead of %.\n\n**Key points**\n- Powered descent: thrust less than drag.\n- Glide: the resultant of lift and drag balances weight.\n- 5% ≈ 3°; rate ≈ gradient (%) × ground speed (kt).",
+      "difficulty": "intermediate",
+      "tags": [
+        "principles_of_flight",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "POF.20"
+      ],
+      "learning_objective": "Descente et plané",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné"
+    },
+    {
+      "concept_id": "PPL_POF_011_C04",
+      "title": "Le virage : forces, rayon et taux",
+      "title_en": "The turn: forces, radius and rate",
+      "content": "Virer, c’est courber la trajectoire. Il faut pour cela une force dirigée vers le centre du virage.\n\n### D’où vient la force\nAvion incliné, la portance l’est aussi. Elle se décompose :\n- sa composante verticale équilibre le poids ;\n- sa **composante horizontale** est la **force centripète**, qui courbe la trajectoire.\n\nLa direction ne fait pas virer l’avion : elle sert à garder le vol symétrique.\n\nQuand l’avion s’incline, la composante verticale diminue : sans action du pilote, il **perd de l’altitude**. Il faut tirer pour augmenter la portance (facteur de charge n = 1/cos de l’inclinaison : 1,15 à 30°, 2 à 60°). La traînée induite augmente aussi : garder la vitesse demande de la puissance.\n\n### Rayon et taux\n**Rayon** = V²/(g × tan de l’inclinaison). Exemple : 100 kt (51,4 m/s) à 30° : 51,4²/(9,81 × 0,577) ≈ 467 m.\n\n**Taux de virage** : angle parcouru par seconde. Il vaut (g × tan de l’inclinaison)/V.\n\nÀ inclinaison égale, un avion deux fois plus rapide a un rayon 4 fois plus grand et un taux 2 fois plus faible. La masse n’intervient pas : à même vitesse et même inclinaison, un avion lourd et un avion léger décrivent le même cercle.\n\n### Le taux standard\nAu **taux 1**, l’avion tourne de 3° par seconde : 360° en 2 minutes, 90° en 30 secondes. L’inclinaison nécessaire vaut environ 15 % de la vitesse propre en kt, soit 15° à 100 kt.\n\nExemple : du cap 350° au cap 050° par la droite, l’avion tourne de 60°, soit 20 secondes. Le piège est de soustraire les caps sans tenir compte du passage par le nord.\n\n**À retenir**\n- La composante horizontale de la portance fait virer.\n- Plus vite à même inclinaison : rayon plus grand, taux plus faible.\n- Taux 1 : 3° par seconde.",
+      "content_en": "Turning means curving the flight path. This requires a force directed towards the centre of the turn.\n\n### Where the force comes from\nWhen the aeroplane is banked, so is its lift. It is resolved into two parts:\n- its vertical component balances weight;\n- its **horizontal component** is the **centripetal force**, which curves the flight path.\n\nThe rudder does not turn the aeroplane: it is used to keep the flight balanced.\n\nAs the aeroplane banks, the vertical component decreases: without pilot action, it **loses altitude**. The pilot must pull to increase lift (load factor n = 1/cos of the bank angle: 1.15 at 30°, 2 at 60°). Induced drag also increases: holding the speed requires power.\n\n### Radius and rate\n**Radius** = V²/(g × tan of the bank angle). Example: 100 kt (51.4 m/s) at 30°: 51.4²/(9.81 × 0.577) ≈ 467 m.\n\n**Rate of turn**: angle covered per second. It equals (g × tan of the bank angle)/V.\n\nAt the same bank angle, an aeroplane flying twice as fast has a radius 4 times larger and a rate 2 times lower. Mass plays no part: at the same speed and bank angle, a heavy aeroplane and a light one describe the same circle.\n\n### The standard rate\nAt **rate 1**, the aeroplane turns 3° per second: 360° in 2 minutes, 90° in 30 seconds. The bank angle needed is about 15% of the true airspeed in kt, or 15° at 100 kt.\n\nExample: from heading 350° to heading 050° by the right, the aeroplane turns through 60°, or 20 seconds. The trap is to subtract the headings without allowing for the passage through north.\n\n**Key points**\n- The horizontal component of lift makes the aeroplane turn.\n- Faster at the same bank angle: larger radius, lower rate.\n- Rate 1: 3° per second.",
+      "difficulty": "intermediate",
+      "tags": [
+        "principles_of_flight",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "POF.20"
+      ],
+      "learning_objective": "Le virage : forces, rayon et taux",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné"
+    },
+    {
+      "concept_id": "PPL_POF_011_C05",
+      "title": "Symétrie : lire et corriger la bille",
+      "title_en": "Balance: reading and correcting the ball",
+      "content": "Un virage symétrique réduit la traînée. Près du sol et à basse vitesse, il évite surtout une vrille.\n\n### Lire la bille\nLa **bille** reste au centre quand l’avion vole face au vent relatif.\n\n| Bille en virage | Situation | Cause | Correction |\n|---|---|---|---|\n| côté intérieur, aile basse | **glissade** | pas assez de pied intérieur | pied intérieur |\n| côté extérieur, aile haute | **dérapage** | trop de pied intérieur | pied extérieur |\n\nDans les deux cas, **le pied chasse la bille** : la pédale à enfoncer est du côté de la bille.\n\nExemple : virage à gauche, bille à gauche. Elle est à l’intérieur : glissade, correction au pied gauche.\n\n### Le piège du dernier virage\nPoussé par le vent, l’avion dépasse l’axe de la piste. Le pilote n’ose pas incliner davantage près du sol et met du **pied intérieur** pour tourner plus vite : l’avion dérape. L’aile intérieure, plus lente, tend à descendre. Le pilote la retient avec le manche : son aileron se baisse et augmente encore son incidence. Le nez baisse, le pilote tire.\n\nL’**aile intérieure décroche la première** et l’avion part en vrille **du côté du virage**, trop bas pour en sortir. Parade : inclinaison modérée, bille au centre, et remise de gaz si l’axe est dépassé.\n\n### Virages en montée et en descente\nEn montée, les deux ailes gagnent la même hauteur, mais l’aile extérieure parcourt un chemin plus long : sa pente est plus faible et son incidence un peu plus grande que celle de l’aile intérieure. Elle est aussi plus rapide : l’inclinaison tend à augmenter et se retient aux ailerons. En descente, c’est l’aile intérieure qui a la plus grande incidence, ce qui limite cette tendance.\n\n**À retenir**\n- Bille à l’intérieur : glissade. Bille à l’extérieur : dérapage.\n- Le pied chasse la bille.\n- Virage en montée : l’aile extérieure a la plus grande incidence, l’inclinaison tend à augmenter.\n- Dérapage à basse vitesse : l’aile intérieure décroche, vrille du côté du virage.",
+      "content_en": "A balanced turn reduces drag. Close to the ground and at low speed, above all it prevents a spin.\n\n### Reading the ball\nThe **ball** stays in the centre when the aeroplane flies straight into the relative wind.\n\n| Ball in a turn | Situation | Cause | Correction |\n|---|---|---|---|\n| inside, low wing | **slip** | not enough inside rudder | inside rudder |\n| outside, high wing | **skid** | too much inside rudder | outside rudder |\n\nIn both cases, **step on the ball**: the pedal to press is on the side of the ball.\n\nExample: left turn, ball to the left. It is on the inside: slip, corrected with left rudder.\n\n### The trap of the final turn\nPushed by the wind, the aeroplane flies through the runway centreline. The pilot does not dare to bank more near the ground and applies **inside rudder** to turn faster: the aeroplane skids. The inner wing, which is slower, tends to drop. The pilot holds it up with the stick: its aileron goes down and further increases its angle of attack. The nose drops, the pilot pulls.\n\nThe **inner wing stalls first** and the aeroplane enters a spin **towards the inside of the turn**, too low to recover. Defence: moderate bank, ball in the centre, and a go-around if the centreline has been overshot.\n\n### Climbing and descending turns\nIn a climb, both wings gain the same height, but the outer wing covers a longer path: its gradient is lower and its angle of attack slightly larger than that of the inner wing. It is also faster: the bank tends to increase and is held with aileron. In a descent, it is the inner wing that has the larger angle of attack, which limits this tendency.\n\n**Key points**\n- Ball inside: slip. Ball outside: skid.\n- Step on the ball.\n- Climbing turn: the outer wing has the larger angle of attack, the bank tends to increase.\n- Skid at low speed: the inner wing stalls, spin towards the inside of the turn.",
+      "difficulty": "intermediate",
+      "tags": [
+        "principles_of_flight",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "POF.20"
+      ],
+      "learning_objective": "Symétrie : lire et corriger la bille",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "PPL_POF_011_C01",
+      "concept_title": "Le palier",
+      "level": 2,
+      "question": "En palier stabilisé, le pilote réduit la puissance et tient l’altitude au manche. Tant que l’avion ne s’est pas stabilisé à une vitesse plus faible :",
+      "question_en": "In steady level flight, the pilot reduces power and holds altitude with the stick. Until the aeroplane has settled at a lower speed:",
+      "options": [
+        "la traction est égale à la traînée et la portance égale au poids",
+        "la traction est inférieure à la traînée et la portance égale au poids",
+        "la traction est égale à la traînée et la portance inférieure au poids",
+        "la traction est inférieure à la traînée et la portance inférieure au poids"
+      ],
+      "options_en": [
+        "thrust is equal to drag and lift is equal to weight",
+        "thrust is less than drag and lift is equal to weight",
+        "thrust is equal to drag and lift is less than weight",
+        "thrust is less than drag and lift is less than weight"
+      ],
+      "correct_answer": "la traction est inférieure à la traînée et la portance égale au poids",
+      "explanation": "L’avion ralentit : la somme des forces horizontales est dirigée vers l’arrière, donc la traction est inférieure à la traînée. L’altitude reste constante : la portance égale le poids, car le pilote augmente l’incidence à mesure que la vitesse diminue. La traction n’égale de nouveau la traînée qu’une fois la vitesse stabilisée. Une portance inférieure au poids ferait descendre l’avion.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "The aeroplane is slowing down: the sum of the horizontal forces points backwards, so thrust is less than drag. Altitude stays constant: lift equals weight, because the pilot increases the angle of attack as speed decreases. Thrust equals drag again only once the speed is steady. Lift less than weight would make the aeroplane descend.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C01",
+      "concept_title": "Le palier",
+      "level": 2,
+      "question": "En palier, un avion ralentit de 120 kt à 90 kt. À masse et densité de l’air égales, son coefficient de portance est multiplié par environ :",
+      "question_en": "In level flight, an aeroplane slows from 120 kt to 90 kt. At the same mass and air density, its lift coefficient is multiplied by about:",
+      "options": [
+        "1,78",
+        "1,33",
+        "1,15",
+        "0,56"
+      ],
+      "options_en": [
+        "1.78",
+        "1.33",
+        "1.15",
+        "0.56"
+      ],
+      "correct_answer": "1,78",
+      "explanation": "La portance reste égale au poids, donc Cz × V² est constant : le Cz est multiplié par (120/90)² ≈ 1,78. Prendre le simple rapport des vitesses donne 1,33, et sa racine carrée 1,15. Inverser le rapport donne 0,56 : le Cz diminuerait alors que l’avion ralentit, et la portance ne suffirait plus à le soutenir.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Lift remains equal to weight, so CL × V² is constant: CL is multiplied by (120/90)² ≈ 1.78. Taking the simple ratio of the speeds gives 1.33, and its square root 1.15. Inverting the ratio gives 0.56: CL would decrease while the aeroplane slows down, and lift would no longer be enough to support it.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "check": {
+        "expr": "(120/90)**2",
+        "value": 1.78,
+        "tol": 0.03
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C02",
+      "concept_title": "La montée : pente, taux et plafonds",
+      "level": 2,
+      "question": "Lors d’une montée rectiligne à vitesse constante :",
+      "question_en": "During a straight climb at constant speed:",
+      "options": [
+        "la portance est égale au poids et la traction égale à la traînée",
+        "la portance est supérieure au poids et la traction supérieure à la traînée",
+        "la portance est inférieure au poids et la traction supérieure à la traînée",
+        "la portance est supérieure au poids et la traction égale à la traînée"
+      ],
+      "options_en": [
+        "lift is equal to weight and thrust is equal to drag",
+        "lift is greater than weight and thrust is greater than drag",
+        "lift is less than weight and thrust is greater than drag",
+        "lift is greater than weight and thrust is equal to drag"
+      ],
+      "correct_answer": "la portance est inférieure au poids et la traction supérieure à la traînée",
+      "explanation": "Le poids a une composante dirigée vers l’arrière de la trajectoire : la traction doit vaincre la traînée et cette composante. L’autre partie du poids, perpendiculaire à la trajectoire, est un peu plus faible que le poids, et c’est elle que la portance équilibre. Une portance supérieure au poids correspond à une ressource, qui courbe la trajectoire, pas à une montée stabilisée. Deux égalités décrivent le palier.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Weight has a component directed backwards along the flight path: thrust must overcome drag and this component. The other part of weight, perpendicular to the path, is slightly less than weight, and it is this part that lift balances. Lift greater than weight corresponds to a pull-up, which curves the path, not to a steady climb. Two equalities describe level flight.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C02",
+      "concept_title": "La montée : pente, taux et plafonds",
+      "level": 3,
+      "question": "Un avion pèse 10 000 N. En montée à 80 kt, sans vent, sa traction est de 2 000 N et sa traînée de 1 400 N. Son taux de montée est proche de :",
+      "question_en": "An aeroplane weighs 10,000 N. In a climb at 80 kt, with no wind, its thrust is 2,000 N and its drag 1,400 N. Its rate of climb is close to:",
+      "options": [
+        "480 ft/min",
+        "600 ft/min",
+        "275 ft/min",
+        "1 600 ft/min"
+      ],
+      "options_en": [
+        "480 ft/min",
+        "600 ft/min",
+        "275 ft/min",
+        "1,600 ft/min"
+      ],
+      "correct_answer": "480 ft/min",
+      "explanation": "Pente = (2 000 − 1 400)/10 000 = 6 %, et taux ≈ pente en % × vitesse en kt : 6 × 80 = 480 ft/min. Oublier la traînée donne une pente de 20 % et 1 600 ft/min. Convertir la pente en degrés, 3,4°, conduit à 275 ft/min. Compter 100 ft/min par % sans regarder la vitesse donne 600 ft/min, ce qui n’est vrai qu’à 100 kt.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Gradient = (2,000 − 1,400)/10,000 = 6%, and rate ≈ gradient in % × speed in kt: 6 × 80 = 480 ft/min. Forgetting drag gives a gradient of 20% and 1,600 ft/min. Converting the gradient into degrees, 3.4°, leads to 275 ft/min. Counting 100 ft/min per % without looking at the speed gives 600 ft/min, which is true only at 100 kt.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(2000-1400)/10000*100*80",
+        "value": 480,
+        "tol": 15
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C02",
+      "concept_title": "La montée : pente, taux et plafonds",
+      "level": 1,
+      "question": "Pour un avion léger à moteur non suralimenté, quand l’altitude augmente, les vitesses indiquées VX et VY évoluent ainsi :",
+      "question_en": "For a light aeroplane with a non-supercharged engine, as altitude increases, the indicated speeds VX and VY change as follows:",
+      "options": [
+        "VX et VY augmentent toutes deux",
+        "VX diminue et VY augmente",
+        "VX augmente et VY diminue",
+        "VX et VY diminuent toutes deux"
+      ],
+      "options_en": [
+        "VX and VY both increase",
+        "VX decreases and VY increases",
+        "VX increases and VY decreases",
+        "VX and VY both decrease"
+      ],
+      "correct_answer": "VX augmente et VY diminue",
+      "explanation": "En vitesse indiquée, la vitesse de meilleure pente augmente avec l’altitude et celle de meilleur taux diminue, à mesure que le moteur perd de la puissance. Les deux se rejoignent au plafond absolu, où l’avion ne peut plus monter. L’évolution inverse les éloignerait l’une de l’autre, alors que VX est déjà la plus faible au niveau de la mer.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "In indicated airspeed, the best gradient speed increases with altitude and the best rate speed decreases, as the engine loses power. The two meet at the absolute ceiling, where the aeroplane can no longer climb. The opposite trend would move them apart, whereas VX is already the lower one at sea level.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C02",
+      "concept_title": "La montée : pente, taux et plafonds",
+      "level": 1,
+      "question": "Le plafond pratique d’un avion léger à moteur à pistons est l’altitude à laquelle :",
+      "question_en": "The service ceiling of a light piston-engine aeroplane is the altitude at which:",
+      "options": [
+        "son taux de montée maximal devient égal à zéro",
+        "sa vitesse VX devient égale à sa vitesse VY",
+        "son taux de montée maximal n’est plus que de 100 ft/min",
+        "son taux de montée maximal n’est plus que de 500 ft/min"
+      ],
+      "options_en": [
+        "its maximum rate of climb becomes zero",
+        "its speed VX becomes equal to its speed VY",
+        "its maximum rate of climb is only 100 ft/min",
+        "its maximum rate of climb is only 500 ft/min"
+      ],
+      "correct_answer": "son taux de montée maximal n’est plus que de 100 ft/min",
+      "explanation": "Au plafond pratique, l’avion garde un taux de 100 ft/min : il peut encore monter un peu et manœuvrer. Un taux nul et des vitesses VX et VY égales décrivent tous deux le plafond absolu, situé plus haut. Un taux de 500 ft/min correspond à une montée ordinaire, bien au-dessous du plafond.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "At the service ceiling, the aeroplane keeps a rate of 100 ft/min: it can still climb a little and manoeuvre. A zero rate and equal VX and VY speeds both describe the absolute ceiling, which is higher. A rate of 500 ft/min corresponds to an ordinary climb, well below the ceiling.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C03",
+      "concept_title": "Descente et plané",
+      "level": 2,
+      "question": "En descente rectiligne à vitesse constante, le moteur fournissant encore un peu de puissance, la traction est :",
+      "question_en": "In a straight descent at constant speed, with the engine still delivering some power, thrust is:",
+      "options": [
+        "inférieure à la traînée, car une composante du poids agit vers l’avant",
+        "supérieure à la traînée, car une composante du poids agit vers l’arrière",
+        "supérieure à la traînée, car la portance est inférieure au poids",
+        "égale à la traînée, car l’avion garde une vitesse constante"
+      ],
+      "options_en": [
+        "less than drag, because a component of weight acts forwards",
+        "greater than drag, because a component of weight acts backwards",
+        "greater than drag, because lift is less than weight",
+        "equal to drag, because the aeroplane keeps a constant speed"
+      ],
+      "correct_answer": "inférieure à la traînée, car une composante du poids agit vers l’avant",
+      "explanation": "En descente, la composante du poids parallèle à la trajectoire est dirigée vers l’avant et aide la traction : leur somme équilibre la traînée. Une traction égale à la traînée est le cas du palier ; la vitesse constante ne suffit pas à le prouver. La composante dirigée vers l’arrière est celle de la montée. La portance est bien un peu inférieure au poids, mais cela n’exige pas une traction plus forte.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "In a descent, the component of weight parallel to the flight path points forwards and helps thrust: their sum balances drag. Thrust equal to drag is the case of level flight; constant speed is not enough to prove it. The component pointing backwards is that of the climb. Lift is indeed slightly less than weight, but this does not require more thrust.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C03",
+      "concept_title": "Descente et plané",
+      "level": 1,
+      "question": "En plané rectiligne à vitesse constante, le poids de l’avion est équilibré par :",
+      "question_en": "In a straight glide at constant speed, the weight of the aeroplane is balanced by:",
+      "options": [
+        "la composante verticale de la portance",
+        "la portance, qui est alors verticale",
+        "la différence entre la portance et la traînée",
+        "la résultante de la portance et de la traînée"
+      ],
+      "options_en": [
+        "the vertical component of lift",
+        "lift, which is then vertical",
+        "the difference between lift and drag",
+        "the resultant of lift and drag"
+      ],
+      "correct_answer": "la résultante de la portance et de la traînée",
+      "explanation": "Sans traction, il ne reste que la portance et la traînée face au poids : leur résultante est verticale, égale et opposée au poids. La portance est perpendiculaire à la trajectoire, donc inclinée vers l’avant et non verticale. Sa composante verticale ne suffit pas, car la traînée supporte une petite part du poids.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Without thrust, lift and drag are all that remains to oppose weight: their resultant is vertical, equal and opposite to weight. Lift is perpendicular to the flight path, so it is tilted forwards and not vertical. Its vertical component is not sufficient, because drag supports a small part of the weight.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C03",
+      "concept_title": "Descente et plané",
+      "level": 3,
+      "question": "Moteur en panne à 5 000 ft au-dessus du sol, un avion plane avec une finesse de 8 à une vitesse propre de 80 kt. Avec un vent de face de 30 kt, la distance parcourue par rapport au sol est proche de :",
+      "question_en": "With its engine failed at 5,000 ft above the ground, an aeroplane glides with a glide ratio of 8 at a true airspeed of 80 kt. With a headwind of 30 kt, the distance covered over the ground is close to:",
+      "options": [
+        "6,6 NM",
+        "4,1 NM",
+        "2,5 NM",
+        "9,1 NM"
+      ],
+      "options_en": [
+        "6.6 NM",
+        "4.1 NM",
+        "2.5 NM",
+        "9.1 NM"
+      ],
+      "correct_answer": "4,1 NM",
+      "explanation": "Dans l’air : 5 000 × 8 = 40 000 ft, soit environ 6,6 NM. Le vent de face réduit la vitesse sol à 80 − 30 = 50 kt : 6,6 × 50/80 ≈ 4,1 NM. S’arrêter à 6,6 NM oublie le vent ; l’ajouter au lieu de le retrancher donne 9,1 NM. Multiplier par 30/80 donne 2,5 NM, qui est la distance perdue à cause du vent.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Through the air: 5,000 × 8 = 40,000 ft, or about 6.6 NM. The headwind reduces the ground speed to 80 − 30 = 50 kt: 6.6 × 50/80 ≈ 4.1 NM. Stopping at 6.6 NM forgets the wind; adding it instead of subtracting it gives 9.1 NM. Multiplying by 30/80 gives 2.5 NM, which is the distance lost because of the wind.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "8*5000/6076*(80-30)/80",
+        "value": 4.1,
+        "tol": 0.15
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C03",
+      "concept_title": "Descente et plané",
+      "level": 2,
+      "question": "En finale, un avion suit un plan de descente de 5 % à une vitesse propre de 80 kt, avec un vent de face de 15 kt. Son taux de descente est proche de :",
+      "question_en": "On final approach, an aeroplane follows a 5% descent path at a true airspeed of 80 kt, with a headwind of 15 kt. Its rate of descent is close to:",
+      "options": [
+        "325 ft/min",
+        "400 ft/min",
+        "195 ft/min",
+        "475 ft/min"
+      ],
+      "options_en": [
+        "325 ft/min",
+        "400 ft/min",
+        "195 ft/min",
+        "475 ft/min"
+      ],
+      "correct_answer": "325 ft/min",
+      "explanation": "Le plan est fixe par rapport au sol, donc le taux dépend de la vitesse sol : 80 − 15 = 65 kt et 5 × 65 = 325 ft/min. Employer la vitesse propre donne 400 ft/min : l’avion passerait sous le plan. Ajouter le vent donne 475 ft/min, le cas d’un vent arrière. Multiplier par 3°, l’angle qui correspond à 5 %, donne 195 ft/min.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "The path is fixed relative to the ground, so the rate depends on ground speed: 80 − 15 = 65 kt and 5 × 65 = 325 ft/min. Using true airspeed gives 400 ft/min: the aeroplane would go below the path. Adding the wind gives 475 ft/min, the case of a tailwind. Multiplying by 3°, the angle that corresponds to 5%, gives 195 ft/min.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "5*(80-15)",
+        "value": 325,
+        "tol": 15
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C04",
+      "concept_title": "Le virage : forces, rayon et taux",
+      "level": 1,
+      "question": "Dans un virage symétrique en palier, la force qui courbe la trajectoire de l’avion est :",
+      "question_en": "In a balanced level turn, the force that curves the flight path of the aeroplane is:",
+      "options": [
+        "la composante horizontale de la traction",
+        "la composante horizontale du poids",
+        "la force latérale créée par la direction",
+        "la composante horizontale de la portance"
+      ],
+      "options_en": [
+        "the horizontal component of thrust",
+        "the horizontal component of weight",
+        "the side force created by the rudder",
+        "the horizontal component of lift"
+      ],
+      "correct_answer": "la composante horizontale de la portance",
+      "explanation": "Avion incliné, la portance reste perpendiculaire aux ailes : sa composante horizontale tire vers le centre du virage, sa composante verticale équilibre le poids. Le poids est vertical : il n’a pas de composante horizontale. La traction agit le long de la trajectoire : elle règle la vitesse. La direction sert à garder la symétrie ; en faire le moteur du virage conduit à déraper.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "When the aeroplane is banked, lift remains perpendicular to the wings: its horizontal component pulls towards the centre of the turn, its vertical component balances weight. Weight is vertical: it has no horizontal component. Thrust acts along the flight path: it controls the speed. The rudder is used to keep the turn balanced; using it to make the turn leads to a skid.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C04",
+      "concept_title": "Le virage : forces, rayon et taux",
+      "level": 2,
+      "question": "À 80 kt et 30° d’inclinaison, un avion vire en palier sur un rayon de 300 m. À la même inclinaison et à 120 kt, son rayon de virage est proche de :",
+      "question_en": "At 80 kt and a bank angle of 30°, an aeroplane makes a level turn with a radius of 300 m. At the same bank angle and at 120 kt, its turn radius is close to:",
+      "options": [
+        "300 m",
+        "450 m",
+        "675 m",
+        "367 m"
+      ],
+      "options_en": [
+        "300 m",
+        "450 m",
+        "675 m",
+        "367 m"
+      ],
+      "correct_answer": "675 m",
+      "explanation": "À inclinaison égale, le rayon varie comme le carré de la vitesse : 300 × (120/80)² = 675 m. Prendre le simple rapport des vitesses donne 450 m, et sa racine carrée 367 m ; garder 300 m suppose que l’inclinaison fixe le rayon à elle seule. Le cercle s’allonge plus vite que la vitesse n’augmente : l’avion rapide tourne donc à un taux plus faible, et doit s’incliner davantage pour garder le même taux.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "At the same bank angle, the radius varies as the square of the speed: 300 × (120/80)² = 675 m. Taking the simple ratio of the speeds gives 450 m, and its square root 367 m; keeping 300 m assumes that bank alone fixes the radius. The circle grows faster than the speed increases: the fast aeroplane therefore turns at a lower rate, and must bank more to keep the same rate.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "check": {
+        "expr": "300*(120/80)**2",
+        "value": 675,
+        "tol": 10
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C04",
+      "concept_title": "Le virage : forces, rayon et taux",
+      "level": 2,
+      "question": "Un avion au cap 320° vire à droite au taux 1 (taux standard) pour prendre le cap 080°. Le virage dure :",
+      "question_en": "An aeroplane on heading 320° turns right at rate 1 (standard rate) onto heading 080°. The turn takes:",
+      "options": [
+        "120 s",
+        "60 s",
+        "80 s",
+        "40 s"
+      ],
+      "options_en": [
+        "120 s",
+        "60 s",
+        "80 s",
+        "40 s"
+      ],
+      "correct_answer": "40 s",
+      "explanation": "Par la droite, l’avion passe par le nord : 40° jusqu’à 360°, puis 80°, soit 120° au total ; à 3° par seconde, le virage dure 120/3 = 40 s. Soustraire les deux caps donne 240° et 80 s, la durée du virage par la gauche. Compter 1° par seconde donne 120 s. Retenir 2° par seconde, par confusion avec les 2 minutes d’un tour complet, donne 60 s.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "By the right, the aeroplane passes through north: 40° to 360°, then 80°, a total of 120°; at 3° per second, the turn takes 120/3 = 40 s. Subtracting the two headings gives 240° and 80 s, the duration of the turn by the left. Counting 1° per second gives 120 s. Using 2° per second, by confusion with the 2 minutes of a full turn, gives 60 s.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "check": {
+        "expr": "(360-320+80)/3",
+        "value": 40,
+        "tol": 2
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C05",
+      "concept_title": "Symétrie : lire et corriger la bille",
+      "level": 2,
+      "question": "Pendant un virage en montée stabilisé, l’aile extérieure a, par rapport à l’aile intérieure :",
+      "question_en": "During a steady climbing turn, the outer wing has, compared with the inner wing:",
+      "options": [
+        "une incidence plus grande, et l’inclinaison tend à diminuer",
+        "une incidence plus grande, et l’inclinaison tend à augmenter",
+        "une incidence plus petite, et l’inclinaison tend à augmenter",
+        "une incidence plus petite, et l’inclinaison tend à diminuer"
+      ],
+      "options_en": [
+        "a larger angle of attack, and the bank tends to decrease",
+        "a larger angle of attack, and the bank tends to increase",
+        "a smaller angle of attack, and the bank tends to increase",
+        "a smaller angle of attack, and the bank tends to decrease"
+      ],
+      "correct_answer": "une incidence plus grande, et l’inclinaison tend à augmenter",
+      "explanation": "Les deux ailes gagnent la même hauteur, mais l’aile extérieure parcourt un chemin plus long : sa pente est plus faible et l’air l’aborde sous une incidence un peu plus grande. Elle est aussi plus rapide : elle porte davantage et l’inclinaison tend à augmenter, ce qui se retient aux ailerons. C’est dans un virage en descente que l’aile extérieure a la plus petite incidence, ce qui limite cette tendance.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Both wings gain the same height, but the outer wing covers a longer path: its gradient is lower and the air meets it at a slightly larger angle of attack. It is also faster: it gives more lift and the bank tends to increase, which is held with aileron. It is in a descending turn that the outer wing has the smaller angle of attack, which limits this tendency.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_011_C05",
+      "concept_title": "Symétrie : lire et corriger la bille",
+      "level": 3,
+      "question": "En dernier virage à gauche, à faible vitesse, le pilote garde peu d’inclinaison, enfonce la pédale gauche pour tourner plus vite et tire sur le manche. Le risque principal est le décrochage :",
+      "question_en": "In a left turn onto final at low speed, the pilot keeps a shallow bank, presses the left pedal to turn faster and pulls back on the stick. The main risk is a stall of the:",
+      "options": [
+        "de l’aile droite, suivi d’une vrille à droite",
+        "de l’aile gauche, suivi d’une vrille à gauche",
+        "de l’aile gauche, suivi d’une vrille à droite",
+        "de l’aile droite, suivi d’une vrille à gauche"
+      ],
+      "options_en": [
+        "right wing, followed by a spin to the right",
+        "left wing, followed by a spin to the left",
+        "left wing, followed by a spin to the right",
+        "right wing, followed by a spin to the left"
+      ],
+      "correct_answer": "de l’aile gauche, suivi d’une vrille à gauche",
+      "explanation": "Trop de pied gauche fait déraper l’avion : l’aile gauche, à l’intérieur, est plus lente, et l’aileron que le pilote baisse pour la retenir augmente son incidence. Elle décroche la première et l’avion part en vrille à gauche, trop bas pour en sortir. L’aile droite, à l’extérieur, est plus rapide et garde une marge. Parade : bille au centre, ou remise de gaz si l’axe est dépassé.\n\n![Avion en montée avec les quatre forces et la décomposition du poids le long de la trajectoire](/illustrations/ppl-pof-011.svg)",
+      "explanation_en": "Too much left rudder makes the aeroplane skid: the left wing, on the inside, is slower, and the aileron that the pilot lowers to hold it up increases its angle of attack. It stalls first and the aeroplane enters a spin to the left, too low to recover. The right wing, on the outside, is faster and keeps a margin. Defence: ball in the centre, or a go-around if the centreline has been overshot.\n\n![Climbing aeroplane with the four forces and the weight resolved along the flight path](/illustrations/en/ppl-pof-011.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.20",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Mécanique du vol : palier, montée, descente, plané, virage coordonné",
+      "practice_format": "mcq"
+    }
+  ]
+}

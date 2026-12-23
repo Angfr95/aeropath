@@ -1,0 +1,929 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_124",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Écran de navigation (ND), rôle du FMS et tablette (EFB)",
+    "chapter_title_en": "Navigation display (ND), role of the FMS and electronic flight bag",
+    "learning_objective": "Relier ce que montre le ND à ce que calcule le FMS, choisir le bon mode et la bonne échelle, et situer le rôle d’un EFB.",
+    "learning_objective_en": "Relate what the ND shows to what the FMS computes, choose the right mode and range, and define the role of an EFB.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 24,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-124.svg",
+      "alt": "Un écran de navigation au centre, entouré des équipements qui l’alimentent",
+      "alt_en": "A navigation display in the centre, surrounded by the equipment that feeds it",
+      "title": "Un écran, plusieurs sources",
+      "title_en": "One display, several sources",
+      "subtitle": "D’où vient chaque élément du ND",
+      "subtitle_en": "Where each item on the ND comes from"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "title": "Ce que le FMS apporte à l’équipage",
+      "title_en": "What the FMS gives the crew",
+      "content": "![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)\n\nL’écran de navigation est surtout la fenêtre du **FMS** (flight management system, système de gestion du vol). Savoir ce que le FMS calcule permet de savoir ce que l’on peut croire à l’écran.\n\n### Naviguer\nLe FMS combine satellites, centrales inertielles et balises pour estimer **sa position**. Il la compare à la route active et en tire l’écart latéral, la distance et le temps jusqu’au point suivant. Il envoie la **route et ses points** à l’écran, et des ordres de guidage au pilote automatique.\n\n### Préparer la route, à plat et en hauteur\n- **Plan latéral** : la suite des points, départs, voies aériennes, arrivées et approches ; insertion d’une directe, d’un contournement ou d’une attente.\n- **Plan vertical** : les altitudes et vitesses le long de cette route ; **fin de montée** (T/C, top of climb), **début de descente** (T/D, top of descent), respect des **contraintes** (« à FL 100 ou au-dessous »).\n\nLes deux sont liés : si la route change, le profil vertical est recalculé.\n\n### Calculer les performances\nAvec la masse, le vent et la température, le FMS propose des vitesses, un **niveau optimal**, un niveau maximal, et prévoit l’heure et le carburant à chaque point. Le niveau optimal **monte au fil du vol** : l’avion s’allège en brûlant son carburant.\n\n### Vérifier le début de descente\nRègle courante : **3 NM pour 1 000 ft** à perdre, sans vent.\n\nExemple : croisière au FL 310, point à passer à 4 000 ft, situé à 150 NM. À perdre : 27 000 ft, soit 27 × 3 = 81 NM. Le début de descente est à 150 − 81 = **69 NM** devant l’avion. Si le FMS affiche 20 NM, une contrainte ou un vent a sans doute été mal saisi.\n\n### L’effet d’une directe\nLe contrôle supprime un détour de 30 NM alors que le début de descente est à 50 NM. La distance de descente nécessaire ne change pas, mais la distance restante diminue : le début de descente n’est plus qu’à 20 NM. Avec un raccourci plus grand que 50 NM, il serait **déjà dépassé** : l’avion serait trop haut et devrait descendre plus fort.\n\n**À retenir**\n\n- Trois rôles : navigation, préparation latérale et verticale, performances.\n- 3 NM pour 1 000 ft : le contrôle rapide du début de descente.\n- Raccourcir la route rapproche le début de descente.",
+      "content_en": "![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)\n\nThe navigation display is mainly the window of the **FMS** (flight management system). Knowing what the FMS computes tells you what can be believed on the display.\n\n### Navigating\nThe FMS combines satellites, inertial units and radio aids to estimate **its position**. It compares this with the active route and derives the lateral deviation, the distance and the time to the next waypoint. It sends the **route and its waypoints** to the display, and guidance commands to the autopilot.\n\n### Planning the route, laterally and vertically\n- **Lateral plan**: the sequence of waypoints, departures, airways, arrivals and approaches; insertion of a direct leg, an avoidance or a hold.\n- **Vertical plan**: the altitudes and speeds along this route; **top of climb** (T/C), **top of descent** (T/D), compliance with **constraints** (“at FL 100 or below”).\n\nThe two are linked: if the route changes, the vertical profile is recomputed.\n\n### Computing performance\nWith the mass, the wind and the temperature, the FMS proposes speeds, an **optimum level**, a maximum level, and predicts the time and fuel at each waypoint. The optimum level **rises as the flight goes on**: the aeroplane becomes lighter as it burns fuel.\n\n### Checking the top of descent\nCommon rule: **3 NM per 1,000 ft** to lose, in still air.\n\nExample: cruise at FL 310, waypoint to be crossed at 4,000 ft, 150 NM away. To lose: 27,000 ft, that is 27 × 3 = 81 NM. The top of descent is 150 − 81 = **69 NM** ahead of the aeroplane. If the FMS shows 20 NM, a constraint or a wind has probably been entered wrongly.\n\n### The effect of a direct leg\nThe controller removes a 30 NM detour when the top of descent is 50 NM ahead. The descent distance needed does not change, but the remaining distance decreases: the top of descent is now only 20 NM ahead. With a shortcut of more than 50 NM, it would be **already behind**: the aeroplane would be too high and would have to descend more steeply.\n\n**Remember**\n\n- Three roles: navigation, lateral and vertical planning, performance.\n- 3 NM per 1,000 ft: the quick check of the top of descent.\n- Shortening the route brings the top of descent closer.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_124_C02",
+      "title": "Les modes du ND et ce qu’ils montrent",
+      "title_en": "The ND modes and what they show",
+      "content": "Le **ND** (navigation display), ou **EHSI** (electronic horizontal situation indicator) sur les premiers EFIS, est un écran en couleurs dont le pilote choisit le **mode**. Le même écran devient une carte ou un HSI.\n\n### Quatre modes typiques\n\n| Mode | Présentation | Usage |\n|---|---|---|\n| **MAP** (ou **ARC**) | carte orientée vers l’avant, route du FMS | presque tout le vol |\n| **VOR** (ou ROSE VOR) | HSI : route sélectionnée, écart, **TO/FROM** | radiale, contrôle aux données brutes |\n| **APP** (ou ROSE LS) | HSI : axe du localizer, écart et **alignement de descente** | approche ILS |\n| **PLAN** | carte orientée au **nord**, sans l’avion au centre | vérifier la route |\n\n### En MAP ou ARC\n- Symbole de l’avion, échelle de compas, cercles de distance.\n- **Cap et route actuels**, vrais ou magnétiques ; l’un ou l’autre est en haut selon le réglage. Cap ou route **sélectionnés**.\n- **TAS et GS** (vitesse propre et vitesse sol), **vent** en direction et force.\n- Route du FMS, point suivant avec distance et heure ; points, balises et aérodromes de la base de données.\n- Si on les choisit : aiguilles **VOR ou ADF** brutes, avec la fréquence ou l’indicatif.\n- Radar météorologique, relief (TAWS), trafic du **TCAS sans aucun ordre** : l’ordre d’un RA se lit sur le PFD.\n- Drapeaux et messages de panne.\n\n### En VOR ou APP\nMêmes données de base (avion, cap, route, vent, radar, relief, trafic). La carte du FMS cède la place à la **fréquence et à l’indicatif** de la balise, à la route sélectionnée et à la barre d’écart. Le TO/FROM n’existe qu’en VOR, l’index de glide qu’en APP.\n\n### Cap et route : lire la dérive\nLe **cap** est la direction du nez, la **route** celle du déplacement. L’avion va où pointe la **route**. L’écart entre les deux est la dérive, du côté opposé au vent.\n\nExemple : cap 100°, route 106° ; un point est droit devant le nez, à 20 NM. L’avion se déplace 6° à droite de ce point : il le laissera à sa gauche, à 20 × sin 6° ≈ **2 NM**. Règle rapide : 1° représente 1 NM à 60 NM.\n\nSur un écran orienté **route en haut** (track up), le repère de cap est décalé **du côté d’où vient le vent**. Un trafic ou un orage vu « droit devant » sur l’écran n’est alors pas droit devant le nez.\n\n**À retenir**\n\n- MAP ou ARC : carte. VOR : TO/FROM. APP : glide. PLAN : nord en haut.\n- Le TCAS montre le trafic sur le ND, jamais l’ordre.\n- L’avion suit sa route, pas son cap.\n\n![Quatre présentations de l’écran de navigation](/illustrations/pro-022-124-f3.svg)",
+      "content_en": "The **ND** (navigation display), or **EHSI** (electronic horizontal situation indicator) on early EFIS, is a colour display whose **mode** is chosen by the pilot. The same screen becomes a map or an HSI.\n\n### Four typical modes\n\n| Mode | Presentation | Use |\n|---|---|---|\n| **MAP** (or **ARC**) | forward-looking map, FMS route | almost the whole flight |\n| **VOR** (or ROSE VOR) | HSI: selected course, deviation, **TO/FROM** | radial, raw data check |\n| **APP** (or ROSE LS) | HSI: localizer course, deviation and **glide slope** | ILS approach |\n| **PLAN** | **north-up** map, without the aeroplane in the centre | checking the route |\n\n### In MAP or ARC\n- Aircraft symbol, compass scale, range rings.\n- **Present heading and track**, true or magnetic; one or the other is at the top depending on the setting. **Selected** heading or track.\n- **TAS and GS** (true airspeed and ground speed), **wind** direction and speed.\n- FMS route, next waypoint with distance and time; waypoints, radio aids and aerodromes from the database.\n- If selected: raw **VOR or ADF** pointers, with the frequency or the identification.\n- Weather radar, terrain (TAWS), **TCAS** traffic **without any command**: the command of an RA is read on the PFD.\n- Failure flags and messages.\n\n### In VOR or APP\nThe same basic data (aeroplane, heading, track, wind, radar, terrain, traffic). The FMS map gives way to the **frequency and identification** of the radio aid, the selected course and the deviation bar. The TO/FROM exists only in VOR, the glide index only in APP.\n\n### Heading and track: reading the drift\nThe **heading** is the direction of the nose, the **track** that of the movement. The aeroplane goes where the **track** points. The difference between the two is the drift, on the side opposite to the wind.\n\nExample: heading 100°, track 106°; a waypoint is straight ahead of the nose, at 20 NM. The aeroplane is moving 6° to the right of this waypoint: it will leave it on its left, at 20 × sin 6° ≈ **2 NM**. Quick rule: 1° represents 1 NM at 60 NM.\n\nOn a **track-up** display, the heading marker is offset to the **side the wind comes from**. Traffic or a storm seen “straight ahead” on the display is then not straight ahead of the nose.\n\n**Remember**\n\n- MAP or ARC: map. VOR: TO/FROM. APP: glide. PLAN: north up.\n- TCAS shows the traffic on the ND, never the command.\n- The aeroplane follows its track, not its heading.\n\n![Four presentations of the navigation display](/illustrations/en/pro-022-124-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.03.01",
+        "022.13.03.03.02",
+        "022.13.03.03.03",
+        "022.13.03.03.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.01, 022.13.03.03.02, 022.13.03.03.03, 022.13.03.03.04"
+    },
+    {
+      "concept_id": "ATPL_022_124_C03",
+      "title": "Le mode PLAN : relire la route avant de la voler",
+      "title_en": "PLAN mode: reviewing the route before flying it",
+      "content": "Une erreur de saisie dans le FMS se voit d’un coup d’œil sur une carte, à condition de pouvoir la parcourir en entier. C’est le but du mode PLAN.\n\n### Ce qui le caractérise\n- Le **nord** est **toujours en haut**, comme sur une carte papier. Il n’y a pas d’échelle de compas liée à l’avion.\n- Le **centre** est un **point du plan de vol**, celui choisi à l’écran du FMS (CDU, unité de commande et d’affichage). Ce n’est pas l’avion.\n- **Faire défiler** le plan de vol au CDU déplace la carte **le long de la route**, point après point.\n- Le **symbole de l’avion** apparaît à sa vraie place le long de la route, tourné selon son cap, **s’il est dans la zone affichée**.\n- On garde les cercles de distance, TAS, GS, vent, route et points du FMS, données de la base et messages de panne.\n\n### Comment on s’en sert\nAvant le départ et avant l’arrivée, un pilote fait défiler la route pendant que l’autre lit la carte publiée : ordre des points, routes, distances, contraintes, coupures (discontinuities).\n\n### Lire un virage\nSur une carte orientée au nord, il faut se placer **dans le sens du vol**. Exemple : la route descend du haut vers le bas de l’écran, puis part vers la droite de l’écran. L’avion vole vers le sud, puis vers l’est : c’est un virage **à gauche**.\n\n### Pourquoi ne pas voler avec\nEn vol vers le sud, la droite de l’écran est à la gauche du pilote. Le trafic, l’orage et le relief ne sont pas présentés, l’avion peut même être hors de l’écran. Utilisé comme mode principal, PLAN mène à la **désorientation** et à la perte de conscience de la situation. On revient en MAP dès la vérification finie ; l’autre pilote y reste pendant ce temps.\n\n**À retenir**\n\n- Nord en haut, centre sur le point choisi au CDU.\n- Mode de vérification, pas de pilotage.\n- Se tourner mentalement dans le sens du vol pour lire gauche et droite.",
+      "content_en": "An entry error in the FMS shows at a glance on a map, provided the whole route can be viewed. That is the purpose of PLAN mode.\n\n### Its characteristics\n- **North** is **always at the top**, as on a paper chart. There is no compass scale tied to the aeroplane.\n- The **centre** is a **waypoint of the flight plan**, the one selected on the FMS screen (CDU, control and display unit). It is not the aeroplane.\n- **Scrolling** through the flight plan on the CDU moves the map **along the route**, waypoint after waypoint.\n- The **aircraft symbol** appears at its true place along the route, turned according to its heading, **if it is within the area displayed**.\n- The range rings, TAS, GS, wind, FMS route and waypoints, database information and failure messages are kept.\n\n### How it is used\nBefore departure and before arrival, one pilot scrolls through the route while the other reads the published chart: order of the waypoints, tracks, distances, constraints, discontinuities.\n\n### Reading a turn\nOn a north-up map, you must place yourself **in the direction of flight**. Example: the route comes down from the top to the bottom of the display, then goes to the right of the display. The aeroplane is flying south, then east: this is a **left** turn.\n\n### Why not to fly with it\nWhen flying south, the right of the display is on the pilot’s left. Traffic, storms and terrain are not presented, and the aeroplane may even be off the display. Used as the primary mode, PLAN leads to **disorientation** and loss of situational awareness. Return to MAP as soon as the check is finished; the other pilot stays in it meanwhile.\n\n**Remember**\n\n- North up, centred on the waypoint selected on the CDU.\n- A checking mode, not a flying mode.\n- Turn yourself mentally in the direction of flight to read left and right.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.03.05",
+        "022.13.03.03.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.05, 022.13.03.03.06"
+    },
+    {
+      "concept_id": "ATPL_022_124_C04",
+      "title": "Choisir l’échelle et la présentation",
+      "title_en": "Choosing the range and the presentation",
+      "content": "Une carte trop large cache le détail, une carte trop serrée cache la suite. L’échelle se règle selon ce que l’on doit décider dans les minutes qui viennent.\n\n### Secteur avant ou tour complet\n- **EXPANDED** (ou ARC) : un **secteur** vers l’avant, avion **en bas** de l’écran. On voit loin devant, rien derrière.\n- **FULL** (ou ROSE) : la **rose complète**, avion **au centre**. On voit tout autour, y compris derrière.\n\nL’écran a la même taille dans les deux cas. Avec l’avion au centre, la distance visible **devant** est donc environ **la moitié** de celle du secteur avant, pour une même échelle choisie. Sur les avions de ligne courants, l’échelle 160 NM montre 160 NM devant en ARC, et environ 80 NM autour de l’avion en ROSE.\n\n### Quelle échelle, quand ?\n\n| Phase | Échelle | Données utiles |\n|---|---|---|\n| Croisière | grande, 160 à 320 NM | route, orages, aérodromes de déroutement |\n| Descente et arrivée | moyenne, 40 à 80 NM | contraintes, relief, radar |\n| Approche | petite, 10 à 20 NM | points de l’approche, trafic |\n\nRègle pratique : couvrir **au moins les dix minutes à venir**. À 360 kt de vitesse sol, 10 min font 60 NM : il faut voir 60 NM devant, donc au moins 80 NM en ARC, ou 160 NM en ROSE.\n\n### Moins de données, mieux lues\nAfficher tous les aérodromes, toutes les balises et toutes les contraintes à grande échelle superpose les textes. On garde ce qui sert à la phase de vol. En présence d’orages, un pilote peut choisir une grande échelle pour la stratégie, l’autre une petite pour le trafic et la trajectoire.\n\nPièges : une échelle trop grande près du sol écrase les écarts ; une échelle trop petite en croisière fait découvrir l’orage trop tard. Changer d’échelle ne change **ni la route ni les alertes**.\n\n**À retenir**\n\n- ARC : loin devant. ROSE : tout autour, mais deux fois moins loin devant.\n- Couvrir environ dix minutes de vol.\n- Adapter ensemble le mode, l’échelle et les données.",
+      "content_en": "A map that is too wide hides the detail, one that is too tight hides what comes next. The range is set according to what must be decided in the coming minutes.\n\n### Forward sector or full circle\n- **EXPANDED** (or ARC): a **sector** ahead, aeroplane at the **bottom** of the display. You see far ahead, nothing behind.\n- **FULL** (or ROSE): the **full rose**, aeroplane in the **centre**. You see all around, including behind.\n\nThe screen has the same size in both cases. With the aeroplane in the centre, the distance visible **ahead** is therefore about **half** that of the forward sector, for the same selected range. On common airliners, the 160 NM range shows 160 NM ahead in ARC, and about 80 NM around the aeroplane in ROSE.\n\n### Which range, when?\n\n| Phase | Range | Useful data |\n|---|---|---|\n| Cruise | large, 160 to 320 NM | route, storms, diversion aerodromes |\n| Descent and arrival | medium, 40 to 80 NM | constraints, terrain, radar |\n| Approach | small, 10 to 20 NM | approach waypoints, traffic |\n\nPractical rule: cover **at least the next ten minutes**. At a ground speed of 360 kt, 10 min make 60 NM: you must see 60 NM ahead, and so at least 80 NM in ARC, or 160 NM in ROSE.\n\n### Fewer data, better read\nShowing all aerodromes, all radio aids and all constraints on a large range makes the texts overlap. Keep what is useful for the phase of flight. When there are storms, one pilot can select a large range for strategy, the other a small one for traffic and flight path.\n\nTraps: too large a range near the ground flattens the deviations; too small a range in the cruise reveals the storm too late. Changing the range changes **neither the route nor the alerts**.\n\n**Remember**\n\n- ARC: far ahead. ROSE: all around, but half as far ahead.\n- Cover about ten minutes of flight.\n- Match mode, range and data together.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.03.07",
+        "022.13.03.03.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.07, 022.13.03.03.08"
+    },
+    {
+      "concept_id": "ATPL_022_124_C05",
+      "title": "La tablette de vol (EFB)",
+      "title_en": "The electronic flight bag (EFB)",
+      "content": "Une sacoche de pilote pesait souvent plus de quinze kilos de cartes et de manuels, à mettre à jour page par page. L’**EFB** (electronic flight bag, sacoche de vol électronique) la remplace.\n\n### Son but\nL’EFB **stocke, met à jour, affiche et traite** des informations pour les tâches de l’équipage :\n- manuels, listes, documents de bord ;\n- cartes aéronautiques et cartes d’aérodrome ;\n- **calculs** de performances, de masse et centrage ;\n- plan de vol exploitation, NOTAM, météorologie.\n\nIl fait gagner du poids, du temps et des erreurs de calcul, si les données saisies sont justes.\n\n### Les équipements typiques\n- un **ordinateur portable** ;\n- une **tablette** ;\n- un système **intégré à l’avionique** de l’avion.\n\nL’EFB **portable** ne fait pas partie de la configuration certifiée de l’avion. Pour servir pendant toutes les phases du vol, il doit être fixé ou rangé de façon visible et sûre ; sinon on le range au décollage et à l’atterrissage. L’EFB **installé** est une pièce de l’avion, couverte par sa certification.\n\n### Sa limite\nUn EFB **ne remplace pas un instrument exigé**. En Europe, une application qui sert à contrôler la trajectoire, à suivre la route ou à éviter relief, orage ou trafic à court terme n’est pas une application d’EFB (AMC1 CAT.GEN.MPA.141(b)). Même si la tablette affiche la position de l’avion sur une carte, c’est le ND qui sert à naviguer.\n\n### En cas de panne\nBatterie vide, surchauffe, logiciel bloqué : l’équipage passe à la solution prévue par l’exploitant, par exemple l’autre EFB ou des documents imprimés. Les résultats d’un calcul se recoupent toujours entre les deux pilotes.\n\n**À retenir**\n\n- Documents, cartes et calculs : un outil d’information.\n- Ordinateur portable, tablette ou système intégré.\n- Jamais un moyen de guidage à court terme.",
+      "content_en": "A pilot’s bag often weighed more than fifteen kilograms of charts and manuals, to be updated page by page. The **EFB** (electronic flight bag) replaces it.\n\n### Its purpose\nThe EFB **stores, updates, displays and processes** information for the crew’s tasks:\n- manuals, checklists, on-board documents;\n- aeronautical charts and aerodrome charts;\n- **performance**, mass and balance **calculations**;\n- operational flight plan, NOTAMs, weather.\n\nIt saves weight, time and calculation errors, provided the data entered are correct.\n\n### Typical equipment\n- a **laptop computer**;\n- a **tablet**;\n- a system **integrated into the avionics** of the aeroplane.\n\nA **portable** EFB is not part of the certified configuration of the aeroplane. To be used in all phases of flight, it must be secured or stowed in view in a safe way; otherwise it is put away for take-off and landing. An **installed** EFB is an aircraft part, covered by its certification.\n\n### Its limit\nAn EFB **does not replace a required instrument**. In Europe, an application used to check the flight path, to follow the route or to avoid terrain, storms or traffic in the short term is not an EFB application (AMC1 CAT.GEN.MPA.141(b)). Even if the tablet shows the aircraft position on a chart, the ND is what is used to navigate.\n\n### In case of failure\nFlat battery, overheating, frozen software: the crew switches to the solution planned by the operator, for example the other EFB or printed documents. The results of a calculation are always cross-checked between the two pilots.\n\n**Remember**\n\n- Documents, charts and calculations: an information tool.\n- Laptop, tablet or integrated system.\n- Never a means of short-term guidance.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.06.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.06.01.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "concept_title": "Ce que le FMS apporte à l’équipage",
+      "level": 1,
+      "question": "Laquelle de ces fonctions d’un FMS relève de la planification verticale du vol ?",
+      "question_en": "Which of these FMS functions belongs to the vertical planning of the flight?",
+      "options": [
+        "estimer la position de l’avion",
+        "calculer l’écart à la route active",
+        "placer le début de descente",
+        "insérer une directe vers un point"
+      ],
+      "options_en": [
+        "estimating the aircraft position",
+        "computing the deviation from the active route",
+        "placing the top of descent",
+        "inserting a direct leg to a waypoint"
+      ],
+      "correct_answer": "placer le début de descente",
+      "explanation": "Le plan vertical décrit les altitudes le long de la route : fin de montée, début de descente, contraintes. Estimer la position et calculer l’écart à la route sont des fonctions de navigation. Insérer une directe modifie le plan latéral ; le profil vertical en est ensuite recalculé, mais ce n’est qu’une conséquence.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The vertical plan describes the altitudes along the route: top of climb, top of descent, constraints. Estimating the position and computing the deviation from the route are navigation functions. Inserting a direct leg changes the lateral plan; the vertical profile is then recomputed, but that is only a consequence.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "concept_title": "Ce que le FMS apporte à l’équipage",
+      "level": 3,
+      "question": "Un avion en croisière au FL 340 doit passer un point au FL 100. Ce point est à 130 NM. Pour contrôler son FMS, le pilote compte 3 NM par 1 000 ft à perdre, sans vent. À quelle distance devant l’avion le début de descente doit-il se trouver ?",
+      "question_en": "An aeroplane cruising at FL 340 must cross a waypoint at FL 100. This waypoint is 130 NM away. To check the FMS, the pilot counts 3 NM per 1,000 ft to lose, in still air. How far ahead of the aeroplane should the top of descent be?",
+      "options": [
+        "58 NM",
+        "50 NM",
+        "28 NM",
+        "72 NM"
+      ],
+      "options_en": [
+        "58 NM",
+        "50 NM",
+        "28 NM",
+        "72 NM"
+      ],
+      "correct_answer": "58 NM",
+      "explanation": "À perdre : 34 000 − 10 000 = 24 000 ft, soit 24 × 3 = 72 NM de descente. Le début de descente est à 130 − 72 = 58 NM devant l’avion. Répondre 72 NM donne la longueur de la descente, pas sa position. Compter la descente jusqu’au sol, 34 × 3 = 102 NM, conduit à 28 NM. Prendre 300 ft par NM au lieu de la règle donnée fait 80 NM, donc 50 NM.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "To lose: 34,000 − 10,000 = 24,000 ft, that is 24 × 3 = 72 NM of descent. The top of descent is 130 − 72 = 58 NM ahead of the aeroplane. Answering 72 NM gives the length of the descent, not its position. Counting the descent down to the ground, 34 × 3 = 102 NM, leads to 28 NM. Taking 300 ft per NM instead of the given rule makes 80 NM, and so 50 NM.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "130-(340-100)/10*3",
+        "value": 58,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "concept_title": "Ce que le FMS apporte à l’équipage",
+      "level": 2,
+      "question": "Un avion est à 20 NM du début de descente calculé par son FMS. Le contrôle autorise une directe qui raccourcit la route de 45 NM, et l’équipage l’insère. Quelle est la nouvelle situation ?",
+      "question_en": "An aeroplane is 20 NM from the top of descent computed by its FMS. ATC clears a direct leg that shortens the route by 45 NM, and the crew inserts it. What is the new situation?",
+      "options": [
+        "le début de descente est dépassé : l’avion est trop bas",
+        "le début de descente s’éloigne : l’avion est trop haut",
+        "le début de descente est dépassé : l’avion est trop haut",
+        "le début de descente s’éloigne : l’avion est trop bas"
+      ],
+      "options_en": [
+        "the top of descent has been passed: the aeroplane is too low",
+        "the top of descent moves away: the aeroplane is too high",
+        "the top of descent has been passed: the aeroplane is too high",
+        "the top of descent moves away: the aeroplane is too low"
+      ],
+      "correct_answer": "le début de descente est dépassé : l’avion est trop haut",
+      "explanation": "La descente demande toujours la même distance avant l’arrivée. La route restante perd 45 NM, alors qu’il n’en restait que 20 avant de descendre : l’avion se trouve 25 NM après le nouveau début de descente, donc au-dessus du profil. Il faut descendre plus fort ou demander de la distance. Croire que le point s’éloigne revient à allonger la route au lieu de la raccourcir.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The descent always needs the same distance before arrival. The remaining route loses 45 NM, whereas only 20 were left before descending: the aeroplane is 25 NM past the new top of descent, and so above the profile. It must descend more steeply or ask for extra distance. Believing that the point moves away means lengthening the route instead of shortening it.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "concept_title": "Ce que le FMS apporte à l’équipage",
+      "level": 2,
+      "question": "En début de croisière, un FMS propose un niveau optimal FL 350. Trois heures plus tard, sans nouvelle saisie et par une température et un vent inchangés, il propose FL 370. Pourquoi ?",
+      "question_en": "At the start of the cruise, an FMS proposes FL 350 as the optimum level. Three hours later, with no new entry and with unchanged temperature and wind, it proposes FL 370. Why?",
+      "options": [
+        "la masse a diminué, car du carburant a été brûlé",
+        "la base de données de navigation a changé de cycle",
+        "la distance restante est plus courte qu’au départ",
+        "la masse a augmenté, car le centrage a reculé"
+      ],
+      "options_en": [
+        "the mass has decreased, because fuel has been burnt",
+        "the navigation database has changed cycle",
+        "the remaining distance is shorter than at the start",
+        "the mass has increased, because the centre of gravity has moved aft"
+      ],
+      "correct_answer": "la masse a diminué, car du carburant a été brûlé",
+      "explanation": "Le FMS recalcule les performances avec la masse actuelle. Un avion plus léger a besoin de moins de portance, donc son niveau le plus économique est plus haut. Un recul du centrage ne change pas la masse. La distance restante joue surtout sur les étapes très courtes, et la base de navigation contient des points et des routes, pas la masse de l’avion.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The FMS recomputes the performance with the present mass. A lighter aeroplane needs less lift, so its most economical level is higher. A rearward shift of the centre of gravity does not change the mass. The remaining distance matters mainly on very short sectors, and the navigation database contains waypoints and routes, not the mass of the aeroplane.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C01",
+      "concept_title": "Ce que le FMS apporte à l’équipage",
+      "level": 1,
+      "question": "Parmi ces informations d’un écran de navigation (ND), laquelle est fournie par le FMS ?",
+      "question_en": "Among these items on a navigation display (ND), which one is supplied by the FMS?",
+      "options": [
+        "la position et l’altitude des avions voisins",
+        "l’aiguille dirigée vers une station ADF",
+        "le tracé de la route active et de ses points",
+        "les échos de pluie, en vert, jaune et rouge"
+      ],
+      "options_en": [
+        "the position and altitude of nearby aircraft",
+        "the pointer directed towards an ADF station",
+        "the line of the active route and its waypoints",
+        "the rain echoes, in green, yellow and red"
+      ],
+      "correct_answer": "le tracé de la route active et de ses points",
+      "explanation": "Le FMS calcule la route à partir du plan de vol saisi et l’envoie au ND, avec la distance et l’heure au point suivant. Les échos viennent du radar météorologique, les avions voisins du TCAS et l’aiguille du récepteur ADF. Ces trois sources restent donc utiles pour recouper la carte si la position du FMS est fausse.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The FMS computes the route from the flight plan entered and sends it to the ND, with the distance and time to the next waypoint. The echoes come from the weather radar, the nearby aircraft from the TCAS and the pointer from the ADF receiver. These three sources therefore remain useful for cross-checking the map if the FMS position is wrong.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:11"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.11.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.11.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C02",
+      "concept_title": "Les modes du ND et ce qu’ils montrent",
+      "level": 1,
+      "question": "Dans quel mode un écran de navigation (ND) présente-t-il l’écart par rapport à l’alignement de descente d’un ILS ?",
+      "question_en": "In which mode does a navigation display (ND) show the deviation from the glide slope of an ILS?",
+      "options": [
+        "VOR (ou ROSE VOR)",
+        "MAP (ou ARC)",
+        "APP (ou ROSE LS)",
+        "PLAN"
+      ],
+      "options_en": [
+        "VOR (or ROSE VOR)",
+        "MAP (or ARC)",
+        "APP (or ROSE LS)",
+        "PLAN"
+      ],
+      "correct_answer": "APP (ou ROSE LS)",
+      "explanation": "En mode APP, l’écran devient un HSI réglé sur l’ILS : axe du localizer, barre d’écart et index d’alignement de descente. Le mode VOR a la même présentation, mais avec TO/FROM et sans information verticale. MAP et PLAN montrent la carte et la route du FMS, sans barre d’écart d’ILS.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "In APP mode, the display becomes an HSI tuned to the ILS: localizer course, deviation bar and glide slope index. VOR mode has the same presentation, but with TO/FROM and no vertical information. MAP and PLAN show the map and the FMS route, without an ILS deviation bar.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.02",
+        "022.13.03.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.02, 022.13.03.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C02",
+      "concept_title": "Les modes du ND et ce qu’ils montrent",
+      "level": 3,
+      "question": "Sur l’écran de navigation de l’annexe, orienté cap en haut, la ligne verte est la route sol actuelle. Si l’équipage garde ce cap et si le vent ne change pas, où l’avion passera-t-il par rapport au point VARDA ?\n\n![Annexe : écran de navigation en mode ARC](/illustrations/quiz-pro-022-124-f1.svg)",
+      "question_en": "On the navigation display in the appendix, which is heading-up, the green line is the present ground track. If the crew keeps this heading and the wind does not change, where will the aeroplane pass relative to waypoint VARDA?\n\n![Appendix: navigation display in ARC mode](/illustrations/en/quiz-pro-022-124-f1.svg)",
+      "options": [
+        "à droite du point, à environ 12 NM",
+        "à droite du point, à environ 6 NM",
+        "au-dessus du point, à moins de 1 NM",
+        "à gauche du point, à environ 6 NM"
+      ],
+      "options_en": [
+        "to the right of the waypoint, at about 12 NM",
+        "to the right of the waypoint, at about 6 NM",
+        "over the waypoint, within 1 NM",
+        "to the left of the waypoint, at about 6 NM"
+      ],
+      "correct_answer": "à droite du point, à environ 6 NM",
+      "explanation": "L’avion se déplace selon sa route, 092°, et non selon son cap, 080°. VARDA est droit devant le nez, à 30 NM : l’avion passe à sa droite, à 30 × sin 12° ≈ 6 NM. Suivre le cap ferait croire à un passage au-dessus du point. Lire 12 NM confond l’angle de dérive avec une distance. La gauche inverse le côté de la dérive : le vent vient de la gauche.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The aeroplane moves along its track, 092°, not along its heading, 080°. VARDA is straight ahead of the nose, at 30 NM: the aeroplane passes to its right, at 30 × sin 12° ≈ 6 NM. Following the heading would suggest passing over the waypoint. Reading 12 NM confuses the drift angle with a distance. The left reverses the side of the drift: the wind comes from the left.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30*sin(radians(12))",
+        "value": 6,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_124_C02",
+      "concept_title": "Les modes du ND et ce qu’ils montrent",
+      "level": 2,
+      "question": "Un écran de navigation est réglé route en haut (track up). Le vent vient de la droite et la dérive est de 8°. Où se trouve le repère de cap sur l’échelle de compas ?",
+      "question_en": "A navigation display is set to track up. The wind comes from the right and the drift is 8°. Where is the heading marker on the compass scale?",
+      "options": [
+        "16° à droite du haut de l’écran",
+        "8° à gauche du haut de l’écran",
+        "au milieu du haut de l’écran",
+        "8° à droite du haut de l’écran"
+      ],
+      "options_en": [
+        "16° to the right of the top of the display",
+        "8° to the left of the top of the display",
+        "in the middle of the top of the display",
+        "8° to the right of the top of the display"
+      ],
+      "correct_answer": "8° à droite du haut de l’écran",
+      "explanation": "Pour garder sa route avec un vent de droite, l’avion tourne son nez vers le vent : le cap est 8° à droite de la route. Comme la route est en haut, le repère de cap est décalé de 8° à droite. Le placer à gauche confond la dérive, qui pousse l’avion à gauche, avec la direction du nez. Il n’est au milieu que sans vent de travers, ou sur un écran orienté cap en haut.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "To keep its track with a wind from the right, the aeroplane turns its nose into the wind: the heading is 8° to the right of the track. As the track is at the top, the heading marker is offset by 8° to the right. Placing it to the left confuses the drift, which pushes the aeroplane to the left, with the direction of the nose. It is in the middle only without crosswind, or on a heading-up display.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.01",
+        "022.13.03.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.01, 022.13.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C03",
+      "concept_title": "Le mode PLAN : relire la route avant de la voler",
+      "level": 1,
+      "question": "Quel point occupe le centre d’un écran de navigation en mode PLAN ?",
+      "question_en": "Which point is at the centre of a navigation display in PLAN mode?",
+      "options": [
+        "la position actuelle de l’avion",
+        "le point du plan de vol choisi au CDU",
+        "l’aérodrome de destination du vol",
+        "la balise réglée sur le récepteur VOR"
+      ],
+      "options_en": [
+        "the present position of the aeroplane",
+        "the flight plan waypoint selected on the CDU",
+        "the destination aerodrome of the flight",
+        "the radio aid tuned on the VOR receiver"
+      ],
+      "correct_answer": "le point du plan de vol choisi au CDU",
+      "explanation": "En mode PLAN, la carte est centrée sur le point sélectionné à l’écran du FMS (CDU) ; faire défiler le plan de vol déplace la vue le long de la route. L’avion est au centre en mode ROSE, pas en PLAN, où il peut même être hors de l’écran. La destination n’est au centre que si l’on a fait défiler le plan jusqu’à elle.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "In PLAN mode, the map is centred on the waypoint selected on the FMS screen (CDU); scrolling through the flight plan moves the view along the route. The aeroplane is at the centre in ROSE mode, not in PLAN, where it may even be off the display. The destination is at the centre only if the plan has been scrolled to it.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C03",
+      "concept_title": "Le mode PLAN : relire la route avant de la voler",
+      "level": 2,
+      "question": "L’écran de l’annexe est en mode PLAN. Le plan de vol passe par LANDO, puis MIRAL, puis TESSA. Quel virage l’avion fera-t-il à MIRAL ?\n\n![Annexe : écran de navigation en mode PLAN](/illustrations/quiz-pro-022-124-f2.svg)",
+      "question_en": "The display in the appendix is in PLAN mode. The flight plan goes via LANDO, then MIRAL, then TESSA. Which turn will the aeroplane make at MIRAL?\n\n![Appendix: navigation display in PLAN mode](/illustrations/en/quiz-pro-022-124-f2.svg)",
+      "options": [
+        "un virage à gauche, vers l’ouest",
+        "un virage à gauche, vers l’est",
+        "un virage à droite, vers l’est",
+        "un virage à droite, vers l’ouest"
+      ],
+      "options_en": [
+        "a left turn, towards the west",
+        "a left turn, towards the east",
+        "a right turn, towards the east",
+        "a right turn, towards the west"
+      ],
+      "correct_answer": "un virage à droite, vers l’ouest",
+      "explanation": "En mode PLAN, le nord est en haut. L’avion vient de LANDO, au nord, et vole donc vers le sud ; TESSA est à gauche de l’écran, c’est-à-dire à l’ouest. Pour un pilote qui vole vers le sud, l’ouest est à droite. Répondre « à gauche » lit l’écran comme s’il était orienté selon le cap : c’est le piège de ce mode en vol.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "In PLAN mode, north is at the top. The aeroplane comes from LANDO, in the north, and is therefore flying south; TESSA is on the left of the display, that is to the west. For a pilot flying south, west is on the right. Answering “left” reads the display as if it were heading-up: this is the trap of this mode in flight.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.05",
+        "022.13.03.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.05, 022.13.03.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C04",
+      "concept_title": "Choisir l’échelle et la présentation",
+      "level": 2,
+      "question": "Sur un avion, le cercle extérieur du ND vaut l’échelle choisie en mode EXPANDED (secteur avant), et la moitié de cette échelle en mode FULL (rose complète). L’écran est en EXPANDED, à l’échelle 40 NM. Un aérodrome de déroutement se trouve 15 NM derrière l’avion. Quel réglage le fait apparaître ?",
+      "question_en": "On an aeroplane, the outer circle of the ND equals the selected range in EXPANDED mode (forward sector), and half of that range in FULL mode (full rose). The display is in EXPANDED mode, at the 40 NM range. A diversion aerodrome is 15 NM behind the aeroplane. Which setting makes it appear?",
+      "options": [
+        "passer en FULL et garder l’échelle 40 NM",
+        "rester en EXPANDED et passer à l’échelle 80 NM",
+        "passer en FULL et réduire l’échelle à 20 NM",
+        "rester en EXPANDED et réduire l’échelle à 20 NM"
+      ],
+      "options_en": [
+        "switch to FULL and keep the 40 NM range",
+        "stay in EXPANDED and select the 80 NM range",
+        "switch to FULL and reduce the range to 20 NM",
+        "stay in EXPANDED and reduce the range to 20 NM"
+      ],
+      "correct_answer": "passer en FULL et garder l’échelle 40 NM",
+      "explanation": "En rose complète, l’avion est au centre : on voit aussi derrière lui, jusqu’à la moitié de l’échelle, soit 20 NM pour l’échelle 40 NM. L’aérodrome, à 15 NM, apparaît. À l’échelle 20 NM, la rose ne montre que 10 NM autour de l’avion. Le secteur avant place l’avion au bas de l’écran : l’agrandir à 80 NM fait voir plus loin devant, pas derrière, et le réduire ne change pas cela.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "In the full rose, the aeroplane is in the centre: the view also covers what is behind it, out to half of the range, that is 20 NM for the 40 NM range. The aerodrome, at 15 NM, appears. At the 20 NM range, the rose shows only 10 NM around the aeroplane. The forward sector places the aeroplane at the bottom of the display: enlarging it to 80 NM shows further ahead, not behind, and reducing it does not change that.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C04",
+      "concept_title": "Choisir l’échelle et la présentation",
+      "level": 3,
+      "question": "Sur un avion, le cercle extérieur du ND en mode ROSE vaut la moitié de l’échelle choisie. La vitesse sol est de 540 kt. En mode ROSE, quelle est la plus petite de ces échelles qui montre les 10 prochaines minutes de vol ?",
+      "question_en": "On an aeroplane, the outer circle of the ND in ROSE mode equals half of the selected range. The ground speed is 540 kt. In ROSE mode, which is the smallest of these ranges that shows the next 10 minutes of flight?",
+      "options": [
+        "80 NM",
+        "640 NM",
+        "160 NM",
+        "320 NM"
+      ],
+      "options_en": [
+        "80 NM",
+        "640 NM",
+        "160 NM",
+        "320 NM"
+      ],
+      "correct_answer": "320 NM",
+      "explanation": "En 10 min, l’avion parcourt 540 ÷ 6 = 90 NM. Le cercle extérieur doit valoir au moins 90 NM, donc l’échelle au moins 180 NM : le choix est 320 NM. L’échelle 160 NM suffirait avec un secteur avant (ARC), mais ne montre ici que 80 NM. L’échelle 80 NM vient d’une division par deux au lieu d’une multiplication ; 640 NM convient, mais n’est pas la plus petite.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "In 10 min, the aeroplane covers 540 ÷ 6 = 90 NM. The outer circle must be at least 90 NM, so the range at least 180 NM: the choice is 320 NM. The 160 NM range would be enough with a forward sector (ARC), but here shows only 80 NM. The 80 NM range comes from dividing by two instead of multiplying; 640 NM works, but is not the smallest.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.08",
+        "022.13.03.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.08, 022.13.03.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "320 if 160<540/6*2<=320 else 0",
+        "value": 320,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_124_C04",
+      "concept_title": "Choisir l’échelle et la présentation",
+      "level": 2,
+      "question": "En arrivée, à 25 NM de la piste, un ND est réglé sur 320 NM avec tous les aérodromes et toutes les balises affichés. Les points de l’arrivée se superposent. Quel réglage rend l’écran utile ?",
+      "question_en": "On arrival, 25 NM from the runway, an ND is set to 320 NM with all aerodromes and radio aids displayed. The arrival waypoints overlap. Which setting makes the display useful?",
+      "options": [
+        "garder l’échelle et n’afficher que les aérodromes voisins",
+        "réduire l’échelle et n’afficher que les points et contraintes",
+        "garder l’échelle et passer en mode ROSE pour voir autour",
+        "réduire l’échelle et passer en mode PLAN pour la suite du vol"
+      ],
+      "options_en": [
+        "keep the range and show only the nearby aerodromes",
+        "reduce the range and show only the waypoints and constraints",
+        "keep the range and switch to ROSE mode to see all around",
+        "reduce the range and switch to PLAN mode for the rest of the flight"
+      ],
+      "correct_answer": "réduire l’échelle et n’afficher que les points et contraintes",
+      "explanation": "Près de la piste, une petite échelle sépare les points de l’arrivée, et retirer les données inutiles évite que les textes se couvrent. Voler en mode PLAN ferait perdre l’orientation par rapport à l’avion. Garder 320 NM laisse toute l’arrivée dans un espace minuscule, quels que soient le mode et les symboles choisis.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "Close to the runway, a small range separates the arrival waypoints, and removing useless data prevents the texts from covering each other. Flying in PLAN mode would lose the orientation relative to the aeroplane. Keeping 320 NM leaves the whole arrival in a tiny space, whatever the mode and symbols selected.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_124_C05",
+      "concept_title": "La tablette de vol (EFB)",
+      "level": 1,
+      "question": "Quel est le but d’un EFB (electronic flight bag) ?",
+      "question_en": "What is the purpose of an EFB (electronic flight bag)?",
+      "options": [
+        "transmettre au contrôle la position de l’avion",
+        "donner documents, cartes et calculs utiles à l’équipage",
+        "enregistrer les paramètres du vol en cas d’accident",
+        "remplacer le PFD et le ND quand ils sont en panne"
+      ],
+      "options_en": [
+        "to transmit the position of the aeroplane to ATC",
+        "to provide documents, charts and calculations useful to the crew",
+        "to record the flight parameters in case of an accident",
+        "to replace the PFD and the ND when they have failed"
+      ],
+      "correct_answer": "donner documents, cartes et calculs utiles à l’équipage",
+      "explanation": "L’EFB remplace la sacoche de papier : il stocke, met à jour, affiche et traite les informations de l’équipage, sur ordinateur portable, tablette ou système intégré. L’enregistrement des paramètres revient aux enregistreurs de vol, le remplacement des écrans aux transferts de l’EFIS et aux instruments de secours, la position au transpondeur.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "The EFB replaces the paper bag: it stores, updates, displays and processes the crew’s information, on a laptop, a tablet or an integrated system. Recording the parameters is the job of the flight recorders, replacing the screens that of the EFIS transfers and standby instruments, and reporting the position that of the transponder.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "Règlement (UE) n° 965/2012, annexe I, définition 44a"
+    },
+    {
+      "concept_id": "ATPL_022_124_C05",
+      "concept_title": "La tablette de vol (EFB)",
+      "level": 2,
+      "question": "En transport aérien commercial, une tablette EFB portable affiche la position de l’avion sur une carte. Quel usage sort du rôle d’un EFB ?",
+      "question_en": "In commercial air transport, a portable EFB tablet shows the aircraft position on a chart. Which use goes beyond the role of an EFB?",
+      "options": [
+        "s’en servir pour contourner un orage proche",
+        "y relire la carte de l’approche prévue",
+        "y chercher un NOTAM de la destination",
+        "y calculer la vitesse d’approche"
+      ],
+      "options_en": [
+        "using it to steer around a nearby storm",
+        "reviewing the chart of the planned approach on it",
+        "looking up a NOTAM for the destination on it",
+        "computing the approach speed on it"
+      ],
+      "correct_answer": "s’en servir pour contourner un orage proche",
+      "explanation": "L’AMC1 CAT.GEN.MPA.141(b) exclut des applications d’EFB celles qui servent, à court terme, à suivre la route ou à éviter orage, relief ou trafic : c’est le rôle des instruments certifiés, comme le ND et son radar. Lire une carte, un NOTAM ou calculer des performances sont au contraire des usages typiques d’un EFB.\n\n![Un écran de navigation au centre, entouré des équipements qui l’alimentent](/illustrations/pro-022-124.svg)",
+      "explanation_en": "AMC1 CAT.GEN.MPA.141(b) excludes from EFB applications those used, in the short term, to follow the route or to avoid storms, terrain or traffic: this is the role of certified instruments, such as the ND and its radar. Reading a chart or a NOTAM and computing performance are, on the contrary, typical uses of an EFB.\n\n![A navigation display in the centre, surrounded by the equipment that feeds it](/illustrations/en/pro-022-124.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.GEN.MPA.141(b)"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-124-f1.svg",
+      "alt": "Annexe : écran de navigation en mode ARC",
+      "alt_en": "Appendix: navigation display in ARC mode",
+      "kind": "nd",
+      "params": {
+        "mode": "ARC",
+        "hdg": 80,
+        "range_nm": 40,
+        "trk": 92,
+        "wpts": [
+          {
+            "name": "VARDA",
+            "brg": 80,
+            "dist": 30,
+            "active": true
+          }
+        ],
+        "wind": {
+          "dir": 350,
+          "kt": 53
+        },
+        "gs": 256,
+        "tas": 250
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-124-f2.svg",
+      "alt": "Annexe : écran de navigation en mode PLAN",
+      "alt_en": "Appendix: navigation display in PLAN mode",
+      "kind": "nd",
+      "params": {
+        "mode": "PLAN",
+        "hdg": 190,
+        "range_nm": 40,
+        "wpts": [
+          {
+            "name": "LANDO",
+            "brg": 10,
+            "dist": 30
+          },
+          {
+            "name": "MIRAL",
+            "brg": 0,
+            "dist": 0,
+            "active": true
+          },
+          {
+            "name": "TESSA",
+            "brg": 255,
+            "dist": 27
+          }
+        ],
+        "gs": 310,
+        "tas": 300
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-124-f3.svg",
+      "alt": "Quatre présentations de l’écran de navigation",
+      "alt_en": "Four presentations of the navigation display",
+      "kind": "panel",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "kind": "nd",
+            "params": {
+              "mode": "ARC",
+              "hdg": 350,
+              "range_nm": 80,
+              "wpts": [
+                {
+                  "name": "OSTRA",
+                  "brg": 345,
+                  "dist": 25,
+                  "active": true
+                },
+                {
+                  "name": "PINEL",
+                  "brg": 5,
+                  "dist": 60
+                }
+              ]
+            },
+            "caption": "ARC : secteur avant",
+            "caption_en": "ARC: forward sector"
+          },
+          {
+            "kind": "nd",
+            "params": {
+              "mode": "ROSE",
+              "hdg": 350,
+              "range_nm": 40,
+              "wpts": [
+                {
+                  "name": "OSTRA",
+                  "brg": 345,
+                  "dist": 25,
+                  "active": true
+                }
+              ]
+            },
+            "caption": "ROSE : tout autour",
+            "caption_en": "ROSE: all around"
+          },
+          {
+            "kind": "nd",
+            "params": {
+              "mode": "VOR",
+              "hdg": 350,
+              "range_nm": 40,
+              "crs": 345,
+              "dev": 0.6,
+              "to": "TO"
+            },
+            "caption": "VOR : écart et TO/FROM",
+            "caption_en": "VOR: deviation and TO/FROM"
+          },
+          {
+            "kind": "nd",
+            "params": {
+              "mode": "PLAN",
+              "hdg": 350,
+              "range_nm": 80,
+              "wpts": [
+                {
+                  "name": "OSTRA",
+                  "brg": 0,
+                  "dist": 0,
+                  "active": true
+                },
+                {
+                  "name": "PINEL",
+                  "brg": 20,
+                  "dist": 38
+                }
+              ]
+            },
+            "caption": "PLAN : nord en haut",
+            "caption_en": "PLAN: north up"
+          }
+        ]
+      }
+    }
+  ]
+}

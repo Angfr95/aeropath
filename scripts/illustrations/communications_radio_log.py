@@ -1,6 +1,5 @@
-"""Shared 090 course drawing and independent exercise radio log."""
+"""Radio log shown in the last question of subject 090, for the three licences."""
 from licence_diagrams import render
-from communications_diagram import draw as course
 from svg_common import CYAN, AMBER, WHITE, MUTED
 
 
@@ -36,6 +35,5 @@ def radio_log(s,t,en):
 
 if __name__=='__main__':
     for program in ['CPL','ATPL','IR']:
-        render(program,program+'_090_001',('Reconstruire la clairance','Reconstruct the clearance'),course)
         render(program,program+'_090_001_RADIO_LOG',('Journal radio : reconstruire et clarifier',
                                                     'Radio log: reconstruct and clarify'),radio_log)

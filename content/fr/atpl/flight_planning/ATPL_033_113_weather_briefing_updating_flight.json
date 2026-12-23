@@ -1,0 +1,1072 @@
+{
+  "metadata": {
+    "module_id": "ATPL_033_113",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "flight_planning",
+    "chapter_title": "Dossier météo : mettre à jour le plan de vol",
+    "chapter_title_en": "Weather briefing: updating the flight plan",
+    "learning_objective": "Lire les cartes prévues et recalculer cap, temps, altitude vraie, niveau et carburant avec la météo du jour.",
+    "learning_objective_en": "Read the forecast charts and recalculate heading, times, true altitude, level and fuel with the weather of the day.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "033",
+    "teaching_order": 13,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 033",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-033-113.svg",
+      "alt": "Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.",
+      "alt_en": "Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.",
+      "title": "Un vent révisé se propage",
+      "title_en": "A revised wind spreads through the plan",
+      "subtitle": "Une donnée change, quatre résultats suivent",
+      "subtitle_en": "One input changes, four results follow"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_033_113_C01",
+      "title": "Lire les cartes de vent et de temps significatif",
+      "title_en": "Reading wind and significant weather charts",
+      "content": "![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)\n\nLe dossier météorologique sert à remplacer les hypothèses du journal de navigation par les valeurs prévues pour l’heure du vol.\n\n### Une carte, une heure\nUne carte prévue à heure fixe montre la situation **prévue à l’heure de validité**, en UTC. Ce n’est ni une observation ni une moyenne. Pour un passage un peu plus tard, on décale les phénomènes selon leur déplacement ; au-delà, on prend la carte suivante.\n\n### La carte de vent et de température (WINTEM)\n- La hampe de la barbule montre **d’où vient** le vent, par rapport au **nord vrai**. Un fanion vaut 50 kt, une barbule 10 kt, une demi-barbule 5 kt.\n- La température est en °C, **négative** sauf si elle est précédée de « + ».\n- Une carte vaut pour un niveau. Entre deux cartes, on **interpole en proportion**.\n\nExemple : FL 240, vent de 40 kt et −25 °C ; FL 300, 70 kt et −40 °C, même direction. Le FL 260 est au tiers du chemin : 40 + 30 ÷ 3 = 50 kt et −25 − 15 ÷ 3 = −30 °C. La moyenne (55 kt) ne vaudrait qu’au FL 270.\n\n### La carte du temps significatif à haute altitude (SIGWX)\n- **Courant-jet** : trait épais avec flèche dans le sens du vent, vitesse maximale en fanions et barbules, niveau écrit à côté.\n- **Turbulence en ciel clair** (CAT) : zone en tirets, numérotée ; la légende donne l’intensité et la couche.\n- **Cumulonimbus** (Cb) : contour festonné, avec base et sommet. **XXX** signifie que la limite sort de la carte : XXX/380 indique une base plus basse que le niveau inférieur de la carte et un sommet au FL 380.\n- **Tropopause** : niveau dans un cadre.\n\nLe vent maximal d’un jet vaut dans l’axe et au niveau écrit : 3 000 ft plus haut ou plus bas, il est nettement plus faible.\n\n**À retenir**\n\n- Heure de validité : instant prévu, en UTC.\n- Vent : d’où il vient, nord vrai.\n- Interpoler en proportion entre deux niveaux.\n- XXX : la limite dépasse la couche décrite par la carte.",
+      "content_en": "![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)\n\nThe meteorological briefing is used to replace the assumptions of the navigation log with the values forecast for the time of the flight.\n\n### One chart, one time\nA fixed-time forecast chart shows the situation **forecast for its validity time**, in UTC. It is neither an observation nor an average. For a slightly later passage, shift the phenomena according to their movement; beyond that, use the next chart.\n\n### The wind and temperature chart (WINTEM)\n- The shaft of the wind barb shows **where the wind comes from**, relative to **true north**. A pennant is 50 kt, a full barb 10 kt, a half barb 5 kt.\n- Temperature is in °C, **negative** unless preceded by “+”.\n- A chart applies to one level. Between two charts, **interpolate in proportion**.\n\nExample: FL 240, wind 40 kt and −25 °C; FL 300, 70 kt and −40 °C, same direction. FL 260 is one third of the way: 40 + 30 ÷ 3 = 50 kt and −25 − 15 ÷ 3 = −30 °C. The mean (55 kt) would be valid only at FL 270.\n\n### The high-level significant weather chart (SIGWX)\n- **Jet stream**: thick line with an arrow in the direction of the wind, maximum speed in pennants and barbs, level written beside it.\n- **Clear-air turbulence** (CAT): dashed, numbered area; the legend gives the intensity and the layer.\n- **Cumulonimbus** (Cb): scalloped outline, with base and top. **XXX** means that the limit is outside the chart: XXX/380 indicates a base lower than the bottom level of the chart and a top at FL 380.\n- **Tropopause**: level in a box.\n\nThe maximum wind of a jet applies on the axis and at the level written: 3,000 ft higher or lower, it is clearly weaker.\n\n**Key points**\n\n- Validity time: forecast instant, in UTC.\n- Wind: where it comes from, true north.\n- Interpolate in proportion between two levels.\n- XXX: the limit lies beyond the layer described by the chart.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.02.03",
+        "033.04.02.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03, 033.04.02.02.04"
+    },
+    {
+      "concept_id": "ATPL_033_113_C02",
+      "title": "Confirmer cap magnétique et vitesse sol",
+      "title_en": "Confirming magnetic heading and ground speed",
+      "content": "Le journal a été préparé avec un vent supposé ou ancien. Avec le vent prévu du jour, chaque cap et chaque vitesse sol sont à refaire.\n\n### La vitesse propre d’abord\nÀ nombre de **Mach** (M) donné, la vitesse propre (TAS) dépend de la température seule : **TAS (kt) ≈ 39 × M × √T**, avec T en kelvins (°C + 273). À M 0,78 et −55 °C : 39 × 0,78 × √218 ≈ 449 kt. Un air plus chaud que prévu donne une TAS plus grande.\n\n### Le triangle des vitesses\nA est l’angle entre la route et la direction d’où vient le vent.\n- Traversier = vent × sin A ; sin (correction) = traversier ÷ TAS.\n- GS = TAS × cos (correction) − vent × cos A. Le dernier terme s’ajoute si le vent vient de l’arrière.\n- Le cap se prend **du côté d’où vient le vent**.\n\n### Tout dans la même référence\nLa **déclinaison** (variation) est l’angle entre le nord vrai et le nord magnétique. Vent de la carte et route vraie se combinent en vrai, puis on convertit le cap : déclinaison **ouest**, on **ajoute** ; déclinaison **est**, on **retranche**. Le vent donné par la tour pour l’atterrissage est, lui, magnétique.\n\n### Exemple\nRoute vraie 100°, TAS 200 kt, vent 010°/35 kt, déclinaison 3° E.\n- Vent de gauche, à 90° de la route : sin (correction) = 35 ÷ 200, soit 10°.\n- Cap vrai : 100 − 10 = 090°. Cap magnétique : 090 − 3 = 087°.\n- GS = 200 × cos 10° ≈ 197 kt.\n\nDeux erreurs classiques : corriger du mauvais côté (107°), ou inverser la déclinaison (093°).\n\n**À retenir**\n\n- Mach et température donnent la TAS ; vent et TAS donnent la GS.\n- Correction vers le vent.\n- Ouest s’ajoute, est se retranche, en passant du vrai au magnétique.",
+      "content_en": "The log was prepared with an assumed or old wind. With the wind forecast for the day, every heading and every ground speed must be worked out again.\n\n### True airspeed first\nAt a given **Mach number** (M), true airspeed (TAS) depends on temperature alone: **TAS (kt) ≈ 39 × M × √T**, with T in kelvins (°C + 273). At M 0.78 and −55 °C: 39 × 0.78 × √218 ≈ 449 kt. Air warmer than forecast gives a higher TAS.\n\n### The triangle of velocities\nA is the angle between the track and the direction the wind comes from.\n- Crosswind = wind × sin A; sin (correction) = crosswind ÷ TAS.\n- GS = TAS × cos (correction) − wind × cos A. The last term is added if the wind comes from behind.\n- The heading is taken **towards the side the wind comes from**.\n\n### Everything in the same reference\n**Variation** is the angle between true north and magnetic north. Chart wind and true track are combined in true, then the heading is converted: **west** variation, **add**; **east** variation, **subtract**. The wind given by the tower for landing is magnetic.\n\n### Example\nTrue track 100°, TAS 200 kt, wind 010°/35 kt, variation 3° E.\n- Wind from the left, at 90° to the track: sin (correction) = 35 ÷ 200, that is 10°.\n- True heading: 100 − 10 = 090°. Magnetic heading: 090 − 3 = 087°.\n- GS = 200 × cos 10° ≈ 197 kt.\n\nTwo classic errors: correcting to the wrong side (107°), or reversing the variation (093°).\n\n**Key points**\n\n- Mach and temperature give TAS; wind and TAS give GS.\n- Correct towards the wind.\n- West is added, east is subtracted, going from true to magnetic.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03"
+    },
+    {
+      "concept_id": "ATPL_033_113_C03",
+      "title": "Confirmer les temps",
+      "title_en": "Confirming the times",
+      "content": "Le temps total commande le carburant, l’heure d’arrivée et l’heure de passage au dégagement. Il se refait branche par branche.\n\n### Trois totaux\n- **Temps de branche** = distance ÷ GS prévue sur cette branche. En minutes : distance × 60 ÷ GS.\n- **Temps jusqu’à destination** = montée + toutes les branches de croisière + descente et approche.\n- **Temps de la destination au dégagement** = approche interrompue et montée + trajet + descente et approche, avec le vent prévu **sur ce trajet-là**.\n\n### Pourquoi pas la vitesse moyenne ?\nAdditionner les distances et diviser par la moyenne des vitesses sol est faux dès que les branches diffèrent : l’avion passe **plus de temps sur les branches lentes**. On additionne des temps, jamais des vitesses.\n\nExemple : 150 NM à 200 kt, puis 300 NM à 300 kt.\n- 150 ÷ 200 = 45 min ; 300 ÷ 300 = 60 min ; total 1 h 45.\n- Avec la moyenne de 250 kt : 450 ÷ 250 = 1 h 48. Faux.\n\n### Le dégagement a son propre vent\nUne étape face au vent peut être suivie d’un dégagement en sens inverse, donc vent arrière. Reprendre la GS de l’étape serait une erreur. Exemple : 80 NM, TAS 220 kt, vent arrière 20 kt : 80 ÷ 240 = 20 min, plus 5 min d’approche interrompue, soit 25 min.\n\n**À retenir**\n\n- Une GS par branche, puis somme des temps.\n- Ne pas oublier montée, descente et approche.\n- Dégagement : sa route, son vent, et l’approche interrompue en plus.",
+      "content_en": "Total time governs the fuel, the arrival time and the time at the alternate. It is worked out again leg by leg.\n\n### Three totals\n- **Leg time** = distance ÷ GS forecast on that leg. In minutes: distance × 60 ÷ GS.\n- **Time to destination** = climb + all cruise legs + descent and approach.\n- **Time from destination to alternate** = missed approach and climb + route + descent and approach, with the wind forecast **on that route**.\n\n### Why not the average speed?\nAdding the distances and dividing by the mean of the ground speeds is wrong as soon as the legs differ: the aeroplane spends **more time on the slow legs**. Add times, never speeds.\n\nExample: 150 NM at 200 kt, then 300 NM at 300 kt.\n- 150 ÷ 200 = 45 min; 300 ÷ 300 = 60 min; total 1 h 45.\n- With the mean of 250 kt: 450 ÷ 250 = 1 h 48. Wrong.\n\n### The alternate has its own wind\nA trip into wind may be followed by a diversion in the opposite direction, and so with a tailwind. Reusing the trip GS would be an error. Example: 80 NM, TAS 220 kt, tailwind 20 kt: 80 ÷ 240 = 20 min, plus 5 min of missed approach, that is 25 min.\n\n**Key points**\n\n- One GS per leg, then add the times.\n- Do not forget climb, descent and approach.\n- Alternate: its own track, its own wind, plus the missed approach.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.02.04",
+        "033.04.02.02.05",
+        "033.04.02.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.04, 033.04.02.02.05, 033.04.02.02.06"
+    },
+    {
+      "concept_id": "ATPL_033_113_C04",
+      "title": "Confirmer l’altitude vraie et la marge",
+      "title_en": "Confirming true altitude and clearance",
+      "content": "Un niveau de vol est une pression, pas une hauteur. Par temps froid ou dépressionnaire, l’avion vole plus bas qu’il ne le croit : la marge sur le relief est à vérifier avec les valeurs du jour.\n\n### Du niveau de vol à l’altitude vraie\n1. **Pression** : altitude au QNH = altitude-pression + (QNH − 1 013) × 30 ft. Le QNH est arrondi à l’hectopascal inférieur.\n2. **Température** : **4 % pour 10 °C** d’écart avec l’atmosphère type (ISA) ; air froid, on retranche.\n3. **Marge** = altitude vraie − altitude du relief.\n\nLa température type est de 15 °C au niveau de la mer et baisse de 2 °C par 1 000 ft. La correction porte sur la couche située au-dessus du lieu où le QNH est mesuré, ici le niveau de la mer.\n\nExemple : FL 090, QNH 1 003, ISA −10. 9 000 − 300 = 8 700 ft, puis 8 700 × 0,96 ≈ 8 350 ft. Au-dessus d’un relief de 6 200 ft : 2 150 ft de marge.\n\n### Dans l’autre sens : le niveau minimal\nOn part du relief : ajouter la marge exigée (en IFR, sans autre minimum publié, **1 000 ft**, ou **2 000 ft** en région montagneuse), diviser par le facteur de température, corriger la pression, puis arrondir au niveau **supérieur**.\n\nExemple : relief 6 000 ft, marge 2 000 ft, ISA −10, QNH 1 003. 8 000 ÷ 0,96 ≈ 8 330 ft ; + 300 = 8 630 ft ; premier niveau rond : FL 090.\n\n### Lire l’altitude sur une carte isobare\nUne carte à 500 hPa porte des **isohypses**, lignes d’égale hauteur de la surface 500 hPa, en décamètres : 552 signifie 5 520 m. Un avion à pression constante suit cette surface. S’il va de la ligne 560 à la ligne 548, son altitude vraie **baisse** de 120 m, soit environ 390 ft (1 m = 3,28 ft), sans que l’altimètre calé sur 1 013 bouge.\n\n**À retenir**\n\n- Pression d’abord : 30 ft par hPa. Température ensuite : 4 % par 10 °C.\n- Froid ou dépression : plus bas qu’indiqué.\n- Niveau minimal : arrondir vers le haut.\n- Vers les hauteurs plus faibles, l’avion descend réellement.",
+      "content_en": "A flight level is a pressure, not a height. In cold or low-pressure weather, the aeroplane flies lower than it believes: terrain clearance must be checked with the values of the day.\n\n### From flight level to true altitude\n1. **Pressure**: altitude on QNH = pressure altitude + (QNH − 1,013) × 30 ft. The QNH is rounded down to the lower hectopascal.\n2. **Temperature**: **4 % per 10 °C** of deviation from the standard atmosphere (ISA); in cold air, subtract.\n3. **Clearance** = true altitude − terrain elevation.\n\nStandard temperature is 15 °C at sea level and falls by 2 °C per 1,000 ft. The correction applies to the layer above the place where the QNH is measured, here sea level.\n\nExample: FL 090, QNH 1,003, ISA −10. 9,000 − 300 = 8,700 ft, then 8,700 × 0.96 ≈ 8,350 ft. Over terrain at 6,200 ft: 2,150 ft of clearance.\n\n### The other way round: the minimum level\nStart from the terrain: add the required clearance (under IFR, with no other published minimum, **1,000 ft**, or **2,000 ft** in mountainous areas), divide by the temperature factor, correct for pressure, then round **up** to the next level.\n\nExample: terrain 6,000 ft, clearance 2,000 ft, ISA −10, QNH 1,003. 8,000 ÷ 0.96 ≈ 8,330 ft; + 300 = 8,630 ft; first round level: FL 090.\n\n### Reading altitude on an isobaric chart\nA 500 hPa chart carries **contour lines**, lines of equal height of the 500 hPa surface, in decametres: 552 means 5,520 m. An aeroplane at constant pressure follows this surface. If it goes from the 560 line to the 548 line, its true altitude **falls** by 120 m, about 390 ft (1 m = 3.28 ft), without any movement of the altimeter set to 1,013.\n\n**Key points**\n\n- Pressure first: 30 ft per hPa. Temperature next: 4 % per 10 °C.\n- Cold or low pressure: lower than indicated.\n- Minimum level: round up.\n- Towards lower heights, the aeroplane really descends.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.02"
+    },
+    {
+      "concept_id": "ATPL_033_113_C05",
+      "title": "Confirmer le niveau le plus économique",
+      "title_en": "Confirming the most fuel-efficient level",
+      "content": "(CPL et ATPL) En air calme, monter fait gagner du carburant sur un avion à réaction. Le vent du jour peut renverser ce résultat.\n\n### Le bon critère\nOn cherche le niveau qui demande **le moins de carburant par mille marin au sol** :\n\n**consommation par mille sol = consommation horaire ÷ vitesse sol**\n\n- La plus faible **consommation horaire** ne suffit pas : si la vitesse sol est très faible, le vol dure plus longtemps.\n- La plus grande **vitesse sol** ne suffit pas non plus : elle peut coûter une consommation horaire bien plus forte.\n\nLa **température** compte aussi : un air plus chaud change la consommation, et peut empêcher d’atteindre un niveau élevé à la masse du jour. On prend donc les chiffres du manuel pour l’écart ISA prévu.\n\n### Exemple\n\n| Niveau | TAS | Vent de face | GS | Consommation | Par mille sol |\n|---|---|---|---|---|---|\n| FL 310 | 440 kt | 40 kt | 400 kt | 2 400 kg/h | 6,0 kg |\n| FL 350 | 430 kt | 80 kt | 350 kt | 2 240 kg/h | 6,4 kg |\n\nLe FL 310 est plus économique malgré une consommation horaire supérieure. En air calme, ce serait l’inverse : 5,45 kg contre 5,21 kg.\n\n### Le niveau doit aussi être utilisable\nLe meilleur niveau du calcul est écarté s’il traverse une turbulence prévue, des Cb que l’on ne peut pas contourner, ou s’il n’est pas compatible avec la route et la masse. On prend alors le plus économique des niveaux restants. Pour un niveau N : il est dans une couche 360/430 si N est compris entre FL 360 et FL 430.\n\n**À retenir**\n\n- Critère : kilogrammes par mille **sol**.\n- Toujours diviser par la vitesse sol, pas par la TAS.\n- Un vent de face plus fort en altitude peut rendre un niveau plus bas préférable.\n- Éliminer ensuite les niveaux touchés par CAT ou Cb.",
+      "content_en": "(CPL and ATPL) In still air, climbing saves fuel on a jet aeroplane. The wind of the day can reverse that result.\n\n### The right criterion\nLook for the level that needs **the least fuel per nautical ground mile**:\n\n**fuel per ground mile = fuel flow ÷ ground speed**\n\n- The lowest **fuel flow** is not enough: if the ground speed is very low, the flight takes longer.\n- The highest **ground speed** is not enough either: it may cost a much higher fuel flow.\n\n**Temperature** matters too: warmer air changes fuel flow, and may prevent the aeroplane from reaching a high level at the mass of the day. So use the manual figures for the forecast ISA deviation.\n\n### Example\n\n| Level | TAS | Headwind | GS | Fuel flow | Per ground mile |\n|---|---|---|---|---|---|\n| FL 310 | 440 kt | 40 kt | 400 kt | 2,400 kg/h | 6.0 kg |\n| FL 350 | 430 kt | 80 kt | 350 kt | 2,240 kg/h | 6.4 kg |\n\nFL 310 is more economical despite a higher fuel flow. In still air it would be the opposite: 5.45 kg against 5.21 kg.\n\n### The level must also be usable\nThe best level from the calculation is discarded if it crosses forecast turbulence or Cb that cannot be avoided, or if it is not compatible with the route and the mass. Then take the most economical of the remaining levels. For a level N: it is inside a 360/430 layer if N lies between FL 360 and FL 430.\n\n**Key points**\n\n- Criterion: kilograms per **ground** mile.\n- Always divide by ground speed, not by TAS.\n- A stronger headwind higher up can make a lower level preferable.\n- Then remove the levels affected by CAT or Cb.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_033_113_C06",
+      "title": "Mettre à jour le bilan carburant",
+      "title_en": "Updating the fuel plan",
+      "content": "Un vent révisé ne change pas une seule ligne du bilan : il se propage à toutes celles qui dépendent du temps de vol.\n\n### Ce qui change avec un nouveau vent de route\n- **Carburant d’étape** : nouveau temps × consommation horaire.\n- **Réserve de route** (contingency), si elle est fixée à 5 % de l’étape : elle suit l’étape.\n\nRestent inchangés, si la météo de destination et du trajet vers le dégagement n’a pas bougé et si la masse d’arrivée est la même :\n- le **carburant de dégagement** ;\n- la **réserve finale**, calculée en minutes d’attente.\n\nSi le vent change sur le trajet vers le dégagement, c’est au contraire le dégagement qu’il faut recalculer.\n\n### Ce qui change avec la température\nÀ Mach et niveau constants, un air plus chaud augmente la TAS et la consommation horaire. Il faut reprendre la consommation dans le manuel pour la nouvelle température : garder l’ancienne sous-estime le besoin.\n\n### Exemple\nPlan : 2 h 00 à 1 500 kg/h, réserve de route de 5 %. Étape 3 000 kg, réserve 150 kg. Prévision révisée : 2 h 12, consommation 1 530 kg/h.\n- 2 h 12 = 2,2 h ; étape : 2,2 × 1 530 = 3 366 kg.\n- Réserve de route : 5 % de 3 366 ≈ 168 kg.\n- Supplément : 366 + 18 = 384 kg.\n\nContrôler ensuite la masse au décollage : ce supplément peut la porter à sa limite.\n\n**À retenir**\n\n- Temps révisé × consommation révisée, puis 5 % du nouveau total.\n- Dégagement et réserve finale ne bougent pas avec le seul vent de route.\n- Un supplément de carburant est aussi un supplément de masse.",
+      "content_en": "A revised wind does not change a single line of the fuel plan: it spreads to all those that depend on flight time.\n\n### What changes with a new en-route wind\n- **Trip fuel**: new time × fuel flow.\n- **Contingency fuel**, if fixed at 5 % of trip fuel: it follows the trip.\n\nUnchanged, if the weather at destination and on the way to the alternate has not moved and if the arrival mass is the same:\n- the **alternate fuel**;\n- the **final reserve**, calculated in minutes of holding.\n\nIf the wind changes on the way to the alternate, then it is the alternate fuel that must be recalculated.\n\n### What changes with temperature\nAt constant Mach and level, warmer air increases TAS and fuel flow. The fuel flow must be read again in the manual for the new temperature: keeping the old one underestimates the need.\n\n### Example\nPlan: 2 h 00 at 1,500 kg/h, contingency 5 %. Trip 3,000 kg, contingency 150 kg. Revised forecast: 2 h 12, fuel flow 1,530 kg/h.\n- 2 h 12 = 2.2 h; trip: 2.2 × 1,530 = 3,366 kg.\n- Contingency: 5 % of 3,366 ≈ 168 kg.\n- Increase: 366 + 18 = 384 kg.\n\nThen check the take-off mass: this increase may bring it to its limit.\n\n**Key points**\n\n- Revised time × revised fuel flow, then 5 % of the new total.\n- Alternate fuel and final reserve do not move with the en-route wind alone.\n- Extra fuel is also extra mass.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.04.02.05.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.05.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_033_113_C01",
+      "concept_title": "Lire les cartes de vent et de temps significatif",
+      "level": 1,
+      "question": "Une carte prévue du temps significatif porte la mention « VALIDE 12 UTC ». Que montre-t-elle ?",
+      "question_en": "A forecast significant weather chart is marked “VALID 12 UTC”. What does it show?",
+      "options": [
+        "La situation prévue en moyenne de 12 h à 18 h UTC",
+        "La situation observée à 12 h UTC",
+        "La situation prévue à 12 h UTC",
+        "La situation observée en moyenne de 6 h à 12 h UTC"
+      ],
+      "options_en": [
+        "The average situation forecast from 12 h to 18 h UTC",
+        "The situation observed at 12 h UTC",
+        "The situation forecast for 12 h UTC",
+        "The average situation observed from 6 h to 12 h UTC"
+      ],
+      "correct_answer": "La situation prévue à 12 h UTC",
+      "explanation": "C’est une prévision à heure fixe : une photographie prévue de l’instant 12 h UTC. Pour une heure voisine, on décale les phénomènes selon leur déplacement. Une observation serait un relevé du passé. La carte n’est pas non plus une moyenne sur plusieurs heures : un front mobile y serait étalé, donc illisible.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "It is a fixed-time forecast: a predicted snapshot at 12 h UTC. For a nearby time, the phenomena are shifted according to their movement. An observation would be a record of the past. Nor is the chart an average over several hours: a moving front would be smeared out, and so unreadable.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.04",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C01",
+      "concept_title": "Lire les cartes de vent et de temps significatif",
+      "level": 2,
+      "question": "Carte au FL 300 : vent 270°/60 kt, −44 °C. Carte au FL 340 : 270°/100 kt, −54 °C. Quels vent et température retenir au FL 330 ?",
+      "question_en": "Chart at FL 300: wind 270°/60 kt, −44 °C. Chart at FL 340: 270°/100 kt, −54 °C. What wind and temperature should be used at FL 330?",
+      "options": [
+        "70 kt et environ −46 °C",
+        "80 kt et environ −49 °C",
+        "100 kt et environ −54 °C",
+        "90 kt et environ −51 °C"
+      ],
+      "options_en": [
+        "70 kt and about −46 °C",
+        "80 kt and about −49 °C",
+        "100 kt and about −54 °C",
+        "90 kt and about −51 °C"
+      ],
+      "correct_answer": "90 kt et environ −51 °C",
+      "explanation": "Le FL 330 est aux trois quarts du chemin entre 300 et 340 : 60 + 0,75 × 40 = 90 kt et −44 − 0,75 × 10 = −51,5 °C. La moyenne, 80 kt et −49 °C, ne vaut qu’au FL 320. Prendre un quart au lieu de trois quarts donne 70 kt et −46,5 °C. Recopier la carte la plus proche donne 100 kt et −54 °C.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "FL 330 is three quarters of the way between 300 and 340: 60 + 0.75 × 40 = 90 kt and −44 − 0.75 × 10 = −51.5 °C. The mean, 80 kt and −49 °C, is valid only at FL 320. Taking one quarter instead of three quarters gives 70 kt and −46.5 °C. Copying the nearest chart gives 100 kt and −54 °C.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C01",
+      "concept_title": "Lire les cartes de vent et de temps significatif",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe. Un avion vole dans l’axe du courant-jet, à son niveau, du point B vers le point A. Sa vitesse propre est de 460 kt. Sa vitesse sol la plus faible sera proche de :\n\n![Annexe : carte du temps significatif à haute altitude](/illustrations/quiz-pro-033-113-f2.svg)",
+      "question_en": "Refer to the chart in the appendix. An aeroplane flies along the axis of the jet stream, at its level, from point B to point A. Its TAS is 460 kt. Its lowest ground speed will be close to:\n\n![Appendix: high-level significant weather chart](/illustrations/en/quiz-pro-033-113-f2.svg)",
+      "options": [
+        "370 kt",
+        "320 kt",
+        "600 kt",
+        "460 kt"
+      ],
+      "options_en": [
+        "370 kt",
+        "320 kt",
+        "600 kt",
+        "460 kt"
+      ],
+      "correct_answer": "320 kt",
+      "explanation": "La flèche du jet va de A vers B : de B vers A, l’avion l’a de face. Les symboles donnent 140 kt, soit deux fanions de 50 kt et quatre barbules de 10 kt : 460 − 140 = 320 kt. Prendre la flèche à l’envers donne 600 kt. Compter un seul fanion mène à 370 kt. Répondre 460 kt oublie le vent.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The jet arrow goes from A to B: from B to A, the aeroplane has it as a headwind. The symbols give 140 kt, that is two pennants of 50 kt and four barbs of 10 kt: 460 − 140 = 320 kt. Taking the arrow the wrong way round gives 600 kt. Counting only one pennant leads to 370 kt. Answering 460 kt forgets the wind.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "460-140",
+        "value": 320,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C02",
+      "concept_title": "Confirmer cap magnétique et vitesse sol",
+      "level": 1,
+      "question": "Sur une carte prévue de vent en altitude (WINTEM), comment la direction du vent est-elle donnée ?",
+      "question_en": "On a forecast upper-wind chart (WINTEM), how is the wind direction given?",
+      "options": [
+        "Vers où il va, par rapport au nord vrai",
+        "D’où il vient, par rapport au nord vrai",
+        "Vers où il va, par rapport au nord magnétique",
+        "D’où il vient, par rapport au nord magnétique"
+      ],
+      "options_en": [
+        "Where it goes to, relative to true north",
+        "Where it comes from, relative to true north",
+        "Where it goes to, relative to magnetic north",
+        "Where it comes from, relative to magnetic north"
+      ],
+      "correct_answer": "D’où il vient, par rapport au nord vrai",
+      "explanation": "Les vents des cartes et des prévisions sont donnés par la direction d’où ils viennent, par rapport au nord vrai : on les combine avec une route vraie. La référence magnétique est celle du vent annoncé par la tour pour décoller ou se poser, car les pistes sont orientées en magnétique. Lire la direction comme celle vers où va le vent inverse face et arrière.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Winds on charts and in forecasts are given by the direction they come from, relative to true north: they are combined with a true track. The magnetic reference is that of the wind given by the tower for take-off or landing, because runways are oriented in magnetic. Reading the direction as where the wind goes to swaps headwind and tailwind.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C02",
+      "concept_title": "Confirmer cap magnétique et vitesse sol",
+      "level": 2,
+      "question": "Le vent prévu est révisé : 340°/45 kt (vrai). Route vraie 072°, TAS 250 kt, déclinaison 4° W. Quel cap magnétique porter au journal de navigation ?",
+      "question_en": "The forecast wind is revised: 340°/45 kt (true). True track 072°, TAS 250 kt, variation 4° W. What magnetic heading should be entered in the navigation log?",
+      "options": [
+        "058°",
+        "078°",
+        "066°",
+        "086°"
+      ],
+      "options_en": [
+        "058°",
+        "078°",
+        "066°",
+        "086°"
+      ],
+      "correct_answer": "066°",
+      "explanation": "Le vent vient de la gauche, à 92° de la route : sin (correction) = 45 ÷ 250, soit 10° vers la gauche. Cap vrai 062°, puis déclinaison ouest ajoutée : 066°. Retrancher la déclinaison donne 058°. Corriger vers la droite donne 082° vrai et 086° magnétique. Commettre les deux erreurs mène à 078°.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The wind comes from the left, at 92° to the track: sin (correction) = 45 ÷ 250, that is 10° to the left. True heading 062°, then west variation added: 066°. Subtracting the variation gives 058°. Correcting to the right gives 082° true and 086° magnetic. Making both errors leads to 078°.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "72-degrees(asin(45*sin(radians(92))/250))+4",
+        "value": 66,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C02",
+      "concept_title": "Confirmer cap magnétique et vitesse sol",
+      "level": 3,
+      "question": "Se reporter à la carte en annexe. Un avion vole au FL 340 au milieu de la case du haut, au centre, route vraie 270°, à M 0,80. Avec TAS = 39 × M × √T (T en kelvins), sa vitesse sol est proche de :\n\n![Annexe : carte de vent et de température au FL 340](/illustrations/quiz-pro-033-113-f1.svg)",
+      "question_en": "Refer to the chart in the appendix. An aeroplane is at FL 340 in the middle of the upper centre box, true track 270°, at M 0.80. With TAS = 39 × M × √T (T in kelvins), its ground speed is close to:\n\n![Appendix: wind and temperature chart at FL 340](/illustrations/en/quiz-pro-033-113-f1.svg)",
+      "options": [
+        "499 kt",
+        "468 kt",
+        "429 kt",
+        "398 kt"
+      ],
+      "options_en": [
+        "499 kt",
+        "468 kt",
+        "429 kt",
+        "398 kt"
+      ],
+      "correct_answer": "429 kt",
+      "explanation": "La case donne 210°/70 kt et −48 °C, soit 225 K : TAS = 39 × 0,80 × 15 = 468 kt. Le vent est à 60° de la route : 35 kt de face, 60,6 kt de travers. GS = 468 × cos 7,4° − 35 ≈ 429 kt. Compter les 70 kt entiers de face donne 398 kt. Oublier le vent donne 468 kt. Le prendre pour un vent arrière donne 499 kt.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The box gives 210°/70 kt and −48 °C, that is 225 K: TAS = 39 × 0.80 × 15 = 468 kt. The wind is at 60° to the track: 35 kt of headwind, 60.6 kt of crosswind. GS = 468 × cos 7.4° − 35 ≈ 429 kt. Counting the full 70 kt as headwind gives 398 kt. Forgetting the wind gives 468 kt. Taking it as a tailwind gives 499 kt.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "468*cos(asin(70*sin(radians(60))/468))-70*cos(radians(60))",
+        "value": 429,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C03",
+      "concept_title": "Confirmer les temps",
+      "level": 2,
+      "question": "Le vent révisé donne les vitesses sol du tableau. La montée prend 16 min, la descente et l’approche 13 min. Quel est le temps total jusqu’à destination ?\n\n| Branche de croisière | Distance | Vitesse sol |\n|---|---|---|\n| 1 | 90 NM | 180 kt |\n| 2 | 420 NM | 300 kt |",
+      "question_en": "The revised wind gives the ground speeds in the table. The climb takes 16 min, the descent and approach 13 min. What is the total time to destination?\n\n| Cruise leg | Distance | Ground speed |\n|---|---|---|\n| 1 | 90 NM | 180 kt |\n| 2 | 420 NM | 300 kt |",
+      "options": [
+        "2 h 23",
+        "2 h 37",
+        "2 h 10",
+        "1 h 54"
+      ],
+      "options_en": [
+        "2 h 23",
+        "2 h 37",
+        "2 h 10",
+        "1 h 54"
+      ],
+      "correct_answer": "2 h 23",
+      "explanation": "Branche 1 : 90 ÷ 180 = 30 min. Branche 2 : 420 ÷ 300 = 84 min. Avec 16 et 13 min : 143 min, soit 2 h 23. Diviser 510 NM par la moyenne des vitesses, 240 kt, donne 2 h 37 : la branche rapide est bien plus longue que l’autre. Oublier la descente donne 2 h 10. Compter la croisière seule donne 1 h 54.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Leg 1: 90 ÷ 180 = 30 min. Leg 2: 420 ÷ 300 = 84 min. With 16 and 13 min: 143 min, that is 2 h 23. Dividing 510 NM by the mean of the speeds, 240 kt, gives 2 h 37: the fast leg is much longer than the other. Forgetting the descent gives 2 h 10. Counting the cruise alone gives 1 h 54.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.04",
+        "033.04.02.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.04, 033.04.02.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C03",
+      "concept_title": "Confirmer les temps",
+      "level": 2,
+      "question": "L’étape s’est faite route 360°, face à un vent de 360°/40 kt. Le dégagement est à 96 NM, route 180°, même vent, TAS 200 kt. Avec 4 min d’approche interrompue en plus, le temps jusqu’au dégagement est de :",
+      "question_en": "The trip was flown on track 360°, into a wind of 360°/40 kt. The alternate is 96 NM away on track 180°, same wind, TAS 200 kt. With 4 min more for the missed approach, the time to the alternate is:",
+      "options": [
+        "33 min",
+        "28 min",
+        "40 min",
+        "24 min"
+      ],
+      "options_en": [
+        "33 min",
+        "28 min",
+        "40 min",
+        "24 min"
+      ],
+      "correct_answer": "28 min",
+      "explanation": "Vers le dégagement, le vent est arrière : GS = 240 kt, soit 96 ÷ 240 = 24 min, plus 4 min : 28 min. S’arrêter à 24 min oublie l’approche interrompue. Ignorer le vent donne environ 33 min. Garder la vitesse sol de l’étape, 160 kt, conduit à 40 min.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Towards the alternate the wind is a tailwind: GS = 240 kt, that is 96 ÷ 240 = 24 min, plus 4 min: 28 min. Stopping at 24 min forgets the missed approach. Ignoring the wind gives about 33 min. Keeping the ground speed of the trip, 160 kt, leads to 40 min.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "96/(200+40)*60+4",
+        "value": 28,
+        "tol": 0.2
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C04",
+      "concept_title": "Confirmer l’altitude vraie et la marge",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe. Un avion vole à la pression constante de 500 hPa, de A vers B. Entre ces deux points, son altitude vraie :\n\n![Annexe : carte à 500 hPa](/illustrations/quiz-pro-033-113-f3.svg)",
+      "question_en": "Refer to the chart in the appendix. An aeroplane flies at the constant pressure of 500 hPa, from A to B. Between these two points, its true altitude:\n\n![Appendix: 500 hPa chart](/illustrations/en/quiz-pro-033-113-f3.svg)",
+      "options": [
+        "diminue d’environ 1 180 ft",
+        "augmente d’environ 1 180 ft",
+        "diminue d’environ 360 ft",
+        "augmente d’environ 360 ft"
+      ],
+      "options_en": [
+        "decreases by about 1,180 ft",
+        "increases by about 1,180 ft",
+        "decreases by about 360 ft",
+        "increases by about 360 ft"
+      ],
+      "correct_answer": "diminue d’environ 1 180 ft",
+      "explanation": "Les isohypses donnent la hauteur de la surface 500 hPa en décamètres : 564 en A, 528 en B. L’écart est de 36 dam, soit 360 m, environ 1 180 ft. L’avion suit cette surface, qui s’abaisse vers B : il descend réellement, altimètre immobile. Lire 360 comme des pieds oublie la conversion des mètres. « Augmente » inverse le sens du trajet.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The contours give the height of the 500 hPa surface in decametres: 564 at A, 528 at B. The difference is 36 dam, that is 360 m, about 1,180 ft. The aeroplane follows this surface, which slopes down towards B: it really descends, with the altimeter steady. Reading 360 as feet forgets to convert metres. “Increases” reverses the direction of flight.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(564-528)*10*3.281",
+        "value": 1180,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C04",
+      "concept_title": "Confirmer l’altitude vraie et la marge",
+      "level": 3,
+      "question": "Relief 8 400 ft, marge exigée 2 000 ft. QNH 983 hPa mesuré au niveau de la mer, air à ISA −20 °C dans toute la couche. Avec 30 ft par hPa et la règle des 4 %, quel est le premier niveau suffisant ?",
+      "question_en": "Terrain 8,400 ft, required clearance 2,000 ft. QNH 983 hPa measured at sea level, air at ISA −20 °C throughout the layer. With 30 ft per hPa and the 4 % rule, what is the first sufficient level?",
+      "options": [
+        "FL 130",
+        "FL 120",
+        "FL 100",
+        "FL 110"
+      ],
+      "options_en": [
+        "FL 130",
+        "FL 120",
+        "FL 100",
+        "FL 110"
+      ],
+      "correct_answer": "FL 130",
+      "explanation": "Altitude vraie voulue : 10 400 ft. Froid de 20 °C, donc 8 % : 10 400 ÷ 0,92 ≈ 11 300 ft au QNH. Pression : 30 hPa × 30 = 900 ft à ajouter, soit 12 200 ft : FL 130. Oublier la température, ou oublier la pression, donne 11 300 ft et le FL 120. Inverser le signe de l’une des deux corrections, ou oublier la marge, conduit au FL 110. Oublier la marge et la température mène au FL 100.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Required true altitude: 10,400 ft. Colder by 20 °C, so 8 %: 10,400 ÷ 0.92 ≈ 11,300 ft on QNH. Pressure: 30 hPa × 30 = 900 ft to add, giving 12,200 ft: FL 130. Forgetting temperature, or forgetting pressure, gives 11,300 ft and FL 120. Reversing the sign of either correction, or forgetting the clearance, leads to FL 110. Forgetting both the clearance and the temperature leads to FL 100.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "ceil(((8400+2000)/0.92+(1013-983)*30)/1000)*10",
+        "value": 130,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_113_C05",
+      "concept_title": "Confirmer le niveau le plus économique",
+      "level": 1,
+      "question": "Pour une étape donnée avec vent, quel niveau de croisière est le plus économique en carburant ?",
+      "question_en": "For a given leg with wind, which cruising level is the most fuel-efficient?",
+      "options": [
+        "Celui où la consommation par heure de vol est la plus faible",
+        "Celui où la vitesse par rapport au sol est la plus grande",
+        "Celui où la consommation par mille au sol est la plus faible",
+        "Celui où la vitesse par rapport à l’air est la plus grande"
+      ],
+      "options_en": [
+        "The one where fuel burnt per flight hour is lowest",
+        "The one where the speed over the ground is highest",
+        "The one where fuel burnt per ground mile is lowest",
+        "The one where the speed through the air is highest"
+      ],
+      "correct_answer": "Celui où la consommation par mille au sol est la plus faible",
+      "explanation": "La distance de l’étape est fixée au sol : on minimise les kilogrammes par mille sol, c’est-à-dire la consommation horaire divisée par la vitesse sol. La plus faible consommation horaire convient pour attendre, pas pour avancer. Une grande vitesse sol ou une grande vitesse propre peut coûter trop de carburant par heure.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The leg distance is fixed over the ground: minimise kilograms per ground mile, that is, fuel flow divided by ground speed. The lowest fuel flow suits holding, not covering distance. A high ground speed or a high true airspeed may cost too much fuel per hour.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C05",
+      "concept_title": "Confirmer le niveau le plus économique",
+      "level": 3,
+      "question": "D’après les données prévues du tableau, quel niveau demande le moins de carburant pour l’étape ?\n\n| Niveau | TAS | Vent de face | Consommation |\n|---|---|---|---|\n| FL 250 | 450 kt | 10 kt | 2 860 kg/h |\n| FL 290 | 440 kt | 20 kt | 2 520 kg/h |\n| FL 330 | 435 kt | 50 kt | 2 426 kg/h |\n| FL 370 | 430 kt | 85 kt | 2 208 kg/h |",
+      "question_en": "From the forecast data in the table, which level needs the least fuel for the leg?\n\n| Level | TAS | Headwind | Fuel flow |\n|---|---|---|---|\n| FL 250 | 450 kt | 10 kt | 2,860 kg/h |\n| FL 290 | 440 kt | 20 kt | 2,520 kg/h |\n| FL 330 | 435 kt | 50 kt | 2,426 kg/h |\n| FL 370 | 430 kt | 85 kt | 2,208 kg/h |",
+      "options": [
+        "Le FL 370",
+        "Le FL 290",
+        "Le FL 250",
+        "Le FL 330"
+      ],
+      "options_en": [
+        "FL 370",
+        "FL 290",
+        "FL 250",
+        "FL 330"
+      ],
+      "correct_answer": "Le FL 290",
+      "explanation": "Consommation par mille sol : FL 250, 2 860 ÷ 440 = 6,5 kg ; FL 290, 2 520 ÷ 420 = 6,0 kg ; FL 330, 2 426 ÷ 385 = 6,3 kg ; FL 370, 2 208 ÷ 345 = 6,4 kg. Le FL 290 gagne. Le FL 370 a la plus faible consommation horaire et serait le meilleur en air calme, mais son vent de face l’annule. Le FL 250 a la meilleure vitesse sol, au prix de la plus forte consommation.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Fuel per ground mile: FL 250, 2,860 ÷ 440 = 6.5 kg; FL 290, 2,520 ÷ 420 = 6.0 kg; FL 330, 2,426 ÷ 385 = 6.3 kg; FL 370, 2,208 ÷ 345 = 6.4 kg. FL 290 wins. FL 370 has the lowest fuel flow and would be best in still air, but its headwind cancels this. FL 250 has the best ground speed, at the cost of the highest fuel flow.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C05",
+      "concept_title": "Confirmer le niveau le plus économique",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe. De C à D, les zones ne peuvent pas être contournées. À la masse du jour, le niveau le plus économique est le FL 390, puis viennent les FL 350, 310 et 270. Quel est le plus économique qui évite turbulence et Cb ?\n\n![Annexe : carte du temps significatif à haute altitude](/illustrations/quiz-pro-033-113-f2.svg)",
+      "question_en": "Refer to the chart in the appendix. From C to D, the areas cannot be flown around. At the mass of the day, the most economical level is FL 390, followed by FL 350, 310 and 270. Which is the most economical that avoids turbulence and Cb?\n\n![Appendix: high-level significant weather chart](/illustrations/en/quiz-pro-033-113-f2.svg)",
+      "options": [
+        "Le FL 350",
+        "Le FL 310",
+        "Le FL 390",
+        "Le FL 270"
+      ],
+      "options_en": [
+        "FL 350",
+        "FL 310",
+        "FL 390",
+        "FL 270"
+      ],
+      "correct_answer": "Le FL 350",
+      "explanation": "La turbulence de la zone 1 occupe la couche FL 360 à 430 : le FL 390 est dedans. Les Cb vont de XXX, une base sous le FL 250, jusqu’au FL 330 : les FL 270 et 310 les traversent. Le FL 350 passe au-dessus des Cb et sous la turbulence. Lire XXX comme une base inconnue, donc sans danger plus bas, conduit à choisir à tort le FL 270.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "The turbulence in area 1 occupies the layer FL 360 to 430: FL 390 is inside it. The Cb extend from XXX, a base below FL 250, up to FL 330: FL 270 and 310 cross them. FL 350 passes above the Cb and below the turbulence. Reading XXX as an unknown base, and so harmless lower down, leads to choosing FL 270 by mistake.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C06",
+      "concept_title": "Mettre à jour le bilan carburant",
+      "level": 1,
+      "question": "Avant le départ, seul le vent prévu sur la route vers la destination est révisé : il est plus défavorable. La réserve de route est de 5 % de l’étape. Quelles lignes du bilan carburant faut-il augmenter ?",
+      "question_en": "Before departure, only the wind forecast on the route to destination is revised: it is less favourable. Contingency fuel is 5 % of trip fuel. Which lines of the fuel plan must be increased?",
+      "options": [
+        "L’étape et la réserve finale",
+        "Le dégagement et la réserve finale",
+        "Le dégagement et la réserve de route",
+        "L’étape et la réserve de route"
+      ],
+      "options_en": [
+        "Trip fuel and final reserve",
+        "Alternate fuel and final reserve",
+        "Alternate fuel and contingency fuel",
+        "Trip fuel and contingency fuel"
+      ],
+      "correct_answer": "L’étape et la réserve de route",
+      "explanation": "Un vent de face plus fort allonge le temps de vol, donc l’étape ; la réserve de route, fixée en pourcentage de l’étape, augmente avec elle. Le dégagement dépend du vent entre la destination et l’aérodrome de dégagement, inchangé ici. La réserve finale est un temps d’attente fixe, sans lien avec la route.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "A stronger headwind lengthens the flight time, and so the trip fuel; contingency fuel, set as a percentage of the trip, rises with it. Alternate fuel depends on the wind between destination and alternate, unchanged here. The final reserve is a fixed holding time, unrelated to the route.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_113_C06",
+      "concept_title": "Mettre à jour le bilan carburant",
+      "level": 3,
+      "question": "Plan : 3 h 00 à 2 400 kg/h, réserve de route de 5 % de l’étape. Prévision révisée : 3 h 20 de vol et une consommation augmentée de 3 %. De combien faut-il augmenter l’ensemble étape et réserve de route ?",
+      "question_en": "Plan: 3 h 00 at 2,400 kg/h, contingency fuel 5 % of trip fuel. Revised forecast: 3 h 20 of flight and a fuel flow 3 % higher. By how much must trip plus contingency fuel be increased?",
+      "options": [
+        "840 kg",
+        "1 040 kg",
+        "800 kg",
+        "1 090 kg"
+      ],
+      "options_en": [
+        "840 kg",
+        "1,040 kg",
+        "800 kg",
+        "1,090 kg"
+      ],
+      "correct_answer": "1 090 kg",
+      "explanation": "Prévu : 7 200 kg, plus 5 %, soit 7 560 kg. Révisé : 3,333 h × 2 472 = 8 240 kg, plus 5 %, soit 8 652 kg. Écart : environ 1 090 kg. S’arrêter à 1 040 kg oublie que la réserve de route suit l’étape. Garder 2 400 kg/h donne 840 kg. Commettre les deux oublis donne 800 kg.\n\n![Chaîne de calcul : le vent et la température révisés modifient le cap, la vitesse sol, le temps et le carburant.](/illustrations/pro-033-113.svg)",
+      "explanation_en": "Planned: 7,200 kg, plus 5 %, that is 7,560 kg. Revised: 3.333 h × 2,472 = 8,240 kg, plus 5 %, that is 8,652 kg. Difference: about 1,090 kg. Stopping at 1,040 kg forgets that contingency fuel follows the trip. Keeping 2,400 kg/h gives 840 kg. Making both omissions gives 800 kg.\n\n![Calculation chain: the revised wind and temperature change heading, ground speed, time and fuel.](/illustrations/en/pro-033-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.04.02.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.04.02.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "((10/3)*2400*1.03-3*2400)*1.05",
+        "value": 1090,
+        "tol": 5
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-033-113-f1.svg",
+      "alt": "Annexe : carte de vent et de température au FL 340",
+      "alt_en": "Appendix: wind and temperature chart at FL 340",
+      "kind": "wintem",
+      "params": {
+        "level": "FL 340",
+        "cells": [
+          [
+            {
+              "dir": 250,
+              "kt": 50,
+              "t": -51
+            },
+            {
+              "dir": 210,
+              "kt": 70,
+              "t": -48
+            },
+            {
+              "dir": 180,
+              "kt": 45,
+              "t": -46
+            }
+          ],
+          [
+            {
+              "dir": 270,
+              "kt": 80,
+              "t": -53
+            },
+            {
+              "dir": 240,
+              "kt": 90,
+              "t": -50
+            },
+            {
+              "dir": 220,
+              "kt": 35,
+              "t": -47
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-033-113-f2.svg",
+      "alt": "Annexe : carte du temps significatif à haute altitude",
+      "alt_en": "Appendix: high-level significant weather chart",
+      "kind": "swhigh",
+      "params": {
+        "fl": "FL 250-630",
+        "valid": "12 UTC",
+        "jets": [
+          {
+            "pts": [
+              [
+                4,
+                20
+              ],
+              [
+                30,
+                17
+              ],
+              [
+                60,
+                14
+              ],
+              [
+                96,
+                12
+              ]
+            ],
+            "kt": 140,
+            "fl": "FL 360"
+          }
+        ],
+        "cat": [
+          {
+            "id": "1",
+            "pts": [
+              [
+                58,
+                34
+              ],
+              [
+                82,
+                34
+              ],
+              [
+                82,
+                56
+              ],
+              [
+                58,
+                56
+              ]
+            ],
+            "sev": "MOD",
+            "fl": "360/430"
+          }
+        ],
+        "cb": [
+          {
+            "pts": [
+              [
+                18,
+                33
+              ],
+              [
+                46,
+                33
+              ],
+              [
+                46,
+                57
+              ],
+              [
+                18,
+                57
+              ]
+            ],
+            "text": "OCNL EMBD CB",
+            "fl": "XXX/330"
+          }
+        ],
+        "tropo": [
+          {
+            "x": 52,
+            "y": 28,
+            "fl": 390,
+            "hl": ""
+          }
+        ],
+        "points": {
+          "A": [
+            12,
+            19
+          ],
+          "B": [
+            88,
+            12
+          ],
+          "C": [
+            8,
+            45
+          ],
+          "D": [
+            93,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-033-113-f3.svg",
+      "alt": "Annexe : carte à 500 hPa",
+      "alt_en": "Appendix: 500 hPa chart",
+      "kind": "contour",
+      "params": {
+        "level": "500 hPa",
+        "lines": [
+          {
+            "h": 528,
+            "pts": [
+              [
+                0,
+                8
+              ],
+              [
+                25,
+                10
+              ],
+              [
+                50,
+                13
+              ],
+              [
+                75,
+                10
+              ],
+              [
+                100,
+                8
+              ]
+            ]
+          },
+          {
+            "h": 540,
+            "pts": [
+              [
+                0,
+                20
+              ],
+              [
+                25,
+                22
+              ],
+              [
+                50,
+                25
+              ],
+              [
+                75,
+                22
+              ],
+              [
+                100,
+                20
+              ]
+            ]
+          },
+          {
+            "h": 552,
+            "pts": [
+              [
+                0,
+                32
+              ],
+              [
+                25,
+                34
+              ],
+              [
+                50,
+                37
+              ],
+              [
+                75,
+                34
+              ],
+              [
+                100,
+                32
+              ]
+            ]
+          },
+          {
+            "h": 564,
+            "pts": [
+              [
+                0,
+                44
+              ],
+              [
+                25,
+                46
+              ],
+              [
+                50,
+                49
+              ],
+              [
+                75,
+                46
+              ],
+              [
+                100,
+                44
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "A": [
+            25,
+            46
+          ],
+          "B": [
+            75,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

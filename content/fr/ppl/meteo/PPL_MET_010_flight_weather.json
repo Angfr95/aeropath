@@ -3,12 +3,11 @@
     "module_id": "PPL_MET_010",
     "program": "PPL",
     "subject": "Meteorology",
-    "chapter_title": "Météorologie pour le vol à vue (VFR)",
-    "chapter_title_en": "Weather for VFR Flight",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : construire un dossier cohérent; minima et marges personnelles; scénario de réévaluation.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: building a coherent weather briefing; minima and personal margins; a reassessment scenario.",
+    "chapter_title": "Météo du vol VFR : dossier, analyse et décision",
+    "chapter_title_en": "Weather for VFR flight: briefing, analysis and decision",
+    "learning_objective": "Réunir un dossier météo complet et à jour, le confronter aux minima, au relief et à ses propres limites, puis réviser la décision en vol à temps.",
+    "learning_objective_en": "Gather a complete and current weather file, compare it with the minima, the terrain and your own limits, then revise the decision in flight in good time.",
     "difficulty": "advanced",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_009"
     ],
@@ -18,561 +17,773 @@
       "wind chart",
       "significant weather"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
       {
         "title": "Météo-France — Guide aviation",
         "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
-        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 2 : décision aéronautique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-met-010.svg",
-      "alt": "Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli."
+      "alt": "Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.",
+      "alt_en": "Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.",
+      "title": "Prolonger la tendance jusqu’à l’arrivée",
+      "title_en": "Extend the trend to the arrival time",
+      "subtitle": "Deux METAR donnent un rythme : ici, 400 ft perdus par demi-heure.",
+      "subtitle_en": "Two METARs give a rate: here, 400 ft lost every half hour."
     },
     "exam_subject": "meteorology",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 16
   },
   "concepts": [
     {
       "concept_id": "PPL_MET_010_C01",
-      "title": "Construire un dossier cohérent",
-      "title_en": "Building a coherent weather briefing",
-      "content": "![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)\n\nLa préparation VFR combine météo du départ, de la route, de la destination et des solutions de dégagement. Considérer la période entière, y compris un retard ou un retour. Le relief transforme une même hauteur de nuage en marges très différentes. Lire une prévision à une seule station ne suffit pas pour une traversée de région.",
-      "content_en": "![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)\n\nVFR preparation combines weather for departure, the route, destination and diversion options. Consider the whole period, including delays or a return flight. Terrain means the same cloud height can provide very different margins. A forecast for one station alone is not enough for crossing a region.",
+      "title": "Constituer le dossier météo",
+      "title_en": "Building the weather file",
+      "content": "![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)\n\nLe dossier répond à trois questions : quel temps fait-il, quel temps fera-t-il, et jusqu’à quand ces réponses sont-elles valables ? Le pilote d’aviation légère le consulte sur **Aeroweb**, le site de Météo-France réservé aux usagers aéronautiques, après une simple inscription.\n\n### Quel document pour quelle question\n\n| Document | Ce qu’il donne | Durée ou rythme |\n| --- | --- | --- |\n| METAR | Temps **observé** sur un aérodrome | Toutes les 30 min |\n| TAF court | Temps **prévu** sur un aérodrome | 9 h, renouvelé toutes les 3 h |\n| TAF long | Idem, grands aérodromes | 24 ou 30 h, renouvelé toutes les 6 h |\n| TEMSI France | Nuages et phénomènes prévus **entre** les aérodromes, jusqu’à 15 000 ft | Toutes les 3 h, pour une heure fixe |\n| WINTEM | Vent et température prévus en altitude | Toutes les 3 h, pour une heure fixe |\n| SIGMET | Phénomène dangereux **en route**, dans une région d’information de vol | 4 h au plus (6 h pour des cendres volcaniques) |\n| Avertissement d’aérodrome (MAA, AD WARNING) | Phénomène dangereux **pour l’aérodrome** : avions au sol, installations | 24 h au plus |\n\nUne liste de METAR ne suffit pas pour un trajet : elle ne dit rien de l’heure d’arrivée ni de ce qui se passe entre deux terrains.\n\n### L’obligation et l’ordre de lecture\n\nPour tout vol au-delà des abords de l’aérodrome, le commandant de bord étudie avec attention les observations et les prévisions **les plus récentes**. Il tient compte du carburant et prévoit un **plan de diversion**, au cas où le vol ne se déroulerait pas comme prévu (SERA.2010). Un ordre de lecture efficace :\n\n- la situation générale et les SIGMET : quel danger domine aujourd’hui ?\n- la carte TEMSI, pour la route ;\n- les TAF, puis les METAR, pour le départ, l’arrivée et les dégagements ;\n- la carte WINTEM, pour le temps de vol et le carburant.\n\n**Juste avant de partir**, on vérifie de nouveau : un TAF a pu être amendé, un SIGMET publié.\n\n### Qui surveille quoi\n\nLe **centre de veille météorologique** (CVM, en anglais MWO) de Toulouse surveille les cinq régions d’information de vol de métropole et rédige les SIGMET. Deux centres mondiaux de prévision de zone (WAFC), **Londres et Washington**, fournissent pour le monde entier les prévisions de vent, de température et de temps significatif en altitude. Un **prévisionniste** répond aussi par téléphone, à toute heure.\n\n### Trois particularités françaises\n\n- **Pas de message AIRMET** : ces phénomènes de basse altitude figurent sur la carte TEMSI France.\n- **Pas de SPECI** : le METAR paraît toutes les 30 min, ce qui rend l’observation spéciale inutile.\n- **Pas d’émission VOLMET** : ce bulletin parlé, diffusé par radio en continu, donne les METAR de plusieurs aérodromes et les SIGMET. La France ne l’assure pas.\n\n### Lire l’heure et la qualité de l’information\n\nToutes les heures sont en UTC. « 1206/1215 » dans un TAF signifie : du 12 du mois à 06 h 00 UTC au 12 à 15 h 00 UTC. En hiver, 15 h 00 UTC correspond à 16 h 00 légale ; en été, à 17 h 00 légale.\n\nLa mention **AUTO** signale une station sans observateur. Trois groupes sont à distinguer :\n\n- **NCD** : aucun nuage détecté, mais le système ne sait pas reconnaître un cumulonimbus (CB) ou un cumulus bourgeonnant (TCU). Le ciel n’est donc pas garanti.\n- **NSC** : pas de nuage significatif, ni CB, ni TCU.\n- **//////** : information indisponible ; devant CB ou TCU, nuage détecté dont la quantité et la hauteur sont inconnues.\n\n**À retenir**\n\n- METAR : maintenant, ici. TAF : plus tard, ici. TEMSI : plus tard, entre les deux.\n- AIRMET dans la TEMSI France, SIGMET en message, VOLMET inexistant.\n- Tout est en UTC ; vérifier la fin de validité à l’heure d’arrivée.\n- Avant un voyage : informations les plus récentes et plan de diversion, puis mise à jour juste avant le départ.",
+      "content_en": "![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)\n\nThe file answers three questions: what is the weather, what will it be, and until when are these answers valid? The light aircraft pilot consults it on **Aeroweb**, the Météo-France site reserved for aeronautical users, after a simple registration.\n\n### Which document for which question\n\n| Document | What it gives | Duration or rhythm |\n| --- | --- | --- |\n| METAR | Weather **observed** at an aerodrome | Every 30 min |\n| Short TAF | Weather **forecast** at an aerodrome | 9 h, renewed every 3 h |\n| Long TAF | Same, major aerodromes | 24 or 30 h, renewed every 6 h |\n| TEMSI France (low-level significant weather chart) | Clouds and phenomena forecast **between** aerodromes, up to 15,000 ft | Every 3 h, for a fixed time |\n| WINTEM | Wind and temperature forecast aloft | Every 3 h, for a fixed time |\n| SIGMET | Dangerous phenomenon **en route**, in a flight information region | 4 h at most (6 h for volcanic ash) |\n| Aerodrome warning (MAA, AD WARNING) | Dangerous phenomenon **for the aerodrome**: parked aeroplanes, facilities | 24 h at most |\n\nA list of METARs is not enough for a trip: it says nothing about the arrival time or about what happens between two airfields.\n\n### The duty and the reading order\n\nFor any flight beyond the vicinity of the aerodrome, the pilot-in-command carefully studies the **most recent** reports and forecasts. The pilot allows for the fuel and prepares a **diversion plan**, in case the flight cannot be completed as intended (SERA.2010). An efficient reading order:\n\n- the general situation and the SIGMETs: which hazard dominates today?\n- the TEMSI chart, for the route;\n- the TAFs, then the METARs, for departure, arrival and alternates;\n- the WINTEM chart, for flight time and fuel.\n\n**Just before leaving**, check again: a TAF may have been amended, a SIGMET issued.\n\n### Who watches what\n\nThe **meteorological watch office** (MWO, CVM in French) in Toulouse watches the five flight information regions of mainland France and writes the SIGMETs. Two world area forecast centres (WAFC), **London and Washington**, supply upper-air wind, temperature and significant weather forecasts for the whole world. A **forecaster** can also be reached by telephone, at any hour.\n\n### Three French particularities\n\n- **No AIRMET message**: these low-altitude phenomena are shown on the TEMSI France chart.\n- **No SPECI**: the METAR is issued every 30 min, which makes the special observation unnecessary.\n- **No VOLMET broadcast**: this spoken bulletin, broadcast continuously by radio, gives the METARs of several aerodromes and the SIGMETs. France does not provide it.\n\n### Reading the time and the quality of the information\n\nAll times are in UTC. “1206/1215” in a TAF means: from the 12th of the month at 06:00 UTC to the 12th at 15:00 UTC. In winter, 15:00 UTC is 16:00 local time; in summer, 17:00 local time.\n\nThe word **AUTO** indicates a station without an observer. Three groups must be told apart:\n\n- **NCD**: no cloud detected, but the system cannot recognise a cumulonimbus (CB) or a towering cumulus (TCU). The sky is therefore not guaranteed.\n- **NSC**: no significant cloud, neither CB nor TCU.\n- **//////**: information unavailable; in front of CB or TCU, a cloud was detected but its amount and height are unknown.\n\n**Key points**\n\n- METAR: now, here. TAF: later, here. TEMSI: later, in between.\n- AIRMET inside the TEMSI France chart, SIGMET as a message, VOLMET non-existent.\n- Everything is in UTC; check the end of validity against the arrival time.\n- Before a trip: latest information and a diversion plan, then an update just before departure.",
       "difficulty": "advanced",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Construire un dossier cohérent"
+      "syllabus_items": [
+        "MET.32",
+        "MET.33",
+        "MET.34"
+      ],
+      "learning_objective": "Constituer le dossier météo",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF ; SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET ; Services météorologiques et usage du dossier"
     },
     {
       "concept_id": "PPL_MET_010_C02",
-      "title": "Minima et marges personnelles",
-      "title_en": "Minima and personal margins",
-      "content": "Les minima réglementaires dépendent notamment de l'espace, de l'altitude et des conditions du vol. Une limite légale n'est pas une cible pédagogique. L'expérience récente, la connaissance de l'avion, le terrain et la possibilité de demi-tour justifient des marges plus élevées. Fixer ces marges avant le départ évite de les réduire sous la pression de l'objectif.",
-      "content_en": "Regulatory minima depend on factors including airspace, altitude and flight conditions. A legal limit is not a training target. Recent experience, familiarity with the aircraft, terrain and turn-back options justify greater margins. Establishing them before departure helps prevent reducing them under pressure to reach the destination.",
+      "title": "Analyser : minima, relief et marges",
+      "title_en": "Analysing: minima, terrain and margins",
+      "content": "Un dossier lu sans être comparé à la route ne sert à rien. L’analyse confronte la prévision à la réglementation, au relief, à la nuit et au pilote.\n\n### Les minima VMC\n\n| Où | Visibilité en vol | Nuages |\n| --- | --- | --- |\n| À 10 000 ft AMSL et au-dessus | 8 km | 1 500 m horizontalement, 1 000 ft verticalement |\n| En dessous de 10 000 ft AMSL | 5 km | 1 500 m horizontalement, 1 000 ft verticalement |\n| Classes F et G, à 3 000 ft AMSL ou plus bas (ou à 1 000 ft du sol, si c’est plus haut) | 5 km, ou 1 500 m si Vi ≤ 140 kt | Hors des nuages, sol en vue |\n\nEn classe G, passer de 3 000 à 3 100 ft change donc la règle : il faut soudain 1 000 ft sous les nuages.\n\nPour un aérodrome situé en **CTR**, le VFR sans clairance spéciale exige un plafond d’au moins 1 500 ft **et** une visibilité au sol d’au moins 5 km. Si l’un des deux manque, il faut une clairance **VFR spécial**, possible de jour avec au moins 1 500 m de visibilité et 600 ft de plafond, hors des nuages, sol en vue et à 140 kt au plus.\n\nCes minima se vérifient **avant et pendant** le vol. Le pilote ne commence ou ne poursuit un vol VFR que si les informations les plus récentes les annoncent respectés sur la route et à destination, à l’heure du passage (NCO.OP.160).\n\n### Hauteur, altitude et relief\n\nMETAR et TAF donnent la base des nuages en **hauteur** au-dessus de l’aérodrome. Cartes et relief sont en **altitude**. On convertit avant de comparer : altitude de la base = altitude de l’aérodrome + hauteur annoncée.\n\n**Exemple résolu.** Aérodrome à 700 ft, TAF « BKN020 » : base à 700 + 2 000 = 2 700 ft. Crête à 1 900 ft sur la route : il reste 800 ft entre la crête et les nuages. Avec 500 ft de hauteur minimale au-dessus du sol, la tranche utilisable n’est que de 300 ft.\n\n### Les marges personnelles\n\nUn minimum légal est une limite, pas un objectif. Chaque pilote fixe ses propres seuils de plafond, de visibilité et de vent selon son expérience, l’avion et le relief. Ces critères se décident **avant de lire la prévision du jour**. Après, l’envie de partir pousse à les ajuster au temps annoncé. On retient ensuite la valeur la plus défavorable prévue pendant le créneau, groupes TEMPO compris, et on ajoute le retard possible.\n\n### La nuit\n\nLa nuit aéronautique commence **30 min après le coucher du soleil** et finit 30 min avant son lever.\n\n**Exemple résolu.** En février, le soleil se couche à 18 h 20, heure légale. Nuit à 18 h 50 légale, soit 17 h 50 UTC. Pour un vol de 50 min, décollage au plus tard à 17 h 00 UTC, sans aucune marge.\n\n**À retenir**\n\n- Base en altitude = altitude du terrain + hauteur du METAR ou du TAF.\n- CTR : 1 500 ft et 5 km, sinon VFR spécial.\n- Critères personnels fixés avant la lecture de la prévision.",
+      "content_en": "A file that is read without being compared with the route is useless. The analysis sets the forecast against regulations, terrain, night and the pilot.\n\n### VMC minima\n\n| Where | Flight visibility | Clouds |\n| --- | --- | --- |\n| At 10,000 ft AMSL and above | 8 km | 1,500 m horizontally, 1,000 ft vertically |\n| Below 10,000 ft AMSL | 5 km | 1,500 m horizontally, 1,000 ft vertically |\n| Classes F and G, at 3,000 ft AMSL or lower (or 1,000 ft above ground, if higher) | 5 km, or 1,500 m if IAS ≤ 140 kt | Clear of cloud, surface in sight |\n\nIn class G, going from 3,000 to 3,100 ft therefore changes the rule: 1,000 ft below cloud is suddenly required.\n\nFor an aerodrome located in a **CTR**, VFR without a special clearance requires a ceiling of at least 1,500 ft **and** a ground visibility of at least 5 km. If either is missing, a **special VFR** clearance is needed, possible by day with at least 1,500 m visibility and a 600 ft ceiling, clear of cloud, with the surface in sight and at 140 kt or less.\n\nThese minima are checked **before and during** the flight. The pilot commences or continues a VFR flight only if the latest information shows that they will be met along the route and at the destination, at the time of passage (NCO.OP.160).\n\n### Height, altitude and terrain\n\nMETAR and TAF give the cloud base as a **height** above the aerodrome. Charts and terrain are in **altitude**. Convert before comparing: altitude of the base = aerodrome elevation + reported height.\n\n**Worked example.** Aerodrome at 700 ft, TAF “BKN020”: base at 700 + 2,000 = 2,700 ft. Ridge at 1,900 ft on the route: 800 ft remain between the ridge and the cloud. With a minimum height of 500 ft above the ground, the usable slice is only 300 ft.\n\n### Personal margins\n\nA legal minimum is a limit, not a target. Each pilot sets their own thresholds for ceiling, visibility and wind according to experience, aeroplane and terrain. These criteria are decided **before reading the day’s forecast**. Afterwards, the wish to go pushes the pilot to adjust them to the weather announced. Then keep the most unfavourable value forecast during the time slot, TEMPO groups included, and add the possible delay.\n\n### Night\n\nAeronautical night begins **30 min after sunset** and ends 30 min before sunrise.\n\n**Worked example.** In February, the sun sets at 18:20 local time. Night at 18:50 local, that is 17:50 UTC. For a 50 min flight, take-off at 17:00 UTC at the latest, with no margin at all.\n\n**Key points**\n\n- Base as an altitude = aerodrome elevation + height from the METAR or TAF.\n- CTR: 1,500 ft and 5 km, otherwise special VFR.\n- Personal criteria set before reading the forecast.",
       "difficulty": "advanced",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Minima et marges personnelles"
+      "syllabus_items": [
+        "MET.32",
+        "MET.34"
+      ],
+      "learning_objective": "Analyser : minima, relief et marges",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF ; Services météorologiques et usage du dossier"
     },
     {
       "concept_id": "PPL_MET_010_C03",
-      "title": "Scénario de réévaluation",
-      "title_en": "A reassessment scenario",
-      "content": "La visibilité diminue et le plafond s'abaisse plus vite que prévu. Comparer la situation aux seuils décidés, puis se dérouter ou interrompre le vol tant que des options sûres existent. Demander de l'information et de l'aide assez tôt. Une bonne décision météo ne se limite pas au départ : elle se renouvelle à chaque point de route important.",
-      "content_en": "Visibility decreases and the ceiling lowers faster than forecast. Compare conditions with the predetermined thresholds, then divert or discontinue the flight while safe options remain. Ask for information and assistance early enough. Weather decisions do not stop at departure: reassess at each important point along the route.",
+      "title": "Réévaluer en vol et garder une issue",
+      "title_en": "Reassessing in flight and keeping a way out",
+      "content": "La décision de partir n’est jamais définitive. En vol, on compare sans cesse trois choses : ce que l’on voit, ce qui est observé à destination, ce qui était prévu.\n\n### Quand l’observation contredit la prévision\n\nUn METAR nettement plus mauvais que le TAF pour la même heure signifie que **la prévision est prise en défaut**. On se fie à l’observation, on cherche un TAF amendé (TAF AMD) et l’on refait l’analyse. Faire la moyenne des deux n’a pas de sens, et attendre le message suivant consomme les possibilités de repli.\n\n### Prolonger la tendance\n\nDeux METAR successifs donnent un rythme. On le prolonge jusqu’à l’heure d’arrivée, comptée **depuis le dernier METAR**.\n\n**Exemple résolu.** Plafond de 3 000 ft à 10 h 00 et de 2 600 ft à 10 h 30 : 400 ft perdus en 30 min. Arrivée à 11 h 30, soit 60 min après le dernier METAR : 2 600 − 800 = 1 800 ft. Si le minimum personnel est de 2 000 ft, le déroutement se décide maintenant, pas à destination.\n\n### Se renseigner en vol\n\n- **Organisme d’information de vol** (centre ou secteur) : il donne sur demande METAR, TAF et SIGMET d’un aérodrome même éloigné.\n- **ATIS** : il ne concerne que son aérodrome et se reçoit à portée limitée. Une nouvelle lettre signale un changement. Ce message enregistré donne aussi ce qu’un METAR ne dit pas : la **piste en service** et le **niveau de transition**. Le vent y est magnétique. Le pilote annonce la lettre reçue dès le premier contact.\n- **VOLMET** : ce service existe à l’étranger, pas en France.\n\nCes renseignements précisent ou corrigent le dossier. Ils ne le remplacent pas.\n\n### Rendre compte\n\nLe pilote transmet une **observation spéciale** (AIREP spécial, special air-report) dès que possible à l’organisme de la circulation aérienne quand il rencontre notamment :\n\n- un givrage **modéré** ou fort ;\n- une turbulence forte, et même **modérée** selon la version anglaise du règlement européen ;\n- une onde orographique **forte** ;\n- des orages masqués, noyés, étalés ou en ligne de grains.\n\nLe givrage compte dès le niveau modéré, l’onde orographique à partir de forte. L’organisme relaie l’information aux autres avions et au centre de veille : votre message peut faire naître un SIGMET.\n\n### Le point de décision\n\nUne issue se perd souvent avant que le danger soit visible. En vallée, le relief se resserre pendant que le plafond baisse, et l’espace pour virer disparaît. La décision se place donc **avant l’entrée** de la vallée ou du passage, là où le demi-tour reste facile en vue du sol. Au pied du col, il est trop tard.\n\nTrois issues se préparent au sol, avec le carburant correspondant : le demi-tour, le déroutement et l’attente au départ.\n\n**À retenir**\n\n- Observation pire que prévision : on croit l’observation.\n- Prolonger la tendance jusqu’à l’heure d’arrivée, puis comparer à son minimum.\n- Décider du demi-tour avant l’endroit où il devient impossible.\n- ATIS : piste en service et niveau de transition en plus de la météo ; annoncer la lettre.",
+      "content_en": "The decision to go is never final. In flight, three things are constantly compared: what you see, what is observed at the destination, and what was forecast.\n\n### When the observation contradicts the forecast\n\nA METAR clearly worse than the TAF for the same time means that **the forecast has failed**. Trust the observation, look for an amended TAF (TAF AMD) and redo the analysis. Averaging the two makes no sense, and waiting for the next message uses up the ways out.\n\n### Extending the trend\n\nTwo successive METARs give a rate. Extend it to the arrival time, counted **from the last METAR**.\n\n**Worked example.** Ceiling 3,000 ft at 10:00 and 2,600 ft at 10:30: 400 ft lost in 30 min. Arrival at 11:30, that is 60 min after the last METAR: 2,600 − 800 = 1,800 ft. If the personal minimum is 2,000 ft, the diversion is decided now, not at the destination.\n\n### Getting information in flight\n\n- **Flight information unit** (centre or sector): on request, it gives METAR, TAF and SIGMET, even for a distant aerodrome.\n- **ATIS**: it only concerns its own aerodrome and is received within a limited range. A new letter signals a change. This recorded message also gives what a METAR does not: the **runway in use** and the **transition level**. Its wind is magnetic. The pilot states the letter received on first contact.\n- **VOLMET**: this service exists abroad, not in France.\n\nThis information refines or corrects the file. It does not replace it.\n\n### Reporting\n\nThe pilot transmits a **special observation** (special air-report, AIREP) as soon as possible to the air traffic services unit when encountering in particular:\n\n- **moderate** or severe icing;\n- severe turbulence, and even **moderate** turbulence in the English version of the European regulation;\n- **severe** mountain waves;\n- thunderstorms that are obscured, embedded, widespread or in a squall line.\n\nIcing counts from moderate, mountain waves from severe. The unit relays the information to other aeroplanes and to the watch office: your message may give rise to a SIGMET.\n\n### The decision point\n\nA way out is often lost before the danger is visible. In a valley, the terrain closes in while the ceiling comes down, and the room to turn disappears. The decision is therefore placed **before entering** the valley or the pass, where turning back is still easy with the surface in sight. At the foot of the pass, it is too late.\n\nThree ways out are prepared on the ground, with the fuel they require: turning back, diverting and waiting at the departure aerodrome.\n\n**Key points**\n\n- Observation worse than forecast: believe the observation.\n- Extend the trend to the arrival time, then compare with your minimum.\n- Decide to turn back before the place where it becomes impossible.\n- ATIS: runway in use and transition level as well as the weather; state the letter.",
       "difficulty": "advanced",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Scénario de réévaluation"
+      "syllabus_items": [
+        "MET.32",
+        "MET.33",
+        "MET.34"
+      ],
+      "learning_objective": "Réévaluer en vol et garder une issue",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF ; SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET ; Services météorologiques et usage du dossier"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MET_010_C01",
-      "concept_title": "Construire un dossier cohérent",
+      "concept_title": "Constituer le dossier météo",
       "level": 1,
-      "question": "Le dossier météo doit-il couvrir seulement l'heure du départ ?",
-      "question_en": "Should a weather briefing cover only departure time?",
+      "question": "En France métropolitaine, qui rédige les SIGMET des régions d’information de vol ?",
+      "question_en": "In mainland France, who writes the SIGMETs for the flight information regions?",
       "options": [
-        "Oui",
-        "Oui pour moins d'une heure",
-        "Oui sur avion léger",
-        "Non, toute la période du vol"
+        "le centre d’information de vol de chaque région",
+        "la station météorologique de chaque aérodrome",
+        "le centre de veille météorologique de Toulouse",
+        "le centre mondial de prévision de zone de Londres"
       ],
-      "correct_answer": "Non, toute la période du vol",
-      "explanation": "Destination, route, retour et aléas horaires doivent être considérés.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "Consider destination, route, return and timing uncertainties.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "options_en": [
+        "the flight information centre of each region",
+        "the meteorological station of each aerodrome",
+        "the meteorological watch office in Toulouse",
+        "the world area forecast centre in London"
+      ],
+      "correct_answer": "le centre de veille météorologique de Toulouse",
+      "explanation": "La veille des cinq régions d’information de vol de métropole est confiée au centre de veille météorologique de Toulouse, qui rédige et suit les SIGMET. Les centres d’information de vol les transmettent aux avions, sans les rédiger. Une station d’aérodrome observe le temps local, et un centre mondial produit des prévisions à grande échelle.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "Watching the five flight information regions of mainland France is entrusted to the meteorological watch office in Toulouse, which writes and follows up the SIGMETs. Flight information centres pass them on to aeroplanes, without writing them. An aerodrome station observes local weather, and a world centre produces large-scale forecasts.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Yes",
-        "Yes, for flights under one hour",
-        "Yes, in light aircraft",
-        "No, the entire flight period"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.34",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 3.5.8",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C02",
-      "concept_title": "Minima et marges personnelles",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 3,
+      "question": "Le TAF d’un aérodrome situé à 1 100 ft d’altitude prévoit « BKN015 ». Votre route franchit ensuite un col à 2 300 ft d’altitude. Si la base des nuages reste à la même altitude, quel espace vertical sépare le col des nuages ?",
+      "question_en": "The TAF of an aerodrome at an elevation of 1,100 ft forecasts “BKN015”. Your route then crosses a pass at an altitude of 2,300 ft. If the cloud base stays at the same altitude, what vertical space separates the pass from the cloud?",
+      "options": [
+        "1 200 ft",
+        "300 ft",
+        "800 ft",
+        "1 500 ft"
+      ],
+      "options_en": [
+        "1,200 ft",
+        "300 ft",
+        "800 ft",
+        "1,500 ft"
+      ],
+      "correct_answer": "300 ft",
+      "explanation": "La base annoncée est une hauteur au-dessus de l’aérodrome : 1 100 + 1 500 = 2 600 ft d’altitude. Au-dessus du col, il ne reste que 2 600 − 2 300 = 300 ft, moins que la hauteur minimale de 500 ft. Comparer directement 1 500 et 2 300 donne 800 ft, la différence entre col et aérodrome 1 200 ft, et garder 1 500 ft suppose que les nuages suivent le relief.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The reported base is a height above the aerodrome: 1,100 + 1,500 = 2,600 ft altitude. Above the pass, only 2,600 − 2,300 = 300 ft remain, less than the 500 ft minimum height. Comparing 1,500 and 2,300 directly gives 800 ft, the difference between pass and aerodrome 1,200 ft, and keeping 1,500 ft assumes that the cloud follows the terrain.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "regulatory_reference": "Guide aviation, TAF ; SERA.5005 f)",
+      "check": {
+        "expr": "1100+1500-2300",
+        "value": 300,
+        "tol": 10
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C03",
+      "concept_title": "Réévaluer en vol et garder une issue",
+      "level": 2,
+      "question": "À 14 h 00 UTC, le METAR de votre destination donne un plafond de 1 200 ft. Le TAF en vigueur prévoyait 3 000 ft pour cette heure. Comment utiliser ces deux messages ?",
+      "question_en": "At 14:00 UTC, the METAR for your destination gives a ceiling of 1,200 ft. The TAF in force forecast 3,000 ft for that time. How should these two messages be used?",
+      "options": [
+        "se fier au METAR, puis chercher un TAF amendé avant de poursuivre",
+        "attendre le METAR suivant, sans rien changer au vol prévu",
+        "retenir une valeur moyenne, soit un plafond d’environ 2 100 ft",
+        "se fier au TAF, qui fait référence jusqu’à la fin de sa validité"
+      ],
+      "options_en": [
+        "trust the METAR, then look for an amended TAF before continuing",
+        "wait for the next METAR, without changing anything in the planned flight",
+        "take an average value, that is a ceiling of about 2,100 ft",
+        "trust the TAF, which is the reference until the end of its validity"
+      ],
+      "correct_answer": "se fier au METAR, puis chercher un TAF amendé avant de poursuivre",
+      "explanation": "Le METAR est une mesure, le TAF une prévision : quand ils se contredisent à la même heure, la prévision est prise en défaut et la suite du TAF devient douteuse. On décide d’après l’observation et l’on cherche un TAF amendé. La période de validité dit quand le TAF s’applique, pas qu’il est exact. Une moyenne ne décrit aucun ciel réel, et attendre use les possibilités de repli.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The METAR is a measurement, the TAF a forecast: when they contradict each other for the same time, the forecast has failed and the rest of the TAF becomes doubtful. Decide on the observation and look for an amended TAF. The validity period says when the TAF applies, not that it is accurate. An average describes no real sky, and waiting uses up the ways out.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "regulatory_reference": "Guide aviation, METAR et TAF",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C01",
+      "concept_title": "Constituer le dossier météo",
       "level": 1,
-      "question": "Les minima légaux sont-ils toujours une marge suffisante pour un élève ?",
-      "question_en": "Are legal minima always a sufficient margin for a student?",
+      "question": "En France métropolitaine, où un pilote VFR trouve-t-il les phénomènes de basse altitude qui, dans d’autres pays, font l’objet d’un message AIRMET ?",
+      "question_en": "In mainland France, where does a VFR pilot find the low-altitude phenomena that, in other countries, are the subject of an AIRMET message?",
       "options": [
-        "Oui avec un GPS",
-        "Oui sans passager",
-        "Non",
-        "Oui"
+        "dans les TAF de la route",
+        "sur la carte WINTEM France",
+        "sur la carte TEMSI France",
+        "dans les SIGMET en vigueur"
       ],
-      "correct_answer": "Non",
-      "explanation": "Les marges personnelles doivent tenir compte de l'expérience et du contexte.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "Personal margins must account for experience and context.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "options_en": [
+        "in the TAFs along the route",
+        "on the WINTEM France chart",
+        "on the TEMSI France chart",
+        "in the SIGMETs in force"
+      ],
+      "correct_answer": "sur la carte TEMSI France",
+      "explanation": "En France, les renseignements AIRMET ne sont pas fournis sous forme de messages : ils sont contenus dans la carte TEMSI France de basse altitude. Un SIGMET signale des phénomènes plus sévères. Un TAF ne décrit que le voisinage d’un aérodrome, et une WINTEM ne donne que vent et température. Chercher un AIRMET et n’en trouver aucun ne signifie donc pas que la route est calme.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "In France, AIRMET information is not provided as messages: it is contained in the low-altitude TEMSI France chart. A SIGMET reports more severe phenomena. A TAF only describes the vicinity of an aerodrome, and a WINTEM only gives wind and temperature. Looking for an AIRMET and finding none therefore does not mean that the route is quiet.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Yes, with GPS",
-        "Yes, without passengers",
-        "No",
-        "Yes"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.33",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 3.5.8",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_010_C03",
-      "concept_title": "Scénario de réévaluation",
+      "concept_id": "PPL_MET_010_C02",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 2,
+      "question": "L’ATIS d’un aérodrome situé dans une CTR annonce une visibilité de 6 km et un plafond de 1 200 ft. Pour venir vous y poser en VFR, de jour :",
+      "question_en": "The ATIS of an aerodrome located in a CTR reports a visibility of 6 km and a ceiling of 1,200 ft. To come and land there under VFR, by day:",
+      "options": [
+        "les deux valeurs permettent un VFR ordinaire",
+        "le plafond impose une clairance VFR spécial",
+        "la visibilité impose une clairance VFR spécial",
+        "les deux valeurs interdisent le VFR spécial"
+      ],
+      "options_en": [
+        "both values allow ordinary VFR",
+        "the ceiling requires a special VFR clearance",
+        "the visibility requires a special VFR clearance",
+        "both values rule out special VFR"
+      ],
+      "correct_answer": "le plafond impose une clairance VFR spécial",
+      "explanation": "En CTR, le VFR sans clairance spéciale demande un plafond d’au moins 1 500 ft et une visibilité au sol d’au moins 5 km. Ici la visibilité suffit, mais pas le plafond : une clairance VFR spécial est nécessaire. Se contenter de vérifier la visibilité conduit à croire le VFR ordinaire possible. Le VFR spécial reste envisageable : il demande au moins 600 ft de plafond et 1 500 m de visibilité.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "In a CTR, VFR without a special clearance requires a ceiling of at least 1,500 ft and a ground visibility of at least 5 km. Here the visibility is sufficient, but not the ceiling: a special VFR clearance is necessary. Checking only the visibility leads to believing that ordinary VFR is possible. Special VFR remains an option: it requires a ceiling of at least 600 ft and a visibility of at least 1,500 m.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005 b) et SERA.5010",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C01",
+      "concept_title": "Constituer le dossier météo",
       "level": 1,
-      "question": "Quand réagir à une dégradation plus rapide que prévu ?",
-      "question_en": "When should you react to faster-than-forecast deterioration?",
+      "question": "Un avertissement d’aérodrome (MAA, AD WARNING) annonce de fortes rafales pour l’après-midi. Il est établi en premier lieu pour :",
+      "question_en": "An aerodrome warning (MAA, AD WARNING) announces strong gusts for the afternoon. It is issued primarily to:",
       "options": [
-        "Uniquement à destination",
-        "Avant de perdre ses options sûres",
-        "Seulement dans les nuages",
-        "Après épuisement du carburant"
+        "signaler un cisaillement de vent aux avions en approche finale",
+        "protéger les avions stationnés et les installations de l’aérodrome",
+        "remplacer le TAF de l’aérodrome pendant la période de vent fort",
+        "alerter les avions en route dans la région d’information de vol"
       ],
-      "correct_answer": "Avant de perdre ses options sûres",
-      "explanation": "Une décision précoce préserve les possibilités de repli.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "An early decision preserves fallback options.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "options_en": [
+        "report wind shear to aeroplanes on final approach",
+        "protect parked aeroplanes and the aerodrome facilities",
+        "replace the aerodrome TAF during the period of strong wind",
+        "alert aeroplanes en route in the flight information region"
+      ],
+      "correct_answer": "protéger les avions stationnés et les installations de l’aérodrome",
+      "explanation": "L’avertissement d’aérodrome vise l’usage de la plateforme : amarrer les avions, protéger le matériel, préparer la piste. Les avions en route sont alertés par un SIGMET. Le TAF reste la prévision de référence pour l’atterrissage et le décollage, et le cisaillement de vent fait l’objet d’une information distincte destinée aux avions en approche ou au départ.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The aerodrome warning concerns the use of the site: tying down aeroplanes, protecting equipment, preparing the runway. Aeroplanes en route are alerted by a SIGMET. The TAF remains the reference forecast for landing and take-off, and wind shear is the subject of separate information for approaching or departing aeroplanes.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Only at the destination",
-        "Before losing safe options",
-        "Only inside clouds",
-        "After fuel is exhausted"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.33",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "regulatory_reference": "Guide aviation, messages MAA",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C01",
-      "concept_title": "Construire un dossier cohérent",
+      "concept_title": "Constituer le dossier météo",
       "level": 2,
-      "question": "Un retard d'une heure survient avant le départ. Quelle partie du dossier météo faut-il réévaluer ?",
-      "question_en": "A one-hour delay occurs before departure. What part of the weather briefing needs reassessment?",
+      "question": "Un METAR automatique (AUTO) contient le groupe « NCD ». Que pouvez-vous en déduire ?",
+      "question_en": "An automatic METAR (AUTO) contains the group “NCD”. What can you conclude?",
       "options": [
-        "La validité et l'évolution pour les nouveaux horaires du trajet et des replis",
-        "Uniquement la météo observée la veille",
-        "Seulement la couleur des cartes",
-        "Aucune, puisque le dossier était correct une heure plus tôt"
+        "le système ne détecte aucun nuage, mais un cumulonimbus reste possible",
+        "le ciel est entièrement couvert, mais la base des nuages est inconnue",
+        "le système ne détecte aucun nuage, et un cumulonimbus est exclu",
+        "le détecteur de nuages est en panne, et l’état du ciel est inconnu"
       ],
-      "correct_answer": "La validité et l'évolution pour les nouveaux horaires du trajet et des replis",
-      "explanation": "Un décalage change les heures auxquelles les secteurs seront traversés. Les prévisions et options doivent rester pertinentes pour la période réelle du vol.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "A delay changes the times at which sectors will be crossed. Forecasts and options must remain relevant to the actual flight period.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "options_en": [
+        "the system detects no cloud, but a cumulonimbus remains possible",
+        "the sky is completely overcast, but the cloud base is unknown",
+        "the system detects no cloud, and a cumulonimbus is ruled out",
+        "the cloud detector has failed, and the state of the sky is unknown"
+      ],
+      "correct_answer": "le système ne détecte aucun nuage, mais un cumulonimbus reste possible",
+      "explanation": "NCD (no cloud detected) est transmis par un système qui n’a détecté aucun nuage, mais qui ne sait pas reconnaître un cumulonimbus ou un cumulus bourgeonnant. Le groupe NSC, lui, les exclut : confondre les deux donne une fausse assurance par temps orageux. Une information indisponible est codée par des barres obliques.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "NCD (no cloud detected) is sent by a system that has detected no cloud but cannot recognise a cumulonimbus or a towering cumulus. The NSC group does rule them out: confusing the two gives false reassurance in thundery weather. Unavailable information is coded with slashes.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Validity and evolution for the new route and fallback timings",
-        "Only yesterday's observed weather",
-        "Only chart colours",
-        "None, because the briefing was correct an hour earlier"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.32",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "regulatory_reference": "Guide aviation, METAR",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_010_C02",
-      "concept_title": "Minima et marges personnelles",
+      "concept_id": "PPL_MET_010_C01",
+      "concept_title": "Constituer le dossier météo",
       "level": 2,
-      "question": "Pourquoi fixer les marges personnelles avant le départ ?",
-      "question_en": "Why set personal margins before departure?",
+      "question": "Le 10 juillet, le TAF de votre destination, en France métropolitaine, est valable « 1009/1018 ». Jusqu’à quelle heure légale couvre-t-il votre arrivée ?",
+      "question_en": "On 10 July, the TAF for your destination, in mainland France, is valid “1009/1018”. Until what local time does it cover your arrival?",
       "options": [
-        "Pour remplacer les minima réglementaires par des seuils plus bas",
-        "Pour éviter toute réévaluation en route",
-        "Pour rendre toute météo acceptable après décollage",
-        "Pour limiter leur réduction sous la pression de poursuivre"
+        "20 h 00",
+        "18 h 00",
+        "19 h 00",
+        "16 h 00"
       ],
-      "correct_answer": "Pour limiter leur réduction sous la pression de poursuivre",
-      "explanation": "Des critères préparés aident à résister à la pression de l'objectif. Ils complètent les exigences réglementaires et doivent être confrontés aux conditions réelles pendant le vol.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "Prepared criteria help resist pressure to complete the plan. They supplement regulatory requirements and must be compared with actual conditions during flight.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "options_en": [
+        "20:00",
+        "18:00",
+        "19:00",
+        "16:00"
+      ],
+      "correct_answer": "20 h 00",
+      "explanation": "« 1009/1018 » signifie du 10 à 09 h 00 UTC au 10 à 18 h 00 UTC. En été, l’heure légale est en avance de 2 h : 18 h 00 UTC correspond à 20 h 00 légale. Lire 18 h 00 sans convertir écourte la couverture, 19 h 00 applique l’écart d’hiver, et 16 h 00 retranche le décalage au lieu de l’ajouter.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "“1009/1018” means from the 10th at 09:00 UTC to the 10th at 18:00 UTC. In summer, local time is 2 h ahead: 18:00 UTC is 20:00 local time. Reading 18:00 without converting shortens the coverage, 19:00 applies the winter offset, and 16:00 subtracts the offset instead of adding it.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
-        "VFR",
-        "weather briefing",
-        "wind chart",
-        "significant weather",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "To replace regulatory minima with lower thresholds",
-        "To avoid any reassessment en route",
-        "To make all weather acceptable after take-off",
-        "To limit their reduction under pressure to continue"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.32",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_010_C01",
-      "concept_title": "Construire un dossier cohérent",
-      "level": 2,
-      "question": "Vrai ou faux ? Les aérodromes de repli font partie du dossier météorologique.",
-      "question_en": "True or false? Fallback aerodromes are part of the weather briefing.",
-      "options": [
-        "Vrai",
-        "Faux"
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa préparation VFR combine météo du départ, de la route, de la destination et des solutions de dégagement. Considérer la période entière, y compris un retard ou un retour. Le relief transforme une même hauteur de nuage en marges très différentes. Lire une prévision à une seule station ne suffit pas pour une traversée de région.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is true.\n\nVFR preparation combines weather for departure, the route, destination and diversion options. Consider the whole period, including delays or a return flight. Terrain means the same cloud height can provide very different margins. A forecast for one station alone is not enough for crossing a region.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "regulatory_reference": "Guide aviation, TAF",
+      "check": {
+        "expr": "18+2",
+        "value": 20,
+        "tol": 0.1
+      },
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_010_C01",
-      "concept_title": "Construire un dossier cohérent",
-      "level": 2,
-      "question": "Vrai ou faux ? La même hauteur de nuages donne toujours la même marge sur tous les reliefs.",
-      "question_en": "True or false? The same cloud height always provides the same margin over every terrain.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa préparation VFR combine météo du départ, de la route, de la destination et des solutions de dégagement. Considérer la période entière, y compris un retard ou un retour. Le relief transforme une même hauteur de nuage en marges très différentes. Lire une prévision à une seule station ne suffit pas pour une traversée de région.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is false.\n\nVFR preparation combines weather for departure, the route, destination and diversion options. Consider the whole period, including delays or a return flight. Terrain means the same cloud height can provide very different margins. A forecast for one station alone is not enough for crossing a region.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_010_C01",
-      "concept_title": "Construire un dossier cohérent",
-      "level": 2,
-      "question": "Vrai ou faux ? Une éventuelle attente ou un retard doit entrer dans la période étudiée.",
-      "question_en": "True or false? Possible holding or delay must be included in the period studied.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa préparation VFR combine météo du départ, de la route, de la destination et des solutions de dégagement. Considérer la période entière, y compris un retard ou un retour. Le relief transforme une même hauteur de nuage en marges très différentes. Lire une prévision à une seule station ne suffit pas pour une traversée de région.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is true.\n\nVFR preparation combines weather for departure, the route, destination and diversion options. Consider the whole period, including delays or a return flight. Terrain means the same cloud height can provide very different margins. A forecast for one station alone is not enough for crossing a region.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C02",
-      "concept_title": "Minima et marges personnelles",
-      "level": 2,
-      "question": "Vrai ou faux ? Une limite réglementaire est nécessairement une cible d'entraînement adaptée.",
-      "question_en": "True or false? A regulatory limit is necessarily a suitable training target.",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 3,
+      "question": "En classe G, au-dessus d’une plaine proche du niveau de la mer, la base des nuages est à 3 700 ft d’altitude et la visibilité est de 6 km. Quelle est l’altitude la plus élevée à laquelle vous restez en conditions VMC ?",
+      "question_en": "In class G, above a plain close to sea level, the cloud base is at an altitude of 3,700 ft and the visibility is 6 km. What is the highest altitude at which you remain in VMC?",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 200 ft",
+        "2 700 ft",
+        "3 600 ft",
+        "3 000 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3,200 ft",
+        "2,700 ft",
+        "3,600 ft",
+        "3,000 ft"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes minima réglementaires dépendent notamment de l'espace, de l'altitude et des conditions du vol. Une limite légale n'est pas une cible pédagogique. L'expérience récente, la connaissance de l'avion, le terrain et la possibilité de demi-tour justifient des marges plus élevées. Fixer ces marges avant le départ évite de les réduire sous la pression de l'objectif.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is false.\n\nRegulatory minima depend on factors including airspace, altitude and flight conditions. A legal limit is not a training target. Recent experience, familiarity with the aircraft, terrain and turn-back options justify greater margins. Establishing them before departure helps prevent reducing them under pressure to reach the destination.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "3 000 ft",
+      "explanation": "Au-dessus de 3 000 ft AMSL, il faut 1 000 ft d’écart vertical avec les nuages : il faudrait donc voler au plus à 2 700 ft, ce qui est contradictoire. À 3 000 ft et en dessous, en classe G, il suffit d’être hors des nuages avec le sol en vue : 3 000 ft est la limite. Répondre 2 700 ft applique la règle du dessus à la tranche basse, 3 200 ft utilise un écart de 500 ft, et 3 600 ft étend la règle basse au-delà de 3 000 ft.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "Above 3,000 ft AMSL, 1,000 ft of vertical distance from cloud is required: you would have to fly at 2,700 ft at most, which is contradictory. At 3,000 ft and below, in class G, it is enough to be clear of cloud with the surface in sight: 3,000 ft is the limit. Answering 2,700 ft applies the upper rule to the lower band, 3,200 ft uses a 500 ft distance, and 3,600 ft extends the lower rule beyond 3,000 ft.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.34",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5001, tableau S5-1",
+      "check": {
+        "expr": "3000 if 3700-1000<=3000 else 3700-1000",
+        "value": 3000,
+        "tol": 10
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C02",
-      "concept_title": "Minima et marges personnelles",
-      "level": 2,
-      "question": "Vrai ou faux ? La connaissance de l'avion intervient dans le choix des marges personnelles.",
-      "question_en": "True or false? Familiarity with the aircraft affects personal margin selection.",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 1,
+      "question": "À quel moment un pilote a-t-il intérêt à fixer ses minima personnels de plafond et de visibilité ?",
+      "question_en": "When is it best for a pilot to set their personal minima for ceiling and visibility?",
       "options": [
-        "Vrai",
-        "Faux"
+        "au point d’attente, d’après le ciel visible autour du terrain",
+        "après avoir lu la prévision du jour, pour les y adapter",
+        "avant de lire la prévision du jour, d’après son expérience",
+        "en croisière, d’après la première dégradation rencontrée"
       ],
       "options_en": [
-        "True",
-        "False"
+        "at the holding point, from the sky visible around the airfield",
+        "after reading the day’s forecast, to adapt them to it",
+        "before reading the day’s forecast, from their own experience",
+        "in the cruise, from the first deterioration encountered"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes minima réglementaires dépendent notamment de l'espace, de l'altitude et des conditions du vol. Une limite légale n'est pas une cible pédagogique. L'expérience récente, la connaissance de l'avion, le terrain et la possibilité de demi-tour justifient des marges plus élevées. Fixer ces marges avant le départ évite de les réduire sous la pression de l'objectif.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is true.\n\nRegulatory minima depend on factors including airspace, altitude and flight conditions. A legal limit is not a training target. Recent experience, familiarity with the aircraft, terrain and turn-back options justify greater margins. Establishing them before departure helps prevent reducing them under pressure to reach the destination.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "avant de lire la prévision du jour, d’après son expérience",
+      "explanation": "Un critère fixé à l’avance sert de repère stable quand l’envie de partir ou d’arriver grandit. Le fixer après avoir lu la prévision revient à l’ajuster au vol que l’on souhaite faire. Attendre le point d’attente ou la première dégradation, c’est décider sous pression, avec moins d’issues et une vue limitée au temps local.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "A criterion set in advance is a stable reference when the wish to leave or to arrive grows. Setting it after reading the forecast amounts to adjusting it to the flight you want to make. Waiting for the holding point or the first deterioration means deciding under pressure, with fewer ways out and a view limited to local weather.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C02",
-      "concept_title": "Minima et marges personnelles",
-      "level": 2,
-      "question": "Vrai ou faux ? La pression d'arriver permet de diminuer les minima applicables.",
-      "question_en": "True or false? Pressure to arrive permits reducing applicable minima.",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 3,
+      "question": "Le 15 janvier, en France métropolitaine, le soleil se couche à 17 h 30, heure légale, à votre destination. Votre vol dure 1 h 10. Quelle est l’heure limite de décollage pour arriver avant la nuit aéronautique ?",
+      "question_en": "On 15 January, in mainland France, the sun sets at 17:30 local time at your destination. Your flight takes 1 h 10. What is the latest take-off time to arrive before aeronautical night?",
       "options": [
-        "Vrai",
-        "Faux"
+        "15 h 20 UTC",
+        "16 h 50 UTC",
+        "16 h 20 UTC",
+        "15 h 50 UTC"
       ],
       "options_en": [
-        "True",
-        "False"
+        "15:20 UTC",
+        "16:50 UTC",
+        "16:20 UTC",
+        "15:50 UTC"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes minima réglementaires dépendent notamment de l'espace, de l'altitude et des conditions du vol. Une limite légale n'est pas une cible pédagogique. L'expérience récente, la connaissance de l'avion, le terrain et la possibilité de demi-tour justifient des marges plus élevées. Fixer ces marges avant le départ évite de les réduire sous la pression de l'objectif.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is false.\n\nRegulatory minima depend on factors including airspace, altitude and flight conditions. A legal limit is not a training target. Recent experience, familiarity with the aircraft, terrain and turn-back options justify greater margins. Establishing them before departure helps prevent reducing them under pressure to reach the destination.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "15 h 50 UTC",
+      "explanation": "La nuit commence 30 min après le coucher du soleil : 18 h 00 légale, soit 17 h 00 UTC en hiver. En retranchant 1 h 10 de vol, on obtient 15 h 50 UTC. Oublier les 30 min donne 15 h 20 ; garder l’heure légale sans la convertir donne 16 h 50 ; cumuler les deux erreurs donne 16 h 20.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "Night begins 30 min after sunset: 18:00 local, that is 17:00 UTC in winter. Subtracting the 1 h 10 flight gives 15:50 UTC. Forgetting the 30 min gives 15:20; keeping local time without converting it gives 16:50; combining both errors gives 16:20.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.34",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "Définition de la nuit",
+      "check": {
+        "expr": "(17*60+30+30-60-70)-15*60",
+        "value": 50,
+        "tol": 0.5
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C03",
-      "concept_title": "Scénario de réévaluation",
-      "level": 2,
-      "question": "Vrai ou faux ? Il faut confronter les conditions réelles aux seuils décidés avant le vol.",
-      "question_en": "True or false? Actual conditions must be compared with thresholds decided before flight.",
+      "concept_title": "Réévaluer en vol et garder une issue",
+      "level": 1,
+      "question": "En vol VFR en France, vous êtes encore loin de votre destination. Quel moyen vous donne son dernier METAR ?",
+      "question_en": "On a VFR flight in France, you are still far from your destination. Which means gives you its latest METAR?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la fréquence 121,500 MHz, sur demande par radio",
+        "le bulletin VOLMET de la région, diffusé en continu",
+        "l’ATIS de l’aérodrome le plus proche, diffusé en continu",
+        "l’organisme d’information de vol, sur demande par radio"
       ],
       "options_en": [
-        "True",
-        "False"
+        "frequency 121.500 MHz, on request by radio",
+        "the region’s VOLMET bulletin, broadcast continuously",
+        "the ATIS of the nearest aerodrome, broadcast continuously",
+        "the flight information unit, on request by radio"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa visibilité diminue et le plafond s'abaisse plus vite que prévu. Comparer la situation aux seuils décidés, puis se dérouter ou interrompre le vol tant que des options sûres existent. Demander de l'information et de l'aide assez tôt. Une bonne décision météo ne se limite pas au départ : elle se renouvelle à chaque point de route important.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is true.\n\nVisibility decreases and the ceiling lowers faster than forecast. Compare conditions with the predetermined thresholds, then divert or discontinue the flight while safe options remain. Ask for information and assistance early enough. Weather decisions do not stop at departure: reassess at each important point along the route.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "l’organisme d’information de vol, sur demande par radio",
+      "explanation": "L’organisme d’information de vol transmet sur demande les observations et prévisions d’un aérodrome, même éloigné. Le service VOLMET existe dans d’autres pays, mais il n’est pas rendu en France. L’ATIS le plus proche décrit son propre aérodrome, pas votre destination, et 121,500 MHz est réservée à la détresse et à l’urgence.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "On request, the flight information unit passes the observations and forecasts of an aerodrome, even a distant one. The VOLMET service exists in other countries, but it is not provided in France. The nearest ATIS describes its own aerodrome, not your destination, and 121.500 MHz is reserved for distress and urgency.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.33",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "GEN 3.5.4 c) et 3.5.7",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C03",
-      "concept_title": "Scénario de réévaluation",
+      "concept_title": "Réévaluer en vol et garder une issue",
       "level": 2,
-      "question": "Vrai ou faux ? La décision météorologique est définitivement acquise après le décollage.",
-      "question_en": "True or false? The weather decision is permanently settled after take-off.",
+      "question": "Lequel de ces phénomènes, rencontré en vol, doit faire l’objet d’une observation spéciale (AIREP spécial) transmise à l’organisme de la circulation aérienne ?",
+      "question_en": "Which of these phenomena, encountered in flight, must be the subject of a special observation (special AIREP) sent to the air traffic services unit?",
       "options": [
-        "Vrai",
-        "Faux"
+        "une onde orographique modérée",
+        "un givrage modéré",
+        "une pluie modérée",
+        "une brume sèche étendue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "moderate mountain waves",
+        "moderate icing",
+        "moderate rain",
+        "widespread haze"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa visibilité diminue et le plafond s'abaisse plus vite que prévu. Comparer la situation aux seuils décidés, puis se dérouter ou interrompre le vol tant que des options sûres existent. Demander de l'information et de l'aide assez tôt. Une bonne décision météo ne se limite pas au départ : elle se renouvelle à chaque point de route important.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is false.\n\nVisibility decreases and the ceiling lowers faster than forecast. Compare conditions with the predetermined thresholds, then divert or discontinue the flight while safe options remain. Ask for information and assistance early enough. Weather decisions do not stop at departure: reassess at each important point along the route.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "un givrage modéré",
+      "explanation": "Le givrage doit être signalé dès qu’il est modéré, car il s’accumule et menace tous les avions de la même couche. L’onde orographique, elle, entre dans la liste à partir de l’intensité forte : appliquer le même seuil à tous les phénomènes est l’erreur courante. Pluie modérée et brume sèche ne figurent pas dans la liste, même si les signaler reste utile.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "Icing must be reported as soon as it is moderate, because it builds up and threatens every aeroplane in the same layer. Mountain waves enter the list from severe intensity: applying the same threshold to every phenomenon is the usual mistake. Moderate rain and haze are not on the list, even though reporting them remains useful.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.33",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.12005 a)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C03",
-      "concept_title": "Scénario de réévaluation",
-      "level": 2,
-      "question": "Vrai ou faux ? Demander de l'information assez tôt peut préserver les possibilités de repli.",
-      "question_en": "True or false? Requesting information early enough can preserve fallback options.",
+      "concept_title": "Réévaluer en vol et garder une issue",
+      "level": 3,
+      "question": "Il est 14 h 10. Vous êtes à 50 NM de la destination, à 100 kt de vitesse sol. Le plafond y était de 2 200 ft au METAR de 13 h 30 et de 1 600 ft à celui de 14 h 00. Si la baisse continue au même rythme, le plafond à votre arrivée sera proche de :",
+      "question_en": "It is 14:10. You are 50 NM from the destination, at a ground speed of 100 kt. The ceiling there was 2,200 ft in the 13:30 METAR and 1,600 ft in the 14:00 one. If the fall continues at the same rate, the ceiling on your arrival will be close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "800 ft",
+        "1 600 ft",
+        "1 000 ft",
+        "1 200 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "800 ft",
+        "1,600 ft",
+        "1,000 ft",
+        "1,200 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa visibilité diminue et le plafond s'abaisse plus vite que prévu. Comparer la situation aux seuils décidés, puis se dérouter ou interrompre le vol tant que des options sûres existent. Demander de l'information et de l'aide assez tôt. Une bonne décision météo ne se limite pas au départ : elle se renouvelle à chaque point de route important.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is true.\n\nVisibility decreases and the ceiling lowers faster than forecast. Compare conditions with the predetermined thresholds, then divert or discontinue the flight while safe options remain. Ask for information and assistance early enough. Weather decisions do not stop at departure: reassess at each important point along the route.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "800 ft",
+      "explanation": "Le plafond perd 600 ft en 30 min, soit 20 ft par minute. Il reste 30 min de vol, donc arrivée à 14 h 40, 40 min après le dernier METAR : 1 600 − 40 × 20 = 800 ft. Compter seulement les 30 min de vol donne 1 000 ft, prendre 600 ft pour une perte horaire 1 200 ft, et garder 1 600 ft ignore la tendance. Le déroutement se décide maintenant.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The ceiling loses 600 ft in 30 min, that is 20 ft per minute. There are 30 min of flight left, so arrival at 14:40, 40 min after the last METAR: 1,600 − 40 × 20 = 800 ft. Counting only the 30 min of flight gives 1,000 ft, taking 600 ft as an hourly loss 1,200 ft, and keeping 1,600 ft ignores the trend. The diversion is decided now.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.32",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
+      ],
+      "check": {
+        "expr": "1600-(2200-1600)/30*(10+50/100*60)",
+        "value": 800,
+        "tol": 50
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Messages METAR, SPECI, TAF",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_010_C03",
-      "concept_title": "Scénario de réévaluation",
+      "concept_title": "Réévaluer en vol et garder une issue",
       "level": 2,
-      "question": "Vrai ou faux ? Une dégradation plus rapide que prévu justifie de retarder toute réévaluation.",
-      "question_en": "True or false? Faster-than-forecast deterioration justifies delaying reassessment.",
+      "question": "Votre route remonte une vallée vers un col. Derrière vous, le ciel est dégagé. Devant, le plafond baisse et le col disparaît par moments. Où placer la décision de demi-tour ?",
+      "question_en": "Your route goes up a valley towards a pass. Behind you, the sky is clear. Ahead, the ceiling is coming down and the pass disappears at times. Where should the decision to turn back be placed?",
       "options": [
-        "Vrai",
-        "Faux"
+        "au pied du col, là où l’on voit si le passage est ouvert",
+        "à mi-vallée, là où l’on capte l’information de l’autre versant",
+        "avant l’entrée de la vallée, là où l’espace permet encore de virer",
+        "au contact des nuages, là où les conditions VMC cessent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "at the foot of the pass, where you can see whether it is open",
+        "halfway up the valley, where information from the other side can be received",
+        "before the valley entrance, where there is still room to manoeuvre",
+        "on reaching the cloud, where VMC ends"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa visibilité diminue et le plafond s'abaisse plus vite que prévu. Comparer la situation aux seuils décidés, puis se dérouter ou interrompre le vol tant que des options sûres existent. Demander de l'information et de l'aide assez tôt. Une bonne décision météo ne se limite pas au départ : elle se renouvelle à chaque point de route important.\n\n![Croiser les informations météo, les comparer aux minima et aux marges personnelles, puis conserver une option de repli.](/illustrations/ppl-met-010.svg)",
-      "explanation_en": "This statement is false.\n\nVisibility decreases and the ceiling lowers faster than forecast. Compare conditions with the predetermined thresholds, then divert or discontinue the flight while safe options remain. Ask for information and assistance early enough. Weather decisions do not stop at departure: reassess at each important point along the route.\n\n![Diagram: Weather for VFR Flight](/illustrations/en/ppl-met-010.svg)",
+      "correct_answer": "avant l’entrée de la vallée, là où l’espace permet encore de virer",
+      "explanation": "La décision se place là où le demi-tour est encore facile : avant l’entrée de la vallée, avec de l’espace et le sol en vue. Au pied du col, le relief est resserré et le plafond bas : on y voit bien le problème, mais on ne peut plus virer sans risque. Attendre les nuages, c’est perdre les conditions VMC au moment de manœuvrer.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The decision is placed where turning back is still easy: before the valley entrance, with room and the surface in sight. At the foot of the pass, the terrain is close and the ceiling low: the problem is clearly visible, but it is no longer possible to turn safely. Waiting for the cloud means losing VMC at the moment of manoeuvring.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C01",
+      "concept_title": "Constituer le dossier météo",
+      "level": 2,
+      "question": "Un pilote privé prépare un vol VFR de 80 NM vers un autre aérodrome. Pour la météo, la réglementation européenne lui impose :",
+      "question_en": "A private pilot is preparing an 80 NM VFR flight to another aerodrome. As regards the weather, European regulations require the pilot:",
+      "options": [
+        "de consulter le dernier METAR de la destination et de prévoir un plan de diversion",
+        "de consulter le dernier METAR de la destination, si un plan de vol est déposé",
+        "d’étudier les observations et prévisions les plus récentes, si un plan de vol est déposé",
+        "d’étudier les observations et prévisions les plus récentes et de prévoir un plan de diversion"
+      ],
+      "options_en": [
+        "to check the latest METAR for the destination and to prepare a diversion plan",
+        "to check the latest METAR for the destination, if a flight plan is filed",
+        "to study the most recent reports and forecasts, if a flight plan is filed",
+        "to study the most recent reports and forecasts and to prepare a diversion plan"
+      ],
+      "correct_answer": "d’étudier les observations et prévisions les plus récentes et de prévoir un plan de diversion",
+      "explanation": "Dès que le vol dépasse les abords de l’aérodrome, le commandant de bord étudie avec attention les observations et les prévisions les plus récentes, en tenant compte du carburant et d’un plan de diversion. L’obligation ne dépend pas du dépôt d’un plan de vol. Le seul METAR de la destination ne suffit pas : il ne dit rien de la route ni de l’heure d’arrivée.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "As soon as the flight goes beyond the vicinity of the aerodrome, the pilot-in-command carefully studies the most recent reports and forecasts, taking into account the fuel and a diversion plan. The duty does not depend on filing a flight plan. The METAR for the destination alone is not enough: it says nothing about the route or the time of arrival.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.2010 b)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C02",
+      "concept_title": "Analyser : minima, relief et marges",
+      "level": 2,
+      "question": "En vol, un pilote VFR reçoit un TAF amendé : à son heure d’arrivée, la destination sera sous les minima VFR. Selon la réglementation européenne, il :",
+      "question_en": "In flight, a VFR pilot receives an amended TAF: at the time of arrival, the destination will be below VFR minima. Under European regulations, the pilot:",
+      "options": [
+        "renonce à cette destination, car la condition météo vaut aussi en route",
+        "renonce à cette destination, car un TAF amendé ferme l’aérodrome",
+        "peut poursuivre, car un TAF n’engage pas, à la différence du METAR",
+        "peut poursuivre, car la condition météo ne vaut qu’au départ"
+      ],
+      "options_en": [
+        "gives up this destination, because the weather condition also applies en route",
+        "gives up this destination, because an amended TAF closes the aerodrome",
+        "may continue, because a TAF is not binding, unlike a METAR",
+        "may continue, because the weather condition applies only at departure"
+      ],
+      "correct_answer": "renonce à cette destination, car la condition météo vaut aussi en route",
+      "explanation": "Le commandant de bord ne commence ou ne poursuit un vol VFR que si les informations les plus récentes annoncent les minima respectés sur la route et à destination, à l’heure du passage. La règle vaut donc aussi après le décollage, et une prévision compte autant qu’une observation. Un TAF amendé ne ferme pas un aérodrome : il informe, et c’est le pilote qui change de projet.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The pilot-in-command commences or continues a VFR flight only if the latest information shows that the minima will be met along the route and at the destination, at the time of passage. The rule therefore still applies after take-off, and a forecast counts as much as an observation. An amended TAF does not close an aerodrome: it informs, and it is the pilot who changes the plan.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.34",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.OP.160(a)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Services météorologiques et usage du dossier",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_010_C03",
+      "concept_title": "Réévaluer en vol et garder une issue",
+      "level": 2,
+      "question": "Quelles informations l’ATIS d’un aérodrome donne-t-il, alors que son METAR ne les contient pas ?",
+      "question_en": "Which information does the ATIS of an aerodrome give, although its METAR does not contain it?",
+      "options": [
+        "le QNH et le point de rosée",
+        "la piste en service et le niveau de transition",
+        "le niveau de transition et le point de rosée",
+        "la piste en service et le QNH"
+      ],
+      "options_en": [
+        "the QNH and the dew point",
+        "the runway in use and the transition level",
+        "the transition level and the dew point",
+        "the runway in use and the QNH"
+      ],
+      "correct_answer": "la piste en service et le niveau de transition",
+      "explanation": "L’ATIS réunit la météo et les renseignements d’exploitation : piste en service, niveau de transition, type d’approche à prévoir. Un METAR ne décrit que le temps observé. Le QNH et le point de rosée figurent déjà dans le METAR, sous la forme Q1016 et 27/14 par exemple : les options qui les citent ne répondent donc qu’à moitié, ou pas du tout.\n\n![Plafond selon l’heure : 3 000 ft à 10 h 00, 2 600 ft à 10 h 30. Prolongée en pointillé, la baisse donne 1 800 ft à l’arrivée, à 11 h 30, sous le minimum personnel de 2 000 ft.](/illustrations/ppl-met-010.svg)",
+      "explanation_en": "The ATIS combines the weather with operational information: runway in use, transition level, type of approach to expect. A METAR describes only the observed weather. The QNH and the dew point already appear in the METAR, as Q1016 and 27/14 for example: the options that mention them therefore answer only half of the question, or none of it.\n\n![Ceiling against time: 3,000 ft at 10:00, 2,600 ft at 10:30. Extended as a dashed line, the fall gives 1,800 ft on arrival, at 11:30, below the personal minimum of 2,000 ft.](/illustrations/en/ppl-met-010.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.33",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.9010 b)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — SIGMET, AIRMET, avertissements, émissions ATIS et VOLMET",
+      "practice_format": "mcq"
     }
   ]
 }

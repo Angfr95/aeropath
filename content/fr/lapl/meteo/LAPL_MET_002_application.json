@@ -3,12 +3,11 @@
     "module_id": "LAPL_MET_002",
     "program": "LAPL",
     "subject": "Meteorology",
-    "chapter_title": "Pression atmosphérique et altimétrie",
-    "chapter_title_en": "Atmospheric Pressure and Altimetry",
-    "learning_objective": "Distinguer les références verticales, calculer un changement de calage, expliquer le sens des erreurs et vérifier une marge sous hypothèses explicites.",
-    "learning_objective_en": "Distinguish vertical references, calculate setting changes, explain error direction and check clearance under explicit assumptions.",
+    "chapter_title": "Altimétrie : calages, altitudes et erreurs",
+    "chapter_title_en": "Altimetry: settings, altitudes and errors",
+    "learning_objective": "Lire l’altimètre avec le bon calage, passer d’une référence à l’autre et calculer la marge réelle au-dessus du relief.",
+    "learning_objective_en": "Read the altimeter with the right setting, go from one reference to another and calculate the real margin above high ground.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 35,
     "prerequisites": [
       "PPL_MET_001"
     ],
@@ -16,21 +15,30 @@
       "LAPL",
       "meteo"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "DGAC — SERA France, définitions et SERA.8015(eb)",
-        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
-      },
-      {
-        "title": "CAA — Skyway Code, principes d’altimétrie et approximation pression/hauteur",
+        "title": "UK CAA — Skyway Code",
         "url": "https://www.caa.co.uk/publication/download/16110"
       },
       {
-        "title": "FAA — AIM, effets du froid sur les altimètres barométriques",
-        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html"
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -39,11 +47,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-met-002.svg",
-      "alt": "Même pression statique, deux calages : seule l’indication change."
+      "alt": "Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.",
+      "alt_en": "Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.",
+      "title": "Le calage déplace l’aiguille, pas l’avion",
+      "title_en": "The setting moves the needle, not the aircraft",
+      "subtitle": "Même avion, même place, même pression extérieure : seul le calage change.",
+      "subtitle_en": "Same aircraft, same place, same outside pressure: only the setting changes."
     },
     "exam_subject": "meteorology",
     "coverage_status": "partial",
-    "editorial_review": "2026-09-30: altimetry method, independent FR/EN MCQs and diagrams revised; coverage remains partial.",
+    "teaching_order": 4,
     "derived_from": "PPL_MET_002",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
@@ -51,619 +64,797 @@
   "concepts": [
     {
       "concept_id": "LAPL_MET_002_C01",
-      "title": "Altitude, hauteur et référence",
-      "title_en": "Altitude, height and reference",
-      "content": "![Recalage à pression constante](/illustrations/lapl-met-002.svg)\n\n### Comprendre ce que mesure l'instrument\nUn altimètre barométrique reçoit la pression statique et la convertit en indication verticale selon un modèle atmosphérique. Il ne mesure pas directement la distance au sol. En montant, la pression diminue ; à calage inchangé, l'indication augmente. Le bouton de calage modifie la référence utilisée pour interpréter cette pression, pas la position de l'avion.\n\n### Toujours associer valeur, unité et référence\n- **QNH :** altitude barométrique référencée au niveau moyen de la mer. Au sol, l'indication doit correspondre à l'altitude connue du terrain dans les tolérances applicables. En vol, les écarts de température par rapport au modèle et les erreurs instrumentales restent présents.\n- **QFE :** hauteur barométrique au-dessus du niveau de référence auquel ce QFE se rapporte, souvent l'aérodrome. Ce n'est pas la hauteur au-dessus du relief survolé. Identifier aussi une éventuelle référence de seuil publiée.\n- **1 013,25 hPa :** référence standard pour l'altitude-pression et les niveaux de vol. FL055 correspond à 5 500 ft sur cette référence, pas à une altitude vraie garantie de 5 500 ft AMSL.\n\n**Exemple guidé de géométrie, erreurs atmosphériques négligées :** référence d'aérodrome à 600 ft AMSL, avion à 800 ft au-dessus de cette référence : altitude 1 400 ft AMSL. Au-dessus d'un relief à 1 000 ft AMSL, la hauteur géométrique n'est plus que 400 ft. Le QFE de l'aérodrome ne suit pas les variations du relief.\n\nL'altitude vraie est la distance verticale géométrique au niveau moyen de la mer. L'altitude indiquée est une lecture instrumentale. Une altitude GNSS et une altitude barométrique peuvent différer sans qu'un seul nombre permette de décider laquelle est fausse ; identifier les références et les erreurs possibles.",
-      "content_en": "![Resetting at constant pressure](/illustrations/en/lapl-met-002.svg)\n\n### Understand what the instrument measures\nA barometric altimeter receives static pressure and converts it into a vertical indication using an atmospheric model. It does not directly measure terrain clearance. Pressure decreases during a climb; with the setting unchanged, the indication increases. The setting knob changes the reference used to interpret pressure, not the aircraft's position.\n\n### Always combine value, unit and reference\n- **QNH:** barometric altitude referenced to mean sea level. On the ground, the indication should agree with known aerodrome elevation within applicable tolerances. In flight, temperature departures from the model and instrument errors remain.\n- **QFE:** barometric height above the datum to which that QFE refers, often the aerodrome. It is not height above terrain currently underneath. Also identify any published threshold reference.\n- **1,013.25 hPa:** standard reference for pressure altitude and flight levels. FL055 means 5,500 ft on that reference, not a guaranteed true altitude of 5,500 ft AMSL.\n\n**Worked geometry example, atmospheric errors ignored:** aerodrome datum 600 ft AMSL; aircraft 800 ft above that datum: altitude 1,400 ft AMSL. Over terrain at 1,000 ft AMSL, geometric clearance is only 400 ft. Aerodrome QFE does not follow changing terrain.\n\nTrue altitude is geometric vertical distance above mean sea level. Indicated altitude is an instrument reading. GNSS and barometric altitude may differ without either number alone establishing which is wrong; identify their references and possible errors.",
+      "title": "Hauteur, altitude, niveau : à chaque calage sa référence",
+      "title_en": "Height, altitude, level: each setting has its reference",
+      "content": "![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)\n\nL’altimètre est un baromètre gradué en pieds. Il ne voit ni le sol ni la mer : il mesure la pression de l’air et la compare à celle que le pilote affiche, le **calage**. Une indication n’a donc de sens qu’avec sa référence.\n\n### Cinq mots à ne pas confondre\n- **Hauteur** (height) : distance verticale au-dessus d’un point du sol, souvent l’aérodrome.\n- **Altitude** (altitude) : distance verticale au-dessus du niveau moyen de la mer. Les cartes donnent le relief et les obstacles en altitude.\n- **Altitude-pression** (pressure altitude) : ce que l’altimètre indique avec 1 013,25 hPa affiché. Elle sert aux tableaux de performances.\n- **Niveau de vol** (FL) : la même lecture, en centaines de pieds. Le FL 065 est à 6 500 ft au-dessus de la surface où la pression vaut 1 013,25 hPa.\n- **Altitude vraie** (true altitude) : distance réelle jusqu’au niveau de la mer. Elle diffère souvent de l’altitude lue.\n\n### Les trois calages\nLe **QFE** est la pression de l’air à l’altitude de l’aérodrome. Le **QNH** est cette pression ramenée au niveau de la mer, par un calcul qui suppose l’atmosphère type. Le calage **standard**, 1 013,25 hPa, ne dépend ni du lieu ni du jour.\n\n| Calage | Au parking, on lit | En vol, on lit |\n|---|---|---|\n| **QNH** | l’altitude de l’aérodrome | une altitude |\n| **QFE** | 0 ft | une hauteur au-dessus de cet aérodrome |\n| **1 013,25 hPa** (standard) | l’altitude-pression de l’aérodrome, dite QNE | un niveau de vol |\n\nUn niveau de vol et une altitude au QNH ne coïncident que si le QNH vaut 1 013,25 hPa.\n\nSur un même aérodrome, l’indication au QNH dépasse l’indication au QFE de l’altitude du terrain. C’est vrai au parking comme en vol : pour passer du QFE au QNH, on ajoute cette altitude.\n\n### Le QFE ne suit pas le relief\nExemple : l’altimètre est calé au QFE d’un aérodrome situé à 800 ft. Il indique 1 200 ft au-dessus d’une colline de 1 700 ft.\n- Altitude de l’avion : 800 + 1 200 = 2 000 ft.\n- Hauteur au-dessus de la colline : 2 000 − 1 700 = 300 ft, et non 1 200 ft.\n\nLe QFE ne suit pas non plus l’avion vers un autre aérodrome. Un pilote garde le QFE d’un terrain situé à 200 ft et se pose à 900 ft. Si la pression au niveau de la mer n’a pas changé, il lit 900 − 200 = 700 ft au parking, et non 0.\n\n**À retenir**\n- QNH : altitude. QFE : hauteur au-dessus d’un seul aérodrome. 1 013,25 hPa : altitude-pression et niveau de vol.\n- Hauteur au-dessus d’un relief = altitude de l’avion − altitude du relief.\n- La carte donne des altitudes : pour comparer, se ramener au QNH.\n\n![Coupe verticale : le même avion est à 1 200 ft au-dessus de l’aérodrome (QFE), à 2 000 ft au-dessus de la mer (QNH) et à 1 811 ft au-dessus de la surface 1 013,25 hPa.](/illustrations/ppl-met-002-c1.svg)",
+      "content_en": "![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)\n\nThe altimeter is a barometer marked in feet. It sees neither the ground nor the sea: it measures the pressure of the air and compares it with the one the pilot sets, the **setting**. An indication therefore only makes sense with its reference.\n\n### Five words not to confuse\n- **Height**: vertical distance above a point on the ground, often the aerodrome.\n- **Altitude**: vertical distance above mean sea level. Charts give terrain and obstacles as altitudes.\n- **Pressure altitude**: what the altimeter shows with 1,013.25 hPa set. It is used in performance tables.\n- **Flight level** (FL): the same reading, in hundreds of feet. FL 065 is 6,500 ft above the surface where the pressure is 1,013.25 hPa.\n- **True altitude**: real distance to sea level. It often differs from the altitude read.\n\n### The three settings\n**QFE** is the air pressure at the elevation of the aerodrome. **QNH** is that pressure brought down to sea level, by a calculation that assumes the standard atmosphere. The **standard** setting, 1,013.25 hPa, depends on neither the place nor the day.\n\n| Setting | On the apron, it reads | In flight, it reads |\n|---|---|---|\n| **QNH** | the elevation of the aerodrome | an altitude |\n| **QFE** | 0 ft | a height above that aerodrome |\n| **1,013.25 hPa** (standard) | the pressure altitude of the aerodrome, called QNE | a flight level |\n\nA flight level and an altitude on QNH coincide only if the QNH is 1,013.25 hPa.\n\nAt a given aerodrome, the QNH reading exceeds the QFE reading by the elevation of the aerodrome. This is true on the apron and in flight: to go from QFE to QNH, this elevation is added.\n\n### QFE does not follow the terrain\nExample: the altimeter is set to the QFE of an aerodrome located at 800 ft. It reads 1,200 ft above a 1,700 ft hill.\n- Altitude of the aeroplane: 800 + 1,200 = 2,000 ft.\n- Height above the hill: 2,000 − 1,700 = 300 ft, not 1,200 ft.\n\nNor does QFE follow the aeroplane to another aerodrome. A pilot keeps the QFE of an aerodrome located at 200 ft and lands at 900 ft. If the sea-level pressure has not changed, the altimeter reads 900 − 200 = 700 ft on the apron, not 0.\n\n**Key points**\n- QNH: altitude. QFE: height above one aerodrome only. 1,013.25 hPa: pressure altitude and flight level.\n- Height above terrain = altitude of the aeroplane − altitude of the terrain.\n- The chart gives altitudes: to compare, work on QNH.\n\n![Vertical section: the same aeroplane is 1,200 ft above the aerodrome (QFE), 2,000 ft above the sea (QNH) and 1,811 ft above the 1,013.25 hPa surface.](/illustrations/en/ppl-met-002-c1.svg)",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Altitude, hauteur et référence"
+      "syllabus_items": [
+        "MET.09"
+      ],
+      "learning_objective": "Hauteur, altitude, niveau : à chaque calage sa référence",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_002_C02",
-      "title": "Recalage et transition",
-      "title_en": "Setting changes and transition",
-      "content": "### Changement de calage : déterminer d'abord le signe\nÀ pression statique constante, augmenter le calage augmente l'indication ; le diminuer diminue l'indication. L'avion n'a pas monté ou descendu au seul effet du bouton. Dans les exercices de basses couches, on fournit l'approximation **27 ft par hPa** : variation indiquée ≈ (nouveau calage − ancien calage) × 27. Cette approximation n'est ni une tolérance instrumentale ni une relation exacte valable à toute altitude.\n\n**Exemple guidé :** avion immobile, 1 500 ft affichés au calage 1005 hPa. Passer à 1015 hPa ajoute 10 × 27 = 270 ft : environ 1 770 ft affichés. Le schéma de cours représente cette même situation. Faire l'opération inverse retranche 270 ft. Contrôler le signe avant le calcul évite une réponse numériquement précise mais physiquement inversée.\n\nSi le pilote change ensuite la trajectoire pour retrouver l'ancien nombre affiché, l'altitude physique peut changer. Séparer donc deux actions : **recaler l'instrument**, puis **piloter une trajectoire**. Le recalage ne constitue pas une instruction de monter ou descendre.\n\n### Altitude de transition et niveau de transition\nDans une région où une altitude de transition est établie, la position verticale s'exprime en altitude à cette altitude ou au-dessous, et en niveau de vol au niveau de transition ou au-dessus. Pendant la traversée de la couche de transition : niveaux de vol en montée, altitudes en descente. Employer les références et procédures publiées pour le secteur ; ne pas transférer une valeur de transition d'un pays à l'autre.\n\n**Situation fictive :** altitude de transition 5 000 ft, niveau de transition FL070. Lors de la traversée en montée, la référence est standard ; en descente, la position est exprimée en altitude avec le QNH applicable. FL070 ne signifie pas que le niveau de transition est toujours 7 000 ft AMSL. Le niveau de transition courant doit être connu avant de l'atteindre en descente ; sa valeur ne se déduit pas du seul nom de l'aérodrome.",
-      "content_en": "### Setting change: determine the sign first\nAt constant static pressure, increasing the setting increases the indication; decreasing it reduces the indication. Turning the knob alone has not made the aircraft climb or descend. Low-level exercises supply the approximation **27 ft per hPa**: indicated change ≈ (new setting − old setting) × 27. This is neither an instrument tolerance nor an exact relationship valid at every altitude.\n\n**Worked example:** stationary aircraft, 1,500 ft indicated at 1005 hPa. Changing to 1015 hPa adds 10 × 27 = 270 ft: approximately 1,770 ft indicated. The lesson diagram shows this situation. Reversing the change subtracts 270 ft. Checking the sign first prevents a precise calculation with the physical effect reversed.\n\nIf the pilot subsequently alters the flight path to regain the previous displayed number, physical altitude may change. Separate **resetting the instrument** from **flying a trajectory**. Resetting is not an instruction to climb or descend.\n\n### Transition altitude and transition level\nIn a region with an established transition altitude, vertical position is expressed as altitude at or below it, and as flight level at or above the transition level. While crossing the transition layer, use flight levels when climbing and altitudes when descending. Use the sector's published references and procedures; do not transfer one country's transition value to another.\n\n**Fictional situation:** transition altitude 5,000 ft, transition level FL070. When crossing upwards, use the standard reference; when descending, position is expressed as altitude using the applicable QNH. FL070 does not mean the transition level is always 7,000 ft AMSL. Know the current transition level before reaching it in descent; it cannot be inferred from the aerodrome's name alone.",
+      "title": "Changer de calage : le sens, puis le calcul",
+      "title_en": "Changing the setting: the direction, then the calculation",
+      "content": "Changer de calage déplace l’aiguille, jamais l’avion. Il faut d’abord trouver le sens, puis calculer.\n\n### Le sens\nAfficher une pression **plus forte** augmente l’indication ; afficher une pression **plus faible** la diminue. L’avion reste où il est. Il ne montera ou ne descendra que si le pilote change ensuite de trajectoire pour retrouver l’ancien nombre.\n\n### Le calcul\nDans les basses couches, 1 hPa correspond à 27 ou 28 ft, parfois arrondis à 30 ; l’énoncé donne la valeur à employer. Ici, 27 ft.\n\n**Nouvelle indication = ancienne indication + (nouveau calage − ancien calage) × 27**\n\n- Exemple du schéma : 1 500 ft lus avec 1 005 hPa ; on affiche 1 015 hPa. 1 500 + 10 × 27 = 1 770 ft.\n- Dans l’autre sens : 4 000 ft lus avec 1 018 hPa ; on affiche 1 009 hPa. 4 000 − 9 × 27 = 3 757 ft.\n\nLes pièges : inverser le signe, compter 1 ft par hPa, ou calculer jusqu’à 1 013 alors que le nouveau calage est un QNH.\n\n### Du QNH au QFE\nPlus haut que la mer, l’aérodrome a une pression plus faible : **QFE = QNH − altitude de l’aérodrome ÷ 27**. Exemple : 540 ft, QNH 1 018 hPa. 540 / 27 = 20, donc QFE = 1 018 − 20 = 998 hPa. Dans l’autre sens, on ajoute ces 20 hPa au QFE.\n\n### L’altitude-pression d’un aérodrome\nC’est l’indication au parking avec 1 013 hPa affiché : **altitude de l’aérodrome + (1 013 − QNH) × 27**. Exemple : 1 000 ft, QNH 1 001 hPa : 1 000 + 12 × 27 = 1 324 ft. Quand le QNH est inférieur à 1 013 hPa, l’altitude-pression dépasse l’altitude. La température n’entre pas dans ce calcul : elle sert ensuite à trouver l’altitude-densité.\n\n### Traverser la couche de transition\nAu-dessus d’une certaine altitude, tous les avions affichent 1 013 hPa : deux niveaux de vol gardent alors leur espacement, même si le QNH change d’une région à l’autre.\n- **Altitude de transition** : jusqu’à elle, on vole au QNH. En montée, on affiche 1 013 hPa au plus tard en la franchissant. En France, elle est en général de 5 000 ft.\n- **Niveau de transition** : premier niveau utilisable, à 1 000 ft au moins au-dessus d’elle. En descente, on affiche le QNH au plus tard en le franchissant.\n- **Couche de transition** : l’espace entre les deux.\n\nPour connaître son épaisseur, il faut tout exprimer avec la même référence. Exemple : altitude de transition 5 000 ft, niveau de transition FL 070, QNH 990 hPa.\n- Altitude du FL 070 : 7 000 − (1 013 − 990) × 27 = 7 000 − 621 = 6 379 ft.\n- Épaisseur : 6 379 − 5 000 = 1 379 ft.\n\nSoustraire directement 5 000 de 7 000 mélangerait un niveau et une altitude. De même, deux avions au même niveau ne lisent le même nombre que si leurs calages sont identiques.\n\n**À retenir**\n- Calage plus fort : indication plus grande. L’avion, lui, ne bouge pas.\n- Altitude-pression = altitude + (1 013 − QNH) × 27.\n- QFE = QNH − altitude de l’aérodrome ÷ 27.\n- Avant de soustraire un niveau et une altitude, convertir l’un des deux.",
+      "content_en": "Changing the setting moves the pointer, never the aeroplane. First find the direction, then calculate.\n\n### The direction\nSetting a **higher** pressure increases the reading; setting a **lower** pressure decreases it. The aeroplane stays where it is. It will climb or descend only if the pilot then changes the flight path to get the old number back.\n\n### The calculation\nIn the lower layers, 1 hPa corresponds to 27 or 28 ft, sometimes rounded to 30; the question gives the value to use. Here, 27 ft.\n\n**New reading = old reading + (new setting − old setting) × 27**\n\n- Example on the diagram: 1,500 ft read with 1,005 hPa; 1,015 hPa is set. 1,500 + 10 × 27 = 1,770 ft.\n- In the other direction: 4,000 ft read with 1,018 hPa; 1,009 hPa is set. 4,000 − 9 × 27 = 3,757 ft.\n\nThe traps: reversing the sign, counting 1 ft per hPa, or calculating down to 1,013 when the new setting is a QNH.\n\n### From QNH to QFE\nHigher than the sea, the aerodrome has a lower pressure: **QFE = QNH − aerodrome elevation ÷ 27**. Example: 540 ft, QNH 1,018 hPa. 540 / 27 = 20, so QFE = 1,018 − 20 = 998 hPa. The other way round, add these 20 hPa to the QFE.\n\n### The pressure altitude of an aerodrome\nThis is the reading on the apron with 1,013 hPa set: **elevation of the aerodrome + (1,013 − QNH) × 27**. Example: 1,000 ft, QNH 1,001 hPa: 1,000 + 12 × 27 = 1,324 ft. When the QNH is below 1,013 hPa, the pressure altitude exceeds the elevation. Temperature plays no part in this calculation: it is used afterwards to find the density altitude.\n\n### Crossing the transition layer\nAbove a certain altitude, all aeroplanes set 1,013 hPa: two flight levels then keep their spacing, even if QNH changes from one region to the next.\n- **Transition altitude**: up to it, flights are made on QNH. In a climb, 1,013 hPa is set at the latest when passing it. In France, it is generally 5,000 ft.\n- **Transition level**: first level available, at least 1,000 ft above it. In a descent, QNH is set at the latest when passing it.\n- **Transition layer**: the space between the two.\n\nTo find its thickness, everything must be expressed with the same reference. Example: transition altitude 5,000 ft, transition level FL 070, QNH 990 hPa.\n- Altitude of FL 070: 7,000 − (1,013 − 990) × 27 = 7,000 − 621 = 6,379 ft.\n- Thickness: 6,379 − 5,000 = 1,379 ft.\n\nSubtracting 5,000 directly from 7,000 would mix a level and an altitude. In the same way, two aeroplanes at the same level read the same number only if their settings are identical.\n\n**Key points**\n- Higher setting: larger reading. The aeroplane itself does not move.\n- Pressure altitude = elevation + (1,013 − QNH) × 27.\n- QFE = QNH − aerodrome elevation ÷ 27.\n- Before subtracting a level and an altitude, convert one of the two.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Recalage et transition"
+      "syllabus_items": [
+        "MET.09"
+      ],
+      "learning_objective": "Changer de calage : le sens, puis le calcul",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "title": "Erreurs et marges sur le relief",
-      "title_en": "Errors and terrain clearance",
-      "content": "### Un calage trop élevé peut masquer une marge réduite\nSi le QNH actuel est inférieur au calage resté affiché, l'indication est trop élevée par rapport à celle obtenue au QNH actuel. Dans notre modèle : indication au QNH actuel ≈ indication lue + (QNH actuel − calage utilisé) × 27. Ne pas ajouter la valeur absolue de l'écart sans rechercher son sens.\n\n**Exemple guidé distinct du QCM :** 3 000 ft lus avec 1020 hPa ; QNH actuel 1010 hPa. Le recalage retranche 270 ft, donnant 2 730 ft. Si l'exercice assimile ensuite l'altitude au QNH à l'altitude vraie en négligeant les autres erreurs, un obstacle à 2 000 ft laisse 730 ft, et non 1 000 ft. En vol réel, cette approximation ne remplace pas les marges et méthodes applicables. Un résultat favorable sur ce seul critère ne valide pas toute la route.\n\n### Le froid constitue une autre erreur\nMême au bon QNH, une couche d'air plus froide que le modèle peut présenter des surfaces de pression plus rapprochées verticalement. Au-dessus de la référence, l'altitude vraie peut alors être inférieure à l'altitude indiquée. Actualiser le QNH traite l'erreur de calage ; cela n'annule pas automatiquement l'erreur de température. On n'applique pas « 27 ft par degré » : le calcul précédent concernait des hPa. Employer les corrections publiées lorsqu'elles sont nécessaires.\n\n### Contrôler avant de conclure\nAu sol, vérifier altitude du point connu, provenance et heure du QNH, lecture et unités du calage, puis comparer l'indication aux tolérances de l'installation. Un écart peut venir d'un mauvais calage ; sa correction ne prouve pas à elle seule l'absence de toute panne.\n\nEn vol, conserver le pilotage, recouper des informations dont les références sont identifiées et demander confirmation si un nombre paraît incohérent. Pour chaque exercice : écrire ce qui reste constant, déterminer le signe, calculer la nouvelle indication, puis seulement comparer avec une limite exprimée dans la même référence. Les questions utilisent d'autres valeurs que les exemples ; toutes les hypothèses de calcul simplifié sont indiquées.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "### An excessively high setting can hide reduced clearance\nIf current QNH is lower than the retained setting, the reading is higher than it would be at current QNH. In our model: current-QNH indication ≈ observed indication + (current QNH − setting used) × 27. Do not add the absolute pressure difference without considering its sign.\n\n**Worked example distinct from the MCQ:** 3,000 ft indicated at 1020 hPa; current QNH 1010 hPa. Resetting subtracts 270 ft, giving 2,730 ft. If the exercise then treats QNH altitude as true altitude by ignoring other errors, an obstacle at 2,000 ft leaves 730 ft rather than 1,000 ft. In actual flight this approximation does not replace applicable margins and methods. A favourable result on this criterion alone does not validate the whole route.\n\n### Cold temperature is a separate error\nEven with correct QNH, an air layer colder than the model may have pressure surfaces closer together vertically. Above the reference, true altitude can then be lower than indicated altitude. Updating QNH addresses the setting error; it does not automatically remove temperature error. Do not apply “27 ft per degree”: the previous calculation concerned hPa. Use published corrections where required.\n\n### Cross-check before concluding\nOn the ground, verify known-point elevation, QNH source and time, setting reading and units, then compare the indication against installation tolerances. A discrepancy may arise from incorrect setting; correcting it does not by itself prove that every system is fault-free.\n\nIn flight, maintain control, cross-check information with identified references and request confirmation of an inconsistent figure. For each exercise: state what remains constant, determine the sign, calculate the new indication, then compare with a limit using the same reference. Questions use different values from the worked examples; simplified calculation assumptions are explicitly supplied.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Où est vraiment l’avion ? Pression, température, relief",
+      "title_en": "Where is the aeroplane really? Pressure, temperature, terrain",
+      "content": "Un altimètre en bon état et bien lu peut encore tromper de plusieurs centaines de pieds. Il y a trois causes : la pression, la température et le vent sur le relief.\n\n### Vers une autre pression\nUn pilote qui ne met pas son QNH à jour garde une indication constante, pas une altitude constante.\n- **Vers une pression plus basse** : le calage devient trop fort et l’avion descend sans que l’aiguille bouge. Avec 1 020 hPa affichés et un QNH réel de 1 010 hPa, 3 000 ft lus valent 3 000 − 10 × 27 = 2 730 ft. Un obstacle de 2 000 ft est franchi avec 730 ft, et non 1 000 ft. Si l’on exige une marge de 1 000 ft, le **déficit** est de 270 ft.\n- **Vers une pression plus haute** : c’est l’inverse, l’avion est plus haut que l’indication.\n\nEn route, il faut donc demander le QNH du moment au contrôleur ou au service d’information de vol, ou écouter l’ATIS d’un aérodrome proche, puis l’afficher.\n\n### La température\nL’altimètre est gradué pour l’atmosphère type. L’air froid est plus dense : les surfaces de pression s’y resserrent, et l’avion est **plus bas** que l’indication. Dans l’air chaud, il est plus haut. Un QNH exact n’y change rien : il annule l’erreur au niveau de l’aérodrome, pas au-dessus.\n\nRègle approchée : **4 % par tranche de 10 °C d’écart avec l’atmosphère type**, appliqués à la couche d’air située **entre l’aérodrome qui donne le QNH et l’avion**.\n- De l’indication à l’altitude vraie : aérodrome à 1 000 ft, 6 000 ft lus au QNH, air 15 °C trop froid. L’écart est de 6 % sur 5 000 ft, soit 300 ft. L’altitude vraie est de 5 700 ft. Appliquer 6 % aux 6 000 ft entiers est l’erreur courante.\n- De l’altitude vraie à l’indication : pour être réellement à 6 000 ft dans le même air, il faut lire environ 6 300 ft.\n\n« **Du chaud vers le froid, ou de la haute vers la basse pression : attention en dessous.** » Quand les deux effets s’ajoutent, l’altitude vraie diminue à coup sûr. Quand ils s’opposent, il faut calculer.\n\n### Le vent sur une crête\nUn vent fort accélère en franchissant une crête ou un col. Là où l’air accélère, sa pression statique baisse : c’est l’effet Bernoulli. L’altimètre prend cette baisse pour de l’altitude et indique **trop haut**, même avec un QNH exact. L’avion est donc plus bas que l’indication, là où les rabattants sont à craindre. Exemple : 5 hPa de moins à 28 ft par hPa font lire 140 ft de trop. En vol, cette baisse n’est pas connue : on prend une marge plus grande.\n\n### Passer un relief : l’ordre des calculs\nOn lit 6 500 ft avec 1 018 hPa affichés. Le QNH de l’aérodrome voisin, situé à 230 ft, est de 1 008 hPa. L’air est 10 °C plus froid que l’atmosphère type et le col est à 5 000 ft.\n- Recaler : 6 500 − 10 × 27 = 6 230 ft.\n- Corriger du froid : 4 % de (6 230 − 230) = 240 ft, soit 5 990 ft.\n- Comparer : 5 990 − 5 000 = 990 ft, et non 1 500 ft.\n\n**À retenir**\n- Pression en baisse, air froid, vent fort sur une crête : l’avion est plus bas que l’indication.\n- Froid : 4 % par 10 °C, sur la hauteur au-dessus de l’aérodrome qui donne le QNH.\n- Relief : recaler, corriger du froid, puis comparer.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "An altimeter in good condition and correctly read can still mislead by several hundred feet. There are three causes: pressure, temperature and wind over high ground.\n\n### Towards a different pressure\nA pilot who does not update the QNH keeps a constant reading, not a constant altitude.\n- **Towards a lower pressure**: the setting becomes too high and the aeroplane descends without the pointer moving. With 1,020 hPa set and an actual QNH of 1,010 hPa, a reading of 3,000 ft is worth 3,000 − 10 × 27 = 2,730 ft. A 2,000 ft obstacle is cleared by 730 ft, not 1,000 ft. If a margin of 1,000 ft is required, the **shortfall** is 270 ft.\n- **Towards a higher pressure**: the opposite happens, the aeroplane is higher than indicated.\n\nEn route, the current QNH must therefore be requested from the controller or the flight information service, or taken from the ATIS of a nearby aerodrome, and then set.\n\n### Temperature\nThe altimeter is graduated for the standard atmosphere. Cold air is denser: the pressure surfaces are closer together, and the aeroplane is **lower** than indicated. In warm air, it is higher. A correct QNH changes nothing: it cancels the error at the level of the aerodrome, not above it.\n\nRule of thumb: **4% for each 10 °C of deviation from the standard atmosphere**, applied to the layer of air **between the aerodrome giving the QNH and the aeroplane**.\n- From the reading to the true altitude: aerodrome at 1,000 ft, 6,000 ft read on QNH, air 15 °C too cold. The difference is 6% of 5,000 ft, that is 300 ft. The true altitude is 5,700 ft. Applying 6% to the whole 6,000 ft is the usual mistake.\n- From the true altitude to the reading: to be really at 6,000 ft in the same air, the altimeter must read about 6,300 ft.\n\n“**From hot to cold, or from high to low pressure: look out below.**” When the two effects add up, the true altitude decreases for certain. When they oppose each other, a calculation is needed.\n\n### Wind over a ridge\nA strong wind accelerates as it crosses a ridge or a pass. Where the air accelerates, its static pressure falls: this is the Bernoulli effect. The altimeter takes this fall for altitude and reads **too high**, even with a correct QNH. The aeroplane is therefore lower than indicated, in a place where downdraughts are to be feared. Example: 5 hPa less at 28 ft per hPa make it read 140 ft too much. In flight, this fall is not known: a larger margin is taken.\n\n### Crossing high ground: the order of the calculations\nThe reading is 6,500 ft with 1,018 hPa set. The QNH of the nearby aerodrome, located at 230 ft, is 1,008 hPa. The air is 10 °C colder than the standard atmosphere and the pass is at 5,000 ft.\n- Reset: 6,500 − 10 × 27 = 6,230 ft.\n- Correct for the cold: 4% of (6,230 − 230) = 240 ft, that is 5,990 ft.\n- Compare: 5,990 − 5,000 = 990 ft, not 1,500 ft.\n\n**Key points**\n- Falling pressure, cold air, strong wind over a ridge: the aeroplane is lower than indicated.\n- Cold: 4% per 10 °C, on the height above the aerodrome giving the QNH.\n- High ground: reset, correct for the cold, then compare.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Erreurs et marges sur le relief"
+      "syllabus_items": [
+        "MET.09"
+      ],
+      "learning_objective": "Où est vraiment l’avion ? Pression, température, relief",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_MET_002_C01",
-      "concept_title": "Altitude, hauteur et référence",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
       "level": 2,
-      "question": "Au sol à 780 ft AMSL, altimètre sans erreur réglé au QNH actuel. Quelle indication attend-on ?",
-      "question_en": "On the ground at 780 ft AMSL, an error-free altimeter is set to current QNH. Expected reading?",
+      "question": "Un avion est au parking d’un aérodrome situé à 1 200 ft d’altitude, où le QNH est de 1 003 hPa. Le pilote affiche tour à tour le QFE, le QNH, puis 1 013 hPa. Avec 27 ft par hPa, l’altimètre indique successivement :",
+      "question_en": "An aeroplane is on the apron of an aerodrome located at 1,200 ft, where the QNH is 1,003 hPa. The pilot sets in turn the QFE, the QNH, then 1,013 hPa. Using 27 ft per hPa, the altimeter reads successively:",
       "options": [
-        "780 ft",
-        "0 ft",
-        "1 013 ft",
-        "Une valeur impossible à prévoir même au sol"
+        "0 ft, puis 1 200 ft, puis 1 470 ft",
+        "0 ft, puis 1 200 ft, puis 930 ft",
+        "1 200 ft, puis 0 ft, puis 930 ft",
+        "1 200 ft, puis 0 ft, puis 1 470 ft"
       ],
-      "correct_answer": "780 ft",
-      "explanation": "Le QNH doit ramener l'indication à l'altitude connue du point. Zéro correspondrait au QFE de ce point ; 1013 est ici une confusion entre pression et altitude.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "QNH should make the reading agree with known-point elevation. Zero would correspond to that point's QFE; 1013 confuses pressure with altitude.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "options_en": [
+        "0 ft, then 1,200 ft, then 1,470 ft",
+        "0 ft, then 1,200 ft, then 930 ft",
+        "1,200 ft, then 0 ft, then 930 ft",
+        "1,200 ft, then 0 ft, then 1,470 ft"
+      ],
+      "correct_answer": "0 ft, puis 1 200 ft, puis 1 470 ft",
+      "explanation": "Au QFE, l’altimètre indique la hauteur au-dessus de l’aérodrome : 0 ft. Au QNH, il indique l’altitude du terrain : 1 200 ft. De 1 003 à 1 013 hPa, le calage augmente de 10 hPa, donc l’indication augmente de 270 ft : 1 470 ft, l’altitude-pression du lieu. Trouver 930 ft, c’est corriger dans le mauvais sens. Lire 1 200 ft au QFE, c’est échanger les rôles du QFE et du QNH.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "On QFE, the altimeter shows the height above the aerodrome: 0 ft. On QNH, it shows the elevation of the aerodrome: 1,200 ft. From 1,003 to 1,013 hPa, the setting increases by 10 hPa, so the reading increases by 270 ft: 1,470 ft, the pressure altitude of the place. Finding 930 ft means correcting the wrong way. Reading 1,200 ft on QFE means swapping the roles of QFE and QNH.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "pressure",
-        "altimetry",
-        "QNH",
-        "QFE",
-        "altimeter",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "780 ft",
-        "0 ft",
-        "1,013 ft",
-        "Impossible to predict even on the ground"
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "1200+(1013-1003)*27",
+        "value": 1470,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C02",
-      "concept_title": "Recalage et transition",
+      "concept_title": "Changer de calage : le sens, puis le calcul",
       "level": 2,
-      "question": "Pression statique constante : 2 400 ft au calage 1002 hPa. Nouveau calage 1010 hPa ; approximation fournie 27 ft/hPa. Nouvelle indication ?",
-      "question_en": "Constant static pressure: 2,400 ft at 1002 hPa. New setting 1010 hPa; supplied approximation 27 ft/hPa. New reading?",
+      "question": "Deux avions volent côte à côte, exactement au même niveau. L’altimètre du premier est calé sur 1 005 hPa et indique 2 400 ft. Celui du second est calé sur 1 013 hPa. Avec 27 ft par hPa, le second altimètre indique :",
+      "question_en": "Two aeroplanes are flying side by side, at exactly the same level. The altimeter of the first is set to 1,005 hPa and reads 2,400 ft. That of the second is set to 1,013 hPa. Using 27 ft per hPa, the second altimeter reads:",
       "options": [
-        "2 184 ft",
+        "2 616 ft",
+        "2 400 ft",
         "2 408 ft",
-        "2 670 ft",
-        "2 616 ft"
+        "2 184 ft"
+      ],
+      "options_en": [
+        "2,616 ft",
+        "2,400 ft",
+        "2,408 ft",
+        "2,184 ft"
       ],
       "correct_answer": "2 616 ft",
-      "explanation": "Le calage augmente de 8 hPa : ajouter 8×27 = 216 ft. 2184 inverse le signe ; 2408 traite les hPa comme des pieds ; 2670 utilise dix hPa.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "The setting rises by 8 hPa: add 8×27 = 216 ft. 2184 reverses the sign; 2408 treats hPa as feet; 2670 uses ten hPa.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "Les deux altimètres mesurent la même pression, mais le second la compare à un calage plus fort de 8 hPa. Son indication est donc plus grande de 8 × 27 = 216 ft, soit 2 616 ft. Trouver 2 184 ft, c’est inverser le sens. Répondre 2 400 ft suppose que deux avions au même niveau lisent le même nombre, ce qui exige le même calage. Le résultat de 2 408 ft compte 1 ft par hPa.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The two altimeters measure the same pressure, but the second compares it with a setting 8 hPa higher. Its reading is therefore larger by 8 × 27 = 216 ft, that is 2,616 ft. Finding 2,184 ft means reversing the direction. Answering 2,400 ft assumes that two aeroplanes at the same level read the same number, which requires the same setting. The result of 2,408 ft counts 1 ft per hPa.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "pressure",
-        "altimetry",
-        "QNH",
-        "QFE",
-        "altimeter",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "2,184 ft",
-        "2,408 ft",
-        "2,670 ft",
-        "2,616 ft"
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "2400+(1013-1005)*27",
+        "value": 2616,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
-      "level": 2,
-      "question": "À position et pression statique inchangées, un pilote diminue le calage. Que se passe-t-il immédiatement ?",
-      "question_en": "With position and static pressure unchanged, the pilot reduces the setting. What immediately happens?",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
+      "level": 1,
+      "question": "Un avion vole à altitude indiquée constante, sans changer de calage. Sur lequel de ces trajets son altitude vraie diminue-t-elle à coup sûr ?",
+      "question_en": "An aeroplane flies at a constant indicated altitude, without changing its altimeter setting. On which of these routes does its true altitude decrease for certain?",
       "options": [
-        "L'indication augmente sans déplacement",
-        "La hauteur au-dessus du relief augmente",
-        "L'indication diminue sans déplacement de l'avion",
-        "L'avion descend de la valeur affichée"
+        "d’une haute pression froide vers une basse pression chaude",
+        "d’une basse pression chaude vers une haute pression froide",
+        "d’une haute pression chaude vers une basse pression froide",
+        "d’une basse pression froide vers une haute pression chaude"
       ],
-      "correct_answer": "L'indication diminue sans déplacement de l'avion",
-      "explanation": "Le bouton change la référence du calcul. Il ne modifie pas physiquement la trajectoire ; une action de pilotage ultérieure serait une autre étape.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "The knob changes the calculation reference, not the physical flight path. Any subsequent control input would be a separate step.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "options_en": [
+        "from a cold area of high pressure to a warm area of low pressure",
+        "from a warm area of low pressure to a cold area of high pressure",
+        "from a warm area of high pressure to a cold area of low pressure",
+        "from a cold area of low pressure to a warm area of high pressure"
+      ],
+      "correct_answer": "d’une haute pression chaude vers une basse pression froide",
+      "explanation": "Vers une pression plus basse, à calage inchangé, l’avion suit une surface de pression qui s’abaisse : il descend sans que l’indication change. Vers un air plus froid, donc plus dense, les surfaces de pression se resserrent et l’avion descend aussi. Les deux effets s’ajoutent. Quand un seul des deux s’inverse, ils se compensent plus ou moins et il faut calculer. Vers une haute pression chaude, l’altitude vraie augmente.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "Towards a lower pressure, with the setting unchanged, the aeroplane follows a pressure surface that slopes down: it descends without any change in the reading. Towards colder, and so denser, air, the pressure surfaces come closer together and the aeroplane descends as well. The two effects add up. When only one of them is reversed, they more or less cancel out and a calculation is needed. Towards a warm area of high pressure, the true altitude increases.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "pressure",
-        "altimetry",
-        "QNH",
-        "QFE",
-        "altimeter",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "The indication increases without movement",
-        "Height above terrain increases",
-        "The indication decreases without aircraft movement",
-        "The aircraft descends by the displayed change"
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C01",
-      "concept_title": "Altitude, hauteur et référence",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
       "level": 2,
-      "question": "QFE d'un aérodrome à 900 ft AMSL ; avion à 1 200 ft au-dessus de cette référence. Relief sous l'avion à 1 400 ft AMSL. Erreurs négligées : hauteur géométrique sur ce relief ?",
-      "question_en": "QFE datum aerodrome at 900 ft AMSL; aircraft 1,200 ft above that datum. Terrain underneath at 1,400 ft AMSL. Ignoring errors, geometric terrain clearance?",
+      "question": "Un avion a décollé d’un aérodrome situé à 500 ft d’altitude, altimètre calé au QFE de ce terrain. L’altimètre indique maintenant 1 700 ft à la verticale d’une colline dont le sommet est à 1 500 ft d’altitude. Sans autre erreur, la hauteur de l’avion au-dessus du sommet est de :",
+      "question_en": "An aeroplane has taken off from an aerodrome located at 500 ft, with its altimeter set to the QFE of that aerodrome. The altimeter now reads 1,700 ft directly above a hill whose top is at an altitude of 1,500 ft. With no other error, the height of the aeroplane above the top is:",
       "options": [
-        "300 ft",
         "700 ft",
-        "1 200 ft",
-        "2 100 ft"
+        "200 ft",
+        "1 700 ft",
+        "2 200 ft"
+      ],
+      "options_en": [
+        "700 ft",
+        "200 ft",
+        "1,700 ft",
+        "2,200 ft"
       ],
       "correct_answer": "700 ft",
-      "explanation": "Altitude 900+1200 = 2100 ft ; hauteur sur le relief 2100−1400 = 700 ft. Le QFE garde la référence d'aérodrome ; 1200 n'est pas une mesure directe de hauteur sur le sol survolé.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Altitude is 900+1200 = 2100 ft; terrain clearance 2100−1400 = 700 ft. QFE retains the aerodrome datum; 1200 is not a direct measurement above terrain underneath.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "Altitude de l’avion : 500 + 1 700 = 2 200 ft. Hauteur au-dessus du sommet : 2 200 − 1 500 = 700 ft. Trouver 200 ft, c’est prendre l’indication au QFE pour une altitude. Répondre 1 700 ft, c’est croire que le QFE donne la hauteur au-dessus du sol survolé, alors qu’il se rapporte à l’aérodrome de départ. Le nombre de 2 200 ft est l’altitude de l’avion, pas sa hauteur.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "Altitude of the aeroplane: 500 + 1,700 = 2,200 ft. Height above the top: 2,200 − 1,500 = 700 ft. Finding 200 ft means taking the QFE reading for an altitude. Answering 1,700 ft means believing that QFE gives the height above the ground being overflown, whereas it refers to the departure aerodrome. The figure of 2,200 ft is the altitude of the aeroplane, not its height.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "pressure",
-        "altimetry",
-        "QNH",
-        "QFE",
-        "altimeter",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "300 ft",
-        "700 ft",
-        "1,200 ft",
-        "2,100 ft"
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "500+1700-1500",
+        "value": 700,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
-      "level": 2,
-      "question": "Le QNH est correctement actualisé, mais la couche d'air au-dessus de la référence est beaucoup plus froide que le modèle. Quelle conclusion est justifiée ?",
-      "question_en": "QNH is correctly updated, but the air layer above the reference is much colder than the model. Which conclusion is justified?",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
+      "level": 3,
+      "question": "Par grand froid, un pilote veut franchir un col situé à 6 700 ft avec 1 000 ft de marge réelle. Son QNH, exact, est celui d’un aérodrome situé à 2 700 ft. L’air est 20 °C plus froid que l’atmosphère type. Avec la règle de 4 % par 10 °C, il doit lire à l’altimètre au moins environ :",
+      "question_en": "In very cold weather, a pilot wants to cross a pass located at 6,700 ft with a real margin of 1,000 ft. The QNH, which is correct, is that of an aerodrome located at 2,700 ft. The air is 20 °C colder than the standard atmosphere. Using the rule of 4% per 10 °C, the altimeter must read at least about:",
       "options": [
-        "L'altitude vraie peut être inférieure à l'indication",
-        "Le bon QNH supprime toute erreur de température",
-        "Il faut ajouter 27 ft par degré sans autre donnée",
-        "Le calage standard garantit alors la hauteur sur le relief"
+        "7 300 ft",
+        "8 300 ft",
+        "8 100 ft",
+        "7 700 ft"
       ],
-      "correct_answer": "L'altitude vraie peut être inférieure à l'indication",
-      "explanation": "Calage et température sont deux effets distincts. Des surfaces de pression plus rapprochées en air froid peuvent réduire la hauteur vraie ; 27 ft/hPa n'est pas une correction thermique.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Setting and temperature are separate effects. Closer pressure surfaces in cold air may reduce true height; 27 ft/hPa is not a temperature correction.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "options_en": [
+        "7,300 ft",
+        "8,300 ft",
+        "8,100 ft",
+        "7,700 ft"
+      ],
+      "correct_answer": "8 100 ft",
+      "explanation": "Altitude vraie voulue : 6 700 + 1 000 = 7 700 ft, soit 5 000 ft au-dessus de l’aérodrome qui donne le QNH. L’écart de 20 °C représente 8 % de ces 5 000 ft, soit 400 ft. Dans l’air froid, l’avion est plus bas que l’indication : il faut lire 7 700 + 400 = 8 100 ft. Lire 7 700 ft oublie le froid. Retrancher la correction donne 7 300 ft, un passage trop bas. Appliquer 8 % aux 7 700 ft entiers donne environ 8 300 ft.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "True altitude wanted: 6,700 + 1,000 = 7,700 ft, that is 5,000 ft above the aerodrome giving the QNH. The deviation of 20 °C represents 8% of these 5,000 ft, that is 400 ft. In cold air, the aeroplane is lower than indicated: the reading must be 7,700 + 400 = 8,100 ft. Reading 7,700 ft forgets the cold. Subtracting the correction gives 7,300 ft, a crossing that is too low. Applying 8% to the whole 7,700 ft gives about 8,300 ft.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "pressure",
-        "altimetry",
-        "QNH",
-        "QFE",
-        "altimeter",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "True altitude may be lower than indicated",
-        "Correct QNH removes every temperature error",
-        "Add 27 ft per degree without other data",
-        "Standard setting then guarantees terrain clearance"
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "AMC1 FCL.310 ; FCL.515(b), objectif 050 01 06 03 (règle des 4 %)",
+      "check": {
+        "expr": "6700+1000+0.04*20/10*(6700+1000-2700)",
+        "value": 8100,
+        "tol": 40
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C01",
-      "concept_title": "Altitude, hauteur et référence",
-      "level": 2,
-      "question": "Que signifie FL055 ?",
-      "question_en": "What does FL055 mean?",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
+      "level": 1,
+      "question": "À quelle condition le FL 065 et une altitude de 6 500 ft lue à l’altimètre désignent-ils le même niveau ?",
+      "question_en": "On what condition do FL 065 and an altitude of 6,500 ft read on the altimeter refer to the same level?",
       "options": [
-        "5 500 ft vrais au-dessus de la mer dans toute atmosphère",
-        "550 ft au QNH local",
-        "5 500 ft au-dessus du relief",
-        "5 500 ft sur la référence standard 1 013,25 hPa"
+        "l’air est à la température de l’atmosphère type",
+        "l’avion vole au-dessus de l’altitude de transition",
+        "le QFE est égal à 1 013,25 hPa",
+        "le QNH est égal à 1 013,25 hPa"
       ],
       "options_en": [
-        "5,500 ft true above sea level in every atmosphere",
-        "550 ft on local QNH",
-        "5,500 ft above terrain",
-        "5,500 ft on the 1,013.25 hPa standard reference"
+        "the air is at the temperature of the standard atmosphere",
+        "the aeroplane is flying above the transition altitude",
+        "the QFE is equal to 1,013.25 hPa",
+        "the QNH is equal to 1,013.25 hPa"
       ],
-      "correct_answer": "5 500 ft sur la référence standard 1 013,25 hPa",
-      "explanation": "Le nombre d'un niveau de vol s'exprime en centaines de pieds sur la référence standard. Il ne décrit ni une hauteur terrain ni une altitude géométrique garantie.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Flight level numbers represent hundreds of feet on the standard reference, not terrain height or guaranteed geometric altitude.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "le QNH est égal à 1 013,25 hPa",
+      "explanation": "Un niveau de vol se compte depuis la surface où la pression vaut 1 013,25 hPa, une altitude au QNH depuis le niveau de la mer. Les deux références se confondent quand la pression au niveau de la mer vaut 1 013,25 hPa. La température écarte l’altitude vraie de l’indication, mais elle agit de la même façon sur les deux lectures. L’altitude de transition fixe le calage à employer, pas la position des surfaces de pression.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "A flight level is counted from the surface where the pressure is 1,013.25 hPa, an altitude on QNH from sea level. The two references are the same when the sea-level pressure is 1,013.25 hPa. Temperature makes the true altitude differ from the reading, but it affects both readings in the same way. The transition altitude decides which setting to use, not where the pressure surfaces are.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C01",
-      "concept_title": "Altitude, hauteur et référence",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
       "level": 2,
-      "question": "Exercice sans erreurs atmosphériques : référence QFE à 650 ft AMSL et hauteur de 1 450 ft au-dessus de cette référence. Altitude AMSL ?",
-      "question_en": "Exercise ignoring atmospheric errors: QFE datum 650 ft AMSL and height 1,450 ft above it. AMSL altitude?",
+      "question": "Au parking, l’altimètre calé au QNH indique 650 ft. Le pilote affiche le QFE, puis décolle. En palier, il lit 1 450 ft. S’il affiche de nouveau le QNH, qui n’a pas changé, l’altimètre indique :",
+      "question_en": "On the apron, the altimeter set to QNH reads 650 ft. The pilot sets the QFE, then takes off. In level flight, the reading is 1,450 ft. If the pilot sets the QNH again, which has not changed, the altimeter reads:",
       "options": [
+        "800 ft",
         "1 450 ft",
         "650 ft",
-        "2 100 ft",
-        "800 ft"
+        "2 100 ft"
       ],
       "options_en": [
+        "800 ft",
         "1,450 ft",
         "650 ft",
-        "2,100 ft",
-        "800 ft"
+        "2,100 ft"
       ],
       "correct_answer": "2 100 ft",
-      "explanation": "Additionner altitude du datum et hauteur : 650+1450 = 2100 ft. Soustraire donne 800, qui ne correspond pas à la géométrie demandée.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Add datum elevation and height: 650+1450 = 2100 ft. Subtraction gives 800, which does not match the requested geometry.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "Au parking, passer du QNH au QFE fait tomber l’indication de 650 ft à 0 : entre les deux calages, l’écart est l’altitude du terrain. En vol, revenir au QNH ajoute donc ces 650 ft : 1 450 + 650 = 2 100 ft. Retrancher au lieu d’ajouter donne 800 ft. Garder 1 450 ft suppose que l’indication ne dépend pas du calage. Répondre 650 ft donne l’altitude de l’aérodrome, pas celle de l’avion.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "On the apron, going from QNH to QFE brings the reading from 650 ft down to 0: between the two settings, the difference is the elevation of the aerodrome. In flight, going back to QNH therefore adds these 650 ft: 1,450 + 650 = 2,100 ft. Subtracting instead of adding gives 800 ft. Keeping 1,450 ft assumes that the reading does not depend on the setting. Answering 650 ft gives the elevation of the aerodrome, not the altitude of the aeroplane.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "1450+650",
+        "value": 2100,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C01",
-      "concept_title": "Altitude, hauteur et référence",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
       "level": 2,
-      "question": "Un avion garde la même hauteur par rapport au datum QFE pendant que le relief s'élève. Que devient sa hauteur au-dessus du sol ?",
-      "question_en": "An aircraft maintains the same height relative to the QFE datum while terrain rises. What happens to height above ground?",
+      "question": "Un avion décolle d’un aérodrome situé à 400 ft, altimètre calé au QFE de ce terrain. Il se pose sur un autre aérodrome, situé à 1 000 ft, sans que le calage ait été changé. La pression au niveau de la mer est la même aux deux endroits. Au parking de l’arrivée, l’altimètre indique :",
+      "question_en": "An aeroplane takes off from an aerodrome located at 400 ft, with its altimeter set to the QFE of that aerodrome. It lands at another aerodrome, located at 1,000 ft, without the setting having been changed. The sea-level pressure is the same at both places. On the apron at the destination, the altimeter reads:",
       "options": [
-        "Elle devient automatiquement une altitude-pression",
-        "Elle diminue",
-        "Elle reste égale à la hauteur au QFE",
-        "Elle augmente comme le relief"
+        "600 ft",
+        "1 000 ft",
+        "0 ft",
+        "1 400 ft"
       ],
       "options_en": [
-        "It automatically becomes pressure altitude",
-        "It decreases",
-        "It remains equal to QFE height",
-        "It increases with terrain elevation"
+        "600 ft",
+        "1,000 ft",
+        "0 ft",
+        "1,400 ft"
       ],
-      "correct_answer": "Elle diminue",
-      "explanation": "Le datum ne suit pas le relief. À altitude physique constante dans cet exercice, une élévation du terrain réduit la distance verticale disponible.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "The datum does not track terrain. At constant physical altitude in this exercise, rising terrain reduces available vertical distance.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "600 ft",
+      "explanation": "Le calage est resté celui du premier terrain : l’altimètre indique toujours une hauteur au-dessus de lui. L’arrivée est 1 000 − 400 = 600 ft plus haut. L’altimètre n’indiquerait 0 ft qu’avec le QFE de l’arrivée, et 1 000 ft qu’avec le QNH. Additionner les deux altitudes donne 1 400 ft et n’a pas de sens ici. En finale, une telle erreur fait croire l’avion 600 ft trop haut.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The setting is still that of the first aerodrome: the altimeter still shows a height above it. The destination is 1,000 − 400 = 600 ft higher. The altimeter would read 0 ft only with the QFE of the destination, and 1,000 ft only with the QNH. Adding the two elevations gives 1,400 ft and makes no sense here. On final, such an error makes the aeroplane seem 600 ft too high.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "1000-400",
+        "value": 600,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C02",
-      "concept_title": "Recalage et transition",
-      "level": 2,
-      "question": "Secteur fictif : altitude de transition 5 000 ft, niveau de transition FL070. Quelle référence exprime la position pendant la traversée de la couche en montée ?",
-      "question_en": "Fictional sector: transition altitude 5,000 ft, transition level FL070. Which reference expresses position while climbing through the layer?",
+      "concept_title": "Changer de calage : le sens, puis le calcul",
+      "level": 1,
+      "question": "Un avion vole en palier, altimètre calé sur un QNH de 1 024 hPa. Le pilote affiche 1 013 hPa sans toucher aux commandes de vol. À cet instant :",
+      "question_en": "An aeroplane is in level flight, with its altimeter set to a QNH of 1,024 hPa. The pilot sets 1,013 hPa without touching the flight controls. At that moment:",
       "options": [
-        "Niveau de vol sur calage standard",
-        "Altitude au QNH jusqu'au franchissement de FL070 en montée",
-        "Hauteur au QFE de destination",
-        "Hauteur géométrique GNSS"
+        "l’indication augmente et l’avion gagne de l’altitude",
+        "l’indication diminue et l’avion reste à la même altitude",
+        "l’indication augmente et l’avion reste à la même altitude",
+        "l’indication diminue et l’avion perd de l’altitude"
       ],
       "options_en": [
-        "Flight level on standard setting",
-        "QNH altitude until passing FL070 during climb",
-        "Height on destination QFE",
-        "GNSS geometric height"
+        "the reading increases and the aeroplane gains altitude",
+        "the reading decreases and the aeroplane stays at the same altitude",
+        "the reading increases and the aeroplane stays at the same altitude",
+        "the reading decreases and the aeroplane loses altitude"
       ],
-      "correct_answer": "Niveau de vol sur calage standard",
-      "explanation": "Dans la couche de transition, SERA.8015(eb) distingue montée en niveaux de vol et descente en altitudes. Il ne faut pas utiliser le niveau de transition comme seuil de recalage en montée.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Within the transition layer, SERA.8015(eb) distinguishes flight levels while climbing and altitudes while descending. Do not use the transition level as the upward setting-change threshold.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "l’indication diminue et l’avion reste à la même altitude",
+      "explanation": "Le bouton de calage change la pression de référence, pas la trajectoire. Une référence plus faible de 11 hPa donne une indication plus petite d’environ 300 ft, alors que l’avion n’a pas bougé. Il ne montera que si le pilote cherche ensuite à retrouver l’ancien nombre. Croire que l’indication augmente, c’est inverser le sens : elle varie comme le calage.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The setting knob changes the reference pressure, not the flight path. A reference that is 11 hPa lower gives a reading about 300 ft smaller, although the aeroplane has not moved. It will climb only if the pilot then tries to get the old number back. Believing that the reading increases reverses the direction: it changes in the same way as the setting.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C02",
-      "concept_title": "Recalage et transition",
+      "concept_title": "Changer de calage : le sens, puis le calcul",
       "level": 2,
-      "question": "Secteur avec altitude de transition 4 000 ft et niveau de transition FL060. Pendant la traversée de la couche en descente, comment exprimer la position ?",
-      "question_en": "Sector with transition altitude 4,000 ft and transition level FL060. How is position expressed while descending through the layer?",
+      "question": "L’altitude de transition est de 5 000 ft, le niveau de transition est le FL 065 et le QNH est de 1 003 hPa. Avec 27 ft par hPa, l’épaisseur de la couche de transition est de :",
+      "question_en": "The transition altitude is 5,000 ft, the transition level is FL 065 and the QNH is 1,003 hPa. Using 27 ft per hPa, the thickness of the transition layer is:",
       "options": [
-        "En niveau de vol jusqu'à 4 000 ft au QNH",
-        "En hauteur par rapport au relief visible",
-        "En niveau de vol jusqu'au toucher des roues",
-        "En altitude avec le QNH applicable"
+        "1 000 ft",
+        "1 230 ft",
+        "1 770 ft",
+        "1 500 ft"
       ],
       "options_en": [
-        "As flight level until 4,000 ft on QNH",
-        "As height above visible terrain",
-        "As flight level until touchdown",
-        "As altitude using applicable QNH"
+        "1,000 ft",
+        "1,230 ft",
+        "1,770 ft",
+        "1,500 ft"
       ],
-      "correct_answer": "En altitude avec le QNH applicable",
-      "explanation": "La descente dans la couche utilise les altitudes. Le niveau de transition courant doit être connu avant de l'atteindre ; conserver le standard jusqu'à la limite basse confond les deux sens de traversée.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Descent through the layer uses altitudes. Know the current transition level before reaching it; retaining standard setting to the lower boundary confuses the two directions of crossing.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "1 230 ft",
+      "explanation": "Le FL 065 se compte depuis 1 013 hPa. Son altitude au QNH est de 6 500 − (1 013 − 1 003) × 27 = 6 230 ft. L’épaisseur est donc de 6 230 − 5 000 = 1 230 ft. Soustraire directement 5 000 de 6 500 donne 1 500 ft, mais mélange un niveau et une altitude. Corriger dans le mauvais sens donne 1 770 ft. La valeur de 1 000 ft est l’épaisseur minimale, pas celle de ce jour.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "FL 065 is counted from 1,013 hPa. Its altitude on QNH is 6,500 − (1,013 − 1,003) × 27 = 6,230 ft. The thickness is therefore 6,230 − 5,000 = 1,230 ft. Subtracting 5,000 directly from 6,500 gives 1,500 ft, but mixes a level and an altitude. Correcting the wrong way gives 1,770 ft. The value of 1,000 ft is the minimum thickness, not that of this day.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP France, ENR 1.7",
+      "check": {
+        "expr": "6500-(1013-1003)*27-5000",
+        "value": 1230,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C02",
-      "concept_title": "Recalage et transition",
+      "concept_title": "Changer de calage : le sens, puis le calcul",
       "level": 2,
-      "question": "Pression statique inchangée : 3 200 ft au calage 1020 hPa. Recalage à 1008 hPa avec 27 ft/hPa. Nouvelle indication ?",
-      "question_en": "Unchanged static pressure: 3,200 ft at 1020 hPa. Reset to 1008 hPa using 27 ft/hPa. New reading?",
+      "question": "En descente vers sa destination, un avion passe 3 200 ft à l’altimètre, calé sur le QNH de départ, 1 020 hPa. L’ATIS de la destination donne un QNH de 1 008 hPa. Avec 27 ft par hPa, que lit le pilote aussitôt après avoir affiché ce QNH ?",
+      "question_en": "Descending towards its destination, an aeroplane passes 3,200 ft on the altimeter, set to the departure QNH, 1,020 hPa. The destination ATIS gives a QNH of 1,008 hPa. Using 27 ft per hPa, what does the pilot read immediately after setting this QNH?",
       "options": [
-        "3 188 ft",
-        "2 930 ft",
+        "3 011 ft",
+        "3 524 ft",
         "2 876 ft",
-        "3 524 ft"
+        "3 200 ft"
       ],
       "options_en": [
-        "3,188 ft",
-        "2,930 ft",
+        "3,011 ft",
+        "3,524 ft",
         "2,876 ft",
-        "3,524 ft"
+        "3,200 ft"
       ],
       "correct_answer": "2 876 ft",
-      "explanation": "Variation −12 hPa, donc −324 ft : 3200−324 = 2876. 3524 inverse le signe ; 3188 retire seulement 12 ft ; 2930 utilise dix hPa.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Change −12 hPa, hence −324 ft: 3200−324 = 2876. 3524 reverses the sign; 3188 subtracts only 12 ft; 2930 uses ten hPa.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "Le calage diminue de 12 hPa, l’indication aussi : 3 200 − 12 × 27 = 2 876 ft. L’avion n’a pas bougé, mais il était déjà 324 ft plus bas que le pilote ne le croyait. Ajouter la correction donne 3 524 ft. Répondre 3 200 ft confond l’altitude de l’avion, inchangée, et la lecture. S’arrêter à 1 013 hPa au lieu d’aller jusqu’au QNH donne 3 011 ft.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The setting decreases by 12 hPa, and so does the reading: 3,200 − 12 × 27 = 2,876 ft. The aeroplane has not moved, but it was already 324 ft lower than the pilot believed. Adding the correction gives 3,524 ft. Answering 3,200 ft confuses the altitude of the aeroplane, which is unchanged, with the reading. Stopping at 1,013 hPa instead of going down to the QNH gives 3,011 ft.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "3200+(1008-1020)*27",
+        "value": 2876,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
-      "level": 2,
-      "question": "Dossier fictif joint : 3 100 ft lus avec 1022 hPa, QNH actuel 1010 hPa ; 27 ft/hPa. Assimiler l'altitude au QNH à l'altitude vraie, autres erreurs négligées. Obstacle 2 300 ft AMSL, marge exigée par l'exercice 500 ft. Conclusion ?\n\n![Données du dossier altimétrique](/illustrations/quiz-ppl-met-002-clearance.svg)",
-      "question_en": "Attached fictional case: 3,100 ft read at 1022 hPa, current QNH 1010 hPa; 27 ft/hPa. Treat QNH altitude as true altitude, ignoring other errors. Obstacle 2,300 ft AMSL, exercise requires 500 ft clearance. Conclusion?\n\n![Altimetry case inputs](/illustrations/en/quiz-ppl-met-002-clearance.svg)",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
+      "level": 3,
+      "question": "L’annexe donne l’indication de l’altimètre, le calage affiché, le QNH actuel, l’altitude d’un obstacle et la marge exigée pour le franchir. De quelle hauteur l’avion dispose-t-il au-dessus de l’obstacle, et que vaut-elle par rapport à cette marge ?\n\n![Annexe : indication de l’altimètre, calages, obstacle et marge exigée](/illustrations/quiz-ppl-met-002-clearance.svg)",
+      "question_en": "The appendix gives the altimeter reading, the setting used, the current QNH, the altitude of an obstacle and the clearance required to cross it. What height does the aeroplane have above the obstacle, and how does it compare with this requirement?\n\n![Appendix: altimeter reading, settings, obstacle and required clearance](/illustrations/en/quiz-ppl-met-002-clearance.svg)",
       "options": [
-        "476 ft disponibles, marge de 24 ft",
+        "1 124 ft disponibles, marge de 624 ft",
         "476 ft disponibles, déficit de 24 ft",
-        "800 ft disponibles, marge de 300 ft",
-        "1 124 ft disponibles, marge de 624 ft"
+        "324 ft disponibles, déficit de 176 ft",
+        "800 ft disponibles, marge de 300 ft"
       ],
       "options_en": [
-        "476 ft available, 24 ft surplus",
+        "1,124 ft available, 624 ft to spare",
         "476 ft available, 24 ft shortfall",
-        "800 ft available, 300 ft surplus",
-        "1,124 ft available, 624 ft surplus"
+        "324 ft available, 176 ft shortfall",
+        "800 ft available, 300 ft to spare"
       ],
       "correct_answer": "476 ft disponibles, déficit de 24 ft",
-      "explanation": "Recalage : 3100−12×27 = 2776 ft. Au-dessus de l'obstacle : 2776−2300 = 476 ft, soit 24 ft sous le critère. 800 ignore le calage, 1124 inverse sa correction. 500 ft est une consigne fictive de ce cas, pas une règle universelle de survol.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Resetting: 3100−12×27 = 2776 ft. Above the obstacle: 2776−2300 = 476 ft, 24 ft below the criterion. 800 ignores setting; 1124 reverses the correction. 500 ft is this fictional exercise criterion, not a universal overflight rule.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "Le calage affiché dépasse le QNH de 1 022 − 1 010 = 12 hPa : l’altimètre indique 12 × 27 = 324 ft de trop. L’avion est à 3 100 − 324 = 2 776 ft, soit 476 ft au-dessus de l’obstacle, quand il en faut 500 : il manque 24 ft. Se fier à l’indication donne 800 ft. Ajouter la correction au lieu de la retrancher donne 1 124 ft. Le nombre de 324 ft est l’erreur de l’altimètre, pas la hauteur de passage.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The setting used exceeds the QNH by 1,022 − 1,010 = 12 hPa: the altimeter reads 12 × 27 = 324 ft too much. The aeroplane is at 3,100 − 324 = 2,776 ft, that is 476 ft above the obstacle, when 500 are needed: 24 ft are missing. Relying on the reading gives 800 ft. Adding the correction instead of subtracting it gives 1,124 ft. The figure of 324 ft is the altimeter error, not the crossing height.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "3100-(1022-1010)*27-2300",
+        "value": 476,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
       "level": 2,
-      "question": "Sans changer de position, 2 600 ft au calage 1000 hPa sont recalés au QNH 1012 hPa. Approximation 27 ft/hPa. Quelle indication au QNH ?",
-      "question_en": "Without changing position, 2,600 ft at 1000 hPa is reset to QNH 1012 hPa. Approximation 27 ft/hPa. What QNH reading results?",
+      "question": "En croisière, un pilote garde 2 600 ft à l’altimètre, calé sur le QNH de départ, 1 000 hPa. Il passe à la verticale d’un aérodrome situé à 300 ft, dont le QNH est de 1 012 hPa. La température est celle de l’atmosphère type. Avec 27 ft par hPa, l’altitude de l’avion est alors de :",
+      "question_en": "In cruise, a pilot keeps 2,600 ft on the altimeter, set to the departure QNH, 1,000 hPa. The aeroplane passes overhead an aerodrome located at 300 ft, whose QNH is 1,012 hPa. The temperature is that of the standard atmosphere. Using 27 ft per hPa, the altitude of the aeroplane is then:",
       "options": [
-        "2 924 ft",
+        "2 624 ft",
         "2 276 ft",
-        "2 612 ft",
-        "2 870 ft"
+        "2 924 ft",
+        "2 600 ft"
       ],
       "options_en": [
-        "2,924 ft",
+        "2,624 ft",
         "2,276 ft",
-        "2,612 ft",
-        "2,870 ft"
+        "2,924 ft",
+        "2,600 ft"
       ],
       "correct_answer": "2 924 ft",
-      "explanation": "Le nouveau calage est plus élevé de 12 hPa : ajouter 324 ft. L'indication précédente sous-estimait la lecture au QNH actuel ; ce cas est l'inverse d'un calage retenu trop élevé.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "The new setting is 12 hPa higher: add 324 ft. The previous indication understated the current-QNH reading; this is the reverse of retaining an excessively high setting.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "explanation": "La pression a augmenté le long de la route : le calage de 1 000 hPa est devenu trop faible de 12 hPa. L’altimètre indique donc 12 × 27 = 324 ft de moins que l’altitude : 2 600 + 324 = 2 924 ft. Retrancher donne 2 276 ft, le cas d’une pression en baisse. Garder 2 600 ft oublie que le QNH a changé. Le nombre de 2 624 ft est la hauteur au-dessus de l’aérodrome, pas l’altitude.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The pressure has increased along the route: the 1,000 hPa setting has become 12 hPa too low. The altimeter therefore reads 12 × 27 = 324 ft less than the altitude: 2,600 + 324 = 2,924 ft. Subtracting gives 2,276 ft, the case of a falling pressure. Keeping 2,600 ft forgets that the QNH has changed. The figure of 2,624 ft is the height above the aerodrome, not the altitude.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "2600+(1012-1000)*27",
+        "value": 2924,
+        "tol": 1
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
       "level": 2,
-      "question": "Au sol : point connu à 700 ft, QNH actuel 997 hPa ; réglage 1007 hPa, indication 970 ft. Avec 27 ft/hPa, quel contrôle est pertinent ?",
-      "question_en": "On ground: known point 700 ft, current QNH 997 hPa; setting 1007 hPa, reading 970 ft. Using 27 ft/hPa, which check is relevant?",
+      "question": "Un avion franchit une crête balayée par un vent fort. Son altimètre, calé sur le QNH exact, indique 4 000 ft. En accélérant sur la crête, l’air y a perdu 8 hPa de pression statique. Avec 28 ft par hPa, l’avion vole en réalité à environ :",
+      "question_en": "An aeroplane crosses a ridge swept by a strong wind. Its altimeter, set to the correct QNH, reads 4,000 ft. By accelerating over the ridge, the air there has lost 8 hPa of static pressure. Using 28 ft per hPa, the aeroplane is actually flying at about:",
       "options": [
-        "Régler 1017 pour ramener l'indication à 700 ft",
-        "Conclure directement à une panne de capsule",
-        "Conserver 1007 car l'écart est une tolérance démontrée",
-        "Régler 997 puis vérifier une indication proche de 700 ft"
+        "4 000 ft",
+        "4 220 ft",
+        "3 990 ft",
+        "3 780 ft"
       ],
       "options_en": [
-        "Set 1017 to obtain a 700 ft reading",
-        "Immediately conclude capsule failure",
-        "Retain 1007 because the discrepancy is a proven tolerance",
-        "Set 997 then check for a reading near 700 ft"
+        "4,000 ft",
+        "4,220 ft",
+        "3,990 ft",
+        "3,780 ft"
       ],
-      "correct_answer": "Régler 997 puis vérifier une indication proche de 700 ft",
-      "explanation": "Réduire de 10 hPa retire environ 270 ft : 970−270 = 700. Vérifier ensuite la tolérance applicable. L'écart seul ne prouve ni une panne ni une tolérance acceptable.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "Reducing by 10 hPa removes about 270 ft: 970−270 = 700. Then check the applicable tolerance. The discrepancy alone proves neither failure nor acceptable tolerance.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "3 780 ft",
+      "explanation": "L’altimètre prend toute baisse de pression pour de l’altitude. Avec 8 hPa de moins, il indique 8 × 28 = 224 ft de trop : l’avion est vers 4 000 − 224 = 3 776 ft. Ajouter cette erreur donne environ 4 220 ft. Répondre 4 000 ft, c’est croire qu’un QNH exact protège, alors qu’il ignore la baisse locale due au vent. Compter 1 ft par hPa donne 3 992 ft. Sur une crête ventée, on prend donc une marge plus grande.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "The altimeter takes any fall in pressure for altitude. With 8 hPa less, it reads 8 × 28 = 224 ft too much: the aeroplane is near 4,000 − 224 = 3,776 ft. Adding this error gives about 4,220 ft. Answering 4,000 ft means believing that a correct QNH protects the pilot, whereas it ignores the local fall caused by the wind. Counting 1 ft per hPa gives 3,992 ft. Over a windy ridge, a larger margin is therefore taken.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 FCL.210 ; FCL.215, programme de météorologie : altimétrie et relief",
+      "check": {
+        "expr": "4000-8*28",
+        "value": 3780,
+        "tol": 6
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_002_C03",
-      "concept_title": "Erreurs et marges sur le relief",
-      "level": 2,
-      "question": "L'altitude GNSS diffère de l'altimètre barométrique correctement calé. Quelle première analyse est justifiée ?",
-      "question_en": "GNSS altitude differs from a correctly set barometric altimeter. Which initial analysis is justified?",
+      "concept_title": "Où est vraiment l’avion ? Pression, température, relief",
+      "level": 3,
+      "question": "Un avion vole vers un col situé à 6 200 ft. L’altimètre, resté calé sur 1 016 hPa, indique 7 500 ft. L’aérodrome le plus proche, situé à 1 230 ft, donne un QNH de 1 006 hPa. L’air est 20 °C plus froid que l’atmosphère type. Avec 27 ft par hPa et 4 % par 10 °C, l’avion passera le col à une hauteur d’environ :",
+      "question_en": "An aeroplane is flying towards a pass located at 6,200 ft. The altimeter, still set to 1,016 hPa, reads 7,500 ft. The nearest aerodrome, located at 1,230 ft, gives a QNH of 1,006 hPa. The air is 20 °C colder than the standard atmosphere. Using 27 ft per hPa and 4% per 10 °C, the aeroplane will cross the pass at a height of about:",
       "options": [
-        "Déclarer systématiquement le GNSS erroné",
-        "Faire la moyenne et l'utiliser comme altitude autorisée",
-        "Comparer les références et les erreurs possibles avant de conclure",
-        "Recaler automatiquement l'altimètre sur la valeur GNSS"
+        "1 030 ft",
+        "550 ft",
+        "800 ft",
+        "450 ft"
       ],
       "options_en": [
-        "Always declare GNSS incorrect",
-        "Average them and use that as an authorised altitude",
-        "Compare references and possible errors before concluding",
-        "Automatically reset the altimeter to match GNSS"
+        "1,030 ft",
+        "550 ft",
+        "800 ft",
+        "450 ft"
       ],
-      "correct_answer": "Comparer les références et les erreurs possibles avant de conclure",
-      "explanation": "Les deux systèmes ne mesurent pas la même grandeur de la même manière. Une différence n'identifie pas à elle seule le système défaillant ; une moyenne ne crée ni référence réglementaire ni clairance.\n\n![Recalage / Setting change](/illustrations/lapl-met-002.svg)",
-      "explanation_en": "The systems do not measure the same quantity in the same way. A difference alone does not identify a failed system; averaging creates neither a regulatory reference nor a clearance.\n\n![Recalage / Setting change](/illustrations/en/lapl-met-002.svg)",
+      "correct_answer": "550 ft",
+      "explanation": "Recaler de 1 016 à 1 006 hPa : 7 500 − 10 × 27 = 7 230 ft, soit 6 000 ft au-dessus de l’aérodrome. Le froid retire 8 % de cette couche, 480 ft : l’altitude vraie est de 6 750 ft et l’avion passe à 550 ft au-dessus du col. Oublier le froid donne 1 030 ft. Oublier le QNH donne environ 800 ft. Appliquer 8 % à toute l’altitude, et non à la hauteur au-dessus de l’aérodrome, donne environ 450 ft.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "Reset from 1,016 to 1,006 hPa: 7,500 − 10 × 27 = 7,230 ft, that is 6,000 ft above the aerodrome. The cold removes 8% of this layer, 480 ft: the true altitude is 6,750 ft and the aeroplane passes 550 ft above the pass. Forgetting the cold gives 1,030 ft. Forgetting the QNH gives about 800 ft. Applying 8% to the whole altitude, and not to the height above the aerodrome, gives about 450 ft.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 FCL.310 ; FCL.515(b), objectif 050 01 06 03 (altitude vraie et marge sur le relief)",
+      "check": {
+        "expr": "(7500-10*27)-0.04*20/10*((7500-10*27)-1230)-6200",
+        "value": 550,
+        "tol": 5
+      },
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_002_C01",
+      "concept_title": "Hauteur, altitude, niveau : à chaque calage sa référence",
+      "level": 1,
+      "question": "Le QNH donné par un aérodrome est :",
+      "question_en": "The QNH given by an aerodrome is:",
+      "options": [
+        "la pression au niveau de la mer, mesurée par la station côtière la plus proche",
+        "la pression à l’aérodrome, telle qu’elle est mesurée à l’altitude de la piste",
+        "la pression au niveau de la mer, fixée à une valeur commune à tous les aérodromes",
+        "la pression à l’aérodrome, ramenée au niveau de la mer selon l’atmosphère type"
+      ],
+      "options_en": [
+        "the pressure at sea level, measured by the nearest coastal station",
+        "the pressure at the aerodrome, as measured at the elevation of the runway",
+        "the pressure at sea level, set to a value common to all aerodromes",
+        "the pressure at the aerodrome, reduced to sea level using the standard atmosphere"
+      ],
+      "correct_answer": "la pression à l’aérodrome, ramenée au niveau de la mer selon l’atmosphère type",
+      "explanation": "Le QNH part de la pression mesurée à l’aérodrome ; un calcul fondé sur l’atmosphère type la ramène au niveau de la mer. Avec ce calage, l’altimètre indique au sol l’altitude du terrain. La pression à l’altitude de la piste, sans correction, est le QFE ; la valeur commune à tous est le calage standard, 1 013,25 hPa.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "QNH starts from the pressure measured at the aerodrome; a calculation based on the standard atmosphere brings it down to sea level. With this setting, the altimeter on the ground shows the aerodrome elevation. The pressure at the elevation of the runway, uncorrected, is QFE; the value common to all is the standard setting, 1,013.25 hPa.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.09",
       "source_references": [
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.caa.co.uk/publication/download/16110",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_3.html",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_002_C02",
+      "concept_title": "Changer de calage : le sens, puis le calcul",
+      "level": 1,
+      "question": "Au-dessus de l’altitude de transition, tous les avions en croisière affichent 1 013,25 hPa. Pourquoi ?",
+      "question_en": "Above the transition altitude, all aircraft in the cruise set 1,013.25 hPa. Why?",
+      "options": [
+        "Pour que l’espacement entre deux niveaux soit conservé, quel que soit le QNH du lieu",
+        "Pour que l’altimètre donne la hauteur réelle au-dessus du relief, quel que soit le lieu",
+        "Pour que l’altimètre donne l’altitude vraie, même quand le QNH change en route",
+        "Pour que l’indication reste exacte, quelle que soit la température de l’air traversé"
+      ],
+      "options_en": [
+        "So that the spacing between two levels is kept, whatever the local QNH",
+        "So that the altimeter gives the actual height above the terrain, whatever the place",
+        "So that the altimeter gives the true altitude, even when QNH changes en route",
+        "So that the indication stays exact, whatever the temperature of the air"
+      ],
+      "correct_answer": "Pour que l’espacement entre deux niveaux soit conservé, quel que soit le QNH du lieu",
+      "explanation": "Avec un même calage, tous les altimètres comptent à partir de la même surface de pression : deux avions à deux niveaux différents gardent leur espacement, même si le QNH change d’une région à l’autre. En revanche, un niveau de vol n’indique ni la hauteur au-dessus du relief ni l’altitude vraie : celles-ci varient avec le QNH et la température du jour.\n\n![Deux altimètres du même avion. À gauche, calage 1005 hPa, 1 500 ft. À droite, calage 1015 hPa, 1 770 ft. Entre les deux, l’avion n’a pas bougé : 10 hPa de plus à 27 ft par hPa donnent 270 ft de plus.](/illustrations/lapl-met-002.svg)",
+      "explanation_en": "With the same setting, all altimeters count from the same pressure surface: two aircraft at two different levels keep their spacing, even if QNH changes from one region to the next. On the other hand, a flight level shows neither the height above the terrain nor the true altitude: these vary with the QNH and temperature of the day.\n\n![Two altimeters of the same aircraft. On the left, setting 1005 hPa, 1,500 ft. On the right, setting 1015 hPa, 1,770 ft. In between, the aircraft has not moved: 10 hPa more at 27 ft per hPa give 270 ft more.](/illustrations/en/lapl-met-002.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.09",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     }
   ]
 }

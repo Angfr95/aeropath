@@ -1,0 +1,746 @@
+{
+  "metadata": {
+    "module_id": "LAPL_NAV_012",
+    "program": "LAPL",
+    "subject": "Navigation",
+    "chapter_title": "Magnétisme, compas et conversions de cap",
+    "chapter_title_en": "Magnetism, compass and heading conversions",
+    "learning_objective": "Expliquer ce qui oriente et ce qui trompe un compas, mettre à jour une déclinaison et convertir un cap vrai en cap compas, dans les deux sens.",
+    "learning_objective_en": "Explain what aligns and what misleads a compass, update a variation and convert a true heading into a compass heading, in both directions.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "navigation"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-nav-012.svg",
+      "alt": "Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.",
+      "alt_en": "Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.",
+      "title": "Le champ terrestre plonge vers les pôles",
+      "title_en": "The Earth’s field dips towards the poles",
+      "subtitle": "La composante horizontale H oriente le compas ; elle s’annule aux pôles magnétiques.",
+      "subtitle_en": "The horizontal component H aligns the compass; it vanishes at the magnetic poles."
+    },
+    "exam_subject": "navigation",
+    "coverage_status": "partial",
+    "teaching_order": 3,
+    "derived_from": "PPL_NAV_011",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_NAV_012_C01",
+      "title": "Le champ magnétique terrestre",
+      "title_en": "The Earth’s magnetic field",
+      "content": "![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)\n\nLe compas donne le cap sans aucune source d’énergie : c’est la référence de secours de l’avion. Sa qualité dépend du champ terrestre, qui n’est pas le même partout.\n\n### Un aimant à l’échelle de la planète\n\nLa Terre se comporte comme un gros aimant. Ses **pôles magnétiques** ne coïncident pas avec les pôles géographiques et se déplacent lentement, de quelques dizaines de kilomètres par an pour celui du nord.\n\n### Deux composantes\n\nEn un lieu donné, le champ total (F) est oblique. On le décompose en deux parties :\n\n- **composante horizontale (H)** : elle oriente l’aiguille vers le nord magnétique ;\n- **composante verticale (Z)** : elle tire une extrémité de l’aiguille vers le sol.\n\nL’**inclinaison** (I, dip) est l’angle entre le champ terrestre et le plan horizontal.\n\n**H = F × cos I** et **Z = F × sin I**\n\n| Lieu | Inclinaison | Composante H | Composante Z |\n|---|---|---|---|\n| équateur magnétique | 0° | maximale | nulle |\n| France | environ 60° à 65° | la moitié du champ ou un peu moins | forte |\n| pôle magnétique | 90° | nulle | maximale |\n\nExemple : pour une inclinaison de 45°, H = F × 0,71. La composante horizontale représente 71 % du champ total, comme la composante verticale. Le calcul passe par le cosinus : une simple proportion d’angle donnerait 50 %.\n\n### Conséquences pour le compas\n\n- Vers les pôles, H diminue. L’aiguille revient mollement vers le nord et la moindre perturbation la dévie. Près d’un pôle magnétique, le compas est inutilisable.\n- La composante Z est à l’origine des erreurs de virage et d’accélération, étudiées avec les instruments de bord. Lire le compas en ligne droite, en palier et à vitesse constante.\n\nPiège fréquent : confondre trois mots proches. L’inclinaison se mesure dans un plan vertical. La déclinaison et la déviation se mesurent dans le plan horizontal, entre deux nords.\n\n**À retenir**\n\n- H oriente le compas : maximale à l’équateur magnétique, nulle aux pôles magnétiques.\n- Inclinaison : 0° à l’équateur magnétique, 90° aux pôles magnétiques.\n- H = F × cos I.",
+      "content_en": "![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)\n\nThe compass gives the heading without any source of energy: it is the standby reference of the aeroplane. Its quality depends on the Earth’s field, which is not the same everywhere.\n\n### A magnet the size of the planet\n\nThe Earth behaves like a large magnet. Its **magnetic poles** do not coincide with the geographic poles and move slowly, by a few tens of kilometres per year for the northern one.\n\n### Two components\n\nAt a given place, the total field (F) is slanted. It is resolved into two parts:\n\n- **horizontal component (H)**: it turns the needle towards magnetic north;\n- **vertical component (Z)**: it pulls one end of the needle towards the ground.\n\n**Dip** (I, also called inclination) is the angle between the Earth’s field and the horizontal plane.\n\n**H = F × cos I** and **Z = F × sin I**\n\n| Place | Dip | H component | Z component |\n|---|---|---|---|\n| magnetic equator | 0° | maximum | zero |\n| France | about 60° to 65° | half the field or a little less | strong |\n| magnetic pole | 90° | zero | maximum |\n\nExample: for a dip of 45°, H = F × 0.71. The horizontal component is 71% of the total field, the same as the vertical component. The calculation uses the cosine: a simple proportion of the angle would give 50%.\n\n### Consequences for the compass\n\n- Towards the poles, H decreases. The needle returns weakly towards north and the slightest disturbance deflects it. Near a magnetic pole, the compass is unusable.\n- The Z component causes the turning and acceleration errors, studied with the flight instruments. Read the compass in straight and level flight at constant speed.\n\nCommon trap: confusing three similar words. Dip is measured in a vertical plane. Variation and deviation are measured in the horizontal plane, between two norths.\n\n**Key points**\n\n- H aligns the compass: maximum at the magnetic equator, zero at the magnetic poles.\n- Dip: 0° at the magnetic equator, 90° at the magnetic poles.\n- H = F × cos I.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.05"
+      ],
+      "learning_objective": "Le champ magnétique terrestre",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C02",
+      "title": "La déclinaison magnétique et sa mise à jour",
+      "title_en": "Magnetic variation and how to update it",
+      "content": "La carte est construite sur le nord vrai. La déclinaison permet de la relier au compas.\n\nLa **déclinaison magnétique** (Dm, variation) est l’angle compté du nord vrai vers le nord magnétique. Elle est **Est (positive)** quand le nord magnétique est à droite du nord vrai, **Ouest (négative)** quand il est à gauche. Elle dépend du lieu et de la date. Elle ne dépend ni de l’avion ni de son cap.\n\n### Isogones et agone\n\n- **Isogone** : ligne qui relie les points de même déclinaison.\n- **Agone** : isogone de valeur 0°. Le nord vrai et le nord magnétique y sont confondus.\n\nSur la carte française au 1/500 000, les isogones figurent dans un encart, avec leur date et la variation annuelle. En France métropolitaine, fin 2026, la déclinaison va d’environ 0° à la pointe de la Bretagne à environ 3,5° E en Alsace et en Corse. La variation annuelle y est proche de 10′ vers l’est.\n\nPour une étape qui traverse plusieurs isogones, prendre la déclinaison du milieu de l’étape, c’est-à-dire la moyenne.\n\nExemple : Rv 064°, déclinaison nulle au départ et de 2° E à l’arrivée. Moyenne : 1° E. Rm = Rv − Dm = 64 − 1 = 063°.\n\n### La variation annuelle\n\nLes pôles magnétiques se déplacent, donc la déclinaison change chaque année. La carte donne une date de référence et une variation annuelle en minutes d’arc, vers l’est (E) ou vers l’ouest (W).\n\nMéthode : travailler en minutes, avec les signes.\n\nExemple : 2° W au 1er janvier 2015, variation annuelle de 8′ E. Au 1er janvier 2025, 10 ans se sont écoulés :\n\n- départ : 2° W, soit −120′ ;\n- variation : 10 × 8 = +80′ ;\n- résultat : −120 + 80 = −40′, donc 0°40′ W.\n\nUne variation vers l’est réduit une déclinaison Ouest et augmente une déclinaison Est. Pour la même raison, le numéro d’une piste change parfois alors que la piste n’a pas bougé : il indique son orientation magnétique.\n\n**À retenir**\n\n- Est : positive, nord magnétique à droite. Ouest : négative, à gauche.\n- Isogone : même déclinaison. Agone : déclinaison nulle.\n- Mise à jour : nombre d’années × variation annuelle, ajouté avec son signe.",
+      "content_en": "The chart is built on true north. Variation makes it possible to link it to the compass.\n\n**Magnetic variation** (Dm in French) is the angle counted from true north to magnetic north. It is **East (positive)** when magnetic north is to the right of true north, **West (negative)** when it is to the left. It depends on the place and on the date. It depends neither on the aeroplane nor on its heading.\n\n### Isogonals and agonic line\n\n- **Isogonal**: line joining points of equal variation.\n- **Agonic line**: isogonal of value 0°. True north and magnetic north coincide there.\n\nOn the French 1:500,000 chart, the isogonals appear in an inset, with their date and the annual change. In metropolitan France, at the end of 2026, variation goes from about 0° at the western tip of Brittany to about 3.5° E in Alsace and in Corsica. The annual change in France is close to 10′ towards the east.\n\nFor a leg that crosses several isogonals, use the variation at the middle of the leg, that is, the average.\n\nExample: Rv 064°, no variation at departure and 2° E at arrival. Average: 1° E. Rm = Rv − Dm = 64 − 1 = 063°.\n\n### Annual change\n\nThe magnetic poles move, so variation changes every year. The chart gives a reference date and an annual change in minutes of arc, towards the east (E) or the west (W).\n\nMethod: work in minutes, with the signs.\n\nExample: 2° W on 1 January 2015, annual change 8′ E. On 1 January 2025, 10 years have passed:\n\n- start: 2° W, or −120′;\n- change: 10 × 8 = +80′;\n- result: −120 + 80 = −40′, so 0°40′ W.\n\nA change towards the east reduces West variation and increases East variation. For the same reason, the number of a runway sometimes changes although the runway has not moved: it shows its magnetic orientation.\n\n**Key points**\n\n- East: positive, magnetic north to the right. West: negative, to the left.\n- Isogonal: same variation. Agonic line: zero variation.\n- Updating: number of years × annual change, added with its sign.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.03"
+      ],
+      "learning_objective": "La déclinaison magnétique et sa mise à jour",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C03",
+      "title": "La déviation et le magnétisme de l’avion",
+      "title_en": "Deviation and the magnetism of the aeroplane",
+      "content": "Un téléphone posé contre le compas fausse le cap sans qu’aucune alarme ne le signale.\n\nLa **déviation** (d) est l’angle compté du nord magnétique vers le nord compas. Elle vient du champ magnétique de l’avion lui-même. Comme la déclinaison, elle est positive à l’Est et négative à l’Ouest.\n\n### D’où vient ce champ ?\n\n- **Fer dur** : pièces en acier aimantées de façon permanente, dès la construction ou après un foudroiement.\n- **Fer doux** : pièces qui s’aimantent temporairement sous l’influence du champ terrestre. Ce magnétisme **induit** change avec le cap de l’avion et avec le lieu.\n- **Courants électriques** : radios, éclairage, réchauffage. Leur effet dépend des équipements en marche.\n- **Objets** : casque, téléphone, tablette, lampe, tournevis.\n\nQuand l’avion tourne, son champ tourne avec lui, mais pas le champ terrestre. **La déviation change donc avec le cap** : aucune correction ne vaut pour tous les caps.\n\n### La régulation du compas\n\nL’avion est placé sur une aire éloignée de tout métal et orienté à plusieurs caps connus. De petits aimants réglables réduisent la déviation : c’est la **compensation**. Les écarts restants sont inscrits dans le **tableau de déviation**, affiché près du compas :\n\n| Cap magnétique voulu | 000° | 030° | 060° | 090° |\n|---|---|---|---|---|\n| Cap compas à tenir | 002° | 031° | 059° | 088° |\n\nLecture : pour suivre le Cm 090°, tenir le Cc 088°. La déviation y vaut 90 − 88 = +2, soit 2° E. Au Cm 000°, elle vaut 0 − 2 = −2, soit 2° W. Entre deux colonnes, prendre une valeur intermédiaire.\n\nLa régulation est à refaire quand le magnétisme de l’avion a pu changer : équipement ajouté ou déplacé près du compas, moteur remplacé, foudroiement, écart constaté. La déclinaison n’y joue aucun rôle.\n\n### Précautions\n\n- Avant le vol, ne rien laisser près du compas.\n- Une fois aligné sur la piste, comparer le compas au QFU, qui est magnétique.\n- Si le compas s’écarte soudain, chercher un objet et l’éloigner. Attendre que le compas se stabilise, puis contrôler le conservateur de cap, qui a pu être recalé sur une valeur fausse.\n\n**À retenir**\n\n- Déclinaison : due au lieu. Déviation : due à l’avion, et différente à chaque cap.\n- Fer dur : permanent. Fer doux : induit par le champ terrestre.\n- Le tableau de déviation donne le cap compas à tenir.",
+      "content_en": "A telephone placed against the compass falsifies the heading without any alarm to report it.\n\n**Deviation** (d) is the angle counted from magnetic north to compass north. It comes from the magnetic field of the aeroplane itself. Like variation, it is positive to the East and negative to the West.\n\n### Where does this field come from?\n\n- **Hard iron**: steel parts magnetised permanently, from manufacture or after a lightning strike.\n- **Soft iron**: parts that become magnetised temporarily under the influence of the Earth’s field. This **induced** magnetism changes with the heading of the aeroplane and with the place.\n- **Electric currents**: radios, lighting, heating. Their effect depends on the equipment in operation.\n- **Objects**: headset, telephone, tablet, torch, screwdriver.\n\nWhen the aeroplane turns, its field turns with it, but the Earth’s field does not. **Deviation therefore changes with heading**: no single correction is valid on all headings.\n\n### Swinging the compass\n\nThe aeroplane is placed on an area away from any metal and pointed in turn to several known headings. Small adjustable magnets reduce the deviation: this is **compensation**. The remaining differences are written on the **deviation card**, displayed near the compass:\n\n| Magnetic heading wanted | 000° | 030° | 060° | 090° |\n|---|---|---|---|---|\n| Compass heading to hold | 002° | 031° | 059° | 088° |\n\nReading: to follow Cm 090°, hold Cc 088°. The deviation there is 90 − 88 = +2, or 2° E. On Cm 000°, it is 0 − 2 = −2, or 2° W. Between two columns, use an intermediate value.\n\nThe compass must be swung again when the magnetism of the aeroplane may have changed: equipment added or moved near the compass, engine replaced, lightning strike, discrepancy observed. Variation plays no part in this.\n\n### Precautions\n\n- Before flight, leave nothing near the compass.\n- Once lined up on the runway, compare the compass with the QFU, which is magnetic.\n- If the compass suddenly deviates, look for an object and move it away. Wait for the compass to settle, then check the heading indicator, which may have been reset to a wrong value.\n\n**Key points**\n\n- Variation: due to the place. Deviation: due to the aeroplane, and different on each heading.\n- Hard iron: permanent. Soft iron: induced by the Earth’s field.\n- The deviation card gives the compass heading to hold.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.05",
+        "NAV.03"
+      ],
+      "learning_objective": "La déviation et le magnétisme de l’avion",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C04",
+      "title": "Enchaîner les conversions de cap",
+      "title_en": "Chaining heading conversions",
+      "content": "En vol, ces calculs se font de tête. Une seule relation suffit, si les signes sont respectés.\n\n### La relation à retenir\n\n**Cv = Cm + Dm** et **Cm = Cc + d**, donc **Cv = Cc + d + Dm**. Est : positif. Ouest : négatif.\n\n| Passage | Calcul |\n|---|---|\n| du cap vrai au cap magnétique | Cm = Cv − Dm |\n| du cap magnétique au cap compas | Cc = Cm − d |\n| du cap compas au cap magnétique | Cm = Cc + d |\n| du cap magnétique au cap vrai | Cv = Cm + Dm |\n\n### Deux exemples\n\nVers le compas : Cv 310°, Dm 12° W, déviation 3° E.\n\n- Cm = 310 − (−12) = 322°\n- Cc = 322 − 3 = 319°\n\nVers la carte : Cc 196°, déviation 2° W, Dm 3° E.\n\n- Cm = 196 − 2 = 194°\n- Cv = 194 + 3 = 197°\n\nSi le résultat dépasse 360, retrancher 360 ; s’il est négatif, ajouter 360.\n\n### Trouver la déviation\n\nIl suffit de connaître le cap magnétique de l’avion : **d = Cm − Cc**. L’alignement sur une piste le permet.\n\nExemple : aligné au QFU 158°, le compas indique 161°. d = 158 − 161 = −3, soit 3° W. Si l’orientation connue est vraie, retrancher d’abord la déclinaison pour obtenir le cap magnétique.\n\nMoyen de contrôle : quand la déviation est Ouest, le compas indique une valeur trop grande ; quand elle est Est, une valeur trop petite.\n\n### Pièges fréquents\n\n- Entrer dans le tableau de déviation avec un cap vrai. Il faut le cap magnétique, donc corriger d’abord la déclinaison.\n- Annuler deux erreurs sans le voir. Une déclinaison de 2° W et une déviation de 2° E se compensent : le compas indique le cap vrai, mais à ce cap seulement.\n- Inverser le signe en changeant de sens. Vers le compas, retrancher ; vers la carte, ajouter.\n\n**À retenir**\n\n- Cv = Cc + d + Dm, avec Est positif et Ouest négatif.\n- d = Cm − Cc.\n- Compas trop fort : déviation Ouest. Compas trop faible : déviation Est.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "In flight, these calculations are done mentally. One relation is enough, provided that the signs are respected.\n\n### The relation to remember\n\n**Cv = Cm + Dm** and **Cm = Cc + d**, so **Cv = Cc + d + Dm**. East: positive. West: negative.\n\n| Conversion | Calculation |\n|---|---|\n| from true heading to magnetic heading | Cm = Cv − Dm |\n| from magnetic heading to compass heading | Cc = Cm − d |\n| from compass heading to magnetic heading | Cm = Cc + d |\n| from magnetic heading to true heading | Cv = Cm + Dm |\n\n### Two examples\n\nTowards the compass: Cv 310°, Dm 12° W, deviation 3° E.\n\n- Cm = 310 − (−12) = 322°\n- Cc = 322 − 3 = 319°\n\nTowards the chart: Cc 196°, deviation 2° W, Dm 3° E.\n\n- Cm = 196 − 2 = 194°\n- Cv = 194 + 3 = 197°\n\nIf the result is more than 360, subtract 360; if it is negative, add 360.\n\n### Finding the deviation\n\nIt is enough to know the magnetic heading of the aeroplane: **d = Cm − Cc**. Lining up on a runway makes this possible.\n\nExample: lined up on QFU 158°, the compass reads 161°. d = 158 − 161 = −3, or 3° W. If the known direction is true, first subtract the variation to obtain the magnetic heading.\n\nA way to check: when deviation is West, the compass reads too high; when it is East, it reads too low.\n\n### Common traps\n\n- Entering the deviation card with a true heading. The magnetic heading is needed, so correct for variation first.\n- Cancelling two errors without noticing. Variation of 2° W and deviation of 2° E balance each other: the compass shows the true heading, but on that heading only.\n- Reversing the sign when changing direction. Towards the compass, subtract; towards the chart, add.\n\n**Key points**\n\n- Cv = Cc + d + Dm, with East positive and West negative.\n- d = Cm − Cc.\n- Compass too high: West deviation. Compass too low: East deviation.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.03"
+      ],
+      "learning_objective": "Enchaîner les conversions de cap",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_NAV_012_C01",
+      "concept_title": "Le champ magnétique terrestre",
+      "level": 1,
+      "question": "L’inclinaison magnétique d’un lieu est l’angle mesuré :",
+      "question_en": "The magnetic dip at a place is the angle measured:",
+      "options": [
+        "entre la direction du nord vrai et celle du nord magnétique",
+        "entre le champ magnétique terrestre et le plan horizontal",
+        "entre la direction du nord magnétique et celle du nord compas",
+        "entre l’axe de rotation de la Terre et son axe magnétique"
+      ],
+      "options_en": [
+        "between the direction of true north and that of magnetic north",
+        "between the Earth’s magnetic field and the horizontal plane",
+        "between the direction of magnetic north and that of compass north",
+        "between the Earth’s axis of rotation and its magnetic axis"
+      ],
+      "correct_answer": "entre le champ magnétique terrestre et le plan horizontal",
+      "explanation": "Le champ terrestre plonge vers le sol : l’inclinaison mesure cet angle dans un plan vertical. Elle est nulle à l’équateur magnétique et vaut 90° aux pôles magnétiques. L’angle entre nord vrai et nord magnétique est la déclinaison, celui entre nord magnétique et nord compas la déviation ; tous deux se mesurent dans le plan horizontal.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The Earth’s field plunges towards the ground: dip measures this angle in a vertical plane. It is zero at the magnetic equator and 90° at the magnetic poles. The angle between true north and magnetic north is variation, and the angle between magnetic north and compass north is deviation; both are measured in the horizontal plane.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 FCL.210 ; FCL.215, 9.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C01",
+      "concept_title": "Le champ magnétique terrestre",
+      "level": 2,
+      "question": "Un avion se rapproche d’un pôle magnétique. La composante horizontale du champ terrestre :",
+      "question_en": "An aeroplane is approaching a magnetic pole. The horizontal component of the Earth’s field:",
+      "options": [
+        "augmente, et le compas s’oriente de moins en moins bien",
+        "diminue, et le compas s’oriente de mieux en mieux",
+        "augmente, et le compas s’oriente de mieux en mieux",
+        "diminue, et le compas s’oriente de moins en moins bien"
+      ],
+      "options_en": [
+        "increases, and the compass aligns less and less well",
+        "decreases, and the compass aligns better and better",
+        "increases, and the compass aligns better and better",
+        "decreases, and the compass aligns less and less well"
+      ],
+      "correct_answer": "diminue, et le compas s’oriente de moins en moins bien",
+      "explanation": "Près d’un pôle magnétique, le champ devient presque vertical : la composante verticale est maximale et la composante horizontale tend vers zéro. Or c’est la composante horizontale qui oriente l’aiguille. Croire que le compas est mieux attiré près du pôle confond la force totale du champ avec sa part horizontale.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "Near a magnetic pole, the field becomes almost vertical: the vertical component is at its maximum and the horizontal component tends towards zero. Yet it is the horizontal component that aligns the needle. Believing that the compass is better attracted near the pole confuses the total strength of the field with its horizontal part.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C01",
+      "concept_title": "Le champ magnétique terrestre",
+      "level": 2,
+      "question": "En un lieu où l’inclinaison magnétique est de 60°, la composante horizontale représente environ :",
+      "question_en": "At a place where the magnetic dip is 60°, the horizontal component is about:",
+      "options": [
+        "67 % du champ total",
+        "87 % du champ total",
+        "50 % du champ total",
+        "33 % du champ total"
+      ],
+      "options_en": [
+        "67% of the total field",
+        "87% of the total field",
+        "50% of the total field",
+        "33% of the total field"
+      ],
+      "correct_answer": "50 % du champ total",
+      "explanation": "La composante horizontale vaut F × cos I : cos 60° = 0,5, soit la moitié du champ total. Utiliser le sinus donne 87 %, qui est la composante verticale. Raisonner en proportion de l’angle droit (60 ÷ 90 ou 30 ÷ 90) donne 67 % ou 33 %, alors qu’une composante se calcule avec le cosinus ou le sinus.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The horizontal component is F × cos I: cos 60° = 0.5, or half of the total field. Using the sine gives 87%, which is the vertical component. Reasoning in proportion to the right angle (60 ÷ 90 or 30 ÷ 90) gives 67% or 33%, whereas a component is calculated with the cosine or the sine.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 FCL.210 ; FCL.215, 9.1",
+      "check": {
+        "expr": "100*cos(radians(60))",
+        "value": 50,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C02",
+      "concept_title": "La déclinaison magnétique et sa mise à jour",
+      "level": 1,
+      "question": "Sur une carte, une isogone relie les points qui ont la même :",
+      "question_en": "On a chart, an isogonal joins points that have the same:",
+      "options": [
+        "intensité du champ magnétique",
+        "déviation du compas",
+        "déclinaison magnétique",
+        "inclinaison magnétique"
+      ],
+      "options_en": [
+        "magnetic field strength",
+        "compass deviation",
+        "magnetic variation",
+        "magnetic dip"
+      ],
+      "correct_answer": "déclinaison magnétique",
+      "explanation": "Une isogone relie les lieux de même déclinaison ; l’isogone 0° est la ligne agone, où le nord vrai et le nord magnétique sont confondus. L’inclinaison décrit la pente du champ par rapport à l’horizontale. La déviation dépend de chaque avion et de son cap : elle ne peut donc pas figurer sur une carte.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "An isogonal joins places of equal variation; the 0° isogonal is the agonic line, where true north and magnetic north coincide. Dip describes the slope of the field relative to the horizontal. Deviation depends on each aeroplane and on its heading: it therefore cannot appear on a chart.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C02",
+      "concept_title": "La déclinaison magnétique et sa mise à jour",
+      "level": 1,
+      "question": "La déclinaison magnétique d’un aérodrome change lentement d’une année à l’autre, car :",
+      "question_en": "The magnetic variation of an aerodrome changes slowly from one year to the next, because:",
+      "options": [
+        "les pôles magnétiques de la Terre se déplacent",
+        "l’axe de rotation de la Terre s’incline davantage",
+        "l’aimant des compas perd peu à peu sa force",
+        "les pôles géographiques de la Terre se déplacent"
+      ],
+      "options_en": [
+        "the magnetic poles of the Earth are moving",
+        "the Earth’s axis of rotation is tilting further",
+        "the magnet of a compass slowly loses its strength",
+        "the geographic poles of the Earth are moving"
+      ],
+      "correct_answer": "les pôles magnétiques de la Terre se déplacent",
+      "explanation": "Le champ magnétique terrestre évolue et ses pôles se déplacent de quelques dizaines de kilomètres par an : l’angle entre nord vrai et nord magnétique change donc en chaque lieu. La carte donne cette variation annuelle en minutes d’arc. Le nord vrai, lié à l’axe de rotation, sert de référence fixe, et l’état du compas de bord n’intervient pas.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The Earth’s magnetic field evolves and its poles move by a few tens of kilometres per year: the angle between true north and magnetic north therefore changes at each place. The chart gives this annual change in minutes of arc. True north, linked to the axis of rotation, is the fixed reference, and the condition of the aeroplane’s compass plays no part.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C02",
+      "concept_title": "La déclinaison magnétique et sa mise à jour",
+      "level": 2,
+      "question": "La route vraie d’une étape est 112°. La déclinaison est de 2° E au départ et de 4° E à l’arrivée. La route magnétique à retenir pour toute l’étape est :",
+      "question_en": "The true track of a leg is 112°. The variation is 2° E at departure and 4° E at arrival. The magnetic track to use for the whole leg is:",
+      "options": [
+        "109°",
+        "111°",
+        "108°",
+        "110°"
+      ],
+      "options_en": [
+        "109°",
+        "111°",
+        "108°",
+        "110°"
+      ],
+      "correct_answer": "109°",
+      "explanation": "La déclinaison varie le long de l’étape : on prend la moyenne, (2 + 4) ÷ 2 = 3° E. Une déclinaison Est se retranche en passant du vrai au magnétique : Rm = 112 − 3 = 109°. Garder la seule valeur du départ donne 110°, celle de l’arrivée 108°. Confondre la moyenne avec la moitié de l’écart entre les deux valeurs (1°) donne 111°.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The variation changes along the leg: the average is used, (2 + 4) ÷ 2 = 3° E. East variation is subtracted when going from true to magnetic: magnetic track = 112 − 3 = 109°. Keeping only the departure value gives 110°, the arrival value 108°. Confusing the average with half the difference between the two values (1°) gives 111°.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "112-(2+4)/2",
+        "value": 109,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C02",
+      "concept_title": "La déclinaison magnétique et sa mise à jour",
+      "level": 3,
+      "question": "Une carte indique une déclinaison de 1° W au 1er janvier 2015, avec une variation annuelle de 8′ vers l’est. Au 1er janvier 2027, la déclinaison est proche de :",
+      "question_en": "A chart shows a variation of 1° W on 1 January 2015, with an annual change of 8′ towards the east. On 1 January 2027, the variation is close to:",
+      "options": [
+        "0°36′ E",
+        "0°36′ W",
+        "2°36′ W",
+        "2°36′ E"
+      ],
+      "options_en": [
+        "0°36′ E",
+        "0°36′ W",
+        "2°36′ W",
+        "2°36′ E"
+      ],
+      "correct_answer": "0°36′ E",
+      "explanation": "En 12 ans, la variation atteint 12 × 8 = 96′ vers l’est. En minutes signées : −60 + 96 = +36, donc 0°36′ E. Le nord magnétique est passé à l’est du nord vrai. Appliquer la variation vers l’ouest donne 2°36′ W ; prendre la valeur de départ pour une déclinaison Est donne 2°36′ E.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "In 12 years, the change reaches 12 × 8 = 96′ towards the east. In signed minutes: −60 + 96 = +36, so 0°36′ E. Magnetic north has moved to the east of true north. Applying the change towards the west gives 2°36′ W; taking the starting value as East variation gives 2°36′ E.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP GEN 1.7 (annexe 4, 17.8)",
+      "check": {
+        "expr": "-60+8*(2027-2015)",
+        "value": 36,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C03",
+      "concept_title": "La déviation et le magnétisme de l’avion",
+      "level": 1,
+      "question": "La déviation d’un compas a pour origine :",
+      "question_en": "The deviation of a compass is caused by:",
+      "options": [
+        "la composante verticale du champ magnétique terrestre",
+        "la dérive de l’avion sous l’effet du vent de travers",
+        "le champ magnétique propre à l’avion et à ses équipements",
+        "l’écart entre le pôle magnétique et le pôle géographique"
+      ],
+      "options_en": [
+        "the vertical component of the Earth’s magnetic field",
+        "the drift of the aeroplane under the effect of a crosswind",
+        "the magnetic field of the aeroplane itself and its equipment",
+        "the distance between the magnetic pole and the geographic pole"
+      ],
+      "correct_answer": "le champ magnétique propre à l’avion et à ses équipements",
+      "explanation": "Les pièces en acier, les courants électriques et les objets proches créent un champ qui s’ajoute au champ terrestre et décale l’aiguille. L’écart entre les pôles explique la déclinaison. La composante verticale provoque les erreurs de virage et d’accélération. La dérive sépare le cap de la route et n’agit pas sur l’aiguille.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "Steel parts, electric currents and nearby objects create a field that adds to the Earth’s field and deflects the needle. The distance between the poles explains variation. The vertical component causes turning and acceleration errors. Drift separates heading from track and does not act on the needle.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C03",
+      "concept_title": "La déviation et le magnétisme de l’avion",
+      "level": 1,
+      "question": "Le magnétisme du fer doux d’un avion :",
+      "question_en": "The soft-iron magnetism of an aeroplane:",
+      "options": [
+        "est permanent depuis la construction et change avec le cap",
+        "est permanent depuis la construction et reste le même à tous les caps",
+        "est induit par le champ terrestre et change avec le cap",
+        "est induit par le champ terrestre et reste le même à tous les caps"
+      ],
+      "options_en": [
+        "has been permanent since manufacture and changes with heading",
+        "has been permanent since manufacture and stays the same on all headings",
+        "is induced by the Earth’s field and changes with heading",
+        "is induced by the Earth’s field and stays the same on all headings"
+      ],
+      "correct_answer": "est induit par le champ terrestre et change avec le cap",
+      "explanation": "Le fer doux s’aimante sous l’influence du champ terrestre : son magnétisme dépend de l’orientation des pièces dans ce champ, donc du cap et du lieu. Le fer dur, au contraire, garde l’aimantation acquise à la construction ou après un foudroiement. Les deux contribuent à la déviation, d’où un tableau établi pour plusieurs caps.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "Soft iron becomes magnetised under the influence of the Earth’s field: its magnetism depends on the orientation of the parts in this field, and so on the heading and the place. Hard iron, on the contrary, keeps the magnetisation acquired in manufacture or after a lightning strike. Both contribute to deviation, which is why the card covers several headings.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 FCL.210 ; FCL.215, 9.1",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C03",
+      "concept_title": "La déviation et le magnétisme de l’avion",
+      "level": 2,
+      "question": "En croisière, l’indication du compas change soudain de 15° alors que l’avion garde son cap. Le pilote découvre un casque audio posé contre l’instrument. Il doit :",
+      "question_en": "In cruise, the compass reading suddenly changes by 15° although the aeroplane keeps its heading. The pilot finds a headset lying against the instrument. The pilot must:",
+      "options": [
+        "éloigner le casque, puis corriger de 15° chaque cap lu au compas",
+        "laisser le casque en place et corriger de 15° chaque cap lu au compas",
+        "laisser le casque en place et naviguer au conservateur de cap jusqu’au sol",
+        "éloigner le casque, puis contrôler le compas et le conservateur de cap"
+      ],
+      "options_en": [
+        "move the headset away, then correct each compass heading by 15°",
+        "leave the headset in place and correct each compass heading by 15°",
+        "leave the headset in place and use the heading indicator until landing",
+        "move the headset away, then check the compass and the heading indicator"
+      ],
+      "correct_answer": "éloigner le casque, puis contrôler le compas et le conservateur de cap",
+      "explanation": "Le casque contient des aimants qui faussent le champ autour du compas. Une fois l’objet éloigné, l’erreur disparaît : il n’y a plus rien à corriger. Une correction unique serait fausse de toute façon, car la déviation change avec le cap. Le conservateur dérive avec le temps et a pu être recalé sur une valeur fausse : il doit être contrôlé.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The headset contains magnets that distort the field around the compass. Once the object is moved away, the error disappears: there is nothing left to correct. A single correction would be wrong in any case, because deviation changes with heading. The heading indicator drifts with time and may have been reset to a wrong value: it must be checked.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C03",
+      "concept_title": "La déviation et le magnétisme de l’avion",
+      "level": 2,
+      "question": "Après lequel de ces événements faut-il faire contrôler de nouveau la déviation du compas ?",
+      "question_en": "After which of these events must the deviation of the compass be checked again?",
+      "options": [
+        "Un vol effectué avec une masse et un centrage différents",
+        "Le montage d’une radio neuve dans le tableau de bord",
+        "Un virage de 180° suivi d’une longue ligne droite",
+        "Le passage dans une région où la déclinaison est différente"
+      ],
+      "options_en": [
+        "A flight made with a different mass and centre of gravity",
+        "The installation of a new radio in the instrument panel",
+        "A 180° turn followed by a long straight leg",
+        "A flight into a region where the variation is different"
+      ],
+      "correct_answer": "Le montage d’une radio neuve dans le tableau de bord",
+      "explanation": "La déviation vient du magnétisme de l’avion. Une radio neuve apporte du métal et des courants près du compas : le tableau de déviation peut être devenu faux. Un changement de cap modifie la déviation, mais le tableau en tient déjà compte. La déclinaison dépend du lieu et se corrige à part ; la masse et le centrage n’agissent pas sur l’aiguille.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "Deviation comes from the magnetism of the aeroplane. A new radio brings metal and currents close to the compass: the deviation card may have become wrong. A change of heading alters the deviation, but the card already allows for it. Variation depends on the place and is corrected separately; mass and centre of gravity do not act on the needle.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C04",
+      "concept_title": "Enchaîner les conversions de cap",
+      "level": 2,
+      "question": "Dans une région où la déclinaison est de 18° W, un avion doit voler au cap vrai 265°. La déviation à ce cap est de 4° E. Le cap compas à tenir est :",
+      "question_en": "In a region where the variation is 18° W, an aeroplane must fly a true heading of 265°. The deviation on this heading is 4° E. The compass heading to hold is:",
+      "options": [
+        "287°",
+        "279°",
+        "243°",
+        "251°"
+      ],
+      "options_en": [
+        "287°",
+        "279°",
+        "243°",
+        "251°"
+      ],
+      "correct_answer": "279°",
+      "explanation": "Cm = 265 − (−18) = 283° ; Cc = 283 − 4 = 279°. Retrancher la déclinaison Ouest au lieu de l’ajouter donne 247°, puis 243°. Ajouter la déviation Est au lieu de la retrancher donne 287°. Les deux erreurs ensemble conduisent à 251°.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "Magnetic heading = 265 − (−18) = 283°; compass heading = 283 − 4 = 279°. Subtracting West variation instead of adding it gives 247°, then 243°. Adding East deviation instead of subtracting it gives 287°. Both mistakes together lead to 251°.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "265+18-4",
+        "value": 279,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C04",
+      "concept_title": "Enchaîner les conversions de cap",
+      "level": 2,
+      "question": "Dans une région où la déclinaison est de 3° W, le compas stabilisé indique exactement le cap vrai de l’avion. Après un demi-tour, cette égalité :",
+      "question_en": "In a region where the variation is 3° W, the steady compass reads exactly the true heading of the aeroplane. After a turn onto the opposite heading, this equality:",
+      "options": [
+        "se conserve, car la déviation ne dépend que du lieu",
+        "peut disparaître, car la déclinaison change avec le cap",
+        "se conserve, car la déclinaison ne dépend que du lieu",
+        "peut disparaître, car la déviation change avec le cap"
+      ],
+      "options_en": [
+        "remains, because deviation depends only on the place",
+        "may disappear, because variation changes with heading",
+        "remains, because variation depends only on the place",
+        "may disappear, because deviation changes with heading"
+      ],
+      "correct_answer": "peut disparaître, car la déviation change avec le cap",
+      "explanation": "Au premier cap, la déviation est de 3° E et annule la déclinaison de 3° W. La déclinaison dépend du lieu : elle est la même après le demi-tour. La déviation vient de l’avion et change avec le cap : le compas a donc toutes les chances de ne plus indiquer le cap vrai. L’égalité était une coïncidence, pas la preuve d’un compas sans erreur.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "On the first heading, the deviation is 3° E and cancels the variation of 3° W. Variation depends on the place: it is the same after the turn. Deviation comes from the aeroplane and changes with heading: the compass will therefore most likely no longer read the true heading. The equality was a coincidence, not proof of a compass without error.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C04",
+      "concept_title": "Enchaîner les conversions de cap",
+      "level": 3,
+      "question": "Avant le décollage, un avion est aligné sur une piste orientée au 076° vrai. La déclinaison est de 2° E et le compas indique 079°. À ce cap, la déviation est de :",
+      "question_en": "Before take-off, an aeroplane is lined up on a runway oriented 076° true. The variation is 2° E and the compass reads 079°. On this heading, the deviation is:",
+      "options": [
+        "1° E",
+        "5° W",
+        "5° E",
+        "1° W"
+      ],
+      "options_en": [
+        "1° E",
+        "5° W",
+        "5° E",
+        "1° W"
+      ],
+      "correct_answer": "5° W",
+      "explanation": "Le cap magnétique réel est 76 − 2 = 074°. La déviation vaut d = Cm − Cc = 74 − 79 = −5, donc 5° W : le compas indique une valeur trop grande. Calculer Cc − Cm inverse le sens et donne 5° E. Ajouter la déclinaison Est au lieu de la retrancher donne 078°, puis 1° W, ou 1° E avec les deux erreurs.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "The actual magnetic heading is 76 − 2 = 074°. Deviation is d = Cm − Cc = 74 − 79 = −5, so 5° W: the compass reads too high. Calculating Cc − Cm reverses the direction and gives 5° E. Adding East variation instead of subtracting it gives 078°, then 1° W, or 1° E with both mistakes.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "abs((76-2)-79)",
+        "value": 5,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_012_C04",
+      "concept_title": "Enchaîner les conversions de cap",
+      "level": 3,
+      "question": "Un avion doit suivre la route vraie 122°, sans vent. La déclinaison est de 2° E. D’après le tableau de déviation affiché à bord, le cap compas à tenir est :\n\n| Cap magnétique voulu | 060° | 090° | 120° | 150° |\n|---|---|---|---|---|\n| Cap compas à tenir | 062° | 089° | 117° | 146° |",
+      "question_en": "An aeroplane must follow the true track 122°, with no wind. The variation is 2° E. From the deviation card displayed on board, the compass heading to hold is:\n\n| Magnetic heading wanted | 060° | 090° | 120° | 150° |\n|---|---|---|---|---|\n| Compass heading to hold | 062° | 089° | 117° | 146° |",
+      "options": [
+        "117°",
+        "119°",
+        "121°",
+        "123°"
+      ],
+      "options_en": [
+        "117°",
+        "119°",
+        "121°",
+        "123°"
+      ],
+      "correct_answer": "117°",
+      "explanation": "Sans vent, le cap vrai est égal à la route : 122°. Cm = 122 − 2 = 120°, et le tableau donne Cc 117° : la déviation est de 3° E. L’appliquer à l’envers donne 123° ; ajouter la déclinaison conduit à Cm 124°, puis environ 121°. Entrer dans le tableau avec le cap vrai, sans corriger la déclinaison, donne environ 119°.\n\n![Coupe de la Terre avec trois lieux, équateur magnétique, France et pôle magnétique ; en chacun, le champ total et ses composantes horizontale et verticale.](/illustrations/lapl-nav-012.svg)",
+      "explanation_en": "With no wind, the true heading equals the track: 122°. Magnetic heading = 122 − 2 = 120°, and the card gives compass heading 117°: the deviation is 3° E. Applying it the wrong way gives 123°; adding the variation leads to magnetic heading 124°, then about 121°. Entering the card with the true heading, without correcting for variation, gives about 119°.\n\n![Cross-section of the Earth with three places, magnetic equator, France and magnetic pole; at each one, the total field and its horizontal and vertical components.](/illustrations/en/lapl-nav-012.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(122-2)-(120-117)",
+        "value": 117,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    }
+  ]
+}

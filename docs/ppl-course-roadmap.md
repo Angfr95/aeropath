@@ -14,6 +14,7 @@ du programme : certains sujets sont seulement introduits et restent à approfond
 | 1 | Chapitres existants complétés et matières générales ajoutées | 50 | 186 |
 | 2 | Performances, instruments, déroutement et clairances | 56 | 216 |
 | Quiz | 94 questions d'application ajoutées, minimum cinq par leçon | 56 | 310 |
+| Programme complet | Décembre 2026 : toutes les rubriques du programme | 123 | 2 034 |
 
 ### Lot 2 — 16 septembre 2026
 
@@ -27,6 +28,9 @@ du programme : certains sujets sont seulement introduits et restent à approfond
 Chaque leçon de ce lot comporte un objectif explicite, des prérequis, quatre
 sections, cinq questions avec explications et des références. Les identifiants
 des anciennes leçons et questions sont conservés par l'import.
+
+Les deux listes suivantes datent de septembre 2026 ; tous leurs sujets ont été traités
+dans le lot de décembre 2026.
 
 ## Prochain lot proposé : principes du vol
 
@@ -54,9 +58,9 @@ des anciennes leçons et questions sont conservés par l'import.
 
 1. Sélectionner quelques objectifs précis et vérifier les références pertinentes.
 2. Rédiger les explications, exemples et questions dans `content/fr/ppl/`.
-3. Vérifier calculs, unités, réponses et cohérence des prérequis. Ajouter un schéma
-   adapté à chaque leçon dans `scripts/illustrations/ppl_diagrams.json`, puis
-   lancer `python scripts/illustrations/ppl_illustrations.py` et vérifier le rendu.
+3. Vérifier calculs, unités, réponses et cohérence des prérequis. Dessiner le schéma de
+   la leçon dans `scripts/illustrations/chapters/`, puis lancer
+   `python scripts/illustrations/lesson_images.py` et vérifier le rendu.
 4. Générer l'import avec `python scripts/seed/ppl_content.py`.
 5. Sauvegarder le contenu local, importer sans effacer les résultats, puis
    vérifier les nouvelles leçons et leurs quiz via l'API publique.
@@ -95,3 +99,9 @@ La banque atteint 63 leçons et 945 questions, dont 415 QCM utilisables en exame
 blanc et 530 vrai/faux de révision. Le choix de langue ou d’unités ne change pas
 le cadre réglementaire européen. Les signaux, l’ensemble des procédures locales
 et les autres lacunes de l’audit restent à compléter ; validation instructeur à obtenir.
+
+## Programme complet — 22 décembre 2026
+
+123 leçons et 2 034 questions, dont 1 964 QCM d’examen. Les 187 rubriques du programme sont
+traitées. Prochaine étape : relecture par un instructeur, puis l’IR
+([bilan et plan](licences/exam-readiness-2026-12-20.md)).

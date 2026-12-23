@@ -3,9 +3,10 @@
     "module_id": "LAPL_COM_001",
     "program": "LAPL",
     "subject": "Communications",
-    "chapter_title": "Radiotéléphonie et collationnement",
-    "chapter_title_en": "Radiotelephony and readback",
-    "learning_objective_en": "Build a call, read back required items and resolve ambiguity in addressee, value or clearance scope.",
+    "chapter_title": "Construire un appel et collationner",
+    "chapter_title_en": "Making a call and reading back",
+    "learning_objective": "Construire un message radio complet, distinguer ce qui se répète de ce qui s’accuse, et corriger ou faire préciser avant d’agir.",
+    "learning_objective_en": "Build a complete radio message, tell what must be read back from what is merely acknowledged, and correct or query before acting.",
     "difficulty": "intermediate",
     "prerequisites": [
       "Alphabet radiotéléphonique et prononciation des nombres",
@@ -15,23 +16,18 @@
       "LAPL",
       "communications"
     ],
-    "learning_objective": "Construire un appel, collationner les éléments requis et résoudre une ambiguïté de destinataire, de valeur ou de portée de clairance.",
-    "estimated_duration_minutes": 40,
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "EASA — SERA, section 14 : radiotéléphonie",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
-      },
-      {
-        "title": "SIA — procédures publiées",
-        "url": "https://www.sia.aviation-civile.gouv.fr/"
-      },
-      {
-        "title": "Référence pédagogique vérifiée",
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
         "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -40,10 +36,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-com-001.svg",
-      "alt": "Le sol transmet une instruction au pilote ; le pilote collationne les éléments requis ; le sol écoute et corrige un écart éventuel."
+      "alt": "Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.",
+      "alt_en": "Four stacked blocks in order of transmission: station called, call sign, position and level, request.",
+      "title": "Un message en quatre blocs",
+      "title_en": "A message in four blocks",
+      "subtitle": "À qui, qui, où, quoi : le contrôleur n’a plus rien à demander.",
+      "subtitle_en": "To whom, who, where, what: nothing left for the controller to ask."
     },
     "exam_subject": "communications",
     "coverage_status": "partial",
+    "teaching_order": 4,
     "derived_from": "PPL_COM_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
@@ -51,599 +53,719 @@
   "concepts": [
     {
       "concept_id": "LAPL_COM_001_C01",
-      "title": "Construire un appel et identifier le destinataire",
-      "title_en": "Build a call and identify the addressee",
-      "content": "![Radiotéléphonie et collationnement](/illustrations/lapl-com-001.svg)\n\n### À savoir faire\nPréparer un appel, reconnaître les éléments à collationner et corriger un échange incomplet. Les dialogues sont fictifs ; les chiffres écrits en nombres facilitent l'analyse. À l'oral, employer l'alphabet et la prononciation réglementaires, puis s'entraîner avec un instructeur.\n\nÉcouter avant de parler : une fréquence peut être occupée par un échange dont on n'entend qu'un côté. Au premier contact, nommer la station appelée puis l'indicatif complet. Exemple de prise de contact : « Valmont Tour, F-GABC, bonjour ». Après la réponse, donner les éléments utiles : type, position, altitude avec référence, demande. Exemple de contenu : « Cessna 172, cinq nautiques au sud, deux mille pieds QNH 1018, pour atterrissage, information Bravo ». Le nom de station est fictif ; les données viennent de la situation réelle, pas d'un texte récité.\n\nUn indicatif d'immatriculation peut être abrégé seulement après établissement satisfaisant de la communication, sans risque de confusion et après que la station au sol a elle-même employé cette forme. Pour F-GABC, F-BC est une forme possible : première lettre et au moins les deux dernières. Un indicatif constitué du nom téléphonique d'exploitant et du numéro de vol ne s'abrège pas ainsi. Si F-GABC et F-HABC sont présents, écouter l'identification entière : partager « ABC » ne suffit pas.\n\nNoter les nombres réduit les oublis ; cela ne permet pas de compléter un mot masqué. Séparer ce qui a été reçu, ce qui était attendu et ce qui reste inconnu.",
-      "content_en": "![Radiotelephony and readback](/illustrations/en/lapl-com-001.svg)\n\n### Learning task\nPrepare a call, identify mandatory readback items and repair an incomplete exchange. Dialogues are fictional; digits are printed as numbers to aid analysis. In speech, use the prescribed alphabet and number pronunciation, then practise with an instructor.\n\nListen before transmitting: you may hear only one side of an exchange on an occupied channel. At initial contact, name the station called and then give your full callsign. Example: “Valmont Tower, F-GABC, good morning”. After the reply, provide useful details: type, position, altitude with its reference, and request. Example content: “Cessna 172, five miles south, two thousand feet QNH 1018, for landing, information Bravo”. The station is fictional; actual messages use current information rather than a memorised script.\n\nA registration callsign may be shortened only after satisfactory contact, when confusion is unlikely, and after the ground station has addressed you in that form. F-BC is a possible abbreviation of F-GABC: first character and at least the last two. An operator telephony designator followed by a flight number cannot be shortened this way. With F-GABC and F-HABC on frequency, listen to the entire identification: matching “ABC” is insufficient.\n\nWriting figures reduces omissions; it does not recover a masked word. Separate what you received, what you expected and what remains unknown.",
-      "difficulty": "beginner",
+      "title": "Composer un message : à qui, qui, où, quoi",
+      "title_en": "Composing a message: to whom, who, where, what",
+      "content": "![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)\n\nSur une fréquence partagée, un message mal construit en coûte deux de plus : une question et sa réponse. Un message préparé avant d’appuyer sur l’alternat est compris du premier coup.\n\n### Les quatre blocs d’un message\n\n| Bloc | Contenu | Exemple |\n| --- | --- | --- |\n| **À qui** | la station appelée : lieu et fonction | Valmont Tour |\n| **Qui** | l’indicatif complet de l’avion | F-GTLM |\n| **Où** | le type, la position, le niveau | PA-28, 4 NM ouest, 1 800 pieds |\n| **Quoi** | la demande ou l’intention | information C, pour atterrissage |\n\nAu premier appel, les deux premiers blocs ouvrent l’échange. La station répond dans l’ordre inverse, « F-GTLM, Valmont Tour », et cette réponse invite à transmettre la suite. Si le pilote est certain d’être reçu, il envoie les quatre blocs d’un seul trait.\n\n« Où » désigne la **position**, pas l’aérodrome de départ : le contrôleur doit placer l’avion par rapport aux autres. Quand l’aérodrome diffuse un **ATIS**, on cite la lettre de l’information reçue : elle dit quelle version le pilote a écoutée. Il n’a pas à réciter la piste ni le calage. Sans ATIS, il les demande avant de rouler : « demande paramètres pour le départ » (request departure information). La tour donne la piste, le vent et le QNH.\n\n### La suite de l’échange\n\nTant que l’échange continue, l’indicatif n’est pas exigé dans chaque phrase. Il reste obligatoire dans chaque **clairance** et dans chaque **collationnement** : il prouve que le bon avion a reçu la bonne instruction. Un accusé de réception du pilote le porte aussi.\n\n### L’indicatif abrégé\n\nUne immatriculation s’abrège en gardant le **premier caractère** et **au moins les deux derniers** : F-GTLM devient F-LM ou F-TLM. Il y a trois conditions : la liaison est bonne, la station a employé la forme courte la première, et aucune confusion n’est possible.\n\nExemple : F-GTLM et F-BTLM sont sur la même fréquence. F-LM et F-TLM désignent chacun les deux avions : il ne reste que les indicatifs complets. Si seules les deux dernières lettres étaient communes, la forme à trois lettres suffirait à les distinguer.\n\n### Hauteur, altitude ou niveau de vol\n\n| Mot | Compté depuis | Calage | Message |\n| --- | --- | --- | --- |\n| **Hauteur** | l’aérodrome | QFE | « hauteur 1 200 pieds » |\n| **Altitude** | le niveau moyen de la mer | QNH | « altitude 1 600 pieds » |\n| **Niveau de vol** | la surface 1 013,25 hPa | 1 013 hPa | « niveau 085 » |\n\nLes deux premières lignes décrivent le même avion, au-dessus d’un aérodrome situé à 400 ft d’altitude : 1 200 + 400 = 1 600 ft. Dire un mot pour l’autre déplace donc l’avion de 400 ft dans l’esprit du contrôleur.\n\nÀ l’altitude de transition et au-dessous, on parle en altitude ; au niveau de transition et au-dessus, en niveau de vol. Dans la couche entre les deux, on parle en niveau de vol si l’on monte, en altitude si l’on descend. La valeur s’annonce à la centaine de pieds la plus proche.\n\n### Plusieurs messages d’un seul trait\n\nSur une fréquence très chargée, le contrôleur enchaîne parfois plusieurs messages sans relâcher l’alternat.\n\n- **BREAK** sépare deux parties d’un même message.\n- **BREAK BREAK** sépare des messages destinés à des avions différents. En France, le pilote n’accuse pas réception d’un message qui se termine par « break break » : sa réponse couvrirait le message suivant.\n\n**À retenir**\n\n- À qui, qui, où, quoi.\n- L’indicatif figure dans chaque clairance et dans chaque collationnement.\n- Forme courte : premier caractère et deux ou trois derniers, après la station et sans confusion possible.\n- Hauteur au QFE, altitude au QNH, niveau de vol à 1 013 hPa.",
+      "content_en": "![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)\n\nOn a shared frequency, a badly built message costs two more: a question and its answer. A message prepared before pressing the push-to-talk button is understood the first time.\n\n### The four blocks of a message\n\n| Block | Content | Example |\n| --- | --- | --- |\n| **To whom** | the station called: place and function | Valmont Tower |\n| **Who** | the full call sign of the aircraft | F-GTLM |\n| **Where** | type, position, level | PA-28, 4 NM west, 1,800 feet |\n| **What** | the request or intention | information C, for landing |\n\nOn first contact, the first two blocks open the exchange. The station replies in the reverse order, “F-GTLM, Valmont Tower”, and this reply is an invitation to send the rest. If the pilot is certain of being received, all four blocks go in a single transmission.\n\n“Where” means the **position**, not the departure aerodrome: the controller has to place the aeroplane among the others. When the aerodrome broadcasts an **ATIS**, the pilot quotes the letter of the information received: it tells which version was heard. There is no need to recite the runway or the pressure setting. Without an ATIS, the pilot asks for them before taxiing: “request departure information” (demande paramètres pour le départ). The tower gives the runway, the wind and the QNH.\n\n### Continuing the exchange\n\nAs long as the exchange continues, the call sign is not required in every sentence. It remains mandatory in every **clearance** and every **readback**: it proves that the right aircraft received the right instruction. An acknowledgement by the pilot carries it too.\n\n### The abbreviated call sign\n\nA registration is shortened by keeping the **first character** and **at least the last two**: F-GTLM becomes F-LM or F-TLM. There are three conditions: the link is good, the station used the short form first, and no confusion is possible.\n\nExample: F-GTLM and F-BTLM are on the same frequency. F-LM and F-TLM each designate both aircraft: only the full call signs remain. If only the last two letters were common, the three-letter form would be enough to tell them apart.\n\n### Height, altitude or flight level\n\n| Word | Measured from | Setting | Message |\n| --- | --- | --- | --- |\n| **Height** | the aerodrome | QFE | “height 1,200 feet” |\n| **Altitude** | mean sea level | QNH | “altitude 1,600 feet” |\n| **Flight level** | the 1,013.25 hPa surface | 1,013 hPa | “flight level 085” |\n\nThe first two rows describe the same aeroplane, above an aerodrome with an elevation of 400 ft: 1,200 + 400 = 1,600 ft. Using one word for the other therefore moves the aeroplane by 400 ft in the controller’s mind.\n\nAt and below the transition altitude, altitudes are used; at and above the transition level, flight levels. In the layer between the two, a flight level is given when climbing and an altitude when descending. The value is reported to the nearest hundred feet.\n\n### Several messages in one transmission\n\nOn a very busy frequency, the controller sometimes sends several messages without releasing the push-to-talk button.\n\n- **BREAK** separates two parts of the same message.\n- **BREAK BREAK** separates messages meant for different aircraft. In France, the pilot does not acknowledge a message that ends with “break break”: the reply would cover the next message.\n\n**Key points**\n\n- To whom, who, where, what.\n- The call sign appears in every clearance and every readback.\n- Short form: first character and last two or three, after the station and with no possible confusion.\n- Height on QFE, altitude on QNH, flight level on 1,013 hPa.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Construire un appel et identifier le destinataire"
+      "syllabus_items": [
+        "COM.05",
+        "COM.07",
+        "COM.08"
+      ],
+      "learning_objective": "Composer un message : à qui, qui, où, quoi",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     },
     {
       "concept_id": "LAPL_COM_001_C02",
-      "title": "Collationner et vérifier",
-      "title_en": "Read back and verify",
-      "content": "SERA.8015(e) impose notamment la répétition des clairances de route ; des autorisations et instructions d'entrée, atterrissage, décollage, attente avant piste, traversée et circulation sur piste ; de la piste en service, du calage altimétrique, du code SSR, du nouveau canal, du niveau, du cap et de la vitesse assignés, ainsi que du niveau de transition. Le contrôleur écoute et corrige les écarts. Inclure l'indicatif de l'avion dans le collationnement.\n\n**Exemple commenté, valeurs écrites :** « F-GABC, maintenez 2 500 pieds, QNH 1018 ». Réponse : « Maintenons 2 500 pieds, QNH 1018, F-GABC ». Chaque valeur permet au contrôleur de vérifier ce qui sera appliqué. « Reçu, F-GABC » accuse réception mais ne permet pas de détecter une confusion 2 500/3 500 ou 1018/1008.\n\nSi le pilote répond « 3 500 pieds, QNH 1018 », la correction du niveau ne modifie pas implicitement le QNH. Reconstituer l'instruction en remplaçant le seul élément corrigé, puis collationner la correction. Un silence ne résout jamais un doute déjà identifié.\n\n**Mots utiles :** ROGER signifie que la dernière transmission a été reçue, pas une autorisation ; WILCO indique compréhension et intention d'exécuter, sans remplacer un collationnement obligatoire ; STANDBY demande d'attendre, sans accepter ni refuser la demande ; SAY AGAIN demande une répétition ; SPEAK SLOWER demande de ralentir ; UNABLE annonce une impossibilité, normalement avec une raison. En français, utiliser la phraséologie publiée correspondante, notamment « répétez », « parlez plus lentement », « impossible ».",
-      "content_en": "SERA.8015(e) requires readback of route clearances; runway entry, landing, take-off, holding-short, crossing and runway taxi instructions; runway in use, altimeter setting, SSR code, new channel, assigned level, heading and speed, and transition level. The controller listens and corrects discrepancies. Include the aircraft callsign in a clearance readback.\n\n**Annotated example, figures printed:** “F-GABC, maintain 2,500 feet, QNH 1018”. Reply: “Maintaining 2,500 feet, QNH 1018, F-GABC”. Each value lets ATC check what will be applied. “Roger, F-GABC” acknowledges receipt but does not expose confusion between 2,500/3,500 or 1018/1008.\n\nIf the pilot reads back “3,500 feet, QNH 1018”, correcting the level does not implicitly change QNH. Reconstruct the instruction by replacing the corrected item, then read back the correction. Silence never resolves an identified doubt.\n\n**Useful terms:** ROGER acknowledges receipt of the last transmission; it grants no clearance. WILCO expresses understanding and intended compliance but does not replace mandatory readback. STANDBY asks you to wait, neither granting nor denying the request. SAY AGAIN requests repetition; SPEAK SLOWER requests a slower rate; UNABLE reports inability, normally followed by a reason. Use the published equivalent phraseology when communicating in French.",
-      "difficulty": "beginner",
+      "title": "Collationner : ce qui se répète, ce qui s’accuse",
+      "title_en": "Reading back: what is repeated, what is acknowledged",
+      "content": "Entre ce que le contrôleur a dit et ce que le pilote a compris, il n’existe qu’une vérification : le **collationnement** (readback). Le pilote répète, le contrôleur écoute et corrige aussitôt tout écart. Un simple « reçu » supprime cette protection.\n\n### Trois familles de messages\n\n| Famille | Contenu | Réponse du pilote |\n| --- | --- | --- |\n| **À répéter** | route ; entrer sur une piste, y atterrir, en décoller, attendre avant, la traverser, la remonter ; piste en service, calage, code transpondeur, nouvelle fréquence, niveau, cap, vitesse, niveau de transition | la piste ou la valeur, puis l’indicatif |\n| **À exécuter** | compte rendu à faire, autre consigne de circulation | la consigne répétée, ou « wilco », puis l’indicatif |\n| **À savoir** | vent, météo, trafic | « roger » ou « trafic en vue », puis l’indicatif |\n\nLes deux mots courts n’ont pas le même sens :\n\n- **ROGER** : « j’ai reçu en entier votre dernière transmission ». Il ne promet rien.\n- **WILCO** : « votre message a été compris et sera exécuté ». Il ne montre pas quelle valeur a été comprise.\n\nÀ une question, on répond « affirme » ou « négatif », pas « roger ».\n\n**Exemple résolu.** « F-LM, à droite cap 310, rappelez verticale du lac, vent au sol 240 degrés 10 nœuds. » Le cap se répète, le compte rendu s’exécute, le vent est bon à savoir. Réponse : « À droite cap 310, wilco, F-LM. »\n\n### La valeur exacte, avec son mot\n\n- **Fréquence** : les six chiffres, « 127,855 ». On retire les deux derniers seulement si ce sont deux zéros : 118,700 se dit « 118,7 ».\n- **Piste** : son numéro. « J’attends avant la piste » ne dit pas laquelle.\n- **Niveau** : « niveau 085 » n’est pas « 8 500 pieds ». Le niveau de vol se lit avec 1 013 hPa, l’altitude avec le QNH, et 1 hPa vaut environ 28 ft.\n\n**Exemple résolu.** Autorisé au FL 085, un pilote garde le QNH 998 et se met en palier à 8 500 ft lus. Altitude-pression : 8 500 + (1 013 − 998) × 28 = 8 920 ft. L’avion vole près du FL 089, 420 ft trop haut. Avec un QNH supérieur à 1 013 hPa, il serait au contraire trop bas.\n\n### « Maintenez position » ou « maintenez avant »\n\n- **« Maintenez position »** : l’avion s’arrête là où il est. Réponse : « je maintiens position ».\n- **« Maintenez avant piste 09 »** : l’avion peut avancer jusqu’au point d’attente de la 09, sans le franchir. Réponse : « je maintiens avant piste 09 ».\n\nPour ces consignes d’attente, ni « roger » ni « wilco » ne suffisent. La réponse doit montrer laquelle des deux a été comprise.\n\n### Une information de trafic\n\n« Trafic à 2 heures, 3 NM. » Le contrôleur imagine l’avion au centre d’une montre, le nez à **12 heures** : 3 heures est à droite, 6 heures derrière, 9 heures à gauche. Une heure vaut 30°. Au cap 090°, 2 heures se trouve donc vers 090 + 60 = 150°.\n\n- « **Trafic en vue** » (traffic in sight) : je le vois.\n- « **Je surveille** » (looking out) : je le cherche.\n- « **Pas de contact visuel** » (negative contact) : je ne le vois pas.\n\n### Les mots du transpondeur\n\n| Consigne | Ce que fait le pilote |\n| --- | --- |\n| « Transpondeur 4621 » (squawk) | il affiche ce code et le répète |\n| « Transpondeur IDENT » (squawk ident) | il appuie une fois sur IDENT, **seulement sur demande** |\n| « Recyclez transpondeur 4621 » (reset squawk) | il affiche de nouveau le code assigné |\n| « Transpondeur standby » (squawk standby) | il suspend l’emploi du transpondeur |\n\n**À retenir**\n\n- Route, piste et valeurs se répètent ; une autre consigne s’accuse par « wilco » ; un renseignement, par « roger ».\n- Fréquence entière, piste avec son numéro, niveau avec son mot, puis l’indicatif.\n- « Je maintiens position » et « je maintiens avant » se disent en entier.\n\n![Avion au centre d’un cadran de montre, nez à 12 heures, avec un trafic à 2 heures, soit 60° à droite du nez.](/illustrations/ppl-com-001-c1.svg)",
+      "content_en": "Between what the controller said and what the pilot understood, there is only one check: the **readback**. The pilot repeats, the controller listens and corrects any discrepancy at once. A mere “received” removes this protection.\n\n### Three families of messages\n\n| Family | Content | Pilot’s reply |\n| --- | --- | --- |\n| **To repeat** | route; entering a runway, landing on it, taking off from it, holding short of it, crossing it, backtracking on it; runway in use, pressure setting, transponder code, new frequency, level, heading, speed, transition level | the runway or value, then the call sign |\n| **To carry out** | a report to make, any other taxi instruction | the instruction repeated, or “wilco”, then the call sign |\n| **To know** | wind, weather, traffic | “roger” or “traffic in sight”, then the call sign |\n\nThe two short words do not mean the same thing:\n\n- **ROGER**: “I have received all of your last transmission”. It promises nothing.\n- **WILCO**: “I understand your message and will comply with it”. It does not show which value was understood.\n\nA question is answered with “affirm” or “negative”, not “roger”.\n\n**Worked example.** “F-LM, turn right heading 310, report over the lake, surface wind 240 degrees 10 knots.” The heading is repeated, the report will be made, the wind is good to know. Reply: “Right heading 310, wilco, F-LM.”\n\n### The exact value, with its word\n\n- **Frequency**: all six digits, “127.855”. The last two are dropped only if both are zeros: 118.700 is spoken as “118.7”.\n- **Runway**: its number. “Holding short of the runway” does not say which one.\n- **Level**: “flight level 085” is not “8,500 feet”. A flight level is read with 1,013 hPa, an altitude with the QNH, and 1 hPa is worth about 28 ft.\n\n**Worked example.** Cleared to FL 085, a pilot keeps QNH 998 and levels off at an indicated 8,500 ft. Pressure altitude: 8,500 + (1,013 − 998) × 28 = 8,920 ft. The aeroplane is flying near FL 089, 420 ft too high. With a QNH above 1,013 hPa, it would be too low instead.\n\n### “Hold position” or “hold short”\n\n- **“Hold position”**: the aeroplane stops where it is. Reply: “holding”.\n- **“Hold short of runway 09”**: the aeroplane may move up to the holding point of runway 09 without crossing it. Reply: “holding short of runway 09”.\n\nFor these holding instructions, neither “roger” nor “wilco” is enough. The reply must show which of the two was understood.\n\n### Traffic information\n\n“Traffic 2 o’clock, 3 NM.” The controller pictures the aeroplane at the centre of a clock, its nose at **12 o’clock**: 3 o’clock is to the right, 6 o’clock behind, 9 o’clock to the left. One hour is worth 30°. On heading 090°, 2 o’clock is therefore towards 090 + 60 = 150°.\n\n- “**Traffic in sight**” (trafic en vue): I can see it.\n- “**Looking out**” (je surveille): I am searching for it.\n- “**Negative contact**” (pas de contact visuel): I cannot see it.\n\n### Transponder words\n\n| Instruction | What the pilot does |\n| --- | --- |\n| “Squawk 4621” (transpondeur) | selects this code and repeats it |\n| “Squawk IDENT” (transpondeur ident) | presses IDENT once, **only on request** |\n| “Reset squawk 4621” (recyclez transpondeur) | selects the assigned code again |\n| “Squawk standby” (transpondeur standby) | suspends use of the transponder |\n\n**Key points**\n\n- Route, runway and values are repeated; any other instruction is acknowledged with “wilco”; information, with “roger”.\n- Full frequency, runway with its number, level with its word, then the call sign.\n- “Holding” and “holding short” are spoken in full.\n\n![Aeroplane at the centre of a clock face, nose at 12 o’clock, with traffic at 2 o’clock, 60° to the right of the nose.](/illustrations/en/ppl-com-001-c1.svg)",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Collationner et vérifier"
+      "syllabus_items": [
+        "COM.05",
+        "COM.10"
+      ],
+      "learning_objective": "Collationner : ce qui se répète, ce qui s’accuse",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "title": "Appliquer sans inventer de clairance",
-      "title_en": "Act without inventing a clearance",
-      "content": "### Distinguer quatre actions\nRouler jusqu'au point d'attente, traverser la piste, s'aligner et décoller sont des actions distinctes. Une autorisation de roulage ne permet pas une traversée implicite ; un alignement ne permet pas le décollage. Une clairance d'approche ne constitue pas une autorisation d'atterrir sur une piste contrôlée.\n\n**Cas résolu :** au point d'attente, F-GABC attend de s'aligner. Une émission masquée laisse entendre seulement « …ABC, alignez-vous… ». L'avion reste avant la piste et demande de préciser le destinataire et l'instruction. Le piège est de transformer une attente mentale en information reçue. La puissance du signal ne permet pas de choisir entre deux indicatifs proches.\n\n**Exercice oral :** à partir de « F-GABC, maintenez avant piste 22, QNH 1012 », construire un collationnement sans regarder la correction. Attendu : maintien avant piste 22, QNH 1012 et indicatif. Omettre « avant » peut modifier le sens de l'action. Les QCM qui suivent changent les valeurs et les contextes ; expliquer à voix haute pourquoi les autres propositions sont incomplètes.\n\nSi une instruction n'est pas réalisable, annoncer l'impossibilité et le besoin ; ne pas accepter une instruction que l'on sait ne pas pouvoir suivre. En situation réelle, préserver le pilotage et traiter une urgence selon la procédure adaptée.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "### Distinguish four actions\nTaxiing to a holding point, crossing a runway, lining up and taking off are separate actions. A taxi clearance does not implicitly permit a runway crossing; line-up clearance does not permit take-off. An approach clearance is not clearance to land on a controlled runway.\n\n**Worked case:** F-GABC waits at a holding point, expecting line-up clearance. A blocked transmission reveals only “…ABC, line up…”. Remain short and request clarification of the addressee and instruction. The trap is treating expectation as received information. Signal strength cannot distinguish similar callsigns.\n\n**Oral exercise:** from “F-GABC, hold short runway 22, QNH 1012”, construct a readback before looking at the answer. Expected: hold short runway 22, QNH 1012 and callsign. Omitting “short” can change the action. The following MCQs change values and contexts; explain aloud why competing replies are incomplete.\n\nIf an instruction cannot be complied with, report inability and your requirement rather than accepting it silently. In actual flight, maintain aircraft control and handle any emergency under the applicable procedure.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
-      "difficulty": "beginner",
+      "title": "Corriger, faire répéter, lever un doute",
+      "title_en": "Correcting, asking for a repeat, removing a doubt",
+      "content": "Une erreur corrigée tout de suite coûte trois secondes. La même, laissée passer, mène au mauvais niveau ou sur la mauvaise piste.\n\n### Le mot qui convient\n\n| Situation | Expression |\n| --- | --- |\n| Je viens de me tromper | **CORRECTION**, le dernier groupe de mots juste, puis la version exacte |\n| Tout mon message est à refaire | **CORRECTION, JE RÉPÈTE**, puis le message entier |\n| Mon message est juste, j’insiste | **JE RÉPÈTE** |\n| Mon message n’aurait pas dû partir | **IGNOREZ** : il est réputé non envoyé |\n| Le collationnement entendu est faux | **NÉGATIF, JE RÉPÈTE**, puis la valeur exacte |\n| J’ai manqué tout ou partie du message | **RÉPÉTEZ**, « répétez altimètre », « répétez tout après … » |\n| La voix est trop rapide | **PARLEZ PLUS LENTEMENT** |\n| La liaison est mauvaise | **CHAQUE MOT DEUX FOIS** |\n| Je ne peux pas répondre maintenant | **ATTENDEZ** : je vous rappellerai |\n| Je ne peux pas faire ce qui est demandé | **IMPOSSIBLE**, suivi de la raison |\n\nExemple : « F-LM, verticale du lac, 2 400 pieds, correction, verticale du lac, 2 600 pieds. »\n\nTrois confusions à éviter :\n\n- **IGNOREZ** efface le message en cours, et la clairance précédente reste valable. **ANNULEZ** retire une clairance déjà donnée.\n- Après « négatif, je répète », le pilote **collationne de nouveau** la valeur corrigée. « Roger » laisserait le doute entier.\n- « Attendez » n’est **ni un accord ni un refus**. Le pilote ne fait pas encore ce qu’il a demandé, et il rappelle si l’attente est longue.\n\n### À qui s’adresse ce message ?\n\nUn brouillage efface souvent le début d’une phrase, donc l’indicatif. Si la suite peut viser deux avions, le pilote ne bouge pas et demande : « Confirmez alignement pour F-GTLM. » La logique (« j’étais prêt le premier ») et le silence de l’autre avion ne prouvent rien : si deux pilotes collationnent en même temps, leurs voix se brouillent et la tour ne peut rien corriger. La même règle vaut pour une valeur douteuse : la faire répéter avant d’agir.\n\n### La clairance conditionnelle\n\n« F-LM, derrière le DR400 en courte finale, alignez-vous piste 09 derrière. » L’ordre est imposé : indicatif, condition, clairance, bref rappel de la condition. La clairance est ainsi encadrée : une fin de message coupée ne laisse pas un « alignez-vous » sans condition.\n\nPour une piste en service, il faut deux choses :\n\n- le contrôleur **et** le pilote voient l’aéronef ou le véhicule cité ;\n- celui-ci est **le premier** à passer devant l’avion autorisé.\n\nLe pilote répète la condition, la clairance et le rappel. Le contrôleur répond « correct », ou « négatif, je répète ».\n\n**À retenir**\n\n- « Correction » pour soi, « négatif, je répète » pour l’autre.\n- Doute sur le destinataire ou sur la valeur : ne pas bouger, demander.\n- Clairance conditionnelle : trafic vu par les deux, et premier à passer.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "An error corrected at once costs three seconds. The same error, left alone, leads to the wrong level or onto the wrong runway.\n\n### The right word\n\n| Situation | Expression |\n| --- | --- |\n| I have just made a mistake | **CORRECTION**, the last correct group of words, then the correct version |\n| My whole message has to be redone | **CORRECTION, I SAY AGAIN**, then the entire message |\n| My message is right, I insist | **I SAY AGAIN** |\n| My message should not have been sent | **DISREGARD**: it is treated as not sent |\n| The readback I hear is wrong | **NEGATIVE, I SAY AGAIN**, then the correct value |\n| I missed all or part of the message | **SAY AGAIN**, “say again altimeter”, “say again all after …” |\n| The voice is too fast | **SPEAK SLOWER** |\n| The link is poor | **WORDS TWICE** |\n| I cannot answer now | **STANDBY**: I will call you |\n| I cannot do what is asked | **UNABLE**, followed by the reason |\n\nExample: “F-LM, over the lake, 2,400 feet, correction, over the lake, 2,600 feet.”\n\nThree confusions to avoid:\n\n- **DISREGARD** erases the current message, and the previous clearance remains valid. **CANCEL** withdraws a clearance already given.\n- After “negative, I say again”, the pilot **reads back** the corrected value **once more**. “Roger” would leave the doubt untouched.\n- “Standby” is **neither an approval nor a denial**. The pilot does not yet do what was requested, and calls again if the wait is long.\n\n### Who is this message for?\n\nInterference often wipes out the beginning of a sentence, and with it the call sign. If the rest could be meant for two aircraft, the pilot does not move and asks: “Confirm line-up for F-GTLM.” Logic (“I was ready first”) and the silence of the other aircraft prove nothing: if two pilots read back at the same time, their voices jam each other and the tower cannot correct anything. The same rule applies to a doubtful value: have it repeated before acting.\n\n### The conditional clearance\n\n“F-LM, behind the DR400 on short final, line up runway 09 behind.” The order is fixed: call sign, condition, clearance, brief reminder of the condition. The clearance is thus framed: a message cut short does not leave a “line up” without its condition.\n\nFor a runway in use, two things are required:\n\n- the controller **and** the pilot see the aircraft or vehicle mentioned;\n- it is **the first** to pass in front of the aircraft being cleared.\n\nThe pilot repeats the condition, the clearance and the reminder. The controller answers “correct”, or “negative, I say again”.\n\n**Key points**\n\n- “Correction” for oneself, “negative, I say again” for the other party.\n- Doubt about the addressee or the value: do not move, ask.\n- Conditional clearance: traffic seen by both, and first to pass.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Appliquer sans inventer de clairance"
+      "syllabus_items": [
+        "COM.07",
+        "COM.08",
+        "COM.10"
+      ],
+      "learning_objective": "Corriger, faire répéter, lever un doute",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_COM_001_C01",
-      "concept_title": "Construire un appel et identifier le destinataire",
+      "concept_title": "Composer un message : à qui, qui, où, quoi",
       "level": 1,
-      "question": "Premier contact de F-GABC avec Valmont Tour. Quel début identifie correctement les deux stations ?",
-      "question_en": "F-GABC makes initial contact with Valmont Tower. Which opening correctly identifies both stations?",
+      "question": "Un échange continu est établi entre un avion et la tour. Selon les règles européennes, quels messages doivent malgré tout comporter chaque fois l’indicatif de l’avion ?",
+      "question_en": "A continuous exchange is established between an aeroplane and the tower. Under European rules, which messages must still carry the aircraft call sign every time?",
       "options": [
-        "Valmont Tour, F-GABC",
-        "F-GABC, pour atterrissage",
-        "Valmont Tour, F-BC",
-        "Valmont Tour, Cessna au sud"
+        "les comptes rendus de position et de niveau",
+        "les demandes du pilote et leurs réponses",
+        "les renseignements sur le vent et le trafic",
+        "les clairances et leurs collationnements"
       ],
-      "correct_answer": "Valmont Tour, F-GABC",
-      "explanation": "Appeler la station puis donner l'indicatif complet. Le type et la position ne remplacent pas l'identification ; l'abréviation n'est pas initiée par le pilote au premier contact.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Call the station, then give the full callsign. Type and position do not replace identification; the pilot does not initiate abbreviation on first contact.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "options_en": [
+        "reports of position and of level",
+        "the pilot’s requests and their answers",
+        "information about wind and traffic",
+        "clearances and their readbacks"
+      ],
+      "correct_answer": "les clairances et leurs collationnements",
+      "explanation": "L’indicatif prouve que la bonne clairance a été reçue par le bon avion : contrôleur et pilote l’ajoutent donc toujours à une clairance et à son collationnement. En dehors de ces messages, un échange continu peut se poursuivre sans nouvelle identification. L’exiger dans chaque demande, compte rendu ou renseignement encombrerait la fréquence sans apporter cette preuve.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "The call sign proves that the right clearance reached the right aircraft, so controller and pilot always add it to a clearance and to its readback. Outside these messages, a continuous exchange may go on without further identification. Requiring it in every request, report or piece of information would load the frequency without giving that proof.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Valmont Tower, F-GABC",
-        "F-GABC, for landing",
-        "Valmont Tower, F-BC",
-        "Valmont Tower, Cessna south of the field"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.08",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14055 c) 2)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C02",
-      "concept_title": "Collationner et vérifier",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
       "level": 1,
-      "question": "Instruction : F-GABC, maintenez 3 000 pieds, QNH 1007. Quel collationnement permet de vérifier les deux valeurs ?",
-      "question_en": "Instruction: F-GABC, maintain 3,000 feet, QNH 1007. Which readback verifies both values?",
+      "question": "L’approche transmet : « F-BC, contactez Valmont Tour, 119,705. » Quelle réponse est complète ?",
+      "question_en": "Approach transmits: “F-BC, contact Valmont Tower, 119.705.” Which reply is complete?",
       "options": [
-        "Reçu QNH 1007, F-GABC",
-        "Maintenons 3 000 pieds, F-GABC",
-        "Maintenons 3 000 pieds, QNH 1017, F-GABC",
-        "Maintenons 3 000 pieds, QNH 1007, F-GABC"
+        "« 119,705, F-BC »",
+        "« Valmont Tour, 119,705 »",
+        "« 119,7, F-BC »",
+        "« Valmont Tour, 119,7 »"
       ],
-      "correct_answer": "Maintenons 3 000 pieds, QNH 1007, F-GABC",
-      "explanation": "Niveau et calage doivent être répétés. Les deux réponses abrégées omettent un élément ; 1017 déforme le calage. Collationner expose ces erreurs avant application.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Read back both level and setting. The shortened replies each omit an item; 1017 changes the setting. Readback exposes these errors before application.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "options_en": [
+        "“119.705, F-BC”",
+        "“Valmont Tower, 119.705”",
+        "“119.7, F-BC”",
+        "“Valmont Tower, 119.7”"
+      ],
+      "correct_answer": "« 119,705, F-BC »",
+      "explanation": "Une fréquence nouvellement attribuée se répète toujours, suivie de l’indicatif de l’avion. Les six chiffres sont nécessaires : « 119,7 » désigne 119,700, donc un autre canal. Sans indicatif, le contrôleur ne sait pas quel avion a compris ; le nom de la station, lui, n’est pas exigé.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "A newly assigned frequency is always repeated, followed by the aircraft call sign. All six digits are needed: “119.7” designates 119.700, which is another channel. Without the call sign, the controller does not know which aircraft understood; the name of the station, on the other hand, is not required.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Roger QNH 1007, F-GABC",
-        "Maintaining 3,000 feet, F-GABC",
-        "Maintaining 3,000 feet, QNH 1017, F-GABC",
-        "Maintaining 3,000 feet, QNH 1007, F-GABC"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.8015 e) 1) iii) ; SERA.14035 a) 6)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
+      "concept_title": "Corriger, faire répéter, lever un doute",
       "level": 1,
-      "question": "Contact établi sans risque de confusion ; le sol vient d'appeler F-GABC « F-BC ». Quelle forme le pilote peut-il reprendre ?",
-      "question_en": "Contact is established without confusion; the ground station has just addressed F-GABC as “F-BC”. Which form may the pilot use?",
+      "question": "Un pilote annonce « 8 NM au sud » et s’aperçoit aussitôt qu’il est à 6 NM. Quel mot normalisé place-t-il avant de donner la distance exacte ?",
+      "question_en": "A pilot reports “8 NM to the south” and realises at once that the aeroplane is at 6 NM. Which standard expression comes before the exact distance?",
       "options": [
-        "G-BC",
-        "F-AB",
-        "F-BC",
-        "BC"
+        "« Négatif »",
+        "« Ignorez »",
+        "« Correction »",
+        "« Je répète »"
       ],
-      "correct_answer": "F-BC",
-      "explanation": "La forme conserve la première lettre et au moins les deux dernières, et a été initiée par le sol. BC omet la première lettre ; G-BC la remplace ; F-AB ne conserve pas la fin de l'indicatif.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "The form retains the first and at least the last two characters and was initiated by ground. BC omits the first; G-BC replaces it; F-AB does not retain the callsign ending.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "options_en": [
+        "“Negative”",
+        "“Disregard”",
+        "“Correction”",
+        "“I say again”"
+      ],
+      "correct_answer": "« Correction »",
+      "explanation": "CORRECTION signale une erreur dans le message que l’on vient d’émettre ; la version exacte suit. NÉGATIF répond à l’autre station : non, refusé ou inexact. JE RÉPÈTE redit un message juste pour insister, et laisserait croire que 8 NM est la bonne valeur. IGNOREZ retire le message sans rien mettre à sa place.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "CORRECTION signals an error in the message just sent; the correct version follows. NEGATIVE answers the other station: no, refused or not correct. I SAY AGAIN repeats a correct message for emphasis, and would suggest that 8 NM is the right value. DISREGARD withdraws the message without putting anything in its place.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "G-BC",
-        "F-AB",
-        "F-BC",
-        "BC"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.07",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14045 b), tableau S14-4 ; SERA.14075 c) 1)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
+      "concept_title": "Corriger, faire répéter, lever un doute",
       "level": 2,
-      "question": "Au point d'attente, vous entendez « …ABC, alignez-vous 18 », mais F-GABC et F-HABC sont sur la fréquence. Quelle réponse traite l'incertitude ?",
-      "question_en": "At the holding point you hear “…ABC, line up 18”, with F-GABC and F-HABC on frequency. Which response addresses the uncertainty?",
+      "question": "F-GKBC et F-HTBC attendent tous deux au point d’attente, prêts au départ. Un brouillage couvre le début d’un message : « … BC, alignez-vous piste 18 et attendez. » Que fait le pilote de F-GKBC ?",
+      "question_en": "F-GKBC and F-HTBC are both waiting at the holding point, ready for departure. Interference covers the beginning of a message: “… BC, line up runway 18 and wait.” What does the pilot of F-GKBC do?",
       "options": [
-        "Attendre que l'autre avion bouge pour déduire le destinataire",
-        "Rester avant piste et faire préciser le destinataire",
-        "Collationner avec F-GABC puis s'aligner si personne ne corrige",
-        "S'aligner puisque F-GABC avait demandé en premier"
+        "il reste avant la piste et demande à qui s’adresse le message",
+        "il s’aligne après avoir collationné avec son indicatif complet",
+        "il reste avant la piste et attend que la tour répète d’elle-même",
+        "il s’aligne si l’autre avion n’a ni répondu ni bougé"
       ],
-      "correct_answer": "Rester avant piste et faire préciser le destinataire",
-      "explanation": "Le fragment ne permet pas d'attribuer l'instruction. Ni l'ordre des demandes, ni l'absence de correction, ni le mouvement d'un autre avion ne remplacent une identification reçue.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "The fragment cannot identify the addressee. Request order, lack of correction and another aircraft's movement cannot replace received identification.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "options_en": [
+        "stays short of the runway and asks whom the message is for",
+        "lines up after reading back with the full call sign",
+        "stays short of the runway and waits for the tower to repeat unasked",
+        "lines up if the other aircraft has neither replied nor moved"
+      ],
+      "correct_answer": "il reste avant la piste et demande à qui s’adresse le message",
+      "explanation": "Les deux indicatifs se terminent par BC : rien ne dit lequel est autorisé. En cas de doute, le pilote ne bouge pas et demande une confirmation. Attendre en silence laisse la tour croire que son message a été compris. Collationner puis s’aligner, ou se fier à l’immobilité de l’autre avion, revient à deviner : deux réponses simultanées se brouillent, et la tour ne peut alors rien corriger.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "Both call signs end in BC: nothing tells which one is cleared. When in doubt, the pilot does not move and asks for confirmation. Waiting in silence lets the tower believe that its message was understood. Reading back and then lining up, or relying on the other aircraft standing still, is guessing: two simultaneous replies jam each other, and the tower can then correct nothing.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Wait for the other aircraft to move to infer the addressee",
-        "Remain short and clarify the addressee",
-        "Read back as F-GABC and line up if not corrected",
-        "Line up because F-GABC requested first"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.08",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "FRA.14075 a) 1) ii) ; SERA.14075 c) 3)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C01",
-      "concept_title": "Construire un appel et identifier le destinataire",
+      "concept_title": "Composer un message : à qui, qui, où, quoi",
       "level": 2,
-      "question": "Vous préparez un appel d'arrivée. Quelle note distingue une altitude d'une hauteur ?",
-      "question_en": "Preparing an arrival call, which note distinguishes altitude from height?",
+      "question": "Un aérodrome est situé à 620 ft d’altitude. Dans le circuit, un pilote a réglé son altimètre au QFE, lit 900 ft et transmet : « altitude 900 pieds ». Si le contrôleur prend ce mot au sens exact, à quelle hauteur au-dessus de l’aérodrome croit-il l’avion ?",
+      "question_en": "An aerodrome has an elevation of 620 ft. In the circuit, a pilot has set the altimeter to QFE, reads 900 ft and transmits: “altitude 900 feet”. If the controller takes that word in its exact sense, at what height above the aerodrome does the controller believe the aeroplane to be?",
       "options": [
-        "2 200 ft QNH 1014",
-        "2 200 sans unité",
-        "2 200 ft sans référence",
-        "QNH 1014 sans indication verticale"
+        "900 ft",
+        "1 520 ft",
+        "280 ft",
+        "620 ft"
       ],
-      "correct_answer": "2 200 ft QNH 1014",
-      "explanation": "Valeur, unité et référence donnent le sens de l'indication. Une valeur seule peut être mal interprétée ; le calage seul ne situe pas l'avion verticalement.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Value, unit and reference establish the indication's meaning. A bare number may be misinterpreted; a setting alone gives no vertical position.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "options_en": [
+        "900 ft",
+        "1,520 ft",
+        "280 ft",
+        "620 ft"
+      ],
+      "correct_answer": "280 ft",
+      "explanation": "Une altitude se compte depuis le niveau moyen de la mer : 900 − 620 = 280 ft au-dessus de l’aérodrome. L’avion est en réalité à 900 ft de hauteur, donc à 900 + 620 = 1 520 ft d’altitude : le pilote devait dire « hauteur 900 pieds ». Répondre 900 ft revient à confondre les deux mots, et 620 ft n’est que l’altitude du terrain.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "An altitude is measured from mean sea level: 900 − 620 = 280 ft above the aerodrome. The aeroplane is really at a height of 900 ft, hence at an altitude of 900 + 620 = 1,520 ft: the pilot should have said “height 900 feet”. Answering 900 ft confuses the two words, and 620 ft is only the aerodrome elevation.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "2,200 ft QNH 1014",
-        "2,200 without units",
-        "2,200 ft without a reference",
-        "QNH 1014 without a vertical indication"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.05",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA, article 2 (39) et (84) ; FRA, appendice 6, 1.1.1",
+      "check": {
+        "expr": "900-620",
+        "value": 280,
+        "tol": 5
+      },
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C01",
-      "concept_title": "Construire un appel et identifier le destinataire",
+      "concept_title": "Composer un message : à qui, qui, où, quoi",
       "level": 2,
-      "question": "L'ATC répond STANDBY à votre demande de traversée. Quelle autorisation avez-vous reçue ?",
-      "question_en": "ATC replies STANDBY to your runway-crossing request. What permission have you received?",
+      "question": "Un pilote arrive pour se poser à Valmont. Il a écouté l’ATIS, information K, qui donne la piste 27 et le QNH 1016. Quel premier message à la tour suit l’expression normalisée ?",
+      "question_en": "A pilot is arriving to land at Valmont and has listened to the ATIS, information K, which gives runway 27 and QNH 1016. Which first message to the tower follows the standard phraseology?",
       "options": [
-        "Traversée autorisée après le trafic visible",
-        "Traversée autorisée après collationnement",
-        "Demande définitivement refusée",
-        "Aucune traversée ; la demande reste en attente"
+        "« Valmont Tour, F-GABC, DR400, de Sarzac, 1 500 pieds, piste 27, QNH 1016, pour atterrissage. »",
+        "« Valmont Tour, F-GABC, DR400, 5 NM sud, 1 500 pieds, information K, pour atterrissage. »",
+        "« Valmont Tour, F-GABC, DR400, 5 NM sud, 1 500 pieds, piste 27, QNH 1016, pour atterrissage. »",
+        "« Valmont Tour, F-GABC, DR400, de Sarzac, 1 500 pieds, information K, pour atterrissage. »"
       ],
       "options_en": [
-        "Cross after visible traffic",
-        "Cross after readback",
-        "The request is definitively refused",
-        "No crossing clearance; the request is pending"
+        "“Valmont Tower, F-GABC, DR400, from Sarzac, 1,500 feet, runway 27, QNH 1016, for landing.”",
+        "“Valmont Tower, F-GABC, DR400, 5 NM south, 1,500 feet, information K, for landing.”",
+        "“Valmont Tower, F-GABC, DR400, 5 NM south, 1,500 feet, runway 27, QNH 1016, for landing.”",
+        "“Valmont Tower, F-GABC, DR400, from Sarzac, 1,500 feet, information K, for landing.”"
       ],
-      "correct_answer": "Aucune traversée ; la demande reste en attente",
-      "explanation": "STANDBY demande d'attendre ; ce n'est ni une acceptation ni un refus. Aucun délai ni condition de traversée n'a été donné.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "STANDBY asks you to wait; it neither approves nor denies the request. No crossing condition or delay has been issued.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "« Valmont Tour, F-GABC, DR400, 5 NM sud, 1 500 pieds, information K, pour atterrissage. »",
+      "explanation": "Quand un ATIS existe, le message d’arrivée donne le type, la position, le niveau, la lettre de l’information reçue, puis « pour atterrissage ». La position permet au contrôleur de placer l’avion dans le trafic ; l’aérodrome de provenance, Sarzac, ne la donne pas. Réciter la piste et le QNH allonge le message sans dire quelle version de l’ATIS a été écoutée : la lettre K suffit.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "When an ATIS is available, the arrival message gives the type, the position, the level, the letter of the information received, then “for landing”. The position lets the controller place the aeroplane in the traffic; the aerodrome it comes from, Sarzac, does not give it. Reciting the runway and the QNH lengthens the message without telling which version of the ATIS was heard: the letter K is enough.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.07",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "FRA, appendice 6, 1.4.13 e) ; SERA.14065 c)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C01",
-      "concept_title": "Construire un appel et identifier le destinataire",
+      "concept_title": "Composer un message : à qui, qui, où, quoi",
       "level": 2,
-      "question": "Clairance : maintenez 2 400 pieds, QNH 1009. Votre réponse donne QNH 1019. Quel élément doit être corrigé ?",
-      "question_en": "Clearance: maintain 2,400 feet, QNH 1009. Your reply states QNH 1019. Which item needs correction?",
+      "question": "Sur une fréquence très chargée, la tour transmet d’un seul trait : « F-BC, un planeur croise la finale, break break, F-DF, rappelez en vent arrière. » En France, que fait le pilote de F-BC ?",
+      "question_en": "On a very busy frequency, the tower transmits in one go: “F-BC, a glider is crossing final, break break, F-DF, report downwind.” In France, what does the pilot of F-BC do?",
       "options": [
-        "Le calage, de 1009 à 1019",
-        "Aucun, puisque l'altitude est correcte",
-        "Le calage, de 1019 à 1009",
-        "L'altitude, de 2 400 à 2 500 pieds"
+        "il accuse réception à son tour, après la réponse de F-DF",
+        "il n’accuse pas réception : ce message n’appelle pas de réponse",
+        "il n’accuse pas réception : la suite lui est aussi destinée",
+        "il accuse réception aussitôt, avant la réponse de F-DF"
       ],
       "options_en": [
-        "The setting, from 1009 to 1019",
-        "None, because altitude is correct",
-        "The setting, from 1019 to 1009",
-        "Altitude, from 2,400 to 2,500 feet"
+        "acknowledges in turn, after the reply from F-DF",
+        "does not acknowledge: this message calls for no reply",
+        "does not acknowledge: the rest is also meant for F-BC",
+        "acknowledges at once, before the reply from F-DF"
       ],
-      "correct_answer": "Le calage, de 1019 à 1009",
-      "explanation": "Comparer chaque élément à l'instruction reçue : l'altitude est fidèle, le calage diffère. La correction remet 1009, elle ne change pas le niveau assigné.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Compare each item with the instruction: altitude matches, setting differs. Restore 1009 without changing the assigned level.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "il n’accuse pas réception : ce message n’appelle pas de réponse",
+      "explanation": "BREAK BREAK sépare des messages destinés à des avions différents sur une fréquence très chargée. En France, le pilote n’accuse pas réception d’un message qui se termine ainsi : F-BC retient l’information et laisse F-DF répondre. Un accusé de réception, immédiat ou différé, occuperait la fréquence pour rien. Dit une seule fois, BREAK sépare au contraire deux parties d’un même message.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "BREAK BREAK separates messages meant for different aircraft on a very busy frequency. In France, the pilot does not acknowledge a message that ends this way: F-BC notes the information and lets F-DF reply. An acknowledgement, immediate or delayed, would occupy the frequency for nothing. Said only once, BREAK separates two parts of the same message instead.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.07",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "FRA.14075 a) 1) i) ; SERA.14045 b), tableau S14-4",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C01",
-      "concept_title": "Construire un appel et identifier le destinataire",
+      "concept_title": "Composer un message : à qui, qui, où, quoi",
       "level": 2,
-      "question": "Instruction entièrement reçue : contactez Tour 119.705. Quelle réponse vérifie le transfert ?",
-      "question_en": "Fully received instruction: contact Tower 119.705. Which reply verifies the transfer?",
+      "question": "F-GABC et F-HDBC sont en contact avec la même tour. Quelles formes abrégées respectent la règle des indicatifs et évitent toute confusion entre les deux avions ?",
+      "question_en": "F-GABC and F-HDBC are in contact with the same tower. Which abbreviated forms comply with the call sign rule and avoid any confusion between the two aircraft?",
       "options": [
-        "On rappelle, F-GABC",
-        "119.705, F-GABC",
-        "Tour, F-GABC",
-        "119.750, F-GABC"
+        "F-GA et F-HD",
+        "F-ABC et F-DBC",
+        "F-ABC et F-BC",
+        "GABC et HDBC"
       ],
       "options_en": [
-        "Will call again, F-GABC",
-        "119.705, F-GABC",
-        "Tower, F-GABC",
-        "119.750, F-GABC"
+        "F-GA and F-HD",
+        "F-ABC and F-DBC",
+        "F-ABC and F-BC",
+        "GABC and HDBC"
       ],
-      "correct_answer": "119.705, F-GABC",
-      "explanation": "Le nouveau canal doit être collationné avec l'indicatif. 119.750 inverse des chiffres ; nommer seulement la station ne vérifie pas le canal à sélectionner.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Read back the new channel with the callsign. 119.750 transposes digits; naming the station alone does not verify the channel to select.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "F-ABC et F-DBC",
+      "explanation": "Une immatriculation s’abrège en gardant le premier caractère et au moins les deux derniers. F-BC convient aux deux avions : la donner à un seul laisse la confusion entière. Avec trois lettres, F-ABC et F-DBC se distinguent. F-GA et F-HD conservent les lettres qui diffèrent mais perdent les deux dernières ; GABC et HDBC perdent le premier caractère : ces formes ne sont pas prévues.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "A registration is shortened by keeping the first character and at least the last two. F-BC fits both aircraft: giving it to only one leaves the confusion untouched. With three letters, F-ABC and F-DBC can be told apart. F-GA and F-HD keep the letters that differ but lose the last two; GABC and HDBC lose the first character: those forms are not provided for.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.08",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14050 b) 1) ; SERA.14055 c) 1)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C02",
-      "concept_title": "Collationner et vérifier",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
       "level": 2,
-      "question": "F-GABC reçoit « maintenez avant piste 27 ». Quelle réponse conserve le sens de l'instruction ?",
-      "question_en": "F-GABC receives “hold short runway 27”. Which reply preserves the instruction?",
+      "question": "F-BC roule vers la piste 27. À 100 m du point d’attente, il reçoit : « F-BC, maintenez position. » Où s’arrête-t-il, et que répond-il ?",
+      "question_en": "F-BC is taxiing towards runway 27. When 100 m from the holding point, it receives: “F-BC, hold position.” Where does it stop, and what does the pilot reply?",
       "options": [
-        "Maintenons avant piste 27, F-GABC",
-        "Maintenons piste 27, F-GABC",
-        "Remontons piste 27, F-GABC",
-        "Alignons piste 27, F-GABC"
+        "au point d’attente ; « je maintiens position, F-BC »",
+        "sur place ; « roger, F-BC »",
+        "sur place ; « je maintiens position, F-BC »",
+        "au point d’attente ; « roger, F-BC »"
       ],
       "options_en": [
-        "Holding short runway 27, F-GABC",
-        "Holding runway 27, F-GABC",
-        "Backtracking runway 27, F-GABC",
-        "Lining up runway 27, F-GABC"
+        "at the holding point; “holding, F-BC”",
+        "on the spot; “roger, F-BC”",
+        "on the spot; “holding, F-BC”",
+        "at the holding point; “roger, F-BC”"
       ],
-      "correct_answer": "Maintenons avant piste 27, F-GABC",
-      "explanation": "Le mot avant distingue le point d'attente d'une présence sur la piste. Remonter et s'aligner sont d'autres actions, non autorisées par cette instruction.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "“Short” distinguishes waiting outside the runway from being on it. Backtracking and lining up are different actions not authorised by this instruction.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "sur place ; « je maintiens position, F-BC »",
+      "explanation": "« Maintenez position » arrête l’avion là où il se trouve. C’est « maintenez avant piste 27 » qui l’aurait laissé avancer jusqu’au point d’attente. Pour ces consignes d’attente, « roger » et « wilco » ne suffisent pas : le pilote dit « je maintiens position », ce qui montre au contrôleur laquelle des deux consignes a été comprise.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "“Hold position” stops the aeroplane where it is. It is “hold short of runway 27” that would have let it move up to the holding point. For these holding instructions, “roger” and “wilco” are not enough: the pilot says “holding”, which shows the controller which of the two instructions was understood.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "FRA, appendice 6, 1.4.8",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C02",
-      "concept_title": "Collationner et vérifier",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
       "level": 2,
-      "question": "Vous avez reçu le QNH mais pas le niveau masqué par une émission. Quel message cible l'information manquante ?",
-      "question_en": "QNH was received, but the level was blocked by another transmission. Which message targets the missing information?",
+      "question": "Le contrôleur transmet : « F-BC, transpondeur 4621, rappelez le terrain en vue. » Quelle réponse est complète au sens de la réglementation ?",
+      "question_en": "The controller transmits: “F-BC, squawk 4621, report field in sight.” Which reply is complete under the regulations?",
       "options": [
-        "F-GABC, confirme maintenons 3 000, niveau attendu",
-        "F-GABC, reçu",
-        "F-GABC, répétez le QNH",
-        "F-GABC, répétez le niveau"
+        "« 4621, wilco, F-BC »",
+        "« 4621, roger, F-BC »",
+        "« Code reçu, roger, F-BC »",
+        "« Code reçu, wilco, F-BC »"
       ],
       "options_en": [
-        "F-GABC, confirming maintaining 3,000, the expected level",
-        "F-GABC, roger",
-        "F-GABC, say again QNH",
-        "F-GABC, say again level"
+        "“4621, wilco, F-BC”",
+        "“4621, roger, F-BC”",
+        "“Code received, roger, F-BC”",
+        "“Code received, wilco, F-BC”"
       ],
-      "correct_answer": "F-GABC, répétez le niveau",
-      "explanation": "Demander le niveau reçu incomplètement. Annoncer celui attendu risque de transformer une supposition en collationnement ; répéter le QNH ne résout pas la lacune.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Request the incompletely received level. Stating an expected level risks turning an assumption into a readback; repeating QNH does not resolve the gap.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "« 4621, wilco, F-BC »",
+      "explanation": "Un code transpondeur se répète toujours : « code reçu » ne montre pas quels chiffres seront affichés. Le compte rendu demandé peut, lui, être accusé, à condition de montrer qu’il sera fait : c’est le sens de « wilco ». « Roger » dit que le message est arrivé en entier, sans dire que le pilote rappellera.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "A transponder code is always repeated: “code received” does not show which digits will be set. The report requested may simply be acknowledged, provided the reply shows that it will be made: that is the meaning of “wilco”. “Roger” says that the whole message arrived, without saying that the pilot will report.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.8015 e) 1) iii) et e) 2) ; SERA.14045 b), tableau S14-4",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C02",
-      "concept_title": "Collationner et vérifier",
-      "level": 2,
-      "question": "Une instruction est trop rapide pour être comprise. Quelle expression demande précisément un débit plus lent ?",
-      "question_en": "An instruction is too fast to understand. Which expression specifically requests a slower rate?",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
+      "level": 3,
+      "question": "Le contrôleur transmet : « F-BC, descendez FL 055. » Le pilote répond : « Je descends 5 500 pieds, F-BC », et l’erreur passe inaperçue. Il affiche le QNH, 1 031 hPa, et se met en palier à 5 500 ft lus. À 28 ft par hPa, l’avion vole en réalité près du :",
+      "question_en": "The controller transmits: “F-BC, descend to FL 055.” The pilot replies: “Descending 5,500 feet, F-BC”, and the error goes unnoticed. The pilot sets the QNH, 1,031 hPa, and levels off at an indicated 5,500 ft. Using 28 ft per hPa, the aeroplane is actually flying close to:",
       "options": [
-        "SAY AGAIN QNH",
-        "WILCO",
-        "SPEAK SLOWER",
-        "STANDBY"
+        "FL 055",
+        "FL 037",
+        "FL 060",
+        "FL 050"
       ],
       "options_en": [
-        "SAY AGAIN QNH",
-        "WILCO",
-        "SPEAK SLOWER",
-        "STANDBY"
+        "FL 055",
+        "FL 037",
+        "FL 060",
+        "FL 050"
       ],
-      "correct_answer": "SPEAK SLOWER",
-      "explanation": "SPEAK SLOWER traite le débit. SAY AGAIN QNH ne demande qu'un élément ; STANDBY demande d'attendre ; WILCO annoncerait une compréhension non acquise.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "SPEAK SLOWER addresses rate. SAY AGAIN QNH requests one item; STANDBY asks for a wait; WILCO would claim understanding not yet achieved.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "FL 050",
+      "explanation": "Un niveau de vol se lit avec 1 013 hPa. Calé 18 hPa plus haut, l’altimètre indique 18 × 28 ≈ 500 ft de plus : quand il montre 5 500 ft, l’altitude-pression n’est que de 5 000 ft, soit le FL 050, 500 ft sous le niveau autorisé. Appliquer l’écart à l’envers donne le FL 060, l’oublier donne le FL 055, et retrancher 18 comme s’il s’agissait de centaines de pieds, le FL 037. Le mot « niveau » fait partie de ce qu’il faut répéter.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "A flight level is read with 1,013 hPa. Set 18 hPa higher, the altimeter shows 18 × 28 ≈ 500 ft more: when it reads 5,500 ft, the pressure altitude is only 5,000 ft, that is FL 050, 500 ft below the cleared level. Applying the difference the wrong way round gives FL 060, forgetting it gives FL 055, and subtracting 18 as if it were hundreds of feet, FL 037. The words “flight level” are part of what must be repeated.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.05",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.8015 e) 1) iii) et eb) 1)",
+      "check": {
+        "expr": "55-(1031-1013)*28/100",
+        "value": 50,
+        "tol": 1
+      },
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
-      "level": 2,
-      "question": "Vous êtes autorisé à l'approche, sans autorisation d'atterrissage reçue. Quelle lecture est exacte ?",
-      "question_en": "You have approach clearance but no landing clearance. Which interpretation is accurate?",
+      "concept_title": "Corriger, faire répéter, lever un doute",
+      "level": 1,
+      "question": "Un contrôleur donne une clairance à une cadence telle que le pilote ne peut pas la noter. La liaison est par ailleurs excellente. Quelle demande convient ?",
+      "question_en": "A controller gives a clearance at such a rate that the pilot cannot write it down. The radio link is otherwise excellent. Which request is appropriate?",
       "options": [
-        "L'approche est annulée par l'absence d'autorisation d'atterrissage",
-        "L'approche est autorisée ; l'atterrissage reste à autoriser",
-        "L'atterrissage est inclus si la piste paraît libre",
-        "L'atterrissage est inclus si le collationnement est correct"
+        "« Attendez, chaque mot deux fois »",
+        "« Répétez, parlez plus lentement »",
+        "« Attendez, parlez plus lentement »",
+        "« Répétez, chaque mot deux fois »"
       ],
       "options_en": [
-        "Approach is cancelled by absence of landing clearance",
-        "Approach is cleared; landing still requires clearance",
-        "Landing is included if the runway looks clear",
-        "Landing is included if readback was correct"
+        "“Standby, words twice”",
+        "“Say again, speak slower”",
+        "“Standby, speak slower”",
+        "“Say again, words twice”"
       ],
-      "correct_answer": "L'approche est autorisée ; l'atterrissage reste à autoriser",
-      "explanation": "Les deux autorisations ont des objets distincts. La visibilité de la piste ou un collationnement exact n'ajoute pas une autorisation ; l'absence de celle-ci n'annule pas automatiquement l'approche.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "The clearances authorise different actions. Runway visibility or correct readback cannot add permission; its absence does not automatically cancel the approach.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "« Répétez, parlez plus lentement »",
+      "explanation": "RÉPÉTEZ fait redire le message et PARLEZ PLUS LENTEMENT fait réduire la cadence : ce sont les deux besoins du pilote. CHAQUE MOT DEUX FOIS sert quand la communication est difficile, ce qui n’est pas le cas ici. ATTENDEZ signifie « je vous rappellerai » : le contrôleur se tairait au lieu de redire la clairance.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "SAY AGAIN has the message repeated and SPEAK SLOWER has the rate reduced: these are the pilot’s two needs. WORDS TWICE is for a difficult communication, which is not the case here. STANDBY means “I will call you”: the controller would keep silent instead of repeating the clearance.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.07",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14045 b), tableau S14-4",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
-      "level": 2,
-      "question": "Le contrôleur corrige votre niveau. Vous n'entendez pas la nouvelle valeur. Quelle démarche ferme la boucle ?",
-      "question_en": "ATC corrects your level, but you miss the corrected value. Which action closes the loop?",
+      "concept_title": "Corriger, faire répéter, lever un doute",
+      "level": 3,
+      "question": "F-BC est au point d’attente de la piste 27, en service. Dans lequel de ces cas la tour peut-elle lui transmettre : « F-BC, derrière le Cessna en finale, alignez-vous derrière » ?\n\n| Cas | La tour voit le Cessna | F-BC voit le Cessna | Ordre des avions en finale |\n| --- | --- | --- | --- |\n| 1 | oui | oui | un PA-28, puis le Cessna |\n| 2 | oui | non, soleil de face | le Cessna, puis un PA-28 |\n| 3 | oui | oui | le Cessna, puis un PA-28 |\n| 4 | non, nappe de brume | oui | le Cessna, puis un PA-28 |",
+      "question_en": "F-BC is at the holding point of runway 27, which is in use. In which of these cases may the tower transmit: “F-BC, behind the Cessna on final, line up behind”?\n\n| Case | Tower sees the Cessna | F-BC sees the Cessna | Order of aircraft on final |\n| --- | --- | --- | --- |\n| 1 | yes | yes | a PA-28, then the Cessna |\n| 2 | yes | no, sun in the eyes | the Cessna, then a PA-28 |\n| 3 | yes | yes | the Cessna, then a PA-28 |\n| 4 | no, bank of mist | yes | the Cessna, then a PA-28 |",
       "options": [
-        "Demander à nouveau la valeur et la collationner",
-        "Reprendre votre première valeur faute d'autre chiffre",
-        "Appliquer la valeur prévue au briefing",
-        "Accuser réception de la correction sans valeur"
+        "dans le cas 3",
+        "dans le cas 4",
+        "dans le cas 1",
+        "dans le cas 2"
       ],
       "options_en": [
-        "Request the value again and read it back",
-        "Return to your first value because no other number was heard",
-        "Apply the briefing value",
-        "Acknowledge the correction without its value"
+        "in case 3",
+        "in case 4",
+        "in case 1",
+        "in case 2"
       ],
-      "correct_answer": "Demander à nouveau la valeur et la collationner",
-      "explanation": "Une correction non comprise laisse le doute entier. Le briefing et la première réponse ne remplacent pas la valeur autorisée ; un accusé de réception seul masque encore l'incertitude.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "An unheard correction leaves the doubt unresolved. Neither the briefing nor the first reply supplies the cleared value; acknowledgement alone still conceals uncertainty.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "dans le cas 3",
+      "explanation": "Pour une piste en service, une clairance conditionnelle demande deux choses : le contrôleur et le pilote voient tous deux l’aéronef cité, et celui-ci est le premier à passer devant l’avion autorisé. Le cas 3 réunit les deux. Dans le cas 1, un PA-28 passe d’abord, et le pilote pourrait s’aligner derrière le mauvais avion. Dans les cas 2 et 4, l’un des deux ne voit pas le Cessna.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "For a runway in use, a conditional clearance requires two things: the controller and the pilot both see the aircraft mentioned, and it is the first to pass in front of the aircraft being cleared. Case 3 meets both. In case 1, a PA-28 passes first, and the pilot could line up behind the wrong aircraft. In cases 2 and 4, one of the two does not see the Cessna.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.8015 ec)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
-      "level": 2,
-      "question": "Vous ne pouvez pas maintenir la vitesse demandée. Quel contenu permet à l'ATC de traiter cette impossibilité ?",
-      "question_en": "You cannot maintain the requested speed. Which content lets ATC address this inability?",
+      "concept_title": "Corriger, faire répéter, lever un doute",
+      "level": 3,
+      "question": "Voici quatre échanges entre la tour et F-BC. Dans lequel la réponse du pilote est-elle conforme ?\n\n| Échange | Tour | Pilote |\n| --- | --- | --- |\n| 1 | « F-BC, traversez piste 18. » | « Wilco, F-BC. » |\n| 2 | « F-BC, vent 230 degrés 14 nœuds. » | « Roger, F-BC. » |\n| 3 | « F-BC, montez 2 500 pieds. » | « 2 500 pieds. » |\n| 4 | « F-BC, êtes-vous prêt au départ ? » | « Roger, F-BC. » |",
+      "question_en": "Here are four exchanges between the tower and F-BC. In which one is the pilot’s reply compliant?\n\n| Exchange | Tower | Pilot |\n| --- | --- | --- |\n| 1 | “F-BC, cross runway 18.” | “Wilco, F-BC.” |\n| 2 | “F-BC, wind 230 degrees 14 knots.” | “Roger, F-BC.” |\n| 3 | “F-BC, climb to 2,500 feet.” | “2,500 feet.” |\n| 4 | “F-BC, are you ready for departure?” | “Roger, F-BC.” |",
       "options": [
-        "WILCO puis appliquer la vitesse réalisable",
-        "ROGER puis attendre que l'ATC remarque l'écart",
-        "Répéter la vitesse demandée pour ne pas bloquer la fréquence",
-        "Impossible vitesse demandée, raison et demande adaptée"
+        "dans l’échange 3",
+        "dans l’échange 1",
+        "dans l’échange 2",
+        "dans l’échange 4"
       ],
       "options_en": [
-        "WILCO then use an achievable speed",
-        "ROGER then wait for ATC to notice",
-        "Repeat the requested speed to avoid occupying the frequency",
-        "Unable requested speed, reason and suitable request"
+        "in exchange 3",
+        "in exchange 1",
+        "in exchange 2",
+        "in exchange 4"
       ],
-      "correct_answer": "Impossible vitesse demandée, raison et demande adaptée",
-      "explanation": "Signaler l'impossibilité permet une modification coordonnée. Les trois autres réponses donnent une apparence d'acceptation sans exposer la contrainte ; répéter n'est pas pouvoir exécuter.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "Reporting inability allows a coordinated amendment. The other replies suggest acceptance without disclosing the constraint; repeating an instruction does not make compliance possible.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "dans l’échange 2",
+      "explanation": "Le vent est un renseignement : un accusé de réception suivi de l’indicatif suffit. Une traversée de piste se répète toujours avec le numéro de la piste : « wilco » ne montre pas laquelle a été comprise. Le niveau 2 500 pieds est bien répété, mais sans indicatif : la tour ignore quel avion va monter. « Roger » ne répond pas à une question qui attend « affirme » ou « négatif ».\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "The wind is information: an acknowledgement followed by the call sign is enough. A runway crossing is always repeated with the runway number: “wilco” does not show which one was understood. The level, 2,500 feet, is repeated, but without the call sign: the tower does not know which aircraft will climb. “Roger” does not answer a question that calls for “affirm” or “negative”.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.10",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.8015 e) ; SERA.14055 c) 2) ; SERA.14045, GM6",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_001_C03",
-      "concept_title": "Appliquer sans inventer de clairance",
-      "level": 2,
-      "question": "Instruction : F-GABC, alignez-vous piste 09 et attendez. Quel collationnement conserve toute la limite de l'autorisation ?",
-      "question_en": "Instruction: F-GABC, line up runway 09 and wait. Which readback preserves the full clearance limit?",
+      "concept_title": "Corriger, faire répéter, lever un doute",
+      "level": 1,
+      "question": "F-BC transite à 2 500 ft, niveau autorisé. Il entend : « F-BC, descendez 1 500 pieds, ignorez. » Comment comprendre le dernier mot ?",
+      "question_en": "F-BC is in transit at 2,500 ft, its cleared level. The pilot hears: “F-BC, descend to 1,500 feet, disregard.” How should the last word be understood?",
       "options": [
-        "Maintenons avant piste 09, F-GABC",
-        "Alignons piste 09 puis décollons dès piste libre, F-GABC",
-        "Alignons piste 09 et attendons, F-GABC",
-        "Décollons piste 09, F-GABC"
+        "cette descente est à exécuter sans collationnement",
+        "une erreur a été commise, le texte exact va suivre",
+        "la clairance de transit vient d’être annulée",
+        "ce message est à considérer comme non envoyé"
       ],
       "options_en": [
-        "Holding short runway 09, F-GABC",
-        "Lining up runway 09 then taking off when clear, F-GABC",
-        "Lining up runway 09 and waiting, F-GABC",
-        "Taking off runway 09, F-GABC"
+        "this descent is to be carried out without a readback",
+        "an error has been made, the correct text will follow",
+        "the transit clearance has just been cancelled",
+        "this message is to be treated as not sent"
       ],
-      "correct_answer": "Alignons piste 09 et attendons, F-GABC",
-      "explanation": "L'instruction permet l'alignement et impose l'attente. Rester avant piste décrit une autre action ; le décollage n'est autorisé ni immédiatement ni sous une condition inventée.\n\n![Schéma / Diagram](/illustrations/lapl-com-001.svg)",
-      "explanation_en": "The instruction permits line-up and requires waiting. Holding short describes a different action; take-off is not cleared immediately or under an invented condition.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-001.svg)",
+      "correct_answer": "ce message est à considérer comme non envoyé",
+      "explanation": "IGNOREZ signifie « considérez que ce message n’a pas été envoyé » : F-BC reste à 2 500 ft, comme sa clairance le prévoit. Pour retirer le transit, le contrôleur aurait dit ANNULEZ ; pour rectifier une valeur, CORRECTION, puis le texte exact. Descendre sans répondre serait doublement faux : l’instruction n’existe plus, et un niveau se collationne.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "DISREGARD means “consider that message as not sent”: F-BC stays at 2,500 ft, as its clearance provides. To withdraw the transit, the controller would have said CANCEL; to amend a value, CORRECTION, then the correct text. Descending without replying would be doubly wrong: the instruction no longer exists, and a level is read back.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.07",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
-        "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14045 b), tableau S14-4",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_COM_001_C02",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
+      "level": 2,
+      "question": "Un avion vole au cap 090°, sans vent. Le contrôleur annonce : « trafic à vos 2 heures, 4 NM ». Dans quelle direction le pilote cherche-t-il cet avion ?",
+      "question_en": "An aeroplane is flying on heading 090°, with no wind. The controller says: “traffic at your 2 o’clock, 4 NM”. In which direction does the pilot look for that aeroplane?",
+      "options": [
+        "vers le 120°",
+        "vers le 110°",
+        "vers le 030°",
+        "vers le 150°"
+      ],
+      "options_en": [
+        "towards 120°",
+        "towards 110°",
+        "towards 030°",
+        "towards 150°"
+      ],
+      "correct_answer": "vers le 150°",
+      "explanation": "Le nez de l’avion est à 12 heures et chaque heure vaut 30°, vers la droite : 090 + 2 × 30 = 150°. Compter les heures vers la gauche donne 030°. Compter 10° par heure donne 110°, et 15° par heure, comme sur un cadran de 24 heures, donne 120°.\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "The nose of the aeroplane is at 12 o’clock and each hour is worth 30°, to the right: 090 + 2 × 30 = 150°. Counting the hours to the left gives 030°. Counting 10° per hour gives 110°, and 15° per hour, as on a dial of 24 hours, gives 120°.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
+      "tags": [
+        "LAPL",
+        "communications",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.05",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.14035",
+      "check": {
+        "expr": "90+2*30",
+        "value": 150,
+        "tol": 0.1
+      },
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_COM_001_C02",
+      "concept_title": "Collationner : ce qui se répète, ce qui s’accuse",
+      "level": 1,
+      "question": "En vol, un pilote reçoit : « F-BC, transpondeur standby. » Que fait-il ?",
+      "question_en": "In flight, a pilot receives: “F-BC, squawk standby.” What does the pilot do?",
+      "options": [
+        "il appuie une fois sur la touche IDENT",
+        "il suspend l’emploi du transpondeur",
+        "il garde son code et attend un appel",
+        "il affiche de nouveau le code assigné"
+      ],
+      "options_en": [
+        "presses the IDENT button once",
+        "suspends the use of the transponder",
+        "keeps the code and waits for a call",
+        "selects the assigned code again"
+      ],
+      "correct_answer": "il suspend l’emploi du transpondeur",
+      "explanation": "Cette expression demande de suspendre momentanément l’emploi du transpondeur. L’identification se demande par « transpondeur IDENT » et l’affichage à refaire par « recyclez transpondeur ». Le piège vient de « standby » employé seul, qui veut dire « attendez que je vous rappelle ».\n\n![Quatre blocs empilés dans l’ordre d’émission : station appelée, indicatif, position et niveau, demande.](/illustrations/lapl-com-001.svg)",
+      "explanation_en": "This phrase asks for the use of the transponder to be suspended for a while. Identification is requested with “squawk IDENT”, and selecting the code again with “reset squawk”. The trap is “standby” used alone, which means “wait and I will call you”.\n\n![Four stacked blocks in order of transmission: station called, call sign, position and level, request.](/illustrations/en/lapl-com-001.svg)",
+      "tags": [
+        "LAPL",
+        "communications",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.07",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "FRA appendice 6",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     }
   ]
 }

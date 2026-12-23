@@ -3,12 +3,11 @@
     "module_id": "PPL_MET_006",
     "program": "PPL",
     "subject": "Meteorology",
-    "chapter_title": "Visibilité et phénomènes réduisant la visibilité",
-    "chapter_title_en": "Visibility and Visibility-Reducing Phenomena",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : voir n'est pas toujours distinguer; mécanismes du brouillard; décider avec une marge.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: seeing is not always distinguishing; fog mechanisms; deciding with a margin.",
+    "chapter_title": "Brumes, brouillards et visibilité",
+    "chapter_title_en": "Mist, fog and visibility",
+    "learning_objective": "Distinguer les phénomènes qui réduisent la visibilité, reconnaître chaque type de brouillard à ses conditions de formation, et décider à temps d’un report ou d’un déroutement.",
+    "learning_objective_en": "Tell apart the phenomena that reduce visibility, recognise each type of fog from the conditions in which it forms, and decide in time to postpone or divert.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_003"
     ],
@@ -19,569 +18,702 @@
       "haze",
       "RVR"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
       {
         "title": "Météo-France — Guide aviation",
         "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
-        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-met-006.svg",
-      "alt": "Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer."
+      "alt": "Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.",
+      "alt_en": "Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.",
+      "title": "Rayonnement ou advection ?",
+      "title_en": "Radiation or advection?",
+      "subtitle": "Deux brouillards, deux mécanismes, deux décisions",
+      "subtitle_en": "Two fogs, two mechanisms, two decisions"
     },
     "exam_subject": "meteorology",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 8
   },
   "concepts": [
     {
       "concept_id": "PPL_MET_006_C01",
-      "title": "Voir n'est pas toujours distinguer",
-      "title_en": "Seeing is not always distinguishing",
-      "content": "![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)\n\nLa visibilité météorologique et la visibilité en vol décrivent des observations différentes. Brume, brouillard, poussière, fumée et précipitations réduisent la portée visuelle. Face au soleil, le contraste peut se dégrader fortement alors qu'une valeur mesurée au sol paraît favorable. Les obstacles fins et les reliefs uniformes deviennent difficiles à identifier.",
-      "content_en": "![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)\n\nMeteorological visibility and in-flight visibility describe different observations. Mist, fog, dust, smoke and precipitation reduce visual range. Looking towards the sun can greatly degrade contrast even when a ground measurement appears favourable. Thin obstacles and uniform terrain become difficult to identify.",
+      "title": "Visibilité : définitions et phénomènes",
+      "title_en": "Visibility: definitions and phenomena",
+      "content": "![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)\n\nEn VFR, la visibilité est une limite légale. C’est aussi le temps qu’il reste pour voir et éviter. Encore faut-il savoir ce que mesure le chiffre annoncé.\n\n### Cinq visibilités\n- **Visibilité dominante**, celle du METAR : la plus grande distance atteinte ou dépassée sur **au moins la moitié** de l’horizon ou de la surface de l’aérodrome. Un secteur peut donc être bouché alors que le chiffre est bon.\n- **Visibilité en vol** : visibilité vers l’avant, depuis le poste de pilotage. C’est elle qui compte pour les conditions VMC.\n- **Portée visuelle de piste** (RVR) : distance jusqu’à laquelle un pilote placé sur l’axe de la piste en voit les marques ou les feux.\n- **Visibilité oblique** : distance à laquelle on voit le sol en regardant vers l’avant et vers le bas.\n- **Visibilité verticale** (VV) : distance à laquelle un observateur au sol voit vers le haut quand le brouillard cache le ciel. En France, le METAR écrit alors VV/// à la place des nuages : ciel invisible, valeur non communiquée. À l’étranger, elle est donnée en centaines de pieds : VV002 signifie 200 ft.\n\n### Le piège de la couche mince\nVu de la verticale, un brouillard mince (MIFG) semble transparent : le regard n’en traverse que l’épaisseur. En finale, sur un plan de 3°, il traverse la même couche en biais, sur une distance presque 20 fois plus grande. La piste, visible depuis le circuit, disparaît au dernier moment.\n\n### Ce qui réduit la visibilité\n\n| Code | Phénomène | Visibilité |\n|---|---|---|\n| FG | brouillard, gouttelettes d’eau | moins de 1 000 m |\n| BR | brume, gouttelettes d’eau | de 1 000 à 5 000 m |\n| HZ | brume sèche, particules sèches | 5 000 m ou moins |\n| FU, DU, SA | fumée, poussière, sable | 5 000 m ou moins |\n\nBrume ou brume sèche ? L’écart T − Td tranche. Avec 06/05, l’air est presque saturé : BR. Avec 28/10, il est très sec : HZ.\n\nÀ quantité d’eau égale, la **neige** et la **bruine** réduisent la visibilité bien plus que la pluie : les flocons sont larges, nombreux et lents, les gouttes de bruine fines et innombrables. Une forte neige peut la ramener à quelques centaines de mètres en quelques minutes. Le vent peut aussi soulever la neige déjà tombée (BLSN).\n\nFace à un **Soleil bas**, la brume sèche diffuse la lumière et l’on voit bien moins loin que dos au Soleil. Une visibilité acceptable à l’aller peut ne plus l’être au retour.\n\n**À retenir**\n\n- Dominante : au moins la moitié de l’horizon. En vol : vers l’avant.\n- FG sous 1 000 m, BR de 1 000 à 5 000 m, HZ dans un air sec.\n- Voir la piste de la verticale ne garantit pas de la voir en finale.",
+      "content_en": "![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)\n\nUnder VFR, visibility is a legal limit. It is also the time left to see and avoid. The first step is to know what the reported figure measures.\n\n### Five kinds of visibility\n- **Prevailing visibility**, the one in the METAR: the greatest distance reached or exceeded over **at least half** of the horizon or of the aerodrome surface. One sector can therefore be blocked while the figure is good.\n- **Flight visibility**: visibility forward from the cockpit. This is the one that counts for VMC.\n- **Runway visual range** (RVR): distance over which a pilot on the runway centre line can see its markings or lights.\n- **Slant visibility**: distance at which the ground can be seen when looking forward and down.\n- **Vertical visibility** (VV): how far up an observer on the ground can see when fog hides the sky. In France, the METAR then shows VV/// in place of the clouds: sky not visible, value not reported. Abroad, it is given in hundreds of feet: VV002 means 200 ft.\n\n### The shallow-layer trap\nSeen from overhead, shallow fog (MIFG) seems transparent: the line of sight only goes through its thickness. On final, on a 3° path, it goes through the same layer at a slant, over a distance almost 20 times greater. The runway, visible from the circuit, disappears at the last moment.\n\n### What reduces visibility\n\n| Code | Phenomenon | Visibility |\n|---|---|---|\n| FG | fog, water droplets | less than 1,000 m |\n| BR | mist, water droplets | from 1,000 to 5,000 m |\n| HZ | haze, dry particles | 5,000 m or less |\n| FU, DU, SA | smoke, dust, sand | 5,000 m or less |\n\nMist or haze? The T − Td spread decides. With 06/05, the air is almost saturated: BR. With 28/10, it is very dry: HZ.\n\nFor an equal amount of water, **snow** and **drizzle** reduce visibility far more than rain: snowflakes are large, numerous and slow, drizzle drops fine and countless. Heavy snow can bring it down to a few hundred metres within minutes. The wind can also lift snow that has already fallen (BLSN).\n\nFacing a **low Sun**, haze scatters the light and you see much less far than with the Sun behind you. A visibility that is acceptable on the way out may no longer be so on the way back.\n\n**Key points**\n\n- Prevailing: at least half the horizon. In flight: forward.\n- FG below 1,000 m, BR from 1,000 to 5,000 m, HZ in dry air.\n- Seeing the runway from overhead does not guarantee seeing it on final.",
       "difficulty": "intermediate",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Voir n'est pas toujours distinguer"
+      "syllabus_items": [
+        "MET.29",
+        "MET.18"
+      ],
+      "learning_objective": "Visibilité : définitions et phénomènes",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité ; Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique"
     },
     {
       "concept_id": "PPL_MET_006_C02",
-      "title": "Mécanismes du brouillard",
-      "title_en": "Fog mechanisms",
-      "content": "Un brouillard de rayonnement se forme souvent par refroidissement nocturne du sol dans des conditions favorables. Un brouillard d'advection peut apparaître lorsqu'un air humide se déplace sur une surface plus froide. Ces mécanismes n'ont pas le même rythme de dissipation : le lever du soleil ne garantit pas à lui seul une amélioration rapide.",
-      "content_en": "Radiation fog often forms through overnight cooling of the ground under suitable conditions. Advection fog can appear when moist air moves over a colder surface. These mechanisms do not dissipate at the same rate: sunrise alone does not guarantee rapid improvement.",
+      "title": "Cinq brouillards, cinq mécanismes",
+      "title_en": "Five fogs, five mechanisms",
+      "content": "Connaître le type de brouillard, c’est savoir quand il se forme et quand il s’en va. L’air devient saturé de deux façons : il **se refroidit**, ou il **reçoit de la vapeur d’eau**.\n\n### Par refroidissement\n**Rayonnement.** Par nuit claire, le sol perd sa chaleur et refroidit l’air qui le touche. Il faut un ciel clair, un air humide, un vent de 2 à 8 kt et une longue nuit : l’automne et l’hiver, surtout au fond des vallées et sur sol mouillé. Par vent nul, on n’obtient souvent que de la rosée ou une couche très mince ; au-dessus de 15 kt, le brassage empêche le brouillard. Le risque est le plus grand autour du lever du soleil, quand l’air est le plus froid ; la rosée qui s’évapore alors peut même épaissir le brouillard. Il se dissipe quand le Soleil chauffe le sol ou quand le vent se lève, souvent en devenant d’abord un stratus bas. En plein hiver, sous un anticyclone, le Soleil est parfois trop faible : ce brouillard peut alors tenir toute la journée.\n\n**Advection.** De l’air doux et humide glisse sur une surface plus froide : mer froide au printemps, sol gelé en hiver. Ce brouillard se forme de jour comme de nuit, supporte 10 à 15 kt de vent, davantage en mer, et dure tant que ce vent souffle.\n\n**Orographique.** Un vent humide remonte une pente. L’air se détend et se refroidit : le sommet est dans le brouillard, la vallée reste dégagée. Il cesse quand le vent tombe ou change de direction.\n\n### Par apport de vapeur\n**Évaporation.** Un air très froid passe sur une eau plus chaude, lac ou rivière en automne. L’eau s’évapore dans cet air, vite saturé, et semble fumer.\n\n**Frontal.** En avant d’un front chaud, la pluie traverse l’air froid, s’y évapore et le sature. Ce brouillard couvre de vastes régions, de jour comme de nuit.\n\nPiège : dans l’advection, l’air est plus **chaud** que la surface ; dans l’évaporation, il est plus **froid** qu’elle.\n\n### Le brouillard givrant\nSes gouttelettes sont **surfondues** : encore liquides sous 0 °C, elles gèlent en touchant l’avion (FZFG). Le givre se dépose sur la cellule, l’hélice et la verrière, même au roulage.\n\n**À retenir**\n\n- Rayonnement : nuit claire, vent faible, dans les terres ; risque maximal au lever du soleil, se dissipe en général dans la matinée.\n- Advection : air doux sur surface froide, vent modéré, de jour comme de nuit ; persiste.\n- Orographique : détente le long d’une pente.\n- Évaporation et frontal : l’air reçoit de la vapeur.",
+      "content_en": "Knowing the type of fog means knowing when it forms and when it goes. Air becomes saturated in two ways: it **cools**, or it **receives water vapour**.\n\n### By cooling\n**Radiation.** On a clear night, the ground loses its heat and cools the air touching it. It takes a clear sky, humid air, a wind of 2 to 8 kt and a long night: autumn and winter, especially in valley bottoms and over wet ground. With no wind, the result is often only dew or a very shallow layer; above 15 kt, mixing prevents the fog. The risk is greatest around sunrise, when the air is coldest; the dew evaporating at that time can even thicken the fog. It clears when the Sun heats the ground or when the wind picks up, often turning into low stratus first. In midwinter, under an anticyclone, the Sun is sometimes too weak: this fog can then last all day.\n\n**Advection.** Mild, humid air slides over a colder surface: a cold sea in spring, frozen ground in winter. This fog forms by day or by night, tolerates 10 to 15 kt of wind, more at sea, and lasts as long as that wind blows.\n\n**Upslope.** A humid wind climbs a slope. The air expands and cools: the summit is in fog, the valley stays clear. It ends when the wind drops or changes direction.\n\n### By adding vapour\n**Steam (evaporation).** Very cold air passes over warmer water, a lake or river in autumn. The water evaporates into this air, which is soon saturated, and seems to smoke.\n\n**Frontal.** Ahead of a warm front, rain falls through the cold air, evaporates in it and saturates it. This fog covers vast regions, by day or by night.\n\nTrap: in advection, the air is **warmer** than the surface; in evaporation, it is **colder** than it.\n\n### Freezing fog\nIts droplets are **supercooled**: still liquid below 0 °C, they freeze when they touch the aeroplane (FZFG). Ice builds up on the airframe, the propeller and the canopy, even while taxiing.\n\n**Key points**\n\n- Radiation: clear night, light wind, inland; greatest risk at sunrise, usually clears during the morning.\n- Advection: mild air over a cold surface, moderate wind, by day or by night; persists.\n- Upslope: expansion along a slope.\n- Steam and frontal: the air receives vapour.",
       "difficulty": "intermediate",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Mécanismes du brouillard"
+      "syllabus_items": [
+        "MET.18"
+      ],
+      "learning_objective": "Cinq brouillards, cinq mécanismes",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique"
     },
     {
       "concept_id": "PPL_MET_006_C03",
-      "title": "Décider avec une marge",
-      "title_en": "Deciding with a margin",
-      "content": "Un aérodrome de départ dégagé ne garantit pas une vallée libre de brouillard. Comparer observations voisines, prévisions, relief et évolution horaire. Prévoir des points de décision permettant de revenir ou de se dérouter avant la perte des références visuelles. Descendre progressivement pour rester sous une couche abaisse la marge vis-à-vis du terrain et peut enfermer le pilote.",
-      "content_en": "A clear departure aerodrome does not guarantee a fog-free valley. Compare nearby observations, forecasts, terrain and evolution over time. Plan decision points that permit a turn-back or diversion before visual references are lost. Descending progressively beneath lowering cloud reduces terrain margins and can trap the pilot.",
+      "title": "Décider face au brouillard",
+      "title_en": "Deciding when fog threatens",
+      "content": "Le brouillard peut fermer une région entière en une heure. La décision se prend avant de le voir.\n\n### Les signes du soir\nComparer plusieurs METAR. Exemple, à une heure d’intervalle : 12/08, 10/08, 09/08. L’écart passe de 4 à 1 °C. Par ciel clair et vent faible, la saturation est attendue dans l’heure. Un TAF qui annonce FG en fin de nuit va dans le même sens, tout comme une fumée qui s’étale à l’horizontale : elle révèle une inversion près du sol.\n\nSi l’arrivée tombe au moment de la saturation, il faut avancer le vol, le reporter, ou prévoir un **déroutement** et le carburant pour l’atteindre.\n\n### Choisir où se dérouter\n- **Rayonnement** : l’air froid, plus dense, coule vers les fonds de vallée. Un aérodrome de plateau reste plus souvent dégagé que son voisin de vallée.\n- **Advection** : toute la côte peut être touchée. Ni le Soleil de l’après-midi ni un vent de 10 à 15 kt ne dissipent ce brouillard tant que l’air vient de la mer. Se dérouter vers l’intérieur des terres.\n- Attendre en vol consomme le carburant du déroutement.\n\n### Levé ne veut pas dire parti\nUn METAR passe de 0400 FG à 6000 OVC003. Le brouillard s’est soulevé en **stratus** : la visibilité est bonne, mais le plafond n’est qu’à 300 ft. Or, en règle générale, un vol VFR doit rester à au moins 500 ft au-dessus du sol : le départ est impossible.\n\n### Convertir la visibilité en temps\nEn mètres par seconde, une vitesse vaut à peu près la moitié de sa valeur en nœuds : 120 kt ≈ 60 m/s. Avec 2 400 m de visibilité, un obstacle est à 2 400 / 60 = 40 s.\n\nEn France, il est recommandé de garder une visibilité au moins égale à la distance parcourue en **30 s**. À basse altitude, en espace non contrôlé, les 1 500 m autorisés jusqu’à 140 kt de vitesse indiquée (Vi, IAS) sont un minimum réglementaire, pas une marge : à 140 kt, 30 s représentent déjà plus de 2 000 m.\n\n**À retenir**\n\n- Écart qui se resserre, ciel clair, vent faible : prévoir le brouillard.\n- Rayonnement : chercher un plateau. Advection : chercher l’intérieur des terres.\n- Après le brouillard, vérifier aussi le plafond.",
+      "content_en": "Fog can close a whole region in an hour. The decision is made before you see it.\n\n### Evening signs\nCompare several METARs. Example, one hour apart: 12/08, 10/08, 09/08. The spread goes from 4 to 1 °C. With a clear sky and light wind, saturation is expected within the hour. A TAF forecasting FG at the end of the night points the same way, as does smoke spreading out horizontally: it reveals an inversion near the ground.\n\nIf the arrival coincides with saturation, bring the flight forward, postpone it, or plan a **diversion** and the fuel to reach it.\n\n### Choosing where to divert\n- **Radiation**: cold air, being denser, flows down to the valley bottoms. An aerodrome on a plateau stays clear more often than its neighbour in the valley.\n- **Advection**: the whole coast may be affected. Neither the afternoon Sun nor a wind of 10 to 15 kt clears this fog as long as the air comes from the sea. Divert inland.\n- Waiting in flight burns the fuel needed for the diversion.\n\n### Lifted does not mean gone\nA METAR goes from 0400 FG to 6000 OVC003. The fog has lifted into **stratus**: visibility is good, but the ceiling is only 300 ft. As a general rule, a VFR flight must stay at least 500 ft above the ground: departure is impossible.\n\n### Turning visibility into time\nIn metres per second, a speed is roughly half its value in knots: 120 kt ≈ 60 m/s. With 2,400 m of visibility, an obstacle is 2,400 / 60 = 40 s away.\n\nIn France, it is recommended to keep a visibility at least equal to the distance flown in **30 s**. At low altitude, in uncontrolled airspace, the 1,500 m allowed up to 140 kt indicated airspeed (IAS) is a regulatory minimum, not a margin: at 140 kt, 30 s already represents more than 2,000 m.\n\n**Key points**\n\n- Spread closing, clear sky, light wind: plan for fog.\n- Radiation: look for a plateau. Advection: look inland.\n- After the fog, check the ceiling too.",
       "difficulty": "intermediate",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Décider avec une marge"
+      "syllabus_items": [
+        "MET.18",
+        "MET.29"
+      ],
+      "learning_objective": "Décider face au brouillard",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique ; Phénomènes réduisant la visibilité"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MET_006_C01",
-      "concept_title": "Voir n'est pas toujours distinguer",
+      "concept_title": "Visibilité : définitions et phénomènes",
       "level": 1,
-      "question": "Face au soleil, le contraste peut-il être mauvais malgré une visibilité publiée acceptable ?",
-      "question_en": "Looking towards the sun, can contrast be poor despite acceptable reported visibility?",
+      "question": "La visibilité est réduite à 3 000 m par de fines gouttelettes d’eau en suspension. Quel phénomène le METAR indique-t-il ?",
+      "question_en": "Visibility is reduced to 3,000 m by fine water droplets suspended in the air. Which phenomenon does the METAR report?",
       "options": [
-        "Seulement la nuit",
-        "Seulement en IFR",
-        "Oui",
-        "Non"
+        "FG, brouillard",
+        "BR, brume",
+        "HZ, brume sèche",
+        "DZ, bruine"
       ],
-      "correct_answer": "Oui",
-      "explanation": "L'éblouissement et les particules peuvent réduire fortement la visibilité utile.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "Glare and particles can greatly reduce useful visibility.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "options_en": [
+        "FG, fog",
+        "BR, mist",
+        "HZ, haze",
+        "DZ, drizzle"
+      ],
+      "correct_answer": "BR, brume",
+      "explanation": "Des gouttelettes en suspension forment de la brume tant que la visibilité est comprise entre 1 000 et 5 000 m. Au-dessous de 1 000 m, le même phénomène devient un brouillard, codé FG. La brume sèche est faite de particules sèches, pas d’eau. La bruine est une précipitation : ses gouttes tombent.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Suspended droplets form mist as long as visibility is between 1,000 and 5,000 m. Below 1,000 m, the same phenomenon becomes fog, coded FG. Haze is made of dry particles, not water. Drizzle is precipitation: its drops fall.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Only at night",
-        "Only under IFR",
-        "Yes",
-        "No"
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_006_C02",
-      "concept_title": "Mécanismes du brouillard",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
+      "level": 2,
+      "question": "Au début d’une nuit d’octobre, au-dessus d’une plaine humide, la température est de 9 °C et le point de rosée de 8 °C. Quelles conditions sont les plus favorables à un brouillard de rayonnement ?",
+      "question_en": "At the start of an October night, over a damp plain, the temperature is 9 °C and the dew point 8 °C. Which conditions are most favourable to radiation fog?",
+      "options": [
+        "Un ciel couvert et un vent de 18 kt",
+        "Un ciel clair et un vent de 18 kt",
+        "Un ciel clair et un vent de 4 kt",
+        "Un ciel couvert et un vent de 4 kt"
+      ],
+      "options_en": [
+        "An overcast sky and an 18 kt wind",
+        "A clear sky and an 18 kt wind",
+        "A clear sky and a 4 kt wind",
+        "An overcast sky and a 4 kt wind"
+      ],
+      "correct_answer": "Un ciel clair et un vent de 4 kt",
+      "explanation": "Trois conditions doivent être réunies. L’écart de 1 °C montre que l’air est déjà proche de la saturation. Il faut encore un ciel clair, pour que le sol perde sa chaleur, et un vent faible, qui répartit le froid sur quelques dizaines de mètres sans brasser davantage. Les nuages renvoient la chaleur vers le sol, et un vent de 18 kt mélange l’air sur une trop grande épaisseur.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Three conditions must be met. The 1 °C spread shows that the air is already close to saturation. It also takes a clear sky, so that the ground loses its heat, and a light wind, which spreads the cold through a few tens of metres without mixing further. Clouds send heat back to the ground, and a wind of 18 kt mixes the air through too deep a layer.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C03",
+      "concept_title": "Décider face au brouillard",
+      "level": 3,
+      "question": "Un soir d’automne, un pilote VFR prévoit d’atterrir dans une heure. Les trois derniers METAR de sa destination, à une heure d’intervalle, donnent 12/07, 10/07 et 08/07, avec un ciel clair et 3 kt de vent. Quelle décision est la plus adaptée ?",
+      "question_en": "On an autumn evening, a VFR pilot plans to land in one hour. The last three METARs for the destination, one hour apart, give 12/07, 10/07 and 08/07, with a clear sky and 3 kt of wind. Which decision is the most appropriate?",
+      "options": [
+        "Ralentir : le brouillard attendu se dissipera dans l’heure suivante",
+        "Poursuivre : un point de rosée constant montre que l’air reste sec",
+        "Prévoir un déroutement : la saturation est attendue avant l’atterrissage",
+        "Poursuivre : un ciel clair et un vent faible annoncent une bonne visibilité"
+      ],
+      "options_en": [
+        "Slow down: the expected fog will clear within the following hour",
+        "Continue: a constant dew point shows that the air stays dry",
+        "Plan a diversion: saturation is expected before landing",
+        "Continue: a clear sky and light wind announce good visibility"
+      ],
+      "correct_answer": "Prévoir un déroutement : la saturation est attendue avant l’atterrissage",
+      "explanation": "La température baisse de 2 °C par heure et l’écart n’est plus que de 1 °C : l’air sera saturé dans une demi-heure environ. Un ciel clair et 3 kt de vent sont justement les conditions du brouillard de rayonnement. Un point de rosée constant ne protège pas : c’est la température qui descend le rejoindre. Formé en début de nuit, ce brouillard ne se dissipe en général que le lendemain matin.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The temperature is falling by 2 °C per hour and the spread is only 1 °C: the air will be saturated in about half an hour. A clear sky and 3 kt of wind are precisely the conditions for radiation fog. A constant dew point gives no protection: it is the temperature that comes down to meet it. Formed early in the night, this fog usually clears only the next morning.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C02",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
+      "level": 2,
+      "question": "Au printemps, un flux de sud-ouest doux et humide de 12 kt passe sur une mer froide. À 15 h 00, la côte est dans le brouillard. Il s’agit d’un brouillard :",
+      "question_en": "In spring, a mild, humid south-westerly flow of 12 kt passes over a cold sea. At 15:00, the coast is in fog. This is:",
+      "options": [
+        "d’advection",
+        "frontal",
+        "de rayonnement",
+        "d’évaporation"
+      ],
+      "options_en": [
+        "advection fog",
+        "frontal fog",
+        "radiation fog",
+        "steam fog"
+      ],
+      "correct_answer": "d’advection",
+      "explanation": "L’air doux se refroidit au contact d’une surface plus froide que lui et le vent l’amène sur la côte : c’est l’advection. Elle se produit de jour comme de nuit et supporte un vent modéré. Le rayonnement demande une nuit claire et un vent faible. L’évaporation suppose l’inverse : un air très froid sur une eau plus chaude. Aucune pluie ni aucun front n’est signalé.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The mild air cools in contact with a surface colder than itself and the wind brings it onto the coast: this is advection. It occurs by day or by night and tolerates a moderate wind. Radiation needs a clear night and a light wind. Evaporation requires the opposite: very cold air over warmer water. No rain and no front are reported.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C03",
+      "concept_title": "Décider face au brouillard",
+      "level": 3,
+      "question": "Un après-midi de printemps, un aérodrome côtier signale 0400 FG avec un vent de mer de 12 kt. À 30 km dans les terres, un METAR donne CAVOK. Quelle décision convient à un pilote VFR en route vers la côte ?",
+      "question_en": "On a spring afternoon, a coastal aerodrome reports 0400 FG with a sea wind of 12 kt. 30 km inland, a METAR gives CAVOK. Which decision suits a VFR pilot on the way to the coast?",
+      "options": [
+        "Attendre une heure en vol : le Soleil va dissiper ce brouillard de mer",
+        "Attendre une heure en vol : le vent de 12 kt va disperser ce brouillard",
+        "Se dérouter vers un autre terrain côtier : ce brouillard reste local",
+        "Se dérouter vers les terres : ce brouillard dure autant que le vent de mer"
+      ],
+      "options_en": [
+        "Wait for an hour in flight: the Sun will clear this sea fog",
+        "Wait for an hour in flight: the 12 kt wind will disperse this fog",
+        "Divert to another coastal aerodrome: this fog stays local",
+        "Divert inland: this fog lasts as long as the sea wind"
+      ],
+      "correct_answer": "Se dérouter vers les terres : ce brouillard dure autant que le vent de mer",
+      "explanation": "Un brouillard d’après-midi avec 12 kt de vent de mer est un brouillard d’advection : le vent l’alimente sans cesse en air humide refroidi par la mer. Il ne se dissipera ni par le vent ni par le Soleil tant que ce flux dure, et il peut couvrir toute la côte. Compter sur le Soleil applique la règle du brouillard de rayonnement, et attendre consomme le carburant du déroutement.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Afternoon fog with a 12 kt sea wind is advection fog: the wind keeps feeding it with humid air cooled by the sea. Neither the wind nor the Sun will clear it as long as this flow lasts, and it may cover the whole coast. Relying on the Sun applies the rule for radiation fog, and waiting burns the fuel needed for the diversion.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C01",
+      "concept_title": "Visibilité : définitions et phénomènes",
+      "level": 2,
+      "question": "Un après-midi d’été sans nuage, un METAR donne une visibilité de 4 000 m et le groupe 31/09. La visibilité est réduite par :",
+      "question_en": "On a cloudless summer afternoon, a METAR gives a visibility of 4,000 m and the group 31/09. Visibility is reduced by:",
+      "options": [
+        "une bruine faible, codée −DZ",
+        "un brouillard mince, codé MIFG",
+        "des gouttelettes d’eau, codées BR",
+        "des particules sèches, codées HZ"
+      ],
+      "options_en": [
+        "light drizzle, coded −DZ",
+        "shallow fog, coded MIFG",
+        "water droplets, coded BR",
+        "dry particles, coded HZ"
+      ],
+      "correct_answer": "des particules sèches, codées HZ",
+      "explanation": "L’écart entre la température et le point de rosée est de 22 °C : l’air est très loin de la saturation, donc ni brume ni brouillard ne peuvent exister. Ce sont de fines particules sèches en suspension : une brume sèche, codée HZ. Une fumée ou une poussière reconnues comme telles seraient codées FU ou DU. Choisir BR parce que la visibilité est comprise entre 1 000 et 5 000 m oublie de vérifier l’humidité. Sans nuage, il ne peut pas bruiner.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The spread between temperature and dew point is 22 °C: the air is very far from saturation, so neither mist nor fog can exist. These are fine dry particles in suspension: haze, coded HZ. Smoke or dust identified as such would be coded FU or DU. Choosing BR because visibility is between 1,000 and 5,000 m forgets to check the humidity. With no cloud, there can be no drizzle.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C01",
+      "concept_title": "Visibilité : définitions et phénomènes",
       "level": 1,
-      "question": "Quel mécanisme favorise un brouillard d'advection ?",
-      "question_en": "Which mechanism favours advection fog?",
+      "question": "La visibilité dominante indiquée dans un METAR est la visibilité :",
+      "question_en": "The prevailing visibility given in a METAR is the visibility:",
       "options": [
-        "Une hausse du régime moteur",
-        "De l'air humide passant sur une surface plus froide",
-        "Un réchauffement systématique du sol",
-        "Une baisse du niveau carburant"
+        "mesurée dans la direction où la vue porte le moins loin",
+        "atteinte ou dépassée sur la totalité de l’horizon",
+        "atteinte ou dépassée sur au moins la moitié de l’horizon",
+        "mesurée dans la direction où la vue porte le plus loin"
       ],
-      "correct_answer": "De l'air humide passant sur une surface plus froide",
-      "explanation": "Le refroidissement au contact de la surface peut conduire à la saturation.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "Cooling in contact with the surface may lead to saturation.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "options_en": [
+        "measured in the direction where one can see least far",
+        "reached or exceeded over the whole of the horizon",
+        "reached or exceeded over at least half of the horizon",
+        "measured in the direction where one can see furthest"
+      ],
+      "correct_answer": "atteinte ou dépassée sur au moins la moitié de l’horizon",
+      "explanation": "La visibilité dominante est la plus grande valeur atteinte ou dépassée sur au moins la moitié du cercle d’horizon, ou de la surface de l’aérodrome. Elle ne garantit donc rien dans un secteur particulier : une approche peut se faire du côté bouché. La plus faible valeur est la visibilité minimale, ajoutée au METAR avec sa direction lorsqu’elle est très inférieure à la dominante.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Prevailing visibility is the greatest value reached or exceeded over at least half of the horizon circle, or of the aerodrome surface. It therefore guarantees nothing in a particular sector: an approach may be made on the blocked side. The lowest value is the minimum visibility, added to the METAR with its direction when it is much lower than the prevailing one.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "An increase in engine RPM",
-        "Moist air moving over a colder surface",
-        "Systematic ground warming",
-        "A decrease in fuel level"
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_006_C03",
-      "concept_title": "Décider avec une marge",
+      "concept_id": "PPL_MET_006_C01",
+      "concept_title": "Visibilité : définitions et phénomènes",
+      "level": 2,
+      "question": "À la verticale d’un aérodrome, un pilote voit nettement la piste à travers un brouillard mince. En finale, il ne la voit plus, parce que :",
+      "question_en": "Overhead an aerodrome, a pilot clearly sees the runway through shallow fog. On final, the pilot no longer sees it, because:",
+      "options": [
+        "son regard traverse la couche en biais, sur une distance bien plus grande",
+        "la visibilité dominante diminue à mesure que l’avion perd de l’altitude",
+        "la vitesse de l’avion réduit la distance à laquelle l’œil voit la piste",
+        "l’air plus froid près du sol épaissit le brouillard pendant l’approche"
+      ],
+      "options_en": [
+        "the line of sight goes through the layer at a slant, over a much greater distance",
+        "the prevailing visibility decreases as the aeroplane loses altitude",
+        "the speed of the aeroplane reduces the distance at which the eye sees the runway",
+        "the colder air near the ground thickens the fog during the approach"
+      ],
+      "correct_answer": "son regard traverse la couche en biais, sur une distance bien plus grande",
+      "explanation": "Vu de la verticale, le regard ne traverse que l’épaisseur de la couche. Sur un plan de descente de 3°, il la traverse en biais, sur une distance presque 20 fois plus grande : la piste disparaît. Le brouillard n’a pas changé, c’est l’angle de vue qui change. La visibilité dominante est mesurée au sol et ne dépend pas de l’altitude de l’avion.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Seen from overhead, the line of sight only goes through the thickness of the layer. On a 3° descent path, it goes through it at a slant, over a distance almost 20 times greater: the runway disappears. The fog has not changed; the viewing angle has. Prevailing visibility is measured at the ground and does not depend on the altitude of the aeroplane.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C01",
+      "concept_title": "Visibilité : définitions et phénomènes",
       "level": 1,
-      "question": "Pourquoi éviter une descente progressive sous une couche qui s'abaisse ?",
-      "question_en": "Why avoid progressively descending beneath lowering cloud?",
+      "question": "À quantité d’eau égale, quelle précipitation réduit le plus la visibilité ?",
+      "question_en": "For an equal amount of water, which precipitation reduces visibility the most?",
       "options": [
-        "Elle réduit les marges sur le relief",
-        "Elle augmente toujours la visibilité",
-        "Elle garantit le passage",
-        "Elle supprime les obstacles"
+        "La neige",
+        "Les granules de glace",
+        "La grêle",
+        "La pluie"
       ],
-      "correct_answer": "Elle réduit les marges sur le relief",
-      "explanation": "La poursuite du vol peut conduire à une situation sans issue sûre.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "Continuing may lead to a situation with no safe escape.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "options_en": [
+        "Snow",
+        "Ice pellets",
+        "Hail",
+        "Rain"
+      ],
+      "correct_answer": "La neige",
+      "explanation": "Les flocons sont larges, très nombreux et tombent lentement : la neige peut ramener la visibilité à quelques centaines de mètres en quelques minutes. La pluie, faite de gouttes bien plus espacées, gêne moins ; seule la bruine, aux gouttes fines et innombrables, approche l’effet de la neige. Les granules de glace et la grêle sont compacts, tombent vite et restent espacés : la grêle menace surtout la cellule.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "Snowflakes are large, very numerous and fall slowly: snow can bring visibility down to a few hundred metres within minutes. Rain, made of much more widely spaced drops, is less of a hindrance; only drizzle, with its countless fine drops, comes close to the effect of snow. Ice pellets and hail are compact, fall fast and stay widely spaced: hail is mainly a threat to the airframe.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "It reduces terrain clearance margins",
-        "It always improves visibility",
-        "It guarantees passage",
-        "It removes obstacles"
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_006_C02",
-      "concept_title": "Mécanismes du brouillard",
-      "level": 2,
-      "question": "Quel mécanisme favorise un brouillard de rayonnement ?",
-      "question_en": "Which mechanism favours radiation fog?",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
+      "level": 1,
+      "question": "Un matin d’octobre, de l’air à 0 °C passe lentement sur un lac dont l’eau est à 13 °C. Un brouillard se forme à la surface, parce que :",
+      "question_en": "On an October morning, air at 0 °C moves slowly over a lake whose water is at 13 °C. Fog forms at the surface, because:",
       "options": [
-        "Le seul réchauffement du sol à midi",
-        "Une augmentation obligatoire du vent fort",
-        "Une hausse systématique de la température jusqu'en altitude",
-        "Le refroidissement nocturne du sol dans des conditions favorables"
+        "l’air se refroidit au contact de l’eau jusqu’à la saturation",
+        "la surface du lac perd sa chaleur par rayonnement et condense la vapeur",
+        "l’eau du lac s’évapore dans l’air froid, qui est vite saturé",
+        "l’air humide s’élève au-dessus du lac et se refroidit en se détendant"
       ],
-      "correct_answer": "Le refroidissement nocturne du sol dans des conditions favorables",
-      "explanation": "Le refroidissement nocturne du sol peut refroidir l'air proche jusqu'à saturation. Ce mécanisme se distingue de l'advection d'air humide sur une surface froide.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "Overnight cooling of the surface can cool adjacent air to saturation. This differs from moist air being advected over a cold surface.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "options_en": [
+        "the air cools in contact with the water until it is saturated",
+        "the lake surface loses its heat by radiation and condenses the vapour",
+        "the lake water evaporates into the cold air, which is soon saturated",
+        "the humid air rises above the lake and cools as it expands"
+      ],
+      "correct_answer": "l’eau du lac s’évapore dans l’air froid, qui est vite saturé",
+      "explanation": "L’eau est bien plus chaude que l’air : elle s’évapore, et l’air froid, qui ne peut contenir que peu de vapeur, est aussitôt saturé. L’excès condense et le lac semble fumer : c’est le brouillard d’évaporation. L’air ne peut pas se refroidir au contact d’une eau à 13 °C ; ce mécanisme est celui de l’advection, où la surface est plus froide que l’air.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The water is much warmer than the air: it evaporates, and the cold air, which can hold only a little vapour, is saturated at once. The excess condenses and the lake seems to smoke: this is steam fog. Air cannot cool in contact with water at 13 °C; that mechanism is advection, where the surface is colder than the air.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Only ground warming at noon",
-        "An obligatory increase in strong wind",
-        "A systematic temperature increase up to altitude",
-        "Overnight ground cooling under favourable conditions"
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_006_C03",
-      "concept_title": "Décider avec une marge",
+      "concept_id": "PPL_MET_006_C02",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
       "level": 2,
-      "question": "Le départ est dégagé, mais une vallée de la route peut être dans le brouillard. Quelle préparation convient ?",
-      "question_en": "Departure is clear, but a valley on the route may contain fog. What preparation is appropriate?",
+      "question": "En avant d’un front chaud, une pluie continue tombe dans l’air froid et un brouillard étendu se forme en pleine journée. Quelle en est la cause ?",
+      "question_en": "Ahead of a warm front, continuous rain falls into the cold air and widespread fog forms in the middle of the day. What causes it?",
       "options": [
-        "Descendre jusqu'à retrouver le fond de vallée",
-        "Considérer le lever du soleil comme une garantie de dissipation",
-        "Recouper les informations de route et prévoir un point de décision avant la vallée",
-        "Se fier uniquement à la visibilité du départ"
+        "Le sol se refroidit par rayonnement sous les nuages",
+        "La pluie réchauffe l’air froid et le sature",
+        "L’air chaud descend jusqu’au sol et s’y refroidit",
+        "La pluie s’évapore dans l’air froid et le sature"
       ],
-      "correct_answer": "Recouper les informations de route et prévoir un point de décision avant la vallée",
-      "explanation": "La météo au départ ne représente pas tout le trajet. Une décision avant l'entrée dans le secteur dégradé préserve les possibilités de retour ou de déroutement.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "Departure weather does not represent the whole route. Deciding before entering the degraded sector preserves turn-back and diversion options.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "options_en": [
+        "The ground cools by radiation below the clouds",
+        "The rain warms the cold air and saturates it",
+        "The warm air sinks to the ground and cools there",
+        "The rain evaporates into the cold air and saturates it"
+      ],
+      "correct_answer": "La pluie s’évapore dans l’air froid et le sature",
+      "explanation": "La pluie vient de l’air chaud situé au-dessus. En traversant l’air froid, elle s’évapore en partie et lui apporte assez de vapeur pour le saturer. Réchauffer l’air l’éloignerait au contraire de la saturation. Un ciel couvert bloque le rayonnement, surtout en plein jour, et l’air chaud, plus léger, reste au-dessus de l’air froid.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The rain comes from the warm air above. As it falls through the cold air, it partly evaporates and adds enough vapour to saturate it. Warming the air would, on the contrary, move it away from saturation. An overcast sky blocks radiation, especially by day, and the warm air, being lighter, stays above the cold air.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
-        "visibility",
-        "fog",
-        "mist",
-        "haze",
-        "RVR",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Descend until the valley floor is found",
-        "Treat sunrise as a guarantee of dissipation",
-        "Cross-check route information and plan a decision point before the valley",
-        "Rely only on departure visibility"
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C01",
-      "concept_title": "Voir n'est pas toujours distinguer",
-      "level": 2,
-      "question": "Vrai ou faux ? Visibilité météorologique et visibilité en vol décrivent des observations différentes.",
-      "question_en": "True or false? Meteorological visibility and in-flight visibility describe different observations.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa visibilité météorologique et la visibilité en vol décrivent des observations différentes. Brume, brouillard, poussière, fumée et précipitations réduisent la portée visuelle. Face au soleil, le contraste peut se dégrader fortement alors qu'une valeur mesurée au sol paraît favorable. Les obstacles fins et les reliefs uniformes deviennent difficiles à identifier.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is true.\n\nMeteorological visibility and in-flight visibility describe different observations. Mist, fog, dust, smoke and precipitation reduce visual range. Looking towards the sun can greatly degrade contrast even when a ground measurement appears favourable. Thin obstacles and uniform terrain become difficult to identify.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C01",
-      "concept_title": "Voir n'est pas toujours distinguer",
-      "level": 2,
-      "question": "Vrai ou faux ? La fumée ne peut pas réduire la portée visuelle.",
-      "question_en": "True or false? Smoke cannot reduce visual range.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa visibilité météorologique et la visibilité en vol décrivent des observations différentes. Brume, brouillard, poussière, fumée et précipitations réduisent la portée visuelle. Face au soleil, le contraste peut se dégrader fortement alors qu'une valeur mesurée au sol paraît favorable. Les obstacles fins et les reliefs uniformes deviennent difficiles à identifier.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is false.\n\nMeteorological visibility and in-flight visibility describe different observations. Mist, fog, dust, smoke and precipitation reduce visual range. Looking towards the sun can greatly degrade contrast even when a ground measurement appears favourable. Thin obstacles and uniform terrain become difficult to identify.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C01",
-      "concept_title": "Voir n'est pas toujours distinguer",
-      "level": 2,
-      "question": "Vrai ou faux ? Un terrain uniforme peut rendre les repères difficiles à distinguer.",
-      "question_en": "True or false? Uniform terrain can make landmarks hard to distinguish.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa visibilité météorologique et la visibilité en vol décrivent des observations différentes. Brume, brouillard, poussière, fumée et précipitations réduisent la portée visuelle. Face au soleil, le contraste peut se dégrader fortement alors qu'une valeur mesurée au sol paraît favorable. Les obstacles fins et les reliefs uniformes deviennent difficiles à identifier.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is true.\n\nMeteorological visibility and in-flight visibility describe different observations. Mist, fog, dust, smoke and precipitation reduce visual range. Looking towards the sun can greatly degrade contrast even when a ground measurement appears favourable. Thin obstacles and uniform terrain become difficult to identify.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C01",
-      "concept_title": "Voir n'est pas toujours distinguer",
-      "level": 2,
-      "question": "Vrai ou faux ? Une mesure favorable au sol garantit le même contraste dans toutes les directions.",
-      "question_en": "True or false? A favourable ground measurement guarantees equal contrast in every direction.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa visibilité météorologique et la visibilité en vol décrivent des observations différentes. Brume, brouillard, poussière, fumée et précipitations réduisent la portée visuelle. Face au soleil, le contraste peut se dégrader fortement alors qu'une valeur mesurée au sol paraît favorable. Les obstacles fins et les reliefs uniformes deviennent difficiles à identifier.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is false.\n\nMeteorological visibility and in-flight visibility describe different observations. Mist, fog, dust, smoke and precipitation reduce visual range. Looking towards the sun can greatly degrade contrast even when a ground measurement appears favourable. Thin obstacles and uniform terrain become difficult to identify.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_006_C02",
-      "concept_title": "Mécanismes du brouillard",
-      "level": 2,
-      "question": "Vrai ou faux ? Les différents mécanismes de brouillard n'impliquent pas la même vitesse de dissipation.",
-      "question_en": "True or false? Different fog mechanisms do not imply the same dissipation rate.",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
+      "level": 1,
+      "question": "Un vent humide de 20 kt remonte un versant. Le sommet est dans le brouillard, alors que la vallée est dégagée. L’air a atteint la saturation :",
+      "question_en": "A humid 20 kt wind climbs a slope. The summit is in fog, while the valley is clear. The air has reached saturation:",
       "options": [
-        "Vrai",
-        "Faux"
+        "en perdant sa chaleur par rayonnement",
+        "en se détendant pendant son ascension",
+        "en recevant la vapeur d’une eau plus chaude",
+        "en touchant une surface plus froide"
       ],
       "options_en": [
-        "True",
-        "False"
+        "by losing its heat through radiation",
+        "by expanding during its ascent",
+        "by receiving vapour from warmer water",
+        "by touching a colder surface"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn brouillard de rayonnement se forme souvent par refroidissement nocturne du sol dans des conditions favorables. Un brouillard d'advection peut apparaître lorsqu'un air humide se déplace sur une surface plus froide. Ces mécanismes n'ont pas le même rythme de dissipation : le lever du soleil ne garantit pas à lui seul une amélioration rapide.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is true.\n\nRadiation fog often forms through overnight cooling of the ground under suitable conditions. Advection fog can appear when moist air moves over a colder surface. These mechanisms do not dissipate at the same rate: sunrise alone does not guarantee rapid improvement.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "correct_answer": "en se détendant pendant son ascension",
+      "explanation": "En montant le long de la pente, l’air rencontre une pression plus faible, se détend et se refroidit d’environ 3 °C par 1 000 ft jusqu’à la saturation : c’est le brouillard orographique. Il dure tant que le vent souffle vers la pente. Un vent de 20 kt empêcherait un brouillard de rayonnement, qui remplirait d’ailleurs la vallée et non le sommet.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "As it climbs the slope, the air meets lower pressure, expands and cools by about 3 °C per 1,000 ft until it is saturated: this is upslope fog. It lasts as long as the wind blows towards the slope. A 20 kt wind would prevent radiation fog, which would in any case fill the valley and not the summit.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C03",
+      "concept_title": "Décider face au brouillard",
+      "level": 2,
+      "question": "Deux aérodromes sont voisins, l’un au fond d’une vallée, l’autre sur un plateau situé 800 ft plus haut. Au matin d’une nuit d’automne claire et calme, lequel a le plus de chances d’être dégagé ?",
+      "question_en": "Two aerodromes are close together, one at the bottom of a valley, the other on a plateau 800 ft higher. On the morning after a clear, calm autumn night, which is more likely to be clear of fog?",
+      "options": [
+        "Celui de la vallée, car ses versants retiennent l’air chaud",
+        "Celui du plateau, car l’air froid et dense s’écoule vers la vallée",
+        "Celui du plateau, car l’air s’y refroidit plus, donc devient plus sec",
+        "Celui de la vallée, car la rivière y réchauffe et assèche l’air"
+      ],
+      "options_en": [
+        "The one in the valley, because its slopes trap the warm air",
+        "The one on the plateau, because cold, dense air flows down to the valley",
+        "The one on the plateau, because the air cools more there, so becomes drier",
+        "The one in the valley, because the river warms and dries the air there"
+      ],
+      "correct_answer": "Celui du plateau, car l’air froid et dense s’écoule vers la vallée",
+      "explanation": "La nuit, l’air refroidi au contact des pentes devient plus dense et coule vers le fond de la vallée, où il s’accumule et se sature. Le plateau reste souvent au-dessus de cette nappe. Un air qui se refroidit ne s’assèche pas : son humidité relative augmente. Quant à la rivière, elle apporte de la vapeur et favorise le brouillard.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "At night, the air cooled in contact with the slopes becomes denser and flows down to the valley bottom, where it collects and becomes saturated. The plateau often stays above this pool. Air that cools does not dry out: its relative humidity increases. As for the river, it adds vapour and favours fog.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C03",
+      "concept_title": "Décider face au brouillard",
+      "level": 2,
+      "question": "Un avion vole à 90 kt de vitesse sol avec une visibilité en vol de 2 700 m. Un obstacle aperçu à la limite de cette visibilité est atteint en :",
+      "question_en": "An aeroplane is flying at a ground speed of 90 kt with a flight visibility of 2,700 m. An obstacle sighted at the limit of this visibility is reached in:",
+      "options": [
+        "110 s environ",
+        "60 s environ",
+        "30 s environ",
+        "15 s environ"
+      ],
+      "options_en": [
+        "about 110 s",
+        "about 60 s",
+        "about 30 s",
+        "about 15 s"
+      ],
+      "correct_answer": "60 s environ",
+      "explanation": "90 kt valent environ 45 m/s : 2 700 / 45 = 60 s, soit deux fois les 30 s recommandées en France pour prévenir les collisions. Diviser directement 2 700 par 90 prend les nœuds pour des mètres par seconde et donne 30 s. Prendre les nœuds pour des km/h donne environ 110 s et fait croire à une marge qui n’existe pas. Doubler la vitesse au lieu de la diviser par deux donne 15 s.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "90 kt is about 45 m/s: 2,700 / 45 = 60 s, twice the 30 s recommended in France for preventing collisions. Dividing 2,700 directly by 90 takes knots for metres per second and gives 30 s. Taking knots for km/h gives about 110 s and suggests a margin that does not exist. Doubling the speed instead of halving it gives 15 s.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "Recommandation FR (SERA.5001)",
+      "check": {
+        "expr": "2700/(90*1852/3600)",
+        "value": 60,
+        "tol": 2
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_006_C03",
+      "concept_title": "Décider face au brouillard",
+      "level": 3,
+      "question": "Un matin d’hiver, sous un anticyclone, le METAR passe de 0300 FG à 5000 BR OVC004. Pour un départ en VFR, cette évolution signifie que le brouillard :",
+      "question_en": "On a winter morning, under an anticyclone, the METAR goes from 0300 FG to 5000 BR OVC004. For a VFR departure, this change means that the fog:",
+      "options": [
+        "s’est soulevé en stratus : avec 400 ft de plafond, le départ reste exclu",
+        "s’est changé en brume sèche : la visibilité reste trop faible pour partir",
+        "s’est dissipé : la couche restante, à 4 000 ft, ne gêne pas le départ",
+        "s’est dissipé : avec 5 km de visibilité, le départ devient possible"
+      ],
+      "options_en": [
+        "has lifted into stratus: with a 400 ft ceiling, departure is still ruled out",
+        "has turned into haze: visibility is still too low for a departure",
+        "has cleared: the remaining layer, at 4,000 ft, does not hinder departure",
+        "has cleared: with 5 km of visibility, departure becomes possible"
+      ],
+      "correct_answer": "s’est soulevé en stratus : avec 400 ft de plafond, le départ reste exclu",
+      "explanation": "OVC004 est une couche continue à 400 ft de hauteur : le brouillard s’est soulevé en stratus. Un vol VFR doit, en règle générale, rester à au moins 500 ft au-dessus du sol, donc le départ est impossible malgré 5 km de visibilité. Même un VFR spécial, dans une zone de contrôle, demande au moins 600 ft de plafond. BR désigne la brume, faite d’eau, et non la brume sèche (HZ), et ce n’est plus la visibilité qui interdit le départ. Lire 004 comme 4 000 ft est une erreur d’un facteur 10.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "OVC004 is a continuous layer at a height of 400 ft: the fog has lifted into stratus. A VFR flight must, as a general rule, stay at least 500 ft above the ground, so departure is impossible despite 5 km of visibility. Even special VFR, in a control zone, requires a ceiling of at least 600 ft. BR means mist, made of water, and not haze (HZ), and visibility is no longer what prevents departure. Reading 004 as 4,000 ft is an error by a factor of 10.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.5005(f)",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_006_C02",
-      "concept_title": "Mécanismes du brouillard",
-      "level": 2,
-      "question": "Vrai ou faux ? Le lever du soleil garantit toujours la disparition immédiate du brouillard.",
-      "question_en": "True or false? Sunrise always guarantees immediate fog clearance.",
+      "concept_title": "Cinq brouillards, cinq mécanismes",
+      "level": 1,
+      "question": "Par nuit claire et vent faible, à quel moment le risque de brouillard de rayonnement est-il le plus grand ?",
+      "question_en": "On a clear night with a light wind, when is the risk of radiation fog greatest?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Au milieu de la nuit, quand l’air est le plus froid",
+        "Autour du coucher du soleil, quand l’air est le plus humide",
+        "Au milieu de la nuit, quand l’air est le plus humide",
+        "Autour du lever du soleil, quand l’air est le plus froid"
       ],
       "options_en": [
-        "True",
-        "False"
+        "In the middle of the night, when the air is coldest",
+        "Around sunset, when the air is most humid",
+        "In the middle of the night, when the air is most humid",
+        "Around sunrise, when the air is coldest"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn brouillard de rayonnement se forme souvent par refroidissement nocturne du sol dans des conditions favorables. Un brouillard d'advection peut apparaître lorsqu'un air humide se déplace sur une surface plus froide. Ces mécanismes n'ont pas le même rythme de dissipation : le lever du soleil ne garantit pas à lui seul une amélioration rapide.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is false.\n\nRadiation fog often forms through overnight cooling of the ground under suitable conditions. Advection fog can appear when moist air moves over a colder surface. These mechanisms do not dissipate at the same rate: sunrise alone does not guarantee rapid improvement.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "correct_answer": "Autour du lever du soleil, quand l’air est le plus froid",
+      "explanation": "Le sol perd de la chaleur toute la nuit : l’air qui le touche est donc le plus froid, et le plus proche de la saturation, autour du lever du soleil. Le minimum de température n’a pas lieu au milieu de la nuit, car le refroidissement se poursuit ensuite. Au coucher du soleil, il ne fait que commencer, et l’humidité relative est encore loin de son maximum.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "The ground loses heat all night: the air touching it is therefore coldest, and closest to saturation, around sunrise. The minimum temperature does not occur in the middle of the night, because cooling continues afterwards. At sunset, it is only beginning, and the relative humidity is still far from its maximum.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Brume et brouillards : rayonnement, advection, évaporation, frontal, orographique",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_006_C02",
-      "concept_title": "Mécanismes du brouillard",
-      "level": 2,
-      "question": "Vrai ou faux ? De l'air humide sur une surface froide peut atteindre la saturation.",
-      "question_en": "True or false? Moist air over a cold surface can reach saturation.",
+      "concept_id": "PPL_MET_006_C01",
+      "concept_title": "Visibilité : définitions et phénomènes",
+      "level": 1,
+      "question": "Dans un METAR français, après le code du brouillard (FG), le groupe VV/// signifie que :",
+      "question_en": "In a French METAR, after the code for fog (FG), the group VV/// means that:",
       "options": [
-        "Vrai",
-        "Faux"
+        "le ciel est invisible et la visibilité verticale n’est pas donnée",
+        "le ciel est invisible et la visibilité verticale est égale à zéro",
+        "le ciel est visible et le capteur n’a détecté aucun nuage",
+        "le ciel est visible et la visibilité verticale est sans limite"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the sky is not visible and the vertical visibility is not given",
+        "the sky is not visible and the vertical visibility is equal to zero",
+        "the sky is visible and the sensor has detected no cloud",
+        "the sky is visible and the vertical visibility is unlimited"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn brouillard de rayonnement se forme souvent par refroidissement nocturne du sol dans des conditions favorables. Un brouillard d'advection peut apparaître lorsqu'un air humide se déplace sur une surface plus froide. Ces mécanismes n'ont pas le même rythme de dissipation : le lever du soleil ne garantit pas à lui seul une amélioration rapide.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is true.\n\nRadiation fog often forms through overnight cooling of the ground under suitable conditions. Advection fog can appear when moist air moves over a colder surface. These mechanisms do not dissipate at the same rate: sunrise alone does not guarantee rapid improvement.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
+      "correct_answer": "le ciel est invisible et la visibilité verticale n’est pas donnée",
+      "explanation": "VV annonce la visibilité verticale : le brouillard cache le ciel et l’observateur ne distingue plus de base de nuages. Les barres obliques remplacent une valeur absente, elles ne veulent pas dire zéro : la France ne communique pas cette valeur, que d’autres pays donnent en centaines de pieds. Une station automatique qui ne détecte aucun nuage écrit NCD ou NSC.\n\n![Deux panneaux : à gauche, une nuit claire et un brouillard au fond d’une vallée sous un plateau dégagé ; à droite, en plein jour, un brouillard poussé par le vent de mer sur la côte, avec l’intérieur des terres dégagé.](/illustrations/ppl-met-006.svg)",
+      "explanation_en": "VV refers to vertical visibility: fog hides the sky and the observer can no longer make out a cloud base. The slashes replace a missing value, they do not mean zero: France does not report this value, which other countries give in hundreds of feet. An automatic station that detects no cloud reports NCD or NSC.\n\n![Two panels: on the left, a clear night and fog at the bottom of a valley below a clear plateau; on the right, in daylight, fog pushed onto the coast by the sea wind, with clear skies inland.](/illustrations/en/ppl-met-006.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.29",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C03",
-      "concept_title": "Décider avec une marge",
-      "level": 2,
-      "question": "Vrai ou faux ? Un départ dégagé garantit que toutes les vallées de la route sont libres.",
-      "question_en": "True or false? A clear departure guarantees every valley on the route is clear.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn aérodrome de départ dégagé ne garantit pas une vallée libre de brouillard. Comparer observations voisines, prévisions, relief et évolution horaire. Prévoir des points de décision permettant de revenir ou de se dérouter avant la perte des références visuelles. Descendre progressivement pour rester sous une couche abaisse la marge vis-à-vis du terrain et peut enfermer le pilote.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is false.\n\nA clear departure aerodrome does not guarantee a fog-free valley. Compare nearby observations, forecasts, terrain and evolution over time. Plan decision points that permit a turn-back or diversion before visual references are lost. Descending progressively beneath lowering cloud reduces terrain margins and can trap the pilot.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C03",
-      "concept_title": "Décider avec une marge",
-      "level": 2,
-      "question": "Vrai ou faux ? Un point de décision doit laisser la possibilité de faire demi-tour avant de perdre les repères.",
-      "question_en": "True or false? A decision point should allow turn-back before visual references are lost.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn aérodrome de départ dégagé ne garantit pas une vallée libre de brouillard. Comparer observations voisines, prévisions, relief et évolution horaire. Prévoir des points de décision permettant de revenir ou de se dérouter avant la perte des références visuelles. Descendre progressivement pour rester sous une couche abaisse la marge vis-à-vis du terrain et peut enfermer le pilote.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is true.\n\nA clear departure aerodrome does not guarantee a fog-free valley. Compare nearby observations, forecasts, terrain and evolution over time. Plan decision points that permit a turn-back or diversion before visual references are lost. Descending progressively beneath lowering cloud reduces terrain margins and can trap the pilot.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_006_C03",
-      "concept_title": "Décider avec une marge",
-      "level": 2,
-      "question": "Vrai ou faux ? Réduire progressivement la hauteur augmente toujours les possibilités de dégagement.",
-      "question_en": "True or false? Progressively reducing height always increases escape options.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn aérodrome de départ dégagé ne garantit pas une vallée libre de brouillard. Comparer observations voisines, prévisions, relief et évolution horaire. Prévoir des points de décision permettant de revenir ou de se dérouter avant la perte des références visuelles. Descendre progressivement pour rester sous une couche abaisse la marge vis-à-vis du terrain et peut enfermer le pilote.\n\n![Trois vues du même relief montrent la perte progressive de contraste, rendant repères et obstacles plus difficiles à distinguer.](/illustrations/ppl-met-006.svg)",
-      "explanation_en": "This statement is false.\n\nA clear departure aerodrome does not guarantee a fog-free valley. Compare nearby observations, forecasts, terrain and evolution over time. Plan decision points that permit a turn-back or diversion before visual references are lost. Descending progressively beneath lowering cloud reduces terrain margins and can trap the pilot.\n\n![Diagram: Visibility and Visibility-Reducing Phenomena](/illustrations/en/ppl-met-006.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Phénomènes réduisant la visibilité",
+      "practice_format": "mcq"
     }
   ]
 }

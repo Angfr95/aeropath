@@ -3,12 +3,11 @@
     "module_id": "LAPL_INS_001",
     "program": "LAPL",
     "subject": "Instrumentation",
-    "chapter_title": "Vitesse indiquée, corrigée, vraie et vitesse sol",
-    "chapter_title_en": "Indicated, calibrated, true and ground speed",
-    "learning_objective": "Associer chaque vitesse à son usage et calculer un temps de trajet avec la bonne référence.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: what the pilot reads; speed through the air; the speed needed for journey time; example and an error to avoid.",
+    "chapter_title": "Vitesses : de l’indication au sol",
+    "chapter_title_en": "Speeds: from indication to ground",
+    "learning_objective": "Passer de la vitesse lue à la vitesse sol en appliquant les corrections dans l’ordre, et choisir la vitesse qui convient à chaque usage.",
+    "learning_objective_en": "Go from the speed read to the ground speed by applying the corrections in order, and choose the right speed for each use.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_AC_004",
       "PPL_NAV_001"
@@ -17,13 +16,26 @@
       "LAPL",
       "instrumentation"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "FAA — Safety Briefing, distinctions IAS, CAS et TAS",
-        "url": "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf"
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -32,10 +44,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-ins-001.svg",
-      "alt": "Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol."
+      "alt": "Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres",
+      "alt_en": "Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars",
+      "title": "De la vitesse lue à la vitesse sol",
+      "title_en": "From the speed read to the ground speed",
+      "subtitle": "Chaque étape corrige un seul effet : instrument, compressibilité, densité, vent.",
+      "subtitle_en": "Each step corrects a single effect: instrument, compressibility, density, wind."
     },
     "exam_subject": "aircraft_general",
     "coverage_status": "partial",
+    "teaching_order": 1,
     "derived_from": "PPL_INS_001",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
@@ -43,532 +61,689 @@
   "concepts": [
     {
       "concept_id": "LAPL_INS_001_C01",
-      "title": "Ce que lit le pilote",
-      "title_en": "What the pilot reads",
-      "content": "![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)\n\nL'IAS est la vitesse indiquée par l'anémomètre. La CAS correspond à l'IAS corrigée des erreurs instrumentales et de position selon les données de l'avion. Ces erreurs peuvent varier avec la vitesse et la configuration. La vitesse équivalente, EAS, ajoute une correction de compressibilité ; aux vitesses usuelles d'un avion école léger, cet effet est généralement faible. Une limitation doit toujours être utilisée dans la définition et l'unité indiquées par le constructeur.",
-      "content_en": "![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)\n\nIAS is the airspeed indicator reading. CAS is IAS corrected for instrument and position errors using aircraft data. These errors may vary with speed and configuration. Equivalent airspeed, EAS, includes a compressibility correction; at typical light training aircraft speeds this effect is generally small. Always use a limitation with the definition and unit specified by the manufacturer.",
+      "title": "De la vitesse lue à la vitesse conventionnelle",
+      "title_en": "From the speed read to calibrated airspeed",
+      "content": "![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)\n\nL’anémomètre ne mesure pas directement une vitesse : il mesure un écart de pression, gradué en nœuds. Entre cette lecture et le déplacement sur la carte, il y a une chaîne de corrections. La connaître évite d’employer la bonne valeur au mauvais endroit.\n\n### Deux erreurs à corriger\n\nLa **vitesse indiquée (Vi, IAS)** est celle qu’on lit. La **vitesse conventionnelle (Vc, CAS)** est la vitesse indiquée corrigée de deux erreurs :\n\n- l’**erreur d’instrument** : réglage, frottements, tolérances de fabrication ;\n- l’**erreur de position** : à cause de leur emplacement sur l’avion, les prises ne captent pas exactement la pression voulue.\n\nUn instrument **surindique** quand il affiche trop : on retranche l’erreur. Il **sous-indique** quand il affiche trop peu : on l’ajoute. Exemple : lecture 90 kt, mécanisme qui sous-indique de 1 kt, prises qui font surindiquer de 3 kt. Vc = 90 + 1 − 3 = 88 kt.\n\n### Pourquoi l’erreur de position varie\n\nÀ basse vitesse, l’incidence est forte. Le tube de Pitot n’est plus aligné avec le vent relatif et l’écoulement change près de la prise statique, plus encore volets sortis. L’erreur de position est donc en général la plus forte près du décrochage, et faible en croisière.\n\n### Lire le tableau du manuel de vol\n\nExemple d’un avion fictif, volets rentrés :\n\n| Vi (kt) | 50 | 60 | 70 | 90 | 110 |\n|---|---|---|---|---|---|\n| Vc (kt) | 56 | 63 | 71 | 89 | 108 |\n\nÀ 50 kt lus, l’anémomètre sous-indique de 6 kt. À 110 kt lus, il surindique de 2 kt.\n\nLe piège concerne les multiples de la vitesse de décrochage, comme « 1,3 fois ». Le facteur s’applique aux vitesses conventionnelles, pas aux lectures. Ici, l’avion décroche à 50 kt lus, soit Vc 56 kt. On cherche donc Vc = 1,3 × 56 ≈ 73 kt, puis on revient de la ligne Vc à la ligne Vi : il faut afficher environ 72 kt. Multiplier la lecture donnerait 65 kt, soit une marge réelle de 1,2 fois environ.\n\n**À retenir**\n- Vc = Vi corrigée des erreurs d’instrument et de position.\n- Surindication : retrancher. Sous-indication : ajouter.\n- L’erreur de position est la plus forte à grande incidence, près du décrochage.\n- Un facteur comme 1,3 s’applique à Vc ; on lit ensuite Vi dans le tableau.",
+      "content_en": "![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)\n\nThe airspeed indicator does not measure a speed directly: it measures a pressure difference, marked in knots. Between that reading and the movement over the map there is a chain of corrections. Knowing it avoids using the right value in the wrong place.\n\n### Two errors to correct\n\n**Indicated airspeed (IAS)** is the speed read on the dial. **Calibrated airspeed (CAS)** is indicated airspeed corrected for two errors:\n\n- **instrument error**: adjustment, friction, manufacturing tolerances;\n- **position error**: because of where they are placed on the aeroplane, the ports do not sense exactly the pressure wanted.\n\nAn instrument **over-reads** when it shows too much: the error is subtracted. It **under-reads** when it shows too little: the error is added. Example: reading 90 kt, mechanism under-reading by 1 kt, ports causing an over-reading of 3 kt. CAS = 90 + 1 − 3 = 88 kt.\n\n### Why position error varies\n\nAt low speed, the angle of attack is high. The pitot tube is no longer aligned with the relative airflow and the flow changes near the static port, even more so with flaps extended. Position error is therefore generally greatest near the stall, and small in the cruise.\n\n### Reading the flight manual table\n\nExample of a fictitious aeroplane, flaps up:\n\n| IAS (kt) | 50 | 60 | 70 | 90 | 110 |\n|---|---|---|---|---|---|\n| CAS (kt) | 56 | 63 | 71 | 89 | 108 |\n\nAt a reading of 50 kt, the airspeed indicator under-reads by 6 kt. At a reading of 110 kt, it over-reads by 2 kt.\n\nThe trap concerns multiples of the stalling speed, such as “1.3 times”. The factor applies to calibrated airspeeds, not to readings. Here the aeroplane stalls at a reading of 50 kt, which is a CAS of 56 kt. The target is therefore CAS = 1.3 × 56 ≈ 73 kt, then one goes back from the CAS row to the IAS row: about 72 kt must be displayed. Multiplying the reading would give 65 kt, a real margin of about 1.2 times.\n\n**Key points**\n- CAS = IAS corrected for instrument and position errors.\n- Over-reading: subtract. Under-reading: add.\n- Position error is greatest at a high angle of attack, near the stall.\n- A factor such as 1.3 applies to CAS; IAS is then read from the table.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Ce que lit le pilote"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "De la vitesse lue à la vitesse conventionnelle",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_INS_001_C02",
-      "title": "La vitesse dans l'air",
-      "title_en": "Speed through the air",
-      "content": "La TAS est la vitesse vraie de l'avion par rapport à la masse d'air. Pour convertir une vitesse corrigée en TAS, il faut tenir compte des conditions atmosphériques et des corrections pertinentes. Une faible densité peut rendre la TAS sensiblement supérieure à l'IAS. Un anémomètre ne mesure donc pas directement la distance parcourue au-dessus du sol pendant une heure. Sur un écran, vérifier l'étiquette du nombre affiché plutôt que supposer que toutes les vitesses sont identiques.",
-      "content_en": "TAS is the aircraft's true speed relative to the air mass. Converting corrected airspeed to TAS requires atmospheric conditions and the relevant corrections. Low density may make TAS appreciably higher than IAS. The airspeed indicator therefore does not directly measure the distance covered over the ground in an hour. Check the label beside a displayed number instead of assuming all speeds are identical.",
+      "title": "De la vitesse conventionnelle à la vitesse propre",
+      "title_en": "From calibrated airspeed to true airspeed",
+      "content": "Le plan de vol et le calcul du vent demandent la vitesse réelle de l’avion dans l’air. On l’obtient en corrigeant deux effets : la compressibilité, puis la densité.\n\n### Vitesse équivalente\n\nÀ grande vitesse, l’air se comprime devant le tube de Pitot, qui reçoit alors une pression un peu trop forte. La **vitesse équivalente (EV, EAS)** est la vitesse conventionnelle corrigée de cette **compressibilité**. Jusqu’à 200 kt et 10 000 ft, l’écart ne dépasse pas 1 kt environ. Sur un avion léger, on prend donc EV = Vc.\n\n### Vitesse propre\n\nLa **vitesse propre (Vp, TAS)** est la vitesse de l’avion par rapport à l’air qui l’entoure. L’anémomètre est étalonné pour l’air du niveau de la mer en atmosphère type : là, Vp = Vc.\n\nQuand l’avion monte, l’air devient moins dense. Pour créer la même pression dynamique, donc la même Vc, l’avion doit aller plus vite : Vp dépasse Vc.\n\nRègle pratique : **ajouter environ 2 % par 1 000 ft d’altitude**. Exemple : Vc 90 kt à 5 000 ft. 5 × 2 = 10 %, donc Vp ≈ 90 × 1,10 = 99 kt. En sens inverse, de Vp vers Vc, on divise par le même facteur.\n\n### Effet de la température\n\nÀ la même altitude-pression, un air plus chaud est moins dense : pour une même Vc, Vp augmente d’environ 1 % pour 5 °C. La pression dynamique, elle, reste la même, puisque c’est elle que l’anémomètre mesure.\n\n**À retenir**\n- Avion léger : compressibilité négligeable, EV ≈ Vc.\n- Moins l’air est dense (altitude, chaleur), plus Vp dépasse Vc.\n- Vp ≈ Vc + 2 % par 1 000 ft ; de Vp vers Vc, on divise.\n- Même Vc = même pression dynamique, quelle que soit la densité.",
+      "content_en": "Flight planning and wind calculations require the real speed of the aeroplane through the air. It is obtained by correcting two effects: compressibility, then density.\n\n### Equivalent airspeed\n\nAt high speed, the air is compressed in front of the pitot tube, which then senses a slightly excessive pressure. **Equivalent airspeed (EAS)** is calibrated airspeed corrected for this **compressibility**. Up to 200 kt and 10,000 ft, the difference does not exceed about 1 kt. On a light aeroplane, EAS = CAS is therefore used.\n\n### True airspeed\n\n**True airspeed (TAS)** is the speed of the aeroplane relative to the air around it. The airspeed indicator is calibrated for sea-level air in the standard atmosphere: there, TAS = CAS.\n\nWhen the aeroplane climbs, the air becomes less dense. To create the same dynamic pressure, and so the same CAS, the aeroplane must go faster: TAS exceeds CAS.\n\nRule of thumb: **add about 2% per 1,000 ft of altitude**. Example: CAS 90 kt at 5,000 ft. 5 × 2 = 10%, so TAS ≈ 90 × 1.10 = 99 kt. In the other direction, from TAS to CAS, divide by the same factor.\n\n### Effect of temperature\n\nAt the same pressure altitude, warmer air is less dense: for the same CAS, TAS increases by about 1% for 5 °C. Dynamic pressure stays the same, since it is what the airspeed indicator measures.\n\n**Key points**\n- Light aeroplane: negligible compressibility, EAS ≈ CAS.\n- The less dense the air (altitude, heat), the more TAS exceeds CAS.\n- TAS ≈ CAS + 2% per 1,000 ft; from TAS to CAS, divide.\n- Same CAS = same dynamic pressure, whatever the density.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "La vitesse dans l'air"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "De la vitesse conventionnelle à la vitesse propre",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_INS_001_C03",
-      "title": "La vitesse utile au temps de trajet",
-      "title_en": "The speed needed for journey time",
-      "content": "La vitesse sol combine la vitesse vraie et le vent comme des vecteurs. Dans le cas particulier d'un vent exactement dans l'axe, une TAS de 110 kt et un vent de face de 20 kt donnent 90 kt sol. Avec 20 kt de vent arrière, la vitesse sol devient 130 kt. Avec un vent traversier, il faut résoudre la géométrie du vent ; soustraire toute sa valeur serait incorrect. La dérive modifie aussi le cap nécessaire pour suivre la route.",
-      "content_en": "Ground velocity combines true airspeed and wind as vectors. For wind exactly along the track, TAS 110 kt and a 20 kt headwind give 90 kt groundspeed. A 20 kt tailwind gives 130 kt. With crosswind, solve the wind geometry; subtracting the full wind speed would be wrong. Drift also changes the heading needed to follow the track.",
+      "title": "De la vitesse propre à la vitesse sol",
+      "title_en": "From true airspeed to ground speed",
+      "content": "La durée d’un trajet dépend du déplacement au sol. Entre l’air et le sol, il reste une correction : le vent.\n\n### Vitesse sol\n\nLa **vitesse sol (Vs, GS)** est la vitesse de l’avion par rapport au sol. Pour un vent dans l’axe de la route :\n\n- vent de face : Vs = Vp − vent ;\n- vent arrière : Vs = Vp + vent.\n\nAttention au symbole : Vs est ici la vitesse sol. Les vitesses de décrochage s’écrivent VS0 et VS1.\n\n### Ce que voit l’anémomètre, ce que voit le GNSS\n\nL’anémomètre ne connaît que l’air qui arrive sur le Pitot. En vol, un vent régulier ne change ni Vi ni Vp : l’avion se déplace avec la masse d’air. À l’inverse, un avion immobile au parking, face à un vent de 30 kt, affiche environ 30 kt à l’anémomètre. Le GNSS mesure un déplacement par rapport au sol : il affiche alors 0 kt.\n\n### Trouver le vent avec le GNSS\n\nEn ligne droite, on compare la vitesse sol à Vp, pas à Vi. Exemple : Vc 110 kt à 4 000 ft, donc Vp ≈ 110 × 1,08 = 119 kt. Le GNSS affiche 134 kt : la composante arrière est de 134 − 119 = 15 kt. Comparer directement 134 à 110 donnerait 24 kt, un vent bien trop fort.\n\nSur un cercle complet, à Vi et altitude constantes, la vitesse sol passe par un maximum, vent arrière, et par un minimum, vent de face :\n\n- Vp = moyenne des deux valeurs ;\n- vent = moitié de leur différence.\n\nExemple : minimum 90 kt, maximum 120 kt. Vp = 105 kt et vent = 15 kt.\n\n**À retenir**\n- Vs = Vp − vent de face, ou Vp + vent arrière.\n- L’anémomètre ignore le sol ; le GNSS ignore l’air.\n- Pour trouver le vent, comparer la vitesse sol à Vp, jamais à Vi.\n- Sur un cercle : la moyenne donne Vp, la demi-différence donne le vent.",
+      "content_en": "The duration of a leg depends on movement over the ground. Between the air and the ground, one correction remains: the wind.\n\n### Ground speed\n\n**Ground speed (GS)** is the speed of the aeroplane relative to the ground. For a wind along the track:\n\n- headwind: GS = TAS − wind;\n- tailwind: GS = TAS + wind.\n\nBeware of the symbol: in French documents, Vs is the ground speed. Stalling speeds are written VS0 and VS1.\n\n### What the airspeed indicator sees, what the GNSS sees\n\nThe airspeed indicator only knows the air reaching the pitot tube. In flight, a steady wind changes neither IAS nor TAS: the aeroplane moves with the air mass. Conversely, an aeroplane standing still on the apron, facing a 30 kt wind, shows about 30 kt on the airspeed indicator. The GNSS measures movement relative to the ground: it then shows 0 kt.\n\n### Finding the wind with the GNSS\n\nIn a straight line, ground speed is compared with TAS, not with IAS. Example: CAS 110 kt at 4,000 ft, so TAS ≈ 110 × 1.08 = 119 kt. The GNSS shows 134 kt: the tailwind component is 134 − 119 = 15 kt. Comparing 134 directly with 110 would give 24 kt, far too strong a wind.\n\nOver a full circle, at constant IAS and altitude, ground speed goes through a maximum, with a tailwind, and a minimum, with a headwind:\n\n- TAS = average of the two values;\n- wind = half their difference.\n\nExample: minimum 90 kt, maximum 120 kt. TAS = 105 kt and wind = 15 kt.\n\n**Key points**\n- GS = TAS − headwind, or TAS + tailwind.\n- The airspeed indicator ignores the ground; the GNSS ignores the air.\n- To find the wind, compare ground speed with TAS, never with IAS.\n- Over a circle: the average gives TAS, half the difference gives the wind.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "La vitesse utile au temps de trajet"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "De la vitesse propre à la vitesse sol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     },
     {
       "concept_id": "LAPL_INS_001_C04",
-      "title": "Exemple et erreur à éviter",
-      "title_en": "Example and an error to avoid",
-      "content": "Pour parcourir 45 NM à 90 kt sol, il faut 30 minutes. Prendre une IAS de 100 kt dans ce calcul donnerait 27 minutes et sous-estimerait la durée dans cet exemple. En revanche, une vitesse d'approche publiée en IAS doit être suivie avec la référence appropriée, pas remplacée par la vitesse GNSS au sol. Deux avions peuvent avoir la même IAS et des vitesses sol différentes ; cela ne prouve pas une panne d'instrument.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "Covering 45 NM at 90 kt groundspeed takes 30 minutes. Using IAS 100 kt would give 27 minutes and underestimate duration in this example. Conversely, an approach speed published as IAS must be followed using the proper reference, not replaced by GNSS groundspeed. Two aircraft can have the same IAS and different groundspeeds; this does not prove an instrument failure.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Choisir et calculer la bonne vitesse",
+      "title_en": "Choosing and calculating the right speed",
+      "content": "Chaque vitesse a son emploi. Se tromper de vitesse peut mener au décrochage en approche ou fausser une heure d’arrivée.\n\n### Quelle vitesse pour quel usage\n\n| Besoin | Vitesse |\n|---|---|\n| Tenir l’approche, garder une marge au décrochage, respecter VFE et les arcs | Vi |\n| Préparer la navigation, calculer l’effet du vent | Vp |\n| Calculer une durée, une heure d’arrivée, le carburant d’une étape | Vs |\n\nL’aile réagit à la pression dynamique, que traduit Vi. C’est pourquoi le manuel de vol donne ces vitesses de pilotage en Vi.\n\n### Voler plus haut à la même vitesse indiquée\n\nSi Vi ne change pas, la pression dynamique non plus. Mais l’air est moins dense en altitude, donc Vp augmente. Sans vent, la vitesse sol augmente autant. À Vi 90 kt, erreurs négligées, la règle donne une Vp de 94 kt à 2 000 ft et de 106 kt à 9 000 ft.\n\n### Approche sur un aérodrome d’altitude\n\nÀ masse et configuration égales, l’avion décroche à la même Vi, quelle que soit l’altitude. On garde donc la même Vi d’approche, avec la même marge. Mais Vp et la vitesse sol sont plus grandes : le sol défile plus vite et la distance d’atterrissage s’allonge. Le piège est de ralentir pour retrouver le défilement habituel : c’est la marge au décrochage qui disparaît.\n\n### Respecter une limite donnée en Vp\n\nCertaines limites, liées au flutter, dépendent de Vp. Pour savoir quoi lire, on divise. Exemple : limite de 150 kt en Vp, à 8 000 ft, donc 16 % d’écart. 150 ÷ 1,16 ≈ 129 kt à ne pas dépasser à l’anémomètre. Multiplier donnerait 174 kt, bien au-delà de la limite.\n\n### Un calcul complet\n\nVi 88 kt à 5 000 ft, correction du tableau +2 kt, vent de face 15 kt, étape de 42 NM.\n\n- Vc = 88 + 2 = 90 kt, et EV ≈ Vc.\n- Vp ≈ 90 × 1,10 = 99 kt.\n- Vs = 99 − 15 = 84 kt.\n- Durée = 42 ÷ 84 = 0,5 h, soit 30 min.\n\nOublier de passer par Vp donnerait 75 kt et près de 34 min.\n\n**À retenir**\n- Piloter : Vi. Préparer la navigation : Vp. Calculer une durée : Vs.\n- À Vi constante, Vp et la vitesse sol augmentent avec l’altitude.\n- Aérodrome d’altitude : même Vi, vitesse sol plus grande, distance plus longue.\n- Ordre des corrections : Vi → Vc → EV → Vp → Vs.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Each speed has its use. Using the wrong one can lead to a stall on approach or a false arrival time.\n\n### Which speed for which use\n\n| Need | Speed |\n|---|---|\n| Holding the approach, keeping a margin above the stall, respecting VFE and the arcs | IAS |\n| Preparing navigation, working out the effect of wind | TAS |\n| Working out a duration, an arrival time, the fuel for a leg | GS |\n\nThe wing reacts to dynamic pressure, which IAS represents. This is why the flight manual gives these handling speeds as IAS.\n\n### Flying higher at the same indicated airspeed\n\nIf IAS does not change, neither does dynamic pressure. But the air is less dense at altitude, so TAS increases. With no wind, ground speed increases by the same amount. At IAS 90 kt, errors neglected, the rule gives a TAS of 94 kt at 2,000 ft and 106 kt at 9,000 ft.\n\n### Approach to a high-altitude aerodrome\n\nAt the same mass and configuration, the aeroplane stalls at the same IAS, whatever the altitude. The same approach IAS is therefore kept, with the same margin. But TAS and ground speed are greater: the ground goes by faster and the landing distance is longer. The trap is to slow down to recover the usual impression of speed: it is the margin above the stall that disappears.\n\n### Respecting a limit given as TAS\n\nSome limits, linked to flutter, depend on TAS. To know what to read, divide. Example: limit of 150 kt TAS, at 8,000 ft, so a 16% difference. 150 ÷ 1.16 ≈ 129 kt not to be exceeded on the airspeed indicator. Multiplying would give 174 kt, far beyond the limit.\n\n### A complete calculation\n\nIAS 88 kt at 5,000 ft, table correction +2 kt, headwind 15 kt, leg of 42 NM.\n\n- CAS = 88 + 2 = 90 kt, and EAS ≈ CAS.\n- TAS ≈ 90 × 1.10 = 99 kt.\n- GS = 99 − 15 = 84 kt.\n- Duration = 42 ÷ 84 = 0.5 h, or 30 min.\n\nForgetting the TAS step would give 75 kt and nearly 34 min.\n\n**Key points**\n- Flying the aeroplane: IAS. Preparing navigation: TAS. Working out a duration: GS.\n- At constant IAS, TAS and ground speed increase with altitude.\n- High-altitude aerodrome: same IAS, greater ground speed, longer distance.\n- Order of corrections: IAS → CAS → EAS → TAS → GS.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "learning_objective": "Exemple et erreur à éviter"
+      "syllabus_items": [
+        "AGK.19"
+      ],
+      "learning_objective": "Choisir et calculer la bonne vitesse",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_INS_001_C01",
-      "concept_title": "Ce que lit le pilote",
-      "level": 2,
-      "question": "La CAS correspond à…",
-      "question_en": "CAS corresponds to…",
+      "concept_title": "De la vitesse lue à la vitesse conventionnelle",
+      "level": 1,
+      "question": "La vitesse conventionnelle (Vc, CAS) est la vitesse indiquée corrigée :",
+      "question_en": "Calibrated airspeed (CAS) is indicated airspeed corrected for:",
       "options": [
-        "La vitesse GNSS",
-        "La TAS augmentée du vent",
-        "Une vitesse verticale",
-        "L'IAS corrigée des erreurs instrumentales et de position"
+        "de la composante du vent dans l’axe",
+        "des erreurs d’instrument et de position",
+        "de l’effet de la compressibilité de l’air",
+        "de l’effet de la densité de l’air"
       ],
-      "correct_answer": "L'IAS corrigée des erreurs instrumentales et de position",
-      "explanation": "Les données de correction dépendent de l'installation de l'avion.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "Correction data depend on the aircraft installation.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "options_en": [
+        "the wind component along the track",
+        "instrument and position errors",
+        "the effect of air compressibility",
+        "the effect of air density"
+      ],
+      "correct_answer": "des erreurs d’instrument et de position",
+      "explanation": "La première correction porte sur l’appareil lui-même et sur l’emplacement des prises de pression : on obtient la vitesse conventionnelle. Corriger la compressibilité donne ensuite la vitesse équivalente, corriger la densité donne la vitesse propre, et ajouter ou retrancher le vent donne la vitesse sol. L’erreur courante est de confondre ces étapes.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The first correction concerns the device itself and the location of the pressure ports: it gives calibrated airspeed. Correcting for compressibility then gives equivalent airspeed, correcting for density gives true airspeed, and adding or subtracting the wind gives ground speed. The common error is to mix up these steps.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
         "instrumentation",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "GNSS speed",
-        "TAS plus wind",
-        "A vertical speed",
-        "IAS corrected for instrument and position errors"
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C02",
-      "concept_title": "La vitesse dans l'air",
-      "level": 2,
-      "question": "La TAS est une vitesse par rapport…",
-      "question_en": "TAS is speed relative to…",
+      "concept_title": "De la vitesse conventionnelle à la vitesse propre",
+      "level": 1,
+      "question": "Sur un avion léger qui vole à 110 kt vers 4 000 ft, la vitesse équivalente (EV, EAS) est pratiquement égale à la vitesse conventionnelle (Vc, CAS), parce que :",
+      "question_en": "On a light aeroplane flying at 110 kt at about 4,000 ft, equivalent airspeed (EAS) is practically equal to calibrated airspeed (CAS), because:",
       "options": [
-        "Au nord magnétique",
-        "Au centre de gravité",
-        "À la masse d'air",
-        "Au terrain uniquement"
+        "l’air est à peine comprimé devant le Pitot à cette vitesse",
+        "l’erreur de position est à peine sensible à cette vitesse",
+        "l’air est à peine moins dense qu’au sol à cette altitude",
+        "le vent est à peine différent du vent au sol à cette altitude"
       ],
-      "correct_answer": "À la masse d'air",
-      "explanation": "La vitesse vraie décrit le déplacement de l'avion dans l'air.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "True airspeed describes the aircraft's movement through the air.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "options_en": [
+        "the air is hardly compressed in front of the pitot tube at this speed",
+        "position error is hardly noticeable at this speed",
+        "the air is hardly less dense than at ground level at this altitude",
+        "the wind is hardly different from the surface wind at this altitude"
+      ],
+      "correct_answer": "l’air est à peine comprimé devant le Pitot à cette vitesse",
+      "explanation": "La vitesse équivalente corrige la compressibilité de l’air devant le tube de Pitot. À 110 kt, cet effet est très inférieur à 1 kt, donc EV et Vc se confondent. La densité intervient à l’étape suivante, entre EV et Vp ; l’erreur de position à l’étape précédente, entre Vi et Vc ; le vent ne sert qu’à passer à la vitesse sol.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "Equivalent airspeed corrects for the compression of air in front of the pitot tube. At 110 kt this effect is well below 1 kt, so EAS and CAS are the same in practice. Density comes in at the next step, between EAS and TAS; position error at the previous step, between IAS and CAS; wind is used only to obtain ground speed.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
         "instrumentation",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Magnetic north",
-        "The centre of gravity",
-        "The air mass",
-        "Only the terrain"
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C03",
-      "concept_title": "La vitesse utile au temps de trajet",
-      "level": 2,
-      "question": "TAS 110 kt et vent de face exactement dans l'axe de 20 kt : vitesse sol ?",
-      "question_en": "TAS 110 kt and a 20 kt headwind exactly along track: what is groundspeed?",
+      "concept_title": "De la vitesse propre à la vitesse sol",
+      "level": 1,
+      "question": "Un avion est immobile au parking, face à un vent régulier de 40 kt. Les vitesses affichées à bord sont proches de :",
+      "question_en": "An aeroplane is standing still on the apron, facing a steady 40 kt wind. The speeds displayed on board are close to:",
       "options": [
-        "100 kt",
-        "90 kt",
+        "0 kt à l’anémomètre et 0 kt au GNSS",
+        "40 kt à l’anémomètre et 40 kt au GNSS",
+        "40 kt à l’anémomètre et 0 kt au GNSS",
+        "0 kt à l’anémomètre et 40 kt au GNSS"
+      ],
+      "options_en": [
+        "0 kt on the airspeed indicator and 0 kt on the GNSS",
+        "40 kt on the airspeed indicator and 40 kt on the GNSS",
+        "40 kt on the airspeed indicator and 0 kt on the GNSS",
+        "0 kt on the airspeed indicator and 40 kt on the GNSS"
+      ],
+      "correct_answer": "40 kt à l’anémomètre et 0 kt au GNSS",
+      "explanation": "L’anémomètre mesure la vitesse de l’air qui arrive sur le tube de Pitot : le vent de face suffit à créer une pression dynamique, et l’aiguille montre environ 40 kt. Le GNSS mesure le déplacement par rapport au sol, qui est nul. Attendre 0 kt à l’anémomètre revient à le prendre pour un compteur de voiture.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The airspeed indicator measures the speed of the air reaching the pitot tube: the headwind is enough to create a dynamic pressure, and the needle shows about 40 kt. The GNSS measures movement relative to the ground, which is zero. Expecting 0 kt on the airspeed indicator amounts to treating it like a car speedometer.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C04",
+      "concept_title": "Choisir et calculer la bonne vitesse",
+      "level": 2,
+      "question": "Sans vent, un pilote tient en finale la même vitesse indiquée sur un aérodrome situé à 6 000 ft que sur un aérodrome au niveau de la mer, à la même masse et avec les mêmes volets. Sur l’aérodrome d’altitude :",
+      "question_en": "With no wind, a pilot holds the same indicated airspeed on final at an aerodrome at 6,000 ft as at a sea-level aerodrome, at the same mass and with the same flap setting. At the high-altitude aerodrome:",
+      "options": [
+        "la marge au décrochage est la même et la vitesse sol est plus grande",
+        "la marge au décrochage est plus petite et la vitesse sol est la même",
+        "la marge au décrochage est la même et la vitesse sol est la même",
+        "la marge au décrochage est plus petite et la vitesse sol est plus grande"
+      ],
+      "options_en": [
+        "the margin above the stall is the same and ground speed is greater",
+        "the margin above the stall is smaller and ground speed is the same",
+        "the margin above the stall is the same and ground speed is the same",
+        "the margin above the stall is smaller and ground speed is greater"
+      ],
+      "correct_answer": "la marge au décrochage est la même et la vitesse sol est plus grande",
+      "explanation": "Le décrochage dépend de la pression dynamique, que traduit la vitesse indiquée : à masse et configuration égales, il survient à la même Vi, donc la marge ne change pas. L’air moins dense rend en revanche la vitesse propre plus grande, et sans vent la vitesse sol lui est égale. Croire la marge réduite confond densité et pression dynamique ; croire la vitesse sol inchangée fait sous-estimer la distance d’atterrissage.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The stall depends on dynamic pressure, which indicated airspeed represents: at the same mass and configuration it occurs at the same IAS, so the margin does not change. Less dense air, however, makes true airspeed greater, and with no wind ground speed is equal to it. Believing the margin is smaller confuses density with dynamic pressure; believing ground speed is unchanged leads to underestimating the landing distance.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C04",
+      "concept_title": "Choisir et calculer la bonne vitesse",
+      "level": 3,
+      "question": "En croisière à 5 000 ft, la vitesse conventionnelle est de 105 kt et la composante de vent de face de 25 kt. En comptant 2 % par 1 000 ft, la durée d’une étape de 60 NM est proche de :",
+      "question_en": "In the cruise at 5,000 ft, calibrated airspeed is 105 kt and the headwind component is 25 kt. Using 2% per 1,000 ft, the duration of a 60 NM leg is close to:",
+      "options": [
+        "45 min",
+        "40 min",
+        "26 min",
+        "31 min"
+      ],
+      "options_en": [
+        "45 min",
+        "40 min",
+        "26 min",
+        "31 min"
+      ],
+      "correct_answer": "40 min",
+      "explanation": "Vitesse propre : 105 × 1,10 = 115,5 kt. Vitesse sol : 115,5 − 25 = 90,5 kt. Durée : 60 ÷ 90,5 = 0,66 h, soit environ 40 min. Retrancher le vent de la vitesse conventionnelle donne 80 kt et 45 min. Oublier le vent donne 31 min, et l’ajouter au lieu de le retrancher 26 min.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "True airspeed: 105 × 1.10 = 115.5 kt. Ground speed: 115.5 − 25 = 90.5 kt. Duration: 60 ÷ 90.5 = 0.66 h, or about 40 min. Subtracting the wind from calibrated airspeed gives 80 kt and 45 min. Forgetting the wind gives 31 min, and adding it instead of subtracting it gives 26 min.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "60/(105*(1+0.02*5)-25)*60",
+        "value": 40,
+        "tol": 1.5
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C01",
+      "concept_title": "De la vitesse lue à la vitesse conventionnelle",
+      "level": 2,
+      "question": "Sur un avion léger, l’erreur de position de l’anémomètre est en général la plus forte :",
+      "question_en": "On a light aeroplane, the position error of the airspeed indicator is generally greatest:",
+      "options": [
+        "en croisière rapide, car la pression dynamique y est la plus forte",
+        "près du décrochage, car la pression dynamique y est la plus forte",
+        "en croisière rapide, car la faible incidence modifie l’écoulement aux prises",
+        "près du décrochage, car la forte incidence modifie l’écoulement aux prises"
+      ],
+      "options_en": [
+        "in fast cruise, because dynamic pressure is highest there",
+        "near the stall, because dynamic pressure is highest there",
+        "in fast cruise, because the low angle of attack alters the flow at the ports",
+        "near the stall, because the high angle of attack alters the flow at the ports"
+      ],
+      "correct_answer": "près du décrochage, car la forte incidence modifie l’écoulement aux prises",
+      "explanation": "À grande incidence, le tube de Pitot n’est plus aligné avec le vent relatif et l’écoulement change près de la prise statique, plus encore volets sortis : l’écart entre Vi et Vc est alors le plus grand. La pression dynamique est au contraire la plus faible près du décrochage. Les prises sont placées pour que l’erreur soit petite aux faibles incidences de la croisière, même si la pression dynamique y est forte.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "At a high angle of attack, the pitot tube is no longer aligned with the relative airflow and the flow changes near the static port, even more so with flaps extended: the difference between IAS and CAS is then greatest. Dynamic pressure, on the contrary, is lowest near the stall. The ports are placed so that the error is small at the low angles of attack of cruise, even though dynamic pressure is high there.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C01",
+      "concept_title": "De la vitesse lue à la vitesse conventionnelle",
+      "level": 3,
+      "question": "Volets sortis, un avion décroche à 35 kt de vitesse indiquée (Vi), soit 46 kt de vitesse conventionnelle (Vc). L’approche se fait à 1,3 fois la vitesse de décrochage, les deux vitesses étant exprimées en Vc. D’après le tableau du manuel de vol, la vitesse indiquée à tenir est proche de :\n\n| Vi (kt) | 40 | 50 | 60 | 70 |\n|---|---|---|---|---|\n| Vc (kt) | 50 | 58 | 66 | 74 |",
+      "question_en": "With flaps extended, an aeroplane stalls at an indicated airspeed (IAS) of 35 kt, which is a calibrated airspeed (CAS) of 46 kt. The approach is flown at 1.3 times the stalling speed, both speeds being expressed as CAS. According to the flight manual table, the indicated airspeed to hold is close to:\n\n| IAS (kt) | 40 | 50 | 60 | 70 |\n|---|---|---|---|---|\n| CAS (kt) | 50 | 58 | 66 | 74 |",
+      "options": [
+        "46 kt",
+        "66 kt",
+        "52 kt",
+        "60 kt"
+      ],
+      "options_en": [
+        "46 kt",
+        "66 kt",
+        "52 kt",
+        "60 kt"
+      ],
+      "correct_answer": "52 kt",
+      "explanation": "On cherche Vc = 1,3 × 46 ≈ 60 kt. Dans le tableau, 58 kt de Vc correspondent à 50 kt lus et 66 kt à 60 kt lus : 60 kt de Vc correspondent donc à environ 52 kt lus. Multiplier la lecture de 35 kt donne 46 kt, trop près du décrochage. Afficher directement 60 kt oublie de revenir à Vi, et lire le tableau dans l’autre sens conduit à 66 kt.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The target is CAS = 1.3 × 46 ≈ 60 kt. In the table, a CAS of 58 kt corresponds to a reading of 50 kt and 66 kt to a reading of 60 kt: a CAS of 60 kt therefore corresponds to a reading of about 52 kt. Multiplying the 35 kt reading gives 46 kt, too close to the stall. Displaying 60 kt directly forgets to go back to IAS, and reading the table the other way round leads to 66 kt.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "50+(1.3*46-58)*10/8",
+        "value": 52,
+        "tol": 1.5
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C01",
+      "concept_title": "De la vitesse lue à la vitesse conventionnelle",
+      "level": 2,
+      "question": "Vers 70 kt, l’anémomètre d’un avion surindique de 2 kt à cause de son mécanisme et sous-indique de 6 kt à cause de l’emplacement des prises. Quand l’aiguille est sur 70 kt, la vitesse conventionnelle est de :",
+      "question_en": "Around 70 kt, the airspeed indicator of an aeroplane over-reads by 2 kt because of its mechanism and under-reads by 6 kt because of the location of the ports. When the needle is on 70 kt, the calibrated airspeed is:",
+      "options": [
+        "66 kt",
+        "62 kt",
+        "78 kt",
+        "74 kt"
+      ],
+      "options_en": [
+        "66 kt",
+        "62 kt",
+        "78 kt",
+        "74 kt"
+      ],
+      "correct_answer": "74 kt",
+      "explanation": "Une surindication se retranche et une sous-indication s’ajoute : 70 − 2 + 6 = 74 kt. Inverser les deux signes donne 66 kt. Ajouter les deux erreurs donne 78 kt, et les retrancher toutes les deux 62 kt. Dans le doute, se demander si l’aiguille montre trop ou trop peu.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "An over-reading is subtracted and an under-reading is added: 70 − 2 + 6 = 74 kt. Reversing both signs gives 66 kt. Adding both errors gives 78 kt, and subtracting both gives 62 kt. When in doubt, ask whether the needle shows too much or too little.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
+      "tags": [
+        "LAPL",
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "70-2+6",
+        "value": 74,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_INS_001_C02",
+      "concept_title": "De la vitesse conventionnelle à la vitesse propre",
+      "level": 2,
+      "question": "Un avion vole à 8 000 ft à une vitesse conventionnelle de 110 kt. En comptant 2 % par 1 000 ft, sa vitesse propre est proche de :",
+      "question_en": "An aeroplane is flying at 8,000 ft at a calibrated airspeed of 110 kt. Using 2% per 1,000 ft, its true airspeed is close to:",
+      "options": [
         "110 kt",
-        "130 kt"
-      ],
-      "correct_answer": "90 kt",
-      "explanation": "Dans ce cas axial, on retranche 20 kt à 110 kt.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "In this along-track case, subtract 20 kt from 110 kt.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "instrumentation",
-        "exam-mcq",
-        "exam-subject:aircraft_general"
+        "92 kt",
+        "128 kt",
+        "112 kt"
       ],
       "options_en": [
-        "100 kt",
-        "90 kt",
         "110 kt",
-        "130 kt"
+        "92 kt",
+        "128 kt",
+        "112 kt"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C04",
-      "concept_title": "Exemple et erreur à éviter",
-      "level": 2,
-      "question": "Combien de temps pour 45 NM à 90 kt sol ?",
-      "question_en": "How long does 45 NM take at 90 kt groundspeed?",
-      "options": [
-        "30 minutes",
-        "27 minutes",
-        "40 minutes",
-        "45 minutes"
-      ],
-      "correct_answer": "30 minutes",
-      "explanation": "60 × 45 / 90 = 30 minutes.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "60 × 45 / 90 = 30 minutes.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "128 kt",
+      "explanation": "La correction est de 8 × 2 = 16 %, et la vitesse propre est plus grande que la vitesse conventionnelle : 110 × 1,16 ≈ 128 kt. Retrancher les 16 % donne 92 kt, alors que l’air moins dense oblige à voler plus vite. Appliquer 2 % une seule fois donne 112 kt. Garder 110 kt ne serait juste qu’au niveau de la mer, en atmosphère type.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The correction is 8 × 2 = 16%, and true airspeed is greater than calibrated airspeed: 110 × 1.16 ≈ 128 kt. Subtracting the 16% gives 92 kt, although less dense air requires flying faster. Applying 2% only once gives 112 kt. Keeping 110 kt would be right only at sea level in the standard atmosphere.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
         "instrumentation",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "30 minutes",
-        "27 minutes",
-        "40 minutes",
-        "45 minutes"
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "check": {
+        "expr": "110*(1+0.02*8)",
+        "value": 128,
+        "tol": 2
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "LAPL_INS_001_C04",
-      "concept_title": "Exemple et erreur à éviter",
+      "concept_id": "LAPL_INS_001_C02",
+      "concept_title": "De la vitesse conventionnelle à la vitesse propre",
       "level": 2,
-      "question": "Peut-on remplacer une vitesse d'approche en IAS par la valeur GNSS ?",
-      "question_en": "Can an IAS approach speed be replaced with a GNSS value?",
+      "question": "Deux vols ont lieu à la même altitude-pression et à la même vitesse conventionnelle, le premier dans un air à −15 °C, le second dans un air à +15 °C. Pendant le second vol :",
+      "question_en": "Two flights take place at the same pressure altitude and the same calibrated airspeed, the first in air at −15 °C, the second in air at +15 °C. During the second flight:",
       "options": [
-        "Oui par vent arrière",
-        "Oui si les deux nombres sont en kt",
-        "Oui si la tablette est récente",
-        "Non, les références sont différentes"
+        "la vitesse propre est plus petite et la pression dynamique est la même",
+        "la vitesse propre est plus petite et la pression dynamique est plus faible",
+        "la vitesse propre est plus grande et la pression dynamique est la même",
+        "la vitesse propre est plus grande et la pression dynamique est plus forte"
       ],
-      "correct_answer": "Non, les références sont différentes",
-      "explanation": "Le vent et les conditions atmosphériques séparent vitesse indiquée et vitesse sol.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "Wind and atmospheric conditions distinguish indicated airspeed from groundspeed.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "options_en": [
+        "true airspeed is lower and dynamic pressure is the same",
+        "true airspeed is lower and dynamic pressure is lower",
+        "true airspeed is greater and dynamic pressure is the same",
+        "true airspeed is greater and dynamic pressure is higher"
+      ],
+      "correct_answer": "la vitesse propre est plus grande et la pression dynamique est la même",
+      "explanation": "Une même vitesse conventionnelle signifie une même pression dynamique : c’est elle que l’anémomètre mesure. À pression égale, l’air plus chaud est moins dense ; il faut donc s’y déplacer plus vite pour créer cette pression dynamique, et la vitesse propre est plus grande. Le piège est de lier directement la densité à l’indication, en oubliant que Vc est ici imposée.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The same calibrated airspeed means the same dynamic pressure: this is what the airspeed indicator measures. At equal pressure, warmer air is less dense; the aeroplane must therefore move faster through it to create that dynamic pressure, and true airspeed is greater. The trap is to link density directly to the reading, forgetting that CAS is fixed here.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
         "instrumentation",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, with tailwind",
-        "Yes, if both numbers are in kt",
-        "Yes, with a recent tablet",
-        "No, the references differ"
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C01",
-      "concept_title": "Ce que lit le pilote",
-      "level": 2,
-      "question": "Vrai ou faux ? Les corrections de position peuvent varier avec la configuration.",
-      "question_en": "True or false? Position-error corrections may vary with configuration.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'IAS est la vitesse indiquée par l'anémomètre. La CAS correspond à l'IAS corrigée des erreurs instrumentales et de position selon les données de l'avion. Ces erreurs peuvent varier avec la vitesse et la configuration. La vitesse équivalente, EAS, ajoute une correction de compressibilité ; aux vitesses usuelles d'un avion école léger, cet effet est généralement faible. Une limitation doit toujours être utilisée dans la définition et l'unité indiquées par le constructeur.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is true.\n\nIAS is the airspeed indicator reading. CAS is IAS corrected for instrument and position errors using aircraft data. These errors may vary with speed and configuration. Equivalent airspeed, EAS, includes a compressibility correction; at typical light training aircraft speeds this effect is generally small. Always use a limitation with the definition and unit specified by the manufacturer.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C01",
-      "concept_title": "Ce que lit le pilote",
-      "level": 2,
-      "question": "Vrai ou faux ? EAS désigne exclusivement une vitesse verticale.",
-      "question_en": "True or false? EAS refers exclusively to a vertical speed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'IAS est la vitesse indiquée par l'anémomètre. La CAS correspond à l'IAS corrigée des erreurs instrumentales et de position selon les données de l'avion. Ces erreurs peuvent varier avec la vitesse et la configuration. La vitesse équivalente, EAS, ajoute une correction de compressibilité ; aux vitesses usuelles d'un avion école léger, cet effet est généralement faible. Une limitation doit toujours être utilisée dans la définition et l'unité indiquées par le constructeur.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is false.\n\nIAS is the airspeed indicator reading. CAS is IAS corrected for instrument and position errors using aircraft data. These errors may vary with speed and configuration. Equivalent airspeed, EAS, includes a compressibility correction; at typical light training aircraft speeds this effect is generally small. Always use a limitation with the definition and unit specified by the manufacturer.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C01",
-      "concept_title": "Ce que lit le pilote",
-      "level": 2,
-      "question": "Vrai ou faux ? L'effet de compressibilité est généralement faible aux vitesses usuelles d'un avion léger école.",
-      "question_en": "True or false? Compressibility is generally small at typical light training aircraft speeds.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'IAS est la vitesse indiquée par l'anémomètre. La CAS correspond à l'IAS corrigée des erreurs instrumentales et de position selon les données de l'avion. Ces erreurs peuvent varier avec la vitesse et la configuration. La vitesse équivalente, EAS, ajoute une correction de compressibilité ; aux vitesses usuelles d'un avion école léger, cet effet est généralement faible. Une limitation doit toujours être utilisée dans la définition et l'unité indiquées par le constructeur.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is true.\n\nIAS is the airspeed indicator reading. CAS is IAS corrected for instrument and position errors using aircraft data. These errors may vary with speed and configuration. Equivalent airspeed, EAS, includes a compressibility correction; at typical light training aircraft speeds this effect is generally small. Always use a limitation with the definition and unit specified by the manufacturer.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C02",
-      "concept_title": "La vitesse dans l'air",
-      "level": 2,
-      "question": "Vrai ou faux ? Une faible densité impose toujours une TAS égale à l'IAS.",
-      "question_en": "True or false? Low density always makes TAS equal IAS.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa TAS est la vitesse vraie de l'avion par rapport à la masse d'air. Pour convertir une vitesse corrigée en TAS, il faut tenir compte des conditions atmosphériques et des corrections pertinentes. Une faible densité peut rendre la TAS sensiblement supérieure à l'IAS. Un anémomètre ne mesure donc pas directement la distance parcourue au-dessus du sol pendant une heure. Sur un écran, vérifier l'étiquette du nombre affiché plutôt que supposer que toutes les vitesses sont identiques.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is false.\n\nTAS is the aircraft's true speed relative to the air mass. Converting corrected airspeed to TAS requires atmospheric conditions and the relevant corrections. Low density may make TAS appreciably higher than IAS. The airspeed indicator therefore does not directly measure the distance covered over the ground in an hour. Check the label beside a displayed number instead of assuming all speeds are identical.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_INS_001_C02",
-      "concept_title": "La vitesse dans l'air",
-      "level": 2,
-      "question": "Vrai ou faux ? L'étiquette d'une vitesse affichée doit être vérifiée.",
-      "question_en": "True or false? The label of a displayed speed must be checked.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa TAS est la vitesse vraie de l'avion par rapport à la masse d'air. Pour convertir une vitesse corrigée en TAS, il faut tenir compte des conditions atmosphériques et des corrections pertinentes. Une faible densité peut rendre la TAS sensiblement supérieure à l'IAS. Un anémomètre ne mesure donc pas directement la distance parcourue au-dessus du sol pendant une heure. Sur un écran, vérifier l'étiquette du nombre affiché plutôt que supposer que toutes les vitesses sont identiques.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is true.\n\nTAS is the aircraft's true speed relative to the air mass. Converting corrected airspeed to TAS requires atmospheric conditions and the relevant corrections. Low density may make TAS appreciably higher than IAS. The airspeed indicator therefore does not directly measure the distance covered over the ground in an hour. Check the label beside a displayed number instead of assuming all speeds are identical.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C03",
-      "concept_title": "La vitesse utile au temps de trajet",
-      "level": 2,
-      "question": "Vrai ou faux ? Avec un vent traversier, soustraire toute sa vitesse à la TAS donne toujours la vitesse sol.",
-      "question_en": "True or false? With crosswind, subtracting its full speed from TAS always gives groundspeed.",
+      "concept_title": "De la vitesse propre à la vitesse sol",
+      "level": 3,
+      "question": "À 6 000 ft, un avion vole en ligne droite à une vitesse conventionnelle de 100 kt et le GNSS affiche 97 kt. En comptant 2 % par 1 000 ft, la composante du vent dans l’axe est proche de :",
+      "question_en": "At 6,000 ft, an aeroplane is flying in a straight line at a calibrated airspeed of 100 kt and the GNSS shows 97 kt. Using 2% per 1,000 ft, the wind component along the track is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 kt de face",
+        "15 kt arrière",
+        "3 kt arrière",
+        "15 kt de face"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3 kt headwind",
+        "15 kt tailwind",
+        "3 kt tailwind",
+        "15 kt headwind"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa vitesse sol combine la vitesse vraie et le vent comme des vecteurs. Dans le cas particulier d'un vent exactement dans l'axe, une TAS de 110 kt et un vent de face de 20 kt donnent 90 kt sol. Avec 20 kt de vent arrière, la vitesse sol devient 130 kt. Avec un vent traversier, il faut résoudre la géométrie du vent ; soustraire toute sa valeur serait incorrect. La dérive modifie aussi le cap nécessaire pour suivre la route.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is false.\n\nGround velocity combines true airspeed and wind as vectors. For wind exactly along the track, TAS 110 kt and a 20 kt headwind give 90 kt groundspeed. A 20 kt tailwind gives 130 kt. With crosswind, solve the wind geometry; subtracting the full wind speed would be wrong. Drift also changes the heading needed to follow the track.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "15 kt de face",
+      "explanation": "Il faut d’abord la vitesse propre : 100 × 1,12 = 112 kt. La vitesse sol est plus faible, donc le vent est de face : 112 − 97 = 15 kt. Comparer directement 97 à 100 donne 3 kt, car on mélange alors une vitesse sol et une vitesse conventionnelle. Un vent arrière donnerait une vitesse sol supérieure à la vitesse propre.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "True airspeed is needed first: 100 × 1.12 = 112 kt. Ground speed is lower, so there is a headwind: 112 − 97 = 15 kt. Comparing 97 directly with 100 gives 3 kt, because a ground speed is then mixed with a calibrated airspeed. A tailwind would give a ground speed higher than true airspeed.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "100*(1+0.02*6)-97",
+        "value": 15,
+        "tol": 3
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C03",
-      "concept_title": "La vitesse utile au temps de trajet",
+      "concept_title": "De la vitesse propre à la vitesse sol",
       "level": 2,
-      "question": "Vrai ou faux ? TAS 110 kt et vent arrière exactement aligné de 20 kt donnent 130 kt sol.",
-      "question_en": "True or false? TAS 110 kt and an exactly aligned 20 kt tailwind give 130 kt groundspeed.",
+      "question": "Un avion décrit un cercle complet à altitude et vitesse indiquée constantes, dans un vent régulier. La vitesse sol affichée par le GNSS varie entre 82 kt et 118 kt. L’avion vole avec environ :",
+      "question_en": "An aeroplane flies a full circle at constant altitude and indicated airspeed, in a steady wind. The ground speed displayed by the GNSS varies between 82 kt and 118 kt. The aeroplane is flying with about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "118 kt de vitesse propre et 36 kt de vent",
+        "100 kt de vitesse propre et 18 kt de vent",
+        "118 kt de vitesse propre et 18 kt de vent",
+        "100 kt de vitesse propre et 36 kt de vent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "118 kt of true airspeed and 36 kt of wind",
+        "100 kt of true airspeed and 18 kt of wind",
+        "118 kt of true airspeed and 18 kt of wind",
+        "100 kt of true airspeed and 36 kt of wind"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa vitesse sol combine la vitesse vraie et le vent comme des vecteurs. Dans le cas particulier d'un vent exactement dans l'axe, une TAS de 110 kt et un vent de face de 20 kt donnent 90 kt sol. Avec 20 kt de vent arrière, la vitesse sol devient 130 kt. Avec un vent traversier, il faut résoudre la géométrie du vent ; soustraire toute sa valeur serait incorrect. La dérive modifie aussi le cap nécessaire pour suivre la route.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is true.\n\nGround velocity combines true airspeed and wind as vectors. For wind exactly along the track, TAS 110 kt and a 20 kt headwind give 90 kt groundspeed. A 20 kt tailwind gives 130 kt. With crosswind, solve the wind geometry; subtracting the full wind speed would be wrong. Drift also changes the heading needed to follow the track.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "100 kt de vitesse propre et 18 kt de vent",
+      "explanation": "Le maximum est Vp + vent, le minimum Vp − vent. Leur moyenne donne la vitesse propre : (118 + 82) ÷ 2 = 100 kt. La moitié de leur différence donne le vent : (118 − 82) ÷ 2 = 18 kt. Oublier de diviser par 2 double le vent, à 36 kt ; prendre le maximum pour la vitesse propre revient à ignorer que le vent arrière y est inclus.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The maximum is TAS + wind, the minimum TAS − wind. Their average gives true airspeed: (118 + 82) ÷ 2 = 100 kt. Half their difference gives the wind: (118 − 82) ÷ 2 = 18 kt. Forgetting to divide by 2 doubles the wind, to 36 kt; taking the maximum for true airspeed ignores the fact that the tailwind is included in it.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(118+82)/2",
+        "value": 100,
+        "tol": 2
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C04",
-      "concept_title": "Exemple et erreur à éviter",
-      "level": 2,
-      "question": "Vrai ou faux ? Deux avions à même IAS doivent toujours avoir la même vitesse sol.",
-      "question_en": "True or false? Two aircraft with equal IAS must always have equal groundspeed.",
+      "concept_title": "Choisir et calculer la bonne vitesse",
+      "level": 3,
+      "question": "Le manuel d’un avion limite la vitesse propre à 170 kt. À 10 000 ft, en comptant 2 % par 1 000 ft et sans erreur d’instrument ni de position, l’anémomètre ne doit pas dépasser environ :",
+      "question_en": "The manual of an aeroplane limits true airspeed to 170 kt. At 10,000 ft, using 2% per 1,000 ft and with no instrument or position error, the airspeed indicator must not exceed about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "142 kt",
+        "170 kt",
+        "204 kt",
+        "167 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "142 kt",
+        "170 kt",
+        "204 kt",
+        "167 kt"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPour parcourir 45 NM à 90 kt sol, il faut 30 minutes. Prendre une IAS de 100 kt dans ce calcul donnerait 27 minutes et sous-estimerait la durée dans cet exemple. En revanche, une vitesse d'approche publiée en IAS doit être suivie avec la référence appropriée, pas remplacée par la vitesse GNSS au sol. Deux avions peuvent avoir la même IAS et des vitesses sol différentes ; cela ne prouve pas une panne d'instrument.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is false.\n\nCovering 45 NM at 90 kt groundspeed takes 30 minutes. Using IAS 100 kt would give 27 minutes and underestimate duration in this example. Conversely, an approach speed published as IAS must be followed using the proper reference, not replaced by GNSS groundspeed. Two aircraft can have the same IAS and different groundspeeds; this does not prove an instrument failure.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "142 kt",
+      "explanation": "À 10 000 ft, la vitesse propre dépasse la vitesse conventionnelle de 10 × 2 = 20 %. C’est ici la vitesse propre qui est connue, donc on divise : 170 ÷ 1,20 ≈ 142 kt. Multiplier donne 204 kt et fait dépasser largement la limite. Appliquer 2 % une seule fois laisse 167 kt, et lire directement 170 kt confond vitesse propre et vitesse indiquée.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "At 10,000 ft, true airspeed exceeds calibrated airspeed by 10 × 2 = 20%. Here it is true airspeed that is known, so divide: 170 ÷ 1.20 ≈ 142 kt. Multiplying gives 204 kt and goes far beyond the limit. Applying 2% only once leaves 167 kt, and reading 170 kt directly confuses true airspeed with indicated airspeed.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "170/(1+0.02*10)",
+        "value": 142,
+        "tol": 2
+      },
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C04",
-      "concept_title": "Exemple et erreur à éviter",
+      "concept_title": "Choisir et calculer la bonne vitesse",
       "level": 2,
-      "question": "Vrai ou faux ? Un tronçon de 60 NM à 120 kt sol dure 30 minutes.\n\n![Branche de 60 NM entre A et B, vitesse sol constante de 120 kt. Durée à déterminer.](/illustrations/quiz-ppl-ins-001-14.svg)",
-      "question_en": "True or false? A 60 NM leg at 120 kt groundspeed takes 30 minutes.\n\n![Exercise data: Indicated, calibrated, true and ground speed](/illustrations/en/quiz-ppl-ins-001-14.svg)",
+      "question": "Deux avions identiques parcourent la même étape sans vent, en palier et à la même vitesse indiquée, l’un à 2 000 ft, l’autre à 9 000 ft. Que se passe-t-il ?",
+      "question_en": "Two identical aeroplanes fly the same leg with no wind, in level flight and at the same indicated airspeed, one at 2,000 ft, the other at 9,000 ft. What happens?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’avion le plus haut arrive le premier, car sa vitesse propre est plus grande",
+        "l’avion le plus bas arrive le premier, car sa vitesse propre est plus grande",
+        "les deux avions arrivent ensemble, car leur pression dynamique est la même",
+        "les deux avions arrivent ensemble, car leur vitesse propre est la même"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the higher aeroplane arrives first, because its true airspeed is greater",
+        "the lower aeroplane arrives first, because its true airspeed is greater",
+        "the two aeroplanes arrive together, because their dynamic pressure is the same",
+        "the two aeroplanes arrive together, because their true airspeed is the same"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\n60 × 60 / 120 = 30 minutes.\n\nPour parcourir 45 NM à 90 kt sol, il faut 30 minutes. Prendre une IAS de 100 kt dans ce calcul donnerait 27 minutes et sous-estimerait la durée dans cet exemple. En revanche, une vitesse d'approche publiée en IAS doit être suivie avec la référence appropriée, pas remplacée par la vitesse GNSS au sol. Deux avions peuvent avoir la même IAS et des vitesses sol différentes ; cela ne prouve pas une panne d'instrument.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is true.\n\n60 × 60 / 120 = 30 minutes.\n\nCovering 45 NM at 90 kt groundspeed takes 30 minutes. Using IAS 100 kt would give 27 minutes and underestimate duration in this example. Conversely, an approach speed published as IAS must be followed using the proper reference, not replaced by GNSS groundspeed. Two aircraft can have the same IAS and different groundspeeds; this does not prove an instrument failure.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "l’avion le plus haut arrive le premier, car sa vitesse propre est plus grande",
+      "explanation": "La même vitesse indiquée signifie la même pression dynamique pour les deux avions. Dans l’air moins dense de 9 000 ft, il faut une vitesse propre plus grande pour la créer, et sans vent la vitesse sol est égale à la vitesse propre : l’avion le plus haut arrive donc avant. Donner l’avantage à l’avion le plus bas inverse l’effet de la densité ; conclure à une arrivée simultanée prend l’anémomètre pour un compteur de vitesse sol.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The same indicated airspeed means the same dynamic pressure for both aeroplanes. In the less dense air at 9,000 ft, a greater true airspeed is needed to create it, and with no wind ground speed equals true airspeed: the higher aeroplane therefore arrives earlier. Giving the advantage to the lower aeroplane reverses the effect of density; concluding that they arrive together treats the airspeed indicator as a ground speed meter.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_INS_001_C04",
-      "concept_title": "Exemple et erreur à éviter",
-      "level": 2,
-      "question": "Vrai ou faux ? Un tronçon de 30 NM à 60 kt sol dure 15 minutes.\n\n![Branche de 30 NM entre A et B, vitesse sol constante de 60 kt. Durée à déterminer.](/illustrations/quiz-ppl-ins-001-15.svg)",
-      "question_en": "True or false? A 30 NM leg at 60 kt groundspeed takes 15 minutes.\n\n![Exercise data: Indicated, calibrated, true and ground speed](/illustrations/en/quiz-ppl-ins-001-15.svg)",
+      "concept_title": "Choisir et calculer la bonne vitesse",
+      "level": 1,
+      "question": "Quelle association entre une vitesse et son usage est correcte ?",
+      "question_en": "Which pairing of a speed with its use is correct?",
       "options": [
-        "Vrai",
-        "Faux"
+        "vitesse indiquée : calculer l’heure d’arrivée au repère suivant",
+        "vitesse indiquée : tenir la vitesse d’approche du manuel de vol",
+        "vitesse propre : vérifier la marge par rapport au décrochage",
+        "vitesse sol : respecter la vitesse maximale volets sortis"
       ],
       "options_en": [
-        "True",
-        "False"
+        "indicated airspeed: working out the arrival time at the next landmark",
+        "indicated airspeed: holding the approach speed of the flight manual",
+        "true airspeed: checking the margin above the stall",
+        "ground speed: respecting the maximum flaps-extended speed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\n60 × 30 / 60 = 30 minutes, et non 15.\n\nPour parcourir 45 NM à 90 kt sol, il faut 30 minutes. Prendre une IAS de 100 kt dans ce calcul donnerait 27 minutes et sous-estimerait la durée dans cet exemple. En revanche, une vitesse d'approche publiée en IAS doit être suivie avec la référence appropriée, pas remplacée par la vitesse GNSS au sol. Deux avions peuvent avoir la même IAS et des vitesses sol différentes ; cela ne prouve pas une panne d'instrument.\n\n![Chaîne simplifiée IAS, CAS, TAS et vitesse sol ; une TAS de 110 kt avec 20 kt de vent de face dans l’axe donne 90 kt sol.](/illustrations/lapl-ins-001.svg)",
-      "explanation_en": "This statement is false.\n\n60 × 30 / 60 = 30 minutes, not 15.\n\nCovering 45 NM at 90 kt groundspeed takes 30 minutes. Using IAS 100 kt would give 27 minutes and underestimate duration in this example. Conversely, an approach speed published as IAS must be followed using the proper reference, not replaced by GNSS groundspeed. Two aircraft can have the same IAS and different groundspeeds; this does not prove an instrument failure.\n\n![Diagram: Indicated, calibrated, true and ground speed](/illustrations/en/lapl-ins-001.svg)",
+      "correct_answer": "vitesse indiquée : tenir la vitesse d’approche du manuel de vol",
+      "explanation": "Les vitesses de pilotage du manuel de vol, dont l’approche et VFE, se lisent directement sur l’anémomètre : l’aile et les volets réagissent à la pression dynamique. Une heure d’arrivée se calcule avec la vitesse sol, seule à tenir compte du vent. La marge au décrochage se juge aussi en vitesse indiquée, car la vitesse propre du décrochage change avec l’altitude.\n\n![Cinq barres de vitesse, de la vitesse indiquée à la vitesse sol, avec la correction appliquée entre deux barres](/illustrations/lapl-ins-001.svg)",
+      "explanation_en": "The handling speeds in the flight manual, including the approach speed and VFE, are read directly on the airspeed indicator: the wing and the flaps react to dynamic pressure. An arrival time is worked out with ground speed, the only one that takes the wind into account. The margin above the stall is also judged with indicated airspeed, because the true airspeed at the stall changes with altitude.\n\n![Five speed bars, from indicated airspeed to ground speed, with the correction applied between two bars](/illustrations/en/lapl-ins-001.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "instrumentation",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.19",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "aircraft_general",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/2022-01/SepOct2010_0.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

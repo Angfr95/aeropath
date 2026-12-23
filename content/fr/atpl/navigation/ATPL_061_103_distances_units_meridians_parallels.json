@@ -1,0 +1,1037 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_103",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Distances : unités, méridiens, parallèles et milles air",
+    "chapter_title_en": "Distances: units, meridians, parallels and air miles",
+    "learning_objective": "Convertir les unités, calculer une distance ou une position le long d’un méridien ou d’un parallèle, et passer de la distance sol à la distance air.",
+    "learning_objective_en": "Convert units, calculate a distance or a position along a meridian or a parallel, and convert between ground distance and air distance.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 3,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 5 : unités de mesure",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/2FjvUIMpeByT/icao_annex_5_unitsofmeasurementtobeusedinairandgroundoperations.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-103.svg",
+      "alt": "Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.",
+      "alt_en": "A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.",
+      "title": "Un degré de longitude rétrécit vers les pôles",
+      "title_en": "One degree of longitude shrinks towards the poles",
+      "subtitle": "Un degré de latitude garde sa longueur",
+      "subtitle_en": "One degree of latitude keeps its length"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_103_C01",
+      "title": "Le mille marin, une minute d’arc",
+      "title_en": "The nautical mile, one minute of arc",
+      "content": "![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)\n\nLe mille marin n’est pas une unité comme les autres : il se lit directement sur l’échelle des latitudes de n’importe quelle carte.\n\n### Définition et origine\nLe **mille marin** (NM, nautical mile) vaut exactement **1 852 m**, soit 1,852 km. Cette longueur est la valeur moyenne d’**une minute de latitude** sur l’ellipsoïde WGS-84. Un degré de latitude mesure donc 60 NM.\n\n« Moyenne », parce que la Terre est aplatie. Près des pôles, le méridien est moins courbé : il faut parcourir une plus longue distance pour que la verticale tourne d’une minute. Une minute de latitude vaut environ 1 843 m à l’équateur et 1 862 m aux pôles. L’écart, de 0,5 % au plus, se néglige en navigation courante.\n\n### Et la minute de longitude ?\nSur l’**équateur**, une minute de longitude vaut aussi environ **1 NM** (1 855 m), car l’équateur est un grand cercle. Partout ailleurs, elle est plus courte : les méridiens se rapprochent, jusqu’à se rejoindre aux pôles, où sa longueur est nulle.\n\n### Conséquence pratique\nSur une carte, une distance se mesure au compas à pointes sèches et se reporte sur l’**échelle des latitudes**, celle des bords gauche et droit, à la hauteur de la route. Ne la reportez jamais sur l’échelle des longitudes, en haut ou en bas.\n\n**À retenir**\n\n- 1 NM = 1 852 m = 1′ de latitude en moyenne.\n- 1′ de longitude = environ 1 NM sur l’équateur, moins ailleurs.\n- Une distance se lit sur l’échelle des latitudes.",
+      "content_en": "![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)\n\nThe nautical mile is not a unit like the others: it can be read directly on the latitude scale of any chart.\n\n### Definition and origin\nThe **nautical mile** (NM) is exactly **1,852 m**, that is 1.852 km. This length is the average value of **one minute of latitude** on the WGS-84 ellipsoid. One degree of latitude is therefore 60 NM.\n\n“Average”, because the Earth is flattened. Near the poles the meridian is less curved: a longer distance must be covered for the vertical to turn through one minute. One minute of latitude is about 1,843 m at the equator and 1,862 m at the poles. The difference, 0.5 % at most, is ignored in everyday navigation.\n\n### And the minute of longitude?\nOn the **equator**, one minute of longitude is also about **1 NM** (1,855 m), because the equator is a great circle. Everywhere else it is shorter: the meridians draw closer together until they meet at the poles, where its length is zero.\n\n### Practical consequence\nOn a chart, a distance is taken with dividers and transferred to the **latitude scale**, on the left and right edges, level with the track. Never transfer it to the longitude scale, at the top or bottom.\n\n**Key points**\n\n- 1 NM = 1,852 m = 1′ of latitude on average.\n- 1′ of longitude = about 1 NM on the equator, less elsewhere.\n- A distance is read on the latitude scale.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.04.01.01",
+        "061.01.04.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.01.01, 061.01.04.01.02"
+    },
+    {
+      "concept_id": "ATPL_061_103_C02",
+      "title": "Convertir les unités de distance",
+      "title_en": "Converting units of distance",
+      "content": "Une visibilité en milles terrestres, une piste en mètres et une distance requise en pieds peuvent se trouver dans le même dossier de vol.\n\n### Les valeurs de base\n\n| Unité | Valeur | À savoir aussi |\n|---|---|---|\n| mille marin (NM) | 1,852 km | environ 6 076 ft, arrondi à 6 080 ft |\n| mille terrestre (SM, statute mile) | 1,609 km | 5 280 ft |\n| kilomètre (km) | 0,54 NM | 3 281 ft |\n| mètre (m) | 3,281 ft | 39,4 in |\n| pied (ft) | 0,304 8 m | 12 in |\n| pouce (in) | 2,54 cm | 1/12 ft |\n\n### La méthode sûre\nPasser par une unité commune, et **prévoir le sens du résultat avant de calculer**. Si l’unité d’arrivée est plus grande, le nombre doit diminuer. Du plus court au plus long : in, ft, m, km, SM, NM.\n\n- Des NM aux km : × 1,852. De tête : doubler puis retrancher 7 à 8 %.\n- Des km aux NM : ÷ 1,852, ou × 0,54. De tête : moitié plus 8 %.\n- Des ft aux m : × 0,304 8. De tête : diviser par 10, puis multiplier par 3.\n\nExemples :\n\n- 90 km : 90 ÷ 1,852 = 48,6 NM.\n- 40 SM : 40 × 1,609 = 64,4 km, soit 64,4 ÷ 1,852 = 34,8 NM.\n- 1 200 m : 1 200 × 3,281 = 3 937 ft.\n- 30 in : 30 × 2,54 = 76,2 cm.\n\n### Les pièges\n- **Mille marin et mille terrestre** : ils diffèrent de 15 %. La visibilité des METAR américains est en SM.\n- **Vitesse et distance dans deux systèmes** : le nœud est un mille marin par heure. Avant de diviser une distance par une vitesse en nœuds, mettez la distance en NM.\n\n**À retenir**\n\n- 1 NM = 1,852 km ; 1 SM = 1,609 km ; 1 m = 3,281 ft ; 1 in = 2,54 cm.\n- Unité plus grande, nombre plus petit : contrôle immédiat.",
+      "content_en": "A visibility in statute miles, a runway in metres and a required distance in feet may be found in the same flight documents.\n\n### Basic values\n\n| Unit | Value | Also worth knowing |\n|---|---|---|\n| nautical mile (NM) | 1.852 km | about 6,076 ft, rounded to 6,080 ft |\n| statute mile (SM) | 1.609 km | 5,280 ft |\n| kilometre (km) | 0.54 NM | 3,281 ft |\n| metre (m) | 3.281 ft | 39.4 in |\n| foot (ft) | 0.304 8 m | 12 in |\n| inch (in) | 2.54 cm | 1/12 ft |\n\n### The safe method\nGo through a common unit, and **predict the direction of the result before calculating**. If the target unit is larger, the number must decrease. From shortest to longest: in, ft, m, km, SM, NM.\n\n- NM to km: × 1.852. Mentally: double, then subtract 7 to 8 %.\n- km to NM: ÷ 1.852, or × 0.54. Mentally: half plus 8 %.\n- ft to m: × 0.304 8. Mentally: divide by 10, then multiply by 3.\n\nExamples:\n\n- 90 km: 90 ÷ 1.852 = 48.6 NM.\n- 40 SM: 40 × 1.609 = 64.4 km, that is 64.4 ÷ 1.852 = 34.8 NM.\n- 1,200 m: 1,200 × 3.281 = 3,937 ft.\n- 30 in: 30 × 2.54 = 76.2 cm.\n\n### Traps\n- **Nautical mile and statute mile**: they differ by 15 %. The visibility in American METARs is in SM.\n- **Speed and distance in two systems**: the knot is one nautical mile per hour. Before dividing a distance by a speed in knots, convert the distance to NM.\n\n**Key points**\n\n- 1 NM = 1.852 km; 1 SM = 1.609 km; 1 m = 3.281 ft; 1 in = 2.54 cm.\n- Larger unit, smaller number: an immediate check.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.04.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.02.01"
+    },
+    {
+      "concept_id": "ATPL_061_103_C03",
+      "title": "Distances nord-sud : même méridien et méridiens opposés",
+      "title_en": "North-south distances: same meridian and opposite meridians",
+      "content": "Le long d’un méridien, la distance se déduit des latitudes sans aucune trigonométrie.\n\n### Sur le même méridien\n**Distance (NM) = différence de latitude en minutes.** On soustrait les latitudes de même nom, on additionne celles de noms contraires.\n\nExemple : de 47°10′ N à 41°35′ N. Différence : 46°70′ − 41°35′ = 5°35′ = 5 × 60 + 35 = 335 NM. Piège : lire 5°35′ comme 5,35° donnerait 321 NM. Convertissez toujours en minutes.\n\n### Nouvelle latitude\nEn volant plein nord ou plein sud, divisez la distance par 60 pour obtenir des degrés. Exemple : départ 03°15′ S, 420 NM vers le nord. 420 / 60 = 7°00′. On épuise d’abord 3°15′ jusqu’à l’équateur, il reste 3°45′ : arrivée 03°45′ N.\n\n### Sur deux méridiens opposés\nDeux **méridiens opposés** (antiméridiens) diffèrent de 180° de longitude, par exemple 020° E et 160° W. Ils forment ensemble un grand cercle : le chemin le plus court passe **par un pôle**.\n\n- **Même hémisphère** : chaque point est à 90° moins sa latitude du pôle. La distance vaut **180° moins la somme des latitudes**, multipliée par 60.\n- **Hémisphères différents** : on passe par le pôle le plus avantageux. La distance vaut **180° moins la différence des deux nombres**, multipliée par 60.\n\nExemple 1 : 75° N 020° E et 64° N 160° W. Jusqu’au pôle : 15°, puis 26°. Total 41°, soit 2 460 NM.\n\nExemple 2 : 50° N 030° E et 10° S 150° W. Par le pôle Nord : 40° + 100° = 140°, soit 8 400 NM. Par le pôle Sud : 140° + 80° = 220°, plus long.\n\nContrôle : aucune distance la plus courte ne dépasse la moitié de la circonférence, 10 800 NM.\n\nAvant tout, vérifiez que les méridiens sont vraiment opposés : la somme des longitudes, de noms contraires, doit faire 180°.\n\n**À retenir**\n\n- Même méridien : 1′ de latitude = 1 NM.\n- Méridiens opposés : passer par un pôle.\n- Un dessin du globe, pôle en haut, évite de choisir le mauvais côté.",
+      "content_en": "Along a meridian, distance follows from the latitudes without any trigonometry.\n\n### On the same meridian\n**Distance (NM) = change of latitude in minutes.** Subtract latitudes of the same name, add those of contrary names.\n\nExample: from 47°10′ N to 41°35′ N. Difference: 46°70′ − 41°35′ = 5°35′ = 5 × 60 + 35 = 335 NM. Trap: reading 5°35′ as 5.35° would give 321 NM. Always convert to minutes.\n\n### New latitude\nWhen flying due north or due south, divide the distance by 60 to obtain degrees. Example: departure 03°15′ S, 420 NM northwards. 420 / 60 = 7°00′. First use up 3°15′ to reach the equator, 3°45′ remains: arrival 03°45′ N.\n\n### On two opposite meridians\nTwo **opposite meridians** (antimeridians) differ by 180° of longitude, for example 020° E and 160° W. Together they form a great circle: the shortest way goes **over a pole**.\n\n- **Same hemisphere**: each point is 90° minus its latitude from the pole. The distance is **180° minus the sum of the latitudes**, multiplied by 60.\n- **Different hemispheres**: go over the more favourable pole. The distance is **180° minus the difference between the two numbers**, multiplied by 60.\n\nExample 1: 75° N 020° E and 64° N 160° W. To the pole: 15°, then 26°. Total 41°, that is 2,460 NM.\n\nExample 2: 50° N 030° E and 10° S 150° W. Over the North Pole: 40° + 100° = 140°, that is 8,400 NM. Over the South Pole: 140° + 80° = 220°, longer.\n\nCheck: no shortest distance exceeds half of the circumference, 10,800 NM.\n\nFirst of all, verify that the meridians really are opposite: the sum of the longitudes, of contrary names, must be 180°.\n\n**Key points**\n\n- Same meridian: 1′ of latitude = 1 NM.\n- Opposite meridians: go over a pole.\n- A sketch of the globe, pole at the top, avoids choosing the wrong side.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01"
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "title": "Distances est-ouest : le long d’un parallèle",
+      "title_en": "East-west distances: along a parallel",
+      "content": "Dix degrés de longitude font 600 NM sur l’équateur et bien moins sur l’Atlantique Nord : c’est le cosinus de la latitude qui le dit.\n\n### La formule\nÀ la latitude φ, le parallèle est un cercle dont le rayon est celui de l’équateur multiplié par cos φ. Toutes les longueurs est-ouest sont réduites dans le même rapport :\n\n**distance (NM) = différence de longitude en minutes × cos (latitude)**\n\n| Latitude | 0° | 30° | 45° | 60° | 90° |\n|---|---|---|---|---|---|\n| Cosinus | 1 | 0,87 | 0,71 | 0,5 | 0 |\n| Longueur de 1° de longitude | 60 NM | 52 NM | 42 NM | 30 NM | 0 NM |\n\nLe signe de la latitude ne compte pas : le résultat est le même à 30° N et à 30° S.\n\nExemple : sur 25° N, de 008° W à 004° E. Noms contraires : 12°, soit 720′. Distance = 720 × 0,906 = 653 NM.\n\n### La nouvelle longitude\nOn retourne la formule :\n\n**différence de longitude (minutes) = distance / cos (latitude)**\n\nExemple : sur 50° S, 200 NM vers l’est depuis 030°00′ E. 200 / 0,643 = 311′ = 5°11′. Arrivée 035°11′ E.\n\nContrôle : hors de l’équateur, le nombre de minutes de longitude est **toujours plus grand** que le nombre de milles. Si vous trouvez l’inverse, vous avez multiplié au lieu de diviser.\n\n### Une route en deux branches\nTraitez chaque branche avec sa propre règle : la branche nord-sud change la latitude (1′ par mille), la branche est-ouest change la longitude, avec le cosinus de la latitude **où elle est volée**.\n\n### Les pièges\n- Prendre le sinus : il donnerait zéro à l’équateur, ce qui est absurde.\n- Oublier que la formule suit le **parallèle**. Le plus court chemin entre deux points éloignés du même parallèle est un grand cercle, un peu plus court.\n\n**À retenir**\n\n- Distance = longitude en minutes × cosinus de la latitude.\n- Longitude en minutes = distance ÷ cosinus de la latitude.\n- À 60°, un degré de longitude ne fait plus que 30 NM.",
+      "content_en": "Ten degrees of longitude are 600 NM on the equator and much less over the North Atlantic: the cosine of the latitude tells how much.\n\n### The formula\nAt latitude φ, the parallel is a circle whose radius is that of the equator multiplied by cos φ. All east-west lengths are reduced in the same ratio:\n\n**distance (NM) = change of longitude in minutes × cos (latitude)**\n\n| Latitude | 0° | 30° | 45° | 60° | 90° |\n|---|---|---|---|---|---|\n| Cosine | 1 | 0.87 | 0.71 | 0.5 | 0 |\n| Length of 1° of longitude | 60 NM | 52 NM | 42 NM | 30 NM | 0 NM |\n\nThe sign of the latitude does not matter: the result is the same at 30° N and at 30° S.\n\nExample: along 25° N, from 008° W to 004° E. Contrary names: 12°, that is 720′. Distance = 720 × 0.906 = 653 NM.\n\n### The new longitude\nTurn the formula round:\n\n**change of longitude (minutes) = distance / cos (latitude)**\n\nExample: along 50° S, 200 NM eastwards from 030°00′ E. 200 / 0.643 = 311′ = 5°11′. Arrival 035°11′ E.\n\nCheck: away from the equator, the number of minutes of longitude is **always larger** than the number of miles. If you find the opposite, you have multiplied instead of dividing.\n\n### A route in two legs\nTreat each leg with its own rule: the north-south leg changes the latitude (1′ per mile), the east-west leg changes the longitude, with the cosine of the latitude **at which it is flown**.\n\n### Traps\n- Using the sine: it would give zero at the equator, which is absurd.\n- Forgetting that the formula follows the **parallel**. The shortest way between two distant points on the same parallel is a great circle, slightly shorter.\n\n**Key points**\n\n- Distance = longitude in minutes × cosine of the latitude.\n- Longitude in minutes = distance ÷ cosine of the latitude.\n- At 60°, one degree of longitude is only 30 NM.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01"
+    },
+    {
+      "concept_id": "ATPL_061_103_C05",
+      "title": "Distance air et distance sol",
+      "title_en": "Air distance and ground distance",
+      "content": "Le carburant se consomme en traversant de l’air, pas en survolant le sol. Les tableaux de performances raisonnent donc souvent en milles air.\n\n### Deux distances pour un même vol\n- La **distance sol** (NM) est la longueur de la route sur la carte. Elle ne dépend pas du vent.\n- La **distance air** (NAM, nautical air miles) est la distance parcourue par rapport à la masse d’air : vitesse propre (TAS) × temps de vol.\n\nLe temps de vol est le même pour les deux : temps = NM / GS = NAM / TAS, où GS est la vitesse sol. D’où la formule du programme :\n\n**NAM = NM × TAS / GS** et, dans l’autre sens, **NM = NAM × GS / TAS**\n\n### L’effet du vent\n- **Vent de face** : GS plus petite que TAS, donc NAM plus grand que NM.\n- **Vent arrière** : NAM plus petit que NM.\n- **Air calme** : les deux sont égales.\n- **Vent plein travers** : pour garder sa route, l’avion met le nez dans le vent ; la GS devient un peu inférieure à la TAS, donc NAM dépasse légèrement NM.\n\nExemple : 300 NM, TAS 240 kt, vent de face 40 kt. GS = 200 kt. NAM = 300 × 240 / 200 = 360. Contrôle : 1 h 30 de vol à 240 kt font bien 360 milles air.\n\n### L’effet de l’altitude\nÀ vitesse conventionnelle (CAS) constante, la TAS augmente avec l’altitude, car l’air est moins dense. Le vol dure moins longtemps : le même vent agit moins longtemps sur l’avion. La distance air se rapproche de la distance sol.\n\nExemple : 300 NM avec 40 kt de face. À 200 kt de TAS, NAM = 300 × 200 / 160 = 375. À 400 kt de TAS, NAM = 300 × 400 / 360 = 333.\n\nMais le vent change aussi avec l’altitude, et se renforce souvent. Monter n’est donc avantageux face au vent que si le gain de TAS compense le vent supplémentaire.\n\n**À retenir**\n\n- NAM = NM × TAS / GS. Vent de face : NAM supérieur à NM.\n- TAS plus forte, même vent : écart plus faible entre les deux distances.\n- Le temps de vol est le lien entre les deux.",
+      "content_en": "Fuel is burnt by moving through air, not by passing over the ground. Performance tables therefore often reason in air miles.\n\n### Two distances for the same flight\n- **Ground distance** (NM) is the length of the track on the chart. It does not depend on the wind.\n- **Air distance** (NAM, nautical air miles) is the distance covered relative to the air mass: true airspeed (TAS) × flight time.\n\nThe flight time is the same for both: time = NM / GS = NAM / TAS, where GS is the ground speed. Hence the formula of the syllabus:\n\n**NAM = NM × TAS / GS** and, the other way, **NM = NAM × GS / TAS**\n\n### The effect of wind\n- **Headwind**: GS smaller than TAS, so NAM larger than NM.\n- **Tailwind**: NAM smaller than NM.\n- **Still air**: the two are equal.\n- **Direct crosswind**: to stay on track the aircraft turns its nose into the wind; GS becomes slightly less than TAS, so NAM slightly exceeds NM.\n\nExample: 300 NM, TAS 240 kt, headwind 40 kt. GS = 200 kt. NAM = 300 × 240 / 200 = 360. Check: 1 h 30 of flight at 240 kt does make 360 air miles.\n\n### The effect of altitude\nAt constant calibrated airspeed (CAS), TAS increases with altitude, because the air is less dense. The flight takes less time: the same wind acts on the aircraft for a shorter time. The air distance comes closer to the ground distance.\n\nExample: 300 NM with a 40 kt headwind. At a TAS of 200 kt, NAM = 300 × 200 / 160 = 375. At a TAS of 400 kt, NAM = 300 × 400 / 360 = 333.\n\nBut wind also changes with altitude, and often strengthens. Climbing is therefore worthwhile against the wind only if the gain in TAS makes up for the extra wind.\n\n**Key points**\n\n- NAM = NM × TAS / GS. Headwind: NAM greater than NM.\n- Higher TAS, same wind: smaller difference between the two distances.\n- Flight time is the link between the two.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.04.04.01",
+        "061.01.04.04.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.04.01, 061.01.04.04.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_103_C01",
+      "concept_title": "Le mille marin, une minute d’arc",
+      "level": 1,
+      "question": "Que vaut le mille marin (NM), et à quelle longueur correspond-il sur l’ellipsoïde WGS-84 ?",
+      "question_en": "What is the value of the nautical mile (NM), and to which length does it correspond on the WGS-84 ellipsoid?",
+      "options": [
+        "1 609 m, la moyenne d’une minute de latitude",
+        "1 852 m, la moyenne d’un degré de latitude",
+        "1 609 m, la moyenne d’une minute de longitude",
+        "1 852 m, la moyenne d’une minute de latitude"
+      ],
+      "options_en": [
+        "1,609 m, the average of one minute of latitude",
+        "1,852 m, the average of one degree of latitude",
+        "1,609 m, the average of one minute of longitude",
+        "1,852 m, the average of one minute of latitude"
+      ],
+      "correct_answer": "1 852 m, la moyenne d’une minute de latitude",
+      "explanation": "Le mille marin vaut 1 852 m, longueur moyenne d’une minute de latitude ; un degré en compte 60. La valeur de 1 609 m est celle du mille terrestre, qui n’a aucun lien avec les coordonnées. Une minute de longitude n’a pas de longueur fixe : elle dépend de la latitude.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "The nautical mile is 1,852 m, the average length of one minute of latitude; one degree contains 60 of them. The value of 1,609 m is that of the statute mile, which has no link with coordinates. One minute of longitude has no fixed length: it depends on the latitude.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/2FjvUIMpeByT/icao_annex_5_unitsofmeasurementtobeusedinairandgroundoperations.pdf"
+      ],
+      "regulatory_reference": "Annexe 5, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_061_103_C01",
+      "concept_title": "Le mille marin, une minute d’arc",
+      "level": 1,
+      "question": "Une minute de longitude mesure environ 1 NM :",
+      "question_en": "One minute of longitude is about 1 NM:",
+      "options": [
+        "sur l’équateur",
+        "à 45° de latitude",
+        "près des pôles",
+        "à toute latitude"
+      ],
+      "options_en": [
+        "on the equator",
+        "at latitude 45°",
+        "near the poles",
+        "at any latitude"
+      ],
+      "correct_answer": "sur l’équateur",
+      "explanation": "L’équateur est un grand cercle : une minute d’arc y vaut environ 1 NM, comme sur un méridien. En s’éloignant de l’équateur, les méridiens se rapprochent : à 45°, une minute de longitude ne fait plus que 0,7 NM environ, et presque rien près des pôles. C’est la minute de latitude qui vaut environ 1 NM partout.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "The equator is a great circle: one minute of arc there is about 1 NM, as on a meridian. Away from the equator the meridians draw closer: at 45° one minute of longitude is only about 0.7 NM, and almost nothing near the poles. It is the minute of latitude that is about 1 NM everywhere.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_103_C01",
+      "concept_title": "Le mille marin, une minute d’arc",
+      "level": 2,
+      "question": "Sur l’ellipsoïde WGS-84, une minute de latitude mesure environ 1 843 m à l’équateur et 1 862 m aux pôles. Pourquoi ?",
+      "question_en": "On the WGS-84 ellipsoid, one minute of latitude is about 1,843 m at the equator and 1,862 m at the poles. Why?",
+      "options": [
+        "Les méridiens convergent : leur écart diminue vers les pôles",
+        "La Terre est aplatie : le méridien est moins courbé près des pôles",
+        "La Terre est aplatie : le méridien est plus courbé près des pôles",
+        "La Terre est renflée : son rayon est plus grand aux pôles"
+      ],
+      "options_en": [
+        "The meridians converge: their spacing decreases towards the poles",
+        "The Earth is flattened: the meridian is less curved near the poles",
+        "The Earth is flattened: the meridian is more curved near the poles",
+        "The Earth bulges: its radius is greater at the poles"
+      ],
+      "correct_answer": "La Terre est aplatie : le méridien est moins courbé près des pôles",
+      "explanation": "Là où la courbe est plus plate, il faut avancer davantage pour que la normale tourne d’une minute : l’arc est donc plus long aux pôles. Un méridien plus courbé donnerait un arc plus court. Le rayon terrestre est au contraire plus petit aux pôles. La convergence des méridiens change la longueur d’une minute de longitude, pas de latitude.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Where the curve is flatter, one must move further for the normal to turn through one minute: the arc is therefore longer at the poles. A more curved meridian would give a shorter arc. The radius of the Earth is in fact smaller at the poles. The convergence of the meridians changes the length of a minute of longitude, not of latitude.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_103_C02",
+      "concept_title": "Convertir les unités de distance",
+      "level": 2,
+      "question": "Quel classement range ces quatre longueurs de la plus courte à la plus longue ?",
+      "question_en": "Which list puts these four lengths in order from the shortest to the longest?",
+      "options": [
+        "5 000 ft, 1 km, 1 SM, 1 NM",
+        "1 km, 1 SM, 5 000 ft, 1 NM",
+        "1 km, 5 000 ft, 1 SM, 1 NM",
+        "5 000 ft, 1 km, 1 NM, 1 SM"
+      ],
+      "options_en": [
+        "5,000 ft, 1 km, 1 SM, 1 NM",
+        "1 km, 1 SM, 5,000 ft, 1 NM",
+        "1 km, 5,000 ft, 1 SM, 1 NM",
+        "5,000 ft, 1 km, 1 NM, 1 SM"
+      ],
+      "correct_answer": "1 km, 5 000 ft, 1 SM, 1 NM",
+      "explanation": "En mètres : 1 km = 1 000 m ; 5 000 ft = 1 524 m ; 1 mille terrestre (SM) = 5 280 ft = 1 609 m ; 1 mille marin (NM) = 1 852 m. Le mille terrestre dépasse donc 5 000 ft de peu, et le mille marin est le plus long des quatre. Un kilomètre ne fait que 3 281 ft environ.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "In metres: 1 km = 1,000 m; 5,000 ft = 1,524 m; 1 statute mile (SM) = 5,280 ft = 1,609 m; 1 nautical mile (NM) = 1,852 m. The statute mile is therefore slightly more than 5,000 ft, and the nautical mile is the longest of the four. One kilometre is only about 3,281 ft.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_103_C02",
+      "concept_title": "Convertir les unités de distance",
+      "level": 1,
+      "question": "Un METAR américain annonce une visibilité de 3 SM (milles terrestres). Cette visibilité est proche de :",
+      "question_en": "An American METAR reports a visibility of 3 SM (statute miles). This visibility is close to:",
+      "options": [
+        "3 000 m",
+        "1 900 m",
+        "5 600 m",
+        "4 800 m"
+      ],
+      "options_en": [
+        "3,000 m",
+        "1,900 m",
+        "5,600 m",
+        "4,800 m"
+      ],
+      "correct_answer": "4 800 m",
+      "explanation": "Un mille terrestre vaut 1 609 m : 3 × 1 609 = 4 827 m, environ 4 800 m. Employer le mille marin, 1 852 m, donne 5 600 m. Diviser au lieu de multiplier donne 1 900 m, et prendre un mille pour un kilomètre 3 000 m.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "One statute mile is 1,609 m: 3 × 1,609 = 4,827 m, about 4,800 m. Using the nautical mile, 1,852 m, gives 5,600 m. Dividing instead of multiplying gives 1,900 m, and taking a mile for a kilometre 3,000 m.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3*1609",
+        "value": 4800,
+        "tol": 40
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C02",
+      "concept_title": "Convertir les unités de distance",
+      "level": 2,
+      "question": "Le manuel d’un avion cargo donne 64 in pour la largeur de la porte de soute. En mètres, cette largeur est proche de :",
+      "question_en": "The manual of a cargo aircraft gives 64 in for the width of the hold door. In metres, this width is close to:",
+      "options": [
+        "5,33 m",
+        "1,63 m",
+        "1,95 m",
+        "2,10 m"
+      ],
+      "options_en": [
+        "5.33 m",
+        "1.63 m",
+        "1.95 m",
+        "2.10 m"
+      ],
+      "correct_answer": "1,63 m",
+      "explanation": "Un pouce vaut 2,54 cm : 64 × 2,54 = 163 cm, soit 1,63 m. Diviser 64 par 30,48, la longueur d’un pied en centimètres, donne 2,10 m ; multiplier par 3,048 donne 1,95 m. Le nombre 5,33 est la largeur en pieds : 64 / 12.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "One inch is 2.54 cm: 64 × 2.54 = 163 cm, that is 1.63 m. Dividing 64 by 30.48, the length of a foot in centimetres, gives 2.10 m; multiplying by 3.048 gives 1.95 m. The number 5.33 is the width in feet: 64 / 12.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "64*2.54/100",
+        "value": 1.63,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C02",
+      "concept_title": "Convertir les unités de distance",
+      "level": 2,
+      "question": "Deux aérodromes sont distants de 265 km. À 150 kt de vitesse sol, le vol de l’un à l’autre dure environ :",
+      "question_en": "Two aerodromes are 265 km apart. At a ground speed of 150 kt, the flight from one to the other takes about:",
+      "options": [
+        "3 h 16",
+        "57 min",
+        "1 h 46",
+        "1 h 06"
+      ],
+      "options_en": [
+        "3 h 16",
+        "57 min",
+        "1 h 46",
+        "1 h 06"
+      ],
+      "correct_answer": "57 min",
+      "explanation": "Le nœud est un mille marin par heure : 265 / 1,852 = 143 NM, puis 143 / 150 = 0,95 h, soit 57 min. Diviser des kilomètres par des nœuds donne 1 h 46. Convertir en milles terrestres, 165 SM, donne 1 h 06. Multiplier par 1,852 au lieu de diviser conduit à 3 h 16.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "The knot is one nautical mile per hour: 265 / 1.852 = 143 NM, then 143 / 150 = 0.95 h, that is 57 min. Dividing kilometres by knots gives 1 h 46. Converting to statute miles, 165 SM, gives 1 h 06. Multiplying by 1.852 instead of dividing leads to 3 h 16.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "265/1.852/150*60",
+        "value": 57,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C03",
+      "concept_title": "Distances nord-sud : même méridien et méridiens opposés",
+      "level": 2,
+      "question": "Deux points se trouvent sur le même méridien, l’un à 14°25′ N, l’autre à 08°30′ S. Quelle distance les sépare ?",
+      "question_en": "Two points lie on the same meridian, one at 14°25′ N, the other at 08°30′ S. What is the distance between them?",
+      "options": [
+        "2 547 NM",
+        "1 353 NM",
+        "1 375 NM",
+        "355 NM"
+      ],
+      "options_en": [
+        "2,547 NM",
+        "1,353 NM",
+        "1,375 NM",
+        "355 NM"
+      ],
+      "correct_answer": "1 375 NM",
+      "explanation": "Noms contraires, on additionne : 14°25′ + 08°30′ = 22°55′ = 22 × 60 + 55 = 1 375′, donc 1 375 NM. Lire 22°55′ comme 22,55° donne 1 353 NM. Soustraire les latitudes donne 5°55′, soit 355 NM. Le nombre 2 547 est la même distance en kilomètres.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Contrary names, so add: 14°25′ + 08°30′ = 22°55′ = 22 × 60 + 55 = 1,375′, hence 1,375 NM. Reading 22°55′ as 22.55° gives 1,353 NM. Subtracting the latitudes gives 5°55′, that is 355 NM. The number 2,547 is the same distance in kilometres.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(14+25/60+8.5)*60",
+        "value": 1375,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C03",
+      "concept_title": "Distances nord-sud : même méridien et méridiens opposés",
+      "level": 2,
+      "question": "Parti de 06°30′ N, un avion parcourt 1 110 NM plein sud le long d’un méridien. Quelle est sa latitude d’arrivée ?",
+      "question_en": "Leaving 06°30′ N, an aircraft flies 1,110 NM due south along a meridian. What is its latitude of arrival?",
+      "options": [
+        "25°00′ N",
+        "12°00′ N",
+        "12°00′ S",
+        "03°29′ S"
+      ],
+      "options_en": [
+        "25°00′ N",
+        "12°00′ N",
+        "12°00′ S",
+        "03°29′ S"
+      ],
+      "correct_answer": "12°00′ S",
+      "explanation": "1 110 / 60 = 18°30′ vers le sud. Il faut 6°30′ pour atteindre l’équateur ; il reste 12°00′ au-delà, donc 12°00′ S. Garder le nom N oublie le passage de l’équateur. Ajouter 18°30′, comme pour un vol vers le nord, donne 25°00′ N. Traiter la distance comme des kilomètres conduit à 03°29′ S.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "1,110 / 60 = 18°30′ southwards. It takes 6°30′ to reach the equator; 12°00′ remains beyond it, hence 12°00′ S. Keeping the name N forgets that the equator is crossed. Adding 18°30′, as for a northbound flight, gives 25°00′ N. Treating the distance as kilometres leads to 03°29′ S.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1110/60-6.5",
+        "value": 12,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C03",
+      "concept_title": "Distances nord-sud : même méridien et méridiens opposés",
+      "level": 2,
+      "question": "Quelle est la distance la plus courte entre 62° N 015° E et 48° N 165° W ?",
+      "question_en": "What is the shortest distance between 62° N 015° E and 48° N 165° W?",
+      "options": [
+        "840 NM",
+        "10 800 NM",
+        "6 600 NM",
+        "4 200 NM"
+      ],
+      "options_en": [
+        "840 NM",
+        "10,800 NM",
+        "6,600 NM",
+        "4,200 NM"
+      ],
+      "correct_answer": "4 200 NM",
+      "explanation": "15 + 165 = 180 : les méridiens sont opposés, le plus court chemin passe par le pôle Nord. Il y a 90 − 62 = 28° jusqu’au pôle, puis 90 − 48 = 42°, soit 70° × 60 = 4 200 NM. Soustraire les latitudes, comme sur un même méridien, donne 840 NM. Leur somme, 110°, donne 6 600 NM. Compter 180° de longitude comme sur l’équateur donne 10 800 NM.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "15 + 165 = 180: the meridians are opposite, so the shortest way goes over the North Pole. There are 90 − 62 = 28° to the pole, then 90 − 48 = 42°, that is 70° × 60 = 4,200 NM. Subtracting the latitudes, as on a single meridian, gives 840 NM. Their sum, 110°, gives 6,600 NM. Counting 180° of longitude as on the equator gives 10,800 NM.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(180-62-48)*60",
+        "value": 4200,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C03",
+      "concept_title": "Distances nord-sud : même méridien et méridiens opposés",
+      "level": 3,
+      "question": "Quelle est la distance la plus courte entre 35° N 040° W et 20° S 140° E ?",
+      "question_en": "What is the shortest distance between 35° N 040° W and 20° S 140° E?",
+      "options": [
+        "3 300 NM",
+        "9 900 NM",
+        "7 500 NM",
+        "11 700 NM"
+      ],
+      "options_en": [
+        "3,300 NM",
+        "9,900 NM",
+        "7,500 NM",
+        "11,700 NM"
+      ],
+      "correct_answer": "9 900 NM",
+      "explanation": "40 + 140 = 180 : les méridiens sont opposés. Par le pôle Nord : 90 − 35 = 55°, puis 90 + 20 = 110°, soit 165° et 9 900 NM. Par le pôle Sud : 125° + 70° = 195°, soit 11 700 NM, plus long. Additionner les latitudes comme sur un même méridien donne 55° et 3 300 NM. Prendre 90 − 20 depuis le pôle Nord oublie que B est au sud et donne 7 500 NM.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "40 + 140 = 180: the meridians are opposite. Over the North Pole: 90 − 35 = 55°, then 90 + 20 = 110°, that is 165° and 9,900 NM. Over the South Pole: 125° + 70° = 195°, that is 11,700 NM, longer. Adding the latitudes as on a single meridian gives 55° and 3,300 NM. Taking 90 − 20 from the North Pole forgets that B is in the south and gives 7,500 NM.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "((90-35)+(90+20))*60",
+        "value": 9900,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "concept_title": "Distances est-ouest : le long d’un parallèle",
+      "level": 1,
+      "question": "À quelle latitude un degré de longitude est-il deux fois plus court que sur l’équateur ?",
+      "question_en": "At which latitude is one degree of longitude half as long as on the equator?",
+      "options": [
+        "75°",
+        "60°",
+        "30°",
+        "45°"
+      ],
+      "options_en": [
+        "75°",
+        "60°",
+        "30°",
+        "45°"
+      ],
+      "correct_answer": "60°",
+      "explanation": "La longueur d’un degré de longitude varie comme le cosinus de la latitude, et cos 60° = 0,5. À 30°, c’est le sinus qui vaut 0,5, alors que le cosinus vaut encore 0,87. La latitude moyenne de 45° donne 0,71 : la réduction n’est pas proportionnelle à la latitude.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "The length of one degree of longitude varies as the cosine of the latitude, and cos 60° = 0.5. At 30° it is the sine that equals 0.5, while the cosine is still 0.87. The middle latitude of 45° gives 0.71: the reduction is not proportional to latitude.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(acos(0.5))",
+        "value": 60,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "concept_title": "Distances est-ouest : le long d’un parallèle",
+      "level": 2,
+      "question": "Un avion suit le parallèle 52° S de 012°40′ E à 021°10′ W. Quelle distance parcourt-il ?",
+      "question_en": "An aircraft follows the parallel 52° S from 012°40′ E to 021°10′ W. What distance does it cover?",
+      "options": [
+        "1 250 NM",
+        "314 NM",
+        "2 030 NM",
+        "1 600 NM"
+      ],
+      "options_en": [
+        "1,250 NM",
+        "314 NM",
+        "2,030 NM",
+        "1,600 NM"
+      ],
+      "correct_answer": "1 250 NM",
+      "explanation": "Greenwich est franchi : 12°40′ + 21°10′ = 33°50′ = 2 030′. Distance = 2 030 × cos 52° = 1 250 NM. Garder 2 030 NM suppose que l’on vole sur l’équateur. Prendre le sinus donne 1 600 NM. Soustraire les longitudes donne 8°30′ et 314 NM.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Greenwich is crossed: 12°40′ + 21°10′ = 33°50′ = 2,030′. Distance = 2,030 × cos 52° = 1,250 NM. Keeping 2,030 NM assumes flight along the equator. Using the sine gives 1,600 NM. Subtracting the longitudes gives 8°30′ and 314 NM.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(12*60+40+21*60+10)*cos(radians(52))",
+        "value": 1250,
+        "tol": 3
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "concept_title": "Distances est-ouest : le long d’un parallèle",
+      "level": 3,
+      "question": "Un avion part de 40° N 005°20′ W et parcourt 270 NM vers l’ouest le long du parallèle. À quelle longitude arrive-t-il ?",
+      "question_en": "An aircraft leaves 40° N 005°20′ W and flies 270 NM westwards along the parallel. At which longitude does it arrive?",
+      "options": [
+        "009°50′ W",
+        "012°20′ W",
+        "011°12′ W",
+        "008°47′ W"
+      ],
+      "options_en": [
+        "009°50′ W",
+        "012°20′ W",
+        "011°12′ W",
+        "008°47′ W"
+      ],
+      "correct_answer": "011°12′ W",
+      "explanation": "Différence de longitude = 270 / cos 40° = 352′ = 5°52′ vers l’ouest : 5°20′ + 5°52′ = 11°12′ W. Multiplier par le cosinus au lieu de diviser donne 3°27′ et 008°47′ W. Prendre un mille par minute, comme sur l’équateur, donne 4°30′ et 009°50′ W. Diviser par le sinus donne 7°00′ et 012°20′ W.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Change of longitude = 270 / cos 40° = 352′ = 5°52′ westwards: 5°20′ + 5°52′ = 11°12′ W. Multiplying by the cosine instead of dividing gives 3°27′ and 008°47′ W. Taking one mile per minute, as on the equator, gives 4°30′ and 009°50′ W. Dividing by the sine gives 7°00′ and 012°20′ W.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "floor((320+270/cos(radians(40)))/60)",
+        "value": 11,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "concept_title": "Distances est-ouest : le long d’un parallèle",
+      "level": 3,
+      "question": "Sur le quadrillage en annexe, un avion part du point D. Il parcourt 25 NM vers le nord, puis 30 NM vers l’ouest le long du parallèle. À quel point arrive-t-il ?\n\n![Annexe : quadrillage avec un point de départ D et quatre points P, Q, R et S](/illustrations/quiz-pro-061-103-f1.svg)",
+      "question_en": "On the graticule in the appendix, an aircraft leaves point D. It flies 25 NM northwards, then 30 NM westwards along the parallel. At which point does it arrive?\n\n![Appendix: graticule with a departure point D and four points P, Q, R and S](/illustrations/en/quiz-pro-061-103-f1.svg)",
+      "options": [
+        "Au point S",
+        "Au point P",
+        "Au point Q",
+        "Au point R"
+      ],
+      "options_en": [
+        "At point S",
+        "At point P",
+        "At point Q",
+        "At point R"
+      ],
+      "correct_answer": "Au point R",
+      "explanation": "Dans l’hémisphère sud, aller vers le nord fait diminuer la latitude : 60°00′ − 25′ = 59°35′ S. À cette latitude, le cosinus vaut environ 0,5 : 30 NM font 60′ de longitude, donc de 009°30′ W à 010°30′ W, le point R. Oublier le cosinus conduit à 30′ et au point Q ; multiplier par lui conduit à 15′ et au point P. Le point S résulte d’un départ vers le sud.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "In the southern hemisphere, going north reduces the latitude: 60°00′ − 25′ = 59°35′ S. At this latitude the cosine is about 0.5: 30 NM make 60′ of longitude, hence from 009°30′ W to 010°30′ W, point R. Forgetting the cosine leads to 30′ and point Q; multiplying by it leads to 15′ and point P. Point S results from leaving southwards.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_103_C04",
+      "concept_title": "Distances est-ouest : le long d’un parallèle",
+      "level": 3,
+      "question": "Un avion suit le parallèle 55° N. Il coupe le méridien 020° W, puis le méridien 030° W 40 min plus tard. Quelle est sa vitesse sol moyenne ?",
+      "question_en": "An aircraft follows the parallel 55° N. It crosses the 020° W meridian, then the 030° W meridian 40 min later. What is its average ground speed?",
+      "options": [
+        "516 kt",
+        "737 kt",
+        "900 kt",
+        "344 kt"
+      ],
+      "options_en": [
+        "516 kt",
+        "737 kt",
+        "900 kt",
+        "344 kt"
+      ],
+      "correct_answer": "516 kt",
+      "explanation": "10° de longitude font 600′ ; à 55°, 600 × cos 55° = 344 NM. En 40 min, la vitesse sol est 344 × 60 / 40 = 516 kt. S’arrêter à 344 donne la distance. Oublier le cosinus donne 900 kt, prendre le sinus 737 kt.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "10° of longitude make 600′; at 55°, 600 × cos 55° = 344 NM. In 40 min, the ground speed is 344 × 60 / 40 = 516 kt. Stopping at 344 gives the distance. Forgetting the cosine gives 900 kt, using the sine 737 kt.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "600*cos(radians(55))*60/40",
+        "value": 516,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C05",
+      "concept_title": "Distance air et distance sol",
+      "level": 2,
+      "question": "Une étape mesure 620 NM. La vitesse propre (TAS) est de 440 kt et le vent de face de 40 kt. Quelle est la distance air ?",
+      "question_en": "A leg is 620 NM long. The true airspeed (TAS) is 440 kt and the headwind is 40 kt. What is the air distance?",
+      "options": [
+        "682 NAM",
+        "564 NAM",
+        "620 NAM",
+        "660 NAM"
+      ],
+      "options_en": [
+        "682 NAM",
+        "564 NAM",
+        "620 NAM",
+        "660 NAM"
+      ],
+      "correct_answer": "682 NAM",
+      "explanation": "Vitesse sol : 440 − 40 = 400 kt. Distance air = 620 × 440 / 400 = 682 NAM, plus que la distance sol puisque le vent est de face. Inverser le rapport donne 564 NAM, résultat d’un vent arrière. Ajouter 40 NM à la distance donne 660 : ce serait juste pour une heure de vol, pas pour 1 h 33.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Ground speed: 440 − 40 = 400 kt. Air distance = 620 × 440 / 400 = 682 NAM, more than the ground distance since there is a headwind. Inverting the ratio gives 564 NAM, the result of a tailwind. Adding 40 NM to the distance gives 660: this would be right for one hour of flight, not for 1 h 33.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "620*440/(440-40)",
+        "value": 682,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C05",
+      "concept_title": "Distance air et distance sol",
+      "level": 2,
+      "question": "En croisière à 460 kt de vitesse propre (TAS), un avion parcourt 900 NAM (milles air) avec un vent arrière de 55 kt. Quelle est la distance sol correspondante ?",
+      "question_en": "Cruising at a true airspeed (TAS) of 460 kt, an aircraft covers 900 NAM (nautical air miles) with a tailwind of 55 kt. What is the corresponding ground distance?",
+      "options": [
+        "900 NM",
+        "804 NM",
+        "1 008 NM",
+        "955 NM"
+      ],
+      "options_en": [
+        "900 NM",
+        "804 NM",
+        "1,008 NM",
+        "955 NM"
+      ],
+      "correct_answer": "1 008 NM",
+      "explanation": "Vitesse sol : 460 + 55 = 515 kt. Distance sol = 900 × 515 / 460 = 1 008 NM : le vent arrière fait survoler plus de sol que d’air. Inverser le rapport donne 804 NM. Ajouter 55 NM, soit 955 NM, ne compte le vent que pendant une heure, alors que le vol dure 1 h 57.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "Ground speed: 460 + 55 = 515 kt. Ground distance = 900 × 515 / 460 = 1,008 NM: a tailwind makes the aircraft cover more ground than air. Inverting the ratio gives 804 NM. Adding 55 NM, that is 955 NM, counts the wind for only one hour, whereas the flight lasts 1 h 57.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "900*515/460",
+        "value": 1008,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_061_103_C05",
+      "concept_title": "Distance air et distance sol",
+      "level": 2,
+      "question": "Un avion vole à vitesse conventionnelle (CAS) constante, avec le même vent de face à tous les niveaux. S’il choisit un niveau plus élevé, comment change la distance air de l’étape ?",
+      "question_en": "An aircraft flies at constant calibrated airspeed (CAS), with the same headwind at all levels. If it chooses a higher level, how does the air distance of the leg change?",
+      "options": [
+        "Elle diminue, car le vent agit pendant moins de temps",
+        "Elle augmente, car la vitesse propre monte avec l’altitude",
+        "Elle diminue, car la vitesse propre baisse avec l’altitude",
+        "Elle augmente, car le vent agit pendant plus de temps"
+      ],
+      "options_en": [
+        "It decreases, because the wind acts for less time",
+        "It increases, because the true airspeed rises with altitude",
+        "It decreases, because the true airspeed falls with altitude",
+        "It increases, because the wind acts for more time"
+      ],
+      "correct_answer": "Elle diminue, car le vent agit pendant moins de temps",
+      "explanation": "À CAS constante, la vitesse propre (TAS) augmente avec l’altitude. La vitesse sol augmente d’autant, l’étape dure moins longtemps et le vent retarde moins l’avion : le rapport TAS / GS se rapproche de 1. La hausse de la vitesse propre est un fait exact, mais elle réduit la distance air au lieu de l’augmenter.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "At constant CAS, the true airspeed (TAS) increases with altitude. The ground speed increases by the same amount, the leg takes less time and the wind holds the aircraft back less: the ratio TAS / GS comes closer to 1. The rise in true airspeed is a correct fact, but it reduces the air distance instead of increasing it.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_103_C05",
+      "concept_title": "Distance air et distance sol",
+      "level": 2,
+      "question": "Voici quatre affirmations sur la distance air (NAM) et la distance sol (NM) d’une étape.\n\n1. Par vent de face, la distance air dépasse la distance sol.\n2. Par vent plein travers, les deux distances sont égales.\n3. La distance air est la vitesse propre multipliée par le temps de vol.\n4. La distance air est la distance sol multipliée par GS / TAS.\n\nLesquelles sont exactes ?",
+      "question_en": "Here are four statements about the air distance (NAM) and the ground distance (NM) of a leg.\n\n1. With a headwind, the air distance exceeds the ground distance.\n2. With a direct crosswind, the two distances are equal.\n3. The air distance is the true airspeed multiplied by the flight time.\n4. The air distance is the ground distance multiplied by GS / TAS.\n\nWhich are correct?",
+      "options": [
+        "2 et 3",
+        "1 et 4",
+        "2 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 3",
+        "1 and 4",
+        "2 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le temps de vol est commun aux deux distances : NAM = TAS × temps et NM = GS × temps, donc NAM = NM × TAS / GS. Par vent de face, la vitesse sol est plus petite que la vitesse propre et la distance air est la plus grande. L’affirmation 4 inverse le rapport. Par vent plein travers, l’avion met le nez dans le vent et sa vitesse sol baisse un peu : la distance air dépasse légèrement la distance sol, contre l’affirmation 2.\n\n![Un fuseau du globe entre deux méridiens, avec sa largeur à trois latitudes et la hauteur constante d’un degré de latitude.](/illustrations/pro-061-103.svg)",
+      "explanation_en": "The flight time is common to both distances: NAM = TAS × time and NM = GS × time, hence NAM = NM × TAS / GS. With a headwind the ground speed is less than the true airspeed and the air distance is the larger one. Statement 4 inverts the ratio. With a direct crosswind the aircraft turns its nose into the wind and its ground speed drops slightly: the air distance slightly exceeds the ground distance, contrary to statement 2.\n\n![A slice of the globe between two meridians, with its width at three latitudes and the constant height of one degree of latitude.](/illustrations/en/pro-061-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.04.04.01",
+        "061.01.04.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.04.04.01, 061.01.04.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-103-f1.svg",
+      "alt": "Annexe : quadrillage avec un point de départ D et quatre points P, Q, R et S",
+      "alt_en": "Appendix: graticule with a departure point D and four points P, Q, R and S",
+      "kind": "grid",
+      "params": {
+        "lat": [
+          -60.5,
+          -59.5
+        ],
+        "lon": [
+          -11,
+          -9
+        ],
+        "points": {
+          "D": [
+            -60,
+            -9.5
+          ],
+          "P": [
+            -59.583333333333336,
+            -9.75
+          ],
+          "Q": [
+            -59.583333333333336,
+            -10
+          ],
+          "R": [
+            -59.583333333333336,
+            -10.5
+          ],
+          "S": [
+            -60.416666666666664,
+            -10.5
+          ]
+        }
+      }
+    }
+  ]
+}

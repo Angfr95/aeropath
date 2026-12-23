@@ -3,28 +3,41 @@
 Les premiers chapitres LAPL, CPL, ATPL et IR sont documentés dans
 [Organisation des parcours PPL, LAPL, CPL, ATPL et IR](licences/README.md).
 
-Le catalogue contient **63 leçons et 945 questions en français et en anglais** :
+Le catalogue contient **123 leçons et 2 034 questions en français et en anglais** :
+1 964 QCM à quatre choix, qui alimentent les épreuves blanches, et 70 affirmations
+vrai/faux de révision, gardées dans sept leçons plus anciennes.
 
-- 3 leçons de réglementation préexistantes, conservées avec leurs 45 questions ;
-- 39 chapitres complétés, dont le fichier auparavant vide sur les espaces aériens ;
-- 8 nouvelles leçons : principes du vol, facteurs humains, communications, carburant et centrage.
-- Un deuxième lot de 6 leçons : performances (2), instruments (2), déroutement (1)
-  et clairances radio (1), avec 30 nouvelles questions.
+| Épreuve | Leçons | QCM | Questions par épreuve | Épreuves sans répétition |
+|---|---:|---:|---:|---:|
+| Droit aérien | 22 | 280 | 20 | 14,0 |
+| Performance humaine | 9 | 135 | 12 | 11,2 |
+| Météorologie | 16 | 240 | 20 | 12,0 |
+| Communications | 7 | 105 | 8 | 13,1 |
+| Navigation | 16 | 240 | 20 | 12,0 |
+| Principes du vol | 11 | 165 | 12 | 13,8 |
+| Procédures opérationnelles | 10 | 150 | 12 | 12,5 |
+| Performances et préparation | 12 | 180 | 12 | 15,0 |
+| Connaissance de l’aéronef | 18 | 270 | 12 | 22,5 |
 
-Les 47 leçons du premier lot comprenaient chacune trois sections et cinq questions,
-après l'ajout de 94 questions d'application le 16 septembre 2026.
-Les 6 leçons du deuxième lot comprenaient quatre sections et cinq questions,
-avec exercices corrigés et prérequis. Ce sont des leçons de synthèse, avec exemples
-pédagogiques ; elles ne constituent pas une couverture exhaustive de tous les
-objectifs d'examen du PPL(A). Les exemples de navigation et de performances ne
-sont pas des données à utiliser pour préparer un vol réel.
+Le programme commun PPL/LAPL (AMC1 FCL.210 ; FCL.215, colonne avion) compte
+187 rubriques, listées dans `scripts/seed/ppl_syllabus.json`. Chaque section de cours et
+chaque question cite sa rubrique (`syllabus_items`, `syllabus_item`). Un test échoue si une
+rubrique n’est plus enseignée, ou si elle a moins de trois questions.
+
+Les numéros de chapitre suivent la date d’écriture. L’ordre affiché à l’élève est celui de
+`scripts/seed/ppl_teaching_order.json` : y ajouter chaque nouveau chapitre, à sa place.
+
+Une rubrique traitée n’est pas une rubrique certifiée : la relecture par un instructeur
+reste à faire. Les exemples de navigation et de performances ne sont pas des données à
+utiliser pour préparer un vol réel.
 
 ## Statut éditorial et références
 
 L’[audit d’adéquation aux examens du 18 septembre 2026](ppl-official-alignment-audit.md)
 a conduit à un [lot de corrections et à un mode examen blanc](ppl-alignment-changes.md).
-Les erreurs ciblées et le format des épreuves ont été repris ; la couverture
-intégrale du programme et la validation pédagogique externe restent à établir.
+Les erreurs ciblées et le format des épreuves ont été repris. Le lot du 22 décembre 2026,
+en bas de page, traite toutes les rubriques du programme ; la validation pédagogique
+externe reste à établir.
 
 Les nouveaux fichiers portent `content_status: draft`, un périmètre
 « PPL(A), France / cadre européen » et leurs références. Ils nécessitent une
@@ -70,29 +83,32 @@ des suppressions de données et répond à un autre usage.
 
 ## Illustration et affichage
 
-Les quiz affichent aussi des SVG : les 945 corrections reprennent le schéma
-de leur leçon, après la réponse. Dix-huit énoncés de calcul ont un schéma d'exercice
-distinct, avec les données et l'inconnue, sans résultat affiché. Ils portent sur
-le temps de parcours, le carburant, le moment d'un bagage et la base des nuages.
-L'énoncé textuel conserve toutes les données pour rester utilisable sans image.
+Chaque leçon s’ouvre sur un schéma de synthèse, repris sous la correction de ses questions.
+100 QCM demandent en plus de lire une annexe : carte, abaque, instrument, METAR, courbe…
 
-Régénérer ces liens et les dix-huit SVG avec
-`python scripts/illustrations/ppl_quiz_illustrations.py`, puis lancer
-`python scripts/seed/ppl_content.py` et importer le SQL. Le rendu Markdown
-sécurisé existant est utilisé dans les énoncés et les corrections ; aucune
-modification du schéma de base de données n'est nécessaire.
+| Dessin | Où il est décrit |
+|---|---|
+| Schéma de synthèse, un par leçon | textes dans `metadata.illustration`, dessin dans `scripts/illustrations/chapters/` |
+| Annexes et figures de cours (118) | `figures` du JSON de la leçon, dessin dans `scripts/illustrations/figures/` |
 
-Les 63 leçons contiennent chacune une illustration SVG locale, intégrée au début
-du premier concept. Les fichiers sont dans
-`web/frontend-react/public/illustrations/`. La leçon `PPL_AC_007` conserve
-`commandes-de-vol.svg` ; les autres utilisent leur identifiant, par exemple
-`ppl-met-007.svg`.
+Une figure est décrite par ses données (`kind` et `params`) : le français, l’anglais et les
+unités en découlent, et un test compare le fichier SVG à ce que son dessin produirait.
+Les points d’une annexe se nomment P, Q, R, S : le site affiche déjà A, B, C, D devant les choix.
+Le site attend les SVG dans `web/frontend-react/public/illustrations/`.
 
-Les schémas sont définis dans `scripts/illustrations/ppl_diagrams.json` et générés
-avec `python scripts/illustrations/ppl_illustrations.py`, avant de régénérer
-l'import SQL. Le générateur vérifie que chaque leçon dispose d'un schéma et
-remplace les références existantes sans multiplier les images. Toute nouvelle
-leçon doit recevoir une définition adaptée à son sujet dans ce fichier.
+Après une modification d’un JSON ou d’un dessin, relancer dans cet ordre :
+
+```powershell
+python scripts/seed/ppl_exam_index.py                       # matière et rubrique de chaque question
+python scripts/seed/lapl_content.py                         # le LAPL reprend le contenu PPL
+python scripts/illustrations/lesson_images.py               # schémas de chapters/ et annexes de figures/
+python scripts/illustrations/ppl_altimetry_pedagogy.py      # annexe d’une question de PPL_MET_002
+python scripts/illustrations/lapl_illustrations.py
+node scripts/illustrations/ppl_unit_variants.mjs
+python scripts/seed/ppl_content.py                          # SQL
+python -m unittest discover -s scripts/seed -p "test_*.py"
+```
+
 Le rendu autorise les SVG du répertoire public `illustrations` et les liens HTTPS
 des références, tout en continuant à échapper le HTML brut.
 
@@ -100,12 +116,12 @@ des références, tout en continuant à échapper le HTML brut.
 
 ## Validation
 
-Les quiz de leçon présentent les quinze questions de leur banque, dans un ordre aléatoire.
-Les trois anciens chapitres conservent chacun leurs quinze questions ; les
-53 autres leçons en comportent également quinze. Chaque question possède une correction
-expliquée. L'import exige au moins quinze questions et refuse les énoncés dupliqués
-dans une même leçon. Les nouvelles questions sont ajoutées en fin de liste pour
-conserver les identifiants existants.
+Un quiz de leçon tire quinze questions de la banque de la leçon, dans un ordre aléatoire
+(`QuizSize`, `internal/learning/engine.go`). 119 leçons ont quinze questions ; 2 en ont davantage
+(25), et leur quiz change d’une fois à l’autre. Chaque question possède une correction
+expliquée, et sa source quand elle porte sur une règle. L'import exige au moins quinze
+questions et refuse les énoncés dupliqués dans une même leçon. L’identifiant d’une question
+dépend de sa section et de sa place : ajouter en fin de liste.
 
 Le bouton « Refaire ce quiz » reprend les mêmes questions avec un score remis
 à zéro. Le quiz permet de revenir à sa leçon. Les corrections affichent le texte
@@ -141,19 +157,17 @@ Cette validation technique ne vaut pas validation pédagogique ou réglementaire
 ## Anglais
 
 Le menu de langue sélectionne les titres, le contenu, les choix et les corrections.
-Les 81 illustrations anglaises sont dans `web/frontend-react/public/illustrations/en`.
+Les illustrations anglaises sont dans `web/frontend-react/public/illustrations/en`.
 Les positions A–D restent identiques entre langues ; `answer_key` reste canonique.
 Une traduction manquante revient au français. Le changement de langue ne remet
 pas le quiz à zéro.
 
 Appliquer `scripts/migrations/006_question_options_en.sql` avant l'import SQL.
-Pour régénérer les SVG anglais :
-`python scripts/illustrations/ppl_illustrations_en.py`.
-Le dictionnaire est `scripts/illustrations/ppl_svg_en.json`.
-Régénérer ensuite l'import avec `python scripts/seed/ppl_content.py`.
+Les dessins de `chapters/` et de `figures/` portent leurs deux langues : une seule commande,
+`python scripts/illustrations/lesson_images.py`, écrit les SVG français et anglais.
 
 Les tests `tests/learningLocale.test.mjs` couvrent la conservation des positions,
-le repli et la présence des traductions et SVG pour les 63 leçons et 945 questions.
+le repli et la présence des traductions et SVG pour les 123 leçons et 2 034 questions.
 
 Validation du 17 septembre 2026 : import bilingue effectué, 56 quiz et 310
 questions contrôlés via API, 620 réponses invitées justes/fausses validées.
@@ -175,8 +189,8 @@ des réponses et les unités aéronautiques usuelles restent explicites. Les
 
 Les variantes SVG comprennent un tableau d’équivalences sous le schéma.
 Régénération : `node scripts/illustrations/ppl_unit_variants.mjs`, après toute
-modification des schémas ou du convertisseur. Les schémas FR/EN disposent de
-324 variantes (81 × 2 langues × 2 profils supplémentaires).
+modification des schémas ou du convertisseur : chaque schéma FR/EN reçoit deux variantes,
+américaine et britannique.
 
 Tests : `node --test tests/measurementSystem.test.mjs` depuis le frontend.
 La traduction espagnole est en cours : le choix de l’espagnol utilise le repli
@@ -222,3 +236,20 @@ La banque atteint 63 leçons et 945 questions, dont 415 QCM utilisables en exame
 blanc et 530 vrai/faux de révision. Le choix de langue ou d’unités ne change pas
 le cadre réglementaire européen. Les signaux, l’ensemble des procédures locales
 et les autres lacunes de l’audit restent à compléter ; validation instructeur à obtenir.
+
+## Lot du 22 décembre 2026 — programme complet
+
+But : qu’un candidat puisse réviser tout le programme PPL/LAPL sur le site.
+
+- Les 187 rubriques du programme sont enseignées et interrogées.
+- 58 leçons nouvelles ; les 63 anciennes ont été relues et, pour la plupart, récrites.
+- 1 964 QCM originaux : de quoi composer au moins 11 épreuves sans répétition dans chaque matière.
+- 400 réponses calculées portent leur formule (`check`) et sont recalculées par les tests.
+- Relecture interne à l’aveugle : chaque question a été résolue sans voir la clé, puis corrigée
+  si besoin ; les questions modifiées ont été résolues une seconde fois. Elle ne remplace pas
+  la relecture d’un instructeur.
+- La correction d’une épreuve blanche renvoie à la leçon de la question.
+- Épreuves blanches LAPL : `/api/lapl/exam-papers`, mêmes quotas que le PPL.
+
+Restent à faire : la relecture par un instructeur, et une source officielle pour les
+affirmations listées dans [les points à vérifier](licences/points-a-verifier-2026-12-22.md).

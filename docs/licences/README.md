@@ -33,11 +33,12 @@ scripts/seed/
 scripts/illustrations/
   svg_common.py           # primitives graphiques
   licence_diagrams.py     # export bilingue commun
-  ppl_illustrations.py
-  lapl_illustrations.py
-  cpl_illustrations.py
-  atpl_illustrations.py
-  ir_illustrations.py
+  chapters/               # schéma de chaque chapitre, toutes licences
+  figures/                # annexes et figures de cours, toutes licences
+  lesson_images.py        # écrit les SVG de chapters/ et de figures/
+  lapl_illustrations.py   # le LAPL reprend les schémas PPL
+  {ir,cpl,atpl}_*_pedagogy.py, communications_radio_log.py,
+  mass_balance_method.py, reviewed_chapter_diagrams.py   # annexes IR, CPL et ATPL
 ```
 
 Ajouter une matière au dossier du parcours concerné, puis appeler sa construction
@@ -97,17 +98,24 @@ une sauvegarde avant import. Les identifiants des leçons et questions sont stab
 
 | Parcours | Chapitres | Questions |
 |---|---:|---:|
-| PPL | 63 | 945 |
-| LAPL | 63 | 945 |
-| CPL | 7 | 105 |
-| ATPL | 7 | 105 |
-| IR | 8 | 120 |
+| PPL | 123 | 2 034 |
+| LAPL | 123 | 2 034 |
+| IR | 123 | 1 980 |
+| CPL | 231 | 3 839 |
+| ATPL | 272 | 4 526 |
 
-Le LAPL reprend le programme théorique commun PPL/LAPL : 415 QCM à quatre choix
-et 530 vrai/faux de révision, distingués dans les métadonnées. Les séries CPL,
-ATPL et IR comportent uniquement des QCM à quatre choix. Les chapitres restent
-des supports de formation partiels ; le remplissage des programmes professionnels
-et IR doit continuer. Les pages et index de chaque parcours sont générés depuis
+Le LAPL reprend le programme théorique commun PPL/LAPL : 1 964 QCM à quatre choix
+et 70 vrai/faux de révision, distingués dans les métadonnées. L’IR couvre les 1 736 objectifs de son programme et son
+examen blanc est ouvert. Le CPL (3 290 objectifs) et l’ATPL (4 044)
+sont couverts en entier depuis le 23 décembre 2026, et leur examen blanc est ouvert.
+
+Un chapitre professionnel est écrit une seule fois, sous `content/fr/atpl/`. Son
+champ `licences` dit qui l’étudie, et `shared/content.py` en tire la version CPL ou
+IR. Le nombre de questions par rubrique d’une épreuve est dans
+`internal/learning/professional_papers.json`, la liste des objectifs dans
+`scripts/seed/professional_syllabus.json`. Pour ouvrir l’examen blanc d’une licence,
+l’ajouter à `EXAM_LICENSES` dans `web/frontend-react/src/store/pplExamStore.ts` :
+`test_professional_content.py` échoue alors s’il lui manque un objectif ou des questions. Les pages et index de chaque parcours sont générés depuis
 les contenus présents, pour éviter de présenter des matières vides comme terminées.
 
 ## Vérification du lot

@@ -1,0 +1,865 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_101",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Lois de l’air : unités, pressions et écoulement",
+    "chapter_title_en": "Laws of air: units, pressures and flow",
+    "learning_objective": "Le candidat saura relier masse volumique, vitesse et pressions, appliquer la continuité et Bernoulli à un tube de courant, et passer de la vitesse indiquée à la vitesse vraie.",
+    "learning_objective_en": "The candidate will be able to relate density, velocity and pressures, apply continuity and Bernoulli to a stream tube, and go from indicated to true airspeed.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 1,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 4 : principes du vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-101.svg",
+      "alt": "Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.",
+      "alt_en": "Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.",
+      "title": "Le venturi : ce qui change, ce qui se conserve",
+      "title_en": "The venturi: what changes, what is conserved",
+      "subtitle": "Écoulement lent, permanent et sans frottement",
+      "subtitle_en": "Slow, steady, frictionless flow"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_101_C01",
+      "title": "Unités, forces et lois de Newton",
+      "title_en": "Units, forces and Newton’s laws",
+      "content": "![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)\n\nToute la mécanique du vol se ramène à des forces qui s’équilibrent ou qui accélèrent l’avion. Un calcul n’est juste que si chaque grandeur est dans la bonne unité.\n\n### Le système international (SI)\n\n| Grandeur | Unité SI | Remarque |\n|---|---|---|\n| masse | kilogramme (kg) | quantité de matière |\n| vitesse | m/s | 1 kt ≈ 0,514 m/s |\n| accélération | m/s² | pesanteur g ≈ 9,81 m/s² |\n| force, poids | newton (N) | 1 N = 1 kg·m/s² |\n| pression | pascal (Pa) | 1 Pa = 1 N/m² ; 1 hPa = 100 Pa |\n| énergie | joule (J) | 1 J = 1 N·m |\n| puissance | watt (W) | 1 W = 1 J/s = 1 N·m/s |\n| masse volumique | kg/m³ | symbole ρ (rho) |\n| charge alaire | N/m² | poids divisé par la surface de l’aile |\n| température | kelvin (K) | K = °C + 273 |\n\n### Quatre définitions\n- **Masse** : quantité de matière d’un corps. Elle ne dépend ni du lieu, ni de l’altitude.\n- **Accélération** : variation de la vitesse par seconde, en grandeur ou en direction.\n- **Force** : action capable de modifier la vitesse d’un corps. Elle a une grandeur, une direction et un point d’application.\n- **Poids** : force que la pesanteur exerce sur une masse, P = m × g, dirigée vers le centre de la Terre.\n\n### Les trois lois de Newton\n1. **Inertie** : un corps reste au repos ou en mouvement rectiligne uniforme tant que la résultante des forces est nulle. Une montée stabilisée à vitesse constante est donc un état d’équilibre, comme le palier.\n2. **Force et accélération** : résultante des forces = m × a. L’accélération a la direction de la résultante.\n3. **Action et réaction** : si un corps A exerce une force sur B, B exerce sur A une force égale et opposée. Les deux forces s’appliquent à **deux corps différents**.\n\nExemple : un avion de 70 000 kg reçoit 200 kN de poussée et subit 60 kN de résistance. Résultante : 140 kN, donc a = 140 000 ÷ 70 000 = 2 m/s².\n\nPiège : en palier, la portance et le poids sont égaux et opposés, mais ce n’est pas la troisième loi, car ils agissent sur le même corps. La réaction à la portance est la force que l’aile exerce **sur l’air**, vers le bas.\n\n**À retenir**\n- Charge alaire et pression : N/m². Puissance : N·m/s.\n- C’est la résultante des forces, et non la poussée seule, qui accélère l’avion.\n- Action et réaction s’appliquent à deux corps différents.",
+      "content_en": "![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)\n\nAll flight mechanics comes down to forces that balance or that accelerate the aeroplane. A calculation is right only if every quantity is in the right unit.\n\n### The international system (SI)\n\n| Quantity | SI unit | Remark |\n|---|---|---|\n| mass | kilogram (kg) | amount of matter |\n| velocity | m/s | 1 kt ≈ 0.514 m/s |\n| acceleration | m/s² | gravity g ≈ 9.81 m/s² |\n| force, weight | newton (N) | 1 N = 1 kg·m/s² |\n| pressure | pascal (Pa) | 1 Pa = 1 N/m²; 1 hPa = 100 Pa |\n| energy | joule (J) | 1 J = 1 N·m |\n| power | watt (W) | 1 W = 1 J/s = 1 N·m/s |\n| density | kg/m³ | symbol ρ (rho) |\n| wing loading | N/m² | weight divided by wing area |\n| temperature | kelvin (K) | K = °C + 273 |\n\n### Four definitions\n- **Mass**: amount of matter in a body. It depends neither on place nor on altitude.\n- **Acceleration**: change of velocity per second, in magnitude or in direction.\n- **Force**: an action able to change the velocity of a body. It has a magnitude, a direction and a point of application.\n- **Weight**: the force that gravity exerts on a mass, W = m × g, directed towards the centre of the Earth.\n\n### Newton’s three laws\n1. **Inertia**: a body remains at rest or in uniform straight motion as long as the resultant of the forces is zero. A steady climb at constant speed is therefore a state of equilibrium, just like level flight.\n2. **Force and acceleration**: resultant of the forces = m × a. The acceleration has the direction of the resultant.\n3. **Action and reaction**: if body A exerts a force on B, B exerts on A an equal and opposite force. The two forces act on **two different bodies**.\n\nExample: an aeroplane of 70,000 kg receives 200 kN of thrust and meets 60 kN of resistance. Resultant: 140 kN, so a = 140,000 ÷ 70,000 = 2 m/s².\n\nTrap: in level flight lift and weight are equal and opposite, but this is not the third law, because they act on the same body. The reaction to lift is the force that the wing exerts **on the air**, downwards.\n\n**Remember**\n- Wing loading and pressure: N/m². Power: N·m/s.\n- It is the resultant of the forces, not thrust alone, that accelerates the aeroplane.\n- Action and reaction act on two different bodies.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.01.01",
+        "081.01.01.01.02",
+        "081.01.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.01, 081.01.01.01.02, 081.01.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_081_101_C02",
+      "title": "La masse volumique de l’air",
+      "title_en": "Air density",
+      "content": "Un terrain chaud et élevé dégrade à la fois la portance, la traction et la puissance : la cause commune est un air moins dense.\n\n### Définition\nLa **masse volumique** de l’air (ρ, en anglais density) est la masse d’air contenue dans un mètre cube. En atmosphère type (ISA), elle vaut **1,225 kg/m³** au niveau moyen de la mer, à 15 °C et 1 013,25 hPa.\n\n### Ce qui la fait varier\nPour de l’air sec, pression, masse volumique et température sont liées par la loi des gaz : **p = ρ × R × T**, où R est une constante (287 J par kg et par K) et T la température **en kelvins**. Donc ρ = p ÷ (R × T).\n- **Pression** : à température constante, ρ est proportionnelle à p. Comprimer l’air rapproche ses molécules.\n- **Température** : à pression constante, ρ est inversement proportionnelle à T. L’air chauffé se dilate.\n- **Humidité** : à même pression et même température, l’air humide est un peu **moins** dense que l’air sec, car une molécule d’eau est plus légère que les molécules d’azote et d’oxygène qu’elle remplace.\n\n### Et en altitude ?\nQuand on monte, la pression baisse, ce qui diminue ρ, et la température baisse, ce qui l’augmente. L’effet de la pression l’emporte largement : la masse volumique **diminue** avec l’altitude.\n\n| Altitude (ISA) | ρ (kg/m³) | Part de la valeur au niveau de la mer |\n|---|---|---|\n| 0 ft | 1,225 | 100 % |\n| 10 000 ft | 0,905 | 74 % |\n| 22 000 ft | 0,61 | 50 % |\n| 40 000 ft | 0,30 | 25 % |\n\n### Exemple\nÀ pression constante, l’air passe de −23 °C à +27 °C, soit de 250 K à 300 K. Sa masse volumique est multipliée par 250 ÷ 300 = 0,83 : elle baisse de 17 %.\n\nPiège : le rapport se calcule en kelvins. Avec des degrés Celsius, il n’a aucun sens.\n\n**À retenir**\n- ρ = p ÷ (R × T), avec T en kelvins.\n- Chaud, humide ou basse pression : air moins dense.\n- En montée, la baisse de pression l’emporte sur le refroidissement.",
+      "content_en": "A hot and high aerodrome degrades lift, thrust and power all at once: the common cause is less dense air.\n\n### Definition\nAir **density** (ρ) is the mass of air contained in one cubic metre. In the standard atmosphere (ISA) it is **1.225 kg/m³** at mean sea level, at 15 °C and 1,013.25 hPa.\n\n### What makes it vary\nFor dry air, pressure, density and temperature are linked by the gas law: **p = ρ × R × T**, where R is a constant (287 J per kg and per K) and T the temperature **in kelvins**. Hence ρ = p ÷ (R × T).\n- **Pressure**: at constant temperature, ρ is proportional to p. Compressing air brings its molecules closer together.\n- **Temperature**: at constant pressure, ρ is inversely proportional to T. Heated air expands.\n- **Humidity**: at the same pressure and temperature, moist air is slightly **less** dense than dry air, because a water molecule is lighter than the nitrogen and oxygen molecules it replaces.\n\n### What about altitude?\nIn a climb, pressure falls, which reduces ρ, and temperature falls, which increases it. The effect of pressure is by far the stronger: density **decreases** with altitude.\n\n| Altitude (ISA) | ρ (kg/m³) | Share of the sea-level value |\n|---|---|---|\n| 0 ft | 1.225 | 100 % |\n| 10,000 ft | 0.905 | 74 % |\n| 22,000 ft | 0.61 | 50 % |\n| 40,000 ft | 0.30 | 25 % |\n\n### Example\nAt constant pressure, air goes from −23 °C to +27 °C, that is from 250 K to 300 K. Its density is multiplied by 250 ÷ 300 = 0.83: it falls by 17 %.\n\nTrap: the ratio is worked out in kelvins. With degrees Celsius it means nothing.\n\n**Remember**\n- ρ = p ÷ (R × T), with T in kelvins.\n- Hot, humid or low pressure: less dense air.\n- In a climb, the fall in pressure outweighs the cooling.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.01.04",
+        "081.01.01.01.05",
+        "081.01.01.01.06",
+        "081.01.01.01.15"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.04, 081.01.01.01.05, 081.01.01.01.06, 081.01.01.01.15"
+    },
+    {
+      "concept_id": "ATPL_081_101_C03",
+      "title": "Pressions statique, dynamique et totale",
+      "title_en": "Static, dynamic and total pressure",
+      "content": "L’anémomètre, l’altimètre et la portance reposent sur les trois mêmes pressions. Les confondre fausse tout le reste.\n\n### Trois pressions\n- **Pression statique** (p) : pression que l’air exerce également dans toutes les directions, du seul fait de l’agitation de ses molécules. C’est celle que mesurerait un capteur entraîné avec l’air.\n- **Pression dynamique** (q) : pression liée au mouvement, **q = ½ × ρ × V²**, avec ρ en kg/m³, V en m/s et q en Pa. C’est l’énergie cinétique d’un mètre cube d’air.\n- **Pression totale** (pt) : somme des deux. C’est la pression obtenue quand on arrête l’air sans perte.\n\nLa vitesse compte au carré : doubler V multiplie q par quatre ; doubler ρ ne fait que doubler q.\n\n### L’équation de Bernoulli\nPour un écoulement permanent, incompressible (masse volumique constante) et sans frottement, le long d’une ligne de courant :\n\n**p + ½ρV² = pt = constante**\n\nC’est la conservation de l’énergie : là où l’air accélère, sa pression statique baisse ; là où il ralentit, elle remonte. L’hypothèse « incompressible » est acceptable jusque vers Mach 0,3 à 0,4.\n\nExemple : ρ = 1,225 kg/m³, V = 60 m/s. q = 0,5 × 1,225 × 60² = 2 205 Pa, soit 22 hPa. Si la pression statique est de 1 013 hPa, la pression totale est de 1 035 hPa.\n\n### La pression totale n’est pas la même partout\nLa constante de Bernoulli vaut pour **un** écoulement auquel rien n’ajoute ni ne retire d’énergie.\n- Au point d’arrêt du bord d’attaque ou dans un venturi, l’air échange de la vitesse contre de la pression : la pression totale reste celle de l’écoulement libre.\n- Derrière une hélice qui tire, l’air a reçu de l’énergie : la pression totale y est **plus forte**.\n- Dans la couche limite (la mince couche freinée contre la paroi) et dans le sillage, le frottement a dissipé de l’énergie : elle y est **plus faible**.\n\nOn n’applique donc pas Bernoulli entre l’air libre et le souffle de l’hélice : ce sont deux systèmes différents.\n\n**À retenir**\n- q = ½ρV² ; pression totale = statique + dynamique.\n- Sans apport ni perte d’énergie, la pression totale se conserve : plus vite, donc pression statique plus basse.\n- L’hélice augmente la pression totale, le frottement la diminue.",
+      "content_en": "The airspeed indicator, the altimeter and lift all rest on the same three pressures. Confusing them spoils everything else.\n\n### Three pressures\n- **Static pressure** (p): the pressure that air exerts equally in all directions, simply because its molecules are in motion. It is what a sensor carried along with the air would measure.\n- **Dynamic pressure** (q): the pressure linked to movement, **q = ½ × ρ × V²**, with ρ in kg/m³, V in m/s and q in Pa. It is the kinetic energy of one cubic metre of air.\n- **Total pressure** (pt): the sum of the two. It is the pressure obtained when the air is brought to rest without loss.\n\nSpeed counts squared: doubling V multiplies q by four; doubling ρ only doubles q.\n\n### Bernoulli’s equation\nFor a steady, incompressible (constant density) and frictionless flow, along a streamline:\n\n**p + ½ρV² = pt = constant**\n\nThis is conservation of energy: where air accelerates, its static pressure falls; where it slows down, it rises again. The “incompressible” assumption is acceptable up to about Mach 0.3 to 0.4.\n\nExample: ρ = 1.225 kg/m³, V = 60 m/s. q = 0.5 × 1.225 × 60² = 2,205 Pa, that is 22 hPa. If static pressure is 1,013 hPa, total pressure is 1,035 hPa.\n\n### Total pressure is not the same everywhere\nBernoulli’s constant holds for **one** flow to which nothing adds energy and from which nothing removes it.\n- At the leading-edge stagnation point or in a venturi, air trades speed for pressure: total pressure stays that of the free stream.\n- Behind a pulling propeller, the air has received energy: total pressure is **higher** there.\n- In the boundary layer (the thin layer slowed down against the surface) and in the wake, friction has dissipated energy: it is **lower** there.\n\nBernoulli is therefore not applied between the free air and the propeller slipstream: they are two different systems.\n\n**Remember**\n- q = ½ρV²; total pressure = static + dynamic.\n- With no energy added or lost, total pressure is conserved: faster means lower static pressure.\n- The propeller raises total pressure, friction lowers it.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.01.07",
+        "081.01.01.01.08",
+        "081.01.01.01.09",
+        "081.01.01.01.11",
+        "081.01.01.01.12"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.07, 081.01.01.01.08, 081.01.01.01.09, 081.01.01.01.11, 081.01.01.01.12"
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "title": "Écoulement, tube de courant et venturi",
+      "title_en": "Airflow, stream tube and venturi",
+      "content": "Pour comprendre une aile, on suit l’air par petits tuyaux imaginaires. Deux principes suffisent alors : la masse se conserve, l’énergie aussi.\n\n### Permanent ou non\nUn écoulement est **permanent** (steady) si, en chaque point fixe, vitesse, pression et masse volumique ne changent pas avec le temps. Elles peuvent différer d’un point à l’autre. Il est **non permanent** (unsteady) si elles varient avec le temps au même point : rafale, sillage tourbillonnaire, aile en cours de décrochage.\n\n### Ligne et tube de courant\n- **Ligne de courant** (streamline) : ligne à laquelle la vitesse de l’air est tangente en tout point. En écoulement permanent, son tracé ne change pas avec le temps et c’est aussi la trajectoire des particules.\n- **Tube de courant** (stream tube) : tuyau imaginaire dont la paroi est faite de lignes de courant. Comme la vitesse est tangente à cette paroi, **aucun air ne la traverse** : ce qui entre d’un côté sort de l’autre.\n\n### L’équation de continuité\nLa masse d’air qui traverse chaque section par seconde est la même : **ρ × A × V = constante**, où A est l’aire de la section. À basse vitesse, ρ ne change presque pas et il reste **A × V = constante** : le tube se resserre, l’air accélère ; il s’élargit, l’air ralentit. Quand la masse volumique varie, on garde les trois facteurs : si ρ baisse de moitié à section égale, V double, car un air moins dense doit passer plus vite pour transporter la même masse.\n\n### Le venturi\nUn venturi est un conduit qui se resserre puis s’élargit. On applique la continuité, puis Bernoulli. Au col, la vitesse est maximale et la pression statique minimale ; le débit massique et la pression totale n’ont pas changé.\n\nExemple : air à 1,225 kg/m³ et 40 m/s ; la section passe de 0,50 m² à 0,40 m².\n- Continuité : V au col = 40 × 0,50 ÷ 0,40 = 50 m/s.\n- Bernoulli : baisse de pression statique = ½ × 1,225 × (50² − 40²) = 551 Pa.\n\nPiège : on soustrait les carrés des vitesses ; on ne met pas au carré la différence des vitesses.\n\n### Deux ou trois dimensions\nEn écoulement **bidimensionnel** (2D), l’air se déplace dans un plan, vers l’arrière et verticalement : c’est le cas d’un profil, ou d’une aile d’envergure infinie. Sur une aile réelle s’ajoute une composante **suivant l’envergure** : l’écoulement est **tridimensionnel** (3D). Elle est à l’origine des tourbillons d’extrémité et de la traînée induite.\n\n**À retenir**\n- Permanent : constant dans le temps en un point fixe, pas forcément identique partout.\n- Section plus petite : vitesse plus grande, pression statique plus basse, débit inchangé.\n- 3D = 2D + mouvement suivant l’envergure.",
+      "content_en": "To understand a wing, we follow the air through small imaginary pipes. Two principles are then enough: mass is conserved, and so is energy.\n\n### Steady or unsteady\nA flow is **steady** if, at each fixed point, velocity, pressure and density do not change with time. They may differ from one point to another. It is **unsteady** if they vary with time at the same point: gust, turbulent wake, wing in the process of stalling.\n\n### Streamline and stream tube\n- **Streamline**: a line to which the air velocity is tangent at every point. In steady flow its pattern does not change with time and it is also the path of the particles.\n- **Stream tube**: an imaginary pipe whose wall is made of streamlines. As the velocity is tangent to this wall, **no air crosses it**: what enters at one end leaves at the other.\n\n### The equation of continuity\nThe mass of air crossing each section per second is the same: **ρ × A × V = constant**, where A is the area of the section. At low speed ρ hardly changes and what is left is **A × V = constant**: the tube narrows, the air accelerates; it widens, the air slows down. When density varies, all three factors are kept: if ρ falls by half at the same section, V doubles, because less dense air must pass faster to carry the same mass.\n\n### The venturi\nA venturi is a duct that narrows and then widens. Apply continuity, then Bernoulli. At the throat, velocity is greatest and static pressure lowest; mass flow and total pressure have not changed.\n\nExample: air at 1.225 kg/m³ and 40 m/s; the section goes from 0.50 m² to 0.40 m².\n- Continuity: V at the throat = 40 × 0.50 ÷ 0.40 = 50 m/s.\n- Bernoulli: fall in static pressure = ½ × 1.225 × (50² − 40²) = 551 Pa.\n\nTrap: subtract the squares of the speeds; do not square the difference between the speeds.\n\n### Two or three dimensions\nIn **two-dimensional** (2D) flow, the air moves in one plane, rearwards and vertically: this is the case of an aerofoil section, or of a wing of infinite span. On a real wing a **spanwise** component is added: the flow is **three-dimensional** (3D). It is the origin of wing tip vortices and of induced drag.\n\n**Remember**\n- Steady: constant with time at a fixed point, not necessarily the same everywhere.\n- Smaller section: higher velocity, lower static pressure, unchanged mass flow.\n- 3D = 2D + movement along the span.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.01.13",
+        "081.01.01.01.16",
+        "081.01.01.02.01",
+        "081.01.01.02.02",
+        "081.01.01.02.03",
+        "081.01.01.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.13, 081.01.01.01.16, 081.01.01.02.01, 081.01.01.02.02, 081.01.01.02.03, 081.01.01.02.04"
+    },
+    {
+      "concept_id": "ATPL_081_101_C05",
+      "title": "De la sonde Pitot à la vitesse vraie",
+      "title_en": "From the pitot tube to true airspeed",
+      "content": "L’anémomètre ne mesure pas une vitesse : il mesure une pression dynamique. C’est ce qui le rend si utile au pilote, et trompeur pour le navigateur.\n\n### Comment naît la vitesse indiquée\nLa **sonde Pitot**, ouverte face à l’air, capte la pression totale. Les **prises statiques**, percées à fleur du fuselage, captent la pression statique. L’instrument forme la différence : totale − statique = pression dynamique. Son cadran est gradué en nœuds en supposant la masse volumique type du niveau de la mer, 1,225 kg/m³.\n\n### Quatre vitesses\n\n| Vitesse | Définition |\n|---|---|\n| **IAS**, vitesse indiquée (Vi) | lecture de l’anémomètre |\n| **CAS**, vitesse conventionnelle (Vc) | IAS corrigée des erreurs d’instrument et de position des prises |\n| **EAS**, équivalent de vitesse | CAS corrigée de la compressibilité de l’air |\n| **TAS**, vitesse vraie ou propre (Vp) | EAS corrigée de la masse volumique : vitesse réelle par rapport à l’air |\n\nLa dernière étape s’écrit **TAS = EAS ÷ √(ρ ÷ ρ0)**, avec ρ0 = 1,225 kg/m³. Au niveau de la mer en ISA, EAS et TAS sont égales.\n\nExemple : EAS de 200 kt là où ρ ÷ ρ0 = 0,49. La racine vaut 0,70, donc TAS = 200 ÷ 0,70 = 286 kt.\n\n### La pression dynamique, jauge d’énergie\nLa pression dynamique mesure l’énergie de mouvement disponible par mètre cube d’air, donc les forces que l’aile et les gouvernes peuvent produire. À une EAS donnée, elle est la même à toute altitude ; aux faibles vitesses, où la compressibilité est négligeable, on raisonne directement avec l’IAS.\n\nEn montée à IAS constante, la pression dynamique reste donc constante, tandis que la TAS augmente pour compenser la baisse de ρ. À TAS constante, au contraire, l’IAS et la pression dynamique diminuent.\n\n**À retenir**\n- IAS : totale moins statique, avec la masse volumique type du niveau de la mer.\n- IAS → CAS : instrument et position ; CAS → EAS : compressibilité ; EAS → TAS : masse volumique.\n- Même EAS, même pression dynamique, quelle que soit l’altitude.",
+      "content_en": "The airspeed indicator does not measure a speed: it measures a dynamic pressure. That is what makes it so useful to the pilot, and misleading to the navigator.\n\n### How indicated airspeed is produced\nThe **pitot tube**, open to the oncoming air, picks up total pressure. The **static ports**, flush with the fuselage, pick up static pressure. The instrument forms the difference: total − static = dynamic pressure. Its dial is graduated in knots by assuming the standard sea-level density, 1.225 kg/m³.\n\n### Four speeds\n\n| Speed | Definition |\n|---|---|\n| **IAS**, indicated airspeed | reading of the airspeed indicator |\n| **CAS**, calibrated airspeed | IAS corrected for instrument and position errors |\n| **EAS**, equivalent airspeed | CAS corrected for the compressibility of air |\n| **TAS**, true airspeed | EAS corrected for density: real speed relative to the air |\n\nThe last step is written **TAS = EAS ÷ √(ρ ÷ ρ0)**, with ρ0 = 1.225 kg/m³. At sea level in ISA, EAS and TAS are equal.\n\nExample: EAS of 200 kt where ρ ÷ ρ0 = 0.49. The square root is 0.70, so TAS = 200 ÷ 0.70 = 286 kt.\n\n### Dynamic pressure, an energy gauge\nDynamic pressure measures the energy of movement available per cubic metre of air, hence the forces that the wing and the control surfaces can produce. At a given EAS it is the same at any altitude; at low speeds, where compressibility is negligible, IAS can be used directly.\n\nIn a climb at constant IAS, dynamic pressure therefore stays constant, while TAS increases to make up for the fall in ρ. At constant TAS, on the contrary, IAS and dynamic pressure decrease.\n\n**Remember**\n- IAS: total minus static, using the standard sea-level density.\n- IAS → CAS: instrument and position; CAS → EAS: compressibility; EAS → TAS: density.\n- Same EAS, same dynamic pressure, whatever the altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.01.10",
+        "081.01.01.01.14",
+        "081.01.01.01.17"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.10, 081.01.01.01.14, 081.01.01.01.17"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_101_C01",
+      "concept_title": "Unités, forces et lois de Newton",
+      "level": 1,
+      "question": "La charge alaire est le rapport du poids de l’avion à la surface de son aile. Dans le système international, son unité est :",
+      "question_en": "Wing loading is the ratio of the weight of the aeroplane to the area of its wing. In the international system, its unit is:",
+      "options": [
+        "N/m²",
+        "kg/m²",
+        "kg/m³",
+        "N/m³"
+      ],
+      "options_en": [
+        "N/m²",
+        "kg/m²",
+        "kg/m³",
+        "N/m³"
+      ],
+      "correct_answer": "N/m²",
+      "explanation": "Un poids est une force : il s’exprime en newtons, et on le divise par une surface en mètres carrés. Le kg/m² est courant dans les manuels, mais il divise une masse, pas un poids. Le kg/m³ est l’unité de la masse volumique. Le N/m³ rapporte un poids à un volume.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "A weight is a force: it is expressed in newtons, and it is divided by an area in square metres. The kg/m² is common in manuals, but it divides a mass, not a weight. The kg/m³ is the unit of density. The N/m³ relates a weight to a volume.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C01",
+      "concept_title": "Unités, forces et lois de Newton",
+      "level": 2,
+      "question": "Un avion de 50 000 kg roule sur une piste horizontale. La poussée est de 180 kN et l’ensemble des résistances de 60 kN. Son accélération est de :",
+      "question_en": "An aeroplane of 50,000 kg is rolling on a level runway. Thrust is 180 kN and the total resistance 60 kN. Its acceleration is:",
+      "options": [
+        "3,6 m/s²",
+        "23,5 m/s²",
+        "2,4 m/s²",
+        "4,8 m/s²"
+      ],
+      "options_en": [
+        "3.6 m/s²",
+        "23.5 m/s²",
+        "2.4 m/s²",
+        "4.8 m/s²"
+      ],
+      "correct_answer": "2,4 m/s²",
+      "explanation": "Deuxième loi de Newton : a = résultante ÷ masse = (180 000 − 60 000) ÷ 50 000 = 2,4 m/s². Prendre la poussée seule donne 3,6 m/s² ; ajouter les résistances au lieu de les retrancher donne 4,8 m/s². Traiter les 50 000 kg comme un poids en newtons, puis les diviser par g, mène à 23,5 m/s².\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Newton’s second law: a = resultant ÷ mass = (180,000 − 60,000) ÷ 50,000 = 2.4 m/s². Using thrust alone gives 3.6 m/s²; adding the resistance instead of subtracting it gives 4.8 m/s². Treating the 50,000 kg as a weight in newtons, then dividing it by g, leads to 23.5 m/s².\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.02",
+        "081.01.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.02, 081.01.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(180000-60000)/50000",
+        "value": 2.4,
+        "tol": 0.02
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C01",
+      "concept_title": "Unités, forces et lois de Newton",
+      "level": 2,
+      "question": "Un avion vole en palier stabilisé. Selon la troisième loi de Newton, la réaction à la portance de l’aile est la force que :",
+      "question_en": "An aeroplane is in steady level flight. According to Newton’s third law, the reaction to the lift of the wing is the force that:",
+      "options": [
+        "la Terre exerce sur l’avion, vers le bas",
+        "l’aile exerce sur l’air, vers le bas",
+        "l’air exerce sur l’aile, vers l’arrière",
+        "l’empennage exerce sur l’air, vers le haut"
+      ],
+      "options_en": [
+        "the Earth exerts on the aeroplane, downwards",
+        "the wing exerts on the air, downwards",
+        "the air exerts on the wing, rearwards",
+        "the tailplane exerts on the air, upwards"
+      ],
+      "correct_answer": "l’aile exerce sur l’air, vers le bas",
+      "explanation": "La portance est la force de l’air sur l’aile ; sa réaction met en jeu les deux mêmes corps, en sens inverse : la force de l’aile sur l’air, vers le bas. La force de la Terre est le poids : il équilibre la portance en palier, mais les deux agissent sur l’avion, ce qui relève de la première loi. La force de l’air vers l’arrière est la traînée. Celle de l’empennage répond à la déportance, pas à la portance de l’aile.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Lift is the force of the air on the wing; its reaction involves the same two bodies, the other way round: the force of the wing on the air, downwards. The force of the Earth is weight: it balances lift in level flight, but both act on the aeroplane, which is a matter for the first law. The rearward force of the air is drag. That of the tailplane answers the tail download, not the lift of the wing.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C02",
+      "concept_title": "La masse volumique de l’air",
+      "level": 2,
+      "question": "À pression constante, la température de l’air passe de 15 °C à 45 °C. Sa masse volumique :",
+      "question_en": "At constant pressure, the temperature of the air goes from 15 °C to 45 °C. Its density:",
+      "options": [
+        "augmente d’environ 200 %",
+        "diminue d’environ 67 %",
+        "diminue d’environ 9 %",
+        "augmente d’environ 10 %"
+      ],
+      "options_en": [
+        "increases by about 200 %",
+        "decreases by about 67 %",
+        "decreases by about 9 %",
+        "increases by about 10 %"
+      ],
+      "correct_answer": "diminue d’environ 9 %",
+      "explanation": "À pression constante, la masse volumique est inversement proportionnelle à la température en kelvins : 288 ÷ 318 = 0,906, soit une baisse de 9 %. Faire le rapport en degrés Celsius donne une baisse de 67 % ou une hausse de 200 %. Inverser le rapport des températures absolues conduit à une hausse de 10 %.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "At constant pressure, density is inversely proportional to the temperature in kelvins: 288 ÷ 318 = 0.906, a fall of 9 %. Taking the ratio in degrees Celsius gives a fall of 67 % or a rise of 200 %. Inverting the ratio of absolute temperatures leads to a rise of 10 %.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.06",
+        "081.01.01.01.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.06, 081.01.01.01.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1-(273+15)/(273+45))*100",
+        "value": 9,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C02",
+      "concept_title": "La masse volumique de l’air",
+      "level": 1,
+      "question": "On considère quatre changements de l’air, les autres propriétés restant constantes : 1. la température augmente ; 2. la pression augmente ; 3. la proportion de vapeur d’eau augmente ; 4. la température diminue. Lesquels réduisent la masse d’air contenue dans un mètre cube ?",
+      "question_en": "Consider four changes in the air, the other properties remaining constant: 1. temperature increases; 2. pressure increases; 3. the proportion of water vapour increases; 4. temperature decreases. Which of them reduce the mass of air contained in one cubic metre?",
+      "options": [
+        "2 et 4",
+        "1 et 2",
+        "3 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 4",
+        "1 and 2",
+        "3 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "L’air chauffé se dilate, et la vapeur d’eau remplace des molécules plus lourdes : les changements 1 et 3 réduisent la masse contenue dans un mètre cube, c’est-à-dire la masse volumique. Une hausse de pression ou une baisse de température resserre les molécules et l’augmente. L’idée courante d’un air humide « lourd » est fausse à même pression et même température.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Heated air expands, and water vapour replaces heavier molecules: changes 1 and 3 reduce the mass contained in one cubic metre, that is density. A rise in pressure or a fall in temperature brings the molecules closer together and increases it. The common idea that moist air is “heavy” is wrong at the same pressure and temperature.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.04",
+        "081.01.01.01.05",
+        "081.01.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.04, 081.01.01.01.05, 081.01.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C03",
+      "concept_title": "Pressions statique, dynamique et totale",
+      "level": 1,
+      "question": "Dans un écoulement, la pression statique est la pression qui s’exerce :",
+      "question_en": "In a flow, static pressure is the pressure that acts:",
+      "options": [
+        "dans le sens du mouvement, et que mesure un capteur entraîné avec l’air",
+        "dans toutes les directions, et que mesure un capteur entraîné avec l’air",
+        "dans le sens du mouvement, et que mesure un tube ouvert face à l’air",
+        "dans toutes les directions, et que mesure un tube ouvert face à l’air"
+      ],
+      "options_en": [
+        "in the direction of motion, and that a sensor carried along with the air measures",
+        "in all directions, and that a sensor carried along with the air measures",
+        "in the direction of motion, and that a tube open to the oncoming air measures",
+        "in all directions, and that a tube open to the oncoming air measures"
+      ],
+      "correct_answer": "dans toutes les directions, et que mesure un capteur entraîné avec l’air",
+      "explanation": "La pression statique vient de l’agitation des molécules : elle est la même dans toutes les directions, et un capteur qui se déplace avec l’air ne perçoit qu’elle. Un tube ouvert face à l’air arrête l’écoulement et mesure la pression totale, qui contient aussi la pression dynamique. Seule cette dernière est liée au mouvement.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Static pressure comes from the motion of the molecules: it is the same in all directions, and a sensor moving with the air feels nothing else. A tube open to the oncoming air stops the flow and measures total pressure, which also contains dynamic pressure. Only the latter is linked to the movement.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C03",
+      "concept_title": "Pressions statique, dynamique et totale",
+      "level": 3,
+      "question": "Un avion vole à une TAS de 100 m/s dans un air dont la pression statique est de 700 hPa et la masse volumique de 0,90 kg/m³. En négligeant la compressibilité, la pression totale captée par la sonde Pitot est proche de :",
+      "question_en": "An aeroplane is flying at a TAS of 100 m/s in air whose static pressure is 700 hPa and density 0.90 kg/m³. Neglecting compressibility, the total pressure picked up by the pitot tube is close to:",
+      "options": [
+        "655 hPa",
+        "790 hPa",
+        "745 hPa",
+        "761 hPa"
+      ],
+      "options_en": [
+        "655 hPa",
+        "790 hPa",
+        "745 hPa",
+        "761 hPa"
+      ],
+      "correct_answer": "745 hPa",
+      "explanation": "Pression dynamique : ½ × 0,90 × 100² = 4 500 Pa = 45 hPa ; pression totale : 700 + 45 = 745 hPa. Oublier le facteur ½ donne 790 hPa. Prendre la masse volumique du niveau de la mer, 1,225 kg/m³, conduit à 761 hPa. Retrancher la pression dynamique au lieu de l’ajouter mène à 655 hPa.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Dynamic pressure: ½ × 0.90 × 100² = 4,500 Pa = 45 hPa; total pressure: 700 + 45 = 745 hPa. Forgetting the factor ½ gives 790 hPa. Using the sea-level density, 1.225 kg/m³, leads to 761 hPa. Subtracting dynamic pressure instead of adding it gives 655 hPa.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.08",
+        "081.01.01.01.09",
+        "081.01.01.01.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.08, 081.01.01.01.09, 081.01.01.01.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "700+0.5*0.90*100**2/100",
+        "value": 745,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C03",
+      "concept_title": "Pressions statique, dynamique et totale",
+      "level": 2,
+      "question": "Un monomoteur léger vole en palier, moteur en puissance. En quel endroit la pression totale de l’air est-elle plus forte que dans l’écoulement libre, loin devant l’avion ?",
+      "question_en": "A light single-engine aeroplane is in level flight with power on. At which place is the total pressure of the air higher than in the free stream, far ahead of the aeroplane?",
+      "options": [
+        "Au col d’un venturi fixé sous le fuselage",
+        "Dans le souffle, juste derrière le disque de l’hélice",
+        "Dans la couche limite, au contact de l’extrados",
+        "Au point d’arrêt, sur le bord d’attaque de l’aile"
+      ],
+      "options_en": [
+        "At the throat of a venturi fixed under the fuselage",
+        "In the slipstream, just behind the propeller disc",
+        "In the boundary layer, in contact with the upper surface",
+        "At the stagnation point, on the wing leading edge"
+      ],
+      "correct_answer": "Dans le souffle, juste derrière le disque de l’hélice",
+      "explanation": "L’hélice fournit de l’énergie à l’air : la pression totale de son souffle dépasse celle de l’écoulement libre, et Bernoulli ne relie pas les deux. Au point d’arrêt, c’est la pression statique qui augmente, jusqu’à égaler une pression totale inchangée. Au col du venturi, vitesse et pression s’échangent sans perte. Dans la couche limite, le frottement fait perdre de la pression totale.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "The propeller supplies energy to the air: the total pressure of its slipstream exceeds that of the free stream, and Bernoulli does not link the two. At the stagnation point it is static pressure that rises, until it equals an unchanged total pressure. At the venturi throat, speed and pressure are exchanged without loss. In the boundary layer, friction causes a loss of total pressure.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.12",
+        "081.01.01.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.12, 081.01.01.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "concept_title": "Écoulement, tube de courant et venturi",
+      "level": 3,
+      "question": "De l’air de masse volumique constante, 1,225 kg/m³, entre dans un venturi à 50 m/s par une section de 0,30 m². La section du col est de 0,20 m². Sans frottement, la pression statique au col est inférieure à celle de l’entrée d’environ :",
+      "question_en": "Air of constant density, 1.225 kg/m³, enters a venturi at 50 m/s through a section of 0.30 m². The throat section is 0.20 m². Without friction, the static pressure at the throat is lower than at the inlet by about:",
+      "options": [
+        "850 Pa",
+        "1 530 Pa",
+        "380 Pa",
+        "1 910 Pa"
+      ],
+      "options_en": [
+        "850 Pa",
+        "1,530 Pa",
+        "380 Pa",
+        "1,910 Pa"
+      ],
+      "correct_answer": "1 910 Pa",
+      "explanation": "Continuité : V au col = 50 × 0,30 ÷ 0,20 = 75 m/s. Bernoulli : ½ × 1,225 × (75² − 50²) = 1 914 Pa. Élever au carré la différence des vitesses donne 380 Pa. Inverser le rapport des sections (33 m/s au col) mène à un écart de 850 Pa. Se contenter de la pression dynamique à l’entrée donne 1 530 Pa.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Continuity: V at the throat = 50 × 0.30 ÷ 0.20 = 75 m/s. Bernoulli: ½ × 1.225 × (75² − 50²) = 1,914 Pa. Squaring the difference between the speeds gives 380 Pa. Inverting the ratio of the sections (33 m/s at the throat) leads to a difference of 850 Pa. Settling for the dynamic pressure at the inlet gives 1,530 Pa.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.13",
+        "081.01.01.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.13, 081.01.01.01.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.5*1.225*((50*0.30/0.20)**2-50**2)",
+        "value": 1910,
+        "tol": 20
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "concept_title": "Écoulement, tube de courant et venturi",
+      "level": 2,
+      "question": "De l’air s’écoule à basse vitesse, sans frottement, dans un tube de courant qui se resserre. Par rapport à l’entrée, dans la section la plus étroite :",
+      "question_en": "Air flows at low speed, without friction, through a stream tube that narrows. Compared with the inlet, in the narrowest section:",
+      "options": [
+        "le débit massique est plus grand et la pression statique plus basse",
+        "le débit massique est le même et la pression statique plus haute",
+        "le débit massique est plus grand et la pression statique plus haute",
+        "le débit massique est le même et la pression statique plus basse"
+      ],
+      "options_en": [
+        "the mass flow is greater and the static pressure lower",
+        "the mass flow is the same and the static pressure higher",
+        "the mass flow is greater and the static pressure higher",
+        "the mass flow is the same and the static pressure lower"
+      ],
+      "correct_answer": "le débit massique est le même et la pression statique plus basse",
+      "explanation": "Aucun air ne traverse la paroi d’un tube de courant : la masse qui passe par seconde est la même partout. Section plus petite, donc vitesse plus grande ; la pression totale étant conservée, la pression statique baisse. Croire que la pression monte parce que l’air est « serré » est l’erreur classique ; confondre vitesse et débit conduit à un débit plus grand.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "No air crosses the wall of a stream tube: the mass passing per second is the same everywhere. A smaller section means a higher velocity; as total pressure is conserved, static pressure falls. Believing that pressure rises because the air is “squeezed” is the classic mistake; confusing velocity with flow rate leads to a greater mass flow.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.16",
+        "081.01.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.16, 081.01.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "concept_title": "Écoulement, tube de courant et venturi",
+      "level": 1,
+      "question": "Dans un écoulement permanent (steady), les particules d’air :",
+      "question_en": "In a steady flow, the air particles:",
+      "options": [
+        "suivent les lignes de courant, dont le tracé est fixe dans le temps",
+        "traversent les lignes de courant, dont le tracé est fixe dans le temps",
+        "suivent les lignes de courant, dont le tracé change à chaque instant",
+        "traversent les lignes de courant, dont le tracé change à chaque instant"
+      ],
+      "options_en": [
+        "follow the streamlines, whose pattern is fixed in time",
+        "cross the streamlines, whose pattern is fixed in time",
+        "follow the streamlines, whose pattern changes at every instant",
+        "cross the streamlines, whose pattern changes at every instant"
+      ],
+      "correct_answer": "suivent les lignes de courant, dont le tracé est fixe dans le temps",
+      "explanation": "La vitesse est partout tangente aux lignes de courant : aucune particule ne les traverse. Permanent veut dire que rien ne change avec le temps en un point fixe ; le tracé des lignes est donc figé et se confond avec les trajectoires. Un tracé qui change à chaque instant est le signe d’un écoulement non permanent, comme celui d’une aile qui décroche.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "Velocity is everywhere tangent to the streamlines: no particle crosses them. Steady means that nothing changes with time at a fixed point; the pattern of the lines is therefore frozen and coincides with the particle paths. A pattern that changes at every instant is the sign of an unsteady flow, such as that of a stalling wing.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.02.01",
+        "081.01.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.02.01, 081.01.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "concept_title": "Écoulement, tube de courant et venturi",
+      "level": 1,
+      "question": "Par rapport à l’écoulement bidimensionnel autour d’un profil, l’écoulement tridimensionnel autour d’une aile réelle présente en plus :",
+      "question_en": "Compared with the two-dimensional flow around an aerofoil section, the three-dimensional flow around a real wing also has:",
+      "options": [
+        "une différence de pression entre intrados et extrados",
+        "une variation de vitesse du bord d’attaque au bord de fuite",
+        "une composante de vitesse parallèle à l’envergure",
+        "une composante de vitesse perpendiculaire à la corde"
+      ],
+      "options_en": [
+        "a pressure difference between lower and upper surfaces",
+        "a variation of velocity from leading edge to trailing edge",
+        "a velocity component parallel to the span",
+        "a velocity component perpendicular to the chord"
+      ],
+      "correct_answer": "une composante de vitesse parallèle à l’envergure",
+      "explanation": "La troisième dimension est celle de l’envergure : l’air se déplace aussi vers l’extrémité ou vers l’emplanture. Les mouvements vers le haut et vers le bas, la variation de vitesse le long de la corde et la différence de pression entre les deux faces existent déjà dans l’écoulement plan autour d’un profil.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "The third dimension is that of the span: the air also moves towards the tip or towards the root. Upward and downward movements, the variation of velocity along the chord and the pressure difference between the two surfaces already exist in the plane flow around an aerofoil section.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C05",
+      "concept_title": "De la sonde Pitot à la vitesse vraie",
+      "level": 3,
+      "question": "Un avion vole à une EAS de 250 kt à une altitude où la masse volumique est de 36 % de celle du niveau de la mer en atmosphère type. Sa TAS est proche de :",
+      "question_en": "An aeroplane is flying at an EAS of 250 kt at an altitude where density is 36 % of that at sea level in the standard atmosphere. Its TAS is close to:",
+      "options": [
+        "417 kt",
+        "150 kt",
+        "340 kt",
+        "694 kt"
+      ],
+      "options_en": [
+        "417 kt",
+        "150 kt",
+        "340 kt",
+        "694 kt"
+      ],
+      "correct_answer": "417 kt",
+      "explanation": "TAS = EAS ÷ √(ρ ÷ ρ0) = 250 ÷ √0,36 = 250 ÷ 0,60 = 417 kt. Oublier la racine donne 694 kt. Multiplier par 0,60 au lieu de diviser donne 150 kt, une TAS inférieure à l’EAS, impossible dans un air moins dense. Ajouter 36 % à l’EAS conduit à 340 kt.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "TAS = EAS ÷ √(ρ ÷ ρ0) = 250 ÷ √0.36 = 250 ÷ 0.60 = 417 kt. Forgetting the square root gives 694 kt. Multiplying by 0.60 instead of dividing gives 150 kt, a TAS lower than the EAS, which is impossible in less dense air. Adding 36 % to the EAS leads to 340 kt.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "250/sqrt(0.36)",
+        "value": 417,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C05",
+      "concept_title": "De la sonde Pitot à la vitesse vraie",
+      "level": 2,
+      "question": "Un avion monte à IAS constante, à basse vitesse, erreurs et compressibilité négligées. Pendant la montée :",
+      "question_en": "An aeroplane climbs at constant IAS, at low speed, errors and compressibility neglected. During the climb:",
+      "options": [
+        "la pression dynamique reste constante et la TAS augmente",
+        "la pression dynamique diminue et la TAS augmente",
+        "la pression dynamique diminue et la TAS reste constante",
+        "la pression dynamique et la TAS restent toutes deux constantes"
+      ],
+      "options_en": [
+        "dynamic pressure stays constant and TAS increases",
+        "dynamic pressure decreases and TAS increases",
+        "dynamic pressure decreases and TAS stays constant",
+        "dynamic pressure and TAS both stay constant"
+      ],
+      "correct_answer": "la pression dynamique reste constante et la TAS augmente",
+      "explanation": "L’anémomètre mesure la différence entre pression totale et pression statique : une IAS constante signifie une pression dynamique constante. Comme q = ½ρV² et que ρ diminue en montée, la vitesse vraie doit augmenter. Une pression dynamique qui diminue à TAS constante décrit une montée à TAS constante, où l’IAS baisse.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "The airspeed indicator measures the difference between total and static pressure: a constant IAS means a constant dynamic pressure. As q = ½ρV² and ρ falls in the climb, true airspeed must increase. A dynamic pressure that falls at constant TAS describes a climb at constant TAS, in which IAS falls.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.10",
+        "081.01.01.01.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.10, 081.01.01.01.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C05",
+      "concept_title": "De la sonde Pitot à la vitesse vraie",
+      "level": 1,
+      "question": "Quelle correction fait passer de la vitesse conventionnelle (CAS) à l’équivalent de vitesse (EAS) ?",
+      "question_en": "Which correction leads from calibrated airspeed (CAS) to equivalent airspeed (EAS)?",
+      "options": [
+        "Le vent à l’altitude de vol",
+        "La masse volumique à l’altitude de vol",
+        "L’erreur de position des prises statiques",
+        "La compressibilité de l’air"
+      ],
+      "options_en": [
+        "The wind at the flight altitude",
+        "The density at the flight altitude",
+        "The position error of the static ports",
+        "The compressibility of the air"
+      ],
+      "correct_answer": "La compressibilité de l’air",
+      "explanation": "À grande vitesse, l’air se comprime devant la sonde et la pression captée dépasse ½ρV² : la correction de compressibilité donne l’EAS, au plus égale à la CAS. L’erreur de position se corrige avant, de l’IAS à la CAS. La masse volumique intervient après, de l’EAS à la TAS. Le vent sépare la TAS de la vitesse sol.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "At high speed the air is compressed ahead of the probe and the pressure sensed exceeds ½ρV²: the compressibility correction gives EAS, at most equal to CAS. Position error is corrected earlier, from IAS to CAS. Density comes in later, from EAS to TAS. Wind separates TAS from ground speed.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.17",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_101_C04",
+      "concept_title": "Écoulement, tube de courant et venturi",
+      "level": 3,
+      "question": "Dans un écoulement permanent, l’air suit un tube de courant. Entre deux sections, l’aire est multipliée par 0,80 et la masse volumique par 0,90. La vitesse est multipliée par environ :",
+      "question_en": "In a steady flow, air follows a stream tube. Between two sections, the area is multiplied by 0.80 and the density by 0.90. The velocity is multiplied by about:",
+      "options": [
+        "1,39",
+        "1,13",
+        "0,72",
+        "1,25"
+      ],
+      "options_en": [
+        "1.39",
+        "1.13",
+        "0.72",
+        "1.25"
+      ],
+      "correct_answer": "1,39",
+      "explanation": "La masse qui passe par seconde est la même : ρ × A × V est constant. V est donc multipliée par 1 ÷ (0,90 × 0,80) = 1,39. Ignorer la variation de masse volumique donne 1 ÷ 0,80 = 1,25. Croire que la vitesse baisse avec la masse volumique donne 0,90 ÷ 0,80 = 1,13. Multiplier par les deux facteurs au lieu de diviser donne 0,72.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "The mass passing per second is the same: ρ × A × V is constant. V is therefore multiplied by 1 ÷ (0.90 × 0.80) = 1.39. Ignoring the change in density gives 1 ÷ 0.80 = 1.25. Believing that velocity falls with density gives 0.90 ÷ 0.80 = 1.13. Multiplying by the two factors instead of dividing gives 0.72.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1/(0.8*0.9)",
+        "value": 1.39,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_081_101_C05",
+      "concept_title": "De la sonde Pitot à la vitesse vraie",
+      "level": 1,
+      "question": "Comment l’anémomètre élabore-t-il la vitesse indiquée (IAS) ?",
+      "question_en": "How does the airspeed indicator produce indicated airspeed (IAS)?",
+      "options": [
+        "Pression totale seule, à la masse volumique de l’altitude de vol",
+        "Pression totale moins pression statique, à la masse volumique type du niveau de la mer",
+        "Pression totale moins pression statique, à la masse volumique de l’altitude de vol",
+        "Pression dynamique moins pression statique, à la température extérieure mesurée"
+      ],
+      "options_en": [
+        "Total pressure alone, at the density of the flight altitude",
+        "Total pressure minus static pressure, at the standard sea-level density",
+        "Total pressure minus static pressure, at the density of the flight altitude",
+        "Dynamic pressure minus static pressure, at the measured outside temperature"
+      ],
+      "correct_answer": "Pression totale moins pression statique, à la masse volumique type du niveau de la mer",
+      "explanation": "La sonde Pitot capte la pression totale, les prises statiques la pression statique ; leur différence est la pression dynamique, que le cadran convertit en nœuds avec 1,225 kg/m³. L’instrument ne connaît pas la masse volumique réelle : en tenir compte donnerait la TAS. La pression totale seule varierait aussi avec l’altitude. Retrancher la pression statique à la pression dynamique la compterait une fois de trop.\n\n![Coupe d’un venturi avec ses lignes de courant et, sous chaque section, la répartition entre pression statique et pression dynamique.](/illustrations/pro-081-101.svg)",
+      "explanation_en": "The pitot tube picks up total pressure, the static ports static pressure; their difference is dynamic pressure, which the dial converts into knots with 1.225 kg/m³. The instrument does not know the actual density: taking it into account would give TAS. Total pressure alone would also vary with altitude. Subtracting static pressure from dynamic pressure would remove it once too often.\n\n![Section of a venturi with its streamlines and, below each section, the split between static and dynamic pressure.](/illustrations/en/pro-081-101.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.01.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.01.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ]
+}

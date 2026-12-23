@@ -1,0 +1,866 @@
+{
+  "metadata": {
+    "module_id": "LAPL_AC_009",
+    "program": "LAPL",
+    "subject": "Aircraft General",
+    "chapter_title": "Électricité : bases, batterie, alternateur et protections",
+    "chapter_title_en": "Electricity: basics, battery, alternator and protection",
+    "learning_objective": "Calculer un courant, une puissance ou une autonomie de batterie, et expliquer le rôle de l’alternateur, du régulateur, du relais, des protections et de la mise à la terre.",
+    "learning_objective_en": "Calculate a current, a power or a battery endurance, and explain the role of the alternator, the regulator, the relay, the protective devices and earthing.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "aircraft_general"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      },
+      {
+        "title": "FAA — Aeronautical Information Manual (notions générales)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-ac-009.svg",
+      "alt": "Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.",
+      "alt_en": "Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.",
+      "title": "Qui alimente la barre bus ?",
+      "title_en": "What feeds the bus bar?",
+      "subtitle": "L’aiguille dit dans quel sens circule le courant de la batterie.",
+      "subtitle_en": "The needle tells which way the battery current flows."
+    },
+    "exam_subject": "aircraft_general",
+    "coverage_status": "partial",
+    "teaching_order": 8,
+    "derived_from": "PPL_AC_009",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_AC_009_C01",
+      "title": "Tension, courant, puissance : les calculs utiles",
+      "title_en": "Voltage, current, power: the useful calculations",
+      "content": "![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)\n\nChaque interrupteur actionné ajoute un courant. Savoir l’estimer dit combien de temps la batterie tiendra, et pourquoi un câble trop mince chauffe.\n\n### Quatre grandeurs\n\n| Grandeur | Unité | Image : l’eau dans un tuyau |\n|---|---|---|\n| **Tension** U | volt (V) | la pression qui pousse |\n| **Intensité** I, ou courant | ampère (A) | le débit |\n| **Résistance** R | ohm (Ω) | l’étroitesse du tuyau |\n| **Puissance** P | watt (W) | l’énergie fournie chaque seconde |\n\n- **Loi d’Ohm** : U = R × I.\n- Puissance : P = U × I.\n- Énergie : puissance × durée. 140 W pendant 30 min font 70 Wh.\n\nExemple : un phare de 70 W sous 14 V demande I = 70/14 = 5 A, et sa résistance vaut R = 14/5 = 2,8 Ω. Sous 28 V, un phare de même puissance ne demande que 70/28 = 2,5 A. Une tension double divise le courant par 2, ce qui permet des câbles plus fins.\n\n### Le câble aussi résiste\nLe cuivre d’un fil laisse passer le courant : c’est un **conducteur**. Le plastique qui l’entoure l’arrête : c’est un **isolant**.\n\nUn fil long et mince résiste plus qu’un fil court et épais. Le courant y perd de la tension et le chauffe ; un fil chaud résiste encore un peu plus. Le démarreur, qui demande souvent plus de 100 A, est donc relié à la batterie par un câble court et gros.\n\n### Série et parallèle\n- **En série**, les appareils se suivent sur un seul trajet : le même courant les traverse et les résistances s’additionnent. Si l’un casse, tout s’arrête.\n- **En parallèle**, chacun est relié directement à la source : il reçoit toute la tension et les courants s’additionnent. Si l’un casse, les autres continuent. Les équipements de bord sont montés ainsi.\n\nExemple sous 28 V, avec deux lampes de 28 Ω. En parallèle : 28/28 = 1 A chacune, 2 A au total. En série : 28/(28 + 28) = 0,5 A.\n\nUn **ampèremètre** se monte en série, car le courant doit le traverser ; un **voltmètre** se monte en parallèle, car il compare deux points du circuit.\n\n**À retenir**\n- U = R × I ; P = U × I.\n- Même puissance sous une tension double : courant divisé par 2.\n- Parallèle : même tension, courants additionnés, pannes indépendantes.",
+      "content_en": "![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)\n\nEach switch turned on adds a current. Being able to estimate it tells how long the battery will last, and why a cable that is too thin heats up.\n\n### Four quantities\n\n| Quantity | Unit | Picture: water in a pipe |\n|---|---|---|\n| **Voltage** U | volt (V) | the pressure that pushes |\n| **Current** I | ampere (A) | the flow rate |\n| **Resistance** R | ohm (Ω) | the narrowness of the pipe |\n| **Power** P | watt (W) | the energy supplied each second |\n\n- **Ohm’s law**: U = R × I.\n- Power: P = U × I.\n- Energy: power × time. 140 W for 30 min makes 70 Wh.\n\nExample: a 70 W landing light on 14 V draws I = 70/14 = 5 A, and its resistance is R = 14/5 = 2.8 Ω. On 28 V, a light of the same power draws only 70/28 = 2.5 A. Doubling the voltage divides the current by 2, which allows thinner cables.\n\n### The cable resists too\nThe copper of a wire lets the current through: it is a **conductor**. The plastic around it stops the current: it is an **insulator**.\n\nA long, thin wire resists more than a short, thick one. The current loses voltage in it and heats it; a hot wire resists a little more still. The starter, which often draws more than 100 A, is therefore connected to the battery by a short, thick cable.\n\n### Series and parallel\n- **In series**, the devices follow one another on a single path: the same current passes through them and the resistances add up. If one fails, everything stops.\n- **In parallel**, each one is connected directly to the source: it receives the full voltage and the currents add up. If one fails, the others carry on. Aircraft equipment is connected in this way.\n\nExample on 28 V, with two lamps of 28 Ω. In parallel: 28/28 = 1 A each, 2 A in total. In series: 28/(28 + 28) = 0.5 A.\n\nAn **ammeter** is connected in series, because the current must pass through it; a **voltmeter** is connected in parallel, because it compares two points of the circuit.\n\n**Key points**\n- U = R × I; P = U × I.\n- Same power on double the voltage: current divided by 2.\n- Parallel: same voltage, currents added, independent failures.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.08"
+      ],
+      "learning_objective": "Tension, courant, puissance : les calculs utiles",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C02",
+      "title": "Courant alternatif, aimants et relais",
+      "title_en": "Alternating current, magnets and relays",
+      "content": "L’alternateur, la magnéto et le relais du démarreur reposent sur le même lien : un courant crée un champ magnétique, et un champ qui varie crée une tension.\n\n### Continu ou alternatif\nLe **courant continu** (DC) garde le même sens : c’est celui de la batterie. Le **courant alternatif** (AC) change de sens deux fois par cycle.\n- **Fréquence** : nombre de cycles par seconde, en hertz (Hz).\n- **Amplitude** : valeur maximale atteinte, ou crête.\n- **Valeur efficace** : tension continue qui produirait le même échauffement. La crête vaut environ 1,4 fois la valeur efficace.\n- **Phase** : décalage dans le temps entre deux courants alternatifs.\n\nExemple : une prise de maison donne 230 V efficaces à 50 Hz. La tension monte donc jusqu’à 230 × 1,4 ≈ 320 V, avec 50 cycles par seconde.\n\nLe continu se stocke dans une batterie ; l’alternatif change facilement de tension, avec un **transformateur**. Un **onduleur** (inverter) fabrique de l’alternatif à partir du continu.\n\n### Courant et magnétisme\n- Un courant dans une bobine en fait un aimant : c’est l’**électro-aimant**. Plus le courant est fort, plus il attire.\n- Un champ magnétique qui varie devant une bobine y crée une tension : c’est l’**induction**. L’alternateur fait tourner un aimant devant des bobines.\n\n### Le relais\nUn **relais** est un interrupteur commandé par un électro-aimant. Un faible courant passe par la clé de contact et la bobine du relais. La bobine attire un gros contact, qui laisse passer le courant du démarreur. Ce courant fort ne traverse ni la clé ni le tableau de bord.\n\nLe relais s’entend : il fait un déclic en se fermant. Cela aide à trouver la panne quand le démarreur ne tourne pas.\n- Aucun déclic, voyants éteints : la batterie est vide ou coupée.\n- Aucun déclic, voyants normaux : la clé, le relais ou leur circuit est en cause.\n- Un déclic, et les voyants faiblissent : le relais s’est fermé, mais la batterie, trop faible, s’effondre sous l’effort.\n\n**À retenir**\n- Hertz : cycles par seconde. Valeur efficace : même échauffement qu’en continu.\n- Relais : un petit courant en commande un grand.\n- Déclic et voyants qui faiblissent : batterie faible.",
+      "content_en": "The alternator, the magneto and the starter relay all rest on the same link: a current creates a magnetic field, and a changing field creates a voltage.\n\n### Direct or alternating\n**Direct current** (DC) keeps the same direction: it is that of the battery. **Alternating current** (AC) changes direction twice per cycle.\n- **Frequency**: number of cycles per second, in hertz (Hz).\n- **Amplitude**: maximum value reached, or peak.\n- **RMS value**: DC voltage that would produce the same heating. The peak is about 1.4 times the RMS value.\n- **Phase**: shift in time between two alternating currents.\n\nExample: a household socket gives 230 V RMS at 50 Hz. The voltage therefore rises to 230 × 1.4 ≈ 320 V, with 50 cycles per second.\n\nDC can be stored in a battery; AC easily changes voltage, with a **transformer**. An **inverter** makes AC from DC.\n\n### Current and magnetism\n- A current in a coil turns it into a magnet: this is the **electromagnet**. The stronger the current, the stronger the pull.\n- A magnetic field that changes in front of a coil creates a voltage in it: this is **induction**. The alternator spins a magnet in front of coils.\n\n### The relay\nA **relay** is a switch operated by an electromagnet. A small current passes through the ignition switch and the relay coil. The coil attracts a large contact, which lets the starter current through. This strong current passes through neither the switch nor the instrument panel.\n\nThe relay can be heard: it clicks as it closes. This helps to find the fault when the starter does not turn.\n- No click, lights off: the battery is flat or disconnected.\n- No click, lights normal: the switch, the relay or their circuit is to blame.\n- A click, and the lights dim: the relay has closed, but the battery is too weak and collapses under the load.\n\n**Key points**\n- Hertz: cycles per second. RMS value: same heating as DC.\n- Relay: a small current controls a large one.\n- Click and dimming lights: weak battery.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.08"
+      ],
+      "learning_objective": "Courant alternatif, aimants et relais",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "title": "Les batteries",
+      "title_en": "Batteries",
+      "content": "Moteur arrêté ou alternateur en panne, tout dépend de la batterie. Sa capacité réelle est souvent plus faible que celle inscrite dessus.\n\n### La batterie au plomb\nChaque **élément** fournit environ 2 V : 6 éléments en série donnent 12 V, 12 éléments donnent 24 V. Les plaques baignent dans un **électrolyte**, de l’acide sulfurique dilué.\n\nLa **capacité** se compte en ampères-heures (Ah) : courant × durée. Une batterie de 24 Ah fournit en théorie 12 A pendant 2 h.\n\n| Deux batteries de 12 V, 24 Ah | Tension | Capacité |\n|---|---|---|\n| en série | 24 V | 24 Ah |\n| en parallèle | 12 V | 48 Ah |\n\n### Ce qui l’affaiblit\n- **Froid** : les réactions chimiques ralentissent et le courant disponible baisse, au moment où l’huile épaissie en demande plus au démarreur.\n- **Gel** : quand la batterie se décharge, l’acide se dilue. Très déchargée, elle peut geler vers −10 °C ; bien chargée, elle résiste à un froid bien plus vif.\n- **Sulfatation** : si elle reste déchargée, des cristaux durs couvrent ses plaques et la capacité est perdue.\n- **Gaz** : en fin de charge, elle dégage de l’hydrogène, explosif. Son compartiment est ventilé.\n\n### Nickel-cadmium et lithium\nLa batterie nickel-cadmium fournit un courant fort ; la batterie au lithium est légère. Elles craignent l’**emballement thermique** : la chaleur fait monter le courant de charge, qui produit encore plus de chaleur, parfois jusqu’au feu. On surveille leur température et on arrête la charge si elle monte trop.\n\n### Autonomie sans alternateur\nDurée = capacité disponible/courant demandé.\n\nExemple : batterie de 20 Ah chargée à 80 %, soit 16 Ah. Le pilote met 15 min à délester, sous 16 A : il dépense 4 Ah. Il reste 12 Ah, soit 12/8 = 1,5 h sous 8 A. Total : 1 h 45. En délestant aussitôt, il aurait eu 16/8 = 2 h. Ces durées sont théoriques : l’âge et le froid les réduisent, et en vol on ne compte pas sur plus de 30 min.\n\n### Groupe de parc\nIl alimente l’avion au sol et aide au démarrage. Sa tension et sa polarité doivent être celles marquées près de la prise.\n\n### Recharger au sol\nUn **chargeur** prévu pour ce type de batterie applique une tension un peu plus forte que la sienne, avec un courant limité. On l’éteint avant de le brancher ou de le débrancher, car une étincelle enflammerait l’hydrogène. Le local est aéré, sans flamme.\n\n**À retenir**\n- Série : les tensions s’ajoutent. Parallèle : les capacités s’ajoutent.\n- Froid et décharge : moins de courant, risque de gel.\n- Charge : hydrogène explosif, donc local aéré et aucune flamme.\n- Autonomie : capacité disponible divisée par le courant.",
+      "content_en": "With the engine stopped or the alternator failed, everything depends on the battery. Its real capacity is often lower than the one marked on it.\n\n### The lead-acid battery\nEach **cell** supplies about 2 V: 6 cells in series give 12 V, 12 cells give 24 V. The plates sit in an **electrolyte**, dilute sulphuric acid.\n\n**Capacity** is measured in ampere-hours (Ah): current × time. A 24 Ah battery supplies in theory 12 A for 2 h.\n\n| Two batteries of 12 V, 24 Ah | Voltage | Capacity |\n|---|---|---|\n| in series | 24 V | 24 Ah |\n| in parallel | 12 V | 48 Ah |\n\n### What weakens it\n- **Cold**: the chemical reactions slow down and the available current drops, just when the thickened oil demands more from the starter.\n- **Freezing**: as the battery discharges, the acid becomes diluted. Deeply discharged, it may freeze at around −10 °C; well charged, it withstands far more severe cold.\n- **Sulphation**: if it is left discharged, hard crystals cover its plates and capacity is lost.\n- **Gas**: at the end of charging, it gives off hydrogen, which is explosive. Its compartment is ventilated.\n\n### Nickel-cadmium and lithium\nThe nickel-cadmium battery supplies a strong current; the lithium battery is light. They are prone to **thermal runaway**: heat raises the charging current, which produces even more heat, sometimes up to a fire. Their temperature is monitored and charging is stopped if it rises too high.\n\n### Endurance without an alternator\nTime = available capacity/current drawn.\n\nExample: 20 Ah battery charged to 80%, that is 16 Ah. The pilot takes 15 min to shed loads, at 16 A: this uses 4 Ah. There remain 12 Ah, or 12/8 = 1.5 h at 8 A. Total: 1 h 45. By shedding at once, the pilot would have had 16/8 = 2 h. These times are theoretical: age and cold reduce them, and in flight no more than 30 min is relied upon.\n\n### Ground power unit\nIt supplies the aeroplane on the ground and helps with starting. Its voltage and polarity must be those marked near the socket.\n\n### Charging on the ground\nA **charger** designed for this type of battery applies a voltage slightly higher than its own, with a limited current. It is switched off before being connected or disconnected, because a spark would ignite the hydrogen. The place is ventilated, with no flame.\n\n**Key points**\n- Series: the voltages add up. Parallel: the capacities add up.\n- Cold and discharge: less current, risk of freezing.\n- Charging: explosive hydrogen, hence a ventilated place and no flame.\n- Endurance: available capacity divided by the current.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.09"
+      ],
+      "learning_objective": "Les batteries",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C04",
+      "title": "Produire, distribuer, protéger",
+      "title_en": "Producing, distributing, protecting",
+      "content": "Le même zéro à l’aiguille est normal sur un instrument et signale une panne sur un autre. Il faut donc savoir ce que chacun mesure.\n\n### L’alternateur\nUn électro-aimant tourne devant des bobines fixes et y crée un courant alternatif. Des diodes, le **redresseur**, le changent en courant continu.\n- Le courant de cet électro-aimant s’appelle l’**excitation**. Il vient du réseau, donc de la batterie au départ. Si la batterie est totalement vide, il n’y a pas d’aimant : l’alternateur tourne sans rien fournir.\n- Le **régulateur** ajuste l’excitation pour garder environ 14 V (batterie de 12 V) à tous les régimes. S’il se dérègle, la tension peut monter : une protection contre la **surtension** coupe alors l’excitation.\n\nLa **dynamo**, plus ancienne, garde un faible aimant et s’amorce seule, mais elle fournit peu au ralenti. L’alternateur débite déjà à bas régime.\n\n### Deux instruments à ne pas confondre\n\n| | Ampèremètre à zéro central | Loadmeter |\n|---|---|---|\n| Ce qu’il mesure | le courant qui entre dans la batterie ou en sort | le courant fourni par l’alternateur |\n| Croisière normale | près de zéro | la consommation du réseau |\n| Alternateur en panne | décharge | zéro |\n\n### Barre bus et masse\nLa **barre bus** alimente les circuits, montés en parallèle. Certains avions ont une barre réservée aux équipements essentiels. Le courant revient par la structure métallique : c’est la **masse commune**, qui évite un fil de retour par appareil.\n\n### Fusible et disjoncteur\nDeux défauts s’opposent :\n- **Court-circuit** : le courant rejoint la masse sans passer par l’appareil. Il ne rencontre presque aucune résistance : il devient énorme, et le câble peut prendre feu.\n- **Circuit ouvert** : un fil est coupé. Rien ne passe : l’appareil s’arrête, et rien ne chauffe.\n\nContre le premier, deux protections :\n- **Fusible** : un fil fond quand le courant est trop fort ; on le remplace.\n- **Disjoncteur** : un contact s’ouvre ; on peut le réenclencher.\n\nTous deux protègent le **câble**. Leur calibre est le courant que ce câble supporte sans surchauffer. Exemple : un câble prévu pour 10 A est protégé par un fusible de 10 A. Avec un fusible de 20 A, un défaut de 18 A échaufferait le câble sans fondre le fusible. Un fusible plus gros n’envoie pas plus de courant à l’appareil : celui-ci prend ce dont il a besoin.\n\n**À retenir**\n- Pas d’excitation, pas de courant.\n- Loadmeter à zéro : alternateur en panne.\n- Le calibre protège le câble : on ne l’augmente pas.",
+      "content_en": "The same zero reading is normal on one instrument and signals a failure on another. It is therefore necessary to know what each one measures.\n\n### The alternator\nAn electromagnet spins in front of fixed coils and creates an alternating current in them. Diodes, the **rectifier**, turn it into direct current.\n- The current of this electromagnet is called **excitation**. It comes from the system, so from the battery to begin with. If the battery is completely flat, there is no magnet: the alternator turns without supplying anything.\n- The **regulator** adjusts the excitation to keep about 14 V (12 V battery) at every engine speed. If it goes wrong, the voltage may rise: an **overvoltage** protection then cuts off the excitation.\n\nThe older **dynamo** (DC generator) keeps a weak magnet and starts generating by itself, but supplies little at idle. The alternator already delivers at low engine speed.\n\n### Two instruments not to be confused\n\n| | Centre-zero ammeter | Loadmeter |\n|---|---|---|\n| What it measures | the current entering or leaving the battery | the current supplied by the alternator |\n| Normal cruise | near zero | the consumption of the system |\n| Alternator failed | discharge | zero |\n\n### Bus bar and earth\nThe **bus bar** feeds the circuits, connected in parallel. Some aeroplanes have a bar reserved for essential equipment. The current returns through the metal structure: this is the **common earth**, which saves one return wire per device.\n\n### Fuse and circuit breaker\nTwo opposite faults:\n- **Short circuit**: the current reaches the earth without passing through the device. It meets almost no resistance: it becomes enormous, and the cable may catch fire.\n- **Open circuit**: a wire is broken. Nothing flows: the device stops, and nothing heats up.\n\nAgainst the first one, two protections:\n- **Fuse**: a wire melts when the current is too strong; it is replaced.\n- **Circuit breaker**: a contact opens; it can be reset.\n\nBoth protect the **cable**. Their rating is the current that this cable can carry without overheating. Example: a cable designed for 10 A is protected by a 10 A fuse. With a 20 A fuse, a fault of 18 A would heat the cable without melting the fuse. A larger fuse does not send more current to the device: the device takes what it needs.\n\n**Key points**\n- No excitation, no current.\n- Loadmeter at zero: alternator failed.\n- The rating protects the cable: it is not increased.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.10"
+      ],
+      "learning_objective": "Produire, distribuer, protéger",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C05",
+      "title": "Électricité statique et foudre",
+      "title_en": "Static electricity and lightning",
+      "content": "Une étincelle invisible suffit à enflammer des vapeurs d’essence : l’ordre des gestes au plein n’est pas une manie.\n\n### La charge statique en vol\nLe frottement de l’air, de la pluie ou de la neige charge la cellule.\n- Des **tresses de métallisation** relient les pièces mobiles à la structure : tout reste au même potentiel et aucune étincelle ne saute d’une pièce à l’autre.\n- Les **déperditeurs**, petites mèches au bord de fuite des ailes et de l’empennage, évacuent la charge peu à peu. Sans eux, elle part en étincelles, qui brouillent la radio. Ce ne sont pas des paratonnerres.\n- L’allumage et l’alternateur parasitent aussi la radio. Leurs câbles sont donc **blindés** : une gaine métallique, reliée à la masse, les entoure.\n\n### Faire le plein\nL’essence se charge aussi en coulant dans le tuyau. Un câble met l’avion et le matériel de remplissage au même potentiel que le sol : c’est la **mise à la terre**.\n- Moteur arrêté, contact coupé.\n- Brancher le câble, puis ouvrir le bouchon.\n- Garder le pistolet en contact avec l’orifice de remplissage.\n- Refermer le bouchon, puis débrancher le câble.\n\nPourquoi cet ordre ? Brancher ou débrancher le câble peut faire une étincelle. Bouchon fermé, elle se produit loin des vapeurs.\n\n### La foudre\nElle entre en général par une extrémité de l’avion et sort par une autre. Une cellule en métal conduit le courant à l’extérieur de la cabine. Une cellule en composite conduit mal : elle a besoin d’un grillage métallique dans sa surface, que certains avions légers n’ont pas.\n\nAprès un foudroiement, même sans dégât visible, le compas peut être aimanté et faux, la radio muette et de petites brûlures cachées. L’avion est inspecté avant le vol suivant. La vraie protection reste de se tenir loin des orages.\n\n**À retenir**\n- Déperditeurs : moins de parasites radio, pas de protection contre la foudre.\n- Plein : câble branché avant l’ouverture, débranché après la fermeture.\n- Avion foudroyé : se méfier du compas, faire inspecter.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "An invisible spark is enough to ignite petrol vapour: the order of the refuelling steps is not a fad.\n\n### Static charge in flight\nFriction with air, rain or snow charges the airframe.\n- **Bonding straps** connect the moving parts to the structure: everything stays at the same potential and no spark jumps from one part to another.\n- **Static wicks**, small wicks on the trailing edge of the wings and tail, release the charge gradually. Without them, it leaves in sparks, which interfere with the radio. They are not lightning conductors.\n- The ignition and the alternator also interfere with the radio. Their cables are therefore **shielded**: a metal sheath, connected to earth, surrounds them.\n\n### Refuelling\nPetrol also becomes charged as it flows through the hose. A cable puts the aeroplane and the refuelling equipment at the same potential as the ground: this is **earthing**.\n- Engine stopped, ignition off.\n- Connect the cable, then open the cap.\n- Keep the nozzle in contact with the filler neck.\n- Close the cap, then disconnect the cable.\n\nWhy this order? Connecting or disconnecting the cable may cause a spark. With the cap closed, it occurs away from the vapour.\n\n### Lightning\nIt usually enters at one extremity of the aeroplane and leaves at another. A metal airframe conducts the current outside the cabin. A composite airframe conducts poorly: it needs a metal mesh in its surface, which some light aeroplanes do not have.\n\nAfter a lightning strike, even with no visible damage, the compass may be magnetised and wrong, the radio dead and small burns hidden. The aeroplane is inspected before the next flight. The real protection is still to stay well away from thunderstorms.\n\n**Key points**\n- Static wicks: less radio interference, no protection against lightning.\n- Refuelling: cable connected before opening, disconnected after closing.\n- Aeroplane struck by lightning: distrust the compass, have it inspected.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "AGK.09"
+      ],
+      "learning_objective": "Électricité statique et foudre",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_AC_009_C01",
+      "concept_title": "Tension, courant, puissance : les calculs utiles",
+      "level": 2,
+      "question": "Deux avions ont chacun un phare d’atterrissage de 100 W. Le réseau du premier est à 14 V, celui du second à 28 V. Quel courant chaque phare demande-t-il ?",
+      "question_en": "Two aeroplanes each have a 100 W landing light. The electrical system of the first is at 14 V, that of the second at 28 V. What current does each light draw?",
+      "options": [
+        "environ 7,1 A sous 14 V et 7,1 A sous 28 V",
+        "environ 3,6 A sous 14 V et 7,1 A sous 28 V",
+        "environ 7,1 A sous 14 V et 14,3 A sous 28 V",
+        "environ 7,1 A sous 14 V et 3,6 A sous 28 V"
+      ],
+      "options_en": [
+        "about 7.1 A on 14 V and 7.1 A on 28 V",
+        "about 3.6 A on 14 V and 7.1 A on 28 V",
+        "about 7.1 A on 14 V and 14.3 A on 28 V",
+        "about 7.1 A on 14 V and 3.6 A on 28 V"
+      ],
+      "correct_answer": "environ 7,1 A sous 14 V et 3,6 A sous 28 V",
+      "explanation": "I = P/U : 100/14 ≈ 7,1 A et 100/28 ≈ 3,6 A. À puissance égale, une tension double divise le courant par 2. Penser que le courant double avec la tension suppose une même résistance ; or, à puissance égale, les deux phares n’ont pas la même. Un courant identique dans les deux cas oublie que la puissance dépend aussi de la tension.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "I = P/U: 100/14 ≈ 7.1 A and 100/28 ≈ 3.6 A. For the same power, doubling the voltage divides the current by 2. Thinking that the current doubles with the voltage assumes the same resistance; yet, for the same power, the two lights do not have the same one. An identical current in both cases forgets that power also depends on voltage.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "100/14",
+        "value": 7.1,
+        "tol": 0.1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C01",
+      "concept_title": "Tension, courant, puissance : les calculs utiles",
+      "level": 1,
+      "question": "Un réchauffage de tube de Pitot alimenté sous 14 V est parcouru par un courant de 10 A. Quelles sont sa résistance et sa puissance ?",
+      "question_en": "A pitot heater supplied with 14 V carries a current of 10 A. What are its resistance and its power?",
+      "options": [
+        "0,7 Ω et 1,4 W",
+        "1,4 Ω et 1,4 W",
+        "1,4 Ω et 140 W",
+        "0,7 Ω et 140 W"
+      ],
+      "options_en": [
+        "0.7 Ω and 1.4 W",
+        "1.4 Ω and 1.4 W",
+        "1.4 Ω and 140 W",
+        "0.7 Ω and 140 W"
+      ],
+      "correct_answer": "1,4 Ω et 140 W",
+      "explanation": "Loi d’Ohm : R = U/I = 14/10 = 1,4 Ω. Puissance : P = U × I = 14 × 10 = 140 W. Diviser le courant par la tension donne environ 0,7, qui n’est pas une résistance. Diviser la tension par le courant pour trouver la puissance donne 1,4 W, une valeur bien trop faible pour faire fondre de la glace.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "Ohm’s law: R = U/I = 14/10 = 1.4 Ω. Power: P = U × I = 14 × 10 = 140 W. Dividing the current by the voltage gives about 0.7, which is not a resistance. Dividing the voltage by the current to find the power gives 1.4 W, a value far too small to melt ice.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "14*10",
+        "value": 140,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C01",
+      "concept_title": "Tension, courant, puissance : les calculs utiles",
+      "level": 3,
+      "question": "Deux feux de 7 Ω chacun sont montés en parallèle sous 14 V. Quel courant total demandent-ils, et que devient le second si le premier grille ?",
+      "question_en": "Two lights of 7 Ω each are connected in parallel on 14 V. What total current do they draw, and what happens to the second if the first burns out?",
+      "options": [
+        "4 A, et le second s’éteint",
+        "1 A, et le second reste allumé",
+        "1 A, et le second s’éteint",
+        "4 A, et le second reste allumé"
+      ],
+      "options_en": [
+        "4 A, and the second goes out",
+        "1 A, and the second stays on",
+        "1 A, and the second goes out",
+        "4 A, and the second stays on"
+      ],
+      "correct_answer": "4 A, et le second reste allumé",
+      "explanation": "En parallèle, chaque feu reçoit 14 V : 14/7 = 2 A chacun, donc 4 A au total. Chacun a son propre trajet vers la source, et le second reste allumé. Additionner les résistances donne 14/14 = 1 A : c’est le calcul d’un montage en série, dans lequel un feu grillé éteint aussi l’autre. Les équipements de bord sont en parallèle pour éviter cela.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "In parallel, each light receives 14 V: 14/7 = 2 A each, so 4 A in total. Each has its own path to the source, and the second stays on. Adding the resistances gives 14/14 = 1 A: this is the calculation for a series connection, in which a burnt-out light also puts out the other. Aircraft equipment is connected in parallel to avoid this.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "14/7+14/7",
+        "value": 4,
+        "tol": 0.1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C01",
+      "concept_title": "Tension, courant, puissance : les calculs utiles",
+      "level": 1,
+      "question": "Pourquoi le démarreur est-il relié à la batterie par un câble court et épais ?",
+      "question_en": "Why is the starter connected to the battery by a short, thick cable?",
+      "options": [
+        "pour réduire la résistance, donc la chute de tension et l’échauffement",
+        "pour réduire le courant, donc la décharge de la batterie au démarrage",
+        "pour augmenter la tension, donc la vitesse de rotation du démarreur",
+        "pour augmenter la résistance, donc limiter le courant du démarreur"
+      ],
+      "options_en": [
+        "to reduce the resistance, and so the voltage drop and the heating",
+        "to reduce the current, and so the discharge of the battery at start-up",
+        "to increase the voltage, and so the speed of the starter",
+        "to increase the resistance, and so limit the starter current"
+      ],
+      "correct_answer": "pour réduire la résistance, donc la chute de tension et l’échauffement",
+      "explanation": "Le démarreur demande souvent plus de 100 A. Un câble court et épais a une faible résistance : il perd peu de tension et chauffe peu. Un câble ne peut pas élever la tension de la batterie, il peut seulement en perdre moins. Il ne cherche pas non plus à limiter le courant : le démarreur en a besoin pour entraîner le moteur.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The starter often draws more than 100 A. A short, thick cable has a low resistance: it loses little voltage and heats up little. A cable cannot raise the voltage of the battery, it can only lose less of it. Nor is it meant to limit the current: the starter needs it to turn the engine.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C02",
+      "concept_title": "Courant alternatif, aimants et relais",
+      "level": 3,
+      "question": "À la mise en route, le pilote tourne la clé. Il entend un déclic net, les voyants faiblissent et le démarreur ne tourne pas. Quelle est la cause la plus probable ?",
+      "question_en": "At start-up, the pilot turns the key. A distinct click is heard, the lights dim and the starter does not turn. What is the most likely cause?",
+      "options": [
+        "un relais en panne, dont la bobine ne reçoit plus le courant de la clé",
+        "une batterie faible, qui ferme le relais sans pouvoir lancer le démarreur",
+        "une magnéto restée à la masse, qui prive les bougies d’étincelle",
+        "une clé de contact usée, qui ne ferme plus le circuit du relais"
+      ],
+      "options_en": [
+        "a failed relay, whose coil no longer receives the current from the key",
+        "a weak battery, which closes the relay but cannot drive the starter",
+        "a magneto still earthed, which deprives the spark plugs of their spark",
+        "a worn ignition switch, which no longer closes the relay circuit"
+      ],
+      "correct_answer": "une batterie faible, qui ferme le relais sans pouvoir lancer le démarreur",
+      "explanation": "Le déclic prouve que la clé et le relais ont fonctionné : leur circuit demande peu de courant. Les voyants faiblissent parce que la tension d’une batterie faible s’effondre quand le démarreur réclame son courant. Une clé ou un relais en panne ne donneraient pas de déclic. Une magnéto à la masse laisserait le démarreur entraîner le moteur, sans que celui-ci parte.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The click proves that the key and the relay have worked: their circuit needs little current. The lights dim because the voltage of a weak battery collapses when the starter demands its current. A failed switch or relay would give no click. An earthed magneto would let the starter turn the engine, without the engine firing.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C02",
+      "concept_title": "Courant alternatif, aimants et relais",
+      "level": 2,
+      "question": "Un réseau alternatif est donné pour 115 V efficaces et 400 Hz. Que signifient ces deux valeurs ?",
+      "question_en": "An AC system is rated at 115 V RMS and 400 Hz. What do these two values mean?",
+      "options": [
+        "le même échauffement que 115 V continus, et 400 cycles par seconde",
+        "une tension de crête de 115 V, et 400 cycles par seconde",
+        "une tension de crête de 115 V, et 400 cycles par minute",
+        "le même échauffement que 115 V continus, et 400 cycles par minute"
+      ],
+      "options_en": [
+        "the same heating as 115 V DC, and 400 cycles per second",
+        "a peak voltage of 115 V, and 400 cycles per second",
+        "a peak voltage of 115 V, and 400 cycles per minute",
+        "the same heating as 115 V DC, and 400 cycles per minute"
+      ],
+      "correct_answer": "le même échauffement que 115 V continus, et 400 cycles par seconde",
+      "explanation": "La valeur efficace compare une tension alternative à la tension continue qui chaufferait autant. La crête est plus haute, environ 1,4 fois : près de 160 V ici. Le hertz compte des cycles par seconde ; compter par minute est l’habitude prise avec les tours du moteur. Lire 115 V comme une crête sous-estime la tension que l’isolant doit supporter.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The RMS value compares an alternating voltage with the DC voltage that would heat as much. The peak is higher, about 1.4 times: close to 160 V here. The hertz counts cycles per second; counting per minute is the habit acquired with engine revolutions. Reading 115 V as a peak underestimates the voltage that the insulation must withstand.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 1,
+      "question": "Deux batteries de 12 V et 40 Ah chacune sont montées en série. L’ensemble a pour caractéristiques :",
+      "question_en": "Two batteries of 12 V and 40 Ah each are connected in series. Together they have the following characteristics:",
+      "options": [
+        "24 V et 40 Ah",
+        "12 V et 80 Ah",
+        "12 V et 40 Ah",
+        "24 V et 80 Ah"
+      ],
+      "options_en": [
+        "24 V and 40 Ah",
+        "12 V and 80 Ah",
+        "12 V and 40 Ah",
+        "24 V and 80 Ah"
+      ],
+      "correct_answer": "24 V et 40 Ah",
+      "explanation": "En série, le même courant traverse les deux batteries : les tensions s’ajoutent, mais la capacité reste celle d’une seule, soit 24 V et 40 Ah. En parallèle, ce serait l’inverse : 12 V et 80 Ah. Annoncer 24 V et 80 Ah revient à compter l’énergie deux fois.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "In series, the same current passes through both batteries: the voltages add up, but the capacity remains that of a single one, so 24 V and 40 Ah. In parallel, it would be the opposite: 12 V and 80 Ah. Stating 24 V and 80 Ah amounts to counting the energy twice.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 3,
+      "question": "L’alternateur tombe en panne. La batterie, de 24 Ah, est chargée à 75 %. Le réseau demande 18 A pendant les 10 premières minutes, puis 10 A après délestage. En théorie, combien de temps au total la batterie alimente-t-elle le réseau ?",
+      "question_en": "The alternator fails. The 24 Ah battery is charged to 75%. The system draws 18 A for the first 10 minutes, then 10 A after load shedding. In theory, for how long in total does the battery supply the system?",
+      "options": [
+        "environ 100 minutes",
+        "environ 108 minutes",
+        "environ 136 minutes",
+        "environ 60 minutes"
+      ],
+      "options_en": [
+        "about 100 minutes",
+        "about 108 minutes",
+        "about 136 minutes",
+        "about 60 minutes"
+      ],
+      "correct_answer": "environ 100 minutes",
+      "explanation": "Capacité disponible : 24 × 0,75 = 18 Ah. En 10 minutes sous 18 A, 3 Ah sont dépensés. Il reste 15 Ah, soit 15/10 = 1,5 h ou 90 minutes : total 100 minutes. Oublier ce qui est dépensé avant le délestage donne 108 minutes ; ne pas délester, 60 minutes ; compter la batterie pleine, 136 minutes. En pratique, l’âge et le froid réduisent cette durée.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "Available capacity: 24 × 0.75 = 18 Ah. In 10 minutes at 18 A, 3 Ah are used. There remain 15 Ah, or 15/10 = 1.5 h or 90 minutes: total 100 minutes. Forgetting what is used before load shedding gives 108 minutes; not shedding, 60 minutes; counting the battery as full, 136 minutes. In practice, age and cold reduce this time.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "10+(24*0.75-18*10/60)/10*60",
+        "value": 100,
+        "tol": 2
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 2,
+      "question": "Par grand froid, un moteur froid est difficile à lancer avec une batterie au plomb. Quelle explication est exacte ?",
+      "question_en": "In very cold weather, a cold engine is hard to start with a lead-acid battery. Which explanation is correct?",
+      "options": [
+        "la batterie fournit plus de tension et une protection isole alors le démarreur",
+        "la batterie fournit moins de courant alors que l’huile épaissie en demande plus",
+        "les câbles refroidis résistent davantage et le démarreur reçoit moins de courant",
+        "l’électrolyte d’une batterie bien chargée gèle vers 0 °C et bloque le courant"
+      ],
+      "options_en": [
+        "the battery supplies more voltage and a protection then isolates the starter",
+        "the battery supplies less current while the thickened oil demands more",
+        "the cooled cables have more resistance and the starter receives less current",
+        "the electrolyte of a well-charged battery freezes near 0 °C and blocks the current"
+      ],
+      "correct_answer": "la batterie fournit moins de courant alors que l’huile épaissie en demande plus",
+      "explanation": "Le froid ralentit les réactions chimiques de la batterie : le courant disponible baisse. En même temps, l’huile épaisse freine le moteur et le démarreur en réclame davantage. Une batterie bien chargée supporte un froid très vif ; c’est déchargée qu’elle gèle vers −10 °C. Les câbles en métal conduisent un peu mieux quand ils sont froids, pas moins bien.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "Cold slows down the chemical reactions in the battery: the available current drops. At the same time, the thick oil holds the engine back and the starter demands more. A well-charged battery withstands very severe cold; it is when discharged that it freezes at around −10 °C. Metal cables conduct slightly better when cold, not less well.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 1,
+      "question": "Qu’appelle-t-on l’emballement thermique d’une batterie ?",
+      "question_en": "What is meant by thermal runaway of a battery?",
+      "options": [
+        "des cristaux durs, qui couvrent les plaques restées déchargées",
+        "la chaleur et le courant de charge qui s’accroissent l’un l’autre",
+        "la perte lente de charge d’une batterie laissée au repos",
+        "le gel de l’électrolyte, qui gonfle et fissure les éléments"
+      ],
+      "options_en": [
+        "hard crystals, which cover plates left discharged",
+        "heat and charging current that build each other up",
+        "the slow loss of charge of a battery left at rest",
+        "freezing of the electrolyte, which swells and cracks the cells"
+      ],
+      "correct_answer": "la chaleur et le courant de charge qui s’accroissent l’un l’autre",
+      "explanation": "Une batterie chaude accepte un courant de charge plus fort, et ce courant la chauffe encore : le phénomène s’accélère et peut finir en incendie. Il menace surtout les batteries nickel-cadmium et au lithium. Les cristaux sur les plaques sont la sulfatation, propre à la batterie au plomb. Le gel et la perte de charge au repos ne produisent pas de chaleur.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "A hot battery accepts a stronger charging current, and this current heats it even more: the process accelerates and may end in a fire. It mainly threatens nickel-cadmium and lithium batteries. Crystals on the plates are sulphation, specific to the lead-acid battery. Freezing and loss of charge at rest do not produce heat.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1353(g)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C04",
+      "concept_title": "Produire, distribuer, protéger",
+      "level": 2,
+      "question": "La batterie d’un avion est totalement déchargée. Le moteur a été lancé avec un groupe de parc, débranché ensuite. L’alternateur tourne, mais ne fournit rien. Quelle est l’explication la plus probable ?",
+      "question_en": "The battery of an aeroplane is completely flat. The engine was started with a ground power unit, which was then disconnected. The alternator turns, but supplies nothing. What is the most likely explanation?",
+      "options": [
+        "son régime est trop faible, car la batterie vide le freine",
+        "son électro-aimant n’est plus alimenté par la batterie",
+        "son régulateur coupe, car la batterie ne demande plus rien",
+        "ses diodes bloquent le courant quand la batterie est vide"
+      ],
+      "options_en": [
+        "its speed is too low, because the flat battery holds it back",
+        "its electromagnet is no longer fed by the battery",
+        "its regulator cuts out, because the battery demands nothing",
+        "its diodes block the current when the battery is flat"
+      ],
+      "correct_answer": "son électro-aimant n’est plus alimenté par la batterie",
+      "explanation": "L’alternateur a besoin d’un champ magnétique, créé par un électro-aimant que la batterie alimente au départ. Batterie totalement vide, il n’y a pas de champ, donc pas de tension, même à plein régime. Une dynamo garderait un faible aimant et s’amorcerait seule. Une batterie vide demande au contraire beaucoup de courant, et l’alternateur débite dès les bas régimes.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The alternator needs a magnetic field, created by an electromagnet that the battery feeds to begin with. With the battery completely flat, there is no field, so no voltage, even at full engine speed. A dynamo would keep a weak magnet and start generating by itself. A flat battery, on the contrary, demands a lot of current, and the alternator delivers from low engine speeds.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C04",
+      "concept_title": "Produire, distribuer, protéger",
+      "level": 2,
+      "question": "Le loadmeter d’un avion mesure le courant fourni par l’alternateur. En croisière, plusieurs équipements fonctionnent et son aiguille tombe à zéro. Que faut-il en conclure ?",
+      "question_en": "The loadmeter of an aeroplane measures the current supplied by the alternator. In cruise, several items of equipment are working and its needle drops to zero. What should be concluded?",
+      "options": [
+        "la batterie se recharge et absorbe tout le courant produit",
+        "l’alternateur débite normalement et la batterie est bien chargée",
+        "l’alternateur ne débite plus et la batterie alimente le réseau",
+        "la batterie est isolée et les équipements vont s’éteindre"
+      ],
+      "options_en": [
+        "the battery is recharging and absorbs all the current produced",
+        "the alternator is delivering normally and the battery is well charged",
+        "the alternator has stopped delivering and the battery feeds the system",
+        "the battery is isolated and the equipment is about to go off"
+      ],
+      "correct_answer": "l’alternateur ne débite plus et la batterie alimente le réseau",
+      "explanation": "Cet instrument affiche ce que l’alternateur fournit : à zéro, il ne fournit rien, et les équipements vivent sur la batterie. L’erreur vient de l’ampèremètre à zéro central, sur lequel un zéro en croisière est normal : la batterie, chargée, ne reçoit ni ne donne de courant. Une batterie en recharge ferait au contraire monter l’aiguille du loadmeter.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "This instrument shows what the alternator supplies: at zero, it supplies nothing, and the equipment lives on the battery. The mistake comes from the centre-zero ammeter, on which a zero in cruise is normal: the battery, being charged, neither receives nor gives current. A recharging battery would, on the contrary, raise the needle of the loadmeter.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C04",
+      "concept_title": "Produire, distribuer, protéger",
+      "level": 2,
+      "question": "Un fusible de 5 A a fondu et quelqu’un l’a remplacé par un fusible de 15 A. Quel danger en résulte ?",
+      "question_en": "A 5 A fuse has blown and someone has replaced it with a 15 A fuse. What danger results?",
+      "options": [
+        "le fusible va fondre trop tôt et couper un circuit sain",
+        "la tension du circuit va monter et griller les lampes",
+        "le câble peut surchauffer sans que le fusible fonde",
+        "l’équipement va recevoir un courant 3 fois plus fort"
+      ],
+      "options_en": [
+        "the fuse will melt too early and cut off a healthy circuit",
+        "the circuit voltage will rise and burn out the lamps",
+        "the cable may overheat without the fuse melting",
+        "the equipment will receive a current 3 times stronger"
+      ],
+      "correct_answer": "le câble peut surchauffer sans que le fusible fonde",
+      "explanation": "Le calibre d’un fusible est choisi pour le câble. Avec 15 A, un défaut de 12 A, par exemple, échauffe un câble prévu pour 5 A jusqu’à brûler son isolant, et rien ne coupe. L’équipement ne reçoit pas davantage : il prend le courant dont il a besoin. Un fusible ne change pas la tension, et un calibre plus fort fond plus tard, pas plus tôt.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The rating of a fuse is chosen for the cable. With 15 A, a fault of 12 A, for example, heats a cable designed for 5 A until its insulation burns, and nothing cuts it off. The equipment does not receive more: it takes the current it needs. A fuse does not change the voltage, and a higher rating melts later, not earlier.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "CS 23.1357",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C05",
+      "concept_title": "Électricité statique et foudre",
+      "level": 1,
+      "question": "À quoi servent les petites mèches fixées au bord de fuite des ailes et de l’empennage de certains avions ?",
+      "question_en": "What are the small wicks fitted to the trailing edges of the wings and tail of some aeroplanes for?",
+      "options": [
+        "à casser le givre, qui bloquerait sinon les gouvernes",
+        "à montrer l’écoulement de l’air, qui se décolle au décrochage",
+        "à évacuer peu à peu l’électricité statique, qui brouille la radio",
+        "à recevoir la foudre, qui frapperait sinon l’hélice ou la cabine"
+      ],
+      "options_en": [
+        "to break up the ice, which would otherwise jam the control surfaces",
+        "to show the airflow, which separates at the stall",
+        "to release static electricity, which interferes with the radio",
+        "to receive lightning, which would otherwise strike the propeller or cabin"
+      ],
+      "correct_answer": "à évacuer peu à peu l’électricité statique, qui brouille la radio",
+      "explanation": "Ces mèches sont des déperditeurs. L’air, la pluie et la neige chargent la cellule ; les mèches laissent partir cette charge en douceur, au lieu d’étincelles qui créent des parasites. Elles ne sont pas des paratonnerres : la foudre dépasse de très loin ce qu’elles peuvent conduire. Les fils de laine qui montrent l’écoulement sont collés sur l’aile, pour des essais.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "These wicks are static dischargers. Air, rain and snow charge the airframe; the wicks let this charge leave gently, instead of in sparks that cause interference. They are not lightning conductors: lightning far exceeds what they can conduct. The wool tufts that show the airflow are stuck on the wing, for tests.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C05",
+      "concept_title": "Électricité statique et foudre",
+      "level": 2,
+      "question": "Pour faire le plein d’essence, un câble de mise à la terre est relié à l’avion. Quand faut-il le brancher et le débrancher ?",
+      "question_en": "For refuelling with petrol, an earthing cable is attached to the aeroplane. When should it be connected and disconnected?",
+      "options": [
+        "le brancher après avoir ouvert le bouchon, le débrancher avant de le refermer",
+        "le brancher après avoir ouvert le bouchon, le débrancher après l’avoir refermé",
+        "le brancher avant d’ouvrir le bouchon, le débrancher avant de le refermer",
+        "le brancher avant d’ouvrir le bouchon, le débrancher après l’avoir refermé"
+      ],
+      "options_en": [
+        "connect it after opening the cap, disconnect it before closing the cap",
+        "connect it after opening the cap, disconnect it after closing the cap",
+        "connect it before opening the cap, disconnect it before closing the cap",
+        "connect it before opening the cap, disconnect it after closing the cap"
+      ],
+      "correct_answer": "le brancher avant d’ouvrir le bouchon, le débrancher après l’avoir refermé",
+      "explanation": "Brancher ou débrancher le câble peut faire une étincelle, au moment où les charges s’égalisent. Les deux gestes se font donc bouchon fermé, quand les vapeurs d’essence ne sont pas à l’air libre. Débrancher avant de refermer paraît sans risque parce que le plein est fini ; pourtant, les vapeurs sortent encore de l’orifice.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "Connecting or disconnecting the cable may cause a spark, at the moment when the charges even out. Both actions are therefore done with the cap closed, when petrol vapour is not in the open air. Disconnecting before closing seems harmless because refuelling is finished; yet vapour is still coming out of the filler neck.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 1,
+      "question": "Un élément de batterie au plomb fournit environ 2 V. Comment une batterie de 12 V est-elle faite ?",
+      "question_en": "One cell of a lead-acid battery supplies about 2 V. How is a 12 V battery made?",
+      "options": [
+        "avec 6 éléments en parallèle",
+        "avec 12 éléments en parallèle",
+        "avec 12 éléments en série",
+        "avec 6 éléments en série"
+      ],
+      "options_en": [
+        "with 6 cells in parallel",
+        "with 12 cells in parallel",
+        "with 12 cells in series",
+        "with 6 cells in series"
+      ],
+      "correct_answer": "avec 6 éléments en série",
+      "explanation": "En série, les tensions s’ajoutent : 6 × 2 = 12 V. En parallèle, 6 éléments donneraient toujours 2 V, avec une capacité 6 fois plus grande. Douze éléments en série forment une batterie de 24 V ; montés en parallèle, ils resteraient à 2 V.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "In series, the voltages add up: 6 × 2 = 12 V. In parallel, 6 cells would still give 2 V, with a capacity 6 times greater. Twelve cells in series make a 24 V battery; in parallel, they would stay at 2 V.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C04",
+      "concept_title": "Produire, distribuer, protéger",
+      "level": 1,
+      "question": "Dans un avion métallique, un seul fil amène le courant à la plupart des appareils. Par où ce courant revient-il à la batterie ?",
+      "question_en": "In a metal aeroplane, a single wire brings the current to most devices. How does this current return to the battery?",
+      "options": [
+        "par le câble de mise à la terre, branché au parking",
+        "par la barre bus, qui réunit tous les circuits de bord",
+        "par la structure de l’avion, qui sert de masse commune",
+        "par les déperditeurs, placés au bord de fuite des ailes"
+      ],
+      "options_en": [
+        "through the earthing cable, connected on the parking stand",
+        "through the bus bar, which joins all the circuits on board",
+        "through the aeroplane’s structure, which acts as the common earth",
+        "through the static wicks, fitted on the wing trailing edge"
+      ],
+      "correct_answer": "par la structure de l’avion, qui sert de masse commune",
+      "explanation": "La structure métallique conduit bien le courant : reliée à la batterie, elle remplace un fil de retour par appareil, c’est la masse commune. La barre bus se trouve à l’autre bout du trajet : elle distribue le courant vers les appareils. Le câble de mise à la terre ne sert qu’au sol, pendant le plein, et les déperditeurs n’évacuent que l’électricité statique.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "The metal structure conducts current well: connected to the battery, it replaces one return wire per device; this is the common earth. The bus bar is at the other end of the path: it distributes the current to the devices. The earthing cable is used only on the ground, during refuelling, and the static wicks only release static electricity.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AC_009_C03",
+      "concept_title": "Les batteries",
+      "level": 1,
+      "question": "Au hangar, pourquoi recharge-t-on une batterie au plomb dans un endroit aéré, sans flamme ni étincelle ?",
+      "question_en": "In the hangar, why is a lead-acid battery charged in a ventilated place, with no flame or spark?",
+      "options": [
+        "elle dégage du monoxyde de carbone, un gaz toxique",
+        "elle dégage de l’hydrogène, un gaz explosif",
+        "son acide, en chauffant, devient un liquide inflammable",
+        "sa tension monte assez pour enflammer l’air ambiant"
+      ],
+      "options_en": [
+        "it gives off carbon monoxide, a toxic gas",
+        "it gives off hydrogen, an explosive gas",
+        "its acid, as it heats up, becomes a flammable liquid",
+        "its voltage rises enough to ignite the surrounding air"
+      ],
+      "correct_answer": "elle dégage de l’hydrogène, un gaz explosif",
+      "explanation": "En fin de charge, une partie de l’eau de l’électrolyte se décompose et libère de l’hydrogène : s’il s’accumule, la moindre étincelle le fait exploser. Le monoxyde de carbone vient d’une combustion incomplète, pas d’une batterie. L’acide sulfurique dilué brûle la peau mais ne prend pas feu, et quelques volts de plus n’enflamment pas l’air.\n\n![Deux schémas du même réseau : alternateur en marche, il alimente la barre bus et charge la batterie ; alternateur en panne, la batterie alimente seule la barre bus et se décharge.](/illustrations/lapl-ac-009.svg)",
+      "explanation_en": "At the end of charging, part of the water in the electrolyte breaks down and releases hydrogen: if it builds up, the slightest spark makes it explode. Carbon monoxide comes from incomplete combustion, not from a battery. Dilute sulphuric acid burns the skin but does not catch fire, and a few extra volts do not ignite the air.\n\n![Two diagrams of the same system: with the alternator running, it feeds the bus bar and charges the battery; with the alternator failed, the battery alone feeds the bus bar and runs down.](/illustrations/en/lapl-ac-009.svg)",
+      "tags": [
+        "LAPL",
+        "aircraft_general",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.09",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems",
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — aircraft_general",
+      "practice_format": "mcq"
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "metadata": {
+    "module_id": "ATPL_033_115",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "flight_planning",
+    "chapter_title": "Remplir et décoder le plan de vol OACI",
+    "chapter_title_en": "Completing and decoding the ICAO flight plan",
+    "learning_objective": "Remplir et décoder chaque case du plan de vol déposé, et savoir ce qui le distingue d’un plan répétitif.",
+    "learning_objective_en": "Complete and decode each item of the filed flight plan, and know how it differs from a repetitive plan.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "033",
+    "teaching_order": 15,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 033",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-033-115.svg",
+      "alt": "Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.",
+      "alt_en": "The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.",
+      "title": "Le plan de vol en quatre blocs",
+      "title_en": "The flight plan in four blocks",
+      "subtitle": "Chaque case répond à une question",
+      "subtitle_en": "Each item answers a question"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_033_115_C01",
+      "title": "Pourquoi un format fixe",
+      "title_en": "Why the format is fixed",
+      "content": "![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)\n\nLe **plan de vol déposé** (FPL, filed flight plan) est l’ensemble des renseignements transmis aux organismes de la circulation aérienne (ATS) avant un vol. Il suit un modèle unique de l’Organisation de l’aviation civile internationale (OACI).\n\n### Ce que le format rend possible\n- **La même lecture partout** : chaque renseignement a sa case, son code et sa longueur, quelle que soit la langue.\n- **Le traitement automatique** : les ordinateurs du contrôle lisent le message, calculent la trajectoire et préparent les données du contrôleur.\n- **L’échange entre organismes** : le plan passe d’un pays à l’autre sans être retapé.\n\nUne entrée hors format est mal comprise ou **rejetée**. Un texte libre n’a sa place qu’en case 18, après l’indicateur **RMK/**.\n\n### Conventions\n- Heures en **UTC**, sur quatre chiffres. Durées en heures et minutes : 0125 = 1 h 25.\n- Le numéro de case correspond au champ du message ATS ; c’est pourquoi on passe de 10 à 13, puis à 15.\n\n### Quand le déposer ?\nPour un vol contrôlé ou soumis à la gestion des flux (ATFM), les délais européens sont comptés avant l’heure estimée de départ du poste de stationnement :\n- au plus tôt **120 h** avant ;\n- au moins **3 h** avant si le vol peut être soumis à la gestion des flux ;\n- au moins **60 min** avant dans les autres cas.\n\nUn retard de plus de 30 min pour un vol contrôlé oblige à modifier le plan ou à en déposer un nouveau. En IFR, un retard de plus de 15 min se signale déjà au gestionnaire du réseau européen (Network Manager).\n\n**À retenir**\n\n- Un format fixe, donc une lecture identique par les personnes et les machines.\n- Heures UTC et durées sur quatre chiffres.\n- Une entrée hors format peut faire rejeter le plan.",
+      "content_en": "![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)\n\nThe **filed flight plan** (FPL) is the set of information sent to air traffic services (ATS) units before a flight. It follows a single model of the International Civil Aviation Organization (ICAO).\n\n### What the format makes possible\n- **The same reading everywhere**: each piece of information has its item, its code and its length, whatever the language.\n- **Automatic processing**: air traffic control computers read the message, calculate the trajectory and prepare the controller’s data.\n- **Exchange between units**: the plan passes from one country to another without being retyped.\n\nAn entry outside the format is misunderstood or **rejected**. Free text belongs only in Item 18, after the indicator **RMK/**.\n\n### Conventions\n- Times in **UTC**, with four figures. Durations in hours and minutes: 0125 = 1 h 25.\n- The item number corresponds to the field of the ATS message; this is why it goes from 10 to 13, then to 15.\n\n### When should it be filed?\nFor a controlled flight or one subject to air traffic flow management (ATFM), the European time limits are counted before the estimated off-block time:\n- at the earliest **120 h** before;\n- at least **3 h** before if the flight may be subject to flow management;\n- at least **60 min** before in the other cases.\n\nA delay of more than 30 min for a controlled flight requires the plan to be amended or a new one to be filed. Under IFR, a delay of more than 15 min must already be reported to the European Network Manager.\n\n**Key points**\n\n- A fixed format, and so an identical reading by people and machines.\n- UTC times and durations with four figures.\n- An entry outside the format may cause the plan to be rejected.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.05.01.01.01",
+        "033.05.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.01, 033.05.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_033_115_C02",
+      "title": "L’avion et son équipement : cases 7 à 10",
+      "title_en": "The aircraft and its equipment: Items 7 to 10",
+      "content": "### Case 7 : identification\nSept caractères au plus, **sans tiret** : l’immatriculation (OOABC pour OO-ABC), ou l’indicatif OACI de l’exploitant suivi du numéro de vol. C’est ce que le contrôleur verra sur son écran.\n\n### Case 8 : règles et type de vol\n\n| Règles | Sens | Type | Sens |\n|---|---|---|---|\n| I | IFR | S | régulier |\n| V | VFR | N | non régulier |\n| Y | IFR d’abord, puis changement | G | aviation générale |\n| Z | VFR d’abord, puis changement | M / X | militaire / autre |\n\nAvec Y ou Z, le point de changement figure en case 15.\n\n### Case 9 : nombre, type, sillage\n- **Nombre** : écrit seulement s’il y a plus d’un avion.\n- **Type** : indicatif OACI de 2 à 4 caractères ; ZZZZ s’il n’existe pas, avec le type en clair en case 18 après TYP/.\n- **Sillage**, selon la masse maximale certifiée au décollage : **H** à partir de 136 000 kg ; **M** entre les deux limites ; **L** jusqu’à 7 000 kg ; **J** pour les types « super » désignés par l’OACI.\n\n### Case 10 : équipement\nOn indique ce qui est **à bord, en état de marche et que l’équipage est qualifié à utiliser**. Avant la barre, communication et navigation :\n- **S** : équipement standard, soit VHF, VOR et ILS ; **N** : rien ou hors service ;\n- **D** DME, **F** ADF, **G** GNSS, **H** HF, **I** navigation à inertie ;\n- **R** : approbation de navigation fondée sur les performances (PBN), à détailler en case 18 après PBN/ ;\n- **W** : approbation RVSM ; **Y** : radio à espacement 8,33 kHz ; **Z** : autre, à préciser en case 18.\n\nAprès la barre, surveillance : **N** aucune ; **A** mode A ; **C** modes A et C ; **S** mode S avec identification et altitude ; **L** la même chose, avec ADS-B et surveillance enrichie.\n\nExemple : SDFG/C. Équipement standard, DME, ADF, GNSS ; transpondeur modes A et C.\n\n**À retenir**\n\n- Pas de tiret en case 7 ; pas de chiffre « 1 » en case 9.\n- Y commence en IFR, Z commence en VFR.\n- L jusqu’à 7 000 kg, H dès 136 000 kg.\n- R en case 10 appelle PBN/ en case 18.",
+      "content_en": "### Item 7: identification\nSeven characters at most, **without a hyphen**: the registration (OOABC for OO-ABC), or the ICAO designator of the operator followed by the flight number. This is what the controller will see on the screen.\n\n### Item 8: flight rules and type of flight\n\n| Rules | Meaning | Type | Meaning |\n|---|---|---|---|\n| I | IFR | S | scheduled |\n| V | VFR | N | non-scheduled |\n| Y | IFR first, then a change | G | general aviation |\n| Z | VFR first, then a change | M / X | military / other |\n\nWith Y or Z, the point of change appears in Item 15.\n\n### Item 9: number, type, wake turbulence\n- **Number**: written only if there is more than one aircraft.\n- **Type**: ICAO designator of 2 to 4 characters; ZZZZ if there is none, with the type in plain language in Item 18 after TYP/.\n- **Wake turbulence**, by maximum certificated take-off mass: **H** from 136,000 kg; **M** between the two limits; **L** up to 7,000 kg; **J** for the “super” types designated by ICAO.\n\n### Item 10: equipment\nIndicate what is **on board, serviceable and that the crew is qualified to use**. Before the stroke, communication and navigation:\n- **S**: standard equipment, that is VHF, VOR and ILS; **N**: none or unserviceable;\n- **D** DME, **F** ADF, **G** GNSS, **H** HF, **I** inertial navigation;\n- **R**: performance-based navigation (PBN) approval, to be detailed in Item 18 after PBN/;\n- **W**: RVSM approval; **Y**: radio with 8.33 kHz spacing; **Z**: other, to be specified in Item 18.\n\nAfter the stroke, surveillance: **N** none; **A** mode A; **C** modes A and C; **S** mode S with identification and altitude; **L** the same, with ADS-B and enhanced surveillance.\n\nExample: SDFG/C. Standard equipment, DME, ADF, GNSS; transponder modes A and C.\n\n**Key points**\n\n- No hyphen in Item 7; no figure “1” in Item 9.\n- Y starts under IFR, Z starts under VFR.\n- L up to 7,000 kg, H from 136,000 kg.\n- R in Item 10 calls for PBN/ in Item 18.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_033_115_C03",
+      "title": "Le trajet : cases 13, 15 et 16",
+      "title_en": "The journey: Items 13, 15 and 16",
+      "content": "### Case 13 : départ\nIndicateur OACI de l’aérodrome, collé à l’**heure estimée de départ du poste de stationnement** (EOBT) : LEBL1410. Ce n’est pas l’heure de décollage. Sans indicateur : ZZZZ, puis le nom en case 18 après DEP/. **AFIL** signale un plan déposé en vol.\n\n### Case 15 : vitesse, niveau, route\n- **Vitesse** : la vitesse propre (TAS) prévue pour la première partie de la croisière. N0420 = 420 kt ; K0800 = 800 km/h ; M078 = Mach 0,78.\n- **Niveau** : F310 = FL 310 ; A065 = altitude de 6 500 ft (en centaines de pieds) ; VFR pour un vol sans niveau fixé.\n- **Route** : routes ATS désignées, ou **DCT** (direct) entre deux points.\n- **Changement prévu** : point, barre, puis vitesse **et** niveau nouveaux, même si un seul change. LUMEL/N0410F330 : à LUMEL, on prévoit 410 kt et le FL 330.\n- **Changement de règles** : point, espace, puis VFR ou IFR. TOVRI/N0180A045 VFR : à TOVRI, passage en VFR, à 180 kt et 4 500 ft.\n\n### Case 16 : arrivée\nIndicateur de destination collé à la **durée totale estimée** (EET), puis un ou deux dégagements : LIMC0145 LIML.\n\nLa durée part du **décollage**. En IFR, elle va jusqu’au point d’où l’approche aux instruments doit commencer ; en VFR, jusqu’à la verticale de l’aérodrome. Le roulage n’y est donc jamais compté.\n\nExemple : décollage prévu à 1425, repère d’approche initiale à 1555, atterrissage à 1606. On inscrit 1 h 30, soit 0130.\n\n**À retenir**\n\n- Case 13 : heure de départ du poste, en UTC.\n- Case 15 : TAS, jamais vitesse sol ; A en centaines de pieds.\n- Un changement donne toujours vitesse et niveau.\n- Case 16 : durée depuis le décollage, puis dégagements.",
+      "content_en": "### Item 13: departure\nICAO indicator of the aerodrome, joined to the **estimated off-block time** (EOBT): LEBL1410. It is not the take-off time. With no indicator: ZZZZ, then the name in Item 18 after DEP/. **AFIL** indicates a plan filed in flight.\n\n### Item 15: speed, level, route\n- **Speed**: the true airspeed (TAS) planned for the first part of the cruise. N0420 = 420 kt; K0800 = 800 km/h; M078 = Mach 0.78.\n- **Level**: F310 = FL 310; A065 = altitude of 6,500 ft (in hundreds of feet); VFR for a flight with no set level.\n- **Route**: designated ATS routes, or **DCT** (direct) between two points.\n- **Planned change**: point, stroke, then new speed **and** level, even if only one changes. LUMEL/N0410F330: at LUMEL, 410 kt and FL 330 are planned.\n- **Change of rules**: point, space, then VFR or IFR. TOVRI/N0180A045 VFR: at TOVRI, change to VFR, at 180 kt and 4,500 ft.\n\n### Item 16: arrival\nDestination indicator joined to the **total estimated elapsed time** (EET), then one or two alternates: LIMC0145 LIML.\n\nThe duration starts at **take-off**. Under IFR, it runs to the point from which the instrument approach is to begin; under VFR, to overhead the aerodrome. Taxiing is therefore never counted.\n\nExample: planned take-off at 1425, initial approach fix at 1555, landing at 1606. Enter 1 h 30, that is 0130.\n\n**Key points**\n\n- Item 13: off-block time, in UTC.\n- Item 15: TAS, never ground speed; A in hundreds of feet.\n- A change always gives speed and level.\n- Item 16: duration from take-off, then alternates.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_033_115_C04",
+      "title": "Cases 18 et 19 : autres renseignements et secours",
+      "title_en": "Items 18 and 19: other information and rescue",
+      "content": "### Case 18 : autres renseignements\nOn écrit **0** s’il n’y a rien. Sinon, des indicateurs normalisés, chacun suivi d’une barre :\n\n| Indicateur | Contenu |\n|---|---|\n| STS/ | traitement spécial : HOSP, SAR, STATE… |\n| PBN/ | capacités de navigation, huit codes au plus |\n| DOF/ | date du vol, année-mois-jour : DOF/270604 |\n| EET/ | points ou limites de région d’information de vol (FIR) et **durée depuis le décollage** |\n| REG/ | immatriculation, si elle diffère de la case 7 |\n| DEP/ DEST/ ALTN/ | nom d’un aérodrome noté ZZZZ |\n| TYP/ | type noté ZZZZ |\n| RALT/ TALT/ | dégagement en route, dégagement au décollage |\n| RMK/ | remarque en clair |\n\nLes durées de EET/ sont **cumulées** : EET/LECB0040 LFMM0115 signifie que l’on atteint LECB 40 min après le décollage et LFMM 1 h 15 après le décollage, donc 35 min plus tard.\n\n### Case 19 : renseignements complémentaires\nElle sert aux **recherches et au sauvetage**. Elle n’est pas transmise avec le message FPL : elle reste disponible au lieu de dépôt, et doit pouvoir être fournie sur demande.\n- **E/** : autonomie, en heures et minutes.\n- **P/** : nombre total de personnes à bord ; TBN s’il n’est pas encore connu.\n- **R/** : radio de secours. U (243,0 MHz), V (121,5 MHz), E (balise de détresse, ELT).\n- **S/** : équipement de survie ; **J/** : gilets ; **D/** : canots, avec nombre, capacité et couleur.\n- **A/** : couleur et marques de l’avion ; **C/** : pilote commandant de bord.\n\nAttention à la logique : sur le formulaire, on **barre** ce qui n’est **pas** disponible. Une lettre non barrée annonce un équipement présent.\n\n**À retenir**\n\n- EET/ : durées cumulées depuis le décollage.\n- Case 19 : pour le sauvetage, non transmise avec le FPL.\n- E/ autonomie, P/ personnes.\n- Barré signifie absent.",
+      "content_en": "### Item 18: other information\nWrite **0** if there is nothing. Otherwise, standard indicators, each followed by a stroke:\n\n| Indicator | Content |\n|---|---|\n| STS/ | special handling: HOSP, SAR, STATE… |\n| PBN/ | navigation capabilities, eight codes at most |\n| DOF/ | date of flight, year-month-day: DOF/270604 |\n| EET/ | points or flight information region (FIR) boundaries and **time from take-off** |\n| REG/ | registration, if it differs from Item 7 |\n| DEP/ DEST/ ALTN/ | name of an aerodrome entered as ZZZZ |\n| TYP/ | type entered as ZZZZ |\n| RALT/ TALT/ | en-route alternate, take-off alternate |\n| RMK/ | plain-language remark |\n\nThe times of EET/ are **accumulated**: EET/LECB0040 LFMM0115 means that LECB is reached 40 min after take-off and LFMM 1 h 15 after take-off, that is 35 min later.\n\n### Item 19: supplementary information\nIt is used for **search and rescue**. It is not transmitted with the FPL message: it stays available at the place of filing, and it must be possible to supply it on request.\n- **E/**: endurance, in hours and minutes.\n- **P/**: total number of persons on board; TBN if not yet known.\n- **R/**: emergency radio. U (243.0 MHz), V (121.5 MHz), E (emergency locator transmitter, ELT).\n- **S/**: survival equipment; **J/**: jackets; **D/**: dinghies, with number, capacity and colour.\n- **A/**: colour and markings of the aircraft; **C/**: pilot-in-command.\n\nMind the logic: on the form, **cross out** what is **not** available. A letter that is not crossed out announces equipment that is present.\n\n**Key points**\n\n- EET/: times accumulated from take-off.\n- Item 19: for rescue, not transmitted with the FPL.\n- E/ endurance, P/ persons.\n- Crossed out means absent.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_033_115_C05",
+      "title": "Plan individuel ou plan répétitif",
+      "title_en": "Individual or repetitive plan",
+      "content": "(ATPL) Une compagnie fait le même vol chaque semaine : le plan répétitif lui évite de déposer chaque fois le même plan, là où il est accepté.\n\n**En Europe, il ne l’est plus** : le gestionnaire du réseau (Network Manager, Eurocontrol) ne traite plus ces plans depuis mars 2020, et chaque vol IFR demande un plan individuel. Les règles ci-dessous sont celles du Doc 4444 de l’OACI, pour les États qui acceptent ce système.\n\n### La différence\nLe **plan individuel** (FPL) concerne **un seul vol**. Le **plan répétitif** (RPL, repetitive flight plan) couvre une **série de vols** aux caractéristiques identiques : l’exploitant remet une liste une fois, et les organismes ATS la conservent et s’en servent à chaque vol.\n\n| | FPL individuel | RPL |\n|---|---|---|\n| Vols | tout vol | vols **IFR**, réguliers et stables |\n| Fréquence | un vol | mêmes jours de semaines consécutives, **au moins 10 fois**, ou chaque jour pendant au moins 10 jours consécutifs |\n| Dépôt | avant chaque vol | liste remise au moins deux semaines à l’avance |\n| Accord | aucun accord préalable | tous les États survolés doivent accepter le système |\n| Case 19, dégagements | case 19 au lieu de dépôt, dégagements au plan | gardés par l’exploitant, fournis sur demande |\n\n### Quand quelque chose change\n- **Changement passager du jour** (type d’avion, catégorie de sillage, vitesse, niveau) : on le notifie pour ce vol, le RPL reste valable.\n- **Changement plus profond** (identification, aérodrome de départ, route ou destination) : le RPL est **annulé pour ce jour** et un FPL individuel est déposé.\n- **Retard de 30 min ou plus** : à notifier aussitôt.\n\n**À retenir**\n\n- FPL : un vol. RPL : une série de vols IFR identiques.\n- RPL : au moins 10 fois, éléments stables, États d’accord.\n- Autre route ou autre destination : FPL individuel pour ce jour.\n- En Europe : plus de RPL, un FPL par vol.",
+      "content_en": "(ATPL) An airline makes the same flight every week: the repetitive plan saves it from filing the same plan each time, where it is accepted.\n\n**In Europe it no longer is**: the Network Manager (Eurocontrol) has not processed these plans since March 2020, and each IFR flight needs an individual plan. The rules below are those of ICAO Doc 4444, for the States that accept this system.\n\n### The difference\nThe **individual plan** (FPL) concerns **a single flight**. The **repetitive flight plan** (RPL) covers a **series of flights** with identical features: the operator submits a list once, and the ATS units keep it and use it for each flight.\n\n| | Individual FPL | RPL |\n|---|---|---|\n| Flights | any flight | **IFR** flights, regular and stable |\n| Frequency | one flight | same days of consecutive weeks, **at least 10 times**, or every day for at least 10 consecutive days |\n| Filing | before each flight | list submitted at least two weeks in advance |\n| Agreement | no prior agreement | all the States overflown must accept the system |\n| Item 19, alternates | Item 19 at the place of filing, alternates in the plan | kept by the operator, supplied on request |\n\n### When something changes\n- **Temporary change for the day** (aircraft type, wake category, speed, level): it is notified for that flight, the RPL remains valid.\n- **Deeper change** (identification, departure aerodrome, route or destination): the RPL is **cancelled for that day** and an individual FPL is filed.\n- **Delay of 30 min or more**: to be notified at once.\n\n**Key points**\n\n- FPL: one flight. RPL: a series of identical IFR flights.\n- RPL: at least 10 times, stable elements, States in agreement.\n- Another route or another destination: individual FPL for that day.\n- In Europe: no more RPL, one FPL per flight.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.05.02.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.02.01.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_033_115_C01",
+      "concept_title": "Pourquoi un format fixe",
+      "level": 1,
+      "question": "Pourquoi le plan de vol déposé suit-il un format OACI fixe ?",
+      "question_en": "Why does the filed flight plan follow a fixed ICAO format?",
+      "options": [
+        "Pour être lu de la même façon par tous les organismes et leurs ordinateurs",
+        "Pour que la route demandée soit acceptée sans modification par le contrôle",
+        "Pour que le pilote puisse le transmettre plus vite par radio avant le départ",
+        "Pour que les données du vol restent confidentielles entre deux exploitants"
+      ],
+      "options_en": [
+        "So that all units and their computers read it in the same way",
+        "So that control accepts the requested route without any change",
+        "So that the pilot can pass it more quickly by radio before departure",
+        "So that the flight data stay confidential between two operators"
+      ],
+      "correct_answer": "Pour être lu de la même façon par tous les organismes et leurs ordinateurs",
+      "explanation": "Des cases, des codes et des longueurs fixes permettent le traitement automatique et l’échange entre organismes de pays différents. Le format ne garantit pas la route : le contrôle peut en donner une autre. Il ne protège aucun secret, puisque le plan est diffusé. Il n’est pas pensé pour la dictée par radio, même si un plan peut être déposé en vol.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Fixed items, codes and lengths allow automatic processing and exchange between units of different countries. The format does not guarantee the route: control may give another one. It protects no secret, since the plan is distributed. It is not designed for dictation by radio, even though a plan can be filed in flight.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_115_C01",
+      "concept_title": "Pourquoi un format fixe",
+      "level": 2,
+      "question": "Dans la case 15, un exploitant écrit en toutes lettres « niveau à choisir selon le vent ». Quelle est la conséquence la plus probable ?",
+      "question_en": "In Item 15, an operator writes in plain words “level to be chosen according to wind”. What is the most likely consequence?",
+      "options": [
+        "Le texte est déplacé en case 18 par le système de traitement",
+        "Le contrôleur choisit lui-même le niveau avant le départ",
+        "Le message est rejeté par le système de traitement",
+        "Le message est accepté avec le niveau le plus haut possible"
+      ],
+      "options_en": [
+        "The text is moved to Item 18 by the processing system",
+        "The controller chooses the level before departure",
+        "The message is rejected by the processing system",
+        "The message is accepted with the highest possible level"
+      ],
+      "correct_answer": "Le message est rejeté par le système de traitement",
+      "explanation": "La case 15 attend une vitesse et un niveau codés, par exemple N0420F310. Un ordinateur ne sait pas interpréter une phrase à cet endroit : il refuse le message, et le plan est à corriger. Il ne devine pas un niveau, ne laisse pas ce choix au contrôleur et ne déplace pas le texte. Une remarque en clair s’écrit en case 18, après RMK/.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Item 15 expects a coded speed and level, for example N0420F310. A computer cannot interpret a sentence there: it refuses the message, and the plan must be corrected. It does not guess a level, does not leave the choice to the controller and does not move the text. A plain-language remark goes in Item 18, after RMK/.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.01",
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.01, 033.05.01.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_115_C02",
+      "concept_title": "L’avion et son équipement : cases 7 à 10",
+      "level": 1,
+      "question": "Un avion privé immatriculé F-GXYZ utilise son immatriculation comme indicatif radio. Que faut-il inscrire en case 7 ?",
+      "question_en": "A private aeroplane registered F-GXYZ uses its registration as its radio call sign. What should be entered in Item 7?",
+      "options": [
+        "GXYZ",
+        "FGXYZ",
+        "F-GXYZ",
+        "FXYZ"
+      ],
+      "options_en": [
+        "GXYZ",
+        "FGXYZ",
+        "F-GXYZ",
+        "FXYZ"
+      ],
+      "correct_answer": "FGXYZ",
+      "explanation": "La case 7 reçoit l’immatriculation complète, sans tiret ni espace, en sept caractères au plus : FGXYZ. Le tiret sépare les champs du message, il fausserait donc la lecture. GXYZ oublie la marque de nationalité. FXYZ reprend l’abréviation parlée à la radio, qui ne vaut que dans les échanges avec un contrôleur.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Item 7 takes the full registration, without hyphen or space, in seven characters at most: FGXYZ. The hyphen separates the fields of the message, so it would corrupt the reading. GXYZ omits the nationality mark. FXYZ is the abbreviation spoken on the radio, valid only in exchanges with a controller.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C02",
+      "concept_title": "L’avion et son équipement : cases 7 à 10",
+      "level": 2,
+      "question": "Un vol de transport à la demande, non régulier, décolle en VFR puis passe en IFR en route. Que faut-il inscrire en case 8 ?",
+      "question_en": "An on-demand, non-scheduled transport flight takes off under VFR and then changes to IFR en route. What should be entered in Item 8?",
+      "options": [
+        "YG",
+        "ZN",
+        "YN",
+        "ZG"
+      ],
+      "options_en": [
+        "YG",
+        "ZN",
+        "YN",
+        "ZG"
+      ],
+      "correct_answer": "ZN",
+      "explanation": "Z désigne un vol qui commence en VFR, puis change de règles ; N, un transport aérien non régulier. Y serait le cas inverse : IFR d’abord. G désigne l’aviation générale, pas un transport à la demande. Le point où les règles changent s’écrit en case 15.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Z means a flight that starts under VFR and then changes rules; N means non-scheduled air transport. Y would be the opposite case: IFR first. G means general aviation, not on-demand transport. The point where the rules change is written in Item 15.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C02",
+      "concept_title": "L’avion et son équipement : cases 7 à 10",
+      "level": 1,
+      "question": "Un seul avion de type AT72, de masse maximale certifiée au décollage 23 000 kg, fait le vol. Que faut-il inscrire en case 9 ?",
+      "question_en": "A single aircraft of type AT72, with a maximum certificated take-off mass of 23,000 kg, makes the flight. What should be entered in Item 9?",
+      "options": [
+        "1AT72/L",
+        "1AT72/M",
+        "AT72/M",
+        "AT72/L"
+      ],
+      "options_en": [
+        "1AT72/L",
+        "1AT72/M",
+        "AT72/M",
+        "AT72/L"
+      ],
+      "correct_answer": "AT72/M",
+      "explanation": "Entre 7 000 kg et 136 000 kg, ces deux limites exclues, la catégorie de sillage est M (moyenne). L s’arrête à 7 000 kg. Le nombre d’avions ne s’écrit que s’il y en a plus d’un, par exemple pour un vol en formation : le chiffre 1 est donc de trop.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Between 7,000 kg and 136,000 kg, both limits excluded, the wake category is M (medium). L stops at 7,000 kg. The number of aircraft is written only if there is more than one, for example for a formation flight: the figure 1 is therefore superfluous.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C02",
+      "concept_title": "L’avion et son équipement : cases 7 à 10",
+      "level": 3,
+      "question": "Un avion a l’équipement standard, un DME, un GNSS, une approbation PBN, une radio 8,33 kHz et un transpondeur mode S donnant identification et altitude. Il n’est pas approuvé RVSM. Que faut-il inscrire en case 10 ?",
+      "question_en": "An aeroplane has standard equipment, a DME, a GNSS, a PBN approval, an 8.33 kHz radio and a mode S transponder giving identification and altitude. It is not RVSM approved. What should be entered in Item 10?",
+      "options": [
+        "SDGY/S",
+        "SDGRW/C",
+        "SDGRW/S",
+        "SDGRY/S"
+      ],
+      "options_en": [
+        "SDGY/S",
+        "SDGRW/C",
+        "SDGRW/S",
+        "SDGRY/S"
+      ],
+      "correct_answer": "SDGRY/S",
+      "explanation": "S couvre VHF, VOR et ILS ; D le DME ; G le GNSS ; R l’approbation PBN ; Y la radio 8,33 kHz. Après la barre, S est le mode S avec identification et altitude. W annoncerait à tort une approbation RVSM et tairait la radio 8,33 kHz. Sans R, l’approbation PBN manque. C désigne un transpondeur modes A et C seulement.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "S covers VHF, VOR and ILS; D the DME; G the GNSS; R the PBN approval; Y the 8.33 kHz radio. After the stroke, S is mode S with identification and altitude. W would wrongly announce an RVSM approval and omit the 8.33 kHz radio. Without R, the PBN approval is missing. C means a transponder with modes A and C only.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C03",
+      "concept_title": "Le trajet : cases 13, 15 et 16",
+      "level": 1,
+      "question": "La case 13 d’un plan de vol déposé avant le départ porte « LFBO0830 ». À quoi correspond 0830 ?",
+      "question_en": "Item 13 of a flight plan filed before departure reads “LFBO0830”. What does 0830 stand for?",
+      "options": [
+        "À l’heure estimée de départ du poste, en heure locale",
+        "À l’heure estimée de décollage, en UTC",
+        "À l’heure estimée de départ du poste, en UTC",
+        "À l’heure estimée de décollage, en heure locale"
+      ],
+      "options_en": [
+        "The estimated off-block time, in local time",
+        "The estimated take-off time, in UTC",
+        "The estimated off-block time, in UTC",
+        "The estimated take-off time, in local time"
+      ],
+      "correct_answer": "À l’heure estimée de départ du poste, en UTC",
+      "explanation": "Avant le départ, la case 13 donne l’heure estimée de départ du poste de stationnement (EOBT) : l’instant où l’avion commence à bouger pour partir. Le décollage vient après le roulage. Les heures du plan de vol sont en UTC, pour être comprises de la même façon dans des pays aux heures locales différentes.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Before departure, Item 13 gives the estimated off-block time (EOBT): the moment when the aircraft starts moving to depart. Take-off comes after taxiing. Times in the flight plan are in UTC, so that they are understood in the same way in countries with different local times.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C03",
+      "concept_title": "Le trajet : cases 13, 15 et 16",
+      "level": 2,
+      "question": "La case 15 contient « BALTO/N0270F230 ». Que prévoit l’équipage ?",
+      "question_en": "Item 15 contains “BALTO/N0270F230”. What does the crew plan?",
+      "options": [
+        "Une TAS de 270 kt et le FL 230 jusqu’à BALTO",
+        "Une vitesse sol de 270 kt et le FL 230 jusqu’à BALTO",
+        "Une vitesse sol de 270 kt et le FL 230 à partir de BALTO",
+        "Une TAS de 270 kt et le FL 230 à partir de BALTO"
+      ],
+      "options_en": [
+        "A TAS of 270 kt and FL 230 as far as BALTO",
+        "A ground speed of 270 kt and FL 230 as far as BALTO",
+        "A ground speed of 270 kt and FL 230 from BALTO onwards",
+        "A TAS of 270 kt and FL 230 from BALTO onwards"
+      ],
+      "correct_answer": "Une TAS de 270 kt et le FL 230 à partir de BALTO",
+      "explanation": "Un point suivi d’une barre, d’une vitesse et d’un niveau annonce un changement prévu à ce point : les nouvelles valeurs valent donc ensuite. La vitesse du plan de vol est la vitesse propre (TAS) : le contrôle y ajoute lui-même le vent. Les deux valeurs sont écrites, même si une seule change.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "A point followed by a stroke, a speed and a level announces a change planned at that point: the new values therefore apply afterwards. The flight plan speed is true airspeed (TAS): control applies the wind itself. Both values are written, even if only one changes.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C03",
+      "concept_title": "Le trajet : cases 13, 15 et 16",
+      "level": 2,
+      "question": "Un vol IFR prévoit en croisière une TAS de 145 kt à une altitude de 5 000 ft. Par quel groupe commence la case 15 ?",
+      "question_en": "An IFR flight plans to cruise at a TAS of 145 kt at an altitude of 5,000 ft. With which group does Item 15 begin?",
+      "options": [
+        "N0145F050",
+        "K0145A050",
+        "N0145A500",
+        "N0145A050"
+      ],
+      "options_en": [
+        "N0145F050",
+        "K0145A050",
+        "N0145A500",
+        "N0145A050"
+      ],
+      "correct_answer": "N0145A050",
+      "explanation": "N annonce des nœuds, sur quatre chiffres ; A, une altitude en centaines de pieds, sur trois chiffres : 5 000 ft s’écrit 050. F050 désignerait le FL 050, une référence de pression à 1 013 hPa. K annoncerait des kilomètres par heure. A500 signifierait 50 000 ft.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "N announces knots, with four figures; A an altitude in hundreds of feet, with three figures: 5,000 ft is written 050. F050 would mean FL 050, a pressure reference at 1,013 hPa. K would announce kilometres per hour. A500 would mean 50,000 ft.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C03",
+      "concept_title": "Le trajet : cases 13, 15 et 16",
+      "level": 3,
+      "question": "Pour un vol IFR vers LFML, on prévoit les heures du tableau. Que faut-il inscrire au début de la case 16 ?\n\n| Événement | Heure UTC |\n|---|---|\n| Départ du poste | 0830 |\n| Décollage | 0845 |\n| Repère d’approche initiale | 1105 |\n| Atterrissage | 1117 |",
+      "question_en": "For an IFR flight to LFML, the times in the table are planned. What should be entered at the beginning of Item 16?\n\n| Event | UTC time |\n|---|---|\n| Off-block | 0830 |\n| Take-off | 0845 |\n| Initial approach fix | 1105 |\n| Landing | 1117 |",
+      "options": [
+        "LFML0220",
+        "LFML0235",
+        "LFML0247",
+        "LFML0232"
+      ],
+      "options_en": [
+        "LFML0220",
+        "LFML0235",
+        "LFML0247",
+        "LFML0232"
+      ],
+      "correct_answer": "LFML0220",
+      "explanation": "En IFR, la durée totale estimée va du décollage au point d’où l’approche aux instruments doit commencer : de 0845 à 1105, soit 2 h 20. Aller jusqu’à l’atterrissage donne 0232. Partir du poste de stationnement donne 0235. Compter du poste à l’atterrissage donne 0247.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Under IFR, the total estimated elapsed time runs from take-off to the point from which the instrument approach is to begin: from 0845 to 1105, that is 2 h 20. Going as far as landing gives 0232. Starting from off-block gives 0235. Counting from off-block to landing gives 0247.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2",
+      "check": {
+        "expr": "((11*60+5)-(8*60+45))-120+200",
+        "value": 220,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_115_C04",
+      "concept_title": "Cases 18 et 19 : autres renseignements et secours",
+      "level": 2,
+      "question": "La case 18 contient « EET/LFFF0035 EGTT0110 ». Que faut-il comprendre pour la limite de EGTT ?",
+      "question_en": "Item 18 contains “EET/LFFF0035 EGTT0110”. What does this mean for the EGTT boundary?",
+      "options": [
+        "Elle est prévue 1 h 10 avant la destination",
+        "Elle est prévue 1 h 10 après le décollage",
+        "Elle est prévue à 01 h 10 UTC",
+        "Elle est prévue 1 h 10 après la limite de LFFF"
+      ],
+      "options_en": [
+        "It is planned 1 h 10 before the destination",
+        "It is planned 1 h 10 after take-off",
+        "It is planned at 01:10 UTC",
+        "It is planned 1 h 10 after the LFFF boundary"
+      ],
+      "correct_answer": "Elle est prévue 1 h 10 après le décollage",
+      "explanation": "Après EET/, chaque durée est comptée depuis le décollage, et non depuis le point précédent : EGTT est donc atteinte 35 min après LFFF. Ce n’est pas un temps restant jusqu’à la destination. Ce n’est pas une heure non plus, même si quatre chiffres peuvent aussi écrire une heure UTC.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "After EET/, each duration is counted from take-off, not from the previous point: EGTT is therefore reached 35 min after LFFF. It is not a time remaining to destination. Nor is it a clock time, even though four figures can also express a UTC time.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C04",
+      "concept_title": "Cases 18 et 19 : autres renseignements et secours",
+      "level": 2,
+      "question": "Sur le formulaire, en case 19 sous R/ (radio de secours), les lettres U et V sont barrées, la lettre E ne l’est pas. Que doivent en déduire les services de sauvetage ?",
+      "question_en": "On the form, in Item 19 under R/ (emergency radio), the letters U and V are crossed out, the letter E is not. What should the rescue services conclude?",
+      "options": [
+        "Seule une balise de détresse est disponible",
+        "Seule la radio de secours VHF est absente",
+        "Seule la balise de détresse est absente",
+        "Seule la radio de secours VHF est disponible"
+      ],
+      "options_en": [
+        "Only an emergency locator transmitter is available",
+        "Only the VHF emergency radio is missing",
+        "Only the emergency locator transmitter is missing",
+        "Only the VHF emergency radio is available"
+      ],
+      "correct_answer": "Seule une balise de détresse est disponible",
+      "explanation": "On barre ce qui n’est pas disponible. U (UHF 243,0 MHz) et V (VHF 121,5 MHz) sont barrées, donc absentes ; E, la balise de détresse (ELT), est à bord. Lire « barré » comme « présent » donne le contraire. La VHF est ici absente, mais elle n’est pas la seule : l’UHF l’est aussi.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "What is not available is crossed out. U (UHF 243.0 MHz) and V (VHF 121.5 MHz) are crossed out, and so missing; E, the emergency locator transmitter (ELT), is on board. Reading “crossed out” as “present” gives the opposite. VHF is missing here, but not on its own: UHF is missing too.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C04",
+      "concept_title": "Cases 18 et 19 : autres renseignements et secours",
+      "level": 3,
+      "question": "Que prévoit le plan de vol dont voici des extraits ?\n\n| Case | Contenu |\n|---|---|\n| 8 | YG |\n| 13 | LFBD1340 |\n| 15 | N0270F210 DCT ALBIX DCT MIRAK/N0240A055 VFR |\n| 16 | LFBZ0055 LFBP |",
+      "question_en": "What does the flight plan extracted below provide for?\n\n| Item | Content |\n|---|---|\n| 8 | YG |\n| 13 | LFBD1340 |\n| 15 | N0270F210 DCT ALBIX DCT MIRAK/N0240A055 VFR |\n| 16 | LFBZ0055 LFBP |",
+      "options": [
+        "Un passage en VFR à MIRAK, à 5 500 ft",
+        "Une arrivée à LFBP, avec LFBZ en dégagement",
+        "Un passage en IFR à MIRAK, à 5 500 ft",
+        "Une arrivée à LFBZ vers 00 h 55 UTC"
+      ],
+      "options_en": [
+        "A change to VFR at MIRAK, at 5,500 ft",
+        "An arrival at LFBP, with LFBZ as alternate",
+        "A change to IFR at MIRAK, at 5,500 ft",
+        "An arrival at LFBZ at about 00:55 UTC"
+      ],
+      "correct_answer": "Un passage en VFR à MIRAK, à 5 500 ft",
+      "explanation": "Y annonce un départ en IFR suivi d’un changement ; la case 15 le place à MIRAK, avec 240 kt de TAS et A055, soit 5 500 ft. Un passage en IFR correspondrait à Z. En case 16, 0055 est une durée de 55 min depuis le décollage, pas une heure. Le premier indicateur, LFBZ, est la destination ; LFBP est le dégagement.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "Y announces a departure under IFR followed by a change; Item 15 places it at MIRAK, with a TAS of 240 kt and A055, that is 5,500 ft. A change to IFR would correspond to Z. In Item 16, 0055 is a duration of 55 min from take-off, not a clock time. The first indicator, LFBZ, is the destination; LFBP is the alternate.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) 923/2012 (SERA), appendice 6 ; OACI Doc 4444, appendice 2"
+    },
+    {
+      "concept_id": "ATPL_033_115_C05",
+      "concept_title": "Plan individuel ou plan répétitif",
+      "level": 1,
+      "question": "Selon le Doc 4444 de l’OACI, quelle est la différence essentielle entre un plan de vol individuel (FPL) et un plan répétitif (RPL) ?",
+      "question_en": "According to ICAO Doc 4444, what is the essential difference between an individual flight plan (FPL) and a repetitive flight plan (RPL)?",
+      "options": [
+        "Le RPL couvre un seul vol IFR, le FPL une série de vols identiques",
+        "Le RPL couvre les étapes d’une même journée, le FPL une seule étape",
+        "Le RPL couvre une série de vols IFR identiques, le FPL un seul vol",
+        "Le RPL couvre une série de vols VFR identiques, le FPL un vol IFR"
+      ],
+      "options_en": [
+        "The RPL covers a single IFR flight, the FPL a series of identical flights",
+        "The RPL covers the sectors of a single day, the FPL a single sector",
+        "The RPL covers a series of identical IFR flights, the FPL a single flight",
+        "The RPL covers a series of identical VFR flights, the FPL an IFR flight"
+      ],
+      "correct_answer": "Le RPL couvre une série de vols IFR identiques, le FPL un seul vol",
+      "explanation": "Le RPL est une liste remise une fois pour des vols IFR réguliers, aux caractéristiques stables, faits au moins dix fois ; les organismes ATS la conservent. Le FPL est déposé pour chaque vol. Le RPL ne concerne pas les vols VFR. Des étapes différentes d’une même journée ne sont pas un vol répété : chacune a son plan.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "The RPL is a list submitted once for regular IFR flights with stable features, flown at least ten times; ATS units keep it. The FPL is filed for each flight. The RPL does not concern VFR flights. Different sectors of the same day are not a repeated flight: each has its own plan.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.02.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "OACI Doc 4444, 16.4"
+    },
+    {
+      "concept_id": "ATPL_033_115_C05",
+      "concept_title": "Plan individuel ou plan répétitif",
+      "level": 2,
+      "question": "Dans une région où les plans répétitifs (RPL) sont acceptés selon le Doc 4444 de l’OACI, un vol est couvert par un RPL. Aujourd’hui seulement, sa destination change. Que doit faire l’exploitant ?",
+      "question_en": "In a region where repetitive flight plans (RPL) are accepted under ICAO Doc 4444, a flight is covered by an RPL. Today only, its destination changes. What must the operator do?",
+      "options": [
+        "Garder le RPL et notifier la nouvelle destination pour ce jour",
+        "Annuler le RPL pour ce jour et déposer un FPL individuel",
+        "Déposer une nouvelle liste RPL pour toute la série de vols",
+        "Garder le RPL et annoncer la destination au contrôle en vol"
+      ],
+      "options_en": [
+        "Keep the RPL and notify the new destination for that day",
+        "Cancel the RPL for that day and file an individual FPL",
+        "Submit a new RPL list for the whole series of flights",
+        "Keep the RPL and tell control the destination in flight"
+      ],
+      "correct_answer": "Annuler le RPL pour ce jour et déposer un FPL individuel",
+      "explanation": "Un changement de destination, de route, d’aérodrome de départ ou d’identification fait sortir le vol du RPL : on l’annule pour le jour concerné et on dépose un FPL. Une simple notification suffit pour un changement passager de type d’avion, de vitesse ou de niveau. Une nouvelle liste sert à un changement permanent. Attendre d’être en vol prive les organismes ATS des bonnes données. En Europe, où les RPL ne sont plus acceptés, chaque vol a déjà son FPL.\n\n![Les cases du plan de vol regroupées en quatre blocs : l’avion, le trajet, les précisions et le secours.](/illustrations/pro-033-115.svg)",
+      "explanation_en": "A change of destination, route, departure aerodrome or identification takes the flight out of the RPL: it is cancelled for the day concerned and an FPL is filed. A simple notification is enough for a temporary change of aircraft type, speed or level. A new list is for a permanent change. Waiting until airborne deprives ATS units of the right data. In Europe, where RPLs are no longer accepted, each flight already has its own FPL.\n\n![The flight plan items grouped into four blocks: the aircraft, the journey, the details and rescue.](/illustrations/en/pro-033-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.05.02.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "OACI Doc 4444, 16.4"
+    }
+  ]
+}

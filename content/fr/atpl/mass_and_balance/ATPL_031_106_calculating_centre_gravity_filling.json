@@ -1,0 +1,997 @@
+{
+  "metadata": {
+    "module_id": "ATPL_031_106",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "mass_and_balance",
+    "chapter_title": "Calculer le centre de gravité et remplir le devis",
+    "chapter_title_en": "Calculating the centre of gravity and filling in the schedule",
+    "learning_objective": "Calculer le centre de gravité par les moments, par un abaque ou par indice, et vérifier que l’avion reste dans son domaine pendant tout le vol.",
+    "learning_objective_en": "Calculate the centre of gravity by moments, by graph or by index, and check that the aeroplane stays within its envelope throughout the flight.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "031",
+    "teaching_order": 6,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 031",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 10 : masse et centrage",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-031-106.svg",
+      "alt": "Avion léger de profil avec les charges, leurs bras et le centre de gravité",
+      "alt_en": "Side view of a light aeroplane with the loads, their arms and the centre of gravity",
+      "title": "Une ligne par charge, un seul point d’équilibre",
+      "title_en": "One line per load, one balance point",
+      "subtitle": "Masse × bras = moment ; moments ÷ masse totale = centre de gravité",
+      "subtitle_en": "Mass × arm = moment; moments ÷ total mass = centre of gravity"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_031_106_C01",
+      "title": "La méthode arithmétique",
+      "title_en": "The arithmetic method",
+      "content": "![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)\n\nAvant chaque vol, le pilote doit savoir où se trouve le centre de gravité (CG) de l’avion **chargé**. La méthode arithmétique donne la réponse exacte ; toutes les autres en sont des raccourcis.\n\n### La formule\n\n**CG = somme des moments ÷ masse totale**\n\nRappel : le **moment** d’une charge est sa masse multipliée par son **bras**, c’est-à-dire sa distance à la **référence** (datum), positive vers l’arrière et négative vers l’avant.\n\nLa méthode tient en quatre gestes :\n- écrire une ligne par charge : masse, bras, moment ;\n- commencer par l’avion à vide, avec son propre CG comme bras ;\n- additionner les masses, puis additionner les moments **avec leur signe** ;\n- diviser le total des moments par le total des masses.\n\nLe résultat se mesure depuis la référence qui a servi à mesurer les bras. Si l’on change de référence, on change tous les bras ; mélanger deux références donne un nombre qui ne désigne rien.\n\n### Pourquoi diviser par la masse totale ?\nOn cherche l’endroit où placer toute la masse d’un seul bloc pour obtenir le même moment. Une charge lourde tire donc le CG vers elle plus qu’une charge légère : la moyenne simple des bras n’a pas de sens.\n\n### Exemple\nRéférence au bord d’attaque de l’aile. Avion à vide : 700 kg à 0,80 m. Pilote : 80 kg à 0,70 m. Coffre situé dans le nez : 20 kg à −1,10 m.\n- Masses : 700 + 80 + 20 = 800 kg.\n- Moments : 560 + 56 − 22 = 594 kg·m.\n- CG = 594 ÷ 800 = 0,74 m derrière la référence.\n\n### Quand une charge disparaît\nLe carburant brûlé se traite comme une ligne que l’on retire : on enlève sa masse du total des masses **et** son moment du total des moments. Oublier l’un des deux donne un CG faux.\n\n**À retenir**\n\n- Somme des moments ÷ masse totale, jamais moyenne des bras.\n- Devant la référence : bras et moment négatifs.\n- Une charge retirée quitte les deux totaux.",
+      "content_en": "![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)\n\nBefore each flight, the pilot must know where the centre of gravity (CG) of the **loaded** aeroplane lies. The arithmetic method gives the exact answer; all the others are shortcuts to it.\n\n### The formula\n\n**CG = sum of moments ÷ total mass**\n\nReminder: the **moment** of a load is its mass multiplied by its **arm**, that is, its distance from the **datum**, positive aft and negative forward.\n\nThe method takes four steps:\n- write one line per load: mass, arm, moment;\n- start with the empty aeroplane, with its own CG as the arm;\n- add the masses, then add the moments **with their sign**;\n- divide the total of the moments by the total of the masses.\n\nThe result is measured from the datum used to measure the arms. If the datum is changed, all the arms change; mixing two datums gives a number that designates nothing.\n\n### Why divide by the total mass?\nWe are looking for the place where the whole mass, as a single block, would give the same moment. A heavy load therefore pulls the CG towards it more than a light one: the plain average of the arms has no meaning.\n\n### Example\nDatum at the wing leading edge. Empty aeroplane: 700 kg at 0.80 m. Pilot: 80 kg at 0.70 m. Locker in the nose: 20 kg at −1.10 m.\n- Masses: 700 + 80 + 20 = 800 kg.\n- Moments: 560 + 56 − 22 = 594 kg·m.\n- CG = 594 ÷ 800 = 0.74 m aft of the datum.\n\n### When a load disappears\nBurnt fuel is treated as a line that is removed: its mass leaves the total of the masses **and** its moment leaves the total of the moments. Forgetting either gives a wrong CG.\n\n**Key points**\n\n- Sum of moments ÷ total mass, never the average of the arms.\n- Ahead of the datum: negative arm and moment.\n- A load that is removed leaves both totals.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.05.01.01.01",
+        "031.05.02.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.01.01, 031.05.02.02.02"
+    },
+    {
+      "concept_id": "ATPL_031_106_C02",
+      "title": "Le devis de masse et de centrage",
+      "title_en": "The load sheet and balance schedule",
+      "content": "Un calcul juste sur un coin de papier ne suffit pas : l’équipe au sol et l’équipage doivent partager les mêmes chiffres. C’est le rôle du document.\n\n### Principe et but\nLa **feuille de chargement** (load sheet) dresse la liste de ce que l’avion emporte **pour ce vol**, avec les masses et leur répartition. Le **devis de centrage** (balance schedule) y ajoute les moments et le CG. Le but : permettre au **commandant** de constater que ni les masses limites ni les limites de centrage ne sont dépassées. Il signe, comme la personne qui a surveillé le chargement.\n\n### Ce qu’on y trouve\nEn transport aérien commercial, le règlement européen (CAT.POL.MAB.105) demande :\n- l’immatriculation et le type, le numéro du vol et la date ;\n- le nom du commandant et celui de la personne qui a préparé le document ;\n- la masse de base en opérations (DOM) et le CG correspondant ;\n- le carburant au décollage et le carburant d’étape ; les autres consommables, s’il y a lieu ;\n- les éléments de la charge : passagers, bagages, fret, lest ;\n- les masses au décollage, à l’atterrissage et sans carburant ;\n- les positions du CG et les **valeurs limites** de masse et de centrage.\n\nLa route, la météo et les distances de piste relèvent d’autres documents. Pour un avion de classe de performances B ou un hélicoptère, la position du CG peut être omise si, par exemple, le chargement suit un tableau de centrage calculé d’avance.\n\n### Remplir le tableau\nAvion léger, référence au nez, bras en mètres :\n\n| Ligne | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Masse à vide de base | 760 | 2,20 | 1 672,0 |\n| Sièges avant | 155 | 2,25 | 348,8 |\n| Sièges arrière | 70 | 3,10 | 217,0 |\n| Bagages | 25 | 3,70 | 92,5 |\n| **Masse sans carburant** | 1 010 | 2,31 | 2 330,3 |\n| Carburant au décollage | 110 | 2,45 | 269,5 |\n| **Masse au décollage** | 1 120 | 2,32 | 2 599,8 |\n\nDeux précautions : convertir le carburant en kilogrammes (litres × densité), et retirer le carburant de roulage, déjà brûlé au décollage.\n\nUn **hélicoptère** se calcule de la même façon, mais sa plage de centrage est plus étroite et l’on vérifie souvent aussi le centrage **latéral**, avec des bras mesurés à gauche et à droite de l’axe.\n\n**À retenir**\n\n- La feuille montre la charge du jour, sa répartition et les limites à respecter.\n- Ligne « sans carburant » d’abord, carburant ensuite.\n- Litres × densité ; bloc moins roulage.",
+      "content_en": "A correct calculation on a scrap of paper is not enough: the ground team and the crew must share the same figures. That is the role of the document.\n\n### Principle and purpose\nThe **load sheet** lists what the aeroplane carries **on this flight**, with the masses and their distribution. The **balance schedule** adds the moments and the CG. The purpose: to let the **commander** determine that neither the mass limits nor the CG limits are exceeded. The commander signs it, as does the person who supervised the loading.\n\n### What it contains\nIn commercial air transport, the European regulation (CAT.POL.MAB.105) requires:\n- the registration and type, the flight number and the date;\n- the name of the commander and that of the person who prepared the document;\n- the dry operating mass (DOM) and the corresponding CG;\n- the take-off fuel and the trip fuel; other consumables, if applicable;\n- the load components: passengers, baggage, freight, ballast;\n- the take-off, landing and zero fuel masses;\n- the CG positions and the **limiting values** of mass and CG.\n\nThe route, the weather and the runway distances belong to other documents. For a performance class B aeroplane or a helicopter, the CG position may be omitted if, for example, the loading follows a pre-calculated balance table.\n\n### Filling in the table\nLight aeroplane, datum at the nose, arms in metres:\n\n| Line | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Basic empty mass | 760 | 2.20 | 1,672.0 |\n| Front seats | 155 | 2.25 | 348.8 |\n| Rear seats | 70 | 3.10 | 217.0 |\n| Baggage | 25 | 3.70 | 92.5 |\n| **Zero fuel mass** | 1,010 | 2.31 | 2,330.3 |\n| Take-off fuel | 110 | 2.45 | 269.5 |\n| **Take-off mass** | 1,120 | 2.32 | 2,599.8 |\n\nTwo precautions: convert the fuel to kilograms (litres × density), and remove the taxi fuel, already burnt at take-off.\n\nA **helicopter** is calculated in the same way, but its CG range is narrower and the **lateral** CG is often checked too, with arms measured left and right of the centre line.\n\n**Key points**\n\n- The sheet shows the load of the day, its distribution and the limits to respect.\n- “Zero fuel” line first, fuel next.\n- Litres × density; block minus taxi.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.05.02.01.01",
+        "031.05.02.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.01.01, 031.05.02.02.01"
+    },
+    {
+      "concept_id": "ATPL_031_106_C03",
+      "title": "La méthode graphique",
+      "title_en": "The graphic method",
+      "content": "Sur beaucoup d’avions légers, le manuel remplace les multiplications par deux graphiques. On gagne du temps, à condition de lire la bonne droite.\n\n### Premier graphique : de la masse au moment\nChaque poste (sièges avant, sièges arrière, carburant, bagages) a sa **droite de chargement**. On entre par la masse, on rejoint la droite du poste, on lit le moment sur l’autre axe. La droite n’est rien d’autre que « moment = masse × bras » dessiné : plus le bras est long, plus le moment grandit vite avec la masse.\n\nOn peut aussi lire **à l’envers** : partir d’un moment disponible, rejoindre la droite et lire la masse que l’on peut encore charger.\n\nOn additionne ensuite les masses et les moments lus, sans oublier ceux de l’avion à vide, qui viennent de son relevé de pesée.\n\n### Second graphique : le domaine\nOn place le point (moment total, masse totale) dans le domaine permis. Selon le manuel, l’axe horizontal porte le **moment** ou directement le **CG**. Lisez toujours le titre de l’axe.\n\nAvec un axe des moments, attention : un moment plus grand ne veut pas dire un CG plus arrière, car l’avion plus lourd a aussi un moment plus grand. Pour comparer deux chargements, on divise : CG = moment ÷ masse.\n\n**Exemple.** Chargement 1 : 950 kg et 2 090 kg·m, soit 2,20 m. Chargement 2 : 1 100 kg et 2 365 kg·m, soit 2,15 m. Le second a le plus grand moment, mais son CG est plus avant.\n\n### Précision\nUne lecture porte une erreur d’une demi-graduation environ. Si le point tombe près d’une limite, on refait le calcul par la méthode arithmétique.\n\n**À retenir**\n\n- Une droite par poste : vérifier son nom avant de lire.\n- Additionner les masses et les moments, avion à vide compris.\n- Sur un axe des moments, le CG est le rapport moment ÷ masse.",
+      "content_en": "On many light aeroplanes, the manual replaces the multiplications with two graphs. This saves time, provided the right line is read.\n\n### First graph: from mass to moment\nEach station (front seats, rear seats, fuel, baggage) has its **loading line**. Enter with the mass, go to the line of the station, read the moment on the other axis. The line is nothing but “moment = mass × arm” drawn: the longer the arm, the faster the moment grows with the mass.\n\nIt can also be read **backwards**: start from an available moment, go to the line and read the mass that can still be loaded.\n\nThen add the masses and the moments read, without forgetting those of the empty aeroplane, which come from its weighing report.\n\n### Second graph: the envelope\nPlot the point (total moment, total mass) in the permitted envelope. Depending on the manual, the horizontal axis shows the **moment** or directly the **CG**. Always read the title of the axis.\n\nWith a moment axis, take care: a larger moment does not mean a CG further aft, because a heavier aeroplane also has a larger moment. To compare two loadings, divide: CG = moment ÷ mass.\n\n**Example.** Loading 1: 950 kg and 2,090 kg·m, that is 2.20 m. Loading 2: 1,100 kg and 2,365 kg·m, that is 2.15 m. The second has the larger moment, but its CG is further forward.\n\n### Accuracy\nA reading carries an error of about half a graduation. If the point falls near a limit, redo the calculation by the arithmetic method.\n\n**Key points**\n\n- One line per station: check its name before reading.\n- Add the masses and the moments, empty aeroplane included.\n- On a moment axis, the CG is the ratio moment ÷ mass.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.05.01.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.02.01"
+    },
+    {
+      "concept_id": "ATPL_031_106_C04",
+      "title": "La méthode par indice",
+      "title_en": "The index method",
+      "content": "Sur un avion de 60 t, les moments dépassent le million de kg·m. Personne ne veut additionner de tels nombres dans une cabine, dix minutes avant le départ.\n\n### Le principe\nUn **indice** (index) est un **moment ramené à un nombre court**. Le constructeur ou l’exploitant fixe une fois pour toutes :\n- une **station de référence**, proche du CG habituel : les bras se mesurent depuis elle, ce qui réduit les moments ;\n- un **diviseur C** (par exemple 500 ou 1 000) ;\n- une **constante K**, ajoutée une seule fois, pour que l’indice de l’avion reste positif.\n\nSur avion léger, la forme la plus simple est le moment divisé par 100 ou par 1 000.\n\n### L’indice de base\nL’**indice de base en opérations** (DOI, dry operating index) est l’indice de l’avion à la DOM, la masse prête au vol sans carburant utilisable ni charge marchande :\n\n**DOI = DOM × (CG − station de référence) ÷ C + K**\n\nL’effet de chaque charge se calcule de la même façon, mais **sans K** : masse × (bras − station de référence) ÷ C. Il est négatif si la charge est devant la station.\n\n**Exemple.** Station de référence 15,00 m, C = 400, K = 30. DOM 31 000 kg, CG à 15,20 m.\n- DOI = 31 000 × 0,20 ÷ 400 + 30 = 15,5 + 30 = 45,5.\n- Fret de 600 kg à 22,00 m : 600 × 7,00 ÷ 400 = +10,5.\n- Nouvel indice : 45,5 + 10,5 = 56,0.\n\nPour revenir au CG, on inverse la formule avec la **masse totale** : CG = 15,00 + (56,0 − 30) × 400 ÷ 31 600 = 15,33 m.\n\n### Les avantages\n- Des nombres courts : moins de fautes de calcul et de copie.\n- L’effet de chaque charge est un simple **nombre à ajouter ou à retrancher** ; il peut être imprimé d’avance dans un tableau ou tracé sur un abaque.\n\nCe que l’indice ne fait pas : il ne dispense pas de calculer les masses, et les limites, même écrites en indice, changent avec la masse.\n\n**À retenir**\n\n- Indice = moment réduit, pas une masse ni un pourcentage.\n- K entre une seule fois, dans le DOI.\n- Charge devant la station de référence : effet négatif.",
+      "content_en": "On a 60 t aeroplane, moments exceed one million kg·m. Nobody wants to add such numbers in a flight deck, ten minutes before departure.\n\n### The principle\nAn **index** is a **moment reduced to a short number**. The manufacturer or the operator fixes once and for all:\n- a **reference station**, close to the usual CG: arms are measured from it, which reduces the moments;\n- a **divisor C** (for example 500 or 1,000);\n- a **constant K**, added once only, so that the index of the aeroplane stays positive.\n\nOn a light aeroplane, the simplest form is the moment divided by 100 or by 1,000.\n\n### The basic index\nThe **dry operating index** (DOI) is the index of the aeroplane at the DOM, the mass ready for flight without usable fuel or traffic load:\n\n**DOI = DOM × (CG − reference station) ÷ C + K**\n\nThe effect of each load is calculated in the same way, but **without K**: mass × (arm − reference station) ÷ C. It is negative if the load is ahead of the station.\n\n**Example.** Reference station 15.00 m, C = 400, K = 30. DOM 31,000 kg, CG at 15.20 m.\n- DOI = 31,000 × 0.20 ÷ 400 + 30 = 15.5 + 30 = 45.5.\n- Freight of 600 kg at 22.00 m: 600 × 7.00 ÷ 400 = +10.5.\n- New index: 45.5 + 10.5 = 56.0.\n\nTo return to the CG, invert the formula with the **total mass**: CG = 15.00 + (56.0 − 30) × 400 ÷ 31,600 = 15.33 m.\n\n### The advantages\n- Short numbers: fewer calculation and copying errors.\n- The effect of each load is a simple **number to add or subtract**; it can be printed in advance in a table or drawn on a chart.\n\nWhat the index does not do: it does not remove the need to calculate the masses, and the limits, even when written as an index, change with the mass.\n\n**Key points**\n\n- Index = reduced moment, not a mass or a percentage.\n- K enters once only, in the DOI.\n- Load ahead of the reference station: negative effect.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.05.01.03.01",
+        "031.05.01.03.02",
+        "031.05.01.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.03.01, 031.05.01.03.02, 031.05.01.03.03"
+    },
+    {
+      "concept_id": "ATPL_031_106_C05",
+      "title": "Contrôler le domaine et les derniers changements",
+      "title_en": "Checking the envelope and last-minute changes",
+      "content": "Un avion peut être bien centré au départ et sortir du domaine en vol. Il faut donc contrôler plus d’un point.\n\n### Deux points, un trajet\nPendant le vol, seule la masse de carburant change. Le CG se déplace donc entre deux extrêmes :\n- le CG à la **masse au décollage** (TOM), avec tout le carburant ;\n- le CG à la **masse sans carburant** (ZFM), vers lequel il tend à mesure que les réservoirs se vident.\n\nOn place les deux points sur le domaine de centrage, **chacun à sa propre masse**. Si les deux sont à l’intérieur et si le carburant se consomme régulièrement, le trajet entre eux y reste aussi. L’atterrissage se trouve quelque part sur ce trajet.\n\nLa figure montre l’exemple du tableau précédent : Z est le point sans carburant (1 010 kg ; 2,31 m), T le point au décollage (1 120 kg ; 2,32 m). Le carburant est ici un peu derrière le CG : en le brûlant, l’avion voit son CG avancer.\n\nSi l’un des deux points sort du domaine, le chargement est à revoir : déplacer un passager ou des bagages, en laisser au sol, ou garder du carburant à bord en réserve inutilisée, si le manuel le permet.\n\n### Les changements de dernière minute\nUn **changement de dernière minute** (LMC, last-minute change) est une modification de la charge après la fin du document : un passager absent, un bagage de plus. Le règlement (CAT.POL.MAB.105) impose à l’exploitant trois choses :\n- tout changement est **porté à la connaissance du commandant** et **inscrit** dans les documents du vol ;\n- le manuel fixe le **changement maximal** admis, en passagers ou en charge de soute ;\n- au-delà de ce maximum, on établit une **nouvelle documentation**.\n\nUn changement qui **allège** l’avion se contrôle aussi : la masse baisse, mais le CG bouge, et davantage sur un avion peu chargé.\n\n**À retenir**\n\n- Contrôler la ZFM et la TOM, chacune à sa masse.\n- Changement admis : prévenir, inscrire, contrôler. Au-delà : refaire.\n\n![Domaine de centrage avec le point sans carburant et le point au décollage](/illustrations/pro-031-106-f4.svg)",
+      "content_en": "An aeroplane may be correctly balanced at departure and leave the envelope in flight. More than one point must therefore be checked.\n\n### Two points, one path\nDuring the flight, only the fuel mass changes. The CG therefore moves between two extremes:\n- the CG at the **take-off mass** (TOM), with all the fuel;\n- the CG at the **zero fuel mass** (ZFM), towards which it tends as the tanks empty.\n\nBoth points are plotted on the CG envelope, **each at its own mass**. If both are inside and if the fuel is used regularly, the path between them stays inside too. The landing lies somewhere on this path.\n\nThe figure shows the example of the previous table: Z is the zero fuel point (1,010 kg; 2.31 m), T the take-off point (1,120 kg; 2.32 m). Here the fuel is slightly behind the CG: as it burns, the CG moves forward.\n\nIf either point falls outside the envelope, the loading must be revised: move a passenger or baggage, leave some behind, or keep fuel on board as an unused reserve, if the manual allows it.\n\n### Last-minute changes\nA **last-minute change** (LMC) is a change to the load after the document has been completed: a passenger missing, one more bag. The regulation (CAT.POL.MAB.105) requires three things of the operator:\n- any change is **brought to the attention of the commander** and **entered** in the flight documents;\n- the manual specifies the **maximum change** allowed, in passengers or in hold load;\n- beyond this maximum, **new documentation** is prepared.\n\nA change that makes the aeroplane **lighter** is checked too: the mass falls, but the CG moves, and more so on a lightly loaded aeroplane.\n\n**Key points**\n\n- Check the ZFM and the TOM, each at its own mass.\n- Permitted change: inform, enter, check. Beyond it: start again.\n\n![CG envelope with the zero fuel point and the take-off point](/illustrations/en/pro-031-106-f4.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.05.02.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_031_106_C01",
+      "concept_title": "La méthode arithmétique",
+      "level": 2,
+      "question": "Les bras d’un bimoteur se mesurent depuis le bord d’attaque de l’aile ; ils sont positifs vers l’arrière. D’après ce chargement, où se trouve le centre de gravité ?\n\n| Poste | Masse | Bras |\n|---|---|---|\n| Avion à vide | 1 250 kg | 0,90 m |\n| Sièges avant | 165 kg | 0,55 m |\n| Sièges arrière | 150 kg | 1,60 m |\n| Coffre du nez | 45 kg | −1,40 m |\n| Carburant | 220 kg | 1,05 m |",
+      "question_en": "The arms of a twin-engine aeroplane are measured from the wing leading edge; they are positive aft. From this loading, where is the centre of gravity?\n\n| Station | Mass | Arm |\n|---|---|---|\n| Empty aeroplane | 1,250 kg | 0.90 m |\n| Front seats | 165 kg | 0.55 m |\n| Rear seats | 150 kg | 1.60 m |\n| Nose locker | 45 kg | −1.40 m |\n| Fuel | 220 kg | 1.05 m |",
+      "options": [
+        "À 1,30 m",
+        "À 0,54 m",
+        "À 0,89 m",
+        "À 0,96 m"
+      ],
+      "options_en": [
+        "At 1.30 m",
+        "At 0.54 m",
+        "At 0.89 m",
+        "At 0.96 m"
+      ],
+      "correct_answer": "À 0,89 m",
+      "explanation": "Masse : 1 830 kg. Moments : 1 125 + 90,75 + 240 − 63 + 231 = 1 623,75 kg·m. CG = 1 623,75 ÷ 1 830 = 0,89 m. Compter le coffre du nez en positif donne 0,96 m. Diviser par la masse à vide donne 1,30 m, et faire la moyenne des cinq bras 0,54 m, comme si toutes les charges pesaient autant.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Mass: 1,830 kg. Moments: 1,125 + 90.75 + 240 − 63 + 231 = 1,623.75 kg·m. CG = 1,623.75 ÷ 1,830 = 0.89 m. Counting the nose locker as positive gives 0.96 m. Dividing by the empty mass gives 1.30 m, and averaging the five arms 0.54 m, as if all the loads weighed the same.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.01.01",
+        "031.05.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.01.01, 031.05.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1250*.9+165*.55+150*1.6-45*1.4+220*1.05)/1830",
+        "value": 0.89,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C01",
+      "concept_title": "La méthode arithmétique",
+      "level": 1,
+      "question": "Un pilote divise la somme des moments par la masse totale et trouve 2,41 m. À partir d’où cette distance se mesure-t-elle ?",
+      "question_en": "A pilot divides the sum of the moments by the total mass and finds 2.41 m. From where is this distance measured?",
+      "options": [
+        "Du centre de poussée de l’aile en croisière",
+        "Du plan qui a servi à mesurer les bras",
+        "Du centre de gravité de l’avion à vide",
+        "Du bord d’attaque de la corde moyenne"
+      ],
+      "options_en": [
+        "From the centre of pressure of the wing in cruise",
+        "From the plane used to measure the arms",
+        "From the centre of gravity of the empty aeroplane",
+        "From the leading edge of the mean chord"
+      ],
+      "correct_answer": "Du plan qui a servi à mesurer les bras",
+      "explanation": "Un moment est une masse multipliée par une distance à la référence. En divisant par la masse, on retrouve une distance à cette même référence, où que le constructeur l’ait placée. La distance au bord d’attaque de la corde moyenne s’obtient par un second calcul. Le centre de gravité à vide n’est qu’une ligne du devis, et le centre de poussée n’entre pas dans le calcul des masses.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "A moment is a mass multiplied by a distance from the datum. Dividing by the mass returns a distance from that same datum, wherever the manufacturer placed it. The distance from the leading edge of the mean chord requires a second calculation. The empty centre of gravity is only one line of the schedule, and the centre of pressure plays no part in the mass calculation.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C01",
+      "concept_title": "La méthode arithmétique",
+      "level": 2,
+      "question": "Un hélicoptère décolle à 1 150 kg avec un centre de gravité à 2,60 m derrière la référence. Il brûle 130 kg de carburant, logé à 1,95 m derrière cette référence. Où est alors le centre de gravité ?",
+      "question_en": "A helicopter takes off at 1,150 kg with its centre of gravity 2.60 m aft of the datum. It burns 130 kg of fuel, located 1.95 m aft of this datum. Where is the centre of gravity then?",
+      "options": [
+        "À 2,93 m",
+        "À 2,68 m",
+        "À 2,38 m",
+        "À 2,53 m"
+      ],
+      "options_en": [
+        "At 2.93 m",
+        "At 2.68 m",
+        "At 2.38 m",
+        "At 2.53 m"
+      ],
+      "correct_answer": "À 2,68 m",
+      "explanation": "Moments : 1 150 × 2,60 − 130 × 1,95 = 2 990 − 253,5 = 2 736,5 kg·m. Masse : 1 020 kg. CG = 2,68 m : il s’éloigne du réservoir qui se vide. Garder 1 150 kg au diviseur donne 2,38 m. Ajouter le carburant au lieu de le retirer donne 2,53 m, et retirer la masse du carburant sans retirer son moment 2,93 m.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Moments: 1,150 × 2.60 − 130 × 1.95 = 2,990 − 253.5 = 2,736.5 kg·m. Mass: 1,020 kg. CG = 2.68 m: it moves away from the tank that empties. Keeping 1,150 kg as the divisor gives 2.38 m. Adding the fuel instead of removing it gives 2.53 m, and removing the mass of the fuel without removing its moment gives 2.93 m.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.02.02",
+        "031.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.02, 031.05.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1150*2.6-130*1.95)/1020",
+        "value": 2.68,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C02",
+      "concept_title": "Le devis de masse et de centrage",
+      "level": 1,
+      "question": "À quoi sert la feuille de chargement remise au commandant avant le départ ?",
+      "question_en": "What is the load sheet handed to the commander before departure for?",
+      "options": [
+        "À montrer la charge du vol et à calculer les distances de piste",
+        "À montrer la charge du vol et à prouver que les limites sont respectées",
+        "À décrire l’équipement de l’avion et à calculer les distances de piste",
+        "À décrire l’équipement de l’avion et à prouver que les limites sont respectées"
+      ],
+      "options_en": [
+        "To show the load of the flight and to calculate the runway distances",
+        "To show the load of the flight and to prove that the limits are respected",
+        "To describe the equipment of the aeroplane and to calculate the runway distances",
+        "To describe the equipment of the aeroplane and to prove that the limits are respected"
+      ],
+      "correct_answer": "À montrer la charge du vol et à prouver que les limites sont respectées",
+      "explanation": "Le document décrit la charge et sa répartition pour ce vol, afin que le commandant constate que les limites de masse et de centrage sont tenues. L’équipement de l’avion figure dans le relevé de pesée, qui ne change pas à chaque vol. Les distances de piste utilisent la masse obtenue, mais se calculent avec les documents de performances.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "The document describes the load and its distribution for this flight, so that the commander can determine that the mass and CG limits are met. The equipment of the aeroplane is listed in the weighing report, which does not change with each flight. Runway distances use the resulting mass, but are calculated with the performance documents.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.POL.MAB.105 a)"
+    },
+    {
+      "concept_id": "ATPL_031_106_C02",
+      "concept_title": "Le devis de masse et de centrage",
+      "level": 2,
+      "question": "Voici quatre informations : 1. la masse de base en opérations et son centrage ; 2. la distance de décollage nécessaire ; 3. la route prévue ; 4. les valeurs limites de masse et de centrage. En transport aérien commercial, lesquelles la documentation de masse et de centrage doit-elle contenir ?",
+      "question_en": "Here are four items of information: 1. the dry operating mass and its CG; 2. the take-off distance required; 3. the planned route; 4. the limiting mass and CG values. In commercial air transport, which must the mass and balance documentation contain?",
+      "options": [
+        "2 et 3",
+        "3 et 4",
+        "1 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "2 and 3",
+        "3 and 4",
+        "1 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "Le règlement demande la masse de base en opérations avec son centrage, les éléments de la charge, les masses du vol et les valeurs limites : sans les limites, le commandant ne pourrait rien vérifier. La distance de décollage relève du calcul de performances, et la route du plan de vol exploitation. Ces deux documents utilisent la masse, mais n’en font pas partie.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "The regulation requires the dry operating mass with its CG, the load components, the masses of the flight and the limiting values: without the limits, the commander could check nothing. The take-off distance belongs to the performance calculation, and the route to the operational flight plan. Both documents use the mass, but are not part of the schedule.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.01.01",
+        "031.05.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.01.01, 031.05.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.POL.MAB.105 a)"
+    },
+    {
+      "concept_id": "ATPL_031_106_C02",
+      "concept_title": "Le devis de masse et de centrage",
+      "level": 2,
+      "question": "L’essence a une densité de 0,72. Quelle est la masse au décollage de cet avion ?\n\n| Ligne | Valeur |\n|---|---|\n| Masse à vide de base | 1 640 kg |\n| Sièges avant | 165 kg |\n| Sièges arrière | 220 kg |\n| Bagages | 95 kg |\n| Carburant au bloc | 420 l |\n| Roulage | 12 kg |",
+      "question_en": "The density of the gasoline is 0.72. What is the take-off mass of this aeroplane?\n\n| Line | Value |\n|---|---|\n| Basic empty mass | 1,640 kg |\n| Front seats | 165 kg |\n| Rear seats | 220 kg |\n| Baggage | 95 kg |\n| Block fuel | 420 l |\n| Taxi | 12 kg |",
+      "options": [
+        "2 422 kg",
+        "2 528 kg",
+        "2 410 kg",
+        "2 691 kg"
+      ],
+      "options_en": [
+        "2,422 kg",
+        "2,528 kg",
+        "2,410 kg",
+        "2,691 kg"
+      ],
+      "correct_answer": "2 410 kg",
+      "explanation": "Sans carburant : 1 640 + 165 + 220 + 95 = 2 120 kg. Carburant : 420 × 0,72 = 302 kg, moins 12 kg de roulage, soit 290 kg. Total : 2 410 kg. Oublier le roulage donne 2 422 kg, la masse au parking. Prendre les litres pour des kilogrammes donne 2 528 kg, et diviser par la densité 2 691 kg.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Without fuel: 1,640 + 165 + 220 + 95 = 2,120 kg. Fuel: 420 × 0.72 = 302 kg, less 12 kg for taxi, that is 290 kg. Total: 2,410 kg. Forgetting the taxi fuel gives 2,422 kg, the ramp mass. Taking litres for kilograms gives 2,528 kg, and dividing by the density 2,691 kg.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1640+165+220+95+420*.72-12",
+        "value": 2410,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C03",
+      "concept_title": "La méthode graphique",
+      "level": 2,
+      "question": "L’abaque en annexe donne le moment de chaque charge selon sa masse. Avant de placer les bagages, la somme des moments est de 2 380 kg·m. Pour la masse prévue, bagages compris, elle ne doit pas dépasser 2 580 kg·m. Quelle masse de bagages peut-on charger au plus ?\n\n![Annexe : abaque de chargement, moment selon la masse](/illustrations/quiz-pro-031-106-f1.svg)",
+      "question_en": "The graph in the appendix gives the moment of each load according to its mass. Before the baggage is loaded, the sum of the moments is 2,380 kg·m. For the planned mass, baggage included, it must not exceed 2,580 kg·m. What is the maximum mass of baggage that can be loaded?\n\n![Appendix: loading graph, moment against mass](/illustrations/en/quiz-pro-031-106-f1.svg)",
+      "options": [
+        "70 kg environ",
+        "125 kg environ",
+        "100 kg environ",
+        "50 kg environ"
+      ],
+      "options_en": [
+        "About 70 kg",
+        "About 125 kg",
+        "About 100 kg",
+        "About 50 kg"
+      ],
+      "correct_answer": "50 kg environ",
+      "explanation": "Moment disponible : 2 580 − 2 380 = 200 kg·m. On entre à 200 kg·m, on monte jusqu’à la droite des bagages et on lit 50 kg. La droite des sièges arrière donnerait près de 70 kg, celle du carburant 100 kg et celle des sièges avant 125 kg : leurs bras sont plus courts, donc le même moment correspond à une masse plus grande.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Available moment: 2,580 − 2,380 = 200 kg·m. Enter at 200 kg·m, go up to the baggage line and read 50 kg. The rear seat line would give nearly 70 kg, the fuel line 100 kg and the front seat line 125 kg: their arms are shorter, so the same moment corresponds to a larger mass.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(2580-2380)/4.0",
+        "value": 50,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C03",
+      "concept_title": "La méthode graphique",
+      "level": 2,
+      "question": "Les points P, Q, R et S du graphique en annexe représentent quatre chargements du même avion. Les bras sont positifs vers l’arrière de la référence. Lequel a le centre de gravité le plus en arrière ?\n\n![Annexe : quatre chargements, masse selon le moment](/illustrations/quiz-pro-031-106-f2.svg)",
+      "question_en": "Points P, Q, R and S on the graph in the appendix represent four loadings of the same aeroplane. Arms are positive aft of the datum. Which one has the centre of gravity furthest aft?\n\n![Appendix: four loadings, mass against moment](/illustrations/en/quiz-pro-031-106-f2.svg)",
+      "options": [
+        "Le chargement Q",
+        "Le chargement R",
+        "Le chargement P",
+        "Le chargement S"
+      ],
+      "options_en": [
+        "Loading Q",
+        "Loading R",
+        "Loading P",
+        "Loading S"
+      ],
+      "correct_answer": "Le chargement Q",
+      "explanation": "Sur un axe des moments, le CG est le rapport moment ÷ masse. Q : 2 300 ÷ 1 000 = 2,30 m ; P : 2 520 ÷ 1 200 = 2,10 m ; R : 2 600 ÷ 1 300 = 2,00 m ; S : 1 710 ÷ 900 = 1,90 m. Choisir R, le point le plus à droite, revient à lire l’axe des moments comme un axe de centrage : R a surtout une masse plus grande.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "On a moment axis, the CG is the ratio moment ÷ mass. Q: 2,300 ÷ 1,000 = 2.30 m; P: 2,520 ÷ 1,200 = 2.10 m; R: 2,600 ÷ 1,300 = 2.00 m; S: 1,710 ÷ 900 = 1.90 m. Choosing R, the point furthest to the right, amounts to reading the moment axis as a CG axis: R mainly has a larger mass.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C04",
+      "concept_title": "La méthode par indice",
+      "level": 1,
+      "question": "Dans la méthode par indice, que représente l’indice d’une charge ?",
+      "question_en": "In the index method, what does the index of a load represent?",
+      "options": [
+        "Sa masse, rapportée à l’avion chargé du jour",
+        "Son moment, rapporté à l’avion chargé du jour",
+        "Son moment, réduit par une formule propre au type d’avion",
+        "Sa masse, réduite par une formule propre au type d’avion"
+      ],
+      "options_en": [
+        "Its mass, relative to the loaded aircraft of the day",
+        "Its moment, relative to the loaded aircraft of the day",
+        "Its moment, reduced by a formula specific to the aircraft type",
+        "Its mass, reduced by a formula specific to the aircraft type"
+      ],
+      "correct_answer": "Son moment, réduit par une formule propre au type d’avion",
+      "explanation": "Un indice est un moment ramené à un nombre court : bras compté depuis une station fixe, puis division par une constante du type. Diviser un moment par la masse totale donne une distance, pas un indice. Une formule qui ne partirait que de la masse ignorerait la place de la charge, alors que c’est elle qui déplace le centre de gravité.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "An index is a moment reduced to a short number: arm counted from a fixed station, then division by a constant of the type. Dividing a moment by the total mass gives a distance, not an index. A formula starting from the mass alone would ignore the place of the load, which is what moves the centre of gravity.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.03.01",
+        "031.05.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.03.01, 031.05.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C04",
+      "concept_title": "La méthode par indice",
+      "level": 1,
+      "question": "Voici quatre affirmations sur la méthode par indice : 1. elle remplace de grands moments par des nombres courts ; 2. elle évite d’additionner les masses ; 3. l’effet de chaque charge peut être imprimé d’avance dans un tableau ; 4. elle rend les limites de centrage indépendantes de la masse. Lesquelles sont exactes ?",
+      "question_en": "Here are four statements about the index method: 1. it replaces large moments with short numbers; 2. it avoids adding the masses; 3. the effect of each load can be printed in advance in a table; 4. it makes the CG limits independent of the mass. Which are correct?",
+      "options": [
+        "3 et 4",
+        "2 et 4",
+        "1 et 2",
+        "1 et 3"
+      ],
+      "options_en": [
+        "3 and 4",
+        "2 and 4",
+        "1 and 2",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "L’indice raccourcit les nombres, et la formule étant fixe, l’effet d’une charge à un endroit donné se prépare d’avance. Les masses restent à additionner : elles servent aux limites de masse et au retour vers le centre de gravité. Les limites en indice changent toujours avec la masse, puisqu’un même centre de gravité donne un indice différent à une autre masse.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "The index shortens the numbers and, as the formula is fixed, the effect of a load at a given place is prepared in advance. The masses must still be added: they are used for the mass limits and for the return to the centre of gravity. The index limits still change with the mass, since the same centre of gravity gives a different index at another mass.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C04",
+      "concept_title": "La méthode par indice",
+      "level": 3,
+      "question": "L’indice d’un avion est : masse × (CG − 18,50 m) ÷ 500 + 50. Sa masse de base en opérations est de 39 600 kg, avec un centre de gravité à 18,12 m de la référence. Son indice de base en opérations (DOI) est de :",
+      "question_en": "The index of an aeroplane is: mass × (CG − 18.50 m) ÷ 500 + 50. Its dry operating mass is 39,600 kg, with a centre of gravity 18.12 m from the datum. Its dry operating index (DOI) is:",
+      "options": [
+        "30,1",
+        "19,9",
+        "−30,1",
+        "80,1"
+      ],
+      "options_en": [
+        "30.1",
+        "19.9",
+        "−30.1",
+        "80.1"
+      ],
+      "correct_answer": "19,9",
+      "explanation": "CG − station : 18,12 − 18,50 = −0,38 m. Indice : 39 600 × (−0,38) ÷ 500 = −30,1, puis −30,1 + 50 = 19,9. Soustraire dans l’autre sens donne +30,1, donc 80,1 après la constante. S’arrêter à −30,1 ou à 30,1 oublie les 50 unités, ajoutées justement pour que l’indice reste positif.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "CG − station: 18.12 − 18.50 = −0.38 m. Index: 39,600 × (−0.38) ÷ 500 = −30.1, then −30.1 + 50 = 19.9. Subtracting the other way round gives +30.1, hence 80.1 after the constant. Stopping at −30.1 or at 30.1 forgets the 50 units, added precisely to keep the index positive.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "39600*(18.12-18.5)/500+50",
+        "value": 19.9,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C04",
+      "concept_title": "La méthode par indice",
+      "level": 2,
+      "question": "L’indice de base en opérations d’un avion vaut 42,0. La formule est : masse × (bras − 18,50 m) ÷ 500 + 40, où la constante 40 n’entre que dans l’indice de base. On charge 750 kg de fret à 24,30 m de la référence. Le nouvel indice est de :",
+      "question_en": "The dry operating index of an aeroplane is 42.0. The formula is: mass × (arm − 18.50 m) ÷ 500 + 40, where the constant 40 enters only in the basic index. Freight of 750 kg is loaded 24.30 m from the datum. The new index is:",
+      "options": [
+        "50,7",
+        "78,5",
+        "48,7",
+        "90,7"
+      ],
+      "options_en": [
+        "50.7",
+        "78.5",
+        "48.7",
+        "90.7"
+      ],
+      "correct_answer": "50,7",
+      "explanation": "Effet du fret : 750 × (24,30 − 18,50) ÷ 500 = +8,7. Nouvel indice : 42,0 + 8,7 = 50,7. Appliquer la formule entière au fret, constante comprise, et oublier l’indice de l’avion donne 48,7. Prendre 24,30 m sans retirer 18,50 m donne 78,5. Ajouter encore 40 pour le fret donne 90,7, alors que cette constante est déjà dans l’indice de base.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Effect of the freight: 750 × (24.30 − 18.50) ÷ 500 = +8.7. New index: 42.0 + 8.7 = 50.7. Applying the whole formula to the freight, constant included, and forgetting the index of the aeroplane gives 48.7. Using 24.30 m without removing 18.50 m gives 78.5. Adding 40 again for the freight gives 90.7, although this constant is already in the basic index.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.01.03.01",
+        "031.05.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.01.03.01, 031.05.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "42+750*(24.3-18.5)/500",
+        "value": 50.7,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_106_C05",
+      "concept_title": "Contrôler le domaine et les derniers changements",
+      "level": 1,
+      "question": "Avant le vol d’un avion léger dont le carburant se consomme régulièrement, à quelles masses contrôle-t-on le centrage pour couvrir tout le vol ?",
+      "question_en": "Before the flight of a light aeroplane whose fuel is used regularly, at which masses is the CG checked to cover the whole flight?",
+      "options": [
+        "Au parking et maximale à l’atterrissage",
+        "Sans carburant et à vide de base",
+        "À vide de base et au décollage",
+        "Sans carburant et au décollage"
+      ],
+      "options_en": [
+        "Ramp mass and maximum landing mass",
+        "Zero fuel mass and basic empty mass",
+        "Basic empty mass and take-off mass",
+        "Zero fuel mass and take-off mass"
+      ],
+      "correct_answer": "Sans carburant et au décollage",
+      "explanation": "En vol, seul le carburant change : le centre de gravité part de sa position au décollage et tend vers sa position sans carburant. Si ces deux points sont dans le domaine, le trajet entre eux y est aussi. La masse à vide de base ne comporte ni occupants ni bagages : l’avion ne vole jamais ainsi. La masse maximale à l’atterrissage est une limite, pas une masse du vol.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "In flight, only the fuel changes: the centre of gravity starts from its take-off position and tends towards its zero fuel position. If both points are inside the envelope, so is the path between them. The basic empty mass includes neither occupants nor baggage: the aeroplane never flies like that. The maximum landing mass is a limit, not a mass of the flight.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C05",
+      "concept_title": "Contrôler le domaine et les derniers changements",
+      "level": 3,
+      "question": "Le domaine de centrage d’un avion léger est présenté en annexe. Avec ce chargement, quelle conclusion est exacte ?\n\n| Poste | Masse | Bras |\n|---|---|---|\n| Avion à vide | 880 kg | 2,36 m |\n| Sièges avant | 150 kg | 2,30 m |\n| Sièges arrière | 160 kg | 3,25 m |\n| Bagages | 50 kg | 3,95 m |\n| Carburant au décollage | 240 kg | 2,10 m |\n\n![Annexe : domaine de centrage](/illustrations/quiz-pro-031-106-f3.svg)",
+      "question_en": "The CG envelope of a light aeroplane is shown in the appendix. With this loading, which conclusion is correct?\n\n| Station | Mass | Arm |\n|---|---|---|\n| Empty aeroplane | 880 kg | 2.36 m |\n| Front seats | 150 kg | 2.30 m |\n| Rear seats | 160 kg | 3.25 m |\n| Baggage | 50 kg | 3.95 m |\n| Take-off fuel | 240 kg | 2.10 m |\n\n![Appendix: CG envelope](/illustrations/en/quiz-pro-031-106-f3.svg)",
+      "options": [
+        "Centrage correct au décollage, hors limites sans carburant",
+        "Centrage hors limites au décollage et sans carburant",
+        "Centrage hors limites au décollage, correct sans carburant",
+        "Centrage correct au décollage et sans carburant"
+      ],
+      "options_en": [
+        "CG within limits at take-off, outside limits without fuel",
+        "CG outside limits at take-off and without fuel",
+        "CG outside limits at take-off, within limits without fuel",
+        "CG within limits at take-off and without fuel"
+      ],
+      "correct_answer": "Centrage correct au décollage, hors limites sans carburant",
+      "explanation": "Sans carburant : 3 139 ÷ 1 240 = 2,53 m, derrière la limite arrière de 2,50 m. Au décollage : 3 643 ÷ 1 480 = 2,46 m, dans le domaine. Le carburant est devant le centre de gravité : en le brûlant, l’avion recule son centrage et sort du domaine. Ne contrôler que le décollage, ou oublier les bagages, laisse croire que tout est correct.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Without fuel: 3,139 ÷ 1,240 = 2.53 m, behind the aft limit of 2.50 m. At take-off: 3,643 ÷ 1,480 = 2.46 m, inside the envelope. The fuel is ahead of the centre of gravity: as it burns, the CG moves aft and leaves the envelope. Checking the take-off only, or forgetting the baggage, suggests that everything is correct.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_106_C05",
+      "concept_title": "Contrôler le domaine et les derniers changements",
+      "level": 2,
+      "question": "Le devis de masse est terminé quand un passager renonce au voyage. En transport aérien commercial, ce changement reste sous le maximum fixé par l’exploitant. Que faut-il faire ?",
+      "question_en": "The mass and balance document is complete when a passenger decides not to travel. In commercial air transport, this change stays below the maximum set by the operator. What must be done?",
+      "options": [
+        "Prévenir le commandant et corriger le document déjà établi",
+        "Garder le document tel quel, sans prévenir le commandant",
+        "Refaire entièrement le document, sans prévenir le commandant",
+        "Prévenir le commandant et refaire entièrement le document"
+      ],
+      "options_en": [
+        "Inform the commander and amend the existing document",
+        "Keep the document as it is, without informing the commander",
+        "Prepare a completely new document, without informing the commander",
+        "Inform the commander and prepare a completely new document"
+      ],
+      "correct_answer": "Prévenir le commandant et corriger le document déjà établi",
+      "explanation": "Tout changement de dernière minute est porté à la connaissance du commandant et inscrit dans les documents du vol. Une nouvelle documentation n’est exigée qu’au-delà du maximum fixé par l’exploitant. Garder le document tel quel parce que l’avion s’allège est une erreur : le départ d’un passager déplace aussi le centre de gravité.\n\n![Avion léger de profil avec les charges, leurs bras et le centre de gravité](/illustrations/pro-031-106.svg)",
+      "explanation_en": "Any last-minute change is brought to the attention of the commander and entered in the flight documents. New documentation is required only beyond the maximum set by the operator. Keeping the document as it is because the aeroplane is lighter is a mistake: the departure of a passenger also moves the centre of gravity.\n\n![Side view of a light aeroplane with the loads, their arms and the centre of gravity](/illustrations/en/pro-031-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.05.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.05.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "CAT.POL.MAB.105 d)"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-031-106-f1.svg",
+      "alt": "Annexe : abaque de chargement, moment selon la masse",
+      "alt_en": "Appendix: loading graph, moment against mass",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Moment (kg·m)",
+          "label_en": "Moment (kg·m)",
+          "min": 0,
+          "max": 400,
+          "step": 50
+        },
+        "y": {
+          "label": "Masse (kg)",
+          "label_en": "Mass (kg)",
+          "min": 0,
+          "max": 150,
+          "step": 25
+        },
+        "curves": [
+          {
+            "label": "Sièges avant",
+            "label_en": "Front seats",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                240.0,
+                150
+              ]
+            ]
+          },
+          {
+            "label": "Carburant",
+            "label_en": "Fuel",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                300.0,
+                150
+              ]
+            ]
+          },
+          {
+            "label": "Sièges arrière",
+            "label_en": "Rear seats",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                399.9,
+                137.9
+              ]
+            ]
+          },
+          {
+            "label": "Bagages",
+            "label_en": "Baggage",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                400.0,
+                100
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-031-106-f2.svg",
+      "alt": "Annexe : quatre chargements, masse selon le moment",
+      "alt_en": "Appendix: four loadings, mass against moment",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Moment total (kg·m)",
+          "label_en": "Total moment (kg·m)",
+          "min": 1600,
+          "max": 2800,
+          "step": 200
+        },
+        "y": {
+          "label": "Masse totale (kg)",
+          "label_en": "Total mass (kg)",
+          "min": 800,
+          "max": 1400,
+          "step": 100
+        },
+        "curves": [],
+        "points": {
+          "P": [
+            2520,
+            1200
+          ],
+          "Q": [
+            2300,
+            1000
+          ],
+          "R": [
+            2600,
+            1300
+          ],
+          "S": [
+            1710,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-031-106-f3.svg",
+      "alt": "Annexe : domaine de centrage",
+      "alt_en": "Appendix: CG envelope",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Centre de gravité (m derrière la référence)",
+          "label_en": "Centre of gravity (m aft of datum)",
+          "min": 2.2,
+          "max": 2.6,
+          "step": 0.05
+        },
+        "y": {
+          "label": "Masse (kg)",
+          "label_en": "Mass (kg)",
+          "min": 800,
+          "max": 1600,
+          "step": 100
+        },
+        "curves": [],
+        "area": [
+          [
+            2.25,
+            800
+          ],
+          [
+            2.25,
+            1200
+          ],
+          [
+            2.35,
+            1500
+          ],
+          [
+            2.5,
+            1500
+          ],
+          [
+            2.5,
+            800
+          ]
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-031-106-f4.svg",
+      "alt": "Domaine de centrage avec le point sans carburant et le point au décollage",
+      "alt_en": "CG envelope with the zero fuel point and the take-off point",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Centre de gravité (m derrière la référence)",
+          "label_en": "Centre of gravity (m aft of datum)",
+          "min": 2.1,
+          "max": 2.5,
+          "step": 0.05
+        },
+        "y": {
+          "label": "Masse (kg)",
+          "label_en": "Mass (kg)",
+          "min": 700,
+          "max": 1300,
+          "step": 100
+        },
+        "curves": [],
+        "area": [
+          [
+            2.15,
+            700
+          ],
+          [
+            2.15,
+            950
+          ],
+          [
+            2.25,
+            1200
+          ],
+          [
+            2.45,
+            1200
+          ],
+          [
+            2.45,
+            700
+          ]
+        ],
+        "points": {
+          "Z": [
+            2.307,
+            1010
+          ],
+          "T": [
+            2.321,
+            1120
+          ]
+        }
+      }
+    }
+  ]
+}

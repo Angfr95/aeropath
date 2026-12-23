@@ -1,6 +1,6 @@
-"""Correction diagrams for IR icing: causal effects and constrained choices."""
+"""Correction diagram for IR icing: causal effects."""
 from licence_diagrams import render
-from svg_common import CYAN, AMBER, WHITE, MUTED, RED
+from svg_common import CYAN, AMBER, WHITE, MUTED
 
 
 def effects(s, t, en):
@@ -25,24 +25,5 @@ def effects(s, t, en):
                      'Cross-check cues; apply aircraft-specific procedures.'),1060,21,MUTED)
 
 
-def exits(s, t, en):
-    s.text(65,216,t('Q14 — profils fixes ; autres contraintes vérifiées pour B',
-                    'Q14 — fixed profiles; other constraints verified for B'),22,CYAN)
-    s.text(65,251,t('GS : 120 kt ; minimum applicable aux deux trajets : 7 000 ft',
-                    'GS: 120 kt; applicable minimum on both routes: 7,000 ft'),22,WHITE)
-    for x,title,distance,altitude,time,color,note in [
-        (65,'A','8 NM',t('6 500 ft','6,500 ft'),'4 min',RED,t('Sous le minimum → exclue','Below minimum → reject')),
-        (620,'B','24 NM',t('8 000 ft','8,000 ft'),'12 min',CYAN,t('Compatible avec les données','Meets the supplied inputs'))]:
-        s.rect(x,280,515,190,'#1c344b','#304961',12)
-        s.text(x+18,316,title,28,color,weight=700)
-        s.text(x+75,316,distance+' · '+altitude,23,WHITE)
-        s.text(x+18,366,t('Temps : ','Time: ')+time,23,WHITE)
-        s.text(x+18,423,note,23,color)
-    s.text(65,514,'t (min) = 60 × d (NM) / GS (kt)',25,AMBER)
-    s.wrap(65,558,t('Éliminer les options incompatibles avant de comparer les temps.',
-                     'Reject incompatible options before comparing times.'),1060,22,MUTED)
-
-
 if __name__ == '__main__':
     render('IR','IR_ICING_EFFECTS',('Givrage : relier les effets','Icing: connect the effects'),effects)
-    render('IR','IR_ICING_EXIT',('Givrage : comparer deux issues','Icing: compare two exits'),exits)

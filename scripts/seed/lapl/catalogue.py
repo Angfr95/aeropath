@@ -24,6 +24,7 @@ def build():
         data=json.loads(path.read_text(encoding='utf-8'))
         meta=data['metadata']; original=meta['module_id']; module=target_module(original)
         if original=='PPL_NAV_009':continue
+        data.pop('figures',None)  # Exam figures are drawn once, from the PPL chapter.
         old_src=meta['illustration']['src'];new_src='/illustrations/'+module.lower().replace('_','-')+'.svg'
         # Only structured IDs and tags change, never factual lesson text.
         meta.update(program='LAPL',module_id=module,derived_from=original,

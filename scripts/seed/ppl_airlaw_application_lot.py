@@ -84,4 +84,5 @@ def main():
 
 
 if __name__ == '__main__':
+    raise SystemExit('Lot de septembre 2026, déjà appliqué : le relancer remplacerait des chapitres récrits en décembre 2026.')
     main()

@@ -1,0 +1,1104 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_116",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Batteries et moteurs électriques",
+    "chapter_title_en": "Batteries and electric motors",
+    "learning_objective": "Calculer la tension, la capacité et l’autonomie d’une batterie, prévenir et traiter un emballement thermique, et expliquer les pannes d’un moteur électrique.",
+    "learning_objective_en": "Calculate the voltage, capacity and endurance of a battery, prevent and deal with a thermal runaway, and explain the failures of an electric motor.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 16,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-116.svg",
+      "alt": "Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues",
+      "alt_en": "Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity",
+      "title": "Des volts ou des ampères-heures",
+      "title_en": "Volts or ampere-hours",
+      "subtitle": "Le branchement des batteries décide de ce que l’on gagne",
+      "subtitle_en": "The way batteries are connected decides what is gained"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_116_C01",
+      "title": "La batterie : cellules, tension et capacité",
+      "title_en": "The battery: cells, voltage and capacity",
+      "content": "![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)\n\nQuand toutes les génératrices s’arrêtent, il reste la batterie. Deux nombres disent ce qu’elle vaut : ses volts et ses ampères-heures.\n\n### À quoi elle sert\n- **Avant la mise en route** : alimenter les premiers circuits et démarrer l’APU, ou un moteur s’il est petit.\n- **En vol normal** : elle se recharge et **amortit les variations** de tension de la barre.\n- **En secours** : fournir les équipements essentiels, pendant un temps limité.\n\n### Les cellules\nUne batterie assemble des **cellules** (cells). La **tension de cellule** ne dépend que de la chimie, pas de la taille.\n\n| Type | Tension nominale par cellule |\n|---|---|\n| **Plomb-acide** (lead-acid) | 2 V |\n| **Nickel-cadmium** (NiCd) | 1,2 V |\n| **Lithium-ion** (Li-ion) | environ 3,6 V |\n| **Lithium-polymère** (Li-Po) | environ 3,7 V |\n\n- **En série** (le + de l’une au − de l’autre) : les **tensions** s’ajoutent, la capacité ne change pas.\n- **En parallèle** (+ avec +, − avec −) : les **capacités** s’ajoutent, la tension ne change pas.\n\nPour 24 V, il faut 12 cellules au plomb, ou 20 cellules NiCd.\n\nExemple : trois batteries de 12 V et 20 Ah. En série : 36 V et 20 Ah. En parallèle : 12 V et 60 Ah. Pour gagner sur les deux, on monte en parallèle des groupes en série. Piège : ajouter à la fois volts et ampères-heures pour les mêmes cellules.\n\n### La capacité\nLa **capacité** est la quantité d’électricité que la batterie peut fournir. Unité : l’**ampère-heure** (Ah). 1 Ah, c’est 1 A pendant 1 h, ou 2 A pendant 30 min.\n\n**Durée (h) = capacité utilisable (Ah) ÷ courant (A).**\n\nExemple : batterie de 50 Ah chargée à 80 %, soit 40 Ah. Une charge de 480 W sous 24 V prend 20 A : 40 ÷ 20 = 2 h. Quand un manuel demande de ne compter qu’une partie de cette charge, on multiplie encore par cette part.\n\n### Tension de batterie, tension de charge\nLa **tension de batterie** est celle qu’elle fournit seule : 24 V nominal. La **tension de charge** est celle que le réseau lui applique, environ **28 V**. Un courant ne va que du potentiel haut vers le bas : la source doit dépasser la batterie pour la recharger. À tension égale, rien ne passe ; sous celle de la batterie, c’est elle qui se décharge.\n\n**À retenir**\n\n- Série : volts. Parallèle : ampères-heures.\n- Plomb 2 V, NiCd 1,2 V, lithium 3,6 à 3,7 V par cellule.\n- Charger : une tension supérieure à celle de la batterie.",
+      "content_en": "![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)\n\nWhen all the generators stop, the battery is left. Two numbers tell what it is worth: its volts and its ampere-hours.\n\n### What it is for\n- **Before starting**: supplying the first circuits and starting the APU, or an engine if it is small.\n- **In normal flight**: it recharges and **smooths the variations** of busbar voltage.\n- **In an emergency**: supplying the essential equipment, for a limited time.\n\n### The cells\nA battery is an assembly of **cells**. The **cell voltage** depends only on the chemistry, not on the size.\n\n| Type | Nominal voltage per cell |\n|---|---|\n| **Lead-acid** | 2 V |\n| **Nickel-cadmium** (NiCd) | 1.2 V |\n| **Lithium-ion** (Li-ion) | about 3.6 V |\n| **Lithium-polymer** (Li-Po) | about 3.7 V |\n\n- **In series** (the + of one to the − of the other): the **voltages** add up, the capacity does not change.\n- **In parallel** (+ with +, − with −): the **capacities** add up, the voltage does not change.\n\nFor 24 V, 12 lead-acid cells are needed, or 20 NiCd cells.\n\nExample: three batteries of 12 V and 20 Ah. In series: 36 V and 20 Ah. In parallel: 12 V and 60 Ah. To gain on both, groups in series are connected in parallel. Trap: adding both volts and ampere-hours for the same cells.\n\n### Capacity\n**Capacity** is the quantity of electricity that the battery can supply. Unit: the **ampere-hour** (Ah). 1 Ah is 1 A for 1 h, or 2 A for 30 min.\n\n**Time (h) = usable capacity (Ah) ÷ current (A).**\n\nExample: a 50 Ah battery charged to 80 %, that is 40 Ah. A 480 W load on 24 V takes 20 A: 40 ÷ 20 = 2 h. When a manual requires only part of this charge to be counted, multiply again by that fraction.\n\n### Battery voltage, charging voltage\n**Battery voltage** is what the battery supplies on its own: 24 V nominal. **Charging voltage** is what the network applies to it, about **28 V**. A current flows only from a high potential to a low one: the source must exceed the battery to recharge it. With equal voltages, nothing flows; below the battery voltage, the battery discharges.\n\n**Key points**\n\n- Series: volts. Parallel: ampere-hours.\n- Lead 2 V, NiCd 1.2 V, lithium 3.6 to 3.7 V per cell.\n- Charging: a voltage higher than that of the battery.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.02.01.01",
+        "021.09.02.01.02",
+        "021.09.02.01.04",
+        "021.09.02.01.05",
+        "021.09.02.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.01, 021.09.02.01.02, 021.09.02.01.04, 021.09.02.01.05, 021.09.02.01.06"
+    },
+    {
+      "concept_id": "ATPL_021_116_C02",
+      "title": "Choisir, charger, faire durer",
+      "title_en": "Choosing, charging, making it last",
+      "content": "Deux batteries de même capacité ne se comportent pas de la même façon sous une forte charge, par grand froid ou en fin de décharge.\n\n### Trois familles comparées\n\n| | Plomb-acide | Nickel-cadmium | Lithium |\n|---|---|---|---|\n| **Sous forte charge** | la tension baisse vite | la tension tient, fort courant possible | la tension tient, fort courant possible |\n| **En se déchargeant** | la tension **baisse peu à peu** | la tension reste **presque plate**, puis chute à la fin | assez plate, puis chute |\n| **Charge** | simple, à tension constante, plutôt lente | rapide, mais à surveiller | rapide, sous contrôle électronique obligatoire |\n| **Emballement thermique** | risque faible | **risque réel** en charge | **risque élevé**, avec un feu violent |\n| **Masse** | lourde | moyenne | la plus légère |\n\nConséquence : sur une batterie au plomb, la tension donne une idée de la charge restante. Sur une NiCd, le voltmètre rassure presque jusqu’au bout : il faut compter les ampères-heures ou faire un essai de capacité.\n\n### La température\n- **Froid** : les réactions chimiques ralentissent et la résistance interne augmente. La batterie fournit **moins de courant** et une **capacité réduite**. Le démarrage, lui, demande davantage, car l’huile est épaisse. Le moteur froid paie donc deux fois.\n- **Chaud** : la capacité disponible remonte un peu, mais la batterie **vieillit plus vite** et le risque d’emballement augmente.\n\n### Sur batterie seule\nSans génératrice, l’énergie restante est **limitée dans le temps**. Sur beaucoup d’avions, on parle d’environ 30 minutes ; c’est le manuel de l’avion qui donne la durée.\n\nL’équipage doit :\n1. **délester** : couper les charges non essentielles, si ce n’est pas automatique ;\n2. **prévoir l’atterrissage** dans le délai donné, avec une marge ;\n3. ne pas se fier à la seule tension.\n\nCouper puis rétablir la batterie pour l’économiser ferait perdre instruments et radio, et ne figure pas dans une procédure normale.\n\n**À retenir**\n\n- NiCd : tension plate, donc mauvaise jauge.\n- Froid : moins de courant et moins de capacité.\n- Batterie seule : délester et se poser à temps.",
+      "content_en": "Two batteries of the same capacity do not behave in the same way under a heavy load, in extreme cold or at the end of discharge.\n\n### Three families compared\n\n| | Lead-acid | Nickel-cadmium | Lithium |\n|---|---|---|---|\n| **Under heavy load** | the voltage falls quickly | the voltage holds, high current possible | the voltage holds, high current possible |\n| **While discharging** | the voltage **falls gradually** | the voltage stays **almost flat**, then drops at the end | fairly flat, then drops |\n| **Charging** | simple, at constant voltage, rather slow | fast, but must be monitored | fast, electronic control compulsory |\n| **Thermal runaway** | low risk | **real risk** when charging | **high risk**, with a violent fire |\n| **Mass** | heavy | medium | the lightest |\n\nConsequence: on a lead-acid battery, the voltage gives an idea of the remaining charge. On a NiCd battery, the voltmeter is reassuring almost to the end: ampere-hours must be counted, or a capacity test made.\n\n### Temperature\n- **Cold**: the chemical reactions slow down and the internal resistance increases. The battery supplies **less current** and a **reduced capacity**. Starting, on the other hand, demands more, because the oil is thick. A cold engine therefore pays twice.\n- **Hot**: the available capacity rises a little, but the battery **ages faster** and the risk of runaway increases.\n\n### On battery alone\nWithout a generator, the remaining energy is **time-limited**. On many aeroplanes, about 30 minutes is quoted; the aircraft manual gives the duration.\n\nThe crew must:\n1. **shed loads**: switch off non-essential loads, if this is not automatic;\n2. **plan the landing** within the time given, with a margin;\n3. not rely on voltage alone.\n\nSwitching the battery off and on again to save it would lose instruments and radio, and is not part of a normal procedure.\n\n**Key points**\n\n- NiCd: flat voltage, hence a poor gauge.\n- Cold: less current and less capacity.\n- Battery alone: shed loads and land in time.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.02.01.03",
+        "021.09.02.01.07",
+        "021.09.02.01.08",
+        "021.09.02.01.05",
+        "021.09.02.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.03, 021.09.02.01.07, 021.09.02.01.08, 021.09.02.01.05, 021.09.02.01.06"
+    },
+    {
+      "concept_id": "ATPL_021_116_C03",
+      "title": "L’emballement thermique et le lithium",
+      "title_en": "Thermal runaway and lithium",
+      "content": "Un passager emporte souvent quatre ou cinq appareils à batterie. Multiplié par la cabine, cela fait des centaines de sources de feu possibles.\n\n### Le mécanisme\nL’**emballement thermique** (thermal runaway) est une réaction qui **s’entretient seule** : la chaleur accélère les réactions, qui produisent encore plus de chaleur.\n\n- **NiCd** : en charge à tension constante, une batterie très chaude voit sa **résistance interne baisser**. Le courant de charge augmente, donc elle chauffe davantage. La CS 25.1353 impose de limiter la charge automatiquement, ou d’alerter l’équipage et de lui permettre de **séparer la batterie de sa source de charge**.\n- **Lithium** : au-delà d’une certaine température, la cellule se décompose, libère des gaz toxiques et inflammables et prend feu. Elle n’a pas besoin d’être en charge.\n\n### Une cellule entraîne ses voisines\nLa chaleur d’une cellule suffit à emballer la suivante. Le feu progresse par à-coups : des flammes éteintes peuvent **reprendre** plusieurs minutes plus tard. L’agent extincteur éteint les flammes, mais **refroidit peu**.\n\n### Ce qui augmente le risque\n- **Le nombre** de batteries à bord, y compris celles des passagers.\n- **La température** de la batterie et celle de l’air autour : appareil au soleil, sous un coussin, dans un endroit sans air.\n- **L’état physique** : choc, perforation, écrasement dans un siège, gonflement, défaut de fabrication.\n- **La charge** : surcharge, chargeur inadapté, charge sans surveillance. Une batterie pleine contient aussi plus d’énergie qu’une batterie peu chargée.\n\nL’AESA (SIB 2025-03) recommande de garder les appareils **en cabine**, là où l’équipage peut agir. Les batteries de rechange et les batteries externes (power banks) sont **interdites en soute** et ne se chargent pas en vol.\n\n### Agir en vol\nEn vol, l’avion ne peut pas être évacué, l’espace est réduit et la fumée est toxique.\n1. **Éteindre** les flammes avec l’extincteur ; débrancher l’appareil du secteur si on peut le faire sans danger.\n2. **Refroidir** avec de l’eau ou un autre liquide non alcoolisé, en abondance, pour protéger les cellules voisines.\n3. **Ne pas** couvrir l’appareil ni l’entourer de glace : la chaleur resterait enfermée. Ne pas le déplacer tant qu’il fume ou chauffe.\n4. **Surveiller** jusqu’à l’atterrissage, selon la procédure de l’exploitant.\n\nPour une batterie de bord, le boîtier résistant et l’évacuation des gaz vers l’extérieur contiennent l’événement ; l’équipage l’isole selon la check-list.\n\n**À retenir**\n\n- Éteindre ne suffit pas : refroidir et surveiller.\n- NiCd trop chaude : couper sa charge.\n- Risque : nombre, chaleur, dommage, charge.",
+      "content_en": "A passenger often carries four or five battery-powered devices. Multiplied by the cabin, this makes hundreds of possible fire sources.\n\n### The mechanism\n**Thermal runaway** is a reaction that **sustains itself**: heat speeds up the reactions, which produce even more heat.\n\n- **NiCd**: when charged at constant voltage, a very hot battery sees its **internal resistance fall**. The charging current increases, so it heats up further. CS 25.1353 requires the charge to be limited automatically, or the crew to be warned and able to **disconnect the battery from its charging source**.\n- **Lithium**: beyond a certain temperature, the cell breaks down, releases toxic and flammable gases and catches fire. It does not need to be charging.\n\n### One cell sets off its neighbours\nThe heat of one cell is enough to send the next one into runaway. The fire progresses in bursts: flames that have been put out may **restart** several minutes later. The extinguishing agent puts out the flames, but **cools little**.\n\n### What increases the risk\n- **The number** of batteries on board, including those of the passengers.\n- **The temperature** of the battery and that of the surrounding air: device in the sun, under a cushion, in an unventilated place.\n- **The physical condition**: impact, puncture, crushing in a seat, swelling, manufacturing defect.\n- **Charging**: overcharging, unsuitable charger, unattended charging. A full battery also holds more energy than a battery with little charge.\n\nEASA (SIB 2025-03) recommends keeping devices **in the cabin**, where the crew can act. Spare batteries and power banks are **forbidden in the hold** and are not charged in flight.\n\n### Acting in flight\nIn flight, the aeroplane cannot be evacuated, space is limited and the smoke is toxic.\n1. **Extinguish** the flames with the extinguisher; unplug the device if this can be done safely.\n2. **Cool** with plenty of water or another non-alcoholic liquid, to protect the neighbouring cells.\n3. **Do not** cover the device or surround it with ice: the heat would be trapped. Do not move it as long as it is smoking or hot.\n4. **Monitor** until landing, in accordance with the operator’s procedure.\n\nFor an aircraft battery, the strong casing and the venting of gases overboard contain the event; the crew isolates it in accordance with the checklist.\n\n**Key points**\n\n- Extinguishing is not enough: cool and monitor.\n- Overheated NiCd: cut off its charge.\n- Risk: number, heat, damage, charging.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.02.01.09",
+        "021.09.02.01.10",
+        "021.09.02.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.09, 021.09.02.01.10, 021.09.02.01.03"
+    },
+    {
+      "concept_id": "ATPL_021_116_C04",
+      "title": "Le moteur électrique",
+      "title_en": "The electric motor",
+      "content": "Volets, compensateur, pompes, ventilateurs : un avion compte des dizaines de moteurs électriques. Leur panne se reconnaît surtout au courant qu’ils prennent.\n\n### Rôle et pièces\nUn **moteur électrique** transforme l’énergie **électrique** en énergie **mécanique**. La génératrice fait l’inverse.\n- **Rotor** : la partie qui **tourne**, avec l’arbre.\n- **Stator** : la partie **fixe**, avec le carter.\n\n### D’où vient le couple\nUn conducteur parcouru par un courant et placé dans un champ magnétique subit une force. Dans le moteur, le champ du stator et celui du rotor se repoussent et s’attirent : le rotor tourne. L’effort de rotation est le **couple** (torque).\n\nLe couple augmente avec la **force des deux champs**, donc avec le **courant** qui les crée. À résistance donnée, une **tension** plus haute fait passer plus de courant. Tension faible sur la barre : moins de courant, moins de couple.\n\n### Continu ou alternatif\n- **Moteur à courant continu** : fort couple au démarrage, vitesse facile à régler. Emplois : démarreur, petits actionneurs.\n- **Moteur à courant alternatif** : simple et robuste, souvent sans contact frottant ; sa vitesse suit la fréquence. Emplois : pompes et ventilateurs des avions de transport.\n\n### Pourquoi le courant change avec la vitesse\nQuand le rotor tourne, il crée lui-même une tension qui **s’oppose** à celle du réseau (force contre-électromotrice). C’est elle qui limite le courant en marche. À l’arrêt, elle est nulle : d’où l’appel de courant au démarrage.\n\n### Deux pannes\n- **Blocage du rotor** (rotor seizure) : roulement grippé ou charge coincée. La tension opposée disparaît, le **courant monte** et reste fort, le bobinage chauffe. Sans disjoncteur ou protection thermique, il y a risque de **feu**. L’organe entraîné reste immobile.\n- **Emballement du rotor** (rotor runaway) : la vitesse dépasse la limite, par perte de la charge ou défaut de régulation. Les efforts centrifuges peuvent faire **éclater** le rotor ; l’organe entraîné peut aussi aller trop loin ou trop vite, comme un compensateur qui défile. On coupe l’alimentation.\n\n**À retenir**\n\n- Moteur : électrique vers mécanique. Rotor tourne, stator fixe.\n- Plus de courant, champs plus forts, plus de couple.\n- Bloqué : courant fort et chaleur. Emballé : survitesse.",
+      "content_en": "Flaps, trim, pumps, fans: an aeroplane has dozens of electric motors. Their failures are recognised mainly by the current they draw.\n\n### Role and parts\nAn **electric motor** converts **electrical** energy into **mechanical** energy. The generator does the opposite.\n- **Rotor**: the part that **rotates**, with the shaft.\n- **Stator**: the **stationary** part, with the casing.\n\n### Where the torque comes from\nA conductor carrying a current and placed in a magnetic field is subjected to a force. In the motor, the field of the stator and that of the rotor repel and attract each other: the rotor turns. The turning effort is the **torque**.\n\nTorque increases with the **strength of the two fields**, hence with the **current** that creates them. For a given resistance, a higher **voltage** drives more current. Low voltage on the busbar: less current, less torque.\n\n### DC or AC\n- **DC motor**: high starting torque, speed easy to adjust. Uses: starter, small actuators.\n- **AC motor**: simple and robust, often without rubbing contacts; its speed follows the frequency. Uses: pumps and fans of transport aeroplanes.\n\n### Why the current changes with speed\nWhen the rotor turns, it creates a voltage of its own that **opposes** that of the network (back electromotive force). This is what limits the current when running. At standstill, it is zero: hence the inrush of current when starting.\n\n### Two failures\n- **Rotor seizure**: jammed bearing or stuck load. The opposing voltage disappears, the **current rises** and stays high, the winding heats up. Without a circuit breaker or thermal protection, there is a risk of **fire**. The driven component stays still.\n- **Rotor runaway**: the speed exceeds the limit, through loss of the load or a control fault. Centrifugal loads may make the rotor **burst**; the driven component may also go too far or too fast, like a runaway trim. The supply is cut off.\n\n**Key points**\n\n- Motor: electrical to mechanical. Rotor rotates, stator is fixed.\n- More current, stronger fields, more torque.\n- Seized: high current and heat. Runaway: overspeed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.05.01.01",
+        "021.09.05.02.01",
+        "021.09.05.02.02",
+        "021.09.05.02.03",
+        "021.09.05.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.01.01, 021.09.05.02.01, 021.09.05.02.02, 021.09.05.02.03, 021.09.05.03.01"
+    },
+    {
+      "concept_id": "ATPL_021_116_C05",
+      "title": "Démarrer un moteur d’avion",
+      "title_en": "Starting an aircraft engine",
+      "content": "Le démarrage est la plus forte demande électrique d’un petit avion. Une batterie vidée par des essais répétés ne sera plus là pour le secours.\n\n### Le démarreur-génératrice\nUn moteur électrique et une génératrice ont presque la **même construction** : un rotor, un stator, des bobinages. Alimentée, la machine tourne et entraîne ; entraînée, elle produit du courant. On réunit donc les deux dans un **démarreur-génératrice** (starter generator), courant sur les turbopropulseurs et les petits réacteurs.\n1. **Démarrage** : la machine reçoit du courant et lance le moteur.\n2. **Moteur lancé** : elle est entraînée par lui et alimente le réseau.\n\nAvantage : une seule machine, une seule prise de mouvement, moins de masse.\n\n### L’énergie dépend de la taille\nPlus un moteur est gros, plus il faut d’énergie pour lancer ses parties tournantes.\n- **Petit moteur à turbine** : la batterie peut suffire, mais pour un **nombre d’essais très limité**. Chaque essai la vide, et une tension trop faible ralentit le lancement : la turbine risque alors une surchauffe. Un groupe de parc est préférable quand il existe.\n- **Gros moteur à turbine** : la batterie de bord ne suffit pas. Il faut **une ou plusieurs sources puissantes**, à bord (APU, autre moteur déjà lancé) ou à l’extérieur (groupe de parc). Cette énergie est souvent de l’air comprimé, parfois du courant alternatif.\n\nAprès un essai manqué, respecter le temps de repos du démarreur donné par le manuel : il chauffe beaucoup.\n\n**À retenir**\n\n- Même machine : elle lance le moteur, puis produit le courant.\n- Petit moteur sur batterie : très peu d’essais.\n- Gros moteur : source puissante, à bord ou au sol.",
+      "content_en": "Starting is the highest electrical demand of a small aeroplane. A battery drained by repeated attempts will no longer be there for an emergency.\n\n### The starter generator\nAn electric motor and a generator have almost the **same construction**: a rotor, a stator, windings. When supplied, the machine turns and drives; when driven, it produces current. The two are therefore combined in a **starter generator**, common on turboprops and small jet engines.\n1. **Starting**: the machine receives current and spins up the engine.\n2. **Engine running**: it is driven by the engine and supplies the network.\n\nAdvantage: one machine, one drive, less mass.\n\n### Energy depends on size\nThe larger an engine, the more energy is needed to spin up its rotating parts.\n- **Small turbine engine**: the battery may be enough, but for a **very limited number of attempts**. Each attempt drains it, and too low a voltage slows the spin-up: the turbine may then overheat. A ground power unit is preferable when available.\n- **Large turbine engine**: the aircraft battery is not enough. **One or more powerful sources** are needed, on board (APU, another engine already running) or external (ground unit). This energy is often compressed air, sometimes AC power.\n\nAfter a failed attempt, observe the starter rest time given in the manual: it gets very hot.\n\n**Key points**\n\n- Same machine: it spins up the engine, then produces the current.\n- Small engine on battery: very few attempts.\n- Large engine: powerful source, on board or on the ground.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.05.01.02",
+        "021.09.05.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.01.02, 021.09.05.01.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_116_C01",
+      "concept_title": "La batterie : cellules, tension et capacité",
+      "level": 1,
+      "question": "En croisière, toutes les génératrices d’un avion fonctionnent. Que fait alors la batterie principale reliée au réseau ?",
+      "question_en": "In the cruise, all the generators of an aeroplane are working. What does the main battery connected to the network then do?",
+      "options": [
+        "Elle règle la tension que produisent les génératrices",
+        "Elle se décharge un peu, pour soulager les génératrices",
+        "Elle se recharge et amortit les variations de tension",
+        "Elle transforme le courant alternatif en courant continu"
+      ],
+      "options_en": [
+        "It regulates the voltage produced by the generators",
+        "It discharges slightly, to relieve the generators",
+        "It recharges and smooths the voltage variations",
+        "It converts alternating current into direct current"
+      ],
+      "correct_answer": "Elle se recharge et amortit les variations de tension",
+      "explanation": "La tension du réseau dépasse celle de la batterie : le courant y entre et elle garde sa charge pour le secours. Elle absorbe aussi les variations rapides quand on branche ou coupe un équipement. Le réglage de la tension revient au régulateur des génératrices, et la conversion en continu à un redresseur. Une décharge en croisière serait le signe d’une panne.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "The network voltage exceeds that of the battery: current flows into it and it keeps its charge for emergencies. It also absorbs rapid variations when equipment is switched on or off. Voltage control belongs to the generator regulator, and conversion to DC to a rectifier. A discharge in the cruise would be the sign of a failure.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C01",
+      "concept_title": "La batterie : cellules, tension et capacité",
+      "level": 2,
+      "question": "L’annexe montre le branchement de quatre batteries identiques. Quelles sont la tension et la capacité de l’ensemble ?\n\n![Annexe : branchement de quatre batteries](/illustrations/quiz-pro-021-116-f1.svg)",
+      "question_en": "The appendix shows how four identical batteries are connected. What are the voltage and the capacity of the assembly?\n\n![Appendix: connection of four batteries](/illustrations/en/quiz-pro-021-116-f1.svg)",
+      "options": [
+        "24 V et 140 Ah",
+        "24 V et 70 Ah",
+        "12 V et 140 Ah",
+        "48 V et 35 Ah"
+      ],
+      "options_en": [
+        "24 V and 140 Ah",
+        "24 V and 70 Ah",
+        "12 V and 140 Ah",
+        "48 V and 35 Ah"
+      ],
+      "correct_answer": "24 V et 70 Ah",
+      "explanation": "Chaque colonne contient deux batteries en série : 12 + 12 = 24 V, et toujours 35 Ah. Les deux colonnes sont en parallèle : la tension reste de 24 V et les capacités s’ajoutent, 35 + 35 = 70 Ah. Compter 140 Ah avec 24 V ajoute aussi les ampères-heures des batteries en série. Quatre en série donneraient 48 V, quatre en parallèle 12 V.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Each column contains two batteries in series: 12 + 12 = 24 V, and still 35 Ah. The two columns are in parallel: the voltage stays at 24 V and the capacities add up, 35 + 35 = 70 Ah. Counting 140 Ah with 24 V also adds the ampere-hours of the batteries in series. Four in series would give 48 V, four in parallel 12 V.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.04",
+        "021.09.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.04, 021.09.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "35*2",
+        "value": 70,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_116_C01",
+      "concept_title": "La batterie : cellules, tension et capacité",
+      "level": 1,
+      "question": "Combien de cellules nickel-cadmium faut-il monter en série pour obtenir une batterie de 12 V de tension nominale ?",
+      "question_en": "How many nickel-cadmium cells must be connected in series to obtain a battery with a nominal voltage of 12 V?",
+      "options": [
+        "6",
+        "10",
+        "8",
+        "4"
+      ],
+      "options_en": [
+        "6",
+        "10",
+        "8",
+        "4"
+      ],
+      "correct_answer": "10",
+      "explanation": "Une cellule nickel-cadmium donne 1,2 V : 12 ÷ 1,2 = 10 cellules. Le nombre 6 est celui d’une batterie au plomb, dont la cellule donne 2 V. Le nombre 8 suppose 1,5 V, la tension d’une pile ordinaire, qui ne se recharge pas. Le nombre 4 correspond à des cellules au lithium, d’environ 3,6 V.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "A nickel-cadmium cell gives 1.2 V: 12 ÷ 1.2 = 10 cells. The number 6 is that of a lead-acid battery, whose cell gives 2 V. The number 8 assumes 1.5 V, the voltage of an ordinary dry cell, which is not rechargeable. The number 4 corresponds to lithium cells, of about 3.6 V.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.04",
+        "021.09.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.04, 021.09.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "12/1.2",
+        "value": 10,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_021_116_C01",
+      "concept_title": "La batterie : cellules, tension et capacité",
+      "level": 2,
+      "question": "Le réseau continu d’un avion est réglé à 28 V, alors que sa batterie a une tension nominale de 24 V. Quelle est la raison de cet écart ?",
+      "question_en": "The DC network of an aeroplane is regulated to 28 V, whereas its battery has a nominal voltage of 24 V. What is the reason for this difference?",
+      "options": [
+        "Compenser la tension que la batterie perd quand elle vieillit",
+        "Laisser la batterie fournir le courant que le réseau ne donne pas",
+        "Faire entrer du courant dans la batterie, qui s’oppose à la source",
+        "Fournir aux équipements la tension que la batterie leur prendrait"
+      ],
+      "options_en": [
+        "Compensating for the voltage the battery loses as it ages",
+        "Letting the battery supply the current the network does not give",
+        "Making current flow into the battery, which opposes the source",
+        "Giving the equipment the voltage the battery would take from it"
+      ],
+      "correct_answer": "Faire entrer du courant dans la batterie, qui s’oppose à la source",
+      "explanation": "Batterie et réseau sont reliés + à + : leurs tensions s’opposent. Le courant ne va vers la batterie que si le réseau a la tension la plus haute ; l’écart de quelques volts le permet malgré la résistance interne. À 24 V, elle ne se rechargerait presque pas, et en dessous elle se déchargerait dans le réseau. L’âge de la batterie ne fixe pas ce réglage.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Battery and network are connected + to +: their voltages oppose each other. Current flows towards the battery only if the network has the higher voltage; the difference of a few volts allows it despite the internal resistance. At 24 V, it would hardly recharge, and below that it would discharge into the network. The age of the battery does not determine this setting.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C02",
+      "concept_title": "Choisir, charger, faire durer",
+      "level": 3,
+      "question": "Toutes les génératrices sont perdues. La batterie, de 40 Ah, est chargée à 80 %, et le manuel ne permet de compter que 75 % de cette charge. Les équipements restants consomment 384 W sous 24 V. De combien de temps l’équipage dispose-t-il ?",
+      "question_en": "All generators are lost. The 40 Ah battery is charged to 80 %, and the manual allows only 75 % of this charge to be counted. The remaining equipment consumes 384 W at 24 V. How much time does the crew have?",
+      "options": [
+        "120 min",
+        "150 min",
+        "90 min",
+        "112 min"
+      ],
+      "options_en": [
+        "120 min",
+        "150 min",
+        "90 min",
+        "112 min"
+      ],
+      "correct_answer": "90 min",
+      "explanation": "Charge utilisable : 40 × 0,80 × 0,75 = 24 Ah. Courant : 384 ÷ 24 = 16 A. Durée : 24 ÷ 16 = 1,5 h, soit 90 min. Oublier les 75 % donne 120 min ; oublier les 80 % donne 112 min ; prendre les 40 Ah entiers donne 150 min. Chacune de ces erreurs annonce du temps que l’équipage n’a pas.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Usable charge: 40 × 0.80 × 0.75 = 24 Ah. Current: 384 ÷ 24 = 16 A. Time: 24 ÷ 16 = 1.5 h, that is 90 min. Forgetting the 75 % gives 120 min; forgetting the 80 % gives 112 min; taking the full 40 Ah gives 150 min. Each of these errors announces time that the crew does not have.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.06",
+        "021.09.02.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.06, 021.09.02.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "40*0.8*0.75/(384/24)*60",
+        "value": 90,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_116_C02",
+      "concept_title": "Choisir, charger, faire durer",
+      "level": 3,
+      "question": "L’annexe montre la tension de deux batteries, l’une au plomb, l’autre au nickel-cadmium, déchargées avec le même courant. Laquelle est au nickel-cadmium, et que vaut son voltmètre comme jauge de charge ?\n\n![Annexe : tension de deux batteries pendant leur décharge](/illustrations/quiz-pro-021-116-f2.svg)",
+      "question_en": "The appendix shows the voltage of two batteries, one lead-acid, the other nickel-cadmium, discharged with the same current. Which one is nickel-cadmium, and how good is its voltmeter as a charge gauge?\n\n![Appendix: voltage of two batteries during discharge](/illustrations/en/quiz-pro-021-116-f2.svg)",
+      "options": [
+        "Q, et sa tension renseigne mal sur la charge restante",
+        "Q, et sa tension renseigne bien sur la charge restante",
+        "P, et sa tension renseigne mal sur la charge restante",
+        "P, et sa tension renseigne bien sur la charge restante"
+      ],
+      "options_en": [
+        "Q, and its voltage is a poor guide to the remaining charge",
+        "Q, and its voltage is a good guide to the remaining charge",
+        "P, and its voltage is a poor guide to the remaining charge",
+        "P, and its voltage is a good guide to the remaining charge"
+      ],
+      "correct_answer": "Q, et sa tension renseigne mal sur la charge restante",
+      "explanation": "La batterie nickel-cadmium garde une tension presque constante, puis chute à la fin : c’est la courbe Q. Entre 10 % et 80 % de décharge, elle ne perd que quelques dixièmes de volt, donc le voltmètre ne dit presque rien. La batterie au plomb, courbe P, baisse régulièrement : sa tension est un meilleur indice. Croire qu’une tension stable est une bonne jauge est l’erreur à éviter.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "The nickel-cadmium battery keeps an almost constant voltage, then drops at the end: this is curve Q. Between 10 % and 80 % discharge, it loses only a few tenths of a volt, so the voltmeter says almost nothing. The lead-acid battery, curve P, falls steadily: its voltage is a better clue. Believing that a stable voltage makes a good gauge is the error to avoid.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C02",
+      "concept_title": "Choisir, charger, faire durer",
+      "level": 1,
+      "question": "Un avion passe la nuit dehors par −20 °C, batterie pleine. Que faut-il attendre de cette batterie au matin ?",
+      "question_en": "An aeroplane spends the night outside at −20 °C, with a full battery. What should be expected of this battery in the morning?",
+      "options": [
+        "Moins de courant et une capacité disponible réduite",
+        "Moins de courant, mais une capacité disponible intacte",
+        "Plus de courant, car sa résistance interne a baissé",
+        "Le même courant, mais pendant une durée plus longue"
+      ],
+      "options_en": [
+        "Less current and a reduced available capacity",
+        "Less current, but an unchanged available capacity",
+        "More current, because its internal resistance has fallen",
+        "The same current, but for a longer time"
+      ],
+      "correct_answer": "Moins de courant et une capacité disponible réduite",
+      "explanation": "Le froid ralentit les réactions chimiques et augmente la résistance interne : la batterie donne moins de courant et ne peut plus fournir toute sa charge. L’effet disparaît en grande partie quand elle se réchauffe. La résistance d’un métal baisse bien au froid, mais celle d’une batterie augmente. D’où l’intérêt d’un groupe de parc ou d’une batterie gardée au chaud.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Cold slows down the chemical reactions and increases the internal resistance: the battery gives less current and can no longer supply its full charge. The effect largely disappears when it warms up. The resistance of a metal does fall in the cold, but that of a battery increases. Hence the benefit of a ground power unit or of a battery kept warm.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C02",
+      "concept_title": "Choisir, charger, faire durer",
+      "level": 2,
+      "question": "De nuit, un avion perd toutes ses génératrices sans pouvoir les récupérer. Le manuel annonce 30 min sur batterie. La destination est à 50 min, un aérodrome accessible à 20 min. Quelle conduite convient ?",
+      "question_en": "At night, an aeroplane loses all its generators and cannot recover them. The manual quotes 30 min on battery. The destination is 50 min away, and a suitable aerodrome 20 min away. Which course of action is appropriate?",
+      "options": [
+        "Délester les charges non essentielles et se poser à l’aérodrome proche",
+        "Délester les charges non essentielles et poursuivre, la durée étant ainsi doublée",
+        "Attendre une baisse nette de la tension, puis se poser à l’aérodrome proche",
+        "Couper la batterie en croisière et poursuivre, la charge étant gardée pour l’arrivée"
+      ],
+      "options_en": [
+        "Shed the non-essential loads and land at the nearby aerodrome",
+        "Shed the non-essential loads and continue, as the time is thereby doubled",
+        "Wait for a clear drop in voltage, then land at the nearby aerodrome",
+        "Switch the battery off in the cruise and continue, as its charge is kept for the arrival"
+      ],
+      "correct_answer": "Délester les charges non essentielles et se poser à l’aérodrome proche",
+      "explanation": "L’énergie d’une batterie est limitée dans le temps : 30 min couvrent l’aérodrome à 20 min avec une marge, pas la destination. Le délestage est nécessaire, mais rien ne garantit qu’il double la durée, déjà calculée en général pour les seules charges essentielles. Couper la batterie supprimerait instruments et radio. Attendre une baisse de tension est risqué : elle peut survenir tout à la fin.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "The energy of a battery is time-limited: 30 min covers the aerodrome 20 min away with a margin, not the destination. Load shedding is necessary, but nothing guarantees that it doubles the time, which is generally already calculated for essential loads only. Switching the battery off would remove instruments and radio. Waiting for the voltage to fall is risky: this may occur right at the end.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C03",
+      "concept_title": "L’emballement thermique et le lithium",
+      "level": 2,
+      "question": "Une batterie nickel-cadmium presque pleine et déjà très chaude reste branchée sur une barre à tension constante. Quel enchaînement conduit à l’emballement thermique ?",
+      "question_en": "A nickel-cadmium battery, almost full and already very hot, stays connected to a constant-voltage busbar. Which sequence leads to thermal runaway?",
+      "options": [
+        "Sa capacité augmente avec la chaleur, et elle dépasse sa charge maximale",
+        "Sa tension dépasse celle de la barre, et elle se décharge brusquement",
+        "Sa résistance interne monte, le courant de charge baisse et la refroidit mal",
+        "Sa résistance interne baisse, le courant de charge monte et la chauffe encore"
+      ],
+      "options_en": [
+        "Its capacity increases with heat, and it exceeds its maximum charge",
+        "Its voltage exceeds that of the busbar, and it discharges suddenly",
+        "Its internal resistance rises, the charging current falls and cools it poorly",
+        "Its internal resistance falls, the charging current rises and heats it further"
+      ],
+      "correct_answer": "Sa résistance interne baisse, le courant de charge monte et la chauffe encore",
+      "explanation": "Sous tension constante, une résistance interne plus faible laisse entrer plus de courant ; ce courant chauffe la batterie, et sa résistance baisse encore : la boucle s’entretient. La conduite est de séparer la batterie de sa source de charge. Si la résistance montait, le courant diminuerait et le phénomène s’arrêterait seul. Une décharge vers la barre ne se produit pas tant que le réseau est à sa tension normale.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "At constant voltage, a lower internal resistance lets more current in; this current heats the battery, and its resistance falls further: the loop sustains itself. The action is to disconnect the battery from its charging source. If the resistance rose, the current would decrease and the process would stop by itself. A discharge into the busbar does not occur as long as the network is at its normal voltage.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.03",
+        "021.09.02.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.03, 021.09.02.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ],
+      "regulatory_reference": "CS 25.1353 c)"
+    },
+    {
+      "concept_id": "ATPL_021_116_C03",
+      "concept_title": "L’emballement thermique et le lithium",
+      "level": 2,
+      "question": "Quelles situations augmentent le risque d’emballement thermique d’une batterie au lithium en cabine ?\n\n1. Un téléphone déformé après avoir été coincé dans un siège.\n2. Une batterie de rechange presque vide, bornes protégées.\n3. Une tablette en charge, posée sous une couverture.\n4. Un ordinateur éteint, rangé dans un bagage à main.\n\nLes situations en cause sont :",
+      "question_en": "Which situations increase the risk of thermal runaway of a lithium battery in the cabin?\n\n1. A phone deformed after being trapped in a seat.\n2. A spare battery that is almost empty, with protected terminals.\n3. A tablet being charged, lying under a blanket.\n4. A laptop switched off, stowed in hand baggage.\n\nThe situations concerned are:",
+      "options": [
+        "1 et 3",
+        "2 et 4",
+        "1 et 4",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 3",
+        "2 and 4",
+        "1 and 4",
+        "2 and 3"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Un écrasement peut mettre en contact les couches internes d’une cellule : c’est un court-circuit à l’intérieur. Une charge sans aération cumule la chaleur de la charge et l’isolation de la couverture. Une batterie presque vide contient peu d’énergie, et ses bornes protégées évitent un court-circuit extérieur. Un appareil éteint et rangé en cabine est la disposition recommandée.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Crushing may bring the internal layers of a cell into contact: this is an internal short circuit. Charging without ventilation combines the heat of charging with the insulation of the blanket. An almost empty battery holds little energy, and its protected terminals prevent an external short circuit. A device switched off and stowed in the cabin is the recommended arrangement.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "AESA, SIB 2025-03"
+    },
+    {
+      "concept_id": "ATPL_021_116_C03",
+      "concept_title": "L’emballement thermique et le lithium",
+      "level": 2,
+      "question": "En vol, la batterie d’un ordinateur prend feu en cabine. L’extincteur au halon a éteint les flammes. Quelle est la suite à donner, et pourquoi ?",
+      "question_en": "In flight, a laptop battery catches fire in the cabin. The halon extinguisher has put out the flames. What should be done next, and why?",
+      "options": [
+        "Le ranger dans un coffre fermé, car le halon empêche toute reprise du feu",
+        "L’arroser d’eau, car les cellules voisines peuvent s’emballer à leur tour",
+        "L’entourer de glace, car les cellules voisines peuvent s’emballer à leur tour",
+        "Le porter vers une issue, car le halon laisse peu de temps avant la reprise"
+      ],
+      "options_en": [
+        "Stow it in a closed locker, because halon prevents any restart of the fire",
+        "Pour water on it, because the neighbouring cells may go into runaway in turn",
+        "Pack ice around it, because the neighbouring cells may go into runaway in turn",
+        "Carry it to an exit, because halon leaves little time before the restart"
+      ],
+      "correct_answer": "L’arroser d’eau, car les cellules voisines peuvent s’emballer à leur tour",
+      "explanation": "Le halon éteint les flammes mais refroidit peu. La chaleur gagne les cellules voisines, qui peuvent s’emballer plusieurs minutes plus tard. L’eau, ou un autre liquide non alcoolisé, évacue cette chaleur. La glace ou un coffre fermé la retiennent autour de l’appareil. Le déplacer expose le porteur à une reprise du feu et aux gaz toxiques. On surveille ensuite jusqu’à l’atterrissage.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Halon puts out the flames but cools little. The heat reaches the neighbouring cells, which may go into runaway several minutes later. Water, or another non-alcoholic liquid, removes this heat. Ice or a closed locker keeps it around the device. Moving it exposes the carrier to a restart of the fire and to toxic gases. The device is then monitored until landing.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.02.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.02.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "FAA, SAFO 09013"
+    },
+    {
+      "concept_id": "ATPL_021_116_C04",
+      "concept_title": "Le moteur électrique",
+      "level": 1,
+      "question": "Dans un moteur électrique, quelle pièce entraîne la charge, et quelle conversion d’énergie le moteur réalise-t-il ?",
+      "question_en": "In an electric motor, which part drives the load, and which energy conversion does the motor perform?",
+      "options": [
+        "Le stator ; d’électrique en mécanique",
+        "Le rotor ; d’électrique en mécanique",
+        "Le stator ; de mécanique en électrique",
+        "Le rotor ; de mécanique en électrique"
+      ],
+      "options_en": [
+        "The stator; from electrical to mechanical",
+        "The rotor; from electrical to mechanical",
+        "The stator; from mechanical to electrical",
+        "The rotor; from mechanical to electrical"
+      ],
+      "correct_answer": "Le rotor ; d’électrique en mécanique",
+      "explanation": "Le rotor est la partie tournante, solidaire de l’arbre : c’est lui qui entraîne la pompe ou le vérin à vis. Le stator est la partie fixe, tenue par le carter. Le moteur reçoit de l’énergie électrique et rend de l’énergie mécanique ; la conversion inverse est celle d’une génératrice.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "The rotor is the rotating part, attached to the shaft: it is what drives the pump or the screw jack. The stator is the stationary part, held by the casing. The motor receives electrical energy and gives mechanical energy; the opposite conversion is that of a generator.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.03.01",
+        "021.09.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.03.01, 021.09.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C04",
+      "concept_title": "Le moteur électrique",
+      "level": 2,
+      "question": "Le rotor d’un moteur de pompe se grippe et s’immobilise, alors que le moteur reste alimenté. Que devient le courant, et quel est le danger ?",
+      "question_en": "The rotor of a pump motor seizes and stops, while the motor remains supplied. What happens to the current, and what is the danger?",
+      "options": [
+        "Il tombe presque à zéro, et le moteur ne peut plus repartir",
+        "Il garde sa valeur normale, et la batterie se vide peu à peu",
+        "Il augmente fortement, et le rotor peut éclater en survitesse",
+        "Il augmente fortement, et le bobinage peut prendre feu"
+      ],
+      "options_en": [
+        "It falls almost to zero, and the motor can no longer restart",
+        "It keeps its normal value, and the battery slowly drains",
+        "It increases sharply, and the rotor may burst through overspeed",
+        "It increases sharply, and the winding may catch fire"
+      ],
+      "correct_answer": "Il augmente fortement, et le bobinage peut prendre feu",
+      "explanation": "En tournant, le rotor crée une tension qui s’oppose à celle du réseau et limite le courant. Bloqué, il n’en crée plus : le courant monte comme au démarrage, mais il dure. Toute l’énergie devient de la chaleur dans le bobinage, jusqu’à l’ouverture de la protection. La survitesse est la conséquence d’un emballement, la panne opposée. Croire que « rien ne tourne, donc rien ne passe » est l’erreur classique.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "When turning, the rotor creates a voltage that opposes that of the network and limits the current. When seized, it no longer creates any: the current rises as it does when starting, but it lasts. All the energy becomes heat in the winding, until the protection opens. Overspeed is the consequence of a runaway, the opposite failure. Believing that “nothing turns, so nothing flows” is the classic error.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.02.03",
+        "021.09.05.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.02.03, 021.09.05.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C05",
+      "concept_title": "Démarrer un moteur d’avion",
+      "level": 1,
+      "question": "Un petit turbopropulseur démarre avec la seule batterie de bord. Le premier essai échoue. De quoi le pilote doit-il tenir compte avant un nouvel essai ?",
+      "question_en": "A small turboprop engine is started with the aircraft battery alone. The first attempt fails. What must the pilot take into account before a new attempt?",
+      "options": [
+        "Le démarreur recharge la batterie quand le moteur ralentit après l’essai",
+        "La batterie retrouve sa charge au repos, donc il suffit d’attendre un peu",
+        "Le second essai demande peu d’énergie, car le moteur est déjà réchauffé",
+        "La batterie ne permet que très peu d’essais, et la tension baisse à chacun"
+      ],
+      "options_en": [
+        "The starter recharges the battery when the engine slows down after the attempt",
+        "The battery regains its charge at rest, so it is enough to wait a little",
+        "The second attempt needs little energy, because the engine is already warm",
+        "The battery allows only very few attempts, and the voltage falls with each one"
+      ],
+      "correct_answer": "La batterie ne permet que très peu d’essais, et la tension baisse à chacun",
+      "explanation": "Lancer une turbine demande un très fort courant : la batterie d’un petit avion ne le fournit que pour quelques essais. Avec une tension plus basse, le lancement est plus lent et la turbine peut surchauffer : un groupe de parc est alors préférable. Au repos, la tension remonte un peu, mais la charge perdue ne revient pas. Rien ne recharge la batterie tant qu’aucune génératrice n’est entraînée à son régime.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "Spinning up a turbine requires a very high current: the battery of a small aeroplane supplies it for only a few attempts. With a lower voltage, the spin-up is slower and the turbine may overheat: a ground power unit is then preferable. At rest, the voltage recovers a little, but the lost charge does not come back. Nothing recharges the battery as long as no generator is driven at its operating speed.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C05",
+      "concept_title": "Démarrer un moteur d’avion",
+      "level": 1,
+      "question": "Pourquoi une même machine peut-elle servir de démarreur, puis de génératrice, sur un petit moteur à turbine ?",
+      "question_en": "Why can the same machine act as a starter, then as a generator, on a small turbine engine?",
+      "options": [
+        "Les deux fonctions utilisent la même construction, avec un rotor et un stator",
+        "Le démarreur produit déjà du courant alternatif pendant le lancement",
+        "La génératrice garde assez d’élan pour relancer le moteur sans courant",
+        "Les deux fonctions s’exercent en même temps, sur deux arbres indépendants"
+      ],
+      "options_en": [
+        "Both functions use the same construction, with a rotor and a stator",
+        "The starter already produces alternating current during the spin-up",
+        "The generator keeps enough momentum to restart the engine without current",
+        "Both functions operate at the same time, on two independent shafts"
+      ],
+      "correct_answer": "Les deux fonctions utilisent la même construction, avec un rotor et un stator",
+      "explanation": "Alimentée, la machine transforme le courant en rotation et lance le moteur. Entraînée ensuite par ce moteur, elle transforme la rotation en courant : ses bobinages, son rotor et son stator servent dans les deux sens. Les deux rôles se succèdent, ils ne sont pas simultanés, et il n’y a qu’un arbre. Pendant le lancement, elle consomme du courant, elle n’en produit pas.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "When supplied, the machine turns current into rotation and spins up the engine. Then driven by this engine, it turns rotation into current: its windings, rotor and stator work in both directions. The two roles follow each other, they are not simultaneous, and there is only one shaft. During the spin-up, it consumes current, it does not produce any.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_116_C04",
+      "concept_title": "Le moteur électrique",
+      "level": 2,
+      "question": "À l’instant de la mise en route, rotor encore immobile, un moteur à courant continu prend 80 A sous 28 V. Un autre jour, la tension n’est que de 21 V et la résistance du moteur est la même. Quel courant prend-il à cet instant, et que devient son couple ?",
+      "question_en": "At the moment of switch-on, with the rotor still stationary, a DC motor takes 80 A at 28 V. On another day, the voltage is only 21 V and the resistance of the motor is the same. What current does it take at that moment, and what happens to its torque?",
+      "options": [
+        "45 A, et son couple est plus faible",
+        "107 A, et son couple est plus fort",
+        "80 A, et son couple est le même",
+        "60 A, et son couple est plus faible"
+      ],
+      "options_en": [
+        "45 A, and its torque is lower",
+        "107 A, and its torque is higher",
+        "80 A, and its torque is the same",
+        "60 A, and its torque is lower"
+      ],
+      "correct_answer": "60 A, et son couple est plus faible",
+      "explanation": "Rotor immobile, seule la résistance limite le courant : il suit la tension, donc 80 × 21 ÷ 28 = 60 A. Avec moins de courant, les champs du moteur sont plus faibles, et le couple aussi. Compter 45 A applique deux fois le rapport des tensions, comme pour une puissance. Compter 107 A suppose une puissance constante, ce qui est faux pour une simple résistance.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "With the rotor stationary, only the resistance limits the current: it follows the voltage, so 80 × 21 ÷ 28 = 60 A. With less current, the magnetic fields of the motor are weaker, and so is the torque. Finding 45 A applies the voltage ratio twice, as for a power. Finding 107 A assumes a constant power, which is wrong for a simple resistance.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "80*21/28",
+        "value": 60,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_116_C04",
+      "concept_title": "Le moteur électrique",
+      "level": 1,
+      "question": "Un avion a deux pompes hydrauliques électriques. La première est branchée directement sur la batterie, la seconde directement sur une barre à 115 V et 400 Hz. Quels moteurs les entraînent ?",
+      "question_en": "An aeroplane has two electric hydraulic pumps. The first is connected directly to the battery, the second directly to a 115 V, 400 Hz busbar. Which motors drive them?",
+      "options": [
+        "Deux moteurs à courant continu, bobinés pour des tensions différentes",
+        "Deux moteurs à courant alternatif, bobinés pour des tensions différentes",
+        "Un moteur à courant continu, puis un moteur à courant alternatif",
+        "Un moteur à courant alternatif, puis un moteur à courant continu"
+      ],
+      "options_en": [
+        "Two DC motors, wound for different voltages",
+        "Two AC motors, wound for different voltages",
+        "A DC motor for the first, an AC motor for the second",
+        "An AC motor for the first, a DC motor for the second"
+      ],
+      "correct_answer": "Un moteur à courant continu, puis un moteur à courant alternatif",
+      "explanation": "Une batterie ne fournit que du courant continu : sans convertisseur, la première pompe a un moteur à courant continu. Une barre à 400 Hz fournit du courant alternatif, dont la fréquence fixe la vitesse du second moteur. Les deux familles existent donc sur un même avion. Adapter le bobinage à la tension ne suffit pas : il faut aussi la bonne nature de courant.\n\n![Trois batteries de 12 volts branchées en série, puis en parallèle, avec la tension et la capacité obtenues](/illustrations/pro-021-116.svg)",
+      "explanation_en": "A battery supplies only direct current: without a converter, the first pump has a DC motor. A 400 Hz busbar supplies alternating current, whose frequency sets the speed of the second motor. Both families therefore exist on the same aeroplane. Matching the winding to the voltage is not enough: the right kind of current is also needed.\n\n![Three 12-volt batteries connected in series, then in parallel, with the resulting voltage and capacity](/illustrations/en/pro-021-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.05.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.05.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-116-f1.svg",
+      "alt": "Annexe : branchement de quatre batteries",
+      "alt_en": "Appendix: connection of four batteries",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "BP",
+            "type": "bus",
+            "at": [
+              0,
+              0
+            ],
+            "end": [
+              2,
+              0
+            ],
+            "name": "Borne +",
+            "name_en": "+ terminal"
+          },
+          {
+            "id": "BM",
+            "type": "bus",
+            "at": [
+              0,
+              3
+            ],
+            "end": [
+              2,
+              3
+            ],
+            "name": "Borne −",
+            "name_en": "− terminal"
+          },
+          {
+            "id": "B1",
+            "type": "battery",
+            "at": [
+              0,
+              1
+            ],
+            "name": "12 V",
+            "value": "35 Ah"
+          },
+          {
+            "id": "B2",
+            "type": "battery",
+            "at": [
+              0,
+              2
+            ],
+            "name": "12 V",
+            "value": "35 Ah"
+          },
+          {
+            "id": "B3",
+            "type": "battery",
+            "at": [
+              2,
+              1
+            ],
+            "name": "12 V",
+            "value": "35 Ah"
+          },
+          {
+            "id": "B4",
+            "type": "battery",
+            "at": [
+              2,
+              2
+            ],
+            "name": "12 V",
+            "value": "35 Ah"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "BP",
+              "B1",
+              "B2",
+              "BM"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BP",
+              "B3",
+              "B4",
+              "BM"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-116-f2.svg",
+      "alt": "Annexe : tension de deux batteries pendant leur décharge",
+      "alt_en": "Appendix: voltage of two batteries during discharge",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Charge déjà fournie (%)",
+          "label_en": "Charge already supplied (%)",
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "y": {
+          "label": "Tension (V)",
+          "label_en": "Voltage (V)",
+          "min": 18,
+          "max": 26,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Batterie P",
+            "label_en": "Battery P",
+            "pts": [
+              [
+                0,
+                25.4
+              ],
+              [
+                5,
+                25.1
+              ],
+              [
+                10,
+                24.9
+              ],
+              [
+                20,
+                24.5
+              ],
+              [
+                30,
+                24.1
+              ],
+              [
+                40,
+                23.7
+              ],
+              [
+                50,
+                23.3
+              ],
+              [
+                60,
+                22.8
+              ],
+              [
+                70,
+                22.3
+              ],
+              [
+                80,
+                21.7
+              ],
+              [
+                90,
+                20.9
+              ],
+              [
+                95,
+                20.3
+              ],
+              [
+                100,
+                19.4
+              ]
+            ]
+          },
+          {
+            "label": "Batterie Q",
+            "label_en": "Battery Q",
+            "pts": [
+              [
+                0,
+                25.2
+              ],
+              [
+                3,
+                24.9
+              ],
+              [
+                6,
+                24.75
+              ],
+              [
+                10,
+                24.65
+              ],
+              [
+                20,
+                24.55
+              ],
+              [
+                30,
+                24.5
+              ],
+              [
+                40,
+                24.45
+              ],
+              [
+                50,
+                24.4
+              ],
+              [
+                60,
+                24.35
+              ],
+              [
+                70,
+                24.25
+              ],
+              [
+                80,
+                24.1
+              ],
+              [
+                85,
+                23.9
+              ],
+              [
+                90,
+                23.4
+              ],
+              [
+                94,
+                22.4
+              ],
+              [
+                97,
+                21
+              ],
+              [
+                100,
+                18.8
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_103",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Goniométrie au sol (VDF) et radiobalise NDB",
+    "chapter_title_en": "Ground direction finding (VDF) and the NDB",
+    "learning_objective": "Exploiter un relèvement VDF, en calculer la portée et la précision, et savoir ce qu’est un NDB, sur quelles fréquences il émet et comment l’identifier.",
+    "learning_objective_en": "Use a VDF bearing, work out its range and accuracy, and know what an NDB is, on which frequencies it transmits and how to identify it.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 17,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Annexe 10, volume II : procédures de télécommunication",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/S16bWUG7eTRQ/an10_v2_cons_fr.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-103.svg",
+      "alt": "Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.",
+      "alt_en": "Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.",
+      "title": "Qui mesure la direction ?",
+      "title_en": "Who measures the direction?",
+      "subtitle": "VDF : la station au sol. ADF : l’avion",
+      "subtitle_en": "VDF: the ground station. ADF: the aircraft"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_103_C01",
+      "title": "Le VDF : trouver l’avion grâce à sa radio",
+      "title_en": "VDF: finding the aircraft from its radio",
+      "content": "![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)\n\nUn pilote désorienté, sans GPS ni VOR, garde un moyen simple de savoir où aller : parler. La station au sol mesure d’où vient sa voix.\n\n### À quoi sert la goniométrie au sol\nLa **goniométrie au sol** (ground direction finding, DF) mesure, avec une antenne spéciale, la direction d’où arrive l’émission radio d’un avion. En VHF, on parle de **VDF**. À bord, il ne faut rien d’autre que la radio de communication : le pilote émet assez longtemps, le contrôleur lit le relèvement et l’annonce. Emplois : aider un avion égaré, confirmer la position d’un trafic, guider vers l’aérodrome.\n\n### QDM et QDR\nUn **relèvement** (bearing) est la direction d’un point vue d’un autre, comptée en degrés depuis le nord dans le sens horaire.\n- **QDM** : relèvement magnétique **vers** la station. Par vent nul, c’est le cap magnétique à prendre pour la rejoindre.\n- **QDR** : relèvement magnétique **depuis** la station. C’est l’équivalent d’un radial.\n\nQDR = QDM ± 180°. Exemple : QDM 250° donne QDR 070° ; l’avion est à l’est-nord-est de la station.\n\nPar rapport au nord vrai, on parle de QUJ (vers la station) et de QTE (depuis la station).\n\n### Une position avec deux stations\nUne station seule donne une **ligne** : l’avion est quelque part sur ce QDR. Avec **plusieurs stations**, on trace un QDR depuis chacune : l’avion est au **croisement**. La station principale calcule la position et la transmet au pilote.\n\nExemple : la station 1 voit l’avion au QDR 090°, donc plein est ; la station 2 donne QDM 360°, donc QDR 180°, plein sud. L’avion est à l’est de la première et au sud de la seconde.\n\nPiège : tracer un QDM depuis la station. On place alors l’avion du mauvais côté. On trace toujours un QDR.\n\n**À retenir**\n- VDF : équipement au sol ; à bord, une radio VHF suffit.\n- QDM vers la station, QDR depuis la station ; 180° d’écart.\n- Une station : une ligne. Deux stations : une position.",
+      "content_en": "![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)\n\nA lost pilot, without GPS or VOR, still has a simple way to know where to go: speak. The ground station measures where the voice comes from.\n\n### What ground direction finding is for\n**Ground direction finding** (DF) uses a special antenna to measure the direction from which an aircraft’s radio transmission arrives. In VHF it is called **VDF**. On board, nothing more than the communication radio is needed: the pilot transmits long enough, the controller reads the bearing and announces it. Uses: helping a lost aircraft, confirming the position of traffic, guiding towards the aerodrome.\n\n### QDM and QDR\nA **bearing** is the direction of one point seen from another, counted in degrees from north, clockwise.\n- **QDM**: magnetic bearing **to** the station. In still air, it is the magnetic heading to steer to reach it.\n- **QDR**: magnetic bearing **from** the station. It is the equivalent of a radial.\n\nQDR = QDM ± 180°. Example: QDM 250° gives QDR 070°; the aircraft is east-north-east of the station.\n\nWith respect to true north, the terms are QUJ (to the station) and QTE (from the station).\n\n### A position with two stations\nOne station alone gives a **line**: the aircraft is somewhere on that QDR. With **several stations**, a QDR is drawn from each one: the aircraft is at the **crossing point**. The main station works out the position and transmits it to the pilot.\n\nExample: station 1 sees the aircraft on QDR 090°, so due east; station 2 gives QDM 360°, so QDR 180°, due south. The aircraft is east of the first and south of the second.\n\nTrap: drawing a QDM from the station. This puts the aircraft on the wrong side. Always draw a QDR.\n\n**Key points**\n- VDF: ground equipment; on board, a VHF radio is enough.\n- QDM to the station, QDR from the station; 180° apart.\n- One station: a line. Two stations: a position.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.01.01.01",
+        "062.02.01.02.01",
+        "062.02.01.02.02",
+        "062.02.01.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.01.01, 062.02.01.02.01, 062.02.01.02.02, 062.02.01.02.03"
+    },
+    {
+      "concept_id": "ATPL_062_103_C02",
+      "title": "La portée d’un VDF",
+      "title_en": "VDF range",
+      "content": "La station ne répond pas de relèvement : panne, ou avion trop bas ? Un calcul d’une ligne permet de trancher.\n\n### Pourquoi la portée est limitée\nLe VDF écoute en VHF. À ces fréquences, l’onde va presque en ligne droite de l’avion à l’antenne : c’est l’**onde directe**. Elle ne suit pas la courbure de la Terre et l’ionosphère ne la renvoie pas. Dès que l’avion passe sous l’horizon radio, le signal disparaît. Un relief entre les deux a le même effet.\n\nAugmenter la puissance n’y change presque rien : c’est la **hauteur** qui compte, celle de l’avion et celle de l’antenne.\n\n### La formule à appliquer\nPortée (NM) = **1,23 × √hauteur de l’émetteur (ft) + 1,23 × √hauteur du récepteur (ft)**\n\nOn prend la racine de **chaque** hauteur, puis on additionne.\n\nExemple : avion à 3 600 ft, antenne à 81 ft.\n- √3 600 = 60 et √81 = 9.\n- 1,23 × 60 + 1,23 × 9 = 73,8 + 11,1 = 84,9 NM, soit environ 85 NM.\n\n### Lire la formule à l’envers\nÀ quelle hauteur faut-il voler pour être reçu à 100 NM par une antenne de 81 ft ?\n- 100 ÷ 1,23 = 81,3.\n- 81,3 − 9 = 72,3, puis 72,3 × 72,3 = 5 227 ft, soit environ 5 200 ft.\n\n### Pièges\n- Additionner les hauteurs avant de prendre la racine : la portée trouvée est trop courte.\n- Oublier l’antenne au sol : même basse, elle ajoute une dizaine de NM.\n- Croire que doubler la hauteur double la portée : il faut la multiplier par quatre.\n\n**À retenir**\n- VHF : portée à vue, donc limitée par l’horizon et le relief.\n- 1,23 × √h émetteur + 1,23 × √h récepteur, h en ft, résultat en NM.\n- Quatre fois plus haut : deux fois plus loin pour la part de l’avion.",
+      "content_en": "The station gives no bearing: failure, or aircraft too low? A one-line calculation settles the matter.\n\n### Why range is limited\nVDF listens in VHF. At these frequencies the wave travels almost in a straight line from the aircraft to the antenna: this is the **space wave**. It does not follow the curvature of the Earth and the ionosphere does not return it. As soon as the aircraft goes below the radio horizon, the signal disappears. High ground in between has the same effect.\n\nIncreasing power changes almost nothing: what matters is **height**, that of the aircraft and that of the antenna.\n\n### The formula to apply\nRange (NM) = **1.23 × √transmitter height (ft) + 1.23 × √receiver height (ft)**\n\nTake the root of **each** height, then add.\n\nExample: aircraft at 3,600 ft, antenna at 81 ft.\n- √3,600 = 60 and √81 = 9.\n- 1.23 × 60 + 1.23 × 9 = 73.8 + 11.1 = 84.9 NM, about 85 NM.\n\n### Using the formula backwards\nAt what height must you fly to be received at 100 NM by an 81 ft antenna?\n- 100 ÷ 1.23 = 81.3.\n- 81.3 − 9 = 72.3, then 72.3 × 72.3 = 5,227 ft, about 5,200 ft.\n\n### Traps\n- Adding the heights before taking the root: the range found is too short.\n- Forgetting the ground antenna: even a low one adds about ten NM.\n- Believing that doubling the height doubles the range: it must be multiplied by four.\n\n**Key points**\n- VHF: line-of-sight range, limited by the horizon and by high ground.\n- 1.23 × √h transmitter + 1.23 × √h receiver, h in ft, result in NM.\n- Four times higher: twice as far for the aircraft’s share.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.01.01.02",
+        "062.02.01.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.01.02, 062.02.01.03.01"
+    },
+    {
+      "concept_id": "ATPL_062_103_C03",
+      "title": "Erreurs et classes de précision du VDF",
+      "title_en": "VDF errors and accuracy classes",
+      "content": "« QDM 120, classe Bravo » : la lettre compte autant que le nombre. Elle dit de combien le relèvement peut être faux.\n\n### Deux avions qui parlent en même temps\nLe VDF n’identifie pas un avion ; il mesure la direction de l’onde reçue. Si **deux émissions sont simultanées** sur la même fréquence, l’antenne reçoit un mélange de deux ondes venues de directions différentes. Le relèvement affiché n’est alors celui d’aucun des deux avions, ou saute de l’un à l’autre. Remède : faire répéter l’émission, un seul avion à la fois.\n\n### Le multitrajet\nLe **multitrajet** (multipath) apparaît quand le signal atteint l’antenne par plusieurs chemins : directement, et après réflexion sur un relief, un hangar ou un autre obstacle. Les ondes réfléchies n’arrivent pas de la direction de l’avion. Le relèvement est faussé et varie d’une mesure à l’autre, même si l’avion vole droit.\n\n### Les classes de l’Annexe 10\nLe contrôleur juge la qualité de la mesure et l’annonce par une lettre.\n\n| Classe | Précision du relèvement |\n|---|---|\n| A | ± 2° |\n| B | ± 5° |\n| C | ± 10° |\n| D | moins bonne que la classe C |\n\nExemple : « QDM 200, classe C » signifie que le vrai QDM est entre 190° et 210°. À 60 NM, un degré représente environ 1 NM : l’erreur peut donc atteindre une dizaine de NM sur le côté.\n\nUne station peut aussi **refuser** de donner un relèvement si les conditions sont mauvaises ; elle en donne alors la raison.\n\n**À retenir**\n- Émissions simultanées ou réflexions : relèvement faux.\n- A ± 2°, B ± 5°, C ± 10°, D moins précis que C.\n- La classe se demande et s’écoute, comme le relèvement.",
+      "content_en": "“QDM 120, class Bravo”: the letter matters as much as the number. It says how wrong the bearing may be.\n\n### Two aircraft speaking at the same time\nVDF does not identify an aircraft; it measures the direction of the wave received. If **two transmissions are simultaneous** on the same frequency, the antenna receives a mixture of two waves from different directions. The bearing displayed is then that of neither aircraft, or jumps from one to the other. Remedy: have the transmission repeated, one aircraft at a time.\n\n### Multipath\n**Multipath** appears when the signal reaches the antenna by several paths: directly, and after reflection from high ground, a hangar or another obstacle. The reflected waves do not arrive from the direction of the aircraft. The bearing is wrong and varies from one measurement to the next, even if the aircraft flies straight.\n\n### The Annex 10 classes\nThe controller judges the quality of the measurement and announces it with a letter.\n\n| Class | Bearing accuracy |\n|---|---|\n| A | ± 2° |\n| B | ± 5° |\n| C | ± 10° |\n| D | less accurate than class C |\n\nExample: “QDM 200, class C” means that the real QDM is between 190° and 210°. At 60 NM, one degree represents about 1 NM: the error can therefore reach about ten NM to the side.\n\nA station may also **refuse** to give a bearing if conditions are poor; it then gives the reason.\n\n**Key points**\n- Simultaneous transmissions or reflections: wrong bearing.\n- A ± 2°, B ± 5°, C ± 10°, D less accurate than C.\n- The class must be asked for and listened to, like the bearing.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.01.04.01",
+        "062.02.01.04.02",
+        "062.02.01.04.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.04.01, 062.02.01.04.02, 062.02.01.04.03"
+    },
+    {
+      "concept_id": "ATPL_062_103_C04",
+      "title": "Le NDB et l’ADF : qui fait quoi",
+      "title_en": "NDB and ADF: who does what",
+      "content": "Le NDB est la plus simple des balises : il émet pareil partout et laisse l’avion chercher la direction.\n\n### Les deux moitiés du système\n- **NDB** (non-directional radio beacon, radiophare non directionnel) : la partie **au sol**. Il rayonne dans toutes les directions, sans contenir d’information de cap.\n- **ADF** (automatic direction finder, radiocompas automatique) : la partie **à bord**. Il trouve la direction de l’onde et oriente une aiguille vers la station.\n\nContrairement au VDF, c’est donc l’avion qui mesure ; le nombre d’utilisateurs est illimité.\n\n### Les fréquences\nLe NDB travaille en **LF et MF**. L’Annexe 10 lui attribue la bande **190 à 1 750 kHz**. Ces ondes suivent le sol : un avion bas ou derrière un relief peut les recevoir.\n\nCertaines **stations de radiodiffusion** commerciales émettent dans cette même bande. L’aiguille d’un ADF les désigne très bien. Mais elles n’émettent pas d’indicatif Morse régulier, elles ne sont pas surveillées pour la navigation et leur antenne peut être loin du studio ou du point supposé. Elles ne remplacent pas un NDB.\n\n### Les emplois\n- Rejoindre une balise ou suivre une route vers elle ou depuis elle.\n- Repère d’attente et approche classique.\n- **Radiobalise LF/MF** (locator) : NDB de faible puissance qui aide à l’**approche finale**. Sa portée est en général de **10 à 25 NM**. On la trouve souvent sur l’axe d’un ILS.\n\n### La surveillance au sol\nL’Annexe 10 exige qu’un NDB ait un **dispositif de contrôle automatique**. Il détecte notamment :\n- une baisse de plus de 50 % de la puissance de la porteuse ;\n- l’arrêt de l’indicatif ;\n- sa propre panne.\n\nIl surveille la balise, pas ce que l’avion reçoit : une erreur due à un orage ou à la distance lui échappe.\n\n**À retenir**\n- NDB au sol, ADF à bord.\n- LF et MF, de 190 à 1 750 kHz.\n- Locator : approche finale, 10 à 25 NM.\n- Une radio commerciale fait bouger l’aiguille, mais n’est pas une aide à la navigation.",
+      "content_en": "The NDB is the simplest of beacons: it transmits the same everywhere and lets the aircraft find the direction.\n\n### The two halves of the system\n- **NDB** (non-directional radio beacon): the **ground** part. It radiates in all directions, with no direction information in the signal.\n- **ADF** (automatic direction finder): the **airborne** part. It finds the direction of the wave and turns a needle towards the station.\n\nUnlike VDF, it is therefore the aircraft that measures; the number of users is unlimited.\n\n### Frequencies\nThe NDB works in **LF and MF**. Annex 10 assigns it the band **190 to 1,750 kHz**. These waves follow the ground: an aircraft that is low or behind high ground can receive them.\n\nSome commercial **broadcast stations** transmit in the same band. An ADF needle points to them very well. But they send no regular Morse identifier, they are not monitored for navigation, and their antenna may be far from the studio or the assumed place. They do not replace an NDB.\n\n### Uses\n- Reaching a beacon or following a track to it or from it.\n- Holding fix and conventional approach.\n- **Locator beacon**: a low-power LF/MF NDB that helps the **final approach**. Its range is usually **10 to 25 NM**. It is often found on the axis of an ILS.\n\n### Ground monitoring\nAnnex 10 requires an NDB to have an **automatic monitoring system**. In particular it detects:\n- a drop of more than 50 % in carrier power;\n- loss of the identifier;\n- its own failure.\n\nIt monitors the beacon, not what the aircraft receives: an error due to a thunderstorm or to distance escapes it.\n\n**Key points**\n- NDB on the ground, ADF on board.\n- LF and MF, from 190 to 1,750 kHz.\n- Locator: final approach, 10 to 25 NM.\n- A commercial radio station moves the needle, but is not a navigation aid.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.01.01",
+        "062.02.02.01.02",
+        "062.02.02.01.03",
+        "062.02.02.01.04",
+        "062.02.02.01.05",
+        "062.02.02.01.06",
+        "062.02.02.01.07",
+        "062.02.02.01.08",
+        "062.02.02.01.09",
+        "062.02.02.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.01, 062.02.02.01.02, 062.02.02.01.03, 062.02.02.01.04, 062.02.02.01.05, 062.02.02.01.06, 062.02.02.01.07, 062.02.02.01.08, 062.02.02.01.09, 062.02.02.01.10"
+    },
+    {
+      "concept_id": "ATPL_062_103_C05",
+      "title": "Identifier un NDB et passer sa verticale",
+      "title_en": "Identifying an NDB and overflying it",
+      "content": "Une aiguille stable ne prouve pas que la bonne station est réglée. Seul l’indicatif Morse le prouve.\n\n### Deux façons d’émettre l’indicatif\nEntre deux indicatifs, un NDB émet une porteuse sans modulation, notée **N0N**. L’indicatif, deux ou trois lettres en Morse, est émis de l’une des deux façons suivantes :\n- **N0N/A2A** : la porteuse continue et porte une **tonalité audible** découpée en Morse. On l’entend directement au casque. C’est le cas normal.\n- **N0N/A1A** : la porteuse elle-même est **coupée et rétablie** au rythme du Morse. Elle ne contient aucune tonalité : le récepteur ne fait rien entendre.\n\n### Le rôle du BFO\nLe **BFO** (beat frequency oscillator, oscillateur de battement) est un circuit du récepteur. Il produit une onde de fréquence proche de celle reçue. Le mélange des deux donne un **battement** audible, une tonalité présente quand la porteuse est présente. Pour identifier un NDB **N0N/A1A**, il faut donc **activer le BFO**. Sur les avions modernes, il est mis en service **automatiquement**.\n\nExemple : une porteuse de 400 kHz mélangée à une onde locale de 401 kHz donne un son de 1 kHz.\n\n### La procédure d’identification\n- Régler la fréquence, puis choisir le mode ADF.\n- Écouter l’indicatif et le comparer lettre par lettre avec la carte ; activer le BFO si la station est N0N/A1A.\n- Vérifier que l’aiguille se stabilise dans une direction plausible.\n- En approche, garder l’écoute : l’ADF n’a pas de drapeau de panne. Si l’indicatif disparaît, on n’utilise plus la balise.\n\n### Le cône de confusion\nAu-dessus de la station se trouve une zone en forme de cône où l’ADF ne trouve plus de direction nette : c’est le **cône de confusion**. L’aiguille oscille, puis bascule vers l’arrière. Le cône s’**élargit avec la hauteur** : la traversée est brève à basse hauteur, bien plus longue en altitude. Il ne faut pas poursuivre l’aiguille : on garde le cap jusqu’à ce qu’elle se stabilise.\n\n**À retenir**\n- A2A : tonalité audible. A1A : porteuse découpée, BFO nécessaire.\n- Pas d’indicatif : pas d’utilisation.\n- Cône de confusion : aiguille instable, zone plus large en altitude.",
+      "content_en": "A steady needle does not prove that the right station is tuned. Only the Morse identifier proves it.\n\n### Two ways of sending the identifier\nBetween two identifiers, an NDB transmits a carrier without modulation, written **N0N**. The identifier, two or three letters in Morse, is sent in one of two ways:\n- **N0N/A2A**: the carrier continues and bears an **audible tone** keyed in Morse. It is heard directly in the headset. This is the normal case.\n- **N0N/A1A**: the carrier itself is **cut and restored** at the rhythm of the Morse code. It contains no tone: the receiver lets nothing be heard.\n\n### The role of the BFO\nThe **BFO** (beat frequency oscillator) is a circuit in the receiver. It produces a wave with a frequency close to the one received. Mixing the two gives an audible **beat**, a tone present whenever the carrier is present. To identify an **N0N/A1A** NDB, the **BFO must therefore be activated**. On modern aircraft it is switched on **automatically**.\n\nExample: a 400 kHz carrier mixed with a local wave of 401 kHz gives a sound of 1 kHz.\n\n### Identification procedure\n- Set the frequency, then select ADF mode.\n- Listen to the identifier and compare it letter by letter with the chart; activate the BFO if the station is N0N/A1A.\n- Check that the needle settles in a plausible direction.\n- On approach, keep listening: the ADF has no failure flag. If the identifier disappears, the beacon is no longer used.\n\n### The cone of confusion\nAbove the station there is a cone-shaped zone where the ADF no longer finds a clear direction: this is the **cone of confusion**. The needle wanders, then swings to the rear. The cone **widens with height**: crossing it is short at low height, much longer at altitude. Do not chase the needle: hold the heading until it settles.\n\n**Key points**\n- A2A: audible tone. A1A: keyed carrier, BFO needed.\n- No identifier: no use.\n- Cone of confusion: unstable needle, wider zone at altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.02.01.11",
+        "062.02.02.01.12",
+        "062.02.02.01.13",
+        "062.02.02.01.14",
+        "062.02.02.01.15",
+        "062.02.02.01.16"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.11, 062.02.02.01.12, 062.02.02.01.13, 062.02.02.01.14, 062.02.02.01.15, 062.02.02.01.16"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_103_C01",
+      "concept_title": "Le VDF : trouver l’avion grâce à sa radio",
+      "level": 3,
+      "question": "La carte en annexe est orientée au nord magnétique. La station de goniométrie X donne à un avion QDR 045° et la station Y lui donne QDM 135°. En quel point se trouve l’avion ?\n\n![Annexe : carte quadrillée avec deux stations de goniométrie et quatre positions](/illustrations/quiz-pro-062-103-f1.svg)",
+      "question_en": "The map in the appendix is oriented to magnetic north. Direction-finding station X gives an aircraft QDR 045° and station Y gives it QDM 135°. At which point is the aircraft?\n\n![Appendix: gridded map with two direction-finding stations and four positions](/illustrations/en/quiz-pro-062-103-f1.svg)",
+      "options": [
+        "Au point K",
+        "Au point N",
+        "Au point L",
+        "Au point M"
+      ],
+      "options_en": [
+        "At point K",
+        "At point N",
+        "At point L",
+        "At point M"
+      ],
+      "correct_answer": "Au point K",
+      "explanation": "Depuis X, on trace le QDR 045° : autant vers l’est que vers le nord. Depuis Y, un QDM de 135° donne un QDR de 315° : autant vers l’ouest que vers le nord. Les deux lignes se croisent en K. M est bien au 045° de X, mais presque à l’ouest de Y ; N est au 315° de Y, mais au 068° de X. L est le résultat d’un QDM tracé depuis Y comme si c’était un QDR.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "From X, draw QDR 045°: as far east as north. From Y, a QDM of 135° gives a QDR of 315°: as far west as north. The two lines cross at K. M does lie on 045° from X, but almost west of Y; N lies on 315° from Y, but on 068° from X. L results from drawing the QDM from Y as if it were a QDR.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.02.03",
+        "062.02.01.02.01",
+        "062.02.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.02.03, 062.02.01.02.01, 062.02.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C01",
+      "concept_title": "Le VDF : trouver l’avion grâce à sa radio",
+      "level": 1,
+      "question": "Que représente le QDM transmis par une station VDF ?",
+      "question_en": "What does the QDM transmitted by a VDF station represent?",
+      "options": [
+        "Le relèvement vrai de la station, vu de l’avion",
+        "Le relèvement vrai de l’avion, vu de la station",
+        "Le relèvement magnétique de l’avion, vu de la station",
+        "Le relèvement magnétique de la station, vu de l’avion"
+      ],
+      "options_en": [
+        "The true bearing of the station, seen from the aircraft",
+        "The true bearing of the aircraft, seen from the station",
+        "The magnetic bearing of the aircraft, seen from the station",
+        "The magnetic bearing of the station, seen from the aircraft"
+      ],
+      "correct_answer": "Le relèvement magnétique de la station, vu de l’avion",
+      "explanation": "Le QDM est le relèvement magnétique vers la station : sans vent, c’est le cap magnétique à prendre pour la rejoindre. Le relèvement magnétique depuis la station est le QDR. Par rapport au nord vrai, on parle de QUJ vers la station et de QTE depuis la station.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "QDM is the magnetic bearing to the station: in still air, it is the magnetic heading to steer to reach it. The magnetic bearing from the station is the QDR. With respect to true north, the terms are QUJ to the station and QTE from the station.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C01",
+      "concept_title": "Le VDF : trouver l’avion grâce à sa radio",
+      "level": 2,
+      "question": "Une antenne de goniométrie VDF est installée au pied d’un NDB. Le RMI en annexe est réglé sur ce NDB. Quel QDR la station VDF annonce-t-elle à cet avion ?\n\n![Annexe : indicateur RMI](/illustrations/quiz-pro-062-103-f2.svg)",
+      "question_en": "A VDF antenna is installed at the foot of an NDB. The RMI in the appendix is tuned to this NDB. Which QDR does the VDF station announce to this aircraft?\n\n![Appendix: RMI](/illustrations/en/quiz-pro-062-103-f2.svg)",
+      "options": [
+        "290°",
+        "140°",
+        "320°",
+        "110°"
+      ],
+      "options_en": [
+        "290°",
+        "140°",
+        "320°",
+        "110°"
+      ],
+      "correct_answer": "320°",
+      "explanation": "La pointe de l’aiguille donne le QDM : 140°. Le QDR est l’inverse : 140 + 180 = 320°, lu à la queue de l’aiguille. Répondre 140° confond QDM et QDR. 110° est le gisement, soit 140 − 30, l’angle entre le nez et la station ; 290° est l’inverse de ce gisement.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "The head of the needle gives the QDM: 140°. The QDR is the reciprocal: 140 + 180 = 320°, read at the tail of the needle. Answering 140° confuses QDM and QDR. 110° is the relative bearing, 140 − 30, the angle between the nose and the station; 290° is the reciprocal of that relative bearing.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.02.02",
+        "062.02.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.02.02, 062.02.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C02",
+      "concept_title": "La portée d’un VDF",
+      "level": 2,
+      "question": "Un avion vole à 4 900 ft au-dessus d’une plaine. L’antenne VDF est à 64 ft de hauteur. Avec le coefficient 1,23, à quelle distance maximale la station peut-elle prendre un relèvement ?",
+      "question_en": "An aircraft flies at 4,900 ft above a plain. The VDF antenna is 64 ft high. Using the coefficient 1.23, at what maximum distance can the station take a bearing?",
+      "options": [
+        "63 NM",
+        "78 NM",
+        "96 NM",
+        "86 NM"
+      ],
+      "options_en": [
+        "63 NM",
+        "78 NM",
+        "96 NM",
+        "86 NM"
+      ],
+      "correct_answer": "96 NM",
+      "explanation": "Portée = 1,23 × √4 900 + 1,23 × √64 = 1,23 × 70 + 1,23 × 8 = 95,9 NM. Oublier l’antenne donne 86 NM, et additionner les hauteurs avant la racine donne presque le même résultat. Oublier le coefficient donne 70 + 8 = 78 NM ; diviser par 1,23 au lieu de multiplier donne 63 NM.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "Range = 1.23 × √4,900 + 1.23 × √64 = 1.23 × 70 + 1.23 × 8 = 95.9 NM. Forgetting the antenna gives 86 NM, and adding the heights before taking the root gives almost the same result. Forgetting the coefficient gives 70 + 8 = 78 NM; dividing by 1.23 instead of multiplying gives 63 NM.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1.23*sqrt(4900)+1.23*sqrt(64)",
+        "value": 96,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_103_C02",
+      "concept_title": "La portée d’un VDF",
+      "level": 3,
+      "question": "L’annexe situe quatre avions par rapport à une station VDF en plaine, dont l’antenne est à 100 ft de hauteur. Avec la formule 1,23 × √h (ft) appliquée à chaque hauteur, quel avion la station peut-elle relever ?\n\n![Annexe : hauteur et distance de quatre avions par rapport à une station](/illustrations/quiz-pro-062-103-f3.svg)",
+      "question_en": "The appendix places four aircraft relative to a VDF station on a plain, whose antenna is 100 ft high. Using the formula 1.23 × √h (ft) applied to each height, on which aircraft can the station take a bearing?\n\n![Appendix: height and distance of four aircraft from a station](/illustrations/en/quiz-pro-062-103-f3.svg)",
+      "options": [
+        "L’avion S",
+        "L’avion R",
+        "L’avion T",
+        "L’avion P"
+      ],
+      "options_en": [
+        "Aircraft S",
+        "Aircraft R",
+        "Aircraft T",
+        "Aircraft P"
+      ],
+      "correct_answer": "L’avion R",
+      "explanation": "L’antenne apporte 1,23 × 10 = 12,3 NM. R, à 6 000 ft : 95,3 + 12,3 = 108 NM, plus que ses 100 NM : il est reçu. P, à 1 000 ft : 51 NM pour 60 NM. S, à 3 000 ft : 80 NM pour 90 NM. T, à 10 000 ft : 135 NM pour 145 NM. Ni le plus proche ni le plus haut n’est donc à portée : c’est le rapport entre hauteur et distance qui compte.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "The antenna contributes 1.23 × 10 = 12.3 NM. R, at 6,000 ft: 95.3 + 12.3 = 108 NM, more than its 100 NM: it is received. P, at 1,000 ft: 51 NM for 60 NM. S, at 3,000 ft: 80 NM for 90 NM. T, at 10,000 ft: 135 NM for 145 NM. So neither the nearest nor the highest is in range: what matters is height compared with distance.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.03.01",
+        "062.02.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.03.01, 062.02.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C03",
+      "concept_title": "Erreurs et classes de précision du VDF",
+      "level": 1,
+      "question": "Une station VDF annonce « QDM 120°, classe B ». Selon l’Annexe 10, entre quelles valeurs se situe le QDM réel ?",
+      "question_en": "A VDF station announces “QDM 120°, class B”. According to Annex 10, between which values does the actual QDM lie?",
+      "options": [
+        "Entre 117,5° et 122,5°",
+        "Entre 110° et 130°",
+        "Entre 118° et 122°",
+        "Entre 115° et 125°"
+      ],
+      "options_en": [
+        "Between 117.5° and 122.5°",
+        "Between 110° and 130°",
+        "Between 118° and 122°",
+        "Between 115° and 125°"
+      ],
+      "correct_answer": "Entre 115° et 125°",
+      "explanation": "La classe B correspond à ± 5° : de 115° à 125°. L’intervalle de 118° à 122° correspond à la classe A (± 2°) et celui de 110° à 130° à la classe C (± 10°). Compter 5° pour la largeur totale, soit 2,5° de chaque côté, est une mauvaise lecture du signe ±.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "Class B corresponds to ± 5°: from 115° to 125°. The interval from 118° to 122° is class A (± 2°) and that from 110° to 130° is class C (± 10°). Counting 5° as the total width, that is 2.5° each side, misreads the ± sign.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.04.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/S16bWUG7eTRQ/an10_v2_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume II, 6.2.12"
+    },
+    {
+      "concept_id": "ATPL_062_103_C03",
+      "concept_title": "Erreurs et classes de précision du VDF",
+      "level": 2,
+      "question": "Deux avions situés dans des directions différentes émettent au même instant sur la fréquence d’une station VDF. Quel est l’effet sur le relèvement mesuré ?",
+      "question_en": "Two aircraft in different directions transmit at the same instant on the frequency of a VDF station. What is the effect on the bearing measured?",
+      "options": [
+        "Il est erroné : l’antenne reçoit un mélange des deux ondes",
+        "Il reste exact : l’antenne mesure l’avion le plus élevé",
+        "Il est erroné : l’effet Doppler décale les deux fréquences",
+        "Il reste exact : l’antenne mesure les deux avions tour à tour"
+      ],
+      "options_en": [
+        "It is wrong: the antenna receives a mixture of both waves",
+        "It remains correct: the antenna measures the higher aircraft",
+        "It is wrong: the Doppler effect shifts both frequencies",
+        "It remains correct: the antenna measures both aircraft in turn"
+      ],
+      "correct_answer": "Il est erroné : l’antenne reçoit un mélange des deux ondes",
+      "explanation": "Le VDF mesure la direction de l’onde reçue, sans savoir qui l’émet. Deux ondes simultanées de même fréquence se combinent et la direction trouvée n’est celle d’aucun avion. L’effet Doppler ne représente que quelques dizaines de hertz et ne gêne pas la mesure. L’antenne ne peut ni choisir un avion ni séparer les deux émissions.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "VDF measures the direction of the wave received, without knowing who is transmitting. Two simultaneous waves of the same frequency combine and the direction found is that of neither aircraft. The Doppler effect is only a few tens of hertz and does not disturb the measurement. The antenna can neither choose an aircraft nor separate the two transmissions.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C03",
+      "concept_title": "Erreurs et classes de précision du VDF",
+      "level": 2,
+      "question": "Un avion vole droit à 40 NM d’une station VDF entourée de reliefs. Il est seul sur la fréquence et reçoit, à quelques secondes d’intervalle, QDM 082°, 091°, 085° puis 093°. Quelle est la cause la plus probable ?",
+      "question_en": "An aircraft flies straight, 40 NM from a VDF station surrounded by high ground. It is alone on the frequency and receives, a few seconds apart, QDM 082°, 091°, 085° then 093°. What is the most likely cause?",
+      "options": [
+        "Une dérive latérale due au vent",
+        "Des réflexions du signal sur le relief",
+        "Un passage dans le cône de confusion",
+        "Un retour ionosphérique du signal"
+      ],
+      "options_en": [
+        "A sideways drift due to the wind",
+        "Reflections of the signal from high ground",
+        "A flight through the cone of confusion",
+        "A sky wave return of the signal"
+      ],
+      "correct_answer": "Des réflexions du signal sur le relief",
+      "explanation": "Le signal arrive directement et après réflexion sur le relief : ce multitrajet fausse la direction, et de façon variable. L’ionosphère ne renvoie pas la VHF. Le vent déplacerait l’avion peu à peu dans un seul sens, pas de 9° en quelques secondes à 40 NM. Le cône de confusion n’existe qu’à la verticale d’une station.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "The signal arrives directly and after reflection from high ground: this multipath makes the direction wrong, and in a varying way. The ionosphere does not return VHF. Wind would move the aircraft gradually in one direction, not by 9° in a few seconds at 40 NM. The cone of confusion exists only overhead a station.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.01.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C04",
+      "concept_title": "Le NDB et l’ADF : qui fait quoi",
+      "level": 1,
+      "question": "Dans quelle plage de fréquences l’Annexe 10 place-t-elle les NDB, et à quelles bandes appartient-elle ?",
+      "question_en": "In which frequency range does Annex 10 place NDBs, and to which bands does it belong?",
+      "options": [
+        "190 à 1 750 kHz, en LF et MF",
+        "535 à 3 500 kHz, en MF et HF",
+        "190 à 1 750 kHz, en MF et HF",
+        "535 à 3 500 kHz, en LF et MF"
+      ],
+      "options_en": [
+        "190 to 1,750 kHz, in LF and MF",
+        "535 to 3,500 kHz, in MF and HF",
+        "190 to 1,750 kHz, in MF and HF",
+        "535 to 3,500 kHz, in LF and MF"
+      ],
+      "correct_answer": "190 à 1 750 kHz, en LF et MF",
+      "explanation": "L’Annexe 10 assigne aux NDB des fréquences de 190 à 1 750 kHz. La limite entre LF et MF est à 300 kHz et la HF ne commence qu’à 3 000 kHz : la plage est donc en LF et MF. 535 kHz est proche du début de la radiodiffusion en ondes moyennes, pas de celui de la bande des NDB.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "Annex 10 assigns NDBs frequencies from 190 to 1,750 kHz. The boundary between LF and MF is 300 kHz and HF starts only at 3,000 kHz: the range is therefore in LF and MF. 535 kHz is close to where medium-wave broadcasting starts, not to the start of the NDB band.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.05",
+        "062.02.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.05, 062.02.02.01.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume I, 3.4.4.1"
+    },
+    {
+      "concept_id": "ATPL_062_103_C04",
+      "concept_title": "Le NDB et l’ADF : qui fait quoi",
+      "level": 1,
+      "question": "Quels sont le rôle et la portée habituelle d’une radiobalise LF/MF (locator) ?",
+      "question_en": "What are the role and usual range of a locator beacon?",
+      "options": [
+        "Aide à l’approche finale, de 50 à 100 NM",
+        "Aide à l’approche finale, de 10 à 25 NM",
+        "Aide à la navigation en route, de 10 à 25 NM",
+        "Aide à la navigation en route, de 50 à 100 NM"
+      ],
+      "options_en": [
+        "Final approach aid, from 50 to 100 NM",
+        "Final approach aid, from 10 to 25 NM",
+        "En-route navigation aid, from 10 to 25 NM",
+        "En-route navigation aid, from 50 to 100 NM"
+      ],
+      "correct_answer": "Aide à l’approche finale, de 10 à 25 NM",
+      "explanation": "Un locator est un NDB de faible puissance utilisé comme aide à l’approche finale, souvent sur l’axe d’un ILS. Sa portée est en général comprise entre 10 et 25 NM. Une portée de 50 à 100 NM ou plus est celle des NDB en route, qui demandent une puissance bien supérieure.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "A locator is a low-power NDB used as an aid to final approach, often on the axis of an ILS. Its range is usually between 10 and 25 NM. A range of 50 to 100 NM or more is that of en-route NDBs, which need much more power.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume I, 3.4.1"
+    },
+    {
+      "concept_id": "ATPL_062_103_C04",
+      "concept_title": "Le NDB et l’ADF : qui fait quoi",
+      "level": 2,
+      "question": "Un pilote règle son ADF sur une station commerciale de radiodiffusion qui émet sur 1 100 kHz. Laquelle de ces affirmations est exacte ?",
+      "question_en": "A pilot tunes the ADF to a commercial broadcast station transmitting on 1,100 kHz. Which of these statements is correct?",
+      "options": [
+        "L’aiguille la désigne, mais elle n’est ni identifiée ni surveillée pour la navigation",
+        "L’aiguille la désigne, mais sa portée est limitée à l’horizon, comme celle d’un VOR",
+        "L’aiguille reste figée, car l’ADF exige une porteuse sans aucune modulation",
+        "L’aiguille reste figée, car cette fréquence est hors de la bande de réception des NDB"
+      ],
+      "options_en": [
+        "The needle points to it, but it is neither identified nor monitored for navigation",
+        "The needle points to it, but its range is limited to the horizon, like that of a VOR",
+        "The needle stays fixed, because the ADF requires a carrier without any modulation",
+        "The needle stays fixed, because this frequency is outside the reception band of NDBs"
+      ],
+      "correct_answer": "L’aiguille la désigne, mais elle n’est ni identifiée ni surveillée pour la navigation",
+      "explanation": "1 100 kHz est dans la bande de 190 à 1 750 kHz : l’ADF trouve la direction de l’émetteur, même modulé par la parole. Mais la station n’émet pas d’indicatif Morse régulier, n’a pas la surveillance exigée d’un NDB et l’emplacement de son antenne est souvent mal connu. En MF, l’onde de sol dépasse l’horizon : la comparaison avec le VOR est fausse.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "1,100 kHz lies in the band from 190 to 1,750 kHz: the ADF finds the direction of the transmitter, even when modulated by speech. But the station sends no regular Morse identifier, does not have the monitoring required of an NDB, and the location of its antenna is often poorly known. In MF the ground wave goes beyond the horizon: the comparison with the VOR is wrong.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.08",
+        "062.02.02.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.08, 062.02.02.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C04",
+      "concept_title": "Le NDB et l’ADF : qui fait quoi",
+      "level": 2,
+      "question": "Le dispositif de contrôle automatique d’un NDB, exigé par l’Annexe 10, doit détecter certaines anomalies. Lesquelles ?\n\n1. Une baisse de plus de 50 % de la puissance de la porteuse\n2. L’arrêt du signal d’identification\n3. Une erreur de relèvement à bord due à un orage\n4. Une aiguille d’ADF en panne sur un avion\n\nLes anomalies :",
+      "question_en": "The automatic monitoring system of an NDB, required by Annex 10, must detect certain faults. Which ones?\n\n1. A drop of more than 50 % in carrier power\n2. Loss of the identification signal\n3. A bearing error on board due to a thunderstorm\n4. A failed ADF needle on an aircraft\n\nFaults:",
+      "options": [
+        "2 et 4",
+        "3 et 4",
+        "1 et 2",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 4",
+        "3 and 4",
+        "1 and 2",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 2",
+      "explanation": "Le contrôle porte sur l’émission de la balise : puissance de la porteuse, présence de l’indicatif, et panne du dispositif lui-même. Il ne voit pas ce qui se passe à bord : ni l’erreur créée par un orage près de l’avion, ni la panne de l’ADF. C’est au pilote de surveiller ces deux points.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "Monitoring covers what the beacon transmits: carrier power, presence of the identifier, and failure of the monitor itself. It cannot see what happens on board: neither the error caused by a thunderstorm near the aircraft, nor an ADF failure. Watching for these two is up to the pilot.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.09",
+        "062.02.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.09, 062.02.02.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume I, 3.4.8.1"
+    },
+    {
+      "concept_id": "ATPL_062_103_C05",
+      "concept_title": "Identifier un NDB et passer sa verticale",
+      "level": 2,
+      "question": "Un NDB signalé N0N/A1A est réglé. L’aiguille indique une direction plausible, mais aucun indicatif ne s’entend. Que faut-il faire, et pourquoi ?",
+      "question_en": "An NDB marked N0N/A1A is tuned. The needle shows a plausible direction, but no identifier is heard. What should be done, and why?",
+      "options": [
+        "Activer le BFO, qui amplifie une tonalité trop faible pour être entendue",
+        "Couper le BFO, qui masque la tonalité portée par l’onde modulée",
+        "Activer le BFO, qui crée une tonalité à partir de la porteuse découpée",
+        "Couper le BFO, qui remplace l’indicatif par une porteuse continue"
+      ],
+      "options_en": [
+        "Switch on the BFO, which amplifies a tone too weak to be heard",
+        "Switch off the BFO, which hides the tone borne by the modulated wave",
+        "Switch on the BFO, which creates a tone from the keyed carrier",
+        "Switch off the BFO, which replaces the identifier with a steady carrier"
+      ],
+      "correct_answer": "Activer le BFO, qui crée une tonalité à partir de la porteuse découpée",
+      "explanation": "En A1A, la porteuse est coupée au rythme du Morse sans contenir de tonalité. Le BFO mélange à l’onde reçue une onde locale de fréquence proche : le battement est audible. Il n’amplifie rien : il n’y a aucune tonalité à amplifier. Une tonalité portée par l’onde est le cas A2A, où l’indicatif s’entend sans BFO.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "With A1A, the carrier is cut at the rhythm of the Morse code and contains no tone. The BFO mixes the received wave with a local wave of similar frequency: the beat is audible. It amplifies nothing: there is no tone to amplify. A tone borne by the wave is the A2A case, where the identifier is heard without the BFO.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.15",
+        "062.02.02.01.14",
+        "062.02.02.01.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.15, 062.02.02.01.14, 062.02.02.01.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_103_C05",
+      "concept_title": "Identifier un NDB et passer sa verticale",
+      "level": 2,
+      "question": "Un NDB de classe N0N/A2A est réglé. L’aiguille est stable, mais aucun indicatif Morse n’est reçu depuis plusieurs minutes. Quelle décision prendre ?",
+      "question_en": "An N0N/A2A NDB is tuned. The needle is steady, but no Morse identifier has been received for several minutes. What is the right decision?",
+      "options": [
+        "Ne pas l’utiliser : la portée optique est dépassée",
+        "Ne pas l’utiliser : la station n’est pas identifiée",
+        "L’utiliser : une aiguille stable identifie la station",
+        "L’utiliser : l’indicatif est réservé à la mise en service"
+      ],
+      "options_en": [
+        "Do not use it: the optical range is exceeded",
+        "Do not use it: the station is not identified",
+        "Use it: a steady needle identifies the station",
+        "Use it: the identifier is reserved for commissioning"
+      ],
+      "correct_answer": "Ne pas l’utiliser : la station n’est pas identifiée",
+      "explanation": "Un NDB doit émettre son indicatif à intervalles réguliers. Sans lui, on ignore si la station est la bonne et si elle fonctionne normalement : on ne s’en sert pas. Une aiguille stable montre seulement qu’un émetteur est reçu, peut-être un autre. La portée optique concerne la VHF, pas les ondes LF et MF.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "An NDB must send its identifier at regular intervals. Without it, you do not know whether the station is the right one or whether it is working normally: do not use it. A steady needle only shows that a transmitter is being received, perhaps another one. Optical range concerns VHF, not LF and MF waves.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.11",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, volume I, 3.4.5"
+    },
+    {
+      "concept_id": "ATPL_062_103_C05",
+      "concept_title": "Identifier un NDB et passer sa verticale",
+      "level": 2,
+      "question": "Un avion passe à la verticale d’un NDB à 12 000 ft, puis y repasse à 3 000 ft à la même vitesse. Laquelle de ces affirmations sur le cône de confusion est exacte ?",
+      "question_en": "An aircraft flies overhead an NDB at 12,000 ft, then again at 3,000 ft at the same speed. Which of these statements on the cone of confusion is correct?",
+      "options": [
+        "L’aiguille reste sur l’avant plus longtemps à 12 000 ft",
+        "L’aiguille est instable plus longtemps à 3 000 ft",
+        "L’aiguille reste sur l’avant plus longtemps à 3 000 ft",
+        "L’aiguille est instable plus longtemps à 12 000 ft"
+      ],
+      "options_en": [
+        "The needle stays pointing ahead for longer at 12,000 ft",
+        "The needle is unstable for longer at 3,000 ft",
+        "The needle stays pointing ahead for longer at 3,000 ft",
+        "The needle is unstable for longer at 12,000 ft"
+      ],
+      "correct_answer": "L’aiguille est instable plus longtemps à 12 000 ft",
+      "explanation": "Le cône de confusion a sa pointe sur la balise et s’élargit vers le haut : à vitesse égale, la traversée dure plus longtemps à 12 000 ft. Dans le cône, l’ADF ne trouve plus de direction nette et l’aiguille oscille avant de basculer vers l’arrière ; elle ne reste pas pointée vers l’avant.\n\n![Deux vues de dessus : une station au sol qui relève un avion, et un avion dont l’aiguille désigne un NDB.](/illustrations/pro-062-103.svg)",
+      "explanation_en": "The cone of confusion has its tip at the beacon and widens upwards: at the same speed, crossing it lasts longer at 12,000 ft. Inside the cone the ADF no longer finds a clear direction and the needle wanders before swinging to the rear; it does not stay pointing ahead.\n\n![Two top views: a ground station taking a bearing on an aircraft, and an aircraft whose needle points to an NDB.](/illustrations/en/pro-062-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.02.01.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.02.01.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-103-f1.svg",
+      "alt": "Annexe : carte quadrillée avec deux stations de goniométrie et quatre positions",
+      "alt_en": "Appendix: gridded map with two direction-finding stations and four positions",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance vers l’est (NM)",
+          "label_en": "Distance east (NM)",
+          "min": 0,
+          "max": 120,
+          "step": 10
+        },
+        "y": {
+          "label": "Distance vers le nord (NM)",
+          "label_en": "Distance north (NM)",
+          "min": 0,
+          "max": 60,
+          "step": 10
+        },
+        "curves": [],
+        "points": {
+          "X": [
+            20,
+            10
+          ],
+          "Y": [
+            80,
+            20
+          ],
+          "K": [
+            55,
+            45
+          ],
+          "L": [
+            90,
+            10
+          ],
+          "M": [
+            35,
+            25
+          ],
+          "N": [
+            70,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-103-f2.svg",
+      "alt": "Annexe : indicateur RMI",
+      "alt_en": "Appendix: RMI",
+      "kind": "rmi",
+      "params": {
+        "hdg": 30,
+        "adf": 140
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-103-f3.svg",
+      "alt": "Annexe : hauteur et distance de quatre avions par rapport à une station",
+      "alt_en": "Appendix: height and distance of four aircraft from a station",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance à la station (NM)",
+          "label_en": "Distance from the station (NM)",
+          "min": 0,
+          "max": 160,
+          "step": 20
+        },
+        "y": {
+          "label": "Hauteur de l’avion (ft)",
+          "label_en": "Aircraft height (ft)",
+          "min": 0,
+          "max": 12000,
+          "step": 1000
+        },
+        "curves": [],
+        "points": {
+          "P": [
+            60,
+            1000
+          ],
+          "R": [
+            100,
+            6000
+          ],
+          "S": [
+            90,
+            3000
+          ],
+          "T": [
+            145,
+            10000
+          ]
+        }
+      }
+    }
+  ]
+}

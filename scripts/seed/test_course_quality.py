@@ -43,18 +43,19 @@ class CourseQuality(unittest.TestCase):
         d = LESSONS['CPL_032_001']
         self.assertEqual(d['questions'][0]['correct_answer'], '550 m')
         self.assertEqual(d['questions'][2]['correct_answer'], '632,5 m')
-        self.assertEqual(d['questions'][5]['correct_answer'], str(math.ceil(bilinear(.5,.5)*1.15))+' m')
+        self.assertEqual(d['questions'][5]['correct_answer'], f'{math.ceil(606*1.20)} m')
         self.assertIn('564,375', d['concepts'][1]['content'])
         self.assertIn('564.375', d['concepts'][1]['content_en'])
 
     def test_shared_table_does_not_impose_a_conflicting_target(self):
-        paths = list((ROOT/'web/frontend-react/public/illustrations').rglob('cpl-032-001.svg'))
+        # Two questions share this table: it shows the published distances, never the point to calculate.
+        paths = list((ROOT/'web/frontend-react/public/illustrations').rglob('cpl-032-001-table.svg'))
         self.assertEqual(len(paths), 6)
         for p in paths:
             text = ' '.join(ET.parse(p).getroot().itertext())
             self.assertNotIn('Point à calculer', text)
             self.assertNotIn('Point to calculate', text)
-            self.assertTrue('énoncé' in text or 'question' in text, str(p))
+            self.assertNotRegex(text, r'1[ ,.]?500', str(p))
 
 
 if __name__ == '__main__': unittest.main()

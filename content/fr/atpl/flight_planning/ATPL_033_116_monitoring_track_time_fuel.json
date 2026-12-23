@@ -1,0 +1,875 @@
+{
+  "metadata": {
+    "module_id": "ATPL_033_116",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "flight_planning",
+    "chapter_title": "Suivre la route, le temps et le carburant en vol",
+    "chapter_title_en": "Monitoring track, time and fuel in flight",
+    "learning_objective": "Comparer en vol la route, le temps et le carburant au plan, trouver la cause d’un écart et recalculer ce qui reste.",
+    "learning_objective_en": "Compare track, time and fuel with the plan in flight, find the cause of a deviation and recalculate what remains.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "033",
+    "teaching_order": 16,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 033",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-033-116.svg",
+      "alt": "Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.",
+      "alt_en": "Five-step loop: read, calculate, compare with the plan, find the cause, revise.",
+      "title": "La boucle du suivi en vol",
+      "title_en": "The in-flight monitoring loop",
+      "subtitle": "La même suite de gestes à chaque repère",
+      "subtitle_en": "The same sequence at each checkpoint"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_033_116_C01",
+      "title": "Pourquoi le vol s’écarte du plan",
+      "title_en": "Why the flight departs from the plan",
+      "content": "![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)\n\nLe plan repose sur des prévisions. En vol, on compare à chaque repère la **route** et le **temps** réels avec ceux du journal de navigation, puis on cherche la cause de l’écart.\n\n### Écart de route\n- **Vent** différent de la prévision : direction ou force du vent traversier.\n- **Cap** mal tenu, erreur de compas ou de déclinaison, erreur de calcul.\n- **Contrôle** : cap imposé, route directe ou déroutement.\n- **Évitement** d’un orage ou d’une zone.\n\nUn avion qui tient son cap et se retrouve à droite de sa route a reçu du vent de gauche plus fort que prévu.\n\n### Écart de temps\n- **Composante de face ou arrière** différente.\n- **Vitesse propre (TAS)** différente : réglage de croisière, niveau, ou température.\n- **Distance** réelle différente : évitement, attente, route directe.\n- **Montée** plus longue, ou décollage à une autre heure.\n- **Heure de passage** mal relevée au repère précédent.\n\n### L’effet de la température\nÀ **vitesse conventionnelle (CAS)** et altitude-pression constantes, un air plus **froid** est plus dense : la TAS **diminue**. À **Mach** constant aussi, la TAS diminue avec la température. Dans les deux cas, l’avion passe ses repères plus tard, même si le vent est exactement celui prévu.\n\n**À retenir**\n\n- Route : vent traversier, cap, contrôle, évitement.\n- Temps : vent de face ou arrière, TAS, distance.\n- Air plus froid : TAS plus faible, à CAS ou à Mach constants.",
+      "content_en": "![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)\n\nThe plan rests on forecasts. In flight, at each checkpoint, the actual **track** and **time** are compared with those in the navigation log, and then the cause of the deviation is sought.\n\n### Track deviation\n- **Wind** different from the forecast: direction or strength of the crosswind.\n- **Heading** poorly held, compass or variation error, calculation error.\n- **Control**: heading instructed, direct route or rerouting.\n- **Avoidance** of a thunderstorm or of an area.\n\nAn aeroplane that holds its heading and finds itself right of track has met a wind from the left stronger than forecast.\n\n### Time deviation\n- Different **headwind or tailwind component**.\n- Different **true airspeed (TAS)**: cruise setting, level, or temperature.\n- Different actual **distance**: avoidance, holding, direct route.\n- Longer **climb**, or take-off at another time.\n- **Passage time** wrongly noted at the previous checkpoint.\n\n### The effect of temperature\nAt constant **calibrated airspeed (CAS)** and pressure altitude, **colder** air is denser: TAS **decreases**. At constant **Mach** too, TAS decreases with temperature. In both cases, the aeroplane passes its checkpoints later, even if the wind is exactly as forecast.\n\n**Key points**\n\n- Track: crosswind, heading, control, avoidance.\n- Time: headwind or tailwind, TAS, distance.\n- Colder air: lower TAS, at constant CAS or Mach.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.01"
+    },
+    {
+      "concept_id": "ATPL_033_116_C02",
+      "title": "Mesurer la vitesse sol, prévoir les temps",
+      "title_en": "Measuring ground speed, predicting times",
+      "content": "Deux passages suffisent pour connaître la vitesse sol réelle (GS).\n\n### La vitesse sol mesurée\n**GS = distance parcourue × 60 ÷ minutes**\n\nLa distance vient de la carte, entre deux repères, ou de deux lectures d’un DME quand l’avion vole **droit vers la station ou à l’opposé** : on prend alors la **différence** des lectures.\n\nExemple : 66 NM au DME à 14 h 03, 24 NM à 14 h 15. L’avion a parcouru 42 NM en 12 min : 42 × 60 ÷ 12 = 210 kt.\n\nPiège : 12 min ne font pas 0,12 h, mais 0,20 h.\n\n### Le temps de la branche suivante\n**Minutes = distance × 60 ÷ GS**\n\n- **Même route, même niveau** : on garde la GS mesurée, pas celle du plan.\n- **La route change** : le vent n’agit plus de la même façon. On retrouve d’abord le vent, ou au moins sa composante, puis on calcule la GS sur la nouvelle route.\n\nExemple : TAS 200 kt, GS mesurée 180 kt route 360°, avec un vent dans l’axe. Le vent de face est de 20 kt. Au retour, route 180°, il devient arrière : GS 220 kt. Pour 55 NM : 55 × 60 ÷ 220 = 15 min.\n\n**À retenir**\n\n- GS mesurée = distance réelle ÷ temps réel.\n- Convertir les minutes en heures en divisant par 60.\n- La GS mesurée ne vaut que pour la même route et le même niveau.",
+      "content_en": "Two passages are enough to know the actual ground speed (GS).\n\n### Measured ground speed\n**GS = distance flown × 60 ÷ minutes**\n\nThe distance comes from the chart, between two checkpoints, or from two readings of a DME when the aeroplane flies **straight to or from the station**: then take the **difference** between the readings.\n\nExample: 66 NM on the DME at 14:03, 24 NM at 14:15. The aeroplane has flown 42 NM in 12 min: 42 × 60 ÷ 12 = 210 kt.\n\nTrap: 12 min is not 0.12 h, but 0.20 h.\n\n### The time of the next leg\n**Minutes = distance × 60 ÷ GS**\n\n- **Same track, same level**: keep the measured GS, not the planned one.\n- **The track changes**: the wind no longer acts in the same way. First find the wind, or at least its component, then calculate the GS on the new track.\n\nExample: TAS 200 kt, measured GS 180 kt on track 360°, with the wind along the track. The headwind is 20 kt. On the way back, track 180°, it becomes a tailwind: GS 220 kt. For 55 NM: 55 × 60 ÷ 220 = 15 min.\n\n**Key points**\n\n- Measured GS = actual distance ÷ actual time.\n- Convert minutes into hours by dividing by 60.\n- The measured GS is valid only for the same track and the same level.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.01.02",
+        "033.06.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.02, 033.06.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_033_116_C03",
+      "title": "Contrôler le carburant et juger les écarts",
+      "title_en": "Checking fuel and assessing deviations",
+      "content": "### Pourquoi à intervalles réguliers ?\nUn contrôle isolé dit combien il reste. Une **série** de contrôles montre la **tendance**. À chaque contrôle, on évalue le carburant utilisable restant pour :\n- comparer la consommation réelle à la consommation prévue ;\n- vérifier qu’il en reste assez pour finir le vol ;\n- prévoir la quantité à l’atterrissage à destination.\n\nUn écart vu tôt laisse des solutions : autre niveau, autre vitesse, ravitaillement en route. Vu tard, il n’en laisse presque plus.\n\nEn transport aérien commercial, on contrôle aux points fixés dans le plan de vol exploitation, ou à intervalles réguliers, **au moins une fois toutes les 60 min**.\n\n### Pourquoi noter ?\nL’heure, la quantité restante et la quantité consommée sont **enregistrées**. Sans la valeur précédente, on ne peut calculer ni débit ni tendance. Les données servent aussi à l’exploitant, pour améliorer ses prévisions.\n\n### Le test de cohérence\n**Carburant au départ = consommé (débitmètres) + restant (jauges)**\n\n- **La somme est juste, le consommé est trop élevé** : le vol consomme plus que prévu. Causes : vent de face, masse plus forte, niveau plus bas, vitesse plus grande, antigivrage, train ou volet mal rentré.\n- **La somme diminue d’un contrôle à l’autre** : du carburant disparaît sans passer par les débitmètres. Penser à une **fuite**, ou à une jauge fausse.\n- **La somme est fausse d’une quantité constante dès le départ** : penser à la quantité embarquée ou à la jauge.\n\nOn applique alors la procédure du manuel de vol. Ouvrir l’intercommunication des réservoirs avant d’avoir écarté la fuite pourrait perdre aussi le carburant de l’autre côté.\n\n**À retenir**\n\n- Comparer, vérifier que cela suffit, prévoir l’arrivée.\n- Transport commercial : au moins toutes les 60 min.\n- Noter, pour voir la tendance.\n- Consommé + restant qui baisse : fuite à suspecter.",
+      "content_en": "### Why at regular intervals?\nA single check tells how much is left. A **series** of checks shows the **trend**. At each check, the usable fuel remaining is evaluated in order to:\n- compare actual consumption with planned consumption;\n- check that enough remains to complete the flight;\n- predict the quantity on landing at destination.\n\nA deviation seen early leaves solutions: another level, another speed, an en-route refuelling stop. Seen late, it leaves almost none.\n\nIn commercial air transport, checks are made at the points fixed in the operational flight plan, or at regular intervals, **at least once every 60 min**.\n\n### Why record?\nThe time, the quantity remaining and the quantity used are **recorded**. Without the previous value, neither flow nor trend can be calculated. The data are also used by the operator, to improve its predictions.\n\n### The consistency test\n**Fuel at departure = used (flowmeters) + remaining (gauges)**\n\n- **The sum is right, the fuel used is too high**: the flight uses more than planned. Causes: headwind, higher mass, lower level, higher speed, anti-icing, gear or flap not fully retracted.\n- **The sum falls from one check to the next**: fuel is disappearing without passing through the flowmeters. Think of a **leak**, or of a faulty gauge.\n- **The sum is wrong by a constant amount from the start**: think of the quantity loaded or of the gauge.\n\nThe procedure in the flight manual is then applied. Opening the crossfeed before a leak has been ruled out could also lose the fuel from the other side.\n\n**Key points**\n\n- Compare, check it is enough, predict the arrival.\n- Commercial transport: at least every 60 min.\n- Record, to see the trend.\n- Used + remaining falling: suspect a leak.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.02.01",
+        "033.06.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.01, 033.06.01.02.02"
+    },
+    {
+      "concept_id": "ATPL_033_116_C04",
+      "title": "Calculer consommé, débit et restant",
+      "title_en": "Calculating fuel used, flow and remaining",
+      "content": "### Trois calculs à chaque repère\n- **Consommé** entre deux repères = restant au premier − restant au second.\n- **Débit** (consommation horaire) = consommé × 60 ÷ minutes.\n- **Restant prévu** au repère suivant = restant actuel − débit × minutes ÷ 60.\n\nExemple : 4 100 kg à 09 h 12, 3 380 kg à 09 h 30. Consommé : 720 kg en 18 min, soit 720 × 60 ÷ 18 = 2 400 kg/h. Repère suivant dans 20 min : 3 380 − 2 400 × 20 ÷ 60 = 2 580 kg.\n\n### Comparer au plan sans se tromper de cause\nComparer seulement les quantités ne suffit pas. On compare **le temps**, puis **le débit**.\n\n| | Prévu | Réel |\n|---|---|---|\n| Durée | 40 min | 40 min |\n| Consommé | 1 200 kg | 1 320 kg |\n| Débit | 1 800 kg/h | 1 980 kg/h |\n\nLa durée est conforme ; le débit dépasse le plan de 10 %. Il faut chercher du côté du moteur, de la masse, du niveau ou de la traînée, pas du vent.\n\nSi, au contraire, le débit est conforme et la durée plus longue, l’écart vient de la vitesse sol ou de la distance.\n\n### Écart en pourcentage\nÉcart = (réel − prévu) ÷ **prévu**. Un écart de débit de 10 % qui continue s’applique à tout le reste du vol : on multiplie le carburant d’étape restant par 1,10.\n\n**À retenir**\n\n- Débit = consommé × 60 ÷ minutes.\n- Comparer d’abord la durée, ensuite le débit.\n- Un écart de débit qui dure se projette jusqu’à l’arrivée.",
+      "content_en": "### Three calculations at each checkpoint\n- **Fuel used** between two checkpoints = remaining at the first − remaining at the second.\n- **Fuel flow** = fuel used × 60 ÷ minutes.\n- **Predicted remaining fuel** at the next checkpoint = present remaining fuel − flow × minutes ÷ 60.\n\nExample: 4,100 kg at 09:12, 3,380 kg at 09:30. Used: 720 kg in 18 min, that is 720 × 60 ÷ 18 = 2,400 kg/h. Next checkpoint in 20 min: 3,380 − 2,400 × 20 ÷ 60 = 2,580 kg.\n\n### Comparing with the plan without mistaking the cause\nComparing only the quantities is not enough. Compare **the time**, then **the flow**.\n\n| | Planned | Actual |\n|---|---|---|\n| Duration | 40 min | 40 min |\n| Used | 1,200 kg | 1,320 kg |\n| Flow | 1,800 kg/h | 1,980 kg/h |\n\nThe duration is as planned; the flow exceeds the plan by 10 %. Look at the engine, the mass, the level or the drag, not at the wind.\n\nIf, on the contrary, the flow is as planned and the duration longer, the deviation comes from ground speed or distance.\n\n### Deviation as a percentage\nDeviation = (actual − planned) ÷ **planned**. A 10 % flow deviation that continues applies to all the rest of the flight: multiply the remaining trip fuel by 1.10.\n\n**Key points**\n\n- Flow = fuel used × 60 ÷ minutes.\n- First compare the duration, then the flow.\n- A lasting flow deviation is projected to the arrival.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.02.02",
+        "033.06.01.02.03",
+        "033.06.01.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.02, 033.06.01.02.03, 033.06.01.02.04"
+    },
+    {
+      "concept_id": "ATPL_033_116_C05",
+      "title": "Autonomie et distance franchissable restantes",
+      "title_en": "Remaining endurance and range",
+      "content": "### Deux questions différentes\n- **Autonomie** restante : combien de **temps** peut-on encore voler ?\n- **Distance franchissable** restante : quelle **distance au sol** peut-on encore parcourir ?\n\n### Le bon carburant de départ\nEn exploitation, on ne compte pas la **réserve finale** : elle doit rester à bord à l’atterrissage. On retire donc d’abord cette réserve du carburant utilisable restant, puis on calcule :\n\n- autonomie avant réserve = (restant − réserve finale) ÷ débit ;\n- distance = autonomie avant réserve × **vitesse sol**.\n\n### Exemple\nRestant 1 900 kg, réserve finale 400 kg, débit 1 000 kg/h, TAS 260 kt, vent de face 20 kt.\n- Carburant disponible : 1 500 kg.\n- Autonomie avant réserve : 1,5 h, soit 1 h 30.\n- GS : 240 kt. Distance : 1,5 × 240 = 360 NM.\n\n### Trois pièges\n- **1,25 h n’est pas 1 h 25**, mais 1 h 15 : on multiplie la partie décimale par 60.\n- Le vent change la **distance**, pas l’**autonomie** : à débit constant, l’avion vole aussi longtemps.\n- La distance se calcule avec la GS, jamais avec la TAS.\n\n**À retenir**\n\n- Retirer la réserve finale avant de diviser.\n- Autonomie : diviser par le débit.\n- Distance : multiplier par la vitesse sol.",
+      "content_en": "### Two different questions\n- Remaining **endurance**: how much **time** can still be flown?\n- Remaining **range**: what **distance over the ground** can still be covered?\n\n### The right starting fuel\nIn operations, the **final reserve** is not counted: it must still be on board at landing. So first remove this reserve from the usable fuel remaining, then calculate:\n\n- endurance before reserve = (remaining − final reserve) ÷ flow;\n- range = endurance before reserve × **ground speed**.\n\n### Example\nRemaining 1,900 kg, final reserve 400 kg, flow 1,000 kg/h, TAS 260 kt, headwind 20 kt.\n- Fuel available: 1,500 kg.\n- Endurance before reserve: 1.5 h, that is 1 h 30.\n- GS: 240 kt. Range: 1.5 × 240 = 360 NM.\n\n### Three traps\n- **1.25 h is not 1 h 25**, but 1 h 15: multiply the decimal part by 60.\n- Wind changes **range**, not **endurance**: at constant flow, the aeroplane flies for just as long.\n- Range is calculated with GS, never with TAS.\n\n**Key points**\n\n- Remove the final reserve before dividing.\n- Endurance: divide by the flow.\n- Range: multiply by ground speed.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.05"
+    },
+    {
+      "concept_id": "ATPL_033_116_C06",
+      "title": "Réviser la consommation après un changement",
+      "title_en": "Revising consumption after a change",
+      "content": "Tout changement agit par deux voies : le **temps** restant et le **débit**. On revoit les deux, puis on multiplie.\n\n**Carburant révisé = (distance restante ÷ nouvelle GS) × nouveau débit**\n\n### Effet de chaque changement (avion à réaction en croisière)\n\n| Changement | Temps | Débit |\n|---|---|---|\n| Vent de face plus fort | augmente | inchangé |\n| Niveau plus bas, même Mach | dépend de la TAS et du vent | augmente |\n| Air plus chaud, même Mach | diminue (TAS plus forte) | augmente |\n| Distance plus longue | augmente | inchangé |\n| Mach ou CAS plus élevés | diminue | augmente nettement |\n\nÀ Mach et niveau constants, les deux effets d’un air plus chaud se compensent à peu près : la consommation par mille **dans l’air** change peu.\n\nÀ **CAS** constante, monter augmente la TAS ; descendre la réduit.\n\n### Exemple\nIl reste 300 NM. Plan : GS 400 kt, 2 000 kg/h, soit 0,75 h et 1 500 kg. Le contrôle impose un niveau plus bas : GS 375 kt, 2 300 kg/h.\n- Nouveau temps : 300 ÷ 375 = 0,8 h.\n- Nouveau carburant : 0,8 × 2 300 = 1 840 kg.\n- Supplément : 340 kg.\n\nGarder l’ancien temps, ou l’ancien débit, sous-estime le résultat. On compare ensuite le restant prévu à l’arrivée avec le dégagement et la réserve finale.\n\n**À retenir**\n\n- Réviser le temps **et** le débit.\n- Vent et distance : le temps change, pas le débit.\n- Niveau, température, Mach et CAS : le débit change aussi.",
+      "content_en": "Any change acts in two ways: remaining **time** and fuel **flow**. Review both, then multiply.\n\n**Revised fuel = (remaining distance ÷ new GS) × new flow**\n\n### Effect of each change (jet aeroplane in cruise)\n\n| Change | Time | Flow |\n|---|---|---|\n| Stronger headwind | increases | unchanged |\n| Lower level, same Mach | depends on TAS and wind | increases |\n| Warmer air, same Mach | decreases (higher TAS) | increases |\n| Longer distance | increases | unchanged |\n| Higher Mach or CAS | decreases | increases markedly |\n\nAt constant Mach and level, the two effects of warmer air roughly cancel out: consumption per **air** mile changes little.\n\nAt constant **CAS**, climbing increases TAS; descending reduces it.\n\n### Example\n300 NM remain. Plan: GS 400 kt, 2,000 kg/h, that is 0.75 h and 1,500 kg. Control instructs a lower level: GS 375 kt, 2,300 kg/h.\n- New time: 300 ÷ 375 = 0.8 h.\n- New fuel: 0.8 × 2,300 = 1,840 kg.\n- Increase: 340 kg.\n\nKeeping the old time, or the old flow, underestimates the result. Then compare the predicted fuel on arrival with the alternate fuel and the final reserve.\n\n**Key points**\n\n- Revise the time **and** the flow.\n- Wind and distance: the time changes, not the flow.\n- Level, temperature, Mach and CAS: the flow changes too.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "033.06.01.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_033_116_C01",
+      "concept_title": "Pourquoi le vol s’écarte du plan",
+      "level": 1,
+      "question": "Un pilote tient exactement le cap calculé et constate que l’avion se trouve à droite de la route prévue. Quelle est la cause la plus probable ?",
+      "question_en": "A pilot holds exactly the calculated heading and finds that the aeroplane is right of the planned track. What is the most likely cause?",
+      "options": [
+        "Un vent arrière plus fort que prévu",
+        "Un vent de face plus fort que prévu",
+        "Un vent de gauche plus fort que prévu",
+        "Un vent de droite plus fort que prévu"
+      ],
+      "options_en": [
+        "A tailwind stronger than forecast",
+        "A headwind stronger than forecast",
+        "A wind from the left stronger than forecast",
+        "A wind from the right stronger than forecast"
+      ],
+      "correct_answer": "Un vent de gauche plus fort que prévu",
+      "explanation": "Le cap du plan contient déjà une correction pour le vent prévu. Si l’avion dérive quand même vers la droite, c’est que le vent venant de la gauche pousse plus que prévu. Un vent de droite plus fort l’enverrait à gauche de la route. Un vent dans l’axe, de face ou arrière, change l’heure de passage et non la position de côté.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "The planned heading already contains a correction for the forecast wind. If the aeroplane still drifts to the right, the wind from the left is pushing more than expected. A stronger wind from the right would send it left of track. A wind along the track, head or tail, changes the passage time and not the sideways position.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C01",
+      "concept_title": "Pourquoi le vol s’écarte du plan",
+      "level": 2,
+      "question": "Le vent est conforme à la prévision, mais l’air est plus froid que prévu. L’équipage garde la CAS et le niveau du plan. Quel est l’effet sur la vitesse propre (TAS) et sur les heures de passage ?",
+      "question_en": "The wind is as forecast, but the air is colder than forecast. The crew keeps the planned CAS and level. What is the effect on true airspeed (TAS) and on passage times?",
+      "options": [
+        "La TAS diminue, les passages sont plus tardifs",
+        "La TAS augmente, les passages sont plus tardifs",
+        "La TAS diminue, les passages sont plus précoces",
+        "La TAS augmente, les passages sont plus précoces"
+      ],
+      "options_en": [
+        "TAS decreases, the passages are later",
+        "TAS increases, the passages are later",
+        "TAS decreases, the passages are earlier",
+        "TAS increases, the passages are earlier"
+      ],
+      "correct_answer": "La TAS diminue, les passages sont plus tardifs",
+      "explanation": "À même pression, un air plus froid est plus dense : il faut une vitesse propre plus faible pour produire la même CAS. La vitesse sol baisse d’autant, donc l’avion arrive plus tard à chaque repère. Une TAS plus grande correspondrait à un air plus chaud que prévu, et les passages seraient alors en avance.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "At the same pressure, colder air is denser: a lower true airspeed is enough to produce the same CAS. Ground speed falls by the same amount, so the aeroplane reaches each checkpoint later. A higher TAS would correspond to air warmer than forecast, and the passages would then be early.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C02",
+      "concept_title": "Mesurer la vitesse sol, prévoir les temps",
+      "level": 1,
+      "question": "Un avion vole droit vers une station DME. Il lit 90 NM à 10 h 14, puis 39 NM à 10 h 31. Quelle est sa vitesse sol ?",
+      "question_en": "An aeroplane flies straight towards a DME station. It reads 90 NM at 10:14, then 39 NM at 10:31. What is its ground speed?",
+      "options": [
+        "180 kt",
+        "138 kt",
+        "300 kt",
+        "318 kt"
+      ],
+      "options_en": [
+        "180 kt",
+        "138 kt",
+        "300 kt",
+        "318 kt"
+      ],
+      "correct_answer": "180 kt",
+      "explanation": "La distance parcourue est la différence des lectures : 90 − 39 = 51 NM, en 17 min. 51 × 60 ÷ 17 = 180 kt. Prendre la seconde lecture, 39 NM, donne 138 kt. Écrire 17 min comme 0,17 h donne 300 kt. Prendre la première lecture, 90 NM, donne 318 kt.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "The distance flown is the difference between the readings: 90 − 39 = 51 NM, in 17 min. 51 × 60 ÷ 17 = 180 kt. Taking the second reading, 39 NM, gives 138 kt. Writing 17 min as 0.17 h gives 300 kt. Taking the first reading, 90 NM, gives 318 kt.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(90-39)*60/17",
+        "value": 180,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C02",
+      "concept_title": "Mesurer la vitesse sol, prévoir les temps",
+      "level": 2,
+      "question": "Se reporter à la carte en annexe. L’avion passe ALBIX à 10 h 10 et KERUM à 10 h 25. Le plan prévoyait 210 kt de vitesse sol. Vent, niveau et TAS ne changent pas. Quel temps prévoir de KERUM à SOLDA ?\n\n![Annexe : carte en route entre ALBIX et SOLDA](/illustrations/quiz-pro-033-116-f1.svg)",
+      "question_en": "Refer to the chart in the appendix. The aeroplane passes ALBIX at 10:10 and KERUM at 10:25. The plan assumed a ground speed of 210 kt. Wind, level and TAS do not change. What time should be expected from KERUM to SOLDA?\n\n![Appendix: en-route chart between ALBIX and SOLDA](/illustrations/en/quiz-pro-033-116-f1.svg)",
+      "options": [
+        "21 min",
+        "15 min",
+        "24 min",
+        "36 min"
+      ],
+      "options_en": [
+        "21 min",
+        "15 min",
+        "24 min",
+        "36 min"
+      ],
+      "correct_answer": "21 min",
+      "explanation": "D’ALBIX à KERUM : 60 NM en 15 min, soit 240 kt. La route reste la même : 84 × 60 ÷ 240 = 21 min. Recopier la durée de la première branche donne 15 min. Garder la vitesse du plan, 210 kt, donne 24 min. 36 min est la durée totale depuis ALBIX.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "From ALBIX to KERUM: 60 NM in 15 min, that is 240 kt. The track stays the same: 84 × 60 ÷ 240 = 21 min. Copying the time of the first leg gives 15 min. Keeping the planned speed, 210 kt, gives 24 min. 36 min is the total time from ALBIX.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.01.02",
+        "033.06.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.02, 033.06.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "84*60/(60*60/15)",
+        "value": 21,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C02",
+      "concept_title": "Mesurer la vitesse sol, prévoir les temps",
+      "level": 2,
+      "question": "Route 090°, TAS 240 kt, l’équipage mesure une vitesse sol de 210 kt. Le vent souffle dans l’axe. La branche suivante, de 108 NM, se fait route 270° au même niveau. Quel temps prévoir ?",
+      "question_en": "On track 090°, TAS 240 kt, the crew measures a ground speed of 210 kt. The wind is along the track. The next leg, 108 NM, is flown on track 270° at the same level. What time should be expected?",
+      "options": [
+        "36 min",
+        "27 min",
+        "24 min",
+        "31 min"
+      ],
+      "options_en": [
+        "36 min",
+        "27 min",
+        "24 min",
+        "31 min"
+      ],
+      "correct_answer": "24 min",
+      "explanation": "Le vent de face vaut 240 − 210 = 30 kt. Au demi-tour, il devient arrière : 240 + 30 = 270 kt, soit 108 × 60 ÷ 270 = 24 min. Oublier le vent (240 kt) donne 27 min. Garder la vitesse mesurée (210 kt) donne 31 min. Retrancher le vent deux fois (180 kt) donne 36 min.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "The headwind is 240 − 210 = 30 kt. After the turn-back it becomes a tailwind: 240 + 30 = 270 kt, that is 108 × 60 ÷ 270 = 24 min. Forgetting the wind (240 kt) gives 27 min. Keeping the measured speed (210 kt) gives 31 min. Subtracting the wind twice (180 kt) gives 36 min.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "108*60/(240+(240-210))",
+        "value": 24,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C03",
+      "concept_title": "Contrôler le carburant et juger les écarts",
+      "level": 1,
+      "question": "En transport aérien commercial, si les contrôles de carburant en vol se font à intervalles réguliers, quel est l’intervalle maximal ?",
+      "question_en": "In commercial air transport, if in-flight fuel checks are made at regular intervals, what is the maximum interval?",
+      "options": [
+        "30 min",
+        "60 min",
+        "90 min",
+        "120 min"
+      ],
+      "options_en": [
+        "30 min",
+        "60 min",
+        "90 min",
+        "120 min"
+      ],
+      "correct_answer": "60 min",
+      "explanation": "Le moyen de conformité européen demande au moins un contrôle toutes les 60 min, ou des contrôles aux points fixés dans le plan de vol exploitation. Un intervalle de 90 ou 120 min laisserait une fuite ou une surconsommation passer trop longtemps inaperçue. 30 min est la durée de la réserve finale d’un avion à turbines, sans rapport avec le rythme des contrôles.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "The European means of compliance asks for at least one check every 60 min, or checks at the points fixed in the operational flight plan. An interval of 90 or 120 min would leave a leak or an overburn unnoticed for too long. 30 min is the duration of the final reserve of a turbine aeroplane, unrelated to the rhythm of the checks.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.OP.MPA.185(a)"
+    },
+    {
+      "concept_id": "ATPL_033_116_C03",
+      "concept_title": "Contrôler le carburant et juger les écarts",
+      "level": 1,
+      "question": "Pourquoi faut-il noter l’heure et le carburant restant à chaque contrôle, et non seulement les lire ?",
+      "question_en": "Why must the time and the fuel remaining be recorded at each check, and not just read?",
+      "options": [
+        "Pour corriger l’erreur propre à chaque jauge",
+        "Pour calculer le débit réel et voir la tendance",
+        "Pour pouvoir réduire la réserve finale en vol",
+        "Pour remplacer le contrôle avant le départ"
+      ],
+      "options_en": [
+        "To correct the error specific to each gauge",
+        "To calculate the actual flow and see the trend",
+        "To be able to reduce the final reserve in flight",
+        "To replace the check before departure"
+      ],
+      "correct_answer": "Pour calculer le débit réel et voir la tendance",
+      "explanation": "Un débit se calcule entre deux relevés datés : sans le précédent, on ne voit ni surconsommation ni fuite. Noter une valeur ne corrige pas une jauge fausse. La réserve finale ne se réduit pas parce que le suivi est bon. Le contrôle avant le départ reste nécessaire : il donne la valeur de référence.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "A flow is calculated between two timed readings: without the previous one, neither an overburn nor a leak can be seen. Recording a value does not correct a faulty gauge. The final reserve is not reduced because monitoring is good. The check before departure remains necessary: it gives the reference value.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C03",
+      "concept_title": "Contrôler le carburant et juger les écarts",
+      "level": 3,
+      "question": "Les relevés du tableau sont faits en vol. Le consommé vient des débitmètres, le restant des jauges. Que faut-il suspecter en premier ?\n\n| Contrôle | Consommé prévu | Consommé réel | Restant |\n|---|---|---|---|\n| Départ | 0 kg | 0 kg | 6 400 kg |\n| Repère 1 | 1 090 kg | 1 100 kg | 5 300 kg |\n| Repère 2 | 2 080 kg | 2 100 kg | 3 700 kg |",
+      "question_en": "The readings in the table are taken in flight. Fuel used comes from the flowmeters, fuel remaining from the gauges. What should be suspected first?\n\n| Check | Planned used | Actual used | Remaining |\n|---|---|---|---|\n| Departure | 0 kg | 0 kg | 6,400 kg |\n| Checkpoint 1 | 1,090 kg | 1,100 kg | 5,300 kg |\n| Checkpoint 2 | 2,080 kg | 2,100 kg | 3,700 kg |",
+      "options": [
+        "Un vent de face plus fort que prévu",
+        "Un réglage de croisière trop élevé",
+        "Une fuite entre les deux repères",
+        "Une erreur sur la quantité au départ"
+      ],
+      "options_en": [
+        "A headwind stronger than forecast",
+        "A cruise setting that is too high",
+        "A leak between the two checkpoints",
+        "An error in the quantity at departure"
+      ],
+      "correct_answer": "Une fuite entre les deux repères",
+      "explanation": "Au repère 1, 1 100 + 5 300 = 6 400 kg : le compte est juste, donc la quantité au départ aussi. Au repère 2, 2 100 + 3 700 = 5 800 kg : 600 kg ont disparu sans passer par les débitmètres. Un vent de face ou un réglage trop élevé augmenterait le consommé, qui est ici presque égal au plan.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "At checkpoint 1, 1,100 + 5,300 = 6,400 kg: the account is right, and so was the quantity at departure. At checkpoint 2, 2,100 + 3,700 = 5,800 kg: 600 kg have disappeared without passing through the flowmeters. A headwind or too high a setting would increase the fuel used, which here is almost equal to the plan.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C04",
+      "concept_title": "Calculer consommé, débit et restant",
+      "level": 1,
+      "question": "Il reste 5 340 kg au repère P à 10 h 00 et 4 300 kg au repère Q à 10 h 24. Quelle est la consommation horaire ?",
+      "question_en": "5,340 kg remain at checkpoint P at 10:00 and 4,300 kg at checkpoint Q at 10:24. What is the fuel flow?",
+      "options": [
+        "416 kg/h",
+        "2 496 kg/h",
+        "2 080 kg/h",
+        "2 600 kg/h"
+      ],
+      "options_en": [
+        "416 kg/h",
+        "2,496 kg/h",
+        "2,080 kg/h",
+        "2,600 kg/h"
+      ],
+      "correct_answer": "2 600 kg/h",
+      "explanation": "Consommé : 5 340 − 4 300 = 1 040 kg en 24 min, soit 1 040 × 60 ÷ 24 = 2 600 kg/h. Inverser le rapport (1 040 × 24 ÷ 60) donne 416. Compter une demi-heure au lieu de 24 min donne 2 080. Multiplier 1 040 par 2,4 donne 2 496 : c’est confondre les minutes avec un coefficient.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Used: 5,340 − 4,300 = 1,040 kg in 24 min, that is 1,040 × 60 ÷ 24 = 2,600 kg/h. Reversing the ratio (1,040 × 24 ÷ 60) gives 416. Counting half an hour instead of 24 min gives 2,080. Multiplying 1,040 by 2.4 gives 2,496: this confuses the minutes with a coefficient.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(5340-4300)*60/24",
+        "value": 2600,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C04",
+      "concept_title": "Calculer consommé, débit et restant",
+      "level": 2,
+      "question": "Au repère R, il reste 3 150 kg et la consommation est de 1 800 kg/h. Le repère S est à 25 min. Combien restera-t-il à S ?",
+      "question_en": "At checkpoint R, 3,150 kg remain and the fuel flow is 1,800 kg/h. Checkpoint S is 25 min away. How much will remain at S?",
+      "options": [
+        "2 250 kg",
+        "2 700 kg",
+        "750 kg",
+        "2 400 kg"
+      ],
+      "options_en": [
+        "2,250 kg",
+        "2,700 kg",
+        "750 kg",
+        "2,400 kg"
+      ],
+      "correct_answer": "2 400 kg",
+      "explanation": "Consommé en 25 min : 1 800 × 25 ÷ 60 = 750 kg. Restant : 3 150 − 750 = 2 400 kg. 750 kg est le carburant brûlé, pas le restant. Arrondir la durée à une demi-heure donne 2 250 kg. Écrire 25 min comme 0,25 h donne 450 kg brûlés et 2 700 kg restants.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Used in 25 min: 1,800 × 25 ÷ 60 = 750 kg. Remaining: 3,150 − 750 = 2,400 kg. 750 kg is the fuel burnt, not the fuel remaining. Rounding the time to half an hour gives 2,250 kg. Writing 25 min as 0.25 h gives 450 kg burnt and 2,700 kg remaining.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3150-1800*25/60",
+        "value": 2400,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C04",
+      "concept_title": "Calculer consommé, débit et restant",
+      "level": 3,
+      "question": "À un repère, l’équipage compare le plan et la réalité. Que montre le tableau ?\n\n| | Prévu | Réel |\n|---|---|---|\n| Durée depuis le départ | 60 min | 65 min |\n| Carburant consommé | 1 800 kg | 1 950 kg |",
+      "question_en": "At a checkpoint, the crew compares the plan with reality. What does the table show?\n\n| | Planned | Actual |\n|---|---|---|\n| Time since departure | 60 min | 65 min |\n| Fuel used | 1,800 kg | 1,950 kg |",
+      "options": [
+        "Débit plus fort et durée plus longue à la fois",
+        "Débit inférieur au plan : la durée masque l’écart",
+        "Débit trop fort : l’écart vient des moteurs",
+        "Débit conforme : l’écart vient de la durée"
+      ],
+      "options_en": [
+        "Higher flow and longer time together",
+        "Flow below plan: the time hides the deviation",
+        "Flow too high: the deviation comes from the engines",
+        "Flow as planned: the deviation comes from the time"
+      ],
+      "correct_answer": "Débit conforme : l’écart vient de la durée",
+      "explanation": "Débit prévu : 1 800 kg/h. Débit réel : 1 950 × 60 ÷ 65 = 1 800 kg/h. Les moteurs consomment donc comme prévu ; les 150 kg de plus viennent des 5 min supplémentaires, à cause du vent ou d’une distance plus longue. Conclure à un débit trop fort, c’est comparer les quantités sans tenir compte des durées.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Planned flow: 1,800 kg/h. Actual flow: 1,950 × 60 ÷ 65 = 1,800 kg/h. The engines therefore burn as planned; the extra 150 kg come from the additional 5 min, due to wind or a longer distance. Concluding that the flow is too high means comparing quantities without taking the times into account.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.02",
+        "033.06.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.02, 033.06.01.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C05",
+      "concept_title": "Autonomie et distance franchissable restantes",
+      "level": 2,
+      "question": "Il reste 1 650 kg de carburant utilisable, dont 450 kg de réserve finale. La consommation est de 800 kg/h. Combien de temps l’avion peut-il voler avant d’entamer la réserve finale ?",
+      "question_en": "1,650 kg of usable fuel remain, including 450 kg of final reserve. The fuel flow is 800 kg/h. How long can the aeroplane fly before using the final reserve?",
+      "options": [
+        "0 h 34",
+        "2 h 37",
+        "1 h 30",
+        "2 h 04"
+      ],
+      "options_en": [
+        "0 h 34",
+        "2 h 37",
+        "1 h 30",
+        "2 h 04"
+      ],
+      "correct_answer": "1 h 30",
+      "explanation": "Carburant disponible : 1 650 − 450 = 1 200 kg ; 1 200 ÷ 800 = 1,5 h, soit 1 h 30. 0 h 34 est la durée de la réserve finale seule. 2 h 04 compte tout le carburant, réserve comprise. Ajouter la réserve au lieu de la retirer donne 2 h 37.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Fuel available: 1,650 − 450 = 1,200 kg; 1,200 ÷ 800 = 1.5 h, that is 1 h 30. 0 h 34 is the duration of the final reserve alone. 2 h 04 counts all the fuel, reserve included. Adding the reserve instead of removing it gives 2 h 37.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_033_116_C05",
+      "concept_title": "Autonomie et distance franchissable restantes",
+      "level": 3,
+      "question": "Il reste 2 600 kg de carburant utilisable, dont 500 kg de réserve finale. Consommation 1 200 kg/h, TAS 280 kt, vent de face 40 kt. Quelle distance l’avion peut-il encore parcourir sans entamer la réserve finale ?",
+      "question_en": "2,600 kg of usable fuel remain, including 500 kg of final reserve. Fuel flow 1,200 kg/h, TAS 280 kt, headwind 40 kt. What distance can the aeroplane still cover without using the final reserve?",
+      "options": [
+        "420 NM",
+        "520 NM",
+        "490 NM",
+        "607 NM"
+      ],
+      "options_en": [
+        "420 NM",
+        "520 NM",
+        "490 NM",
+        "607 NM"
+      ],
+      "correct_answer": "420 NM",
+      "explanation": "Carburant disponible : 2 100 kg, soit 2 100 ÷ 1 200 = 1,75 h. Vitesse sol : 280 − 40 = 240 kt. Distance : 1,75 × 240 = 420 NM. Prendre la TAS au lieu de la vitesse sol donne 490 NM. Compter la réserve finale donne 520 NM. Commettre les deux erreurs donne 607 NM.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Fuel available: 2,100 kg, that is 2,100 ÷ 1,200 = 1.75 h. Ground speed: 280 − 40 = 240 kt. Distance: 1.75 × 240 = 420 NM. Taking TAS instead of ground speed gives 490 NM. Counting the final reserve gives 520 NM. Making both errors gives 607 NM.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(2600-500)/1200*(280-40)",
+        "value": 420,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C06",
+      "concept_title": "Réviser la consommation après un changement",
+      "level": 2,
+      "question": "Il reste 360 NM. Le plan prévoit 450 kt de vitesse sol et 2 400 kg/h. Le contrôle impose un niveau plus bas : 432 kt et 2 760 kg/h. Quel est le supplément de carburant jusqu’à l’arrivée ?",
+      "question_en": "360 NM remain. The plan assumes a ground speed of 450 kt and 2,400 kg/h. Control instructs a lower level: 432 kt and 2,760 kg/h. What is the additional fuel to the arrival?",
+      "options": [
+        "80 kg",
+        "380 kg",
+        "288 kg",
+        "360 kg"
+      ],
+      "options_en": [
+        "80 kg",
+        "380 kg",
+        "288 kg",
+        "360 kg"
+      ],
+      "correct_answer": "380 kg",
+      "explanation": "Prévu : 360 ÷ 450 = 0,8 h, soit 1 920 kg. Révisé : 360 ÷ 432 = 0,833 h, soit 2 300 kg. Supplément : 380 kg. Garder l’ancien débit donne 80 kg. Garder l’ancien temps donne 288 kg. 360 kg est la différence des débits sur une heure entière, et non sur le temps restant.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "Planned: 360 ÷ 450 = 0.8 h, that is 1,920 kg. Revised: 360 ÷ 432 = 0.833 h, that is 2,300 kg. Increase: 380 kg. Keeping the old flow gives 80 kg. Keeping the old time gives 288 kg. 360 kg is the difference in flow over a full hour, not over the remaining time.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "360/432*2760-360/450*2400",
+        "value": 380,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_033_116_C06",
+      "concept_title": "Réviser la consommation après un changement",
+      "level": 2,
+      "question": "Un avion à réaction garde le Mach et le niveau du plan, mais l’air est 10 °C plus chaud que prévu. Que deviennent la vitesse propre (TAS) et la consommation horaire ?",
+      "question_en": "A jet aeroplane keeps the planned Mach number and level, but the air is 10 °C warmer than forecast. What happens to true airspeed (TAS) and fuel flow?",
+      "options": [
+        "La TAS augmente, la consommation horaire diminue",
+        "Elles augmentent toutes les deux",
+        "Elles diminuent toutes les deux",
+        "La TAS diminue, la consommation horaire augmente"
+      ],
+      "options_en": [
+        "TAS increases, fuel flow decreases",
+        "Both increase",
+        "Both decrease",
+        "TAS decreases, fuel flow increases"
+      ],
+      "correct_answer": "Elles augmentent toutes les deux",
+      "explanation": "La vitesse du son croît avec la température : au même Mach, la TAS est plus grande. À pression et Mach égaux, la traînée ne change pas ; fournir cette même poussée dans un air plus chaud demande plus de carburant par heure. L’avion arrive plus tôt mais brûle davantage par heure : la consommation par mille dans l’air change peu.\n\n![Boucle en cinq étapes : relever, calculer, comparer au plan, chercher la cause, réviser.](/illustrations/pro-033-116.svg)",
+      "explanation_en": "The speed of sound rises with temperature: at the same Mach number, TAS is higher. At equal pressure and Mach, drag does not change; providing this same thrust in warmer air requires more fuel per hour. The aeroplane arrives earlier but burns more per hour: consumption per air mile changes little.\n\n![Five-step loop: read, calculate, compare with the plan, find the cause, revise.](/illustrations/en/pro-033-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:033",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "033.06.01.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 033.06.01.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-033-116-f1.svg",
+      "alt": "Annexe : carte en route entre ALBIX et SOLDA",
+      "alt_en": "Appendix: en-route chart between ALBIX and SOLDA",
+      "kind": "enroute",
+      "params": {
+        "points": [
+          {
+            "id": "ALBIX",
+            "type": "vordme",
+            "x": 9,
+            "y": 44,
+            "freq": "114.30",
+            "ident": "ABX"
+          },
+          {
+            "id": "KERUM",
+            "type": "wpt_compulsory",
+            "x": 43,
+            "y": 44
+          },
+          {
+            "id": "SOLDA",
+            "type": "vordme",
+            "x": 91,
+            "y": 44,
+            "freq": "117.10",
+            "ident": "SLD"
+          },
+          {
+            "id": "VELMA",
+            "type": "vor",
+            "x": 68,
+            "y": 14,
+            "freq": "112.80",
+            "ident": "VLM"
+          }
+        ],
+        "airways": [
+          {
+            "name": "T 31",
+            "from": "ALBIX",
+            "to": "KERUM",
+            "track": 90,
+            "dist": 60,
+            "min": "FL 100",
+            "max": "FL 245",
+            "oneway": true
+          },
+          {
+            "name": "T 31",
+            "from": "KERUM",
+            "to": "SOLDA",
+            "track": 90,
+            "dist": 84,
+            "min": "FL 100",
+            "max": "FL 245",
+            "oneway": true
+          },
+          {
+            "name": "T 36",
+            "from": "KERUM",
+            "to": "VELMA",
+            "track": 40,
+            "dist": 69,
+            "min": "FL 100",
+            "max": "FL 245",
+            "oneway": true
+          }
+        ]
+      }
+    }
+  ]
+}

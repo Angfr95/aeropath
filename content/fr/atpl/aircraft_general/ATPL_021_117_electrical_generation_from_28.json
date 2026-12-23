@@ -1,0 +1,857 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_117",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Génération électrique : du 28 V continu au 400 Hz",
+    "chapter_title_en": "Electrical generation: from 28 V DC to 400 Hz",
+    "learning_objective": "Expliquer comment une génératrice ou un alternateur produit et règle sa tension et sa fréquence, et choisir l’organe de conversion adapté.",
+    "learning_objective_en": "Explain how a generator or an alternator produces and controls its voltage and frequency, and choose the right conversion unit.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 17,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-117.svg",
+      "alt": "Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre",
+      "alt_en": "Simplified cutaway of a brushless AC generator: three stages in line on a shaft",
+      "title": "Un alternateur sans balais",
+      "title_en": "A brushless AC generator",
+      "subtitle": "Trois étages sur un seul arbre",
+      "subtitle_en": "Three stages on one shaft"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_117_C01",
+      "title": "Produire du courant continu",
+      "title_en": "Producing direct current",
+      "content": "![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)\n\nUn voyant d’alternateur s’allume en croisière : l’avion vit désormais sur sa batterie. Pour comprendre la panne, il faut savoir comment la machine fabrique ses 28 V et ce qui les règle.\n\n### Le principe commun\nUn conducteur qui voit **varier** un champ magnétique devient le siège d’une tension : c’est l’induction. On fait donc tourner l’un devant l’autre une **source de champ**, l’inducteur, et des **bobines**, l’induit. Dans les bobines naît toujours une tension alternative. Les deux machines à sortie continue diffèrent par la façon de la redresser.\n\n| | Génératrice (DC generator) | Alternateur à sortie continue (DC alternator) |\n|---|---|---|\n| **Champ** | fixe, dans le stator | tournant, dans le rotor |\n| **Bobines induites** | tournantes | fixes, dans le stator |\n| **Redressement** | mécanique : **collecteur** et balais | électronique : **diodes** intégrées |\n| **Courant dans les balais** | tout le courant produit | le petit courant d’excitation |\n| **À bas régime** | débite peu | débite déjà bien |\n\nL’alternateur est aussi plus léger, et ses balais s’usent moins. C’est lui qui équipe la plupart des avions légers.\n\n### Régler la tension\nLa tension produite dépend de trois choses : la **vitesse** de rotation, la **force du champ** et la **charge**. Le régime du moteur change sans cesse, la charge aussi. Sans réglage, la tension suivrait : trop basse, la batterie se viderait ; trop haute, elle surchargerait la batterie et détruirait les équipements.\n\nLe **régulateur de tension** (voltage regulator) agit sur le seul élément facile à commander : le **courant d’excitation** (field current), qui crée le champ.\n- La tension monte : il **diminue** l’excitation.\n- La tension baisse : il **augmente** l’excitation.\n\nSi le régulateur se bloque, la tension peut s’emballer. Une protection de **surtension** coupe alors l’excitation. La CS-23 (amendement 4, 23.1351) en demandait une sur chaque alternateur.\n\n### Empêcher le courant inverse\nUn courant va du potentiel le plus haut vers le plus bas. Moteur au ralenti ou arrêté, la machine donne moins que la batterie : le courant voudrait revenir de la barre **vers la machine**. La batterie se viderait, et une génératrice se mettrait à tourner en moteur ou brûlerait.\n- **Génératrice** : un **relais à courant inverse** ouvre le circuit.\n- **Alternateur** : ses **diodes** ne laissent passer le courant que dans un sens. Elles suffisent, tant qu’aucune n’est percée. Elles protègent les bobines fixes, pas l’excitation : moteur arrêté, un interrupteur d’alternateur (ALT) laissé sur marche peut vider lentement la batterie.\n\n### Le démarreur-génératrice\nUn **démarreur-génératrice** (starter generator) est une machine continue unique, reliée au moteur par un seul entraînement. Beaucoup de petits turbopropulseurs et réacteurs en ont un.\n1. Au démarrage, on lui **fournit** du courant : elle fonctionne en moteur et lance la turbine.\n2. Quand la turbine tourne seule et la dépasse, la commande la fait passer en **génératrice** : elle fournit du courant au réseau.\n\nLe but est le gain de masse et de place : une machine au lieu de deux.\n\n**À retenir**\n\n- Bobines : toujours de l’alternatif. Collecteur ou diodes : du continu.\n- Tension réglée par le courant d’excitation.\n- Courant inverse : relais pour une génératrice, diodes pour un alternateur.",
+      "content_en": "![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)\n\nAn alternator light comes on in the cruise: from now on the aeroplane lives on its battery. To understand the failure, you need to know how the machine makes its 28 V and what controls them.\n\n### The common principle\nA conductor that sees a **changing** magnetic field has a voltage induced in it: this is induction. So a **source of field** and a set of **coils**, the armature, are turned one in front of the other. The voltage that appears in the coils is always alternating. The two machines with a DC output differ in the way they rectify it.\n\n| | DC generator | DC alternator |\n|---|---|---|\n| **Field** | fixed, in the stator | rotating, in the rotor |\n| **Output coils** | rotating | fixed, in the stator |\n| **Rectification** | mechanical: **commutator** and brushes | electronic: built-in **diodes** |\n| **Current in the brushes** | all the current produced | the small field current |\n| **At low rpm** | little output | already a good output |\n\nThe alternator is also lighter, and its brushes wear less. It is the machine fitted to most light aeroplanes.\n\n### Controlling the voltage\nThe voltage produced depends on three things: the **speed** of rotation, the **strength of the field** and the **load**. Engine rpm changes all the time, and so does the load. Without control the voltage would follow: too low, the battery would run down; too high, it would overcharge the battery and destroy equipment.\n\nThe **voltage regulator** acts on the only element that is easy to control: the **field current**, which creates the field.\n- Voltage rises: it **reduces** the field current.\n- Voltage falls: it **increases** the field current.\n\nIf the regulator sticks, the voltage can run away. An **overvoltage** protection then cuts the field current. CS-23 (amendment 4, 23.1351) required one on each alternator.\n\n### Preventing reverse current\nA current flows from the higher potential to the lower. With the engine idling or stopped, the machine gives less than the battery: the current would flow back from the busbar **to the machine**. The battery would run down, and a generator would start to turn as a motor or burn out.\n- **Generator**: a **reverse current relay** opens the circuit.\n- **Alternator**: its **diodes** let current through in one direction only. They are enough, as long as none has failed short-circuit. They protect the fixed coils, not the field: with the engine stopped, an alternator (ALT) switch left on can slowly drain the battery.\n\n### The starter generator\nA **starter generator** is a single DC machine connected to the engine by a single drive. Many small turboprops and jets have one.\n1. During the start it is **supplied** with current: it works as a motor and spins the turbine.\n2. When the turbine runs on its own and overtakes it, the control changes it over to a **generator**: it supplies current to the network.\n\nThe aim is to save weight and space: one machine instead of two.\n\n**Remember**\n\n- Coils: always AC. Commutator or diodes: DC.\n- Voltage is controlled by the field current.\n- Reverse current: a relay for a generator, diodes for an alternator.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.03.01.01",
+        "021.09.03.01.02",
+        "021.09.03.01.03",
+        "021.09.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.01.01, 021.09.03.01.02, 021.09.03.01.03, 021.09.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "title": "L’alternateur triphasé sans balais",
+      "title_en": "The brushless three-phase AC generator",
+      "content": "Un avion de transport consomme des dizaines de kilowatts. À ce niveau, des balais s’useraient et feraient des étincelles, surtout dans l’air sec de l’altitude. On les a donc supprimés.\n\n### Trois machines sur un arbre\nL’**alternateur sans balais** (brushless AC generator) empile trois étages sur le même arbre :\n1. l’**alternateur à aimant permanent** (PMG, permanent magnet generator) : ses aimants tournent devant des bobines fixes. Il produit dès que l’arbre tourne, **sans batterie** ni autre source ;\n2. l’**excitatrice** (exciter) : le régulateur reçoit le courant du PMG et envoie une partie, redressée, dans un bobinage **fixe**. Un courant alternatif naît dans le rotor de l’excitatrice. Des **diodes tournantes**, fixées à l’arbre, le redressent ;\n3. l’**alternateur principal** : ce courant continu alimente le rotor principal, dont le champ tournant induit la puissance dans **trois bobinages fixes**, décalés de 120°.\n\nAucun contact ne relie le rotor au reste : le courant d’excitation y arrive par **induction**. La puissance sort du stator, par des bornes fixes : **115 V** entre une phase et le neutre, **200 V** entre deux phases.\n\n### Tension et fréquence : deux commandes distinctes\nC’est la distinction à ne pas manquer.\n- La **tension** se règle par le **courant d’excitation**. Quand la charge augmente, la tension tend à baisser : le boîtier de commande de l’alternateur (GCU, generator control unit) renforce l’excitation.\n- La **fréquence** ne dépend que de la **vitesse** du rotor et de son nombre de pôles. L’excitation n’y change rien.\n\nUn pôle nord et un pôle sud forment une **paire de pôles**. Chaque paire qui passe devant une bobine y crée un cycle.\n\n**Fréquence (Hz) = nombre de paires de pôles × vitesse (tr/min) ÷ 60.**\n\nExemple : un rotor à 8 pôles porte 4 paires. Pour 400 Hz, il doit tourner à 400 × 60 ÷ 4 = 6 000 tr/min. À vitesse double, la fréquence double.\n\nPièges : compter les pôles au lieu des paires, ou oublier de passer des minutes aux secondes.\n\n### La fréquence variable\nUn alternateur relié directement au moteur, sans organe qui stabilise sa vitesse, est dit **à fréquence variable** (frequency wild generator). Sa tension reste réglée, mais sa fréquence **suit le régime du moteur**.\n- Il convient aux charges **résistives**, comme le dégivrage électrique : une résistance chauffe de la même façon quelle que soit la fréquence.\n- Il peut aussi nourrir des redresseurs, qui donnent du continu.\n- Il ne convient ni aux moteurs synchrones, ni aux appareils prévus pour 400 Hz. On ne couple pas deux de ces alternateurs.\n\nDes avions récents ont adopté cette solution, avec des équipements conçus pour une large plage de fréquences.\n\n### Qui fait tourner l’alternateur ?\n- Un **moteur** de l’avion : la source normale.\n- Le **groupe auxiliaire** (APU) : au sol et en remplacement en vol.\n- L’**éolienne de secours** (RAT, ram air turbine) : sortie dans le vent en secours, elle dépend de la vitesse de l’avion.\n- Un **moteur hydraulique** : il prend son énergie à un circuit sous pression.\n\n**À retenir**\n\n- Sans balais : l’excitation passe par induction et diodes tournantes.\n- Excitation = tension. Vitesse = fréquence.\n- Moteur, APU, RAT, hydraulique : quatre entraînements.",
+      "content_en": "A transport aeroplane uses tens of kilowatts. At that level brushes would wear and spark, especially in the dry air at altitude. So they were removed.\n\n### Three machines on one shaft\nThe **brushless AC generator** stacks three stages on the same shaft:\n1. the **permanent magnet generator** (PMG): its magnets turn in front of fixed coils. It produces as soon as the shaft turns, **without a battery** or any other source;\n2. the **exciter**: the regulator receives the PMG current and sends part of it, rectified, into a **fixed** winding. An alternating current appears in the exciter rotor. **Rotating diodes**, fixed to the shaft, rectify it;\n3. the **main generator**: this direct current feeds the main rotor, whose rotating field induces the power in **three fixed windings**, 120° apart.\n\nNo contact links the rotor to the rest: the field current reaches it by **induction**. Power leaves from the stator, through fixed terminals: **115 V** between a phase and neutral, **200 V** between two phases.\n\n### Voltage and frequency: two separate controls\nThis is the distinction not to miss.\n- **Voltage** is controlled by the **field current**. When the load increases, the voltage tends to fall: the generator control unit (GCU) strengthens the field.\n- **Frequency** depends only on the **speed** of the rotor and its number of poles. The field current does not change it.\n\nA north pole and a south pole form a **pole pair**. Each pair that passes a coil creates one cycle in it.\n\n**Frequency (Hz) = number of pole pairs × speed (rpm) ÷ 60.**\n\nExample: a rotor with 8 poles has 4 pairs. For 400 Hz it must turn at 400 × 60 ÷ 4 = 6,000 rpm. At twice the speed, the frequency doubles.\n\nTraps: counting poles instead of pairs, or forgetting to go from minutes to seconds.\n\n### Variable frequency\nA generator driven directly by the engine, with nothing to stabilise its speed, is called a **frequency wild generator**. Its voltage is still regulated, but its frequency **follows engine rpm**.\n- It suits **resistive** loads, such as electrical de-icing: a resistance heats in the same way whatever the frequency.\n- It can also feed rectifiers, which give DC.\n- It suits neither synchronous motors nor equipment designed for 400 Hz. Two such generators are not paralleled.\n\nSome recent aeroplanes have adopted this solution, with equipment designed for a wide frequency range.\n\n### What turns the generator?\n- An aeroplane **engine**: the normal source.\n- The **auxiliary power unit** (APU): on the ground and as a replacement in flight.\n- The **ram air turbine** (RAT): lowered into the airflow in an emergency, it depends on the speed of the aeroplane.\n- A **hydraulic motor**: it takes its energy from a pressurised system.\n\n**Remember**\n\n- Brushless: the field current passes by induction and rotating diodes.\n- Field current = voltage. Speed = frequency.\n- Engine, APU, RAT, hydraulic: four drives.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.03.02.01",
+        "021.09.03.02.02",
+        "021.09.03.02.03",
+        "021.09.03.02.04",
+        "021.09.03.02.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.01, 021.09.03.02.02, 021.09.03.02.03, 021.09.03.02.04, 021.09.03.02.05"
+    },
+    {
+      "concept_id": "ATPL_021_117_C03",
+      "title": "Tenir la vitesse : CSD et IDG",
+      "title_en": "Holding the speed: CSD and IDG",
+      "content": "Le régime d’un réacteur peut doubler entre le ralenti et le décollage. La fréquence, elle, doit rester à 400 Hz. Entre les deux, il faut une boîte de vitesses qui se corrige seule.\n\n### Le CSD\nL’**entraînement à vitesse constante** (CSD, constant speed drive) est monté **entre** la boîte d’accessoires du moteur et l’alternateur. Il reçoit une vitesse variable et rend une vitesse **constante**. C’est un organe hydromécanique : une pompe et un moteur hydrauliques, associés à un engrenage différentiel, ajoutent ou retranchent des tours. Un régulateur de vitesse corrige l’écart.\n\nIl commande donc la **fréquence**, pas la tension.\n\n### L’IDG\nL’**alternateur à entraînement intégré** (IDG, integrated drive generator) réunit le CSD et l’alternateur dans **un seul carter**. Une même huile lubrifie l’ensemble, actionne le CSD et refroidit l’alternateur. L’ensemble est plus léger et se remplace d’un bloc.\n\n### Ce que l’on surveille\n- La **pression d’huile** : trop basse, le CSD glisse, s’use et ne tient plus la vitesse.\n- La **température d’huile** : trop haute, elle annonce un frottement anormal, un refroidisseur bouché ou une surcharge. Certains avions affichent aussi l’**échauffement** entre l’entrée et la sortie.\n- La **fréquence** ou la vitesse de sortie, que surveille le GCU.\n\nUne alarme d’huile arrive souvent **avant** tout défaut électrique : 115 V et 400 Hz parfaits ne prouvent pas que l’entraînement est sain.\n\n### Débrayer\nL’interrupteur de **débrayage** (disconnect), sous cache, sépare **mécaniquement** le CSD ou l’IDG du moteur, au moyen d’un accouplement à dents.\n- On s’en sert sur alarme de pression basse ou de température haute, selon la procédure. Ouvrir le contacteur de l’alternateur ne suffirait pas : le CSD continuerait de tourner et pourrait se détruire, voire prendre feu.\n- Le débrayage demande que l’entraînement **tourne** ; les procédures ne le prévoient pas sur un moteur arrêté.\n- Il est **irréversible en vol**. Le réenclenchement se fait au sol, moteur arrêté, par la maintenance.\n- L’alternateur est perdu pour le reste du vol. Le **moteur** n’est pas touché : il garde sa poussée.\n\n### Une huile à part\nLe CSD ou l’IDG a son **propre circuit d’huile** : réservoir, pompe, filtre et refroidisseur, séparés de ceux du moteur. Comme il est accroché au moteur, une fuite coule au même endroit, sous la nacelle, et passe facilement pour une **fuite d’huile moteur**. Pour trancher, on compare les niveaux : si celui du moteur est stable, on regarde celui de l’IDG.\n\n**À retenir**\n\n- CSD : vitesse constante, donc fréquence constante.\n- IDG = CSD + alternateur, une seule huile.\n- Débrayage : moteur tournant, définitif jusqu’au sol.\n- Huile de l’IDG : indépendante de celle du moteur.",
+      "content_en": "The rpm of a jet engine can double between idle and take-off. The frequency must stay at 400 Hz. Between the two there must be a gearbox that corrects itself.\n\n### The CSD\nThe **constant speed drive** (CSD) is mounted **between** the engine accessory gearbox and the generator. It receives a variable speed and delivers a **constant** speed. It is a hydromechanical unit: a hydraulic pump and motor, combined with a differential gear, add or subtract revolutions. A speed governor corrects the error.\n\nSo it controls **frequency**, not voltage.\n\n### The IDG\nThe **integrated drive generator** (IDG) puts the CSD and the generator in **one casing**. The same oil lubricates the whole unit, operates the CSD and cools the generator. The unit is lighter and is replaced as one piece.\n\n### What is monitored\n- **Oil pressure**: if too low, the CSD slips, wears and no longer holds the speed.\n- **Oil temperature**: if too high, it points to abnormal friction, a blocked cooler or an overload. Some aeroplanes also show the temperature **rise** between inlet and outlet.\n- The **frequency** or output speed, monitored by the GCU.\n\nAn oil warning often comes **before** any electrical fault: a perfect 115 V and 400 Hz do not prove that the drive is healthy.\n\n### Disconnecting\nThe guarded **disconnect** switch separates the CSD or IDG **mechanically** from the engine, by means of a toothed coupling.\n- It is used for a low pressure or high temperature warning, following the procedure. Opening the generator contactor would not be enough: the CSD would keep turning and could destroy itself, or even catch fire.\n- The disconnection needs the drive to be **turning**; procedures do not call for it on a stopped engine.\n- It is **irreversible in flight**. Reconnection is done on the ground, engine stopped, by maintenance.\n- The generator is lost for the rest of the flight. The **engine** is not affected: it keeps its thrust.\n\n### A separate oil\nThe CSD or IDG has its **own oil system**: tank, pump, filter and cooler, separate from those of the engine. As it is attached to the engine, a leak runs down in the same place, under the nacelle, and is easily taken for an **engine oil leak**. To decide, compare the levels: if the engine level is stable, look at that of the IDG.\n\n**Remember**\n\n- CSD: constant speed, hence constant frequency.\n- IDG = CSD + generator, one oil.\n- Disconnection: engine turning, permanent until on the ground.\n- IDG oil: independent of engine oil.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.03.03.01",
+        "021.09.03.03.02",
+        "021.09.03.03.03",
+        "021.09.03.03.04",
+        "021.09.03.03.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.03.01, 021.09.03.03.02, 021.09.03.03.03, 021.09.03.03.04, 021.09.03.03.05"
+    },
+    {
+      "concept_id": "ATPL_021_117_C04",
+      "title": "Transformer, redresser, onduler",
+      "title_en": "Transformers, TRUs and inverters",
+      "content": "Un avion de transport produit du 115 V alternatif, mais ses calculateurs et ses relais veulent du 28 V continu. En secours, c’est l’inverse : il ne reste qu’une batterie, et certains instruments veulent de l’alternatif.\n\n### Le transformateur\nUn **transformateur** (transformer) change une tension **alternative** en une autre tension **alternative**, plus haute ou plus basse, **sans changer la fréquence**. Deux bobines sont enroulées sur le même noyau de fer ; le rapport des tensions est celui des nombres de tours.\n\nExemple : 460 tours au primaire et 20 tours au secondaire divisent la tension par 23, soit 115 V → 5 V, pour l’éclairage des instruments.\n\nIl fonctionne par induction : sous un courant continu, dont le champ ne varie pas, il ne transmet rien.\n\n### Le TRU\nLe **transformateur-redresseur** (TRU, transformer rectifier unit) enchaîne deux opérations :\n1. un transformateur **abaisse** la tension alternative ;\n2. des diodes la **redressent**.\n\nEntrée : 115/200 V alternatif, 400 Hz. Sortie : environ **28 V continu**. C’est la source normale de continu des avions de transport : elle nourrit les barres continues et recharge la batterie. Le TRU ne travaille que dans ce sens : il ne peut pas produire d’alternatif à partir de la batterie.\n\n### L’onduleur statique\nL’**onduleur statique** (static inverter) fait le trajet contraire : il transforme le **continu** de la batterie, 28 V, en **alternatif**, en général 115 V, 400 Hz, monophasé. Il est « statique » car il n’a aucune pièce tournante.\n\nSon but est le **secours** : quand toutes les sources alternatives sont perdues, il maintient quelques instruments indispensables. Sa puissance est faible, et chaque watt qu’il délivre vient de la batterie : la durée est limitée.\n\n| Organe | Entrée | Sortie |\n|---|---|---|\n| **Transformateur** | alternatif | alternatif, autre tension |\n| **TRU** | alternatif 115/200 V | continu 28 V |\n| **Onduleur statique** | continu 28 V | alternatif 115 V, 400 Hz |\n\nPiège : confondre le TRU et l’onduleur. Partir de la barre à alimenter, puis se demander d’où vient l’énergie.\n\n**À retenir**\n\n- Transformateur : change la tension, pas la nature du courant.\n- TRU : alternatif vers continu.\n- Onduleur : continu vers alternatif, en secours.",
+      "content_en": "A transport aeroplane produces 115 V AC, but its computers and relays want 28 V DC. In an emergency it is the opposite: only a battery is left, and some instruments want AC.\n\n### The transformer\nA **transformer** changes one **alternating** voltage into another **alternating** voltage, higher or lower, **without changing the frequency**. Two coils are wound on the same iron core; the ratio of the voltages is that of the numbers of turns.\n\nExample: 460 turns on the primary and 20 turns on the secondary divide the voltage by 23, that is 115 V → 5 V, for instrument lighting.\n\nIt works by induction: with a direct current, whose field does not change, it transmits nothing.\n\n### The TRU\nThe **transformer rectifier unit** (TRU) carries out two operations in turn:\n1. a transformer **lowers** the alternating voltage;\n2. diodes **rectify** it.\n\nInput: 115/200 V AC, 400 Hz. Output: about **28 V DC**. It is the normal source of DC on transport aeroplanes: it feeds the DC busbars and recharges the battery. The TRU works in this direction only: it cannot produce AC from the battery.\n\n### The static inverter\nThe **static inverter** goes the opposite way: it changes the **DC** of the battery, 28 V, into **AC**, usually 115 V, 400 Hz, single-phase. It is “static” because it has no rotating part.\n\nIts purpose is **emergency supply**: when all AC sources are lost, it keeps a few indispensable instruments running. Its power is low, and every watt it delivers comes from the battery: the time is limited.\n\n| Unit | Input | Output |\n|---|---|---|\n| **Transformer** | AC | AC, another voltage |\n| **TRU** | AC 115/200 V | DC 28 V |\n| **Static inverter** | DC 28 V | AC 115 V, 400 Hz |\n\nTrap: confusing the TRU and the inverter. Start from the busbar to be fed, then ask where the energy comes from.\n\n**Remember**\n\n- Transformer: changes the voltage, not the kind of current.\n- TRU: AC to DC.\n- Inverter: DC to AC, in an emergency.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.03.04.01",
+        "021.09.03.04.02",
+        "021.09.03.04.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.04.01, 021.09.03.04.02, 021.09.03.04.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_117_C01",
+      "concept_title": "Produire du courant continu",
+      "level": 1,
+      "question": "Le réseau continu d’un avion léger est alimenté par un « DC alternator ». Comment cette machine obtient-elle du courant continu ?",
+      "question_en": "The DC network of a light aeroplane is fed by a “DC alternator”. How does this machine obtain direct current?",
+      "options": [
+        "Un onduleur intégré convertit l’alternatif né dans le stator",
+        "Des diodes intégrées redressent l’alternatif né dans le stator",
+        "Un collecteur et des balais redressent l’alternatif né dans le rotor",
+        "Un aimant fixe fait naître directement du continu dans le rotor"
+      ],
+      "options_en": [
+        "A built-in inverter converts the AC generated in the stator",
+        "Built-in diodes rectify the AC generated in the stator",
+        "A commutator and brushes rectify the AC generated in the rotor",
+        "A fixed magnet directly generates DC in the rotor"
+      ],
+      "correct_answer": "Des diodes intégrées redressent l’alternatif né dans le stator",
+      "explanation": "Dans cette machine, le champ tourne avec le rotor et l’alternatif naît dans les bobines fixes du stator ; des diodes placées dans le carter le redressent. Le collecteur et ses balais sont le redresseur mécanique de la génératrice (DC generator), dont les bobines induites tournent. Un onduleur fait l’inverse : du continu vers l’alternatif. Aucune bobine tournante ne produit directement du continu : la tension induite change toujours de sens.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "In this machine the field turns with the rotor and the AC appears in the fixed coils of the stator; diodes inside the casing rectify it. The commutator and its brushes are the mechanical rectifier of the DC generator, whose output coils rotate. An inverter does the opposite: DC to AC. No rotating coil produces DC directly: the induced voltage always changes direction.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C01",
+      "concept_title": "Produire du courant continu",
+      "level": 2,
+      "question": "Le moteur d’un avion léger accélère de 1 500 à 2 500 tr/min, sans changement des équipements en marche. Que fait le régulateur pour que l’alternateur reste à 28 V ?",
+      "question_en": "The engine of a light aeroplane accelerates from 1,500 to 2,500 rpm, with no change in the equipment switched on. What does the regulator do to keep the alternator at 28 V?",
+      "options": [
+        "Il branche une charge de plus, car la tension monte à vide",
+        "Il diminue le courant d’excitation, car la vitesse fait monter la tension",
+        "Il freine le rotor de l’alternateur, car la tension suit sa vitesse",
+        "Il augmente le courant d’excitation, car la vitesse fait baisser la tension"
+      ],
+      "options_en": [
+        "It connects an extra load, because the voltage rises off load",
+        "It reduces the field current, because the speed raises the voltage",
+        "It slows the alternator rotor, because the voltage follows its speed",
+        "It increases the field current, because the speed lowers the voltage"
+      ],
+      "correct_answer": "Il diminue le courant d’excitation, car la vitesse fait monter la tension",
+      "explanation": "À champ constant, un rotor plus rapide induit une tension plus forte : pour rester à 28 V, il faut un champ plus faible, donc moins de courant d’excitation. L’augmenter ajouterait les deux effets et conduirait à une surtension. Le régulateur n’a aucun moyen de freiner le rotor, relié au moteur par une courroie ou un engrenage. Il ne branche pas non plus de charges : il règle le champ.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "With a constant field, a faster rotor induces a higher voltage: to stay at 28 V a weaker field is needed, hence less field current. Increasing it would add the two effects and lead to an overvoltage. The regulator has no means of slowing the rotor, which is driven by the engine through a belt or a gear. Nor does it connect loads: it adjusts the field.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C01",
+      "concept_title": "Produire du courant continu",
+      "level": 2,
+      "question": "Au parking, moteur arrêté, le pilote laisse la batterie reliée à la barre. Un alternateur à sortie continue (DC alternator) en bon état y est aussi branché. Pourquoi la batterie ne débite-t-elle pas dans les bobines du stator ?",
+      "question_en": "On the ramp, engine stopped, the pilot leaves the battery connected to the busbar. A serviceable DC alternator is also connected to it. Why does the battery not discharge into the stator coils?",
+      "options": [
+        "Son rotor à l’arrêt présente une résistance presque infinie",
+        "Ses diodes ne laissent passer le courant que vers la barre",
+        "Son régulateur garde une tension supérieure à celle de la batterie",
+        "Son collecteur s’écarte des balais dès que le régime chute"
+      ],
+      "options_en": [
+        "Its stopped rotor offers an almost infinite resistance",
+        "Its diodes let current through only towards the busbar",
+        "Its regulator keeps a voltage higher than that of the battery",
+        "Its commutator moves away from the brushes as soon as rpm falls"
+      ],
+      "correct_answer": "Ses diodes ne laissent passer le courant que vers la barre",
+      "explanation": "Les diodes qui redressent l’alternatif sont aussi des clapets antiretour : le courant peut aller du stator vers la barre, pas l’inverse. À l’arrêt, aucune tension n’est produite et le régulateur ne peut pas en créer. Un bobinage a une résistance faible, que le rotor tourne ou non : sans diodes, le courant passerait. Le collecteur appartient à la génératrice, et il reste au contact des balais ; c’est pourquoi elle a besoin d’un relais à courant inverse. Le petit courant d’excitation, lui, ne passe pas par ces diodes : on coupe donc l’interrupteur ALT au parking.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The diodes that rectify the AC are also non-return valves: current can go from the stator to the busbar, not the other way. When stopped, no voltage is produced and the regulator cannot create one. A winding has a low resistance whether the rotor turns or not: without diodes, current would flow. The commutator belongs to the DC generator, and it stays in contact with the brushes; that is why the generator needs a reverse current relay. The small field current does not pass through these diodes: so the ALT switch is turned off on the ramp.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C01",
+      "concept_title": "Produire du courant continu",
+      "level": 1,
+      "question": "Pourquoi beaucoup de petits turbopropulseurs ont-ils un démarreur-génératrice (starter generator) au lieu de deux machines séparées ?",
+      "question_en": "Why do many small turboprops have a starter generator instead of two separate machines?",
+      "options": [
+        "Pour démarrer sans batterie ni groupe de parc",
+        "Pour alléger : les deux fonctions ne servent pas en même temps",
+        "Pour produire de l’alternatif à fréquence constante",
+        "Pour charger la batterie pendant qu’elle lance la turbine"
+      ],
+      "options_en": [
+        "To start without a battery or a ground power unit",
+        "To save weight: the two functions are not needed at the same time",
+        "To produce AC at a constant frequency",
+        "To charge the battery while it is spinning the turbine"
+      ],
+      "correct_answer": "Pour alléger : les deux fonctions ne servent pas en même temps",
+      "explanation": "La machine sert de moteur pour lancer la turbine, puis de génératrice quand celle-ci tourne seule. Comme ces deux besoins se suivent, une machine et un entraînement suffisent : on gagne de la masse et de la place. Pendant le lancement, elle consomme du courant ; elle ne peut pas en même temps charger la batterie, ni se passer d’une source. Sa sortie est continue : tenir une fréquence relève d’un CSD.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The machine acts as a motor to spin the turbine, then as a generator when the turbine runs on its own. As these two needs follow each other, one machine and one drive are enough: weight and space are saved. During the start it draws current; it cannot charge the battery at the same time, nor do without a source. Its output is DC: holding a frequency is the task of a CSD.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "concept_title": "L’alternateur triphasé sans balais",
+      "level": 2,
+      "question": "Dans un alternateur triphasé sans balais, comment le courant d’excitation parvient-il au rotor principal, qui tourne ?",
+      "question_en": "In a brushless three-phase AC generator, how does the field current reach the main rotor, which is turning?",
+      "options": [
+        "Il est induit dans le rotor de l’excitatrice, puis redressé par des diodes tournantes",
+        "Il est inutile : des aimants permanents forment tout le champ du rotor principal",
+        "Il est prélevé sur le stator principal par un collecteur monté en bout d’arbre",
+        "Il vient de la batterie par des bagues, puis il est redressé par des diodes fixes"
+      ],
+      "options_en": [
+        "It is induced in the exciter rotor, then rectified by rotating diodes",
+        "It is not needed: permanent magnets form the whole field of the main rotor",
+        "It is taken from the main stator by a commutator mounted at the end of the shaft",
+        "It comes from the battery through slip rings, then is rectified by fixed diodes"
+      ],
+      "correct_answer": "Il est induit dans le rotor de l’excitatrice, puis redressé par des diodes tournantes",
+      "explanation": "Le régulateur alimente un bobinage fixe, celui de l’excitatrice ; un alternatif est alors induit dans un rotor monté sur le même arbre, et des diodes qui tournent avec lui en font le continu du rotor principal. Rien ne frotte. Des bagues ou un collecteur supposent des balais, que cette machine a justement supprimés. L’aimant permanent existe, mais il fournit seulement la première énergie au régulateur : un champ principal fait d’aimants ne permettrait pas de régler la tension.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The regulator feeds a fixed winding, that of the exciter; an AC is then induced in a rotor mounted on the same shaft, and diodes that turn with it make the DC for the main rotor. Nothing rubs. Slip rings or a commutator need brushes, which are exactly what this machine has done away with. The permanent magnet does exist, but it only gives the first energy to the regulator: a main field made of magnets would not allow the voltage to be controlled.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "concept_title": "L’alternateur triphasé sans balais",
+      "level": 2,
+      "question": "Un alternateur est entraîné à vitesse constante. Plusieurs fours sont mis en marche et sa charge augmente. Que fait le boîtier de commande (GCU) pour garder 115 V, et que devient la fréquence ?",
+      "question_en": "A generator is driven at constant speed. Several ovens are switched on and its load increases. What does the generator control unit (GCU) do to keep 115 V, and what happens to the frequency?",
+      "options": [
+        "Il augmente la vitesse du rotor ; la fréquence reste de 400 Hz",
+        "Il augmente la vitesse du rotor ; la fréquence monte aussi",
+        "Il augmente l’excitation ; la fréquence reste de 400 Hz",
+        "Il augmente l’excitation ; la fréquence monte avec le champ"
+      ],
+      "options_en": [
+        "It increases the rotor speed; the frequency stays at 400 Hz",
+        "It increases the rotor speed; the frequency rises as well",
+        "It increases the field current; the frequency stays at 400 Hz",
+        "It increases the field current; the frequency rises with the field"
+      ],
+      "correct_answer": "Il augmente l’excitation ; la fréquence reste de 400 Hz",
+      "explanation": "Une charge plus forte fait baisser la tension ; le GCU la rétablit en renforçant le champ, donc le courant d’excitation. La fréquence ne dépend que de la vitesse et du nombre de pôles, et la vitesse n’a pas changé : 400 Hz. Un champ plus fort donne des cycles plus hauts, pas plus nombreux. Accélérer le rotor relèverait la tension, mais changerait la fréquence de tout le réseau ; la vitesse est l’affaire de l’entraînement, pas du GCU.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "A greater load lowers the voltage; the GCU restores it by strengthening the field, hence the field current. The frequency depends only on the speed and the number of poles, and the speed has not changed: 400 Hz. A stronger field gives taller cycles, not more of them. Speeding up the rotor would raise the voltage, but would change the frequency of the whole network; speed is the business of the drive, not of the GCU.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.02.02",
+        "021.09.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.02, 021.09.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "concept_title": "L’alternateur triphasé sans balais",
+      "level": 3,
+      "question": "Le rotor d’un alternateur triphasé porte 6 pôles : 3 pôles nord et 3 pôles sud, alternés. À quelle vitesse doit-il tourner pour produire 400 Hz ?",
+      "question_en": "The rotor of a three-phase AC generator has 6 poles: 3 north poles and 3 south poles, alternating. At what speed must it turn to produce 400 Hz?",
+      "options": [
+        "8 000 tr/min",
+        "16 000 tr/min",
+        "4 000 tr/min",
+        "24 000 tr/min"
+      ],
+      "options_en": [
+        "8,000 rpm",
+        "16,000 rpm",
+        "4,000 rpm",
+        "24,000 rpm"
+      ],
+      "correct_answer": "8 000 tr/min",
+      "explanation": "Un cycle correspond au passage d’une paire de pôles, nord puis sud. Le rotor a 3 paires : il faut 400 ÷ 3 = 133,3 tours par seconde, soit 133,3 × 60 = 8 000 tr/min. Compter 6 cycles par tour donne 4 000. Un seul cycle par tour, sans tenir compte des paires, donne 24 000. Appliquer la formule « 120 × fréquence ÷ pôles » avec 3 au lieu de 6 conduit à 16 000.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "One cycle corresponds to the passage of one pole pair, north then south. The rotor has 3 pairs: 400 ÷ 3 = 133.3 revolutions per second are needed, that is 133.3 × 60 = 8,000 rpm. Counting 6 cycles per revolution gives 4,000. One cycle per revolution, ignoring the pairs, gives 24,000. Using the formula “120 × frequency ÷ poles” with 3 instead of 6 leads to 16,000.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "400*60/3",
+        "value": 8000,
+        "tol": 50
+      }
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "concept_title": "L’alternateur triphasé sans balais",
+      "level": 2,
+      "question": "L’alternateur d’un turbopropulseur est « frequency wild ». Sur sa barre, sans autre conversion, quel consommateur convient, et pour quelle raison ?",
+      "question_en": "The AC generator of a turboprop is “frequency wild”. On its busbar, with no other conversion, which consumer is suitable, and for what reason?",
+      "options": [
+        "Le dégivrage des pales : une résistance chauffe à toute fréquence",
+        "Une pompe à moteur synchrone : elle tourne au même régime à toute fréquence",
+        "Un second alternateur en parallèle : le couplage égalise les fréquences",
+        "Un gyroscope à 400 Hz : il corrige lui-même les écarts de fréquence"
+      ],
+      "options_en": [
+        "Blade de-icing: a resistance heats at any frequency",
+        "A pump with a synchronous motor: it turns at the same rpm at any frequency",
+        "A second generator in parallel: paralleling makes the frequencies equal",
+        "A 400 Hz gyroscope: it corrects frequency errors by itself"
+      ],
+      "correct_answer": "Le dégivrage des pales : une résistance chauffe à toute fréquence",
+      "explanation": "Sans CSD, la fréquence suit le régime du moteur. La chaleur d’une résistance dépend de la tension et de l’ohm, pas de la fréquence : le dégivrage électrique est l’usage type. Un moteur synchrone tourne au rythme du réseau : sa vitesse varierait. Un gyroscope prévu pour 400 Hz n’a aucun moyen de corriger la source. Deux alternateurs de fréquences différentes ne se couplent pas : des courants énormes circuleraient entre eux.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "Without a CSD, the frequency follows engine rpm. The heat of a resistance depends on the voltage and the ohms, not on the frequency: electrical de-icing is the typical use. A synchronous motor turns in step with the network: its speed would vary. A gyroscope designed for 400 Hz has no means of correcting the source. Two generators of different frequencies are not paralleled: very large currents would flow between them.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C02",
+      "concept_title": "L’alternateur triphasé sans balais",
+      "level": 1,
+      "question": "Quels organes d’un avion peuvent entraîner un alternateur en rotation ?\n\n1. Un onduleur statique.\n2. Une éolienne de secours (RAT).\n3. Un transformateur-redresseur (TRU).\n4. Un moteur hydraulique.\n\nLes organes qui conviennent sont :",
+      "question_en": "Which units of an aeroplane can turn an AC generator?\n\n1. A static inverter.\n2. A ram air turbine (RAT).\n3. A transformer rectifier unit (TRU).\n4. A hydraulic motor.\n\nThe suitable units are:",
+      "options": [
+        "1 et 2",
+        "1 et 3",
+        "2 et 4",
+        "3 et 4"
+      ],
+      "options_en": [
+        "1 and 2",
+        "1 and 3",
+        "2 and 4",
+        "3 and 4"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "Il faut un organe qui fournisse un travail mécanique sur un arbre. L’éolienne de secours le tire du vent relatif, le moteur hydraulique d’un circuit sous pression ; un moteur de l’avion et l’APU le font aussi. L’onduleur et le TRU n’ont pas d’arbre : ce sont des convertisseurs électriques, l’un du continu vers l’alternatif, l’autre de l’alternatif vers le continu.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "A unit that delivers mechanical work on a shaft is needed. The ram air turbine takes it from the relative airflow, the hydraulic motor from a pressurised system; an aeroplane engine and the APU do so as well. The inverter and the TRU have no shaft: they are electrical converters, one from DC to AC, the other from AC to DC.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C03",
+      "concept_title": "Tenir la vitesse : CSD et IDG",
+      "level": 1,
+      "question": "Sur un avion à réaction dont le réseau est à 400 Hz, où se trouve l’entraînement à vitesse constante (CSD), et que stabilise-t-il ?",
+      "question_en": "On a jet aeroplane with a 400 Hz network, where is the constant speed drive (CSD), and what does it stabilise?",
+      "options": [
+        "Entre l’alternateur et la barre : la tension",
+        "Entre l’alternateur et la barre : la fréquence",
+        "Entre le moteur et l’alternateur : la tension",
+        "Entre le moteur et l’alternateur : la fréquence"
+      ],
+      "options_en": [
+        "Between the generator and the busbar: the voltage",
+        "Between the generator and the busbar: the frequency",
+        "Between the engine and the generator: the voltage",
+        "Between the engine and the generator: the frequency"
+      ],
+      "correct_answer": "Entre le moteur et l’alternateur : la fréquence",
+      "explanation": "Le CSD est un organe mécanique : il reçoit le régime variable du moteur et fait tourner l’alternateur à vitesse constante, ce qui fixe la fréquence. La tension dépend du courant d’excitation, réglé par le GCU. Entre l’alternateur et la barre, il n’y a que des câbles et un contacteur : rien n’y change la fréquence d’un courant déjà produit.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The CSD is a mechanical unit: it receives the variable rpm of the engine and turns the generator at constant speed, which sets the frequency. The voltage depends on the field current, controlled by the GCU. Between the generator and the busbar there are only cables and a contactor: nothing there changes the frequency of a current already produced.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C03",
+      "concept_title": "Tenir la vitesse : CSD et IDG",
+      "level": 3,
+      "question": "En croisière, la température d’huile du CSD 1 dépasse sa limite et continue de monter. L’alternateur 1 fournit toujours 115 V et 400 Hz. Le manuel prévoit le débrayage dans ce cas. Que faut-il en attendre ?",
+      "question_en": "In the cruise, the oil temperature of CSD 1 exceeds its limit and keeps rising. Generator 1 still delivers 115 V and 400 Hz. The manual calls for a disconnection in this case. What should be expected of it?",
+      "options": [
+        "L’alternateur est perdu jusqu’au sol, mais le CSD est protégé et le moteur garde sa poussée",
+        "L’alternateur continue de fournir la barre, car seul le régulateur de vitesse est mis hors service",
+        "L’alternateur pourra être rembrayé en vol, une fois l’huile du CSD redescendue sous sa limite",
+        "L’alternateur est isolé de la barre, mais le CSD continue de tourner pour refroidir son huile"
+      ],
+      "options_en": [
+        "The generator is lost until on the ground, but the CSD is protected and the engine keeps its thrust",
+        "The generator keeps feeding the busbar, because only the speed governor is put out of action",
+        "The generator can be reconnected in flight, once the CSD oil has gone back below its limit",
+        "The generator is isolated from the busbar, but the CSD keeps turning to cool its oil"
+      ],
+      "correct_answer": "L’alternateur est perdu jusqu’au sol, mais le CSD est protégé et le moteur garde sa poussée",
+      "explanation": "Le débrayage sépare l’arbre du CSD de celui du moteur : tout ce qui suit s’arrête, y compris l’alternateur. Le moteur n’est pas touché. L’accouplement ne se réenclenche qu’au sol, moteur arrêté, même si l’huile refroidit. Isoler l’alternateur de la barre, c’est ouvrir son contacteur : le CSD tournerait encore et continuerait de chauffer. De bonnes valeurs électriques ne rassurent pas : l’huile alerte avant que la vitesse ne dérive.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The disconnection separates the CSD shaft from that of the engine: everything after it stops, including the generator. The engine is not affected. The coupling can only be re-engaged on the ground, engine stopped, even if the oil cools. Isolating the generator from the busbar means opening its contactor: the CSD would still turn and go on heating up. Good electrical values are no reassurance: the oil gives warning before the speed drifts.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.03.02",
+        "021.09.03.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.03.02, 021.09.03.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C03",
+      "concept_title": "Tenir la vitesse : CSD et IDG",
+      "level": 1,
+      "question": "Qu’est-ce qui caractérise un IDG (integrated drive generator) ?",
+      "question_en": "What characterises an integrated drive generator (IDG)?",
+      "options": [
+        "Le redresseur et l’alternateur partagent un carter à sortie continue",
+        "Le moteur et l’alternateur partagent un arbre et le même régime",
+        "Le CSD et l’alternateur partagent un carter et une même huile",
+        "Le démarreur et l’alternateur partagent un rotor à deux usages"
+      ],
+      "options_en": [
+        "The rectifier and the generator share a casing with a DC output",
+        "The engine and the generator share a shaft and the same rpm",
+        "The CSD and the generator share a casing and the same oil",
+        "The starter and the generator share a rotor with two uses"
+      ],
+      "correct_answer": "Le CSD et l’alternateur partagent un carter et une même huile",
+      "explanation": "Un IDG intègre l’entraînement à vitesse constante et l’alternateur dans un seul ensemble, lubrifié et refroidi par la même huile ; sa sortie est à 400 Hz. Un alternateur avec redresseur intégré est un « DC alternator ». Un rotor qui sert aussi à démarrer est celui d’un démarreur-génératrice. Un alternateur au même régime que le moteur donnerait une fréquence variable.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "An IDG combines the constant speed drive and the generator in a single unit, lubricated and cooled by the same oil; its output is at 400 Hz. A machine with a built-in rectifier is a “DC alternator”. A rotor that is also used for starting is that of a starter generator. A generator at the same rpm as the engine would give a variable frequency.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C03",
+      "concept_title": "Tenir la vitesse : CSD et IDG",
+      "level": 2,
+      "question": "À l’escale, de l’huile goutte sous la nacelle du moteur 2. Depuis trois vols, la quantité d’huile du moteur 2 ne baisse pas plus que d’habitude. Quelle origine faut-il vérifier d’abord ?",
+      "question_en": "At a turnaround, oil is dripping under the nacelle of engine 2. For three flights, the oil quantity of engine 2 has not fallen more than usual. Which origin should be checked first?",
+      "options": [
+        "L’IDG, que la pompe à huile du moteur alimente en dérivation",
+        "Le réservoir d’huile du moteur, dont la jauge serait bloquée",
+        "Le palier avant du moteur, qui perd son huile vers l’extérieur",
+        "L’IDG, dont le circuit d’huile est séparé de celui du moteur"
+      ],
+      "options_en": [
+        "The IDG, which the engine oil pump supplies through a branch line",
+        "The engine oil tank, whose gauge may be stuck",
+        "The front bearing of the engine, which loses its oil overboard",
+        "The IDG, whose oil system is separate from that of the engine"
+      ],
+      "correct_answer": "L’IDG, dont le circuit d’huile est séparé de celui du moteur",
+      "explanation": "L’IDG est fixé au moteur mais a son propre réservoir d’huile : sa fuite coule sous la même nacelle sans faire baisser l’huile du moteur. On contrôle donc son niveau. S’il était nourri par la pompe du moteur, ou si un palier fuyait, la quantité du moteur diminuerait. Une jauge bloquée est possible, mais elle resterait figée ; ici la consommation habituelle est visible, donc la jauge vit.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "The IDG is attached to the engine but has its own oil tank: its leak runs under the same nacelle without lowering the engine oil. So its level is checked. If it were fed by the engine pump, or if a bearing were leaking, the engine quantity would fall. A stuck gauge is possible, but it would stay frozen; here the usual consumption can be seen, so the gauge is alive.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C04",
+      "concept_title": "Transformer, redresser, onduler",
+      "level": 2,
+      "question": "En vol, un avion de transport perd toutes ses sources de courant alternatif. Un instrument de secours prévu pour 115 V, 400 Hz, fonctionne encore. Qu’est-ce qui l’alimente ?",
+      "question_en": "In flight, a transport aeroplane loses all its sources of alternating current. A standby instrument designed for 115 V, 400 Hz, still works. What supplies it?",
+      "options": [
+        "La batterie, à travers un transformateur élévateur",
+        "Un TRU, qui reçoit le courant de la batterie",
+        "Un TRU, qui a gardé une charge de réserve",
+        "La batterie, à travers un onduleur statique"
+      ],
+      "options_en": [
+        "The battery, through a step-up transformer",
+        "A TRU, which receives current from the battery",
+        "A TRU, which has kept a reserve charge",
+        "The battery, through a static inverter"
+      ],
+      "correct_answer": "La batterie, à travers un onduleur statique",
+      "explanation": "Il ne reste qu’une source continue, la batterie ; pour en faire de l’alternatif à 400 Hz, il faut un onduleur statique. Un transformateur ne transmet rien sous un courant continu stable, et il ne crée pas de fréquence. Un TRU travaille dans l’autre sens, de l’alternatif vers le continu, et ne stocke pas d’énergie. L’équipage doit se rappeler que cet instrument vit désormais sur la batterie : le temps est compté.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "Only a DC source is left, the battery; to turn it into AC at 400 Hz a static inverter is needed. A transformer transmits nothing with a steady direct current, and it does not create a frequency. A TRU works the other way, from AC to DC, and stores no energy. The crew must remember that this instrument now lives on the battery: time is limited.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_117_C04",
+      "concept_title": "Transformer, redresser, onduler",
+      "level": 3,
+      "question": "Se reporter à l’annexe. Trois organes de conversion, P, Q et R, alimentent chacun une barre. Que sont-ils ?\n\n![Annexe : trois organes de conversion électrique, P, Q et R](/illustrations/quiz-pro-021-117-f1.svg)",
+      "question_en": "Refer to the appendix. Three conversion units, P, Q and R, each feed a busbar. What are they?\n\n![Appendix: three electrical conversion units, P, Q and R](/illustrations/en/quiz-pro-021-117-f1.svg)",
+      "options": [
+        "P : TRU ; Q : onduleur ; R : transformateur",
+        "P : TRU ; Q : transformateur ; R : onduleur",
+        "P : transformateur ; Q : TRU ; R : onduleur",
+        "P : transformateur ; Q : onduleur ; R : TRU"
+      ],
+      "options_en": [
+        "P: TRU; Q: inverter; R: transformer",
+        "P: TRU; Q: transformer; R: inverter",
+        "P: transformer; Q: TRU; R: inverter",
+        "P: transformer; Q: inverter; R: TRU"
+      ],
+      "correct_answer": "P : transformateur ; Q : TRU ; R : onduleur",
+      "explanation": "On compare l’entrée et la sortie. P reçoit 115 V alternatif et rend 26 V alternatif : seule la tension change, c’est un transformateur. Q reçoit de l’alternatif et rend 28 V continu : il transforme et redresse, c’est un TRU. R part de la batterie, continue, et rend de l’alternatif : c’est un onduleur. La confusion habituelle inverse le TRU et l’onduleur ; le sens de l’énergie la lève.\n\n![Coupe simplifiée d’un alternateur sans balais : trois étages alignés sur un arbre](/illustrations/pro-021-117.svg)",
+      "explanation_en": "Compare the input and the output. P receives 115 V AC and delivers 26 V AC: only the voltage changes, so it is a transformer. Q receives AC and delivers 28 V DC: it transforms and rectifies, so it is a TRU. R starts from the battery, which is DC, and delivers AC: it is an inverter. The usual confusion swaps the TRU and the inverter; the direction of the energy settles it.\n\n![Simplified cutaway of a brushless AC generator: three stages in line on a shaft](/illustrations/en/pro-021-117.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.03.04.01",
+        "021.09.03.04.02",
+        "021.09.03.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.03.04.01, 021.09.03.04.02, 021.09.03.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-117-f1.svg",
+      "alt": "Annexe : trois organes de conversion électrique, P, Q et R",
+      "alt_en": "Appendix: three electrical conversion units, P, Q and R",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "A",
+            "type": "bus",
+            "at": [
+              0,
+              0
+            ],
+            "end": [
+              2,
+              0
+            ],
+            "name": "115 V alternatif",
+            "name_en": "115 V AC"
+          },
+          {
+            "id": "P",
+            "type": "box",
+            "at": [
+              0,
+              1
+            ],
+            "name": "P"
+          },
+          {
+            "id": "Q",
+            "type": "box",
+            "at": [
+              2,
+              1
+            ],
+            "name": "Q"
+          },
+          {
+            "id": "B",
+            "type": "bus",
+            "at": [
+              0,
+              2
+            ],
+            "name": "26 V alternatif",
+            "name_en": "26 V AC"
+          },
+          {
+            "id": "D",
+            "type": "bus",
+            "at": [
+              2,
+              2
+            ],
+            "name": "28 V continu",
+            "name_en": "28 V DC"
+          },
+          {
+            "id": "BAT",
+            "type": "battery",
+            "at": [
+              4,
+              0
+            ],
+            "name": "Batterie",
+            "name_en": "Battery"
+          },
+          {
+            "id": "R",
+            "type": "box",
+            "at": [
+              4,
+              1
+            ],
+            "name": "R"
+          },
+          {
+            "id": "S",
+            "type": "bus",
+            "at": [
+              4,
+              2
+            ],
+            "name": "115 V alternatif de secours",
+            "name_en": "115 V AC emergency"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "A",
+              "P",
+              "B"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A",
+              "Q",
+              "D"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "R",
+              "S"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    }
+  ]
+}

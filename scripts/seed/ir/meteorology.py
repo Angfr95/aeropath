@@ -42,7 +42,16 @@ def build():
                   'quiz_format': 'chapter_practice',
                   'tags': ['IR', 'mcq-four-options'],
                   'illustration': {'src': '/illustrations/ir-050-001.svg',
-                                   'alt': 'Givrage : reconnaître et décider'}},
+                                   'title': 'Même température, une seule aile givre',
+                                   'title_en': 'Same temperature, only one wing ices up',
+                                   'subtitle': 'Il faut du froid et de l’eau liquide ; la durée d’exposition '
+                                               'fait l’épaisseur.',
+                                   'subtitle_en': 'It takes cold and liquid water; exposure time builds the '
+                                                  'thickness.',
+                                   'alt': 'Deux profils d’aile à −6 °C : propre dans l’air sec, couvert de '
+                                          'glace au bord d’attaque dans un nuage de gouttes liquides.',
+                                   'alt_en': 'Two wing sections at −6 °C: clean in dry air, iced at the '
+                                             'leading edge in a cloud of liquid drops.'}},
      'concepts': [{'concept_id': 'IR_050_001_C01',
                    'title': 'Identifier les conditions',
                    'title_en': 'Identify conditions',
@@ -51,8 +60,8 @@ def build():
                               'Expliquer le mécanisme avant de choisir une action : quelles données '
                               'observez-vous, que permettent-elles de conclure et que manque-t-il ? À la fin du '
                               'chapitre, vous devez pouvoir relier les conditions au dépôt, distinguer '
-                              'protection et domaine approuvé, puis comparer des issues. Les exemples sont '
-                              'fictifs ; les actions propres à un avion viennent de son manuel de vol.\n'
+                              'protection et domaine approuvé, puis comparer des issues. Les actions propres à '
+                              'un avion viennent de son manuel de vol.\n'
                               '\n'
                               '### Relier eau, température et exposition\n'
                               '\n'
@@ -85,8 +94,7 @@ def build():
                                  'Explain the mechanism before choosing an action: what do you observe, what can '
                                  'you conclude and what is missing? By the end, relate conditions to '
                                  'accumulation, distinguish protection from the approved envelope, and compare '
-                                 'escape options. Examples are fictional; aircraft-specific actions come from '
-                                 'its flight manual.\n'
+                                 'escape options. Aircraft-specific actions come from its flight manual.\n'
                                  '\n'
                                  '### Link water, temperature and exposure\n'
                                  '\n'
@@ -120,11 +128,12 @@ def build():
                    'title_en': 'Distinguish deposits',
                    'content': '### Décrire avant d’interpréter\n'
                               '\n'
-                              'Le givre blanc est généralement opaque et rugueux : une congélation rapide '
-                              'emprisonne de l’air. Un dépôt plus transparent peut se former lorsque l’eau '
-                              's’étale avant de geler : c’est le verglas. Le dépôt mixte combine des '
-                              'caractéristiques des deux. Ces descriptions expliquent un mécanisme ; elles ne '
-                              'constituent pas un classement universel de dangerosité.\n'
+                              'Le givre blanc (« rime ice ») est généralement opaque et rugueux : une '
+                              'congélation rapide emprisonne de l’air. Un dépôt plus transparent se forme quand '
+                              'l’eau s’étale avant de geler : c’est le givre transparent, ou verglas (« clear '
+                              'ice » en anglais). Le dépôt mixte combine des caractéristiques des deux. Ces '
+                              'descriptions expliquent un mécanisme ; elles ne constituent pas un classement '
+                              'universel de dangerosité.\n'
                               '\n'
                               'Noter le lieu du dépôt, son évolution et les changements de comportement. Blanc '
                               'ne signifie pas bénin ; peu visible ne signifie pas absent. Une observation '
@@ -150,9 +159,9 @@ def build():
                               'ne porte que sur une zone ; la conclusion étend abusivement son périmètre.',
                    'content_en': '### Describe before interpreting\n'
                                  '\n'
-                                 'Rime is generally opaque and rough: rapid freezing traps air. A more '
-                                 'transparent deposit can form when water spreads before freezing: clear ice. '
-                                 'Mixed ice combines characteristics of both. These descriptions explain a '
+                                 'Rime ice is generally opaque and rough: rapid freezing traps air. A more '
+                                 'transparent deposit forms when water spreads before freezing: this is clear '
+                                 'ice. Mixed ice combines characteristics of both. These descriptions explain a '
                                  'mechanism; they are not a universal ranking of danger.\n'
                                  '\n'
                                  'Note deposit location, development and changes in aircraft behaviour. White '
@@ -255,15 +264,15 @@ def build():
                               '000 ft, avec le même minimum. GS 120 kt pour les deux ; toutes les autres '
                               'contraintes sont vérifiées pour B. A demanderait 60 × 6/120 = 3 minutes mais '
                               'viole le minimum. B demande 9 minutes et satisfait les données. Choisir d’abord '
-                              'le temps le plus court ferait retenir une option incompatible. Ces nombres ne '
-                              'sont pas une procédure opérationnelle.\n'
+                              'le temps le plus court ferait retenir une route interdite.\n'
                               '\n'
                               '### Réévaluer avec les observations\n'
                               '\n'
                               'Si le dépôt contredit la prévision, actualiser la décision avec position, niveau, '
                               'heure, évolution et effets observés. Un compte rendu ancien, à un autre niveau ou '
-                              'd’un autre avion ne garantit pas vos conditions. L’absence de compte rendu n’est '
-                              'pas une observation d’absence de glace.\n'
+                              'd’un autre avion ne garantit pas vos conditions. L’absence de compte rendu ne '
+                              'prouve pas l’absence de glace. À votre tour, signalez au contrôle tout givrage '
+                              'modéré ou fort : c’est obligatoire (SERA.12005).\n'
                               '\n'
                               '**À restituer sans le cours :** séparer observation et interprétation ; expliquer '
                               'pourquoi un système fonctionnel peut ne pas suffire ; éliminer une issue '
@@ -271,20 +280,19 @@ def build():
                               'Une réponse justifiée nomme les informations utilisées et les limites de sa '
                               'conclusion.\n'
                               '\n'
-                              '### Exercice de transfert : ne pas laisser le temps décider seul\n'
-                              'Dans un dossier nouveau, construire une ligne par option : altitude prévue et '
-                              "minimum, domaine de l'avion, météo jusqu'à la sortie, distance, GS, carburant "
-                              'nécessaire et disponible. Éliminer une option incompatible avant de classer les '
-                              'durées. Si une donnée manque, écrire « inconnue », pas « favorable ».\n'
+                              '### Ne pas laisser le temps décider seul\n'
+                              'Devant un cas nouveau, écrivez une ligne par sortie possible : altitude prévue et '
+                              'minimum, limites de l’avion, météo jusqu’à la sortie, distance, vitesse sol, '
+                              'carburant nécessaire et disponible. Éliminez ce qui est impossible avant de '
+                              'comparer les durées. Si une donnée manque, écrivez « inconnue », pas « favorable '
+                              '».\n'
                               '\n'
                               '**Contre-exemple guidé :** C demande 7 minutes, mais ses performances de montée '
                               'dans les conditions prévues ne sont pas établies ; D demande 11 minutes et ses '
                               'contraintes sont vérifiées. Les seules durées ne démontrent pas que C est '
-                              'réalisable. La donnée à rechercher concerne précisément sa montée. Si les deux '
-                              'trajets sont admissibles selon les hypothèses, le temps peut aider à comparer '
-                              "l'exposition ; il ne quantifie pas à lui seul la gravité du dépôt. Les exercices "
-                              'suivants changent distances, vitesses et contraintes ; ils ne prescrivent pas de '
-                              'trajectoire réelle.\n'
+                              'réalisable. La donnée à rechercher concerne précisément sa montée. Quand les deux '
+                              'routes sont possibles, la plus courte limite l’exposition ; mais le temps ne '
+                              'mesure pas à lui seul la gravité du dépôt.\n'
                               '\n'
                               '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
                               'La matière 050 comporte 63 questions en 90 minutes dans le tableau EASA cité. Ce '
@@ -306,34 +314,32 @@ def build():
                                  '8,000 ft with the same minimum. GS is 120 kt for both; all other constraints '
                                  'are verified for B. A would take 60 × 6/120 = 3 minutes but violates the '
                                  'minimum. B takes 9 minutes and meets the inputs. Selecting the shortest time '
-                                 'first would favour an incompatible option. These numbers are not an '
-                                 'operational procedure.\n'
+                                 'first would favour a prohibited route.\n'
                                  '\n'
                                  '### Reassess using observations\n'
                                  '\n'
                                  'If accumulation contradicts the forecast, update the decision using position, '
                                  'level, time, trend and observed effects. An old report, another level or '
-                                 'another aircraft cannot guarantee your conditions. No report is not an '
-                                 'observation of no ice.\n'
+                                 'another aircraft cannot guarantee your conditions. The absence of reports does '
+                                 'not prove the absence of ice. In turn, report any moderate or severe icing to '
+                                 'ATC: this is mandatory (SERA.12005).\n'
                                  '\n'
                                  '**Recall without the lesson:** separate observation and interpretation; '
                                  'explain why functioning equipment may not suffice; reject an incompatible exit '
                                  'before comparing times; identify missing information. A justified answer names '
                                  'the inputs used and the limits of its conclusion.\n'
                                  '\n'
-                                 '### Transfer exercise: time alone must not decide\n'
-                                 'For a new brief, create one row per option: planned altitude and minimum, '
-                                 'aircraft approval, weather to exit, distance, GS, required and available fuel. '
-                                 'Eliminate an incompatible option before ranking durations. Mark missing '
-                                 'information “unknown”, not “favourable”.\n'
+                                 '### Time alone must not decide\n'
+                                 'For a new case, write one line per possible exit: planned altitude and '
+                                 'minimum, aircraft limitations, weather up to the exit, distance, groundspeed, '
+                                 'fuel required and available. Eliminate what is impossible before comparing '
+                                 'times. If information is missing, write “unknown”, not “favourable”.\n'
                                  '\n'
                                  '**Worked counterexample:** C takes seven minutes but climb performance in the '
                                  'expected conditions is unestablished; D takes eleven minutes with verified '
                                  "constraints. Durations alone do not establish C's feasibility. The missing "
-                                 'evidence concerns its climb. If both routes are admissible under the '
-                                 'assumptions, time can help compare exposure; it does not alone quantify '
-                                 'deposit severity. The following exercises change distances, speeds and '
-                                 'constraints; they do not prescribe real trajectories.\n'
+                                 'evidence concerns its climb. When both routes are possible, the shorter one '
+                                 'limits exposure; but time alone does not measure how serious the deposit is.\n'
                                  '\n'
                                  '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
                                  'Subject 050 has 63 questions in 90 minutes in the cited EASA table. This '
@@ -345,29 +351,29 @@ def build():
      'questions': [{'concept_id': 'IR_050_001_C01',
                     'concept_title': 'Identifier les conditions',
                     'level': 3,
-                    'question': 'Deux segments sont à −6 °C : A en air sec sans précipitations, B dans un nuage '
-                                'contenant des gouttes liquides. Pour le givrage de cellule par impact, quelle '
-                                'comparaison est justifiée ?',
-                    'question_en': 'Two legs are at −6 °C: A in dry air without precipitation, B in cloud '
-                                   'containing liquid droplets. Which comparison is justified for impact icing '
-                                   'on the airframe?',
-                    'options': ['B fournit l’eau liquide nécessaire ; la température seule ne suffit pas',
-                                'Le risque est identique puisque la température est identique',
-                                'A présente le plus de risque car l’air sec refroidit davantage',
-                                'B présente un risque seulement après congélation des gouttes en cristaux'],
-                    'options_en': ['B supplies the required liquid water; temperature alone is insufficient',
-                                   'Risk is identical because temperature is identical',
-                                   'A presents greater risk because dry air cools more',
-                                   'B poses a risk only after droplets freeze into crystals'],
-                    'correct_answer': 'B fournit l’eau liquide nécessaire ; la température seule ne suffit pas',
-                    'explanation': 'La différence utile est l’eau liquide en B. Les gouttes peuvent rester '
-                                   'liquides sous 0 °C puis geler à l’impact. Une égalité de température ne '
-                                   'donne pas une égalité d’exposition ; attendre des cristaux confond l’état '
-                                   'avant et après congélation.',
-                    'explanation_en': 'The useful difference is liquid water in B. Droplets may remain liquid '
-                                      'below freezing, then freeze on impact. Equal temperature does not mean '
-                                      'equal exposure; waiting for crystals confuses states before and after '
-                                      'freezing.',
+                    'question': 'Votre route traverse deux zones à −6 °C : A en air sec, sans précipitations ; B '
+                                'dans un nuage de gouttes liquides. Où la cellule risque-t-elle de givrer, et '
+                                'pourquoi ?',
+                    'question_en': 'Your route crosses two areas at −6 °C: A in dry air without precipitation; B '
+                                   'in a cloud of liquid droplets. Where is the airframe likely to ice up, and '
+                                   'why?',
+                    'options': ['En B : il y a de l’eau liquide, la température seule ne suffit pas',
+                                'Autant en A qu’en B, puisque la température est la même',
+                                'Surtout en A, car l’air sec refroidit davantage',
+                                'En B, mais seulement quand les gouttes sont devenues des cristaux'],
+                    'options_en': ['In B: there is liquid water; temperature alone is not enough',
+                                   'As much in A as in B, since the temperature is the same',
+                                   'Mainly in A, because dry air cools more',
+                                   'In B, but only once the droplets have turned into crystals'],
+                    'correct_answer': 'En B : il y a de l’eau liquide, la température seule ne suffit pas',
+                    'explanation': 'En B, les gouttes sont en surfusion : liquides sous 0 °C, elles gèlent en '
+                                   'touchant l’avion. En A, il n’y a pas d’eau à geler, même à la même '
+                                   'température. Des gouttes déjà transformées en cristaux adhèrent peu à la '
+                                   'cellule : c’est l’eau encore liquide qui la givre.',
+                    'explanation_en': 'In B, the droplets are supercooled: liquid below 0 °C, they freeze on '
+                                      'contact with the aircraft. In A there is no water to freeze, even at the '
+                                      'same temperature. Droplets that have already turned into crystals adhere '
+                                      'little to the airframe: it is the water still liquid that ices it.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -380,25 +386,27 @@ def build():
                    {'concept_id': 'IR_050_001_C01',
                     'concept_title': 'Identifier les conditions',
                     'level': 3,
-                    'question': 'L’isotherme 0 °C est prévu à 5 000 ft, mais un profil local révèle une '
-                                'inversion. Quelle information évalue le mieux une couche à 7 000 ft ?',
-                    'question_en': 'The freezing level is forecast at 5,000 ft, but a local profile shows an '
-                                   'inversion. Which information best assesses a layer at 7,000 ft?',
-                    'options': ['Un gradient standard appliqué uniquement aux 2 000 ft d’écart',
-                                'La température au sol extrapolée sans considérer l’inversion',
-                                'La première altitude de 0 °C prise comme frontière unique',
-                                'Le profil de température et l’eau liquide à ce niveau'],
-                    'options_en': ['A standard lapse rate applied only to the 2,000 ft difference',
-                                   'Surface temperature extrapolated without considering the inversion',
-                                   'The first 0 °C altitude treated as the only boundary',
-                                   'Temperature profile and liquid water at that level'],
-                    'correct_answer': 'Le profil de température et l’eau liquide à ce niveau',
-                    'explanation': 'L’inversion peut produire plusieurs passages à 0 °C. Il faut examiner la '
-                                   'couche visée, avec son eau liquide. Les autres choix remplacent le profil '
-                                   'réel par une simplification qui écarte précisément la donnée nouvelle.',
-                    'explanation_en': 'An inversion may produce several crossings of 0 °C. Examine the target '
-                                      'layer and its liquid water. The other choices replace the actual profile '
-                                      'with a simplification that discards the new evidence.',
+                    'question': 'L’isotherme 0 °C est prévue à 5 000 ft, mais un sondage montre une inversion. '
+                                'Que regardez-vous pour évaluer le risque de givrage à 7 000 ft ?',
+                    'question_en': 'The freezing level is forecast at 5,000 ft, but a sounding shows an '
+                                   'inversion. What do you look at to assess the icing risk at 7,000 ft?',
+                    'options': ['Le gradient standard, appliqué aux 2 000 ft d’écart',
+                                'La température au sol, extrapolée jusqu’à 7 000 ft',
+                                'La première altitude où il fait 0 °C',
+                                'La température et l’eau liquide à 7 000 ft'],
+                    'options_en': ['The standard lapse rate, applied to the 2,000 ft difference',
+                                   'The surface temperature, extrapolated up to 7,000 ft',
+                                   'The first altitude where it is 0 °C',
+                                   'The temperature and the liquid water at 7,000 ft'],
+                    'correct_answer': 'La température et l’eau liquide à 7 000 ft',
+                    'explanation': 'Avec une inversion, la température peut repasser plusieurs fois par 0 °C : '
+                                   'ni le gradient standard, ni la température au sol, ni la première altitude '
+                                   'de 0 °C ne disent ce qu’il en est à 7 000 ft. Il faut la température à ce '
+                                   'niveau et savoir si l’on y trouve de l’eau liquide.',
+                    'explanation_en': 'With an inversion, the temperature may cross 0 °C several times: neither '
+                                      'the standard lapse rate, nor the surface temperature, nor the first 0 °C '
+                                      'altitude tells you what happens at 7,000 ft. You need the temperature at '
+                                      'that level and whether liquid water is present there.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -411,27 +419,29 @@ def build():
                    {'concept_id': 'IR_050_001_C01',
                     'concept_title': 'Identifier les conditions',
                     'level': 3,
-                    'question': 'Deux observations à −5 °C : A, dix minutes dans un nuage ; B, cinq minutes dans '
-                                'un autre. Quelle donnée supplémentaire est nécessaire pour comparer les dépôts, '
-                                'à avion identique ?',
-                    'question_en': 'Two observations at −5 °C: A, ten minutes in cloud; B, five minutes in '
-                                   'another cloud. What additional data is needed to compare deposits on the '
-                                   'same aircraft type?',
-                    'options': ["Seulement l'égalité de température",
-                                "Seulement l'altitude pression de chaque vol",
-                                'Eau liquide et caractéristiques des gouttes dans chaque nuage',
-                                'Seulement la durée totale déjà fournie'],
-                    'options_en': ['Only the equal temperature',
-                                   "Only each flight's pressure altitude",
-                                   'Liquid water and droplet characteristics in each cloud',
-                                   'Only the total duration already supplied'],
-                    'correct_answer': 'Eau liquide et caractéristiques des gouttes dans chaque nuage',
-                    'explanation': "L'exposition est plus longue en A mais les nuages ne sont pas caractérisés. "
-                                   "Une accumulation dépend aussi de l'eau et des gouttes ; ni température égale "
-                                   'ni altitude seule ne rend les taux de dépôt comparables.',
-                    'explanation_en': 'Exposure is longer in A, but the clouds are uncharacterised. Accumulation '
-                                      'also depends on water and droplets; equal temperature or altitude alone '
-                                      'cannot establish comparable deposition rates.',
+                    'question': 'À −5 °C, l’avion A a passé dix minutes dans un nuage et l’avion B, du même '
+                                'type, cinq minutes dans un autre nuage. Que faut-il savoir de plus pour '
+                                'comparer la glace déposée ?',
+                    'question_en': 'At −5 °C, aircraft A spent ten minutes in a cloud and aircraft B, of the '
+                                   'same type, five minutes in another cloud. What else must be known to compare '
+                                   'the ice deposited?',
+                    'options': ['Rien : la température est la même',
+                                'L’altitude-pression de chaque vol',
+                                'L’eau liquide et la taille des gouttes',
+                                'Rien : A est resté deux fois plus longtemps'],
+                    'options_en': ['Nothing: the temperature is the same',
+                                   'The pressure altitude of each flight',
+                                   'The liquid water and the droplet size',
+                                   'Nothing: A stayed twice as long'],
+                    'correct_answer': 'L’eau liquide et la taille des gouttes',
+                    'explanation': 'A est resté plus longtemps, mais son nuage contenait peut-être moins d’eau. '
+                                   'Le dépôt dépend de la quantité d’eau surfondue, de la taille des gouttes, de '
+                                   'la vitesse de l’avion et de la durée : ni la température, ni la durée seule, '
+                                   'ni l’altitude ne permettent de comparer.',
+                    'explanation_en': 'A stayed longer, but its cloud may have contained less water. The deposit '
+                                      'depends on the amount of supercooled water, droplet size, aircraft speed '
+                                      'and time: neither temperature, nor time alone, nor altitude allows a '
+                                      'comparison.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -444,25 +454,31 @@ def build():
                    {'concept_id': 'IR_050_001_C01',
                     'concept_title': 'Identifier les conditions',
                     'level': 3,
-                    'question': 'De la pluie traverse une couche positive puis une couche sous 0 °C en restant '
-                                'liquide. Quelle interprétation décrit le danger d’impact ?',
-                    'question_en': 'Rain crosses an above-freezing layer, then a subzero layer while remaining '
-                                   'liquid. Which interpretation describes the impact hazard?',
-                    'options': ['Le risque dépend uniquement de la température à l’aérodrome',
-                                'Les gouttes surfondues peuvent geler sur les surfaces rencontrées',
-                                'La couche chaude supprime le risque dans la couche froide suivante',
-                                'La pluie devient nécessairement neige dès le passage sous 0 °C'],
-                    'options_en': ['Risk depends only on temperature at the aerodrome',
-                                   'Supercooled drops may freeze on surfaces they strike',
-                                   'The warm layer removes risk in the following cold layer',
-                                   'Rain necessarily becomes snow as soon as it crosses below 0 °C'],
-                    'correct_answer': 'Les gouttes surfondues peuvent geler sur les surfaces rencontrées',
-                    'explanation': 'L’eau reste liquide d’après l’énoncé : elle est surfondue dans la couche '
-                                   'froide. La couche chaude précédente ne protège pas la suite du trajet. La '
-                                   'température au sol ne décrit pas ce profil vertical.',
-                    'explanation_en': 'The stem says the water remains liquid: it is supercooled in the cold '
-                                      'layer. The preceding warm layer does not protect the rest of the route. '
-                                      'Surface temperature does not describe this vertical profile.',
+                    'question': 'De la pluie tombe d’une couche à température positive dans une couche d’air '
+                                'sous 0 °C, sans geler. Quel danger présente-t-elle pour un avion qui vole dans '
+                                'la couche froide ?',
+                    'question_en': 'Rain falls from an above-freezing layer into air below 0 °C without '
+                                   'freezing. What danger does it present to an aircraft flying in the cold '
+                                   'layer?',
+                    'options': ['Aucun, si la température est positive à l’aérodrome',
+                                'Ses gouttes surfondues gèlent en touchant l’avion',
+                                'Aucun, car elle s’est réchauffée dans la couche positive',
+                                'Elle devient de la neige, qui réduit seulement la visibilité'],
+                    'options_en': ['None, if the temperature at the aerodrome is above freezing',
+                                   'Its supercooled drops freeze on contact with the aircraft',
+                                   'None, because it warmed up in the above-freezing layer',
+                                   'It turns into snow, which only reduces visibility'],
+                    'correct_answer': 'Ses gouttes surfondues gèlent en touchant l’avion',
+                    'explanation': 'Restée liquide sous 0 °C, cette pluie est surfondue : c’est la pluie '
+                                   'verglaçante, qui peut couvrir très vite l’avion de glace. Son passage dans '
+                                   'l’air positif ne protège pas : c’est lui qui l’a fait fondre. La température '
+                                   'au sol ne dit rien de la couche froide en altitude, et la pluie n’a pas gelé '
+                                   'en neige.',
+                    'explanation_en': 'Still liquid below 0 °C, this rain is supercooled: it is freezing rain, '
+                                      'which can cover the aircraft with ice very quickly. Passing through the '
+                                      'warm air gives no protection: that is what melted it. Surface temperature '
+                                      'says nothing about the cold layer aloft, and the rain has not frozen into '
+                                      'snow.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -475,25 +491,27 @@ def build():
                    {'concept_id': 'IR_050_001_C02',
                     'concept_title': 'Distinguer les dépôts',
                     'level': 3,
-                    'question': 'Un dépôt devient blanc, opaque et rugueux. Quel mécanisme est le plus '
-                                'compatible avec cette observation ?',
-                    'question_en': 'A deposit becomes white, opaque and rough. Which mechanism best matches this '
-                                   'observation?',
-                    'options': ['Une congélation rapide emprisonnant de l’air',
-                                'Un étalement prolongé avant congélation donnant surtout une couche transparente',
-                                'Une fonte complète suivie d’évaporation sans dépôt',
-                                'Une condensation liquide restant au-dessus de 0 °C'],
-                    'options_en': ['Rapid freezing trapping air',
-                                   'Prolonged spreading before freezing, mainly producing a transparent layer',
-                                   'Complete melting followed by evaporation without a deposit',
-                                   'Liquid condensation remaining above 0 °C'],
-                    'correct_answer': 'Une congélation rapide emprisonnant de l’air',
-                    'explanation': 'L’aspect évoque le givre blanc. L’étalement avant congélation correspond '
-                                   'plutôt au verglas. Identifier le mécanisme n’autorise pas à classer le dépôt '
-                                   'comme bénin : position, forme et effets restent à examiner.',
-                    'explanation_en': 'The appearance suggests rime. Spreading before freezing is more '
-                                      'characteristic of clear ice. Identifying the mechanism does not make the '
-                                      'deposit harmless: location, shape and effects still matter.',
+                    'question': 'La glace qui se dépose sur l’aile est blanche, opaque et rugueuse. Comment '
+                                's’est-elle formée ?',
+                    'question_en': 'The ice building up on the wing is white, opaque and rough. How did it form?',
+                    'options': ['Par congélation rapide, en emprisonnant de l’air',
+                                'Par étalement de l’eau, puis congélation lente',
+                                'Par fonte de la neige, puis évaporation',
+                                'Par condensation d’air humide au-dessus de 0 °C'],
+                    'options_en': ['By rapid freezing, trapping air',
+                                   'By water spreading, then freezing slowly',
+                                   'By snow melting, then evaporating',
+                                   'By condensation of moist air above 0 °C'],
+                    'correct_answer': 'Par congélation rapide, en emprisonnant de l’air',
+                    'explanation': 'C’est du givre blanc (« rime ice ») : de petites gouttes gèlent au contact '
+                                   'et emprisonnent de l’air. Quand l’eau s’étale avant de geler lentement, la '
+                                   'glace est au contraire transparente (« clear ice »). Savoir comment il s’est '
+                                   'formé ne le rend pas inoffensif : son emplacement, sa forme et ses effets '
+                                   'comptent.',
+                    'explanation_en': 'This is rime ice: small droplets freeze on contact and trap air. When '
+                                      'water spreads before freezing slowly, the ice is transparent instead '
+                                      '(clear ice). Knowing how it formed does not make it harmless: its '
+                                      'location, shape and effects matter.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -506,26 +524,27 @@ def build():
                    {'concept_id': 'IR_050_001_C02',
                     'concept_title': 'Distinguer les dépôts',
                     'level': 3,
-                    'question': 'Un dépôt transparent est difficile à distinguer sur une surface mal éclairée. '
-                                'Quelle conclusion est fondée ?',
-                    'question_en': 'A transparent deposit is difficult to distinguish on a poorly lit surface. '
-                                   'Which conclusion is justified?',
-                    'options': ['Une faible visibilité du dépôt indique une faible accumulation',
-                                'Un dépôt transparent est moins dangereux à toute épaisseur',
-                                'L’absence de rugosité visible prouve le maintien du profil initial',
-                                'La visibilité du dépôt ne quantifie pas sa gravité'],
-                    'options_en': ['Poor deposit visibility indicates little accumulation',
-                                   'A transparent deposit is less hazardous at every thickness',
-                                   'No visible roughness proves the original profile is maintained',
-                                   'Deposit visibility does not quantify severity'],
-                    'correct_answer': 'La visibilité du dépôt ne quantifie pas sa gravité',
-                    'explanation': 'Éclairage et aspect limitent l’observation. Celle-ci ne mesure ni épaisseur, '
-                                   'ni géométrie, ni effets. Les autres propositions transforment une difficulté '
-                                   'de détection en preuve de sécurité ; il faut poursuivre la surveillance '
-                                   'adaptée.',
-                    'explanation_en': 'Lighting and appearance limit observation. It measures neither thickness, '
-                                      'geometry nor effects. The other choices turn detection difficulty into '
-                                      'evidence of safety; appropriate monitoring must continue.',
+                    'question': 'De nuit, vous distinguez mal un dépôt de glace transparent sur l’aile. Que '
+                                'devez-vous en penser ?',
+                    'question_en': 'At night you can hardly make out a deposit of clear ice on the wing. What '
+                                   'should you conclude?',
+                    'options': ['Il est mince, puisqu’il se voit mal',
+                                'Il est moins dangereux que du givre blanc',
+                                'Il ne déforme pas l’aile, puisqu’il paraît lisse',
+                                'Il peut être épais et dangereux, même s’il se voit mal'],
+                    'options_en': ['It is thin, since it is hard to see',
+                                   'It is less dangerous than rime',
+                                   'It does not alter the wing shape, since it looks smooth',
+                                   'It may be thick and dangerous, even though it is hard to see'],
+                    'correct_answer': 'Il peut être épais et dangereux, même s’il se voit mal',
+                    'explanation': 'Mal voir un dépôt ne dit rien de son épaisseur, de sa forme ni de ses '
+                                   'effets. La glace transparente est dense, adhère bien et peut déformer l’aile '
+                                   'sans paraître rugueuse. Surveillez la vitesse et le comportement de l’avion, '
+                                   'appliquez la procédure et sortez de la zone givrante.',
+                    'explanation_en': 'Not seeing a deposit well says nothing about its thickness, shape or '
+                                      'effects. Clear ice is dense, sticks firmly and can alter the wing without '
+                                      'looking rough. Watch the airspeed and the aircraft’s behaviour, apply the '
+                                      'procedure and leave the icing area.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -538,26 +557,29 @@ def build():
                    {'concept_id': 'IR_050_001_C02',
                     'concept_title': 'Distinguer les dépôts',
                     'level': 3,
-                    'question': 'Le dégivrage nettoie sa zone, mais une bande de glace apparaît derrière la '
-                                'surface protégée. Quelle interprétation doit guider la réévaluation ?',
-                    'question_en': 'De-icing clears its own area, but a band of ice appears aft of the protected '
-                                   'surface. Which interpretation should guide reassessment?',
-                    'options': ['La bande prouve nécessairement une panne électrique du dégivrage',
-                                'La protection des sondes compense cette accumulation',
-                                'L’accumulation peut dépasser la zone que le système protège',
-                                'Le nettoyage du bord d’attaque prouve la maîtrise du dépôt total'],
-                    'options_en': ['The band necessarily proves an electrical de-icing failure',
-                                   'Probe protection compensates for this accumulation',
-                                   'Accumulation may extend beyond the area protected by the system',
-                                   'A clear leading edge proves control of the entire deposit'],
-                    'correct_answer': 'L’accumulation peut dépasser la zone que le système protège',
-                    'explanation': 'Le système peut fonctionner localement sans maîtriser les zones arrière. '
-                                   'Appliquer les procédures et réévaluer la sortie ; cette observation ne '
-                                   'diagnostique pas à elle seule une panne électrique ni un type exact de '
-                                   'gouttes.',
-                    'explanation_en': 'The system may work locally without controlling aft areas. Apply '
-                                      'procedures and reassess the exit; this observation alone diagnoses '
-                                      'neither electrical failure nor an exact droplet type.',
+                    'question': 'Le dégivrage nettoie bien le bord d’attaque, mais une bande de glace se forme '
+                                'juste derrière la zone protégée. Que devez-vous en conclure ?',
+                    'question_en': 'De-icing clears the leading edge well, but a band of ice is forming just '
+                                   'behind the protected area. What should you conclude?',
+                    'options': ['Le dégivrage est en panne : il faut le couper',
+                                'Rien de grave, tant que les sondes sont chauffées',
+                                'Le système est dépassé : il faut sortir de la zone',
+                                'Rien de grave : un bord d’attaque propre suffit'],
+                    'options_en': ['The de-icing system has failed: switch it off',
+                                   'Nothing serious, as long as the probes are heated',
+                                   'The system is overwhelmed: leave the icing area',
+                                   'Nothing serious: a clear leading edge is enough'],
+                    'correct_answer': 'Le système est dépassé : il faut sortir de la zone',
+                    'explanation': 'Le système marche, mais de grosses gouttes surfondues peuvent geler derrière '
+                                   'la zone qu’il protège. C’est un signe classique de conditions trop sévères : '
+                                   'appliquez le manuel et sortez de la zone. Un bord d’attaque propre ou des '
+                                   'sondes chauffées ne protègent pas le reste de l’aile, et cette bande ne '
+                                   'prouve pas une panne.',
+                    'explanation_en': 'The system works, but supercooled large droplets can freeze behind the '
+                                      'area it protects. This is a classic sign of conditions that are too '
+                                      'severe: apply the manual and leave the area. A clear leading edge or '
+                                      'heated probes do not protect the rest of the wing, and this band does not '
+                                      'prove a failure.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -570,29 +592,28 @@ def build():
                    {'concept_id': 'IR_050_001_C02',
                     'concept_title': 'Distinguer les dépôts',
                     'level': 3,
-                    'question': 'Exercice de préparation : le manuel de l’avion exclut la pluie verglaçante. Le '
-                                'trajet prévu en rencontre, mais tous les équipements fonctionnent. Quelle '
-                                'décision respecte ces données ?',
-                    'question_en': 'Planning exercise: the aircraft manual excludes freezing rain. The planned '
-                                   'route encounters it, but all equipment works. Which decision respects these '
-                                   'inputs?',
-                    'options': ['Remplacer la restriction par un compte rendu favorable d’un autre type d’avion',
-                                'Modifier le projet pour éviter les conditions exclues',
-                                'Garder le trajet en activant tous les équipements plus tôt',
-                                'Garder le trajet si l’exposition dure moins de cinq minutes'],
-                    'options_en': ['Replace the restriction with a favourable report from another aircraft type',
-                                   'Change the plan to avoid the excluded conditions',
-                                   'Keep the route and activate all equipment earlier',
-                                   'Keep the route if exposure lasts under five minutes'],
-                    'correct_answer': 'Modifier le projet pour éviter les conditions exclues',
-                    'explanation': 'La restriction est explicite : équipement fonctionnel ne signifie pas '
-                                   'domaine illimité. Ni un délai inventé de cinq minutes ni l’expérience d’un '
-                                   'autre avion ne modifient ce manuel. La décision se prend ici avant '
-                                   'exposition.',
-                    'explanation_en': 'The restriction is explicit: functioning equipment does not mean an '
-                                      'unlimited envelope. Neither an invented five-minute allowance nor another '
-                                      'aircraft’s experience changes the manual. This decision is made before '
-                                      'exposure.',
+                    'question': 'Le manuel de vol interdit la pluie verglaçante. Elle est prévue sur votre '
+                                'route, mais tous les équipements de l’avion fonctionnent. Que décidez-vous '
+                                'avant le départ ?',
+                    'question_en': 'The flight manual prohibits freezing rain. It is forecast on your route, but '
+                                   'all the aircraft’s equipment works. What do you decide before departure?',
+                    'options': ['Vous fier au compte rendu favorable d’un autre avion',
+                                'Changer de route ou d’heure pour l’éviter',
+                                'Mettre tous les équipements en marche plus tôt',
+                                'La traverser en moins de cinq minutes'],
+                    'options_en': ['Rely on a favourable report from another aircraft',
+                                   'Change the route or the time to avoid it',
+                                   'Switch on all the equipment earlier',
+                                   'Fly through it in less than five minutes'],
+                    'correct_answer': 'Changer de route ou d’heure pour l’éviter',
+                    'explanation': 'L’interdiction s’applique même si tout fonctionne : l’équipement ne couvre '
+                                   'que les conditions pour lesquelles l’avion est certifié. Ni une traversée '
+                                   'courte, ni une mise en marche plus tôt, ni le passage d’un autre avion ne la '
+                                   'lèvent. La décision se prend au sol, avant d’y être exposé.',
+                    'explanation_en': 'The prohibition applies even if everything works: equipment covers only '
+                                      'the conditions for which the aircraft is certified. Neither a short '
+                                      'crossing, nor switching on earlier, nor another aircraft’s passage lifts '
+                                      'it. The decision is made on the ground, before being exposed.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -605,28 +626,28 @@ def build():
                    {'concept_id': 'IR_050_001_C03',
                     'concept_title': 'Comprendre les effets',
                     'level': 3,
-                    'question': 'En accumulation observée, altitude, configuration et puissance restent '
-                                "constantes tandis que l'IAS baisse. Quel raisonnement distingue effet possible "
-                                'et preuve ?',
-                    'question_en': 'During observed accumulation, altitude, configuration and power stay '
-                                   'constant while IAS falls. Which reasoning separates a possible effect from '
-                                   'proof?',
-                    'options': ['Une hausse de traînée est cohérente, à recouper avec les autres paramètres',
-                                "La baisse d'IAS mesure directement la nouvelle vitesse de décrochage",
-                                "La baisse d'IAS quantifie à elle seule la masse de glace",
-                                "L'altitude constante prouve que la portance maximale est inchangée"],
-                    'options_en': ['Increased drag is consistent and needs cross-checking',
-                                   'Falling IAS directly measures the new stall speed',
-                                   'Falling IAS alone quantifies ice mass',
-                                   'Constant altitude proves maximum lift is unchanged'],
-                    'correct_answer': 'Une hausse de traînée est cohérente, à recouper avec les autres '
-                                      'paramètres',
-                    'explanation': 'La tendance est compatible avec une augmentation de traînée mais ne fournit '
-                                   'ni vitesse de décrochage ni masse déposée. Maintenir la portance nécessaire '
-                                   'au palier ne mesure pas la portance maximale disponible.',
-                    'explanation_en': 'The trend is consistent with increased drag but supplies neither stall '
-                                      'speed nor deposited mass. Maintaining lift needed for level flight does '
-                                      'not measure maximum available lift.',
+                    'question': 'De la glace se dépose sur l’avion. L’altitude, la configuration et la puissance '
+                                'ne changent pas, mais l’IAS diminue. Qu’en concluez-vous ?',
+                    'question_en': 'Ice is building up on the aircraft. Altitude, configuration and power do not '
+                                   'change, but IAS is falling. What do you conclude?',
+                    'options': ['La traînée a sans doute augmenté, mais l’IAS est à recouper',
+                                'L’IAS affichée est la nouvelle vitesse de décrochage',
+                                'La baisse d’IAS donne la masse de glace déposée',
+                                'La portance maximale n’a pas changé, puisque l’altitude est tenue'],
+                    'options_en': ['Drag has probably increased, but the IAS needs cross-checking',
+                                   'The IAS shown is the new stall speed',
+                                   'The fall in IAS gives the mass of ice deposited',
+                                   'Maximum lift has not changed, since altitude is maintained'],
+                    'correct_answer': 'La traînée a sans doute augmenté, mais l’IAS est à recouper',
+                    'explanation': 'La glace augmente la traînée : à puissance égale, la vitesse baisse. Une '
+                                   'sonde givrée peut aussi fausser l’IAS, d’où le recoupement. Cette baisse ne '
+                                   'donne ni la masse de glace, ni la vitesse de décrochage, qui augmente sans '
+                                   'que rien ne l’affiche ; tenir l’altitude ne dit rien de la portance maximale '
+                                   'encore disponible.',
+                    'explanation_en': 'Ice increases drag: at the same power, speed falls. An iced probe can '
+                                      'also falsify IAS, hence the cross-check. This fall gives neither the mass '
+                                      'of ice nor the stall speed, which rises without anything showing it; '
+                                      'holding altitude says nothing about the maximum lift still available.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/ir-icing-effects.svg',
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
@@ -640,25 +661,27 @@ def build():
                    {'concept_id': 'IR_050_001_C03',
                     'concept_title': 'Comprendre les effets',
                     'level': 3,
-                    'question': 'Sous pilote automatique, l’altitude reste stable mais l’IAS décroît pendant une '
-                                'accumulation. Que démontre l’altitude stable ?',
-                    'question_en': 'On autopilot, altitude remains stable but IAS decreases during accumulation. '
-                                   'What does stable altitude establish?',
-                    'options': ['Une marge au décrochage constante',
-                                'L’absence d’effet aérodynamique puisque la trajectoire est tenue',
-                                'L’efficacité de tous les dispositifs de protection',
-                                'Seulement le maintien d’altitude observé, pas celui des marges'],
-                    'options_en': ['A constant stall margin',
-                                   'No aerodynamic effect because the flight path is maintained',
-                                   'Effectiveness of all protection systems',
-                                   'Only observed altitude holding, not preservation of margins'],
-                    'correct_answer': 'Seulement le maintien d’altitude observé, pas celui des marges',
-                    'explanation': 'Un paramètre maintenu peut masquer la tendance des autres. La baisse d’IAS '
-                                   'doit être recoupée et traitée selon les procédures de l’avion. L’altitude ne '
-                                   'mesure ni le dépôt ni la marge de vitesse.',
-                    'explanation_en': 'One maintained parameter can hide trends in others. Decreasing IAS must '
-                                      'be cross-checked and handled under aircraft procedures. Altitude measures '
-                                      'neither accumulation nor airspeed margin.',
+                    'question': 'Pilote automatique engagé, l’altitude reste stable pendant que la glace '
+                                's’accumule et que l’IAS baisse. Que prouve cette altitude stable ?',
+                    'question_en': 'With the autopilot engaged, altitude stays stable while ice builds up and '
+                                   'IAS falls. What does this stable altitude prove?',
+                    'options': ['Que la marge au décrochage est conservée',
+                                'Que la glace n’a pas d’effet aérodynamique',
+                                'Que les protections contre le givre sont efficaces',
+                                'Que le pilote automatique tient l’altitude'],
+                    'options_en': ['That the stall margin is preserved',
+                                   'That the ice has no aerodynamic effect',
+                                   'That the ice protection systems are effective',
+                                   'That the autopilot is holding altitude'],
+                    'correct_answer': 'Que le pilote automatique tient l’altitude',
+                    'explanation': 'Pour tenir l’altitude, le pilote automatique cabre peu à peu : l’incidence '
+                                   'augmente, la vitesse baisse et l’avion se rapproche du décrochage sans que '
+                                   'la trajectoire le montre. Surveillez l’IAS, appliquez la procédure givrage '
+                                   'et respectez les limites d’emploi du pilote automatique du manuel de vol.',
+                    'explanation_en': 'To hold altitude, the autopilot gradually pitches up: the angle of attack '
+                                      'increases, speed falls and the aircraft gets closer to the stall without '
+                                      'the flight path showing it. Watch the IAS, apply the icing procedure and '
+                                      'respect the autopilot limitations in the flight manual.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/ir-icing-effects.svg',
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
@@ -672,26 +695,31 @@ def build():
                    {'concept_id': 'IR_050_001_C03',
                     'concept_title': 'Comprendre les effets',
                     'level': 3,
-                    'question': 'Deux chaînes IAS indépendantes concordent et les sondes sont chauffées. Une '
-                                'aile présente une contamination visible. Quelle question reste non résolue par '
-                                'cet accord instrumental ?',
-                    'question_en': 'Two independent IAS chains agree and probes are heated. A wing is visibly '
-                                   'contaminated. Which question remains unresolved by instrument agreement?',
-                    'options': ["La présence de contamination signalée dans l'énoncé",
-                                'La valeur numérique affichée par chaque chaîne',
-                                "La marge aérodynamique de l'aile contaminée",
-                                'La concordance actuelle entre les deux IAS'],
-                    'options_en': ['Presence of the stated visible contamination',
-                                   'The numerical value displayed by each chain',
-                                   'Aerodynamic margin of the contaminated wing',
-                                   'Current agreement between both IAS values'],
-                    'correct_answer': "La marge aérodynamique de l'aile contaminée",
-                    'explanation': "L'accord renseigne sur la cohérence des mesures, pas sur la portance "
-                                   'maximale du profil contaminé. Les autres propositions sont des observations '
-                                   "déjà données, non l'inconnue à préserver dans le raisonnement.",
-                    'explanation_en': 'Agreement informs measurement consistency, not the contaminated '
-                                      "aerofoil's maximum lift. The other choices are already supplied "
-                                      'observations, not the remaining unknown.',
+                    'question': 'Vos deux anémomètres indépendants indiquent la même vitesse et leurs sondes '
+                                'sont chauffées, mais vous voyez de la glace sur une aile. Que vous manque-t-il '
+                                'pour connaître votre marge au décrochage ?',
+                    'question_en': 'Your two independent airspeed indicators show the same speed and their '
+                                   'probes are heated, but you can see ice on one wing. What do you still need '
+                                   'to know your stall margin?',
+                    'options': ['La confirmation qu’il y a de la glace',
+                                'La valeur affichée par chaque anémomètre',
+                                'La vitesse de décrochage de l’aile givrée',
+                                'L’accord entre les deux anémomètres'],
+                    'options_en': ['Confirmation that there is ice',
+                                   'The value shown by each indicator',
+                                   'The stall speed of the iced wing',
+                                   'Agreement between the two indicators'],
+                    'correct_answer': 'La vitesse de décrochage de l’aile givrée',
+                    'explanation': 'Deux anémomètres d’accord montrent que la vitesse affichée est crédible, pas '
+                                   'que l’aile porte comme avant. La glace réduit la portance maximale et '
+                                   'augmente la vitesse de décrochage d’une valeur que vous ne connaissez pas. '
+                                   'Les trois autres points sont déjà acquis. Suivez les vitesses que le manuel '
+                                   'donne pour le givrage et sortez de la zone.',
+                    'explanation_en': 'Two indicators in agreement show that the displayed speed is credible, '
+                                      'not that the wing lifts as before. Ice reduces maximum lift and raises '
+                                      'the stall speed by an amount you do not know. The other three points are '
+                                      'already established. Use the icing speeds given in the manual and leave '
+                                      'the area.',
                     'use_exercise_svg': False,
                     'explanation_illustration': '/illustrations/ir-icing-effects.svg',
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
@@ -705,25 +733,27 @@ def build():
                    {'concept_id': 'IR_050_001_C04',
                     'concept_title': 'Préparer une sortie',
                     'level': 3,
-                    'question': 'Un manuel prescrit l’activation d’un système avant l’entrée dans les conditions '
-                                'concernées. Quel raisonnement respecte la consigne ?',
-                    'question_en': 'A manual requires system activation before entering the relevant conditions. '
-                                   'Which reasoning respects the instruction?',
-                    'options': ['Retarder l’activation jusqu’à une baisse mesurable de vitesse',
-                                'Prévenir l’accumulation en suivant le déclenchement prescrit',
-                                'Attendre une épaisseur visible pour confirmer l’utilité du système',
-                                'Transposer le cycle d’un autre avion équipé de boudins'],
-                    'options_en': ['Delay activation until measurable speed loss',
-                                   'Prevent accumulation using the prescribed activation trigger',
-                                   'Wait for visible thickness to confirm the system is useful',
-                                   'Copy the cycle from another aircraft equipped with boots'],
-                    'correct_answer': 'Prévenir l’accumulation en suivant le déclenchement prescrit',
-                    'explanation': 'Le déclenchement est fourni : ne pas le remplacer par un seuil personnel. '
-                                   'Attendre glace ou perte de vitesse transforme la prévention en réaction '
-                                   'tardive. Les systèmes n’ont pas tous les mêmes procédures.',
-                    'explanation_en': 'The activation trigger is supplied: do not replace it with a personal '
-                                      'threshold. Waiting for ice or speed loss turns prevention into a late '
-                                      'reaction. Different systems need not use the same procedures.',
+                    'question': 'Votre avion a un système d’antigivrage, et non de dégivrage. Quand le '
+                                'mettez-vous en marche ?',
+                    'question_en': 'Your aircraft has an anti-icing system, not a de-icing system. When do you '
+                                   'switch it on?',
+                    'options': ['Dès que la vitesse commence à baisser',
+                                'Avant d’entrer dans la zone givrante',
+                                'Dès qu’une couche de glace est visible',
+                                'Au même moment que sur un avion à boudins'],
+                    'options_en': ['As soon as the airspeed starts to fall',
+                                   'Before entering the icing area',
+                                   'As soon as a layer of ice is visible',
+                                   'At the same time as on an aircraft with boots'],
+                    'correct_answer': 'Avant d’entrer dans la zone givrante',
+                    'explanation': 'Un antigivrage empêche la glace de se former : il doit être en marche avant '
+                                   'l’exposition, au moment fixé par le manuel. Attendre une baisse de vitesse '
+                                   'ou une couche visible, c’est agir trop tard. Les boudins pneumatiques sont '
+                                   'un dégivrage : ils cassent la glace déjà formée, avec leur propre procédure.',
+                    'explanation_en': 'Anti-icing prevents ice from forming: it must be on before exposure, at '
+                                      'the time set by the manual. Waiting for a speed loss or a visible layer '
+                                      'is acting too late. Pneumatic boots are a de-icing system: they break ice '
+                                      'that has already formed, with their own procedure.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -736,26 +766,29 @@ def build():
                    {'concept_id': 'IR_050_001_C04',
                     'concept_title': 'Préparer une sortie',
                     'level': 3,
-                    'question': 'La prévision annonçait peu de risque, mais une accumulation nouvelle s’étend '
-                                'hors des zones protégées. Quel élément impose de réexaminer le plan ?',
-                    'question_en': 'The forecast suggested little risk, but new accumulation extends beyond '
-                                   'protected areas. Which evidence calls for reassessment of the plan?',
-                    'options': ['L’observation actuelle et son évolution sur cet avion',
-                                'L’absence de signalement une heure auparavant',
-                                'Le seul classement peu risqué retenu au briefing',
-                                'Le fonctionnement apparent du système dans sa zone'],
-                    'options_en': ['Current observation and its trend on this aircraft',
-                                   'No report one hour earlier',
-                                   'Only the low-risk classification used in the briefing',
-                                   'The system apparently working in its own area'],
-                    'correct_answer': 'L’observation actuelle et son évolution sur cet avion',
-                    'explanation': 'L’observation remet en cause les hypothèses du plan. Appliquer les '
-                                   'procédures et réévaluer la sortie sans attendre une nouvelle prévision. Un '
-                                   'système actif et un ancien compte rendu ne neutralisent pas le dépôt '
-                                   'constaté.',
-                    'explanation_en': 'The observation challenges assumptions behind the plan. Apply procedures '
-                                      'and reassess the exit without waiting for a new forecast. An active '
-                                      'system and an old report do not negate the deposit observed.',
+                    'question': 'La prévision annonçait peu de givrage, mais de la glace s’étend au-delà des '
+                                'zones protégées. Sur quoi fondez-vous votre décision ?',
+                    'question_en': 'The forecast announced little icing, but ice is spreading beyond the '
+                                   'protected areas. What do you base your decision on?',
+                    'options': ['Sur ce que vous observez maintenant et son évolution',
+                                'Sur l’absence de compte rendu depuis une heure',
+                                'Sur le risque faible annoncé au briefing',
+                                'Sur le bon fonctionnement du dégivrage dans sa zone'],
+                    'options_en': ['On what you observe now and how it develops',
+                                   'On the absence of any report for an hour',
+                                   'On the low risk announced at the briefing',
+                                   'On the de-icing system working well in its own area'],
+                    'correct_answer': 'Sur ce que vous observez maintenant et son évolution',
+                    'explanation': 'Ce que vous voyez sur l’avion passe avant la prévision : appliquez la '
+                                   'procédure et sortez de la zone sans attendre un nouveau bulletin. L’absence '
+                                   'de compte rendu ne prouve pas l’absence de givrage, et un système efficace '
+                                   'dans sa zone n’empêche pas la glace ailleurs. Signalez aussi au contrôle '
+                                   'tout givrage modéré ou fort (SERA.12005).',
+                    'explanation_en': 'What you see on the aircraft comes before the forecast: apply the '
+                                      'procedure and leave the area without waiting for a new bulletin. The '
+                                      'absence of reports does not prove the absence of icing, and a system that '
+                                      'works in its own area does not prevent ice elsewhere. Also report any '
+                                      'moderate or severe icing to ATC (SERA.12005).',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
@@ -768,30 +801,32 @@ def build():
                    {'concept_id': 'IR_050_001_C04',
                     'concept_title': 'Préparer une sortie',
                     'level': 3,
-                    'question': 'Sorties fictives, profils fixes : A 12 NM à GS 120 kt, altitude 6 500 '
-                                'ft/minimum 7 000 ; B 21 NM à GS 140 kt, 8 000/7 000 ; C 16 NM à GS 120 kt, 8 '
-                                '000/7 000, consommation 10 kg. Carburant utilisable pour ces segments après '
-                                'protection des besoins ultérieurs : 8 kg ; B consomme 7 kg. Météo, performances '
-                                'et autres contraintes vérifiées. Quelle option satisfait altitude et carburant '
-                                '?',
-                    'question_en': 'Fictional exits, fixed profiles: A 12 NM at GS 120 kt, altitude 6,500 '
-                                   'ft/minimum 7,000; B 21 NM at GS 140 kt, 8,000/7,000; C 16 NM at GS 120 kt, '
-                                   '8,000/7,000, consumption 10 kg. Fuel usable for these segments after '
-                                   'protecting later requirements: 8 kg; B uses 7 kg. Weather, performance and '
-                                   'other constraints checked. Which meets altitude and fuel limits?',
-                    'options': ['A, 6 minutes', 'C, 8 minutes', 'B, 21 minutes', 'B, 9 minutes'],
-                    'options_en': ['A, 6 minutes', 'C, 8 minutes', 'B, 21 minutes', 'B, 9 minutes'],
-                    'correct_answer': 'B, 9 minutes',
-                    'explanation': 'A viole le minimum ; C exige 10 kg pour 8 disponibles. B respecte les deux '
-                                   'contraintes et demande 60 × 21/140 = 9 minutes. La durée la plus courte '
-                                   "n'est pas la première sélection ; les besoins ultérieurs sont protégés par "
-                                   'hypothèse, pas supposés nuls.',
-                    'explanation_en': 'A violates the minimum; C needs 10 kg with 8 available. B meets both '
-                                      'constraints and takes 60 × 21/140 = 9 minutes. Shortest time is not the '
-                                      'first filter; later fuel requirements are protected by assumption, not '
-                                      'assumed zero.',
+                    'question': 'Trois routes permettent de sortir de la zone givrante (annexe). L’altitude '
+                                'minimale est 7 000 ft et vous pouvez y consommer au plus 8 kg. A : 12 NM à 120 '
+                                'kt de vitesse sol, à 6 500 ft. B : 21 NM à 140 kt, à 8 000 ft, 7 kg. C : 16 NM '
+                                'à 120 kt, à 8 000 ft, 10 kg. Laquelle respecte les deux limites, et en combien '
+                                'de temps sortez-vous ?',
+                    'question_en': 'Three routes lead out of the icing area (annex). The minimum altitude is '
+                                   '7,000 ft and you may burn at most 8 kg on them. A: 12 NM at a groundspeed of '
+                                   '120 kt, at 6,500 ft. B: 21 NM at 140 kt, at 8,000 ft, 7 kg. C: 16 NM at 120 '
+                                   'kt, at 8,000 ft, 10 kg. Which one respects both limits, and how long does it '
+                                   'take to get out?',
+                    'options': ['Route A, 6 minutes', 'Route C, 8 minutes', 'Route B, 21 minutes', 'Route B, 9 minutes'],
+                    'options_en': ['Route A, 6 minutes', 'Route C, 8 minutes', 'Route B, 21 minutes', 'Route B, 9 minutes'],
+                    'correct_answer': 'Route B, 9 minutes',
+                    'explanation': 'A passe à 6 500 ft, sous le minimum de 7 000 ft. C demande 10 kg pour 8 '
+                                   'disponibles. B respecte les deux limites et sort en 60 × 21/140 = 9 minutes '
+                                   '; 21 minutes confond distance et temps. On élimine d’abord les routes '
+                                   'impossibles, puis on compare les durées : A (6 minutes) et C (8 minutes) '
+                                   'sont plus courtes, mais exclues.',
+                    'explanation_en': 'A is flown at 6,500 ft, below the 7,000 ft minimum. C needs 10 kg with 8 '
+                                      'available. B respects both limits and gets out in 60 × 21/140 = 9 '
+                                      'minutes; 21 minutes confuses distance with time. First eliminate the '
+                                      'impossible routes, then compare the times: A (6 minutes) and C (8 '
+                                      'minutes) are shorter, but excluded.',
                     'use_exercise_svg': True,
-                    'explanation_illustration': '/illustrations/ir-050-001.svg',
+                    'exercise_illustration': '/illustrations/ir-050-001-exits.svg',
+                    'explanation_illustration': '/illustrations/ir-050-001-exits.svg',
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',
                     'source_references': ['https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=8',
@@ -803,28 +838,29 @@ def build():
                    {'concept_id': 'IR_050_001_C04',
                     'concept_title': 'Préparer une sortie',
                     'level': 3,
-                    'question': 'Route A sort du nuage en 5 minutes mais exige une montée dont la faisabilité en '
-                                "conditions givrantes n'est pas établie. B sort en 10 minutes avec contraintes "
-                                'vérifiées. Que manque-t-il pour comparer A comme option admissible ?',
-                    'question_en': 'Route A exits cloud in five minutes but requires a climb whose feasibility '
-                                   'in icing is unestablished. B exits in ten minutes with constraints checked. '
-                                   'What is missing before treating A as admissible?',
-                    'options': ["Un compte rendu favorable d'un autre avion à un autre niveau",
-                                'La confirmation que cinq minutes sont inférieures à dix',
-                                'La capacité de montée de cet avion dans ces conditions',
-                                'Un calcul plus précis des cinq minutes seulement'],
-                    'options_en': ['A favourable report from another aircraft at another level',
-                                   'Confirmation that five minutes is less than ten',
-                                   "This aircraft's climb capability in those conditions",
-                                   'Only a more precise five-minute calculation'],
-                    'correct_answer': 'La capacité de montée de cet avion dans ces conditions',
-                    'explanation': 'La contrainte inconnue est la montée. Une durée avantageuse ou un compte '
-                                   "rendu non représentatif ne l'établit pas. L'exercice ne demande pas "
-                                   "d'inventer une performance ; conserver explicitement cette incertitude avant "
-                                   'de comparer les options.',
-                    'explanation_en': 'The unknown constraint is climb capability. A shorter duration or '
-                                      'unrepresentative report does not establish it. Do not invent performance; '
-                                      'retain the uncertainty before comparing options.',
+                    'question': 'La route A sort du nuage en 5 minutes, mais il faut monter en conditions '
+                                'givrantes. La route B en sort en 10 minutes, et tout y est vérifié. Que '
+                                'devez-vous savoir avant de choisir A ?',
+                    'question_en': 'Route A leaves the cloud in 5 minutes, but requires a climb in icing '
+                                   'conditions. Route B leaves it in 10 minutes, and everything on it has been '
+                                   'checked. What must you know before choosing A?',
+                    'options': ['Si un autre avion a évité le givrage à un autre niveau',
+                                'Si A est vraiment plus courte que B',
+                                'Si votre avion peut monter dans ces conditions',
+                                'Si les 5 minutes sont exactes à une minute près'],
+                    'options_en': ['Whether another aircraft avoided icing at another level',
+                                   'Whether A is really shorter than B',
+                                   'Whether your aircraft can climb in these conditions',
+                                   'Whether the 5 minutes are accurate to within a minute'],
+                    'correct_answer': 'Si votre avion peut monter dans ces conditions',
+                    'explanation': 'Le point inconnu est la montée : la glace augmente la traînée et réduit la '
+                                   'portance, l’avion peut ne plus monter. Une durée plus courte ne sert à rien '
+                                   'si la route est impossible, et un avion passé à un autre niveau ne renseigne '
+                                   'pas sur le vôtre. Tant que la montée n’est pas assurée, B reste le bon choix.',
+                    'explanation_en': 'The unknown is the climb: ice increases drag and reduces lift, and the '
+                                      'aircraft may no longer climb. A shorter time is useless if the route is '
+                                      'impossible, and an aircraft at another level tells you nothing about '
+                                      'yours. Until the climb is assured, B remains the right choice.',
                     'use_exercise_svg': False,
                     'tags': ['IR', 'exam-mcq', 'exam-subject:050'],
                     'practice_format': 'mcq',

@@ -3,12 +3,11 @@
     "module_id": "PPL_AC_005",
     "program": "PPL",
     "subject": "Aircraft General",
-    "chapter_title": "Équipements électroniques et radio",
-    "chapter_title_en": "Avionics and Radio",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : communication et surveillance; navigation et interface; exemple d'erreur.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: communication and surveillance; navigation and interface; an error example.",
+    "chapter_title": "Équipements radio et surveillance à bord",
+    "chapter_title_en": "On-board radio and surveillance equipment",
+    "learning_objective": "Régler les postes radio, le transpondeur, le HSI et le pilote automatique, et distinguer une erreur de commande d’une vraie panne.",
+    "learning_objective_en": "Set the radios, the transponder, the HSI and the autopilot correctly, and tell a setting error from a real failure.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_AC_004"
     ],
@@ -18,542 +17,754 @@
       "transponder",
       "GPS"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "FAA — Aeronautical Information Manual (notions générales)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      },
+      {
+        "title": "EASA/EGAST — Stall and Spin Loss of Control",
+        "url": "https://www.easa.europa.eu/en/downloads/24124/en"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-ac-005.svg",
-      "alt": "La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation."
+      "alt": "Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.",
+      "alt_en": "Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.",
+      "title": "Une aiguille, deux sources possibles",
+      "title_en": "One needle, two possible sources",
+      "subtitle": "L’aiguille du HSI et le mode NAV suivent la source choisie, pas celle que le pilote imagine.",
+      "subtitle_en": "The HSI needle and NAV mode follow the selected source, not the one the pilot has in mind."
     },
     "exam_subject": "aircraft_general",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 11
   },
   "concepts": [
     {
       "concept_id": "PPL_AC_005_C01",
-      "title": "Communication et surveillance",
-      "title_en": "Communication and surveillance",
-      "content": "![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)\n\nLa radio VHF permet les échanges vocaux. Le transpondeur répond aux interrogations des systèmes de surveillance ; ses fonctions dépendent du mode et de l'installation. Une altitude transmise utilise une référence barométrique standard dans la chaîne de surveillance : modifier le QNH de l'altimètre ne sert pas à corriger manuellement cette transmission. Respecter les réglages et instructions publiés.",
-      "content_en": "![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)\n\nVHF radio enables voice communication. The transponder responds to surveillance system interrogations; its functions depend on mode and installation. Transmitted altitude uses a standard barometric reference within the surveillance chain: changing the altimeter QNH is not a way to manually correct that transmission. Follow published settings and instructions.",
+      "title": "Radios, boîte audio, transpondeur et balise",
+      "title_en": "Radios, audio panel, transponder and beacon",
+      "content": "![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)\n\nUne erreur de bouton ressemble souvent à une panne. Connaître le rôle de chaque commande évite bien des silences radio.\n\n### Le poste VHF\n\nUn poste **COM** sert à parler. Un poste **NAV** reçoit les aides à la navigation, comme le VOR. Chacun a en général deux fenêtres :\n\n- la fréquence **active**, celle que le poste utilise ;\n- la fréquence **en attente** (STBY), celle que le pilote prépare. Un bouton **bascule** les deux.\n\nUn **canal à 8,33 kHz** se désigne par six chiffres, par exemple 119,310 : les composer tous. Trois de ces canaux tiennent dans la place d’un ancien canal à 25 kHz. Quand la radio est obligatoire, la règle européenne exige un poste capable de les afficher.\n\nLe **silencieux** (squelch) coupe le souffle tant qu’aucun signal assez fort n’arrive. L’ouvrir laisse passer ce souffle : c’est un test du récepteur, du volume et du casque. C’est aussi un moyen d’entendre une station faible.\n\nL’**alternat** fait passer le poste en émission. Tant qu’il est enfoncé, le poste n’entend rien ; coincé, il bloque la fréquence. Une seule station peut parler à la fois : deux émissions simultanées se brouillent.\n\n### VHF, HF, SATCOM : quelle portée ?\n\n| Moyen | Bande | Portée | Limites |\n|---|---|---|---|\n| **VHF** | 118 à 137 MHz | en ligne droite, jusqu’à l’horizon | relief, courbure de la Terre |\n| **HF** | 3 à 30 MHz | des milliers de kilomètres : l’ionosphère renvoie l’onde vers le sol | parasites, qualité qui change avec l’heure |\n| **SATCOM** | satellite | presque mondiale | équipement coûteux ; pôles mal couverts par les satellites géostationnaires |\n\nEn VHF, plus l’avion est haut, plus il porte loin : **portée en NM ≈ 1,23 × √hauteur en ft**, vers une station au ras du sol. À 1 600 ft : 1,23 × 40 ≈ 49 NM. À 6 400 ft, quatre fois plus haut, la portée double seulement : 98 NM.\n\n### La boîte audio\n\nElle relie casques, micros et postes. Elle offre deux choix distincts :\n\n- **émettre** : sur un seul poste à la fois ;\n- **écouter** : un ou plusieurs postes, et les indicatifs Morse des balises.\n\nExemple : le pilote parle à un aérodrome sur COM 1. Il écoute COM 1 et, en plus, le Morse d’un VOR sur NAV 1.\n\n### Le transpondeur\n\n| Sélecteur | Transmis au radar |\n|---|---|\n| SBY | rien |\n| ON | le code : **mode A** |\n| ALT | le code et l’altitude-pression : **mode C** |\n\nL’altitude vient d’un **alticodeur**, calé en permanence sur 1 013,25 hPa. Changer le calage de l’altimètre n’y change rien. Le bouton **IDENT**, pressé à la demande du contrôleur, fait ressortir l’avion sur son écran.\n\nUn transpondeur **mode S** transmet en plus une adresse propre à l’avion : le radar peut l’interroger seul.\n\nSans instruction du contrôle, un vol VFR affiche **7000**. Trois codes donnent l’alerte : **7500** intervention illicite, **7600** panne radio, **7700** urgence.\n\n### La balise de détresse\n\nLa balise de détresse d’un avion (**ELT**) se déclenche sous un choc, ou à la main. Elle alerte les satellites sur 406 MHz et guide les secours sur 121,5 MHz.\n\nEn France, l’AIP interdit de l’essayer en émission réelle, même brièvement. Seul l’**autotest** intégré est permis, dans les limites fixées par le fabricant. L’atelier contrôle le reste, comme le déclenchement au choc. Après une émission accidentelle, même en cas de doute, arrêter la balise si elle est accessible, puis prévenir aussitôt l’ARCC Lyon au 191 et l’organisme de la circulation aérienne le plus proche.\n\n**À retenir**\n\n- Fréquence active : utilisée. Fréquence en attente : préparée.\n- Émettre sur un poste, écouter plusieurs postes.\n- Transpondeur sur ALT. Balise : autotest intégré.\n- VHF : portée limitée à l’horizon, plus grande quand l’avion monte. HF : renvoyée par l’ionosphère.",
+      "content_en": "![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)\n\nA wrong button often looks like a failure. Knowing what each control does prevents many radio silences.\n\n### The VHF set\n\nA **COM** set is used to talk. A **NAV** set receives navigation aids, such as the VOR. Each generally has two windows:\n\n- the **active** frequency, the one the set is using;\n- the **standby** frequency (STBY), the one the pilot is preparing. A button **swaps** the two.\n\nAn **8.33 kHz channel** is identified by six digits, for example 119.310: dial them all. Three of these channels fit into the space of a former 25 kHz channel. Where a radio is mandatory, the European rule requires a set able to select them.\n\nThe **squelch** cuts out the background hiss as long as no sufficiently strong signal arrives. Opening it lets this hiss through: it is a test of the receiver, the volume and the headset. It is also a way of hearing a weak station.\n\nThe **press-to-talk switch** makes the set transmit. While it is pressed, the set hears nothing; if it sticks, it blocks the frequency. Only one station can talk at a time: two simultaneous transmissions jam each other.\n\n### VHF, HF, SATCOM: what range?\n\n| Means | Band | Range | Limits |\n|---|---|---|---|\n| **VHF** | 118 to 137 MHz | in a straight line, as far as the horizon | terrain, curvature of the Earth |\n| **HF** | 3 to 30 MHz | thousands of kilometres: the ionosphere sends the wave back to the ground | interference, quality that changes with the time of day |\n| **SATCOM** | satellite | almost worldwide | costly equipment; poles poorly covered by geostationary satellites |\n\nOn VHF, the higher the aeroplane, the farther it reaches: **range in NM ≈ 1.23 × √height in ft**, to a station at ground level. At 1,600 ft: 1.23 × 40 ≈ 49 NM. At 6,400 ft, four times higher, the range only doubles: 98 NM.\n\n### The audio panel\n\nIt connects headsets, microphones and sets. It offers two separate choices:\n\n- **transmit**: on one set at a time;\n- **listen**: to one or more sets, and to the Morse identifiers of beacons.\n\nExample: the pilot talks to an aerodrome on COM 1. The pilot listens to COM 1 and, in addition, to the Morse code of a VOR on NAV 1.\n\n### The transponder\n\n| Selector | Sent to the radar |\n|---|---|\n| SBY | nothing |\n| ON | the code: **mode A** |\n| ALT | the code and the pressure altitude: **mode C** |\n\nThe altitude comes from an **altitude encoder**, permanently set to 1,013.25 hPa. Changing the altimeter setting makes no difference to it. The **IDENT** button, pressed at the controller’s request, makes the aeroplane stand out on the screen.\n\nA **mode S** transponder also sends an address specific to the aeroplane: the radar can interrogate it alone.\n\nWithout instructions from air traffic control, a VFR flight sets **7000**. Three codes raise the alarm: **7500** unlawful interference, **7600** radio failure, **7700** emergency.\n\n### The distress beacon\n\nThe distress beacon of an aeroplane (**ELT**) is triggered by an impact, or by hand. It alerts the satellites on 406 MHz and guides rescuers on 121.5 MHz.\n\nIn France, the AIP forbids testing it with a real transmission, even briefly. Only the built-in **self-test** is permitted, within the limits set by the manufacturer. The workshop checks the rest, such as triggering by an impact. After an accidental transmission, even in case of doubt, switch the beacon off if it can be reached, then immediately notify ARCC Lyon on 191 and the nearest air traffic services unit.\n\n**Key points**\n\n- Active frequency: in use. Standby frequency: being prepared.\n- Transmit on one set, listen to several sets.\n- Transponder on ALT. Beacon: built-in self-test.\n- VHF: range limited to the horizon, greater as the aeroplane climbs. HF: sent back by the ionosphere.",
       "difficulty": "intermediate",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Communication et surveillance"
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Radios, boîte audio, transpondeur et balise",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "title": "Navigation et interface",
-      "title_en": "Navigation and interface",
-      "content": "Un récepteur GNSS fournit position, route et vitesse sol, mais une carte électronique comporte aussi une base de données, une date de validité et des paramètres d'affichage. Vérifier le point choisi, les unités et la référence vrai/magnétique. La ligne directe vers une destination ne garantit ni le franchissement du relief ni l'autorisation de traverser un espace aérien.",
-      "content_en": "A GNSS receiver provides position, track and groundspeed, but an electronic chart also includes a database, validity date and display settings. Check the selected point, units and true/magnetic reference. A direct line to a destination guarantees neither terrain clearance nor authorisation to cross airspace.",
+      "title": "Récepteurs, HSI et pilote automatique",
+      "title_en": "Receivers, HSI and autopilot",
+      "content": "Une aiguille n’a de sens que si le pilote sait quel récepteur la commande.\n\n### Ce que donne chaque récepteur\n\n| Récepteur | Indication |\n|---|---|\n| VOR | écart à la route choisie, en degrés |\n| ADF | direction de la balise par rapport à l’axe de l’avion |\n| DME | distance oblique à la station |\n| GNSS | position, route, et écart en milles nautiques |\n\nLe GNSS lit ses points dans une **base de données** : en vérifier la date avant le vol. Pour un VOR, la route se choisit avec le bouton **OBS**.\n\nLe DME suit en général la fréquence du poste NAV. La touche **HOLD** le garde sur la station précédente quand le pilote change de VOR. L’aiguille donne alors l’azimut de la nouvelle station, et le DME la distance de l’ancienne.\n\n### Aiguille en degrés, aiguille en milles\n\nL’aiguille d’écart de route s’appelle le **CDI**. Avec un VOR, elle mesure un **angle**. À écart latéral égal, elle est loin du centre près de la station et s’en rapproche quand l’avion s’éloigne. Avec un GNSS, elle mesure une **distance** : à échelle égale, le même écart donne partout la même déviation.\n\nExemple avec un VOR : 1 NM d’écart vaut environ 6° à 10 NM de la station, mais 2° à 30 NM.\n\n### Le HSI\n\nL’**indicateur de situation horizontale** (HSI) réunit une rose de cap et un CDI. Le cap et l’écart de route se lisent d’un seul regard. Un bouton choisit la **source** du CDI : GNSS ou VLOC, c’est-à-dire le récepteur VOR. Une mention affiche la source active.\n\n### Le pilote automatique\n\n| Mode | Ce qu’il tient | Piège |\n|---|---|---|\n| HDG | le cap du repère | il ne corrige pas la dérive due au vent |\n| NAV | la route de la source affichée au CDI | il suit aussi une mauvaise source |\n| ALT | l’altitude, avec la profondeur | il ne règle pas la puissance |\n\nLire le mode engagé sur l’**annonciateur**, pas sur la position du bouton. Pour reprendre la main, presser le bouton de **déconnexion**. À défaut, tenir les commandes malgré l’effort du système et le couper comme l’indique le manuel de vol, par exemple par son disjoncteur.\n\n### L’avertisseur de trafic\n\nUn **FLARM** émet sa position et reçoit celle des appareils munis d’un système compatible. Ce n’est pas un radar : un appareil non équipé reste invisible. Un écran vide ne prouve donc pas que le ciel est vide : la surveillance extérieure continue.\n\n**À retenir**\n\n- VOR : écart en degrés. GNSS : écart en milles nautiques.\n- HDG tient un cap, NAV tient une route.\n- FLARM : il informe, il ne remplace pas les yeux.",
+      "content_en": "A needle has a meaning only if the pilot knows which receiver is driving it.\n\n### What each receiver gives\n\n| Receiver | Indication |\n|---|---|\n| VOR | deviation from the selected course, in degrees |\n| ADF | direction of the beacon relative to the aeroplane’s axis |\n| DME | slant distance to the station |\n| GNSS | position, track, and deviation in nautical miles |\n\nThe GNSS reads its waypoints from a **database**: check its date before the flight. For a VOR, the course is selected with the **OBS** knob.\n\nThe DME generally follows the frequency of the NAV set. The **HOLD** button keeps it on the previous station when the pilot changes VOR. The needle then gives the azimuth of the new station, and the DME the distance to the old one.\n\n### Needle in degrees, needle in miles\n\nThe course deviation needle is called the **CDI**. With a VOR, it measures an **angle**. For the same lateral offset, it is far from the centre near the station and moves closer to it as the aeroplane flies away. With GNSS, it measures a **distance**: on the same scale, the same offset gives the same deflection everywhere.\n\nExample with a VOR: an offset of 1 NM is about 6° at 10 NM from the station, but 2° at 30 NM.\n\n### The HSI\n\nThe **horizontal situation indicator** (HSI) combines a heading card and a CDI. The heading and the deviation from the course are read at a glance. A button selects the **source** of the CDI: GNSS or VLOC, that is, the VOR receiver. A label shows the active source.\n\n### The autopilot\n\n| Mode | What it holds | Trap |\n|---|---|---|\n| HDG | the heading of the bug | it does not correct wind drift |\n| NAV | the course of the source shown on the CDI | it also follows a wrong source |\n| ALT | the altitude, with the elevator | it does not set the power |\n\nRead the engaged mode on the **annunciator**, not from the position of the button. To take over, press the **disconnect** button. Failing that, hold the controls against the force of the system and switch it off as the flight manual directs, for example by its circuit breaker.\n\n### The traffic warning device\n\nA **FLARM** sends its position and receives that of aircraft fitted with a compatible system. It is not a radar: an aircraft without such equipment stays invisible. An empty screen therefore does not prove that the sky is empty: looking out continues.\n\n**Key points**\n\n- VOR: deviation in degrees. GNSS: deviation in nautical miles.\n- HDG holds a heading, NAV holds a track.\n- FLARM: it informs, it does not replace the eyes.",
       "difficulty": "intermediate",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Navigation et interface"
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Récepteurs, HSI et pilote automatique",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "title": "Exemple d'erreur",
-      "title_en": "An error example",
-      "content": "Deux aérodromes ont des noms voisins. Après une saisie, comparer identifiant, distance, orientation et position sur la carte avec la préparation. Préparer une solution en cas de panne d'écran ou d'alimentation. Un dispositif anticollision aide à détecter certains trafics, sans montrer tous les aéronefs : la surveillance extérieure reste essentielle en VFR.",
-      "content_en": "Two aerodromes have similar names. After entry, compare identifier, distance, bearing and chart position with the flight preparation. Prepare a backup for display or power failure. A traffic-awareness device helps detect some traffic without showing every aircraft: an external lookout remains essential in VFR.",
+      "title": "Erreurs de réglage, pannes et délestage",
+      "title_en": "Setting errors, failures and load shedding",
+      "content": "Devant une indication étrange, chercher d’abord un mauvais réglage, ensuite une panne.\n\n### Les erreurs fréquentes\n\n| Erreur | Signe | Correction |\n|---|---|---|\n| fréquence laissée en attente | l’ancienne station répond | basculer les deux fréquences |\n| CDI sur VLOC au lieu de GNSS | aiguille sans rapport avec la route ; en mode NAV, l’avion suit le VOR | passer en HDG, remettre la bonne source, puis réengager NAV |\n| transpondeur sur ON | le contrôleur ne reçoit pas l’altitude | sélecteur sur ALT |\n| code changé molette par molette | un code d’urgence s’affiche au passage | commencer par le chiffre qui évite 7500, 7600 et 7700 |\n\nExemple : passer de 7000 à 4500. Tourner d’abord la première molette : 4000, puis 4500. Commencer par la deuxième afficherait 7500, le code d’intervention illicite.\n\n### Plus rien dans le casque\n\nOuvrir le silencieux et écouter.\n\n- **Souffle audible** : le récepteur, le volume et le casque fonctionnent. Contrôler la fréquence active, puis la distance et le relief.\n- **Aucun souffle** : contrôler le volume, la boîte audio, les prises du casque, puis le disjoncteur. Essayer le second poste.\n\nSi rien ne revient, appliquer la procédure de panne radio et afficher 7600.\n\nSi **tous** les postes sont muets après la mise en route, regarder d’abord l’**interrupteur d’avionique** (avionics master), qui alimente d’un seul geste les radios et le transpondeur. Sauf autre consigne du manuel de vol, il reste sur arrêt quand le moteur démarre ou s’arrête, car les à-coups de tension abîment l’électronique ; on oublie facilement de le remettre.\n\n### Altitude tenue, vitesse perdue\n\nEn mode ALT, le pilote automatique agit avec la seule profondeur. Si le moteur perd de la puissance, il **cabre** l’avion pour garder l’altitude. La vitesse diminue, jusqu’au décrochage si personne ne réagit. Surveiller la vitesse ; au besoin, déconnecter et abaisser le nez.\n\n### Ménager la batterie\n\nQuand l’alternateur est en panne, la batterie alimente seule le réseau. Couper d’abord les gros consommateurs inutiles, comme les phares et les réchauffages, si les conditions le permettent.\n\nUn poste COM consomme plusieurs fois plus en **émission** qu’en écoute. Baisser le volume ne change presque rien. Couper donc le second poste, garder le premier à l’écoute et émettre le moins possible.\n\n**À retenir**\n\n- Un réglage oublié est plus fréquent qu’une panne.\n- Souffle audible, silencieux ouvert : chercher du côté de la fréquence.\n- En mode ALT, le pilote surveille la vitesse.\n- Sur batterie : un seul poste, peu d’émissions.\n- Interrupteur d’avionique : sur arrêt quand le moteur démarre ou s’arrête.",
+      "content_en": "When an indication looks strange, look first for a wrong setting, then for a failure.\n\n### Frequent errors\n\n| Error | Sign | Correction |\n|---|---|---|\n| frequency left on standby | the previous station answers | swap the two frequencies |\n| CDI on VLOC instead of GNSS | needle unrelated to the track; in NAV mode, the aeroplane follows the VOR | select HDG, restore the right source, then re-engage NAV |\n| transponder on ON | the controller does not receive the altitude | selector to ALT |\n| code changed one knob at a time | an emergency code is displayed on the way | start with the digit that avoids 7500, 7600 and 7700 |\n\nExample: going from 7000 to 4500. Turn the first knob first: 4000, then 4500. Starting with the second one would display 7500, the unlawful interference code.\n\n### Nothing left in the headset\n\nOpen the squelch and listen.\n\n- **Hiss heard**: the receiver, the volume and the headset are working. Check the active frequency, then the distance and the terrain.\n- **No hiss**: check the volume, the audio panel, the headset plugs, then the circuit breaker. Try the second set.\n\nIf nothing comes back, apply the radio failure procedure and set 7600.\n\nIf **all** the sets are silent after start-up, look first at the **avionics master switch**, which powers the radios and the transponder in a single action. Unless the flight manual says otherwise, it stays off while the engine starts or stops, because voltage spikes damage electronics; it is easy to forget to switch it back on.\n\n### Altitude held, speed lost\n\nIn ALT mode, the autopilot acts with the elevator alone. If the engine loses power, it **raises the nose** to keep the altitude. The speed decreases, as far as the stall if nobody reacts. Monitor the speed; if necessary, disconnect and lower the nose.\n\n### Sparing the battery\n\nWhen the alternator has failed, the battery alone supplies the system. First switch off large consumers that are not needed, such as lights and heaters, if conditions allow.\n\nA COM set uses several times more current when **transmitting** than when listening. Turning the volume down changes almost nothing. So switch off the second set, keep the first one listening and transmit as little as possible.\n\n**Key points**\n\n- A forgotten setting is more common than a failure.\n- Hiss heard with the squelch open: look at the frequency.\n- In ALT mode, the pilot monitors the speed.\n- On battery: a single set, few transmissions.\n- Avionics master: off while the engine starts or stops.",
       "difficulty": "intermediate",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Exemple d'erreur"
+      "syllabus_items": [
+        "AGK.22"
+      ],
+      "learning_objective": "Erreurs de réglage, pannes et délestage",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_AC_005_C01",
-      "concept_title": "Communication et surveillance",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
       "level": 1,
-      "question": "Une route directe GNSS garantit-elle l'absence d'espace réglementé ?",
-      "question_en": "Does a direct GNSS route guarantee the absence of restricted airspace?",
+      "question": "Sur un poste VHF, le silencieux (squelch) a pour rôle :",
+      "question_en": "On a VHF set, the purpose of the squelch is:",
       "options": [
-        "Oui avec un écran couleur",
-        "Non",
-        "Oui",
-        "Oui en mode VFR"
+        "de couper le micro tant que l’alternat n’est pas enfoncé",
+        "de baisser le volume tant que deux stations émettent ensemble",
+        "de couper le souffle tant qu’aucun signal assez fort n’arrive",
+        "de bloquer l’émission tant que la fréquence est occupée"
       ],
-      "correct_answer": "Non",
-      "explanation": "Le pilote doit vérifier espaces, relief et restrictions.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "The pilot must check airspace, terrain and restrictions.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "options_en": [
+        "to cut out the microphone as long as the press-to-talk is not pressed",
+        "to lower the volume as long as two stations transmit together",
+        "to cut out the hiss as long as no sufficiently strong signal arrives",
+        "to block transmission as long as the frequency is in use"
+      ],
+      "correct_answer": "de couper le souffle tant qu’aucun signal assez fort n’arrive",
+      "explanation": "Un récepteur VHF produit un souffle permanent quand il ne reçoit rien. Le silencieux ferme le son jusqu’à l’arrivée d’un signal assez fort. L’ouvrir laisse passer le souffle, ce qui permet de vérifier le récepteur ou d’entendre une station faible. C’est l’alternat qui commande le micro, et rien n’empêche d’émettre sur une fréquence occupée : il faut écouter avant de parler.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "A VHF receiver produces a constant hiss when it is receiving nothing. The squelch mutes the sound until a sufficiently strong signal arrives. Opening it lets the hiss through, which makes it possible to check the receiver or to hear a weak station. It is the press-to-talk switch that controls the microphone, and nothing prevents transmission on a busy frequency: listen before speaking.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, with a colour display",
-        "No",
-        "Yes",
-        "Yes, in VFR mode"
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "concept_title": "Navigation et interface",
-      "level": 1,
-      "question": "Que contrôler après la sélection d'un aérodrome ?",
-      "question_en": "What should you check after selecting an aerodrome?",
+      "concept_title": "Récepteurs, HSI et pilote automatique",
+      "level": 2,
+      "question": "Un DME suit la fréquence du poste NAV 1, réglé sur le VOR/DME A. Le pilote enclenche la touche HOLD du DME, puis règle NAV 1 sur le VOR/DME B. Que montrent alors l’indicateur VOR et le DME ?",
+      "question_en": "A DME follows the frequency of the NAV 1 set, tuned to VOR/DME A. The pilot engages the DME HOLD button, then tunes NAV 1 to VOR/DME B. What do the VOR indicator and the DME then show?",
       "options": [
-        "Son identifiant et la cohérence de sa position",
-        "Uniquement la couleur du symbole",
-        "Seulement le volume radio",
-        "Le régime moteur"
+        "l’azimut de B et la distance de A",
+        "l’azimut de A et la distance de A",
+        "l’azimut de A et la distance de B",
+        "l’azimut de B et la distance de B"
       ],
-      "correct_answer": "Son identifiant et la cohérence de sa position",
-      "explanation": "Une vérification croisée détecte une sélection erronée.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "Cross-checking detects an incorrect selection.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "options_en": [
+        "the azimuth of B and the distance to A",
+        "the azimuth of A and the distance to A",
+        "the azimuth of A and the distance to B",
+        "the azimuth of B and the distance to B"
+      ],
+      "correct_answer": "l’azimut de B et la distance de A",
+      "explanation": "HOLD garde le DME accordé sur la station précédente, ici A, tandis que l’indicateur VOR suit la nouvelle fréquence de NAV 1, donc B. L’azimut et la distance ne viennent plus du même endroit : reporter les deux depuis B donnerait une position fausse. Sans HOLD, le DME serait passé sur B en même temps que le VOR.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "HOLD keeps the DME tuned to the previous station, here A, while the VOR indicator follows the new NAV 1 frequency, so B. The azimuth and the distance no longer come from the same place: plotting both from B would give a wrong position. Without HOLD, the DME would have switched to B together with the VOR.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Its identifier and whether its position is consistent",
-        "Only the symbol colour",
-        "Only radio volume",
-        "Engine RPM"
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
       "level": 1,
-      "question": "Un affichage de trafic remplace-t-il la surveillance extérieure ?",
-      "question_en": "Does a traffic display replace an external lookout?",
+      "question": "Transféré de la tour à l’approche, un pilote compose la nouvelle fréquence dans la fenêtre d’attente (STBY) de son poste et lance aussitôt son appel. C’est la tour qui lui répond. Qu’a-t-il oublié ?",
+      "question_en": "Transferred from the tower to approach, a pilot dials the new frequency in the standby window (STBY) of the set and calls at once. It is the tower that answers. What has been forgotten?",
       "options": [
-        "Oui",
-        "Oui au-dessus de 1 000 ft",
-        "Oui le jour",
-        "Non"
+        "d’ajouter le second poste COM à l’écoute sur la boîte audio",
+        "de relâcher l’alternat à la fin de son premier message",
+        "d’ouvrir le silencieux sur la nouvelle fréquence",
+        "d’appuyer sur le bouton qui bascule les deux fréquences"
       ],
-      "correct_answer": "Non",
-      "explanation": "Tous les trafics ne sont pas nécessairement détectés ou affichés.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "Not all traffic is necessarily detected or displayed.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "options_en": [
+        "to select the second COM set as well on the audio panel",
+        "to release the press-to-talk at the end of the first message",
+        "to open the squelch on the new frequency",
+        "to press the button that swaps the two frequencies"
+      ],
+      "correct_answer": "d’appuyer sur le bouton qui bascule les deux fréquences",
+      "explanation": "Un poste émet et reçoit sur la fréquence active. Celle de la fenêtre d’attente n’est qu’une préparation : tant qu’elle n’est pas basculée, l’appel part sur l’ancienne fréquence, celle de la tour. Puisque la tour répond, l’émission, la réception et l’alternat fonctionnent : le silencieux et la boîte audio ne sont pas en cause.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "A set transmits and receives on the active frequency. The one in the standby window is only a preparation: until it is swapped, the call goes out on the previous frequency, that of the tower. Since the tower answers, transmission, reception and the press-to-talk are working: the squelch and the audio panel are not to blame.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes",
-        "Yes, above 1,000 ft",
-        "Yes, by day",
-        "No"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "regulatory_reference": "UK CAA, Skyway Code, p. 138",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "concept_title": "Navigation et interface",
-      "level": 2,
-      "question": "Le GNSS affiche une position plausible, mais sa base cartographique est ancienne. Quel risque subsiste ?",
-      "question_en": "GNSS shows a plausible position, but the chart database is old. What risk remains?",
+      "concept_title": "Récepteurs, HSI et pilote automatique",
+      "level": 3,
+      "question": "Un avion s’éloigne d’un VOR en volant parallèlement à la route prévue, 2 NM à sa droite. L’écart est affiché sur deux indicateurs : l’un reçoit le VOR, l’autre le GNSS, avec une échelle fixe en milles nautiques. Comment évoluent les deux aiguilles ?",
+      "question_en": "An aeroplane is flying away from a VOR, parallel to the planned track and 2 NM to the right of it. The deviation is shown on two indicators: one is fed by the VOR, the other by GNSS, with a fixed scale in nautical miles. How do the two needles move?",
       "options": [
-        "Seule la luminosité de l'écran peut être affectée",
-        "La base ancienne garantit une meilleure précision du vent",
-        "Des espaces ou informations cartographiques peuvent ne plus être à jour",
-        "La position plausible prouve que toutes les données sont actuelles"
+        "celle du GNSS revient vers le centre, celle du VOR ne bouge pas",
+        "celle du VOR revient vers le centre, celle du GNSS ne bouge pas",
+        "celle du VOR ne bouge pas, et celle du GNSS non plus",
+        "celle du VOR revient vers le centre, et celle du GNSS aussi"
       ],
-      "correct_answer": "Des espaces ou informations cartographiques peuvent ne plus être à jour",
-      "explanation": "Le calcul de position et les données cartographiques sont deux éléments distincts. Une position correcte ne valide pas les informations d'espace aérien contenues dans une base ancienne.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "Position calculation and chart data are separate. A correct position does not validate airspace information in an old database.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "options_en": [
+        "that of the GNSS moves back to the centre, that of the VOR does not move",
+        "that of the VOR moves back to the centre, that of the GNSS does not move",
+        "that of the VOR does not move, and neither does that of the GNSS",
+        "that of the VOR moves back to the centre, and so does that of the GNSS"
+      ],
+      "correct_answer": "celle du VOR revient vers le centre, celle du GNSS ne bouge pas",
+      "explanation": "L’indicateur VOR mesure un angle vu de la station : pour un même écart de 2 NM, cet angle diminue avec la distance, environ 12° à 10 NM et 4° à 30 NM. L’aiguille se recentre donc, sans que l’avion se rapproche de sa route. L’indicateur GNSS mesure l’écart en milles nautiques : 2 NM donnent la même déviation partout.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The VOR indicator measures an angle seen from the station: for the same offset of 2 NM, this angle decreases with distance, about 12° at 10 NM and 4° at 30 NM. The needle therefore moves back to the centre, although the aeroplane is not getting any closer to its track. The GNSS indicator measures the offset in nautical miles: 2 NM gives the same deflection everywhere.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Only screen brightness may be affected",
-        "The old database guarantees more accurate wind",
-        "Airspace or chart information may be out of date",
-        "A plausible position proves all data are current"
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
-      "level": 2,
-      "question": "Une panne d'écran rend la carte électronique indisponible. Quelle préparation réduit ses conséquences ?",
-      "question_en": "A screen failure makes the electronic chart unavailable. Which preparation reduces the consequences?",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
+      "level": 3,
+      "question": "Un pilote suit une route GNSS. Il engage le mode NAV du pilote automatique : l’avion vire et s’écarte aussitôt de cette route. La source affichée sur le HSI est VLOC (récepteur VOR). Quelle explication et quelle correction conviennent ?",
+      "question_en": "A pilot is following a GNSS track. The NAV mode of the autopilot is engaged: the aeroplane turns and immediately leaves this track. The source shown on the HSI is VLOC (VOR receiver). Which explanation and which correction are appropriate?",
       "options": [
-        "Avoir désactivé toutes les alertes cartographiques",
-        "Disposer d'un moyen de navigation de repli préparé",
-        "Avoir uniquement augmenté la luminosité avant le vol",
-        "Avoir mémorisé seulement le nom de la destination"
+        "le pilote automatique suit le VOR : remettre la source sur GNSS",
+        "le pilote automatique suit le repère de cap : remettre la source sur GNSS",
+        "le pilote automatique suit le repère de cap : le régler sur la route GNSS",
+        "le pilote automatique suit le VOR : régler l’OBS sur la route GNSS"
       ],
-      "correct_answer": "Disposer d'un moyen de navigation de repli préparé",
-      "explanation": "La préparation doit inclure une solution en cas de perte d'écran ou d'alimentation. Le repli doit permettre de poursuivre la navigation avec des informations utilisables.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "Preparation should include an option for display or power loss. The backup must allow navigation to continue using usable information.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "options_en": [
+        "the autopilot is following the VOR: set the source back to GNSS",
+        "the autopilot is following the heading bug: set the source back to GNSS",
+        "the autopilot is following the heading bug: set it to the GNSS track",
+        "the autopilot is following the VOR: set the OBS to the GNSS track"
+      ],
+      "correct_answer": "le pilote automatique suit le VOR : remettre la source sur GNSS",
+      "explanation": "En mode NAV, le pilote automatique suit la source affichée au HSI. Avec VLOC, il cherche à rejoindre une radiale du VOR réglé, pas la route GNSS : il faut remettre la bonne source, après être repassé en mode HDG. Régler l’OBS sur la même valeur donnerait une route parallèle qui passe par le VOR. Le repère de cap ne commande l’avion qu’en mode HDG.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "In NAV mode, the autopilot follows the source shown on the HSI. With VLOC, it tries to join a radial of the tuned VOR, not the GNSS track: the right source must be restored, after going back to HDG mode. Setting the OBS to the same value would give a parallel course that passes through the VOR. The heading bug steers the aeroplane in HDG mode only.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
-        "avionics",
-        "radio",
-        "transponder",
-        "GPS",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Having disabled all chart alerts",
-        "Having a prepared backup navigation method",
-        "Only having increased brightness before flight",
-        "Having memorised only the destination name"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf"
+      ],
+      "regulatory_reference": "FAA, Advanced Avionics Handbook, chapitre 4",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C01",
-      "concept_title": "Communication et surveillance",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
       "level": 2,
-      "question": "Vrai ou faux ? La radio VHF permet des communications vocales.",
-      "question_en": "True or false? VHF radio enables voice communication.",
+      "question": "Un pilote doit rester en contact avec la tour sur COM 1 et veut écouter en même temps l’ATIS sur COM 2. Comment règle-t-il la boîte audio ?",
+      "question_en": "A pilot must stay in contact with the tower on COM 1 and wants to listen to the ATIS on COM 2 at the same time. How should the audio panel be set?",
       "options": [
-        "Vrai",
-        "Faux"
+        "émission sur COM 2, écoute de COM 1 et de COM 2",
+        "émission sur COM 1, écoute de COM 1 et de COM 2",
+        "émission sur COM 2, écoute de COM 1 à la place de COM 2",
+        "émission sur COM 1, écoute de COM 2 à la place de COM 1"
       ],
       "options_en": [
-        "True",
-        "False"
+        "transmit on COM 2, listen to COM 1 and COM 2",
+        "transmit on COM 1, listen to COM 1 and COM 2",
+        "transmit on COM 2, listen to COM 1 instead of COM 2",
+        "transmit on COM 1, listen to COM 2 instead of COM 1"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa radio VHF permet les échanges vocaux. Le transpondeur répond aux interrogations des systèmes de surveillance ; ses fonctions dépendent du mode et de l'installation. Une altitude transmise utilise une référence barométrique standard dans la chaîne de surveillance : modifier le QNH de l'altimètre ne sert pas à corriger manuellement cette transmission. Respecter les réglages et instructions publiés.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is true.\n\nVHF radio enables voice communication. The transponder responds to surveillance system interrogations; its functions depend on mode and installation. Transmitted altitude uses a standard barometric reference within the surveillance chain: changing the altimeter QNH is not a way to manually correct that transmission. Follow published settings and instructions.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "émission sur COM 1, écoute de COM 1 et de COM 2",
+      "explanation": "La boîte audio sépare deux choix : le poste sur lequel on émet, un seul à la fois, et les postes que l’on écoute. Pour parler à la tour, l’émission reste sur COM 1 ; pour ne manquer aucun appel, COM 1 reste à l’écoute, et COM 2 s’y ajoute. Émettre sur COM 2 enverrait le message sur la fréquence de l’ATIS, où personne ne répond.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The audio panel separates two choices: the set used to transmit, one at a time, and the sets being listened to. To talk to the tower, transmission stays on COM 1; to miss no call, COM 1 is still listened to, and COM 2 is added. Transmitting on COM 2 would send the message on the ATIS frequency, where nobody answers.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C01",
-      "concept_title": "Communication et surveillance",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
       "level": 2,
-      "question": "Vrai ou faux ? Tous les transpondeurs possèdent exactement les mêmes fonctions.",
-      "question_en": "True or false? All transponders have exactly the same functions.",
+      "question": "Un contrôleur signale à un pilote qu’il reçoit son code transpondeur, mais aucune altitude. L’altimètre du pilote fonctionne normalement. Quelle est la cause la plus probable ?",
+      "question_en": "A controller tells a pilot that the transponder code is being received, but no altitude. The pilot’s altimeter is working normally. What is the most likely cause?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le bouton IDENT n’a pas été pressé après le code",
+        "l’altimètre est calé au QFE au lieu du QNH",
+        "le sélecteur est resté sur SBY au lieu de ON",
+        "le sélecteur est resté sur ON au lieu de ALT"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the IDENT button was not pressed after the code",
+        "the altimeter is set to QFE instead of QNH",
+        "the selector has been left on SBY instead of ON",
+        "the selector has been left on ON instead of ALT"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa radio VHF permet les échanges vocaux. Le transpondeur répond aux interrogations des systèmes de surveillance ; ses fonctions dépendent du mode et de l'installation. Une altitude transmise utilise une référence barométrique standard dans la chaîne de surveillance : modifier le QNH de l'altimètre ne sert pas à corriger manuellement cette transmission. Respecter les réglages et instructions publiés.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is false.\n\nVHF radio enables voice communication. The transponder responds to surveillance system interrogations; its functions depend on mode and installation. Transmitted altitude uses a standard barometric reference within the surveillance chain: changing the altimeter QNH is not a way to manually correct that transmission. Follow published settings and instructions.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "le sélecteur est resté sur ON au lieu de ALT",
+      "explanation": "Sur ON, le transpondeur transmet le code seul ; sur ALT, il y ajoute l’altitude-pression fournie par l’alticodeur. Sur SBY, il ne répondrait pas du tout et le contrôleur ne recevrait pas le code. Le calage de l’altimètre n’agit pas sur l’alticodeur. IDENT fait ressortir l’avion sur l’écran radar, sans rien changer à l’altitude transmise.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "On ON, the transponder sends the code alone; on ALT, it adds the pressure altitude supplied by the altitude encoder. On SBY, it would not reply at all and the controller would not receive the code. The altimeter setting has no effect on the encoder. IDENT makes the aeroplane stand out on the radar screen, without changing anything about the altitude sent.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "regulatory_reference": "UK CAA, Skyway Code, p. 89",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C01",
-      "concept_title": "Communication et surveillance",
-      "level": 2,
-      "question": "Vrai ou faux ? Modifier le QNH de l'altimètre corrige manuellement l'altitude transmise par le transpondeur.",
-      "question_en": "True or false? Changing the altimeter QNH manually corrects the altitude transmitted by the transponder.",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
+      "level": 1,
+      "question": "En France, un pilote veut vérifier le bon fonctionnement de sa balise de détresse (ELT) 406 MHz avant un voyage. Que peut-il faire lui-même ?",
+      "question_en": "In France, a pilot wants to check that the 406 MHz distress beacon (ELT) is working before a trip. What is the pilot personally allowed to do?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la déclencher dans les 5 premières minutes de l’heure",
+        "lancer l’autotest intégré, dans les limites du fabricant",
+        "ne rien lancer, car l’essai est réservé à un atelier",
+        "la déclencher quelques secondes, puis écouter 121,5 MHz"
       ],
       "options_en": [
-        "True",
-        "False"
+        "trigger it within the first 5 minutes of the hour",
+        "run the built-in self-test, within the manufacturer’s limits",
+        "run nothing, because testing is reserved for a workshop",
+        "trigger it for a few seconds, then listen on 121.5 MHz"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa radio VHF permet les échanges vocaux. Le transpondeur répond aux interrogations des systèmes de surveillance ; ses fonctions dépendent du mode et de l'installation. Une altitude transmise utilise une référence barométrique standard dans la chaîne de surveillance : modifier le QNH de l'altimètre ne sert pas à corriger manuellement cette transmission. Respecter les réglages et instructions publiés.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is false.\n\nVHF radio enables voice communication. The transponder responds to surveillance system interrogations; its functions depend on mode and installation. Transmitted altitude uses a standard barometric reference within the surveillance chain: changing the altimeter QNH is not a way to manually correct that transmission. Follow published settings and instructions.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "lancer l’autotest intégré, dans les limites du fabricant",
+      "explanation": "L’AIP France interdit d’essayer l’émission 406 MHz en mode opérationnel : même brève, elle peut être prise pour une vraie détresse. L’autotest intégré envoie un signal reconnu comme un essai et vérifie aussi 121,5 MHz ; le pilote peut le lancer. Les 5 premières minutes de l’heure sont une pratique d’autres pays. L’atelier contrôle les autres fonctions, comme le déclenchement automatique au choc.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The AIP France forbids testing the 406 MHz transmission in operational mode: even if brief, it may be taken for a real distress. The built-in self-test sends a signal recognised as a test and also checks 121.5 MHz; the pilot may run it. The first 5 minutes of the hour are a practice in other countries. The workshop checks the other functions, such as automatic triggering by an impact.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP France, GEN 3.6.5.2 d)",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "concept_title": "Navigation et interface",
-      "level": 2,
-      "question": "Vrai ou faux ? Le point sélectionné et la référence vrai ou magnétique doivent être vérifiés.",
-      "question_en": "True or false? The selected point and true or magnetic reference must be checked.",
+      "concept_title": "Récepteurs, HSI et pilote automatique",
+      "level": 1,
+      "question": "Quelles informations un indicateur de situation horizontale (HSI) réunit-il sur un même cadran ?",
+      "question_en": "What information does a horizontal situation indicator (HSI) bring together on one dial?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’altitude de l’avion et l’écart par rapport à la route choisie",
+        "le cap de l’avion et l’inclinaison pendant les virages",
+        "le cap de l’avion et l’écart par rapport à la route choisie",
+        "l’altitude de l’avion et l’inclinaison pendant les virages"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the altitude of the aeroplane and the deviation from the selected course",
+        "the heading of the aeroplane and the bank angle during turns",
+        "the heading of the aeroplane and the deviation from the selected course",
+        "the altitude of the aeroplane and the bank angle during turns"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn récepteur GNSS fournit position, route et vitesse sol, mais une carte électronique comporte aussi une base de données, une date de validité et des paramètres d'affichage. Vérifier le point choisi, les unités et la référence vrai/magnétique. La ligne directe vers une destination ne garantit ni le franchissement du relief ni l'autorisation de traverser un espace aérien.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is true.\n\nA GNSS receiver provides position, track and groundspeed, but an electronic chart also includes a database, validity date and display settings. Check the selected point, units and true/magnetic reference. A direct line to a destination guarantees neither terrain clearance nor authorisation to cross airspace.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "le cap de l’avion et l’écart par rapport à la route choisie",
+      "explanation": "Le HSI superpose une rose de cap et une aiguille d’écart de route (CDI). Le pilote voit d’un seul regard où pointe l’avion et de quel côté se trouve la route. L’inclinaison se lit sur l’horizon artificiel et l’altitude sur l’altimètre : le mot « horizontale » désigne la vue de dessus, pas l’horizon.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The HSI superimposes a heading card and a course deviation needle (CDI). At a glance, the pilot sees where the aeroplane is pointing and on which side the course lies. Bank is read on the attitude indicator and altitude on the altimeter: the word “horizontal” refers to the view from above, not to the horizon.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "concept_title": "Navigation et interface",
-      "level": 2,
-      "question": "Vrai ou faux ? Une ligne directe GNSS garantit le franchissement des obstacles.",
-      "question_en": "True or false? A direct GNSS line guarantees obstacle clearance.",
+      "concept_title": "Récepteurs, HSI et pilote automatique",
+      "level": 1,
+      "question": "L’écran d’un FLARM reste vide alors qu’un planeur converge vers l’avion. Quelle explication est la plus probable ?",
+      "question_en": "The screen of a FLARM stays empty although a glider is converging with the aeroplane. What is the most likely explanation?",
       "options": [
-        "Vrai",
-        "Faux"
+        "le planeur renvoie un écho trop faible du signal du FLARM",
+        "le planeur affiche un autre code de transpondeur que l’avion",
+        "le planeur n’est pas suivi par le radar du contrôle aérien",
+        "le planeur n’émet pas de signal compatible avec le FLARM"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the glider is returning too weak an echo of the FLARM signal",
+        "the glider has a different transponder code from the aeroplane",
+        "the glider is not being tracked by air traffic control radar",
+        "the glider is not sending a signal compatible with the FLARM"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn récepteur GNSS fournit position, route et vitesse sol, mais une carte électronique comporte aussi une base de données, une date de validité et des paramètres d'affichage. Vérifier le point choisi, les unités et la référence vrai/magnétique. La ligne directe vers une destination ne garantit ni le franchissement du relief ni l'autorisation de traverser un espace aérien.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is false.\n\nA GNSS receiver provides position, track and groundspeed, but an electronic chart also includes a database, validity date and display settings. Check the selected point, units and true/magnetic reference. A direct line to a destination guarantees neither terrain clearance nor authorisation to cross airspace.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "le planeur n’émet pas de signal compatible avec le FLARM",
+      "explanation": "Un FLARM n’est pas un radar : chaque appareil équipé émet sa position, et les autres la reçoivent directement. Un planeur sans équipement compatible reste donc invisible, même tout près. Le système n’attend pas d’écho, et il ne dépend ni du contrôle ni du code de transpondeur. Un écran vide ne prouve pas que le ciel est libre : la surveillance extérieure continue.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "A FLARM is not a radar: each equipped aircraft sends its position, and the others receive it directly. A glider without compatible equipment therefore remains invisible, even when very close. The system does not wait for an echo, and it depends neither on air traffic control nor on the transponder code. An empty screen does not prove that the sky is clear: looking out continues.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "regulatory_reference": "UK CAA, Skyway Code, p. 132",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C02",
-      "concept_title": "Navigation et interface",
+      "concept_title": "Récepteurs, HSI et pilote automatique",
       "level": 2,
-      "question": "Vrai ou faux ? Les paramètres d'affichage influencent les informations visibles sur une carte électronique.",
-      "question_en": "True or false? Display settings influence the information visible on an electronic chart.",
+      "question": "Un avion doit suivre la route magnétique 090. Le pilote automatique est en mode HDG, avec le repère de cap sur 090. Le vent souffle du nord. Que se passe-t-il ?",
+      "question_en": "An aeroplane must follow the magnetic track 090. The autopilot is in HDG mode, with the heading bug on 090. The wind is blowing from the north. What happens?",
       "options": [
-        "Vrai",
-        "Faux"
+        "l’avion prend un cap plus au nord et dérive au sud de la route",
+        "l’avion prend un cap plus au nord et reste sur la route",
+        "l’avion garde le cap 090 et dérive au sud de la route",
+        "l’avion garde le cap 090 et reste sur la route"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the aeroplane takes a more northerly heading and drifts south of the track",
+        "the aeroplane takes a more northerly heading and stays on the track",
+        "the aeroplane keeps heading 090 and drifts south of the track",
+        "the aeroplane keeps heading 090 and stays on the track"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn récepteur GNSS fournit position, route et vitesse sol, mais une carte électronique comporte aussi une base de données, une date de validité et des paramètres d'affichage. Vérifier le point choisi, les unités et la référence vrai/magnétique. La ligne directe vers une destination ne garantit ni le franchissement du relief ni l'autorisation de traverser un espace aérien.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is true.\n\nA GNSS receiver provides position, track and groundspeed, but an electronic chart also includes a database, validity date and display settings. Check the selected point, units and true/magnetic reference. A direct line to a destination guarantees neither terrain clearance nor authorisation to cross airspace.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "l’avion garde le cap 090 et dérive au sud de la route",
+      "explanation": "En mode HDG, le pilote automatique tient le cap du repère et rien d’autre : il ne connaît ni la route ni le vent. Le vent du nord pousse donc l’avion vers le sud. C’est le mode NAV qui suit une route et corrige la dérive, en prenant un cap un peu plus au nord. En HDG, cette correction revient au pilote, qui déplace le repère.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "In HDG mode, the autopilot holds the heading of the bug and nothing else: it knows neither the track nor the wind. The north wind therefore pushes the aeroplane to the south. It is NAV mode that follows a track and corrects the drift, by taking a slightly more northerly heading. In HDG, this correction is up to the pilot, who moves the bug.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo46261/pdf/GOVPUB-TD4-PURL-gpo46261.pdf"
+      ],
+      "regulatory_reference": "FAA, Advanced Avionics Handbook, chapitre 4",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
-      "level": 2,
-      "question": "Vrai ou faux ? Un nom d'aérodrome ressemblant à celui prévu suffit à confirmer le bon choix.",
-      "question_en": "True or false? An aerodrome name resembling the intended name is enough to confirm selection.",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
+      "level": 3,
+      "question": "En vol, un pilote n’entend plus aucun message depuis un quart d’heure. Il ouvre le silencieux : un souffle continu arrive dans son casque. Que faut-il en déduire, et que contrôler d’abord ?",
+      "question_en": "In flight, a pilot has heard no message for a quarter of an hour. The squelch is opened: a continuous hiss reaches the headset. What should be deduced, and what should be checked first?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la chaîne de réception fonctionne : contrôler la fréquence active",
+        "le poste n’est plus alimenté : contrôler son disjoncteur",
+        "le volume est au minimum : contrôler le bouton et la boîte audio",
+        "le casque est mal branché : contrôler les prises du tableau de bord"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the receiving chain is working: check the active frequency",
+        "the set is no longer powered: check its circuit breaker",
+        "the volume is at minimum: check the knob and the audio panel",
+        "the headset is badly plugged in: check the sockets on the panel"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDeux aérodromes ont des noms voisins. Après une saisie, comparer identifiant, distance, orientation et position sur la carte avec la préparation. Préparer une solution en cas de panne d'écran ou d'alimentation. Un dispositif anticollision aide à détecter certains trafics, sans montrer tous les aéronefs : la surveillance extérieure reste essentielle en VFR.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is false.\n\nTwo aerodromes have similar names. After entry, compare identifier, distance, bearing and chart position with the flight preparation. Prepare a backup for display or power failure. A traffic-awareness device helps detect some traffic without showing every aircraft: an external lookout remains essential in VFR.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "la chaîne de réception fonctionne : contrôler la fréquence active",
+      "explanation": "Le souffle vient du récepteur et arrive aux oreilles : l’alimentation, le volume, la boîte audio et le casque fonctionnent donc. Il reste à contrôler la fréquence active, puis la distance et le relief, qui peuvent arrêter la VHF. Une prise mal enfoncée, un disjoncteur sorti ou un volume au minimum auraient donné un silence complet, silencieux ouvert ou non.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The hiss comes from the receiver and reaches the ears: the power supply, the volume, the audio panel and the headset are therefore working. What remains is to check the active frequency, then the distance and the terrain, which can block VHF. A loose plug, a tripped circuit breaker or the volume at minimum would have given complete silence, with or without the squelch open.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "regulatory_reference": "UK CAA, Skyway Code, p. 138",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
       "level": 2,
-      "question": "Vrai ou faux ? La distance affichée peut aider à repérer une mauvaise sélection de destination.",
-      "question_en": "True or false? The displayed distance can help reveal a wrong destination selection.",
+      "question": "Un transpondeur à quatre molettes affiche 7000. Le pilote doit afficher 2600 sans passer sur SBY. Quelle molette tourne-t-il d’abord, et pourquoi ?",
+      "question_en": "A transponder with four knobs shows 7000. The pilot must set 2600 without selecting SBY. Which knob should be turned first, and why?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la première, pour ne pas interrompre l’envoi de l’altitude",
+        "la première, pour ne pas faire apparaître un code d’urgence",
+        "la deuxième, pour ne pas faire apparaître un code d’urgence",
+        "la deuxième, pour ne pas interrompre l’envoi de l’altitude"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the first one, so as not to interrupt the sending of altitude",
+        "the first one, so as not to display an emergency code",
+        "the second one, so as not to display an emergency code",
+        "the second one, so as not to interrupt the sending of altitude"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDeux aérodromes ont des noms voisins. Après une saisie, comparer identifiant, distance, orientation et position sur la carte avec la préparation. Préparer une solution en cas de panne d'écran ou d'alimentation. Un dispositif anticollision aide à détecter certains trafics, sans montrer tous les aéronefs : la surveillance extérieure reste essentielle en VFR.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is true.\n\nTwo aerodromes have similar names. After entry, compare identifier, distance, bearing and chart position with the flight preparation. Prepare a backup for display or power failure. A traffic-awareness device helps detect some traffic without showing every aircraft: an external lookout remains essential in VFR.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "la première, pour ne pas faire apparaître un code d’urgence",
+      "explanation": "Tourner d’abord la première molette donne 2000, puis 2600 : aucun code d’urgence ne s’affiche. Commencer par la deuxième ferait apparaître 7600, le code de panne radio, et le contrôleur recevrait une fausse alerte. Il faut éviter de même 7500 et 7700. L’envoi de l’altitude dépend du sélecteur, pas du code affiché.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "Turning the first knob first gives 2000, then 2600: no emergency code is displayed. Starting with the second one would display 7600, the radio failure code, and the controller would receive a false alert. 7500 and 7700 must be avoided in the same way. The sending of altitude depends on the selector, not on the code displayed.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"
+      ],
+      "regulatory_reference": "FAA, AIM, chapitre 4 : changement de code du transpondeur",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
       "level": 2,
-      "question": "Vrai ou faux ? Une panne d'alimentation doit faire partie des situations prévues avant le départ.",
-      "question_en": "True or false? Power failure should be among the situations anticipated before departure.",
+      "question": "En VFR de jour, l’alternateur est en panne et les gros consommateurs inutiles sont coupés. Deux postes COM restent allumés. Comment ménager le mieux la batterie, tout en gardant le contact avec la tour ?",
+      "question_en": "In daytime VFR, the alternator has failed and the large consumers that are not needed are switched off. Two COM sets are still on. How can the battery best be spared, while keeping contact with the tower?",
       "options": [
-        "Vrai",
-        "Faux"
+        "couper le second poste et émettre le moins possible",
+        "garder les deux postes et émettre le moins possible",
+        "couper le second poste et baisser le volume du premier",
+        "garder les deux postes et baisser le volume du second"
       ],
       "options_en": [
-        "True",
-        "False"
+        "switch off the second set and transmit as little as possible",
+        "keep both sets on and transmit as little as possible",
+        "switch off the second set and turn down the volume of the first",
+        "keep both sets on and turn down the volume of the second"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDeux aérodromes ont des noms voisins. Après une saisie, comparer identifiant, distance, orientation et position sur la carte avec la préparation. Préparer une solution en cas de panne d'écran ou d'alimentation. Un dispositif anticollision aide à détecter certains trafics, sans montrer tous les aéronefs : la surveillance extérieure reste essentielle en VFR.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is true.\n\nTwo aerodromes have similar names. After entry, compare identifier, distance, bearing and chart position with the flight preparation. Prepare a backup for display or power failure. A traffic-awareness device helps detect some traffic without showing every aircraft: an external lookout remains essential in VFR.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "couper le second poste et émettre le moins possible",
+      "explanation": "Un poste allumé consomme même quand il ne sert pas : le second se coupe. Le poste conservé demande plusieurs fois plus de courant en émission qu’en écoute, d’où des messages rares et courts. Le volume n’agit que sur le son envoyé au casque, une part négligeable de la consommation. Garder les deux postes allumés n’apporte rien pour parler à la seule tour.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "A set that is on uses current even when it is not needed: the second one is switched off. The set that is kept needs several times more current when transmitting than when listening, hence few and short messages. The volume affects only the sound sent to the headset, a negligible part of the consumption. Keeping both sets on brings nothing when talking to the tower alone.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
       ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "regulatory_reference": "UK CAA, Skyway Code, p. 138",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_005_C03",
-      "concept_title": "Exemple d'erreur",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
       "level": 2,
-      "question": "Vrai ou faux ? L'absence de symbole de trafic prouve que le ciel est vide.",
-      "question_en": "True or false? The absence of a traffic symbol proves the sky is empty.",
+      "question": "En palier, le pilote automatique d’un avion léger est en mode ALT. Le moteur perd peu à peu de la puissance, et le pilote ne remarque rien. Que fait le pilote automatique ?",
+      "question_en": "In level flight, the autopilot of a light aeroplane is in ALT mode. The engine gradually loses power, and the pilot notices nothing. What does the autopilot do?",
       "options": [
-        "Vrai",
-        "Faux"
+        "il cabre l’avion : la vitesse tient et l’altitude diminue",
+        "il pique du nez : l’altitude tient et la vitesse diminue",
+        "il cabre l’avion : l’altitude tient et la vitesse diminue",
+        "il pique du nez : la vitesse tient et l’altitude diminue"
       ],
       "options_en": [
-        "True",
-        "False"
+        "it raises the nose: the speed holds and the altitude decreases",
+        "it lowers the nose: the altitude holds and the speed decreases",
+        "it raises the nose: the altitude holds and the speed decreases",
+        "it lowers the nose: the speed holds and the altitude decreases"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDeux aérodromes ont des noms voisins. Après une saisie, comparer identifiant, distance, orientation et position sur la carte avec la préparation. Préparer une solution en cas de panne d'écran ou d'alimentation. Un dispositif anticollision aide à détecter certains trafics, sans montrer tous les aéronefs : la surveillance extérieure reste essentielle en VFR.\n\n![La VHF sert aux échanges vocaux, le transpondeur à la surveillance et le GNSS au positionnement et à la navigation.](/illustrations/ppl-ac-005.svg)",
-      "explanation_en": "This statement is false.\n\nTwo aerodromes have similar names. After entry, compare identifier, distance, bearing and chart position with the flight preparation. Prepare a backup for display or power failure. A traffic-awareness device helps detect some traffic without showing every aircraft: an external lookout remains essential in VFR.\n\n![Diagram: Avionics and Radio](/illustrations/en/ppl-ac-005.svg)",
+      "correct_answer": "il cabre l’avion : l’altitude tient et la vitesse diminue",
+      "explanation": "Le mode ALT tient l’altitude avec la profondeur, sans toucher aux gaz. Quand la puissance baisse, il cabre pour garder la portance : l’incidence augmente et la vitesse diminue, jusqu’au décrochage si personne ne réagit. Baisser le nez pour garder la vitesse est ce que doit faire le pilote, après avoir déconnecté. L’altimètre stable masque la situation : c’est la vitesse qu’il faut surveiller.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "ALT mode holds the altitude with the elevator, without touching the throttle. When the power falls, it raises the nose to keep the lift: the angle of attack increases and the speed decreases, as far as the stall if nobody reacts. Lowering the nose to keep the speed is what the pilot must do, after disconnecting. The steady altimeter hides the situation: it is the speed that must be monitored.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/24124/en"
+      ],
+      "regulatory_reference": "EASA/EGAST, Stall and Spin Loss of Control, p. 15",
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_005_C01",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
+      "level": 2,
+      "question": "Loin au-dessus de l’océan, un équipage ne joint plus personne en VHF, mais il reçoit une réponse en HF. Pourquoi ?",
+      "question_en": "Far out over the ocean, a crew can no longer reach anyone on VHF, but gets a reply on HF. Why?",
+      "options": [
+        "l’ionosphère renvoie l’onde VHF vers le sol, l’onde HF file en ligne droite",
+        "un satellite relaie l’onde HF, l’onde VHF va d’une antenne à l’autre",
+        "l’onde HF est émise avec plus de puissance, la VHF porterait aussi loin sinon",
+        "l’ionosphère renvoie l’onde HF vers le sol, l’onde VHF file en ligne droite"
+      ],
+      "options_en": [
+        "the ionosphere sends the VHF wave back to the ground, the HF wave travels straight on",
+        "a satellite relays the HF wave, the VHF wave goes from one antenna to the other",
+        "the HF wave is sent with more power, otherwise VHF would reach just as far",
+        "the ionosphere sends the HF wave back to the ground, the VHF wave travels straight on"
+      ],
+      "correct_answer": "l’ionosphère renvoie l’onde HF vers le sol, l’onde VHF file en ligne droite",
+      "explanation": "Une onde HF, entre 3 et 30 MHz, est renvoyée vers le sol par l’ionosphère et retombe à des milliers de kilomètres. Une onde VHF traverse cette couche : elle ne porte pas plus loin que l’horizon, et une puissance plus forte n’y change rien. Le relais par satellite est un autre moyen, le SATCOM.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "An HF wave, between 3 and 30 MHz, is sent back to the ground by the ionosphere and comes down thousands of kilometres away. A VHF wave passes through that layer: it does not reach beyond the horizon, and more power makes no difference. Relay by satellite is another means, SATCOM.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_005_C01",
+      "concept_title": "Radios, boîte audio, transpondeur et balise",
+      "level": 2,
+      "question": "Un avion vole en palier, transpondeur sur ALT, et le radar reçoit une altitude de 4 500 ft. Le pilote change le calage de son altimètre de 1 003 à 1 013 hPa, sans changer de niveau. L’altitude reçue par le radar :",
+      "question_en": "An aeroplane is in level flight with its transponder on ALT, and the radar receives an altitude of 4,500 ft. The pilot changes the altimeter setting from 1,003 to 1,013 hPa without changing level. The altitude received by the radar:",
+      "options": [
+        "reste la même, car l’alticodeur garde sa propre référence",
+        "reste la même, car l’alticodeur transmet une altitude GNSS",
+        "diminue de 280 ft environ, car l’alticodeur suit le calage de l’altimètre",
+        "augmente de 280 ft environ, car l’alticodeur suit le calage de l’altimètre"
+      ],
+      "options_en": [
+        "stays the same, because the encoder keeps its own reference",
+        "stays the same, because the encoder sends a GNSS altitude",
+        "decreases by about 280 ft, because the encoder follows the altimeter setting",
+        "increases by about 280 ft, because the encoder follows the altimeter setting"
+      ],
+      "correct_answer": "reste la même, car l’alticodeur garde sa propre référence",
+      "explanation": "L’alticodeur mesure la pression statique et la compare en permanence à 1 013,25 hPa : il transmet une altitude-pression, que la molette de l’altimètre ne modifie pas. Seule l’aiguille de l’altimètre monte, d’environ 10 × 28 = 280 ft. Le GNSS n’intervient pas dans la réponse en mode C.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The encoder measures static pressure and always compares it with 1,013.25 hPa: it sends a pressure altitude, which the altimeter knob does not change. Only the altimeter needle goes up, by about 10 × 28 = 280 ft. GNSS plays no part in the mode C reply.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_005_C03",
+      "concept_title": "Erreurs de réglage, pannes et délestage",
+      "level": 1,
+      "question": "Pourquoi laisse-t-on l’interrupteur général d’avionique sur arrêt pendant la mise en route du moteur ?",
+      "question_en": "Why is the avionics master switch left off while the engine is being started?",
+      "options": [
+        "pour éviter que les radios dérèglent les magnétos",
+        "pour empêcher l’alternateur de charger la batterie",
+        "pour laisser les gyroscopes prendre leur régime",
+        "pour protéger les radios des à-coups de tension"
+      ],
+      "options_en": [
+        "to stop the radios from upsetting the magnetos",
+        "to prevent the alternator from charging the battery",
+        "to let the gyroscopes reach their speed",
+        "to protect the radios from voltage spikes"
+      ],
+      "correct_answer": "pour protéger les radios des à-coups de tension",
+      "explanation": "Le démarreur et l’alternateur provoquent des variations brusques de tension, qui peuvent abîmer les équipements électroniques : on met donc l’avionique en marche une fois le moteur lancé. Les magnétos produisent leur propre courant et une radio ne les dérègle pas. L’interrupteur d’avionique ne commande ni la pompe à vide des gyroscopes, ni la charge de la batterie.\n\n![Deux récepteurs, GNSS et VOR, arrivent à un sélecteur ; la source choisie alimente l’aiguille du HSI et le mode NAV du pilote automatique.](/illustrations/ppl-ac-005.svg)",
+      "explanation_en": "The starter and the alternator cause sudden voltage changes, which can damage electronic equipment: the avionics are therefore switched on once the engine is running. Magnetos produce their own current and a radio does not upset them. The avionics master controls neither the vacuum pump of the gyroscopes nor the charging of the battery.\n\n![Two receivers, GNSS and VOR, lead to a selector; the selected source feeds the HSI needle and the NAV mode of the autopilot.](/illustrations/en/ppl-ac-005.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.22",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Communications de bord, alarmes, avertisseur de décrochage, radioaltimètre, écrans",
+      "practice_format": "mcq"
     }
   ]
 }

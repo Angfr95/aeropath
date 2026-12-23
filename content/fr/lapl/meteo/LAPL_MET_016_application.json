@@ -1,0 +1,762 @@
+{
+  "metadata": {
+    "module_id": "LAPL_MET_016",
+    "program": "LAPL",
+    "subject": "Meteorology",
+    "chapter_title": "Stabilité, gradients adiabatiques et inversions",
+    "chapter_title_en": "Stability, adiabatic lapse rates and inversions",
+    "learning_objective": "Déterminer si une couche d’air est stable ou instable en comparant trois gradients, reconnaître une inversion et prévoir ses effets sur le vol.",
+    "learning_objective_en": "Determine whether a layer of air is stable or unstable by comparing three lapse rates, recognise an inversion and predict its effects on the flight.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "meteo"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-met-016.svg",
+      "alt": "Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.",
+      "alt_en": "Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.",
+      "title": "Lire la stabilité en comparant trois pentes",
+      "title_en": "Reading stability by comparing three slopes",
+      "subtitle": "La position de l’air ambiant par rapport aux deux adiabatiques donne la réponse",
+      "subtitle_en": "The position of the ambient air relative to the two adiabats gives the answer"
+    },
+    "exam_subject": "meteorology",
+    "coverage_status": "partial",
+    "teaching_order": 3,
+    "derived_from": "PPL_MET_016",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "title": "Pourquoi l’air qui monte se refroidit",
+      "title_en": "Why rising air cools",
+      "content": "![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)\n\nVol calme sous un plafond bas ou vol agité entre des averses : tout dépend de ce que fait l’air soulevé, et d’abord du rythme auquel il se refroidit.\n\n### La détente refroidit\nSuivons une **particule d’air**, une bulle que l’on imagine séparée de l’air voisin. Quand elle s’élève, la pression autour d’elle diminue : elle se dilate et repousse l’air voisin. L’énergie nécessaire est prise sur sa propre chaleur, donc elle se refroidit. En descente, elle est comprimée et se réchauffe.\n\nLa transformation est dite **adiabatique** : la particule n’échange presque pas de chaleur avec l’extérieur, car l’air conduit très mal la chaleur.\n\n### Deux gradients\n- **Adiabatique sec** : **3 °C par 1 000 ft** (1 °C par 100 m). Il vaut pour tout air non saturé, même humide.\n- **Adiabatique saturé** : environ **1,8 °C par 1 000 ft** (0,6 °C par 100 m) à basse altitude. Dès que l’air est saturé, la vapeur condense et libère de la chaleur latente, qui compense une partie du refroidissement.\n\nLa seconde valeur varie. Un air très chaud condense beaucoup de vapeur : environ 1,2 °C par 1 000 ft. Un air très froid n’en contient presque plus : on se rapproche de 3 °C par 1 000 ft. Certains énoncés donnent 1,5 °C par 1 000 ft : on emploie la valeur de l’énoncé.\n\nPiège : ces gradients décrivent l’air **qui monte**. Les 2 °C par 1 000 ft de l’atmosphère type décrivent l’air **que l’avion traverse**.\n\n### Exemple\nUn relief soulève de l’air à 17 °C, parti du niveau de la mer. Il devient saturé à 2 000 ft : c’est son **niveau de condensation**, la base du nuage.\n- De 0 à 2 000 ft : 17 − 2 × 3 = 11 °C.\n- De 2 000 à 6 000 ft : 11 − 4 × 1,8 = 3,8 °C.\n\n**À retenir**\n\n- L’air qui monte se refroidit parce qu’il se dilate, pas parce qu’il fait froid en altitude.\n- Non saturé : 3 °C par 1 000 ft. Saturé : environ 1,8 °C par 1 000 ft, valeur variable.",
+      "content_en": "![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)\n\nA smooth flight under a low ceiling or a rough one between showers: everything depends on what lifted air does, and first of all on how fast it cools.\n\n### Expansion cools\nLet us follow an **air parcel**, a bubble imagined as separate from the surrounding air. As it rises, the pressure around it falls: it expands and pushes the surrounding air away. The energy needed is taken from its own heat, so it cools. In descent, it is compressed and warms.\n\nThe process is called **adiabatic**: the parcel exchanges almost no heat with the outside, because air is a very poor conductor of heat.\n\n### Two lapse rates\n- **Dry adiabatic**: **3 °C per 1,000 ft** (1 °C per 100 m). It applies to any unsaturated air, even if humid.\n- **Saturated adiabatic**: about **1.8 °C per 1,000 ft** (0.6 °C per 100 m) at low altitude. As soon as the air is saturated, vapour condenses and releases latent heat, which offsets part of the cooling.\n\nThe second value varies. Very warm air condenses a lot of vapour: about 1.2 °C per 1,000 ft. Very cold air holds almost none: the rate gets close to 3 °C per 1,000 ft. Some questions give 1.5 °C per 1,000 ft: use the value in the question.\n\nTrap: these lapse rates describe the air **that is rising**. The 2 °C per 1,000 ft of the standard atmosphere describe the air **that the aeroplane flies through**.\n\n### Example\nHigh ground lifts air at 17 °C, starting from sea level. It becomes saturated at 2,000 ft: this is its **condensation level**, the cloud base.\n- From 0 to 2,000 ft: 17 − 2 × 3 = 11 °C.\n- From 2,000 to 6,000 ft: 11 − 4 × 1.8 = 3.8 °C.\n\n**Key points**\n\n- Rising air cools because it expands, not because it is cold aloft.\n- Unsaturated: 3 °C per 1,000 ft. Saturated: about 1.8 °C per 1,000 ft, a variable value.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.03"
+      ],
+      "learning_objective": "Pourquoi l’air qui monte se refroidit",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C02",
+      "title": "Comparer la particule à l’air voisin",
+      "title_en": "Comparing the parcel with the surrounding air",
+      "content": "Un air soulevé par un relief ou par le soleil va-t-il redescendre ou s’emballer ? La réponse tient dans une comparaison de températures.\n\n### La méthode\nLe **gradient ambiant** (ELR) est la baisse réelle de température de l’air que traverse l’avion, mesurée par ballon-sonde ou lue au thermomètre de bord.\n\n- Calculer la température de la particule au niveau d’arrivée, avec 3 ou 1,8 °C par 1 000 ft.\n- Lire la température ambiante au même niveau.\n- Comparer. Plus froide, la particule est plus lourde et redescend : l’air est **stable**. Plus chaude, elle est plus légère et continue seule : l’air est **instable**. À température égale, elle reste où elle est : **équilibre indifférent**.\n\nExemple : 18 °C au sol, 12 °C à 3 000 ft. Une particule non saturée arrive à 18 − 9 = 9 °C, plus froide que l’air ambiant : stable. Une particule saturée dès le départ arrive à 18 − 5,4 = 12,6 °C, plus chaude que l’air ambiant : instable. La même couche est donc stable ou instable selon l’humidité.\n\n### Les trois cas\n\n| Baisse ambiante par 1 000 ft | Air non saturé | Air saturé | Nom |\n|---|---|---|---|\n| moins de 1,8 °C | stable | stable | stabilité absolue |\n| entre 1,8 et 3 °C | stable | instable | instabilité conditionnelle |\n| plus de 3 °C | instable | instable | instabilité absolue |\n\nExemple : 16 °C à 1 000 ft et 2 °C à 5 000 ft. La baisse est de 14 °C en 4 000 ft, soit 3,5 °C par 1 000 ft : instabilité absolue.\n\nPiège : un air ambiant qui se refroidit **vite** avec l’altitude est instable, pas stable. C’est lui qui devient froid et lourd autour d’une particule restée plus chaude.\n\n**À retenir**\n\n- On compare toujours la particule à l’air ambiant, au même niveau.\n- Particule plus chaude : instable. Particule plus froide : stable.\n- Entre 1,8 et 3 °C par 1 000 ft : tout dépend de la saturation.",
+      "content_en": "Will air lifted by high ground or by the Sun sink back or run away upwards? The answer lies in comparing temperatures.\n\n### The method\nThe **environmental lapse rate** (ELR) is the actual fall in temperature of the air the aeroplane flies through, measured by a radiosonde balloon or read on the aircraft thermometer.\n\n- Calculate the temperature of the parcel at the arrival level, using 3 or 1.8 °C per 1,000 ft.\n- Read the ambient temperature at the same level.\n- Compare. If colder, the parcel is heavier and sinks back: the air is **stable**. If warmer, it is lighter and carries on by itself: the air is **unstable**. At equal temperature, it stays where it is: **neutral stability**.\n\nExample: 18 °C at the ground, 12 °C at 3,000 ft. An unsaturated parcel arrives at 18 − 9 = 9 °C, colder than the ambient air: stable. A parcel saturated from the start arrives at 18 − 5.4 = 12.6 °C, warmer than the ambient air: unstable. The same layer is therefore stable or unstable depending on humidity.\n\n### The three cases\n\n| Ambient fall per 1,000 ft | Unsaturated air | Saturated air | Name |\n|---|---|---|---|\n| less than 1.8 °C | stable | stable | absolute stability |\n| between 1.8 and 3 °C | stable | unstable | conditional instability |\n| more than 3 °C | unstable | unstable | absolute instability |\n\nExample: 16 °C at 1,000 ft and 2 °C at 5,000 ft. The fall is 14 °C in 4,000 ft, or 3.5 °C per 1,000 ft: absolute instability.\n\nTrap: ambient air that cools **quickly** with altitude is unstable, not stable. It is that air which becomes cold and heavy around a parcel that has stayed warmer.\n\n**Key points**\n\n- Always compare the parcel with the ambient air at the same level.\n- Parcel warmer: unstable. Parcel colder: stable.\n- Between 1.8 and 3 °C per 1,000 ft: everything depends on saturation.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.03"
+      ],
+      "learning_objective": "Comparer la particule à l’air voisin",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C03",
+      "title": "Reconnaître un air stable ou instable",
+      "title_en": "Recognising stable or unstable air",
+      "content": "Le ciel donne le même renseignement sans calcul, avant même la mise en route.\n\n| Indice | Air stable et humide | Air instable et humide |\n|---|---|---|\n| Nuages | en couche : stratus | bourgeonnants : cumulus, cumulonimbus |\n| Précipitations | bruine ou pluie continue | averses |\n| Visibilité | réduite : brume et fumées restent en bas | bonne hors des averses |\n| Vol | calme | turbulent |\n\nPiège : « stable » ne veut pas dire « bonne météo ». Un air stable et humide donne les plafonds bas et les mauvaises visibilités de l’hiver.\n\n### Ce qui change la stabilité\nSeule compte la différence de température entre la base et le sommet de la couche.\n\n- **Plus instable** : la base se réchauffe (sol au soleil, air froid sur une mer plus chaude) ou le sommet se refroidit (arrivée d’air froid en altitude).\n- **Plus stable** : la base se refroidit (nuit claire, air doux sur une mer froide) ou le sommet se réchauffe (air qui descend dans un anticyclone).\n- **Sans changement** : la base et le sommet se réchauffent ou se refroidissent autant l’un que l’autre.\n\nUne journée d’été suit ce cycle : air stable à l’aube, instable en milieu de journée quand le sol chauffe, de nouveau stable le soir. Un vol matinal est plus calme ; l’après-midi, surveiller les cumulus.\n\n**À retenir**\n\n- Stable : couches, bruine, brume, air calme. Instable : cumulus, averses, bonne visibilité, turbulence.\n- Chauffer par le bas ou refroidir par le haut rend l’air plus instable.",
+      "content_en": "The sky gives the same information without any calculation, even before engine start.\n\n| Sign | Stable, humid air | Unstable, humid air |\n|---|---|---|\n| Clouds | in layers: stratus | heaped: cumulus, cumulonimbus |\n| Precipitation | drizzle or continuous rain | showers |\n| Visibility | reduced: mist and smoke stay low | good outside showers |\n| Flight | smooth | turbulent |\n\nTrap: “stable” does not mean “good weather”. Stable, humid air gives the low ceilings and poor visibility of winter.\n\n### What changes stability\nOnly the temperature difference between the base and the top of the layer matters.\n\n- **More unstable**: the base warms (ground in the sun, cold air over a warmer sea) or the top cools (cold air arriving aloft).\n- **More stable**: the base cools (clear night, mild air over a cold sea) or the top warms (air sinking in an anticyclone).\n- **No change**: the base and the top warm or cool by the same amount.\n\nA summer day follows this cycle: stable air at dawn, unstable in the middle of the day when the ground heats up, stable again in the evening. A morning flight is smoother; in the afternoon, watch the cumulus.\n\n**Key points**\n\n- Stable: layers, drizzle, mist, smooth air. Unstable: cumulus, showers, good visibility, turbulence.\n- Heating from below or cooling from above makes air more unstable.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.03"
+      ],
+      "learning_objective": "Reconnaître un air stable ou instable",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C04",
+      "title": "Les inversions et leurs origines",
+      "title_en": "Inversions and where they come from",
+      "content": "Une **inversion** est une couche où la température **augmente** avec l’altitude. Dans une couche **isotherme**, elle reste constante. Les deux sont très stables : une particule soulevée s’y retrouve aussitôt plus froide que l’air voisin. Savoir où se trouve l’inversion, c’est savoir où s’arrêtent les ascendances et la brume sèche.\n\n| Origine | Où | Mécanisme |\n|---|---|---|\n| Rayonnement | à partir du sol, sur quelques centaines de pieds | par nuit claire et calme, le sol se refroidit et refroidit l’air qui le touche |\n| Subsidence | en altitude, souvent entre 3 000 et 6 000 ft | l’air d’un anticyclone descend et se réchauffe par compression |\n| Frontale | à la limite entre deux masses d’air | l’air chaud surmonte l’air froid |\n| Advection chaude | dans les basses couches | de l’air doux arrive sur une surface froide, qui refroidit sa base |\n\n### Rayonnement\nElle naît le soir au ras du sol, s’épaissit toute la nuit et atteint sa force maximale **au lever du soleil**. Le sol chauffé la détruit ensuite par le bas, en général dans la matinée. Un vent qui se lève la détruit aussi, en brassant l’air.\n\n### Subsidence\nUn air qui perd 5 000 ft d’altitude se réchauffe de 5 × 3 = 15 °C. Piège : il ne descend pas jusqu’au sol. Il se pose sur l’air plus frais des basses couches, et l’inversion marque la limite. Elle dure jour et nuit, tant que l’anticyclone reste en place.\n\n### Frontale\nEn avant d’un front chaud, l’air chaud glisse sur un coin d’air froid. En montée, on traverse d’abord l’air froid, puis l’air doux.\n\n**À retenir**\n\n- Inversion : la température augmente avec l’altitude, l’air est très stable.\n- Rayonnement : au sol, la nuit, maximale au lever du soleil.\n- Subsidence : en altitude, sous un anticyclone, par compression.",
+      "content_en": "An **inversion** is a layer where temperature **increases** with altitude. In an **isothermal** layer, it stays constant. Both are very stable: a lifted parcel is at once colder than the surrounding air. Knowing where the inversion is means knowing where the thermals and the haze stop.\n\n| Origin | Where | Mechanism |\n|---|---|---|\n| Radiation | from the ground up, over a few hundred feet | on a clear, calm night, the ground cools and cools the air touching it |\n| Subsidence | aloft, often between 3,000 and 6,000 ft | the air of an anticyclone sinks and warms by compression |\n| Frontal | at the boundary between two air masses | warm air overlies cold air |\n| Warm advection | in the lower layers | mild air arrives over a cold surface, which cools its base |\n\n### Radiation\nIt forms in the evening right at the ground, deepens all night and reaches its greatest strength **at sunrise**. The heated ground then destroys it from below, usually during the morning. A strengthening wind also destroys it, by mixing the air.\n\n### Subsidence\nAir that sinks by 5,000 ft warms by 5 × 3 = 15 °C. Trap: it does not sink all the way to the ground. It settles on the cooler air of the lower layers, and the inversion marks the boundary. It lasts day and night, as long as the anticyclone stays in place.\n\n### Frontal\nAhead of a warm front, the warm air slides over a wedge of cold air. In the climb, you cross the cold air first, then the mild air.\n\n**Key points**\n\n- Inversion: temperature increases with altitude, the air is very stable.\n- Radiation: at the ground, at night, strongest at sunrise.\n- Subsidence: aloft, under an anticyclone, by compression.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.04"
+      ],
+      "learning_objective": "Les inversions et leurs origines",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C05",
+      "title": "Voler avec une inversion, lire un profil",
+      "title_en": "Flying with an inversion, reading a profile",
+      "content": "Sous une inversion, l’air est enfermé. Le pilote le voit, puis le sent en la traversant.\n\n### Effets en vol\n- **Visibilité** : fumées, poussières et humidité s’accumulent dessous. Elle est mauvaise sous l’inversion, excellente au-dessus.\n- **Nuages** : les cumulus plafonnent et s’étalent.\n- **Performances** : en montée, l’air devient plus chaud, donc moins dense. La puissance et le taux de montée diminuent.\n- **Cisaillement** : l’air froid du bas est presque immobile, celui du dessus glisse librement. Le vent peut passer de calme au sol à 25 ou 30 kt vers 1 000 ft, et la vitesse indiquée (Vi, IAS) varie brusquement. Au décollage et en approche, garder une marge de vitesse.\n\n### Lire un profil\nUn **profil de température** place la température en largeur et l’altitude en hauteur. En montant le long de la courbe :\n- vers la droite : inversion ;\n- à la verticale : isothermie ;\n- vers la gauche : baisse. Plus la courbe est couchée de ce côté, moins l’air est stable.\n\nL’**émagramme** des météorologues y ajoute les adiabatiques et le point de rosée.\n\n### Jusqu’où monteront les ascendances ?\nPartir de la température maximale prévue au sol, retrancher 3 °C par 1 000 ft, et chercher le niveau où la particule est à la température de l’air ambiant : elle s’y arrête.\n\nExemple de la figure, avec un maximum prévu de 17 °C :\n\n| Altitude | Particule | Air ambiant |\n|---|---|---|\n| 1 000 ft | 14 °C | 11 °C |\n| 2 000 ft | 11 °C | 9 °C |\n| 3 000 ft | 8 °C | 7 °C |\n| 4 000 ft | 5 °C | 5 °C |\n\nLes ascendances s’arrêtent à 4 000 ft, à la base de l’inversion de subsidence. Piège : l’inversion de la nuit (point A) ne les arrête pas : à 17 °C au sol, elle a été détruite par le bas.\n\n**À retenir**\n\n- En montée dans une inversion : moins de performance et risque de cisaillement.\n- Les ascendances s’arrêtent où la particule rejoint la température ambiante.\n\n![Profil de température à l’aube avec une inversion près du sol et une autre en altitude, et droite de refroidissement d’une particule partie du sol à 17 °C, qui rejoint le profil à 4 000 ft.](/illustrations/ppl-met-016-f3.svg)\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Under an inversion, the air is shut in. The pilot sees it, then feels it when flying through.\n\n### Effects in flight\n- **Visibility**: smoke, dust and moisture build up below. It is poor under the inversion, excellent above.\n- **Clouds**: cumulus tops level off and spread out.\n- **Performance**: in the climb, the air becomes warmer, so less dense. Power and rate of climb decrease.\n- **Wind shear**: the cold air below is almost still, the air above slides freely. The wind can go from calm at the ground to 25 or 30 kt at about 1,000 ft, and indicated airspeed (IAS) changes suddenly. On take-off and approach, keep a speed margin.\n\n### Reading a profile\nA **temperature profile** shows temperature across and altitude upwards. Going up along the curve:\n- to the right: inversion;\n- vertical: isothermal layer;\n- to the left: temperature falls. The flatter the curve on this side, the less stable the air.\n\nThe meteorologists’ **tephigram or emagram** adds the adiabats and the dew point.\n\n### How high will the thermals go?\nStart from the maximum temperature forecast at the ground, subtract 3 °C per 1,000 ft, and look for the level where the parcel is at the temperature of the ambient air: it stops there.\n\nExample in the figure, with a forecast maximum of 17 °C:\n\n| Altitude | Parcel | Ambient air |\n|---|---|---|\n| 1,000 ft | 14 °C | 11 °C |\n| 2,000 ft | 11 °C | 9 °C |\n| 3,000 ft | 8 °C | 7 °C |\n| 4,000 ft | 5 °C | 5 °C |\n\nThe thermals stop at 4,000 ft, at the base of the subsidence inversion. Trap: the night inversion (point A) does not stop them: with 17 °C at the ground, it has been destroyed from below.\n\n**Key points**\n\n- Climbing through an inversion: less performance and a risk of wind shear.\n- Thermals stop where the parcel meets the ambient temperature.\n\n![Dawn temperature profile with one inversion near the ground and another aloft, and the cooling line of a parcel leaving the ground at 17 °C, which meets the profile at 4,000 ft.](/illustrations/en/ppl-met-016-f3.svg)\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "MET.03",
+        "MET.04"
+      ],
+      "learning_objective": "Voler avec une inversion, lire un profil",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "concept_title": "Pourquoi l’air qui monte se refroidit",
+      "level": 1,
+      "question": "Pourquoi la température d’une particule d’air qui s’élève diminue-t-elle ?",
+      "question_en": "Why does the temperature of a rising air parcel fall?",
+      "options": [
+        "Elle s’éloigne du sol et reçoit une part plus faible de son rayonnement",
+        "Elle cède sa chaleur à l’air voisin, qui est plus froid en altitude",
+        "Elle perd sa vapeur d’eau, qui emporte une partie de sa chaleur",
+        "Elle se dilate quand la pression baisse et y dépense de l’énergie"
+      ],
+      "options_en": [
+        "It moves away from the ground and receives a smaller share of its radiation",
+        "It gives its heat to the surrounding air, which is colder aloft",
+        "It loses its water vapour, which carries away part of its heat",
+        "It expands as the pressure falls and uses up energy in doing so"
+      ],
+      "correct_answer": "Elle se dilate quand la pression baisse et y dépense de l’énergie",
+      "explanation": "La pression diminue avec l’altitude : la particule se dilate et l’énergie dépensée pour repousser l’air voisin est prise sur sa propre chaleur. L’air conduit très mal la chaleur, donc l’échange avec l’air voisin est négligeable : la transformation est adiabatique. Quant à la vapeur, lorsqu’elle condense, elle réchauffe la particule au lieu de la refroidir.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "Pressure falls with altitude: the parcel expands and the energy used to push the surrounding air away is taken from its own heat. Air is a very poor conductor of heat, so the exchange with the surrounding air is negligible: the process is adiabatic. As for the vapour, when it condenses it warms the parcel instead of cooling it.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "concept_title": "Pourquoi l’air qui monte se refroidit",
+      "level": 2,
+      "question": "Pourquoi l’air saturé se refroidit-il moins vite en montant que l’air non saturé ?",
+      "question_en": "Why does saturated air cool more slowly than unsaturated air as it rises?",
+      "options": [
+        "Les gouttelettes alourdissent l’air et freinent son ascension",
+        "La pression diminue moins vite à l’intérieur d’un nuage",
+        "La condensation libère de la chaleur dans l’air ascendant",
+        "L’évaporation libère de la chaleur dans l’air ascendant"
+      ],
+      "options_en": [
+        "The droplets make the air heavier and slow its ascent",
+        "Pressure falls more slowly inside a cloud",
+        "Condensation releases heat into the rising air",
+        "Evaporation releases heat into the rising air"
+      ],
+      "correct_answer": "La condensation libère de la chaleur dans l’air ascendant",
+      "explanation": "Dans l’air saturé, tout refroidissement fait condenser de la vapeur, et la condensation libère de la chaleur latente. Cette chaleur compense une partie du refroidissement dû à la détente : environ 1,8 °C par 1 000 ft au lieu de 3 °C. L’évaporation, elle, absorbe de la chaleur : c’est le changement inverse. La vitesse d’ascension ne joue aucun rôle dans un gradient exprimé par 1 000 ft.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "In saturated air, any cooling makes vapour condense, and condensation releases latent heat. This heat offsets part of the cooling due to expansion: about 1.8 °C per 1,000 ft instead of 3 °C. Evaporation absorbs heat: it is the opposite change. The speed of ascent plays no part in a lapse rate expressed per 1,000 ft.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "concept_title": "Pourquoi l’air qui monte se refroidit",
+      "level": 2,
+      "question": "Dans quel air le gradient adiabatique saturé se rapproche-t-il le plus du gradient adiabatique sec ?",
+      "question_en": "In which air does the saturated adiabatic lapse rate come closest to the dry adiabatic lapse rate?",
+      "options": [
+        "Un air très froid, qui a très peu de vapeur à condenser",
+        "Un air très chaud, qui a très peu de vapeur à condenser",
+        "Un air très froid, qui a beaucoup de vapeur à condenser",
+        "Un air très chaud, qui a beaucoup de vapeur à condenser"
+      ],
+      "options_en": [
+        "Very cold air, which has very little vapour to condense",
+        "Very warm air, which has very little vapour to condense",
+        "Very cold air, which has a lot of vapour to condense",
+        "Very warm air, which has a lot of vapour to condense"
+      ],
+      "correct_answer": "Un air très froid, qui a très peu de vapeur à condenser",
+      "explanation": "L’écart entre les deux gradients vient de la chaleur libérée par la condensation. Un air saturé très froid contient très peu de vapeur : il libère peu de chaleur et se refroidit presque comme un air non saturé. Un air saturé très chaud en contient beaucoup et se refroidit au contraire très lentement, d’environ 1,2 °C par 1 000 ft.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The gap between the two lapse rates comes from the heat released by condensation. Very cold saturated air holds very little vapour: it releases little heat and cools almost like unsaturated air. Very warm saturated air holds a lot and, on the contrary, cools very slowly, by about 1.2 °C per 1,000 ft.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "concept_title": "Pourquoi l’air qui monte se refroidit",
+      "level": 3,
+      "question": "De l’air à 25 °C part de 1 000 ft et devient saturé à 7 000 ft. Il est soulevé jusqu’à 10 000 ft. Avec 3 °C par 1 000 ft avant saturation et 1,8 °C par 1 000 ft ensuite, sa température finale est voisine de :",
+      "question_en": "Air at 25 °C starts from 1,000 ft and becomes saturated at 7,000 ft. It is lifted to 10,000 ft. With 3 °C per 1,000 ft before saturation and 1.8 °C per 1,000 ft afterwards, its final temperature is close to:",
+      "options": [
+        "9 °C",
+        "5 °C",
+        "2 °C",
+        "−2 °C"
+      ],
+      "options_en": [
+        "9 °C",
+        "5 °C",
+        "2 °C",
+        "−2 °C"
+      ],
+      "correct_answer": "2 °C",
+      "explanation": "De 1 000 à 7 000 ft : 25 − 6 × 3 = 7 °C. De 7 000 à 10 000 ft : 7 − 3 × 1,8 = 1,6 °C, soit environ 2 °C. Garder 3 °C par 1 000 ft jusqu’en haut donne −2 °C, appliquer 1,8 °C dès le départ donne environ 9 °C, et inverser les deux gradients donne environ 5 °C.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "From 1,000 to 7,000 ft: 25 − 6 × 3 = 7 °C. From 7,000 to 10,000 ft: 7 − 3 × 1.8 = 1.6 °C, or about 2 °C. Keeping 3 °C per 1,000 ft all the way up gives −2 °C, applying 1.8 °C from the start gives about 9 °C, and swapping the two lapse rates gives about 5 °C.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "25-3*6-1.8*3",
+        "value": 2,
+        "tol": 0.5
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C02",
+      "concept_title": "Comparer la particule à l’air voisin",
+      "level": 2,
+      "question": "La température est de 24 °C au sol et de 10 °C à 4 000 ft au-dessus. Une particule d’air non saturé quitte le sol et se refroidit de 3 °C par 1 000 ft. Arrivée à ce niveau, elle est :",
+      "question_en": "The temperature is 24 °C at the ground and 10 °C at 4,000 ft above it. A parcel of unsaturated air leaves the ground and cools by 3 °C per 1,000 ft. When it reaches that level, it is:",
+      "options": [
+        "plus froide que l’air ambiant, et continue à monter",
+        "plus chaude que l’air ambiant, et tend à redescendre",
+        "plus chaude que l’air ambiant, et continue à monter",
+        "plus froide que l’air ambiant, et tend à redescendre"
+      ],
+      "options_en": [
+        "colder than the ambient air, and keeps rising",
+        "warmer than the ambient air, and tends to sink back",
+        "warmer than the ambient air, and keeps rising",
+        "colder than the ambient air, and tends to sink back"
+      ],
+      "correct_answer": "plus chaude que l’air ambiant, et continue à monter",
+      "explanation": "La particule arrive à 24 − 4 × 3 = 12 °C, alors que l’air ambiant est à 10 °C. Plus chaude, elle est moins dense et continue à monter : l’air est instable. L’erreur courante est de juger la particule froide parce qu’elle a perdu 12 °C : il faut la comparer à l’air du même niveau, pas à sa température de départ.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The parcel arrives at 24 − 4 × 3 = 12 °C, while the ambient air is at 10 °C. Being warmer, it is less dense and keeps rising: the air is unstable. The common mistake is to consider the parcel cold because it has lost 12 °C: it must be compared with the air at the same level, not with its starting temperature.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C02",
+      "concept_title": "Comparer la particule à l’air voisin",
+      "level": 3,
+      "question": "La température ambiante est de 14 °C à 2 000 ft et de 4 °C à 6 000 ft. Les gradients adiabatiques valent 3 °C (sec) et 1,8 °C (saturé) par 1 000 ft. Cette couche est :",
+      "question_en": "The ambient temperature is 14 °C at 2,000 ft and 4 °C at 6,000 ft. The adiabatic lapse rates are 3 °C (dry) and 1.8 °C (saturated) per 1,000 ft. This layer is:",
+      "options": [
+        "instable pour un air non saturé, stable pour un air saturé",
+        "stable pour un air non saturé, instable pour un air saturé",
+        "instable pour un air non saturé comme pour un air saturé",
+        "stable pour un air non saturé comme pour un air saturé"
+      ],
+      "options_en": [
+        "unstable for unsaturated air, stable for saturated air",
+        "stable for unsaturated air, unstable for saturated air",
+        "unstable for unsaturated air and for saturated air alike",
+        "stable for unsaturated air and for saturated air alike"
+      ],
+      "correct_answer": "stable pour un air non saturé, instable pour un air saturé",
+      "explanation": "La baisse ambiante est de 10 °C en 4 000 ft, soit 2,5 °C par 1 000 ft : entre les deux gradients adiabatiques. Une particule non saturée se refroidit de 3 °C par 1 000 ft et devient plus froide que l’air voisin : stable. Une particule saturée ne perd que 1,8 °C et reste plus chaude : instable. C’est l’instabilité conditionnelle.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The ambient fall is 10 °C in 4,000 ft, or 2.5 °C per 1,000 ft: between the two adiabatic lapse rates. An unsaturated parcel cools by 3 °C per 1,000 ft and becomes colder than the surrounding air: stable. A saturated parcel loses only 1.8 °C and stays warmer: unstable. This is conditional instability.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C02",
+      "concept_title": "Comparer la particule à l’air voisin",
+      "level": 1,
+      "question": "Une couche d’air est instable, qu’elle soit saturée ou non, lorsque la température ambiante y diminue avec l’altitude :",
+      "question_en": "A layer of air is unstable, whether saturated or not, when the ambient temperature in it falls with altitude:",
+      "options": [
+        "moins vite que l’adiabatique saturé",
+        "plus vite que l’adiabatique sec",
+        "moins vite que l’adiabatique sec",
+        "plus vite que l’adiabatique saturé"
+      ],
+      "options_en": [
+        "more slowly than the saturated adiabatic rate",
+        "faster than the dry adiabatic rate",
+        "more slowly than the dry adiabatic rate",
+        "faster than the saturated adiabatic rate"
+      ],
+      "correct_answer": "plus vite que l’adiabatique sec",
+      "explanation": "Si l’air ambiant se refroidit plus vite que 3 °C par 1 000 ft, toute particule soulevée, sèche ou saturée, reste plus chaude que lui et accélère : c’est l’instabilité absolue. Dépasser le seul gradient saturé ne suffit pas : entre les deux gradients, une particule non saturée redescend encore. Au-dessous du gradient saturé, la stabilité est absolue.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "If the ambient air cools faster than 3 °C per 1,000 ft, any lifted parcel, dry or saturated, stays warmer than it and accelerates: this is absolute instability. Exceeding only the saturated rate is not enough: between the two rates, an unsaturated parcel still sinks back. Below the saturated rate, stability is absolute.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C03",
+      "concept_title": "Reconnaître un air stable ou instable",
+      "level": 1,
+      "question": "Quelles conditions de vol sont caractéristiques d’un air humide et stable ?",
+      "question_en": "Which flight conditions are typical of humid, stable air?",
+      "options": [
+        "Stratus, averses, bonne visibilité et vol calme",
+        "Stratus, bruine, visibilité réduite et vol calme",
+        "Cumulus, averses, bonne visibilité et vol turbulent",
+        "Cumulus, bruine, visibilité réduite et vol turbulent"
+      ],
+      "options_en": [
+        "Stratus, showers, good visibility and a smooth flight",
+        "Stratus, drizzle, reduced visibility and a smooth flight",
+        "Cumulus, showers, good visibility and a turbulent flight",
+        "Cumulus, drizzle, reduced visibility and a turbulent flight"
+      ],
+      "correct_answer": "Stratus, bruine, visibilité réduite et vol calme",
+      "explanation": "Dans un air stable, les mouvements verticaux sont freinés : les nuages s’étalent en couche, la précipitation est fine, l’humidité et les fumées restent près du sol et le vol est calme. Les cumulus, les averses, la bonne visibilité et la turbulence signalent un air instable, brassé sur une grande épaisseur. Un air stable n’est donc pas synonyme de beau temps.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "In stable air, vertical movements are damped: clouds spread out in a layer, precipitation is fine, moisture and smoke stay near the ground and the flight is smooth. Cumulus, showers, good visibility and turbulence point to unstable air, stirred through a deep layer. Stable air is therefore not the same as fine weather.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C03",
+      "concept_title": "Reconnaître un air stable ou instable",
+      "level": 2,
+      "question": "Qu’est-ce qui rend une couche d’air plus instable ?",
+      "question_en": "What makes a layer of air more unstable?",
+      "options": [
+        "Un refroidissement à sa base et un réchauffement à son sommet",
+        "Un réchauffement identique à sa base et à son sommet",
+        "Un refroidissement identique à sa base et à son sommet",
+        "Un réchauffement à sa base et un refroidissement à son sommet"
+      ],
+      "options_en": [
+        "Cooling at its base and warming at its top",
+        "Identical warming at its base and at its top",
+        "Identical cooling at its base and at its top",
+        "Warming at its base and cooling at its top"
+      ],
+      "correct_answer": "Un réchauffement à sa base et un refroidissement à son sommet",
+      "explanation": "L’instabilité dépend de la baisse de température entre la base et le sommet. Réchauffer la base et refroidir le sommet augmente cette baisse : les particules soulevées restent plus chaudes que l’air voisin. L’inverse stabilise la couche. Un changement identique des deux niveaux ne modifie pas le gradient : un air plus chaud partout n’est pas plus instable.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "Instability depends on the fall in temperature between the base and the top. Warming the base and cooling the top increases that fall: lifted parcels stay warmer than the surrounding air. The opposite stabilises the layer. An identical change at both levels does not alter the lapse rate: air that is warmer everywhere is not more unstable.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C04",
+      "concept_title": "Les inversions et leurs origines",
+      "level": 1,
+      "question": "Une inversion de subsidence se forme lorsque :",
+      "question_en": "A subsidence inversion forms when:",
+      "options": [
+        "l’air chaud d’une perturbation surmonte un coin d’air froid",
+        "l’air d’un anticyclone descend et se réchauffe par compression",
+        "le sol se refroidit par rayonnement au cours d’une nuit claire",
+        "l’air d’un anticyclone monte et se refroidit par détente"
+      ],
+      "options_en": [
+        "the warm air of a frontal system overlies a wedge of cold air",
+        "the air of an anticyclone sinks and warms by compression",
+        "the ground cools by radiation during a clear night",
+        "the air of an anticyclone rises and cools by expansion"
+      ],
+      "correct_answer": "l’air d’un anticyclone descend et se réchauffe par compression",
+      "explanation": "La subsidence est un mouvement lent de descente, typique des anticyclones. L’air comprimé se réchauffe d’environ 3 °C par 1 000 ft et vient surmonter l’air plus frais des basses couches : la température augmente alors en franchissant la limite. Le refroidissement nocturne du sol et le glissement de l’air chaud sur l’air froid créent aussi des inversions, dites de rayonnement et frontale.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "Subsidence is a slow sinking movement, typical of anticyclones. The compressed air warms by about 3 °C per 1,000 ft and comes to rest above the cooler air of the lower layers: temperature then rises when crossing the boundary. Night cooling of the ground and warm air sliding over cold air also create inversions, called radiation and frontal inversions.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C04",
+      "concept_title": "Les inversions et leurs origines",
+      "level": 2,
+      "question": "Au cours d’une nuit claire et sans vent, à quel moment et à partir de quel niveau l’inversion de rayonnement est-elle la plus forte ?",
+      "question_en": "During a clear night with no wind, when and from what level is the radiation inversion strongest?",
+      "options": [
+        "Au lever du soleil, à partir du sol",
+        "Au coucher du soleil, à partir du sol",
+        "Au lever du soleil, à partir de 3 000 ft",
+        "Au coucher du soleil, à partir de 3 000 ft"
+      ],
+      "options_en": [
+        "At sunrise, from the ground up",
+        "At sunset, from the ground up",
+        "At sunrise, from 3,000 ft up",
+        "At sunset, from 3,000 ft up"
+      ],
+      "correct_answer": "Au lever du soleil, à partir du sol",
+      "explanation": "Le sol perd de la chaleur toute la nuit et refroidit l’air qui le touche : l’inversion part donc du sol et se renforce jusqu’au lever du soleil. Au coucher du soleil, elle commence à peine. Une inversion dont la base se trouve vers 3 000 ft est plutôt due à la subsidence d’un anticyclone.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The ground loses heat all night and cools the air touching it: the inversion therefore starts at the ground and strengthens until sunrise. At sunset, it is only just beginning. An inversion whose base is at about 3,000 ft is more likely due to subsidence in an anticyclone.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C04",
+      "concept_title": "Les inversions et leurs origines",
+      "level": 2,
+      "question": "En hiver, à 100 NM en avant d’un front chaud, un avion en montée relève −2 °C à 2 000 ft, puis 3 °C à 5 000 ft. Cette inversion est due :",
+      "question_en": "In winter, 100 NM ahead of a warm front, a climbing aeroplane records −2 °C at 2,000 ft, then 3 °C at 5,000 ft. This inversion is due to:",
+      "options": [
+        "à l’air chaud, qui surmonte l’air froid situé en avant du front",
+        "au sol, qui s’est refroidi par rayonnement la nuit précédente",
+        "à l’air d’un anticyclone, qui descend et se réchauffe en altitude",
+        "à l’air froid, qui surmonte l’air chaud situé en avant du front"
+      ],
+      "options_en": [
+        "the warm air, which overlies the cold air ahead of the front",
+        "the ground, which cooled by radiation during the previous night",
+        "the air of an anticyclone, which sinks and warms aloft",
+        "the cold air, which overlies the warm air ahead of the front"
+      ],
+      "correct_answer": "à l’air chaud, qui surmonte l’air froid situé en avant du front",
+      "explanation": "La surface d’un front chaud est inclinée vers l’avant : l’air chaud glisse par-dessus le coin d’air froid qui le précède. En montant, l’avion quitte l’air froid et entre dans l’air chaud, d’où la hausse de température. L’air froid, plus dense, ne peut pas se trouver au-dessus. Une inversion de rayonnement partirait du sol et resterait bien plus basse.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The surface of a warm front slopes forward: the warm air slides over the wedge of cold air that precedes it. In the climb, the aeroplane leaves the cold air and enters the warm air, hence the rise in temperature. Cold air, being denser, cannot lie on top. A radiation inversion would start at the ground and stay much lower.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C05",
+      "concept_title": "Voler avec une inversion, lire un profil",
+      "level": 2,
+      "question": "À l’aube, après une nuit claire, un avion décolle et traverse une forte inversion entre 500 et 1 000 ft. À quoi le pilote doit-il s’attendre ?",
+      "question_en": "At dawn, after a clear night, an aeroplane takes off and climbs through a strong inversion between 500 and 1,000 ft. What should the pilot expect?",
+      "options": [
+        "Un taux de montée plus fort et une variation brusque du vent",
+        "Un taux de montée plus faible et une forte turbulence thermique",
+        "Un taux de montée plus fort et une forte turbulence thermique",
+        "Un taux de montée plus faible et une variation brusque du vent"
+      ],
+      "options_en": [
+        "A higher rate of climb and a sudden change of wind",
+        "A lower rate of climb and strong thermal turbulence",
+        "A higher rate of climb and strong thermal turbulence",
+        "A lower rate of climb and a sudden change of wind"
+      ],
+      "correct_answer": "Un taux de montée plus faible et une variation brusque du vent",
+      "explanation": "Dans l’inversion, l’air devient plus chaud, donc moins dense : la puissance et le taux de montée diminuent. L’air froid du bas est presque immobile alors que le vent souffle librement au-dessus : la vitesse indiquée peut varier brusquement. La turbulence thermique suppose un sol chauffé et un air instable, ce qui est l’inverse d’une aube avec inversion.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "In the inversion, the air becomes warmer, so less dense: power and rate of climb decrease. The cold air below is almost still while the wind blows freely above: indicated airspeed can change suddenly. Thermal turbulence requires heated ground and unstable air, the opposite of a dawn with an inversion.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C05",
+      "concept_title": "Voler avec une inversion, lire un profil",
+      "level": 3,
+      "question": "Le profil présenté en annexe donne la température de l’air ambiant. L’adiabatique saturé vaut 1,8 °C par 1 000 ft. Dans quelle couche une particule d’air saturé, légèrement soulevée, continue-t-elle à monter d’elle-même ?\n\n![Annexe : profil de température de l’air ambiant entre 0 et 8 000 ft, avec cinq points repérés de P à T.](/illustrations/quiz-ppl-met-016-f1.svg)",
+      "question_en": "The profile shown in the appendix gives the temperature of the ambient air. The saturated adiabatic lapse rate is 1.8 °C per 1,000 ft. In which layer does a parcel of saturated air, slightly lifted, keep rising by itself?\n\n![Appendix: temperature profile of the ambient air between 0 and 8,000 ft, with five points marked P to T.](/illustrations/en/quiz-ppl-met-016-f1.svg)",
+      "options": [
+        "Entre S et T",
+        "Entre Q et R",
+        "Entre R et S",
+        "Entre P et Q"
+      ],
+      "options_en": [
+        "Between S and T",
+        "Between Q and R",
+        "Between R and S",
+        "Between P and Q"
+      ],
+      "correct_answer": "Entre R et S",
+      "explanation": "Il faut une couche où l’air ambiant se refroidit de plus de 1,8 °C par 1 000 ft. De R à S, la température passe de 10 à 2 °C en 3 000 ft, soit environ 2,7 °C par 1 000 ft : la particule saturée reste plus chaude. De Q à R, la baisse n’est que de 1 °C par 1 000 ft : l’air est stable. De P à Q, c’est une inversion, et de S à T une isothermie : deux couches très stables.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "The ambient air must cool by more than 1.8 °C per 1,000 ft. From R to S, the temperature goes from 10 to 2 °C in 3,000 ft, or about 2.7 °C per 1,000 ft: the saturated parcel stays warmer. From Q to R, the fall is only 1 °C per 1,000 ft: the air is stable. From P to Q there is an inversion, and from S to T an isothermal layer: two very stable layers.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C05",
+      "concept_title": "Voler avec une inversion, lire un profil",
+      "level": 3,
+      "question": "Le profil présenté en annexe a été mesuré à l’aube. La température maximale prévue au sol, à 0 ft, est de 19 °C. En comptant 3 °C par 1 000 ft, jusqu’à quel point monteront les particules d’air non saturé parties du sol ?\n\n![Annexe : profil de température mesuré à l’aube entre 0 et 6 500 ft, avec quatre points repérés de P à S.](/illustrations/quiz-ppl-met-016-f2.svg)",
+      "question_en": "The profile shown in the appendix was measured at dawn. The maximum temperature forecast at the ground, at 0 ft, is 19 °C. Counting 3 °C per 1,000 ft, up to which point will the parcels of unsaturated air leaving the ground rise?\n\n![Appendix: temperature profile measured at dawn between 0 and 6,500 ft, with four points marked P to S.](/illustrations/en/quiz-ppl-met-016-f2.svg)",
+      "options": [
+        "Le point Q, à 3 000 ft",
+        "Le point P, à 1 000 ft",
+        "Le point S, à 6 000 ft",
+        "Le point R, à 4 000 ft"
+      ],
+      "options_en": [
+        "Point Q, at 3,000 ft",
+        "Point P, at 1,000 ft",
+        "Point S, at 6,000 ft",
+        "Point R, at 4,000 ft"
+      ],
+      "correct_answer": "Le point Q, à 3 000 ft",
+      "explanation": "Partie à 19 °C, la particule est à 16 °C à 1 000 ft (air ambiant 12 °C) et à 13 °C à 2 000 ft (air ambiant 11 °C) : elle continue. À 3 000 ft, elle est à 10 °C comme l’air ambiant au point Q : elle s’arrête. Choisir le point P oublie que le sol, en chauffant, détruit l’inversion de la nuit. Choisir le point R suppose que la particule franchit une couche où elle serait bien plus froide que l’air voisin.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "Starting at 19 °C, the parcel is at 16 °C at 1,000 ft (ambient air 12 °C) and at 13 °C at 2,000 ft (ambient air 11 °C): it carries on. At 3,000 ft, it is at 10 °C like the ambient air at point Q: it stops. Choosing point P forgets that the ground, as it heats up, destroys the night inversion. Choosing point R assumes that the parcel crosses a layer where it would be much colder than the surrounding air.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "(19-10)/3*1000",
+        "value": 3000,
+        "tol": 100
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_016_C01",
+      "concept_title": "Pourquoi l’air qui monte se refroidit",
+      "level": 2,
+      "question": "Une particule d’air non saturée, à 22 °C au sol, est soulevée de 5 000 ft sans devenir saturée. Sa température est alors proche de :",
+      "question_en": "A parcel of unsaturated air, at 22 °C at the ground, is lifted 5,000 ft without becoming saturated. Its temperature is then close to:",
+      "options": [
+        "17 °C",
+        "22 °C",
+        "12 °C",
+        "7 °C"
+      ],
+      "options_en": [
+        "17 °C",
+        "22 °C",
+        "12 °C",
+        "7 °C"
+      ],
+      "correct_answer": "7 °C",
+      "explanation": "Un air non saturé qui monte se détend et perd 3 °C par 1 000 ft : 22 − 5 × 3 = 7 °C. Trouver 12 °C, c’est employer les 2 °C par 1 000 ft de l’atmosphère type, qui décrivent l’air que l’avion traverse et non l’air qui monte. Trouver 17 °C, c’est ne retirer que 1 °C par 1 000 ft : le refroidissement est de 1 °C par 100 m, soit 3 °C par 1 000 ft. Répondre 22 °C, c’est croire qu’une particule qui n’échange pas de chaleur garde sa température : elle se refroidit parce qu’elle se dilate.\n\n![Graphique température-altitude : deux droites partent du sol à 20 °C, l’adiabatique sec et l’adiabatique saturé, et séparent trois zones, instabilité absolue à gauche, instabilité conditionnelle au milieu, stabilité absolue à droite.](/illustrations/lapl-met-016.svg)",
+      "explanation_en": "Unsaturated air that rises expands and loses 3 °C per 1,000 ft: 22 − 5 × 3 = 7 °C. Finding 12 °C means using the 2 °C per 1,000 ft of the standard atmosphere, which describe the air the aeroplane flies through, not the air that rises. Finding 17 °C means subtracting only 1 °C per 1,000 ft: the cooling is 1 °C per 100 m, that is 3 °C per 1,000 ft. Answering 22 °C assumes that a parcel exchanging no heat keeps its temperature: it cools because it expands.\n\n![Temperature-altitude graph: two lines start from the ground at 20 °C, the dry adiabat and the saturated adiabat, and separate three zones, absolute instability on the left, conditional instability in the middle, absolute stability on the right.](/illustrations/en/lapl-met-016.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook",
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "22-5*3",
+        "value": 7,
+        "tol": 0.1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    }
+  ]
+}

@@ -1,0 +1,1008 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_113",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "GNSS : systèmes de renforcement GBAS, SBAS et ABAS",
+    "chapter_title_en": "GNSS: GBAS, SBAS and ABAS augmentation systems",
+    "learning_objective": "Expliquer comment le GBAS, le SBAS et l’ABAS améliorent la précision et l’intégrité du GNSS, et reconnaître les limites de chacun.",
+    "learning_objective_en": "Explain how GBAS, SBAS and ABAS improve the accuracy and integrity of GNSS, and recognise the limits of each.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 27,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Annexe 6, partie 1 : exploitation des aéronefs",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-113.svg",
+      "alt": "Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.",
+      "alt_en": "Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.",
+      "title": "Trois façons de renforcer le GNSS",
+      "title_en": "Three ways to augment GNSS",
+      "subtitle": "D’où viennent les corrections et le contrôle",
+      "subtitle_en": "Where the corrections and checks come from"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_113_C01",
+      "title": "Mesurer l’erreur au sol, la corriger à bord",
+      "title_en": "Measuring the error on the ground, correcting it on board",
+      "content": "![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)\n\nLe GPS seul donne une position à quelques mètres près, mais il ne prévient pas vite quand un satellite se trompe. C’est insuffisant pour descendre dans les nuages vers une piste. Un **système de renforcement** (augmentation system) ajoute ce qui manque.\n\n### Le vocabulaire\n- **GNSS** (global navigation satellite system) : l’ensemble des systèmes de navigation par satellite, dont le GPS américain et Galileo.\n- **Pseudodistance** : distance avion–satellite que le récepteur déduit du temps de trajet du signal. Elle contient des erreurs.\n- **Précision** : petit écart entre la position indiquée et la position vraie.\n- **Intégrité** : confiance que l’on peut accorder à l’information, alerte à temps comprise.\n\n### La correction différentielle\nUne **station de référence** est installée en un point dont les coordonnées sont connues avec une très grande précision. Elle calcule la distance exacte jusqu’à chaque satellite, puis elle la compare à la pseudodistance mesurée. L’écart est l’erreur du moment. La station la transmet à l’avion, qui la retranche de sa propre mesure.\n\nCela marche parce que l’avion et la station voient presque la même erreur : horloge du satellite, orbite annoncée, retard du signal dans l’ionosphère (couche électrisée de la haute atmosphère) et dans la troposphère. En revanche, une erreur propre à l’avion n’est pas corrigée : signal réfléchi par sa cellule (**trajets multiples**) ou bruit de son récepteur.\n\n### Exemple\nPour un satellite, la distance calculée est de 20 500 000 m et la distance mesurée de 20 500 025 m. La mesure est trop longue de 25 m, donc la correction vaut −25 m. Un avion proche mesure 20 498 125 m : il utilise 20 498 125 − 25 = 20 498 100 m.\n\n### Trois familles\n\n| Famille | D’où vient l’aide |\n|---|---|\n| **GBAS** (ground-based) | une station au sol, près de l’aérodrome |\n| **SBAS** (satellite-based) | un réseau au sol et des satellites géostationnaires |\n| **ABAS** (aircraft-based) | l’avion lui-même |\n\n**À retenir**\n\n- La station connaît sa position : elle en déduit l’erreur de chaque mesure.\n- Seules les erreurs communes à la station et à l’avion sont corrigées.\n- Le renforcement améliore la précision **et** l’intégrité.",
+      "content_en": "![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)\n\nGPS alone gives a position within a few metres, but it does not warn quickly when a satellite is wrong. That is not enough to descend in cloud towards a runway. An **augmentation system** adds what is missing.\n\n### The vocabulary\n- **GNSS** (global navigation satellite system): all satellite navigation systems, including the American GPS and Galileo.\n- **Pseudo-range**: aircraft-to-satellite distance that the receiver derives from the travel time of the signal. It contains errors.\n- **Accuracy**: small difference between the indicated position and the true position.\n- **Integrity**: trust that can be placed in the information, including timely alerts.\n\n### Differential correction\nA **reference station** is installed at a point whose coordinates are known very accurately. It calculates the exact distance to each satellite, then compares it with the measured pseudo-range. The difference is the error at that moment. The station sends it to the aircraft, which subtracts it from its own measurement.\n\nThis works because the aircraft and the station see almost the same error: satellite clock, broadcast orbit, signal delay in the ionosphere (electrically charged layer of the upper atmosphere) and in the troposphere. By contrast, an error that belongs to the aircraft is not corrected: signal reflected by its airframe (**multipath**) or noise in its receiver.\n\n### Example\nFor one satellite, the calculated distance is 20,500,000 m and the measured distance 20,500,025 m. The measurement is 25 m too long, so the correction is −25 m. A nearby aircraft measures 20,498,125 m: it uses 20,498,125 − 25 = 20,498,100 m.\n\n### Three families\n\n| Family | Where the help comes from |\n|---|---|\n| **GBAS** (ground-based) | a ground station near the aerodrome |\n| **SBAS** (satellite-based) | a ground network and geostationary satellites |\n| **ABAS** (aircraft-based) | the aircraft itself |\n\n**Key points**\n\n- The station knows its position: it derives the error of each measurement from it.\n- Only errors common to the station and the aircraft are corrected.\n- Augmentation improves accuracy **and** integrity.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.01.01",
+        "062.06.02.02.01",
+        "062.06.02.02.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.01, 062.06.02.02.01, 062.06.02.02.08"
+    },
+    {
+      "concept_id": "ATPL_062_113_C02",
+      "title": "GBAS : une station et une liaison VHF",
+      "title_en": "GBAS: one station and one VHF link",
+      "content": "Le **GBAS** (ground-based augmentation system) sert surtout à l’approche. Il permet de voler comme sur un ILS, l’approche radioguidée classique, sans antenne propre à chaque piste.\n\n### La liaison\nPlusieurs récepteurs de référence mesurent les erreurs sur l’aérodrome. La station envoie ses messages par une diffusion de données en VHF, la **VDB** (VHF data broadcast), dans la bande **108–118 MHz**, celle des ILS et des VOR. Le GBAS normalisé par l’OACI repose sur ce principe.\n\nNe confondez pas : les **satellites** envoient les signaux de mesure ; la **station** envoie les corrections. L’avion a besoin des deux.\n\n### Ce que contient la diffusion\n- les **corrections** de pseudodistance de chaque satellite en vue ;\n- les données d’**intégrité** : quels satellites utiliser, avec quelle confiance ;\n- les données d’approche : le **bloc de données FAS** (final approach segment, segment d’approche finale), qui décrit la géométrie de la trajectoire finale, en direction et en pente.\n\nLe GBAS donne donc des informations de guidage en région terminale, et un guidage **en trois dimensions** en approche finale.\n\n### Une station pour tous\nLa diffusion s’adresse à tous les avions équipés qui sont dans la couverture, sans limite de nombre. Elle contient un bloc FAS par approche. Une seule station peut donc desservir plusieurs pistes et leurs deux sens. Un ILS demande au contraire un LOC (guidage en direction) et un GP (guidage en pente) pour chaque sens.\n\nLa couverture d’une station est d’environ **20 NM**.\n\n### Les noms\n- Une approche fondée sur le GBAS s’appelle **approche GLS** (GNSS landing system). La carte porte « GLS RWY … ».\n- Un GBAS fondé sur le GPS est parfois appelé **LAAS** (local area augmentation system), terme américain.\n\n**À retenir**\n\n- VDB : 108–118 MHz. Portée : environ 20 NM.\n- Corrections, intégrité et données d’approche passent par la même diffusion.\n- GLS et LAAS renvoient au GBAS, pas au SBAS.",
+      "content_en": "**GBAS** (ground-based augmentation system) is mainly used for the approach. It allows a flight like that on an ILS, the conventional radio-guided approach, without aerials dedicated to each runway.\n\n### The link\nSeveral reference receivers measure the errors at the aerodrome. The station sends its messages by a data broadcast in VHF, the **VDB** (VHF data broadcast), in the **108–118 MHz** band, that of ILS and VOR. The ICAO GBAS standard is based on this principle.\n\nDo not mix them up: the **satellites** send the ranging signals; the **station** sends the corrections. The aircraft needs both.\n\n### What the broadcast contains\n- pseudo-range **corrections** for each satellite in view;\n- **integrity** data: which satellites to use, with what confidence;\n- approach data: the **FAS data block** (final approach segment), which describes the geometry of the final path, in direction and in slope.\n\nGBAS therefore provides guidance information in the terminal area, and **three-dimensional** guidance on final approach.\n\n### One station for all\nThe broadcast is intended for all equipped aircraft within the coverage, with no limit on their number. It contains one FAS block per approach. A single station can therefore serve several runways and both directions of each. An ILS, by contrast, needs a LOC (directional guidance) and a GP (slope guidance) for each direction.\n\nThe coverage of a station is about **20 NM**.\n\n### The names\n- An approach based on GBAS is called a **GLS approach** (GNSS landing system). The chart is titled “GLS RWY …”.\n- A GBAS based on GPS is sometimes called **LAAS** (local area augmentation system), an American term.\n\n**Key points**\n\n- VDB: 108–118 MHz. Range: about 20 NM.\n- Corrections, integrity and approach data travel on the same broadcast.\n- GLS and LAAS refer to GBAS, not to SBAS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.01.02",
+        "062.06.02.01.03",
+        "062.06.02.01.04",
+        "062.06.02.01.05",
+        "062.06.02.01.08",
+        "062.06.02.01.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.02, 062.06.02.01.03, 062.06.02.01.04, 062.06.02.01.05, 062.06.02.01.08, 062.06.02.01.09"
+    },
+    {
+      "concept_id": "ATPL_062_113_C03",
+      "title": "Le volume d’approche du GBAS",
+      "title_en": "The GBAS approach volume",
+      "content": "Avant d’attendre un guidage GLS, il faut savoir où il est garanti. La couverture minimale prévue a la forme d’un entonnoir, compté depuis le seuil, de part et d’autre de la trajectoire d’approche finale :\n\n- jusqu’à **15 NM** : **35°** de chaque côté ;\n- de **15 à 20 NM** : **10°** de chaque côté.\n\nLe secteur est large près de la piste, pour laisser l’avion rejoindre l’axe, et étroit plus loin.\n\n**Hors de ce volume, les données FAS ne sont pas utilisées.** Recevoir la diffusion VHF ne suffit pas : à 23 NM, un avion peut décoder les messages, voir que la station fonctionne, et ne pas avoir de guidage d’approche.\n\n### Exemple\nUn avion est à 17 NM du seuil et à 14° de l’axe. Au-delà de 15 NM, la limite est de 10° : il est dehors. S’il garde cet angle et se rapproche à 13 NM, la limite passe à 35° : il est dedans.\n\nPiège : l’ILS a une forme voisine avec d’autres nombres. Son LOC porte à 25 NM dans ±10° et à 17 NM jusqu’à ±35°. N’appliquez pas les distances de l’un à l’autre.\n\n**À retenir**\n\n- ±35° jusqu’à 15 NM, puis ±10° jusqu’à 20 NM.\n- Regarder la distance, puis l’angle permis à cette distance.\n- Dehors, le bloc FAS ne sert pas, même si le signal est reçu.",
+      "content_en": "Before expecting GLS guidance, you must know where it is guaranteed. The minimum designed coverage is shaped like a funnel, measured from the threshold, on either side of the final approach path:\n\n- up to **15 NM**: **35°** on each side;\n- from **15 to 20 NM**: **10°** on each side.\n\nThe sector is wide near the runway, so that the aircraft can join the axis, and narrow further out.\n\n**Outside this volume, the FAS data are not used.** Receiving the VHF broadcast is not enough: at 23 NM, an aircraft may decode the messages, see that the station is working, and still have no approach guidance.\n\n### Example\nAn aircraft is 17 NM from the threshold and 14° off the axis. Beyond 15 NM the limit is 10°: it is outside. If it keeps this angle and closes to 13 NM, the limit becomes 35°: it is inside.\n\nTrap: the ILS has a similar shape with other numbers. Its LOC reaches 25 NM within ±10° and 17 NM up to ±35°. Do not apply the distances of one to the other.\n\n**Key points**\n\n- ±35° up to 15 NM, then ±10° up to 20 NM.\n- Look at the distance, then at the angle allowed at that distance.\n- Outside, the FAS block is not used, even if the signal is received.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.01.03",
+        "062.06.02.01.06",
+        "062.06.02.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.03, 062.06.02.01.06, 062.06.02.01.07"
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "title": "SBAS : un réseau et des satellites géostationnaires",
+      "title_en": "SBAS: a network and geostationary satellites",
+      "content": "Le **SBAS** (satellite-based augmentation system) étend l’idée à un continent : un pilote d’aviation générale en profite sur un petit terrain sans aucune antenne.\n\n### Deux éléments\n- L’**infrastructure au sol** : des **stations de surveillance**, réparties sur la région, mesurent les erreurs ; des **centres de calcul** en tirent les corrections et les messages d’intégrité.\n- Des **satellites de communication géostationnaires**, qui relaient ces messages vers les avions.\n\nLe trajet d’une correction est donc : stations de surveillance, centre de calcul, satellite géostationnaire, avion.\n\n### Pourquoi des satellites géostationnaires\nUn satellite **géostationnaire** tourne au-dessus de l’équateur à la même vitesse que la Terre : il paraît immobile. Très haut (environ 36 000 km), il éclaire à lui seul environ un tiers du globe. Le même message couvre ainsi une zone immense.\n\nContrepartie : vu des hautes latitudes, il est bas sur l’horizon, en direction de l’équateur. Un relief peut le cacher alors que les satellites GPS, mobiles et plus hauts dans le ciel, restent visibles. Près des pôles, il n’est plus visible du tout.\n\n### Même bande que le GPS\nLa liaison utilise la **bande de fréquences des signaux GPS**. L’antenne et le récepteur GNSS reçoivent donc aussi les corrections : pas de récepteur VHF à ajouter.\n\nAutre avantage : l’avion peut mesurer sa **pseudodistance** jusqu’au satellite géostationnaire, comme s’il s’agissait d’un satellite GPS de plus.\n\n### Les systèmes à connaître\n- **EGNOS** : Europe occidentale et Méditerranée.\n- **WAAS** (wide area augmentation system) : États-Unis.\n- **MSAS** : Japon. Le nom vient des satellites MTSAT ; d’autres satellites les ont remplacés.\n- **GAGAN** : Inde.\n\n**À retenir**\n\n- SBAS : infrastructure au sol + satellites de communication.\n- Corrections reçues dans la bande GPS, et non en VHF.\n- Le satellite géostationnaire sert aussi de source de distance.",
+      "content_en": "**SBAS** (satellite-based augmentation system) extends the idea to a continent: a general aviation pilot benefits from it at a small airfield with no aerial at all.\n\n### Two elements\n- The **ground infrastructure**: **monitoring stations**, spread over the region, measure the errors; **processing centres** derive the corrections and integrity messages from them.\n- **Geostationary communication satellites**, which relay these messages to the aircraft.\n\nThe path of a correction is therefore: monitoring stations, processing centre, geostationary satellite, aircraft.\n\n### Why geostationary satellites\nA **geostationary** satellite turns above the equator at the same rate as the Earth: it appears motionless. Very high (about 36,000 km), it alone covers about a third of the globe. The same message thus covers a huge area.\n\nThe drawback: seen from high latitudes, it is low on the horizon, towards the equator. Terrain may hide it while the GPS satellites, which move and are higher in the sky, remain visible. Near the poles it is no longer visible at all.\n\n### Same band as GPS\nThe link uses the **frequency band of the GPS signals**. The GNSS antenna and receiver therefore also receive the corrections: no VHF receiver to add.\n\nAnother advantage: the aircraft can measure its **pseudo-range** to the geostationary satellite, as if it were one more GPS satellite.\n\n### The systems to know\n- **EGNOS**: western Europe and the Mediterranean.\n- **WAAS** (wide area augmentation system): USA.\n- **MSAS**: Japan. The name comes from the MTSAT satellites; other satellites have replaced them.\n- **GAGAN**: India.\n\n**Key points**\n\n- SBAS: ground infrastructure + communication satellites.\n- Corrections received in the GPS band, not in VHF.\n- The geostationary satellite is also a ranging source.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.02.01",
+        "062.06.02.02.02",
+        "062.06.02.02.03",
+        "062.06.02.02.04",
+        "062.06.02.02.05",
+        "062.06.02.02.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.01, 062.06.02.02.02, 062.06.02.02.03, 062.06.02.02.04, 062.06.02.02.05, 062.06.02.02.07"
+    },
+    {
+      "concept_id": "ATPL_062_113_C05",
+      "title": "Ce que le SBAS permet : approches et alerte",
+      "title_en": "What SBAS allows: approaches and alerting",
+      "content": "Le SBAS change deux choses pour le pilote : jusqu’où il peut descendre, et combien de temps il peut suivre une information fausse.\n\n### Des approches en trois dimensions\nUne approche **3D** donne un guidage latéral **et** vertical ; une approche **2D**, un guidage latéral. Le type dépend de la hauteur minimale la plus basse prévue :\n\n- **type A** : 250 ft ou plus ;\n- **type B** : hauteur de décision inférieure à 250 ft.\n\nAvec un guidage vertical corrigé et surveillé, le SBAS permet des approches **3D de type A et de type B**. Exemple : une approche SBAS avec une hauteur de décision de 270 ft est en 3D, de type A.\n\n### L’alerte en 6 secondes\nLe GPS surveille ses satellites, mais une panne peut mettre longtemps à être signalée aux utilisateurs. Le réseau du SBAS observe les satellites en permanence. Si l’un d’eux tombe en panne, l’utilisateur est averti en **6 secondes** au plus, et le récepteur cesse de l’utiliser.\n\nPourquoi c’est essentiel : en finale à 120 kt, un avion parcourt 2 NM par minute, soit 0,2 NM en 6 s. L’erreur n’a pas le temps d’entraîner l’avion loin de sa trajectoire.\n\n**À retenir**\n\n- SBAS : approches 3D de type A et de type B, sans équipement sur l’aérodrome.\n- Alerte en 6 secondes au plus en cas de panne d’un satellite GPS.\n- Précision et intégrité progressent ensemble ; l’alerte relève de l’intégrité.",
+      "content_en": "SBAS changes two things for the pilot: how low they can descend, and how long they may follow false information.\n\n### Three-dimensional approaches\nA **3D** approach gives lateral **and** vertical guidance; a **2D** approach, lateral guidance. The type depends on the lowest minimum height planned:\n\n- **Type A**: 250 ft or more;\n- **Type B**: decision height below 250 ft.\n\nWith corrected and monitored vertical guidance, SBAS allows **3D approaches of Type A and Type B**. Example: an SBAS approach with a decision height of 270 ft is 3D, Type A.\n\n### Alert within 6 seconds\nGPS monitors its satellites, but a failure may take a long time to be reported to users. The SBAS network watches the satellites continuously. If one of them fails, the user is warned within **6 seconds**, and the receiver stops using it.\n\nWhy this is essential: on final at 120 kt, an aircraft covers 2 NM per minute, that is 0.2 NM in 6 s. The error has no time to take the aircraft far from its path.\n\n**Key points**\n\n- SBAS: 3D approaches of Type A and Type B, with no equipment at the aerodrome.\n- Alert within 6 seconds if a GPS satellite fails.\n- Accuracy and integrity improve together; alerting belongs to integrity.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.02.06",
+        "062.06.02.02.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.06, 062.06.02.02.09"
+    },
+    {
+      "concept_id": "ATPL_062_113_C06",
+      "title": "ABAS : l’avion se contrôle lui-même",
+      "title_en": "ABAS: the aircraft checks itself",
+      "content": "Au milieu de l’océan, aucune station n’est proche. L’avion doit alors détecter seul une position fausse : c’est le rôle de l’**ABAS** (aircraft-based augmentation system).\n\n### Le principe : la redondance\nQuatre satellites suffisent pour calculer une position. Avec davantage de mesures, le récepteur dispose d’informations en trop : s’il y a contradiction entre elles, l’une est fausse. La surveillance de l’intégrité naît de cette comparaison. Les mesures en trop viennent de deux sources :\n\n- d’autres satellites de la constellation ;\n- d’autres capteurs de l’avion.\n\n### Deux familles\n- **RAIM** (receiver autonomous integrity monitoring) : le contrôle n’utilise que des informations **GNSS**. Détecter une anomalie demande cinq satellites ; isoler le satellite fautif en demande six.\n- **AAIM** (aircraft autonomous integrity monitoring) : le contrôle ajoute des informations d’**autres capteurs de bord**.\n\nLes capteurs habituels de l’AAIM sont l’**altimètre barométrique** et la **centrale à inertie** (IRS, inertial reference system), qui calcule les déplacements à partir des accélérations, sans signal extérieur.\n\n### Exemple\nL’altitude barométrique joue le rôle d’une distance de plus, mesurée depuis le centre de la Terre. Avec cinq satellites et l’altimètre, on dispose de six mesures : assez pour écarter un satellite en panne, ce que cinq satellites seuls ne permettent pas.\n\nPiège : l’ABAS ne reçoit aucune correction. Il contrôle l’intégrité ; il ne supprime pas les erreurs communes comme le font GBAS et SBAS.\n\n**À retenir**\n\n- ABAS = comparer des informations redondantes à bord.\n- RAIM : GNSS seul. AAIM : GNSS + capteurs de bord.\n- Capteurs types : altimètre barométrique et IRS.",
+      "content_en": "In mid-ocean, no station is near. The aircraft must then detect a false position on its own: this is the role of **ABAS** (aircraft-based augmentation system).\n\n### The principle: redundancy\nFour satellites are enough to calculate a position. With more measurements, the receiver has surplus information: if they contradict each other, one is false. Integrity monitoring comes from this comparison. The surplus measurements come from two sources:\n\n- other satellites of the constellation;\n- other sensors of the aircraft.\n\n### Two families\n- **RAIM** (receiver autonomous integrity monitoring): the check uses only **GNSS** information. Detecting an anomaly requires five satellites; isolating the faulty satellite requires six.\n- **AAIM** (aircraft autonomous integrity monitoring): the check adds information from **other on-board sensors**.\n\nThe usual AAIM sensors are the **barometric altimeter** and the **inertial reference system** (IRS), which calculates movement from accelerations, without any external signal.\n\n### Example\nBarometric altitude acts as one more distance, measured from the centre of the Earth. With five satellites and the altimeter, six measurements are available: enough to reject a failed satellite, which five satellites alone do not allow.\n\nTrap: ABAS receives no correction. It checks integrity; it does not remove the common errors as GBAS and SBAS do.\n\n**Key points**\n\n- ABAS = comparing redundant information on board.\n- RAIM: GNSS alone. AAIM: GNSS + on-board sensors.\n- Typical sensors: barometric altimeter and IRS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.02.04.01",
+        "062.06.02.04.02",
+        "062.06.02.04.03",
+        "062.06.02.04.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.04.01, 062.06.02.04.02, 062.06.02.04.03, 062.06.02.04.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_113_C01",
+      "concept_title": "Mesurer l’erreur au sol, la corriger à bord",
+      "level": 2,
+      "question": "Comment la station de référence d’un GBAS détermine-t-elle l’erreur du signal d’un satellite ?",
+      "question_en": "How does the reference station of a GBAS determine the error in the signal of a satellite?",
+      "options": [
+        "Elle compare les distances mesurées par deux avions proches de la piste",
+        "Elle compare la fréquence reçue à celle annoncée dans le message du satellite",
+        "Elle compare la distance mesurée à celle que l’avion en approche lui envoie",
+        "Elle compare la distance mesurée à celle calculée depuis sa position connue"
+      ],
+      "options_en": [
+        "It compares the distances measured by two aircraft close to the runway",
+        "It compares the received frequency with that stated in the satellite message",
+        "It compares the measured distance with that sent by the approaching aircraft",
+        "It compares the measured distance with that calculated from its known position"
+      ],
+      "correct_answer": "Elle compare la distance mesurée à celle calculée depuis sa position connue",
+      "explanation": "Les coordonnées de la station sont connues avec une grande précision : elle peut calculer la distance exacte jusqu’au satellite, et l’écart avec la mesure est l’erreur à transmettre. Les avions ne renvoient rien à la station : la liaison va du sol vers le bord. Un écart de fréquence renseigne sur la vitesse relative, pas sur l’erreur de distance.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The coordinates of the station are known very accurately: it can calculate the exact distance to the satellite, and the difference from the measurement is the error to transmit. Aircraft send nothing back to the station: the link goes from the ground to the aircraft. A frequency difference gives relative speed, not the distance error.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C01",
+      "concept_title": "Mesurer l’erreur au sol, la corriger à bord",
+      "level": 3,
+      "question": "Pour un satellite donné, une station GBAS calcule une distance de 21 400 000 m et en mesure 21 400 018 m. Au même instant, un avion en finale mesure 21 396 512 m jusqu’à ce satellite. Quelle distance l’avion utilise-t-il après correction ?",
+      "question_en": "For a given satellite, a GBAS station calculates a distance of 21,400,000 m and measures 21,400,018 m. At the same moment, an aircraft on final measures 21,396,512 m to this satellite. Which distance does the aircraft use after correction?",
+      "options": [
+        "21 396 530 m",
+        "21 396 494 m",
+        "21 396 512 m",
+        "21 396 503 m"
+      ],
+      "options_en": [
+        "21,396,530 m",
+        "21,396,494 m",
+        "21,396,512 m",
+        "21,396,503 m"
+      ],
+      "correct_answer": "21 396 494 m",
+      "explanation": "La mesure de la station est trop longue de 18 m. L’avion subit presque la même erreur : 21 396 512 − 18 = 21 396 494 m. Ajouter l’écart au lieu de le retrancher donne 21 396 530 m ; n’en appliquer que la moitié conduit à 21 396 503 m ; garder la mesure brute, 21 396 512 m, revient à ignorer la correction.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The station measurement is 18 m too long. The aircraft suffers almost the same error: 21,396,512 − 18 = 21,396,494 m. Adding the difference instead of subtracting it gives 21,396,530 m; applying only half of it leads to 21,396,503 m; keeping the raw measurement, 21,396,512 m, ignores the correction.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "21396512-(21400018-21400000)",
+        "value": 21396494,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_062_113_C01",
+      "concept_title": "Mesurer l’erreur au sol, la corriger à bord",
+      "level": 2,
+      "question": "Un avion reçoit des corrections différentielles. Quelle erreur subsiste dans sa mesure de distance, parce que les stations au sol ne la voient pas ?",
+      "question_en": "An aircraft receives differential corrections. Which error remains in its distance measurement, because the ground stations do not see it?",
+      "options": [
+        "L’inexactitude de l’orbite annoncée par le satellite",
+        "Le retard du signal dans l’ionosphère",
+        "Le décalage de l’horloge du satellite",
+        "La réflexion du signal sur la cellule"
+      ],
+      "options_en": [
+        "Inaccuracy of the orbit broadcast by the satellite",
+        "Delay of the signal in the ionosphere",
+        "Offset of the satellite clock",
+        "Reflection of the signal from the airframe"
+      ],
+      "correct_answer": "La réflexion du signal sur la cellule",
+      "explanation": "La correction supprime ce que la station et l’avion subissent en commun : horloge, orbite et retard ionosphérique ont leur origine au satellite ou sur un trajet presque identique. Une réflexion sur la cellule n’existe qu’à bord de cet avion : aucune station ne peut la mesurer.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The correction removes what the station and the aircraft experience in common: clock, orbit and ionospheric delay originate at the satellite or on an almost identical path. A reflection from the airframe exists only on board that aircraft: no station can measure it.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.01",
+        "062.06.02.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.01, 062.06.02.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C02",
+      "concept_title": "GBAS : une station et une liaison VHF",
+      "level": 1,
+      "question": "Dans quelle bande de fréquences une station GBAS transmet-elle ses messages aux avions ?",
+      "question_en": "In which frequency band does a GBAS station transmit its messages to aircraft?",
+      "options": [
+        "108 à 118 MHz, bande des ILS et des VOR",
+        "1 559 à 1 610 MHz, bande des signaux GPS L1",
+        "962 à 1 213 MHz, bande des DME",
+        "329 à 335 MHz, bande de la pente ILS"
+      ],
+      "options_en": [
+        "108 to 118 MHz, the ILS and VOR band",
+        "1,559 to 1,610 MHz, the GPS L1 signal band",
+        "962 to 1,213 MHz, the DME band",
+        "329 to 335 MHz, the ILS glide path band"
+      ],
+      "correct_answer": "108 à 118 MHz, bande des ILS et des VOR",
+      "explanation": "La liaison du GBAS est une diffusion de données en VHF, la VDB, dans la bande partagée avec les ILS et les VOR. La bande des signaux GPS est celle de la liaison du SBAS : c’est la confusion la plus courante. Les bandes du DME et de la pente ILS sont en UHF et ne portent pas de données GBAS.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The GBAS link is a VHF data broadcast, the VDB, in the band shared with ILS and VOR. The GPS signal band is that of the SBAS link: this is the most common confusion. The DME and ILS glide path bands are in UHF and carry no GBAS data.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.5.4.1"
+    },
+    {
+      "concept_id": "ATPL_062_113_C02",
+      "concept_title": "GBAS : une station et une liaison VHF",
+      "level": 2,
+      "question": "Un aérodrome a deux pistes utilisables dans les deux sens et propose quatre approches GLS. Quelle installation GBAS est nécessaire au sol ?",
+      "question_en": "An aerodrome has two runways usable in both directions and offers four GLS approaches. What GBAS installation is needed on the ground?",
+      "options": [
+        "Une station commune, qui diffuse les données des quatre approches",
+        "Une station commune, dont l’équipage choisit la piste par radio",
+        "Quatre stations, chacune placée près du seuil desservi",
+        "Quatre stations, chacune placée au bout de la piste desservie"
+      ],
+      "options_en": [
+        "One common station, which broadcasts the data of the four approaches",
+        "One common station, for which the crew selects the runway by radio",
+        "Four stations, each placed near the threshold served",
+        "Four stations, each placed at the far end of the runway served"
+      ],
+      "correct_answer": "Une station commune, qui diffuse les données des quatre approches",
+      "explanation": "Une seule station sert tous les avions de sa couverture : sa diffusion contient les corrections, l’intégrité et un bloc de données par approche. Prévoir quatre stations applique au GBAS la logique de l’ILS, qui demande un LOC et un GP par sens. L’équipage ne commande rien à la station : il sélectionne l’approche à bord.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "A single station serves all aircraft within its coverage: its broadcast contains the corrections, the integrity data and one data block per approach. Planning four stations applies ILS logic to GBAS, since an ILS needs a LOC and a GP per direction. The crew commands nothing at the station: they select the approach on board.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C02",
+      "concept_title": "GBAS : une station et une liaison VHF",
+      "level": 1,
+      "question": "Que décrit le bloc de données FAS transmis par une station GBAS ?",
+      "question_en": "What does the FAS data block transmitted by a GBAS station describe?",
+      "options": [
+        "La liste des satellites déclarés hors service",
+        "La géométrie de la trajectoire d’approche finale",
+        "Les erreurs de distance de chaque satellite en vue",
+        "La trajectoire d’approche interrompue et ses altitudes"
+      ],
+      "options_en": [
+        "The list of satellites declared out of service",
+        "The geometry of the final approach path",
+        "The distance errors of each satellite in view",
+        "The missed approach path and its altitudes"
+      ],
+      "correct_answer": "La géométrie de la trajectoire d’approche finale",
+      "explanation": "FAS signifie final approach segment : le bloc définit la trajectoire finale en direction et en pente, ce qui permet un guidage en trois dimensions. Les erreurs de distance et l’état des satellites sont aussi diffusés, mais dans d’autres messages, ceux de correction et d’intégrité. L’approche interrompue n’appartient pas au segment final.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "FAS stands for final approach segment: the block defines the final path in direction and slope, which allows three-dimensional guidance. Distance errors and satellite status are also broadcast, but in other messages, those for correction and integrity. The missed approach is not part of the final segment.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C02",
+      "concept_title": "GBAS : une station et une liaison VHF",
+      "level": 2,
+      "question": "Une carte porte le titre « GLS RWY 27 ». Un manuel américain appelle LAAS le système utilisé. Comment l’avion reçoit-il les corrections pendant cette approche ?",
+      "question_en": "A chart is titled “GLS RWY 27”. An American manual calls the system in use LAAS. How does the aircraft receive the corrections during this approach?",
+      "options": [
+        "Par une liaison VHF, depuis une station proche de l’aérodrome",
+        "Dans la bande GPS, depuis une station proche de l’aérodrome",
+        "Par une liaison VHF, depuis un satellite géostationnaire",
+        "Dans la bande GPS, depuis un satellite géostationnaire"
+      ],
+      "options_en": [
+        "By a VHF link, from a station near the aerodrome",
+        "In the GPS band, from a station near the aerodrome",
+        "By a VHF link, from a geostationary satellite",
+        "In the GPS band, from a geostationary satellite"
+      ],
+      "correct_answer": "Par une liaison VHF, depuis une station proche de l’aérodrome",
+      "explanation": "GLS désigne une approche fondée sur le GBAS, et LAAS est un nom du GBAS fondé sur le GPS : les corrections viennent d’une station au sol, en VHF. Un satellite géostationnaire qui émet dans la bande GPS correspond au SBAS, par exemple le WAAS, dont le sigle ressemble à LAAS.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "GLS means an approach based on GBAS, and LAAS is a name for GBAS based on GPS: the corrections come from a ground station, in VHF. A geostationary satellite transmitting in the GPS band corresponds to SBAS, for example WAAS, whose abbreviation looks like LAAS.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.08",
+        "062.06.02.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.08, 062.06.02.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C03",
+      "concept_title": "Le volume d’approche du GBAS",
+      "level": 1,
+      "question": "Quelle est la couverture minimale prévue pour une approche GBAS, de part et d’autre de la trajectoire finale ?",
+      "question_en": "What is the minimum designed coverage for a GBAS approach, on either side of the final path?",
+      "options": [
+        "35° jusqu’à 17 NM, puis 10° jusqu’à 25 NM",
+        "10° jusqu’à 15 NM, puis 35° jusqu’à 20 NM",
+        "35° jusqu’à 15 NM, puis 10° jusqu’à 20 NM",
+        "10° jusqu’à 17 NM, puis 35° jusqu’à 25 NM"
+      ],
+      "options_en": [
+        "35° up to 17 NM, then 10° up to 25 NM",
+        "10° up to 15 NM, then 35° up to 20 NM",
+        "35° up to 15 NM, then 10° up to 20 NM",
+        "10° up to 17 NM, then 35° up to 25 NM"
+      ],
+      "correct_answer": "35° jusqu’à 15 NM, puis 10° jusqu’à 20 NM",
+      "explanation": "Le volume est large près de la piste, 35° jusqu’à 15 NM, puis se resserre à 10° jusqu’à 20 NM. Placer le secteur étroit près de la piste empêcherait de rejoindre l’axe. Les distances de 17 et 25 NM sont celles du LOC d’un ILS.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The volume is wide near the runway, 35° up to 15 NM, then narrows to 10° up to 20 NM. Placing the narrow sector near the runway would prevent joining the axis. The distances of 17 and 25 NM are those of an ILS LOC.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.06",
+        "062.06.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.06, 062.06.02.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.5.3.1"
+    },
+    {
+      "concept_id": "ATPL_062_113_C03",
+      "concept_title": "Le volume d’approche du GBAS",
+      "level": 3,
+      "question": "Trois avions équipés se présentent pour une approche GLS. La position de chacun est donnée par sa distance au seuil et son angle avec la trajectoire finale.\n\nX : 18 NM et 8°. Y : 18 NM et 12°. Z : 14 NM et 33°.\n\nD’après la couverture minimale prévue, lesquels peuvent utiliser les données FAS ?",
+      "question_en": "Three equipped aircraft are positioning for a GLS approach. The position of each is given by its distance from the threshold and its angle to the final path.\n\nX: 18 NM and 8°. Y: 18 NM and 12°. Z: 14 NM and 33°.\n\nAccording to the minimum designed coverage, which of them can use the FAS data?",
+      "options": [
+        "X, Y et Z",
+        "X et Y",
+        "X et Z",
+        "Z seul"
+      ],
+      "options_en": [
+        "X, Y and Z",
+        "X and Y",
+        "X and Z",
+        "Z only"
+      ],
+      "correct_answer": "X et Z",
+      "explanation": "X est entre 15 et 20 NM, où la limite est de 10° : 8° convient. Y est à la même distance avec 12° : il est dehors. Z est à moins de 15 NM, où la limite est de 35° : 33° convient. Garder X et Y inverse les deux secteurs, 10° près de la piste et 35° au loin ; garder Z seul arrête la couverture à 15 NM ; accepter les trois étend le secteur de 35° jusqu’à 20 NM.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "X is between 15 and 20 NM, where the limit is 10°: 8° is acceptable. Y is at the same distance with 12°: it is outside. Z is within 15 NM, where the limit is 35°: 33° is acceptable. Keeping X and Y swaps the two sectors, 10° near the runway and 35° further out; keeping Z only stops the coverage at 15 NM; accepting all three extends the 35° sector to 20 NM.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.06",
+        "062.06.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.06, 062.06.02.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.5.3.1"
+    },
+    {
+      "concept_id": "ATPL_062_113_C03",
+      "concept_title": "Le volume d’approche du GBAS",
+      "level": 2,
+      "question": "Un avion est sur l’axe d’une approche GLS, à 25 NM du seuil. Il décode correctement la diffusion VHF de la station GBAS. Que fait l’équipement de bord des données FAS ?",
+      "question_en": "An aircraft is on the axis of a GLS approach, 25 NM from the threshold. It decodes the VHF broadcast of the GBAS station correctly. What does the airborne equipment do with the FAS data?",
+      "options": [
+        "Il les utilise : la réception du signal suffit",
+        "Il ne les utilise pas : l’avion doit être décalé de l’axe",
+        "Il les utilise : l’avion est dans le secteur de 10°",
+        "Il ne les utilise pas : l’avion est trop loin du seuil"
+      ],
+      "options_en": [
+        "It uses them: receiving the signal is sufficient",
+        "It does not use them: the aircraft must be offset from the axis",
+        "It uses them: the aircraft is within the 10° sector",
+        "It does not use them: the aircraft is too far from the threshold"
+      ],
+      "correct_answer": "Il ne les utilise pas : l’avion est trop loin du seuil",
+      "explanation": "Le volume d’approche s’arrête à 20 NM : au-delà, les données FAS ne sont pas utilisées, même si la diffusion est reçue. Le secteur de 10° n’est valable que de 15 à 20 NM. Être sur l’axe est favorable, mais ne prolonge pas la distance.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The approach volume ends at 20 NM: beyond that, the FAS data are not used, even if the broadcast is received. The 10° sector applies only from 15 to 20 NM. Being on the axis is favourable, but does not extend the distance.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.01.07",
+        "062.06.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.01.07, 062.06.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 1,
+      "question": "Comment un avion reçoit-il les messages d’un SBAS ?",
+      "question_en": "How does an aircraft receive the messages of an SBAS?",
+      "options": [
+        "Sur 1 030 MHz, par le récepteur du transpondeur",
+        "Dans la bande des signaux GPS, par le récepteur GNSS",
+        "Dans la bande 108–118 MHz, par le récepteur ILS",
+        "Dans la bande HF, par la radio longue distance"
+      ],
+      "options_en": [
+        "On 1,030 MHz, by the transponder receiver",
+        "In the GPS signal band, by the GNSS receiver",
+        "In the 108–118 MHz band, by the ILS receiver",
+        "In the HF band, by the long-range radio"
+      ],
+      "correct_answer": "Dans la bande des signaux GPS, par le récepteur GNSS",
+      "explanation": "La liaison du SBAS utilise la bande de fréquences des signaux GPS : un récepteur GNSS compatible reçoit les corrections avec la même antenne. La bande 108–118 MHz est celle de la liaison du GBAS. La HF porte loin mais n’est pas employée ici, et 1 030 MHz est la fréquence d’interrogation du radar secondaire.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The SBAS link uses the frequency band of the GPS signals: a compatible GNSS receiver receives the corrections with the same antenna. The 108–118 MHz band is that of the GBAS link. HF has a long range but is not used here, and 1,030 MHz is the secondary radar interrogation frequency.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 2,
+      "question": "En plus de relayer les corrections, quel service un satellite géostationnaire de SBAS peut-il rendre au récepteur de l’avion ?",
+      "question_en": "In addition to relaying the corrections, what service can an SBAS geostationary satellite provide to the aircraft receiver?",
+      "options": [
+        "Un relais de la position mesurée vers le contrôle",
+        "Une estimation du vent à l’altitude de vol",
+        "Une correction des trajets multiples sur la cellule",
+        "Une mesure de distance de plus, comme un satellite GPS"
+      ],
+      "options_en": [
+        "A relay of the measured position to ATC",
+        "An estimate of the wind at the flight altitude",
+        "A correction of the multipath on the airframe",
+        "One more distance measurement, like a GPS satellite"
+      ],
+      "correct_answer": "Une mesure de distance de plus, comme un satellite GPS",
+      "explanation": "Son signal, semblable à celui du GPS, permet de mesurer une pseudodistance : le récepteur dispose d’un satellite de plus dans son calcul. La liaison va vers l’avion : elle ne renvoie pas sa position au contrôle. Les trajets multiples sont propres à l’avion, et le vent n’est pas mesuré par ce signal.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "Its signal, similar to that of GPS, allows a pseudo-range to be measured: the receiver has one more satellite for its calculation. The link goes to the aircraft: it does not send its position back to ATC. Multipath is specific to the aircraft, and the wind is not measured by this signal.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.4.2"
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 2,
+      "question": "Dans quel ordre une correction SBAS est-elle élaborée puis transmise à l’avion ?",
+      "question_en": "In what order is an SBAS correction produced and then transmitted to the aircraft?",
+      "options": [
+        "Centre de calcul, satellite géostationnaire, stations de surveillance",
+        "Stations de surveillance, centre de calcul, satellite géostationnaire",
+        "Satellite géostationnaire, stations de surveillance, centre de calcul",
+        "Stations de surveillance, satellite géostationnaire, centre de calcul"
+      ],
+      "options_en": [
+        "Processing centre, geostationary satellite, monitoring stations",
+        "Monitoring stations, processing centre, geostationary satellite",
+        "Geostationary satellite, monitoring stations, processing centre",
+        "Monitoring stations, geostationary satellite, processing centre"
+      ],
+      "correct_answer": "Stations de surveillance, centre de calcul, satellite géostationnaire",
+      "explanation": "Les stations mesurent d’abord les erreurs des satellites de navigation ; le centre en tire corrections et messages d’intégrité ; le satellite géostationnaire les relaie enfin vers l’avion. Placer ce satellite au début ou au milieu le confond avec les satellites GPS observés, ou lui prête un calcul qu’il ne fait pas.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The stations first measure the errors of the navigation satellites; the centre derives corrections and integrity messages from them; the geostationary satellite finally relays them to the aircraft. Placing this satellite at the start or in the middle confuses it with the GPS satellites being observed, or credits it with a calculation it does not make.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.01",
+        "062.06.02.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.01, 062.06.02.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 1,
+      "question": "Quelle association entre un système SBAS et sa région est exacte ?",
+      "question_en": "Which pairing of an SBAS and its region is correct?",
+      "options": [
+        "MSAS : Europe occidentale",
+        "GAGAN : Inde",
+        "WAAS : Japon",
+        "EGNOS : États-Unis"
+      ],
+      "options_en": [
+        "MSAS: western Europe",
+        "GAGAN: India",
+        "WAAS: Japan",
+        "EGNOS: USA"
+      ],
+      "correct_answer": "GAGAN : Inde",
+      "explanation": "GAGAN est le SBAS de l’Inde. EGNOS couvre l’Europe occidentale et la Méditerranée, WAAS les États-Unis et MSAS le Japon : les trois autres associations croisent ces régions.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "GAGAN is the SBAS of India. EGNOS covers western Europe and the Mediterranean, WAAS the USA and MSAS Japan: the other three pairings mix up these regions.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 3,
+      "question": "Dans le nord de la Norvège, un avion vole au fond d’une vallée bordée au sud par un haut relief. Le récepteur garde une position GPS avec neuf satellites, mais perd les messages SBAS. Quelle est la cause la plus probable ?",
+      "question_en": "In northern Norway, an aircraft is flying low in a valley bordered to the south by high terrain. The receiver keeps a GPS position with nine satellites, but loses the SBAS messages. What is the most probable cause?",
+      "options": [
+        "Le satellite géostationnaire, bas sur l’horizon, est masqué par le relief",
+        "La liaison VHF du SBAS est masquée par le relief qui borde la vallée",
+        "La station SBAS de l’aérodrome le plus proche est à plus de 20 NM",
+        "Le satellite géostationnaire, sur son orbite, est passé sous l’horizon"
+      ],
+      "options_en": [
+        "The geostationary satellite, low on the horizon, is hidden by the terrain",
+        "The VHF link of the SBAS is masked by the terrain bordering the valley",
+        "The SBAS station of the nearest aerodrome is more than 20 NM away",
+        "The geostationary satellite, on its orbit, has moved below the horizon"
+      ],
+      "correct_answer": "Le satellite géostationnaire, bas sur l’horizon, est masqué par le relief",
+      "explanation": "Un satellite géostationnaire est immobile au-dessus de l’équateur : à haute latitude nord, il est vu très bas vers le sud et un relief peut le cacher, alors que les satellites GPS sont répartis dans tout le ciel. Il ne se couche donc pas. Une station d’aérodrome portant à 20 NM et une liaison VHF décrivent le GBAS.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "A geostationary satellite is motionless above the equator: at high northern latitudes it is seen very low towards the south and terrain can hide it, while the GPS satellites are spread over the whole sky. It therefore does not set. An aerodrome station with a 20 NM range and a VHF link describe GBAS.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C05",
+      "concept_title": "Ce que le SBAS permet : approches et alerte",
+      "level": 1,
+      "question": "Un satellite GPS tombe en panne et émet un signal faux. En combien de temps au plus un SBAS avertit-il ses utilisateurs ?",
+      "question_en": "A GPS satellite fails and transmits a false signal. Within what maximum time does an SBAS alert its users?",
+      "options": [
+        "6 secondes",
+        "5 minutes",
+        "30 secondes",
+        "1 minute"
+      ],
+      "options_en": [
+        "6 seconds",
+        "5 minutes",
+        "30 seconds",
+        "1 minute"
+      ],
+      "correct_answer": "6 secondes",
+      "explanation": "Le réseau au sol du SBAS surveille les satellites en permanence et diffuse l’alerte en 6 secondes au plus. Ce délai très court est ce qui rend possible une approche avec guidage vertical : en 30 secondes ou plus, un avion en finale aurait déjà pu descendre loin de sa trajectoire.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The SBAS ground network monitors the satellites continuously and broadcasts the alert within 6 seconds. This very short time is what makes an approach with vertical guidance possible: in 30 seconds or more, an aircraft on final could already have descended far from its path.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C05",
+      "concept_title": "Ce que le SBAS permet : approches et alerte",
+      "level": 2,
+      "question": "Une approche fondée sur le SBAS fournit un guidage latéral et vertical jusqu’à une hauteur de décision de 200 ft. De quelle opération s’agit-il ?",
+      "question_en": "An SBAS-based approach provides lateral and vertical guidance down to a decision height of 200 ft. Which operation is this?",
+      "options": [
+        "Une approche 3D de type A",
+        "Une approche 2D de type A",
+        "Une approche 3D de type B",
+        "Une approche 2D de type B"
+      ],
+      "options_en": [
+        "A 3D approach, Type A",
+        "A 2D approach, Type A",
+        "A 3D approach, Type B",
+        "A 2D approach, Type B"
+      ],
+      "correct_answer": "Une approche 3D de type B",
+      "explanation": "Un guidage latéral et vertical fait une approche 3D. La hauteur de décision est inférieure à 250 ft : elle est donc de type B. Le type A commence à 250 ft. Le SBAS permet les deux types en 3D ; une approche 2D n’aurait pas de guidage vertical.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "Lateral and vertical guidance make a 3D approach. The decision height is below 250 ft: it is therefore Type B. Type A starts at 250 ft. SBAS allows both types in 3D; a 2D approach would have no vertical guidance.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/aiYJ-VqmKr1x/an06_p1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 6, partie 1, 4.2.8.3"
+    },
+    {
+      "concept_id": "ATPL_062_113_C04",
+      "concept_title": "SBAS : un réseau et des satellites géostationnaires",
+      "level": 2,
+      "question": "Soit quatre affirmations sur les systèmes de renforcement :\n\n1. Les corrections passent par un satellite géostationnaire\n2. Les erreurs sont mesurées par des stations au sol\n3. Les corrections arrivent par une diffusion VHF\n4. La couverture est d’environ 20 NM\n\nLesquelles s’appliquent au SBAS ?",
+      "question_en": "Consider four statements about augmentation systems:\n\n1. The corrections pass through a geostationary satellite\n2. The errors are measured by ground stations\n3. The corrections arrive by a VHF broadcast\n4. The coverage is about 20 NM\n\nWhich of them apply to SBAS?",
+      "options": [
+        "3 et 4",
+        "2 et 3",
+        "1 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "3 and 4",
+        "2 and 3",
+        "1 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "1 et 2",
+      "explanation": "Le SBAS mesure les erreurs au sol, avec un réseau de stations, puis diffuse les corrections par satellite géostationnaire sur une zone immense. La mesure au sol est commune au GBAS et au SBAS : le mot « satellite » du nom ne désigne que la transmission. La diffusion VHF et la portée de 20 NM caractérisent le GBAS.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "SBAS measures the errors on the ground, with a network of stations, then broadcasts the corrections by geostationary satellite over a huge area. Measurement on the ground is common to GBAS and SBAS: the word “satellite” in the name refers only to the transmission. The VHF broadcast and the 20 NM range characterise GBAS.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.02.01",
+        "062.06.02.02.02",
+        "062.06.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.02.01, 062.06.02.02.02, 062.06.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_113_C06",
+      "concept_title": "ABAS : l’avion se contrôle lui-même",
+      "level": 1,
+      "question": "Un équipement de bord vérifie l’intégrité de la position GNSS en la comparant aux données d’une centrale à inertie. Comment s’appelle cette surveillance, et à quelle famille appartient-elle ?",
+      "question_en": "An on-board system checks the integrity of the GNSS position by comparing it with data from an inertial reference system. What is this monitoring called, and to which family does it belong?",
+      "options": [
+        "AAIM, qui fait partie du SBAS",
+        "RAIM, qui fait partie du SBAS",
+        "AAIM, qui fait partie de l’ABAS",
+        "RAIM, qui fait partie de l’ABAS"
+      ],
+      "options_en": [
+        "AAIM, which is part of SBAS",
+        "RAIM, which is part of SBAS",
+        "AAIM, which is part of ABAS",
+        "RAIM, which is part of ABAS"
+      ],
+      "correct_answer": "AAIM, qui fait partie de l’ABAS",
+      "explanation": "Le contrôle utilise un capteur de bord en plus du GNSS : c’est l’AAIM. Le RAIM n’emploie que des informations GNSS. Les deux travaillent à bord, sans aide extérieure : ils appartiennent à l’ABAS, et non au SBAS, qui repose sur un réseau au sol et des satellites géostationnaires.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "The check uses an on-board sensor in addition to GNSS: this is AAIM. RAIM uses only GNSS information. Both work on board, without external help: they belong to ABAS, not to SBAS, which relies on a ground network and geostationary satellites.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.04.02",
+        "062.06.02.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.04.02, 062.06.02.04.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, suppl. D, 5.1.2"
+    },
+    {
+      "concept_id": "ATPL_062_113_C06",
+      "concept_title": "ABAS : l’avion se contrôle lui-même",
+      "level": 3,
+      "question": "Pour détecter une anomalie, un contrôle d’intégrité de bord a besoin de cinq mesures cohérentes ; pour identifier le satellite fautif, il en faut six. L’avion voit quatre satellites bien placés et utilise son altimètre barométrique. Que peut faire ce système ?",
+      "question_en": "To detect an anomaly, an on-board integrity check needs five consistent measurements; to identify the faulty satellite, it needs six. The aircraft sees four well-placed satellites and uses its barometric altimeter. What can this system do?",
+      "options": [
+        "Calculer une position, sans pouvoir détecter une anomalie",
+        "Détecter une anomalie et identifier le satellite fautif",
+        "Détecter une anomalie, sans identifier le satellite fautif",
+        "Fournir une altitude, sans pouvoir calculer une position"
+      ],
+      "options_en": [
+        "Calculate a position, without being able to detect an anomaly",
+        "Detect an anomaly and identify the faulty satellite",
+        "Detect an anomaly, without identifying the faulty satellite",
+        "Provide an altitude, without being able to calculate a position"
+      ],
+      "correct_answer": "Détecter une anomalie, sans identifier le satellite fautif",
+      "explanation": "L’altitude barométrique compte comme une distance de plus : quatre satellites et l’altimètre font cinq mesures, assez pour détecter, pas pour identifier. Oublier l’altimètre laisse quatre mesures, donc une position sans contrôle. Lui donner la valeur de deux mesures conduit à croire l’identification possible. Quatre satellites suffisent déjà à la position.\n\n![Trois panneaux : GBAS avec une station d’aérodrome, SBAS avec un satellite géostationnaire, ABAS avec les capteurs de l’avion.](/illustrations/pro-062-113.svg)",
+      "explanation_en": "Barometric altitude counts as one more distance: four satellites and the altimeter make five measurements, enough to detect, not to identify. Forgetting the altimeter leaves four measurements, hence a position without a check. Counting it as two measurements leads to believing that identification is possible. Four satellites are already enough for the position.\n\n![Three panels: GBAS with an aerodrome station, SBAS with a geostationary satellite, ABAS with the aircraft sensors.](/illustrations/en/pro-062-113.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.02.04.01",
+        "062.06.02.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.02.04.01, 062.06.02.04.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, suppl. D, 5.1.3"
+    }
+  ]
+}

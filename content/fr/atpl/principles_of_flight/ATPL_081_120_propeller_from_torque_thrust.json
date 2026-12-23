@@ -1,0 +1,1304 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_120",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Hélice : du couple à la traction",
+    "chapter_title_en": "Propeller: from torque to thrust",
+    "learning_objective": "Relier calage, angle d’avance et angle d’attaque d’une pale pour prévoir la traction, le couple et le rendement d’une hélice.",
+    "learning_objective_en": "Relate the blade angle, advance angle and angle of attack of a blade to predict the thrust, torque and efficiency of a propeller.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 20,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-120.svg",
+      "alt": "Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.",
+      "alt_en": "Blade section with its plane of rotation, chord line, relative airflow and the three angles.",
+      "title": "Une pale, trois angles",
+      "title_en": "One blade, three angles",
+      "subtitle": "Le calage est la somme de l’angle d’avance et de l’angle d’attaque",
+      "subtitle_en": "The blade angle is the sum of the advance angle and the angle of attack"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_120_C01",
+      "title": "Une pale en mouvement : angles et pas",
+      "title_en": "A moving blade: angles and pitch",
+      "content": "![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)\n\nUne pale est une petite aile qui tourne. Pour savoir ce qu’elle produit, on regarde d’abord d’où lui vient l’air.\n\n### La section de référence\nOn étudie une tranche mince, l’**élément de pale**, placée en général à **75 % du rayon** : c’est la **section de référence**. Elle reçoit deux vitesses :\n- la **vitesse de rotation**, dans le **plan de rotation** de l’hélice : 2 × π × rayon × nombre de tours par seconde ;\n- la **vitesse propre** (Vp, TAS), le long de l’axe de l’hélice.\n\nLeur résultante est le **vent relatif** de la pale.\n\n### Trois angles\n- **Angle de calage** (blade angle, ou pitch angle) : du plan de rotation à la **corde** de la pale. C’est la géométrie de l’hélice.\n- **Angle d’avance** (advance angle, ou helix angle) : du plan de rotation au **vent relatif**. Sa tangente vaut vitesse propre ÷ vitesse de rotation.\n- **Angle d’attaque α de la pale** : du vent relatif à la corde.\n\n**Calage = angle d’avance + α.** Le calage se règle ; l’angle d’avance vient du vol ; α est ce qui reste.\n\n### Petit pas, grand pas\n- **Petit pas** (fine pitch) : calage faible. L’hélice prend peu d’air à chaque tour.\n- **Grand pas** (coarse pitch) : calage fort.\n\n### Le pas et le recul\n- **Pas géométrique** (geometric pitch) : distance théorique parcourue en un tour **si α était nul**. C’est la définition de l’examen. Il vaut 2 × π × rayon × tangente du calage.\n- **Pas effectif** (effective pitch) : distance réellement parcourue en un tour, soit vitesse propre ÷ tours par seconde.\n- **Recul** (propeller slip) : pas géométrique − pas effectif.\n\n**Exemple.** Section à 0,75 m de l’axe, calage de 22°, 2 400 tr/min soit 40 tours par seconde, Vp de 120 kt soit 61,7 m/s.\n- Vitesse de rotation : 2 × π × 0,75 × 40 = 188,5 m/s.\n- Angle d’avance : tangente = 61,7 ÷ 188,5, soit 18,1°. Donc α = 22 − 18,1 = 3,9°.\n- Pas géométrique : 1,90 m. Pas effectif : 61,7 ÷ 40 = 1,54 m. Recul : 0,36 m.\n\nPiège : convertir les nœuds en m/s (1 kt = 0,514 m/s) avant de comparer les deux vitesses.\n\n**À retenir**\n- Calage = angle d’avance + α.\n- Pas géométrique : α nul. Pas effectif : ce que l’avion parcourt vraiment.\n- Recul : la différence entre les deux.",
+      "content_en": "![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)\n\nA blade is a small wing that rotates. To know what it produces, first look at where its air comes from.\n\n### The reference section\nWe study a thin slice, the **blade element**, usually placed at **75 % of the radius**: this is the **reference section**. It receives two velocities:\n- the **rotational velocity**, in the propeller’s **plane of rotation**: 2 × π × radius × revolutions per second;\n- the **true airspeed** (TAS), along the propeller axis.\n\nTheir resultant is the **relative airflow** of the blade.\n\n### Three angles\n- **Blade angle** (or pitch angle): from the plane of rotation to the blade **chord line**. It is the geometry of the propeller.\n- **Advance angle** (or helix angle): from the plane of rotation to the **relative airflow**. Its tangent is true airspeed ÷ rotational velocity.\n- **Blade angle of attack α**: from the relative airflow to the chord line.\n\n**Blade angle = advance angle + α.** The blade angle is set; the advance angle comes from the flight; α is what remains.\n\n### Fine pitch, coarse pitch\n- **Fine pitch**: small blade angle. The propeller takes a small bite of air in each revolution.\n- **Coarse pitch**: large blade angle.\n\n### Pitch and slip\n- **Geometric pitch**: theoretical distance covered in one revolution **if α were zero**. This is the examination definition. It equals 2 × π × radius × tangent of the blade angle.\n- **Effective pitch**: distance actually covered in one revolution, that is, true airspeed ÷ revolutions per second.\n- **Propeller slip**: geometric pitch − effective pitch.\n\n**Example.** Section 0.75 m from the axis, blade angle 22°, 2,400 rpm or 40 revolutions per second, TAS 120 kt or 61.7 m/s.\n- Rotational velocity: 2 × π × 0.75 × 40 = 188.5 m/s.\n- Advance angle: tangent = 61.7 ÷ 188.5, that is 18.1°. So α = 22 − 18.1 = 3.9°.\n- Geometric pitch: 1.90 m. Effective pitch: 61.7 ÷ 40 = 1.54 m. Slip: 0.36 m.\n\nTrap: convert knots to m/s (1 kt = 0.514 m/s) before comparing the two velocities.\n\n**Key points**\n- Blade angle = advance angle + α.\n- Geometric pitch: zero α. Effective pitch: what the aeroplane really covers.\n- Slip: the difference between the two.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.07.01.02.01",
+        "081.07.01.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.02.01, 081.07.01.02.02"
+    },
+    {
+      "concept_id": "ATPL_081_120_C02",
+      "title": "Traction, couple et vrillage",
+      "title_en": "Thrust, torque and twist",
+      "content": "Le moteur fournit un couple ; l’avion a besoin d’une traction. La pale fait l’échange, et cet échange dépend de la vitesse.\n\n### Une seule force, deux façons de la découper\nL’air exerce sur l’élément de pale une **force aérodynamique totale**. On la découpe :\n- par rapport au **vent relatif** : **portance**, perpendiculaire au vent relatif, et **traînée**, parallèle à lui ;\n- par rapport à l’**hélice** : **traction** (thrust), parallèle à l’axe, et **force de couple** (torque force), dans le plan de rotation. Cette dernière, multipliée par le rayon, donne le **couple résistant** que le moteur doit vaincre.\n\nLe vent relatif est incliné de l’angle d’avance φ sur le plan de rotation. On passe donc d’un découpage à l’autre ainsi :\n- **traction = portance × cos φ − traînée × sin φ** ;\n- **force de couple = portance × sin φ + traînée × cos φ**.\n\nLa traînée de la pale coûte deux fois : elle réduit la traction et augmente le couple.\n\n**Exemple.** Portance 300 N, traînée 15 N, angle d’avance 20°. Traction : 281,9 − 5,1 = 276,8 N. Force de couple : 102,6 + 14,1 = 116,7 N.\n\n### Quand l’IAS augmente\nÀ **régime et calage constants**, une vitesse plus grande augmente l’angle d’avance, donc **réduit α**. La portance de la pale baisse : **la traction diminue, et le couple résistant aussi**. Pour garder le même régime en accélérant, le pilote d’une hélice à calage fixe doit réduire les gaz. S’il ne le fait pas, le moteur prend des tours.\n\nLa traction est donc la plus forte à faible vitesse, sauf si la pale est décrochée.\n\n### Le vrillage\nLe **vrillage** (blade twist) est la **diminution progressive du calage** du pied vers l’extrémité de la pale.\n\nPourquoi ? La vitesse de rotation croît avec le rayon, alors que la vitesse propre est la même partout. L’angle d’avance est donc grand près du pied et petit à l’extrémité. Le vrillage suit cette variation et garde un **α presque constant, voisin de la meilleure finesse**, sur toute la pale. La traction se répartit mieux.\n\n**Exemple.** Vp de 65 m/s, 40 tours par seconde. À 0,35 m de l’axe, l’angle d’avance est de 36,5° ; à 1 m, de 14,5°. Pour α = 3° partout, il faut des calages de 39,5° et de 17,5°.\n\nSans vrillage, une pale bien calée à 75 % du rayon aurait un α **trop petit, voire négatif, près du pied**, et **trop grand à l’extrémité**.\n\n**À retenir**\n- Portance et traînée : par rapport au vent relatif. Traction et couple : par rapport à l’axe.\n- Régime et calage constants, IAS en hausse : α, traction et couple diminuent.\n- Vrillage : calage plus fort au pied, pour un α presque uniforme.",
+      "content_en": "The engine supplies a torque; the aeroplane needs a thrust. The blade makes the exchange, and that exchange depends on speed.\n\n### One force, two ways to resolve it\nThe air exerts one **total aerodynamic force** on the blade element. It is resolved:\n- relative to the **relative airflow**: **lift**, perpendicular to the relative airflow, and **drag**, parallel to it;\n- relative to the **propeller**: **thrust**, parallel to the axis, and **torque force**, in the plane of rotation. The latter, multiplied by the radius, gives the **resisting torque** that the engine must overcome.\n\nThe relative airflow is inclined to the plane of rotation by the advance angle φ. We therefore pass from one resolution to the other as follows:\n- **thrust = lift × cos φ − drag × sin φ**;\n- **torque force = lift × sin φ + drag × cos φ**.\n\nBlade drag costs twice: it reduces thrust and increases torque.\n\n**Example.** Lift 300 N, drag 15 N, advance angle 20°. Thrust: 281.9 − 5.1 = 276.8 N. Torque force: 102.6 + 14.1 = 116.7 N.\n\n### When IAS increases\nAt **constant rpm and blade angle**, a higher speed increases the advance angle and so **reduces α**. Blade lift falls: **thrust decreases, and so does the resisting torque**. To keep the same rpm while accelerating, the pilot of a fixed-pitch propeller must throttle back. Otherwise the engine speeds up.\n\nThrust is therefore greatest at low speed, unless the blade is stalled.\n\n### Blade twist\n**Blade twist** is the **progressive decrease in blade angle** from the root to the tip of the blade.\n\nWhy? Rotational velocity grows with radius, while true airspeed is the same everywhere. The advance angle is therefore large near the root and small at the tip. Twist follows this variation and keeps **α almost constant, close to the best lift–drag ratio**, along the whole blade. Thrust is spread more evenly.\n\n**Example.** TAS 65 m/s, 40 revolutions per second. At 0.35 m from the axis, the advance angle is 36.5°; at 1 m, 14.5°. For α = 3° everywhere, blade angles of 39.5° and 17.5° are needed.\n\nWithout twist, a blade correctly set at 75 % of the radius would have an α that is **too small, even negative, near the root**, and **too large at the tip**.\n\n**Key points**\n- Lift and drag: relative to the relative airflow. Thrust and torque: relative to the axis.\n- Constant rpm and blade angle, rising IAS: α, thrust and torque decrease.\n- Twist: larger blade angle at the root, for an almost uniform α.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.07.01.01.01",
+        "081.07.01.01.02",
+        "081.07.01.03.01",
+        "081.07.01.03.02",
+        "081.07.01.04.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.01.01, 081.07.01.01.02, 081.07.01.03.01, 081.07.01.03.02, 081.07.01.04.04"
+    },
+    {
+      "concept_id": "ATPL_081_120_C03",
+      "title": "Calage fixe, calage variable, vitesse constante",
+      "title_en": "Fixed pitch, variable pitch, constant speed",
+      "content": "Une hélice à calage fixe est une voiture à un seul rapport : bonne à une vitesse, médiocre aux autres.\n\n### Les trois familles\n- **Calage fixe** (fixed pitch) : le calage ne change pas en vol.\n- **Calage réglable ou variable sans régulateur** (adjustable, or variable pitch non-governing) : le calage se règle au sol ou en vol, mais rien ne tient le régime.\n- **Vitesse constante** (constant speed, governing) : un **régulateur** modifie sans cesse le calage pour garder le **régime** choisi par le pilote.\n\n| | Calage fixe | Vitesse constante |\n|---|---|---|\n| **Avantages** | simple, légère, peu chère, peu d’entretien | bon rendement sur une large plage ; pleine puissance dès le décollage ; pas de surrégime en accélération |\n| **Inconvénients** | bon rendement à une seule combinaison de vitesse et de régime ; surrégime possible en piqué | plus lourde, plus chère, plus complexe ; un réglage de plus à gérer |\n\n### Hélice de montée, hélice de croisière\nPour une hélice à calage fixe, il faut choisir.\n- **Hélice de montée** (climb propeller) : **petit pas**. Le moteur prend des tours tôt, la traction est bonne au décollage et en montée. En croisière, α devient trop petit et le régime atteint vite sa limite.\n- **Hélice de croisière** (cruise propeller) : **grand pas**. Le rendement est bon à grande vitesse, mais le décollage est long.\n\n### Calage, α et vitesse\n- **Calage fixe** : si la vitesse propre augmente, l’angle d’avance augmente et **α diminue**. Si elle baisse, α augmente.\n- **Vitesse constante** : quand la vitesse augmente, le régulateur **augmente le calage** ; α reste petit et change peu. L’hélice passe du petit pas, au décollage, vers le grand pas, en croisière rapide.\n\nLe régulateur a des limites : arrivée sur sa **butée petit pas** ou sur sa butée grand pas, l’hélice se comporte comme un calage fixe.\n\n### Changer le pas à IAS constante\nÀ IAS et puissance constantes, aller vers le **grand pas** augmente α et le couple résistant : le **régime baisse**. Vers le petit pas, c’est l’inverse.\n\nEn **plané, moteur au ralenti**, l’air entraîne l’hélice. Au grand pas, elle tourne moins vite et freine moins : la pente de descente est plus faible. Au petit pas, elle tourne plus vite et **freine davantage**.\n\n**À retenir**\n- Vitesse constante : le régulateur change le calage pour tenir le régime.\n- Montée : petit pas. Croisière : grand pas.\n- Plané moteur réduit : le grand pas freine moins.\n\n![Angle d’attaque de la pale selon la vitesse propre, pour une hélice à calage fixe et une hélice à vitesse constante](/illustrations/pro-081-120-f2.svg)",
+      "content_en": "A fixed-pitch propeller is a car with a single gear: good at one speed, mediocre at the others.\n\n### The three families\n- **Fixed pitch**: the blade angle does not change in flight.\n- **Adjustable, or variable pitch without a governor** (non-governing): the blade angle is set on the ground or in flight, but nothing holds the rpm.\n- **Constant speed** (governing): a **governor** continually changes the blade angle to keep the **rpm** chosen by the pilot.\n\n| | Fixed pitch | Constant speed |\n|---|---|---|\n| **Advantages** | simple, light, cheap, little maintenance | good efficiency over a wide range; full power from the start of take-off; no overspeed when accelerating |\n| **Disadvantages** | good efficiency at a single combination of speed and rpm; possible overspeed in a dive | heavier, more expensive, more complex; one more control to manage |\n\n### Climb propeller, cruise propeller\nWith a fixed-pitch propeller, a choice must be made.\n- **Climb propeller**: **fine pitch**. The engine speeds up early, and thrust is good for take-off and climb. In the cruise, α becomes too small and the rpm soon reaches its limit.\n- **Cruise propeller**: **coarse pitch**. Efficiency is good at high speed, but the take-off is long.\n\n### Blade angle, α and speed\n- **Fixed pitch**: if true airspeed increases, the advance angle increases and **α decreases**. If it falls, α increases.\n- **Constant speed**: as speed increases, the governor **increases the blade angle**; α stays small and changes little. The propeller moves from fine pitch, at take-off, towards coarse pitch, in a fast cruise.\n\nThe governor has limits: once on its **fine-pitch stop** or its coarse-pitch stop, the propeller behaves like a fixed-pitch one.\n\n### Changing pitch at constant IAS\nAt constant IAS and power, moving towards **coarse pitch** increases α and the resisting torque: **rpm falls**. Towards fine pitch, the opposite happens.\n\nIn a **glide with the engine idling**, the air drives the propeller. In coarse pitch it turns more slowly and brakes less: the descent path is shallower. In fine pitch it turns faster and **brakes more**.\n\n**Key points**\n- Constant speed: the governor changes the blade angle to hold the rpm.\n- Climb: fine pitch. Cruise: coarse pitch.\n- Power-off glide: coarse pitch brakes less.\n\n![Blade angle of attack against true airspeed, for a fixed-pitch and a constant-speed propeller](/illustrations/en/pro-081-120-f2.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.07.01.02.02",
+        "081.07.01.04.01",
+        "081.07.01.04.02",
+        "081.07.01.04.03",
+        "081.07.01.04.04",
+        "081.07.01.04.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.02.02, 081.07.01.04.01, 081.07.01.04.02, 081.07.01.04.03, 081.07.01.04.04, 081.07.01.04.06"
+    },
+    {
+      "concept_id": "ATPL_081_120_C04",
+      "title": "Normal, moulinet, drapeau, inversion",
+      "title_en": "Normal, windmilling, feathered, reverse",
+      "content": "La même pale peut tirer, freiner, entraîner le moteur ou ne presque rien faire. Tout dépend du signe de α.\n\n### Quatre régimes\n\n| Régime | Calage | α de la pale | Force le long de l’axe | Force dans le plan de rotation |\n|---|---|---|---|---|\n| **Normal** | positif | petit, positif | vers l’avant : **traction** | freine la rotation : le moteur la vainc |\n| **Moulinet** (windmilling) | positif, trop faible pour la vitesse | **négatif** | vers l’arrière : **traînée** | **dans le sens de la rotation** : l’air entraîne le moteur |\n| **Drapeau** (feathered) | proche de 90° | presque nul | très faible traînée | presque nulle : l’hélice s’arrête |\n| **Inversion** (reverse) | **négatif** | **négatif** | vers l’arrière : freinage | freine la rotation : **le moteur fournit la puissance** |\n\n### Le moulinet\nQuand le moteur ne fournit plus de puissance, le régime baisse. Le régulateur va vers le petit pas pour le retenir. L’angle d’avance dépasse alors le calage : l’air frappe la pale par sa face avant et α devient négatif. La force aérodynamique bascule vers l’arrière et pousse la pale dans son sens de rotation. L’hélice prend de l’énergie à l’avion : sa traînée est **forte**, et le moteur en panne continue de tourner.\n\n### Le drapeau\nLa corde est presque alignée avec le vent. Aucune force n’entretient la rotation : l’hélice s’arrête et sa traînée devient **minimale**.\n\n### L’inversion\nAu sol, le calage passe sous zéro et le moteur **accélère** l’hélice. La force est dirigée vers l’arrière. L’effet est le plus fort juste après le toucher, quand la vitesse est grande.\n\nPiège : moulinet et inversion freinent tous deux, mais en moulinet c’est l’air qui fait tourner le moteur, en inversion c’est le moteur qui travaille.\n\n**À retenir**\n- Moulinet : α négatif, forte traînée, l’air entraîne l’hélice.\n- Drapeau : pale dans le lit du vent, traînée minimale.\n- Inversion : calage négatif, puissance du moteur.",
+      "content_en": "The same blade can pull, brake, drive the engine or do almost nothing. Everything depends on the sign of α.\n\n### Four regimes\n\n| Regime | Blade angle | Blade α | Force along the axis | Force in the plane of rotation |\n|---|---|---|---|---|\n| **Normal** | positive | small, positive | forwards: **thrust** | opposes rotation: the engine overcomes it |\n| **Windmilling** | positive, too small for the speed | **negative** | rearwards: **drag** | **in the direction of rotation**: the air drives the engine |\n| **Feathered** | close to 90° | almost zero | very low drag | almost zero: the propeller stops |\n| **Reverse** | **negative** | **negative** | rearwards: braking | opposes rotation: **the engine supplies the power** |\n\n### Windmilling\nWhen the engine no longer supplies power, rpm falls. The governor moves towards fine pitch to hold it. The advance angle then exceeds the blade angle: the air strikes the front face of the blade and α becomes negative. The aerodynamic force swings rearwards and pushes the blade in its direction of rotation. The propeller takes energy from the aeroplane: its drag is **high**, and the failed engine keeps turning.\n\n### Feathered\nThe chord line is almost aligned with the airflow. No force maintains rotation: the propeller stops and its drag becomes **minimal**.\n\n### Reverse\nOn the ground, the blade angle goes below zero and the engine **speeds up** the propeller. The force acts rearwards. The effect is strongest just after touchdown, when the speed is high.\n\nTrap: windmilling and reverse both brake, but in windmilling the air turns the engine, while in reverse the engine does the work.\n\n**Key points**\n- Windmilling: negative α, high drag, the air drives the propeller.\n- Feathered: blade edge-on to the airflow, minimum drag.\n- Reverse: negative blade angle, engine power.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.07.01.04.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.05"
+    },
+    {
+      "concept_id": "ATPL_081_120_C05",
+      "title": "Rendement et givre",
+      "title_en": "Efficiency and ice",
+      "content": "Le constructeur vend des chevaux ; l’avion vole avec ce que l’hélice en laisse. Ce reste est le rendement.\n\n### Définition\nLe **rendement de l’hélice** (propeller efficiency) est le rapport :\n\n**puissance de propulsion ÷ puissance reçue sur l’arbre = traction × vitesse propre ÷ puissance sur l’arbre**\n\nÀ vitesse nulle, l’avion n’avance pas : le rendement est **nul**, même si la traction est très forte. Au mieux, une bonne hélice rend environ 85 à 90 %.\n\n**Exemple.** Traction 2 000 N, Vp de 110 kt soit 56,5 m/s, 140 kW sur l’arbre. Rendement : 2 000 × 56,5 ÷ 140 000 = 0,81.\n\n### Rendement et vitesse propre\n- **Calage fixe** : la courbe monte, passe par un **maximum à une seule vitesse**, puis retombe vite à zéro, quand α devient trop petit pour tirer. Plus le calage est grand, plus ce maximum est à grande vitesse.\n- **Vitesse constante** : le calage suit la vitesse. La courbe monte, puis reste **presque plate sur une large plage** : elle touche les sommets des courbes à calage fixe.\n- À grande vitesse, l’extrémité des pales approche de la vitesse du son : des ondes de choc apparaissent et tout rendement chute.\n\n### Calage et traction\nPour une vitesse et un régime donnés, il existe **un meilleur calage**.\n- **Trop faible** : α est petit, la pale prend peu d’air, la traction est faible.\n- **Trop fort** : α approche de l’angle critique. La pale **décroche** : la traînée, donc le couple, augmente beaucoup et la traction baisse. C’est le cas d’un très grand pas au point fixe.\n\nLe meilleur calage augmente avec la vitesse propre.\n\n### Le givre sur l’hélice\nLa glace se dépose surtout sur le **bord d’attaque**, près du pied, où la force centrifuge est plus faible.\n- Le profil est déformé : portance plus faible, traînée plus forte. À puissance égale, **traction et rendement baissent**. L’IAS diminue, alors que les instruments du moteur semblent normaux.\n- La glace part par morceaux, pas en même temps sur toutes les pales : le **déséquilibre** crée des **vibrations** qui peuvent endommager le moteur et ses attaches.\n- Les morceaux projetés frappent le **fuselage** ou entrent dans une prise d’air.\n\n**À retenir**\n- Rendement = traction × Vp ÷ puissance sur l’arbre ; nul à l’arrêt.\n- Calage fixe : un seul sommet. Vitesse constante : un plateau.\n- Givre : traction en baisse, puis vibrations et projections.",
+      "content_en": "The manufacturer sells horsepower; the aeroplane flies on what the propeller leaves of it. What remains is the efficiency.\n\n### Definition\n**Propeller efficiency** is the ratio:\n\n**propulsive power ÷ power received at the shaft = thrust × true airspeed ÷ shaft power**\n\nAt zero speed the aeroplane does not advance: efficiency is **zero**, even if thrust is very high. At best, a good propeller gives about 85 to 90 %.\n\n**Example.** Thrust 2,000 N, TAS 110 kt or 56.5 m/s, 140 kW at the shaft. Efficiency: 2,000 × 56.5 ÷ 140,000 = 0.81.\n\n### Efficiency and true airspeed\n- **Fixed pitch**: the curve rises, passes through a **maximum at a single speed**, then quickly falls to zero, when α becomes too small to pull. The larger the blade angle, the higher the speed of this maximum.\n- **Constant speed**: the blade angle follows the speed. The curve rises, then stays **almost flat over a wide range**: it touches the peaks of the fixed-pitch curves.\n- At high speed, the blade tips approach the speed of sound: shock waves appear and the efficiency of every propeller drops.\n\n### Blade angle and thrust\nFor a given speed and rpm there is **one best blade angle**.\n- **Too small**: α is small, the blade takes little air, thrust is low.\n- **Too large**: α approaches the critical angle. The blade **stalls**: drag, and therefore torque, rises sharply and thrust falls. This is the case of a very coarse pitch when stationary.\n\nThe best blade angle increases with true airspeed.\n\n### Ice on the propeller\nIce builds up mainly on the **leading edge**, near the root, where centrifugal force is weaker.\n- The aerofoil is deformed: less lift, more drag. For the same power, **thrust and efficiency fall**. IAS decreases, while the engine instruments look normal.\n- Ice comes off in pieces, not at the same time on all blades: the **imbalance** creates **vibration** that can damage the engine and its mountings.\n- The pieces thrown off strike the **fuselage** or enter an air intake.\n\n**Key points**\n- Efficiency = thrust × TAS ÷ shaft power; zero when stationary.\n- Fixed pitch: a single peak. Constant speed: a plateau.\n- Ice: falling thrust, then vibration and thrown ice.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.07.01.04.04",
+        "081.07.01.05.01",
+        "081.07.01.05.02",
+        "081.07.01.05.03",
+        "081.07.01.06.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.04, 081.07.01.05.01, 081.07.01.05.02, 081.07.01.05.03, 081.07.01.06.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_120_C01",
+      "concept_title": "Une pale en mouvement : angles et pas",
+      "level": 3,
+      "question": "La section de référence d’une pale est à 0,90 m de l’axe et son calage est de 27°. L’hélice tourne à 2 100 tr/min et la vitesse propre est de 150 kt (1 kt = 0,514 m/s). L’angle d’attaque de la pale est proche de :",
+      "question_en": "The reference section of a blade is 0.90 m from the axis and its blade angle is 27°. The propeller turns at 2,100 rpm and the true airspeed is 150 kt (1 kt = 0.514 m/s). The blade angle of attack is close to:",
+      "options": [
+        "21°",
+        "10°",
+        "6°",
+        "48°"
+      ],
+      "options_en": [
+        "21°",
+        "10°",
+        "6°",
+        "48°"
+      ],
+      "correct_answer": "6°",
+      "explanation": "La vitesse de rotation vaut 2 × π × 0,90 × 35 = 198 m/s, et la vitesse propre 77,1 m/s. L’angle d’avance a pour tangente 77,1 ÷ 198, soit 21,3°. L’angle d’attaque est le calage moins l’angle d’avance : 27 − 21,3 = 5,7°. S’arrêter à l’angle d’avance donne 21° ; ajouter les deux angles donne 48° ; oublier de convertir les nœuds conduit à un écart de 10°.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "The rotational velocity is 2 × π × 0.90 × 35 = 198 m/s, and the true airspeed 77.1 m/s. The advance angle has a tangent of 77.1 ÷ 198, that is 21.3°. The angle of attack is the blade angle minus the advance angle: 27 − 21.3 = 5.7°. Stopping at the advance angle gives 21°; adding the two angles gives 48°; forgetting to convert knots leads to a difference of 10°.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "27-degrees(atan(150*0.514/(2*pi*0.9*35)))",
+        "value": 6,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_120_C01",
+      "concept_title": "Une pale en mouvement : angles et pas",
+      "level": 1,
+      "question": "Un avion est immobile au point fixe, moteur à plein régime. Son hélice à calage fixe a un pas géométrique de 1,8 m. Quels sont, à cet instant, son pas effectif et son recul (propeller slip) ?",
+      "question_en": "An aeroplane is stationary with its engine at full rpm. Its fixed-pitch propeller has a geometric pitch of 1.8 m. At that moment, what are its effective pitch and its propeller slip?",
+      "options": [
+        "Pas effectif de 1,8 m, recul nul",
+        "Pas effectif nul, recul nul",
+        "Pas effectif de 0,9 m, recul de 0,9 m",
+        "Pas effectif nul, recul de 1,8 m"
+      ],
+      "options_en": [
+        "Effective pitch of 1.8 m, zero slip",
+        "Zero effective pitch, zero slip",
+        "Effective pitch of 0.9 m, slip of 0.9 m",
+        "Zero effective pitch, slip of 1.8 m"
+      ],
+      "correct_answer": "Pas effectif nul, recul de 1,8 m",
+      "explanation": "Le pas effectif est la distance que l’avion parcourt réellement en un tour : à l’arrêt, elle est nulle. Le recul est le pas géométrique moins le pas effectif, donc 1,8 m tout entier. Donner un pas effectif de 1,8 m confond le pas réel et le pas théorique, celui d’un angle d’attaque nul. Un recul nul supposerait que l’hélice avance dans l’air comme une vis dans du bois.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Effective pitch is the distance the aeroplane really covers in one revolution: when stationary, it is zero. Slip is geometric pitch minus effective pitch, so the whole 1.8 m. Giving an effective pitch of 1.8 m confuses the real pitch with the theoretical one, that of a zero angle of attack. Zero slip would mean that the propeller advances through the air like a screw in wood.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C02",
+      "concept_title": "Traction, couple et vrillage",
+      "level": 3,
+      "question": "Une hélice fait 40 tours par seconde sur un avion qui vole à 70 m/s de vitesse propre. Le constructeur veut un angle d’attaque de 4° à 0,40 m et à 1,10 m de l’axe. De combien le calage doit-il diminuer entre ces deux sections ?",
+      "question_en": "A propeller makes 40 revolutions per second on an aeroplane flying at a true airspeed of 70 m/s. The manufacturer wants an angle of attack of 4° at 0.40 m and at 1.10 m from the axis. By how much must the blade angle decrease between these two sections?",
+      "options": [
+        "39°",
+        "25°",
+        "21°",
+        "18°"
+      ],
+      "options_en": [
+        "39°",
+        "25°",
+        "21°",
+        "18°"
+      ],
+      "correct_answer": "21°",
+      "explanation": "À 0,40 m, la vitesse de rotation est de 100,5 m/s et l’angle d’avance de 34,9° ; à 1,10 m, elle est de 276,5 m/s et l’angle de 14,2°. Les calages sont 38,9° et 18,2° : l’écart, qui est le vrillage, vaut 20,7°. Les valeurs 39° et 18° sont les calages eux-mêmes, au lieu de leur différence. Ajouter les 4° à la section intérieure sans le faire à l’autre donne 25°.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "At 0.40 m, the rotational velocity is 100.5 m/s and the advance angle 34.9°; at 1.10 m, it is 276.5 m/s and the angle 14.2°. The blade angles are 38.9° and 18.2°: the difference, which is the twist, is 20.7°. The values 39° and 18° are the blade angles themselves, not their difference. Adding the 4° to the inner section but not to the other gives 25°.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.03.01",
+        "081.07.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.03.01, 081.07.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "degrees(atan(70/(2*pi*0.4*40)))-degrees(atan(70/(2*pi*1.1*40)))",
+        "value": 21,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_120_C02",
+      "concept_title": "Traction, couple et vrillage",
+      "level": 3,
+      "question": "Sur un élément de pale, la portance est de 500 N et la traînée de 40 N. Le vent relatif fait un angle de 30° avec le plan de rotation. La traction fournie par cet élément est proche de :",
+      "question_en": "On a blade element, lift is 500 N and drag is 40 N. The relative airflow makes an angle of 30° with the plane of rotation. The thrust supplied by this element is close to:",
+      "options": [
+        "433 N",
+        "413 N",
+        "453 N",
+        "285 N"
+      ],
+      "options_en": [
+        "433 N",
+        "413 N",
+        "453 N",
+        "285 N"
+      ],
+      "correct_answer": "413 N",
+      "explanation": "La traction est la composante parallèle à l’axe de l’hélice : portance × cos 30° − traînée × sin 30° = 433 − 20 = 413 N. S’arrêter à 433 N oublie la traînée de la pale, qui tire vers l’arrière. L’ajouter au lieu de la retrancher donne 453 N. La valeur 285 N est l’autre composante, dans le plan de rotation : c’est la force de couple, 250 + 35 N.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Thrust is the component parallel to the propeller axis: lift × cos 30° − drag × sin 30° = 433 − 20 = 413 N. Stopping at 433 N forgets the drag of the blade, which pulls rearwards. Adding it instead of subtracting it gives 453 N. The value 285 N is the other component, in the plane of rotation: it is the torque force, 250 + 35 N.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "500*cos(radians(30))-40*sin(radians(30))",
+        "value": 413,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_120_C02",
+      "concept_title": "Traction, couple et vrillage",
+      "level": 2,
+      "question": "Un avion à hélice à calage fixe accélère de 90 à 120 kt en légère descente. Pour garder 2 300 tr/min pendant l’accélération, que doit faire le pilote ?",
+      "question_en": "An aeroplane with a fixed-pitch propeller accelerates from 90 to 120 kt in a shallow descent. To keep 2,300 rpm during the acceleration, what must the pilot do?",
+      "options": [
+        "Réduire les gaz, car les pales travaillent à un α plus grand",
+        "Réduire les gaz, car les pales opposent moins de couple",
+        "Mettre des gaz, car la traction demandée augmente",
+        "Ne pas toucher aux gaz, car le calage tient le régime"
+      ],
+      "options_en": [
+        "Throttle back, because the blades work at a larger α",
+        "Throttle back, because the blades oppose less torque",
+        "Add throttle, because the thrust required increases",
+        "Leave the throttle alone, because the blade angle holds the rpm"
+      ],
+      "correct_answer": "Réduire les gaz, car les pales opposent moins de couple",
+      "explanation": "À calage et régime constants, une vitesse plus grande augmente l’angle d’avance : α de la pale diminue, donc sa portance, sa traction et le couple qu’elle oppose au moteur. Sans correction, le moteur prendrait des tours : il faut réduire les gaz. Un α plus grand est l’effet d’une vitesse qui baisse. Seul un régulateur, absent ici, ferait varier le calage pour tenir le régime.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "At constant blade angle and rpm, a higher speed increases the advance angle: blade α decreases, and with it lift, thrust and the torque opposed to the engine. Without correction the engine would speed up: the throttle must be reduced. A larger α is the effect of a falling speed. Only a governor, absent here, would vary the blade angle to hold the rpm.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.01.02",
+        "081.07.01.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.01.02, 081.07.01.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C03",
+      "concept_title": "Calage fixe, calage variable, vitesse constante",
+      "level": 1,
+      "question": "Une hélice a un calage que le pilote peut modifier en vol, mais elle n’a pas de régulateur. L’avion se met en descente et accélère ; le pilote ne touche à aucune commande du moteur ni de l’hélice. Que se passe-t-il ?",
+      "question_en": "A propeller has a blade angle that the pilot can change in flight, but it has no governor. The aeroplane enters a descent and accelerates; the pilot touches no engine or propeller control. What happens?",
+      "options": [
+        "Le régime augmente et le calage reste le même",
+        "Le régime diminue et le calage reste le même",
+        "Le régime reste le même et le calage diminue",
+        "Le régime reste le même et le calage augmente"
+      ],
+      "options_en": [
+        "The rpm increases and the blade angle stays the same",
+        "The rpm decreases and the blade angle stays the same",
+        "The rpm stays the same and the blade angle decreases",
+        "The rpm stays the same and the blade angle increases"
+      ],
+      "correct_answer": "Le régime augmente et le calage reste le même",
+      "explanation": "Sans régulateur, rien ne change le calage à la place du pilote : tant qu’il n’agit pas, l’hélice se comporte comme un calage fixe. La vitesse réduit α et le couple résistant, donc le régime monte. Un régime constant avec un calage qui augmente décrit l’hélice à vitesse constante. Un régime qui diminue serait l’effet d’une mise en montée.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Without a governor, nothing changes the blade angle in the pilot’s place: as long as the pilot does nothing, the propeller behaves like a fixed-pitch one. The speed reduces α and the resisting torque, so the rpm rises. A constant rpm with an increasing blade angle describes the constant-speed propeller. A falling rpm would be the effect of entering a climb.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.01",
+        "081.07.01.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.01, 081.07.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C03",
+      "concept_title": "Calage fixe, calage variable, vitesse constante",
+      "level": 1,
+      "question": "Deux avions identiques ont une hélice à calage fixe : l’un une hélice de montée, l’autre une hélice de croisière. Par rapport à l’hélice de croisière, l’hélice de montée a :",
+      "question_en": "Two identical aeroplanes have a fixed-pitch propeller: one a climb propeller, the other a cruise propeller. Compared with the cruise propeller, the climb propeller has:",
+      "options": [
+        "un calage plus fort et un meilleur rendement à grande vitesse",
+        "un calage plus fort et une meilleure traction au décollage",
+        "un calage plus faible et un meilleur rendement à grande vitesse",
+        "un calage plus faible et une meilleure traction au décollage"
+      ],
+      "options_en": [
+        "a larger blade angle and better efficiency at high speed",
+        "a larger blade angle and better thrust at take-off",
+        "a smaller blade angle and better efficiency at high speed",
+        "a smaller blade angle and better thrust at take-off"
+      ],
+      "correct_answer": "un calage plus faible et une meilleure traction au décollage",
+      "explanation": "L’hélice de montée est au petit pas : à basse vitesse, α reste raisonnable, le moteur prend ses tours et la traction est bonne. Elle le paie en croisière, où α devient trop petit et le régime atteint sa limite. Un calage plus fort et un bon rendement à grande vitesse décrivent l’hélice de croisière. Un grand calage au décollage donne un α excessif et peu de traction.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "The climb propeller is in fine pitch: at low speed, α stays reasonable, the engine reaches its rpm and thrust is good. The price is paid in the cruise, where α becomes too small and the rpm reaches its limit. A larger blade angle and good efficiency at high speed describe the cruise propeller. A large blade angle at take-off gives an excessive α and little thrust.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.03",
+        "081.07.01.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.03, 081.07.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C03",
+      "concept_title": "Calage fixe, calage variable, vitesse constante",
+      "level": 2,
+      "question": "Un avion à hélice à vitesse constante accélère de 100 à 180 kt en palier, à régime constant et loin des butées. Que deviennent le pas de l’hélice et l’angle d’attaque α des pales ?",
+      "question_en": "An aeroplane with a constant-speed propeller accelerates from 100 to 180 kt in level flight, at constant rpm and away from the stops. What happens to the propeller pitch and to the blade angle of attack α?",
+      "options": [
+        "Le pas va vers le petit pas ; α diminue nettement",
+        "Le pas va vers le grand pas ; α change peu",
+        "Le pas va vers le petit pas ; α change peu",
+        "Le pas va vers le grand pas ; α augmente nettement"
+      ],
+      "options_en": [
+        "The pitch moves towards fine; α decreases markedly",
+        "The pitch moves towards coarse; α changes little",
+        "The pitch moves towards fine; α changes little",
+        "The pitch moves towards coarse; α increases markedly"
+      ],
+      "correct_answer": "Le pas va vers le grand pas ; α change peu",
+      "explanation": "La vitesse augmente l’angle d’avance. Pour tenir le régime, le régulateur augmente le calage à peu près d’autant : l’hélice va vers le grand pas et α reste petit, presque constant. Croire que α suit le calage oublie l’angle d’avance. Aller vers le petit pas réduirait encore le couple et ferait monter le régime : c’est la réponse du régulateur quand la vitesse baisse.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Speed increases the advance angle. To hold the rpm, the governor increases the blade angle by about the same amount: the propeller moves towards coarse pitch and α stays small, almost constant. Believing that α follows the blade angle forgets the advance angle. Moving towards fine pitch would reduce torque further and make the rpm rise: that is the governor’s response when speed falls.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.04",
+        "081.07.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.04, 081.07.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C03",
+      "concept_title": "Calage fixe, calage variable, vitesse constante",
+      "level": 2,
+      "question": "Un monomoteur à hélice à calage variable plane à 80 kt, moteur au ralenti. Le pilote garde cette IAS et passe l’hélice du grand pas au petit pas. Quel est l’effet ?",
+      "question_en": "A single-engine aeroplane with a variable-pitch propeller is gliding at 80 kt with the engine idling. The pilot keeps this IAS and moves the propeller from coarse to fine pitch. What is the effect?",
+      "options": [
+        "Régime plus élevé, descente plus raide",
+        "Régime plus bas, descente plus raide",
+        "Régime plus élevé, descente plus douce",
+        "Régime plus bas, descente plus douce"
+      ],
+      "options_en": [
+        "Higher rpm, steeper descent",
+        "Lower rpm, steeper descent",
+        "Higher rpm, shallower descent",
+        "Lower rpm, shallower descent"
+      ],
+      "correct_answer": "Régime plus élevé, descente plus raide",
+      "explanation": "Moteur au ralenti, l’air entraîne l’hélice. Au petit pas, l’angle d’avance dépasse encore plus le calage : α devient plus négatif, la pale est poussée plus fort dans son sens de rotation et freine davantage. Le régime et la traînée augmentent, et la pente de descente aussi. C’est pourquoi, en plané, on place l’hélice au grand pas pour aller plus loin.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "With the engine idling, the air drives the propeller. In fine pitch, the advance angle exceeds the blade angle even more: α becomes more negative, the blade is pushed harder in its direction of rotation and brakes more. Rpm and drag increase, and so does the descent angle. This is why, in a glide, the propeller is set to coarse pitch to go further.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C04",
+      "concept_title": "Normal, moulinet, drapeau, inversion",
+      "level": 1,
+      "question": "L’hélice d’un moteur en panne tourne en moulinet. Comment agit la force aérodynamique sur ses pales ?",
+      "question_en": "The propeller of a failed engine is windmilling. How does the aerodynamic force act on its blades?",
+      "options": [
+        "Elle freine l’avion et freine la rotation",
+        "Elle tire l’avion et entraîne la rotation",
+        "Elle freine l’avion et entraîne la rotation",
+        "Elle tire l’avion et freine la rotation"
+      ],
+      "options_en": [
+        "It slows the aeroplane and opposes the rotation",
+        "It pulls the aeroplane and drives the rotation",
+        "It slows the aeroplane and drives the rotation",
+        "It pulls the aeroplane and opposes the rotation"
+      ],
+      "correct_answer": "Elle freine l’avion et entraîne la rotation",
+      "explanation": "En moulinet, l’angle d’avance dépasse le calage : α est négatif. La force aérodynamique est dirigée vers l’arrière, donc elle freine l’avion, et une partie pousse la pale dans son sens de rotation : l’air fait tourner le moteur. Freiner l’avion et la rotation décrit l’inversion de poussée, où le moteur travaille. Tirer l’avion et freiner la rotation décrit le vol normal.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "When windmilling, the advance angle exceeds the blade angle: α is negative. The aerodynamic force points rearwards, so it slows the aeroplane, and part of it pushes the blade in its direction of rotation: the air turns the engine. Slowing both the aeroplane and the rotation describes reverse thrust, where the engine does the work. Pulling the aeroplane and opposing the rotation describes normal flight.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C04",
+      "concept_title": "Normal, moulinet, drapeau, inversion",
+      "level": 2,
+      "question": "On considère ces affirmations sur une hélice à calage variable : 1. en drapeau, le calage est proche de 0° ; 2. en inversion, le moteur fournit de la puissance à l’hélice ; 3. en moulinet, l’angle d’attaque des pales est positif ; 4. en inversion, le calage est négatif. Lesquelles sont exactes ?",
+      "question_en": "Consider these statements about a variable-pitch propeller: 1. when feathered, the blade angle is close to 0°; 2. in reverse, the engine supplies power to the propeller; 3. when windmilling, the blade angle of attack is positive; 4. in reverse, the blade angle is negative. Which are correct?",
+      "options": [
+        "3 et 4",
+        "2 et 4",
+        "1 et 3",
+        "1 et 2"
+      ],
+      "options_en": [
+        "3 and 4",
+        "2 and 4",
+        "1 and 3",
+        "1 and 2"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "En inversion, le calage passe sous zéro et le moteur accélère l’hélice, qui pousse l’air vers l’avant : 2 et 4 sont exactes. En drapeau, la corde est presque dans le lit du vent, donc le calage est proche de 90° ; un calage de 0° offrirait au vent toute la face des pales. En moulinet, l’angle d’avance dépasse le calage : l’angle d’attaque est négatif.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "In reverse, the blade angle goes below zero and the engine speeds up the propeller, which pushes air forwards: 2 and 4 are correct. When feathered, the chord line is almost aligned with the airflow, so the blade angle is close to 90°; a blade angle of 0° would present the whole face of the blades to the airflow. When windmilling, the advance angle exceeds the blade angle: the angle of attack is negative.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.04.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C05",
+      "concept_title": "Rendement et givre",
+      "level": 2,
+      "question": "Un avion a besoin d’une traction de 2 600 N à une vitesse propre de 140 kt (1 kt = 0,514 m/s). Le rendement de l’hélice est de 80 %. Quelle puissance le moteur doit-il fournir sur l’arbre ?",
+      "question_en": "An aeroplane needs a thrust of 2,600 N at a true airspeed of 140 kt (1 kt = 0.514 m/s). The propeller efficiency is 80 %. What shaft power must the engine supply?",
+      "options": [
+        "234 kW",
+        "150 kW",
+        "187 kW",
+        "126 kW"
+      ],
+      "options_en": [
+        "234 kW",
+        "150 kW",
+        "187 kW",
+        "126 kW"
+      ],
+      "correct_answer": "234 kW",
+      "explanation": "Le rendement est la puissance de propulsion divisée par la puissance sur l’arbre. Puissance de propulsion : 2 600 × 140 × 0,514 = 187 kW. Puissance sur l’arbre : 187 ÷ 0,80 = 234 kW. S’arrêter à 187 kW oublie les pertes de l’hélice ; multiplier par 0,80 au lieu de diviser donne 150 kW ; lire 140 kt comme des km/h donne 126 kW.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Efficiency is propulsive power divided by shaft power. Propulsive power: 2,600 × 140 × 0.514 = 187 kW. Shaft power: 187 ÷ 0.80 = 234 kW. Stopping at 187 kW forgets the propeller losses; multiplying by 0.80 instead of dividing gives 150 kW; reading 140 kt as km/h gives 126 kW.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "2600*140*0.514/0.8/1000",
+        "value": 234,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_120_C05",
+      "concept_title": "Rendement et givre",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne le rendement de trois hélices selon la vitesse propre. À quelles hélices correspondent les courbes P et R ?\n\n![Annexe : rendement de trois hélices en fonction de la vitesse propre, courbes P, Q et R](/illustrations/quiz-pro-081-120-f1.svg)",
+      "question_en": "Refer to the appendix, which gives the efficiency of three propellers against true airspeed. Which propellers do curves P and R represent?\n\n![Appendix: efficiency of three propellers against true airspeed, curves P, Q and R](/illustrations/en/quiz-pro-081-120-f1.svg)",
+      "options": [
+        "P : calage fixe, petit pas ; R : calage fixe, grand pas",
+        "P : vitesse constante ; R : calage fixe, petit pas",
+        "P : calage fixe, grand pas ; R : calage fixe, petit pas",
+        "P : calage fixe, grand pas ; R : vitesse constante"
+      ],
+      "options_en": [
+        "P: fixed pitch, fine; R: fixed pitch, coarse",
+        "P: constant speed; R: fixed pitch, fine",
+        "P: fixed pitch, coarse; R: fixed pitch, fine",
+        "P: fixed pitch, coarse; R: constant speed"
+      ],
+      "correct_answer": "P : calage fixe, grand pas ; R : calage fixe, petit pas",
+      "explanation": "Une hélice à calage fixe n’a un bon rendement qu’autour d’une vitesse : ce sont les courbes P et R, qui ont un sommet étroit. Plus le calage est grand, plus ce sommet est à grande vitesse : P est au grand pas, R au petit pas. La courbe Q, presque plate de 100 à 200 kt, est celle de l’hélice à vitesse constante, dont le calage suit la vitesse.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "A fixed-pitch propeller is efficient only around one speed: these are curves P and R, which have a narrow peak. The larger the blade angle, the higher the speed of this peak: P is coarse, R is fine. Curve Q, almost flat from 100 to 200 kt, is that of the constant-speed propeller, whose blade angle follows the speed.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C05",
+      "concept_title": "Rendement et givre",
+      "level": 2,
+      "question": "Une hélice à calage fixe a été choisie au très grand pas. Au lâcher des freins, plein gaz, elle tire peu et le moteur n’atteint pas son régime. Pourquoi ?",
+      "question_en": "A fixed-pitch propeller with a very coarse pitch has been chosen. At brake release, at full throttle, it pulls weakly and the engine does not reach its rpm. Why?",
+      "options": [
+        "Le vent relatif des pales est nul : elles ne créent aucune portance",
+        "L’angle d’attaque des pales est négatif : elles poussent vers l’arrière",
+        "L’extrémité des pales est supersonique : leur rendement s’effondre",
+        "L’angle d’attaque des pales est excessif : forte traînée, faible portance"
+      ],
+      "options_en": [
+        "The relative airflow of the blades is zero: they create no lift",
+        "The blade angle of attack is negative: they push rearwards",
+        "The blade tips are supersonic: their efficiency collapses",
+        "The blade angle of attack is excessive: high drag, poor lift"
+      ],
+      "correct_answer": "L’angle d’attaque des pales est excessif : forte traînée, faible portance",
+      "explanation": "À l’arrêt, l’angle d’avance est nul : α est égal au calage. Avec un très grand pas, il dépasse l’angle critique ; la pale décroche, sa traînée monte et sa portance baisse. Le couple résistant élevé empêche le moteur de prendre ses tours. Le vent relatif n’est pas nul, car la rotation suffit à le créer. Un α négatif apparaît à grande vitesse, et une extrémité supersonique demanderait un régime élevé.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "When stationary, the advance angle is zero: α equals the blade angle. With a very coarse pitch it exceeds the critical angle; the blade stalls, its drag rises and its lift falls. The high resisting torque prevents the engine from reaching its rpm. The relative airflow is not zero, since rotation is enough to create it. A negative α appears at high speed, and a supersonic tip would require a high rpm.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.05.03",
+        "081.07.01.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.05.03, 081.07.01.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_120_C05",
+      "concept_title": "Rendement et givre",
+      "level": 2,
+      "question": "En croisière dans un nuage givrant, une couche de glace régulière se forme sur toutes les pales d’une hélice à vitesse constante. Le pilote garde l’altitude et la puissance. Que remarque-t-il en premier ?",
+      "question_en": "Cruising in icing cloud, an even layer of ice forms on all the blades of a constant-speed propeller. The pilot keeps altitude and power. What is noticed first?",
+      "options": [
+        "L’IAS baisse, avec un régime inchangé",
+        "De fortes vibrations, avec une IAS inchangée",
+        "Le régime baisse, avec une IAS inchangée",
+        "Le régime dépasse sa limite et l’IAS augmente"
+      ],
+      "options_en": [
+        "The IAS falls, with unchanged rpm",
+        "Strong vibration, with unchanged IAS",
+        "The rpm falls, with unchanged IAS",
+        "The rpm exceeds its limit and the IAS rises"
+      ],
+      "correct_answer": "L’IAS baisse, avec un régime inchangé",
+      "explanation": "La glace déforme le profil des pales : leur portance baisse et leur traînée augmente. À puissance égale, la traction et le rendement diminuent, donc l’IAS aussi. Le régulateur adapte le calage et garde le régime : les instruments du moteur ne disent rien. Les fortes vibrations viennent plus tard, quand la glace se détache d’une pale avant les autres ; ici, la couche est régulière.\n\n![Section de pale avec son plan de rotation, sa corde, le vent relatif et les trois angles.](/illustrations/pro-081-120.svg)",
+      "explanation_en": "Ice deforms the blade sections: their lift falls and their drag rises. For the same power, thrust and efficiency decrease, and so does IAS. The governor adapts the blade angle and holds the rpm: the engine instruments show nothing. Strong vibration comes later, when ice breaks off one blade before the others; here, the layer is even.\n\n![Blade section with its plane of rotation, chord line, relative airflow and the three angles.](/illustrations/en/pro-081-120.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.07.01.06.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.07.01.06.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-120-f1.svg",
+      "alt": "Annexe : rendement de trois hélices en fonction de la vitesse propre, courbes P, Q et R",
+      "alt_en": "Appendix: efficiency of three propellers against true airspeed, curves P, Q and R",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse propre (kt)",
+          "label_en": "True airspeed (kt)",
+          "min": 0,
+          "max": 240,
+          "step": 20
+        },
+        "y": {
+          "label": "Rendement (%)",
+          "label_en": "Efficiency (%)",
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "Courbe P",
+            "label_en": "Curve P",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                9.5,
+                5.4
+              ],
+              [
+                19.0,
+                10.8
+              ],
+              [
+                28.5,
+                16.2
+              ],
+              [
+                38.0,
+                21.5
+              ],
+              [
+                47.5,
+                26.7
+              ],
+              [
+                57.0,
+                32.0
+              ],
+              [
+                66.5,
+                37.1
+              ],
+              [
+                76.0,
+                42.2
+              ],
+              [
+                85.5,
+                47.2
+              ],
+              [
+                95.0,
+                52.2
+              ],
+              [
+                104.5,
+                57.0
+              ],
+              [
+                114.0,
+                61.6
+              ],
+              [
+                123.5,
+                66.1
+              ],
+              [
+                133.0,
+                70.4
+              ],
+              [
+                142.5,
+                74.4
+              ],
+              [
+                152.0,
+                78.0
+              ],
+              [
+                161.5,
+                81.1
+              ],
+              [
+                171.0,
+                83.5
+              ],
+              [
+                180.5,
+                84.9
+              ],
+              [
+                190.0,
+                84.6
+              ],
+              [
+                199.5,
+                81.6
+              ],
+              [
+                209.0,
+                73.6
+              ],
+              [
+                218.5,
+                54.2
+              ],
+              [
+                228.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "Courbe Q",
+            "label_en": "Curve Q",
+            "pts": [
+              [
+                0,
+                0.0
+              ],
+              [
+                10,
+                21.3
+              ],
+              [
+                20,
+                37.5
+              ],
+              [
+                30,
+                49.8
+              ],
+              [
+                40,
+                59.0
+              ],
+              [
+                50,
+                66.1
+              ],
+              [
+                60,
+                71.4
+              ],
+              [
+                70,
+                75.4
+              ],
+              [
+                80,
+                78.5
+              ],
+              [
+                90,
+                80.8
+              ],
+              [
+                100,
+                82.5
+              ],
+              [
+                110,
+                83.9
+              ],
+              [
+                120,
+                84.9
+              ],
+              [
+                130,
+                85.6
+              ],
+              [
+                140,
+                86.2
+              ],
+              [
+                150,
+                86.6
+              ],
+              [
+                160,
+                87.0
+              ],
+              [
+                170,
+                87.2
+              ],
+              [
+                180,
+                87.4
+              ],
+              [
+                190,
+                87.6
+              ],
+              [
+                200,
+                87.5
+              ],
+              [
+                210,
+                86.9
+              ],
+              [
+                220,
+                86.0
+              ],
+              [
+                230,
+                84.7
+              ],
+              [
+                240,
+                82.9
+              ]
+            ]
+          },
+          {
+            "label": "Courbe R",
+            "label_en": "Curve R",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.3,
+                5.1
+              ],
+              [
+                10.7,
+                10.2
+              ],
+              [
+                16.0,
+                15.2
+              ],
+              [
+                21.3,
+                20.2
+              ],
+              [
+                26.7,
+                25.2
+              ],
+              [
+                32.0,
+                30.1
+              ],
+              [
+                37.3,
+                34.9
+              ],
+              [
+                42.7,
+                39.7
+              ],
+              [
+                48.0,
+                44.5
+              ],
+              [
+                53.3,
+                49.1
+              ],
+              [
+                58.7,
+                53.6
+              ],
+              [
+                64.0,
+                58.0
+              ],
+              [
+                69.3,
+                62.2
+              ],
+              [
+                74.7,
+                66.3
+              ],
+              [
+                80.0,
+                70.0
+              ],
+              [
+                85.3,
+                73.4
+              ],
+              [
+                90.7,
+                76.3
+              ],
+              [
+                96.0,
+                78.6
+              ],
+              [
+                101.3,
+                79.9
+              ],
+              [
+                106.7,
+                79.6
+              ],
+              [
+                112.0,
+                76.8
+              ],
+              [
+                117.3,
+                69.3
+              ],
+              [
+                122.7,
+                51.0
+              ],
+              [
+                128.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "note": "Même moteur, même régime pour les trois hélices",
+        "note_en": "Same engine, same rpm for the three propellers"
+      }
+    },
+    {
+      "src": "/illustrations/pro-081-120-f2.svg",
+      "alt": "Angle d’attaque de la pale selon la vitesse propre, pour une hélice à calage fixe et une hélice à vitesse constante",
+      "alt_en": "Blade angle of attack against true airspeed, for a fixed-pitch and a constant-speed propeller",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse propre (kt)",
+          "label_en": "True airspeed (kt)",
+          "min": 0,
+          "max": 180,
+          "step": 20
+        },
+        "y": {
+          "label": "α de la pale (degrés)",
+          "label_en": "Blade α (degrees)",
+          "min": -4,
+          "max": 24,
+          "step": 4
+        },
+        "curves": [
+          {
+            "label": "Calage fixe",
+            "label_en": "Fixed pitch",
+            "pts": [
+              [
+                0,
+                22.0
+              ],
+              [
+                10,
+                20.44
+              ],
+              [
+                20,
+                18.88
+              ],
+              [
+                30,
+                17.32
+              ],
+              [
+                40,
+                15.78
+              ],
+              [
+                50,
+                14.24
+              ],
+              [
+                60,
+                12.71
+              ],
+              [
+                70,
+                11.19
+              ],
+              [
+                80,
+                9.69
+              ],
+              [
+                90,
+                8.21
+              ],
+              [
+                100,
+                6.75
+              ],
+              [
+                110,
+                5.3
+              ],
+              [
+                120,
+                3.88
+              ],
+              [
+                130,
+                2.48
+              ],
+              [
+                140,
+                1.11
+              ],
+              [
+                150,
+                -0.25
+              ],
+              [
+                160,
+                -1.57
+              ],
+              [
+                170,
+                -2.87
+              ],
+              [
+                180,
+                -4.14
+              ]
+            ]
+          },
+          {
+            "label": "Vitesse constante",
+            "label_en": "Constant speed",
+            "pts": [
+              [
+                0,
+                8.5
+              ],
+              [
+                10,
+                6.67
+              ],
+              [
+                20,
+                5.51
+              ],
+              [
+                30,
+                4.78
+              ],
+              [
+                40,
+                4.31
+              ],
+              [
+                50,
+                4.02
+              ],
+              [
+                60,
+                3.83
+              ],
+              [
+                70,
+                3.71
+              ],
+              [
+                80,
+                3.63
+              ],
+              [
+                90,
+                3.58
+              ],
+              [
+                100,
+                3.55
+              ],
+              [
+                110,
+                3.53
+              ],
+              [
+                120,
+                3.52
+              ],
+              [
+                130,
+                3.51
+              ],
+              [
+                140,
+                3.51
+              ],
+              [
+                150,
+                3.51
+              ],
+              [
+                160,
+                3.5
+              ],
+              [
+                170,
+                3.5
+              ],
+              [
+                180,
+                3.5
+              ]
+            ]
+          }
+        ],
+        "note": "Section de référence, 2 400 tr/min ; calage fixe de 22°",
+        "note_en": "Reference section, 2,400 rpm; fixed blade angle of 22°"
+      }
+    }
+  ]
+}

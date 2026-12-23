@@ -3,597 +3,691 @@
     "module_id": "PPL_POF_003",
     "program": "PPL",
     "subject": "principles_of_flight",
-    "chapter_title": "Stabilité, finesse et effet de sol",
-    "chapter_title_en": "Stability, glide ratio and ground effect",
-    "learning_objective": "Expliquer et appliquer : stabilité statique et dynamique, centrage et contrôle longitudinal, traînée et finesse, effet de sol et dispositifs hypersustentateurs.",
-    "learning_objective_en": "Explain and apply: static and dynamic stability, centre of gravity and longitudinal control, drag and glide ratio, ground effect and high-lift devices.",
+    "chapter_title": "Stabilité longitudinale, finesse et effet de sol",
+    "chapter_title_en": "Longitudinal stability, glide ratio and ground effect",
+    "learning_objective": "Relier le centrage à la stabilité, à l’effort au manche et à la vitesse de décrochage, calculer une distance de plané et anticiper l’effet de sol au décollage et à l’atterrissage.",
+    "learning_objective_en": "Relate centre-of-gravity position to stability, stick force and stall speed, work out a glide distance and anticipate ground effect on take-off and landing.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 25,
     "prerequisites": [],
     "tags": [
       "PPL",
       "principles_of_flight"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-18",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "Référence du chapitre",
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 10 : masse et centrage",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-pof-003.svg",
-      "alt": "Stabilité, finesse et effet de sol"
+      "alt": "Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.",
+      "alt_en": "Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.",
+      "title": "Centre de gravité devant le foyer : l’avion revient",
+      "title_en": "Centre of gravity ahead of the neutral point: the aircraft returns",
+      "subtitle": "Une rafale augmente l’incidence ; la portance supplémentaire s’applique au foyer.",
+      "subtitle_en": "A gust increases the angle of attack; the extra lift acts at the neutral point."
     },
     "exam_subject": "principles_of_flight",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 6
   },
   "concepts": [
     {
       "concept_id": "PPL_POF_003_C01",
-      "title": "Stabilité statique et dynamique",
-      "title_en": "Static and dynamic stability",
-      "content": "![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)\n\nAprès une perturbation et sans action du pilote, la stabilité statique décrit la tendance initiale : retour vers l’équilibre (positive), maintien du nouvel état (neutre), éloignement (négative). La stabilité dynamique décrit l’évolution au cours du temps : des oscillations qui diminuent sont amorties ; qui augmentent sont divergentes. Un retour initial vers l’équilibre ne garantit donc pas des oscillations amorties. Stabilité, manœuvrabilité et contrôle sont des notions distinctes.",
-      "content_en": "![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)\n\nAfter a disturbance with no pilot input, static stability describes the initial tendency: towards equilibrium (positive), remaining in the new state (neutral), or away (negative). Dynamic stability describes the time history: shrinking oscillations are damped; growing oscillations diverge. An initial return towards equilibrium therefore does not guarantee damping. Stability, manoeuvrability and control are different concepts.",
+      "title": "Stabilité statique et stabilité dynamique",
+      "title_en": "Static stability and dynamic stability",
+      "content": "![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)\n\nUn avion stable revient de lui-même à la vitesse pour laquelle il est compensé. C’est ce qui permet de régler une fréquence ou de lire une carte sans perdre l’assiette.\n\n### Point de départ : l’équilibre\nEn vol stabilisé, la somme des forces est nulle et la somme des moments autour du centre de gravité est nulle. Une rafale rompt cet équilibre. La stabilité décrit ce que fait l’avion **ensuite, sans action du pilote**.\n\n### Stabilité statique : la première réaction\n- **Positive** : l’avion tend à revenir vers l’équilibre.\n- **Neutre** : il garde sa nouvelle position.\n- **Négative** : il s’éloigne de plus en plus de l’équilibre.\n\n### Stabilité dynamique : la suite du mouvement\nL’avion revient, dépasse l’équilibre, repart dans l’autre sens : il oscille.\n- **Positive** : oscillations **amorties**, l’amplitude diminue.\n- **Neutre** : oscillations **entretenues**, l’amplitude reste constante.\n- **Négative** : oscillations **divergentes**, l’amplitude augmente.\n\nLa stabilité statique positive est nécessaire, mais ne suffit pas : un avion peut repartir dans le bon sens, puis osciller de plus en plus fort.\n\n### Deux oscillations longitudinales\n- La **phugoïde** a une longue période, environ 20 secondes ou davantage. L’avion échange de l’altitude contre de la vitesse, à incidence presque constante. Elle s’amortit peu, mais se corrige facilement.\n- L’**oscillation d’incidence** a une courte période, de l’ordre de 1 à 3 secondes. L’incidence varie, la vitesse et l’altitude presque pas. Elle est normalement très amortie ; la combattre au manche avec un temps de retard peut l’amplifier.\n\n### Ce que le pilote sent dans le manche\nAvion compensé à 100 kt. Pour tenir 85 kt sans toucher au compensateur, il faut **tirer en permanence** ; pour tenir 115 kt, pousser en permanence. Si l’effort cesse, l’avion revient vers 100 kt. Un avion qui resterait à 85 kt, manche libre, aurait une stabilité neutre.\n\n**À retenir**\n- Statique : première tendance. Dynamique : évolution des oscillations.\n- Une stabilité statique positive ne garantit pas des oscillations amorties.\n- Phugoïde : longue, vitesse et altitude. Oscillation d’incidence : courte, incidence.\n- Avion stable : l’effort au manche dure tant que la vitesse diffère de la vitesse compensée.",
+      "content_en": "![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)\n\nA stable aeroplane returns by itself to the speed for which it is trimmed. This is what lets the pilot set a frequency or read a chart without losing the attitude.\n\n### Starting point: equilibrium\nIn steady flight, the forces add up to zero and the moments about the centre of gravity add up to zero. A gust upsets this equilibrium. Stability describes what the aeroplane does **next, with no pilot input**.\n\n### Static stability: the first reaction\n- **Positive**: the aeroplane tends to return towards equilibrium.\n- **Neutral**: it keeps its new position.\n- **Negative**: it moves further and further away from equilibrium.\n\n### Dynamic stability: how the motion develops\nThe aeroplane returns, overshoots equilibrium and swings back the other way: it oscillates.\n- **Positive**: **damped** oscillations, the amplitude decreases.\n- **Neutral**: **sustained** oscillations, the amplitude stays constant.\n- **Negative**: **divergent** oscillations, the amplitude increases.\n\nPositive static stability is necessary but not sufficient: an aeroplane may start back in the right direction, then oscillate more and more strongly.\n\n### Two longitudinal oscillations\n- The **phugoid** has a long period, about 20 seconds or more. The aeroplane trades height for speed at almost constant angle of attack. It is lightly damped but easy to correct.\n- The **short-period oscillation** has a period of roughly 1 to 3 seconds. The angle of attack varies while speed and altitude hardly change. It is normally heavily damped; fighting it on the stick with a time lag may amplify it.\n\n### What the pilot feels on the stick\nAeroplane trimmed at 100 kt. To hold 85 kt without touching the trim, the pilot must **pull continuously**; to hold 115 kt, push continuously. If the force is released, the aeroplane returns towards 100 kt. An aeroplane that stayed at 85 kt hands off would have neutral stability.\n\n**Key points**\n- Static: first tendency. Dynamic: how the oscillations evolve.\n- Positive static stability does not guarantee damped oscillations.\n- Phugoid: long, speed and altitude. Short-period oscillation: short, angle of attack.\n- Stable aeroplane: the stick force lasts as long as the speed differs from the trimmed speed.",
       "difficulty": "intermediate",
       "tags": [
+        "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Stabilité statique et dynamique"
+      "syllabus_items": [
+        "POF.14"
+      ],
+      "learning_objective": "Stabilité statique et stabilité dynamique",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité"
     },
     {
       "concept_id": "PPL_POF_003_C02",
-      "title": "Centrage et contrôle longitudinal",
-      "title_en": "Centre of gravity and longitudinal control",
-      "content": "Sur un avion conventionnel, déplacer le centre de gravité vers l’arrière réduit généralement la marge de stabilité longitudinale. Au-delà de la limite arrière, la récupération du décrochage peut devenir difficile ou impossible. Un centrage avant peut demander davantage d’effort ou d’autorité à la profondeur et rendre l’arrondi difficile. Les deux limites comptent : rester sous la masse maximale ne prouve pas un centrage acceptable. Utiliser l’enveloppe du manuel.",
-      "content_en": "On a conventional aeroplane, moving the centre of gravity aft generally reduces longitudinal stability margin. Beyond the aft limit, stall recovery may become difficult or impossible. A forward CG may require more elevator force or authority and make the flare difficult. Both limits matter: being below maximum mass does not prove acceptable balance. Use the manual’s envelope.",
+      "title": "Centre de gravité, foyer et empennage",
+      "title_en": "Centre of gravity, neutral point and tailplane",
+      "content": "Le centrage se sent dans le manche : il fixe l’effort, la vitesse de décrochage et la possibilité de sortir d’un décrochage.\n\n### Pourquoi l’avion revient\nQuand l’incidence augmente, la portance supplémentaire de l’avion complet s’applique en un point fixe, le **foyer**. Le **centre de gravité** (CG) doit se trouver **en avant** du foyer. La portance supplémentaire agit alors derrière le CG, abaisse le nez et réduit l’incidence : l’avion est stable. CG au foyer, la stabilité est neutre. CG derrière le foyer, la portance supplémentaire cabre l’avion encore plus. La distance entre CG et foyer est la **marge statique**.\n\n### Le rôle de l’empennage\nLe CG est en général en avant du point où s’applique la portance de l’aile : poids et portance, opposés mais décalés, forment un **couple**, c’est-à-dire un effet de rotation, ici à piquer. L’empennage horizontal l’équilibre en poussant **vers le bas** : c’est la **déportance**. L’aile doit donc porter le poids **plus** la déportance. Un plan canard, placé à l’avant, équilibre au contraire l’avion en portant vers le haut ; un lest déplace directement le CG.\n\nLa traction et la traînée forment un second couple. Le constructeur cherche souvent à le rendre cabreur, en plaçant la ligne de traction sous celle de la traînée. Si le moteur s’arrête, ce couple disparaît et le nez baisse de lui-même, ce qui aide à garder la vitesse. Sur la plupart des avions légers, mettre de la puissance fait cabrer et la réduire fait piquer. La cause principale est l’air que l’aile et l’hélice rabattent sur l’empennage : plus de puissance augmente la déportance.\n\n### Ce que change le centrage\n\n| À masse égale | CG vers l’avant | CG vers l’arrière |\n|---|---|---|\n| Stabilité longitudinale | augmente | diminue |\n| Effort pour cabrer | augmente | diminue |\n| Déportance | augmente | diminue |\n| Vitesse de décrochage | augmente | diminue |\n| Traînée | augmente | diminue |\n\nExemple : un avion a une masse de 1 000 kg. Si la déportance équivaut à 50 kg, puis à 100 kg, l’aile porte 1 050 kg, puis 1 100 kg. La vitesse de décrochage est multipliée par √(1 100/1 050), soit environ 2 % de plus. L’incidence critique et le Cz max de l’aile, eux, ne changent pas.\n\n### Dépasser une limite\n- **Limite avant** : efforts élevés ; la profondeur peut manquer d’autorité pour la rotation ou l’arrondi.\n- **Limite arrière** : manche léger, réactions trop vives, **sortie de décrochage ou de vrille difficile, voire impossible**.\n\nPiège : respecter la masse maximale ne prouve rien sur le centrage. Les deux se vérifient séparément.\n\n**À retenir**\n- CG en avant du foyer : avion stable. Plus il est en avant, plus l’avion est stable et lourd au manche.\n- Centrage avant : décrochage à une vitesse plus élevée.\n- Centrage arrière : manche léger, stabilité faible, sortie de décrochage compromise.",
+      "content_en": "Centre-of-gravity position is felt on the stick: it sets the stick force, the stall speed and whether a stall can be recovered.\n\n### Why the aeroplane returns\nWhen the angle of attack increases, the extra lift of the whole aeroplane acts at a fixed point, the **neutral point**. The **centre of gravity** (CG) must lie **ahead** of the neutral point. The extra lift then acts behind the CG, lowers the nose and reduces the angle of attack: the aeroplane is stable. With the CG at the neutral point, stability is neutral. With the CG behind it, the extra lift pitches the aeroplane up even more. The distance between the CG and the neutral point is the **static margin**.\n\n### The role of the tailplane\nThe CG is usually ahead of the point where wing lift acts: weight and lift, opposite but offset, form a **couple**, that is, a turning effect, here nose-down. The horizontal tailplane balances it by pushing **downwards**: this is the **tail downforce**. The wing must therefore carry the weight **plus** the tail downforce. A canard surface, placed at the front, balances the aeroplane by lifting upwards instead; ballast moves the CG directly.\n\nThrust and drag form a second couple. The designer often tries to make it nose-up, by placing the line of thrust below that of drag. If the engine stops, this couple disappears and the nose drops by itself, which helps to keep the speed. On most light aeroplanes, adding power pitches the nose up and reducing it pitches the nose down. The main cause is the air that the wing and the propeller deflect onto the tailplane: more power increases the tail downforce.\n\n### What CG position changes\n\n| At equal mass | CG moves forward | CG moves aft |\n|---|---|---|\n| Longitudinal stability | increases | decreases |\n| Force needed to pitch up | increases | decreases |\n| Tail downforce | increases | decreases |\n| Stall speed | increases | decreases |\n| Drag | increases | decreases |\n\nExample: an aeroplane has a mass of 1,000 kg. If the tail downforce is equivalent to 50 kg, then to 100 kg, the wing carries 1,050 kg, then 1,100 kg. The stall speed is multiplied by √(1,100/1,050), about 2% more. The critical angle of attack and the maximum CL of the wing do not change.\n\n### Exceeding a limit\n- **Forward limit**: high stick forces; the elevator may lack authority for rotation or for the flare.\n- **Aft limit**: light stick, over-sensitive response, **stall or spin recovery difficult or even impossible**.\n\nTrap: staying below maximum mass proves nothing about the CG. The two are checked separately.\n\n**Key points**\n- CG ahead of the neutral point: stable aeroplane. The further forward it is, the more stable and the heavier on the stick.\n- Forward CG: the stall occurs at a higher speed.\n- Aft CG: light stick, weak stability, stall recovery compromised.",
       "difficulty": "intermediate",
       "tags": [
+        "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Centrage et contrôle longitudinal"
+      "syllabus_items": [
+        "POF.14"
+      ],
+      "learning_objective": "Centre de gravité, foyer et empennage",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "title": "Traînée et finesse",
-      "title_en": "Drag and glide ratio",
-      "content": "À masse et configuration données en palier, la traînée induite domine aux faibles vitesses et diminue lorsque la vitesse augmente ; la traînée parasite augmente avec la vitesse. Leur somme présente un minimum. La finesse est le rapport portance/traînée ; en plané stabilisé sans vent elle est aussi le rapport distance horizontale/hauteur perdue. Une finesse de 10 permet théoriquement 10 km pour 1 km de hauteur, sans marge. Le vent de face diminue la distance sol accessible pour une même trajectoire dans l’air ; utiliser les vitesses et corrections du manuel.",
-      "content_en": "For a given mass and configuration in level flight, induced drag dominates at low speeds and decreases as speed increases; parasite drag increases with speed. Total drag has a minimum. Glide ratio is lift divided by drag; in a steady still-air glide it is also horizontal distance divided by height lost. A ratio of 10 theoretically gives 10 km from 1 km of height, without margin. A headwind reduces ground range for the same flight path through the air; use the manual’s speeds and corrections.",
+      "title": "Traînée, finesse et distance de plané",
+      "title_en": "Drag, glide ratio and glide distance",
+      "content": "Après une panne moteur, la finesse dit jusqu’où l’avion peut aller. La courbe de traînée dit à quelle vitesse voler.\n\n### La traînée selon la vitesse\nEn palier, à masse et configuration constantes :\n- la **traînée induite**, liée à la portance, diminue comme 1/V² ;\n- la **traînée parasite** (forme, frottement, interférence) augmente comme V².\n\nLeur somme, la traînée totale, est **minimale à la vitesse où les deux sont égales**. Exemple : à cette vitesse, 300 N + 300 N = 600 N. Au double de la vitesse, l’induite est divisée par 4 (75 N) et la parasite multipliée par 4 (1 200 N), soit 1 275 N.\n\n### La finesse\nLa **finesse** est le rapport portance/traînée, Rz/Rx = Cz/Cx. Elle est maximale quand la traînée totale est minimale. En plané stabilisé **sans vent**, elle est aussi le rapport distance parcourue/hauteur perdue.\n\nExemple : finesse 10, hauteur 3 000 ft. Distance = 30 000 ft. Un mille marin (NM) vaut 1 852 m, soit 6 076 ft : 30 000/6 076 ≈ 5 NM, environ 9 km.\n\n### Ce qui change la distance\n- **Vitesse** : plus vite **ou plus lentement** que la vitesse de finesse maximale, la traînée totale augmente et la distance diminue. Cabrer pour « allonger » le plané le raccourcit. À la vitesse de puissance nécessaire minimale, plus lente, le taux de chute est le plus faible, mais la distance est plus courte.\n- **Masse** : la finesse maximale dépend de la forme de l’avion, pas de sa masse. L’avion lourd plane aussi loin, mais plus vite, et touche le sol plus tôt. Sa vitesse de finesse maximale augmente comme √masse : 70 kt à 900 kg, environ 77 kt à 1 100 kg.\n- **Vent** : à même vitesse, ni la distance dans l’air, ni le taux de chute, ni la durée du plané ne changent. La distance sol diminue avec un vent de face, augmente avec un vent arrière.\n- **Configuration** : volets, train sorti et hélice en moulinet augmentent la traînée et réduisent la finesse. La traînée parasite, plus forte, égale alors l’induite à une vitesse plus faible : la vitesse de finesse maximale diminue.\n\n**À retenir**\n- Finesse maximale : traînée totale minimale, induite et parasite égales.\n- Sans vent : distance = hauteur × finesse.\n- La masse change la vitesse et la durée du plané, pas la distance.",
+      "content_en": "After an engine failure, the glide ratio tells how far the aeroplane can go. The drag curve tells which speed to fly.\n\n### Drag against speed\nIn level flight, at constant mass and configuration:\n- **induced drag**, linked to lift, decreases as 1/V²;\n- **parasite drag** (form, friction, interference) increases as V².\n\nTheir sum, total drag, is **lowest at the speed where the two are equal**. Example: at that speed, 300 N + 300 N = 600 N. At twice the speed, induced drag is divided by 4 (75 N) and parasite drag multiplied by 4 (1,200 N), giving 1,275 N.\n\n### Glide ratio\nThe **glide ratio** equals the lift/drag ratio, L/D = CL/CD. It is highest when total drag is lowest. In a steady glide **with no wind**, it is also the ratio of distance covered to height lost.\n\nExample: glide ratio 10, height 3,000 ft. Distance = 30,000 ft. One nautical mile (NM) is 1,852 m, or 6,076 ft: 30,000/6,076 ≈ 5 NM, about 9 km.\n\n### What changes the distance\n- **Speed**: faster **or slower** than best-glide speed, total drag increases and the distance decreases. Raising the nose to “stretch” the glide shortens it. At the speed for minimum power required, which is slower, the rate of descent is lowest, but the distance is shorter.\n- **Mass**: the best glide ratio depends on the shape of the aeroplane, not on its mass. The heavy aeroplane glides just as far, but faster, and reaches the ground sooner. Its best-glide speed increases as √mass: 70 kt at 900 kg, about 77 kt at 1,100 kg.\n- **Wind**: at the same airspeed, the distance through the air, the rate of descent and the duration of the glide do not change. The ground distance decreases with a headwind and increases with a tailwind.\n- **Configuration**: flaps, extended landing gear and a windmilling propeller increase drag and reduce the glide ratio. Parasite drag, now higher, equals induced drag at a lower speed: best-glide speed decreases.\n\n**Key points**\n- Best glide ratio: lowest total drag, induced and parasite drag equal.\n- No wind: distance = height × glide ratio.\n- Mass changes the speed and duration of the glide, not the distance.",
       "difficulty": "intermediate",
       "tags": [
+        "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Traînée et finesse"
+      "syllabus_items": [
+        "POF.07"
+      ],
+      "learning_objective": "Traînée, finesse et distance de plané",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse"
     },
     {
       "concept_id": "PPL_POF_003_C04",
-      "title": "Effet de sol et dispositifs hypersustentateurs",
-      "title_en": "Ground effect and high-lift devices",
-      "content": "Près du sol, la modification de l’écoulement autour de l’aile réduit la traînée induite pour une même portance. L’avion peut décoller dans l’effet de sol sans disposer d’une marge suffisante pour poursuivre la montée hors de cet effet. À l’atterrissage, un excès de vitesse peut prolonger le flottement. Les volets modifient la portance maximale, la traînée et souvent le moment de tangage ; leur position et leurs vitesses limites viennent du manuel, pas d’une règle universelle.",
-      "content_en": "Near the surface, altered wing airflow reduces induced drag for the same lift. An aircraft may lift off in ground effect without sufficient margin to continue climbing outside it. On landing, excess speed may prolong floating. Flaps change maximum lift, drag and often pitching moment; settings and speed limits come from the manual, not a universal rule.",
+      "title": "L’effet de sol",
+      "title_en": "Ground effect",
+      "content": "Très près du sol, l’avion vole mieux que quelques mètres plus haut. Le pilote qui l’ignore flotte à l’atterrissage ou retombe au décollage.\n\n### Le mécanisme\nEn altitude, les tourbillons marginaux rabattent l’air derrière l’aile : c’est la déflexion vers le bas. Elle incline la portance vers l’arrière et crée la traînée induite. À moins d’une **envergure** du sol environ, la surface gêne cette déflexion et les tourbillons : c’est l’**effet de sol**. À portance égale, l’incidence nécessaire et la traînée **induite** diminuent. Autrement dit, à incidence égale, l’aile porte davantage. La traînée parasite ne change pratiquement pas.\n\n| Hauteur de l’aile | Baisse de la traînée induite (environ) |\n|---|---|\n| 1 envergure | 1 % |\n| 1/4 d’envergure | 24 % |\n| 1/10 d’envergure | 48 % |\n\nUne aile basse, plus proche du sol, en profite davantage qu’une aile haute.\n\n### À l’atterrissage : le flottement\nLa traînée induite étant réduite, l’avion ralentit peu. Avec un excédent de vitesse, il **flotte** et consomme de la piste. Remède : tenir la vitesse d’approche du manuel de vol.\n\n### Au décollage : l’envol prématuré\nL’avion peut quitter le sol à une vitesse trop faible pour monter. En sortant de l’effet de sol, la déflexion et la traînée induite reprennent leur valeur normale : à vitesse égale, il faut **plus d’incidence et plus de traction** pour garder la même portance. Le nez tend aussi à se lever, car l’air, de nouveau rabattu, augmente la force de l’empennage vers le bas. En entrant dans l’effet de sol, à l’atterrissage, le nez tend au contraire à baisser. Un avion cabré trop tôt peut retomber sur la piste ou décrocher. Méthode : accélérer près du sol jusqu’à la vitesse de montée du manuel, puis monter.\n\n### Des instruments trompés\nPrès du sol, la prise statique capte le plus souvent une pression un peu supérieure à la pression ambiante. L’anémomètre mesure la pression totale moins la pression statique : il **sous-indique**. L’altimètre traduit une pression plus forte par une altitude plus **faible**. L’avion peut donc décoller à une vitesse indiquée inférieure à celle attendue.\n\n**À retenir**\n- Effet de sol : sous une envergure environ, déflexion et traînée induite réduites ; à incidence égale, portance plus forte.\n- Atterrissage : excédent de vitesse = flottement.\n- Sortie de l’effet de sol : traînée induite et incidence nécessaire augmentent.",
+      "content_en": "Very close to the ground, the aeroplane flies better than a few metres higher. A pilot who ignores this floats on landing or settles back on take-off.\n\n### The mechanism\nAt altitude, the wing-tip vortices push the air down behind the wing: this is the downwash. It tilts lift rearwards and creates induced drag. Within about one **wingspan** of the ground, the surface hinders this downwash and the vortices: this is **ground effect**. For the same lift, the required angle of attack and **induced** drag decrease. In other words, at the same angle of attack, the wing gives more lift. Parasite drag is practically unchanged.\n\n| Height of the wing | Reduction in induced drag (approx.) |\n|---|---|\n| 1 wingspan | 1% |\n| 1/4 of the wingspan | 24% |\n| 1/10 of the wingspan | 48% |\n\nA low wing, closer to the ground, benefits more than a high wing.\n\n### On landing: floating\nWith induced drag reduced, the aeroplane slows down very little. With excess speed it **floats** and uses up runway. Remedy: fly the approach speed given in the flight manual.\n\n### On take-off: premature lift-off\nThe aeroplane may leave the ground at a speed too low for it to climb. On leaving ground effect, downwash and induced drag return to their normal values: at the same speed, **more angle of attack and more thrust** are needed to keep the same lift. The nose also tends to rise, because the air, deflected down again, increases the downward force of the tailplane. On entering ground effect, when landing, the nose tends instead to drop. An aeroplane pitched up too early may settle back onto the runway or stall. Method: accelerate close to the ground up to the climb speed in the manual, then climb.\n\n### Misled instruments\nClose to the ground, the static port usually senses a pressure slightly higher than ambient. The airspeed indicator measures total pressure minus static pressure: it **under-reads**. The altimeter turns a higher pressure into a **lower** altitude. The aeroplane may therefore lift off at an indicated airspeed below the one expected.\n\n**Key points**\n- Ground effect: below about one wingspan, downwash and induced drag are reduced; at the same angle of attack, lift is greater.\n- Landing: excess speed = floating.\n- Leaving ground effect: induced drag and required angle of attack increase.",
       "difficulty": "intermediate",
       "tags": [
+        "principles_of_flight",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "learning_objective": "Effet de sol et dispositifs hypersustentateurs"
+      "syllabus_items": [
+        "POF.08"
+      ],
+      "learning_objective": "L’effet de sol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Effet de sol"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_POF_003_C01",
-      "concept_title": "Stabilité statique et dynamique",
+      "concept_title": "Stabilité statique et stabilité dynamique",
       "level": 2,
-      "question": "Après une rafale, l’avion tend initialement à revenir à son équilibre. Quelle propriété décrit-on ?",
-      "question_en": "After a gust, the aircraft initially tends towards equilibrium. Which property is this?",
+      "question": "Un avion compensé en palier est dérangé par une rafale. Manche libre, il revient d’abord vers son assiette d’équilibre, la dépasse, puis oscille avec une amplitude qui grandit à chaque cycle. Sa stabilité longitudinale est :",
+      "question_en": "An aeroplane trimmed in level flight is disturbed by a gust. Hands off, it first returns towards its equilibrium attitude, overshoots it, then oscillates with an amplitude that grows on every cycle. Its longitudinal stability is:",
       "options": [
-        "Stabilité statique positive",
-        "Stabilité statique négative",
-        "Absence de traînée",
-        "Centrage nécessairement arrière"
+        "statique négative et dynamique négative",
+        "statique positive et dynamique négative",
+        "statique négative et dynamique positive",
+        "statique positive et dynamique neutre"
       ],
       "options_en": [
-        "Positive static stability",
-        "Negative static stability",
-        "Absence of drag",
-        "Necessarily aft CG"
+        "statically negative and dynamically negative",
+        "statically positive and dynamically negative",
+        "statically negative and dynamically positive",
+        "statically positive and dynamically neutral"
       ],
-      "correct_answer": "Stabilité statique positive",
-      "explanation": "La tendance initiale définit la stabilité statique.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "The initial tendency defines static stability.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "statique positive et dynamique négative",
+      "explanation": "Le retour initial vers l’équilibre traduit une stabilité statique positive ; l’amplitude croissante traduit une stabilité dynamique négative, donc des oscillations divergentes. Inverser les deux termes revient à confondre la première tendance et la suite du mouvement. Une dynamique neutre garderait une amplitude constante, et une statique négative éloignerait l’avion de l’équilibre dès le départ.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "The initial return towards equilibrium shows positive static stability; the growing amplitude shows negative dynamic stability, that is, divergent oscillations. Swapping the two terms confuses the first tendency with the way the motion develops. Neutral dynamic stability would keep a constant amplitude, and negative static stability would move the aeroplane away from equilibrium from the start.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C01",
-      "concept_title": "Stabilité statique et dynamique",
-      "level": 2,
-      "question": "Des oscillations diminuent progressivement après une perturbation. Elles sont…",
-      "question_en": "Oscillations progressively decrease after a disturbance. They are…",
+      "concept_title": "Stabilité statique et stabilité dynamique",
+      "level": 1,
+      "question": "La phugoïde est une oscillation longitudinale qui se reconnaît à :",
+      "question_en": "The phugoid is a longitudinal oscillation recognised by:",
       "options": [
-        "Divergentes",
-        "De plus en plus énergétiques",
-        "Nécessairement dues à une panne moteur",
-        "Amorties"
+        "une courte période, avec variation d’incidence à vitesse et altitude presque constantes",
+        "une longue période, avec échange d’altitude et de vitesse à incidence presque constante",
+        "une courte période, avec échange d’altitude et de vitesse à incidence presque constante",
+        "une longue période, avec variation d’incidence à vitesse et altitude presque constantes"
       ],
       "options_en": [
-        "Divergent",
-        "Increasing in energy",
-        "Necessarily caused by engine failure",
-        "Damped"
+        "a short period, with the angle of attack varying at almost constant speed and altitude",
+        "a long period, trading altitude for speed at almost constant angle of attack",
+        "a short period, trading altitude for speed at almost constant angle of attack",
+        "a long period, with the angle of attack varying at almost constant speed and altitude"
       ],
-      "correct_answer": "Amorties",
-      "explanation": "Une amplitude décroissante caractérise l’amortissement.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Decreasing amplitude characterises damping.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "une longue période, avec échange d’altitude et de vitesse à incidence presque constante",
+      "explanation": "Dans une phugoïde, l’avion monte en perdant de la vitesse, puis descend en la reprenant, à incidence presque constante, sur environ 20 secondes ou davantage. L’oscillation de courte période où l’incidence varie sans que la vitesse change est l’oscillation d’incidence. Les deux autres descriptions mélangent les caractéristiques de ces deux mouvements.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "In a phugoid, the aeroplane climbs while losing speed, then descends while regaining it, at almost constant angle of attack, over about 20 seconds or more. The oscillation of short period in which the angle of attack varies without a change of speed is the short-period oscillation. The other two descriptions mix the features of these two motions.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C01",
-      "concept_title": "Stabilité statique et dynamique",
+      "concept_title": "Stabilité statique et stabilité dynamique",
       "level": 2,
-      "question": "Un retour initial est suivi d’oscillations croissantes. Quelle conclusion ?",
-      "question_en": "An initial return is followed by growing oscillations. What follows?",
+      "question": "Un avion longitudinalement stable est compensé pour 110 kt. Sans toucher au compensateur, le pilote veut voler durablement à 90 kt. Il doit :",
+      "question_en": "A longitudinally stable aeroplane is trimmed for 110 kt. Without touching the trim, the pilot wants to keep flying at 90 kt. The pilot must:",
       "options": [
-        "La stabilité statique décrit toute l’évolution",
-        "La masse est nécessairement nulle",
-        "Le retour initial ne garantit pas la stabilité dynamique",
-        "L’avion est dynamiquement amorti"
+        "tirer, puis relâcher l’effort une fois à 90 kt",
+        "pousser, puis relâcher l’effort une fois à 90 kt",
+        "maintenir un effort à tirer sur le manche",
+        "maintenir un effort à pousser sur le manche"
       ],
       "options_en": [
-        "Static stability describes the entire time history",
-        "Mass must be zero",
-        "Initial return does not guarantee dynamic stability",
-        "The aircraft is dynamically damped"
+        "pull, then release the force once at 90 kt",
+        "push, then release the force once at 90 kt",
+        "hold a continuous pull force on the stick",
+        "hold a continuous push force on the stick"
       ],
-      "correct_answer": "Le retour initial ne garantit pas la stabilité dynamique",
-      "explanation": "Il faut distinguer tendance initiale et évolution au cours du temps.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Distinguish initial tendency from the time history.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "maintenir un effort à tirer sur le manche",
+      "explanation": "Un avion stable tend à revenir à sa vitesse compensée, ici 110 kt. Voler plus lentement demande une incidence plus grande que celle de l’équilibre, donc un effort à tirer qui dure aussi longtemps que l’écart de vitesse. Relâcher à 90 kt laisserait le nez descendre et la vitesse remonter vers 110 kt : l’avion ne resterait à 90 kt que si sa stabilité était neutre. L’effort à pousser correspond à une vitesse supérieure à la vitesse compensée.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "A stable aeroplane tends to return to its trimmed speed, here 110 kt. Flying slower requires a larger angle of attack than at equilibrium, hence a pull force that lasts as long as the speed difference. Releasing at 90 kt would let the nose drop and the speed rise back towards 110 kt: the aeroplane would stay at 90 kt only if its stability were neutral. A push force corresponds to a speed above the trimmed speed.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C02",
-      "concept_title": "Centrage et contrôle longitudinal",
-      "level": 2,
-      "question": "Sur un avion conventionnel, reculer le centrage réduit généralement…",
-      "question_en": "On a conventional aeroplane, moving CG aft generally reduces…",
+      "concept_title": "Centre de gravité, foyer et empennage",
+      "level": 1,
+      "question": "À masse égale, un avion est chargé près de sa limite arrière de centrage au lieu de sa limite avant. Le pilote constate :",
+      "question_en": "At equal mass, an aeroplane is loaded near its aft centre-of-gravity limit instead of its forward limit. The pilot notices:",
       "options": [
-        "La longueur de piste",
-        "La marge de stabilité longitudinale",
-        "La vitesse du vent",
-        "La pression atmosphérique"
+        "une stabilité plus forte et un effort plus fort pour cabrer",
+        "une stabilité plus faible et un effort plus fort pour cabrer",
+        "une stabilité plus faible et un effort plus faible pour cabrer",
+        "une stabilité plus forte et un effort plus faible pour cabrer"
       ],
       "options_en": [
-        "Runway length",
-        "Longitudinal stability margin",
-        "Wind speed",
-        "Atmospheric pressure"
+        "stronger stability and a higher force needed to pitch up",
+        "weaker stability and a higher force needed to pitch up",
+        "weaker stability and a lower force needed to pitch up",
+        "stronger stability and a lower force needed to pitch up"
       ],
-      "correct_answer": "La marge de stabilité longitudinale",
-      "explanation": "Le centrage modifie les moments et la marge de stabilité.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "CG changes moments and stability margin.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "une stabilité plus faible et un effort plus faible pour cabrer",
+      "explanation": "Quand le centre de gravité recule, il se rapproche du foyer : la marge statique diminue, donc la stabilité aussi. L’empennage a moins à équilibrer et le manche devient léger, avec un risque de trop cabrer. Une stabilité plus forte avec des efforts plus forts décrit le centrage avant. Associer stabilité et effort en sens contraire est une erreur : ils varient ensemble.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "When the centre of gravity moves aft, it gets closer to the neutral point: the static margin decreases, and so does stability. The tailplane has less to balance and the stick becomes light, with a risk of over-pitching. Stronger stability with higher forces describes a forward centre of gravity. Pairing stability and force in opposite directions is a mistake: they vary together.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C02",
-      "concept_title": "Centrage et contrôle longitudinal",
+      "concept_title": "Centre de gravité, foyer et empennage",
       "level": 2,
-      "question": "Un centrage trop avant peut notamment limiter…",
-      "question_en": "An excessively forward CG can notably limit…",
+      "question": "À masse égale, la vitesse de décrochage d’un avion à empennage classique est plus élevée avec un centrage avant, parce que :",
+      "question_en": "At equal mass, the stall speed of a conventional-tail aeroplane is higher with a forward centre of gravity because:",
       "options": [
-        "L’autorité disponible pour l’arrondi",
-        "La réception du GNSS uniquement",
-        "La température ISA",
-        "La visibilité météo"
+        "l’incidence critique de l’aile augmente quand le centre de gravité avance",
+        "le Cz max de l’aile diminue quand le centre de gravité avance",
+        "la déportance de l’empennage diminue et l’aile doit porter davantage",
+        "la déportance de l’empennage augmente et l’aile doit porter davantage"
       ],
       "options_en": [
-        "Available flare control authority",
-        "Only GNSS reception",
-        "ISA temperature",
-        "Weather visibility"
+        "the critical angle of attack of the wing increases as the centre of gravity moves forward",
+        "the maximum CL of the wing decreases as the centre of gravity moves forward",
+        "the tail downforce decreases and the wing must carry more",
+        "the tail downforce increases and the wing must carry more"
       ],
-      "correct_answer": "L’autorité disponible pour l’arrondi",
-      "explanation": "L’autorité de profondeur doit suffire pour l’arrondi.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Elevator authority must be sufficient for the flare.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "la déportance de l’empennage augmente et l’aile doit porter davantage",
+      "explanation": "Un centrage avant renforce le couple à piquer ; l’empennage doit pousser plus fort vers le bas. L’aile porte alors le poids plus cette déportance, comme si l’avion était plus lourd, et atteint son incidence critique à une vitesse plus élevée. L’incidence critique et le Cz max dépendent du profil et de sa propreté, pas du centrage. Une déportance qui diminue est l’effet d’un centrage arrière.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "A forward centre of gravity strengthens the nose-down couple; the tailplane must push down harder. The wing then carries the weight plus this downforce, as if the aeroplane were heavier, and reaches its critical angle of attack at a higher speed. The critical angle of attack and the maximum CL depend on the aerofoil and its cleanliness, not on the loading. A decreasing downforce is the effect of an aft centre of gravity.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C02",
-      "concept_title": "Centrage et contrôle longitudinal",
+      "concept_title": "Centre de gravité, foyer et empennage",
       "level": 2,
-      "question": "Masse sous la limite, centrage hors enveloppe : le chargement est…",
-      "question_en": "Mass below its limit but CG outside the envelope: the loading is…",
+      "question": "Un avion décolle sous sa masse maximale, mais avec un centre de gravité en arrière de la limite autorisée. Quel danger découle directement de ce centrage ?",
+      "question_en": "An aeroplane takes off below its maximum mass but with its centre of gravity behind the authorised limit. Which danger results directly from this loading?",
       "options": [
-        "Acceptable pour tout vol local",
-        "Acceptable par vent calme",
-        "Acceptable avec davantage de puissance",
-        "Non acceptable"
+        "une sortie de décrochage ou de vrille très difficile",
+        "des efforts au manche excessifs pendant la rotation",
+        "une vitesse de décrochage nettement plus élevée",
+        "une profondeur trop peu efficace pour arrondir"
       ],
       "options_en": [
-        "Acceptable for every local flight",
-        "Acceptable in calm wind",
-        "Acceptable with more power",
-        "Unacceptable"
+        "very difficult recovery from a stall or a spin",
+        "excessive stick forces during rotation",
+        "a markedly higher stall speed",
+        "an elevator not effective enough for the flare"
       ],
-      "correct_answer": "Non acceptable",
-      "explanation": "Masse et centrage doivent respecter simultanément leurs limites.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Mass and CG limits must both be met.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "une sortie de décrochage ou de vrille très difficile",
+      "explanation": "Derrière la limite arrière, la marge statique est trop faible : l’avion ne tend plus assez à baisser le nez, et réduire l’incidence après un décrochage peut devenir impossible. Le manque de profondeur à l’arrondi, les efforts élevés et la vitesse de décrochage plus forte sont les effets d’un centrage trop avant. Respecter la masse maximale ne compense pas un centrage hors limites.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "Behind the aft limit, the static margin is too small: the aeroplane no longer tends enough to lower its nose, and reducing the angle of attack after a stall may become impossible. Lack of elevator in the flare, high stick forces and a higher stall speed are the effects of a centre of gravity too far forward. Staying below maximum mass does not make up for an out-of-limits centre of gravity.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.14",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "concept_title": "Traînée et finesse",
-      "level": 2,
-      "question": "À faible vitesse en palier, quelle traînée devient particulièrement importante ?",
-      "question_en": "At low speed in level flight, which drag becomes particularly important?",
+      "concept_title": "Traînée, finesse et distance de plané",
+      "level": 1,
+      "question": "En palier, à masse et configuration constantes, la vitesse de finesse maximale est celle où :",
+      "question_en": "In level flight, at constant mass and configuration, best-glide speed is the speed at which:",
       "options": [
-        "Nulle",
-        "Indépendante de la portance",
-        "Induite",
-        "Parasite uniquement"
+        "la traînée induite atteint sa valeur la plus faible",
+        "la traînée totale atteint sa valeur la plus faible",
+        "la puissance nécessaire atteint sa valeur la plus faible",
+        "la traînée parasite atteint sa valeur la plus faible"
       ],
       "options_en": [
-        "Zero",
-        "Independent of lift",
-        "Induced",
-        "Parasite only"
+        "induced drag reaches its lowest value",
+        "total drag reaches its lowest value",
+        "power required reaches its lowest value",
+        "parasite drag reaches its lowest value"
       ],
-      "correct_answer": "Induite",
-      "explanation": "La production de portance à faible vitesse accroît la part induite.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Producing lift at low speed increases induced drag.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "la traînée totale atteint sa valeur la plus faible",
+      "explanation": "En palier, la portance égale le poids : la finesse, rapport portance/traînée, est maximale quand la traînée totale est minimale, là où l’induite et la parasite sont égales. L’induite est la plus faible à grande vitesse, la parasite à basse vitesse ; ni l’une ni l’autre ne fixe à elle seule le minimum du total. La puissance nécessaire minimale correspond à une vitesse plus lente, celle du plus faible taux de chute.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "In level flight, lift equals weight: the glide ratio, lift divided by drag, is highest when total drag is lowest, where induced and parasite drag are equal. Induced drag is lowest at high speed, parasite drag at low speed; neither on its own sets the minimum of the total. Minimum power required corresponds to a slower speed, the one for the lowest rate of descent.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "concept_title": "Traînée et finesse",
-      "level": 2,
-      "question": "Quand la vitesse augmente fortement, la traînée parasite…",
-      "question_en": "As speed increases substantially, parasite drag…",
+      "concept_title": "Traînée, finesse et distance de plané",
+      "level": 3,
+      "question": "À sa vitesse de finesse maximale, un avion en palier a une traînée totale de 800 N. À masse et configuration constantes, sa traînée totale à 1,5 fois cette vitesse est proche de :",
+      "question_en": "At its best glide speed, an aeroplane in level flight has a total drag of 800 N. At constant mass and configuration, its total drag at 1.5 times this speed is close to:",
       "options": [
-        "Reste nécessairement constante",
-        "Augmente",
-        "Disparaît",
-        "Devient toujours négative"
+        "1 080 N",
+        "1 800 N",
+        "870 N",
+        "900 N"
       ],
       "options_en": [
-        "Necessarily stays constant",
-        "Increases",
-        "Disappears",
-        "Always becomes negative"
+        "1,080 N",
+        "1,800 N",
+        "870 N",
+        "900 N"
       ],
-      "correct_answer": "Augmente",
-      "explanation": "La traînée parasite augmente avec la vitesse.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Parasite drag increases with speed.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "1 080 N",
+      "explanation": "À la vitesse de finesse maximale, les deux traînées sont égales : 400 N chacune. À 1,5 fois cette vitesse, V² est multiplié par 2,25 : l’induite tombe à 400/2,25 ≈ 180 N et la parasite monte à 400 × 2,25 = 900 N, soit environ 1 080 N. Multiplier le total par 2,25 donne 1 800 N ; oublier la traînée induite laisse 900 N ; raisonner en V au lieu de V² donne 270 + 600 = 870 N.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "At the best glide speed, the two drags are equal: 400 N each. At 1.5 times this speed, V² is multiplied by 2.25: induced drag falls to 400/2.25 ≈ 180 N and parasite drag rises to 400 × 2.25 = 900 N, about 1,080 N in total. Multiplying the total by 2.25 gives 1,800 N; forgetting induced drag leaves 900 N; reasoning with V instead of V² gives 270 + 600 = 870 N.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "check": {
+        "expr": "400/1.5**2+400*1.5**2",
+        "value": 1080,
+        "tol": 15
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "concept_title": "Traînée et finesse",
+      "concept_title": "Traînée, finesse et distance de plané",
       "level": 2,
-      "question": "Finesse 10, hauteur utilisable 600 m, air calme : portée théorique ?",
-      "question_en": "Glide ratio 10, usable height 600 m, still air: theoretical range?",
+      "question": "Moteur arrêté à 4 000 ft au-dessus du sol, un avion plane sans vent à sa finesse maximale de 9. La distance franchissable est proche de :",
+      "question_en": "With the engine stopped at 4,000 ft above the ground, an aeroplane glides in still air at its best glide ratio of 9. The distance it can cover is close to:",
       "options": [
-        "6 km",
-        "600 km",
-        "60 m",
-        "0,6 km"
+        "11 NM",
+        "19 NM",
+        "4 NM",
+        "6 NM"
       ],
       "options_en": [
-        "6 km",
-        "600 km",
-        "60 m",
-        "0.6 km"
+        "11 NM",
+        "19 NM",
+        "4 NM",
+        "6 NM"
       ],
-      "correct_answer": "6 km",
-      "explanation": "10 × 600 m = 6 000 m ; aucune marge n’est incluse.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "10 × 600 m = 6,000 m; no margin is included.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "6 NM",
+      "explanation": "Distance = hauteur × finesse = 4 000 × 9 = 36 000 ft, soit 36 000/6 076 ≈ 6 NM. Cette distance vaut 11 en kilomètres : l’annoncer en NM est une confusion d’unité. Compter 1 NM par 1 000 ft donne 4 NM, règle valable pour une finesse proche de 6. Diviser des pieds par 1 852, le nombre de mètres dans un mille marin, conduit à 19 NM.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "Distance = height × glide ratio = 4,000 × 9 = 36,000 ft, or 36,000/6,076 ≈ 6 NM. That distance is 11 in kilometres: giving it in NM is a unit confusion. Counting 1 NM per 1,000 ft gives 4 NM, a rule valid for a glide ratio close to 6. Dividing feet by 1,852, the number of metres in a nautical mile, leads to 19 NM.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "9*4000/6076",
+        "value": 6,
+        "tol": 0.3
+      },
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "concept_title": "Traînée et finesse",
+      "concept_title": "Traînée, finesse et distance de plané",
       "level": 2,
-      "question": "À trajectoire identique dans l’air, un vent de face modifie la portée sol en la…",
-      "question_en": "For the same flight path through the air, a headwind makes ground range…",
+      "question": "Deux avions identiques, de masses différentes, planent sans vent depuis la même hauteur, chacun à sa vitesse de finesse maximale. Par rapport au plus léger, le plus lourd parcourt :",
+      "question_en": "Two identical aeroplanes of different mass glide in still air from the same height, each at its own best-glide speed. Compared with the lighter one, the heavier one covers:",
       "options": [
-        "Doublant toujours",
-        "Laissant inchangée",
-        "Rendant infinie",
-        "Réduisant"
+        "la même distance, dans le même temps",
+        "une distance plus longue, en plus de temps",
+        "une distance plus courte, en moins de temps",
+        "la même distance, en moins de temps"
       ],
       "options_en": [
-        "Always twice as long",
-        "Unchanged",
-        "Infinite",
-        "Shorter"
+        "the same distance, in the same time",
+        "a longer distance, in more time",
+        "a shorter distance, in less time",
+        "the same distance, in less time"
       ],
-      "correct_answer": "Réduisant",
-      "explanation": "Le déplacement sol est réduit par le vent de face.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Headwind reduces displacement over the ground.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "la même distance, en moins de temps",
+      "explanation": "La finesse maximale dépend de la forme et de la configuration, pas de la masse : la pente est la même, donc la distance aussi. L’avion lourd doit voler plus vite pour garder la même incidence, car sa vitesse de finesse maximale augmente comme √masse ; il touche donc le sol plus tôt. Croire qu’il plane moins loin revient à confondre pente et taux de chute.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "The best glide ratio depends on shape and configuration, not on mass: the glide angle is the same, and so is the distance. The heavy aeroplane must fly faster to keep the same angle of attack, because its best-glide speed increases as √mass; it therefore reaches the ground sooner. Believing that it glides less far confuses glide angle with rate of descent.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C03",
-      "concept_title": "Traînée et finesse",
-      "level": 2,
-      "question": "Une finesse théorique garantit-elle l’atteinte d’un terrain ?",
-      "question_en": "Does a theoretical glide ratio guarantee reaching an airfield?",
+      "concept_title": "Traînée, finesse et distance de plané",
+      "level": 3,
+      "question": "En plané moteur arrêté, à la vitesse de finesse maximale et sans vent, un pilote craint d’être trop court et cabre pour voler 15 kt moins vite. La distance franchissable :",
+      "question_en": "Gliding with the engine stopped, at best-glide speed and in still air, a pilot fears falling short and raises the nose to fly 15 kt slower. The distance the aeroplane can cover:",
       "options": [
-        "Oui, sans hauteur disponible",
-        "Oui, si le terrain est visible",
-        "Non, vent, trajectoire et marges comptent",
-        "Oui, quelle que soit la configuration"
+        "augmente, car le taux de chute diminue",
+        "reste la même, car la finesse maximale est inchangée",
+        "diminue, car la traînée totale augmente",
+        "augmente, car la traînée parasite diminue"
       ],
       "options_en": [
-        "Yes, with no available height",
-        "Yes, if the field is visible",
-        "No, wind, flight path and margins matter",
-        "Yes, regardless of configuration"
+        "increases, because the rate of descent decreases",
+        "stays the same, because the best glide ratio is unchanged",
+        "decreases, because total drag increases",
+        "increases, because parasite drag decreases"
       ],
-      "correct_answer": "Non, vent, trajectoire et marges comptent",
-      "explanation": "La valeur théorique ne comprend ni manœuvres ni marges.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "The theoretical value includes neither manoeuvring nor margins.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "diminue, car la traînée totale augmente",
+      "explanation": "À la vitesse de finesse maximale, la traînée totale est minimale. En ralentissant, la traînée induite augmente plus que la parasite ne diminue : la finesse baisse et le plané raccourcit. Le taux de chute peut diminuer un peu, mais l’avion avance aussi moins vite, ce qui ne compense pas. La finesse maximale est bien une donnée de l’avion, mais elle ne s’obtient, à une masse donnée, qu’à une vitesse précise.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "At best-glide speed, total drag is at its minimum. On slowing down, induced drag increases more than parasite drag decreases: the glide ratio falls and the glide is shortened. The rate of descent may decrease slightly, but the aeroplane also moves forward more slowly, which does not make up for it. The best glide ratio is indeed a property of the aeroplane, but at a given mass it is obtained only at one precise speed.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.07",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Traînée parasite, induite et totale en fonction de la vitesse",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C04",
-      "concept_title": "Effet de sol et dispositifs hypersustentateurs",
-      "level": 2,
-      "question": "L’effet de sol réduit principalement, à portance égale…",
-      "question_en": "For the same lift, ground effect primarily reduces…",
+      "concept_title": "L’effet de sol",
+      "level": 1,
+      "question": "À portance égale, lorsque l’aile se trouve à moins d’une envergure du sol environ, l’effet de sol :",
+      "question_en": "For the same lift, when the wing is within about one wingspan of the ground, ground effect:",
       "options": [
-        "La pression des pneus",
-        "La traînée induite",
-        "La masse de l’avion",
-        "La température extérieure"
+        "réduit la déflexion vers le bas et la traînée induite",
+        "réduit la déflexion vers le bas et la traînée parasite",
+        "augmente la déflexion vers le bas et réduit la traînée parasite",
+        "augmente la déflexion vers le bas et la traînée induite"
       ],
       "options_en": [
-        "Tyre pressure",
-        "Induced drag",
-        "Aircraft mass",
-        "Outside temperature"
+        "reduces downwash and induced drag",
+        "reduces downwash and parasite drag",
+        "increases downwash and reduces parasite drag",
+        "increases downwash and induced drag"
       ],
-      "correct_answer": "La traînée induite",
-      "explanation": "La proximité du sol modifie l’écoulement et la traînée induite.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Surface proximity changes airflow and induced drag.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "réduit la déflexion vers le bas et la traînée induite",
+      "explanation": "Le sol gêne les tourbillons marginaux et l’écoulement rabattu derrière l’aile. La déflexion diminue, la portance est moins inclinée vers l’arrière, et la traînée induite baisse. La traînée parasite dépend de la vitesse et des formes, pas de la proximité du sol. Une déflexion plus forte augmenterait la traînée induite : c’est ce qui se passe quand l’avion quitte l’effet de sol.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "The ground hinders the wing-tip vortices and the air pushed down behind the wing. Downwash decreases, lift is tilted less rearwards, and induced drag falls. Parasite drag depends on speed and shape, not on proximity to the ground. A stronger downwash would increase induced drag: that is what happens when the aeroplane leaves ground effect.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.08",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Effet de sol",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C04",
-      "concept_title": "Effet de sol et dispositifs hypersustentateurs",
+      "concept_title": "L’effet de sol",
       "level": 2,
-      "question": "Un avion quitte la piste mais ne monte pas hors effet de sol. Quel raisonnement est correct ?",
-      "question_en": "An aircraft lifts off but cannot climb out of ground effect. Which reasoning is correct?",
+      "question": "Un avion léger franchit le seuil de piste avec 15 kt d’excédent de vitesse. Pendant l’arrondi, l’effet de sol entraîne :",
+      "question_en": "A light aeroplane crosses the runway threshold 15 kt too fast. During the flare, ground effect leads to:",
       "options": [
-        "Le décollage initial ne prouve pas une marge de montée suffisante",
-        "L’effet de sol augmente nécessairement la masse",
-        "Le sol garantit toujours la montée",
-        "La vitesse limite des volets disparaît"
+        "un flottement écourté, car la traînée induite est accrue",
+        "un flottement prolongé, car la traînée parasite est réduite",
+        "un flottement prolongé, car la traînée induite est réduite",
+        "un flottement écourté, car la portance de l’aile est réduite"
       ],
       "options_en": [
-        "Initial lift-off does not prove sufficient climb margin",
-        "Ground effect necessarily increases mass",
-        "The surface always guarantees a climb",
-        "The flap speed limit disappears"
+        "a shorter float, because induced drag is increased",
+        "a longer float, because parasite drag is reduced",
+        "a longer float, because induced drag is reduced",
+        "a shorter float, because wing lift is reduced"
       ],
-      "correct_answer": "Le décollage initial ne prouve pas une marge de montée suffisante",
-      "explanation": "La traînée augmente en quittant l’effet de sol ; il faut la performance prévue au manuel.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Drag increases when leaving ground effect; manual performance requirements still apply.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "un flottement prolongé, car la traînée induite est réduite",
+      "explanation": "Près du sol, la traînée induite diminue : l’avion ralentit moins vite et l’excédent de vitesse se transforme en flottement et en piste perdue. La traînée parasite, elle, ne change pratiquement pas. À incidence égale, la portance augmente un peu en effet de sol, ce qui prolonge encore le vol au lieu de l’écourter.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "Close to the ground, induced drag decreases: the aeroplane slows down less quickly and the excess speed turns into floating and lost runway. Parasite drag is practically unchanged. At the same angle of attack, lift increases slightly in ground effect, which prolongs the flight even more instead of shortening it.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Effet de sol",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C04",
-      "concept_title": "Effet de sol et dispositifs hypersustentateurs",
+      "concept_title": "L’effet de sol",
       "level": 2,
-      "question": "Un excès de vitesse à l’arrondi risque de…",
-      "question_en": "Excess speed during the flare may…",
+      "question": "Juste après le décollage, un avion sort de l’effet de sol à vitesse constante. Pour conserver la même portance et cette vitesse, il faut :",
+      "question_en": "Just after take-off, an aeroplane leaves ground effect at constant speed. To keep the same lift and that speed, it is necessary to:",
       "options": [
-        "Réduire toujours la distance d’atterrissage",
-        "Supprimer l’effet de sol",
-        "Autoriser toute configuration de volets",
-        "Prolonger le flottement"
+        "augmenter l’incidence et la traction",
+        "augmenter l’incidence et diminuer la traction",
+        "diminuer l’incidence et augmenter la traction",
+        "diminuer l’incidence et la traction"
       ],
       "options_en": [
-        "Always shorten landing distance",
-        "Eliminate ground effect",
-        "Permit any flap setting",
-        "Prolong floating"
+        "increase angle of attack and thrust",
+        "increase angle of attack and decrease thrust",
+        "decrease angle of attack and increase thrust",
+        "decrease angle of attack and thrust"
       ],
-      "correct_answer": "Prolonger le flottement",
-      "explanation": "L’excès d’énergie peut allonger le flottement.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Excess energy can prolong floating.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "augmenter l’incidence et la traction",
+      "explanation": "Hors de l’effet de sol, la déflexion vers le bas reprend toute son ampleur : à incidence égale la portance diminue, et la traînée induite augmente. Il faut donc plus d’incidence pour porter autant et plus de traction pour garder la vitesse. Un avion arraché trop tôt, sans réserve de puissance, peut ainsi retomber sur la piste. Réduire l’incidence et la traction correspond à l’entrée dans l’effet de sol.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "Out of ground effect, the downwash regains its full strength: at the same angle of attack lift decreases, and induced drag increases. More angle of attack is therefore needed to carry as much, and more thrust to keep the speed. An aeroplane pulled off too early, with no power in reserve, may thus settle back onto the runway. Reducing angle of attack and thrust corresponds to entering ground effect.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
-      "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_item": "POF.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Effet de sol",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_POF_003_C04",
-      "concept_title": "Effet de sol et dispositifs hypersustentateurs",
-      "level": 2,
-      "question": "Quelle référence détermine la vitesse maximale avec volets sortis ?",
-      "question_en": "Which reference determines maximum speed with flaps extended?",
+      "concept_title": "L’effet de sol",
+      "level": 3,
+      "question": "À quelques mètres de la piste, la prise statique d’un avion capte une pression légèrement supérieure à la pression ambiante, alors que la pression totale est correcte. L’anémomètre et l’altimètre affichent alors :",
+      "question_en": "A few metres above the runway, the static port of an aeroplane senses a pressure slightly higher than ambient, while total pressure is correct. The airspeed indicator and the altimeter then show:",
       "options": [
-        "Le QNH seul",
-        "Le nombre de passagers seul",
-        "Le manuel applicable",
-        "La finesse seule"
+        "une vitesse trop forte et une altitude trop forte",
+        "une vitesse trop faible et une altitude trop faible",
+        "une vitesse trop forte et une altitude trop faible",
+        "une vitesse trop faible et une altitude trop forte"
       ],
       "options_en": [
-        "QNH alone",
-        "Passenger count alone",
-        "The applicable manual",
-        "Glide ratio alone"
+        "a speed that is too high and an altitude that is too high",
+        "a speed that is too low and an altitude that is too low",
+        "a speed that is too high and an altitude that is too low",
+        "a speed that is too low and an altitude that is too high"
       ],
-      "correct_answer": "Le manuel applicable",
-      "explanation": "Respecter les limites de configuration publiées.\n\n![Stabilité, finesse et effet de sol](/illustrations/ppl-pof-003.svg)",
-      "explanation_en": "Observe published configuration limits.\n\n![PPL_POF_003](/illustrations/en/ppl-pof-003.svg)",
+      "correct_answer": "une vitesse trop faible et une altitude trop faible",
+      "explanation": "L’anémomètre mesure la pression totale moins la pression statique : une statique trop forte réduit cette différence, donc la vitesse lue. L’altimètre associe une pression plus forte à une altitude plus basse. C’est l’erreur habituelle en effet de sol : l’avion peut quitter la piste à une vitesse indiquée plus faible que prévu. Une vitesse ou une altitude trop forte supposerait une pression statique trop faible.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "The airspeed indicator measures total pressure minus static pressure: a static pressure that is too high reduces this difference, and so the speed shown. The altimeter associates a higher pressure with a lower altitude. This is the usual error in ground effect: the aeroplane may leave the runway at a lower indicated airspeed than expected. A speed or an altitude that is too high would imply a static pressure that is too low.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
       "tags": [
+        "principles_of_flight",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:principles_of_flight"
       ],
+      "syllabus_item": "POF.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
       "exam_subject": "principles_of_flight",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — principles_of_flight",
-      "practice_format": "mcq",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Effet de sol",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_POF_003_C02",
+      "concept_title": "Centre de gravité, foyer et empennage",
+      "level": 2,
+      "question": "Pour qu’un avion soit stable en tangage, son centre de gravité doit se trouver :",
+      "question_en": "For an aeroplane to be stable in pitch, its centre of gravity must lie:",
+      "options": [
+        "en arrière du foyer, pour qu’un surcroît de portance relève le nez",
+        "en avant du foyer, pour qu’un surcroît de portance relève le nez",
+        "en arrière du foyer, pour qu’un surcroît de portance abaisse le nez",
+        "en avant du foyer, pour qu’un surcroît de portance abaisse le nez"
+      ],
+      "options_en": [
+        "behind the neutral point, so that extra lift raises the nose",
+        "ahead of the neutral point, so that extra lift raises the nose",
+        "behind the neutral point, so that extra lift lowers the nose",
+        "ahead of the neutral point, so that extra lift lowers the nose"
+      ],
+      "correct_answer": "en avant du foyer, pour qu’un surcroît de portance abaisse le nez",
+      "explanation": "Quand une rafale augmente l’incidence, le surcroît de portance s’applique au foyer. Si le centre de gravité est devant, cette force agit derrière lui : elle abaisse le nez et l’incidence revient vers sa valeur de départ. Avec un centre de gravité derrière le foyer, elle relèverait le nez et l’écart grandirait : l’avion serait instable.\n\n![Deux avions touchés par une rafale montante. En haut, centre de gravité devant le foyer : la portance supplémentaire abaisse le nez, l’avion est stable. En bas, centre de gravité derrière le foyer : elle lève encore le nez, l’avion est instable.](/illustrations/ppl-pof-003.svg)",
+      "explanation_en": "When a gust increases the angle of attack, the extra lift acts at the neutral point. If the centre of gravity is ahead of it, this force acts behind the centre of gravity: it lowers the nose and the angle of attack returns towards its initial value. With the centre of gravity behind the neutral point, it would raise the nose and the deviation would grow: the aeroplane would be unstable.\n\n![Two aircraft hit by an upward gust. At the top, centre of gravity ahead of the neutral point: the extra lift lowers the nose, the aircraft is stable. At the bottom, centre of gravity behind the neutral point: it raises the nose further, the aircraft is unstable.](/illustrations/en/ppl-pof-003.svg)",
+      "tags": [
+        "principles_of_flight",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:principles_of_flight"
+      ],
+      "syllabus_item": "POF.14",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
-      ]
+      ],
+      "exam_subject": "principles_of_flight",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Équilibre, stabilité longitudinale statique et dynamique, position du centre de gravité",
+      "practice_format": "mcq"
     }
   ]
 }

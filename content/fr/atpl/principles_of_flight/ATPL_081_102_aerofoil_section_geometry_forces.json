@@ -1,0 +1,923 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_102",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Le profil : géométrie, forces et moment",
+    "chapter_title_en": "The aerofoil section: geometry, forces and moment",
+    "learning_objective": "Le candidat saura décrire un profil, décomposer la résultante aérodynamique en portance et traînée, et prévoir le sens du moment aérodynamique selon la cambrure.",
+    "learning_objective_en": "The candidate will be able to describe an aerofoil section, resolve the aerodynamic resultant into lift and drag, and predict the direction of the aerodynamic moment according to camber.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 2,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 4 : principes du vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-102.svg",
+      "alt": "Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.",
+      "alt_en": "Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.",
+      "title": "Un profil et ses repères",
+      "title_en": "An aerofoil section and its reference lines",
+      "subtitle": "Les mots à reconnaître sur une coupe d’aile",
+      "subtitle_en": "The words to recognise on a wing section"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "title": "La géométrie du profil",
+      "title_en": "The geometry of the section",
+      "content": "![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)\n\nUn avion de voltige, un planeur et un avion de ligne se distinguent d’abord par la coupe de leur aile. Quelques mots suffisent pour la décrire, et ils reviennent dans toute la matière.\n\nUn **profil** (aerofoil section) est la coupe de l’aile par un plan parallèle au plan de symétrie de l’avion. Sa face supérieure est l’**extrados**, sa face inférieure l’**intrados**.\n\n### Les repères\n- **Bord d’attaque** (leading edge) : point le plus en avant du profil.\n- **Bord de fuite** (trailing edge) : point le plus en arrière, où se rejoignent extrados et intrados.\n- **Corde** (chord line) : segment de droite qui joint le bord d’attaque au bord de fuite. Sa longueur c sert d’unité pour toutes les autres mesures.\n- **Ligne moyenne** (camber line) : ligne à égale distance de l’extrados et de l’intrados. Elle joint elle aussi les deux bords, mais elle est en général courbe.\n\n### Les mesures\n\n| Paramètre | Définition | Ordre de grandeur |\n|---|---|---|\n| **Épaisseur relative** (thickness-to-chord ratio) | épaisseur maximale divisée par la corde | environ 10 à 15 % en subsonique |\n| **Position de l’épaisseur maximale** | distance depuis le bord d’attaque, en % de la corde | environ 30 %, davantage sur un profil laminaire |\n| **Cambrure** (camber) | distance maximale entre la ligne moyenne et la corde, en % de la corde | environ 0 à 4 % |\n| **Rayon de bord d’attaque** (nose radius) | rayon du cercle qui épouse l’arrondi du nez | grand sur un profil épais et lent |\n\nUn grand rayon de bord d’attaque aide l’air à contourner le nez aux grands angles d’attaque ; un nez pointu favorise un décollement précoce.\n\n### Symétrique ou asymétrique\n- **Profil symétrique** : extrados et intrados sont l’image l’un de l’autre. La ligne moyenne est confondue avec la corde ; la cambrure est nulle. On le trouve souvent sur les empennages.\n- **Profil asymétrique**, ou cambré : la cambrure est **positive** si la ligne moyenne passe au-dessus de la corde, **négative** si elle passe au-dessous.\n\n### Exemple\nCorde de 2,00 m ; épaisseur maximale de 24 cm, située 60 cm derrière le bord d’attaque. Épaisseur relative : 24 ÷ 200 = 12 %. Position : 60 ÷ 200 = 30 %. Si, à cet endroit, l’extrados est à 9 % au-dessus de la corde et l’intrados à 3 % au-dessous, la ligne moyenne est au milieu : (9 − 3) ÷ 2 = 3 % au-dessus de la corde.\n\nPiège : un profil symétrique est épais sans être cambré. Épaisseur et cambrure sont indépendantes.\n\n**À retenir**\n- Corde : droite d’un bord à l’autre. Ligne moyenne : à mi-chemin des deux faces.\n- Cambrure : écart maximal entre ligne moyenne et corde.\n- Épaisseur, cambrure et positions s’expriment en % de la corde, depuis le bord d’attaque.",
+      "content_en": "![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)\n\nAn aerobatic aeroplane, a glider and an airliner differ first of all in the cross-section of their wing. A few words are enough to describe it, and they come back throughout the subject.\n\nAn **aerofoil section** is the cut of the wing by a plane parallel to the plane of symmetry of the aeroplane. Its top face is the **upper surface**, its bottom face the **lower surface**.\n\n### The reference points and lines\n- **Leading edge**: the foremost point of the section.\n- **Trailing edge**: the rearmost point, where the upper and lower surfaces meet.\n- **Chord line**: the straight segment joining the leading edge to the trailing edge. Its length c is the unit for all other measurements.\n- **Camber line**: the line equidistant from the upper and lower surfaces. It also joins the two edges, but it is generally curved.\n\n### The measurements\n\n| Parameter | Definition | Order of magnitude |\n|---|---|---|\n| **Thickness-to-chord ratio** (relative thickness) | maximum thickness divided by chord | about 10 to 15 % for subsonic sections |\n| **Location of maximum thickness** | distance from the leading edge, in % of chord | about 30 %, more on a laminar section |\n| **Camber** | maximum distance between the camber line and the chord line, in % of chord | about 0 to 4 % |\n| **Nose radius** | radius of the circle that fits the rounded nose | large on a thick, slow section |\n\nA large nose radius helps the air to go round the nose at high angles of attack; a sharp nose favours early separation.\n\n### Symmetrical or asymmetrical\n- **Symmetrical section**: the upper and lower surfaces mirror each other. The camber line coincides with the chord line; camber is zero. It is often found on tail surfaces.\n- **Asymmetrical** or cambered **section**: camber is **positive** if the camber line lies above the chord line, **negative** if it lies below.\n\n### Example\nChord of 2.00 m; maximum thickness of 24 cm, located 60 cm behind the leading edge. Relative thickness: 24 ÷ 200 = 12 %. Location: 60 ÷ 200 = 30 %. If at that place the upper surface is 9 % above the chord line and the lower surface 3 % below it, the camber line is halfway: (9 − 3) ÷ 2 = 3 % above the chord line.\n\nTrap: a symmetrical section has thickness without having camber. Thickness and camber are independent.\n\n**Remember**\n- Chord line: straight from one edge to the other. Camber line: halfway between the two surfaces.\n- Camber: greatest distance between camber line and chord line.\n- Thickness, camber and locations are given in % of chord, from the leading edge.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.04.01",
+        "081.01.01.04.02",
+        "081.01.01.04.03",
+        "081.01.01.04.04",
+        "081.01.01.04.05",
+        "081.01.01.04.06",
+        "081.01.01.04.07",
+        "081.01.01.04.08",
+        "081.01.01.04.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.01, 081.01.01.04.02, 081.01.01.04.03, 081.01.01.04.04, 081.01.01.04.05, 081.01.01.04.06, 081.01.01.04.07, 081.01.01.04.08, 081.01.01.04.09"
+    },
+    {
+      "concept_id": "ATPL_081_102_C02",
+      "title": "Résultante, portance et traînée",
+      "title_en": "Resultant force, lift and drag",
+      "content": "En montée, en descente ou en virage, savoir dans quelle direction agit la portance évite la moitié des erreurs sur les forces.\n\n### L’angle d’attaque\nPour un profil, l’**angle d’attaque** (α, alpha, angle of attack) est l’angle entre la **corde** et la direction de l’**écoulement libre**, c’est-à-dire le vent relatif loin devant le profil. On l’appelle souvent « incidence » en français.\n\nPiège : l’anglais « angle of incidence » ne désigne pas α, mais l’angle de calage de l’aile sur le fuselage.\n\n### Une seule force\nL’air exerce sur chaque élément de surface une pression et un léger frottement. Leur somme est une force unique, la **résultante aérodynamique**. Le point de la corde où elle s’applique est le **centre de poussée** (centre of pressure, CP). Aux angles d’attaque usuels, elle est dirigée **vers le haut et vers l’arrière** par rapport à l’écoulement.\n\n### Deux composantes\nOn la décompose par rapport à l’écoulement libre, et non par rapport à l’horizon ou à la corde :\n- la **portance** (lift, L) est **perpendiculaire** à l’écoulement libre ;\n- la **traînée** (drag, D) lui est **parallèle** et s’oppose au mouvement.\n\nLa portance n’est donc verticale qu’en palier, ailes horizontales. En montée stabilisée, la trajectoire s’élève et la portance s’incline vers l’arrière ; en descente, elle s’incline vers l’avant, exactement de l’angle de la trajectoire. L’assiette ne joue aucun rôle.\n\n### Exemple\nLa résultante vaut 8 000 N et s’incline de 5° vers l’arrière par rapport à la perpendiculaire à l’écoulement.\n- Portance : 8 000 × cos 5° = 7 970 N.\n- Traînée : 8 000 × sin 5° = 697 N.\n\nLa portance est ici onze fois plus grande que la traînée. L’angle à utiliser est celui de la résultante avec la perpendiculaire à l’écoulement, pas l’angle d’attaque.\n\n**À retenir**\n- α, pour un profil : entre la corde et l’écoulement libre.\n- Résultante appliquée au centre de poussée, vers le haut et l’arrière.\n- Portance perpendiculaire et traînée parallèle à l’écoulement libre.",
+      "content_en": "In a climb, in a descent or in a turn, knowing in which direction lift acts avoids half of the errors about forces.\n\n### Angle of attack\nFor an aerofoil section, the **angle of attack** (α, alpha) is the angle between the **chord line** and the direction of the **free stream**, that is the relative wind far ahead of the section.\n\nTrap: the “angle of incidence” is not α, but the angle at which the wing is set on the fuselage. French often uses the word “incidence” for the angle of attack.\n\n### A single force\nThe air exerts on each element of the surface a pressure and a slight friction. Their sum is a single force, the **aerodynamic resultant**. The point of the chord line where it acts is the **centre of pressure** (CP). At the usual angles of attack, it is directed **upwards and rearwards** relative to the flow.\n\n### Two components\nIt is resolved relative to the free stream, not relative to the horizon or to the chord line:\n- **lift** (L) is **perpendicular** to the free stream;\n- **drag** (D) is **parallel** to it and opposes the movement.\n\nLift is therefore vertical only in level flight with wings level. In a steady climb the flight path rises and lift tilts rearwards; in a descent it tilts forwards, by exactly the angle of the flight path. Pitch attitude plays no part.\n\n### Example\nThe resultant is 8,000 N and is tilted 5° rearwards from the perpendicular to the flow.\n- Lift: 8,000 × cos 5° = 7,970 N.\n- Drag: 8,000 × sin 5° = 697 N.\n\nLift is here eleven times greater than drag. The angle to use is that between the resultant and the perpendicular to the flow, not the angle of attack.\n\n**Remember**\n- α, for a section: between the chord line and the free stream.\n- Resultant acting at the centre of pressure, upwards and rearwards.\n- Lift perpendicular and drag parallel to the free stream.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.03.01",
+        "081.01.01.03.02",
+        "081.01.01.03.03",
+        "081.01.01.03.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.01, 081.01.01.03.02, 081.01.01.03.03, 081.01.01.03.08"
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "title": "Le moment aérodynamique",
+      "title_en": "The aerodynamic moment",
+      "content": "Pourquoi l’empennage de la plupart des avions pousse-t-il vers le bas ? En partie parce que l’aile cambrée cherche à piquer d’elle-même.\n\n### Définition\nUn **moment** est l’effet de rotation d’une force : force × bras de levier, en newtons-mètres (N·m). Le **moment aérodynamique** est l’effet de rotation, en tangage, produit par la répartition des pressions autour d’un point choisi du profil. Il est dit **à cabrer** (nose-up) ou **à piquer** (nose-down). Sa valeur dépend du point choisi : autour du centre de poussée, il est nul par définition.\n\nOn le calcule d’habitude autour du **foyer**, ou centre aérodynamique (aerodynamic centre, AC), situé vers **25 %** de la corde en subsonique. En ce point, à pression dynamique constante, le moment **ne change pas** avec l’angle d’attaque, tant que l’écoulement reste collé.\n\n### Ce qui le fait varier\nMoment = CM × ½ρV² × S × c, où S est la surface et c la corde. Il dépend donc :\n- de la **pression dynamique** : vitesse au carré, masse volumique ;\n- de la **surface** et de la **corde** ;\n- de la **forme** du profil, surtout de sa cambrure, par le coefficient de moment CM ;\n- du **point de référence** choisi et, si ce n’est pas le foyer, de l’angle d’attaque.\n\nExemple : à masse volumique constante, la vitesse vraie augmente de 10 %. Le moment autour du foyer est multiplié par 1,10² = 1,21, soit 21 % de plus.\n\n### Trois profils, trois comportements autour du foyer\n\n| Cambrure | Moment | Pourquoi |\n|---|---|---|\n| nulle (profil symétrique) | nul | la résultante passe par le foyer à tout angle d’attaque usuel |\n| positive | à piquer | la portance s’applique en arrière du foyer |\n| négative | à cabrer | effet inverse |\n\nLe cas le plus parlant est celui d’un profil à cambrure positive placé à l’angle d’attaque de **portance nulle**, légèrement négatif. L’avant du profil est poussé vers le bas, l’arrière vers le haut. Les deux forces s’annulent, mais leurs effets de rotation s’ajoutent : la portance est nulle, le moment à piquer demeure. Un profil symétrique à portance nulle n’a ni force, ni moment.\n\nPiège : la position du centre de gravité ne change pas le moment autour du foyer. Elle change le moment autour du centre de gravité, qui relève de la stabilité.\n\n**À retenir**\n- Autour du foyer, vers 25 % de la corde, le moment ne dépend pas de α.\n- Cambrure nulle : pas de moment ; positive : à piquer ; négative : à cabrer.\n- Il croît avec la pression dynamique, la surface, la corde et la cambrure.",
+      "content_en": "Why does the tailplane of most aeroplanes push downwards? Partly because a cambered wing tends to pitch down by itself.\n\n### Definition\nA **moment** is the turning effect of a force: force × lever arm, in newton-metres (N·m). The **aerodynamic moment** is the turning effect, in pitch, produced by the pressure distribution about a chosen point of the section. It is said to be **nose-up** or **nose-down**. Its value depends on the chosen point: about the centre of pressure it is zero by definition.\n\nIt is usually calculated about the **aerodynamic centre** (AC), located at about **25 %** of the chord in subsonic flow. About this point, at constant dynamic pressure, the moment **does not change** with angle of attack, as long as the flow remains attached.\n\n### What makes it vary\nMoment = CM × ½ρV² × S × c, where S is the area and c the chord. It therefore depends on:\n- **dynamic pressure**: speed squared, density;\n- **area** and **chord**;\n- the **shape** of the section, above all its camber, through the moment coefficient CM;\n- the **reference point** chosen and, if that is not the aerodynamic centre, the angle of attack.\n\nExample: at constant density, true airspeed increases by 10 %. The moment about the aerodynamic centre is multiplied by 1.10² = 1.21, that is 21 % more.\n\n### Three sections, three behaviours about the aerodynamic centre\n\n| Camber | Moment | Why |\n|---|---|---|\n| zero (symmetrical section) | zero | the resultant passes through the aerodynamic centre at any usual angle of attack |\n| positive | nose-down | lift acts behind the aerodynamic centre |\n| negative | nose-up | opposite effect |\n\nThe most telling case is that of a positively cambered section set at its **zero-lift** angle of attack, which is slightly negative. The front of the section is pushed down, the rear is pushed up. The two forces cancel out, but their turning effects add up: lift is zero, the nose-down moment remains. A symmetrical section at zero lift has neither force nor moment.\n\nTrap: the position of the centre of gravity does not change the moment about the aerodynamic centre. It changes the moment about the centre of gravity, which is a matter of stability.\n\n**Remember**\n- About the aerodynamic centre, near 25 % of the chord, the moment does not depend on α.\n- Zero camber: no moment; positive: nose-down; negative: nose-up.\n- It grows with dynamic pressure, area, chord and camber.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.01.03.04",
+        "081.01.01.03.05",
+        "081.01.01.03.06",
+        "081.01.01.03.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.04, 081.01.01.03.05, 081.01.01.03.06, 081.01.01.03.07"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 1,
+      "question": "La corde (chord line) d’un profil est :",
+      "question_en": "The chord line of an aerofoil section is:",
+      "options": [
+        "le segment qui joint le bord d’attaque au bord de fuite",
+        "la ligne que suit l’intrados entre le nez et l’arrière",
+        "la ligne à égale distance de l’extrados et de l’intrados",
+        "le segment qui joint les points d’épaisseur maximale"
+      ],
+      "options_en": [
+        "the segment joining the leading edge to the trailing edge",
+        "the line followed by the lower surface from nose to rear",
+        "the line equidistant from the upper and lower surfaces",
+        "the segment joining the points of maximum thickness"
+      ],
+      "correct_answer": "le segment qui joint le bord d’attaque au bord de fuite",
+      "explanation": "La corde est le segment de droite qui relie les deux bords du profil ; sa longueur sert d’unité aux autres mesures. La ligne à égale distance des deux faces est la ligne moyenne, qui ne se confond avec la corde que sur un profil symétrique. Le segment tracé à l’endroit le plus épais mesure l’épaisseur maximale.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "The chord line is the straight segment joining the two edges of the section; its length is the unit for the other measurements. The line equidistant from the two surfaces is the camber line, which coincides with the chord line only on a symmetrical section. The segment drawn at the thickest place measures the maximum thickness.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.03",
+        "081.01.01.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.03, 081.01.01.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 1,
+      "question": "La cambrure (camber) d’un profil est la distance maximale entre :",
+      "question_en": "The camber of an aerofoil section is the maximum distance between:",
+      "options": [
+        "l’extrados et l’intrados",
+        "la ligne moyenne et la corde",
+        "la ligne moyenne et l’intrados",
+        "l’extrados et la corde"
+      ],
+      "options_en": [
+        "the upper surface and the lower surface",
+        "the camber line and the chord line",
+        "the camber line and the lower surface",
+        "the upper surface and the chord line"
+      ],
+      "correct_answer": "la ligne moyenne et la corde",
+      "explanation": "La cambrure mesure la courbure de la ligne moyenne : c’est son écart maximal avec la corde, en pour cent de celle-ci. L’écart entre extrados et intrados est l’épaisseur. L’écart entre la ligne moyenne et une face vaut la moitié de l’épaisseur. L’écart entre extrados et corde mélange épaisseur et cambrure.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Camber measures the curvature of the camber line: it is its greatest distance from the chord line, in per cent of chord. The distance between upper and lower surfaces is the thickness. The distance between the camber line and one surface is half the thickness. The distance between upper surface and chord line mixes thickness and camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.07",
+        "081.01.01.04.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.07, 081.01.01.04.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 3,
+      "question": "Se reporter à l’annexe. La cambrure et l’épaisseur de ce profil sont toutes deux maximales à 30 % de la corde. Sa cambrure et son épaisseur relative sont de :\n\n![Annexe : contour d’un profil gradué en pour cent de la corde](/illustrations/quiz-pro-081-102-f1.svg)",
+      "question_en": "Refer to the appendix. The camber and the thickness of this section are both greatest at 30 % of the chord. Its camber and its thickness-to-chord ratio are:\n\n![Appendix: outline of an aerofoil section graduated in per cent of chord](/illustrations/en/quiz-pro-081-102-f1.svg)",
+      "options": [
+        "4 % et 10 %",
+        "8 % et 12 %",
+        "8 % et 10 %",
+        "4 % et 12 %"
+      ],
+      "options_en": [
+        "4 % and 10 %",
+        "8 % and 12 %",
+        "8 % and 10 %",
+        "4 % and 12 %"
+      ],
+      "correct_answer": "4 % et 12 %",
+      "explanation": "À 30 % de la corde, l’extrados est à +10 % et l’intrados à −2 %. Épaisseur : 10 − (−2) = 12 %. Ligne moyenne au milieu : (10 − 2) ÷ 2 = 4 % au-dessus de la corde. Lire la seule ordonnée de l’extrados donne une épaisseur de 10 %. Additionner les deux ordonnées sans diviser par deux donne une cambrure de 8 %.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "At 30 % of the chord, the upper surface is at +10 % and the lower surface at −2 %. Thickness: 10 − (−2) = 12 %. Camber line halfway: (10 − 2) ÷ 2 = 4 % above the chord line. Reading only the ordinate of the upper surface gives a thickness of 10 %. Adding the two ordinates without dividing by two gives a camber of 8 %.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.07",
+        "081.01.01.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.07, 081.01.01.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(10-2)/2",
+        "value": 4,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 2,
+      "question": "Un profil a une corde de 1,50 m. Son épaisseur maximale, 21 cm, se trouve 90 cm en avant du bord de fuite. Selon la convention habituelle, son épaisseur relative et la position de cette épaisseur maximale sont de :",
+      "question_en": "An aerofoil section has a chord of 1.50 m. Its maximum thickness, 21 cm, is 90 cm ahead of the trailing edge. By the usual convention, its thickness-to-chord ratio and the location of this maximum thickness are:",
+      "options": [
+        "14 % et 60 %",
+        "14 % et 40 %",
+        "23 % et 60 %",
+        "23 % et 40 %"
+      ],
+      "options_en": [
+        "14 % and 60 %",
+        "14 % and 40 %",
+        "23 % and 60 %",
+        "23 % and 40 %"
+      ],
+      "correct_answer": "14 % et 40 %",
+      "explanation": "Les deux valeurs se rapportent à la corde. Épaisseur relative : 21 ÷ 150 = 14 %. La position se compte depuis le bord d’attaque : 150 − 90 = 60 cm, soit 60 ÷ 150 = 40 %. La compter depuis le bord de fuite donne 60 %. Diviser l’épaisseur par la distance de 90 cm au lieu de la corde donne 23 %.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Both values refer to the chord. Thickness-to-chord ratio: 21 ÷ 150 = 14 %. The location is counted from the leading edge: 150 − 90 = 60 cm, that is 60 ÷ 150 = 40 %. Counting it from the trailing edge gives 60 %. Dividing the thickness by the distance of 90 cm instead of the chord gives 23 %.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.04",
+        "081.01.01.04.05",
+        "081.01.01.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.04, 081.01.01.04.05, 081.01.01.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "21/150*100",
+        "value": 14,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 1,
+      "question": "Quelle propriété caractérise un profil symétrique ?",
+      "question_en": "Which property characterises a symmetrical aerofoil section?",
+      "options": [
+        "Son épaisseur est la même sur toute la corde",
+        "Sa ligne moyenne est confondue avec sa corde",
+        "Son nez et son bord de fuite ont le même rayon",
+        "Son épaisseur maximale est située à mi-corde"
+      ],
+      "options_en": [
+        "Its thickness is the same all along the chord",
+        "Its camber line coincides with its chord line",
+        "Its nose and its trailing edge have the same radius",
+        "Its maximum thickness is located at mid-chord"
+      ],
+      "correct_answer": "Sa ligne moyenne est confondue avec sa corde",
+      "explanation": "La symétrie se juge de part et d’autre de la corde : extrados et intrados étant l’image l’un de l’autre, la ligne à égale distance des deux est la corde elle-même, et la cambrure est nulle. Il ne s’agit pas d’une symétrie entre l’avant et l’arrière : l’épaisseur maximale reste vers l’avant et le bord de fuite reste fin.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Symmetry is judged on either side of the chord line: as the upper and lower surfaces mirror each other, the line equidistant from both is the chord line itself, and camber is zero. It is not a symmetry between front and rear: maximum thickness remains towards the front and the trailing edge remains thin.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C01",
+      "concept_title": "La géométrie du profil",
+      "level": 1,
+      "question": "Le rayon de bord d’attaque (nose radius) d’un profil est le rayon :",
+      "question_en": "The nose radius of an aerofoil section is the radius of:",
+      "options": [
+        "du cercle qui épouse l’arrondi avant du profil",
+        "du cercle inscrit à l’endroit le plus épais du profil",
+        "de l’arc que forme l’extrados jusqu’au bord de fuite",
+        "de l’arc que forme la ligne moyenne sur toute la corde"
+      ],
+      "options_en": [
+        "the circle that fits the rounded front of the section",
+        "the circle inscribed at the thickest place of the section",
+        "the arc formed by the upper surface up to the trailing edge",
+        "the arc formed by the camber line along the whole chord"
+      ],
+      "correct_answer": "du cercle qui épouse l’arrondi avant du profil",
+      "explanation": "Il décrit l’arrondi du nez : c’est le rayon du cercle qui raccorde extrados et intrados à l’avant. Un grand rayon retarde le décollement aux grands angles d’attaque. Le cercle inscrit à l’endroit le plus épais donne la demi-épaisseur. La courbure de la ligne moyenne relève de la cambrure.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "It describes the roundness of the nose: it is the radius of the circle that joins the upper and lower surfaces at the front. A large radius delays separation at high angles of attack. The circle inscribed at the thickest place gives half the thickness. The curvature of the camber line is a matter of camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.04.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.04.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C02",
+      "concept_title": "Résultante, portance et traînée",
+      "level": 1,
+      "question": "Pour un profil, l’angle d’attaque (α) est l’angle entre :",
+      "question_en": "For an aerofoil section, the angle of attack (α) is the angle between:",
+      "options": [
+        "la ligne moyenne et l’horizontale du lieu",
+        "la ligne moyenne et la direction de l’écoulement libre",
+        "la corde et l’axe longitudinal de l’avion",
+        "la corde et la direction de l’écoulement libre"
+      ],
+      "options_en": [
+        "the camber line and the local horizontal",
+        "the camber line and the direction of the free stream",
+        "the chord line and the longitudinal axis of the aeroplane",
+        "the chord line and the direction of the free stream"
+      ],
+      "correct_answer": "la corde et la direction de l’écoulement libre",
+      "explanation": "En deux dimensions, la référence est la corde, et l’on mesure son angle avec le vent relatif loin devant le profil. L’angle entre la corde et l’axe longitudinal est le calage de l’aile (angle of incidence), fixé à la construction. La ligne moyenne est courbe : elle ne peut pas servir de référence angulaire. L’horizontale intervient dans l’assiette et la pente.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "In two dimensions the reference is the chord line, and its angle is measured to the relative wind far ahead of the section. The angle between the chord line and the longitudinal axis is the angle of incidence, fixed at construction. The camber line is curved: it cannot serve as an angular reference. The horizontal comes into pitch attitude and flight path angle.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C02",
+      "concept_title": "Résultante, portance et traînée",
+      "level": 3,
+      "question": "En air calme, ailes horizontales, un avion descend sur une trajectoire à 6° sous l’horizontale, avec une assiette de 2° à piquer. Par rapport à la verticale, la portance est inclinée de :",
+      "question_en": "In still air, wings level, an aeroplane descends on a flight path 6° below the horizontal, with a pitch attitude of 2° nose-down. Relative to the vertical, lift is tilted by:",
+      "options": [
+        "6° vers l’arrière",
+        "4° vers l’arrière",
+        "2° vers l’avant",
+        "6° vers l’avant"
+      ],
+      "options_en": [
+        "6° rearwards",
+        "4° rearwards",
+        "2° forwards",
+        "6° forwards"
+      ],
+      "correct_answer": "6° vers l’avant",
+      "explanation": "La portance est perpendiculaire à l’écoulement libre, donc à la trajectoire. Celle-ci plonge de 6° : la perpendiculaire bascule de 6° vers l’avant. Le sens arrière correspond à une montée. Les 2° de l’assiette supposent à tort que la portance est perpendiculaire à l’axe de l’avion ; 4° est l’angle d’attaque, sans rapport avec la verticale.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Lift is perpendicular to the free stream, hence to the flight path. The path slopes down by 6°: the perpendicular swings 6° forwards. The rearward direction corresponds to a climb. The 2° of the pitch attitude wrongly assume that lift is perpendicular to the aeroplane axis; 4° is the angle of attack, unrelated to the vertical.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C02",
+      "concept_title": "Résultante, portance et traînée",
+      "level": 3,
+      "question": "Un profil placé à un angle d’attaque de 10° subit une résultante aérodynamique de 10 000 N, inclinée de 4° vers l’arrière par rapport à la perpendiculaire à l’écoulement libre. Sa traînée est proche de :",
+      "question_en": "An aerofoil section at an angle of attack of 10° experiences an aerodynamic resultant of 10,000 N, tilted 4° rearwards from the perpendicular to the free stream. Its drag is close to:",
+      "options": [
+        "2 420 N",
+        "700 N",
+        "1 050 N",
+        "1 740 N"
+      ],
+      "options_en": [
+        "2,420 N",
+        "700 N",
+        "1,050 N",
+        "1,740 N"
+      ],
+      "correct_answer": "700 N",
+      "explanation": "La traînée est la composante parallèle à l’écoulement libre : 10 000 × sin 4° = 698 N. Utiliser l’angle d’attaque à la place des 4° donne 1 740 N. Soustraire les deux angles (6°) donne 1 050 N, les additionner (14°) donne 2 420 N. La direction de la corde n’intervient pas.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Drag is the component parallel to the free stream: 10,000 × sin 4° = 698 N. Using the angle of attack instead of the 4° gives 1,740 N. Subtracting the two angles (6°) gives 1,050 N, adding them (14°) gives 2,420 N. The direction of the chord line does not come into it.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "10000*sin(radians(4))",
+        "value": 700,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_102_C02",
+      "concept_title": "Résultante, portance et traînée",
+      "level": 2,
+      "question": "Un profil à cambrure positive vole à un angle d’attaque usuel. Les pressions qui l’entourent se réduisent à une force unique, sans moment. Où s’applique-t-elle et comment est-elle dirigée par rapport à l’écoulement libre ?",
+      "question_en": "A positively cambered section is at a usual angle of attack. The pressures around it reduce to a single force, with no moment. Where does it act and how is it directed relative to the free stream?",
+      "options": [
+        "Au centre de poussée, vers le haut et l’avant",
+        "Au centre aérodynamique, vers le haut et l’avant",
+        "Au centre de poussée, vers le haut et l’arrière",
+        "Au centre aérodynamique, vers le haut et l’arrière"
+      ],
+      "options_en": [
+        "At the centre of pressure, upwards and forwards",
+        "At the aerodynamic centre, upwards and forwards",
+        "At the centre of pressure, upwards and rearwards",
+        "At the aerodynamic centre, upwards and rearwards"
+      ],
+      "correct_answer": "Au centre de poussée, vers le haut et l’arrière",
+      "explanation": "Le centre de poussée est, par définition, le point où la résultante agit seule. Ramenée au centre aérodynamique, vers 25 % de la corde, elle devrait être accompagnée d’un moment à piquer, puisque le profil est cambré. La composante parallèle à l’écoulement est la traînée, dirigée vers l’arrière : la résultante ne peut pas pencher vers l’avant.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "The centre of pressure is, by definition, the point where the resultant acts alone. Transferred to the aerodynamic centre, near 25 % of the chord, it would have to be accompanied by a nose-down moment, since the section is cambered. The component parallel to the flow is drag, directed rearwards: the resultant cannot lean forwards.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "concept_title": "Le moment aérodynamique",
+      "level": 2,
+      "question": "On fait varier une à une quatre grandeurs : 1. l’angle d’attaque ; 2. la pression dynamique ; 3. la position du centre de gravité ; 4. la longueur de la corde. Pour un profil cambré, loin du décrochage, lesquelles modifient le moment aérodynamique autour du foyer (AC) ?",
+      "question_en": "Four quantities are varied one at a time: 1. angle of attack; 2. dynamic pressure; 3. position of the centre of gravity; 4. length of the chord. For a cambered section, far from the stall, which of them modify the aerodynamic moment about the aerodynamic centre (AC)?",
+      "options": [
+        "2 et 4",
+        "3 et 4",
+        "1 et 3",
+        "1 et 2"
+      ],
+      "options_en": [
+        "2 and 4",
+        "3 and 4",
+        "1 and 3",
+        "1 and 2"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "Moment = CM × ½ρV² × S × c : la pression dynamique et la corde le modifient. Le foyer est justement le point autour duquel l’angle d’attaque ne le change pas : c’est autour d’un autre point qu’il interviendrait. Le centre de gravité n’a aucun effet sur les pressions autour du profil ; il compte pour l’équilibre de l’avion.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Moment = CM × ½ρV² × S × c: dynamic pressure and chord modify it. The aerodynamic centre is precisely the point about which angle of attack does not change it: it would come into play about another point. The centre of gravity has no effect on the pressures around the section; it matters for the balance of the aeroplane.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.05",
+        "081.01.01.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.05, 081.01.01.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "concept_title": "Le moment aérodynamique",
+      "level": 2,
+      "question": "Un profil symétrique est placé à un angle d’attaque de 5°, loin du décrochage. Autour de son foyer (AC), le moment aérodynamique est :",
+      "question_en": "A symmetrical section is set at an angle of attack of 5°, far from the stall. About its aerodynamic centre (AC), the aerodynamic moment is:",
+      "options": [
+        "nul, car la résultante passe par ce point",
+        "à piquer, car la résultante passe en arrière de ce point",
+        "à cabrer, car la résultante passe en avant de ce point",
+        "nul, car la résultante est elle-même nulle"
+      ],
+      "options_en": [
+        "zero, because the resultant passes through this point",
+        "nose-down, because the resultant passes behind this point",
+        "nose-up, because the resultant passes ahead of this point",
+        "zero, because the resultant is itself zero"
+      ],
+      "correct_answer": "nul, car la résultante passe par ce point",
+      "explanation": "Sans cambrure, le centre de poussée reste au foyer aux angles d’attaque usuels : la force n’a pas de bras de levier et le moment est nul. À 5°, la portance existe bien ; la résultante n’est nulle qu’à α = 0, traînée mise à part. Un moment à piquer caractérise la cambrure positive, un moment à cabrer la cambrure négative.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "Without camber, the centre of pressure stays at the aerodynamic centre at the usual angles of attack: the force has no lever arm and the moment is zero. At 5° lift does exist; the resultant is zero only at α = 0, drag apart. A nose-down moment is typical of positive camber, a nose-up moment of negative camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "concept_title": "Le moment aérodynamique",
+      "level": 2,
+      "question": "Un profil à cambrure positive est placé à son angle d’attaque de portance nulle. Autour de son foyer, le moment aérodynamique est :",
+      "question_en": "A positively cambered section is set at its zero-lift angle of attack. About its aerodynamic centre, the aerodynamic moment is:",
+      "options": [
+        "nul, car le profil ne subit plus de différence de pression",
+        "nul, car les forces avant et arrière se compensent",
+        "à piquer, car les forces avant et arrière forment un couple",
+        "à cabrer, car les forces avant et arrière forment un couple"
+      ],
+      "options_en": [
+        "zero, because the section no longer has any pressure difference",
+        "zero, because the front and rear forces cancel out",
+        "nose-down, because the front and rear forces form a couple",
+        "nose-up, because the front and rear forces form a couple"
+      ],
+      "correct_answer": "à piquer, car les forces avant et arrière forment un couple",
+      "explanation": "À portance nulle, l’avant du profil est poussé vers le bas et l’arrière vers le haut : la somme des forces est nulle, mais leurs effets de rotation s’ajoutent et font piquer. Conclure que le moment est nul parce que les forces se compensent confond somme des forces et somme des moments. Un couple à cabrer est celui d’une cambrure négative.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "At zero lift, the front of the section is pushed down and the rear is pushed up: the sum of the forces is zero, but their turning effects add up and pitch the nose down. Concluding that the moment is zero because the forces cancel out confuses the sum of forces with the sum of moments. A nose-up couple is that of a negative camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "concept_title": "Le moment aérodynamique",
+      "level": 2,
+      "question": "La TAS d’un avion augmente de 20 % à altitude, température et configuration constantes. Le moment autour du foyer de son profil d’aile, à cambrure positive, devient :",
+      "question_en": "The TAS of an aeroplane increases by 20 % at constant altitude, temperature and configuration. The moment about the aerodynamic centre of its positively cambered wing section becomes:",
+      "options": [
+        "plus fort de 44 %, à cabrer",
+        "plus fort de 20 %, à piquer",
+        "plus fort de 44 %, à piquer",
+        "plus fort de 20 %, à cabrer"
+      ],
+      "options_en": [
+        "44 % stronger, nose-up",
+        "20 % stronger, nose-down",
+        "44 % stronger, nose-down",
+        "20 % stronger, nose-up"
+      ],
+      "correct_answer": "plus fort de 44 %, à piquer",
+      "explanation": "Le moment est proportionnel à la pression dynamique, donc au carré de la vitesse : 1,20² = 1,44, soit 44 % de plus. Compter 20 % oublie le carré. Une cambrure positive donne un moment à piquer, quelle que soit la vitesse ; le moment à cabrer correspond à une cambrure négative.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "The moment is proportional to dynamic pressure, hence to the square of speed: 1.20² = 1.44, that is 44 % more. Counting 20 % forgets the square. A positive camber gives a nose-down moment, whatever the speed; a nose-up moment corresponds to a negative camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.05",
+        "081.01.01.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.05, 081.01.01.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(1.2**2-1)*100",
+        "value": 44,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_081_102_C03",
+      "concept_title": "Le moment aérodynamique",
+      "level": 2,
+      "question": "Un profil a une cambrure négative. Sa ligne moyenne passe :",
+      "question_en": "An aerofoil section has negative camber. Its camber line lies:",
+      "options": [
+        "sous la corde, et son moment autour du foyer est à piquer",
+        "au-dessus de la corde, et son moment autour du foyer est à piquer",
+        "sous la corde, et son moment autour du foyer est à cabrer",
+        "au-dessus de la corde, et son moment autour du foyer est à cabrer"
+      ],
+      "options_en": [
+        "below the chord line, and its moment about the aerodynamic centre is nose-down",
+        "above the chord line, and its moment about the aerodynamic centre is nose-down",
+        "below the chord line, and its moment about the aerodynamic centre is nose-up",
+        "above the chord line, and its moment about the aerodynamic centre is nose-up"
+      ],
+      "correct_answer": "sous la corde, et son moment autour du foyer est à cabrer",
+      "explanation": "Le signe de la cambrure dit de quel côté de la corde passe la ligne moyenne : au-dessous si elle est négative. La répartition des pressions est alors celle d’un profil à cambrure positive retourné, et le moment à piquer devient un moment à cabrer. Une ligne moyenne au-dessus de la corde, avec un moment à piquer, décrit la cambrure positive.\n\n![Coupe d’un profil cambré avec sa corde, sa ligne moyenne, son épaisseur maximale et l’écoulement libre qui arrive de la gauche.](/illustrations/pro-081-102.svg)",
+      "explanation_en": "The sign of the camber tells on which side of the chord line the camber line lies: below if it is negative. The pressure distribution is then that of a positively cambered section turned upside down, and the nose-down moment becomes a nose-up moment. A camber line above the chord line, with a nose-down moment, describes positive camber.\n\n![Section of a cambered aerofoil with its chord line, camber line, maximum thickness and the free stream coming from the left.](/illustrations/en/pro-081-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.01.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.01.03.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-102-f1.svg",
+      "alt": "Annexe : contour d’un profil gradué en pour cent de la corde",
+      "alt_en": "Appendix: outline of an aerofoil section graduated in per cent of chord",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Distance depuis le bord d’attaque (% de la corde)",
+          "label_en": "Distance from the leading edge (% of chord)",
+          "min": 0,
+          "max": 100,
+          "step": 10
+        },
+        "y": {
+          "label": "Ordonnée (% de la corde)",
+          "label_en": "Ordinate (% of chord)",
+          "min": -6,
+          "max": 14,
+          "step": 2
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                100,
+                -0.0
+              ],
+              [
+                90.0,
+                2.43
+              ],
+              [
+                82.0,
+                4.13
+              ],
+              [
+                74.0,
+                5.64
+              ],
+              [
+                66.0,
+                6.96
+              ],
+              [
+                58.0,
+                8.07
+              ],
+              [
+                50.0,
+                8.96
+              ],
+              [
+                43.0,
+                9.53
+              ],
+              [
+                36.0,
+                9.89
+              ],
+              [
+                30.0,
+                10.0
+              ],
+              [
+                25.0,
+                9.83
+              ],
+              [
+                20.0,
+                9.29
+              ],
+              [
+                15.0,
+                8.34
+              ],
+              [
+                10.0,
+                6.9
+              ],
+              [
+                6.0,
+                5.28
+              ],
+              [
+                3.0,
+                3.6
+              ],
+              [
+                1.25,
+                2.22
+              ],
+              [
+                0.3,
+                1.03
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0.3,
+                -0.87
+              ],
+              [
+                1.25,
+                -1.57
+              ],
+              [
+                3.0,
+                -2.08
+              ],
+              [
+                6.0,
+                -2.4
+              ],
+              [
+                10.0,
+                -2.46
+              ],
+              [
+                15.0,
+                -2.34
+              ],
+              [
+                20.0,
+                -2.18
+              ],
+              [
+                25.0,
+                -2.05
+              ],
+              [
+                30.0,
+                -2.0
+              ],
+              [
+                36.0,
+                -1.95
+              ],
+              [
+                43.0,
+                -1.81
+              ],
+              [
+                50.0,
+                -1.61
+              ],
+              [
+                58.0,
+                -1.35
+              ],
+              [
+                66.0,
+                -1.07
+              ],
+              [
+                74.0,
+                -0.8
+              ],
+              [
+                82.0,
+                -0.55
+              ],
+              [
+                90.0,
+                -0.3
+              ],
+              [
+                100,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "note": "Échelle verticale agrandie ; la ligne d’ordonnée 0 est la corde",
+        "note_en": "Enlarged vertical scale; the line of ordinate 0 is the chord line"
+      }
+    }
+  ]
+}

@@ -1,0 +1,995 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_130",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Messages et avertissements pour préparer le vol",
+    "chapter_title_en": "Messages and warnings for flight planning",
+    "learning_objective": "Décoder METAR, SPECI, TREND, TAF, SIGMET et AIRMET, choisir le bon message pour chaque phase du vol et réagir aux avertissements d’aérodrome.",
+    "learning_objective_en": "Decode METAR, SPECI, TREND, TAF, SIGMET and AIRMET, choose the right message for each phase of flight and react to aerodrome warnings.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 75,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 30,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-130.svg",
+      "alt": "Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape",
+      "alt_en": "A flight from departure to arrival, with the weather messages useful at each stage",
+      "title": "Quel message pour quelle partie du vol",
+      "title_en": "Which message for which part of the flight",
+      "subtitle": "Chaque message a un lieu et une durée",
+      "subtitle_en": "Each message has a place and a duration"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "title": "Lire un METAR groupe par groupe",
+      "title_en": "Reading a METAR group by group",
+      "content": "![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)\n\nLe METAR est la photographie officielle du temps sur un aérodrome. Une erreur d’un seul groupe peut faire croire qu’une approche est possible.\n\n### Ordre des groupes\nUn **METAR** est un message d’observation régulière, établi toutes les heures ou toutes les demi-heures. Exemple :\n\n**METAR YUDO 221030Z 24015G27KT 200V270 1200 0600SE R27/0750D +SHRA BR BKN012 FEW025CB 09/08 Q1008**\n\n| Groupe | Lecture |\n|---|---|\n| 24015G27KT | vent du 240° **vrai**, 15 kt en moyenne sur 10 min, rafales à 27 kt |\n| 200V270 | direction variable entre 200° et 270° |\n| 1200 0600SE | visibilité dominante 1 200 m, minimale 600 m au sud-est |\n| R27/0750D | RVR 750 m piste 27, en baisse (D) depuis 10 min |\n| +SHRA BR | forte averse de pluie, brume |\n| BKN012 | 5 à 7 octas, base à 1 200 ft **au-dessus de l’aérodrome** |\n| 09/08 | température et point de rosée |\n| Q1008 | QNH en hPa entiers |\n\n### Règles utiles\n- **RVR** : donnée si elle-même ou la visibilité est inférieure à 1 500 m. U = hausse, D = baisse, N = stable ; M = inférieure à, P = supérieure à la valeur écrite.\n- **Arrondis** : visibilité, RVR, base des nuages et QNH vont vers le **bas** ; la température va au degré le plus proche.\n- **Pas de la RVR** : 25 m sous 400 m, 50 m de 400 à 800 m, 100 m au-delà.\n- **Visibilité minimale** : ajoutée si elle est inférieure à 1 500 m, ou à la moitié de la dominante tout en étant sous 5 000 m.\n\n### CAVOK\nIl remplace visibilité, temps et nuages si trois conditions sont réunies : visibilité d’au moins **10 km** ; aucun nuage sous **5 000 ft** ou sous l’altitude minimale de secteur la plus élevée, la plus grande des deux valeurs étant retenue, et ni Cb ni TCU à aucune hauteur ; aucun temps significatif.\n\n### Codes de temps\nMI mince, BC en bancs, PR partiel, DR chasse basse, BL chasse élevée, SH averse, TS orage, FZ se congelant, VC au voisinage, RE récent. DZ bruine, RA pluie, SN neige, PL granules de glace, GR grêle, BR brume, FG brouillard, HZ brume sèche, SQ grain. Le signe − veut dire faible, + fort, sans signe modéré.\n\n**À retenir**\n\n- Vent en degrés vrais ; hauteurs comptées depuis l’aérodrome.\n- U, D, N décrivent le passé récent, pas une prévision.\n- CAVOK ne veut pas dire « ciel sans nuage ».",
+      "content_en": "![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)\n\nThe METAR is the official snapshot of the weather at an aerodrome. Misreading a single group may make an approach look possible when it is not.\n\n### Order of the groups\nA **METAR** is a routine observation report, issued every hour or every half-hour. Example:\n\n**METAR YUDO 221030Z 24015G27KT 200V270 1200 0600SE R27/0750D +SHRA BR BKN012 FEW025CB 09/08 Q1008**\n\n| Group | Reading |\n|---|---|\n| 24015G27KT | wind from 240° **true**, mean 15 kt over 10 min, gusts 27 kt |\n| 200V270 | direction varying between 200° and 270° |\n| 1200 0600SE | prevailing visibility 1,200 m, minimum 600 m to the south-east |\n| R27/0750D | RVR 750 m on runway 27, falling (D) over the past 10 min |\n| +SHRA BR | heavy rain shower, mist |\n| BKN012 | 5 to 7 oktas, base 1,200 ft **above the aerodrome** |\n| 09/08 | temperature and dew point |\n| Q1008 | QNH in whole hPa |\n\n### Useful rules\n- **RVR**: given when it, or the visibility, is below 1,500 m. U = rising, D = falling, N = no change; M = less than, P = more than the value written.\n- **Rounding**: visibility, RVR, cloud base and QNH go **down**; temperature goes to the nearest degree.\n- **RVR steps**: 25 m below 400 m, 50 m from 400 to 800 m, 100 m above.\n- **Minimum visibility**: added when below 1,500 m, or below half the prevailing value while under 5,000 m.\n\n### CAVOK\nIt replaces visibility, weather and cloud when three conditions are met: visibility of at least **10 km**; no cloud below **5,000 ft** or below the highest minimum sector altitude, whichever is greater, and neither CB nor TCU at any height; no significant weather.\n\n### Weather codes\nMI shallow, BC patches, PR partial, DR low drifting, BL blowing, SH shower, TS thunderstorm, FZ freezing, VC in the vicinity, RE recent. DZ drizzle, RA rain, SN snow, PL ice pellets, GR hail, BR mist, FG fog, HZ haze, SQ squall. The sign − means light, + heavy, no sign moderate.\n\n**Key points**\n\n- Wind in degrees true; heights measured from the aerodrome.\n- U, D, N describe the recent past, not a forecast.\n- CAVOK does not mean “cloudless sky”.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01"
+    },
+    {
+      "concept_id": "ATPL_050_130_C02",
+      "title": "SPECI, TREND, MET REPORT et état de piste",
+      "title_en": "SPECI, TREND, MET REPORT and runway state",
+      "content": "Entre deux METAR, le temps continue d’évoluer. Ces messages disent ce qui vient de changer et ce qui changera d’ici l’atterrissage.\n\n### SPECI\nLe **SPECI** est une observation spéciale, au format du METAR, émise hors de l’heure régulière quand un seuil est franchi (vent, visibilité, RVR, temps, plafond).\n- Une **aggravation** est diffusée **immédiatement**, même si un autre élément s’améliore en même temps.\n- Une **amélioration** n’est diffusée qu’après avoir duré **10 min**.\n- Il n’est pas exigé là où les METAR sont semi-horaires.\n\n### TREND\nLa **prévision de tendance** suit le METAR et couvre les **2 heures** qui suivent l’observation.\n- **NOSIG** : aucun changement significatif attendu.\n- **BECMG** : changement durable. **TEMPO** : fluctuations de moins d’une heure chacune, et de moins de la moitié de la période au total.\n- **FM** début, **TL** fin, **AT** heure précise. Exemple : BECMG FM1030 TL1130 0800 FG signifie que le changement commence à 10 h 30 et s’achève au plus tard à 11 h 30, avec 800 m dans le brouillard.\n\n### MET REPORT et SPECIAL\n\n| Message | Diffusion | Vent moyen | Pression |\n|---|---|---|---|\n| METAR, SPECI | hors de l’aérodrome | 10 min | QNH |\n| **MET REPORT**, **SPECIAL** | sur l’aérodrome d’origine | 2 min | QNH, et QFE si besoin |\n\nLe **MET REPORT** est le message régulier local, le **SPECIAL** son équivalent hors horaire. Destinés aux avions qui arrivent ou partent, ils alimentent l’ATIS.\n\n### Groupe d’état de piste\nLe groupe de l’ancien METAR se lit avec une table : dans R27/421594, 27 est la piste, 4 le dépôt (neige sèche), 2 l’étendue (11 à 25 %), 15 l’épaisseur en mm, 94 le freinage (moyen à bon). Une valeur de 00 à 90 donne un coefficient : 28 = 0,28.\n- Dépôts : 0 sèche, 1 humide, 2 mouillée, 3 givre, 4 neige sèche, 5 neige mouillée, 6 neige fondante, 7 glace, 8 neige compactée, 9 ornières gelées.\n- Freinage : 91 mauvais, 92 moyen à mauvais, 93 moyen, 94 moyen à bon, 95 bon, 99 non fiable.\n\nCe groupe a été retiré du METAR en **août 2021**. L’état de la piste vient maintenant du compte rendu **RCR**, transmis par SNOWTAM, par l’ATIS ou par radio.\n\n**À retenir**\n\n- SPECI : aggravation tout de suite, amélioration après 10 min.\n- TREND : 2 h. MET REPORT : pour l’aérodrome lui-même.",
+      "content_en": "Between two METARs the weather keeps changing. These messages tell what has just changed and what will change before landing.\n\n### SPECI\nThe **SPECI** is a special observation in METAR format, issued outside the routine time when a threshold is crossed (wind, visibility, RVR, weather, ceiling).\n- A **deterioration** is disseminated **immediately**, even if another element improves at the same time.\n- An **improvement** is disseminated only after it has lasted **10 min**.\n- It is not required where METARs are half-hourly.\n\n### TREND\nThe **trend forecast** follows the METAR and covers the **2 hours** after the observation.\n- **NOSIG**: no significant change expected.\n- **BECMG**: lasting change. **TEMPO**: fluctuations of less than one hour each, and less than half of the period in total.\n- **FM** start, **TL** end, **AT** precise time. Example: BECMG FM1030 TL1130 0800 FG means that the change starts at 10:30 and is complete by 11:30 at the latest, with 800 m in fog.\n\n### MET REPORT and SPECIAL\n\n| Message | Dissemination | Mean wind | Pressure |\n|---|---|---|---|\n| METAR, SPECI | beyond the aerodrome | 10 min | QNH |\n| **MET REPORT**, **SPECIAL** | at the aerodrome of origin | 2 min | QNH, and QFE as required |\n\nThe **MET REPORT** is the local routine report, the **SPECIAL** its non-routine equivalent. Intended for arriving and departing aircraft, they feed the ATIS.\n\n### Runway state group\nThe group of the former METAR is read with a table: in R27/421594, 27 is the runway, 4 the deposit (dry snow), 2 the extent (11 to 25%), 15 the depth in mm, 94 the braking action (medium to good). A value from 00 to 90 gives a coefficient: 28 = 0.28.\n- Deposits: 0 dry, 1 damp, 2 wet, 3 rime or frost, 4 dry snow, 5 wet snow, 6 slush, 7 ice, 8 compacted snow, 9 frozen ruts.\n- Braking: 91 poor, 92 medium to poor, 93 medium, 94 medium to good, 95 good, 99 unreliable.\n\nThis group was removed from the METAR in **August 2021**. Runway condition now comes from the **RCR** report, passed by SNOWTAM, ATIS or radio.\n\n**Key points**\n\n- SPECI: deterioration at once, improvement after 10 min.\n- TREND: 2 h. MET REPORT: for the aerodrome itself.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.01.01",
+        "050.10.03.01.03",
+        "050.10.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01, 050.10.03.01.03, 050.10.03.01.05"
+    },
+    {
+      "concept_id": "ATPL_050_130_C03",
+      "title": "Le TAF, prévision d’aérodrome",
+      "title_en": "The TAF, aerodrome forecast",
+      "content": "Le TAF décide du choix de la destination, du dégagement et du carburant : il faut savoir ce qu’il annonce à l’heure d’arrivée.\n\n### Portée et validité\nLe **TAF** décrit le temps prévu **sur un aérodrome**. Sa validité est de **9 h**, avec un renouvellement toutes les 3 h, ou de **24 ou 30 h**, avec un renouvellement toutes les 6 h. Un nouveau TAF annule le précédent. Les heures s’écrivent jour et heure : 2206/2306 va du 22 à 06 h UTC au 23 à 06 h UTC.\n\n### Groupes d’évolution\n\n| Groupe | Sens |\n|---|---|\n| **FM**221400 | dès 14 h, **tout** ce qui précède est remplacé |\n| **BECMG** 2212/2214 | changement en 4 h au plus ; les nouvelles valeurs **durent** ensuite |\n| **TEMPO** 2208/2212 | fluctuations de moins d’une heure, moins de la moitié du temps au total |\n| **PROB30**, **PROB40** | probabilité de 30 ou 40 % ; seul ou devant TEMPO |\n\nAprès un BECMG, seuls les éléments cités changent ; les autres restent ceux du début. Après un FM, rien ne reste.\n\n### Exemple\n**TAF YUCC 220500Z 2206/2306 24010KT 9999 BKN030 TEMPO 2208/2212 4000 RA BKN012 BECMG 2212/2214 28018G30KT SCT035 FM222000 VRB02KT 3000 BR NSC**\n- À 10 h : 240°/10 kt et BKN030, mais par moments 4 000 m, pluie, plafond à 1 200 ft.\n- À 13 h : le changement est en cours ; il faut prévoir la situation la moins favorable des deux.\n- À 16 h : 280°/18 kt avec rafales à 30 kt, SCT035 ; la visibilité, non citée, reste à 10 km ou plus.\n- À 21 h : vent faible, 3 000 m dans la brume. Tout le reste a disparu.\n\n### Autres mentions\n**NSW** fin du temps significatif, **NSC** pas de nuage significatif, **TX/TN** températures extrêmes, **AMD** amendé, **COR** corrigé, **CNL** annulé.\n\n**À retenir**\n\n- BECMG dure, TEMPO revient à l’état de départ, FM remplace tout.\n- Seule compte la ligne valable à l’heure prévue d’arrivée.",
+      "content_en": "The TAF drives the choice of destination, alternate and fuel: you must know what it announces for the time of arrival.\n\n### Scope and validity\nThe **TAF** describes the weather expected **at an aerodrome**. Its validity is **9 h**, renewed every 3 h, or **24 or 30 h**, renewed every 6 h. A new TAF cancels the previous one. Times are written as day and hour: 2206/2306 runs from the 22nd at 06 UTC to the 23rd at 06 UTC.\n\n### Change groups\n\n| Group | Meaning |\n|---|---|\n| **FM**221400 | from 14 UTC, **everything** before it is replaced |\n| **BECMG** 2212/2214 | change within 4 h at most; the new values then **last** |\n| **TEMPO** 2208/2212 | fluctuations of less than one hour, less than half of the time in total |\n| **PROB30**, **PROB40** | probability of 30 or 40%; alone or before TEMPO |\n\nAfter a BECMG, only the elements quoted change; the others stay as at the start. After an FM, nothing remains.\n\n### Example\n**TAF YUCC 220500Z 2206/2306 24010KT 9999 BKN030 TEMPO 2208/2212 4000 RA BKN012 BECMG 2212/2214 28018G30KT SCT035 FM222000 VRB02KT 3000 BR NSC**\n- At 10 UTC: 240°/10 kt and BKN030, but at times 4,000 m, rain, ceiling 1,200 ft.\n- At 13 UTC: the change is under way; plan for the less favourable of the two situations.\n- At 16 UTC: 280°/18 kt gusting 30 kt, SCT035; visibility, not quoted, stays at 10 km or more.\n- At 21 UTC: light wind, 3,000 m in mist. All the rest has gone.\n\n### Other terms\n**NSW** end of significant weather, **NSC** no significant cloud, **TX/TN** extreme temperatures, **AMD** amended, **COR** corrected, **CNL** cancelled.\n\n**Key points**\n\n- BECMG lasts, TEMPO returns to the initial state, FM replaces everything.\n- Only the line valid at the expected time of arrival matters.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01"
+    },
+    {
+      "concept_id": "ATPL_050_130_C04",
+      "title": "SIGMET, AIRMET, GAMET et cendres volcaniques",
+      "title_en": "SIGMET, AIRMET, GAMET and volcanic ash",
+      "content": "Ces messages parlent d’une **région d’information de vol**, et non d’un aérodrome : ils servent à choisir la route et le niveau.\n\n### SIGMET : le danger pour tous\nUn **SIGMET** signale un phénomène observé ou prévu qui menace tout aéronef :\n- orages **obscurcis** (OBSC), **noyés** (EMBD), **fréquents** (FRQ) ou en **ligne de grains** (SQL), avec ou sans grêle (GR) ;\n- **forte** turbulence, **fort** givrage, **fortes** ondes orographiques ;\n- cyclone tropical, forte tempête de sable ou de poussière, cendres volcaniques, nuage radioactif.\n\nIl est valable **4 h** au plus, ou **6 h** pour les cendres volcaniques et les cyclones tropicaux.\n\n### AIRMET : le danger à basse altitude\nUn **AIRMET** vise les vols sous le **FL 100** (FL 150 en montagne), pour des phénomènes moins violents : givrage, turbulence ou ondes **modérés**, orages isolés ou occasionnels, vent de surface de plus de 30 kt, visibilité sous 5 000 m, plafond sous 1 000 ft, montagnes masquées, Cb ou TCU. Il est valable 4 h au plus. En **France**, ces dangers ne font pas l’objet d’un message AIRMET : ils figurent sur la carte TEMSI France.\n\n### Décoder\n\n**YUDD SIGMET 3 VALID 221400/221800 YUDO- YUDD DELTA FIR SEV ICE OBS AT 1350Z N OF N48 FL080/160 MOV NE 15KT INTSF**\n\nTroisième SIGMET du jour pour la FIR DELTA, valable de 14 à 18 h UTC : givrage fort **observé** à 13 h 50, au nord du 48° N, du FL 080 au FL 160, allant vers le nord-est à 15 kt et **s’intensifiant**. FCST = prévu ; STNR = stationnaire ; WKN = s’affaiblit ; NC = sans changement.\n\n### Autres messages\n- Le **GAMET** est une prévision de **zone** en langage clair abrégé, pour les vols à basse altitude. Il décrit les phénomènes dangereux, puis des compléments : systèmes de pression, vents, nuages, isotherme 0 °C.\n- L’**avis de cendres volcaniques** donne le volcan, l’étendue du nuage observé et sa position prévue à 6, 12 et 18 h. Il est mis à jour au moins toutes les 6 h.\n- Le **compte rendu en vol spécial** (ARS) rapporte un danger rencontré par un équipage ; il est diffusé comme un SIGMET et peut en déclencher un.\n\n**À retenir**\n\n- Fort : SIGMET. Modéré à basse altitude : AIRMET.\n- OBS = observé, FCST = prévu ; INTSF et WKN disent l’évolution.",
+      "content_en": "These messages deal with a **flight information region**, not with an aerodrome: they help choose the route and the level.\n\n### SIGMET: a danger to everyone\nA **SIGMET** reports an observed or forecast phenomenon that threatens any aircraft:\n- **obscured** (OBSC), **embedded** (EMBD), **frequent** (FRQ) or **squall line** (SQL) thunderstorms, with or without hail (GR);\n- **severe** turbulence, **severe** icing, **severe** mountain waves;\n- tropical cyclone, heavy sandstorm or duststorm, volcanic ash, radioactive cloud.\n\nIt is valid for **4 h** at most, or **6 h** for volcanic ash and tropical cyclones.\n\n### AIRMET: a danger at low level\nAn **AIRMET** is meant for flights below **FL 100** (FL 150 in mountains), for less violent phenomena: **moderate** icing, turbulence or waves, isolated or occasional thunderstorms, surface wind above 30 kt, visibility below 5,000 m, ceiling below 1,000 ft, mountains obscured, CB or TCU. It is valid for 4 h at most. In **France**, these dangers are not issued as an AIRMET message: they appear on the TEMSI France chart.\n\n### Decoding\n\n**YUDD SIGMET 3 VALID 221400/221800 YUDO- YUDD DELTA FIR SEV ICE OBS AT 1350Z N OF N48 FL080/160 MOV NE 15KT INTSF**\n\nThird SIGMET of the day for the DELTA FIR, valid from 14 to 18 UTC: severe icing **observed** at 13:50, north of 48° N, from FL 080 to FL 160, moving north-east at 15 kt and **intensifying**. FCST = forecast; STNR = stationary; WKN = weakening; NC = no change.\n\n### Other messages\n- The **GAMET** is an **area** forecast in abbreviated plain language for low-level flights. It describes hazardous phenomena, then additional items: pressure systems, winds, cloud, 0 °C isotherm.\n- The **volcanic ash advisory** gives the volcano, the extent of the observed cloud and its forecast position at 6, 12 and 18 h. It is updated at least every 6 h.\n- The **special air-report** (ARS) relays a danger met by a crew; it is disseminated like a SIGMET and may trigger one.\n\n**Key points**\n\n- Severe: SIGMET. Moderate at low level: AIRMET.\n- OBS = observed, FCST = forecast; INTSF and WKN give the evolution.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.01.01",
+        "050.10.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01, 050.10.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_050_130_C05",
+      "title": "S’informer avant et pendant le vol",
+      "title_en": "Getting information before and during the flight",
+      "content": "Un bon dossier de vol vieillit vite. Il faut savoir quoi demander avant le départ, puis où trouver les nouveautés en route.\n\n### Avant le vol\n- L’**exposé verbal** est un commentaire oral sur les conditions existantes et prévues.\n- La **consultation** est une discussion avec un météorologiste, qui répond aux questions de l’équipage.\n- La **documentation de vol** est l’ensemble des documents écrits, cartes et messages, remis ou mis en ligne.\n\nLes renseignements doivent couvrir l’heure, les niveaux et toute la route, **jusqu’aux dégagements**. L’équipage peut recevoir : cartes de vent et de température en altitude, cartes de temps significatif, METAR, SPECI et TREND, TAF, SIGMET et AIRMET, comptes rendus en vol spéciaux, avis de cendres et de cyclones, avertissements d’aérodrome, images satellite et radar.\n\n### Appliquer au vol\nRattachez chaque document à une heure et à un lieu : METAR et TREND pour le départ, cartes et SIGMET pour la route, **TAF** pour l’arrivée et les dégagements.\n\n### Pendant le vol\n\n| Diffusion | Aérodromes | Contenu |\n|---|---|---|\n| **ATIS** | un seul | temps actuel, QNH, piste en service, niveau de transition ; repéré par une **lettre** |\n| **VOLMET** | plusieurs | METAR, SPECI, TREND, TAF, SIGMET, lus en boucle ou par liaison de données |\n\nLe vent de l’ATIS est donné en degrés **magnétiques**, celui d’un METAR lu par le VOLMET en degrés vrais. Le **service d’information de vol** transmet aussi les SIGMET, les AIRMET, l’activité volcanique et le temps au départ, à destination et aux dégagements.\n\n### Exemple de calcul\nUn SIGMET signale à 14 h une ligne d’orages qui se déplace vers l’est à 20 kt. À 14 h 15, elle a avancé de 5 NM. Un avion qui la rejoint par l’ouest à 140 kt s’en rapproche à 140 − 20 = 120 kt ; s’il venait de l’est, ce serait à 160 kt.\n\n**À retenir**\n\n- ATIS : un terrain, maintenant. VOLMET : plusieurs terrains, pour choisir.\n- Une position de SIGMET date de l’heure d’observation : corrigez-la du déplacement.",
+      "content_en": "A good flight folder ages quickly. You must know what to ask for before departure, then where to find updates en route.\n\n### Before the flight\n- **Briefing** is an oral commentary on existing and expected conditions.\n- **Consultation** is a discussion with a meteorologist, who answers the crew’s questions.\n- **Flight documentation** is the set of written documents, charts and messages, handed over or made available online.\n\nThe information must cover the time, the levels and the whole route, **as far as the alternates**. The crew may receive: upper wind and temperature charts, significant weather charts, METAR, SPECI and TREND, TAF, SIGMET and AIRMET, special air-reports, ash and cyclone advisories, aerodrome warnings, satellite and radar images.\n\n### Applying it to the flight\nLink each document to a time and a place: METAR and TREND for departure, charts and SIGMET for the route, **TAF** for arrival and alternates.\n\n### During the flight\n\n| Broadcast | Aerodromes | Content |\n|---|---|---|\n| **ATIS** | only one | current weather, QNH, runway in use, transition level; identified by a **letter** |\n| **VOLMET** | several | METAR, SPECI, TREND, TAF, SIGMET, read in a loop or by data link |\n\nATIS wind is given in degrees **magnetic**, that of a METAR read by VOLMET in degrees true. The **flight information service** also passes SIGMET, AIRMET, volcanic activity and the weather at departure, destination and alternates.\n\n### Worked example\nA SIGMET reports at 14 UTC a line of thunderstorms moving east at 20 kt. At 14:15 it has advanced by 5 NM. An aeroplane catching up with it from the west at 140 kt closes at 140 − 20 = 120 kt; coming from the east, it would be 160 kt.\n\n**Key points**\n\n- ATIS: one aerodrome, now. VOLMET: several aerodromes, to help you choose.\n- A SIGMET position dates from the observation time: correct it for movement.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.02.01",
+        "050.10.03.03.01",
+        "050.10.03.03.02",
+        "050.10.03.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.02.01, 050.10.03.03.01, 050.10.03.03.02, 050.10.03.03.03"
+    },
+    {
+      "concept_id": "ATPL_050_130_C06",
+      "title": "Avertissements d’aérodrome et de cisaillement",
+      "title_en": "Aerodrome and wind shear warnings",
+      "content": "Près du sol, quelques secondes suffisent à perdre la marge de vitesse. Trois messages préviennent d’un danger sur l’aérodrome ou à ses abords.\n\n### Avertissement d’aérodrome\nL’**avertissement d’aérodrome** (AD WRNG) annonce un temps qui peut nuire aux **aéronefs au sol**, y compris en stationnement, ainsi qu’aux **installations** et aux services : orage, grêle, neige, précipitation se congelant, givre ou gelée blanche, vent fort et rafales, grain, tempête de sable, cendres volcaniques. Il sert à amarrer les avions, à les mettre à l’abri, à préparer le déneigement ou le dégivrage.\n\nExemple : **YUCC AD WRNG 1 VALID 221500/222100 SFC WSPD 35KT MAX 50 FCST** : pour l’aérodrome YUCC, vent de surface de 35 kt, rafales jusqu’à 50 kt, prévu de 15 à 21 h UTC.\n\n### Avertissement et alerte de cisaillement\n\n| | **Avertissement** (WS WRNG) | **Alerte** (WS ALERT) |\n|---|---|---|\n| Origine | météorologiste, comptes rendus d’équipage | équipement **automatique** au sol |\n| Sujet | cisaillement observé ou prévu | cisaillement détecté |\n| Zone | de la piste à **1 600 ft** au-dessus d’elle | approche finale, montée initiale, piste |\n| Seuil | effet nuisible possible | variation du vent de face ou arrière de **15 kt** ou plus |\n\nL’alerte précise, si possible, la piste et la distance concernées sur la trajectoire d’approche ou de décollage. Dans un METAR, le cisaillement peut aussi figurer en fin de message : WS R27, ou WS ALL RWY.\n\n### Interpréter\n**WS ALERT, RWY 27, 25 KT LOSS, 2 NM FINAL** annonce une perte de 25 kt de vent de face à 2 NM du seuil. Une perte fait chuter la vitesse indiquée et passer sous le plan : c’est le cas le plus dangereux. Un gain fait d’abord monter, mais il est souvent suivi d’une perte, comme dans une microrafale.\n\n**À retenir**\n\n- AD WRNG : avions au sol et installations.\n- WS WRNG : signalé ou prévu. WS ALERT : mesuré par une machine, 15 kt ou plus.",
+      "content_en": "Near the ground, a few seconds are enough to lose the speed margin. Three messages warn of a danger on or near the aerodrome.\n\n### Aerodrome warning\nThe **aerodrome warning** (AD WRNG) announces weather that may harm **aircraft on the ground**, including parked aircraft, as well as **facilities** and services: thunderstorm, hail, snow, freezing precipitation, hoar frost or rime, strong wind and gusts, squall, sandstorm, volcanic ash. It is used to tie aeroplanes down, shelter them, and prepare snow clearance or de-icing.\n\nExample: **YUCC AD WRNG 1 VALID 221500/222100 SFC WSPD 35KT MAX 50 FCST**: for aerodrome YUCC, surface wind 35 kt, gusts up to 50 kt, forecast from 15 to 21 UTC.\n\n### Wind shear warning and alert\n\n| | **Warning** (WS WRNG) | **Alert** (WS ALERT) |\n|---|---|---|\n| Origin | meteorologist, crew reports | **automated** ground equipment |\n| Subject | observed or expected shear | detected shear |\n| Area | from the runway to **1,600 ft** above it | final approach, initial climb, runway |\n| Threshold | possible adverse effect | headwind or tailwind change of **15 kt** or more |\n\nThe alert states, if possible, the runway and the distance concerned along the approach or take-off path. In a METAR, wind shear may also appear at the end of the message: WS R27, or WS ALL RWY.\n\n### Interpreting\n**WS ALERT, RWY 27, 25 KT LOSS, 2 NM FINAL** announces a loss of 25 kt of headwind 2 NM from the threshold. A loss makes the indicated airspeed drop and takes the aeroplane below the glide path: this is the most dangerous case. A gain first makes the aeroplane rise, but is often followed by a loss, as in a microburst.\n\n**Key points**\n\n- AD WRNG: aircraft on the ground and facilities.\n- WS WRNG: reported or expected. WS ALERT: measured by a machine, 15 kt or more.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.03.04.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.04.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "concept_title": "Lire un METAR groupe par groupe",
+      "level": 2,
+      "question": "Dans un METAR, que signifie le groupe R23/0900D ?",
+      "question_en": "In a METAR, what does the group R23/0900D mean?",
+      "options": [
+        "RVR de moins de 900 m piste 23, stable au cours des deux prochaines heures",
+        "RVR de moins de 900 m piste 23, stable au cours des dix dernières minutes",
+        "RVR de 900 m piste 23, en baisse au cours des dix dernières minutes",
+        "RVR de 900 m piste 23, en baisse au cours des deux prochaines heures"
+      ],
+      "options_en": [
+        "RVR below 900 m on runway 23, steady over the next two hours",
+        "RVR below 900 m on runway 23, steady over the past ten minutes",
+        "RVR 900 m on runway 23, falling over the past ten minutes",
+        "RVR 900 m on runway 23, falling over the next two hours"
+      ],
+      "correct_answer": "RVR de 900 m piste 23, en baisse au cours des dix dernières minutes",
+      "explanation": "La lettre D (down) compare les cinq dernières minutes aux cinq précédentes : elle décrit une baisse déjà observée. Une évolution prévue sur deux heures figurerait dans la tendance TREND, en fin de message. « Moins de 900 m » s’écrirait avec un M devant la valeur, et une RVR stable porterait la lettre N.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The letter D (down) compares the last five minutes with the five before: it describes a fall already observed. A change forecast over two hours would appear in the TREND at the end of the message. “Below 900 m” would be written with an M before the value, and a steady RVR would carry the letter N.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "concept_title": "Lire un METAR groupe par groupe",
+      "level": 2,
+      "question": "Un METAR contient le groupe 4000 1400SE. Comment le lire ?",
+      "question_en": "A METAR contains the group 4000 1400SE. How is it read?",
+      "options": [
+        "Visibilité dominante 1 400 m, maximale 4 000 m vers le sud-est",
+        "Visibilité moyenne 4 000 m, réduite à 1 400 m par vent de sud-est",
+        "Visibilité dominante 4 000 m, minimale 1 400 m vers le sud-est",
+        "Visibilité dominante 4 000 m, RVR de 1 400 m sur la piste sud-est"
+      ],
+      "options_en": [
+        "Prevailing visibility 1,400 m, maximum 4,000 m towards the south-east",
+        "Average visibility 4,000 m, reduced to 1,400 m by a south-east wind",
+        "Prevailing visibility 4,000 m, minimum 1,400 m towards the south-east",
+        "Prevailing visibility 4,000 m, RVR 1,400 m on the south-east runway"
+      ],
+      "correct_answer": "Visibilité dominante 4 000 m, minimale 1 400 m vers le sud-est",
+      "explanation": "La première valeur est la visibilité dominante. La seconde est la visibilité minimale, ajoutée ici parce qu’elle est inférieure à 1 500 m, avec la direction où elle a été observée. Le METAR ne donne jamais de visibilité maximale. Une RVR commencerait par R et le numéro de piste, et la direction indiquée n’a pas de lien avec le vent.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The first value is the prevailing visibility. The second is the minimum visibility, added here because it is below 1,500 m, with the direction in which it was observed. A METAR never gives a maximum visibility. An RVR would start with R and the runway number, and the direction shown has nothing to do with the wind.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "concept_title": "Lire un METAR groupe par groupe",
+      "level": 3,
+      "question": "Sur un aérodrome situé au niveau de la mer, l’altitude minimale de secteur la plus élevée est de 7 400 ft. Il n’y a pas de temps significatif. Dans quel cas le METAR peut-il porter CAVOK ?",
+      "question_en": "At an aerodrome at sea level, the highest minimum sector altitude is 7,400 ft. There is no significant weather. In which case may the METAR carry CAVOK?",
+      "options": [
+        "Visibilité 20 km, FEW TCU à 8 500 ft",
+        "Visibilité 12 km, BKN à 7 900 ft",
+        "Visibilité 15 km, FEW à 6 200 ft",
+        "Visibilité 9 km, ciel sans nuage"
+      ],
+      "options_en": [
+        "Visibility 20 km, FEW TCU at 8,500 ft",
+        "Visibility 12 km, BKN at 7,900 ft",
+        "Visibility 15 km, FEW at 6,200 ft",
+        "Visibility 9 km, cloudless sky"
+      ],
+      "correct_answer": "Visibilité 12 km, BKN à 7 900 ft",
+      "explanation": "La limite à retenir est la plus grande entre 5 000 ft et 7 400 ft, soit 7 400 ft : une couche BKN à 7 900 ft ne gêne pas. Quelques nuages à 6 200 ft dépassent bien 5 000 ft, mais restent sous l’altitude de secteur. À 9 km, il manque un kilomètre de visibilité, même par ciel clair. Un TCU interdit CAVOK à toute hauteur.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The limit to use is the greater of 5,000 ft and 7,400 ft, that is 7,400 ft: a BKN layer at 7,900 ft is no obstacle. A few clouds at 6,200 ft are above 5,000 ft, but remain below the sector altitude. At 9 km, one kilometre of visibility is missing, even with a clear sky. A TCU rules out CAVOK at any height.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "concept_title": "Lire un METAR groupe par groupe",
+      "level": 3,
+      "question": "Les capteurs d’un aérodrome mesurent une RVR de 780 m, une couche BKN à 1 270 ft et un QNH de 1 008,9 hPa. Quels groupes figurent dans le METAR ?",
+      "question_en": "The sensors of an aerodrome measure an RVR of 780 m, a BKN layer at 1,270 ft and a QNH of 1,008.9 hPa. Which groups appear in the METAR?",
+      "options": [
+        "R27/0800 BKN013 Q1008",
+        "R27/0750 BKN013 Q1009",
+        "R27/0800 BKN012 Q1009",
+        "R27/0750 BKN012 Q1008"
+      ],
+      "options_en": [
+        "R27/0800 BKN013 Q1008",
+        "R27/0750 BKN013 Q1009",
+        "R27/0800 BKN012 Q1009",
+        "R27/0750 BKN012 Q1008"
+      ],
+      "correct_answer": "R27/0750 BKN012 Q1008",
+      "explanation": "Ces trois valeurs s’arrondissent vers le bas, du côté de la prudence. La RVR se donne par pas de 50 m entre 400 et 800 m : 780 devient 750. La base se donne par pas de 100 ft : 1 270 devient 1 200, codé 012. Le QNH perd ses dixièmes : 1008. Arrondir au plus proche, comme on le fait pour la température, donnerait 0800, 013 et 1009.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "These three values are rounded down, on the safe side. RVR is given in 50 m steps between 400 and 800 m: 780 becomes 750. The base is given in 100 ft steps: 1,270 becomes 1,200, coded 012. The QNH loses its tenths: 1008. Rounding to the nearest, as is done for temperature, would give 0800, 013 and 1009.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C01",
+      "concept_title": "Lire un METAR groupe par groupe",
+      "level": 1,
+      "question": "Dans un METAR, le temps présent est codé FZDZ BCFG. Il s’agit de :",
+      "question_en": "In a METAR, the present weather is coded FZDZ BCFG. This means:",
+      "options": [
+        "bruine se congelant et brouillard mince",
+        "bruine se congelant et bancs de brouillard",
+        "granules de glace et brouillard mince",
+        "granules de glace et bancs de brouillard"
+      ],
+      "options_en": [
+        "freezing drizzle and shallow fog",
+        "freezing drizzle and patches of fog",
+        "ice pellets and shallow fog",
+        "ice pellets and patches of fog"
+      ],
+      "correct_answer": "bruine se congelant et bancs de brouillard",
+      "explanation": "FZ signifie « se congelant » et DZ « bruine » : le givre transparent menace dès la mise en route. BC désigne des bancs, FG le brouillard. Un brouillard mince se code MIFG. Les granules de glace se codent PL ; ils trahissent aussi une couche chaude en altitude, mais rebondissent sur l’avion au lieu d’y geler.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "FZ means “freezing” and DZ “drizzle”: clear ice is a threat from start-up. BC stands for patches, FG for fog. Shallow fog is coded MIFG. Ice pellets are coded PL; they also reveal a warm layer aloft, but bounce off the aeroplane instead of freezing onto it.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C02",
+      "concept_title": "SPECI, TREND, MET REPORT et état de piste",
+      "level": 2,
+      "question": "Le METAR de 10 h 00 UTC se termine par BECMG FM1030 TL1130 0800 FG. À partir de quand la visibilité de 800 m est-elle attendue de façon durable ?",
+      "question_en": "The 10:00 UTC METAR ends with BECMG FM1030 TL1130 0800 FG. From when is the visibility of 800 m expected to be lasting?",
+      "options": [
+        "Dès 10 h 00, jusqu’à 10 h 30 seulement",
+        "Au plus tard à 11 h 30, pendant moins d’une heure",
+        "Dès 10 h 30, jusqu’à 11 h 30 seulement",
+        "Au plus tard à 11 h 30, jusqu’à midi au moins"
+      ],
+      "options_en": [
+        "From 10:00, until 10:30 only",
+        "By 11:30 at the latest, for less than one hour",
+        "From 10:30, until 11:30 only",
+        "By 11:30 at the latest, until noon at least"
+      ],
+      "correct_answer": "Au plus tard à 11 h 30, jusqu’à midi au moins",
+      "explanation": "BECMG annonce un changement durable : il commence à 10 h 30 (FM), il est achevé à 11 h 30 (TL), puis les nouvelles conditions persistent jusqu’à la fin de la tendance, à 12 h 00. Lire FM et TL comme le début et la fin du brouillard est l’erreur classique. Des épisodes de moins d’une heure seraient annoncés par TEMPO.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "BECMG announces a lasting change: it starts at 10:30 (FM), is complete by 11:30 (TL), then the new conditions persist until the end of the trend, at 12:00. Reading FM and TL as the beginning and end of the fog is the classic mistake. Episodes of less than one hour would be announced by TEMPO.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C02",
+      "concept_title": "SPECI, TREND, MET REPORT et état de piste",
+      "level": 1,
+      "question": "Quelle est la destination principale d’un MET REPORT, comparé à un METAR ?",
+      "question_en": "What is a MET REPORT mainly intended for, compared with a METAR?",
+      "options": [
+        "Les arrivées et départs de l’aérodrome où il est établi",
+        "Les avions en vol qui écoutent la fréquence VOLMET",
+        "Les vols en route qui passent près de cet aérodrome",
+        "La préparation des vols au départ d’autres aérodromes"
+      ],
+      "options_en": [
+        "Arrivals and departures at the aerodrome where it is issued",
+        "Aircraft in flight listening to the VOLMET frequency",
+        "Flights en route passing near that aerodrome",
+        "Preparation of flights departing from other aerodromes"
+      ],
+      "correct_answer": "Les arrivées et départs de l’aérodrome où il est établi",
+      "explanation": "Le MET REPORT est le message régulier local : il reste sur l’aérodrome d’origine, alimente l’ATIS et peut donner le QFE en plus du QNH. La préparation d’un vol depuis un autre terrain, le survol et la diffusion VOLMET utilisent le METAR, qui est justement fait pour circuler hors de l’aérodrome.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The MET REPORT is the local routine report: it stays at the aerodrome of origin, feeds the ATIS and may give QFE as well as QNH. Planning a flight from another aerodrome, overflying, and the VOLMET broadcast use the METAR, which is precisely designed to circulate beyond the aerodrome.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C02",
+      "concept_title": "SPECI, TREND, MET REPORT et état de piste",
+      "level": 2,
+      "question": "Sur un aérodrome à METAR horaire, la visibilité passe soudain sous un seuil de SPECI, tandis que le plafond remonte au-dessus d’un autre. Quand le SPECI est-il diffusé ?",
+      "question_en": "At an aerodrome with hourly METARs, visibility suddenly falls below a SPECI threshold while the ceiling rises above another. When is the SPECI disseminated?",
+      "options": [
+        "Immédiatement pour l’un, dix minutes après pour l’autre",
+        "Immédiatement, avec les deux changements",
+        "Après dix minutes, avec les deux changements",
+        "À l’heure du METAR suivant, qui remplace le SPECI"
+      ],
+      "options_en": [
+        "Immediately for one, ten minutes later for the other",
+        "Immediately, with both changes",
+        "After ten minutes, with both changes",
+        "At the time of the next METAR, which replaces the SPECI"
+      ],
+      "correct_answer": "Immédiatement, avec les deux changements",
+      "explanation": "Une aggravation prime : un seul SPECI part aussitôt, et il décrit l’ensemble de la situation, y compris le plafond meilleur. L’attente de dix minutes ne vaut que pour une amélioration seule, afin de vérifier qu’elle dure. On n’émet pas deux messages. Attendre le METAR laisserait un équipage ignorer la baisse de visibilité.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "A deterioration takes priority: a single SPECI goes out at once and describes the whole situation, including the better ceiling. The ten-minute wait applies only to an improvement on its own, to check that it lasts. Two messages are not issued. Waiting for the METAR would leave a crew unaware of the drop in visibility.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, 4.9.1.3"
+    },
+    {
+      "concept_id": "ATPL_050_130_C03",
+      "concept_title": "Le TAF, prévision d’aérodrome",
+      "level": 2,
+      "question": "TAF YUDO 220500Z 2206/2306 23008KT 9999 BKN025 TEMPO 2209/2212 3000 RA BKN010 BECMG 2212/2214 30020KT SCT040. Quels vent et nuages sont prévus à 16 h 00 UTC le 22 ?",
+      "question_en": "TAF YUDO 220500Z 2206/2306 23008KT 9999 BKN025 TEMPO 2209/2212 3000 RA BKN010 BECMG 2212/2214 30020KT SCT040. What wind and cloud are forecast at 16:00 UTC on the 22nd?",
+      "options": [
+        "300°/20 kt, SCT à 4 000 ft",
+        "230°/8 kt, BKN à 2 500 ft",
+        "300°/20 kt, BKN à 1 000 ft",
+        "230°/8 kt, SCT à 4 000 ft"
+      ],
+      "options_en": [
+        "300°/20 kt, SCT at 4,000 ft",
+        "230°/8 kt, BKN at 2,500 ft",
+        "300°/20 kt, BKN at 1,000 ft",
+        "230°/8 kt, SCT at 4,000 ft"
+      ],
+      "correct_answer": "300°/20 kt, SCT à 4 000 ft",
+      "explanation": "Le BECMG est achevé à 14 h et ses valeurs persistent : vent et nuages nouveaux à 16 h. Garder 230°/8 kt et 2 500 ft, c’est croire que les conditions de départ reviennent après 14 h, comme après un TEMPO. Le plafond à 1 000 ft appartient aux épisodes de pluie, terminés à 12 h.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The BECMG is complete by 14 UTC and its values persist: new wind and cloud at 16 UTC. Keeping 230°/8 kt and 2,500 ft means believing that the initial conditions return after 14 UTC, as after a TEMPO. The 1,000 ft ceiling belongs to the rain episodes, over by 12 UTC.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C03",
+      "concept_title": "Le TAF, prévision d’aérodrome",
+      "level": 2,
+      "question": "Un TAF porte PROB40 TEMPO 2214/2218 1500 TSRA SCT025CB. Comment comprendre ce groupe ?",
+      "question_en": "A TAF carries PROB40 TEMPO 2214/2218 1500 TSRA SCT025CB. How should this group be understood?",
+      "options": [
+        "40 % de chances d’épisodes orageux, moins de 2 h au total",
+        "40 % de chances d’un orage continu, de 14 à 18 h",
+        "Orages certains, pendant 40 % de la période",
+        "Orages certains, sur 40 % de la zone de l’aérodrome"
+      ],
+      "options_en": [
+        "40% chance of thunderstorm episodes, less than 2 h in total",
+        "40% chance of a continuous thunderstorm, from 14 to 18 h",
+        "Certain thunderstorms, during 40% of the period",
+        "Certain thunderstorms, over 40% of the aerodrome area"
+      ],
+      "correct_answer": "40 % de chances d’épisodes orageux, moins de 2 h au total",
+      "explanation": "PROB40 donne la probabilité que le phénomène se produise. TEMPO précise sa forme : des épisodes de moins d’une heure, qui occupent au total moins de la moitié des quatre heures. Le pourcentage ne mesure ni une durée ni une surface. Un orage continu de quatre heures ne serait pas décrit par TEMPO.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "PROB40 gives the probability of the phenomenon occurring. TEMPO specifies its form: episodes of less than one hour, occupying in total less than half of the four hours. The percentage measures neither a duration nor an area. A continuous four-hour thunderstorm would not be described by TEMPO.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C03",
+      "concept_title": "Le TAF, prévision d’aérodrome",
+      "level": 3,
+      "question": "TAF YUCC 220500Z 2206/2306 18012KT 9999 SCT030 BECMG 2210/2212 5000 RA BKN014 FM221500 27015KT 9999 BKN020 TEMPO 2215/2218 SHRA BKN008. Quel est le plafond le plus bas à prévoir pour un atterrissage à 17 h 00 UTC, et la visibilité dominante hors averse ?",
+      "question_en": "TAF YUCC 220500Z 2206/2306 18012KT 9999 SCT030 BECMG 2210/2212 5000 RA BKN014 FM221500 27015KT 9999 BKN020 TEMPO 2215/2218 SHRA BKN008. What is the lowest ceiling to plan for when landing at 17:00 UTC, and the prevailing visibility outside showers?",
+      "options": [
+        "800 ft ; 10 km ou plus",
+        "2 000 ft ; 10 km ou plus",
+        "1 400 ft ; 5 000 m",
+        "800 ft ; 5 000 m"
+      ],
+      "options_en": [
+        "800 ft; 10 km or more",
+        "2,000 ft; 10 km or more",
+        "1,400 ft; 5,000 m",
+        "800 ft; 5,000 m"
+      ],
+      "correct_answer": "800 ft ; 10 km ou plus",
+      "explanation": "FM221500 efface tout ce qui précède : la pluie, les 5 000 m et la couche à 1 400 ft disparaissent à 15 h. Il reste BKN020 et 9999, avec des averses temporaires à BKN008 jusqu’à 18 h : le plafond le plus bas est donc de 800 ft. Garder 5 000 m revient à traiter FM comme un BECMG. S’en tenir à 2 000 ft oublie le TEMPO.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "FM221500 wipes out everything before it: the rain, the 5,000 m and the 1,400 ft layer disappear at 15 UTC. What remains is BKN020 and 9999, with temporary showers at BKN008 until 18 UTC: the lowest ceiling is therefore 800 ft. Keeping 5,000 m means treating FM like a BECMG. Settling for 2,000 ft forgets the TEMPO.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C04",
+      "concept_title": "SIGMET, AIRMET, GAMET et cendres volcaniques",
+      "level": 2,
+      "question": "YUDD SIGMET 2 VALID 221200/221600 YUDO- YUDD DELTA FIR SEV TURB FCST S OF N45 FL260/380 MOV E 20KT WKN. Que dit ce message sur la forte turbulence ?",
+      "question_en": "YUDD SIGMET 2 VALID 221200/221600 YUDO- YUDD DELTA FIR SEV TURB FCST S OF N45 FL260/380 MOV E 20KT WKN. What does this message say about the severe turbulence?",
+      "options": [
+        "Elle est observée et va s’intensifier",
+        "Elle est observée et va s’affaiblir",
+        "Elle est prévue et va s’affaiblir",
+        "Elle est prévue et va s’intensifier"
+      ],
+      "options_en": [
+        "It has been observed and will intensify",
+        "It has been observed and will weaken",
+        "It is forecast and will weaken",
+        "It is forecast and will intensify"
+      ],
+      "correct_answer": "Elle est prévue et va s’affaiblir",
+      "explanation": "FCST veut dire « prévu » ; un phénomène observé porterait OBS, souvent avec l’heure. WKN (weakening) annonce un affaiblissement ; une intensification s’écrirait INTSF, une évolution nulle NC. Même en baisse, la turbulence reste forte pendant la validité du message : il faut éviter la tranche FL 260 à FL 380 au sud du 45° N.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "FCST means “forecast”; an observed phenomenon would carry OBS, often with the time. WKN stands for weakening; an intensification would be written INTSF, no change NC. Even while decreasing, the turbulence is still severe during the validity of the message: the band from FL 260 to FL 380 south of 45° N should be avoided.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C04",
+      "concept_title": "SIGMET, AIRMET, GAMET et cendres volcaniques",
+      "level": 1,
+      "question": "Lequel de ces phénomènes, au FL 080 au-dessus d’une plaine, donne lieu à un AIRMET plutôt qu’à un SIGMET ?",
+      "question_en": "Which of these phenomena, at FL 080 over a plain, gives rise to an AIRMET rather than a SIGMET?",
+      "options": [
+        "Un givrage fort sous une pluie se congelant",
+        "Un givrage modéré dans un stratocumulus",
+        "Des orages noyés dans un nimbostratus",
+        "Une ligne de grains le long d’un front froid"
+      ],
+      "options_en": [
+        "Severe icing in freezing rain",
+        "Moderate icing in a stratocumulus",
+        "Thunderstorms embedded in a nimbostratus",
+        "A squall line along a cold front"
+      ],
+      "correct_answer": "Un givrage modéré dans un stratocumulus",
+      "explanation": "L’AIRMET couvre, sous le FL 100, des phénomènes gênants pour les vols à basse altitude mais moins violents : le givrage modéré en fait partie. Le givrage fort, les orages noyés et les lignes de grains menacent tout aéronef, quel que soit le niveau : ils relèvent du SIGMET.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The AIRMET covers, below FL 100, phenomena that hinder low-level flights but are less violent: moderate icing is one of them. Severe icing, embedded thunderstorms and squall lines threaten any aircraft at any level: they call for a SIGMET.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C04",
+      "concept_title": "SIGMET, AIRMET, GAMET et cendres volcaniques",
+      "level": 1,
+      "question": "Quelle est la durée de validité maximale d’un SIGMET de forte turbulence, puis d’un SIGMET de cendres volcaniques ?",
+      "question_en": "What is the maximum period of validity of a SIGMET for severe turbulence, then of a SIGMET for volcanic ash?",
+      "options": [
+        "6 h ; 12 h",
+        "4 h ; 6 h",
+        "4 h ; 12 h",
+        "6 h ; 4 h"
+      ],
+      "options_en": [
+        "6 h; 12 h",
+        "4 h; 6 h",
+        "4 h; 12 h",
+        "6 h; 4 h"
+      ],
+      "correct_answer": "4 h ; 6 h",
+      "explanation": "La règle générale est de 4 h, car ces phénomènes évoluent vite. Les cendres volcaniques et les cyclones tropicaux, plus durables et suivis par des centres spécialisés, ont droit à 6 h. Les 12 h correspondent à un autre délai : l’avance maximale avec laquelle un tel SIGMET peut être émis avant le début de sa validité.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The general rule is 4 h, because these phenomena change quickly. Volcanic ash and tropical cyclones, longer lasting and monitored by specialised centres, are allowed 6 h. The 12 h figure is another time limit: the maximum lead time with which such a SIGMET may be issued before its validity starts.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.01.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, 7.4.1.3"
+    },
+    {
+      "concept_id": "ATPL_050_130_C05",
+      "concept_title": "S’informer avant et pendant le vol",
+      "level": 3,
+      "question": "À 10 h 30 UTC, un avion vole vers l’est à 150 kt de vitesse sol. L’information de vol lui lit un SIGMET : ligne d’orages observée à 10 h 00, se déplaçant vers l’est à 30 kt. La position donnée est à 105 NM devant l’avion. Si rien ne change, dans combien de temps l’atteindra-t-il ?",
+      "question_en": "At 10:30 UTC, an aeroplane is flying east at a ground speed of 150 kt. Flight information reads it a SIGMET: line of thunderstorms observed at 10:00, moving east at 30 kt. The position given is 105 NM ahead of the aeroplane. If nothing changes, how long will it take to reach it?",
+      "options": [
+        "42 min",
+        "52 min",
+        "48 min",
+        "60 min"
+      ],
+      "options_en": [
+        "42 min",
+        "52 min",
+        "48 min",
+        "60 min"
+      ],
+      "correct_answer": "60 min",
+      "explanation": "La position date de 10 h 00 : en 30 min, la ligne a avancé de 15 NM et se trouve donc à 120 NM. L’avion s’en rapproche à 150 − 30 = 120 kt : il faut 60 min. Oublier la demi-heure écoulée donne 52 min. Corriger la position mais garder 150 kt donne 48 min. Tenir la ligne pour immobile donne 42 min.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The position dates from 10:00: in 30 min the line has advanced 15 NM and is therefore 120 NM away. The aeroplane closes at 150 − 30 = 120 kt: it takes 60 min. Forgetting the elapsed half-hour gives 52 min. Correcting the position but keeping 150 kt gives 48 min. Treating the line as stationary gives 42 min.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(105+30*0.5)/(150-30)*60",
+        "value": 60,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_050_130_C05",
+      "concept_title": "S’informer avant et pendant le vol",
+      "level": 1,
+      "question": "En croisière, un équipage veut comparer le temps observé et prévu sur plusieurs aérodromes de dégagement. Quelle diffusion écoute-t-il ?",
+      "question_en": "In cruise, a crew wants to compare the observed and forecast weather at several alternate aerodromes. Which broadcast do they listen to?",
+      "options": [
+        "Le VOLMET, qui lit les MET REPORT",
+        "L’ATIS, qui lit METAR et TAF",
+        "L’ATIS, qui lit les SIGMET et GAMET",
+        "Le VOLMET, qui lit METAR et TAF"
+      ],
+      "options_en": [
+        "VOLMET, which reads MET REPORTs",
+        "ATIS, which reads METARs and TAFs",
+        "ATIS, which reads SIGMETs and GAMETs",
+        "VOLMET, which reads METARs and TAFs"
+      ],
+      "correct_answer": "Le VOLMET, qui lit METAR et TAF",
+      "explanation": "Le VOLMET diffuse en boucle les METAR et les TAF de plusieurs aérodromes, et les SIGMET. L’ATIS ne concerne qu’un seul aérodrome, pour les arrivées et départs ; ses données viennent des messages locaux, pas du TAF ni du GAMET. Les MET REPORT ne quittent pas l’aérodrome d’origine : le VOLMET ne les utilise pas.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "VOLMET broadcasts in a loop the METARs and TAFs of several aerodromes, and SIGMETs. ATIS concerns one aerodrome only, for arrivals and departures; its data come from local reports, not from the TAF or GAMET. MET REPORTs do not leave the aerodrome of origin: VOLMET does not use them.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.02.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C05",
+      "concept_title": "S’informer avant et pendant le vol",
+      "level": 1,
+      "question": "Avant un vol, qu’est-ce que la « consultation » au sens de l’assistance météorologique ?",
+      "question_en": "Before a flight, what is “consultation” in the sense of meteorological service?",
+      "options": [
+        "Une discussion avec un météorologiste, avec réponses aux questions",
+        "Une lecture en ligne des METAR et TAF, faite par l’équipage",
+        "Un commentaire oral sur le temps, enregistré et sans échange",
+        "Un dossier de cartes et de messages, remis à l’équipage"
+      ],
+      "options_en": [
+        "A discussion with a meteorologist, including answers to questions",
+        "An online reading of METARs and TAFs, done by the crew",
+        "An oral commentary on the weather, recorded and without exchange",
+        "A folder of charts and messages, handed to the crew"
+      ],
+      "correct_answer": "Une discussion avec un météorologiste, avec réponses aux questions",
+      "explanation": "La consultation se définit par l’échange : un météorologiste ou une personne qualifiée répond aux questions de l’équipage. Le commentaire oral seul est l’exposé verbal (briefing). Le dossier écrit est la documentation de vol. Lire soi-même des messages en ligne est une préparation personnelle, malgré le sens courant du mot « consulter ».\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "Consultation is defined by the exchange: a meteorologist or another qualified person answers the crew’s questions. The oral commentary alone is the briefing. The written folder is the flight documentation. Reading messages online by oneself is personal preparation, despite the everyday meaning of the word.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.03.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_050_130_C05",
+      "concept_title": "S’informer avant et pendant le vol",
+      "level": 2,
+      "question": "Il est 07 h 45 UTC. Un vol doit partir à 08 h 00 et atterrir à 11 h 00. Sur quel renseignement fonder le choix de la destination ?",
+      "question_en": "It is 07:45 UTC. A flight is to depart at 08:00 and land at 11:00. Which information should the choice of destination be based on?",
+      "options": [
+        "Le SPECI de la destination, diffusé à 07 h 35",
+        "Le TREND de la destination, joint au METAR de 07 h 30",
+        "Le TAF de la destination, valable de 06 h à 15 h",
+        "L’ATIS de la destination, enregistré à 07 h 40"
+      ],
+      "options_en": [
+        "The SPECI for the destination, disseminated at 07:35",
+        "The TREND for the destination, attached to the 07:30 METAR",
+        "The TAF for the destination, valid from 06 to 15 UTC",
+        "The ATIS of the destination, recorded at 07:40"
+      ],
+      "correct_answer": "Le TAF de la destination, valable de 06 h à 15 h",
+      "explanation": "Il faut une prévision valable à 11 h : le TAF la couvre. La tendance du METAR de 07 h 30 s’arrête deux heures plus tard, à 09 h 30. L’ATIS et le SPECI, bien que plus récents, sont des observations : ils décrivent le temps de 07 h 40 ou 07 h 35, et non celui de l’arrivée. Ils aident à juger si le TAF se vérifie.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "A forecast valid at 11 UTC is needed: the TAF covers it. The trend of the 07:30 METAR stops two hours later, at 09:30. The ATIS and the SPECI, although more recent, are observations: they describe the weather at 07:40 or 07:35, not at arrival. They help judge whether the TAF is proving right.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.03.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_130_C06",
+      "concept_title": "Avertissements d’aérodrome et de cisaillement",
+      "level": 1,
+      "question": "Quelle est l’origine d’une alerte de cisaillement du vent (WS ALERT), et à partir de quelle variation du vent de face ou arrière est-elle émise ?",
+      "question_en": "What is the origin of a wind shear alert (WS ALERT), and from what headwind or tailwind change is it issued?",
+      "options": [
+        "Un compte rendu d’équipage en finale ; 15 kt",
+        "Un équipement automatique au sol ; 30 kt",
+        "Un équipement automatique au sol ; 15 kt",
+        "Un compte rendu d’équipage en finale ; 30 kt"
+      ],
+      "options_en": [
+        "A crew report on final; 15 kt",
+        "Automated ground equipment; 30 kt",
+        "Automated ground equipment; 15 kt",
+        "A crew report on final; 30 kt"
+      ],
+      "correct_answer": "Un équipement automatique au sol ; 15 kt",
+      "explanation": "L’alerte vient de capteurs au sol qui surveillent les axes d’approche et de départ ; elle part dès 15 kt de variation. Un compte rendu d’équipage peut, lui, conduire à un avertissement (WS WRNG), rédigé par le service météorologique. Attendre 30 kt laisserait passer des cisaillements déjà dangereux près du sol.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The alert comes from ground sensors monitoring the approach and departure paths; it is issued from a 15 kt change. A crew report may instead lead to a warning (WS WRNG), written by the meteorological service. Waiting for 30 kt would let through shears that are already dangerous near the ground.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Annexe 3, 7.7.1.3 ; Règlement (UE) 2017/373, MET.TR.235 c)"
+    },
+    {
+      "concept_id": "ATPL_050_130_C06",
+      "concept_title": "Avertissements d’aérodrome et de cisaillement",
+      "level": 2,
+      "question": "Un aérodrome diffuse YUCC AD WRNG 1 VALID 221500/222100 SFC WSPD 35KT MAX 50 FCST. Quelle décision ce message appelle-t-il d’abord ?",
+      "question_en": "An aerodrome issues YUCC AD WRNG 1 VALID 221500/222100 SFC WSPD 35KT MAX 50 FCST. Which decision does this message call for first?",
+      "options": [
+        "Majorer la vitesse d’approche de 50 kt après 15 h",
+        "Interdire les décollages et atterrissages dès 15 h",
+        "Dérouter les vols en route dans la région après 15 h",
+        "Amarrer ou abriter les avions stationnés avant 15 h"
+      ],
+      "options_en": [
+        "Increase the approach speed by 50 kt after 15 UTC",
+        "Prohibit take-offs and landings from 15 UTC",
+        "Divert flights en route in the region after 15 UTC",
+        "Tie down or shelter parked aeroplanes before 15 UTC"
+      ],
+      "correct_answer": "Amarrer ou abriter les avions stationnés avant 15 h",
+      "explanation": "L’avertissement d’aérodrome vise les avions au sol, y compris stationnés, les installations et les services : il laisse le temps de les protéger d’un vent prévu de 35 kt avec rafales à 50 kt. Il ne ferme pas la piste : chaque équipage applique ses limites de vent. Le danger en route relève du SIGMET ou de l’AIRMET.\n\n![Un vol du départ à l’arrivée, avec les messages météorologiques utiles à chaque étape](/illustrations/pro-050-130.svg)",
+      "explanation_en": "The aerodrome warning is meant for aircraft on the ground, including parked ones, facilities and services: it gives time to protect them from a forecast wind of 35 kt gusting 50 kt. It does not close the runway: each crew applies its own wind limits. Danger en route is covered by SIGMET or AIRMET.\n\n![A flight from departure to arrival, with the weather messages useful at each stage](/illustrations/en/pro-050-130.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.03.04.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ]
+    }
+  ]
+}

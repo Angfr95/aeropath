@@ -3,12 +3,11 @@
     "module_id": "PPL_MB_002",
     "program": "PPL",
     "subject": "mass_and_balance",
-    "chapter_title": "Chargement et enveloppe de centrage",
-    "chapter_title_en": "Loading and CG envelope",
-    "learning_objective": "Établir un bilan de masse et moments, lire une enveloppe à la masse étudiée et recalculer le centrage après ajout, retrait ou déplacement.",
-    "learning_objective_en": "Build a mass and moment balance, read an envelope at the relevant mass and recalculate CG after addition, removal or movement.",
+    "chapter_title": "Devis de masse et enveloppe de centrage",
+    "chapter_title_en": "Loading table and centre of gravity envelope",
+    "learning_objective": "Compléter et contrôler un tableau de chargement, vérifier l’enveloppe du décollage jusqu’à l’avion sans carburant et corriger un chargement.",
+    "learning_objective_en": "Complete and check a loading table, verify the envelope from take-off to the aeroplane without fuel, and correct a loading.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 40,
     "prerequisites": [
       "Masse, longueur et unités",
       "Multiplication, division et proportions"
@@ -17,573 +16,710 @@
       "PPL",
       "mass_and_balance"
     ],
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-27",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "Référence du chapitre",
+        "title": "FAA — PHAK, chapitre 10 : masse et centrage",
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-mb-002.svg",
-      "alt": "Chargement et enveloppe de centrage"
+      "alt": "Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.",
+      "alt_en": "Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.",
+      "title": "L’enveloppe de centrage",
+      "title_en": "The centre of gravity envelope",
+      "subtitle": "Le point doit rester dedans, du décollage jusqu’aux réservoirs vides.",
+      "subtitle_en": "The point must stay inside, from take-off until the tanks are empty."
     },
     "exam_subject": "flight_performance_planning",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 3
   },
   "concepts": [
     {
       "concept_id": "PPL_MB_002_C01",
-      "title": "Tableau de chargement",
-      "title_en": "Loading table",
-      "content": "![PPL_MB_002](/illustrations/ppl-mb-002.svg)\n\nToutes les données suivantes sont fictives. Avion vide : 600 kg au bras 1,00 m ; occupants : 150 kg au bras 1,20 m ; carburant : 60 kg au bras 1,50 m ; bagages : 20 kg au bras 2,00 m. Moments respectifs : 600, 180, 90 et 40 kg·m. Total : 830 kg et 910 kg·m. Le centrage vaut 910 / 830 ≈ 1,096 m. Les bras sont mesurés depuis la même référence ; ne pas calculer la moyenne simple des quatre bras.\n\n### Comprendre le calcul avant de l’appliquer\n\nLe centre de gravité (CG) est le point où l’on représente la masse totale pour ce bilan. Une masse importante influence davantage sa position qu’une petite masse. Le datum est le plan de référence des bras ; conserver le datum et le sens des bras du document utilisé. Dans cet exercice, les bras augmentent vers l’arrière.\n\nLa méthode comporte trois étapes : calculer chaque moment de masse en kg·m, additionner séparément masses et moments, puis diviser le moment total par la masse totale. Le résultat a l’unité d’un bras : (kg·m)/kg = m. Ce contrôle élimine une division inversée ou une addition de grandeurs incompatibles.\n\n**Contrôle de vraisemblance.** Les masses étant positives, le CG doit être entre les bras extrêmes 1,00 et 2,00 m. Comme l’avion vide représente 600 des 830 kg, un résultat proche de 1,00 m est cohérent. La moyenne simple 1,425 m donnerait aux 20 kg de bagages autant d’influence qu’aux 600 kg de l’avion vide.\n\n**À faire seul :** deux masses, 80 kg à 1 m et 20 kg à 3 m. Calculer avant de lire la solution : (80 × 1 + 20 × 3)/100 = **1,4 m**, et non 2 m. Les masses réelles, les bras et les limites viennent des documents applicables à l’avion.",
-      "content_en": "![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)\n\nAll following data are fictional. Empty aircraft: 600 kg at arm 1.00 m; occupants: 150 kg at 1.20 m; fuel: 60 kg at 1.50 m; baggage: 20 kg at 2.00 m. Respective moments: 600, 180, 90 and 40 kg·m. Total: 830 kg and 910 kg·m. CG is 910 / 830 ≈ 1.096 m. All arms use the same datum; do not take a simple average of the four arms.\n\n### Understand the calculation before using it\n\nThe centre of gravity (CG) is the point where total mass is represented for this balance. A large mass influences its position more than a small one. The datum is the reference plane for arms; retain the datum and arm direction of the document used. In this exercise, arms increase aft.\n\nThe method has three steps: calculate each mass moment in kg·m, add masses and moments separately, then divide total moment by total mass. The result has the unit of an arm: (kg·m)/kg = m. This check rules out reversing the division or adding incompatible quantities.\n\n**Plausibility check.** With positive masses, CG must lie between the extreme arms of 1.00 and 2.00 m. The empty aircraft accounts for 600 of 830 kg, so a result near 1.00 m is reasonable. The simple average of 1.425 m gives the 20 kg baggage as much influence as the 600 kg empty aircraft.\n\n**Try independently:** two masses, 80 kg at 1 m and 20 kg at 3 m. Calculate before reading the solution: (80 × 1 + 20 × 3)/100 = **1.4 m**, not 2 m. Actual masses, arms and limits come from the documents applicable to the aircraft.",
+      "title": "Remplir et contrôler le tableau de chargement",
+      "title_en": "Completing and checking the loading table",
+      "content": "![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)\n\nUne case fausse dans le devis déplace le centre de gravité (CG) sur le papier, pas dans l’avion. Savoir contrôler son tableau évite de décoller avec un chargement interdit que l’on croit autorisé.\n\n### Remplir le tableau\nChaque ligne du **tableau de chargement** correspond à un poste et relie trois nombres : **moment = masse × bras**. Le bras se mesure depuis la référence du manuel de vol ; ici, il est positif vers l’arrière.\n\n| Élément | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Avion à vide | 600 | 1,00 | 600 |\n| Places avant | 150 | 1,20 | 180 |\n| Carburant | 60 | 1,50 | 90 |\n| Soute | 20 | 2,00 | 40 |\n| **Au départ** | **830** | **1,096** | **910** |\n\nOn additionne les masses, puis les moments, jamais les bras. Le bras de la dernière ligne est un **quotient** : 910 / 830 ≈ 1,096 m. C’est le point « Départ » du schéma. La fiche de pesée donne parfois le moment à vide au lieu du bras : il se recopie tel quel dans la colonne des moments.\n\n### Retrouver une ligne illisible\nLes totaux suffisent. Si la ligne de la soute est effacée :\n- masse : 830 − 600 − 150 − 60 = 20 kg ;\n- moment : 910 − 600 − 180 − 90 = 40 kg·m ;\n- bras : 40 / 20 = 2,00 m.\n\nIl faut retrancher **toutes** les autres lignes, dans les deux colonnes.\n\n### Contrôler le résultat\n- **Chaque moment.** Avec un bras supérieur à 1 m, le moment dépasse la masse ; s’il est plus petit, on a divisé au lieu de multiplier. Pour corriger le total, retirer le moment faux, puis ajouter le bon.\n- **L’encadrement.** Le CG est une moyenne des bras, chacun compté selon sa masse : il tombe entre le plus petit et le plus grand bras du tableau. C’est une propriété du calcul, pas la preuve que les limites sont respectées.\n- **L’importance de chaque ligne.** L’avion à vide fait ici 600 des 830 kg : le CG reste proche de 1,00 m. La moyenne simple des quatre bras, 1,425 m, compterait 20 kg de bagages autant que l’avion entier.\n\n### Quelle charge déplace le plus le centre de gravité ?\nÀ masse égale, c’est la plus **éloignée du centre de gravité**, pas celle dont le bras est le plus grand. Avec un CG au bras 0,60 m, 10 kg placés au bras −0,50 m sont à 1,10 m de lui ; au bras 1,40 m, ils n’en sont qu’à 0,80 m. La charge avant a donc plus d’effet, malgré son bras négatif : le signe moins dit seulement qu’elle est devant la référence.\n\n**À retenir**\n- Additionner les masses et les moments ; le bras du CG est le quotient des totaux.\n- Le CG tombe entre le plus petit et le plus grand bras du tableau.\n- L’effet d’une charge dépend de sa masse et de sa distance au CG.",
+      "content_en": "![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)\n\nA wrong box in the calculation moves the centre of gravity (CG) on paper, not in the aeroplane. Knowing how to check the table avoids taking off with a forbidden loading that is believed to be permitted.\n\n### Completing the table\nEach line of the **loading table** stands for one station and links three numbers: **moment = mass × arm**. The arm is measured from the datum given in the flight manual; here, it is positive towards the rear.\n\n| Item | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Empty aeroplane | 600 | 1.00 | 600 |\n| Front seats | 150 | 1.20 | 180 |\n| Fuel | 60 | 1.50 | 90 |\n| Hold | 20 | 2.00 | 40 |\n| **At departure** | **830** | **1.096** | **910** |\n\nThe masses are added together, then the moments, never the arms. The arm in the last line is a **quotient**: 910 / 830 ≈ 1.096 m. This is the “Departure” point on the diagram. The weighing report sometimes gives the empty moment instead of the arm: it is copied as it stands into the moment column.\n\n### Finding an unreadable line\nThe totals are enough. If the hold line has been rubbed out:\n- mass: 830 − 600 − 150 − 60 = 20 kg;\n- moment: 910 − 600 − 180 − 90 = 40 kg·m;\n- arm: 40 / 20 = 2.00 m.\n\n**All** the other lines must be subtracted, in both columns.\n\n### Checking the result\n- **Each moment.** With an arm greater than 1 m, the moment is larger than the mass; if it is smaller, a division was made instead of a multiplication. To correct the total, remove the wrong moment, then add the right one.\n- **The range.** The CG is an average of the arms, each counted according to its mass: it falls between the smallest and the largest arm in the table. This is a property of the calculation, not proof that the limits are met.\n- **The importance of each line.** Here the empty aeroplane makes up 600 of the 830 kg: the CG stays close to 1.00 m. The simple average of the four arms, 1.425 m, would count 20 kg of bags as much as the whole aeroplane.\n\n### Which load moves the centre of gravity most?\nFor equal masses, it is the one **furthest from the centre of gravity**, not the one with the largest arm. With a CG at an arm of 0.60 m, 10 kg placed at an arm of −0.50 m are 1.10 m away from it; at an arm of 1.40 m, they are only 0.80 m away. The forward load therefore has more effect, despite its negative arm: the minus sign only says that it is ahead of the datum.\n\n**Key points**\n- Add the masses and the moments; the arm of the CG is the quotient of the totals.\n- The CG falls between the smallest and the largest arm in the table.\n- The effect of a load depends on its mass and on its distance from the CG.",
       "difficulty": "intermediate",
       "tags": [
+        "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Tableau de chargement"
+      "syllabus_items": [
+        "FPP.05",
+        "FPP.07"
+      ],
+      "learning_objective": "Remplir et contrôler le tableau de chargement",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre ; Méthodes arithmétique et graphique, devis, enveloppe"
     },
     {
       "concept_id": "PPL_MB_002_C02",
-      "title": "Lire une enveloppe fictive",
-      "title_en": "Read a fictional envelope",
-      "content": "Pour cet exercice uniquement, l’enveloppe est définie par le tableau suivant : à 700 kg, bras autorisé de 1,00 à 1,20 m ; à 850 kg, de 1,05 à 1,20 m. Entre 700 et 850 kg, interpoler linéairement la limite avant ; la limite arrière reste 1,20 m. Aucune masse au-dessus de 850 kg ou sous 700 kg n’est prévue dans cet exercice. À 830 kg, limite avant = 1,00 + (830 − 700)/(850 − 700) × 0,05 ≈ 1,043 m. Le centrage 1,096 m est dans l’enveloppe. Cette vérification de centrage ne démontre pas la conformité de tous les autres aspects du vol.\n\n### Placer un point, pas seulement comparer une masse\n\nDans le SVG, l’axe horizontal représente le bras et l’axe vertical la masse. Choisir la masse de l’état étudié, lire les deux limites à cette masse, puis placer le bras calculé. Pour le départ à 830 kg, 1,0433… ≤ 1,0964… ≤ 1,20 m : les limites de cet exercice sont respectées.\n\nLa limite avant dépend de la masse : on ne peut pas réutiliser automatiquement celle lue pour un autre état. La fraction d’interpolation (830 − 700)/(850 − 700) est sans unité ; elle multiplie la variation de bras 0,05 m, pas la limite arrière.\n\n**Cas contrasté :** à 800 kg, un bras de 1,25 m reste hors limite arrière même si la masse est inférieure à 850 kg. Une masse acceptable ne compense pas un centrage inacceptable. Près d’une frontière, conserver la précision du calcul et suivre la méthode du manuel : un arrondi d’affichage ne crée pas une marge.\n\nUne enveloppe ne prouve pas à elle seule que les compartiments, l’arrimage, les performances ou les autres conditions du vol sont conformes. Identifier précisément le critère validé.",
-      "content_en": "For this exercise only, the envelope is defined by this table: at 700 kg, permitted arm 1.00 to 1.20 m; at 850 kg, 1.05 to 1.20 m. Between 700 and 850 kg, linearly interpolate the forward limit; the aft limit stays 1.20 m. No mass above 850 kg or below 700 kg is covered by this exercise. At 830 kg, forward limit = 1.00 + (830 − 700)/(850 − 700) × 0.05 ≈ 1.043 m. CG 1.096 m is inside the envelope. This CG check does not establish compliance with every other flight requirement.\n\n### Plot a point, rather than checking mass alone\n\nIn the SVG, the horizontal axis shows arm and the vertical axis shows mass. Select the mass for the condition considered, read both limits at that mass, then plot the calculated arm. At departure mass 830 kg, 1.0433… ≤ 1.0964… ≤ 1.20 m: this exercise’s limits are satisfied.\n\nThe forward limit depends on mass: do not automatically reuse a limit read for another condition. Interpolation fraction (830 − 700)/(850 − 700) is dimensionless; it multiplies the arm change of 0.05 m, not the aft limit.\n\n**Contrasting case:** at 800 kg, an arm of 1.25 m remains beyond the aft limit even though mass is below 850 kg. Acceptable mass cannot compensate for unacceptable CG. Near a boundary, retain calculation precision and follow the manual’s method: display rounding does not create margin.\n\nAn envelope alone does not establish compartment, restraint, performance or other flight compliance. Identify precisely which criterion has been verified.",
+      "title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "title_en": "Reading the envelope: take-off, landing, no fuel",
+      "content": "Un centre de gravité (CG) n’est ni bon ni mauvais en soi : il se compare aux limites du manuel de vol, pour la masse du moment. Le règlement européen demande de les respecter pendant toutes les phases de l’exploitation (NCO.POL.100).\n\n### L’enveloppe de centrage\nL’**enveloppe** donne, pour chaque masse, une limite avant et une limite arrière. Celle du schéma se résume à deux masses, reliées par des droites :\n\n| Masse (kg) | Limite avant (m) | Limite arrière (m) |\n|---|---|---|\n| 700 | 1,00 | 1,20 |\n| 850 | 1,05 | 1,20 |\n\nLa limite avant recule quand la masse augmente : on la cherche pour la masse de l’avion, pas pour la plus proche du tableau. L’enveloppe s’arrête à la masse maximale et ne se prolonge pas.\n\n### Interpoler\n**Limite = valeur à la masse basse + fraction × écart.** La fraction est le chemin parcouru depuis la masse basse. À 830 kg : (830 − 700) / (850 − 700) ≈ 0,867 ; limite avant = 1,00 + 0,867 × 0,05 ≈ 1,043 m. Le CG du départ, 1,096 m, est entre 1,043 et 1,20 m : il est dans l’enveloppe.\n\nLa même droite se lit à l’envers. Un CG au bras 1,02 m a parcouru 0,02 / 0,05 = 0,4 du chemin : il est autorisé jusqu’à 700 + 0,4 × 150 = 760 kg. Plus lourd, l’avion serait trop centré vers l’avant. Sur un graphique, partir du bras, monter jusqu’à la limite oblique, puis lire la masse.\n\nLes pièges : partir de la mauvaise extrémité, prendre la valeur du milieu ou celle de la masse la plus proche.\n\n### Trois états, pas un seul\nLe carburant part, les occupants restent. On place donc trois points : **décollage**, **atterrissage** (carburant du vol retiré) et **sans carburant** (tout le carburant retiré). À chaque fois, on retire la masse **et** le moment.\n\nExemple : réservoirs au bras 0,90 m, 100 kg d’essence dont 60 kg pour le vol, limite arrière de 1,20 m à toutes les masses.\n\n| État | Masse (kg) | Moment (kg·m) | CG (m) |\n|---|---|---|---|\n| Décollage | 900 | 1 071 | 1,190 |\n| Atterrissage | 840 | 1 017 | 1,211 |\n| Sans carburant | 800 | 981 | 1,226 |\n\nLe décollage est correct, mais l’avion se pose avec un CG trop arrière. Un devis arrêté au décollage ne l’aurait pas montré. On n’arrondit pas non plus pour rentrer dans les limites : 1,203 m dépasse 1,20 m.\n\n### Hors limites : que corriger ?\n- **Trop lourd** : débarquer. Déplacer une charge ne change pas la masse.\n- **Trop arrière** : déplacer une charge vers l’avant, ou débarquer à l’arrière.\n- **Trop avant** : l’inverse.\n- **Le lest** corrige le centrage mais ajoute de la masse : près de la masse maximale, mieux vaut déplacer une charge.\n\nAprès chaque correction, refaire le calcul : un déplacement trop faible laisse l’avion hors limites.\n\n**À retenir**\n- La limite avant s’interpole à la masse de l’avion.\n- Trois points à placer : décollage, atterrissage, sans carburant.\n- Une correction se vérifie en masse **et** en centrage.",
+      "content_en": "A centre of gravity (CG) is neither good nor bad in itself: it is compared with the flight manual limits, at the mass of the moment. The European regulation requires them to be met during all phases of operation (NCO.POL.100).\n\n### The centre of gravity envelope\nFor each mass, the **envelope** gives a forward limit and an aft limit. The one on the diagram comes down to two masses, joined by straight lines:\n\n| Mass (kg) | Forward limit (m) | Aft limit (m) |\n|---|---|---|\n| 700 | 1.00 | 1.20 |\n| 850 | 1.05 | 1.20 |\n\nThe forward limit moves aft as the mass increases: it is found for the mass of the aeroplane, not for the nearest one in the table. The envelope stops at the maximum mass and is not extended beyond it.\n\n### Interpolating\n**Limit = value at the lower mass + fraction × difference.** The fraction is the distance covered from the lower mass. At 830 kg: (830 − 700) / (850 − 700) ≈ 0.867; forward limit = 1.00 + 0.867 × 0.05 ≈ 1.043 m. The departure CG, 1.096 m, lies between 1.043 and 1.20 m: it is inside the envelope.\n\nThe same line can be read the other way round. A CG at an arm of 1.02 m has covered 0.02 / 0.05 = 0.4 of the way: it is permitted up to 700 + 0.4 × 150 = 760 kg. Any heavier, and the CG would be too far forward. On a graph, start from the arm, go up to the sloping limit, then read the mass.\n\nThe traps: starting from the wrong end, taking the middle value or the value for the nearest mass.\n\n### Three states, not just one\nThe fuel goes, the occupants stay. Three points are therefore plotted: **take-off**, **landing** (trip fuel removed) and **no fuel** (all the fuel removed). Each time, the mass **and** the moment are removed.\n\nExample: tanks at an arm of 0.90 m, 100 kg of fuel including 60 kg for the flight, aft limit of 1.20 m at all masses.\n\n| State | Mass (kg) | Moment (kg·m) | CG (m) |\n|---|---|---|---|\n| Take-off | 900 | 1,071 | 1.190 |\n| Landing | 840 | 1,017 | 1.211 |\n| No fuel | 800 | 981 | 1.226 |\n\nTake-off is correct, but the aeroplane lands with a CG too far aft. A calculation that stopped at take-off would not have shown it. Nor is a result rounded to bring it inside the limits: 1.203 m is beyond 1.20 m.\n\n### Outside the limits: what to correct?\n- **Too heavy**: offload. Moving a load does not change the mass.\n- **Too far aft**: move a load forward, or offload at the rear.\n- **Too far forward**: the opposite.\n- **Ballast** corrects the balance but adds mass: near the maximum mass, it is better to move a load.\n\nAfter each correction, do the calculation again: too small a move leaves the aeroplane outside the limits.\n\n**Key points**\n- The forward limit is interpolated at the mass of the aeroplane.\n- Three points to plot: take-off, landing, no fuel.\n- A correction is checked for mass **and** for balance.",
       "difficulty": "intermediate",
       "tags": [
+        "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Lire une enveloppe fictive"
+      "syllabus_items": [
+        "FPP.07"
+      ],
+      "learning_objective": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "title": "Consommation et déplacement de charge",
-      "title_en": "Fuel burn and load movement",
-      "content": "Après consommation de 30 kg de carburant au bras 1,50 m, retirer 30 kg et 45 kg·m : il reste 800 kg et 865 kg·m, centrage ≈ 1,081 m. La limite avant à 800 kg est ≈ 1,033 m : le point reste dans l’enveloppe. Le centrage s’est déplacé vers l’avant car le carburant consommé était derrière le centre de gravité. Déplacer un bagage de 20 kg de 2,00 m à 1,00 m ne change pas la masse mais diminue le moment de 20 kg·m. Toujours refaire le calcul et vérifier les limites locales de compartiment.\n\n### Choisir la méthode selon ce qui change\n\n**Consommation :** la masse totale change. Repartir des totaux non arrondis et retirer à la fois la masse consommée et son moment : (910 − 30 × 1,50)/(830 − 30) = **1,08125 m**. Garder 830 kg au dénominateur donnerait 1,042 m et mélangerait deux états différents.\n\n**Déplacement interne :** la masse reste constante. Pour le bagage de 20 kg déplacé de 2 à 1 m, Δmoment = 20 × (1 − 2) = −20 kg·m. En repartant séparément de l’état initial, le nouveau CG vaut (910 − 20)/830 = **1,0723 m**. Ce calcul n’est pas la suite de la consommation précédente.\n\n**Exercice de transfert :** repartir de 830 kg et 910 kg·m, puis ajouter 10 kg à 2 m. Solution : masse 840 kg, moment 930 kg·m, CG **1,1071 m**. Le CG recule vers la charge ajoutée. À 840 kg, limite avant 1,0467 m et arrière 1,20 m : ce point est dans l’enveloppe fictive, sous réserve des autres limites.\n\nAvant de valider, nommer l’état initial et final, préciser ajout/retrait/déplacement, vérifier le sens attendu, recalculer le point dans l’enveloppe et les limites locales. Le sens d’un déplacement dû au carburant dépend de la position du carburant retiré par rapport au CG.",
-      "content_en": "After burning 30 kg of fuel at arm 1.50 m, subtract 30 kg and 45 kg·m: 800 kg and 865 kg·m remain, CG ≈ 1.081 m. The forward limit at 800 kg is ≈ 1.033 m: the point remains inside the envelope. CG moved forward because the fuel removed was aft of the CG. Moving 20 kg of baggage from 2.00 m to 1.00 m leaves mass unchanged but reduces moment by 20 kg·m. Recalculate and check local compartment limits.\n\n### Choose the method from what changes\n\n**Fuel burn:** total mass changes. Start from unrounded totals and remove both consumed mass and its moment: (910 − 30 × 1.50)/(830 − 30) = **1.08125 m**. Retaining 830 kg in the denominator gives 1.042 m and mixes two different conditions.\n\n**Internal movement:** mass remains constant. For 20 kg baggage moved from 2 to 1 m, Δmoment = 20 × (1 − 2) = −20 kg·m. Starting separately from the initial condition, new CG is (910 − 20)/830 = **1.0723 m**. This calculation does not follow the preceding fuel burn.\n\n**Transfer exercise:** start again from 830 kg and 910 kg·m, then add 10 kg at 2 m. Solution: mass 840 kg, moment 930 kg·m, CG **1.1071 m**. CG moves aft towards the added load. At 840 kg, forward limit is 1.0467 m and aft limit 1.20 m: the point is inside the fictional envelope, subject to other limits.\n\nBefore accepting a result, name initial and final conditions, identify addition/removal/movement, check expected direction, recalculate the envelope point and check local limits. Fuel-burn CG direction depends on removed fuel’s position relative to CG.",
+      "title": "Modifier un chargement et trouver la charge maximale",
+      "title_en": "Changing a loading and finding the maximum load",
+      "content": "À l’escale, un passager descend, un bagage change de place, l’essence a baissé. Inutile de tout recommencer : on repart des derniers totaux.\n\n### Consommer, débarquer, ajouter\nLa masse change : corriger **la masse et le moment**, puis diviser une seule fois, à la fin.\n- **Retrait.** Au départ : 830 kg et 910 kg·m. Le vol consomme 30 kg au bras 1,50 m : il reste 800 kg et 910 − 45 = 865 kg·m, soit 865 / 800 ≈ 1,081 m. Le CG avance : il s’éloigne des réservoirs, placés derrière lui. À 800 kg, la limite avant est de 1,033 m : le point « Après consommation » du schéma est dans l’enveloppe.\n- **Ajout.** En repartant du départ, 10 kg de plus en soute, au bras 2,00 m : 840 kg et 930 kg·m, soit **1,1071 m**. Le CG recule vers la charge ajoutée.\n\nGarder l’ancienne masse au dénominateur (865 / 830 ≈ 1,042 m) ne décrit aucun état réel. Si plusieurs charges changent, chacune doit être corrigée dans les deux colonnes.\n\nCas particulier : une charge placée exactement au bras du CG a bien un moment, puisque celui-ci se compte depuis la référence. La retirer réduit la masse et le moment dans la même proportion : le CG ne bouge pas.\n\n### Déplacer une charge\nLa masse totale ne change pas : **déplacement du CG = masse déplacée × distance / masse totale**, dans le sens où va la charge. Exemple : 20 kg avancés de 0,80 m dans un avion de 830 kg donnent 20 × 0,80 / 830 ≈ 0,019 m, soit 1,9 cm vers l’avant.\n\nÀ l’envers : **distance = masse totale × correction / masse déplacée**. Pour avancer le CG de 1 cm avec 10 kg : 830 × 0,01 / 10 = 0,83 m. Une charge posée au bras 2,00 m passe donc au bras 1,17 m. Ne pas confondre la correction (1 cm), la distance (0,83 m) et le nouveau bras (1,17 m).\n\nQuand deux passagers **échangent leurs places**, seule la différence de leurs masses compte. Avec 90 et 60 kg, des places distantes de 0,80 m et un avion de 830 kg : 30 × 0,80 / 830 ≈ 0,029 m, soit 2,9 cm dans le sens où va le plus lourd.\n\n### La charge maximale restante\nIl y a deux plafonds à calculer, plus celui affiché dans la soute. Le plus bas l’emporte.\n- **Masse** : masse maximale − masse actuelle.\n- **Centrage** : marge de moment = bras limite × masse actuelle − moment actuel. Chaque kilogramme ajouté en consomme (bras de la charge − bras limite).\n\nExemple : 720 kg et 756 kg·m (CG à 1,05 m), masse maximale 850 kg, limite arrière 1,15 m, soute au bras 2,05 m.\n- Masse : 850 − 720 = 130 kg.\n- Centrage : 1,15 × 720 − 756 = 72 kg·m, puis 72 / (2,05 − 1,15) = 80 kg.\n\nLa réponse est 80 kg. Contrôle : 800 kg et 756 + 164 = 920 kg·m, soit 1,15 m. Diviser par le bras entier, 2,05 m, ou par la distance à l’ancien CG donne une charge trop faible.\n\n**À retenir**\n- Retrait ou ajout : masse **et** moment. Déplacement : moment seul.\n- Échange de places : différence des masses × distance / masse totale.\n- Charge maximale : le plus bas des plafonds.",
+      "content_en": "At a stopover, a passenger gets off, a bag changes place, the fuel has gone down. There is no need to start again: work from the last totals.\n\n### Burning, offloading, adding\nThe mass changes: correct **the mass and the moment**, then divide only once, at the end.\n- **Removal.** At departure: 830 kg and 910 kg·m. The flight burns 30 kg at an arm of 1.50 m: 800 kg and 910 − 45 = 865 kg·m remain, that is 865 / 800 ≈ 1.081 m. The CG moves forward: it moves away from the tanks, which are behind it. At 800 kg, the forward limit is 1.033 m: the “After fuel burn” point on the diagram is inside the envelope.\n- **Addition.** Starting again from departure, 10 kg more in the hold, at an arm of 2.00 m: 840 kg and 930 kg·m, that is **1.1071 m**. The CG moves aft, towards the added load.\n\nKeeping the old mass in the denominator (865 / 830 ≈ 1.042 m) does not describe any real state. If several loads change, each one must be corrected in both columns.\n\nSpecial case: a load placed exactly at the arm of the CG does have a moment, because moments are counted from the datum. Removing it reduces the mass and the moment in the same proportion: the CG does not move.\n\n### Moving a load\nThe total mass does not change: **CG shift = mass moved × distance / total mass**, in the direction the load goes. Example: 20 kg moved 0.80 m forward in an 830 kg aeroplane give 20 × 0.80 / 830 ≈ 0.019 m, that is 1.9 cm forward.\n\nThe other way round: **distance = total mass × correction / mass moved**. To move the CG 1 cm forward with 10 kg: 830 × 0.01 / 10 = 0.83 m. A load placed at an arm of 2.00 m therefore goes to an arm of 1.17 m. Do not confuse the correction (1 cm), the distance (0.83 m) and the new arm (1.17 m).\n\nWhen two passengers **swap seats**, only the difference between their masses counts. With 90 and 60 kg, seats 0.80 m apart and an 830 kg aeroplane: 30 × 0.80 / 830 ≈ 0.029 m, that is 2.9 cm in the direction the heavier one goes.\n\n### The maximum remaining load\nThere are two ceilings to calculate, plus the one shown in the hold. The lowest one applies.\n- **Mass**: maximum mass − present mass.\n- **Balance**: moment margin = limit arm × present mass − present moment. Each kilogram added uses up (arm of the load − limit arm).\n\nExample: 720 kg and 756 kg·m (CG at 1.05 m), maximum mass 850 kg, aft limit 1.15 m, hold at an arm of 2.05 m.\n- Mass: 850 − 720 = 130 kg.\n- Balance: 1.15 × 720 − 756 = 72 kg·m, then 72 / (2.05 − 1.15) = 80 kg.\n\nThe answer is 80 kg. Check: 800 kg and 756 + 164 = 920 kg·m, that is 1.15 m. Dividing by the full arm, 2.05 m, or by the distance to the old CG gives too small a load.\n\n**Key points**\n- Removal or addition: mass **and** moment. Moving a load: moment only.\n- Swapping seats: difference in mass × distance / total mass.\n- Maximum load: the lowest of the ceilings.",
       "difficulty": "intermediate",
       "tags": [
+        "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Consommation et déplacement de charge"
+      "syllabus_items": [
+        "FPP.05",
+        "FPP.07"
+      ],
+      "learning_objective": "Modifier un chargement et trouver la charge maximale",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre ; Méthodes arithmétique et graphique, devis, enveloppe"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MB_002_C01",
-      "concept_title": "Tableau de chargement",
-      "level": 2,
-      "question": "150 kg au bras 1,20 m : quel moment ?",
-      "question_en": "150 kg at arm 1.20 m: what moment?",
+      "concept_title": "Remplir et contrôler le tableau de chargement",
+      "level": 1,
+      "question": "Un pilote termine un tableau de chargement. Quelles que soient les masses inscrites, le bras calculé pour le centre de gravité se trouve :",
+      "question_en": "A pilot completes a loading table. Whatever masses are entered, the arm calculated for the centre of gravity lies:",
       "options": [
-        "180 kg·m",
-        "125 kg·m",
-        "151,2 kg·m",
-        "18 kg·m"
+        "entre le plus petit et le plus grand des bras du tableau",
+        "entre le bras de l’avion à vide et celui des réservoirs",
+        "entre la limite avant et la limite arrière de l’enveloppe",
+        "entre le bras à vide et la moyenne des bras du tableau"
       ],
       "options_en": [
-        "180 kg·m",
-        "125 kg·m",
-        "151.2 kg·m",
-        "18 kg·m"
+        "between the smallest and the largest of the arms in the table",
+        "between the arm of the empty aeroplane and that of the tanks",
+        "between the forward limit and the aft limit of the envelope",
+        "between the empty arm and the average of the arms in the table"
       ],
-      "correct_answer": "180 kg·m",
-      "explanation": "Le moment vaut 150 × 1,20 = 180 kg·m. Diviser donnerait 125 ; additionner masse et bras donnerait 151,2 avec des unités incompatibles.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "Moment is 150 × 1.20 = 180 kg·m. Division gives 125; adding mass and arm gives 151.2 with incompatible units.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "entre le plus petit et le plus grand des bras du tableau",
+      "explanation": "Le centre de gravité est une moyenne des bras, chacun compté selon sa masse : il tombe donc entre le plus petit et le plus grand d’entre eux. Un résultat hors de cet intervalle signale une erreur de calcul. En revanche, rien ne garantit qu’il soit dans l’enveloppe : c’est ce que le devis sert à découvrir. Les deux autres intervalles conviennent à certains chargements, pas à tous.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "The centre of gravity is an average of the arms, each counted according to its mass, so it falls between the smallest and the largest of them. A result outside this range reveals a calculation error. However, nothing guarantees that it is inside the envelope: that is what the calculation is there to find out. The other two ranges suit some loadings, not all of them.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.05",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C01",
-      "concept_title": "Tableau de chargement",
+      "concept_title": "Remplir et contrôler le tableau de chargement",
       "level": 2,
-      "question": "600 + 150 + 60 + 20 kg : masse totale ?",
-      "question_en": "600 + 150 + 60 + 20 kg: total mass?",
+      "question": "Dans ce devis, un seul moment a été mal calculé. Une fois la ligne et le total corrigés, le centre de gravité se trouve au bras :\n\n| Élément | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Avion à vide | 610 | 0,98 | 597,8 |\n| Places avant | 140 | 0,95 | 133,0 |\n| Places arrière | 60 | 1,85 | 111,0 |\n| Carburant | 72 | 1,20 | 60,0 |\n| Total | 882 | ? | 901,8 |",
+      "question_en": "In this calculation, a single moment has been worked out wrongly. Once the line and the total have been corrected, the centre of gravity is at an arm of:\n\n| Item | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Empty aeroplane | 610 | 0.98 | 597.8 |\n| Front seats | 140 | 0.95 | 133.0 |\n| Rear seats | 60 | 1.85 | 111.0 |\n| Fuel | 72 | 1.20 | 60.0 |\n| Total | 882 | ? | 901.8 |",
       "options": [
-        "810 kg",
-        "850 kg",
-        "910 kg",
-        "830 kg"
+        "0,993 m",
+        "1,022 m",
+        "1,120 m",
+        "1,052 m"
       ],
       "options_en": [
-        "810 kg",
-        "850 kg",
-        "910 kg",
-        "830 kg"
+        "0.993 m",
+        "1.022 m",
+        "1.120 m",
+        "1.052 m"
       ],
-      "correct_answer": "830 kg",
-      "explanation": "Les quatre masses donnent 830 kg. 810 kg omet les bagages ; 910 est le total des moments dans le cours, une autre grandeur.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "All four masses give 830 kg. 810 kg omits baggage; 910 is the lesson’s total moment, a different quantity.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "1,052 m",
+      "explanation": "Le moment du carburant est faux : 72 × 1,20 = 86,4 kg·m, et non 60,0, qui vient d’une division. Total corrigé : 901,8 − 60,0 + 86,4 = 928,2 kg·m ; 928,2 / 882 ≈ 1,052 m. Garder 901,8 donne 1,022 m. Retrancher l’écart au lieu de l’ajouter donne 0,993 m. Ajouter 86,4 sans retirer 60,0 donne 1,120 m.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "The fuel moment is wrong: 72 × 1.20 = 86.4 kg·m, not 60.0, which comes from a division. Corrected total: 901.8 − 60.0 + 86.4 = 928.2 kg·m; 928.2 / 882 ≈ 1.052 m. Keeping 901.8 gives 1.022 m. Subtracting the difference instead of adding it gives 0.993 m. Adding 86.4 without removing 60.0 gives 1.120 m.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "(610*0.98+140*0.95+60*1.85+72*1.20)/(610+140+60+72)",
+        "value": 1.052,
+        "tol": 0.001
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C01",
-      "concept_title": "Tableau de chargement",
+      "concept_title": "Remplir et contrôler le tableau de chargement",
       "level": 2,
-      "question": "Moments 600, 180, 90 et 40 kg·m : somme ?",
-      "question_en": "Moments 600, 180, 90 and 40 kg·m: sum?",
+      "question": "Sur ce tableau de chargement, la ligne des places arrière est illisible. D’après les autres lignes et les totaux, le bras des places arrière est de :\n\n| Élément | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Avion à vide | 620 | 1,00 | 620,0 |\n| Places avant | 160 | 0,95 | 152,0 |\n| Places arrière | ? | ? | ? |\n| Carburant | 90 | 1,20 | 108,0 |\n| Total | 950 |  | 1 012,0 |",
+      "question_en": "On this loading table, the rear seat line cannot be read. From the other lines and the totals, the arm of the rear seats is:\n\n| Item | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Empty aeroplane | 620 | 1.00 | 620.0 |\n| Front seats | 160 | 0.95 | 152.0 |\n| Rear seats | ? | ? | ? |\n| Fuel | 90 | 1.20 | 108.0 |\n| Total | 950 |  | 1,012.0 |",
       "options": [
-        "870 kg·m",
-        "1 000 kg·m",
-        "910 kg·m",
-        "830 kg·m"
+        "1,41 m",
+        "1,07 m",
+        "0,61 m",
+        "1,65 m"
       ],
       "options_en": [
-        "870 kg·m",
-        "1,000 kg·m",
-        "910 kg·m",
-        "830 kg·m"
+        "1.41 m",
+        "1.07 m",
+        "0.61 m",
+        "1.65 m"
       ],
-      "correct_answer": "910 kg·m",
-      "explanation": "600 + 180 + 90 + 40 = 910 kg·m. 870 omet le moment des bagages ; 830 confond le résultat avec la masse totale.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "600 + 180 + 90 + 40 = 910 kg·m. 870 omits baggage moment; 830 confuses the result with total mass.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "1,65 m",
+      "explanation": "Masse des places arrière : 950 − 620 − 160 − 90 = 80 kg. Moment : 1 012 − 620 − 152 − 108 = 132 kg·m. Bras : 132 / 80 = 1,65 m. Oublier de retrancher la ligne du carburant conduit à 240 / 170 ≈ 1,41 m. Diviser les deux totaux donne 1,07 m, le centre de gravité de l’avion entier. Diviser la masse par le moment donne 0,61.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Rear seat mass: 950 − 620 − 160 − 90 = 80 kg. Moment: 1,012 − 620 − 152 − 108 = 132 kg·m. Arm: 132 / 80 = 1.65 m. Forgetting to subtract the fuel line leads to 240 / 170 ≈ 1.41 m. Dividing the two totals gives 1.07 m, the centre of gravity of the whole aeroplane. Dividing the mass by the moment gives 0.61.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "(1012-620-152-108)/(950-620-160-90)",
+        "value": 1.65,
+        "tol": 0.005
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C01",
-      "concept_title": "Tableau de chargement",
+      "concept_title": "Remplir et contrôler le tableau de chargement",
       "level": 2,
-      "question": "910 kg·m et 830 kg : bras du centre de gravité ?",
-      "question_en": "910 kg·m and 830 kg: CG arm?",
+      "question": "La fiche de pesée donne la masse et le moment à vide de cet avion. Une fois le tableau terminé, où se trouve le centre de gravité ?\n\n| Élément | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Avion à vide | 620 | – | 632 |\n| Places avant | 150 | 0,94 | ? |\n| Places arrière | 70 | 1,85 | ? |\n| Carburant | 80 | 1,25 | ? |\n| Soute | 20 | 2,40 | ? |",
+      "question_en": "The weighing report gives the empty mass and the empty moment of this aeroplane. Once the table has been completed, where is the centre of gravity?\n\n| Item | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Empty aeroplane | 620 | – | 632 |\n| Front seats | 150 | 0.94 | ? |\n| Rear seats | 70 | 1.85 | ? |\n| Fuel | 80 | 1.25 | ? |\n| Hold | 20 | 2.40 | ? |",
       "options": [
-        "Environ 1,200 m",
-        "Environ 1,096 m",
-        "Environ 0,912 m",
-        "Environ 1,425 m"
+        "Environ 1,105 m",
+        "Environ 1,118 m",
+        "Environ 1,066 m",
+        "Environ 0,895 m"
       ],
       "options_en": [
-        "About 1.200 m",
-        "About 1.096 m",
-        "About 0.912 m",
-        "About 1.425 m"
+        "About 1.105 m",
+        "About 1.118 m",
+        "About 1.066 m",
+        "About 0.895 m"
       ],
-      "correct_answer": "Environ 1,096 m",
-      "explanation": "910/830 = 1,096385… m. 0,912 inverse le quotient ; 1,425 moyenne les bras sans tenir compte des masses. Le résultat conserve une unité de longueur.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "910/830 = 1.096385… m. 0.912 reverses the quotient; 1.425 averages arms without accounting for masses. The result retains a length unit.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "Environ 1,118 m",
+      "explanation": "Moments à compléter : 150 × 0,94 = 141 ; 70 × 1,85 = 129,5 ; 80 × 1,25 = 100 ; 20 × 2,40 = 48 kg·m. Avec les 632 kg·m de l’avion à vide, le total est de 1 050,5 kg·m pour 940 kg : 1 050,5 / 940 ≈ 1,118 m. Oublier la ligne du carburant donne 1,105 m. Compter la masse de la soute sans son moment donne 1,066 m. Inverser la division donne 0,895.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Moments to complete: 150 × 0.94 = 141; 70 × 1.85 = 129.5; 80 × 1.25 = 100; 20 × 2.40 = 48 kg·m. With the 632 kg·m of the empty aeroplane, the total is 1,050.5 kg·m for 940 kg: 1,050.5 / 940 ≈ 1.118 m. Forgetting the fuel line gives 1.105 m. Counting the mass in the hold without its moment gives 1.066 m. Inverting the division gives 0.895.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "(632+150*0.94+70*1.85+80*1.25+20*2.40)/(620+150+70+80+20)",
+        "value": 1.118,
+        "tol": 0.0006
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C01",
-      "concept_title": "Tableau de chargement",
+      "concept_title": "Remplir et contrôler le tableau de chargement",
       "level": 2,
-      "question": "Les masses 600, 150, 60 et 20 kg sont placées respectivement aux bras 1,00, 1,20, 1,50 et 2,00 m. Pourquoi ne pas moyenner simplement les quatre bras ?",
-      "question_en": "Masses of 600, 150, 60 and 20 kg are at arms 1.00, 1.20, 1.50 and 2.00 m respectively. Why not simply average the four arms?",
+      "question": "Le centre de gravité d’un avion chargé se trouve au bras 0,50 m. À quel endroit une même charge de 10 kg le déplacerait-elle le plus ?",
+      "question_en": "The centre of gravity of a loaded aeroplane is at an arm of 0.50 m. In which place would the same 10 kg load move it the most?",
       "options": [
-        "Les masses à chaque bras diffèrent",
-        "Il faut seulement moyenner les deux bras extrêmes",
-        "Le même datum impose une moyenne simple",
-        "Le carburant doit être exclu de tout calcul de CG"
+        "dans le coffre arrière, au bras 1,50 m",
+        "sur les places avant, au bras 0,45 m",
+        "sur les places arrière, au bras 1,20 m",
+        "dans le coffre avant, au bras −0,70 m"
       ],
       "options_en": [
-        "Masses at the arms differ",
-        "Only the two extreme arms should be averaged",
-        "A common datum requires a simple average",
-        "Fuel must be excluded from every CG calculation"
+        "in the rear compartment, at an arm of 1.50 m",
+        "on the front seats, at an arm of 0.45 m",
+        "on the rear seats, at an arm of 1.20 m",
+        "in the nose compartment, at an arm of −0.70 m"
       ],
-      "correct_answer": "Les masses à chaque bras diffèrent",
-      "explanation": "Le centrage pondère chaque bras par sa masse. Une moyenne simple n’est correcte que dans un cas approprié, par exemple des masses égales ; le seul fait d’utiliser le même datum ne suffit pas.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "CG weights each arm by its mass. A simple average works only in an appropriate case, such as equal masses; using the same datum alone is insufficient.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "dans le coffre avant, au bras −0,70 m",
+      "explanation": "À masse égale, c’est la distance au centre de gravité qui compte. Elle est de 0,50 + 0,70 = 1,20 m pour le coffre avant, 1,00 m pour le coffre arrière, 0,70 m pour les places arrière et 0,05 m pour les places avant. Choisir le coffre arrière revient à comparer les bras depuis la référence. Le signe moins indique une charge placée devant la référence, pas un effet plus faible.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "For equal masses, it is the distance from the centre of gravity that counts. It is 0.50 + 0.70 = 1.20 m for the nose compartment, 1.00 m for the rear compartment, 0.70 m for the rear seats and 0.05 m for the front seats. Choosing the rear compartment amounts to comparing arms from the datum. The minus sign shows a load placed ahead of the datum, not a weaker effect.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.05",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C02",
-      "concept_title": "Lire une enveloppe fictive",
-      "level": 2,
-      "question": "Limite avant 1,00 m à 700 kg et 1,05 m à 850 kg, interpolation linéaire : à 775 kg ?",
-      "question_en": "Forward limit 1.00 m at 700 kg and 1.05 m at 850 kg, linear interpolation: at 775 kg?",
+      "concept_title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "level": 1,
+      "question": "La limite avant de centrage d’un avion est de 0,88 m à 750 kg et de 0,96 m à 1 000 kg. Elle varie en ligne droite entre ces deux masses. À 800 kg, elle est de :",
+      "question_en": "The forward centre of gravity limit of an aeroplane is 0.88 m at 750 kg and 0.96 m at 1,000 kg. It varies in a straight line between these two masses. At 800 kg, it is:",
       "options": [
-        "1,050 m",
-        "1,200 m",
-        "0,500 m",
-        "1,025 m"
+        "0,880 m",
+        "0,896 m",
+        "0,944 m",
+        "0,920 m"
       ],
       "options_en": [
-        "1.050 m",
-        "1.200 m",
-        "0.500 m",
-        "1.025 m"
+        "0.880 m",
+        "0.896 m",
+        "0.944 m",
+        "0.920 m"
       ],
-      "correct_answer": "1,025 m",
-      "explanation": "(775 − 700)/(850 − 700) = 0,5 ; limite = 1,00 + 0,5 × 0,05 = 1,025 m. 1,05 correspond à 850 kg ; 1,20 est la limite arrière.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "(775 − 700)/(850 − 700) = 0.5; limit = 1.00 + 0.5 × 0.05 = 1.025 m. 1.05 belongs to 850 kg; 1.20 is the aft limit.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "0,896 m",
+      "explanation": "De 750 à 800 kg, on parcourt 50 kg sur 250, soit 0,2 du chemin. La limite vaut donc 0,88 + 0,2 × 0,08 = 0,896 m. Partir de l’autre extrémité donne 0,944 m, la limite à 950 kg. La valeur du milieu, 0,920 m, correspond à 875 kg. Garder 0,880 m, la limite à 750 kg, ferait accepter un avion déjà trop centré vers l’avant.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "From 750 to 800 kg, 50 kg out of 250 are covered, that is 0.2 of the way. The limit is therefore 0.88 + 0.2 × 0.08 = 0.896 m. Starting from the other end gives 0.944 m, the limit at 950 kg. The middle value, 0.920 m, corresponds to 875 kg. Keeping 0.880 m, the limit at 750 kg, would accept an aeroplane whose balance is already too far forward.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "0.88+(800-750)/(1000-750)*(0.96-0.88)",
+        "value": 0.896,
+        "tol": 0.001
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C02",
-      "concept_title": "Lire une enveloppe fictive",
-      "level": 2,
-      "question": "Enveloppe fictive définie uniquement entre 700 et 850 kg : quelle masse maximale est couverte ?",
-      "question_en": "A fictional envelope is defined only between 700 and 850 kg: what maximum mass is covered?",
+      "concept_title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "level": 3,
+      "question": "Un avion décolle à 960 kg avec un moment total de 1 030 kg·m. Il emporte 110 kg d’essence, dans des réservoirs situés au bras 1,60 m, et en consomme 30 kg pendant le vol. Les limites de centrage sont de 1,04 m et 1,18 m à toutes les masses. Au décollage, à l’atterrissage, puis sans carburant, le centrage est :",
+      "question_en": "An aeroplane takes off at 960 kg with a total moment of 1,030 kg·m. It carries 110 kg of fuel, in tanks located at an arm of 1.60 m, and burns 30 kg of it during the flight. The centre of gravity limits are 1.04 m and 1.18 m at all masses. At take-off, on landing, then without fuel, the balance is:",
       "options": [
-        "1 000 kg",
+        "correct, puis trop avant, puis trop avant",
+        "correct, puis trop arrière, puis trop arrière",
+        "correct, puis correct, puis trop avant",
+        "correct, puis correct, puis trop arrière"
+      ],
+      "options_en": [
+        "correct, then too far forward, then too far forward",
+        "correct, then too far aft, then too far aft",
+        "correct, then correct, then too far forward",
+        "correct, then correct, then too far aft"
+      ],
+      "correct_answer": "correct, puis correct, puis trop avant",
+      "explanation": "Décollage : 1 030 / 960 ≈ 1,073 m, correct. Atterrissage : 930 kg et 1 030 − 48 = 982 kg·m, soit 1,056 m, encore correct. Sans carburant : 850 kg et 1 030 − 176 = 854 kg·m, soit 1,005 m, trop avant. Les réservoirs sont derrière le centre de gravité : quand ils se vident, il avance. Retirer la masse sans le moment le fait reculer à tort, jusqu’à 1 030 / 850 ≈ 1,212 m. Retirer à l’atterrissage les 80 kg qui restent au lieu des 30 kg consommés donne 1,025 m, hors limites trop tôt.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Take-off: 1,030 / 960 ≈ 1.073 m, correct. Landing: 930 kg and 1,030 − 48 = 982 kg·m, that is 1.056 m, still correct. Without fuel: 850 kg and 1,030 − 176 = 854 kg·m, that is 1.005 m, too far forward. The tanks are behind the centre of gravity: as they empty, it moves forward. Removing the mass without the moment wrongly moves it aft, as far as 1,030 / 850 ≈ 1.212 m. Removing for landing the 80 kg that remain instead of the 30 kg burnt gives 1.025 m, outside the limits too early.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_002_C02",
+      "concept_title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "level": 3,
+      "question": "L’enveloppe de centrage d’un avion va de 0,86 à 1,02 m à 700 kg, et de 0,92 à 1,02 m à 850 kg ; ses limites sont des droites entre ces deux masses. Le devis donne 800 kg et 712 kg·m. Le centre de gravité se trouve :",
+      "question_en": "The centre of gravity envelope of an aeroplane runs from 0.86 to 1.02 m at 700 kg, and from 0.92 to 1.02 m at 850 kg; its limits are straight lines between these two masses. The calculation gives 800 kg and 712 kg·m. The centre of gravity is:",
+      "options": [
+        "3 cm en avant de la limite avant, hors de l’enveloppe",
+        "3 cm en arrière de la limite avant, dans l’enveloppe",
+        "1 cm en avant de la limite avant, hors de l’enveloppe",
+        "1 cm en arrière de la limite avant, dans l’enveloppe"
+      ],
+      "options_en": [
+        "3 cm forward of the forward limit, outside the envelope",
+        "3 cm aft of the forward limit, inside the envelope",
+        "1 cm forward of the forward limit, outside the envelope",
+        "1 cm aft of the forward limit, inside the envelope"
+      ],
+      "correct_answer": "1 cm en avant de la limite avant, hors de l’enveloppe",
+      "explanation": "Centre de gravité : 712 / 800 = 0,89 m. À 800 kg, on a parcouru 100 kg sur 150 : limite avant = 0,86 + 100 / 150 × 0,06 = 0,90 m. Il manque donc 1 cm. Interpoler depuis la mauvaise extrémité donne une limite de 0,88 m et fait accepter ce chargement. Prendre la limite de 700 kg, 0,86 m, crée une fausse marge de 3 cm ; prendre celle de 850 kg, 0,92 m, exagère l’écart.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Centre of gravity: 712 / 800 = 0.89 m. At 800 kg, 100 kg out of 150 have been covered: forward limit = 0.86 + 100 / 150 × 0.06 = 0.90 m. It is therefore 1 cm short. Interpolating from the wrong end gives a limit of 0.88 m and makes this loading look acceptable. Taking the 700 kg limit, 0.86 m, creates a false margin of 3 cm; taking the 850 kg limit, 0.92 m, exaggerates the gap.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "(0.86+100/150*0.06-712/800)*100",
+        "value": 1,
+        "tol": 0.05
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_002_C02",
+      "concept_title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "level": 2,
+      "question": "Un avion de masse maximale 1 000 kg est chargé à 990 kg. Son centre de gravité est au bras 1,21 m, pour une limite arrière de 1,20 m. Les places avant sont au bras 0,94 m et la soute au bras 2,41 m. Quelle mesure suffit à respecter les deux limites ?",
+      "question_en": "An aeroplane with a maximum mass of 1,000 kg is loaded to 990 kg. Its centre of gravity is at an arm of 1.21 m, for an aft limit of 1.20 m. The front seats are at an arm of 0.94 m and the hold at an arm of 2.41 m. Which action is enough to meet both limits?",
+      "options": [
+        "déplacer 20 kg de la soute vers les places avant",
+        "ajouter 40 kg de lest au niveau des places avant",
+        "ajouter 10 kg de lest au niveau des places avant",
+        "déplacer 5 kg de la soute vers les places avant"
+      ],
+      "options_en": [
+        "move 20 kg from the hold to the front seats",
+        "add 40 kg of ballast at the front seat station",
+        "add 10 kg of ballast at the front seat station",
+        "move 5 kg from the hold to the front seats"
+      ],
+      "correct_answer": "déplacer 20 kg de la soute vers les places avant",
+      "explanation": "Moment actuel : 990 × 1,21 = 1 197,9 kg·m. Avancer 20 kg de 2,41 − 0,94 = 1,47 m retire 29,4 kg·m : le centre de gravité passe à 1,180 m et la masse ne change pas. Avec 5 kg, il s’arrête à 1,203 m, encore hors limites. Avec 10 kg de lest, l’avion atteint 1 000 kg mais reste centré à 1,207 m. Avec 40 kg de lest, le centrage devient correct, mais l’avion pèse 1 030 kg.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Present moment: 990 × 1.21 = 1,197.9 kg·m. Moving 20 kg forward by 2.41 − 0.94 = 1.47 m removes 29.4 kg·m: the centre of gravity goes to 1.180 m and the mass does not change. With 5 kg, it stops at 1.203 m, still outside the limits. With 10 kg of ballast, the aeroplane reaches 1,000 kg but its centre of gravity stays at 1.207 m. With 40 kg of ballast, the balance becomes correct, but the aeroplane weighs 1,030 kg.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.07",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_002_C02",
+      "concept_title": "Lire l’enveloppe : décollage, atterrissage, sans carburant",
+      "level": 1,
+      "question": "D’après l’enveloppe de centrage en annexe, un chargement dont le centre de gravité est au bras 0,95 m est autorisé jusqu’à une masse de :\n\n![Annexe : enveloppe de centrage masse-bras d’un avion léger](/illustrations/quiz-ppl-mb-002-f1.svg)",
+      "question_en": "According to the centre of gravity envelope in the appendix, a loading whose centre of gravity is at an arm of 0.95 m is permitted up to a mass of:\n\n![Appendix: mass-arm centre of gravity envelope of a light aeroplane](/illustrations/en/quiz-ppl-mb-002-f1.svg)",
+      "options": [
+        "800 kg",
+        "900 kg",
         "700 kg",
-        "850 kg",
-        "910 kg"
+        "1 000 kg"
       ],
       "options_en": [
-        "1,000 kg",
+        "800 kg",
+        "900 kg",
         "700 kg",
-        "850 kg",
-        "910 kg"
+        "1,000 kg"
       ],
-      "correct_answer": "850 kg",
-      "explanation": "Le domaine fourni se termine à 850 kg. Cela décrit cet exercice ; ce nombre ne devient pas une masse maximale valable pour un avion réel.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "The supplied domain ends at 850 kg. This describes the exercise; the number does not become a maximum mass applicable to a real aircraft.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "900 kg",
+      "explanation": "Partir de 0,95 m, monter jusqu’à la limite avant oblique et lire la masse : 900 kg. Au-dessus, ce centre de gravité serait trop avant. La masse maximale de 1 000 kg n’est permise qu’à partir de 1,00 m. À 700 kg, la limite avant commence seulement à reculer ; elle est alors à 0,85 m. Compter le chemin depuis le haut de l’oblique au lieu du bas donne 800 kg.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Start from 0.95 m, go up to the sloping forward limit and read the mass: 900 kg. Above that, this centre of gravity would be too far forward. The maximum mass of 1,000 kg is only permitted from 1.00 m onwards. At 700 kg, the forward limit is only beginning to move aft; it is then at 0.85 m. Counting the way from the top of the slope instead of the bottom gives 800 kg.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_002_C02",
-      "concept_title": "Lire une enveloppe fictive",
-      "level": 2,
-      "question": "Enveloppe fictive entre 700 et 850 kg. À 830 kg, bras autorisés de 1,043 à 1,20 m. Pour un CG à 1,096 m, le point est…",
-      "question_en": "Fictional envelope between 700 and 850 kg. At 830 kg, permitted arms are 1.043 to 1.20 m. With CG at 1.096 m, the point is…",
-      "options": [
-        "Au-dessus de la masse maximale",
-        "Dans l’enveloppe",
-        "Trop avant",
-        "Trop arrière"
       ],
-      "options_en": [
-        "Above maximum mass",
-        "Inside the envelope",
-        "Too far forward",
-        "Too far aft"
-      ],
-      "correct_answer": "Dans l’enveloppe",
-      "explanation": "830 kg appartient au domaine 700–850 kg et 1,096 m se trouve entre les limites fournies. Cette conclusion porte sur l’enveloppe fictive, pas sur toutes les conditions du vol.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "830 kg lies in the 700–850 kg domain and 1.096 m lies between the supplied limits. This conclusion concerns the fictional envelope, not all flight requirements.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
-      "tags": [
-        "PPL",
-        "alignment-2026-09",
-        "exam-mcq",
-        "exam-subject:flight_performance_planning"
-      ],
+      "check": {
+        "expr": "700+(0.95-0.85)/(1.00-0.85)*300",
+        "value": 900,
+        "tol": 5
+      },
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_002_C02",
-      "concept_title": "Lire une enveloppe fictive",
-      "level": 2,
-      "question": "800 kg, bras 1,25 m, limite arrière 1,20 m : conclusion ?",
-      "question_en": "800 kg, arm 1.25 m, aft limit 1.20 m: conclusion?",
-      "options": [
-        "Centrage trop arrière",
-        "Acceptable car moins de 850 kg",
-        "Centrage trop avant",
-        "Aucune limite ne s’applique"
-      ],
-      "options_en": [
-        "CG too far aft",
-        "Acceptable because below 850 kg",
-        "CG too far forward",
-        "No limit applies"
-      ],
-      "correct_answer": "Centrage trop arrière",
-      "explanation": "1,25 m dépasse de 0,05 m la limite arrière de 1,20 m. La masse sous son plafond ne compense pas une limite de centrage dépassée.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "1.25 m exceeds the 1.20 m aft limit by 0.05 m. Mass below its ceiling cannot compensate for an exceeded CG limit.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
-      "tags": [
-        "PPL",
-        "alignment-2026-09",
-        "exam-mcq",
-        "exam-subject:flight_performance_planning"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_002_C02",
-      "concept_title": "Lire une enveloppe fictive",
-      "level": 2,
-      "question": "Une enveloppe fictive autorise une interpolation uniquement entre 700 et 850 kg. Peut-on l’extrapoler à 900 kg ?",
-      "question_en": "A fictional envelope permits interpolation only between 700 and 850 kg. May it be extrapolated to 900 kg?",
-      "options": [
-        "Oui, par simple proportion",
-        "Oui, si le centrage est central",
-        "Oui, si la piste est longue",
-        "Non, cette masse dépasse le domaine fourni"
-      ],
-      "options_en": [
-        "Yes, by simple proportion",
-        "Yes, if CG is central",
-        "Yes, if the runway is long",
-        "No, that mass exceeds the supplied domain"
-      ],
-      "correct_answer": "Non, cette masse dépasse le domaine fourni",
-      "explanation": "900 kg est hors du domaine autorisé 700–850 kg. Ni une position centrale du CG ni une piste longue ne justifie de prolonger l’enveloppe fournie.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "900 kg is outside the authorised 700–850 kg domain. Neither central CG nor a long runway justifies extending the supplied envelope.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
-      "tags": [
-        "PPL",
-        "alignment-2026-09",
-        "exam-mcq",
-        "exam-subject:flight_performance_planning"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "concept_title": "Consommation et déplacement de charge",
-      "level": 2,
-      "question": "30 kg de carburant consommés au bras 1,50 m : moment à retirer ?",
-      "question_en": "30 kg fuel burned at arm 1.50 m: moment to subtract?",
+      "concept_title": "Modifier un chargement et trouver la charge maximale",
+      "level": 1,
+      "question": "À l’escale, on débarque une caisse placée exactement au bras du centre de gravité. Tous les bras de cet avion sont positifs. Le nouveau devis montre :",
+      "question_en": "At a stopover, a crate placed exactly at the arm of the centre of gravity is offloaded. All the arms of this aeroplane are positive. The new calculation shows:",
       "options": [
-        "30 kg·m",
-        "90 kg·m",
-        "45 kg·m",
-        "20 kg·m"
+        "un moment total réduit et un centre de gravité inchangé",
+        "un moment total réduit et un centre de gravité avancé",
+        "un moment total inchangé et un centre de gravité avancé",
+        "un moment total inchangé et un centre de gravité inchangé"
       ],
       "options_en": [
-        "30 kg·m",
-        "90 kg·m",
-        "45 kg·m",
-        "20 kg·m"
+        "a reduced total moment and an unchanged centre of gravity",
+        "a reduced total moment and a centre of gravity moved forward",
+        "an unchanged total moment and a centre of gravity moved forward",
+        "an unchanged total moment and an unchanged centre of gravity"
       ],
-      "correct_answer": "45 kg·m",
-      "explanation": "Moment retiré = 30 × 1,50 = 45 kg·m. 30 est la masse, pas le moment ; 90 correspondrait au moment des 60 kg initiaux.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "Removed moment = 30 × 1.50 = 45 kg·m. 30 is mass, not moment; 90 would be the moment of the initial 60 kg.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "un moment total réduit et un centre de gravité inchangé",
+      "explanation": "Un moment se compte depuis la référence, pas depuis le centre de gravité : débarquer la caisse retire donc un moment. La masse et le moment diminuent dans la même proportion, et leur quotient reste le même. Croire que le moment total ne change pas, c’est confondre la référence et le centre de gravité. Croire que le centre de gravité avance, c’est oublier que la masse a diminué elle aussi.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "A moment is counted from the datum, not from the centre of gravity, so offloading the crate does remove a moment. The mass and the moment decrease in the same proportion, and their quotient stays the same. Believing that the total moment does not change confuses the datum with the centre of gravity. Believing that the centre of gravity moves forward forgets that the mass has decreased as well.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.05",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "concept_title": "Consommation et déplacement de charge",
+      "concept_title": "Modifier un chargement et trouver la charge maximale",
       "level": 2,
-      "question": "Au départ 830 kg et 910 kg·m ; retrait de 30 kg et 45 kg·m, sans autre changement : centrage final ?",
-      "question_en": "Initially 830 kg and 910 kg·m; remove 30 kg and 45 kg·m, with no other change: final CG?",
+      "question": "Un avion décolle à 1 020 kg avec un moment total de 1 190 kg·m. En route, il consomme 60 kg d’essence, au bras 1,30 m. À l’escale, un passager de 80 kg assis au bras 1,80 m descend. Sans autre changement, où se trouve le centre de gravité au nouveau départ ?",
+      "question_en": "An aeroplane takes off at 1,020 kg with a total moment of 1,190 kg·m. On the way, it burns 60 kg of fuel, at an arm of 1.30 m. At the stopover, an 80 kg passenger seated at an arm of 1.80 m gets off. With no other change, where is the centre of gravity at the new departure?",
       "options": [
-        "Environ 1,138 m",
-        "Environ 1,081 m",
-        "Environ 1,096 m",
-        "Environ 1,042 m"
+        "Environ 1,158 m",
+        "Environ 1,113 m",
+        "Environ 1,100 m",
+        "Environ 0,949 m"
       ],
       "options_en": [
-        "About 1.138 m",
-        "About 1.081 m",
-        "About 1.096 m",
-        "About 1.042 m"
+        "About 1.158 m",
+        "About 1.113 m",
+        "About 1.100 m",
+        "About 0.949 m"
       ],
-      "correct_answer": "Environ 1,081 m",
-      "explanation": "Masse finale 800 kg, moment final 865 kg·m : 865/800 = 1,08125 m. 1,042 garderait l’ancienne masse ; 1,096 garderait l’ancien centrage.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "Final mass 800 kg, final moment 865 kg·m: 865/800 = 1.08125 m. 1.042 retains the old mass; 1.096 retains the old CG.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "Environ 1,100 m",
+      "explanation": "Masse : 1 020 − 60 − 80 = 880 kg. Moment : 1 190 − 78 − 144 = 968 kg·m. Centre de gravité : 968 / 880 = 1,100 m. Oublier l’essence consommée donne 1 046 / 940 ≈ 1,113 m. Oublier le passager donne 1 112 / 960 ≈ 1,158 m. Garder l’ancienne masse au dénominateur donne 968 / 1 020 ≈ 0,949 m, un avion qui n’existe pas.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Mass: 1,020 − 60 − 80 = 880 kg. Moment: 1,190 − 78 − 144 = 968 kg·m. Centre of gravity: 968 / 880 = 1.100 m. Forgetting the fuel burnt gives 1,046 / 940 ≈ 1.113 m. Forgetting the passenger gives 1,112 / 960 ≈ 1.158 m. Keeping the old mass in the denominator gives 968 / 1,020 ≈ 0.949 m, an aeroplane that does not exist.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "(1190-60*1.30-80*1.80)/(1020-60-80)",
+        "value": 1.1,
+        "tol": 0.0006
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "concept_title": "Consommation et déplacement de charge",
+      "concept_title": "Modifier un chargement et trouver la charge maximale",
       "level": 2,
-      "question": "On retire du carburant derrière le CG initial, les autres masses restant fixes. Quel effet sur le centrage longitudinal ?",
-      "question_en": "Fuel aft of the initial CG is removed, with other masses fixed. What happens to longitudinal CG?",
+      "question": "Le centre de gravité d’un avion de 920 kg dépasse la limite arrière de 2 cm. Un colis de 23 kg est arrimé au fond de la soute, au bras 2,30 m. Pour ramener le centre de gravité sur la limite, il faut arrimer ce colis au bras :",
+      "question_en": "The centre of gravity of a 920 kg aeroplane is 2 cm beyond the aft limit. A 23 kg parcel is tied down at the back of the hold, at an arm of 2.30 m. To bring the centre of gravity back to the limit, this parcel must be tied down at an arm of:",
       "options": [
-        "L’avant",
-        "L’arrière",
-        "Aucun déplacement car le carburant est consommé",
-        "Un déplacement nul dès que la masse maximale est respectée"
+        "1,50 m",
+        "0,80 m",
+        "2,28 m",
+        "1,05 m"
       ],
       "options_en": [
-        "Forward",
-        "Aft",
-        "No movement because fuel is consumed",
-        "No movement whenever maximum mass is respected"
+        "1.50 m",
+        "0.80 m",
+        "2.28 m",
+        "1.05 m"
       ],
-      "correct_answer": "L’avant",
-      "explanation": "Retirer une masse à l’arrière retire proportionnellement davantage de moment que de masse : le bras du CG diminue dans la convention de l’exercice. L’effet inverse existerait pour un retrait à l’avant.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "Removing aft mass removes proportionally more moment than mass: CG arm decreases in the exercise’s convention. Removing forward mass would have the opposite effect.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "1,50 m",
+      "explanation": "Moment à retirer : 920 × 0,02 = 18,4 kg·m. Distance : 18,4 / 23 = 0,80 m vers l’avant. Nouveau bras : 2,30 − 0,80 = 1,50 m. Répondre 0,80 m donne la distance au lieu du bras. Inverser le quotient, 23 / 18,4 = 1,25 m, conduit à 1,05 m. Avancer le colis de 2 cm, jusqu’à 2,28 m, confond son mouvement avec celui du centre de gravité.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Moment to remove: 920 × 0.02 = 18.4 kg·m. Distance: 18.4 / 23 = 0.80 m forward. New arm: 2.30 − 0.80 = 1.50 m. Answering 0.80 m gives the distance instead of the arm. Inverting the quotient, 23 / 18.4 = 1.25 m, leads to 1.05 m. Moving the parcel forward by 2 cm, to 2.28 m, confuses its movement with that of the centre of gravity.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.05",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "2.30-920*0.02/23",
+        "value": 1.5,
+        "tol": 0.005
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "concept_title": "Consommation et déplacement de charge",
+      "concept_title": "Modifier un chargement et trouver la charge maximale",
       "level": 2,
-      "question": "Déplacer 20 kg de 2 m à 1 m modifie le moment de…",
-      "question_en": "Moving 20 kg from 2 m to 1 m changes moment by…",
+      "question": "Un avion est chargé à 960 kg. Au parking, le passager arrière, qui pèse 95 kg, échange sa place avec le passager avant, qui pèse 65 kg. Les deux places sont distantes de 0,80 m. Le centre de gravité :",
+      "question_en": "An aeroplane is loaded to 960 kg. On the apron, the rear passenger, who weighs 95 kg, swaps seats with the front passenger, who weighs 65 kg. The two seats are 0.80 m apart. The centre of gravity moves:",
       "options": [
-        "+20 kg·m",
-        "0 kg·m",
-        "−40 kg·m",
-        "−20 kg·m"
+        "avance de 7,9 cm",
+        "avance de 2,5 cm",
+        "recule de 2,5 cm",
+        "recule de 7,9 cm"
       ],
       "options_en": [
-        "+20 kg·m",
-        "0 kg·m",
-        "−40 kg·m",
-        "−20 kg·m"
+        "7.9 cm forward",
+        "2.5 cm forward",
+        "2.5 cm aft",
+        "7.9 cm aft"
       ],
-      "correct_answer": "−20 kg·m",
-      "explanation": "Δmoment = 20 × (1 − 2) = −20 kg·m. Le signe négatif décrit le déplacement vers l’avant ; −40 retirerait tout l’ancien moment sans ajouter le nouveau.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "Δmoment = 20 × (1 − 2) = −20 kg·m. The negative sign describes forward movement; −40 removes all old moment without adding the new moment.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "avance de 2,5 cm",
+      "explanation": "Le passager de 95 kg avance de 0,80 m et celui de 65 kg recule d’autant : tout se passe comme si 95 − 65 = 30 kg avançaient. Déplacement : 30 × 0,80 / 960 = 0,025 m, soit 2,5 cm vers l’avant, dans le sens où va le plus lourd. Ne compter que le passager de 95 kg donne 7,9 cm et oublie que l’autre part dans le sens contraire.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "The 95 kg passenger moves 0.80 m forward and the 65 kg passenger moves the same distance aft: it is as if 95 − 65 = 30 kg moved forward. Shift: 30 × 0.80 / 960 = 0.025 m, that is 2.5 cm forward, in the direction the heavier one goes. Counting only the 95 kg passenger gives 7.9 cm and forgets that the other one goes the opposite way.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.05",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "(95-65)*0.80/960*100",
+        "value": 2.5,
+        "tol": 0.05
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_002_C03",
-      "concept_title": "Consommation et déplacement de charge",
-      "level": 2,
-      "question": "On déplace un bagage de 20 kg du bras 2 m au bras 1 m, sans rien ajouter ni retirer. La masse totale change-t-elle ?",
-      "question_en": "A 20 kg bag is moved from arm 2 m to arm 1 m without adding or removing anything. Does total mass change?",
+      "concept_title": "Modifier un chargement et trouver la charge maximale",
+      "level": 3,
+      "question": "Un biplace en tandem, pilote seul à l’avant, pèse 600 kg et son moment total est de 624 kg·m. Sa masse maximale est de 750 kg et sa limite arrière de 1,16 m à toutes les masses. Quelle masse peut-on placer au plus sur le siège arrière, au bras 1,76 m ?",
+      "question_en": "A tandem two-seater, with only the pilot on board at the front, has a mass of 600 kg and a total moment of 624 kg·m. Its maximum mass is 750 kg and its aft limit is 1.16 m at all masses. What is the greatest mass that can be placed on the rear seat, at an arm of 1.76 m?",
       "options": [
-        "Oui, elle augmente de 20 kg",
-        "Oui, elle diminue dans le rapport des bras",
-        "Non, seulement sa répartition",
-        "Oui, elle diminue de 20 kg"
+        "41 kg",
+        "150 kg",
+        "120 kg",
+        "100 kg"
       ],
       "options_en": [
-        "Yes, it increases by 20 kg",
-        "Yes, it decreases in proportion to the arms",
-        "No, only its distribution",
-        "Yes, it decreases by 20 kg"
+        "41 kg",
+        "150 kg",
+        "120 kg",
+        "100 kg"
       ],
-      "correct_answer": "Non, seulement sa répartition",
-      "explanation": "Les 20 kg restent à bord : la masse totale est inchangée. Seule la répartition et donc le moment changent ; ce n’est ni un ajout ni un retrait.\n\n![PPL_MB_002](/illustrations/ppl-mb-002.svg)",
-      "explanation_en": "The 20 kg remains aboard: total mass is unchanged. Distribution and therefore moment change; this is neither an addition nor a removal.\n\n![PPL_MB_002](/illustrations/en/ppl-mb-002.svg)",
+      "correct_answer": "120 kg",
+      "explanation": "Marge de moment à la limite arrière : 1,16 × 600 − 624 = 72 kg·m. Chaque kilogramme ajouté en consomme 1,76 − 1,16 = 0,60 : 72 / 0,60 = 120 kg. Contrôle : 720 kg et 835,2 kg·m, soit 1,16 m. La masse maximale autoriserait 150 kg, mais le centrage serait trop arrière. Mesurer la distance depuis le centre de gravité actuel, 1,04 m, donne 100 kg ; diviser par le bras entier donne 41 kg.\n\n![Graphique de la masse selon le bras. L’enveloppe va de 1,00 à 1,20 m à 700 kg et de 1,05 à 1,20 m à 850 kg. Le point avance de 1,096 m au départ (830 kg) à 1,081 m après consommation (800 kg), puis 1,065 m sans carburant (770 kg). Les trois sont dedans.](/illustrations/ppl-mb-002.svg)",
+      "explanation_en": "Moment margin at the aft limit: 1.16 × 600 − 624 = 72 kg·m. Each kilogram added uses up 1.76 − 1.16 = 0.60: 72 / 0.60 = 120 kg. Check: 720 kg and 835.2 kg·m, that is 1.16 m. The maximum mass would allow 150 kg, but the balance would be too far aft. Measuring the distance from the present centre of gravity, 1.04 m, gives 100 kg; dividing by the full arm gives 41 kg.\n\n![Graph of mass against arm. The envelope runs from 1.00 to 1.20 m at 700 kg and from 1.05 to 1.20 m at 850 kg. The point moves forward from 1.096 m at departure (830 kg) to 1.081 m after fuel burn (800 kg), then 1.065 m with no fuel (770 kg). All three are inside.](/illustrations/en/ppl-mb-002.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "alignment-2026-09",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.07",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
-      ]
+      ],
+      "check": {
+        "expr": "min((1.16*600-624)/(1.76-1.16),750-600)",
+        "value": 120,
+        "tol": 1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Méthodes arithmétique et graphique, devis, enveloppe",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-mb-002-f1.svg",
+      "alt": "Annexe : enveloppe de centrage masse-bras d’un avion léger",
+      "alt_en": "Appendix: mass-arm centre of gravity envelope of a light aeroplane",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Bras du centre de gravité (m)",
+          "label_en": "Centre of gravity arm (m)",
+          "min": 0.75,
+          "max": 1.25,
+          "step": 0.05
+        },
+        "y": {
+          "label": "Masse (kg)",
+          "label_en": "Mass (kg)",
+          "min": 500,
+          "max": 1100,
+          "step": 100
+        },
+        "curves": [],
+        "area": [
+          [
+            0.85,
+            600
+          ],
+          [
+            0.85,
+            700
+          ],
+          [
+            1.0,
+            1000
+          ],
+          [
+            1.15,
+            1000
+          ],
+          [
+            1.15,
+            600
+          ]
+        ]
+      }
     }
   ]
 }

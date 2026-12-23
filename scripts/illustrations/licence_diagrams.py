@@ -22,9 +22,9 @@ def render(program, module, titles, draw):
         out.mkdir(exist_ok=True)
         t = lambda fr, eng: eng if en else fr
         title = t(*titles)
-        s = SVG(module, title, t('Exercice fictif · Schéma non à l’échelle', 'Fictional exercise · Diagram not to scale'), title, program=program)
+        s = SVG(module, title, t('Schéma non à l’échelle', 'Diagram not to scale'), title, program=program)
         draw(s, t, en)
         text = s.finish()
         if en:
-            text = text.replace('COMPRENDRE EN IMAGE', 'VISUAL LEARNING').replace('Schéma pédagogique · Données d’exercice, sauf mention contraire', 'Training diagram · Exercise data unless stated otherwise').replace('Relier le schéma aux explications et aux références de la leçon.', 'Read the diagram with the lesson explanations and references.')
+            text = text.replace('COMPRENDRE EN IMAGE', 'VISUAL LEARNING')
         (out / (module.lower().replace('_', '-') + '.svg')).write_text(text + '\n', encoding='utf-8')

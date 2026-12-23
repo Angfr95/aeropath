@@ -3,12 +3,11 @@
     "module_id": "LAPL_NAV_006",
     "program": "LAPL",
     "subject": "Navigation",
-    "chapter_title": "Navigation par satellite (GPS/GNSS)",
-    "chapter_title_en": "Satellite Navigation (GPS/GNSS)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : ce que fournit le gnss; limites pratiques; exemple de contrôle croisé.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: what gnss provides; practical limitations; a cross-check example.",
+    "chapter_title": "GNSS : principe, précision et pièges",
+    "chapter_title_en": "GNSS: principle, accuracy and pitfalls",
+    "learning_objective": "Expliquer comment un GNSS calcule une position, reconnaître ses limites et l’utiliser en VFR comme complément contrôlé.",
+    "learning_objective_en": "Explain how a GNSS calculates a position, recognise its limitations and use it in VFR as a cross-checked supplement.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_001"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "navigation"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,8 +25,28 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "FAA — AIM, aides à la navigation",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+      },
+      {
+        "title": "SIA — AIP France",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "EASA — perturbations et altérations du GNSS",
+        "url": "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations"
+      },
+      {
+        "title": "OACI — annexes à la Convention de Chicago, publiées par l’OFAC",
+        "url": "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -35,10 +55,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-nav-006.svg",
-      "alt": "Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes."
+      "alt": "Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.",
+      "alt_en": "Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.",
+      "title": "Quatre satellites pour quatre inconnues",
+      "title_en": "Four satellites for four unknowns",
+      "subtitle": "Chaque signal donne une distance ; la quatrième corrige l’horloge du récepteur.",
+      "subtitle_en": "Each signal gives a distance; the fourth corrects the receiver clock."
     },
     "exam_subject": "navigation",
     "coverage_status": "partial",
+    "teaching_order": 17,
     "derived_from": "PPL_NAV_005",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
@@ -46,554 +72,835 @@
   "concepts": [
     {
       "concept_id": "LAPL_NAV_006_C01",
-      "title": "Ce que fournit le GNSS",
-      "title_en": "What GNSS provides",
-      "content": "![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)\n\nUn système de navigation satellitaire estime position, temps et déplacement à partir de signaux reçus. Le terme GPS désigne un système particulier au sein des GNSS. Les données de position et les informations de carte sont distinctes : une position correcte peut être affichée sur une base d'espaces périmée. La qualité de réception et l'intégrité doivent être surveillées selon l'équipement.",
-      "content_en": "![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)\n\nA satellite navigation system estimates position, time and movement from received signals. GPS is one particular system within GNSS. Position data and chart information are separate: a correct position can be shown on an outdated airspace database. Monitor reception quality and integrity according to the equipment.",
+      "title": "Principe : mesurer un temps pour trouver une position",
+      "title_en": "Principle: measuring a time to find a position",
+      "content": "![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)\n\nLe **GNSS** (système mondial de navigation par satellites) donne en continu une position, une route suivie et une vitesse sol. Comprendre comment il les calcule permet de savoir quand les croire.\n\n### Quatre constellations, trois segments\n\nGNSS est le terme générique. Il regroupe le **GPS** américain, le **GLONASS** russe, **Galileo** pour l’Europe et **BeiDou** pour la Chine. Chaque système comprend trois segments :\n\n- le **segment spatial** : les satellites, qui émettent les signaux. Le GPS en compte au moins 24, répartis sur 6 plans orbitaux, à environ 20 200 km d’altitude ;\n- le **segment de contrôle** : des stations au sol qui suivent les satellites et leur envoient leurs **éphémérides** (orbites prévues) et les corrections de leurs horloges ;\n- le **segment utilisateur** : les récepteurs, qui calculent la position à bord.\n\nLe récepteur n’émet rien : le nombre d’utilisateurs est illimité.\n\n### Du temps à la distance\n\nChaque satellite porte une horloge atomique et indique dans son signal l’heure d’émission. Le récepteur la compare à l’heure de réception. La durée du trajet, un aller simple, multipliée par 300 000 km/s donne la distance au satellite. L’avion se trouve alors sur une sphère centrée sur ce satellite.\n\nL’horloge du récepteur est bien moins précise. Son décalage fausse toutes les distances de la même quantité ; on les appelle pour cela des **pseudo-distances**.\n\nExemple : une horloge en avance de 1 µs (un millionième de seconde) allonge la durée mesurée de 1 µs. Chaque distance est alors trop grande de 300 000 km/s × 0,000001 s = 0,3 km, soit 300 m. Une horloge en retard les raccourcit d’autant.\n\n### Pourquoi quatre satellites\n\nIl y a quatre inconnues : latitude, longitude, altitude et décalage de l’horloge du récepteur. Il faut donc **4 satellites** pour une position en trois dimensions. Avec 3 satellites, le récepteur ne calcule qu’une position horizontale, en supposant l’altitude connue.\n\nLes coordonnées se réfèrent au système géodésique **WGS-84**, celui de l’AIP France. Des coordonnées tirées d’un autre système placent le point à côté, de quelques dizaines à quelques centaines de mètres.\n\nPiège fréquent : croire que le quatrième satellite contrôle les trois autres. Il sert à résoudre l’horloge ; le contrôle commence au cinquième.\n\n**À retenir**\n\n- Le récepteur mesure un temps de trajet, pas un angle ni un aller-retour.\n- 4 satellites : 3 dimensions et le décalage d’horloge.\n- Le segment de contrôle s’occupe des satellites, pas des avions.",
+      "content_en": "![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)\n\n**GNSS** (global navigation satellite system) continuously gives a position, a track and a ground speed. Understanding how it calculates them tells you when to believe them.\n\n### Four constellations, three segments\n\nGNSS is the generic term. It covers the American **GPS**, the Russian **GLONASS**, **Galileo** for Europe and **BeiDou** for China. Each system has three segments:\n\n- the **space segment**: the satellites, which transmit the signals. GPS has at least 24, spread over 6 orbital planes, at an altitude of about 20,200 km;\n- the **control segment**: ground stations that track the satellites and send them their **ephemerides** (predicted orbits) and the corrections for their clocks;\n- the **user segment**: the receivers, which calculate the position on board.\n\nThe receiver transmits nothing: the number of users is unlimited.\n\n### From time to distance\n\nEach satellite carries an atomic clock and states the time of transmission in its signal. The receiver compares it with the time of reception. The travel time, one way only, multiplied by 300,000 km/s gives the distance to the satellite. The aeroplane then lies on a sphere centred on that satellite.\n\nThe clock of the receiver is far less accurate. Its offset distorts all distances by the same amount; for this reason they are called **pseudo-ranges**.\n\nExample: a clock that is 1 µs fast (one millionth of a second) lengthens the measured time by 1 µs. Each distance is then too great by 300,000 km/s × 0.000001 s = 0.3 km, that is 300 m. A slow clock shortens them by the same amount.\n\n### Why four satellites\n\nThere are four unknowns: latitude, longitude, altitude and the offset of the receiver clock. **4 satellites** are therefore needed for a three-dimensional position. With 3 satellites, the receiver calculates only a horizontal position, assuming that the altitude is known.\n\nThe coordinates refer to the **WGS-84** geodetic system, the one used in the AIP France. Coordinates taken from another system put the point in the wrong place, by a few tens to a few hundred metres.\n\nCommon trap: believing that the fourth satellite checks the other three. It is used to solve the clock; checking starts with the fifth.\n\n**Key points**\n\n- The receiver measures a travel time, not an angle or a round trip.\n- 4 satellites: 3 dimensions and the clock offset.\n- The control segment looks after the satellites, not the aeroplanes.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Ce que fournit le GNSS"
+      "syllabus_items": [
+        "NAV.18"
+      ],
+      "learning_objective": "Principe : mesurer un temps pour trouver une position",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "title": "Limites pratiques",
-      "title_en": "Practical limitations",
-      "content": "Brouillage, leurrage, masquage, panne d'alimentation ou erreur de saisie peuvent rendre une navigation électronique inutilisable ou trompeuse. Une tablette ne possède pas nécessairement les fonctions ni l'approbation d'un équipement avionique installé. La hauteur géométrique GNSS n'est pas directement interchangeable avec l'altitude barométrique utilisée pour les procédures et la séparation.",
-      "content_en": "Jamming, spoofing, signal masking, power failure or entry error may make electronic navigation unusable or misleading. A tablet does not necessarily have the functions or approval of installed avionics. Geometric GNSS height is not directly interchangeable with barometric altitude used for procedures and separation.",
+      "title": "Précision, intégrité et limites",
+      "title_en": "Accuracy, integrity and limitations",
+      "content": "Une position affichée au mètre près peut être fausse. Cette partie dit d’où viennent les erreurs et ce qui permet de les détecter.\n\n### Erreurs sur les distances\n\n- **Ionosphère** : elle retarde le signal. C’est en général l’erreur la plus forte pour un récepteur à une seule fréquence.\n- **Troposphère** : elle le retarde aussi, mais moins.\n- **Éphémérides et horloges des satellites** : petits écarts entre la prévision et la réalité.\n- **Trajets multiples** : signal réfléchi près de l’antenne, donc reçu en retard.\n- **Bruit** du récepteur.\n\n### Géométrie\n\nÀ erreurs égales, la précision dépend de la répartition des satellites. Le **DOP** (dilution de précision) l’exprime : plus il est petit, meilleure est la position. Le cas favorable est un satellite près du zénith et les autres bas sur l’horizon, bien répartis en azimut. Des satellites groupés ou alignés donnent un DOP élevé.\n\n### Intégrité : RAIM et SBAS\n\nL’**intégrité** est la capacité du système à avertir quand il ne faut plus le croire. Le **RAIM** la contrôle à bord, en comparant des mesures surabondantes :\n\n| Satellites reçus | Possibilité |\n|---|---|\n| 3 | position horizontale, altitude supposée connue |\n| 4 | position en trois dimensions, sans contrôle |\n| 5 | détection d’une mesure erronée |\n| 6 | détection et exclusion du satellite fautif |\n\nUn **SBAS**, comme **EGNOS** en Europe, mesure les erreurs au sol, puis diffuse par satellites géostationnaires des corrections et des alertes d’intégrité. Un **GBAS** fait de même autour d’un aérodrome, par radio VHF.\n\nOrdre de grandeur, 95 % du temps : environ 10 m à l’horizontale avec le GPS seul, davantage en vertical, car aucun satellite n’est sous l’avion. Avec EGNOS : environ 3 m à l’horizontale et 4 m en vertical.\n\n### Masque, brouillage, leurrage\n\nLe signal reçu est très faible. Le relief, une aile en virage ou une antenne mal placée le masquent. Le **brouillage** (jamming) le couvre : le récepteur perd la position et l’indique en général. Le **leurrage** (spoofing) le remplace par de faux signaux : la position reste affichée, plausible mais fausse, parfois sans alarme. C’est le cas le plus trompeur. Un brouillage prévu, pour un exercice militaire par exemple, est annoncé par **NOTAM**. Une anomalie constatée en vol se signale au contrôle ou à l’information de vol.\n\n### Altitude GNSS et altitude barométrique\n\nL’altitude GNSS est géométrique, calculée à partir de l’ellipsoïde WGS-84. L’altimètre mesure une pression. Par temps chaud, l’altitude réelle dépasse l’altitude indiquée, parfois de plusieurs centaines de pieds. Or planchers d’espaces, niveaux et altitudes de circuit se respectent à l’altimètre : **l’altimètre correctement calé reste la référence**. L’AIP France demande de ne pas utiliser l’altitude fournie par le GPS.\n\nPiège fréquent : croire qu’une position affichée est une position contrôlée. Avec 4 satellites, une erreur passe inaperçue.\n\n**À retenir**\n\n- Ionosphère : première erreur. Satellites bien répartis : petit DOP.\n- GPS seul : environ 10 m à l’horizontale, moins précis en vertical.\n- 5 satellites pour détecter, 6 pour exclure.\n- Leurrage : position fausse mais crédible. Altitude : altimètre.",
+      "content_en": "A position displayed to the nearest metre may be wrong. This part explains where errors come from and what can detect them.\n\n### Errors in the distances\n\n- **Ionosphere**: it delays the signal. For a single-frequency receiver it is generally the largest error.\n- **Troposphere**: it delays it too, but less.\n- **Ephemerides and satellite clocks**: small differences between prediction and reality.\n- **Multipath**: signal reflected near the antenna, so received late.\n- Receiver **noise**.\n\n### Geometry\n\nFor equal errors, accuracy depends on how the satellites are spread. The **DOP** (dilution of precision) expresses this: the smaller it is, the better the position. The favourable case is one satellite near the zenith and the others low on the horizon, well spread in azimuth. Grouped or aligned satellites give a high DOP.\n\n### Integrity: RAIM and SBAS\n\n**Integrity** is the ability of the system to warn when it should no longer be trusted. **RAIM** checks it on board, by comparing redundant measurements:\n\n| Satellites received | Capability |\n|---|---|\n| 3 | horizontal position, altitude assumed known |\n| 4 | three-dimensional position, without checking |\n| 5 | detection of an erroneous measurement |\n| 6 | detection and exclusion of the faulty satellite |\n\nAn **SBAS**, such as **EGNOS** in Europe, measures the errors on the ground, then broadcasts corrections and integrity alerts through geostationary satellites. A **GBAS** does the same around an aerodrome, by VHF radio.\n\nOrder of magnitude, 95% of the time: about 10 m horizontally with GPS alone, more vertically, because no satellite is below the aeroplane. With EGNOS: about 3 m horizontally and 4 m vertically.\n\n### Masking, jamming, spoofing\n\nThe received signal is very weak. Terrain, a wing in a turn or a badly placed antenna can mask it. **Jamming** drowns it: the receiver loses the position and generally says so. **Spoofing** replaces it with false signals: a position remains displayed, plausible but wrong, sometimes without a warning. This is the most misleading case. Planned jamming, for a military exercise for example, is announced by **NOTAM**. An anomaly noticed in flight is reported to air traffic control or to flight information.\n\n### GNSS altitude and barometric altitude\n\nGNSS altitude is geometric, calculated from the WGS-84 ellipsoid. The altimeter measures a pressure. In hot weather, true altitude exceeds indicated altitude, sometimes by several hundred feet. Yet airspace floors, levels and circuit altitudes are flown on the altimeter: **the correctly set altimeter remains the reference**. The AIP France asks pilots not to use the altitude provided by GPS.\n\nCommon trap: believing that a displayed position is a checked position. With 4 satellites, an error goes unnoticed.\n\n**Key points**\n\n- Ionosphere: largest error. Well-spread satellites: small DOP.\n- GPS alone: about 10 m horizontally, less accurate vertically.\n- 5 satellites to detect, 6 to exclude.\n- Spoofing: wrong but credible position. Altitude: altimeter.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Limites pratiques"
+      "syllabus_items": [
+        "NAV.18"
+      ],
+      "learning_objective": "Précision, intégrité et limites",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "title": "Exemple de contrôle croisé",
-      "title_en": "A cross-check example",
-      "content": "Le symbole avion se décale soudainement alors que les repères visuels restent cohérents. Maintenir le pilotage et comparer avec la carte, l'estime et d'autres informations fiables. Ne pas poursuivre aveuglément la ligne affichée. Avant départ, préparer un moyen de poursuivre ou d'interrompre le vol sans l'appareil principal, et maîtriser les fonctions utiles au sol.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "The aircraft symbol suddenly shifts while visual landmarks remain consistent. Maintain aircraft control and compare with the chart, dead reckoning and other reliable information. Do not blindly follow the displayed line. Before departure, prepare a way to continue or discontinue the flight without the primary device, and learn useful functions on the ground.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "En VFR : contrôles croisés et pièges d’utilisation",
+      "title_en": "In VFR: cross-checks and pitfalls in use",
+      "content": "En VFR, le GNSS confirme la navigation, il ne la remplace pas. Pour une tablette ou un appareil non certifié, les textes EASA (Part-NCO) parlent d’une aide complémentaire, dont l’affichage peut être trompeur.\n\n### Avant le vol\n\n- **Base de données** : le commandant de bord veille à ce qu’elle soit à jour ; elle suit le cycle AIRAC de 28 jours. Une base périmée ne fausse pas la position : elle place l’avion au bon endroit sur une carte ancienne, avec des espaces ou des fréquences modifiés depuis.\n- Batterie, support, carte de secours.\n- Mise en marche assez tôt : après un long arrêt ou un grand déplacement, l’appareil recharge l’**almanach**, la position approchée des satellites. Cela prend plusieurs minutes.\n- Route saisie : comparer la route et la distance de chaque branche avec le journal de navigation.\n\n### Erreur de saisie\n\nUne minute de latitude vaut 1 NM, et un degré compte 60 minutes. Un point à 47°15,0′ N vaut 47,25° en degrés décimaux. Saisir 47,15° place le point à 47°09′, soit 6′ de moins : 6 NM trop au sud.\n\n### « Direct To »\n\nCette fonction trace la route la plus courte vers un point. Elle ignore relief, obstacles et espaces. Avant de la suivre, contrôler sur la carte ce que traverse la nouvelle route.\n\n### Lire la route à l’écran\n\n| Sigle | Sens |\n|---|---|\n| DTK | route prévue vers le point |\n| TRK | route suivie au sol |\n| BRG | direction du point, vue de l’avion |\n| XTK | écart latéral, en NM |\n| ETE | temps restant jusqu’au point |\n\nComparer **BRG et DTK** situe l’avion, comparer **TRK et BRG** dit où il va. Exemple : DTK 090°, BRG 095°. Le point est plus à droite que prévu : l’avion est à gauche de sa route. Avec TRK 090°, il vole parallèlement à elle ; avec TRK 095°, il va droit au point.\n\n### Piège : vitesse sol et vitesse air\n\nLe GNSS affiche la **vitesse sol** (Vs, GS) et la route suivie. Il ne connaît ni la **vitesse indiquée** (Vi, IAS) ni le cap. Vent arrière : vitesse sol = vitesse air + vent. Vent de face : vitesse air − vent.\n\nExemple : une finale à 65 kt de vitesse air avec 20 kt de vent arrière donne 85 kt au sol. Un pilote qui réduirait pour lire 65 kt au GNSS n’aurait plus que 45 kt dans l’air, près du décrochage. L’approche se pilote à l’anémomètre.\n\n### Signal perdu, doute, tête dedans\n\nSignal perdu : garder cap et altitude, noter l’heure, reprendre l’estime depuis le dernier point sûr. S’occuper de l’appareil ensuite. Monter n’aide pas : les satellites ne sont pas limités par l’horizon comme une station VHF.\n\nSi l’écran contredit des repères visuels confirmés par la carte et l’estime, l’écran est suspect. Enfin, préparer l’appareil au sol : manipuler un menu en vol garde la **tête dedans** et supprime la surveillance du trafic.\n\n**À retenir**\n\n- Position exacte ne veut pas dire carte à jour.\n- « Direct To » ne contourne rien.\n- BRG supérieur à DTK : avion à gauche de sa route.\n- Vitesse GNSS = vitesse sol ; la sustentation dépend de la vitesse air.\n\n![Page GNSS avec DTK 090°, TRK 090°, BRG 095° et XTK 1,0 NM, et la carte correspondante : l’avion vole parallèlement à sa route, à gauche de celle-ci.](/illustrations/ppl-nav-005-c1.svg)\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "In VFR, GNSS confirms the navigation; it does not replace it. For a tablet or a non-certified unit, the EASA texts (Part-NCO) speak of a supplementary aid whose display may be misleading.\n\n### Before flight\n\n- **Database**: the pilot-in-command makes sure that it is current; it follows the 28-day AIRAC cycle. An out-of-date database does not distort the position: it places the aeroplane in the right spot on an old chart, with airspace or frequencies that have since changed.\n- Battery, mount, backup chart.\n- Switch on early enough: after a long period off or a long move, the unit reloads the **almanac**, the approximate position of the satellites. This takes several minutes.\n- Route entered: compare the track and distance of each leg with the navigation log.\n\n### Entry error\n\nOne minute of latitude is 1 NM, and one degree has 60 minutes. A point at 47°15.0′ N is 47.25° in decimal degrees. Entering 47.15° places the point at 47°09′, that is 6′ less: 6 NM too far south.\n\n### “Direct To”\n\nThis function draws the shortest track to a point. It ignores terrain, obstacles and airspace. Before following it, check on the chart what the new track crosses.\n\n### Reading the track on the screen\n\n| Label | Meaning |\n|---|---|\n| DTK | desired track to the point |\n| TRK | track made good over the ground |\n| BRG | direction of the point, seen from the aeroplane |\n| XTK | lateral offset, in NM |\n| ETE | time remaining to the point |\n\nComparing **BRG and DTK** places the aeroplane, comparing **TRK and BRG** tells where it is going. Example: DTK 090°, BRG 095°. The point is further right than planned: the aeroplane is left of its track. With TRK 090°, it flies parallel to it; with TRK 095°, it goes straight to the point.\n\n### Trap: ground speed and airspeed\n\nGNSS displays **ground speed** (GS) and track. It knows neither **indicated airspeed** (IAS) nor heading. Tailwind: ground speed = airspeed + wind. Headwind: airspeed − wind.\n\nExample: a final approach at an airspeed of 65 kt with a 20 kt tailwind gives 85 kt over the ground. A pilot who slowed down to read 65 kt on the GNSS would have only 45 kt through the air, close to the stall. The approach is flown on the airspeed indicator.\n\n### Signal lost, doubt, heads down\n\nSignal lost: hold heading and altitude, note the time, resume dead reckoning from the last certain point. Deal with the unit afterwards. Climbing does not help: satellites are not limited by the horizon like a VHF station.\n\nIf the screen contradicts landmarks confirmed by the chart and dead reckoning, the screen is suspect. Finally, set up the unit on the ground: working through a menu in flight keeps the pilot **heads down** and stops the look-out for traffic.\n\n**Key points**\n\n- An exact position does not mean an up-to-date chart.\n- “Direct To” avoids nothing.\n- BRG greater than DTK: aeroplane left of its track.\n- GNSS speed = ground speed; lift depends on airspeed.\n\n![GNSS page with DTK 090°, TRK 090°, BRG 095° and XTK 1.0 NM, and the matching map: the aeroplane flies parallel to its track, to the left of it.](/illustrations/en/ppl-nav-005-c1.svg)\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Exemple de contrôle croisé"
+      "syllabus_items": [
+        "NAV.18"
+      ],
+      "learning_objective": "En VFR : contrôles croisés et pièges d’utilisation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_NAV_006_C01",
-      "concept_title": "Ce que fournit le GNSS",
+      "concept_title": "Principe : mesurer un temps pour trouver une position",
       "level": 1,
-      "question": "GPS et GNSS sont-ils exactement synonymes ?",
-      "question_en": "Are GPS and GNSS exact synonyms?",
+      "question": "Pour connaître sa distance à un satellite, un récepteur GNSS mesure :",
+      "question_en": "To find its distance from a satellite, a GNSS receiver measures:",
       "options": [
-        "Non, GPS est un système GNSS",
-        "Oui dans tous les contextes",
-        "GNSS est une carte papier",
-        "GPS est une unité de vitesse"
+        "l’angle d’arrivée du signal au-dessus de l’horizon",
+        "le temps mis par le signal pour venir du satellite",
+        "la différence de phase entre deux signaux du satellite",
+        "le temps aller-retour d’une interrogation du satellite"
       ],
-      "correct_answer": "Non, GPS est un système GNSS",
-      "explanation": "GNSS est le terme générique des systèmes satellitaires.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "GNSS is the generic term for satellite navigation systems.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "options_en": [
+        "the angle of arrival of the signal above the horizon",
+        "the time taken by the signal to come from the satellite",
+        "the phase difference between two signals of the satellite",
+        "the round-trip time of an interrogation of the satellite"
+      ],
+      "correct_answer": "le temps mis par le signal pour venir du satellite",
+      "explanation": "Le satellite inscrit dans son signal l’heure d’émission ; le récepteur la compare à l’heure de réception et multiplie la durée du trajet par la vitesse de la lumière. Le récepteur n’émet rien, il n’y a donc pas d’aller-retour : cette méthode est celle du DME. La différence de phase entre deux signaux est le principe du VOR.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "The satellite writes the time of transmission into its signal; the receiver compares it with the time of reception and multiplies the travel time by the speed of light. The receiver transmits nothing, so there is no round trip: that method is used by DME. The phase difference between two signals is the principle of the VOR.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "GPS",
-        "GNSS",
-        "satellite",
-        "waypoint",
-        "RAIM",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "No, GPS is one GNSS system",
-        "Yes, in every context",
-        "GNSS is a paper chart",
-        "GPS is a speed unit"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 02 (15)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
+      "concept_title": "Précision, intégrité et limites",
       "level": 1,
-      "question": "Une position correcte garantit-elle une base d'espaces à jour ?",
-      "question_en": "Does a correct position guarantee an up-to-date airspace database?",
+      "question": "Pour un récepteur GNSS à une seule fréquence, sans correction extérieure, l’erreur de distance la plus importante vient en général :",
+      "question_en": "For a single-frequency GNSS receiver with no external correction, the largest distance error generally comes from:",
       "options": [
-        "Oui",
-        "Oui en 3D",
-        "Oui avec internet au départ",
-        "Non"
+        "du retard du signal dans l’ionosphère",
+        "de la dérive de l’horloge des satellites",
+        "de l’imprécision des éphémérides",
+        "du bruit interne du récepteur"
       ],
-      "correct_answer": "Non",
-      "explanation": "Positionnement et données cartographiques sont deux fonctions distinctes.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "Positioning and chart data are two distinct functions.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "options_en": [
+        "the ionospheric delay of the signal",
+        "the drift of the satellite clocks",
+        "the inaccuracy of the ephemerides",
+        "the internal noise of the receiver"
+      ],
+      "correct_answer": "du retard du signal dans l’ionosphère",
+      "explanation": "L’ionosphère ralentit le signal d’une quantité qui varie avec l’heure, la saison et l’activité solaire ; un modèle n’en corrige qu’une partie. Les horloges atomiques et les orbites sont surveillées et corrigées depuis le sol, il n’en reste que de petits écarts. Le bruit du récepteur est lui aussi plus faible.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "The ionosphere slows the signal by an amount that varies with the time of day, the season and solar activity; a model corrects only part of it. Atomic clocks and orbits are monitored and corrected from the ground, leaving only small differences. Receiver noise is smaller too.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "GPS",
-        "GNSS",
-        "satellite",
-        "waypoint",
-        "RAIM",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Yes",
-        "Yes, in 3D",
-        "Yes, with internet at departure",
-        "No"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 03 (04)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "concept_title": "Exemple de contrôle croisé",
-      "level": 1,
-      "question": "Que faire face à un saut incohérent de position ?",
-      "question_en": "What should you do after an inconsistent position jump?",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
+      "level": 3,
+      "question": "Un point tournant est situé à 48°30,0′ N. Le GNSS est réglé en degrés décimaux et le pilote saisit 48,30° N. Le point enregistré est :",
+      "question_en": "A turning point is located at 48°30.0′ N. The GNSS is set to decimal degrees and the pilot enters 48.30° N. The stored point is:",
       "options": [
-        "Ignorer tous les repères visuels",
-        "Éteindre tous les instruments",
-        "Recouper avec des moyens indépendants",
-        "Suivre immédiatement le nouveau tracé"
+        "20 NM trop au sud",
+        "12 NM trop au sud",
+        "20 NM trop au nord",
+        "12 NM trop au nord"
       ],
-      "correct_answer": "Recouper avec des moyens indépendants",
-      "explanation": "Un contrôle croisé aide à identifier une information trompeuse.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "Cross-checking helps identify misleading information.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "options_en": [
+        "20 NM too far south",
+        "12 NM too far south",
+        "20 NM too far north",
+        "12 NM too far north"
+      ],
+      "correct_answer": "12 NM trop au sud",
+      "explanation": "48°30,0′ vaut 48,50° en degrés décimaux. La valeur saisie, 48,30°, correspond à 48° et 0,30 × 60 = 18′. L’écart est de 30 − 18 = 12′ de latitude, soit 12 NM, vers le sud puisque la latitude saisie est plus faible. Trouver 20 NM revient à lire l’écart de 0,20° comme 20 minutes.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "48°30.0′ is 48.50° in decimal degrees. The value entered, 48.30°, is 48° and 0.30 × 60 = 18′. The difference is 30 − 18 = 12′ of latitude, that is 12 NM, to the south since the latitude entered is lower. Finding 20 NM means reading the difference of 0.20° as 20 minutes.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "GPS",
-        "GNSS",
-        "satellite",
-        "waypoint",
-        "RAIM",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Ignore all visual landmarks",
-        "Switch off all instruments",
-        "Cross-check using independent means",
-        "Immediately follow the new displayed route"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "(48.50-48.30)*60",
+        "value": 12,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
+      "concept_title": "Précision, intégrité et limites",
       "level": 2,
-      "question": "Pourquoi ne pas remplacer directement une altitude barométrique par une hauteur GNSS ?",
-      "question_en": "Why not directly replace barometric altitude with GNSS height?",
+      "question": "Un récepteur GNSS reçoit quatre satellites avec la même qualité de signal. Quelle disposition donne la position la plus précise ?",
+      "question_en": "A GNSS receiver receives four satellites with the same signal quality. Which arrangement gives the most accurate position?",
       "options": [
-        "Les deux valeurs ont nécessairement une différence nulle",
-        "Elles reposent sur des mesures et références différentes",
-        "Le GNSS ne peut afficher que des distances horizontales",
-        "L'altitude barométrique est toujours une hauteur au-dessus du sol"
+        "quatre alignés du nord au sud, de l’horizon jusqu’au zénith",
+        "un près du zénith, trois bas sur l’horizon, dans un même secteur",
+        "quatre près du zénith, à faible distance les uns des autres",
+        "un près du zénith, trois bas sur l’horizon, espacés de 120°"
       ],
-      "correct_answer": "Elles reposent sur des mesures et références différentes",
-      "explanation": "La hauteur géométrique GNSS n'est pas la même grandeur que l'altitude barométrique utilisée avec un calage donné. Leur usage doit respecter les références prévues.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "Geometric GNSS height is not the same quantity as barometric altitude with a given setting. Use must respect the intended references.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "options_en": [
+        "four aligned from north to south, from horizon to zenith",
+        "one near the zenith, three low on the horizon, in one sector",
+        "four near the zenith, at a short distance from one another",
+        "one near the zenith, three low on the horizon, 120° apart"
+      ],
+      "correct_answer": "un près du zénith, trois bas sur l’horizon, espacés de 120°",
+      "explanation": "Des directions très différentes font se couper les sphères sous de grands angles : l’intersection est nette et le DOP faible. Des satellites groupés ou alignés donnent de petits angles, et la moindre erreur de distance déplace beaucoup la position. Un satellite au zénith ne suffit pas si les trois autres sont du même côté. Des satellites hauts sont bien reçus, mais la qualité du signal ne compense pas une mauvaise géométrie.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "Widely different directions make the spheres cross at large angles: the intersection is sharp and the DOP low. Grouped or aligned satellites give small angles, and the slightest distance error moves the position a lot. One satellite at the zenith is not enough if the other three are on the same side. High satellites are well received, but good signal quality does not make up for poor geometry.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "GPS",
-        "GNSS",
-        "satellite",
-        "waypoint",
-        "RAIM",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "The difference between the values must be zero",
-        "They use different measurements and references",
-        "GNSS can display only horizontal distances",
-        "Barometric altitude is always height above ground"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 03 (05)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "concept_title": "Exemple de contrôle croisé",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
       "level": 2,
-      "question": "Quel ensemble fournit un recoupement pertinent d'une position GNSS suspecte ?",
-      "question_en": "Which combination provides a useful cross-check of a suspect GNSS position?",
+      "question": "En croisière VFR, un pilote active la fonction « Direct To » vers un aérodrome de dégagement. Quelle vérification reste à faire avant de suivre la route affichée ?",
+      "question_en": "In VFR cruise, a pilot activates the “Direct To” function to an alternate aerodrome. Which check remains to be done before following the displayed track?",
       "options": [
-        "Repères visuels, carte et estime cohérente",
-        "Deux fenêtres affichant la même source GNSS",
-        "La luminosité de l'écran et son niveau sonore",
-        "Le seul nom de la destination saisie"
+        "Vérifier que le nombre de satellites reçus est d’au moins 5",
+        "Contrôler sur la carte le relief et les espaces que traverse cette route",
+        "Attendre que l’appareil propose un tracé qui évite les zones actives",
+        "S’assurer que la route affichée est égale au cap magnétique actuel"
       ],
-      "correct_answer": "Repères visuels, carte et estime cohérente",
-      "explanation": "Comparer des informations indépendantes aide à détecter une indication trompeuse. Deux affichages issus de la même source ne constituent pas deux confirmations indépendantes.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "Comparing independent information helps detect a misleading indication. Two displays using the same source are not two independent confirmations.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "options_en": [
+        "Check that the number of satellites received is at least 5",
+        "Check on the chart the terrain and airspace that this track crosses",
+        "Wait for the unit to propose a route that avoids active areas",
+        "Make sure that the displayed track equals the current magnetic heading"
+      ],
+      "correct_answer": "Contrôler sur la carte le relief et les espaces que traverse cette route",
+      "explanation": "« Direct To » trace la route la plus courte, sans tenir compte du relief, des obstacles ni des espaces. Le pilote doit donc contrôler cette route sur la carte. L’appareil ne calcule pas de contournement. L’égalité entre route et cap n’a de sens que sans vent, et un bon nombre de satellites garantit la position, pas l’itinéraire.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "“Direct To” draws the shortest track, taking no account of terrain, obstacles or airspace. The pilot must therefore check this track on the chart. The unit does not work out a detour. Track equals heading only with no wind, and a good number of satellites guarantees the position, not the route.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "GPS",
-        "GNSS",
-        "satellite",
-        "waypoint",
-        "RAIM",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Visual landmarks, chart and consistent dead reckoning",
-        "Two windows displaying the same GNSS source",
-        "Screen brightness and sound level",
-        "Only the entered destination name"
+      "syllabus_item": "NAV.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C01",
-      "concept_title": "Ce que fournit le GNSS",
+      "concept_title": "Principe : mesurer un temps pour trouver une position",
       "level": 2,
-      "question": "Vrai ou faux ? Le GNSS estime aussi le temps et le mouvement à partir des signaux reçus.",
-      "question_en": "True or false? GNSS also estimates time and movement from received signals.",
+      "question": "Sans autre source d’information, un récepteur GNSS a besoin de 4 satellites pour calculer une position en trois dimensions. À quoi sert la quatrième mesure ?",
+      "question_en": "With no other source of information, a GNSS receiver needs 4 satellites to calculate a three-dimensional position. What is the fourth measurement used for?",
       "options": [
-        "Vrai",
-        "Faux"
+        "À déterminer le décalage de l’horloge du récepteur",
+        "À vérifier la cohérence des trois autres mesures",
+        "À calculer la route suivie et la vitesse sol",
+        "À corriger le retard du signal dans l’ionosphère"
       ],
       "options_en": [
-        "True",
-        "False"
+        "To determine the offset of the receiver clock",
+        "To check the consistency of the other three measurements",
+        "To calculate the track and the ground speed",
+        "To correct the delay of the signal in the ionosphere"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn système de navigation satellitaire estime position, temps et déplacement à partir de signaux reçus. Le terme GPS désigne un système particulier au sein des GNSS. Les données de position et les informations de carte sont distinctes : une position correcte peut être affichée sur une base d'espaces périmée. La qualité de réception et l'intégrité doivent être surveillées selon l'équipement.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nA satellite navigation system estimates position, time and movement from received signals. GPS is one particular system within GNSS. Position data and chart information are separate: a correct position can be shown on an outdated airspace database. Monitor reception quality and integrity according to the equipment.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "À déterminer le décalage de l’horloge du récepteur",
+      "explanation": "Latitude, longitude et altitude font trois inconnues. L’horloge du récepteur, peu précise, en ajoute une quatrième : son décalage par rapport au temps du système. Quatre inconnues exigent quatre mesures. Le contrôle de cohérence (RAIM) demande une mesure de plus, donc un cinquième satellite.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "Latitude, longitude and altitude make three unknowns. The receiver clock, which is not very accurate, adds a fourth: its offset from system time. Four unknowns require four measurements. The consistency check (RAIM) needs one more measurement, hence a fifth satellite.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 02 (18)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C01",
-      "concept_title": "Ce que fournit le GNSS",
-      "level": 2,
-      "question": "Vrai ou faux ? Un calcul de position correct valide automatiquement toutes les données cartographiques.",
-      "question_en": "True or false? A correct position calculation automatically validates all chart data.",
+      "concept_title": "Principe : mesurer un temps pour trouver une position",
+      "level": 1,
+      "question": "Dans un système GNSS, le rôle du segment de contrôle est :",
+      "question_en": "In a GNSS, the role of the control segment is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de suivre les satellites et de corriger leurs éphémérides et leurs horloges",
+        "d’émettre depuis l’espace les signaux servant à mesurer les distances",
+        "de suivre les avions équipés et de transmettre leur position au contrôle",
+        "de calculer à bord la position, la route suivie et la vitesse sol"
       ],
       "options_en": [
-        "True",
-        "False"
+        "to track the satellites and correct their ephemerides and clocks",
+        "to transmit from space the signals used to measure distances",
+        "to track equipped aeroplanes and send their position to air traffic control",
+        "to calculate on board the position, the track and the ground speed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn système de navigation satellitaire estime position, temps et déplacement à partir de signaux reçus. Le terme GPS désigne un système particulier au sein des GNSS. Les données de position et les informations de carte sont distinctes : une position correcte peut être affichée sur une base d'espaces périmée. La qualité de réception et l'intégrité doivent être surveillées selon l'équipement.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nA satellite navigation system estimates position, time and movement from received signals. GPS is one particular system within GNSS. Position data and chart information are separate: a correct position can be shown on an outdated airspace database. Monitor reception quality and integrity according to the equipment.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "de suivre les satellites et de corriger leurs éphémérides et leurs horloges",
+      "explanation": "Le segment de contrôle est un réseau de stations au sol : il observe les satellites, calcule leurs orbites et leur envoie éphémérides et corrections d’horloge. L’émission des signaux relève du segment spatial et le calcul de position du segment utilisateur. Le mot « contrôle » désigne ici les satellites, pas la circulation aérienne.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "The control segment is a network of ground stations: it observes the satellites, calculates their orbits and sends them ephemerides and clock corrections. Transmitting the signals belongs to the space segment and calculating the position to the user segment. The word “control” refers here to the satellites, not to air traffic.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 02 (13)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C01",
-      "concept_title": "Ce que fournit le GNSS",
-      "level": 2,
-      "question": "Vrai ou faux ? La qualité de réception doit être surveillée selon l'équipement.",
-      "question_en": "True or false? Reception quality must be monitored according to the equipment.",
+      "concept_title": "Principe : mesurer un temps pour trouver une position",
+      "level": 3,
+      "question": "L’horloge d’un récepteur GNSS est en retard de 2 µs sur le temps du système. En prenant 300 000 km/s pour la vitesse du signal, les distances aux satellites calculées avant correction sont toutes :",
+      "question_en": "The clock of a GNSS receiver is 2 µs behind system time. Taking 300,000 km/s as the speed of the signal, the distances to the satellites calculated before correction are all:",
       "options": [
-        "Vrai",
-        "Faux"
+        "trop longues de 600 m",
+        "trop courtes de 600 m",
+        "trop courtes de 300 m",
+        "trop longues de 300 m"
       ],
       "options_en": [
-        "True",
-        "False"
+        "too long by 600 m",
+        "too short by 600 m",
+        "too short by 300 m",
+        "too long by 300 m"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn système de navigation satellitaire estime position, temps et déplacement à partir de signaux reçus. Le terme GPS désigne un système particulier au sein des GNSS. Les données de position et les informations de carte sont distinctes : une position correcte peut être affichée sur une base d'espaces périmée. La qualité de réception et l'intégrité doivent être surveillées selon l'équipement.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nA satellite navigation system estimates position, time and movement from received signals. GPS is one particular system within GNSS. Position data and chart information are separate: a correct position can be shown on an outdated airspace database. Monitor reception quality and integrity according to the equipment.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "trop courtes de 600 m",
+      "explanation": "Une horloge en retard donne une heure de réception trop précoce : la durée mesurée est trop courte de 2 µs, et la distance aussi. L’erreur vaut 300 000 km/s × 0,000002 s = 0,6 km, soit 600 m, identique pour tous les satellites. Trouver 300 m revient à diviser par deux comme pour un aller-retour, alors que le trajet est un aller simple.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "A slow clock gives a time of reception that is too early: the measured travel time is too short by 2 µs, and so is the distance. The error is 300,000 km/s × 0.000002 s = 0.6 km, that is 600 m, the same for all satellites. Finding 300 m means dividing by two as for a round trip, whereas the signal travels one way only.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 02 (16)",
+      "check": {
+        "expr": "300000*1000*2e-6",
+        "value": 600,
+        "tol": 10
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
+      "concept_title": "Précision, intégrité et limites",
       "level": 2,
-      "question": "Vrai ou faux ? Une tablette possède nécessairement les mêmes approbations qu'une avionique installée.",
-      "question_en": "True or false? A tablet necessarily has the same approvals as installed avionics.",
+      "question": "Un récepteur équipé du RAIM, sans autre aide, reçoit 5 satellites bien répartis. L’un d’eux transmet une donnée erronée. Le RAIM permet alors :",
+      "question_en": "A receiver fitted with RAIM, with no other aid, receives 5 well-spread satellites. One of them transmits erroneous data. RAIM then makes it possible:",
       "options": [
-        "Vrai",
-        "Faux"
+        "de calculer la position, sans détecter l’anomalie",
+        "de corriger l’anomalie à l’aide des autres satellites",
+        "de détecter l’anomalie, sans exclure le satellite fautif",
+        "de détecter l’anomalie et d’exclure le satellite fautif"
       ],
       "options_en": [
-        "True",
-        "False"
+        "to calculate the position, without detecting the fault",
+        "to correct the fault with the help of the other satellites",
+        "to detect the fault, without excluding the faulty satellite",
+        "to detect the fault and exclude the faulty satellite"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nBrouillage, leurrage, masquage, panne d'alimentation ou erreur de saisie peuvent rendre une navigation électronique inutilisable ou trompeuse. Une tablette ne possède pas nécessairement les fonctions ni l'approbation d'un équipement avionique installé. La hauteur géométrique GNSS n'est pas directement interchangeable avec l'altitude barométrique utilisée pour les procédures et la séparation.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nJamming, spoofing, signal masking, power failure or entry error may make electronic navigation unusable or misleading. A tablet does not necessarily have the functions or approval of installed avionics. Geometric GNSS height is not directly interchangeable with barometric altitude used for procedures and separation.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "de détecter l’anomalie, sans exclure le satellite fautif",
+      "explanation": "Avec 5 satellites, le récepteur dispose d’une mesure de plus que nécessaire : il constate une incohérence, mais ne sait pas quel satellite la cause. Il en faut 6 pour désigner et exclure le fautif. Avec 4 seulement, la position est calculée sans contrôle. Le RAIM ne corrige pas les mesures, il avertit.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "With 5 satellites, the receiver has one more measurement than necessary: it notices an inconsistency, but cannot tell which satellite causes it. 6 are needed to identify and exclude the faulty one. With only 4, the position is calculated without checking. RAIM does not correct measurements, it warns.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 01 02 (23)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
-      "level": 2,
-      "question": "Vrai ou faux ? Une erreur de saisie peut rendre le guidage trompeur.",
-      "question_en": "True or false? An entry error can make guidance misleading.",
+      "concept_title": "Précision, intégrité et limites",
+      "level": 1,
+      "question": "Le système européen EGNOS améliore la navigation GNSS :",
+      "question_en": "The European EGNOS system improves GNSS navigation:",
       "options": [
-        "Vrai",
-        "Faux"
+        "en comparant à bord les mesures surabondantes de plusieurs satellites",
+        "en comparant à bord les mesures des satellites à celles d’autres capteurs",
+        "en diffusant corrections et alertes par des stations VHF d’aérodrome",
+        "en diffusant corrections et alertes par des satellites géostationnaires"
       ],
       "options_en": [
-        "True",
-        "False"
+        "by comparing on board the redundant measurements of several satellites",
+        "by comparing on board the satellite measurements with those of other sensors",
+        "by broadcasting corrections and alerts through aerodrome VHF stations",
+        "by broadcasting corrections and alerts through geostationary satellites"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nBrouillage, leurrage, masquage, panne d'alimentation ou erreur de saisie peuvent rendre une navigation électronique inutilisable ou trompeuse. Une tablette ne possède pas nécessairement les fonctions ni l'approbation d'un équipement avionique installé. La hauteur géométrique GNSS n'est pas directement interchangeable avec l'altitude barométrique utilisée pour les procédures et la séparation.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nJamming, spoofing, signal masking, power failure or entry error may make electronic navigation unusable or misleading. A tablet does not necessarily have the functions or approval of installed avionics. Geometric GNSS height is not directly interchangeable with barometric altitude used for procedures and separation.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "en diffusant corrections et alertes par des satellites géostationnaires",
+      "explanation": "EGNOS est un SBAS : des stations au sol mesurent les erreurs du signal, et des satellites géostationnaires transmettent les corrections et les informations d’intégrité à toute l’Europe. La diffusion locale en VHF est le principe du GBAS. Comparer à bord des mesures surabondantes est celui du RAIM, et y ajouter d’autres capteurs reste un contrôle autonome, sans aide extérieure.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "EGNOS is an SBAS: ground stations measure the signal errors, and geostationary satellites relay corrections and integrity information to the whole of Europe. Local broadcasting on VHF is the principle of GBAS. Comparing redundant measurements on board is that of RAIM, and adding other sensors is still an autonomous check, without outside help.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 06 02 02",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
+      "concept_title": "Précision, intégrité et limites",
       "level": 2,
-      "question": "Vrai ou faux ? Le masquage des signaux peut dégrader la navigation électronique.",
-      "question_en": "True or false? Signal masking can degrade electronic navigation.",
+      "question": "Par une chaude journée, un avion passe sous une TMA dont le plancher est à 4 500 ft AMSL. L’altimètre calé au QNH local indique 4 200 ft et le GNSS affiche 4 600 ft. Pour rester sous la TMA, le pilote se réfère :",
+      "question_en": "On a hot day, an aeroplane passes below a TMA whose floor is at 4,500 ft AMSL. The altimeter set to the local QNH shows 4,200 ft and the GNSS displays 4,600 ft. To stay below the TMA, the pilot refers to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "au GNSS : son altitude est la plus élevée, donc la plus sûre",
+        "au GNSS : son altitude ne dépend pas de la température",
+        "à l’altimètre : les limites d’espace se respectent au QNH",
+        "à la moyenne des deux : elle réduit les erreurs de chacun"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the GNSS: its altitude is the higher one, hence the safer",
+        "the GNSS: its altitude does not depend on temperature",
+        "the altimeter: airspace limits are complied with on QNH",
+        "the average of the two: it reduces the errors of each"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nBrouillage, leurrage, masquage, panne d'alimentation ou erreur de saisie peuvent rendre une navigation électronique inutilisable ou trompeuse. Une tablette ne possède pas nécessairement les fonctions ni l'approbation d'un équipement avionique installé. La hauteur géométrique GNSS n'est pas directement interchangeable avec l'altitude barométrique utilisée pour les procédures et la séparation.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nJamming, spoofing, signal masking, power failure or entry error may make electronic navigation unusable or misleading. A tablet does not necessarily have the functions or approval of installed avionics. Geometric GNSS height is not directly interchangeable with barometric altitude used for procedures and separation.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "à l’altimètre : les limites d’espace se respectent au QNH",
+      "explanation": "Tous les usagers et le contrôle se repèrent à la pression : une limite exprimée en ft AMSL se respecte à l’altimètre calé au QNH. À 4 200 ft indiqués, l’avion est sous la TMA. L’altitude GNSS est géométrique ; par temps chaud elle dépasse l’altitude indiquée, sans que l’altimètre soit en panne. S’y fier mettrait le pilote en décalage avec les autres avions.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "All users and air traffic control rely on pressure: a limit expressed in ft AMSL is complied with on an altimeter set to QNH. At 4,200 ft indicated, the aeroplane is below the TMA. GNSS altitude is geometric; in hot weather it exceeds indicated altitude without the altimeter being faulty. Relying on it would put the pilot out of step with other aeroplanes.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 2.1.4",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C02",
-      "concept_title": "Limites pratiques",
+      "concept_title": "Précision, intégrité et limites",
       "level": 2,
-      "question": "Vrai ou faux ? La hauteur géométrique GNSS est toujours interchangeable avec une altitude barométrique.",
-      "question_en": "True or false? GNSS geometric height is always interchangeable with barometric altitude.",
+      "question": "Un avion subit d’abord un leurrage (spoofing), puis un brouillage (jamming) de son GNSS. Quel est l’effet typique de chacun, dans cet ordre ?",
+      "question_en": "An aeroplane’s GNSS is affected first by spoofing, then by jamming. What is the typical effect of each, in this order?",
       "options": [
-        "Vrai",
-        "Faux"
+        "une position fausse mais plausible dans les deux cas",
+        "une perte de position, puis une position fausse mais plausible",
+        "une perte de position dans les deux cas",
+        "une position fausse mais plausible, puis une perte de position"
       ],
       "options_en": [
-        "True",
-        "False"
+        "a false but plausible position in both cases",
+        "a loss of position, then a false but plausible position",
+        "a loss of position in both cases",
+        "a false but plausible position, then a loss of position"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nBrouillage, leurrage, masquage, panne d'alimentation ou erreur de saisie peuvent rendre une navigation électronique inutilisable ou trompeuse. Une tablette ne possède pas nécessairement les fonctions ni l'approbation d'un équipement avionique installé. La hauteur géométrique GNSS n'est pas directement interchangeable avec l'altitude barométrique utilisée pour les procédures et la séparation.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nJamming, spoofing, signal masking, power failure or entry error may make electronic navigation unusable or misleading. A tablet does not necessarily have the functions or approval of installed avionics. Geometric GNSS height is not directly interchangeable with barometric altitude used for procedures and separation.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "une position fausse mais plausible, puis une perte de position",
+      "explanation": "Le leurrage remplace les vrais signaux par des signaux falsifiés : le récepteur les accepte et calcule une position fausse, parfois sans alarme. Le brouillage noie le signal : le récepteur ne capte plus les satellites, perd la position et l’indique en général. Inverser les deux fait attendre une panne visible alors que l’écran reste crédible. C’est la comparaison avec l’extérieur, la carte et l’estime qui révèle un leurrage.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "Spoofing replaces the real signals with falsified ones: the receiver accepts them and calculates a false position, sometimes with no warning. Jamming drowns the signal: the receiver can no longer pick up the satellites, loses the position and generally says so. Swapping the two means expecting a visible failure when the screen remains credible. It is comparison with the view outside, the chart and dead reckoning that reveals spoofing.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "EASA SIB 2022-02R4",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "concept_title": "Exemple de contrôle croisé",
-      "level": 2,
-      "question": "Vrai ou faux ? Un saut du symbole impose de virer immédiatement pour rejoindre la ligne affichée.",
-      "question_en": "True or false? A symbol jump requires an immediate turn to regain the displayed line.",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
+      "level": 3,
+      "question": "En finale, avec 15 kt de vent arrière et près du niveau de la mer, un pilote ajuste sa puissance pour lire 65 kt sur le GNSS. Sa vitesse par rapport à l’air est proche de :",
+      "question_en": "On final approach, with a 15 kt tailwind and close to sea level, a pilot adjusts the power to read 65 kt on the GNSS. The speed relative to the air is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "50 kt",
+        "80 kt",
+        "65 kt",
+        "95 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "50 kt",
+        "80 kt",
+        "65 kt",
+        "95 kt"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe symbole avion se décale soudainement alors que les repères visuels restent cohérents. Maintenir le pilotage et comparer avec la carte, l'estime et d'autres informations fiables. Ne pas poursuivre aveuglément la ligne affichée. Avant départ, préparer un moyen de poursuivre ou d'interrompre le vol sans l'appareil principal, et maîtriser les fonctions utiles au sol.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nThe aircraft symbol suddenly shifts while visual landmarks remain consistent. Maintain aircraft control and compare with the chart, dead reckoning and other reliable information. Do not blindly follow the displayed line. Before departure, prepare a way to continue or discontinue the flight without the primary device, and learn useful functions on the ground.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "50 kt",
+      "explanation": "Le GNSS affiche la vitesse sol. Avec un vent arrière, vitesse sol = vitesse air + vent, donc vitesse air = 65 − 15 = 50 kt : l’avion peut être proche du décrochage. Ajouter le vent (80 kt) correspond à un vent de face. Lire 65 kt comme une vitesse air est la confusion à éviter : l’approche se pilote à l’anémomètre.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "GNSS displays ground speed. With a tailwind, ground speed = airspeed + wind, so airspeed = 65 − 15 = 50 kt: the aeroplane may be close to the stall. Adding the wind (80 kt) corresponds to a headwind. Reading 65 kt as an airspeed is the confusion to avoid: the approach is flown on the airspeed indicator.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "65-15",
+        "value": 50,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "concept_title": "Exemple de contrôle croisé",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
       "level": 2,
-      "question": "Vrai ou faux ? Les fonctions utiles du récepteur doivent être apprises au sol.",
-      "question_en": "True or false? Useful receiver functions should be learned on the ground.",
+      "question": "En croisière VFR, le GNSS perd le signal et la carte se fige. Quelle est la première action adaptée ?",
+      "question_en": "In VFR cruise, the GNSS loses the signal and the map freezes. What is the appropriate first action?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Redémarrer l’appareil, puis reprendre la carte si l’écran reste vide",
+        "Monter de 2 000 ft, puis reprendre la route au retour du signal",
+        "Garder cap et altitude, puis reprendre l’estime au dernier point sûr",
+        "Suivre la route figée à l’écran, puis attendre le retour du signal"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Restart the unit, then go back to the chart if the screen stays blank",
+        "Climb 2,000 ft, then resume the track when the signal returns",
+        "Hold heading and altitude, then resume dead reckoning from the last fix",
+        "Follow the track frozen on the screen, then wait for the signal to return"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe symbole avion se décale soudainement alors que les repères visuels restent cohérents. Maintenir le pilotage et comparer avec la carte, l'estime et d'autres informations fiables. Ne pas poursuivre aveuglément la ligne affichée. Avant départ, préparer un moyen de poursuivre ou d'interrompre le vol sans l'appareil principal, et maîtriser les fonctions utiles au sol.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is true.\n\nThe aircraft symbol suddenly shifts while visual landmarks remain consistent. Maintain aircraft control and compare with the chart, dead reckoning and other reliable information. Do not blindly follow the displayed line. Before departure, prepare a way to continue or discontinue the flight without the primary device, and learn useful functions on the ground.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "Garder cap et altitude, puis reprendre l’estime au dernier point sûr",
+      "explanation": "Un cap constant et une heure notée permettent de calculer une position estimée ; la carte et les repères la confirment. Une route figée ne montre plus la dérive. Monter augmente la portée d’une station VHF au sol, pas celle des satellites. Redémarrer l’appareil peut attendre : pendant ce temps, l’avion avance et le pilote ne regarde plus dehors.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "A constant heading and a noted time make it possible to calculate an estimated position; the chart and landmarks confirm it. A frozen track no longer shows drift. Climbing increases the range of a VHF ground station, not that of satellites. Restarting the unit can wait: meanwhile the aeroplane moves on and the pilot is no longer looking outside.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_006_C03",
-      "concept_title": "Exemple de contrôle croisé",
-      "level": 2,
-      "question": "Vrai ou faux ? Préparer le vol sans possibilité de panne du récepteur suffit.",
-      "question_en": "True or false? Preparing the flight without allowing for receiver failure is sufficient.",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
+      "level": 1,
+      "question": "La base de données cartographique d’un GNSS est périmée depuis deux cycles. Quelle en est la conséquence directe ?",
+      "question_en": "The chart database of a GNSS has been out of date for two cycles. What is the direct consequence?",
       "options": [
-        "Vrai",
-        "Faux"
+        "La position peut se dégrader, mais les espaces affichés restent exacts",
+        "La position reste exacte, mais la vitesse sol peut devenir fausse",
+        "La position reste exacte, mais l’affichage des espaces peut être erroné",
+        "La position peut se dégrader, car les orbites enregistrées sont périmées"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The position may degrade, but the displayed airspace remains exact",
+        "The position remains exact, but the ground speed may become wrong",
+        "The position remains exact, but the displayed airspace may be wrong",
+        "The position may degrade, because the recorded orbits are out of date"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe symbole avion se décale soudainement alors que les repères visuels restent cohérents. Maintenir le pilotage et comparer avec la carte, l'estime et d'autres informations fiables. Ne pas poursuivre aveuglément la ligne affichée. Avant départ, préparer un moyen de poursuivre ou d'interrompre le vol sans l'appareil principal, et maîtriser les fonctions utiles au sol.\n\n![Des signaux satellitaires permettent le positionnement de l’avion ; les données de carte et le contrôle croisé restent des vérifications distinctes.](/illustrations/lapl-nav-006.svg)",
-      "explanation_en": "This statement is false.\n\nThe aircraft symbol suddenly shifts while visual landmarks remain consistent. Maintain aircraft control and compare with the chart, dead reckoning and other reliable information. Do not blindly follow the displayed line. Before departure, prepare a way to continue or discontinue the flight without the primary device, and learn useful functions on the ground.\n\n![Diagram: Satellite Navigation (GPS/GNSS)](/illustrations/en/lapl-nav-006.svg)",
+      "correct_answer": "La position reste exacte, mais l’affichage des espaces peut être erroné",
+      "explanation": "La position et la vitesse sol viennent des satellites, qui transmettent eux-mêmes leurs orbites : la date de la base n’y change rien. La carte affichée, elle, vient de la base : espaces, fréquences et points créés ou modifiés depuis n’y figurent pas. Le risque est de pénétrer dans un espace avec une position pourtant exacte. Le commandant de bord veille à l’utilisation de données à jour.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "The position and the ground speed come from the satellites, which transmit their own orbits: the date of the database changes nothing. The displayed chart, however, comes from the database: airspace, frequencies and points created or changed since then are missing. The risk is entering airspace with a position that is nevertheless exact. The pilot-in-command makes sure that current data are used.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "NCO.IDE.A.205(b)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_006_C02",
+      "concept_title": "Précision, intégrité et limites",
+      "level": 2,
+      "question": "Un récepteur GPS fonctionne sans correction extérieure. Quelle partie de la position calculée est en général la moins précise, et pourquoi ?",
+      "question_en": "A GPS receiver works without external correction. Which part of the calculated position is generally the least accurate, and why?",
+      "options": [
+        "la longitude, car elle dépend de l’heure locale du récepteur",
+        "l’altitude, car elle dépend du calage de l’altimètre",
+        "la latitude, car les satellites restent au-dessus de l’équateur",
+        "l’altitude, car aucun satellite reçu n’est sous l’avion"
+      ],
+      "options_en": [
+        "the longitude, because it depends on the local time of the receiver",
+        "the altitude, because it depends on the altimeter setting",
+        "the latitude, because the satellites stay above the equator",
+        "the altitude, because no satellite received is below the aeroplane"
+      ],
+      "correct_answer": "l’altitude, car aucun satellite reçu n’est sous l’avion",
+      "explanation": "La précision dépend de la répartition des satellites. À l’horizontale, ils entourent l’avion ; en vertical, ils sont tous au-dessus, car la Terre cache les autres : l’altitude est donc la moins précise. Elle est calculée à partir des satellites et ignore le calage de l’altimètre, et les satellites GPS ne restent pas au-dessus de l’équateur.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "Accuracy depends on how the satellites are spread. Horizontally, they surround the aeroplane; vertically, they are all above it, because the Earth hides the others: altitude is therefore the least accurate. It is calculated from the satellites and ignores the altimeter setting, and GPS satellites do not stay above the equator.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_006_C03",
+      "concept_title": "En VFR : contrôles croisés et pièges d’utilisation",
+      "level": 3,
+      "question": "Un récepteur GNSS affiche : route prévue (DTK) 120°, direction du point (BRG) 114°, route suivie (TRK) 120°. L’avion se trouve :",
+      "question_en": "A GNSS receiver displays: desired track (DTK) 120°, bearing to the point (BRG) 114°, track made good (TRK) 120°. The aeroplane is:",
+      "options": [
+        "à droite de la route prévue, sans s’en rapprocher",
+        "à gauche de la route prévue, sans s’en rapprocher",
+        "à droite de la route prévue, et il s’en rapproche",
+        "à gauche de la route prévue, et il s’en rapproche"
+      ],
+      "options_en": [
+        "to the right of the desired track, not getting closer to it",
+        "to the left of the desired track, not getting closer to it",
+        "to the right of the desired track, and getting closer to it",
+        "to the left of the desired track, and getting closer to it"
+      ],
+      "correct_answer": "à droite de la route prévue, sans s’en rapprocher",
+      "explanation": "Le point est vu au 114°, plus à gauche que la route de 120° : l’avion est donc à droite de cette route. Sa route suivie est égale à la route prévue : il vole parallèlement à elle et l’écart ne diminue pas. Pour aller droit au point, il faudrait une route suivie de 114°.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "The point is seen at 114°, further left than the 120° track: the aeroplane is therefore to the right of that track. Its track made good is equal to the desired track: it flies parallel to it and the offset does not decrease. To go straight to the point, a track made good of 114° would be needed.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.18",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
         "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_006_C01",
+      "concept_title": "Principe : mesurer un temps pour trouver une position",
+      "level": 2,
+      "question": "Un pilote saisit dans son GNSS les coordonnées d’une piste, lues sur une ancienne carte établie dans un autre système géodésique que le WGS-84. Quelle en est la conséquence ?",
+      "question_en": "A pilot enters into the GNSS the coordinates of a runway, read on an old chart drawn in a geodetic system other than WGS-84. What is the consequence?",
+      "options": [
+        "Le point saisi et la position de l’avion restent justes",
+        "Le point saisi est juste, la position de l’avion est décalée",
+        "Le point saisi est décalé, la position de l’avion reste juste",
+        "Le point saisi et la position de l’avion sont décalés ensemble"
+      ],
+      "options_en": [
+        "The point entered and the aeroplane position both remain right",
+        "The point entered is right, the aeroplane position is offset",
+        "The point entered is offset, the aeroplane position remains right",
+        "The point entered and the aeroplane position are offset together"
+      ],
+      "correct_answer": "Le point saisi est décalé, la position de l’avion reste juste",
+      "explanation": "Une latitude et une longitude n’ont de sens que dans un système géodésique donné. Le récepteur lit les nombres saisis comme des coordonnées WGS-84 : il place la piste à côté, de quelques dizaines à quelques centaines de mètres. La position de l’avion vient des satellites, pas du point saisi : elle n’est pas touchée.\n\n![Quatre satellites reliés à un avion par quatre distances ; un encadré liste les quatre inconnues : latitude, longitude, altitude et décalage de l’horloge.](/illustrations/lapl-nav-006.svg)",
+      "explanation_en": "A latitude and a longitude have a meaning only in a given geodetic system. The receiver reads the numbers entered as WGS-84 coordinates: it puts the runway in the wrong place, by a few tens to a few hundred metres. The aeroplane position comes from the satellites, not from the point entered: it is not affected.\n\n![Four satellites linked to an aeroplane by four distances; a box lists the four unknowns: latitude, longitude, altitude and clock offset.](/illustrations/en/lapl-nav-006.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.18",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596",
+        "https://www.easa.europa.eu/en/domains/air-operations/global-navigation-satellite-system-outages-and-alterations",
+        "https://www.bazl.admin.ch/fr/annexes-a-la-convention-de-loaci",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     }
   ]
 }

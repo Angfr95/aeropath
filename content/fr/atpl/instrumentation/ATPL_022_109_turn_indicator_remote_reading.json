@@ -1,0 +1,852 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_109",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Indicateur de virage, compas gyromagnétique et AHRS",
+    "chapter_title_en": "Turn indicator, remote-reading compass and AHRS",
+    "learning_objective": "Lire un indicateur de virage et sa bille, relier inclinaison, taux et vitesse propre, et expliquer d’où viennent le cap et l’assiette affichés.",
+    "learning_objective_en": "Read a turn indicator and its ball, relate bank angle, rate of turn and true airspeed, and explain where the displayed heading and attitude come from.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 9,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 8 : instruments de vol",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-109.svg",
+      "alt": "Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap",
+      "alt_en": "Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card",
+      "title": "Le compas gyromagnétique, bloc par bloc",
+      "title_en": "The remote-reading compass, block by block",
+      "subtitle": "La vanne de flux corrige lentement le gyroscope",
+      "subtitle_en": "The flux valve slowly corrects the gyroscope"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_109_C01",
+      "title": "L’indicateur de virage et le coordinateur de virage",
+      "title_en": "The turn indicator and the turn coordinator",
+      "content": "![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)\n\nSi l’horizon artificiel tombe en panne dans les nuages, l’indicateur de virage dit encore si l’avion tourne, de quel côté et à quelle vitesse. C’est pour cela qu’il a souvent sa propre alimentation.\n\n### Le taux 1\nLe **taux de virage** (rate of turn) est la vitesse à laquelle le cap change. Le **virage au taux 1** (rate-1 turn, ou standard rate) vaut **3° par seconde** : 180° en 1 min, 360° en 2 min. D’où l’inscription « 2 MIN » sur beaucoup de cadrans.\n\n### L’indicateur de virage (rate-of-turn indicator)\nSon gyroscope, à axe horizontal et transversal, est monté dans **un seul cardan** retenu par un ressort. Quand l’avion tourne en lacet, le gyroscope précessionne et incline le cardan jusqu’à ce que le ressort l’arrête. L’aiguille montre donc une **vitesse de rotation autour de l’axe de lacet**, pas une inclinaison.\n\nLa force de précession dépend de la vitesse du rotor. Un rotor **trop lent** pousse moins fort sur le ressort : l’aiguille dévie trop peu, l’instrument **sous-indique**. Un pilote qui tient l’aiguille sur le repère du taux 1 tourne alors plus vite que 3° par seconde.\n\n### Le coordinateur de virage (turn coordinator)\nMême principe, mais l’axe du cardan est incliné d’environ **30°**. L’instrument est ainsi sensible au **lacet et au roulis** ; une maquette d’avion remplace l’aiguille.\n\n| | Indicateur de virage | Coordinateur de virage |\n|---|---|---|\n| Mise en virage, le cap ne change pas encore | aiguille au centre | maquette déjà inclinée |\n| Virage stabilisé | taux de virage | taux de virage |\n| Angle d’inclinaison | non indiqué | non indiqué |\n\nPiège : la maquette ressemble à un horizon artificiel. Pendant le roulis elle montre une **vitesse de roulis**, puis en virage établi le **taux de virage**. Elle ne donne ni l’inclinaison ni le tangage.\n\nLes deux instruments sont complétés par une bille. L’ensemble aiguille et bille s’appelle en anglais turn-and-slip ou turn-and-bank indicator.\n\n**À retenir**\n\n- Taux 1 : 3° par seconde, 360° en 2 min.\n- L’aiguille mesure le lacet ; la maquette mesure le roulis, puis le lacet.\n- Rotor lent : l’instrument indique trop peu.",
+      "content_en": "![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)\n\nIf the attitude indicator fails in cloud, the turn indicator still says whether the aeroplane is turning, which way and how fast. That is why it often has its own power supply.\n\n### Rate 1\nThe **rate of turn** is the speed at which the heading changes. A **rate-1 turn** (or standard-rate turn) is **3° per second**: 180° in 1 min, 360° in 2 min. Hence the marking “2 MIN” on many dials.\n\n### The rate-of-turn indicator\nIts gyroscope, with a horizontal, lateral spin axis, is mounted in **a single gimbal** held back by a spring. When the aeroplane yaws, the gyroscope precesses and tilts the gimbal until the spring stops it. The needle therefore shows a **speed of rotation about the yaw axis**, not a bank angle.\n\nThe precession force depends on rotor speed. A rotor that is **too slow** pushes less hard on the spring: the needle deflects too little and the instrument **under-reads**. A pilot who holds the needle on the rate-1 mark is then turning faster than 3° per second.\n\n### The turn coordinator\nSame principle, but the gimbal axis is inclined by about **30°**. The instrument is thus sensitive to **yaw and roll**; a miniature aeroplane replaces the needle.\n\n| | Turn indicator | Turn coordinator |\n|---|---|---|\n| Rolling into the turn, heading not yet changing | needle centred | miniature already tilted |\n| Steady turn | rate of turn | rate of turn |\n| Bank angle | not shown | not shown |\n\nTrap: the miniature looks like an attitude indicator. While rolling it shows a **rate of roll**, then in a steady turn the **rate of turn**. It gives neither bank angle nor pitch.\n\nBoth instruments are completed by a ball. The needle-and-ball assembly is called a turn-and-slip or turn-and-bank indicator.\n\n**Key points**\n\n- Rate 1: 3° per second, 360° in 2 min.\n- The needle measures yaw; the miniature measures roll, then yaw.\n- Slow rotor: the instrument reads too little.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.02.01.01",
+        "022.04.02.01.02",
+        "022.04.02.01.03",
+        "022.04.02.01.07",
+        "022.04.02.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.01, 022.04.02.01.02, 022.04.02.01.03, 022.04.02.01.07, 022.04.02.01.08"
+    },
+    {
+      "concept_id": "ATPL_022_109_C02",
+      "title": "La bille : symétrie du vol",
+      "title_en": "The ball: balanced flight",
+      "content": "Un virage au bon taux peut quand même être mal équilibré : l’avion vole alors un peu de travers, avec plus de traînée. La bille le montre.\n\n### Principe\nLa bille est une simple bille lourde dans un tube courbe rempli d’un liquide qui l’amortit. Elle n’a **ni gyroscope ni alimentation**. Elle se place dans la direction de la **verticale apparente**, c’est-à-dire de la résultante du poids et de la force centrifuge.\n\n### Lire la bille en virage\n- **Virage équilibré** (balanced, coordinated) : bille au centre. La verticale apparente est perpendiculaire aux ailes.\n- **Virage glissé** (slip) : bille **vers l’intérieur** du virage. L’inclinaison est trop forte pour ce taux de virage ; le poids l’emporte.\n- **Virage dérapé** (skid) : bille **vers l’extérieur** du virage. L’inclinaison est trop faible pour ce taux, souvent à cause d’un excès de palonnier du côté du virage ; la force centrifuge l’emporte.\n\n### Corriger\n« Le pied chasse la bille » : on pousse le palonnier **du côté où se trouve la bille**. On peut aussi agir sur l’inclinaison : la réduire en glissade, l’augmenter en dérapage.\n\n### Aile basse sans virage\nAiguille au centre et bille à gauche : l’avion garde son cap avec l’**aile gauche basse**. L’inclinaison voudrait le faire tourner à gauche, mais du palonnier droit l’en empêche. On remet les ailes horizontales et on relâche le palonnier.\n\nPiège : la bille seule ne dit pas « glissade » ou « dérapage ». Il faut d’abord lire le sens du virage. Bille à droite dans un virage à droite : glissade. Bille à droite dans un virage à gauche : dérapage.\n\n**À retenir**\n\n- Bille à l’intérieur : glissade, trop d’inclinaison.\n- Bille à l’extérieur : dérapage, pas assez d’inclinaison.\n- Correction au palonnier : du côté de la bille.\n\n![Trois instruments de virage : virage équilibré, glissade, dérapage](/illustrations/pro-022-109-f4.svg)",
+      "content_en": "A turn at the correct rate can still be badly balanced: the aeroplane then flies slightly sideways, with more drag. The ball shows it.\n\n### Principle\nThe ball is just a heavy ball in a curved tube filled with a damping liquid. It has **neither gyroscope nor power supply**. It settles in the direction of the **apparent vertical**, that is, of the resultant of weight and centrifugal force.\n\n### Reading the ball in a turn\n- **Balanced turn** (coordinated): ball in the centre. The apparent vertical is perpendicular to the wings.\n- **Slipping turn** (slip): ball **towards the inside** of the turn. The bank angle is too large for this rate of turn; weight prevails.\n- **Skidding turn** (skid): ball **towards the outside** of the turn. The bank angle is too small for this rate, often because of too much rudder on the side of the turn; centrifugal force prevails.\n\n### Correcting\n“Step on the ball”: push the rudder pedal **on the side where the ball is**. You can also act on bank: reduce it in a slip, increase it in a skid.\n\n### One wing low without turning\nNeedle centred and ball to the left: the aeroplane holds its heading with the **left wing low**. The bank would make it turn left, but right rudder prevents it. Level the wings and release the rudder.\n\nTrap: the ball alone does not say “slip” or “skid”. First read the direction of the turn. Ball to the right in a right turn: slip. Ball to the right in a left turn: skid.\n\n**Key points**\n\n- Ball inside: slip, too much bank.\n- Ball outside: skid, not enough bank.\n- Rudder correction: on the side of the ball.\n\n![Three turn instruments: balanced turn, slip, skid](/illustrations/en/pro-022-109-f4.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.02.01.01",
+        "022.04.02.01.05",
+        "022.04.02.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.01, 022.04.02.01.05, 022.04.02.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_109_C03",
+      "title": "Inclinaison, taux de virage et vitesse propre",
+      "title_en": "Bank angle, rate of turn and TAS",
+      "content": "Un avion léger tient le taux 1 sans y penser. Un avion de ligne en croisière ne le peut pas : voici pourquoi.\n\n### La relation\nEn virage équilibré, la composante horizontale de la portance courbe la trajectoire. Elle dépend de l’inclinaison. La **vitesse propre** (Vp, TAS), vitesse de l’avion par rapport à l’air, dit à quel point la trajectoire est difficile à courber.\n\n- **Vp constante**, inclinaison plus forte : le taux augmente et le rayon diminue.\n- **Inclinaison constante**, Vp plus forte : le taux **diminue** et le rayon **augmente**.\n- **Taux constant**, Vp plus forte : il faut **plus d’inclinaison**, et le rayon augmente dans la même proportion que la Vp.\n\nLa masse n’intervient pas : seules comptent l’inclinaison et la Vp.\n\n### L’inclinaison devient la limite\nInclinaison nécessaire pour tenir le taux 1 :\n\n| Vp | Inclinaison, environ |\n|---|---|\n| 100 kt | 15° |\n| 200 kt | 29° |\n| 300 kt | 40° |\n| 450 kt | 51° |\n\nEn transport, on ne dépasse guère 25° à 30° d’inclinaison en exploitation normale : au-delà, le facteur de charge et la vitesse de décrochage augmentent vite, et la marge en altitude se réduit. Le directeur de vol et le pilote automatique ont une limite de cet ordre.\n\nConséquence : au-dessus d’une Vp d’environ 170 kt, un avion limité à 25° n’atteint plus le taux 1. À grande vitesse, **c’est l’inclinaison maximale qui fixe le taux de virage**, et non plus le repère de l’indicateur.\n\nPiège : à vitesse indiquée constante, la Vp augmente avec l’altitude. À même inclinaison et même vitesse indiquée, l’avion tourne donc moins vite en haut qu’en bas.\n\n**À retenir**\n\n- Même inclinaison, plus vite : taux plus faible, rayon plus grand.\n- Même taux, plus vite : inclinaison plus forte.\n- À grande Vp, la limite d’inclinaison empêche d’atteindre le taux 1.",
+      "content_en": "A light aeroplane holds rate 1 without thinking about it. An airliner in the cruise cannot: here is why.\n\n### The relation\nIn a balanced turn, the horizontal component of lift bends the flight path. It depends on the bank angle. **True airspeed** (TAS), the speed of the aeroplane relative to the air, says how hard the flight path is to bend.\n\n- **Constant TAS**, more bank: the rate increases and the radius decreases.\n- **Constant bank**, higher TAS: the rate **decreases** and the radius **increases**.\n- **Constant rate**, higher TAS: **more bank** is needed, and the radius increases in the same proportion as TAS.\n\nMass plays no part: only bank angle and TAS count.\n\n### Bank angle becomes the limit\nBank angle needed to hold rate 1:\n\n| TAS | Bank angle, about |\n|---|---|\n| 100 kt | 15° |\n| 200 kt | 29° |\n| 300 kt | 40° |\n| 450 kt | 51° |\n\nIn transport operations, bank hardly ever exceeds 25° to 30° in normal use: beyond that, load factor and stall speed rise quickly, and the margin at altitude shrinks. The flight director and the autopilot have a limit of this order.\n\nConsequence: above a TAS of about 170 kt, an aeroplane limited to 25° no longer reaches rate 1. At high speed, **the maximum bank angle sets the rate of turn**, and no longer the mark on the indicator.\n\nTrap: at constant indicated airspeed, TAS increases with altitude. With the same bank and the same indicated airspeed, the aeroplane therefore turns more slowly high up than low down.\n\n**Key points**\n\n- Same bank, faster: lower rate, larger radius.\n- Same rate, faster: more bank.\n- At high TAS, the bank limit prevents rate 1 from being reached.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.02.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_109_C04",
+      "title": "Le compas gyromagnétique : comment il fonctionne",
+      "title_en": "The remote-reading compass: how it works",
+      "content": "Un directionnel seul dérive ; un compas magnétique seul oscille et se trompe en virage. Le **compas gyromagnétique**, ou compas à lecture à distance (remote-reading compass), marie les deux : le gyroscope donne un cap **stable à court terme**, le champ magnétique le garde **juste à long terme**.\n\n### La boucle, bloc par bloc\n- **Vanne de flux** (flux detection unit) : placée loin des perturbations, souvent en bout d’aile, elle mesure la direction du champ magnétique terrestre.\n- **Gyroscope directionnel** (gyro unit) : il garde une direction fixe et fournit le cap affiché.\n- **Transmetteurs** (transducers) : ils transforment une position en signal électrique. L’un d’eux compare le cap du gyroscope au cap de la vanne de flux ; leur **écart** est le signal d’erreur.\n- **Amplificateur de précession** (precession amplifier) : il amplifie cet écart et alimente un petit moteur-couple, qui fait **précessionner le gyroscope** vers le cap magnétique. C’est l’**asservissement** (slaving). Il est lent : quelques degrés par minute.\n- **Indicateur de synchronisation** (annunciator) : il montre le sens de l’écart. Au centre, ou oscillant doucement autour du centre : système synchronisé. Bloqué d’un côté : écart important.\n- **Indicateur de cap** : la rose, commandée par le gyroscope.\n\n### Les commandes\n- **Bouton de synchronisation et de mise au cap** (synchronising, set-heading knob) : il recale tout de suite la rose. On l’utilise après la mise sous tension, car l’asservissement seul mettrait de longues minutes.\n- **Sélecteur SLAVE/DG** (aussi COMPASS/DG, ou SLAVE/FREE) : sur SLAVE, la vanne de flux corrige le gyroscope. Sur **DG** (directional gyro) ou FREE, la liaison est coupée.\n\nOn passe sur DG quand l’information magnétique n’est plus fiable : panne de la vanne de flux, ou vol près d’un pôle magnétique, où la composante horizontale du champ est trop faible. Le gyroscope est alors un simple directionnel : il **dérive**, et il faut le recaler régulièrement.\n\n**À retenir**\n\n- Le signal d’erreur est l’écart entre gyroscope et vanne de flux ; il fait précessionner le gyroscope.\n- Asservissement lent, synchronisation manuelle rapide.\n- DG : plus de correction magnétique, donc une dérive.",
+      "content_en": "A directional gyro alone drifts; a magnetic compass alone swings and errs in turns. The **remote-reading compass**, or gyromagnetic compass, combines the two: the gyroscope gives a heading that is **stable in the short term**, the magnetic field keeps it **correct in the long term**.\n\n### The loop, block by block\n- **Flux detection unit** (flux valve): placed far from disturbances, often in a wing tip, it measures the direction of the Earth’s magnetic field.\n- **Gyro unit** (directional gyro): it keeps a fixed direction and supplies the displayed heading.\n- **Transducers**: they turn a position into an electrical signal. One of them compares the gyro heading with the flux-valve heading; their **difference** is the error signal.\n- **Precession amplifier**: it amplifies this difference and feeds a small torque motor, which makes the **gyroscope precess** towards the magnetic heading. This is **slaving**. It is slow: a few degrees per minute.\n- **Annunciator**: it shows the direction of the difference. Centred, or swinging gently about the centre: system synchronised. Stuck on one side: large difference.\n- **Display unit**: the compass card, driven by the gyroscope.\n\n### The controls\n- **Synchronising and set-heading knob**: it realigns the card at once. It is used after power-up, because slaving alone would take many minutes.\n- **SLAVE/DG switch** (also COMPASS/DG, or SLAVE/FREE): on SLAVE, the flux valve corrects the gyroscope. On **DG** (directional gyro) or FREE, the link is cut.\n\nDG is selected when the magnetic information is no longer reliable: failure of the flux valve, or flight near a magnetic pole, where the horizontal component of the field is too weak. The gyroscope is then a plain directional gyro: it **drifts**, and must be reset regularly.\n\n**Key points**\n\n- The error signal is the difference between gyroscope and flux valve; it makes the gyroscope precess.\n- Slaving is slow, manual synchronising is fast.\n- DG: no more magnetic correction, hence drift.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.05.01.01",
+        "022.04.05.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.01, 022.04.05.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_109_C05",
+      "title": "Compas gyromagnétique ou compas de secours ?",
+      "title_en": "Remote-reading compass or standby compass?",
+      "content": "Tout avion équipé d’un compas gyromagnétique garde un petit compas à lecture directe. Comparer les deux montre pourquoi l’un pilote l’avion et l’autre reste en secours.\n\n| Critère | Compas gyromagnétique | Compas à lecture directe |\n|---|---|---|\n| Alimentation | électrique, indispensable | aucune |\n| Masse et volume | plus lourd, plusieurs boîtiers | léger, un seul boîtier |\n| Déviation due à l’avion | faible : détecteur éloigné | plus forte : il est dans le poste |\n| Erreurs de virage et d’accélération | très réduites | importantes |\n| Effet de l’assiette | faible | gêné dès que l’avion s’incline ou se cabre nettement |\n| Stabilité, précision | rose stable, lecture précise | oscille en turbulence |\n| Destinataires | plusieurs systèmes | un seul lecteur, le pilote |\n\n### Pourquoi les erreurs de virage presque disparaissent\nLa vanne de flux est suspendue comme un pendule : en virage ou en accélération, elle s’écarte de l’horizontale et capte une part du champ vertical. Son signal est donc faux, lui aussi, pendant quelques instants. Mais l’asservissement est lent : pendant ce court moment, le gyroscope bouge à peine. L’erreur passe sans se voir.\n\n### Une seule source, plusieurs clients\nLe cap, transmis sous forme électrique, alimente à la fois la rose de cap, le **RMI** (radio magnetic indicator, indicateur radiomagnétique dont les aiguilles montrent des balises) et le **système de commande automatique de vol** (AFCS), donc le pilote automatique. Revers : une erreur de la source se retrouve chez tous ses clients. D’où l’intérêt de comparer avec le second système et avec le compas de secours.\n\n**À retenir**\n\n- Avantages : peu de déviation, peu d’erreurs de virage, cap stable, plusieurs utilisateurs.\n- Inconvénients : besoin d’électricité, masse, volume, complexité.\n- Le compas à lecture directe reste le secours, car il ne dépend d’aucune alimentation.",
+      "content_en": "Every aeroplane fitted with a remote-reading compass keeps a small direct-reading compass. Comparing the two shows why one flies the aeroplane and the other stays as standby.\n\n| Criterion | Remote-reading compass | Direct-reading compass |\n|---|---|---|\n| Power supply | electrical, essential | none |\n| Weight and volume | heavier, several units | light, a single unit |\n| Deviation due to the aeroplane | small: remote detector | larger: it sits in the cockpit |\n| Turning and acceleration errors | greatly reduced | large |\n| Effect of attitude | small | hampered as soon as bank or pitch is marked |\n| Stability, accuracy | steady card, accurate reading | swings in turbulence |\n| Users | several systems | one reader only, the pilot |\n\n### Why turning errors almost disappear\nThe flux valve is suspended like a pendulum: in a turn or an acceleration, it leaves the horizontal and picks up part of the vertical field. Its signal is therefore wrong too, for a few moments. But slaving is slow: during this short time, the gyroscope hardly moves. The error passes unseen.\n\n### One source, several customers\nThe heading, sent as an electrical signal, feeds at the same time the compass card, the **RMI** (radio magnetic indicator, whose needles point to beacons) and the **automatic flight control system** (AFCS), hence the autopilot. The downside: an error at the source reaches all its customers. Hence the value of comparing with the second system and with the standby compass.\n\n**Key points**\n\n- Advantages: little deviation, few turning errors, steady heading, several users.\n- Disadvantages: need for electricity, weight, volume, complexity.\n- The direct-reading compass remains the standby, because it depends on no power supply.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.05.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_109_C06",
+      "title": "L’AHRS : assiette et cap sans pièce mobile",
+      "title_en": "AHRS: attitude and heading with no moving parts",
+      "content": "Sur un avion à écrans, un seul boîtier remplace l’horizon à toupie, le directionnel et leur entretien : l’**AHRS** (attitude and heading reference system, système de référence d’assiette et de cap).\n\n### Trois familles de capteurs\nIls sont **statiques** (solid-state) : rien ne tourne, tout est fixé à la cellule.\n- **Gyromètres** (rate sensors) : ils mesurent la vitesse de rotation sur les trois axes. Le calculateur additionne ces rotations pour suivre l’assiette.\n- **Accéléromètres** : ils mesurent les accélérations sur les trois axes. En vol stabilisé, ils indiquent où est le bas et corrigent la lente dérive des gyromètres.\n- **Magnétomètres** : ils mesurent la direction du champ magnétique terrestre et donnent la référence de **cap**. On les éloigne parfois du boîtier pour les protéger des perturbations.\n\n### Ce que voit le pilote\nLe calculateur envoie l’assiette, le cap et souvent le taux de virage et la symétrie aux écrans, l’**EFIS** (electronic flight instrument system). L’AHRS ne mesure ni pression ni température : vitesse et altitude viennent de la centrale aérodynamique (ADC). Il ne calcule pas non plus de position, contrairement à une centrale inertielle.\n\n### Avantages et limites\n- Pas de rotor ni de cardans : pas d’usure mécanique, pas de basculement, moins de masse, une meilleure fiabilité.\n- Il faut une alimentation électrique et une courte phase d’alignement.\n- Panne d’un magnétomètre : le cap perd sa référence, mais l’assiette, qui vient des deux autres familles, reste valable. Panne du boîtier entier : assiette et cap disparaissent, et l’on passe aux instruments de secours.\n\n**À retenir**\n\n- Accéléromètres, gyromètres, magnétomètres : un seul ensemble, aucune pièce mobile.\n- Trois axes en rotation, trois axes en accélération, plus le champ magnétique.\n- Assiette et cap seulement : ni vitesse air, ni altitude, ni position.",
+      "content_en": "In an aeroplane with electronic displays, a single box replaces the spinning attitude indicator, the directional gyro and their maintenance: the **AHRS** (attitude and heading reference system).\n\n### Three families of sensors\nThey are **solid-state**: nothing spins, everything is fixed to the airframe.\n- **Rate sensors** (solid-state gyroscopes): they measure the speed of rotation about the three axes. The computer adds up these rotations to follow the attitude.\n- **Accelerometers**: they measure accelerations along the three axes. In steady flight, they show where down is and correct the slow drift of the rate sensors.\n- **Magnetometers**: they measure the direction of the Earth’s magnetic field and give the **heading** reference. They are sometimes placed away from the box to protect them from disturbances.\n\n### What the pilot sees\nThe computer sends attitude, heading and often rate of turn and balance to the screens, the **EFIS** (electronic flight instrument system). The AHRS measures neither pressure nor temperature: speed and altitude come from the air data computer (ADC). Nor does it compute a position, unlike an inertial system.\n\n### Advantages and limits\n- No rotor and no gimbals: no mechanical wear, no toppling, less weight, better reliability.\n- It needs electrical power and a short alignment phase.\n- Failure of a magnetometer: heading loses its reference, but attitude, which comes from the other two families, remains valid. Failure of the whole box: attitude and heading disappear, and the crew changes to the standby instruments.\n\n**Key points**\n\n- Accelerometers, rate sensors, magnetometers: a single unit, no moving parts.\n- Three axes in rotation, three axes in acceleration, plus the magnetic field.\n- Attitude and heading only: no airspeed, no altitude, no position.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.04.06.01.01",
+        "022.04.06.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.06.01.01, 022.04.06.01.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_109_C01",
+      "concept_title": "L’indicateur de virage et le coordinateur de virage",
+      "level": 1,
+      "question": "En virage au taux 1, le cap d’un avion change de :",
+      "question_en": "In a rate-1 turn, the heading of an aeroplane changes by:",
+      "options": [
+        "360° par minute",
+        "90° par minute",
+        "120° par minute",
+        "180° par minute"
+      ],
+      "options_en": [
+        "360° per minute",
+        "90° per minute",
+        "120° per minute",
+        "180° per minute"
+      ],
+      "correct_answer": "180° par minute",
+      "explanation": "Le taux 1 vaut 3° par seconde, soit 3 × 60 = 180° par minute et un tour complet en 2 min. Répondre 360° par minute revient à faire le tour en 1 min, donc à doubler le taux. La valeur de 90° par minute correspond à la moitié du taux 1, et 120° par minute à 2° par seconde.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "Rate 1 is 3° per second, that is 3 × 60 = 180° per minute and a full turn in 2 min. Answering 360° per minute means completing the turn in 1 min, so doubling the rate. The value of 90° per minute is half of rate 1, and 120° per minute is 2° per second.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3*60",
+        "value": 180,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_022_109_C01",
+      "concept_title": "L’indicateur de virage et le coordinateur de virage",
+      "level": 2,
+      "question": "Un avion léger commence à s’incliner à droite ; son cap ne change pas encore. Que montrent à cet instant un indicateur de virage à aiguille et un coordinateur de virage ?",
+      "question_en": "A light aeroplane starts to roll to the right; its heading is not yet changing. What do a needle-type turn indicator and a turn coordinator show at that moment?",
+      "options": [
+        "l’aiguille reste au centre, la maquette penche déjà à droite",
+        "l’aiguille et la maquette restent toutes deux en position neutre",
+        "l’aiguille dévie déjà à droite, la maquette reste horizontale",
+        "l’aiguille et la maquette dévient aussitôt toutes deux à droite"
+      ],
+      "options_en": [
+        "the needle stays centred, the miniature already tilts to the right",
+        "the needle and the miniature both stay in the neutral position",
+        "the needle already deflects to the right, the miniature stays level",
+        "the needle and the miniature both deflect to the right at once"
+      ],
+      "correct_answer": "l’aiguille reste au centre, la maquette penche déjà à droite",
+      "explanation": "Le cardan du coordinateur est incliné d’environ 30° : l’instrument ressent le roulis en plus du lacet, donc la maquette réagit dès la mise en virage. L’indicateur à aiguille ne ressent que le lacet et attend que le cap change. Inverser les deux instruments est l’erreur classique ; en virage stabilisé, ils donnent la même information, le taux de virage.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "The coordinator gimbal is inclined by about 30°: the instrument senses roll as well as yaw, so the miniature reacts as soon as the roll begins. The needle instrument senses yaw only and waits for the heading to change. Swapping the two instruments is the classic error; in a steady turn, they give the same information, the rate of turn.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.08",
+        "022.04.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.08, 022.04.02.01.07",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C01",
+      "concept_title": "L’indicateur de virage et le coordinateur de virage",
+      "level": 3,
+      "question": "Le rotor d’un indicateur de virage tourne trop lentement. Parti du cap 090°, un pilote vire à droite en gardant l’aiguille exactement sur le repère du taux 1 pendant 60 s. À la fin, le cap réel est :",
+      "question_en": "The rotor of a turn indicator is running too slowly. Starting from heading 090°, a pilot turns right keeping the needle exactly on the rate-1 mark for 60 s. At the end, the actual heading is:",
+      "options": [
+        "au-delà de 270°, car l’instrument surestime le taux de virage",
+        "au-delà de 270°, car l’instrument sous-indique le taux de virage",
+        "en deçà de 270°, car l’instrument sous-indique le taux de virage",
+        "en deçà de 270°, car l’instrument surestime le taux de virage"
+      ],
+      "options_en": [
+        "beyond 270°, because the instrument over-reads the rate of turn",
+        "beyond 270°, because the instrument under-reads the rate of turn",
+        "short of 270°, because the instrument under-reads the rate of turn",
+        "short of 270°, because the instrument over-reads the rate of turn"
+      ],
+      "correct_answer": "au-delà de 270°, car l’instrument sous-indique le taux de virage",
+      "explanation": "Un rotor lent produit moins de précession : le ressort retient l’aiguille trop tôt et l’instrument indique moins que la réalité. Pour amener l’aiguille sur le repère, il faut donc tourner plus vite que 3° par seconde, et 60 s suffisent à dépasser 090° + 180° = 270°. Dire que l’instrument sous-indique puis conclure que l’on s’arrête avant 270° inverse la dernière étape. La surestimation serait l’effet d’un rotor trop rapide.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "A slow rotor produces less precession: the spring stops the needle too early and the instrument shows less than reality. To bring the needle to the mark, the aeroplane must therefore turn faster than 3° per second, and 60 s is enough to go past 090° + 180° = 270°. Saying that the instrument under-reads and then concluding that the turn stops before 270° reverses the last step. Over-reading would be the effect of a rotor running too fast.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.03",
+        "022.04.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.03, 022.04.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C02",
+      "concept_title": "La bille : symétrie du vol",
+      "level": 2,
+      "question": "L’instrument en annexe est celui d’un avion en virage stabilisé. De quel virage s’agit-il, et quel palonnier faut-il pousser pour l’équilibrer ?\n\n![Annexe : instrument de virage et bille](/illustrations/quiz-pro-022-109-f1.svg)",
+      "question_en": "The instrument in the appendix belongs to an aeroplane in a steady turn. What kind of turn is it, and which rudder pedal must be pushed to balance it?\n\n![Appendix: turn instrument and ball](/illustrations/en/quiz-pro-022-109-f1.svg)",
+      "options": [
+        "un virage glissé ; le palonnier droit",
+        "un virage glissé ; le palonnier gauche",
+        "un virage dérapé ; le palonnier droit",
+        "un virage dérapé ; le palonnier gauche"
+      ],
+      "options_en": [
+        "a slipping turn; the right pedal",
+        "a slipping turn; the left pedal",
+        "a skidding turn; the right pedal",
+        "a skidding turn; the left pedal"
+      ],
+      "correct_answer": "un virage glissé ; le palonnier droit",
+      "explanation": "La maquette montre un virage à droite, et la bille est à droite, donc à l’intérieur du virage : c’est une glissade, l’inclinaison est trop forte pour ce taux. On pousse le palonnier du côté de la bille, ici à droite. Le dérapage mettrait la bille à l’extérieur, à gauche. Pousser le palonnier opposé à la bille l’éloignerait encore du centre.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "The miniature shows a right turn, and the ball is to the right, so on the inside of the turn: this is a slip, the bank is too large for this rate. Push the pedal on the side of the ball, here the right one. A skid would put the ball on the outside, to the left. Pushing the pedal opposite the ball would move it even further from the centre.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.06",
+        "022.04.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.06, 022.04.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C02",
+      "concept_title": "La bille : symétrie du vol",
+      "level": 2,
+      "question": "Que révèle l’instrument présenté en annexe sur le virage en cours ?\n\n![Annexe : instrument de virage et bille](/illustrations/quiz-pro-022-109-f2.svg)",
+      "question_en": "What does the instrument shown in the appendix reveal about the turn in progress?\n\n![Appendix: turn instrument and ball](/illustrations/en/quiz-pro-022-109-f2.svg)",
+      "options": [
+        "une glissade : l’inclinaison est trop faible pour ce taux de virage",
+        "une glissade : l’inclinaison est trop forte pour ce taux de virage",
+        "un dérapage : l’inclinaison est trop faible pour ce taux de virage",
+        "un dérapage : l’inclinaison est trop forte pour ce taux de virage"
+      ],
+      "options_en": [
+        "a slip: the bank angle is too small for this rate of turn",
+        "a slip: the bank angle is too large for this rate of turn",
+        "a skid: the bank angle is too small for this rate of turn",
+        "a skid: the bank angle is too large for this rate of turn"
+      ],
+      "correct_answer": "un dérapage : l’inclinaison est trop faible pour ce taux de virage",
+      "explanation": "Le virage est à gauche et la bille est à droite, donc à l’extérieur : la force centrifuge l’emporte sur l’effet du poids. C’est un dérapage, l’avion tourne plus vite que son inclinaison ne le demande. Une glissade, due à une inclinaison trop forte, aurait mis la bille à gauche, côté intérieur. Juger d’après la seule position de la bille, sans lire le sens du virage, conduit à se tromper de cas.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "The turn is to the left and the ball is to the right, so on the outside: centrifugal force prevails over the effect of weight. This is a skid, the aeroplane is turning faster than its bank calls for. A slip, caused by too much bank, would have put the ball to the left, on the inside. Judging from the position of the ball alone, without reading the direction of the turn, leads to the wrong case.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C02",
+      "concept_title": "La bille : symétrie du vol",
+      "level": 3,
+      "question": "Un bimoteur vole à cap constant, avec la même poussée sur ses deux moteurs. Son instrument de virage est présenté en annexe. Comment ce cap est-il tenu ?\n\n![Annexe : instrument de virage et bille](/illustrations/quiz-pro-022-109-f3.svg)",
+      "question_en": "A twin-engine aeroplane is flying at constant heading, with equal thrust on both engines. Its turn instrument is shown in the appendix. How is this heading being held?\n\n![Appendix: turn instrument and ball](/illustrations/en/quiz-pro-022-109-f3.svg)",
+      "options": [
+        "aile droite basse, avec du palonnier droit",
+        "aile gauche basse, avec du palonnier gauche",
+        "aile gauche basse, avec du palonnier droit",
+        "aile droite basse, avec du palonnier gauche"
+      ],
+      "options_en": [
+        "right wing low, with right rudder",
+        "left wing low, with left rudder",
+        "left wing low, with right rudder",
+        "right wing low, with left rudder"
+      ],
+      "correct_answer": "aile gauche basse, avec du palonnier droit",
+      "explanation": "Sans virage, il n’y a pas de force centrifuge : la bille roule simplement vers le point le plus bas, donc du côté de l’aile basse, ici la gauche. Cette inclinaison ferait tourner l’avion à gauche ; le cap reste constant parce que du palonnier droit s’y oppose. Du palonnier gauche accélérerait au contraire le virage à gauche. Placer l’aile basse à droite revient à croire que la bille monte.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "Without a turn there is no centrifugal force: the ball simply rolls to the lowest point, so towards the low wing, here the left one. This bank would make the aeroplane turn left; the heading stays constant because right rudder opposes it. Left rudder would instead speed up the left turn. Placing the low wing on the right amounts to believing that the ball climbs.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.05",
+        "022.04.02.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.05, 022.04.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C03",
+      "concept_title": "Inclinaison, taux de virage et vitesse propre",
+      "level": 3,
+      "question": "Deux avions virent au taux 1, en palier et en virage équilibré : A à une vitesse propre (TAS) de 120 kt, B à 240 kt. Comparé à A, l’avion B a :",
+      "question_en": "Two aeroplanes are turning at rate 1, level and balanced: A at a TAS of 120 kt, B at 240 kt. Compared with A, aeroplane B has:",
+      "options": [
+        "la même inclinaison et le même rayon de virage",
+        "une inclinaison plus forte et un rayon de virage double",
+        "la même inclinaison et un rayon de virage double",
+        "une inclinaison plus forte et le même rayon de virage"
+      ],
+      "options_en": [
+        "the same bank angle and the same radius of turn",
+        "a larger bank angle and twice the radius of turn",
+        "the same bank angle and twice the radius of turn",
+        "a larger bank angle and the same radius of turn"
+      ],
+      "correct_answer": "une inclinaison plus forte et un rayon de virage double",
+      "explanation": "Les deux avions font 360° en 2 min. Dans le même temps, B parcourt deux fois plus de chemin : son cercle est deux fois plus long, donc son rayon est double. Pour courber une trajectoire plus rapide au même taux, il faut aussi plus de force vers l’intérieur, donc plus d’inclinaison. Croire que le taux 1 correspond à une inclinaison fixe est l’erreur la plus courante.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "Both aeroplanes complete 360° in 2 min. In the same time, B covers twice the distance: its circle is twice as long, so its radius is doubled. Bending a faster flight path at the same rate also takes more inward force, hence more bank. Believing that rate 1 corresponds to a fixed bank angle is the most common error.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C03",
+      "concept_title": "Inclinaison, taux de virage et vitesse propre",
+      "level": 2,
+      "question": "En croisière à une vitesse propre (TAS) de 450 kt, un avion de transport vire sous pilote automatique, dont l’inclinaison est limitée à 25°. Son taux de virage est :",
+      "question_en": "Cruising at a TAS of 450 kt, a transport aeroplane turns under autopilot, whose bank angle is limited to 25°. Its rate of turn is:",
+      "options": [
+        "inférieur au taux 1, car à cette inclinaison la masse ralentit le virage",
+        "inférieur au taux 1, car l’inclinaison nécessaire dépasse la limite",
+        "supérieur au taux 1, car le taux augmente avec la vitesse propre",
+        "égal au taux 1, car le pilote automatique ajuste la vitesse du virage"
+      ],
+      "options_en": [
+        "below rate 1, because at this bank angle the mass slows the turn",
+        "below rate 1, because the bank angle needed exceeds the limit",
+        "above rate 1, because the rate increases with true airspeed",
+        "equal to rate 1, because the autopilot adjusts the speed of the turn"
+      ],
+      "correct_answer": "inférieur au taux 1, car l’inclinaison nécessaire dépasse la limite",
+      "explanation": "À inclinaison donnée, plus la vitesse propre est grande, plus le taux est faible. Tenir le taux 1 à 450 kt demanderait environ 51° d’inclinaison ; limité à 25°, l’avion tourne donc nettement moins vite. La masse n’intervient pas : seules comptent l’inclinaison et la vitesse propre. Penser que le taux augmente avec la vitesse confond taux et rayon, car c’est le rayon qui grandit.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "For a given bank angle, the higher the true airspeed, the lower the rate. Holding rate 1 at 450 kt would take about 51° of bank; limited to 25°, the aeroplane therefore turns much more slowly. Mass plays no part: only bank angle and true airspeed count. Thinking that the rate increases with speed confuses rate with radius, for it is the radius that grows.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C04",
+      "concept_title": "Le compas gyromagnétique : comment il fonctionne",
+      "level": 1,
+      "question": "Dans un compas gyromagnétique asservi (SLAVE), quel signal reçoit l’amplificateur de précession, et à quoi sert ce signal une fois amplifié ?",
+      "question_en": "In a remote-reading compass in SLAVE mode, which signal does the precession amplifier receive, and what is the amplified signal used for?",
+      "options": [
+        "l’écart entre gyroscope et vanne de flux ; à orienter la vanne de flux",
+        "l’écart entre gyroscope et vanne de flux ; à précessionner le gyroscope",
+        "le cap brut de la vanne de flux ; à entraîner directement la rose",
+        "le cap brut de la vanne de flux ; à maintenir la vitesse du rotor"
+      ],
+      "options_en": [
+        "the difference between gyro and flux valve; to turn the flux valve",
+        "the difference between gyro and flux valve; to precess the gyro",
+        "the raw heading of the flux valve; to drive the compass card directly",
+        "the raw heading of the flux valve; to maintain the rotor speed"
+      ],
+      "correct_answer": "l’écart entre gyroscope et vanne de flux ; à précessionner le gyroscope",
+      "explanation": "Un transmetteur compare le cap du gyroscope à celui de la vanne de flux. Leur écart, amplifié, alimente un moteur-couple qui fait précessionner lentement le gyroscope vers le cap magnétique. La vanne de flux, elle, est fixée en azimut à la cellule et n’est jamais orientée. Si elle entraînait directement la rose, on perdrait la stabilité que le gyroscope apporte.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "A transducer compares the gyro heading with the flux-valve heading. Their difference, once amplified, feeds a torque motor that slowly precesses the gyroscope towards the magnetic heading. The flux valve itself is fixed in azimuth to the airframe and is never turned. If it drove the card directly, the stability provided by the gyroscope would be lost.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.05.01.02",
+        "022.04.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.02, 022.04.05.01.01",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C04",
+      "concept_title": "Le compas gyromagnétique : comment il fonctionne",
+      "level": 2,
+      "question": "La vanne de flux d’un compas gyromagnétique tombe en panne en croisière. Le pilote place le sélecteur de SLAVE sur DG. Quel est l’effet de cette action ?",
+      "question_en": "The flux valve of a remote-reading compass fails in the cruise. The pilot moves the switch from SLAVE to DG. What is the effect of this action?",
+      "options": [
+        "la rose oscille, mais sans dériver : il faut en lire la moyenne",
+        "la rose reste juste et sans dérive : aucun recalage n’est nécessaire",
+        "la rose se fige au dernier cap : il faut utiliser le compas de secours",
+        "la rose reste stable, mais dérive peu à peu : il faut la recaler"
+      ],
+      "options_en": [
+        "the card swings but does not drift: its average must be read",
+        "the card stays correct and free of drift: no resetting is needed",
+        "the card freezes on the last heading: the standby compass must be used",
+        "the card stays steady but slowly drifts: it must be reset"
+      ],
+      "correct_answer": "la rose reste stable, mais dérive peu à peu : il faut la recaler",
+      "explanation": "Sur DG, la liaison avec la vanne de flux est coupée : le gyroscope continue de tenir la rose, qui suit bien les virages. Mais plus rien ne corrige sa dérive, due à la rotation de la Terre et aux défauts mécaniques : on le recale régulièrement sur le compas de secours. Une rose figée serait le signe d’une panne du gyroscope ou de l’indicateur. L’oscillation est le défaut d’un compas magnétique, pas d’un gyroscope.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "On DG, the link with the flux valve is cut: the gyroscope still holds the card, which follows turns correctly. But nothing corrects its drift any more, caused by the Earth’s rotation and mechanical defects: it is reset regularly from the standby compass. A frozen card would point to a failure of the gyroscope or display. Swinging is the defect of a magnetic compass, not of a gyroscope.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.05.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C04",
+      "concept_title": "Le compas gyromagnétique : comment il fonctionne",
+      "level": 3,
+      "question": "Juste après la mise sous tension, un compas gyromagnétique en bon état indique 132° ; l’avion est à l’arrêt au cap magnétique 095°. Le sélecteur est sur SLAVE et l’indicateur de synchronisation (annunciator) reste collé d’un côté. Que faut-il faire avant de rouler ?",
+      "question_en": "Just after power-up, a serviceable remote-reading compass reads 132°; the aeroplane is stationary on magnetic heading 095°. The switch is on SLAVE and the annunciator stays stuck on one side. What should be done before taxiing?",
+      "options": [
+        "agir sur le bouton de synchronisation, car l’asservissement seul serait trop lent",
+        "attendre quelques secondes, car l’asservissement seul supprime vite un tel écart",
+        "agir sur le bouton de synchronisation, puis choisir DG pour garder le cap magnétique",
+        "choisir DG, puis attendre que le gyroscope rejoigne le cap de la vanne de flux"
+      ],
+      "options_en": [
+        "use the synchronising knob, because slaving alone would be too slow",
+        "wait a few seconds, because slaving alone quickly removes such a difference",
+        "use the synchronising knob, then select DG to keep the magnetic heading",
+        "select DG, then wait for the gyroscope to join the flux-valve heading"
+      ],
+      "correct_answer": "agir sur le bouton de synchronisation, car l’asservissement seul serait trop lent",
+      "explanation": "L’écart est de 132 − 95 = 37°. L’asservissement ne corrige que quelques degrés par minute : il lui faudrait de longues minutes. Le bouton de synchronisation recale la rose tout de suite, puis l’indicateur revient au centre et le système reste sur SLAVE. Choisir DG couperait la vanne de flux : le gyroscope ne serait plus corrigé et dériverait.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "The difference is 132 − 95 = 37°. Slaving corrects only a few degrees per minute: it would take many minutes. The synchronising knob realigns the card at once, then the annunciator returns to the centre and the system stays on SLAVE. Selecting DG would cut off the flux valve: the gyroscope would no longer be corrected and would drift.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.05.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C05",
+      "concept_title": "Compas gyromagnétique ou compas de secours ?",
+      "level": 1,
+      "question": "On compare un compas gyromagnétique à un compas à lecture directe. Quelles affirmations sur le compas gyromagnétique sont exactes ?\n1. Il a besoin d’une alimentation électrique.\n2. Il est plus lourd et plus encombrant.\n3. Il subit une plus forte déviation due à l’avion.\n4. Il ne peut alimenter qu’un indicateur.\nRéponses possibles :",
+      "question_en": "A remote-reading compass is compared with a direct-reading compass. Which statements about the remote-reading compass are correct?\n1. It needs an electrical power supply.\n2. It is heavier and bulkier.\n3. It suffers a larger deviation due to the aeroplane.\n4. It can feed one indicator only.\nPossible answers:",
+      "options": [
+        "1 et 2",
+        "3 et 4",
+        "1 et 3",
+        "2 et 4"
+      ],
+      "options_en": [
+        "1 and 2",
+        "3 and 4",
+        "1 and 3",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 2",
+      "explanation": "L’électricité, la masse et le volume sont le prix à payer pour ce système. En échange, son détecteur est éloigné des masses métalliques et des courants, donc la déviation est plus faible. Son signal électrique sert à plusieurs utilisateurs à la fois : rose de cap, RMI, pilote automatique. C’est le compas à lecture directe qui n’a qu’un lecteur et qui subit la déviation du poste de pilotage.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "Electricity, weight and volume are the price to pay for this system. In return, its detector is away from metal masses and currents, so deviation is smaller. Its electrical signal serves several users at once: compass card, RMI, autopilot. It is the direct-reading compass that has a single reader and suffers the deviation of the cockpit.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.05.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C05",
+      "concept_title": "Compas gyromagnétique ou compas de secours ?",
+      "level": 2,
+      "question": "Pourquoi un compas gyromagnétique associe-t-il un gyroscope et une vanne de flux ?",
+      "question_en": "Why does a remote-reading compass combine a gyroscope with a flux valve?",
+      "options": [
+        "le gyroscope donne le nord vrai, la vanne de flux donne le nord magnétique",
+        "le gyroscope est juste à long terme, la vanne de flux est stable à court terme",
+        "le gyroscope est stable à court terme, la vanne de flux est juste à long terme",
+        "le gyroscope mesure la déviation, la vanne de flux mesure la déclinaison"
+      ],
+      "options_en": [
+        "the gyroscope gives true north, the flux valve gives magnetic north",
+        "the gyroscope is correct in the long term, the flux valve is stable in the short term",
+        "the gyroscope is stable in the short term, the flux valve is correct in the long term",
+        "the gyroscope measures deviation, the flux valve measures variation"
+      ],
+      "correct_answer": "le gyroscope est stable à court terme, la vanne de flux est juste à long terme",
+      "explanation": "En virage ou en turbulence, la vanne de flux est perturbée pendant quelques instants, mais le gyroscope ne bouge pas. À l’inverse, le gyroscope dérive en une heure de plusieurs degrés, alors que le champ magnétique garde sa direction. Une correction lente combine les deux qualités. Un gyroscope directionnel ne connaît aucun nord par lui-même, et aucun des deux ne mesure la déclinaison.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "In a turn or in turbulence, the flux valve is disturbed for a few moments, but the gyroscope does not move. Conversely, the gyroscope drifts by several degrees in an hour, while the magnetic field keeps its direction. A slow correction combines both qualities. A directional gyro knows no north by itself, and neither of the two measures variation.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.05.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.05.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C06",
+      "concept_title": "L’AHRS : assiette et cap sans pièce mobile",
+      "level": 1,
+      "question": "Quels capteurs réunit un AHRS (attitude and heading reference system) à composants statiques ?",
+      "question_en": "Which sensors does a solid-state AHRS (attitude and heading reference system) bring together?",
+      "options": [
+        "des accéléromètres, des gyromètres et des sondes de pression",
+        "des gyroscopes à cardans, des gyromètres et des magnétomètres",
+        "des gyroscopes à cardans, des gyromètres et des sondes de pression",
+        "des accéléromètres, des gyromètres et des magnétomètres"
+      ],
+      "options_en": [
+        "accelerometers, rate sensors and pressure probes",
+        "gimballed gyroscopes, rate sensors and magnetometers",
+        "gimballed gyroscopes, rate sensors and pressure probes",
+        "accelerometers, rate sensors and magnetometers"
+      ],
+      "correct_answer": "des accéléromètres, des gyromètres et des magnétomètres",
+      "explanation": "L’AHRS remplace les gyroscopes à toupie par des capteurs sans pièce mobile : gyromètres pour les rotations, accéléromètres pour trouver la verticale, magnétomètres pour le cap. Un gyroscope à cardans est justement ce qu’il supprime. Les pressions sont l’affaire de la centrale aérodynamique (ADC), qui fournit la vitesse et l’altitude.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "The AHRS replaces spinning gyroscopes with sensors that have no moving parts: rate sensors for rotations, accelerometers to find the vertical, magnetometers for heading. A gimballed gyroscope is precisely what it removes. Pressures are the business of the air data computer (ADC), which supplies speed and altitude.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_109_C06",
+      "concept_title": "L’AHRS : assiette et cap sans pièce mobile",
+      "level": 2,
+      "question": "Sur un avion à écrans, le magnétomètre de l’AHRS tombe en panne ; ses autres capteurs fonctionnent. Que deviennent les indications de l’écran de vol principal ?",
+      "question_en": "In an aeroplane with electronic displays, the magnetometer of the AHRS fails; its other sensors work. What happens to the indications on the primary flight display?",
+      "options": [
+        "l’assiette et le cap gardent tous deux leur référence",
+        "l’assiette et le cap perdent tous deux leur référence",
+        "l’assiette reste valable, le cap perd sa référence magnétique",
+        "l’assiette n’est plus valable, le cap garde sa référence magnétique"
+      ],
+      "options_en": [
+        "attitude and heading both keep their reference",
+        "attitude and heading both lose their reference",
+        "attitude remains valid, heading loses its magnetic reference",
+        "attitude is no longer valid, heading keeps its magnetic reference"
+      ],
+      "correct_answer": "l’assiette reste valable, le cap perd sa référence magnétique",
+      "explanation": "L’assiette vient des gyromètres, recalés sur la verticale par les accéléromètres : la panne du magnétomètre ne la touche pas. Le cap, lui, a besoin de la direction du champ magnétique terrestre ; sans elle, il n’est plus corrigé. On revient au compas de secours pour le cap. Perdre les deux indications à la fois serait le signe d’une panne de l’AHRS entier.\n\n![Schéma en boucle : vanne de flux, comparateur, amplificateur, gyroscope et rose de cap](/illustrations/pro-022-109.svg)",
+      "explanation_en": "Attitude comes from the rate sensors, corrected to the vertical by the accelerometers: the magnetometer failure does not affect it. Heading, however, needs the direction of the Earth’s magnetic field; without it, heading is no longer corrected. The crew goes back to the standby compass for heading. Losing both indications at once would point to a failure of the whole AHRS.\n\n![Loop diagram: flux valve, comparator, amplifier, gyroscope and compass card](/illustrations/en/pro-022-109.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:04"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.04.06.01.02",
+        "022.04.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.04.06.01.02, 022.04.06.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-109-f1.svg",
+      "alt": "Annexe : instrument de virage et bille",
+      "alt_en": "Appendix: turn instrument and ball",
+      "kind": "turn",
+      "params": {
+        "rate": 1,
+        "ball": 0.8
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-109-f2.svg",
+      "alt": "Annexe : instrument de virage et bille",
+      "alt_en": "Appendix: turn instrument and ball",
+      "kind": "turn",
+      "params": {
+        "rate": -1,
+        "ball": 0.8
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-109-f3.svg",
+      "alt": "Annexe : instrument de virage et bille",
+      "alt_en": "Appendix: turn instrument and ball",
+      "kind": "turn",
+      "params": {
+        "rate": 0,
+        "ball": -0.8
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-109-f4.svg",
+      "alt": "Trois instruments de virage : virage équilibré, glissade, dérapage",
+      "alt_en": "Three turn instruments: balanced turn, slip, skid",
+      "kind": "panel",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "kind": "turn",
+            "params": {
+              "rate": -1,
+              "ball": 0
+            },
+            "caption": "À gauche, équilibré",
+            "caption_en": "Left, balanced"
+          },
+          {
+            "kind": "turn",
+            "params": {
+              "rate": -1,
+              "ball": -0.8
+            },
+            "caption": "À gauche, glissade",
+            "caption_en": "Left, slip"
+          },
+          {
+            "kind": "turn",
+            "params": {
+              "rate": 1,
+              "ball": -0.8
+            },
+            "caption": "À droite, dérapage",
+            "caption_en": "Right, skid"
+          }
+        ]
+      }
+    }
+  ]
+}

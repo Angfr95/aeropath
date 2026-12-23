@@ -1,0 +1,1061 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_116",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "PBN : trajectoires, erreurs et surveillance",
+    "chapter_title_en": "PBN: flight paths, errors and monitoring",
+    "learning_objective": "Reconnaître les virages et trajectoires PBN, calculer l’erreur totale du système et réagir à une perte de capacité.",
+    "learning_objective_en": "Recognise PBN turns and flight paths, calculate the total system error and respond to a loss of capability.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 30,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Doc 8168, volume I : procédures de vol (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      },
+      {
+        "title": "AESA — Air Operations, Part-SPA : opérations avec agrément particulier",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-116.svg",
+      "alt": "Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.",
+      "alt_en": "Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.",
+      "title": "Les trois erreurs de navigation",
+      "title_en": "The three navigation errors",
+      "subtitle": "De la route voulue à la position réelle",
+      "subtitle_en": "From the desired path to the true position"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "title": "Virages et routes décalées",
+      "title_en": "Turns and offset routes",
+      "content": "![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)\n\nDeux avions qui virent au même point peuvent suivre deux traces différentes. Près du relief ou d’un autre trafic, cet écart compte : la procédure précise donc le type de virage.\n\n- **Point par le travers** (fly-by) : l’avion **anticipe** et commence le virage avant le point, pour rejoindre le tronçon suivant par la tangente. Il ne passe pas à la verticale.\n- **Point à survoler** (fly-over) : l’avion passe d’abord à la verticale du point, puis vire et rejoint la suite. Il déborde donc vers l’extérieur.\n- **Tronçon RF** (radius to fix, arc jusqu’à un repère) : arc de **rayon constant** autour d’un centre publié. Il commence à un point de route et finit à un autre.\n- **FRT** (fixed radius transition, transition à rayon fixe) : virage de rayon publié entre deux tronçons d’une **route en croisière**. Le calculateur place lui-même le centre de l’arc.\n\nUn virage par le travers dépend de la vitesse et du vent : sa trace change d’un avion à l’autre. RF et FRT donnent une trace **répétable**.\n\n### Combien anticiper ?\nLa distance avant le point vaut : rayon × tan (moitié du changement de route). Avec un rayon de 4 NM et un virage de 60°, 4 × tan 30° = 2,3 NM.\n\n### Pourquoi respecter la vitesse sur un RF\nLe rayon est imposé : plus la vitesse sol augmente, plus l’inclinaison nécessaire est forte. De 200 kt à 240 kt, la tangente de l’inclinaison est multipliée par 1,44. Si l’avion atteint sa limite d’inclinaison, il ne tient plus l’arc et **sort vers l’extérieur** du virage. On suit donc le directeur de vol, et on respecte la vitesse maximale publiée, surtout avec du vent arrière.\n\n### La route décalée\nUne **route décalée** (offset) est **parallèle** à la route active, à gauche ou à droite, à une distance choisie en NM. L’avion garde la même route au sol, et revient sur la route d’origine à la fin.\n\n**À retenir**\n\n- Par le travers : virage avant le point. À survoler : virage après.\n- RF : arc publié entre deux points. FRT : rayon fixe, en croisière.\n- Trop vite sur un RF : l’avion sort vers l’extérieur.",
+      "content_en": "![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)\n\nTwo aircraft turning at the same waypoint may follow two different tracks. Close to terrain or other traffic, this difference matters: the procedure therefore specifies the type of turn.\n\n- **Fly-by waypoint**: the aircraft **anticipates** and starts the turn before the waypoint, to join the next segment at a tangent. It does not pass overhead.\n- **Fly-over waypoint**: the aircraft first passes overhead the waypoint, then turns and joins the next segment. It therefore swings wide.\n- **RF leg** (radius to fix): an arc of **constant radius** around a published centre. It starts at one waypoint and ends at another.\n- **FRT** (fixed radius transition): a turn of published radius between two segments of an **en-route airway**. The computer itself places the centre of the arc.\n\nA fly-by turn depends on speed and wind: its track changes from one aircraft to another. RF and FRT give a **repeatable** track.\n\n### How much to anticipate?\nThe distance before the waypoint is: radius × tan (half the track change). With a radius of 4 NM and a turn of 60°, 4 × tan 30° = 2.3 NM.\n\n### Why respect the speed on an RF\nThe radius is imposed: the higher the ground speed, the greater the bank angle needed. From 200 kt to 240 kt, the tangent of the bank angle is multiplied by 1.44. If the aircraft reaches its bank limit, it can no longer hold the arc and **drifts to the outside** of the turn. The flight director is therefore followed, and the published maximum speed is respected, especially with a tailwind.\n\n### The offset route\nAn **offset flight path** is **parallel** to the active route, left or right, at a chosen distance in NM. The aircraft keeps the same track, and returns to the original route at the end.\n\n**Key points**\n\n- Fly-by: turn before the waypoint. Fly-over: turn after it.\n- RF: published arc between two waypoints. FRT: fixed radius, en route.\n- Too fast on an RF: the aircraft drifts to the outside.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.03.03.01",
+        "062.07.03.03.02",
+        "062.07.03.03.03",
+        "062.07.03.03.04",
+        "062.07.03.03.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.01, 062.07.03.03.02, 062.07.03.03.03, 062.07.03.03.04, 062.07.03.03.07"
+    },
+    {
+      "concept_id": "ATPL_062_116_C02",
+      "title": "De la carte à la base de données",
+      "title_en": "From the chart to the database",
+      "content": "Une carte de départ se lit avec des yeux ; un calculateur, lui, a besoin de codes. Quelqu’un doit donc traduire la procédure publiée.\n\n### La norme ARINC 424\nLes États publient les SID, les STAR et les approches dans leurs documents officiels. La norme **ARINC 424** fixe la façon de les **coder** dans la base de données de navigation. Elle utilise des **codes parcours-extrémité** (path terminators), de deux lettres :\n\n- la première lettre décrit le **parcours** : C (course, route à suivre), D (direct), T (track, route entre deux points), V (heading, cap), R (rayon constant) ;\n- la seconde dit **comment le tronçon se termine** : F (fix, repère), A (altitude), I (interception), M (manuel).\n\n### Exemples\n**TF** : route entre deux repères, finie au second. **CF** : route donnée jusqu’à un repère. **VI** : cap tenu jusqu’à l’interception du tronçon suivant. **RF** : arc jusqu’à un repère.\n\nLe code dit donc quand le calculateur passe au tronçon suivant. Une fin en altitude dépend des performances : un avion qui monte bien l’atteint plus près de la piste qu’un avion lourd.\n\n### Une base à jour\nLes données changent selon le cycle **AIRAC** (aeronautical information regulation and control), de **28 jours**. Sauf disposition contraire de la documentation d’exploitation ou des moyens acceptables de conformité, la base doit être **valide pour le cycle en cours**. L’équipage le vérifie avant le vol, sur la page d’état du système.\n\n**À retenir**\n\n- ARINC 424 : codage des procédures publiées pour la base.\n- Deux lettres : le parcours, puis la façon dont il se termine.\n- Base valide pour le cycle AIRAC en cours.",
+      "content_en": "A departure chart is read with the eyes; a computer needs codes. Someone therefore has to translate the published procedure.\n\n### The ARINC 424 standard\nStates publish SIDs, STARs and approaches in their official documents. The **ARINC 424** standard sets the way in which they are **coded** in the navigation database. It uses two-letter **path terminators**:\n\n- the first letter describes the **path**: C (course), D (direct), T (track between two points), V (heading), R (constant radius);\n- the second says **how the leg ends**: F (fix), A (altitude), I (interception), M (manual).\n\n### Examples\n**TF**: track between two fixes, ending at the second. **CF**: a given course to a fix. **VI**: heading held until the next leg is intercepted. **RF**: arc to a fix.\n\nThe code therefore says when the computer moves to the next leg. An ending at an altitude depends on performance: an aircraft that climbs well reaches it closer to the runway than a heavy aircraft.\n\n### An up-to-date database\nThe data change with the **AIRAC** cycle (aeronautical information regulation and control), of **28 days**. Unless otherwise specified in the operations documentation or in the acceptable means of compliance, the database must be **valid for the current cycle**. The crew check this before the flight, on the status page of the system.\n\n**Key points**\n\n- ARINC 424: coding of published procedures for the database.\n- Two letters: the path, then the way it ends.\n- Database valid for the current AIRAC cycle.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.03.03.05",
+        "062.07.03.03.06",
+        "062.07.04.04.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.05, 062.07.03.03.06, 062.07.04.04.01"
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "title": "Trois erreurs, une erreur totale",
+      "title_en": "Three errors, one total error",
+      "content": "L’indicateur d’écart est centré. L’avion est-il pour autant sur la route de la carte ? Pas sûr : trois erreurs peuvent s’ajouter, et l’indicateur n’en montre qu’une.\n\n- **PDE** (path definition error, erreur de définition de trajectoire) : écart entre la trajectoire **définie dans le système** et la trajectoire **voulue**. Exemple : un point mal codé.\n- **FTE** (flight technical error, erreur technique de vol) : écart entre la position **estimée** et la trajectoire définie. C’est l’erreur de suivi, due au pilote automatique ou au pilote. L’indicateur d’écart la montre.\n- **NSE** (navigation system error, erreur du système de navigation) : écart entre la position **réelle** et la position **estimée**. Elle décrit la précision du système de navigation.\n\n### L’erreur totale\nLa **TSE** (total system error) est la **somme géométrique** des trois :\n\nTSE = √(PDE² + FTE² + NSE²)\n\nÀ un instant donné, les écarts s’ajoutent ou se compensent selon leur côté : sur le schéma, ils sont tous du même côté. La formule combine leurs valeurs **statistiques**, qui atteignent rarement leur maximum ensemble.\n\nC’est elle qui détermine la **précision de navigation** : le nombre X d’une spécification limite la TSE, pas une seule des trois erreurs.\n\n### Exemple\nPDE 0,2 NM, FTE 0,3 NM, NSE 0,6 NM : la somme des carrés vaut 0,04 + 0,09 + 0,36 = 0,49 et la TSE est de 0,7 NM. La plus grande erreur domine : réduire la FTE de 0,3 à 0 ne ramène la TSE qu’à 0,63 NM.\n\n### Pièges\nAdditionner simplement donnerait 1,1 NM : ces erreurs sont indépendantes et ne se produisent pas toutes au maximum dans le même sens. Et un indicateur centré veut dire « FTE nulle », rien de plus.\n\n**À retenir**\n\n- PDE : la trajectoire. FTE : le suivi. NSE : la position.\n- TSE : racine de la somme des carrés.\n- La précision de navigation dépend de la TSE.",
+      "content_en": "The deviation indicator is centred. Is the aircraft therefore on the route of the chart? Not necessarily: three errors may add up, and the indicator shows only one of them.\n\n- **PDE** (path definition error): difference between the path **defined in the system** and the **desired** path. Example: a wrongly coded waypoint.\n- **FTE** (flight technical error): difference between the **estimated** position and the defined path. It is the error in following the path, due to the autopilot or the pilot. The deviation indicator shows it.\n- **NSE** (navigation system error): difference between the **true** position and the **estimated** position. It describes the accuracy of the navigation system.\n\n### The total error\nThe **TSE** (total system error) is the **geometric sum** of the three:\n\nTSE = √(PDE² + FTE² + NSE²)\n\nAt a given instant, the deviations add up or cancel out depending on their side: on the diagram, they are all on the same side. The formula combines their **statistical** values, which rarely reach their maximum together.\n\nIt is what determines the **navigation accuracy**: the number X of a specification limits the TSE, not just one of the three errors.\n\n### Example\nPDE 0.2 NM, FTE 0.3 NM, NSE 0.6 NM: the sum of the squares is 0.04 + 0.09 + 0.36 = 0.49 and the TSE is 0.7 NM. The largest error dominates: reducing the FTE from 0.3 to 0 only brings the TSE down to 0.63 NM.\n\n### Traps\nSimply adding would give 1.1 NM: these errors are independent and do not all reach their maximum in the same direction. And a centred indicator means “zero FTE”, nothing more.\n\n**Key points**\n\n- PDE: the path. FTE: the tracking. NSE: the position.\n- TSE: square root of the sum of the squares.\n- Navigation accuracy depends on the TSE.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.04.01.01",
+        "062.07.04.01.02",
+        "062.07.04.01.03",
+        "062.07.04.01.04",
+        "062.07.04.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.01, 062.07.04.01.02, 062.07.04.01.03, 062.07.04.01.04, 062.07.04.01.05"
+    },
+    {
+      "concept_id": "ATPL_062_116_C04",
+      "title": "Qui surveille quoi ?",
+      "title_en": "Who monitors what?",
+      "content": "La surveillance à bord ne traite pas les trois erreurs de la même façon. L’équipage garde un rôle dans deux d’entre elles.\n\n| Erreur | Comment elle est surveillée |\n|---|---|\n| **FTE** | par les systèmes de bord **ou** par des procédures d’équipage |\n| **NSE** | par l’**équipement de bord** : c’est une exigence de la RNP |\n| **PDE** | par un contrôle de **vraisemblance** des données de navigation |\n\n### L’erreur de position estimée\nLe système ne connaît pas sa position réelle, donc pas son erreur exacte. Il calcule une **EPE** (estimated position error, erreur de position estimée), affichée parfois sous le nom ANP (actual navigation performance). Il la **compare à la valeur exigée** par la spécification.\n\nLe calcul dépend du capteur utilisé :\n\n- **GNSS** : géométrie et qualité des satellites reçus, contrôle d’intégrité ;\n- **DME/DME** : angle entre les deux stations, le meilleur étant proche de 90°, et distances ;\n- **inertie seule** : temps écoulé depuis le dernier recalage, car la dérive grandit ;\n- plusieurs capteurs : cohérence entre leurs positions.\n\n### Le contrôle de vraisemblance\nAvant d’utiliser une procédure, on compare la carte à ce que montre le système : ordre des points, routes, distances, contraintes. Un écart de 1° ou de quelques dixièmes de mille vient des arrondis. Un écart de 10° ne s’explique pas ainsi.\n\nUn point mal placé fausse **deux tronçons** : celui qui y arrive et celui qui en part. C’est le moyen de le trouver.\n\n**À retenir**\n\n- FTE : systèmes ou équipage. NSE : équipement. PDE : contrôle des données.\n- L’EPE est une estimation, comparée à la valeur exigée.\n- Un point faux se voit sur deux tronçons voisins.",
+      "content_en": "On-board monitoring does not treat the three errors in the same way. The crew keep a role in two of them.\n\n| Error | How it is monitored |\n|---|---|\n| **FTE** | by on-board systems **or** by crew procedures |\n| **NSE** | by the **on-board equipment**: this is an RNP requirement |\n| **PDE** | by a **reasonableness** check of the navigation data |\n\n### The estimated position error\nThe system does not know its true position, so it does not know its exact error. It calculates an **EPE** (estimated position error), sometimes displayed as ANP (actual navigation performance). It **compares it with the value required** by the specification.\n\nThe calculation depends on the sensor used:\n\n- **GNSS**: geometry and quality of the satellites received, integrity check;\n- **DME/DME**: angle between the two stations, the best being close to 90°, and distances;\n- **inertial only**: time since the last update, because the drift grows;\n- several sensors: consistency between their positions.\n\n### The reasonableness check\nBefore using a procedure, the chart is compared with what the system shows: sequence of waypoints, tracks, distances, constraints. A difference of 1° or of a few tenths of a mile comes from rounding. A difference of 10° cannot be explained that way.\n\nA misplaced waypoint corrupts **two legs**: the one that arrives there and the one that leaves it. This is the way to find it.\n\n**Key points**\n\n- FTE: systems or crew. NSE: equipment. PDE: data check.\n- The EPE is an estimate, compared with the required value.\n- A wrong waypoint shows up on two adjacent legs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.04.02.01",
+        "062.07.04.02.02",
+        "062.07.04.02.03",
+        "062.07.04.02.04",
+        "062.07.04.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.01, 062.07.04.02.02, 062.07.04.02.03, 062.07.04.02.04, 062.07.04.02.06"
+    },
+    {
+      "concept_id": "ATPL_062_116_C05",
+      "title": "Quand la capacité PBN est perdue",
+      "title_en": "When the PBN capability is lost",
+      "content": "Un message ambre s’affiche dans une arrivée RNP 1. L’avion vole toujours et l’écart est nul, mais plus rien ne garantit la position.\n\n### Comment on l’apprend\nLe système le signale quand son erreur estimée dépasse la valeur exigée, ou quand un capteur tombe en panne. Selon l’avion, on lit « UNABLE RNP » (RNP impossible), « NAV ACCUR DOWNGRAD » (précision dégradée) ou un drapeau d’intégrité sur l’indicateur.\n\n### Que faire\nOn applique les **procédures anormales et de secours** prévues :\n\n1. suivre la liste de vérification de l’avion ;\n2. passer à un **autre moyen de navigation** : VOR, DME, ILS, guidage radar ;\n3. **informer le contrôle** que la capacité est perdue, avec la suite proposée.\n\nLe contrôle doit le savoir, car l’espacement avec les autres avions repose sur cette capacité.\n\n### En approche RNP\nLa marge est plus faible près du sol. Si la surveillance et l’alerte sont perdues, ou si l’écart dépasse les tolérances, on **interrompt l’approche**, sauf si les références visuelles nécessaires pour continuer sont acquises. La suite dépend aussi de l’avion : certains systèmes à plusieurs capteurs ont une performance démontrée sans GNSS.\n\n### Exemple\nUne arrivée exige 1 NM. L’erreur estimée passe de 0,3 à 1,6 NM : la capacité est perdue, même avec un écart latéral de 0,0 NM. Cet écart est mesuré par rapport à une position devenue douteuse.\n\n**À retenir**\n\n- Signal typique : « UNABLE RNP ».\n- Procédure de secours, autre moyen de navigation, information du contrôle.\n- En approche sans références visuelles : on interrompt.",
+      "content_en": "An amber message appears during an RNP 1 arrival. The aircraft is still flying and the deviation is zero, but nothing guarantees the position any more.\n\n### How the crew find out\nThe system signals it when its estimated error exceeds the required value, or when a sensor fails. Depending on the aircraft, the message reads “UNABLE RNP”, “NAV ACCUR DOWNGRAD” (degraded accuracy), or an integrity flag appears on the indicator.\n\n### What to do\nThe planned **abnormal and contingency procedures** are applied:\n\n1. follow the aircraft checklist;\n2. change to **another means of navigation**: VOR, DME, ILS, radar vectors;\n3. **inform ATC** that the capability is lost, with the proposed course of action.\n\nATC must know, because the separation from other aircraft relies on this capability.\n\n### On an RNP approach\nThe margin is smaller close to the ground. If monitoring and alerting are lost, or if the deviation exceeds the tolerances, the approach is **discontinued**, unless the visual references needed to continue have been acquired. What follows also depends on the aircraft: some multi-sensor systems have a demonstrated performance without GNSS.\n\n### Example\nAn arrival requires 1 NM. The estimated error goes from 0.3 to 1.6 NM: the capability is lost, even with a lateral deviation of 0.0 NM. This deviation is measured from a position that has become doubtful.\n\n**Key points**\n\n- Typical signal: “UNABLE RNP”.\n- Contingency procedure, other means of navigation, ATC informed.\n- On approach without visual references: discontinue.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.07.04.02.05",
+        "062.07.04.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.05, 062.07.04.03.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 1,
+      "question": "Un point de route est publié « à survoler ». Comment l’avion vole-t-il le virage prévu à ce point ?",
+      "question_en": "A waypoint is published as “fly-over”. How does the aircraft fly the turn planned at this waypoint?",
+      "options": [
+        "Il suit un arc publié qui finit au point",
+        "Il suit un arc publié qui commence au point",
+        "Il vire avant le point, puis rejoint la suite",
+        "Il passe à la verticale du point, puis vire"
+      ],
+      "options_en": [
+        "It follows a published arc ending at the waypoint",
+        "It follows a published arc starting at the waypoint",
+        "It turns before the waypoint, then joins the next leg",
+        "It passes overhead the waypoint, then turns"
+      ],
+      "correct_answer": "Il passe à la verticale du point, puis vire",
+      "explanation": "À un point à survoler, le virage ne commence qu’après le passage à la verticale : la trace déborde vers l’extérieur. Virer avant le point est la règle du point par le travers. Les arcs publiés sont ceux des tronçons RF, un autre type de parcours.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "At a fly-over waypoint, the turn starts only after passing overhead: the track swings wide. Turning before the waypoint is the rule for a fly-by waypoint. Published arcs are those of RF legs, another type of path.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 3,
+      "question": "À un point par le travers, la route change de 100°. L’avion vire avec un rayon de 3 NM. À quelle distance avant ce point le virage doit-il commencer ?",
+      "question_en": "At a fly-by waypoint, the track changes by 100°. The aircraft turns with a radius of 3 NM. How far before this waypoint must the turn begin?",
+      "options": [
+        "7,2 NM",
+        "3,6 NM",
+        "5,2 NM",
+        "4,7 NM"
+      ],
+      "options_en": [
+        "7.2 NM",
+        "3.6 NM",
+        "5.2 NM",
+        "4.7 NM"
+      ],
+      "correct_answer": "3,6 NM",
+      "explanation": "Distance = rayon × tan (moitié du changement de route) = 3 × tan 50° = 3,6 NM. La valeur 4,7 NM est la distance du point au centre du virage (3 ÷ cos 50°). La valeur 5,2 NM est la longueur de l’arc parcouru. Doubler le résultat, pour compter l’avant et l’après, donne 7,2 NM.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "Distance = radius × tan (half the track change) = 3 × tan 50° = 3.6 NM. The value 4.7 NM is the distance from the waypoint to the centre of the turn (3 ÷ cos 50°). The value 5.2 NM is the length of the arc flown. Doubling the result, to count before and after, gives 7.2 NM.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3*tan(radians(50))",
+        "value": 3.6,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 1,
+      "question": "Quelle est la définition d’un tronçon RF ?",
+      "question_en": "What is the definition of an RF leg?",
+      "options": [
+        "Un arc calculé par le FMS autour d’un point de route",
+        "Une droite calculée par le FMS vers un point de route",
+        "Un arc publié, volé d’un point de route à un autre",
+        "Une droite publiée, volée d’un point de route à un autre"
+      ],
+      "options_en": [
+        "An arc calculated by the FMS around a waypoint",
+        "A straight line calculated by the FMS towards a waypoint",
+        "A published arc, flown from one waypoint to another",
+        "A published straight line, flown from one waypoint to another"
+      ],
+      "correct_answer": "Un arc publié, volé d’un point de route à un autre",
+      "explanation": "RF signifie « radius to fix » : un arc de rayon constant, de centre publié, qui commence à un point de route et finit à un autre. La droite entre deux points est un tronçon TF. Un arc que le FMS calcule seul, selon la vitesse, est un virage par le travers. La droite vers un point est un tronçon direct.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "RF stands for “radius to fix”: an arc of constant radius, with a published centre, which starts at one waypoint and ends at another. The straight line between two waypoints is a TF leg. An arc that the FMS calculates alone, according to speed, is a fly-by turn. The straight line to a waypoint is a direct leg.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 5.4.1.1.4"
+    },
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 2,
+      "question": "Sur une route de croisière RNP, le changement de route à un point se fait par un virage de courbure publiée, dont le FMS calcule lui-même le centre. De quoi s’agit-il ?",
+      "question_en": "On an en-route RNP airway, the track change at a waypoint is made by a turn of published curvature, whose centre is calculated by the FMS itself. What is it?",
+      "options": [
+        "Une route décalée",
+        "Un virage par le travers",
+        "Un tronçon RF",
+        "Une transition FRT"
+      ],
+      "options_en": [
+        "An offset route",
+        "A fly-by turn",
+        "An RF leg",
+        "An FRT transition"
+      ],
+      "correct_answer": "Une transition FRT",
+      "explanation": "La FRT (fixed radius transition) relie deux tronçons d’une route en croisière : le rayon de l’arc est publié, le FMS en place le centre. Le tronçon RF, employé surtout dans les procédures, a un centre publié et deux points propres. Un virage par le travers n’a pas de courbure publiée. Une route décalée est parallèle à la route.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The FRT (fixed radius transition) links two segments of an en-route airway: the radius of the arc is published, the FMS places its centre. The RF leg, used mainly in procedures, has a published centre and two waypoints of its own. A fly-by turn has no published curvature. An offset route is parallel to the route.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 5.4.1.1.4"
+    },
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 2,
+      "question": "Un avion parcourt un tronçon RF avec un fort vent arrière et dépasse la vitesse maximale publiée. De quel côté risque-t-il de quitter l’arc, et pourquoi ?",
+      "question_en": "An aircraft flies an RF leg with a strong tailwind and exceeds the published maximum speed. On which side may it leave the arc, and why?",
+      "options": [
+        "Vers l’intérieur : l’inclinaison prise est trop forte pour suivre l’arc",
+        "Vers l’extérieur : l’inclinaison maximale ne suffit plus à tenir l’arc",
+        "Vers l’extérieur : l’inclinaison prise est trop forte pour suivre l’arc",
+        "Vers l’intérieur : l’inclinaison maximale ne suffit plus à tenir l’arc"
+      ],
+      "options_en": [
+        "To the inside: the bank taken is too steep to follow the arc",
+        "To the outside: the maximum bank is no longer enough to hold the arc",
+        "To the outside: the bank taken is too steep to follow the arc",
+        "To the inside: the maximum bank is no longer enough to hold the arc"
+      ],
+      "correct_answer": "Vers l’extérieur : l’inclinaison maximale ne suffit plus à tenir l’arc",
+      "explanation": "Le rayon est imposé : à plus grande vitesse sol, il faudrait plus d’inclinaison que ce que le guidage peut commander. Le virage réel est donc plus large que l’arc et l’avion sort vers l’extérieur. Une sortie vers l’intérieur supposerait trop d’inclinaison pour la vitesse, le cas inverse.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The radius is imposed: at a higher ground speed, more bank would be needed than the guidance can command. The actual turn is therefore wider than the arc and the aircraft drifts to the outside. Drifting to the inside would require too much bank for the speed, the opposite case.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 SPA.PBN.105(d)"
+    },
+    {
+      "concept_id": "ATPL_062_116_C01",
+      "concept_title": "Virages et routes décalées",
+      "level": 2,
+      "question": "Un avion suit une route au 090°. Le contrôle demande une route décalée de 2 NM à droite. Quelle trajectoire l’avion va-t-il suivre ?",
+      "question_en": "An aircraft is following a track of 090°. ATC requests an offset of 2 NM to the right. Which path will the aircraft follow?",
+      "options": [
+        "Une route au 090°, à 2 NM au sud",
+        "Une route au 092°, qui s’écarte vers le sud",
+        "Une route au 088°, qui s’écarte vers le nord",
+        "Une route au 090°, à 2 NM au nord"
+      ],
+      "options_en": [
+        "A track of 090°, 2 NM to the south",
+        "A track of 092°, diverging to the south",
+        "A track of 088°, diverging to the north",
+        "A track of 090°, 2 NM to the north"
+      ],
+      "correct_answer": "Une route au 090°, à 2 NM au sud",
+      "explanation": "Une route décalée est parallèle à la route active, à la distance demandée : la route reste donc au 090°. Vers l’est, la droite est au sud ; le nord serait un décalage à gauche. Changer la route de 2° confond des milles et des degrés : l’écart grandirait avec la distance.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "An offset flight path is parallel to the active route, at the requested distance: the track therefore remains 090°. Heading east, right is south; north would be an offset to the left. Changing the track by 2° confuses miles with degrees: the deviation would grow with distance.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.07"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 12.3.2.9"
+    },
+    {
+      "concept_id": "ATPL_062_116_C02",
+      "concept_title": "De la carte à la base de données",
+      "level": 1,
+      "question": "À quoi servent les codes parcours-extrémité de la norme ARINC 424 ?",
+      "question_en": "What are the path terminators of the ARINC 424 standard used for?",
+      "options": [
+        "À transmettre la position calculée par le FMS aux services du contrôle",
+        "À vérifier la validité de la base de navigation pour le cycle en cours",
+        "À coder les SID, STAR et approches publiées dans la base de navigation",
+        "À transmettre les SID, STAR et approches publiées aux services du contrôle"
+      ],
+      "options_en": [
+        "To send the position calculated by the FMS to the control services",
+        "To check the validity of the navigation database for the current cycle",
+        "To code the published SIDs, STARs and approaches in the navigation database",
+        "To send the published SIDs, STARs and approaches to the control services"
+      ],
+      "correct_answer": "À coder les SID, STAR et approches publiées dans la base de navigation",
+      "explanation": "ARINC 424 fixe le format dans lequel les procédures publiées par les États deviennent des tronçons lisibles par le calculateur. Elle ne sert pas à communiquer avec le contrôle, ni pour les procédures ni pour la position de l’avion : c’est le rôle des liaisons de données et de la surveillance. La validité de la base se lit sur la page d’état du système.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "ARINC 424 sets the format in which the procedures published by States become legs that the computer can read. It is not used to communicate with ATC, either for procedures or for the aircraft position: that is the role of data links and surveillance. The validity of the database is read on the status page of the system.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C02",
+      "concept_title": "De la carte à la base de données",
+      "level": 2,
+      "question": "Un départ commence par un tronçon codé CA : route 270°, 3 000 ft. L’avion est léger et monte mieux que prévu. Où ce tronçon se termine-t-il ?",
+      "question_en": "A departure begins with a leg coded CA: course 270°, 3,000 ft. The aircraft is light and climbs better than expected. Where does this leg end?",
+      "options": [
+        "Au point suivant, même s’il est au-dessus de 3 000 ft",
+        "Dès 3 000 ft, donc plus près de la piste que prévu",
+        "Dès 3 000 ft, donc plus loin de la piste que prévu",
+        "À l’interception du tronçon suivant, vers 3 000 ft"
+      ],
+      "options_en": [
+        "At the next waypoint, even if above 3,000 ft",
+        "At 3,000 ft, so closer to the runway than expected",
+        "At 3,000 ft, so farther from the runway than expected",
+        "At the interception of the next leg, near 3,000 ft"
+      ],
+      "correct_answer": "Dès 3 000 ft, donc plus près de la piste que prévu",
+      "explanation": "Dans CA, C décrit une route à suivre et A une fin à une altitude. Le tronçon s’achève donc dès que 3 000 ft sont atteints ; avec une meilleure montée, c’est après une distance plus courte. Une fin à un point serait codée F, et une fin par interception I.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "In CA, C describes a course to follow and A an ending at an altitude. The leg therefore ends as soon as 3,000 ft is reached; with a better climb, this is after a shorter distance. An ending at a waypoint would be coded F, and an ending by interception I.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.03.03.06"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.03.03.06",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, volume I, supplément A, 2.4"
+    },
+    {
+      "concept_id": "ATPL_062_116_C02",
+      "concept_title": "De la carte à la base de données",
+      "level": 1,
+      "question": "Sauf disposition contraire de la documentation d’exploitation, quelle base de données de navigation faut-il pour une opération PBN ?",
+      "question_en": "Unless otherwise specified in the operations documentation, which navigation database is needed for a PBN operation?",
+      "options": [
+        "Celle du cycle AIRAC en cours",
+        "Celle du cycle AIRAC précédent",
+        "Celle du dernier vol de l’avion",
+        "Celle de la dernière visite d’entretien"
+      ],
+      "options_en": [
+        "That of the current AIRAC cycle",
+        "That of the previous AIRAC cycle",
+        "That of the last flight of the aircraft",
+        "That of the last maintenance check"
+      ],
+      "correct_answer": "Celle du cycle AIRAC en cours",
+      "explanation": "La base doit être valide pour le cycle AIRAC en cours, qui change tous les 28 jours. Une base du cycle précédent peut contenir des procédures modifiées ; son emploi n’est possible que si la documentation le prévoit. Le dernier vol ou la dernière visite ne disent rien de la validité des données.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The database must be valid for the current AIRAC cycle, which changes every 28 days. A database from the previous cycle may contain amended procedures; its use is possible only if the documentation provides for it. The last flight or the last check says nothing about the validity of the data.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 CAT.OP.MPA.175"
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "concept_title": "Trois erreurs, une erreur totale",
+      "level": 1,
+      "question": "Que mesure l’erreur technique de vol (FTE) ?",
+      "question_en": "What does the flight technical error (FTE) measure?",
+      "options": [
+        "L’erreur de publication de la trajectoire sur la carte",
+        "L’erreur de suivi de la trajectoire par le pilote ou l’automatisme",
+        "L’erreur de position fournie par le récepteur ou la centrale",
+        "L’erreur de codage de la trajectoire dans la base de données"
+      ],
+      "options_en": [
+        "The error in publishing the path on the chart",
+        "The error in following the path by the pilot or the automation",
+        "The error in the position supplied by the receiver or the inertial unit",
+        "The error in coding the path in the database"
+      ],
+      "correct_answer": "L’erreur de suivi de la trajectoire par le pilote ou l’automatisme",
+      "explanation": "La FTE dit avec quelle qualité le pilote ou le pilote automatique suit la trajectoire prévue ; l’indicateur d’écart la montre. L’erreur de position est la NSE. Une trajectoire mal codée, ou mal publiée, relève de la définition de trajectoire, la PDE.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The FTE says how well the pilot or the autopilot follows the prescribed path; the deviation indicator shows it. The position error is the NSE. A wrongly coded, or wrongly published, path relates to the path definition, the PDE.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "concept_title": "Trois erreurs, une erreur totale",
+      "level": 2,
+      "question": "Le pilote automatique garde l’écart latéral à zéro et la route codée est exacte. Le radar montre pourtant l’avion à 0,7 NM de la route. Quelle erreur explique cet écart ?",
+      "question_en": "The autopilot keeps the lateral deviation at zero and the coded route is exact. Yet radar shows the aircraft 0.7 NM from the route. Which error explains this difference?",
+      "options": [
+        "La FTE et la PDE",
+        "La NSE",
+        "La FTE",
+        "La PDE"
+      ],
+      "options_en": [
+        "The FTE and the PDE",
+        "The NSE",
+        "The FTE",
+        "The PDE"
+      ],
+      "correct_answer": "La NSE",
+      "explanation": "La route codée est exacte : la PDE est nulle. L’écart affiché est nul : la FTE l’est aussi. Il reste l’erreur du système de navigation, la NSE, c’est-à-dire la différence entre position réelle et position estimée. L’indicateur ne peut pas la montrer, car il part de la position estimée.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The coded route is exact: the PDE is zero. The displayed deviation is zero: so is the FTE. What remains is the navigation system error, the NSE, that is the difference between the true position and the estimated position. The indicator cannot show it, because it works from the estimated position.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "concept_title": "Trois erreurs, une erreur totale",
+      "level": 3,
+      "question": "Pour un vol, on retient PDE 0,3 NM, FTE 0,4 NM et NSE 1,2 NM. Quelle est l’erreur totale du système ?",
+      "question_en": "For a flight, the values are PDE 0.3 NM, FTE 0.4 NM and NSE 1.2 NM. What is the total system error?",
+      "options": [
+        "1,3 NM",
+        "1,2 NM",
+        "1,9 NM",
+        "0,6 NM"
+      ],
+      "options_en": [
+        "1.3 NM",
+        "1.2 NM",
+        "1.9 NM",
+        "0.6 NM"
+      ],
+      "correct_answer": "1,3 NM",
+      "explanation": "La TSE est la somme géométrique : √(0,3² + 0,4² + 1,2²) = √1,69 = 1,3 NM. C’est elle qui se compare à la précision exigée. Additionner donne 1,9 NM et suppose les trois erreurs au maximum dans le même sens. Garder la plus grande donne 1,2 NM, et la moyenne 0,6 NM.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The TSE is the geometric sum: √(0.3² + 0.4² + 1.2²) = √1.69 = 1.3 NM. It is what is compared with the required accuracy. Adding gives 1.9 NM and assumes that the three errors are at their maximum in the same direction. Keeping the largest gives 1.2 NM, and the average 0.6 NM.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.01.04",
+        "062.07.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.04, 062.07.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(.3**2+.4**2+1.2**2)",
+        "value": 1.3,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "concept_title": "Trois erreurs, une erreur totale",
+      "level": 3,
+      "question": "Une route est RNP 1. L’erreur du système de navigation est de 0,6 NM et l’erreur de définition de trajectoire est négligeable. Quelle erreur technique de vol porte l’erreur totale juste à la limite ?",
+      "question_en": "A route is RNP 1. The navigation system error is 0.6 NM and the path definition error is negligible. Which flight technical error brings the total error exactly to the limit?",
+      "options": [
+        "1,6 NM",
+        "0,4 NM",
+        "1,2 NM",
+        "0,8 NM"
+      ],
+      "options_en": [
+        "1.6 NM",
+        "0.4 NM",
+        "1.2 NM",
+        "0.8 NM"
+      ],
+      "correct_answer": "0,8 NM",
+      "explanation": "Il faut √(FTE² + 0,6²) = 1, donc FTE = √(1 − 0,36) = 0,8 NM. Une simple soustraction, 1 − 0,6, donne 0,4 NM et oublie que la somme est géométrique. Ajouter les carrés au lieu de les soustraire conduit à 1,2 NM, et additionner les erreurs à 1,6 NM.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "We need √(FTE² + 0.6²) = 1, so FTE = √(1 − 0.36) = 0.8 NM. A simple subtraction, 1 − 0.6, gives 0.4 NM and forgets that the sum is geometric. Adding the squares instead of subtracting them leads to 1.2 NM, and adding the errors to 1.6 NM.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.01.04",
+        "062.07.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.04, 062.07.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(1-.6**2)",
+        "value": 0.8,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_062_116_C03",
+      "concept_title": "Trois erreurs, une erreur totale",
+      "level": 1,
+      "question": "Quel écart l’erreur de définition de trajectoire (PDE) décrit-elle ?",
+      "question_en": "Which difference does the path definition error (PDE) describe?",
+      "options": [
+        "Entre la position réelle et la position estimée",
+        "Entre la trajectoire volée et la trajectoire voulue",
+        "Entre la position estimée et la trajectoire codée",
+        "Entre la trajectoire codée et la trajectoire voulue"
+      ],
+      "options_en": [
+        "Between the true position and the estimated position",
+        "Between the flown path and the desired path",
+        "Between the estimated position and the coded path",
+        "Between the coded path and the desired path"
+      ],
+      "correct_answer": "Entre la trajectoire codée et la trajectoire voulue",
+      "explanation": "La PDE compare deux trajectoires : celle que le système contient et celle qui était voulue. L’écart entre la position estimée et la trajectoire codée est la FTE. Celui entre position réelle et position estimée est la NSE. L’écart entre la trajectoire volée et la trajectoire voulue est l’erreur totale, la TSE.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The PDE compares two paths: the one contained in the system and the one that was desired. The difference between the estimated position and the coded path is the FTE. That between true and estimated position is the NSE. The difference between the flown path and the desired path is the total error, the TSE.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C04",
+      "concept_title": "Qui surveille quoi ?",
+      "level": 2,
+      "question": "Pour une opération RNP, quelle erreur l’équipement de bord doit-il surveiller lui-même, sans qu’une procédure d’équipage puisse en tenir lieu ?",
+      "question_en": "For an RNP operation, which error must the on-board equipment monitor itself, with no crew procedure being able to replace it?",
+      "options": [
+        "Les erreurs de vol et de trajectoire",
+        "L’erreur de définition de trajectoire",
+        "L’erreur technique de vol",
+        "L’erreur du système de navigation"
+      ],
+      "options_en": [
+        "The flight and path errors",
+        "The path definition error",
+        "The flight technical error",
+        "The navigation system error"
+      ],
+      "correct_answer": "L’erreur du système de navigation",
+      "explanation": "En RNP, la surveillance de la NSE est une exigence de l’équipement : l’équipage n’a aucun moyen direct de la voir. La FTE peut être surveillée par un système ou par l’équipage, qui lit l’écart latéral. La PDE se maîtrise par un contrôle de vraisemblance des données avant leur emploi.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "In RNP, monitoring the NSE is an equipment requirement: the crew have no direct means of seeing it. The FTE may be monitored by a system or by the crew, who read the lateral deviation. The PDE is controlled by a reasonableness check of the data before they are used.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.02.01",
+        "062.07.04.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.01, 062.07.04.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C04",
+      "concept_title": "Qui surveille quoi ?",
+      "level": 2,
+      "question": "Dans une STAR RNP 1, le système affiche une EPE de 1,4 NM et un écart latéral de 0,1 NM. Que faut-il en conclure ?",
+      "question_en": "On an RNP 1 STAR, the system displays an EPE of 1.4 NM and a lateral deviation of 0.1 NM. What should be concluded?",
+      "options": [
+        "L’exigence est tenue, car l’écart est inférieur à 1 NM",
+        "L’exigence n’est plus tenue, car l’écart n’est pas nul",
+        "L’exigence n’est plus tenue, car l’EPE dépasse 1 NM",
+        "L’exigence est tenue, car l’EPE est inférieure à 2 NM"
+      ],
+      "options_en": [
+        "The requirement is met, as the deviation is below 1 NM",
+        "The requirement is no longer met, as the deviation is not zero",
+        "The requirement is no longer met, as the EPE exceeds 1 NM",
+        "The requirement is met, as the EPE is below 2 NM"
+      ],
+      "correct_answer": "L’exigence n’est plus tenue, car l’EPE dépasse 1 NM",
+      "explanation": "Le système compare l’EPE à la valeur exigée, ici 1 NM : avec 1,4 NM, la capacité RNP 1 est perdue. Le faible écart latéral est trompeur, car il est mesuré depuis une position devenue douteuse. Un écart de 0,1 NM est normal et ne pose pas de problème. Tolérer le double de la valeur n’est pas la comparaison attendue.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The system compares the EPE with the required value, here 1 NM: with 1.4 NM, the RNP 1 capability is lost. The small lateral deviation is misleading, because it is measured from a position that has become doubtful. A deviation of 0.1 NM is normal and is not a problem. Tolerating twice the value is not the expected comparison.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C04",
+      "concept_title": "Qui surveille quoi ?",
+      "level": 2,
+      "question": "Un système de navigation se recale sur deux stations DME. Quel changement fait augmenter son erreur de position estimée ?",
+      "question_en": "A navigation system updates from two DME stations. Which change increases its estimated position error?",
+      "options": [
+        "L’angle entre les stations passe de 40° à 90°",
+        "Un signal GNSS de bonne qualité s’ajoute",
+        "L’angle entre les stations passe de 90° à 25°",
+        "Le pilote automatique est débrayé en palier"
+      ],
+      "options_en": [
+        "The angle between the stations goes from 40° to 90°",
+        "A good quality GNSS signal is added",
+        "The angle between the stations goes from 90° to 25°",
+        "The autopilot is disengaged in level flight"
+      ],
+      "correct_answer": "L’angle entre les stations passe de 90° à 25°",
+      "explanation": "L’EPE dépend du capteur et de sa géométrie. Deux cercles de distance qui se coupent sous un angle faible donnent une position imprécise : passer de 90° à 25° augmente donc l’EPE. Un angle proche de 90° ou un bon signal GNSS la réduisent. Débrayer le pilote automatique joue sur la FTE, pas sur la position estimée.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The EPE depends on the sensor and its geometry. Two distance circles that cross at a small angle give an imprecise position: going from 90° to 25° therefore increases the EPE. An angle close to 90° or a good GNSS signal reduces it. Disengaging the autopilot affects the FTE, not the estimated position.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_116_C04",
+      "concept_title": "Qui surveille quoi ?",
+      "level": 3,
+      "question": "Se reporter à l’annexe. Avant le vol, l’équipage compare la carte avec les tronçons affichés par le FMS :\n\n1. TOLMA – BRISK : 271°, 22,0 NM\n2. BRISK – CADIR : 233°, 25,1 NM\n3. CADIR – DELMO : 256°, 24,7 NM\n4. DELMO – FENOR : 180°, 12,0 NM\n\nQuel point est mal placé dans la base de données ?\n\n![Annexe : carte d’arrivée fictive TOLMA 2A avec quatre tronçons](/illustrations/quiz-pro-062-116-f1.svg)",
+      "question_en": "Refer to the appendix. Before the flight, the crew compare the chart with the legs displayed by the FMS:\n\n1. TOLMA – BRISK: 271°, 22.0 NM\n2. BRISK – CADIR: 233°, 25.1 NM\n3. CADIR – DELMO: 256°, 24.7 NM\n4. DELMO – FENOR: 180°, 12.0 NM\n\nWhich waypoint is misplaced in the database?\n\n![Appendix: fictitious arrival chart TOLMA 2A with four legs](/illustrations/en/quiz-pro-062-116-f1.svg)",
+      "options": [
+        "BRISK",
+        "CADIR",
+        "DELMO",
+        "FENOR"
+      ],
+      "options_en": [
+        "BRISK",
+        "CADIR",
+        "DELMO",
+        "FENOR"
+      ],
+      "correct_answer": "DELMO",
+      "explanation": "Un point mal placé fausse le tronçon qui y arrive et celui qui en part. CADIR – DELMO donne 256° au lieu de 270°, et DELMO – FENOR 12 NM au lieu de 18 : leur point commun est DELMO. Si CADIR était faux, BRISK – CADIR le serait aussi. Une erreur sur FENOR laisserait CADIR – DELMO intact. Le degré d’écart vers BRISK est un arrondi.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "A misplaced waypoint corrupts the leg that arrives there and the one that leaves it. CADIR – DELMO gives 256° instead of 270°, and DELMO – FENOR 12 NM instead of 18: their common waypoint is DELMO. If CADIR were wrong, BRISK – CADIR would be too. An error at FENOR would leave CADIR – DELMO intact. The one-degree difference towards BRISK is rounding.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 CAT.OP.MPA.126"
+    },
+    {
+      "concept_id": "ATPL_062_116_C05",
+      "concept_title": "Quand la capacité PBN est perdue",
+      "level": 2,
+      "question": "En croisière, un avion perd sa capacité PBN. L’équipage a suivi la liste de vérification de l’avion. Que doit-il encore faire ?",
+      "question_en": "En route, an aircraft loses its PBN capability. The crew have followed the aircraft checklist. What must they still do?",
+      "options": [
+        "Passer à un autre moyen de navigation et prévenir le contrôle",
+        "Garder la route affichée et prévenir le contrôle à l’arrivée",
+        "Passer à un autre moyen de navigation et prévenir l’exploitant",
+        "Garder la route affichée et prévenir l’exploitant à l’arrivée"
+      ],
+      "options_en": [
+        "Change to another means of navigation and inform ATC",
+        "Keep the displayed route and inform ATC on arrival",
+        "Change to another means of navigation and inform the operator",
+        "Keep the displayed route and inform the operator on arrival"
+      ],
+      "correct_answer": "Passer à un autre moyen de navigation et prévenir le contrôle",
+      "explanation": "Les procédures de secours prévoient un autre moyen de navigation et l’information du contrôle, qui doit revoir l’espacement avec les autres avions. Prévenir seulement l’exploitant laisse le contrôle dans l’erreur. Garder la route affichée s’appuie sur une position qui n’est plus fiable.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The contingency procedures provide for another means of navigation and for informing ATC, who must review the separation from other aircraft. Informing only the operator leaves ATC with a wrong picture. Keeping the displayed route relies on a position that is no longer reliable.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC7 CAT.OP.MPA.126"
+    },
+    {
+      "concept_id": "ATPL_062_116_C05",
+      "concept_title": "Quand la capacité PBN est perdue",
+      "level": 2,
+      "question": "En finale d’une approche RNP APCH, dans les nuages, le message « UNABLE RNP » s’affiche. L’avion n’a pas d’autre capacité démontrée. Que doit faire l’équipage ?",
+      "question_en": "On final of an RNP APCH approach, in cloud, the message “UNABLE RNP” appears. The aircraft has no other demonstrated capability. What must the crew do?",
+      "options": [
+        "Interrompre l’approche",
+        "Poursuivre avec le guidage vertical seul",
+        "Poursuivre si l’écart latéral est nul",
+        "Descendre à la MDA, puis décider"
+      ],
+      "options_en": [
+        "Discontinue the approach",
+        "Continue with vertical guidance only",
+        "Continue if the lateral deviation is zero",
+        "Descend to the MDA, then decide"
+      ],
+      "correct_answer": "Interrompre l’approche",
+      "explanation": "Le message signale que la performance exigée n’est plus assurée. Sans références visuelles, l’approche s’interrompt. Descendre à la MDA expose au relief avec une position douteuse. Un écart nul ne rassure pas : il est calculé depuis cette même position. Le guidage vertical ne protège pas sur les côtés.\n\n![Vue de dessus de la route voulue, de la route codée, de la position estimée et de la position réelle, avec les écarts PDE, FTE, NSE et TSE.](/illustrations/pro-062-116.svg)",
+      "explanation_en": "The message signals that the required performance is no longer assured. Without visual references, the approach is discontinued. Descending to the MDA exposes the aircraft to terrain with a doubtful position. A zero deviation is no reassurance: it is calculated from that same position. Vertical guidance gives no lateral protection.\n\n![Plan view of the desired path, the coded path, the estimated position and the true position, with the differences PDE, FTE, NSE and TSE.](/illustrations/en/pro-062-116.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:07"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.07.04.02.05",
+        "062.07.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.07.04.02.05, 062.07.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC6 CAT.OP.MPA.126"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-116-f1.svg",
+      "alt": "Annexe : carte d’arrivée fictive TOLMA 2A avec quatre tronçons",
+      "alt_en": "Appendix: fictitious arrival chart TOLMA 2A with four legs",
+      "kind": "sidstar",
+      "params": {
+        "type": "STAR",
+        "name": "TOLMA 2A",
+        "rwy": "18",
+        "ta": 5000,
+        "points": [
+          {
+            "id": "TOLMA",
+            "type": "wpt_compulsory",
+            "x": 90,
+            "y": 12
+          },
+          {
+            "id": "BRISK",
+            "type": "wpt",
+            "x": 68,
+            "y": 12
+          },
+          {
+            "id": "CADIR",
+            "type": "wpt",
+            "x": 48,
+            "y": 27
+          },
+          {
+            "id": "DELMO",
+            "type": "wpt",
+            "x": 24,
+            "y": 27
+          },
+          {
+            "id": "FENOR",
+            "type": "wpt",
+            "x": 24,
+            "y": 45
+          }
+        ],
+        "legs": [
+          {
+            "from": "TOLMA",
+            "to": "BRISK",
+            "track": 270,
+            "dist": 22,
+            "alt": "-FL 140"
+          },
+          {
+            "from": "BRISK",
+            "to": "CADIR",
+            "track": 233,
+            "dist": 25,
+            "alt": "+FL 100",
+            "spd": "-250"
+          },
+          {
+            "from": "CADIR",
+            "to": "DELMO",
+            "track": 270,
+            "dist": 24,
+            "alt": "@FL 080"
+          },
+          {
+            "from": "DELMO",
+            "to": "FENOR",
+            "track": 180,
+            "dist": 18,
+            "alt": "+5000",
+            "spd": "-210"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1078 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_105",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "VOR et VOR Doppler",
+    "chapter_title_en": "VOR and Doppler VOR",
+    "learning_objective": "Expliquer comment un VOR fournit un radial, lire ce radial sur OBI, HSI et RMI, puis intercepter, suivre et quitter un axe VOR avec du vent.",
+    "learning_objective_en": "Explain how a VOR provides a radial, read that radial on an OBI, HSI and RMI, then intercept, track and leave a VOR course in wind.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 19,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Doc 8168, volume I : procédures de vol (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-105.svg",
+      "alt": "Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.",
+      "alt_en": "Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.",
+      "title": "Lire sa position par rapport à un VOR",
+      "title_en": "Reading your position from a VOR",
+      "subtitle": "Même radial, trois instruments",
+      "subtitle_en": "Same radial, three instruments"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_105_C01",
+      "title": "Principe : une différence de phase",
+      "title_en": "Principle: a phase difference",
+      "content": "![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)\n\nLe **VOR** (VHF omnidirectional range, radiophare omnidirectionnel VHF) est une balise au sol qui indique à l’avion dans quelle direction il se trouve par rapport à elle. C’est encore le moyen classique pour suivre une route ou une approche quand le GPS n’est pas disponible.\n\n### Le radial\nUn **radial** est une demi-droite qui part de la station. On le nomme par son **relèvement magnétique** : l’angle mesuré depuis le nord magnétique, dans le sens horaire, de 000° à 359°. Un avion situé à l’est de la station est sur le radial 090°, quel que soit son cap.\n\n### Comment l’avion connaît son radial\nLa station émet deux signaux de 30 Hz :\n\n- la **phase de référence**, identique dans toutes les directions ;\n- la **phase variable**, décalée d’un angle qui dépend de la direction d’émission.\n\nLa **phase** est la position d’un signal dans son cycle, exprimée en degrés. Les deux signaux sont en phase au nord magnétique de la station. Ailleurs, leur **différence de phase** est égale au radial. Exemple : le récepteur mesure 135° de différence ; l’avion est sur le radial 135°, au sud-est de la station. L’avion ne fait qu’écouter : le nombre d’utilisateurs est donc illimité.\n\n### Les fréquences\nLe VOR travaille en **VHF** (very high frequency, très haute fréquence), entre 108,0 et 117,975 MHz. La portée est limitée à peu près à la ligne de vue : elle augmente avec la hauteur de l’avion.\n\nLa partie basse de la bande est partagée avec l’**ILS** (instrument landing system, système d’atterrissage aux instruments) :\n\n| Fréquence | Première décimale | Utilisateur |\n|---|---|---|\n| 108,0 à 111,975 MHz | impaire (exemple 110,30) | ILS |\n| 108,0 à 111,975 MHz | paire (exemple 110,40) | VOR |\n| 112,0 à 117,975 MHz | paire ou impaire | VOR |\n\nPiège : 110,15 MHz appartient à l’ILS. On regarde la première décimale (1, impaire), pas la dernière.\n\n**À retenir**\n- Radial = différence de phase entre deux signaux de 30 Hz = relèvement magnétique depuis la station.\n- Bande VHF de 108,0 à 117,975 MHz.\n- De 108,0 à 111,975 MHz, première décimale impaire = ILS.",
+      "content_en": "![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)\n\nThe **VOR** (VHF omnidirectional range) is a ground beacon that tells the aircraft in which direction it lies from the beacon. It is still the classic way to follow a route or an approach when GPS is not available.\n\n### The radial\nA **radial** is a half-line starting at the station. It is named by its **magnetic bearing**: the angle measured from magnetic north, clockwise, from 000° to 359°. An aircraft east of the station is on radial 090°, whatever its heading.\n\n### How the aircraft knows its radial\nThe station transmits two 30 Hz signals:\n\n- the **reference phase**, identical in all directions;\n- the **variable phase**, shifted by an angle that depends on the direction of transmission.\n\n**Phase** is the position of a signal within its cycle, expressed in degrees. The two signals are in phase at magnetic north of the station. Elsewhere, their **phase difference** equals the radial. Example: the receiver measures a difference of 135°; the aircraft is on radial 135°, south-east of the station. The aircraft only listens, so the number of users is unlimited.\n\n### Frequencies\nThe VOR works in **VHF** (very high frequency), between 108.0 and 117.975 MHz. Range is limited roughly to line of sight: it increases with aircraft height.\n\nThe lower part of the band is shared with the **ILS** (instrument landing system):\n\n| Frequency | First decimal | User |\n|---|---|---|\n| 108.0 to 111.975 MHz | odd (example 110.30) | ILS |\n| 108.0 to 111.975 MHz | even (example 110.40) | VOR |\n| 112.0 to 117.975 MHz | even or odd | VOR |\n\nTrap: 110.15 MHz belongs to the ILS. Look at the first decimal (1, odd), not the last one.\n\n**Key points**\n- Radial = phase difference between two 30 Hz signals = magnetic bearing from the station.\n- VHF band from 108.0 to 117.975 MHz.\n- From 108.0 to 111.975 MHz, odd first decimal = ILS.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.03.01.01",
+        "062.02.03.01.02",
+        "062.02.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.01, 062.02.03.01.02, 062.02.03.01.03"
+    },
+    {
+      "concept_id": "ATPL_062_105_C02",
+      "title": "La station : types, identification, surveillance",
+      "title_en": "The station: types, identification, monitoring",
+      "content": "Avant d’utiliser un VOR, il faut savoir quelle station on reçoit et si son signal est fiable.\n\n### Les types de VOR\n- **CVOR** (VOR conventionnel) : première génération. Le diagramme tournant est produit par une antenne tournante.\n- **DVOR** (VOR Doppler) : deuxième génération. Des antennes fixes, disposées en cercle, sont alimentées l’une après l’autre. La source semble tourner, ce qui crée un effet Doppler : une variation de fréquence due au mouvement apparent de la source. Le DVOR est moins sensible aux réflexions du site. À bord, rien ne change : même récepteur, mêmes indications.\n- **VOR en route** : pour la navigation sur les routes aériennes.\n- **TVOR** (terminal VOR) : portée réduite, pour l’approche et le départ des grands aérodromes.\n- **VOT** (VOR test) : émetteur d’essai au sol. Il simule le radial 360° partout : aiguille centrée avec 000° et FROM, ou 180° et TO.\n\n### L’identification\nChaque VOR transmet un indicatif de deux ou trois lettres en **Morse**, avec une tonalité de 1 020 Hz, au moins toutes les 30 secondes. Une voix enregistrée peut le compléter en clair, par exemple « Rolampont VOR ». La même fréquence peut porter une voix : c’est ainsi que certains VOR diffusent l’**ATIS** (automatic terminal information service), le message enregistré qui donne la piste en service et la météo d’un aérodrome.\n\n### La surveillance automatique\nL’Annexe 10 de l’OACI impose un **moniteur** : un récepteur au sol qui contrôle en permanence l’émission. Si le relèvement se décale de plus de 1° ou si le signal faiblit trop, le moniteur alerte le personnel. En même temps, il supprime l’identification et les signaux de navigation, ou il arrête le rayonnement. La même protection s’applique si le moniteur tombe lui-même en panne.\n\nConséquence pratique : **pas d’indicatif, pas d’utilisation**. Une voix audible ne prouve rien, car la porteuse (l’onde qui transporte les signaux) peut subsister sans signal de navigation valable.\n\n**À retenir**\n- CVOR : antenne tournante ; DVOR : antennes fixes et effet Doppler, moins d’erreurs de site.\n- TVOR : portée réduite ; VOT : essai.\n- Hors tolérance : identification et navigation supprimées, ou émission arrêtée.",
+      "content_en": "Before using a VOR, you must know which station you are receiving and whether its signal is reliable.\n\n### Types of VOR\n- **CVOR** (conventional VOR): first generation. The rotating pattern is produced by a rotating antenna.\n- **DVOR** (Doppler VOR): second generation. Fixed antennas, arranged in a circle, are fed one after the other. The source seems to rotate, which creates a Doppler effect: a frequency change due to the apparent movement of the source. The DVOR is less sensitive to site reflections. On board nothing changes: same receiver, same indications.\n- **En-route VOR**: for navigation along airways.\n- **TVOR** (terminal VOR): reduced range, for approach and departure at major aerodromes.\n- **VOT** (VOR test): a test transmitter on the ground. It simulates radial 360° everywhere: needle centred with 000° and FROM, or 180° and TO.\n\n### Identification\nEach VOR transmits an identifier of two or three letters in **Morse code**, with a 1,020 Hz tone, at least every 30 seconds. A recorded voice may add it in plain language, for example \"Rolampont VOR\". The same frequency can carry voice: this is how some VORs broadcast the **ATIS** (automatic terminal information service), the recorded message giving the runway in use and the weather at an aerodrome.\n\n### Automatic monitoring\nICAO Annex 10 requires a **monitor**: a ground receiver that checks the transmission continuously. If the bearing shifts by more than 1° or if the signal weakens too much, the monitor warns the staff. At the same time, it removes the identification and the navigation signals, or it stops the radiation. The same protection applies if the monitor itself fails.\n\nPractical consequence: **no identifier, no use**. An audible voice proves nothing, because the carrier (the wave that transports the signals) may remain without a valid navigation signal.\n\n**Key points**\n- CVOR: rotating antenna; DVOR: fixed antennas and Doppler effect, fewer site errors.\n- TVOR: reduced range; VOT: test.\n- Out of tolerance: identification and navigation removed, or transmission stopped.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.03.01.04",
+        "062.02.03.01.05",
+        "062.02.03.01.07",
+        "062.02.03.01.08",
+        "062.02.03.01.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.04, 062.02.03.01.05, 062.02.03.01.07, 062.02.03.01.08, 062.02.03.01.09"
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "title": "À bord : OBI et HSI",
+      "title_en": "On board: OBI and HSI",
+      "content": "L’équipement de bord comprend trois éléments : l’**antenne**, le **récepteur** et l’**indicateur**. L’indicateur répond à deux questions : de quel côté est l’axe choisi, et suis-je du côté TO ou FROM de la station ?\n\n### L’OBI\nL’**OBI** (omnibearing indicator) est l’indicateur classique. Un bouton, l’**OBS** (omnibearing selector), affiche une route. L’aiguille d’écart, ou **CDI** (course deviation indicator), montre l’écart angulaire avec cette route. La pleine échelle vaut 10° ; avec cinq points de chaque côté, un point vaut 2°.\n\nL’OBI **ignore le cap de l’avion**. Il suppose que l’on vole à peu près dans le sens de la route affichée.\n\n### TO et FROM\nTracez par la station la perpendiculaire à la route affichée.\n\n- **FROM** : l’avion est du côté vers lequel pointe la route, donc son radial est à moins de 90° de cette route.\n- **TO** : l’avion est de l’autre côté ; suivre la route affichée le rapproche de la station.\n\nCes indications restent les mêmes si l’avion fait demi-tour.\n\n### Trouver son radial\n1. Avec FROM, le radial de base est la route affichée. Avec TO, c’est la route affichée plus ou moins 180°.\n2. Placez-vous dans le sens de la route : l’aiguille montre le côté de l’axe ; l’avion est de l’autre côté.\n3. Corrigez : avec TO, aiguille à droite, on ajoute l’écart ; aiguille à gauche, on le retranche. Avec FROM, c’est l’inverse.\n\nExemple : route 090°, TO, aiguille à droite de 6°. Radial de base 270° ; radial de l’avion 270 + 6 = 276°. L’avion est au nord de l’axe, l’axe est bien à sa droite quand il vole vers l’est.\n\n### Sens inversé\nVous volez au cap 270° avec 090° affiché : l’aiguille montre le mauvais côté. Remède : afficher la route que l’on suit réellement.\n\n### Le HSI\nLe **HSI** (horizontal situation indicator) réunit le compas et l’indicateur d’écart. La carte tourne avec le cap ; la flèche de route tourne avec elle. Lisez l’écart par rapport à la flèche, non par rapport au haut du cadran. Comme l’image suit le cap, la barre garde le bon sens dès que la flèche pointe dans le sens voulu. Beaucoup de HSI ont deux points de chaque côté : un point vaut alors 5° en VOR. L’indication TO ou FROM y est souvent un petit triangle : pointé vers la tête de la flèche, il signifie TO ; pointé vers sa queue, FROM.\n\nUn **drapeau** rouge ou OFF signale un signal inutilisable.\n\n**À retenir**\n- TO/FROM dépend du radial et de la route affichée, pas du cap.\n- L’aiguille montre l’axe si l’on vole dans le sens affiché.\n- Pleine échelle VOR : 10°.",
+      "content_en": "The airborne equipment has three components: the **antenna**, the **receiver** and the **indicator**. The indicator answers two questions: on which side is the selected course, and am I on the TO or the FROM side of the station?\n\n### The OBI\nThe **OBI** (omnibearing indicator) is the classic indicator. A knob, the **OBS** (omnibearing selector), sets a course. The deviation needle, or **CDI** (course deviation indicator), shows the angular displacement from that course. Full scale is 10°; with five dots on each side, one dot is 2°.\n\nThe OBI **ignores the aircraft heading**. It assumes that you are flying roughly in the direction of the selected course.\n\n### TO and FROM\nDraw, through the station, the line perpendicular to the selected course.\n\n- **FROM**: the aircraft is on the side towards which the course points, so its radial is less than 90° away from that course.\n- **TO**: the aircraft is on the other side; following the selected course brings it closer to the station.\n\nThese indications stay the same if the aircraft turns around.\n\n### Finding your radial\n1. With FROM, the base radial is the selected course. With TO, it is the selected course plus or minus 180°.\n2. Face along the course: the needle shows the side of the centre line; the aircraft is on the other side.\n3. Correct: with TO, needle right, add the deviation; needle left, subtract it. With FROM, do the opposite.\n\nExample: course 090°, TO, needle 6° to the right. Base radial 270°; aircraft radial 270 + 6 = 276°. The aircraft is north of the centre line, which is indeed on its right when it flies east.\n\n### Reverse sensing\nYou fly heading 270° with 090° selected: the needle shows the wrong side. Remedy: select the course you are actually following.\n\n### The HSI\nThe **HSI** (horizontal situation indicator) combines the compass and the deviation indicator. The card rotates with heading; the course arrow rotates with it. Read the deviation relative to the arrow, not to the top of the dial. Because the picture follows the heading, the bar keeps the correct sense as soon as the arrow points in the intended direction. Many HSIs have two dots on each side: one dot is then 5° in VOR mode. TO or FROM is often shown by a small triangle: pointing towards the head of the arrow, it means TO; pointing towards its tail, FROM.\n\nA red or OFF **flag** means the signal is unusable.\n\n**Key points**\n- TO/FROM depends on the radial and the selected course, not on heading.\n- The needle shows the centre line if you fly in the selected direction.\n- VOR full scale: 10°.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.03.01.06",
+        "062.02.03.02.02",
+        "062.02.03.02.03",
+        "062.02.03.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.06, 062.02.03.02.02, 062.02.03.02.03, 062.02.03.02.04"
+    },
+    {
+      "concept_id": "ATPL_062_105_C04",
+      "title": "Le RMI et le relèvement vrai",
+      "title_en": "The RMI and the true bearing",
+      "content": "Pour se situer rapidement, sans toucher à aucun bouton, le RMI est l’instrument le plus direct.\n\n### Lire un RMI\nLe **RMI** (radio magnetic indicator) superpose une ou deux aiguilles à un compas qui tourne avec le cap. En général, l’aiguille simple sert à l’ADF (le récepteur de radiocompas) et l’aiguille double au VOR.\n\n- La **pointe** indique le **QDM** : la route magnétique à suivre, sans vent, pour aller à la station.\n- La **queue** indique le **radial** (aussi appelé QDR) : le relèvement magnétique depuis la station.\n\nLa queue se lit sur la carte du compas, à l’opposé de la pointe. Exemple : pointe sur 320° ; radial 320 − 180 = 140°. L’avion est au sud-est de la station. Le cap ne change pas cette lecture ; il change seulement l’angle entre l’aiguille et le nez de l’avion.\n\nPiège : l’angle entre le nez et l’aiguille est le gisement. Ce n’est ni un QDM ni un radial.\n\n### Du radial au relèvement vrai\nLes cartes de navigation sont orientées sur le nord vrai (géographique). Pour tracer un relèvement à partir d’un radial, il faut corriger la **déclinaison magnétique**, l’angle entre le nord vrai et le nord magnétique.\n\nLa règle essentielle : on utilise la **déclinaison à la station**. La différence de phase est fabriquée au sol, avec le nord magnétique de la station comme origine. La déclinaison à l’avion n’intervient pas.\n\nRelèvement vrai depuis la station = radial + déclinaison est, ou radial − déclinaison ouest.\n\nExemple résolu : le RMI donne une pointe VOR sur 230°. La déclinaison est de 6° ouest à la station et de 2° ouest à l’avion.\n\n1. Radial : 230 − 180 = 050°.\n2. Relèvement vrai depuis la station : 50 − 6 = 044°.\n3. On trace la ligne depuis la station, sur 044° vrai.\n\nAvec un NDB (radiophare non directionnel), c’est différent : l’angle est mesuré à bord, donc on prend la déclinaison à l’avion.\n\n**À retenir**\n- Pointe = QDM ; queue = radial.\n- VOR : déclinaison de la station.\n- Est : on ajoute ; ouest : on retranche.",
+      "content_en": "To find your position quickly, without touching any knob, the RMI is the most direct instrument.\n\n### Reading an RMI\nThe **RMI** (radio magnetic indicator) places one or two needles over a compass card that rotates with heading. Usually, the single needle serves the ADF (the automatic direction finder) and the double needle the VOR.\n\n- The **head** shows the **QDM**: the magnetic track to follow, in still air, to reach the station.\n- The **tail** shows the **radial** (also called QDR): the magnetic bearing from the station.\n\nThe tail is read on the compass card, opposite the head. Example: head on 320°; radial 320 − 180 = 140°. The aircraft is south-east of the station. Heading does not change this reading; it only changes the angle between the needle and the nose of the aircraft.\n\nTrap: the angle between the nose and the needle is the relative bearing. It is neither a QDM nor a radial.\n\n### From radial to true bearing\nNavigation charts are oriented to true (geographic) north. To plot a bearing from a radial, you must correct for **magnetic variation**, the angle between true north and magnetic north.\n\nThe essential rule: use the **variation at the station**. The phase difference is created on the ground, with the station’s magnetic north as origin. Variation at the aircraft plays no part.\n\nTrue bearing from the station = radial + easterly variation, or radial − westerly variation.\n\nWorked example: the RMI shows the VOR needle head on 230°. Variation is 6° west at the station and 2° west at the aircraft.\n\n1. Radial: 230 − 180 = 050°.\n2. True bearing from the station: 50 − 6 = 044°.\n3. Draw the line from the station, on 044° true.\n\nWith an NDB (non-directional beacon) it is different: the angle is measured on board, so variation at the aircraft is used.\n\n**Key points**\n- Head = QDM; tail = radial.\n- VOR: variation at the station.\n- East: add; west: subtract.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.03.02.01",
+        "062.02.03.02.04",
+        "062.02.03.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.01, 062.02.03.02.04, 062.02.03.02.06"
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "title": "Voler avec un VOR",
+      "title_en": "Flying with a VOR",
+      "content": "Lire l’instrument ne suffit pas : il faut rejoindre l’axe, y rester malgré le vent et reconnaître la station.\n\n### Intercepter un radial\n1. Déterminez votre radial actuel.\n2. Affichez la route à suivre : le radial lui-même en éloignement, son opposé en rapprochement.\n3. Choisissez un angle d’interception, par exemple 30° ou 45°, du côté qui mène à l’axe.\n4. Virez sur la route avant que l’aiguille soit centrée ; plus la station est proche, plus l’aiguille va vite.\n\nExemple : vous êtes sur le radial 100° et vous voulez rejoindre le radial 070° en rapprochement, avec 30° d’interception. La route est 070 + 180 = 250°. Vous êtes au sud de l’axe ; en volant vers 250°, l’axe est à votre droite. Cap : 250 + 30 = 280°.\n\nPour changer de radial, la méthode est la même : afficher la nouvelle route, prendre un cap d’interception, puis suivre.\n\n### Suivre l’axe avec du vent\nLe **suivi** (tracking) consiste à garder l’aiguille centrée avec une correction de dérive. Le vent vient de gauche : l’avion est poussé à droite de l’axe et l’aiguille part à gauche. On vire vers l’aiguille, donc du côté d’où vient le vent. Une fois revenu sur l’axe, on garde une partie de la correction. Tenir simplement le cap égal à la route, ou viser sans cesse la station, donne une trajectoire courbe.\n\n### Passage à la verticale et par le travers\nAu-dessus de la station se trouve un **cône de confusion** : le signal n’y est pas exploitable. L’aiguille s’agite, un drapeau peut apparaître, puis TO devient FROM. Le basculement franc vers FROM confirme le passage. Sur un RMI, l’aiguille se retourne.\n\nSi l’avion passe à côté, il est au **travers** quand la station est à 90° de sa route. Exemple : route 360°, station à gauche. La direction de la station est 270°, donc l’avion coupe le radial 090° au travers. Sur un RMI et sans dérive, l’aiguille est sur l’aile gauche.\n\n### Être établi\nEn approche, on ne descend vers l’altitude suivante qu’une fois établi. Selon le Doc 8168 de l’OACI, l’avion est **établi** sur un axe VOR quand l’écart ne dépasse pas la moitié de la pleine échelle, soit 5° pour une pleine échelle de 10°.\n\n### Le scalloping\nLe relief, les bâtiments et même les éoliennes réfléchissent le signal. Le récepteur reçoit alors un mélange d’ondes directes et réfléchies. Les radials paraissent courbés et l’aiguille oscille : c’est le **scalloping**. Ne poursuivez pas ces oscillations ; gardez un cap moyen et recoupez avec un autre moyen.\n\n**À retenir**\n- Intercepter : afficher la route, puis ajouter ou retrancher l’angle du bon côté.\n- Virer vers l’aiguille, garder une correction de dérive.\n- Établi : moitié de la pleine échelle au plus.\n- Radial courbé ou aiguille oscillante : réflexions, ou scalloping.",
+      "content_en": "Reading the instrument is not enough: you must join the course, stay on it despite the wind and recognise the station.\n\n### Intercepting a radial\n1. Determine your present radial.\n2. Set the course to follow: the radial itself outbound, its reciprocal inbound.\n3. Choose an intercept angle, for example 30° or 45°, on the side that leads to the course.\n4. Turn onto the course before the needle is centred; the closer the station, the faster the needle moves.\n\nExample: you are on radial 100° and want to join radial 070° inbound, with a 30° intercept. The course is 070 + 180 = 250°. You are south of the centre line; flying towards 250°, it is on your right. Heading: 250 + 30 = 280°.\n\nTo change from one radial to another, the method is the same: set the new course, take an intercept heading, then track.\n\n### Tracking in wind\n**Tracking** means keeping the needle centred with a drift correction. The wind comes from the left: the aircraft is pushed to the right of the centre line and the needle moves left. Turn towards the needle, therefore into the wind. Once back on the centre line, keep part of the correction. Simply holding a heading equal to the course, or constantly aiming at the station, gives a curved path.\n\n### Passing overhead and abeam\nAbove the station there is a **cone of confusion**: the signal is not usable there. The needle becomes agitated, a flag may appear, then TO changes to FROM. The clear change to FROM confirms station passage. On an RMI, the needle swings around.\n\nIf the aircraft passes to one side, it is **abeam** when the station is at 90° to its track. Example: track 360°, station on the left. The direction of the station is 270°, so the aircraft crosses radial 090° when abeam. On an RMI and without drift, the needle is on the left wing.\n\n### Being established\nOn approach, you descend to the next altitude only once established. According to ICAO Doc 8168, the aircraft is **established** on a VOR track when the deviation does not exceed half of full scale, that is 5° for a full scale of 10°.\n\n### Scalloping\nTerrain, buildings and even wind turbines reflect the signal. The receiver then gets a mixture of direct and reflected waves. Radials appear bent and the needle oscillates: this is **scalloping**. Do not chase these oscillations; hold an average heading and cross-check with another aid.\n\n**Key points**\n- Intercept: set the course, then add or subtract the angle on the correct side.\n- Turn towards the needle, keep a drift correction.\n- Established: half of full scale at most.\n- Bent radial or oscillating needle: reflections, or scalloping.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.03.02.05",
+        "062.02.03.04.01",
+        "062.02.03.04.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.05, 062.02.03.04.01, 062.02.03.04.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_105_C01",
+      "concept_title": "Principe : une différence de phase",
+      "level": 1,
+      "question": "Quelle grandeur le récepteur VOR de bord mesure-t-il pour déterminer le radial de l’avion ?",
+      "question_en": "Which quantity does the airborne VOR receiver measure to determine the aircraft’s radial?",
+      "options": [
+        "L’angle d’arrivée de l’onde par rapport au nez de l’avion",
+        "La différence d’amplitude entre deux tonalités de 90 et 150 Hz",
+        "La différence de phase entre deux signaux de 30 Hz",
+        "Le temps aller-retour d’une paire d’impulsions UHF"
+      ],
+      "options_en": [
+        "The angle of arrival of the wave relative to the nose",
+        "The amplitude difference between two tones of 90 and 150 Hz",
+        "The phase difference between two 30 Hz signals",
+        "The round-trip time of a pair of UHF pulses"
+      ],
+      "correct_answer": "La différence de phase entre deux signaux de 30 Hz",
+      "explanation": "La station émet une phase de référence et une phase variable, toutes deux à 30 Hz ; leur différence est égale au radial. Les tonalités de 90 et 150 Hz servent à l’ILS, le temps aller-retour au DME et l’angle d’arrivée à l’ADF.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The station transmits a reference phase and a variable phase, both at 30 Hz; their difference equals the radial. Tones of 90 and 150 Hz are used by the ILS, round-trip time by the DME and the angle of arrival by the ADF.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.3.1"
+    },
+    {
+      "concept_id": "ATPL_062_105_C01",
+      "concept_title": "Principe : une différence de phase",
+      "level": 2,
+      "question": "Un récepteur VOR mesure 270° de différence entre la phase de référence et la phase variable, alors que l’avion vole au cap 090°. Où se trouve l’avion ?",
+      "question_en": "A VOR receiver measures a 270° difference between the reference phase and the variable phase while the aircraft is flying heading 090°. Where is the aircraft?",
+      "options": [
+        "À l’est de la station, par rapport au nord magnétique",
+        "À l’est de la station, par rapport au nord vrai",
+        "À l’ouest de la station, par rapport au nord vrai",
+        "À l’ouest de la station, par rapport au nord magnétique"
+      ],
+      "options_en": [
+        "East of the station, with respect to magnetic north",
+        "East of the station, with respect to true north",
+        "West of the station, with respect to true north",
+        "West of the station, with respect to magnetic north"
+      ],
+      "correct_answer": "À l’ouest de la station, par rapport au nord magnétique",
+      "explanation": "Le déphasage est nul au nord magnétique de la station et vaut le radial ailleurs : 270° place l’avion à l’ouest magnétique. Le placer à l’est, c’est confondre le radial avec la direction de la station ou avec le cap 090°. Le nord vrai n’est pas l’origine des radials.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The phase difference is zero at magnetic north of the station and equals the radial elsewhere: 270° puts the aircraft magnetic west. Placing it to the east confuses the radial with the direction of the station or with heading 090°. True north is not the origin of radials.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.3.1"
+    },
+    {
+      "concept_id": "ATPL_062_105_C01",
+      "concept_title": "Principe : une différence de phase",
+      "level": 2,
+      "question": "Laquelle de ces fréquences peut être celle d’un VOR ?",
+      "question_en": "Which of these frequencies can be that of a VOR?",
+      "options": [
+        "118,60 MHz",
+        "112,30 MHz",
+        "108,15 MHz",
+        "111,30 MHz"
+      ],
+      "options_en": [
+        "118.60 MHz",
+        "112.30 MHz",
+        "108.15 MHz",
+        "111.30 MHz"
+      ],
+      "correct_answer": "112,30 MHz",
+      "explanation": "La règle de la première décimale impaire réservée à l’ILS ne vaut que de 108,0 à 111,975 MHz : 112,30 MHz est donc bien un VOR. Les fréquences 111,30 et 108,15 MHz ont une première décimale impaire et sont des ILS. 118,60 MHz dépasse la limite de 117,975 MHz : c’est une fréquence de communication.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The rule reserving an odd first decimal for the ILS applies only from 108.0 to 111.975 MHz, so 112.30 MHz is indeed a VOR. The frequencies 111.30 and 108.15 MHz have an odd first decimal and are ILS frequencies. 118.60 MHz is above the 117.975 MHz limit: it is a communication frequency.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.02",
+        "062.02.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.02, 062.02.03.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.3.2.1"
+    },
+    {
+      "concept_id": "ATPL_062_105_C02",
+      "concept_title": "La station : types, identification, surveillance",
+      "level": 1,
+      "question": "Par rapport à un VOR conventionnel (CVOR), un VOR Doppler (DVOR) :",
+      "question_en": "Compared with a conventional VOR (CVOR), a Doppler VOR (DVOR):",
+      "options": [
+        "emploie des antennes fixes et réduit les erreurs de site",
+        "emploie une antenne tournante et exige un récepteur Doppler à bord",
+        "emploie une antenne tournante et réduit les erreurs de site",
+        "emploie des antennes fixes et exige un récepteur Doppler à bord"
+      ],
+      "options_en": [
+        "uses fixed antennas and reduces site errors",
+        "uses a rotating antenna and requires an airborne Doppler receiver",
+        "uses a rotating antenna and reduces site errors",
+        "uses fixed antennas and requires an airborne Doppler receiver"
+      ],
+      "correct_answer": "emploie des antennes fixes et réduit les erreurs de site",
+      "explanation": "Le DVOR alimente tour à tour des antennes fixes disposées en cercle ; il résiste mieux aux réflexions du site. L’antenne tournante caractérise le CVOR. Le récepteur de bord est le même pour les deux types : le pilote ne voit aucune différence d’utilisation.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The DVOR feeds in turn fixed antennas arranged in a circle; it is more resistant to site reflections. The rotating antenna is typical of the CVOR. The airborne receiver is the same for both types: the pilot sees no difference in use.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C02",
+      "concept_title": "La station : types, identification, surveillance",
+      "level": 2,
+      "question": "Un VOR est réglé. L’ATIS s’entend clairement sur sa fréquence, mais aucun indicatif Morse n’est reçu pendant plusieurs minutes. Que faut-il en conclure ?",
+      "question_en": "A VOR is tuned. The ATIS is clearly heard on its frequency, but no Morse identifier is received for several minutes. What should be concluded?",
+      "options": [
+        "Le VOR est utilisable : la voix prouve que la porteuse est contrôlée",
+        "Le VOR ne doit pas être utilisé : l’ATIS brouille la navigation",
+        "Le VOR est utilisable : la voix remplace l’indicatif pendant l’ATIS",
+        "Le VOR ne doit pas être utilisé : son guidage n’est pas garanti"
+      ],
+      "options_en": [
+        "The VOR is usable: the voice proves that the carrier is monitored",
+        "The VOR must not be used: the ATIS is jamming the navigation",
+        "The VOR is usable: the voice replaces the identifier during the ATIS",
+        "The VOR must not be used: its guidance is not guaranteed"
+      ],
+      "correct_answer": "Le VOR ne doit pas être utilisé : son guidage n’est pas garanti",
+      "explanation": "Quand la station sort des tolérances, l’identification et les signaux de navigation sont retirés, mais la porteuse et la voix peuvent subsister. L’indicatif doit rester audible pendant la phonie : l’ATIS ne le remplace pas. L’ATIS ne brouille pas la navigation : l’Annexe 10 interdit que la phonie gêne l’émission principale.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "When the station goes out of tolerance, identification and navigation signals are removed, but the carrier and the voice may remain. The identifier must stay audible during voice transmission: the ATIS does not replace it. The ATIS does not jam navigation: Annex 10 does not allow voice to interfere with the main transmission.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.07",
+        "062.02.03.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.07, 062.02.03.01.09",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.3.6.7 et 3.3.7.1"
+    },
+    {
+      "concept_id": "ATPL_062_105_C02",
+      "concept_title": "La station : types, identification, surveillance",
+      "level": 2,
+      "question": "Le moniteur au sol d’un VOR détecte un décalage des relèvements supérieur à la tolérance. Parmi ces réactions, lesquelles sont prévues par l’Annexe 10 ?\n\n1. Suppression de l’identification et des signaux de navigation\n2. Diffusion d’une correction angulaire sur la fréquence\n3. Arrêt du rayonnement\n4. Basculement de la station sur une fréquence de secours\n\nLa combinaison exacte est :",
+      "question_en": "The ground monitor of a VOR detects a bearing shift greater than the tolerance. Which of these reactions are provided for in Annex 10?\n\n1. Removal of the identification and navigation signals\n2. Broadcast of an angular correction on the frequency\n3. Radiation ceases\n4. Switching of the station to a standby frequency\n\nThe correct combination is:",
+      "options": [
+        "1 et 3",
+        "1 et 2",
+        "3 et 4",
+        "2 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "1 and 2",
+        "3 and 4",
+        "2 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le moniteur doit priver le pilote d’un guidage faux : il supprime l’identification et les composantes de navigation, ou il arrête l’émission. Aucune correction angulaire n’est diffusée, et la station ne change pas de fréquence, car le pilote ne saurait pas la retrouver.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The monitor must deprive the pilot of false guidance: it removes the identification and navigation components, or it stops the transmission. No angular correction is broadcast, and the station does not change frequency, because the pilot could not find it again.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.08",
+        "062.02.03.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.08, 062.02.03.01.09",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.3.7.1"
+    },
+    {
+      "concept_id": "ATPL_062_105_C02",
+      "concept_title": "La station : types, identification, surveillance",
+      "level": 1,
+      "question": "En plus du signal de navigation, que peut-on entendre sur la fréquence d’un VOR ?",
+      "question_en": "In addition to the navigation signal, what can be heard on a VOR frequency?",
+      "options": [
+        "Un indicatif en Morse et, sur certains VOR, l’ATIS",
+        "Un indicatif en Morse et, sur certains VOR, la clairance de départ",
+        "Une tonalité de distance et, sur certains VOR, l’ATIS",
+        "Une tonalité de distance et, sur certains VOR, la clairance de départ"
+      ],
+      "options_en": [
+        "A Morse identifier and, on some VORs, the ATIS",
+        "A Morse identifier and, on some VORs, the departure clearance",
+        "A distance tone and, on some VORs, the ATIS",
+        "A distance tone and, on some VORs, the departure clearance"
+      ],
+      "correct_answer": "Un indicatif en Morse et, sur certains VOR, l’ATIS",
+      "explanation": "Tout VOR transmet son indicatif en Morse, parfois complété en clair, et la voie phonie peut diffuser le message enregistré de l’ATIS. Une clairance est donnée individuellement par le contrôleur, sur une fréquence de communication. La distance vient d’un DME, pas d’une tonalité du VOR.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "Every VOR transmits its identifier in Morse, sometimes completed in plain language, and the voice channel can broadcast the recorded ATIS message. A clearance is given individually by the controller, on a communication frequency. Distance comes from a DME, not from a VOR tone.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.05",
+        "062.02.03.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.05, 062.02.03.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "concept_title": "À bord : OBI et HSI",
+      "level": 1,
+      "question": "Quels sont les trois éléments principaux de l’équipement VOR de bord ?",
+      "question_en": "What are the three main components of the airborne VOR equipment?",
+      "options": [
+        "Antenne, transpondeur, calculateur",
+        "Antenne, récepteur, indicateur",
+        "Interrogateur, transpondeur, indicateur",
+        "Interrogateur, récepteur, calculateur"
+      ],
+      "options_en": [
+        "Antenna, transponder, computer",
+        "Antenna, receiver, indicator",
+        "Interrogator, transponder, indicator",
+        "Interrogator, receiver, computer"
+      ],
+      "correct_answer": "Antenne, récepteur, indicateur",
+      "explanation": "L’avion ne fait que recevoir : une antenne capte le signal, un récepteur mesure la différence de phase et un indicateur la présente. L’interrogateur et le transpondeur appartiennent au DME, qui échange des impulsions. Un calculateur n’est pas nécessaire à la lecture d’un radial.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The aircraft only receives: an antenna picks up the signal, a receiver measures the phase difference and an indicator displays it. The interrogator and the transponder belong to the DME, which exchanges pulses. A computer is not needed to read a radial.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "concept_title": "À bord : OBI et HSI",
+      "level": 2,
+      "question": "L’indicateur VOR en annexe a une pleine échelle de 10°, soit 2° par point. Sur quel radial se trouve l’avion ?\n\n![Annexe : indicateur VOR, route affichée 060°, aiguille à deux points à droite, indication TO.](/illustrations/quiz-pro-062-105-f1.svg)",
+      "question_en": "The VOR indicator in the appendix has a full scale of 10°, that is 2° per dot. On which radial is the aircraft?\n\n![Appendix: VOR indicator, selected course 060°, needle two dots to the right, TO indication.](/illustrations/en/quiz-pro-062-105-f1.svg)",
+      "options": [
+        "236°",
+        "064°",
+        "244°",
+        "056°"
+      ],
+      "options_en": [
+        "236°",
+        "064°",
+        "244°",
+        "056°"
+      ],
+      "correct_answer": "244°",
+      "explanation": "La route affichée est 060° avec TO : l’axe correspond au radial 240°. L’aiguille est à droite de 4°, donc l’avion est à gauche de l’axe, au nord-ouest : 240 + 4 = 244°. Trouver 236° revient à placer l’avion du côté de l’aiguille ; 064° et 056° oublient l’indication TO.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The selected course is 060° with TO: the centre line is radial 240°. The needle is 4° to the right, so the aircraft is left of the centre line, to the north-west: 240 + 4 = 244°. Finding 236° places the aircraft on the needle side; 064° and 056° ignore the TO indication.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.02",
+        "062.02.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.02, 062.02.03.02.04",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "(60+180)+4",
+        "value": 244,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "concept_title": "À bord : OBI et HSI",
+      "level": 3,
+      "question": "Un avion est sur le radial 120° d’un VOR, au cap 270°. L’OBS de son OBI est réglé sur 090° et la pleine échelle vaut 10°. Que montre l’instrument ?",
+      "question_en": "An aircraft is on radial 120° of a VOR, heading 270°. The OBS of its OBI is set to 090° and full scale is 10°. What does the instrument show?",
+      "options": [
+        "TO, aiguille en butée à droite",
+        "TO, aiguille en butée à gauche",
+        "FROM, aiguille en butée à droite",
+        "FROM, aiguille en butée à gauche"
+      ],
+      "options_en": [
+        "TO, needle fully deflected right",
+        "TO, needle fully deflected left",
+        "FROM, needle fully deflected right",
+        "FROM, needle fully deflected left"
+      ],
+      "correct_answer": "FROM, aiguille en butée à gauche",
+      "explanation": "Le radial 120° est à 30° de la route 090° : moins de 90°, donc FROM. En regardant vers 090°, l’avion est à droite de l’axe et l’aiguille part à gauche, en butée car l’écart dépasse 10°. Répondre TO, ou placer l’aiguille à droite, c’est tenir compte du cap 270°, que l’OBI ignore.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "Radial 120° is 30° from course 090°: less than 90°, therefore FROM. Looking towards 090°, the aircraft is right of the centre line and the needle goes left, fully deflected because the deviation exceeds 10°. Answering TO, or placing the needle on the right, means using heading 270°, which the OBI ignores.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.03",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "concept_title": "À bord : OBI et HSI",
+      "level": 2,
+      "question": "Le HSI en annexe est réglé sur un VOR et un point vaut 5°. Sur quel radial se trouve l’avion ?\n\n![Annexe : HSI au cap 100°, flèche de route sur 130°, barre d’écart à un point à gauche, indication FROM.](/illustrations/quiz-pro-062-105-f2.svg)",
+      "question_en": "The HSI in the appendix is tuned to a VOR and one dot is 5°. On which radial is the aircraft?\n\n![Appendix: HSI heading 100°, course arrow on 130°, deviation bar one dot to the left, FROM indication.](/illustrations/en/quiz-pro-062-105-f2.svg)",
+      "options": [
+        "305°",
+        "135°",
+        "315°",
+        "125°"
+      ],
+      "options_en": [
+        "305°",
+        "135°",
+        "315°",
+        "125°"
+      ],
+      "correct_answer": "135°",
+      "explanation": "La flèche de route est sur 130° avec FROM : l’axe est le radial 130°. La barre est à gauche d’un point, soit 5° ; l’avion est donc à droite de l’axe, sur 130 + 5 = 135°. Lire 125° inverse le côté ; 315° et 305° traitent FROM comme TO. Le cap de 100° n’intervient pas.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The course arrow is on 130° with FROM: the centre line is radial 130°. The bar is one dot to the left, that is 5°; the aircraft is therefore right of the centre line, on 130 + 5 = 135°. Reading 125° reverses the side; 315° and 305° treat FROM as TO. The heading of 100° plays no part.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.02",
+        "062.02.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.02, 062.02.03.02.04",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "130+5",
+        "value": 135,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C03",
+      "concept_title": "À bord : OBI et HSI",
+      "level": 3,
+      "question": "Un avion au cap 090° se dirige vers un VOR en suivant le radial 270°. Son indicateur est celui de l’annexe. De quel côté virer pour revenir sur l’axe, et pourquoi ?\n\n![Annexe : indicateur VOR, route affichée 270°, aiguille à deux points à droite, indication FROM.](/illustrations/quiz-pro-062-105-f3.svg)",
+      "question_en": "An aircraft heading 090° is flying towards a VOR along radial 270°. Its indicator is shown in the appendix. Which way should it turn to regain the centre line, and why?\n\n![Appendix: VOR indicator, selected course 270°, needle two dots to the right, FROM indication.](/illustrations/en/quiz-pro-062-105-f3.svg)",
+      "options": [
+        "À gauche : la route affichée est l’inverse de la route suivie",
+        "À gauche : l’aiguille désigne le côté de l’avion avec FROM",
+        "À droite : la route affichée est celle du radial suivi",
+        "À droite : l’aiguille désigne le côté de l’axe pour ce cap"
+      ],
+      "options_en": [
+        "Left: the selected course is the reverse of the track flown",
+        "Left: the needle shows the side of the aircraft with FROM",
+        "Right: the selected course is that of the radial flown",
+        "Right: the needle shows the side of the centre line on this heading"
+      ],
+      "correct_answer": "À gauche : la route affichée est l’inverse de la route suivie",
+      "explanation": "Avec 270° affiché, l’aiguille à droite signifie que l’axe est à droite pour qui vole vers l’ouest, donc au nord de l’avion. Au cap 090°, le nord est à gauche. Virer à droite, vers l’aiguille, éloignerait de l’axe. FROM n’est pas la cause : c’est l’opposition entre route affichée et route suivie qui inverse le sens.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "With 270° selected, a needle to the right means the centre line is on the right for someone flying west, therefore north of the aircraft. On heading 090°, north is to the left. Turning right, towards the needle, would increase the deviation. FROM is not the cause: the opposition between selected course and track flown reverses the sense.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.03",
+        "062.02.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.03, 062.02.03.02.04",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C04",
+      "concept_title": "Le RMI et le relèvement vrai",
+      "level": 1,
+      "question": "Sur le RMI en annexe, l’aiguille double est celle du VOR. Quel est le radial de l’avion ?\n\n![Annexe : RMI au cap 060°, pointe de l’aiguille double sur 215°.](/illustrations/quiz-pro-062-105-f4.svg)",
+      "question_en": "On the RMI in the appendix, the double needle is the VOR needle. What is the aircraft’s radial?\n\n![Appendix: RMI heading 060°, head of the double needle on 215°.](/illustrations/en/quiz-pro-062-105-f4.svg)",
+      "options": [
+        "155°",
+        "335°",
+        "035°",
+        "215°"
+      ],
+      "options_en": [
+        "155°",
+        "335°",
+        "035°",
+        "215°"
+      ],
+      "correct_answer": "035°",
+      "explanation": "Le radial se lit à la queue de l’aiguille : la pointe est sur 215°, la queue sur 035°. La valeur 215° est le QDM, la route vers la station. Les valeurs 155° et 335° mesurent les angles de l’aiguille à partir du nez de l’avion au cap 060°, et non sur la carte du compas.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The radial is read at the tail of the needle: the head is on 215°, the tail on 035°. The value 215° is the QDM, the track to the station. The values 155° and 335° measure the needle angles from the nose of the aircraft on heading 060°, not on the compass card.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.01",
+        "062.02.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.01, 062.02.03.02.04",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "215-180",
+        "value": 35,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C04",
+      "concept_title": "Le RMI et le relèvement vrai",
+      "level": 2,
+      "question": "Un avion est sur le radial 312° d’un VOR. La déclinaison magnétique est de 9° est à la station et de 5° est à l’avion. Quel relèvement vrai depuis la station faut-il tracer sur la carte ?",
+      "question_en": "An aircraft is on radial 312° of a VOR. Magnetic variation is 9° east at the station and 5° east at the aircraft. Which true bearing from the station should be plotted on the chart?",
+      "options": [
+        "307°",
+        "317°",
+        "321°",
+        "303°"
+      ],
+      "options_en": [
+        "307°",
+        "317°",
+        "321°",
+        "303°"
+      ],
+      "correct_answer": "321°",
+      "explanation": "L’origine des radials est le nord magnétique de la station : on applique donc sa déclinaison, 312 + 9 = 321°. Obtenir 303° vient d’une erreur de signe, car une déclinaison est s’ajoute. Les résultats 317° et 307° emploient la déclinaison à l’avion, valable pour un NDB.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The origin of radials is magnetic north at the station, so its variation is applied: 312 + 9 = 321°. Getting 303° comes from a sign error, since easterly variation is added. The results 317° and 307° use the variation at the aircraft, which is valid for an NDB.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "312+9",
+        "value": 321,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C04",
+      "concept_title": "Le RMI et le relèvement vrai",
+      "level": 3,
+      "question": "Le RMI d’un avion est représenté en annexe ; l’aiguille double est celle du VOR. La déclinaison magnétique est de 3° ouest à la station et de 1° est à l’avion. Quel est le relèvement vrai de l’avion depuis la station ?\n\n![Annexe : RMI au cap 180°, pointe de l’aiguille double sur 070°.](/illustrations/quiz-pro-062-105-f5.svg)",
+      "question_en": "The RMI of an aircraft is shown in the appendix; the double needle is the VOR needle. Magnetic variation is 3° west at the station and 1° east at the aircraft. What is the true bearing of the aircraft from the station?\n\n![Appendix: RMI heading 180°, head of the double needle on 070°.](/illustrations/en/quiz-pro-062-105-f5.svg)",
+      "options": [
+        "247°",
+        "253°",
+        "251°",
+        "067°"
+      ],
+      "options_en": [
+        "247°",
+        "253°",
+        "251°",
+        "067°"
+      ],
+      "correct_answer": "247°",
+      "explanation": "La pointe est sur 070°, donc le radial est 250°. La déclinaison de la station est ouest, on la retranche : 250 − 3 = 247°. Ajouter 3 donne 253° ; prendre la déclinaison à l’avion donne 251° ; partir de la pointe au lieu de la queue donne 067°.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The head is on 070°, so the radial is 250°. Variation at the station is westerly, so subtract it: 250 − 3 = 247°. Adding 3 gives 253°; using the variation at the aircraft gives 251°; starting from the head instead of the tail gives 067°.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.01",
+        "062.02.03.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.01, 062.02.03.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "70+180-3",
+        "value": 247,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "concept_title": "Voler avec un VOR",
+      "level": 2,
+      "question": "Un avion s’éloigne d’un VOR sur le radial 360°, avec 360° affiché et l’aiguille centrée. Le vent souffle du 270°. Le pilote garde le cap 360°. Qu’observe-t-il, et comment corriger ?",
+      "question_en": "An aircraft is flying outbound from a VOR on radial 360°, with 360° selected and the needle centred. The wind is from 270°. The pilot holds heading 360°. What is observed, and what is the correction?",
+      "options": [
+        "L’aiguille part à droite ; prendre un cap de 350°",
+        "L’aiguille part à gauche ; prendre un cap de 010°",
+        "L’aiguille part à droite ; prendre un cap de 010°",
+        "L’aiguille part à gauche ; prendre un cap de 350°"
+      ],
+      "options_en": [
+        "The needle moves right; take a heading of 350°",
+        "The needle moves left; take a heading of 010°",
+        "The needle moves right; take a heading of 010°",
+        "The needle moves left; take a heading of 350°"
+      ],
+      "correct_answer": "L’aiguille part à gauche ; prendre un cap de 350°",
+      "explanation": "Le vent d’ouest pousse l’avion à l’est de l’axe : l’axe est à gauche, l’aiguille aussi. On vire vers l’aiguille, face au vent, par exemple au 350°. Un cap de 010° ajouterait à la dérive. Une aiguille à droite correspondrait à un vent d’est.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The westerly wind pushes the aircraft east of the centre line: the centre line is to the left and so is the needle. Turn towards the needle, into the wind, for example 350°. A heading of 010° would add to the drift. A needle to the right would correspond to an easterly wind.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.05",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "concept_title": "Voler avec un VOR",
+      "level": 3,
+      "question": "Un avion est sur le radial 200° d’un VOR. Il doit rejoindre le radial 170° en rapprochement, avec un angle d’interception de 45° et sans vent. Quel cap prendre ?",
+      "question_en": "An aircraft is on radial 200° of a VOR. It must join radial 170° inbound, with a 45° intercept angle and no wind. Which heading should be taken?",
+      "options": [
+        "305°",
+        "035°",
+        "125°",
+        "215°"
+      ],
+      "options_en": [
+        "305°",
+        "035°",
+        "125°",
+        "215°"
+      ],
+      "correct_answer": "035°",
+      "explanation": "En rapprochement sur le radial 170°, la route est 350°. L’avion est à l’ouest de cet axe : il doit voler plus à l’est, donc 350 + 45 = 395, soit 035°. Le cap 305° part du mauvais côté. Les caps 125° et 215° sont calculés à partir de 170°, la route d’éloignement.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "Inbound on radial 170°, the course is 350°. The aircraft is west of that line: it must fly further east, so 350 + 45 = 395, that is 035°. Heading 305° goes to the wrong side. Headings 125° and 215° are calculated from 170°, the outbound course.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.05",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ],
+      "check": {
+        "expr": "(170+180+45)%360",
+        "value": 35,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "concept_title": "Voler avec un VOR",
+      "level": 2,
+      "question": "Un avion suit une route magnétique de 030°. Il passe à côté d’un VOR situé à sa droite. Quel radial coupe-t-il au travers de la station ?",
+      "question_en": "An aircraft is following a magnetic track of 030°. It passes a VOR located on its right. Which radial does it cross when abeam the station?",
+      "options": [
+        "030°",
+        "210°",
+        "120°",
+        "300°"
+      ],
+      "options_en": [
+        "030°",
+        "210°",
+        "120°",
+        "300°"
+      ],
+      "correct_answer": "300°",
+      "explanation": "Au travers, la station est à 90° à droite de la route, dans la direction 030 + 90 = 120°. Le radial est l’opposé, 300° : l’avion est au nord-ouest de la station. La valeur 120° est la direction vers la station ; 030° et 210° supposent un passage à la verticale, le long de l’axe.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "Abeam, the station is 90° to the right of track, in direction 030 + 90 = 120°. The radial is the reciprocal, 300°: the aircraft is north-west of the station. The value 120° is the direction to the station; 030° and 210° assume an overhead passage along the course.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30+90+180",
+        "value": 300,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "concept_title": "Voler avec un VOR",
+      "level": 2,
+      "question": "Une approche VOR se fait sur une route finale de 255° vers la station. La pleine échelle de l’indicateur vaut 10°. Entre quels radials l’avion est-il considéré comme établi ?",
+      "question_en": "A VOR approach is flown on a final track of 255° towards the station. Full scale on the indicator is 10°. Between which radials is the aircraft considered established?",
+      "options": [
+        "065° et 085°",
+        "070° et 080°",
+        "250° et 260°",
+        "245° et 265°"
+      ],
+      "options_en": [
+        "065° and 085°",
+        "070° and 080°",
+        "250° and 260°",
+        "245° and 265°"
+      ],
+      "correct_answer": "070° et 080°",
+      "explanation": "Pour voler au 255° vers la station, l’avion est sur le radial 075°. Il est établi dans la moitié de la pleine échelle, soit 5° de part et d’autre : de 070° à 080°. L’intervalle 065° à 085° prend toute l’échelle. Les deux autres confondent la route vers la station et le radial.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "To fly 255° towards the station, the aircraft is on radial 075°. It is established within half of full scale, that is 5° on each side: from 070° to 080°. The interval 065° to 085° uses the whole scale. The other two confuse the track to the station with the radial.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.04.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      ],
+      "regulatory_reference": "Doc 8168, vol. I, partie II, section 5, 3.3.4"
+    },
+    {
+      "concept_id": "ATPL_062_105_C05",
+      "concept_title": "Voler avec un VOR",
+      "level": 1,
+      "question": "En région montagneuse, l’aiguille d’un VOR oscille lentement de part et d’autre de l’axe alors que le cap est stable. Quelle est la cause la plus probable ?",
+      "question_en": "In mountainous terrain, a VOR needle swings slowly either side of the centre line while the heading is steady. What is the most likely cause?",
+      "options": [
+        "Un passage dans le cône de confusion",
+        "Un retour ionosphérique du signal la nuit",
+        "Des réflexions du signal sur le relief",
+        "Une dérive due à un vent traversier"
+      ],
+      "options_en": [
+        "A flight through the cone of confusion",
+        "A return of the signal from the ionosphere at night",
+        "Reflections of the signal from terrain",
+        "A drift caused by a crosswind"
+      ],
+      "correct_answer": "Des réflexions du signal sur le relief",
+      "explanation": "Le mélange du signal direct et des signaux réfléchis par le relief courbe les radials : c’est le scalloping. L’effet de nuit par l’ionosphère touche les basses fréquences de l’ADF. Le cône de confusion ne concerne que la verticale de la station, et le vent traversier écarte l’aiguille d’un seul côté.\n\n![Vue de dessus d’un VOR et d’un avion au sud-est, avec l’OBI, le HSI et le RMI correspondants.](/illustrations/pro-062-105.svg)",
+      "explanation_en": "The mixture of the direct signal and signals reflected by terrain bends the radials: this is scalloping. Night effect through the ionosphere affects the low frequencies of the ADF. The cone of confusion exists only overhead the station, and a crosswind moves the needle to one side only.\n\n![Top view of a VOR and an aircraft to the south-east, with the matching OBI, HSI and RMI.](/illustrations/en/pro-062-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.03.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.03.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, supplément C, 3.2.1"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-105-f1.svg",
+      "alt": "Annexe : indicateur VOR, route affichée 060°, aiguille à deux points à droite, indication TO.",
+      "alt_en": "Appendix: VOR indicator, selected course 060°, needle two dots to the right, TO indication.",
+      "kind": "vor",
+      "params": {
+        "obs": 60,
+        "dev": 4,
+        "flag": "TO"
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-105-f2.svg",
+      "alt": "Annexe : HSI au cap 100°, flèche de route sur 130°, barre d’écart à un point à gauche, indication FROM.",
+      "alt_en": "Appendix: HSI heading 100°, course arrow on 130°, deviation bar one dot to the left, FROM indication.",
+      "kind": "hsi",
+      "params": {
+        "hdg": 100,
+        "crs": 130,
+        "dev": -1,
+        "to": "FROM",
+        "src": "VOR"
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-105-f3.svg",
+      "alt": "Annexe : indicateur VOR, route affichée 270°, aiguille à deux points à droite, indication FROM.",
+      "alt_en": "Appendix: VOR indicator, selected course 270°, needle two dots to the right, FROM indication.",
+      "kind": "vor",
+      "params": {
+        "obs": 270,
+        "dev": 4,
+        "flag": "FROM"
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-105-f4.svg",
+      "alt": "Annexe : RMI au cap 060°, pointe de l’aiguille double sur 215°.",
+      "alt_en": "Appendix: RMI heading 060°, head of the double needle on 215°.",
+      "kind": "rmi",
+      "params": {
+        "hdg": 60,
+        "vor": 215
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-105-f5.svg",
+      "alt": "Annexe : RMI au cap 180°, pointe de l’aiguille double sur 070°.",
+      "alt_en": "Appendix: RMI heading 180°, head of the double needle on 070°.",
+      "kind": "rmi",
+      "params": {
+        "hdg": 180,
+        "vor": 70
+      }
+    }
+  ]
+}

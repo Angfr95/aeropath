@@ -3,12 +3,11 @@
     "module_id": "PPL_NAV_001",
     "program": "PPL",
     "subject": "Navigation",
-    "chapter_title": "Principes de base de la navigation aérienne",
-    "chapter_title_en": "Basic Principles of Air Navigation",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : se situer et s'orienter; cap, route et relèvement; exemple de conversion.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: position and orientation; heading, track and bearing; a conversion example.",
+    "chapter_title": "Distances, directions, route et cap",
+    "chapter_title_en": "Distances, directions, track and heading",
+    "learning_objective": "Convertir les unités de la navigation, mesurer une direction dans la bonne référence et passer de la route vraie au cap compas avec les bons signes.",
+    "learning_objective_en": "Convert the units of navigation, measure a direction from the right reference and go from true track to compass heading with the right signs.",
     "difficulty": "beginner",
-    "estimated_duration_minutes": 10,
     "prerequisites": [],
     "tags": [
       "navigation",
@@ -17,8 +16,9 @@
       "track",
       "bearing"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
@@ -26,560 +26,685 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "SIA — AIP France",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-nav-001.svg",
-      "alt": "Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez."
+      "alt": "Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.",
+      "alt_en": "Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.",
+      "title": "Un avion, trois nords, trois caps",
+      "title_en": "One aeroplane, three norths, three headings",
+      "subtitle": "Le nez ne bouge pas : seul change le nord d’où part l’angle.",
+      "subtitle_en": "The nose does not move: only the north from which the angle starts changes."
     },
     "exam_subject": "navigation",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 2
   },
   "concepts": [
     {
       "concept_id": "PPL_NAV_001_C01",
-      "title": "Se situer et s'orienter",
-      "title_en": "Position and orientation",
-      "content": "![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)\n\nLa latitude mesure la position au nord ou au sud de l'équateur ; la longitude, à l'est ou à l'ouest du méridien d'origine. Une minute de latitude correspond approximativement à un mille marin, soit 1 852 m. Le nœud représente un mille marin par heure. Sur une carte, utiliser l'échelle et les références adaptées plutôt qu'une conversion improvisée en kilomètres.",
-      "content_en": "![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)\n\nLatitude measures position north or south of the equator; longitude measures position east or west of the prime meridian. One minute of latitude corresponds approximately to one nautical mile, equal to 1,852 m. A knot is one nautical mile per hour. On a chart, use the appropriate scale and references rather than an improvised conversion to kilometres.",
+      "title": "Distances, unités et directions",
+      "title_en": "Distances, units and directions",
+      "content": "![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)\n\nUne route se décrit par une distance et une direction. Une erreur d’unité ou de sens de lecture éloigne l’avion du but, même si le reste du calcul est juste.\n\n### Les unités de la navigation\n\n- **Mille marin** (NM) : unité de distance. 1 NM = 1 852 m, soit à très peu près la longueur d’un arc d’**une minute de latitude**, le long d’un méridien.\n- **Nœud** (kt) : unité de vitesse. 1 kt = 1 NM par heure = 1,852 km/h.\n- **Pied** (ft) : unité d’altitude et de hauteur. 1 ft = 0,3048 m, donc 1 m = 3,28 ft.\n- **Kilomètre** et **mètre** : visibilité, longueur des pistes.\n- **Mille terrestre** (SM, statute mile) : 1 609 m. Il figure dans des documents américains et ne doit pas être confondu avec le mille marin.\n\n| Conversion | Calcul | De tête |\n|---|---|---|\n| NM en km, kt en km/h | × 1,852 | doubler, puis retirer 10 % |\n| km en NM, km/h en kt | ÷ 1,852 | prendre la moitié, puis ajouter 10 % |\n| ft en m | × 0,3048 | multiplier par 0,3 |\n| m en ft | ÷ 0,3048 | tripler, puis ajouter 10 % |\n| m/s en ft/min | × 197 | multiplier par 200 |\n| m/s en kt | × 1,94 | doubler |\n\n- Exemple 1 : 100 km. La moitié fait 50 ; avec 10 % de plus, 55 NM (calcul exact : 54 NM).\n- Exemple 2 : une colline de 900 m. Le triple fait 2 700 ; avec 10 % de plus, 2 970 ft (calcul exact : 2 953 ft). S’arrêter à 2 700 ft fait perdre 250 ft de marge au-dessus du relief.\n\nContrôle du résultat : le mille marin est plus long que le kilomètre, donc une distance compte moins de NM que de km. Le pied est plus court que le mètre, donc une altitude compte plus de pieds que de mètres.\n\n### Compter une direction\n\nUne direction est un angle compté **à partir du nord, dans le sens horaire**, de 000° à 360°. Elle s’écrit avec trois chiffres. Nord 360°, nord-est 045°, est 090°, sud-est 135°, sud 180°, sud-ouest 225°, ouest 270°, nord-ouest 315°.\n\nUn virage à droite augmente cette valeur, un virage à gauche la diminue. Si le résultat dépasse 360, retrancher 360 ; s’il est négatif, ajouter 360. Cap 020°, virage de 50° à gauche : 20 − 50 = −30, soit 330°. La direction opposée se trouve à 180° : l’opposé de 215° est 035°.\n\n### Trois nords\n\n- **Nord vrai** : direction du pôle Nord géographique. Les méridiens tracés sur la carte la matérialisent.\n- **Nord magnétique** : direction que prend une aiguille aimantée soumise au champ terrestre, loin de tout métal.\n- **Nord compas** : direction indiquée par le compas de bord, dont l’aiguille subit aussi le magnétisme de l’avion.\n\nPréciser la référence fait partie de la mesure : 084° vrai et 084° magnétique ne sont pas la même direction.\n\n**À retenir**\n\n- 1 NM = 1 852 m, environ une minute de latitude ; 1 ft = 0,3048 m.\n- Les directions se comptent depuis le nord, dans le sens horaire.\n- Méridiens de la carte : nord vrai. Aiguille libre : nord magnétique. Compas de bord : nord compas.",
+      "content_en": "![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)\n\nA track is described by a distance and a direction. A mistake in the unit or in the direction of reading takes the aeroplane away from its destination, even if the rest of the calculation is right.\n\n### The units of navigation\n\n- **Nautical mile** (NM): unit of distance. 1 NM = 1,852 m, very nearly the length of an arc of **one minute of latitude**, along a meridian.\n- **Knot** (kt): unit of speed. 1 kt = 1 NM per hour = 1.852 km/h.\n- **Foot** (ft): unit of altitude and height. 1 ft = 0.3048 m, so 1 m = 3.28 ft.\n- **Kilometre** and **metre**: visibility, runway length.\n- **Statute mile** (SM): 1,609 m. It appears in American documents and must not be confused with the nautical mile.\n\n| Conversion | Calculation | Mental method |\n|---|---|---|\n| NM to km, kt to km/h | × 1.852 | double, then take off 10% |\n| km to NM, km/h to kt | ÷ 1.852 | take half, then add 10% |\n| ft to m | × 0.3048 | multiply by 0.3 |\n| m to ft | ÷ 0.3048 | triple, then add 10% |\n| m/s to ft/min | × 197 | multiply by 200 |\n| m/s to kt | × 1.94 | double |\n\n- Example 1: 100 km. Half is 50; with 10% more, 55 NM (exact value: 54 NM).\n- Example 2: a hill 900 m high. Three times is 2,700; with 10% more, 2,970 ft (exact value: 2,953 ft). Stopping at 2,700 ft loses 250 ft of margin above the terrain.\n\nChecking the result: a nautical mile is longer than a kilometre, so a distance has fewer NM than km. A foot is shorter than a metre, so an altitude has more feet than metres.\n\n### Counting a direction\n\nA direction is an angle counted **from north, clockwise**, from 000° to 360°. It is written with three figures. North 360°, north-east 045°, east 090°, south-east 135°, south 180°, south-west 225°, west 270°, north-west 315°.\n\nA right turn increases this value, a left turn decreases it. If the result is more than 360, subtract 360; if it is negative, add 360. Heading 020°, left turn through 50°: 20 − 50 = −30, which is 330°. The opposite direction is 180° away: the reciprocal of 215° is 035°.\n\n### Three norths\n\n- **True north**: direction of the geographic North Pole. The meridians drawn on the chart show it.\n- **Magnetic north**: direction taken by a magnetised needle under the influence of the Earth’s field, away from any metal.\n- **Compass north**: direction shown by the aeroplane’s compass, whose needle is also affected by the magnetism of the aeroplane.\n\nStating the reference is part of the measurement: 084° true and 084° magnetic are not the same direction.\n\n**Key points**\n\n- 1 NM = 1,852 m, about one minute of latitude; 1 ft = 0.3048 m.\n- Directions are counted from north, clockwise.\n- Chart meridians: true north. Free needle: magnetic north. Aeroplane’s compass: compass north.",
       "difficulty": "beginner",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing"
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Se situer et s'orienter"
+      "syllabus_items": [
+        "NAV.04",
+        "NAV.03"
+      ],
+      "learning_objective": "Distances, unités et directions",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Distances et unités : conversions, minute de latitude ; Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones"
     },
     {
       "concept_id": "PPL_NAV_001_C02",
-      "title": "Cap, route et relèvement",
-      "title_en": "Heading, track and bearing",
-      "content": "Le cap est l'orientation de l'axe longitudinal de l'avion. La route est la direction du déplacement au sol. Le vent peut les rendre différents. Un relèvement est une direction vers ou depuis un point selon la convention utilisée. Une valeur angulaire doit préciser sa référence : nord vrai, nord magnétique ou axe de l'avion.",
-      "content_en": "Heading is the orientation of the aircraft's longitudinal axis. Track is the direction of movement over the ground. Wind can make them different. A bearing is a direction to or from a point, depending on the convention used. An angular value must specify its reference: true north, magnetic north or the aircraft's axis.",
+      "title": "Cap, route, dérive et relèvement",
+      "title_en": "Heading, track, drift and bearing",
+      "content": "Le nez de l’avion et son trajet au sol ne pointent pas toujours dans la même direction. Les confondre suffit à manquer le but dès que le vent est de travers.\n\n### Cap et route\n\n- **Cap** (heading) : angle entre le nord et l’axe longitudinal de l’avion. C’est ce qu’affichent le compas et le conservateur de cap.\n- **Route** (track) : angle entre le nord et le trajet au sol. C’est ce que représente le trait tracé sur la carte.\n\nLe nord choisi donne son nom à l’angle :\n\n| Nord de référence | Cap | Route |\n|---|---|---|\n| vrai | cap vrai (Cv) | route vraie (Rv) |\n| magnétique | cap magnétique (Cm) | route magnétique (Rm) |\n| compas | cap compas (Cc) | non utilisée |\n\n### La dérive\n\nLe vent déplace la masse d’air dans laquelle l’avion vole. La **dérive** (X) est l’angle compté **de l’axe longitudinal de l’avion vers la route suivie**.\n\n- Vent venant de la gauche : l’avion est poussé vers la droite. La dérive est à droite, comptée positivement.\n- Vent venant de la droite : la dérive est à gauche, comptée négativement.\n- Vent nul, ou exactement de face ou arrière : pas de dérive, cap et route sont confondus.\n\n**Rv = Cv + X** et **Rm = Cm + X**\n\nExemple : au Cm 070°, avec un vent venant de la gauche, la dérive est de 8° à droite. L’avion suit la Rm 70 + 8 = 078°.\n\nPour suivre la Rm 070° avec ce vent, il faut placer le nez **du côté d’où vient le vent** : Cm = 70 − 8 = 062°. Cette **correction de dérive** a la même valeur que la dérive et le sens opposé. Les documents en anglais la nomment **WCA** (wind correction angle), positive à droite, négative à gauche : **cap = route + WCA**. Ici, 70 + (−8) = 062°.\n\n### Relèvement et gisement\n\n- **Relèvement** (bearing) : angle entre le nord, vrai ou magnétique, et la direction d’un repère vu de l’avion.\n- **Gisement** (relative bearing) : angle entre l’axe de l’avion et la direction du repère, compté depuis le nez dans le sens horaire, de 000° à 360°.\n\n**Relèvement = cap + gisement**\n\nExemple : au cap vrai 200°, un lac est vu à 30° à gauche du nez. Son gisement est 360 − 30 = 330°. Son relèvement vrai est 200 + 330 = 530, moins 360, soit 170°. Contrôle : 30° à gauche de 200° donne bien 170°.\n\nPiège fréquent : prendre « 30° à gauche » pour un gisement de 030°. Ce gisement désigne un repère vu à droite.\n\n**À retenir**\n\n- Le cap décrit le nez, la route décrit le trajet au sol.\n- Vent de gauche, dérive à droite ; la correction se fait vers le vent.\n- Relèvement = cap + gisement.",
+      "content_en": "The nose of the aeroplane and its path over the ground do not always point in the same direction. Confusing them is enough to miss the destination as soon as there is a crosswind.\n\n### Heading and track\n\n- **Heading**: angle between north and the longitudinal axis of the aeroplane. It is what the compass and the heading indicator show.\n- **Track**: angle between north and the path over the ground. It is what the line drawn on the chart represents.\n\nThe north that is chosen gives the angle its name. The French abbreviations are shown in brackets:\n\n| Reference north | Heading | Track |\n|---|---|---|\n| true | true heading (Cv) | true track (Rv) |\n| magnetic | magnetic heading (Cm) | magnetic track (Rm) |\n| compass | compass heading (Cc) | not used |\n\n### Drift\n\nWind moves the air mass in which the aeroplane is flying. **Drift** (X) is the angle counted **from the longitudinal axis of the aeroplane to the track made good**.\n\n- Wind from the left: the aeroplane is pushed to the right. The drift is to the right, counted as positive.\n- Wind from the right: the drift is to the left, counted as negative.\n- No wind, or wind exactly ahead or behind: no drift, heading and track are the same.\n\n**Rv = Cv + X** and **Rm = Cm + X**\n\nExample: on Cm 070°, with the wind from the left, the drift is 8° to the right. The aeroplane follows Rm 70 + 8 = 078°.\n\nTo follow Rm 070° in this wind, the nose must be placed **on the side the wind comes from**: Cm = 70 − 8 = 062°. This **wind correction angle** has the same value as the drift and the opposite direction. Its abbreviation is **WCA**, positive to the right, negative to the left: **heading = track + WCA**. Here, 70 + (−8) = 062°.\n\n### Bearing and relative bearing\n\n- **Bearing**: angle between north, true or magnetic, and the direction of a landmark seen from the aeroplane.\n- **Relative bearing**: angle between the axis of the aeroplane and the direction of the landmark, counted clockwise from the nose, from 000° to 360°.\n\n**Bearing = heading + relative bearing**\n\nExample: on true heading 200°, a lake is seen 30° to the left of the nose. Its relative bearing is 360 − 30 = 330°. Its true bearing is 200 + 330 = 530, minus 360, which is 170°. Check: 30° to the left of 200° is indeed 170°.\n\nCommon trap: taking “30° to the left” for a relative bearing of 030°. That relative bearing means a landmark seen on the right.\n\n**Key points**\n\n- Heading describes the nose, track describes the path over the ground.\n- Wind from the left, drift to the right; the correction is made into the wind.\n- Bearing = heading + relative bearing.",
       "difficulty": "beginner",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing"
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Cap, route et relèvement"
+      "syllabus_items": [
+        "NAV.08",
+        "NAV.03"
+      ],
+      "learning_objective": "Cap, route, dérive et relèvement",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé ; Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "title": "Exemple de conversion",
-      "title_en": "A conversion example",
-      "content": "Une route vraie vaut 100° et la déclinaison locale est 3° est. Avec la convention est positive, la route magnétique vaut 100° moins 3°, soit 097°. Cela ne donne pas encore le cap à tenir : il faut ensuite prendre en compte le vent et la déviation éventuelle du compas. Écrire les étapes évite de mélanger les corrections.",
-      "content_en": "True track is 100° and local variation is 3° east. Taking east as positive, magnetic track is 100° minus 3°, or 097°. This is not yet the heading to fly: wind and any compass deviation must then be considered. Writing down the steps avoids mixing the corrections.",
+      "title": "De la route vraie au cap compas",
+      "title_en": "From true track to compass heading",
+      "content": "La carte donne une route vraie, le compas affiche un cap compas. Trois angles les relient : la dérive, la déclinaison et la déviation.\n\n### Des angles avec un signe\n\n- **Déclinaison magnétique** (Dm, variation) : angle du nord vrai vers le nord magnétique. Elle dépend du lieu.\n- **Déviation** (d, deviation) : angle du nord magnétique vers le nord compas. Elle dépend de l’avion et de son cap.\n\n| Angle | Positif | Négatif | Il sépare |\n|---|---|---|---|\n| Dm | Est | Ouest | le nord vrai et le nord magnétique |\n| d | Est | Ouest | le nord magnétique et le nord compas |\n| X | à droite | à gauche | l’axe de l’avion et la route |\n\n**Cv = Cm + Dm** ; **Cm = Cc + d** ; **Rv = Cv + X**\n\nLa déclinaison s’applique aux routes de la même façon : Rv = Rm + Dm. Le vent n’intervient pas entre deux caps ; il n’agit qu’entre un cap et une route.\n\nPourquoi ces signes ? Quand le nord magnétique est à l’ouest, donc à gauche du nord vrai, un angle compté depuis le nord magnétique commence plus tôt : il est plus grand. Avec une déclinaison Ouest, Cm est supérieur à Cv ; avec une déclinaison Est, il lui est inférieur.\n\n### De la carte vers le compas\n\nRetrancher chaque angle avec son signe.\n\nExemple : Rv 236°, dérive 5° à gauche (X = −5), Dm 2° E (+2), déviation 3° W (−3).\n\n- Cv = 236 − (−5) = 241°\n- Cm = 241 − 2 = 239°\n- Cc = 239 − (−3) = 242°\n\nContrôle des signes, une étape à la fois :\n\n- dérive à gauche, donc vent de la droite : le nez se place à droite de la route, et 241 est bien plus grand que 236 ;\n- déclinaison Est : le cap magnétique est plus petit que le cap vrai, 239 après 241 ;\n- déviation Ouest : le cap compas est plus grand que le cap magnétique, 242 après 239.\n\nPasser par la route magnétique donne le même résultat : Rm = 236 − 2 = 234°, puis Cm = 234 − (−5) = 239°.\n\n### Du compas vers la carte\n\nAjouter chaque angle avec son signe.\n\nExemple : Cc 087°, déviation 2° E, Dm 4° W, dérive 6° à droite.\n\n- Cm = 87 + 2 = 089°\n- Cv = 89 − 4 = 085°\n- Rv = 85 + 6 = 091°\n\n### Pièges fréquents\n\n- Comparer une route vraie à un cap magnétique : les deux angles n’ont pas le même nord.\n- Corriger la dérive du côté où le vent pousse : l’écart double au lieu de s’annuler.\n- Garder la même opération en changeant de sens. Vers le compas on retranche, vers la carte on ajoute.\n\n**À retenir**\n\n- Est et droite : positifs. Ouest et gauche : négatifs.\n- Cv = Cm + Dm ; Cm = Cc + d ; Rv = Cv + X.\n- De la carte vers le compas, retrancher ; du compas vers la carte, ajouter.\n- Déclinaison Ouest : le cap magnétique est plus grand que le cap vrai.",
+      "content_en": "The chart gives a true track, the compass shows a compass heading. Three angles link them: drift, variation and deviation.\n\n### Angles with a sign\n\n- **Magnetic variation** (Dm in French): angle from true north to magnetic north. It depends on the place.\n- **Deviation** (d): angle from magnetic north to compass north. It depends on the aeroplane and on its heading.\n\n| Angle | Positive | Negative | It separates |\n|---|---|---|---|\n| Dm | East | West | true north and magnetic north |\n| d | East | West | magnetic north and compass north |\n| X | to the right | to the left | the axis of the aeroplane and the track |\n\n**Cv = Cm + Dm**; **Cm = Cc + d**; **Rv = Cv + X**\n\nVariation applies to tracks in the same way: Rv = Rm + Dm. The wind plays no part between two headings; it only acts between a heading and a track.\n\nWhy these signs? When magnetic north lies to the west, that is to the left of true north, an angle counted from magnetic north starts earlier: it is larger. With West variation, Cm is greater than Cv; with East variation, it is smaller.\n\n### From the chart to the compass\n\nSubtract each angle with its sign.\n\nExample: Rv 236°, drift 5° left (X = −5), Dm 2° E (+2), deviation 3° W (−3).\n\n- Cv = 236 − (−5) = 241°\n- Cm = 241 − 2 = 239°\n- Cc = 239 − (−3) = 242°\n\nChecking the signs, one step at a time:\n\n- drift to the left, so wind from the right: the nose is to the right of the track, and 241 is indeed greater than 236;\n- East variation: the magnetic heading is smaller than the true heading, 239 after 241;\n- West deviation: the compass heading is greater than the magnetic heading, 242 after 239.\n\nGoing through the magnetic track gives the same result: Rm = 236 − 2 = 234°, then Cm = 234 − (−5) = 239°.\n\n### From the compass to the chart\n\nAdd each angle with its sign.\n\nExample: Cc 087°, deviation 2° E, Dm 4° W, drift 6° right.\n\n- Cm = 87 + 2 = 089°\n- Cv = 89 − 4 = 085°\n- Rv = 85 + 6 = 091°\n\n### Common traps\n\n- Comparing a true track with a magnetic heading: the two angles do not start from the same north.\n- Correcting for drift on the side the wind pushes towards: the error doubles instead of disappearing.\n- Keeping the same operation when changing direction. Towards the compass, subtract; towards the chart, add.\n\n**Key points**\n\n- East and right: positive. West and left: negative.\n- Cv = Cm + Dm; Cm = Cc + d; Rv = Cv + X.\n- From the chart to the compass, subtract; from the compass to the chart, add.\n- West variation: the magnetic heading is greater than the true heading.",
       "difficulty": "beginner",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing"
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Exemple de conversion"
+      "syllabus_items": [
+        "NAV.03",
+        "NAV.08"
+      ],
+      "learning_objective": "De la route vraie au cap compas",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones ; Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
+      "concept_title": "Distances, unités et directions",
       "level": 1,
-      "question": "Que représente un nœud ?",
-      "question_en": "What does a knot represent?",
+      "question": "Le mille marin (NM) utilisé en navigation aérienne est une longueur de :",
+      "question_en": "The nautical mile (NM) used in air navigation is a length of:",
       "options": [
-        "Un mille marin par heure",
-        "Un kilomètre par minute",
-        "Un pied par seconde",
-        "Un mille terrestre par heure"
+        "1 609 m, soit environ un arc d’un degré de latitude",
+        "1 852 m, soit environ un arc d’une minute de latitude",
+        "1 609 m, soit environ un arc d’une minute de latitude",
+        "1 852 m, soit environ un arc d’un degré de latitude"
       ],
-      "correct_answer": "Un mille marin par heure",
-      "explanation": "Le nœud est une unité de vitesse fondée sur le mille marin.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "The knot is a speed unit based on the nautical mile.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "options_en": [
+        "1,609 m, about an arc of one degree of latitude",
+        "1,852 m, about an arc of one minute of latitude",
+        "1,609 m, about an arc of one minute of latitude",
+        "1,852 m, about an arc of one degree of latitude"
+      ],
+      "correct_answer": "1 852 m, soit environ un arc d’une minute de latitude",
+      "explanation": "Le tour de la Terre par les pôles mesure environ 40 000 km pour 360 × 60 = 21 600 minutes d’arc : une minute vaut donc environ 1 852 m. La valeur de 1 609 m est celle du mille terrestre (SM), utilisé aux États-Unis. Un degré de latitude contient 60 minutes : il vaut 60 NM, soit environ 111 km.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The distance around the Earth through the poles is about 40,000 km for 360 × 60 = 21,600 minutes of arc: one minute is therefore about 1,852 m. The value of 1,609 m is that of the statute mile (SM), used in the United States. One degree of latitude contains 60 minutes: it is worth 60 NM, about 111 km.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "One nautical mile per hour",
-        "One kilometre per minute",
-        "One foot per second",
-        "One statute mile per hour"
+      "syllabus_item": "NAV.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Distances et unités : conversions, minute de latitude",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C02",
-      "concept_title": "Cap, route et relèvement",
+      "concept_title": "Cap, route, dérive et relèvement",
       "level": 1,
-      "question": "Pourquoi cap et route peuvent-ils différer ?",
-      "question_en": "Why can heading and track differ?",
+      "question": "En navigation, la dérive est l’angle compté :",
+      "question_en": "In navigation, drift is the angle counted:",
       "options": [
-        "À cause du numéro de siège",
-        "Ils sont toujours égaux",
-        "Seulement à cause du QNH",
-        "À cause du vent"
+        "de l’axe longitudinal de l’avion vers la route suivie",
+        "de la route suivie vers la direction du vent",
+        "de la route suivie vers l’axe longitudinal de l’avion",
+        "de l’axe longitudinal de l’avion vers la direction du vent"
       ],
-      "correct_answer": "À cause du vent",
-      "explanation": "Le déplacement au sol combine vitesse dans l'air et vent.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "Movement over the ground combines velocity through the air and wind.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "options_en": [
+        "from the longitudinal axis of the aeroplane to the track made good",
+        "from the track made good to the wind direction",
+        "from the track made good to the longitudinal axis of the aeroplane",
+        "from the longitudinal axis of the aeroplane to the wind direction"
+      ],
+      "correct_answer": "de l’axe longitudinal de l’avion vers la route suivie",
+      "explanation": "La dérive part du nez et va vers le trajet réel au sol : elle est à droite quand la route passe à droite de l’axe de l’avion. L’angle compté en sens inverse, de la route vers l’axe, est la correction de dérive. Le vent produit la dérive, mais sa direction ne la mesure pas.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "Drift starts at the nose and goes to the actual path over the ground: it is to the right when the track lies to the right of the axis of the aeroplane. The angle counted the other way, from the track to the axis, is the wind correction angle. The wind causes drift, but its direction does not measure it.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Because of the seat number",
-        "They are always equal",
-        "Only because of QNH",
-        "Because of wind"
+      "syllabus_item": "NAV.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "concept_title": "Exemple de conversion",
+      "concept_title": "De la route vraie au cap compas",
       "level": 1,
-      "question": "Route vraie 100°, déclinaison 3° est : route magnétique ?",
-      "question_en": "True track 100°, variation 3° east: what is magnetic track?",
+      "question": "Pour transformer un cap vrai en cap compas, il faut appliquer :",
+      "question_en": "To convert a true heading into a compass heading, it is necessary to apply:",
       "options": [
-        "100°",
-        "003°",
-        "097°",
-        "103°"
+        "la déviation et la dérive",
+        "la déclinaison et la dérive",
+        "la déclinaison et l’inclinaison",
+        "la déclinaison et la déviation"
       ],
-      "correct_answer": "097°",
-      "explanation": "On retranche la déclinaison est à la direction vraie.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "Subtract easterly variation from the true direction.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "options_en": [
+        "the deviation and the drift",
+        "the variation and the drift",
+        "the variation and the dip",
+        "the variation and the deviation"
+      ],
+      "correct_answer": "la déclinaison et la déviation",
+      "explanation": "La déclinaison fait passer du nord vrai au nord magnétique, la déviation du nord magnétique au nord compas. La dérive n’intervient pas entre deux caps : elle sépare un cap d’une route. L’inclinaison magnétique est l’angle du champ terrestre avec l’horizontale ; elle ne sert pas à convertir un cap.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "Variation converts from true north to magnetic north, deviation from magnetic north to compass north. Drift plays no part between two headings: it separates a heading from a track. Magnetic dip is the angle between the Earth’s field and the horizontal; it is not used to convert a heading.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "100°",
-        "003°",
-        "097°",
-        "103°"
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
+      "concept_title": "Distances, unités et directions",
       "level": 2,
-      "question": "Quelle distance correspond à 2 NM ?",
-      "question_en": "What distance is equal to 2 NM?",
+      "question": "Un site de cartographie grand public indique 130 km entre deux aérodromes. Cette distance vaut environ :",
+      "question_en": "A public mapping website gives 130 km between two aerodromes. This distance is about:",
       "options": [
-        "3 200 m",
-        "3 704 m",
-        "2 000 m",
-        "1 852 m"
+        "81 NM",
+        "209 NM",
+        "70 NM",
+        "241 NM"
       ],
-      "correct_answer": "3 704 m",
-      "explanation": "Un mille marin vaut 1 852 m. Deux milles marins représentent donc 2 × 1 852 = 3 704 m.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "One nautical mile equals 1,852 m. Two nautical miles therefore equal 2 × 1,852 = 3,704 m.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "options_en": [
+        "81 NM",
+        "209 NM",
+        "70 NM",
+        "241 NM"
+      ],
+      "correct_answer": "70 NM",
+      "explanation": "130 ÷ 1,852 ≈ 70 NM. De tête : la moitié de 130 fait 65, plus 10 %, soit environ 71. Diviser par 1,609 donne 81, mais ce sont des milles terrestres. Multiplier au lieu de diviser conduit à 241 ou à 209 : impossible, car le mille marin est plus long que le kilomètre et il en faut donc moins.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "130 ÷ 1.852 ≈ 70 NM. Mentally: half of 130 is 65, plus 10%, which is about 71. Dividing by 1.609 gives 81, but these are statute miles. Multiplying instead of dividing leads to 241 or 209: impossible, because the nautical mile is longer than the kilometre and fewer are needed.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "3,200 m",
-        "3,704 m",
-        "2,000 m",
-        "1,852 m"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.04",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "130/1.852",
+        "value": 70,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Distances et unités : conversions, minute de latitude",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 2,
-      "question": "Une route vraie vaut 080° et la déclinaison est 5° est. Quelle route magnétique obtient-on ?",
-      "question_en": "True track is 080° and variation is 5° east. What magnetic track results?",
+      "concept_title": "De la route vraie au cap compas",
+      "level": 3,
+      "question": "Un avion tient le cap magnétique 240° et suit au sol la route magnétique 248°. Le vent ne change pas. Pour suivre la route magnétique 240°, le cap magnétique à prendre est proche de :",
+      "question_en": "An aeroplane is holding a magnetic heading of 240° and makes good a magnetic track of 248°. The wind does not change. To follow the magnetic track 240°, the magnetic heading to take is close to:",
       "options": [
-        "075°",
-        "085°",
-        "080°",
-        "095°"
+        "256°",
+        "248°",
+        "224°",
+        "232°"
       ],
-      "correct_answer": "075°",
-      "explanation": "Avec la convention est positive, route magnétique = route vraie − déclinaison : 080° − 5° = 075°. Le vent reste à prendre en compte pour déterminer un cap.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "With east taken as positive, magnetic track = true track − variation: 080° − 5° = 075°. Wind still has to be considered to determine a heading.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "options_en": [
+        "256°",
+        "248°",
+        "224°",
+        "232°"
+      ],
+      "correct_answer": "232°",
+      "explanation": "La dérive vaut 248 − 240 = 8° à droite. Pour suivre la route 240°, il faut placer le nez 8° du côté du vent, donc à gauche : 240 − 8 = 232°. Prendre 248° corrige dans le sens de la dérive et mènerait à une route proche de 256°. Retrancher deux fois la dérive, jusqu’à 224°, mènerait à une route proche de 232°.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The drift is 248 − 240 = 8° to the right. To follow track 240°, the nose must be placed 8° towards the wind, therefore to the left: 240 − 8 = 232°. Taking 248° corrects in the direction of the drift and would lead to a track close to 256°. Subtracting the drift twice, down to 224°, would lead to a track close to 232°.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
         "navigation",
-        "basics",
-        "heading",
-        "track",
-        "bearing",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "075°",
-        "085°",
-        "080°",
-        "095°"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "240-(248-240)",
+        "value": 232,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
+      "concept_title": "Distances, unités et directions",
       "level": 2,
-      "question": "Vrai ou faux ? La latitude indique une position au nord ou au sud de l'équateur.",
-      "question_en": "True or false? Latitude indicates position north or south of the equator.",
+      "question": "Une carte topographique cote un sommet à 1 650 m. L’altimètre est gradué en pieds et calé au QNH. Pour passer 1 500 ft au-dessus de ce sommet, il faut voler à une altitude d’environ :",
+      "question_en": "A topographic map gives the elevation of a summit as 1,650 m. The altimeter is graduated in feet and set to QNH. To pass 1,500 ft above this summit, the aeroplane must fly at an altitude of about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "6 450 ft",
+        "3 150 ft",
+        "6 900 ft",
+        "5 400 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "6,450 ft",
+        "3,150 ft",
+        "6,900 ft",
+        "5,400 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa latitude mesure la position au nord ou au sud de l'équateur ; la longitude, à l'est ou à l'ouest du méridien d'origine. Une minute de latitude correspond approximativement à un mille marin, soit 1 852 m. Le nœud représente un mille marin par heure. Sur une carte, utiliser l'échelle et les références adaptées plutôt qu'une conversion improvisée en kilomètres.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is true.\n\nLatitude measures position north or south of the equator; longitude measures position east or west of the prime meridian. One minute of latitude corresponds approximately to one nautical mile, equal to 1,852 m. A knot is one nautical mile per hour. On a chart, use the appropriate scale and references rather than an improvised conversion to kilometres.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "6 900 ft",
+      "explanation": "1 650 ÷ 0,3048 ≈ 5 400 ft, plus 1 500 ft de marge : environ 6 900 ft. Compter 3 ft par mètre sans ajouter 10 % donne 4 950 ft pour le sommet et un vol à 6 450 ft : 450 ft de marge disparaissent. Retenir 5 400 ft oublie la marge, et 3 150 additionne des mètres et des pieds.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "1,650 ÷ 0.3048 ≈ 5,400 ft, plus a 1,500 ft margin: about 6,900 ft. Counting 3 ft per metre without adding 10% gives 4,950 ft for the summit and a flight at 6,450 ft: 450 ft of margin disappears. Choosing 5,400 ft leaves out the margin, and 3,150 adds metres to feet.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.04",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
         "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 2.1.1",
+      "check": {
+        "expr": "1650/0.3048+1500",
+        "value": 6900,
+        "tol": 40
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Distances et unités : conversions, minute de latitude",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
+      "concept_title": "Distances, unités et directions",
       "level": 2,
-      "question": "Vrai ou faux ? La longitude se mesure uniquement depuis le pôle Nord.",
-      "question_en": "True or false? Longitude is measured only from the North Pole.",
+      "question": "Un METAR étranger donne la vitesse du vent en mètres par seconde : 10 m/s. En nœuds, cette vitesse est proche de :",
+      "question_en": "A foreign METAR gives the wind speed in metres per second: 10 m/s. In knots, this speed is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "19 kt",
+        "36 kt",
+        "33 kt",
+        "5 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "19 kt",
+        "36 kt",
+        "33 kt",
+        "5 kt"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa latitude mesure la position au nord ou au sud de l'équateur ; la longitude, à l'est ou à l'ouest du méridien d'origine. Une minute de latitude correspond approximativement à un mille marin, soit 1 852 m. Le nœud représente un mille marin par heure. Sur une carte, utiliser l'échelle et les références adaptées plutôt qu'une conversion improvisée en kilomètres.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is false.\n\nLatitude measures position north or south of the equator; longitude measures position east or west of the prime meridian. One minute of latitude corresponds approximately to one nautical mile, equal to 1,852 m. A knot is one nautical mile per hour. On a chart, use the appropriate scale and references rather than an improvised conversion to kilometres.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "19 kt",
+      "explanation": "10 m/s font 10 × 3 600 = 36 000 m par heure, soit 36 km/h, et 36 ÷ 1,852 ≈ 19 kt ; de tête, doubler les m/s donne 20. S’arrêter à 36 laisse la vitesse en km/h. Convertir les mètres en pieds donne 33, une vitesse en ft/s. Diviser par 2 au lieu de multiplier conduit à 5 kt.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "10 m/s is 10 × 3,600 = 36,000 m per hour, or 36 km/h, and 36 ÷ 1.852 ≈ 19 kt; mentally, doubling the m/s gives 20. Stopping at 36 leaves the speed in km/h. Converting metres into feet gives 33, a speed in ft/s. Dividing by 2 instead of multiplying leads to 5 kt.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.04",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "10*3.6/1.852",
+        "value": 19,
+        "tol": 0.6
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Distances et unités : conversions, minute de latitude",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
+      "concept_title": "Distances, unités et directions",
       "level": 2,
-      "question": "Vrai ou faux ? Une minute de latitude correspond approximativement à une mille nautique.",
-      "question_en": "True or false? One minute of latitude is approximately one nautical mile.",
+      "question": "Un avion vole vers le sud-ouest. Il effectue un virage de 90° par la gauche. Son nouveau cap est :",
+      "question_en": "An aeroplane is flying south-west. It makes a 90° turn to the left. Its new heading is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "135°, vers le sud-est",
+        "135°, vers le nord-est",
+        "315°, vers le sud-est",
+        "315°, vers le nord-ouest"
       ],
       "options_en": [
-        "True",
-        "False"
+        "135°, towards the south-east",
+        "135°, towards the north-east",
+        "315°, towards the south-east",
+        "315°, towards the north-west"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa latitude mesure la position au nord ou au sud de l'équateur ; la longitude, à l'est ou à l'ouest du méridien d'origine. Une minute de latitude correspond approximativement à un mille marin, soit 1 852 m. Le nœud représente un mille marin par heure. Sur une carte, utiliser l'échelle et les références adaptées plutôt qu'une conversion improvisée en kilomètres.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is true.\n\nLatitude measures position north or south of the equator; longitude measures position east or west of the prime meridian. One minute of latitude corresponds approximately to one nautical mile, equal to 1,852 m. A knot is one nautical mile per hour. On a chart, use the appropriate scale and references rather than an improvised conversion to kilometres.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "135°, vers le sud-est",
+      "explanation": "Le sud-ouest correspond au 225°. Un virage à gauche diminue le cap : 225 − 90 = 135°, soit le sud-est. Un virage de 90° à droite aurait conduit au 315°, vers le nord-ouest. Le nord-est correspond au 045°, direction opposée au sud-ouest.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "South-west is 225°. A left turn decreases the heading: 225 − 90 = 135°, which is south-east. A 90° turn to the right would have led to 315°, towards the north-west. North-east is 045°, the direction opposite to south-west.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C01",
-      "concept_title": "Se situer et s'orienter",
-      "level": 2,
-      "question": "Vrai ou faux ? Une mille nautique vaut exactement un kilomètre.",
-      "question_en": "True or false? A nautical mile equals exactly one kilometre.",
+      "concept_title": "Distances, unités et directions",
+      "level": 1,
+      "question": "Sur une carte aéronautique, la direction donnée par les méridiens est celle :",
+      "question_en": "On an aeronautical chart, the direction given by the meridians is that of:",
       "options": [
-        "Vrai",
-        "Faux"
+        "du nord vrai, vers le pôle Nord géographique",
+        "du nord vrai, vers le pôle Nord magnétique",
+        "du nord compas, vers le pôle Nord magnétique",
+        "du nord compas, vers le pôle Nord géographique"
       ],
       "options_en": [
-        "True",
-        "False"
+        "true north, towards the geographic North Pole",
+        "true north, towards the magnetic North Pole",
+        "compass north, towards the magnetic North Pole",
+        "compass north, towards the geographic North Pole"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa latitude mesure la position au nord ou au sud de l'équateur ; la longitude, à l'est ou à l'ouest du méridien d'origine. Une minute de latitude correspond approximativement à un mille marin, soit 1 852 m. Le nœud représente un mille marin par heure. Sur une carte, utiliser l'échelle et les références adaptées plutôt qu'une conversion improvisée en kilomètres.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is false.\n\nLatitude measures position north or south of the equator; longitude measures position east or west of the prime meridian. One minute of latitude corresponds approximately to one nautical mile, equal to 1,852 m. A knot is one nautical mile per hour. On a chart, use the appropriate scale and references rather than an improvised conversion to kilometres.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "du nord vrai, vers le pôle Nord géographique",
+      "explanation": "Les méridiens relient les deux pôles géographiques : un angle mesuré à partir d’eux est donc vrai. L’aiguille aimantée s’oriente dans le champ terrestre et s’écarte du méridien de la valeur de la déclinaison. Le nord compas dépend en plus de l’avion : il ne peut pas être imprimé. Une route mesurée sur la carte doit donc être corrigée avant d’être comparée au compas.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The meridians join the two geographic poles: an angle measured from them is therefore true. A magnetised needle lines up with the Earth’s field and differs from the meridian by the value of the variation. Compass north also depends on the aeroplane: it cannot be printed. A track measured on the chart must therefore be corrected before being compared with the compass.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C02",
-      "concept_title": "Cap, route et relèvement",
+      "concept_title": "Cap, route, dérive et relèvement",
       "level": 2,
-      "question": "Vrai ou faux ? Le cap décrit l'orientation de l'axe longitudinal de l'avion.",
-      "question_en": "True or false? Heading describes the orientation of the aircraft's longitudinal axis.",
+      "question": "Avec un vent venant de la droite, un avion suit exactement la route magnétique 310°. Son cap magnétique est :",
+      "question_en": "With the wind from the right, an aeroplane follows exactly the magnetic track 310°. Its magnetic heading is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "supérieur à 310°, le nez tourné à l’opposé du vent",
+        "inférieur à 310°, le nez tourné vers le vent",
+        "supérieur à 310°, le nez tourné vers le vent",
+        "inférieur à 310°, le nez tourné à l’opposé du vent"
       ],
       "options_en": [
-        "True",
-        "False"
+        "greater than 310°, with the nose turned away from the wind",
+        "less than 310°, with the nose turned into the wind",
+        "greater than 310°, with the nose turned into the wind",
+        "less than 310°, with the nose turned away from the wind"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe cap est l'orientation de l'axe longitudinal de l'avion. La route est la direction du déplacement au sol. Le vent peut les rendre différents. Un relèvement est une direction vers ou depuis un point selon la convention utilisée. Une valeur angulaire doit préciser sa référence : nord vrai, nord magnétique ou axe de l'avion.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is true.\n\nHeading is the orientation of the aircraft's longitudinal axis. Track is the direction of movement over the ground. Wind can make them different. A bearing is a direction to or from a point, depending on the convention used. An angular value must specify its reference: true north, magnetic north or the aircraft's axis.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "supérieur à 310°, le nez tourné vers le vent",
+      "explanation": "Le vent venant de la droite pousse l’avion vers la gauche : la dérive est à gauche. Pour rester sur la route, le pilote place le nez du côté d’où vient le vent, donc à droite, et le cap dépasse 310°. Un cap inférieur à 310° placerait le nez à gauche, du côté où le vent pousse déjà : l’avion s’écarterait encore plus de sa route.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The wind from the right pushes the aeroplane to the left: drift is to the left. To stay on track, the pilot puts the nose on the side the wind comes from, so to the right, and the heading exceeds 310°. A heading of less than 310° would put the nose to the left, on the side to which the wind already pushes: the aeroplane would move even further off track.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C02",
-      "concept_title": "Cap, route et relèvement",
+      "concept_title": "Cap, route, dérive et relèvement",
       "level": 2,
-      "question": "Vrai ou faux ? Une route sol est nécessairement la direction du nez de l'avion.",
-      "question_en": "True or false? Ground track must be the direction of the aircraft's nose.",
+      "question": "Au cap vrai 130°, le pilote voit un château d’eau à 40° à gauche de l’axe de l’avion. Pour ce repère :",
+      "question_en": "On true heading 130°, the pilot sees a water tower 40° to the left of the axis of the aeroplane. For this landmark:",
       "options": [
-        "Vrai",
-        "Faux"
+        "le gisement est 320° et le relèvement vrai 170°",
+        "le gisement est 320° et le relèvement vrai 090°",
+        "le gisement est 040° et le relèvement vrai 090°",
+        "le gisement est 040° et le relèvement vrai 170°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the relative bearing is 320° and the true bearing 170°",
+        "the relative bearing is 320° and the true bearing 090°",
+        "the relative bearing is 040° and the true bearing 090°",
+        "the relative bearing is 040° and the true bearing 170°"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe cap est l'orientation de l'axe longitudinal de l'avion. La route est la direction du déplacement au sol. Le vent peut les rendre différents. Un relèvement est une direction vers ou depuis un point selon la convention utilisée. Une valeur angulaire doit préciser sa référence : nord vrai, nord magnétique ou axe de l'avion.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is false.\n\nHeading is the orientation of the aircraft's longitudinal axis. Track is the direction of movement over the ground. Wind can make them different. A bearing is a direction to or from a point, depending on the convention used. An angular value must specify its reference: true north, magnetic north or the aircraft's axis.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "le gisement est 320° et le relèvement vrai 090°",
+      "explanation": "Le gisement se compte depuis le nez dans le sens horaire : 40° à gauche correspond à 360 − 40 = 320°. Relèvement = cap + gisement = 130 + 320 = 450, moins 360, soit 090°. Un gisement de 040° placerait le château d’eau à droite, au relèvement 170°.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The relative bearing is counted clockwise from the nose: 40° to the left is 360 − 40 = 320°. Bearing = heading + relative bearing = 130 + 320 = 450, minus 360, which is 090°. A relative bearing of 040° would put the water tower on the right, on a bearing of 170°.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.03",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "(130+360-40)-360",
+        "value": 90,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C02",
-      "concept_title": "Cap, route et relèvement",
-      "level": 2,
-      "question": "Vrai ou faux ? Une valeur angulaire doit préciser sa référence.",
-      "question_en": "True or false? An angular value must specify its reference.",
+      "concept_title": "Cap, route, dérive et relèvement",
+      "level": 1,
+      "question": "Le cap compas est l’angle mesuré dans le sens horaire :",
+      "question_en": "Compass heading is the angle measured clockwise:",
       "options": [
-        "Vrai",
-        "Faux"
+        "du nord compas vers la route suivie au sol",
+        "du nord magnétique vers la route suivie au sol",
+        "du nord compas vers l’axe longitudinal de l’avion",
+        "du nord magnétique vers l’axe longitudinal de l’avion"
       ],
       "options_en": [
-        "True",
-        "False"
+        "from compass north to the track made good over the ground",
+        "from magnetic north to the track made good over the ground",
+        "from compass north to the longitudinal axis of the aeroplane",
+        "from magnetic north to the longitudinal axis of the aeroplane"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe cap est l'orientation de l'axe longitudinal de l'avion. La route est la direction du déplacement au sol. Le vent peut les rendre différents. Un relèvement est une direction vers ou depuis un point selon la convention utilisée. Une valeur angulaire doit préciser sa référence : nord vrai, nord magnétique ou axe de l'avion.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is true.\n\nHeading is the orientation of the aircraft's longitudinal axis. Track is the direction of movement over the ground. Wind can make them different. A bearing is a direction to or from a point, depending on the convention used. An angular value must specify its reference: true north, magnetic north or the aircraft's axis.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "du nord compas vers l’axe longitudinal de l’avion",
+      "explanation": "Un cap décrit l’orientation de l’avion : il se mesure jusqu’à l’axe longitudinal. L’adjectif désigne le nord de départ, ici celui du compas de bord, déviation comprise. Le même axe compté depuis le nord magnétique donne le cap magnétique. Le trajet au sol définit une route, jamais un cap.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "A heading describes the orientation of the aeroplane: it is measured to the longitudinal axis. The adjective names the starting north, here that of the aeroplane’s compass, deviation included. The same axis counted from magnetic north gives the magnetic heading. The path over the ground defines a track, never a heading.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.03",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "Règlement (UE) n° 923/2012, article 2 (83)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 2,
-      "question": "Vrai ou faux ? Soustraire la déclinaison suffit à déterminer le cap sans considérer le vent.",
-      "question_en": "True or false? Subtracting variation determines heading without considering wind.",
+      "concept_title": "De la route vraie au cap compas",
+      "level": 3,
+      "question": "La route vraie à suivre est 148°. La dérive prévue est de 6° à droite, la déclinaison magnétique de 2° W et la déviation du compas de 3° E. Le cap compas à tenir est :",
+      "question_en": "The true track to follow is 148°. The expected drift is 6° to the right, the magnetic variation is 2° W and the compass deviation is 3° E. The compass heading to hold is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "147°",
+        "153°",
+        "137°",
+        "141°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "147°",
+        "153°",
+        "137°",
+        "141°"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne route vraie vaut 100° et la déclinaison locale est 3° est. Avec la convention est positive, la route magnétique vaut 100° moins 3°, soit 097°. Cela ne donne pas encore le cap à tenir : il faut ensuite prendre en compte le vent et la déviation éventuelle du compas. Écrire les étapes évite de mélanger les corrections.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is false.\n\nTrue track is 100° and local variation is 3° east. Taking east as positive, magnetic track is 100° minus 3°, or 097°. This is not yet the heading to fly: wind and any compass deviation must then be considered. Writing down the steps avoids mixing the corrections.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "141°",
+      "explanation": "De la carte vers le compas, on retranche chaque angle avec son signe. Cv = 148 − 6 = 142° ; Cm = 142 − (−2) = 144° ; Cc = 144 − 3 = 141°. Ajouter la dérive donne 153° : le nez serait tourné du mauvais côté. Prendre la déclinaison pour Est donne 137°, et la déviation pour Ouest, 147°.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "From the chart to the compass, each angle is subtracted with its sign. True heading = 148 − 6 = 142°; magnetic heading = 142 − (−2) = 144°; compass heading = 144 − 3 = 141°. Adding the drift gives 153°: the nose would be turned to the wrong side. Taking the variation as East gives 137°, and the deviation as West, 147°.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "148-6+2-3",
+        "value": 141,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "concept_title": "Exemple de conversion",
-      "level": 2,
-      "question": "Vrai ou faux ? La déviation du compas constitue une correction distincte de la déclinaison.",
-      "question_en": "True or false? Compass deviation is a correction distinct from variation.",
+      "concept_title": "De la route vraie au cap compas",
+      "level": 3,
+      "question": "Le compas indique 312°. À ce cap, la déviation est de 2° E. La déclinaison magnétique est de 4° E et la dérive de 9° à gauche. La route vraie suivie est :",
+      "question_en": "The compass reads 312°. On this heading, the deviation is 2° E. The magnetic variation is 4° E and the drift is 9° to the left. The true track made good is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "318°",
+        "309°",
+        "297°",
+        "306°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "318°",
+        "309°",
+        "297°",
+        "306°"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne route vraie vaut 100° et la déclinaison locale est 3° est. Avec la convention est positive, la route magnétique vaut 100° moins 3°, soit 097°. Cela ne donne pas encore le cap à tenir : il faut ensuite prendre en compte le vent et la déviation éventuelle du compas. Écrire les étapes évite de mélanger les corrections.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is true.\n\nTrue track is 100° and local variation is 3° east. Taking east as positive, magnetic track is 100° minus 3°, or 097°. This is not yet the heading to fly: wind and any compass deviation must then be considered. Writing down the steps avoids mixing the corrections.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "309°",
+      "explanation": "Du compas vers la carte, on ajoute chaque angle avec son signe : Est et droite positifs, Ouest et gauche négatifs. Cm = 312 + 2 = 314° ; Cv = 314 + 4 = 318° ; Rv = 318 − 9 = 309°. S’arrêter à 318° donne le cap vrai, pas la route. Retrancher la déviation et la déclinaison, comme pour aller vers le compas, donne 297°, ou 306° si l’on oublie aussi la dérive.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "From the compass to the chart, each angle is added with its sign: East and right positive, West and left negative. Magnetic heading = 312 + 2 = 314°; true heading = 314 + 4 = 318°; true track = 318 − 9 = 309°. Stopping at 318° gives the true heading, not the track. Subtracting the deviation and the variation, as when going towards the compass, gives 297°, or 306° if the drift is forgotten as well.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.03",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "312+2+4-9",
+        "value": 309,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_001_C03",
-      "concept_title": "Exemple de conversion",
+      "concept_title": "De la route vraie au cap compas",
       "level": 2,
-      "question": "Vrai ou faux ? Dans l'exemple, 100° vrai avec 3° est donne 103° magnétique.",
-      "question_en": "True or false? In the example, 100° true with 3° east gives 103° magnetic.",
+      "question": "Dans une région où la déclinaison magnétique est de 10° W, le nord magnétique se trouve :",
+      "question_en": "In a region where the magnetic variation is 10° W, magnetic north lies:",
       "options": [
-        "Vrai",
-        "Faux"
+        "à droite du nord vrai, et le cap vrai dépasse le cap magnétique de 10°",
+        "à gauche du nord vrai, et le cap magnétique dépasse le cap vrai de 10°",
+        "à gauche du nord vrai, et le cap vrai dépasse le cap magnétique de 10°",
+        "à droite du nord vrai, et le cap magnétique dépasse le cap vrai de 10°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "to the right of true north, and true heading exceeds magnetic heading by 10°",
+        "to the left of true north, and magnetic heading exceeds true heading by 10°",
+        "to the left of true north, and true heading exceeds magnetic heading by 10°",
+        "to the right of true north, and magnetic heading exceeds true heading by 10°"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne route vraie vaut 100° et la déclinaison locale est 3° est. Avec la convention est positive, la route magnétique vaut 100° moins 3°, soit 097°. Cela ne donne pas encore le cap à tenir : il faut ensuite prendre en compte le vent et la déviation éventuelle du compas. Écrire les étapes évite de mélanger les corrections.\n\n![Le vecteur vitesse dans l’air et le vecteur vent s’ajoutent pour former le vecteur vitesse sol, distinct de la direction du nez.](/illustrations/ppl-nav-001.svg)",
-      "explanation_en": "This statement is false.\n\nTrue track is 100° and local variation is 3° east. Taking east as positive, magnetic track is 100° minus 3°, or 097°. This is not yet the heading to fly: wind and any compass deviation must then be considered. Writing down the steps avoids mixing the corrections.\n\n![Diagram: Basic Principles of Air Navigation](/illustrations/en/ppl-nav-001.svg)",
+      "correct_answer": "à gauche du nord vrai, et le cap magnétique dépasse le cap vrai de 10°",
+      "explanation": "Ouest signifie que l’aiguille pointe à gauche du méridien. Un angle compté depuis ce nord commence 10° plus tôt, il est donc plus grand : Cm = Cv − (−10) = Cv + 10. Pour un cap vrai de 090°, le cap magnétique est 100°. Un nord magnétique à droite du nord vrai correspond à une déclinaison Est, avec un cap magnétique plus petit.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "West means that the needle points to the left of the meridian. An angle counted from this north starts 10° earlier, so it is larger: magnetic heading = true heading − (−10) = true heading + 10. For a true heading of 090°, the magnetic heading is 100°. A magnetic north to the right of true north corresponds to East variation, with a smaller magnetic heading.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Directions : nord vrai, magnétique, compas, déclinaison, déviation, isogones",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_NAV_001_C02",
+      "concept_title": "Cap, route, dérive et relèvement",
+      "level": 2,
+      "question": "Pour suivre la route vraie 124°, un calculateur donne une correction WCA de −7°. Quel cap vrai faut-il prendre, et de quel côté vient le vent ?",
+      "question_en": "To follow true track 124°, a flight computer gives a WCA of −7°. Which true heading should be taken, and which side does the wind come from?",
+      "options": [
+        "117°, avec un vent venant de la droite",
+        "131°, avec un vent venant de la gauche",
+        "131°, avec un vent venant de la droite",
+        "117°, avec un vent venant de la gauche"
+      ],
+      "options_en": [
+        "117°, with wind from the right",
+        "131°, with wind from the left",
+        "131°, with wind from the right",
+        "117°, with wind from the left"
+      ],
+      "correct_answer": "117°, avec un vent venant de la gauche",
+      "explanation": "La WCA s’ajoute à la route avec son signe : 124 + (−7) = 117°. Négative, elle place le nez à gauche de la route, donc du côté d’où vient le vent ; la dérive est de 7° à droite. Prendre la WCA pour la dérive, ou oublier son signe, conduit à 131°. Un vent venant de la droite demanderait une correction à droite, donc positive.\n\n![Avion vu de dessus et trois directions du nord, vrai, magnétique et compas ; trois arcs mesurent son cap depuis chacune.](/illustrations/ppl-nav-001.svg)",
+      "explanation_en": "The WCA is added to the track with its sign: 124 + (−7) = 117°. Being negative, it puts the nose to the left of the track, on the side the wind comes from; the drift is 7° to the right. Taking the WCA for the drift, or forgetting its sign, leads to 131°. Wind from the right would need a correction to the right, which is positive.\n\n![Aeroplane seen from above and three north directions, true, magnetic and compass; three arcs measure its heading from each.](/illustrations/en/ppl-nav-001.svg)",
+      "tags": [
+        "navigation",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "124-7",
+        "value": 117,
+        "tol": 0.1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     }
   ]
 }

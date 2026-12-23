@@ -1,0 +1,1224 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_115",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Compensation automatique et amortisseur de lacet",
+    "chapter_title_en": "Automatic trim and yaw damper",
+    "learning_objective": "Comprendre ce que font la compensation automatique et l’amortisseur de lacet, ce qu’ils cachent, et reprendre sans surprise un avion décompensé.",
+    "learning_objective_en": "Understand what automatic trim and the yaw damper do, what they hide, and take over an out-of-trim aeroplane without surprise.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 15,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-115.svg",
+      "alt": "Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage",
+      "alt_en": "Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement",
+      "title": "L’effort caché",
+      "title_en": "The hidden force",
+      "subtitle": "Ce que tient le pilote automatique arrive dans vos mains au débrayage",
+      "subtitle_en": "What the autopilot is holding reaches your hands on disengagement"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_115_C01",
+      "title": "À quoi sert la compensation, et comment la lire",
+      "title_en": "What trim is for, and how to read it",
+      "content": "![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)\n\nTenir 5 daN sur le manche pendant dix minutes fatigue, rend le pilotage imprécis et occupe une main. La **compensation** (trim) supprime cet effort : elle fournit elle-même la force qui garde la gouverne, ou le plan fixe, dans la position voulue.\n\nCompenser ne change pas la trajectoire voulue. On **choisit d’abord l’assiette au manche**, puis on compense jusqu’à ne plus rien sentir.\n\n### Un système par axe, selon l’avion\n\n| Axe | Ce qui rend l’effort durable | Présence |\n|---|---|---|\n| **Tangage** (pitch) | vitesse, puissance, volets, centrage | sur presque tous les avions |\n| **Lacet** (yaw) | puissance de l’hélice, panne d’un moteur | avions puissants, multimoteurs |\n| **Roulis** (roll) | carburant mal réparti, léger défaut de symétrie | avions plus complexes |\n\nChaque système a sa commande : molette, roue ou interrupteur électrique. Sur un avion léger, un seul système, en tangage, suffit souvent.\n\nLa gouverne reste **braquée** quand on compense : c’est l’effort qui disparaît, pas le braquage.\n\n### Lire l’indicateur\nChaque compensateur a un indicateur de **position** : un index devant une échelle graduée en unités ou en degrés, avec un repère de neutre. Sur un avion moderne, la valeur est aussi affichée sur un écran. Une roue qui tourne, ou un son discret, signale de plus que la compensation **bouge**.\n\nEn tangage, une **bande verte** (green band) marque la plage où le décollage est sûr. En dehors, l’avion pourrait ne pas lever le nez à la rotation, ou cabrer de lui-même. L’alarme de configuration de décollage surveille cette limite.\n\nLa bande verte est une limite, pas un réglage. Dans la bande, on affiche encore la valeur calculée pour le **centrage** du jour, afin que l’effort à la rotation soit celui auquel on s’attend.\n\n**À retenir**\n\n- La compensation enlève l’effort, pas le braquage.\n- Tangage presque partout ; lacet et roulis selon l’avion.\n- Bande verte : décollage sûr. Le bon réglage dépend du centrage.",
+      "content_en": "![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)\n\nHolding 5 daN on the stick for ten minutes is tiring, makes flying imprecise and keeps one hand busy. **Trim** removes that force: it supplies by itself the force that keeps the control surface, or the stabiliser, in the position wanted.\n\nTrimming does not change the intended flight path. You **first set the pitch attitude with the stick**, then trim until you feel nothing.\n\n### One system per axis, depending on the aeroplane\n\n| Axis | What makes the force last | Where found |\n|---|---|---|\n| **Pitch** | speed, power, flaps, centre of gravity | on almost all aeroplanes |\n| **Yaw** | propeller power, engine failure | powerful aeroplanes, multi-engine aeroplanes |\n| **Roll** | uneven fuel, slight lack of symmetry | more complex aeroplanes |\n\nEach system has its own control: knob, wheel or electric switch. On a light aeroplane, a single system, in pitch, is often enough.\n\nThe control surface stays **deflected** when you trim: it is the force that disappears, not the deflection.\n\n### Reading the indicator\nEach trim has a **position** indicator: a pointer against a scale graduated in units or degrees, with a neutral mark. On a modern aeroplane, the value is also shown on a display. In addition, a turning wheel, or a discreet sound, signals that the trim is **moving**.\n\nIn pitch, a **green band** marks the range where take-off is safe. Outside it, the aeroplane might not raise its nose at rotation, or might pitch up by itself. The take-off configuration warning monitors that limit.\n\nThe green band is a limit, not a setting. Within the band, you still set the value computed for the **centre of gravity** of the day, so that the rotation force is the one you expect.\n\n**Key points**\n\n- Trim removes the force, not the deflection.\n- Pitch almost everywhere; yaw and roll depending on the aeroplane.\n- Green band: safe take-off. The right setting depends on the centre of gravity.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.08.01.01.01",
+        "022.08.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.01, 022.08.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_115_C02",
+      "title": "La compensation automatique en tangage",
+      "title_en": "Automatic pitch trim",
+      "content": "Quand un automatisme pilote, il doit compenser lui aussi ; sinon l’effort s’accumule dans l’ombre et attend celui qui reprendra le manche.\n\n### Avion classique\nLa **compensation automatique** (autotrim) travaille quand le **pilote automatique** (PA, AP) est engagé. La figure montre la chaîne :\n\n- le vérin du PA braque la profondeur pour tenir l’assiette ;\n- un capteur mesure l’effort que ce vérin doit fournir ;\n- si l’effort **dure** au-delà d’un seuil, le calculateur commande **lentement** le moteur de compensation ;\n- le stabilisateur prend sa part, et la profondeur revient près du neutre.\n\nLa profondeur traite donc les corrections rapides, la compensation les efforts durables. Deux avantages : la profondeur garde toute sa course, et l’avion est **compensé** quand on débraye. En vol manuel, c’est vous qui compensez.\n\nExemple : sortie des volets sous PA. L’avion tend à cabrer, la profondeur pousse aussitôt, puis la roue de compensation tourne quelques secondes et l’effort du vérin retombe.\n\n### Avion à commandes de vol électriques\nSur beaucoup d’avions à commandes de vol électriques (FBW, fly-by-wire), le manche demande un **facteur de charge** ou une vitesse de tangage, pas un braquage. Manche au neutre, l’avion garde sa trajectoire, et le système compense seul, **même en vol manuel**. Vous ne sentez donc plus la vitesse changer dans vos mains.\n\nCe n’est pas vrai partout : d’autres avions FBW gardent exprès un effort au manche quand la vitesse s’écarte de la vitesse compensée. Le calculateur y compense seul les volets ou la poussée, mais c’est le pilote qui compense les changements de vitesse.\n\nCette compensation peut être **arrêtée automatiquement** dans certaines phases, pour rendre à l’avion un comportement attendu :\n\n- **près du sol, à l’arrondi**, pour qu’il faille tirer progressivement, comme sur tout avion ;\n- à **faible vitesse** ou près de l’incidence maximale, pour qu’il faille tirer si l’on veut ralentir encore ;\n- à **facteur de charge** élevé, ou à forte inclinaison.\n\nElle est aussi perdue dans certains modes dégradés : on compense alors à la roue.\n\n### Le piège commun\nUn automatisme qui compense **efface l’avertissement** que donnait l’effort. Si la vitesse baisse sans que personne le voie, il compense à cabrer, jusqu’à la butée s’il le faut. Une remise de poussée brutale fait alors cabrer davantage.\n\n**À retenir**\n\n- Classique : agit avec le PA, sur un effort qui dure, lentement.\n- FBW : agit aussi en vol manuel ; arrêtée dans certaines phases.\n- Moins d’effort au manche, donc plus de surveillance de la vitesse.\n\n![Schéma : la compensation automatique mesure l’effort du vérin de profondeur et déplace lentement le stabilisateur](/illustrations/pro-022-115-c1.svg)",
+      "content_en": "When an automatic system is flying, it must trim too; otherwise the force builds up out of sight and waits for whoever takes the stick back.\n\n### Conventional aeroplane\n**Automatic trim** (autotrim) works when the **autopilot** (AP) is engaged. The figure shows the chain:\n\n- the AP actuator deflects the elevator to hold the pitch attitude;\n- a sensor measures the force this actuator has to supply;\n- if the force **lasts** beyond a threshold, the computer **slowly** drives the trim motor;\n- the stabiliser takes its share, and the elevator returns close to neutral.\n\nThe elevator thus handles quick corrections, trim handles lasting forces. Two advantages: the elevator keeps its full travel, and the aeroplane is **in trim** on disengagement. In manual flight, you do the trimming.\n\nExample: flap extension with the AP engaged. The aeroplane tends to pitch up, the elevator pushes at once, then the trim wheel turns for a few seconds and the actuator force drops.\n\n### Fly-by-wire aeroplane\nOn many fly-by-wire (FBW) aeroplanes, the stick requests a **load factor** or a pitch rate, not a deflection. With the stick neutral, the aeroplane keeps its flight path, and the system trims by itself, **even in manual flight**. You therefore no longer feel the speed changing in your hands.\n\nThis is not true everywhere: other FBW aeroplanes keep a stick force on purpose when speed departs from the trimmed speed. There the computer trims by itself for flaps or thrust, but the pilot trims for speed changes.\n\nThis trimming may be **stopped automatically** in certain phases, to give the aeroplane an expected behaviour:\n\n- **near the ground, in the flare**, so that a progressive pull is needed, as on any aeroplane;\n- at **low speed** or near the maximum angle of attack, so that a pull is needed to slow down further;\n- at a high **load factor**, or a large bank angle.\n\nIt is also lost in some degraded modes: you then trim with the wheel.\n\n### The common trap\nAn automatic system that trims **removes the warning** that the force used to give. If speed falls without anyone noticing, it trims nose up, as far as the stop if need be. A sudden thrust increase then makes the aeroplane pitch up even more.\n\n**Key points**\n\n- Conventional: works with the AP, on a lasting force, slowly.\n- FBW: works in manual flight too; stopped in certain phases.\n- Less force on the stick, so more monitoring of the speed.\n\n![Diagram: automatic trim measures the force of the elevator actuator and slowly moves the stabiliser](/illustrations/en/pro-022-115-c1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.08.01.01.03",
+        "022.08.01.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.03, 022.08.01.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_115_C03",
+      "title": "Compensation et pilote automatique : ne pas se battre",
+      "title_en": "Trim and autopilot: no fighting",
+      "content": "Deux acteurs sur la même gouverne finissent par s’opposer. Les concepteurs ont donc prévu des règles d’engagement et de débrayage liées aux compensateurs.\n\n### Tourner la roue, compensation automatique engagée\nLe PA veut garder son assiette ; vous déplacez le plan fixe. Selon l’avion, il se passe l’une de ces trois choses :\n\n- le PA **débraye** aussitôt, avec son alarme ;\n- le PA reste engagé et **s’oppose** avec la profondeur : vous tournez à piquer, il braque à cabrer. Son vérin se charge, puis atteint sa limite et lâche ;\n- la compensation automatique **reprend** la valeur qu’elle voulait dès que vous lâchez la roue.\n\nDans les deux premiers cas, vous vous retrouvez avec un avion **décompensé** par votre propre geste. Règle simple : PA engagé, on ne touche pas à la compensation. Exception : une procédure le demande, ou la roue tourne sans raison et il faut l’arrêter.\n\n### Pour engager le PA\nLe PA refuse en général de s’engager si :\n\n- la compensation électrique dont il a besoin est **en panne** ou coupée ;\n- le pilote exerce un effort sur le manche, ou actionne l’interrupteur de compensation ;\n- un amortisseur de lacet exigé par l’avion n’est pas en service.\n\nMême quand rien ne l’empêche, on engage un avion **déjà compensé**.\n\n### Ce qui le débraye\n- L’**interrupteur de compensation** au volant : le système comprend que le pilote reprend la main.\n- Une panne ou une coupure de la compensation.\n- Un effort franc sur le manche, au-delà d’un seuil.\n\nExemple : PA engagé en descente, le pouce appuie par habitude sur l’interrupteur de compensation. L’alarme retentit, l’avion n’est plus piloté. On prend le manche, on stabilise, puis on réengage si on le souhaite.\n\n**À retenir**\n\n- PA engagé : ne pas toucher à la roue sans raison.\n- Pas de compensation disponible : en général, pas de PA.\n- L’interrupteur de compensation au volant débraye souvent le PA.",
+      "content_en": "Two actors on the same control surface end up opposing each other. Designers have therefore provided engagement and disengagement rules linked to the trims.\n\n### Turning the wheel with automatic trim engaged\nThe AP wants to keep its attitude; you are moving the stabiliser. Depending on the aeroplane, one of three things happens:\n\n- the AP **disengages** at once, with its warning;\n- the AP stays engaged and **opposes** you with the elevator: you turn nose down, it deflects nose up. Its actuator loads up, then reaches its limit and lets go;\n- the automatic trim **returns** to the value it wanted as soon as you release the wheel.\n\nIn the first two cases, you end up with an aeroplane put **out of trim** by your own action. A simple rule: with the AP engaged, leave the trim alone. Exception: a procedure requires it, or the wheel is turning for no reason and must be stopped.\n\n### Engaging the AP\nThe AP generally refuses to engage if:\n\n- the electric trim it needs has **failed** or is switched off;\n- the pilot is applying a force to the stick, or operating the trim switch;\n- a yaw damper required by the aeroplane is not in service.\n\nEven when nothing prevents it, engage an aeroplane that is **already in trim**.\n\n### What disengages it\n- The **trim switch** on the control wheel: the system understands that the pilot is taking over.\n- A failure or cut-off of the trim.\n- A firm force on the stick, beyond a threshold.\n\nExample: AP engaged in the descent, the thumb presses the trim switch out of habit. The warning sounds, nobody is flying. Take the stick, stabilise, then re-engage if you wish.\n\n**Key points**\n\n- AP engaged: do not touch the wheel without a reason.\n- No trim available: generally, no AP.\n- The trim switch on the control wheel often disengages the AP.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.08.01.01.05",
+        "022.08.01.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.05, 022.08.01.01.06"
+    },
+    {
+      "concept_id": "ATPL_022_115_C04",
+      "title": "Mach trim, emballement et avion décompensé",
+      "title_en": "Mach trim, runaway and the out-of-trim aeroplane",
+      "content": "La compensation est la seule commande qui puisse, sans bruit, devenir plus forte que vous.\n\n### Le Mach trim\nEn transsonique, la portance recule quand le **nombre de Mach** augmente, et l’avion tend à piquer. Le **Mach trim** est la compensation automatique qui corrige cet effet **en fonction du Mach** : à cabrer quand le Mach augmente.\n\nIl peut être un **système indépendant** de la compensation automatique du PA. Il travaille alors aussi en vol manuel, avec son propre calculateur et sa propre alarme de panne. En cas de panne, une limite de Mach plus basse s’applique souvent.\n\n### L’emballement\nL’**emballement** (runaway trim) est un mouvement de la compensation que personne n’a demandé et qui ne s’arrête pas. Les signes : roue qui tourne longtemps sans changement de vitesse ni de configuration, effort qui grandit au manche, ou, PA engagé, message « décompensé » et vérin qui force.\n\nCe que cela implique pour vous :\n\n- l’effort croît vite, avec le déplacement et **avec la vitesse** ;\n- la profondeur s’épuise à compenser et perd de la course ;\n- si le PA tenait l’avion, il **cache** l’état réel jusqu’à son débrayage.\n\nOn **tient l’assiette au manche**, on arrête le mouvement selon la procédure (débrayer le PA, couper la compensation électrique, bloquer la roue), puis on règle à la main si l’avion le permet. On évite d’accélérer : l’effort en serait plus grand. Une approche longue et stable, sans grand changement de vitesse, est préférable.\n\n### Reprendre un avion décompensé\nMessage « décompensé à cabrer », PA engagé : le stabilisateur est trop à cabrer, et la profondeur pousse pour l’équilibrer. Au débrayage, cette poussée disparaît et le nez **monte**. On saisit donc le manche **fermement avant** de débrayer, prêt à agir dans le bon sens, ceintures attachées en cabine si le temps le permet. Puis on compense par petites touches.\n\n**À retenir**\n\n- Mach trim : selon le Mach, souvent indépendant du PA.\n- Emballement : tenir l’assiette, arrêter le mouvement, ne pas accélérer.\n- Avant de débrayer un avion décompensé : mains fermes et sens prévu.",
+      "content_en": "Trim is the only control that can silently become stronger than you.\n\n### Mach trim\nIn the transonic range, lift moves aft as the **Mach number** increases, and the aeroplane tends to pitch down. **Mach trim** is the automatic trim that corrects this effect **as a function of Mach**: nose up when Mach increases.\n\nIt may be a **system independent** of the AP automatic trim. It then works in manual flight too, with its own computer and its own failure warning. In case of failure, a lower Mach limit often applies.\n\n### Runaway\nA **runaway trim** is a trim movement that nobody requested and that does not stop. The signs: a wheel that turns for a long time with no change of speed or configuration, a growing force on the stick, or, with the AP engaged, an \"out of trim\" message and an actuator under strain.\n\nWhat this means for you:\n\n- the force grows quickly, with the displacement and **with speed**;\n- the elevator uses itself up in compensating and loses travel;\n- if the AP was holding the aeroplane, it **hides** the real state until it disengages.\n\n**Hold the attitude with the stick**, stop the movement according to the procedure (disengage the AP, cut out the electric trim, hold the wheel), then trim by hand if the aeroplane allows it. Avoid accelerating: the force would be greater. A long, stable approach without large speed changes is preferable.\n\n### Taking over an out-of-trim aeroplane\n\"Out of trim nose up\" message, AP engaged: the stabiliser is too far nose up, and the elevator is pushing to balance it. On disengagement, that push disappears and the nose **rises**. So hold the stick **firmly before** disengaging, ready to act in the right direction, with cabin seat belts fastened if time permits. Then trim in small steps.\n\n**Key points**\n\n- Mach trim: according to Mach, often independent of the AP.\n- Runaway: hold the attitude, stop the movement, do not accelerate.\n- Before disengaging an out-of-trim aeroplane: firm hands and direction worked out.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.08.01.01.07",
+        "022.08.01.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.07, 022.08.01.01.08"
+    },
+    {
+      "concept_id": "ATPL_022_115_C05",
+      "title": "L’amortisseur de lacet",
+      "title_en": "The yaw damper",
+      "content": "Une aile en flèche à haute altitude aime se balancer : le nez décrit des allers et retours, une aile puis l’autre s’enfonce. C’est le **roulis hollandais** (Dutch roll), un mouvement de quelques secondes de période, pénible en cabine et difficile à amortir à la main.\n\n### Son rôle\nL’**amortisseur de lacet** (yaw damper) :\n\n- **amortit** ce mouvement par de petits braquages de la direction, plus rapides et mieux dosés que ceux du pilote ;\n- aide souvent à **coordonner les virages**.\n\nUn gyromètre mesure la **vitesse de lacet** (yaw rate) ; un calculateur en déduit un braquage de sens opposé, dosé selon la vitesse ; un vérin l’exécute. Sur beaucoup d’avions, ce vérin est monté en série : la gouverne bouge, les pédales non.\n\n### Le filtre\nUn virage normal est lui aussi une rotation en lacet, mais **régulière**. Un amortisseur naïf la prendrait pour un défaut et braquerait la direction contre le virage. Le **filtre de roulis hollandais** (Dutch-roll filter) trie le signal du gyromètre :\n\n- les variations au **rythme du roulis hollandais** passent, et sont corrigées ;\n- la part **constante ou lente** (virage voulu) est retirée ;\n- les vibrations très **rapides** de la structure sont écartées aussi.\n\nExemple : virage à 2 °/s, avec une oscillation de ±0,5 °/s. Le signal brut va de 1,5 à 2,5 °/s ; le filtre ne garde que ±0,5 °/s.\n\n### Amortisseur ou canal de lacet du PA ?\n\n| | Amortisseur de lacet | Canal de lacet d’un PA à trois axes |\n|---|---|---|\n| But | calmer une oscillation | **conduire** l’avion en lacet |\n| Braquages | petits, brefs, limités | grands et durables si nécessaire |\n| Exemples | croisière, virages | décrabage, tenue de l’axe au sol, effort après une panne de moteur |\n| Vol manuel | reste en service | non |\n\nSur un avion de ligne, l’amortisseur est normalement en service du décollage à l’atterrissage, PA engagé ou non. Certains avions plus petits demandent de le couper pour décoller et atterrir : le manuel de vol fait foi. S’il est exigé et tombe en panne, l’avion peut être limité en altitude et en vitesse.\n\n**À retenir**\n\n- Il s’oppose à la vitesse de lacet oscillante, pas au virage voulu.\n- Le filtre retient le rythme du roulis hollandais.\n- L’amortisseur calme ; le canal de lacet du PA conduit.",
+      "content_en": "A swept wing at high altitude likes to sway: the nose goes back and forth, one wing drops and then the other. This is **Dutch roll**, a motion with a period of a few seconds, unpleasant in the cabin and hard to damp by hand.\n\n### Its role\nThe **yaw damper**:\n\n- **damps** this motion with small rudder deflections, quicker and better scaled than those of the pilot;\n- often helps to **coordinate turns**.\n\nA rate gyro measures the **yaw rate**; a computer derives a deflection in the opposite direction, scaled to the speed; an actuator carries it out. On many aeroplanes, this actuator is mounted in series: the rudder moves, the pedals do not.\n\n### The filter\nA normal turn is also a rotation in yaw, but a **steady** one. A naive damper would take it for a fault and deflect the rudder against the turn. The **Dutch-roll filter** sorts the signal from the rate gyro:\n\n- variations at the **rhythm of the Dutch roll** pass, and are corrected;\n- the **constant or slow** part (intended turn) is removed;\n- very **fast** structural vibrations are rejected too.\n\nExample: a turn at 2 °/s, with an oscillation of ±0.5 °/s. The raw signal goes from 1.5 to 2.5 °/s; the filter keeps only ±0.5 °/s.\n\n### Yaw damper or AP yaw channel?\n\n| | Yaw damper | Yaw channel of a three-axis AP |\n|---|---|---|\n| Aim | calm an oscillation | **steer** the aeroplane in yaw |\n| Deflections | small, brief, limited | large and lasting if necessary |\n| Examples | cruise, turns | decrab, holding the centre line on the ground, force after an engine failure |\n| Manual flight | stays in service | no |\n\nOn an airliner, the yaw damper is normally in service from take-off to landing, with the AP engaged or not. Some smaller aeroplanes require it to be switched off for take-off and landing: the flight manual prevails. If it is required and fails, the aeroplane may be limited in altitude and speed.\n\n**Key points**\n\n- It opposes the oscillating yaw rate, not the intended turn.\n- The filter keeps the rhythm of the Dutch roll.\n- The damper calms; the AP yaw channel steers.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.08.02.01.01",
+        "022.08.02.01.02",
+        "022.08.02.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.02.01.01, 022.08.02.01.02, 022.08.02.01.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_115_C01",
+      "concept_title": "À quoi sert la compensation, et comment la lire",
+      "level": 1,
+      "question": "Beaucoup de monomoteurs légers n’ont un système de compensation que sur un seul axe. Lequel, et pour quelle raison ?",
+      "question_en": "Many light single-engine aeroplanes have a trim system on one axis alone. Which one, and for what reason?",
+      "options": [
+        "le tangage : la profondeur perd de l’efficacité en croisière",
+        "le tangage : l’effort au manche change à chaque vitesse",
+        "le lacet : le palonnier doit servir pendant tout virage",
+        "le roulis : l’inclinaison revient seule après chaque virage"
+      ],
+      "options_en": [
+        "pitch: the elevator loses effectiveness in the cruise",
+        "pitch: the stick force changes with every speed",
+        "yaw: the pedals must be used during any turn",
+        "roll: the bank comes back by itself after every turn"
+      ],
+      "correct_answer": "le tangage : l’effort au manche change à chaque vitesse",
+      "explanation": "À chaque changement de vitesse, de puissance ou de volets, l’équilibre en tangage change et l’effort au manche dure tant que l’on garde ce régime. C’est donc là que la compensation rend le plus service. En virage, l’action au palonnier est brève, et en roulis l’effort durable est rare. La profondeur gagne en efficacité avec la vitesse, au lieu d’en perdre : la compensation ne l’aide pas, elle retire l’effort.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "With every change of speed, power or flaps, the balance in pitch changes and the stick force lasts as long as that condition is kept. This is therefore where trim is most useful. In a turn, the pedal input is brief, and in roll a lasting force is rare. The elevator gains effectiveness with speed, instead of losing it: trim does not help it, it removes the force.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C01",
+      "concept_title": "À quoi sert la compensation, et comment la lire",
+      "level": 2,
+      "question": "Un bimoteur a une compensation sur ses trois axes. Après une panne de moteur, le pilote stabilise l’avion avec le pied, puis annule l’effort au palonnier avec le compensateur voulu. Lequel, et où se trouve ensuite la gouverne de direction ?",
+      "question_en": "A twin has trim on all three axes. After an engine failure, the pilot stabilises the aeroplane with the foot, then removes the pedal force with the appropriate trim. Which one, and where is the rudder afterwards?",
+      "options": [
+        "celui de roulis ; la gouverne reste braquée",
+        "celui de lacet ; la gouverne reste braquée",
+        "celui de roulis ; la gouverne revient au neutre",
+        "celui de lacet ; la gouverne revient au neutre"
+      ],
+      "options_en": [
+        "the roll trim; the rudder stays deflected",
+        "the yaw trim; the rudder stays deflected",
+        "the roll trim; the rudder returns to neutral",
+        "the yaw trim; the rudder returns to neutral"
+      ],
+      "correct_answer": "celui de lacet ; la gouverne reste braquée",
+      "explanation": "L’effort est au palonnier : c’est la compensation de lacet, ou de direction. Elle fournit la force à la place du pied, mais le braquage doit rester, car la poussée du moteur vif tire toujours d’un côté. Si la gouverne revenait au neutre, l’avion partirait en lacet. Compenser supprime un effort, pas la cause qui l’exigeait.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The force is on the pedals: it is the yaw, or rudder, trim. It supplies the force in place of the foot, but the deflection must remain, because the thrust of the live engine still pulls to one side. If the rudder returned to neutral, the aeroplane would yaw. Trimming removes a force, not the cause that required it.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C01",
+      "concept_title": "À quoi sert la compensation, et comment la lire",
+      "level": 2,
+      "question": "Avant le décollage, l’index de compensation en tangage est dans la bande verte, mais à deux unités de la valeur calculée pour le centrage du jour. Qu’en conclure ?",
+      "question_en": "Before take-off, the pitch trim pointer is in the green band, but two units away from the value computed for the centre of gravity of the day. What should be concluded?",
+      "options": [
+        "plage interdite, car l’index n’est pas sur la valeur calculée",
+        "plage sûre, mais il faut encore afficher la valeur calculée",
+        "plage interdite, car la bande verte ne vaut que pour la croisière",
+        "plage sûre, et le centrage n’a plus d’influence sur la rotation"
+      ],
+      "options_en": [
+        "prohibited range, because the pointer is not on the computed value",
+        "safe range, but the computed value must still be set",
+        "prohibited range, because the green band applies to the cruise",
+        "safe range, and the centre of gravity no longer affects the rotation"
+      ],
+      "correct_answer": "plage sûre, mais il faut encore afficher la valeur calculée",
+      "explanation": "La bande verte délimite les réglages avec lesquels le décollage reste sûr, d’un centrage extrême à l’autre. Elle ne dit pas que l’effort sera normal : avec deux unités d’écart, la rotation sera plus lourde ou plus vive que prévu. On affiche donc la valeur du centrage. Hors de la bande, l’alarme de configuration de décollage doit retentir.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The green band marks the settings with which take-off remains safe, from one extreme centre of gravity to the other. It does not say that the force will be normal: with an error of two units, the rotation will be heavier or livelier than expected. The value for the centre of gravity is therefore set. Outside the band, the take-off configuration warning should sound.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C02",
+      "concept_title": "La compensation automatique en tangage",
+      "level": 2,
+      "question": "Avion classique en palier, pilote automatique engagé. La vitesse diminue peu à peu. Dans quel ordre agissent la profondeur et la compensation automatique ?",
+      "question_en": "Conventional aeroplane in level flight, autopilot engaged. Speed decreases gradually. In what order do the elevator and the automatic trim act?",
+      "options": [
+        "la profondeur se braque, puis le stabilisateur la soulage",
+        "les deux se déplacent ensemble, de la même quantité",
+        "le stabilisateur se déplace, puis la profondeur le soulage",
+        "la profondeur se braque seule, le stabilisateur étant bloqué"
+      ],
+      "options_en": [
+        "the elevator deflects, then the stabiliser relieves it",
+        "both move together, by the same amount",
+        "the stabiliser moves, then the elevator relieves it",
+        "the elevator deflects alone, as the stabiliser is locked"
+      ],
+      "correct_answer": "la profondeur se braque, puis le stabilisateur la soulage",
+      "explanation": "Le vérin du pilote automatique braque d’abord la profondeur pour tenir l’assiette. L’effort durant, le système de compensation déplace lentement le stabilisateur, et la profondeur revient près du neutre. L’ordre inverse serait trop lent pour contrer une rafale. Sans mouvement du stabilisateur, le vérin resterait chargé, et le pilote recevrait cet effort au débrayage.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The autopilot actuator first deflects the elevator to hold the attitude. As the force lasts, the trim system slowly moves the stabiliser, and the elevator returns close to neutral. The reverse order would be too slow to counter a gust. Without stabiliser movement, the actuator would stay loaded, and the pilot would receive that force on disengagement.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C02",
+      "concept_title": "La compensation automatique en tangage",
+      "level": 1,
+      "question": "L’avion P est classique. L’avion Q a des commandes de vol électriques en mode normal : le manche y demande un facteur de charge et, au neutre, la trajectoire est tenue à toute vitesse. Tous deux ont une compensation automatique. Ils sont pilotés à la main, pilote automatique débrayé, et ralentissent en palier. Qui compense en tangage ?",
+      "question_en": "Aeroplane P is conventional. Aeroplane Q has fly-by-wire controls in normal mode: its stick requests a load factor and, at neutral, the flight path is held at any speed. Both have automatic trim. They are flown manually, with the autopilot disengaged, and slow down in level flight. Who trims in pitch?",
+      "options": [
+        "sur P et sur Q, le pilote",
+        "sur P, le système ; sur Q, le pilote",
+        "sur P, le pilote ; sur Q, le système",
+        "sur P et sur Q, le système"
+      ],
+      "options_en": [
+        "on P and on Q, the pilot",
+        "on P, the system; on Q, the pilot",
+        "on P, the pilot; on Q, the system",
+        "on P and on Q, the system"
+      ],
+      "correct_answer": "sur P, le pilote ; sur Q, le système",
+      "explanation": "Sur un avion classique, la compensation automatique accompagne le pilote automatique : une fois celui-ci débrayé, c’est au pilote de compenser. Sur Q, la trajectoire est tenue manche au neutre à toute vitesse : le calculateur compense donc aussi en vol manuel, et le pilote ne sent pas la vitesse baisser au manche. D’autres avions à commandes électriques gardent exprès cet effort, et le pilote y compense les changements de vitesse : c’est la loi décrite qui tranche.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "On a conventional aeroplane, automatic trim goes with the autopilot: once this is disengaged, the pilot has to trim. On Q, the flight path is held with the stick neutral at any speed: the computer therefore trims in manual flight as well, and the pilot does not feel the decreasing speed on the stick. Other fly-by-wire aeroplanes keep that force on purpose, and their pilot trims for speed changes: the law described is what decides.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.03",
+        "022.08.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.03, 022.08.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C02",
+      "concept_title": "La compensation automatique en tangage",
+      "level": 2,
+      "question": "Sur un avion à commandes de vol électriques, la compensation automatique en tangage s’arrête d’elle-même à l’approche de l’arrondi, pendant un atterrissage à la main. Quel est le but ?",
+      "question_en": "On a fly-by-wire aeroplane, automatic pitch trim stops by itself when nearing the flare, during a manual landing. What is the aim?",
+      "options": [
+        "que le pilote règle lui-même la roue pendant l’arrondi",
+        "que le pilote n’ait plus aucun effort à fournir pour arrondir",
+        "que le pilote doive tirer de plus en plus pour arrondir",
+        "que le pilote automatique puisse terminer l’atterrissage"
+      ],
+      "options_en": [
+        "the pilot adjusts the wheel personally during the flare",
+        "the pilot no longer has to supply any force to flare",
+        "the pilot has to pull progressively to flare",
+        "the autopilot is able to complete the landing"
+      ],
+      "correct_answer": "que le pilote doive tirer de plus en plus pour arrondir",
+      "explanation": "Avec la compensation active, l’avion garderait sa trajectoire manche au neutre, et l’arrondi n’aurait plus la sensation habituelle. En l’arrêtant, on retrouve le comportement connu : la vitesse baisse, le nez veut descendre, et il faut tirer progressivement. Personne ne règle une roue à quelques pieds du sol, et l’atterrissage décrit est manuel.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "With trim active, the aeroplane would keep its flight path with the stick neutral, and the flare would no longer have its usual feel. Stopping it restores the known behaviour: speed falls, the nose wants to drop, and a progressive pull is needed. Nobody adjusts a wheel a few feet above the ground, and the landing described is a manual one.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C02",
+      "concept_title": "La compensation automatique en tangage",
+      "level": 3,
+      "question": "Des commandes de vol électriques sont passées en mode dégradé : la protection contre le décrochage est perdue, mais la compensation automatique agit toujours. En palier, moteurs au ralenti, la vitesse chute jusqu’à l’alarme de décrochage, et le stabilisateur est arrivé en butée à cabrer. Les moteurs sont sous l’aile. Quel est le danger si l’équipage affiche d’un coup la pleine poussée ?",
+      "question_en": "Fly-by-wire controls have gone into a degraded mode: stall protection is lost, but automatic trim still works. In level flight, engines at idle, speed falls to the stall warning, and the stabiliser has reached its nose-up stop. The engines are under the wing. What is the danger if the crew suddenly sets full thrust?",
+      "options": [
+        "le nez baisse, et la profondeur à cabrer peut ne pas suffire",
+        "le nez monte, mais le stabilisateur revient aussitôt au neutre",
+        "le nez baisse, mais le stabilisateur retient l’avion en palier",
+        "le nez monte, et la profondeur à piquer peut ne pas suffire"
+      ],
+      "options_en": [
+        "the nose drops, and nose-up elevator may not be enough",
+        "the nose rises, but the stabiliser returns to neutral at once",
+        "the nose drops, but the stabiliser holds the aeroplane level",
+        "the nose rises, and nose-down elevator may not be enough"
+      ],
+      "correct_answer": "le nez monte, et la profondeur à piquer peut ne pas suffire",
+      "explanation": "Des moteurs sous l’aile font cabrer quand la poussée augmente, et le stabilisateur, tout à cabrer, agit dans le même sens. À faible vitesse, la profondeur seule peut ne pas l’emporter, et l’incidence augmente. La compensation est lente : elle ne revient pas aussitôt. On réduit d’abord l’incidence, on ajoute la poussée avec mesure et l’on compense à piquer à la roue si nécessaire.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "Engines under the wing cause a pitch-up when thrust increases, and the stabiliser, fully nose up, acts in the same direction. At low speed, the elevator alone may not overcome it, and the angle of attack increases. Trim is slow: it does not return at once. First reduce the angle of attack, add thrust with care, and trim nose down with the wheel if necessary.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.04",
+        "022.08.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.04, 022.08.01.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C03",
+      "concept_title": "Compensation et pilote automatique : ne pas se battre",
+      "level": 2,
+      "question": "Sur un avion classique, tourner la roue de compensation ne débraye pas le pilote automatique, engagé en maintien d’altitude. Le pilote tourne la roue à cabrer et la maintient. Que fait le pilote automatique ?",
+      "question_en": "On a conventional aeroplane, turning the trim wheel does not disengage the autopilot, which is engaged in altitude hold. The pilot turns the wheel nose up and holds it. What does the autopilot do?",
+      "options": [
+        "il laisse monter l’avion et tient la nouvelle assiette",
+        "il braque la profondeur à piquer, et son vérin se charge",
+        "il passe en CWS et laisse le tangage au pilote",
+        "il braque la profondeur à cabrer, pour suivre le pilote"
+      ],
+      "options_en": [
+        "it lets the aeroplane climb and holds the new attitude",
+        "it deflects the elevator nose down, and its actuator loads up",
+        "it changes to CWS and leaves pitch to the pilot",
+        "it deflects the elevator nose up, to follow the pilot"
+      ],
+      "correct_answer": "il braque la profondeur à piquer, et son vérin se charge",
+      "explanation": "Le pilote automatique veut toujours tenir l’altitude : le stabilisateur poussant à cabrer, il oppose la profondeur. L’avion reste en palier, et tout paraît normal, mais l’effort s’accumule dans le vérin. À sa limite, il lâche : le nez monte d’un coup. L’automatisme n’a pas d’intention à deviner : aucune action sur la roue ne change son mode.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The autopilot still wants to hold the altitude: with the stabiliser pushing nose up, it opposes with the elevator. The aeroplane stays level, and all looks normal, but the force builds up in the actuator. At its limit, it lets go: the nose rises suddenly. The system does not guess intentions: no action on the wheel changes its mode.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C03",
+      "concept_title": "Compensation et pilote automatique : ne pas se battre",
+      "level": 1,
+      "question": "Quelle situation empêche typiquement d’engager le pilote automatique d’un avion de transport classique ?",
+      "question_en": "Which situation typically prevents the autopilot of a conventional transport aeroplane from being engaged?",
+      "options": [
+        "le directeur de vol est déjà affiché aux deux postes",
+        "l’avion est en virage stabilisé à 15° d’inclinaison",
+        "l’automanette n’a pas encore été mise en marche",
+        "la compensation électrique du stabilisateur est en panne"
+      ],
+      "options_en": [
+        "the flight director is already displayed on both sides",
+        "the aeroplane is in a steady turn at 15° of bank",
+        "the autothrust has not been switched on yet",
+        "the electric stabiliser trim has failed"
+      ],
+      "correct_answer": "la compensation électrique du stabilisateur est en panne",
+      "explanation": "Sans compensation électrique, le pilote automatique ne pourrait pas soulager la profondeur : l’effort s’accumulerait dans son vérin. Le système refuse donc l’engagement. Un virage modéré n’y fait pas obstacle : le mode choisi prend la suite. Le directeur de vol est même habituel avant l’engagement, et l’automanette est un système à part.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "Without electric trim, the autopilot could not relieve the elevator: the force would build up in its actuator. The system therefore refuses to engage. A moderate turn is no obstacle: the selected mode takes over. The flight director is even usual before engagement, and the autothrust is a separate system.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C03",
+      "concept_title": "Compensation et pilote automatique : ne pas se battre",
+      "level": 2,
+      "question": "Sur beaucoup d’avions classiques, l’interrupteur de compensation du volant débraye le pilote automatique dès qu’on l’actionne. Pourquoi ce choix de conception ?",
+      "question_en": "On many conventional aeroplanes, the trim switch on the control wheel disengages the autopilot as soon as it is operated. Why this design choice?",
+      "options": [
+        "pour éviter que le pilote et le vérin s’opposent en tangage",
+        "pour laisser au pilote le tangage et garder le roulis",
+        "pour éviter que le stabilisateur dépasse la bande verte",
+        "pour rendre au pilote un avion déjà compensé en tangage"
+      ],
+      "options_en": [
+        "to keep the pilot and the actuator from opposing each other",
+        "to leave pitch to the pilot and keep roll",
+        "to prevent the stabiliser from going beyond the green band",
+        "to hand the pilot an aeroplane already trimmed in pitch"
+      ],
+      "correct_answer": "pour éviter que le pilote et le vérin s’opposent en tangage",
+      "explanation": "Si le pilote compense, il agit sur l’axe que le pilote automatique tient : ils se combattraient, et l’effort resterait caché. Le système considère donc que le pilote reprend l’avion et débraye en entier, avec l’alarme. L’avion n’est pas mieux compensé pour autant : le geste vient au contraire de modifier le réglage. La bande verte ne concerne que le décollage.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "If the pilot trims, this acts on the axis the autopilot is holding: they would fight each other, and the force would stay hidden. The system therefore considers that the pilot is taking over and disengages completely, with the warning. The aeroplane is not better trimmed for all that: the action has on the contrary just changed the setting. The green band concerns the take-off.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C04",
+      "concept_title": "Mach trim, emballement et avion décompensé",
+      "level": 1,
+      "question": "Un avion de transport classique vole à Mach 0,80, piloté à la main ; le pilote automatique est débrayé. Que peut-on attendre du Mach trim ?",
+      "question_en": "A conventional transport aeroplane is flying at Mach 0.80, flown manually; the autopilot is disengaged. What can be expected of the Mach trim?",
+      "options": [
+        "il peut agir, car il est souvent un système séparé",
+        "il ne peut agir, car il reçoit ses ordres du pilote automatique",
+        "il peut agir, car le pilote le commande au volant",
+        "il ne peut agir, car il sert à la descente d’urgence"
+      ],
+      "options_en": [
+        "it can work, because it is often a separate system",
+        "it cannot work, because it takes its orders from the autopilot",
+        "it can work, because the pilot controls it from the control wheel",
+        "it cannot work, because it is meant for the emergency descent"
+      ],
+      "correct_answer": "il peut agir, car il est souvent un système séparé",
+      "explanation": "Le Mach trim corrige la tendance à piquer quand le Mach augmente. Ce besoin existe autant en vol manuel ; il est donc souvent indépendant, avec son propre calculateur et sa propre alarme. Il mesure le Mach et agit seul, sans ordre du pilote. S’il était lié au pilote automatique, débrayer à grand Mach ferait perdre la correction au pire moment.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "Mach trim corrects the nose-down tendency when Mach increases. That need exists just as much in manual flight; it is therefore often independent, with its own computer and its own warning. It measures Mach and acts by itself, without an order from the pilot. If it were tied to the autopilot, disengaging at high Mach would lose the correction at the worst moment.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C04",
+      "concept_title": "Mach trim, emballement et avion décompensé",
+      "level": 3,
+      "question": "En palier, pilote automatique engagé, un message annonce un avion décompensé à piquer. La procédure demande de débrayer. Comment l’équipage s’y prend-il ?",
+      "question_en": "In level flight, with the autopilot engaged, a message announces that the aeroplane is out of trim nose down. The procedure calls for disengagement. How does the crew go about it?",
+      "options": [
+        "débrayer en compensant à piquer, puis reprendre le manche",
+        "débrayer mains libres, puis agir selon le sens du mouvement",
+        "tenir fermement le manche, prêt à tirer, puis débrayer",
+        "tenir fermement le manche, prêt à pousser, puis débrayer"
+      ],
+      "options_en": [
+        "disengage while trimming nose down, then take the stick",
+        "disengage hands off, then act according to the movement",
+        "hold the stick firmly, ready to pull, then disengage",
+        "hold the stick firmly, ready to push, then disengage"
+      ],
+      "correct_answer": "tenir fermement le manche, prêt à tirer, puis débrayer",
+      "explanation": "Décompensé à piquer : le stabilisateur est trop à piquer, et le vérin tient la profondeur à cabrer. Au débrayage, ce soutien disparaît et le nez plonge. Il faut donc déjà tenir le manche et tirer pour garder l’assiette, puis compenser à cabrer par petites touches. Attendre le mouvement mains libres coûte de l’altitude et blesse en cabine ; pousser ou compenser à piquer l’aggrave.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "Out of trim nose down: the stabiliser is too far nose down, and the actuator is holding the elevator nose up. On disengagement, that support disappears and the nose drops. The stick must therefore already be held, and pulled to keep the attitude, before trimming nose up in small steps. Waiting hands off for the movement costs altitude and injures people in the cabin; pushing or trimming nose down makes it worse.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.01.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.01.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C05",
+      "concept_title": "L’amortisseur de lacet",
+      "level": 1,
+      "question": "Quel est le rôle d’un amortisseur de lacet (yaw damper) ?",
+      "question_en": "What is the role of a yaw damper?",
+      "options": [
+        "réduire le débattement de la direction quand la vitesse augmente",
+        "tenir l’axe de la piste au sol après un atterrissage automatique",
+        "annuler l’effort durable au palonnier après une panne de moteur",
+        "réduire le roulis hollandais et aider à coordonner les virages"
+      ],
+      "options_en": [
+        "reduce the rudder travel when speed increases",
+        "hold the runway centre line on the ground after an automatic landing",
+        "remove the lasting pedal force after an engine failure",
+        "reduce Dutch roll and help to coordinate turns"
+      ],
+      "correct_answer": "réduire le roulis hollandais et aider à coordonner les virages",
+      "explanation": "L’amortisseur mesure la vitesse de lacet et braque peu et vite la direction contre l’oscillation ; il aide aussi à garder la bille au centre en virage. Les autres fonctions touchent la même gouverne, mais viennent d’autres systèmes : le limiteur de direction, la compensation de lacet et le mode ROLL-OUT du pilote automatique.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The damper measures the yaw rate and applies small, quick rudder deflections against the oscillation; it also helps to keep the ball centred in a turn. The other functions concern the same control surface, but come from other systems: the rudder limiter, the yaw trim and the ROLL-OUT mode of the autopilot.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_115_C05",
+      "concept_title": "L’amortisseur de lacet",
+      "level": 3,
+      "question": "Le graphique en annexe montre le signal du gyromètre d’un amortisseur de lacet. L’avion entre dans un virage régulier, puis une oscillation de roulis hollandais apparaît à 8 s. Que transmet le filtre de roulis hollandais au calculateur après 8 s ?\n\n![Annexe : vitesse de lacet mesurée par le gyromètre en fonction du temps](/illustrations/quiz-pro-022-115-f1.svg)",
+      "question_en": "The graph in the appendix shows the rate gyro signal of a yaw damper. The aeroplane enters a steady turn, then a Dutch-roll oscillation appears at 8 s. What does the Dutch-roll filter pass to the computer after 8 s?\n\n![Appendix: yaw rate measured by the rate gyro as a function of time](/illustrations/en/quiz-pro-022-115-f1.svg)",
+      "options": [
+        "un signal qui varie entre −1 et +1 °/s",
+        "un signal constant, de 3 °/s",
+        "un signal nul, sans variation",
+        "un signal qui varie entre 2 et 4 °/s"
+      ],
+      "options_en": [
+        "a signal varying between −1 and +1 °/s",
+        "a constant signal, of 3 °/s",
+        "a zero signal, with no variation",
+        "a signal varying between 2 and 4 °/s"
+      ],
+      "correct_answer": "un signal qui varie entre −1 et +1 °/s",
+      "explanation": "Le signal brut varie de 2 à 4 °/s : c’est la somme du virage voulu, 3 °/s constants, et de l’oscillation, ±1 °/s. Le filtre retire la part constante et laisse passer la variation : il reste −1 à +1 °/s. Garder 3 °/s ferait braquer la direction contre le virage ; un signal nul ne ferait rien amortir.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The raw signal varies from 2 to 4 °/s: it is the sum of the intended turn, a constant 3 °/s, and the oscillation, ±1 °/s. The filter removes the constant part and passes the variation: what remains is −1 to +1 °/s. Keeping 3 °/s would make the rudder oppose the turn; a zero signal would damp nothing.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "4-3",
+        "value": 1,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_022_115_C05",
+      "concept_title": "L’amortisseur de lacet",
+      "level": 2,
+      "question": "L’avion P a un pilote automatique à deux axes et un amortisseur de lacet. L’avion Q a un pilote automatique à trois axes, conçu pour compenser une panne de moteur. Pilote automatique engagé, chacun perd un moteur. Qui applique le braquage durable de la direction ?",
+      "question_en": "Aeroplane P has a two-axis autopilot and a yaw damper. Aeroplane Q has a three-axis autopilot, designed to compensate for an engine failure. With the autopilot engaged, each loses an engine. Who applies the lasting rudder deflection?",
+      "options": [
+        "sur P, l’amortisseur ; sur Q, le pilote",
+        "sur P, l’amortisseur ; sur Q, le pilote automatique",
+        "sur P, le pilote ; sur Q, le pilote automatique",
+        "sur P et sur Q, le pilote"
+      ],
+      "options_en": [
+        "on P, the yaw damper; on Q, the pilot",
+        "on P, the yaw damper; on Q, the autopilot",
+        "on P, the pilot; on Q, the autopilot",
+        "on P and on Q, the pilot"
+      ],
+      "correct_answer": "sur P, le pilote ; sur Q, le pilote automatique",
+      "explanation": "L’amortisseur ne fait que de petits braquages brefs contre une oscillation ; son filtre écarte même les signaux constants. Il ne tient donc pas la direction braquée contre une poussée dissymétrique : sur P, c’est au pied du pilote. Le canal de lacet d’un pilote automatique à trois axes conduit l’avion : sur Q, il peut fournir ce braquage, sous la surveillance de l’équipage.\n\n![Queue d’avion vue de profil : stabilisateur mal réglé, profondeur qui s’y oppose, puis nez qui bouge au débrayage](/illustrations/pro-022-115.svg)",
+      "explanation_en": "The yaw damper makes small, brief deflections against an oscillation; its filter even rejects constant signals. It therefore does not hold the rudder deflected against asymmetric thrust: on P, that is for the pilot’s foot. The yaw channel of a three-axis autopilot steers the aeroplane: on Q, it can supply that deflection, monitored by the crew.\n\n![Side view of an aeroplane tail: badly set stabiliser, elevator opposing it, then the nose moving on disengagement](/illustrations/en/pro-022-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:08"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.08.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.08.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-022-115-c1.svg",
+      "alt": "Schéma : la compensation automatique mesure l’effort du vérin de profondeur et déplace lentement le stabilisateur",
+      "alt_en": "Diagram: automatic trim measures the force of the elevator actuator and slowly moves the stabiliser",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "PA",
+            "type": "box",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Pilote automatique",
+            "name_en": "Autopilot"
+          },
+          {
+            "id": "V",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Vérin de profondeur",
+            "name_en": "Elevator actuator"
+          },
+          {
+            "id": "P",
+            "type": "user",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Profondeur",
+            "name_en": "Elevator"
+          },
+          {
+            "id": "E",
+            "type": "box",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "Capteur d’effort",
+            "name_en": "Force sensor"
+          },
+          {
+            "id": "C",
+            "type": "box",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Calculateur de compensation",
+            "name_en": "Trim computer"
+          },
+          {
+            "id": "M",
+            "type": "box",
+            "at": [
+              4.5,
+              1.5
+            ],
+            "name": "Moteur de compensation",
+            "name_en": "Trim motor"
+          },
+          {
+            "id": "S",
+            "type": "user",
+            "at": [
+              4.5,
+              0
+            ],
+            "name": "Stabilisateur",
+            "name_en": "Stabiliser"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "PA",
+              "V"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "V",
+              "P"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "V",
+              "E"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "E",
+              "C",
+              "M"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "mechanical",
+            "path": [
+              "M",
+              "S"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-115-f1.svg",
+      "alt": "Annexe : vitesse de lacet mesurée par le gyromètre en fonction du temps",
+      "alt_en": "Appendix: yaw rate measured by the rate gyro as a function of time",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps (s)",
+          "label_en": "Time (s)",
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "label": "Vitesse de lacet (°/s)",
+          "label_en": "Yaw rate (°/s)",
+          "min": -2,
+          "max": 5,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Signal du gyromètre",
+            "label_en": "Rate gyro signal",
+            "pts": [
+              [
+                0.0,
+                0
+              ],
+              [
+                0.25,
+                0
+              ],
+              [
+                0.5,
+                0
+              ],
+              [
+                0.75,
+                0
+              ],
+              [
+                1.0,
+                0
+              ],
+              [
+                1.25,
+                0
+              ],
+              [
+                1.5,
+                0
+              ],
+              [
+                1.75,
+                0
+              ],
+              [
+                2.0,
+                0.0
+              ],
+              [
+                2.25,
+                0.188
+              ],
+              [
+                2.5,
+                0.375
+              ],
+              [
+                2.75,
+                0.562
+              ],
+              [
+                3.0,
+                0.75
+              ],
+              [
+                3.25,
+                0.938
+              ],
+              [
+                3.5,
+                1.125
+              ],
+              [
+                3.75,
+                1.312
+              ],
+              [
+                4.0,
+                1.5
+              ],
+              [
+                4.25,
+                1.688
+              ],
+              [
+                4.5,
+                1.875
+              ],
+              [
+                4.75,
+                2.062
+              ],
+              [
+                5.0,
+                2.25
+              ],
+              [
+                5.25,
+                2.438
+              ],
+              [
+                5.5,
+                2.625
+              ],
+              [
+                5.75,
+                2.812
+              ],
+              [
+                6.0,
+                3
+              ],
+              [
+                6.25,
+                3
+              ],
+              [
+                6.5,
+                3
+              ],
+              [
+                6.75,
+                3
+              ],
+              [
+                7.0,
+                3
+              ],
+              [
+                7.25,
+                3
+              ],
+              [
+                7.5,
+                3
+              ],
+              [
+                7.75,
+                3
+              ],
+              [
+                8.0,
+                3.0
+              ],
+              [
+                8.25,
+                3.383
+              ],
+              [
+                8.5,
+                3.707
+              ],
+              [
+                8.75,
+                3.924
+              ],
+              [
+                9.0,
+                4.0
+              ],
+              [
+                9.25,
+                3.924
+              ],
+              [
+                9.5,
+                3.707
+              ],
+              [
+                9.75,
+                3.383
+              ],
+              [
+                10.0,
+                3.0
+              ],
+              [
+                10.25,
+                2.617
+              ],
+              [
+                10.5,
+                2.293
+              ],
+              [
+                10.75,
+                2.076
+              ],
+              [
+                11.0,
+                2.0
+              ],
+              [
+                11.25,
+                2.076
+              ],
+              [
+                11.5,
+                2.293
+              ],
+              [
+                11.75,
+                2.617
+              ],
+              [
+                12.0,
+                3.0
+              ],
+              [
+                12.25,
+                3.383
+              ],
+              [
+                12.5,
+                3.707
+              ],
+              [
+                12.75,
+                3.924
+              ],
+              [
+                13.0,
+                4.0
+              ],
+              [
+                13.25,
+                3.924
+              ],
+              [
+                13.5,
+                3.707
+              ],
+              [
+                13.75,
+                3.383
+              ],
+              [
+                14.0,
+                3.0
+              ],
+              [
+                14.25,
+                2.617
+              ],
+              [
+                14.5,
+                2.293
+              ],
+              [
+                14.75,
+                2.076
+              ],
+              [
+                15.0,
+                2.0
+              ],
+              [
+                15.25,
+                2.076
+              ],
+              [
+                15.5,
+                2.293
+              ],
+              [
+                15.75,
+                2.617
+              ],
+              [
+                16.0,
+                3.0
+              ],
+              [
+                16.25,
+                3.383
+              ],
+              [
+                16.5,
+                3.707
+              ],
+              [
+                16.75,
+                3.924
+              ],
+              [
+                17.0,
+                4.0
+              ],
+              [
+                17.25,
+                3.924
+              ],
+              [
+                17.5,
+                3.707
+              ],
+              [
+                17.75,
+                3.383
+              ],
+              [
+                18.0,
+                3.0
+              ],
+              [
+                18.25,
+                2.617
+              ],
+              [
+                18.5,
+                2.293
+              ],
+              [
+                18.75,
+                2.076
+              ],
+              [
+                19.0,
+                2.0
+              ],
+              [
+                19.25,
+                2.076
+              ],
+              [
+                19.5,
+                2.293
+              ],
+              [
+                19.75,
+                2.617
+              ],
+              [
+                20.0,
+                3.0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

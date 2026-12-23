@@ -3,12 +3,11 @@
     "module_id": "PPL_NAV_003",
     "program": "PPL",
     "subject": "Navigation",
-    "chapter_title": "Navigation à l'estime (Dead Reckoning)",
-    "chapter_title_en": "Dead Reckoning Navigation",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : le principe de l'estime; temps et correction; exemple guidé.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: the principle of dead reckoning; time and correction; a worked example.",
+    "chapter_title": "Navigation à l’estime",
+    "chapter_title_en": "Dead reckoning",
+    "learning_objective": "Prévoir une position et une heure de passage à partir de la route, du vent et des vitesses, puis contrôler de tête la dérive et la vitesse sol.",
+    "learning_objective_en": "Predict a position and a time of passage from track, wind and speeds, then check drift and groundspeed mentally.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_001"
     ],
@@ -18,8 +17,9 @@
       "heading",
       "ground speed"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
@@ -27,552 +27,666 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
-        "url": "https://www.sia.aviation-civile.gouv.fr/"
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-nav-003.svg",
-      "alt": "Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime."
+      "alt": "Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.",
+      "alt_en": "Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.",
+      "title": "Un vent, deux effets",
+      "title_en": "One wind, two effects",
+      "subtitle": "Le long de la route il change la vitesse sol, en travers il fait dériver.",
+      "subtitle_en": "Along the track it changes the groundspeed, across it creates drift."
     },
     "exam_subject": "navigation",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 8
   },
   "concepts": [
     {
       "concept_id": "PPL_NAV_003_C01",
-      "title": "Le principe de l'estime",
-      "title_en": "The principle of dead reckoning",
-      "content": "![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)\n\nLa navigation à l'estime prévoit une position à partir d'une position connue, d'une direction, d'une vitesse et d'une durée. Elle reste utile pour contrôler une navigation électronique. La vitesse sol est issue de la combinaison vectorielle de la vitesse de l'avion dans l'air et du vent. Un vent traversier crée de la dérive, et non simplement une perte uniforme de vitesse.",
-      "content_en": "![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)\n\nDead reckoning predicts position from a known position, direction, speed and elapsed time. It remains useful for checking electronic navigation. Ground velocity is the vector combination of the aircraft's velocity through the air and the wind. A crosswind produces drift, not merely a uniform reduction in speed.",
+      "title": "Principe : prévoir une position",
+      "title_en": "Principle: predicting a position",
+      "content": "![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)\n\nL’**estime** consiste à prévoir où se trouvera l’avion, et à quelle heure, à partir de sa dernière position sûre. Elle dit quel repère chercher, de quel côté et à quelle minute, même quand le GNSS est en panne.\n\n### Le point estimé\n\nTrois éléments suffisent :\n\n- une position connue et l’heure de passage ;\n- la route suivie au-dessus du sol ;\n- la vitesse sol, qui donne la distance parcourue pendant le temps écoulé.\n\nLa position calculée s’appelle le **point estimé**. Ce n’est pas une position observée : les erreurs de cap, de vent et de montre s’y accumulent. Un repère identifié avec certitude la remplace et devient le nouveau départ de l’estime.\n\nExemple : verticale d’un carrefour à 10 h 12, vitesse sol 100 kt. À 10 h 30, il s’est écoulé 18 min : 100 × 18 ÷ 60 = 30 NM. Le point estimé se place à 30 NM du carrefour, le long de la route suivie.\n\nAvec le cap et la vitesse propre seuls, on n’obtient que la **position air**, celle que l’avion aurait sans vent.\n\n### Ce qui décrit l’air, ce qui décrit le sol\n\nL’avion vole dans une masse d’air qui se déplace elle-même. Il faut donc distinguer :\n\n| Terme | Ce qu’il décrit |\n| --- | --- |\n| **Cap** vrai (Cv, heading) | direction de l’axe de l’avion |\n| **Route** vraie (Rv, track) | direction du déplacement au-dessus du sol |\n| Vitesse indiquée (Vi, IAS) | lecture de l’anémomètre |\n| Vitesse conventionnelle (Vc, CAS) | Vi corrigée des erreurs de l’installation |\n| **Vitesse propre** (Vp, TAS) | vitesse par rapport à l’air |\n| **Vitesse sol** (Vs, GS) | vitesse par rapport au sol |\n\nLe vecteur air (cap et Vp) et le vecteur vent s’additionnent pour donner le vecteur sol (route et Vs).\n\nUn vent régulier entraîne toute la masse d’air, et l’avion avec elle, comme un courant porte un nageur. L’anémomètre ne le sent pas. À altitude, cap et Vi constants, un vent de face qui se lève laisse donc la Vp inchangée ; c’est la Vs qui diminue.\n\n### La dérive\n\nLa **dérive (X)** est l’angle entre le cap et la route, compté depuis l’axe de l’avion vers la route. Vent venant de la gauche : dérive à droite. Vent venant de la droite : dérive à gauche.\n\nExemple : cap vrai 212°, route vraie suivie 218°. La route passe à droite de l’axe : la dérive est de 6° à droite et le vent vient de la gauche.\n\n### Comparer le prévu et l’observé\n\nUn repère atteint avant l’heure calculée signifie que la Vs réelle est plus grande que prévu. Si le vent ne change pas, les repères suivants arriveront plus tôt eux aussi. Un repère atteint en retard signifie l’inverse.\n\n**À retenir**\n\n- Cap et Vp décrivent l’air ; route et Vs décrivent le sol.\n- Le vent change la Vs et la route suivie, pas la Vi ni la Vp.\n- Un point estimé se remplace par une position observée dès que possible.",
+      "content_en": "![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)\n\n**Dead reckoning** means predicting where the aeroplane will be, and at what time, starting from its last certain position. It tells which landmark to look for, on which side and at which minute, even when the GNSS has failed.\n\n### The DR position\n\nThree elements are enough:\n\n- a known position and the time of passage;\n- the track followed over the ground;\n- the groundspeed, which gives the distance covered during the elapsed time.\n\nThe calculated position is called the **DR position** (dead reckoning position). It is not an observed position: errors of heading, wind and timing build up in it. A landmark identified with certainty replaces it and becomes the new starting point.\n\nExample: overhead a crossroads at 10:12, groundspeed 100 kt. At 10:30, 18 min have passed: 100 × 18 ÷ 60 = 30 NM. The DR position is placed 30 NM from the crossroads, along the track followed.\n\nWith heading and true airspeed alone, only the **air position** is obtained, the one the aeroplane would have with no wind.\n\n### What describes the air, what describes the ground\n\nThe aeroplane flies in a mass of air that is itself moving. The following terms must therefore be kept apart:\n\n| Term | What it describes |\n| --- | --- |\n| True **heading** (Cv in French) | direction of the aeroplane’s axis |\n| True **track** (Rv in French) | direction of movement over the ground |\n| Indicated airspeed (IAS, Vi in French) | reading of the airspeed indicator |\n| Calibrated airspeed (CAS, Vc in French) | IAS corrected for installation errors |\n| **True airspeed** (TAS, Vp in French) | speed relative to the air |\n| **Groundspeed** (GS, Vs in French) | speed relative to the ground |\n\nThe air vector (heading and TAS) and the wind vector add up to give the ground vector (track and GS).\n\nA steady wind carries the whole air mass, and the aeroplane with it, just as a current carries a swimmer. The airspeed indicator does not feel it. At constant altitude, heading and IAS, a headwind that picks up therefore leaves the TAS unchanged; it is the GS that decreases.\n\n### Drift\n\n**Drift (X)** is the angle between heading and track, counted from the aeroplane’s axis towards the track. Wind from the left: drift to the right. Wind from the right: drift to the left.\n\nExample: true heading 212°, true track followed 218°. The track lies to the right of the axis: the drift is 6° to the right and the wind comes from the left.\n\n### Comparing forecast and observation\n\nA landmark reached before the calculated time means that the actual GS is higher than planned. If the wind does not change, the following landmarks will also come up earlier. A landmark reached late means the opposite.\n\n**Key points**\n\n- Heading and TAS describe the air; track and GS describe the ground.\n- Wind changes the GS and the track followed, not the IAS or the TAS.\n- Replace a DR position with an observed position as soon as possible.",
       "difficulty": "intermediate",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Le principe de l'estime"
+      "syllabus_items": [
+        "NAV.08",
+        "NAV.10"
+      ],
+      "learning_objective": "Principe : prévoir une position",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé ; Triangle des vitesses"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "title": "Temps et correction",
-      "title_en": "Time and correction",
-      "content": "Le temps en minutes vaut 60 × distance en NM / vitesse sol en kt. Une erreur de cap ou de vent s'accumule avec le temps : un contrôle régulier sur des repères fiables est préférable à une grande correction tardive. La règle du 1 pour 60 fournit une approximation angulaire pour de petites erreurs, à utiliser avec prudence et unités cohérentes.",
-      "content_en": "Time in minutes equals 60 × distance in NM / groundspeed in kt. A heading or wind error accumulates with time: regular checks against reliable landmarks are preferable to a large late correction. The 1-in-60 rule gives an angular approximation for small errors and must be used carefully with consistent units.",
+      "title": "Calcul mental : temps, vent et dérive",
+      "title_en": "Mental arithmetic: time, wind and drift",
+      "content": "Ces calculs servent à remplir le journal avant le vol, puis à réagir vite en vol quand le vent change.\n\n### Temps et facteur de base\n\nDurée (min) = 60 × distance (NM) ÷ vitesse (kt).\n\nLe **facteur de base (Fb)** est le temps, en minutes, nécessaire pour parcourir 1 NM sans vent : Fb = 60 ÷ Vp.\n\n| Vp | 80 kt | 90 kt | 100 kt | 120 kt |\n| --- | --- | --- | --- | --- |\n| Fb | 0,75 | 0,67 | 0,6 | 0,5 |\n\nDurée sans vent = distance × Fb. Exemple : 35 NM à 100 kt demandent 35 × 0,6 = 21 min.\n\n### Vent effectif et vent traversier\n\nL’**angle au vent** est l’angle aigu entre la ligne de la route et la direction d’où vient le vent. Il partage le vent en deux :\n\n- le **vent effectif**, le long de la route = vent × cosinus de l’angle. De face, il se retranche de la Vp ; de l’arrière, il s’y ajoute ;\n- le **vent traversier**, perpendiculaire à la route = vent × sinus de l’angle. Il crée la dérive.\n\n| Angle au vent | 0° | 30° | 45° | 60° | 90° |\n| --- | --- | --- | --- | --- | --- |\n| Part traversière (sinus) | 0 | 0,5 | 0,7 | 0,9 | 1 |\n| Part effective (cosinus) | 1 | 0,9 | 0,7 | 0,5 | 0 |\n\nExemple : Rv 180°, vent du 120° pour 30 kt. Le vent vient de l’avant gauche, à 60° de la route : 30 × 0,5 = 15 kt de face et 30 × 0,9 = 27 kt de la gauche.\n\n### Dérive maximale et dérive\n\nLa **dérive maximale (Xm)** est celle que donnerait le même vent plein travers : Xm = Fb × vent.\n\nPourquoi ? Pendant 60 NM, le vent déplace l’avion de côté d’un nombre de NM égal à Fb × vent. Or, à 60 NM, un écart de 1 NM vaut environ 1°.\n\nPour un autre angle : X = Xm × sinus de l’angle au vent.\n\nLa correction se prend **vers le vent** : vent de la gauche, cap inférieur à la route ; vent de la droite, cap supérieur à la route.\n\n### Durée et heure estimées\n\nLa **durée estimée (ETE)** vaut 60 × distance ÷ Vs. L’**heure estimée (ETA)** est l’heure de passage augmentée de cette durée. Si les minutes atteignent 60, en retirer 60 et ajouter une heure : 14 h 48 + 27 min = 15 h 15.\n\nUn vent de face à l’aller n’est pas compensé par le vent arrière du retour : l’avion reste plus longtemps dans le vent défavorable. Chaque branche se calcule avec sa propre Vs.\n\n**À retenir**\n\n- Fb = 60 ÷ Vp ; durée sans vent = distance × Fb.\n- Le vent effectif agit sur la Vs, le vent traversier crée la dérive.\n- Xm = Fb × vent ; X = Xm × sinus de l’angle au vent ; corriger vers le vent.",
+      "content_en": "These calculations are used to fill in the log before the flight, then to react quickly in flight when the wind changes.\n\n### Time and base factor\n\nDuration (min) = 60 × distance (NM) ÷ speed (kt).\n\nThe **base factor (Fb in French)** is the time, in minutes, needed to cover 1 NM with no wind: Fb = 60 ÷ TAS.\n\n| TAS | 80 kt | 90 kt | 100 kt | 120 kt |\n| --- | --- | --- | --- | --- |\n| Fb | 0.75 | 0.67 | 0.6 | 0.5 |\n\nStill-air duration = distance × Fb. Example: 35 NM at 100 kt takes 35 × 0.6 = 21 min.\n\n### Head or tail component and crosswind component\n\nThe **wind angle** is the acute angle between the track line and the direction the wind comes from. It splits the wind into two parts:\n\n- the **effective wind**, along the track = wind × cosine of the angle. A headwind is subtracted from the TAS; a tailwind is added to it;\n- the **crosswind**, perpendicular to the track = wind × sine of the angle. It creates the drift.\n\n| Wind angle | 0° | 30° | 45° | 60° | 90° |\n| --- | --- | --- | --- | --- | --- |\n| Crosswind share (sine) | 0 | 0.5 | 0.7 | 0.9 | 1 |\n| Effective share (cosine) | 1 | 0.9 | 0.7 | 0.5 | 0 |\n\nExample: true track 180°, wind from 120° at 30 kt. The wind comes from the front left, 60° off the track: 30 × 0.5 = 15 kt of headwind and 30 × 0.9 = 27 kt from the left.\n\n### Maximum drift and drift\n\nThe **maximum drift (Xm)** is the drift the same wind would give if it blew straight across: Xm = Fb × wind.\n\nWhy? Over 60 NM, the wind moves the aeroplane sideways by a number of NM equal to Fb × wind. And at 60 NM, a deviation of 1 NM is worth about 1°.\n\nFor any other angle: X = Xm × sine of the wind angle.\n\nThe correction is made **into the wind**: wind from the left, heading smaller than the track; wind from the right, heading greater than the track.\n\n### Estimated duration and time\n\nThe **estimated time en route (ETE)** is 60 × distance ÷ GS. The **estimated time of arrival (ETA)** is the time of passage plus this duration. If the minutes reach 60, take 60 away and add one hour: 14:48 + 27 min = 15:15.\n\nA headwind on the way out is not made up for by the tailwind on the way back: the aeroplane stays longer in the unfavourable wind. Each leg is calculated with its own GS.\n\n**Key points**\n\n- Fb = 60 ÷ TAS; still-air duration = distance × Fb.\n- The effective wind acts on the GS, the crosswind creates the drift.\n- Xm = Fb × wind; X = Xm × sine of the wind angle; correct into the wind.",
       "difficulty": "intermediate",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Temps et correction"
+      "syllabus_items": [
+        "NAV.08",
+        "NAV.10"
+      ],
+      "learning_objective": "Calcul mental : temps, vent et dérive",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé ; Triangle des vitesses"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "title": "Exemple guidé",
-      "title_en": "A worked example",
-      "content": "Une branche de 30 NM parcourue à 90 kt sol demande 20 minutes. Si le point prévu n'est pas visible à cette heure, ne pas prolonger indéfiniment au même cap. Vérifier chronométrage, identification des repères, direction, vitesse et vent. Rechercher une confirmation indépendante de position, tout en surveillant le carburant et les limites d'espace.",
-      "content_en": "A 30 NM leg at 90 kt groundspeed takes 20 minutes. If the expected landmark is not visible then, do not continue indefinitely on the same heading. Check timing, landmark identification, direction, speed and wind. Seek an independent position confirmation while monitoring fuel and airspace boundaries.",
+      "title": "Exemple complet et contrôle du résultat",
+      "title_en": "Complete example and checking the result",
+      "content": "Un tronçon complet se calcule dans un ordre fixe. Le suivre évite les oublis, et quelques bornes simples révèlent un résultat faux avant de l’utiliser.\n\n### Du vent à l’heure estimée\n\nDonnées : Rv 090°, 41 NM, Vp 100 kt, vent vrai du 060° pour 20 kt, déclinaison magnétique 2° E, passage au repère de départ à 14 h 05.\n\n1. Fb = 60 ÷ 100 = 0,6, donc Xm = 0,6 × 20 = 12°.\n2. Angle au vent : 090 − 060 = 30°. Le vent vient de l’avant gauche.\n3. Dérive : 12 × 0,5 = 6° à droite. Cap vrai : 090 − 6 = 084°.\n4. Cap magnétique : 084 − 2 = 082°, car cap vrai = cap magnétique + déclinaison (positive vers l’est, négative vers l’ouest).\n5. Vent effectif : 20 × 0,9 = 18 kt de face, donc Vs = 100 − 18 = 82 kt.\n6. Durée : 60 × 41 ÷ 82 = 30 min. Heure estimée : 14 h 35.\n\nLe calcul exact donne une dérive de 5,7° et une Vs de 82,2 kt : le calcul mental suffit en vol.\n\n### Même route, autres vents\n\nRv 090°, Vp 100 kt, vent de 20 kt :\n\n| Vent du | Dérive de tête | Vs de tête | Valeurs exactes |\n| --- | --- | --- | --- |\n| 090° | 0° | 80 kt | 0° et 80 kt |\n| 045° | 8° à droite | 86 kt | 8,1° et 84,9 kt |\n| 360° | 12° à droite | 100 kt | 11,5° et 98,0 kt |\n| 270° | 0° | 120 kt | 0° et 120 kt |\n\nPlein travers, la Vs exacte est un peu inférieure à la Vp : une partie de la Vp sert à lutter contre le vent.\n\n### Une même référence pour tous les angles\n\nLa route tracée sur la carte et les vents des cartes et messages météorologiques (WINTEM, METAR, TAF) sont donnés en degrés **vrais**. Le compas, le QFU (orientation de la piste) et le vent annoncé par la tour sont donnés en degrés **magnétiques**. Avant de calculer un angle au vent, mettre toutes les directions dans la même référence. Le cap trouvé se convertit ensuite.\n\n### Contrôler avant d’utiliser\n\n- La Vs reste comprise entre Vp − vent et Vp + vent.\n- La dérive ne dépasse pas Xm.\n- Le cap est décalé vers le vent.\n- À vent égal, un avion lent dérive plus qu’un avion rapide, car son Fb est plus grand.\n- La durée a le bon ordre de grandeur : à 100 kt, 10 NM prennent 6 min.\n\nUn résultat hors de ces bornes vient le plus souvent d’un signe inversé ou d’un vent pris à l’envers : la direction annoncée est celle **d’où** vient le vent.\n\n**À retenir**\n\n- Route, cap et vent dans la même référence avant tout calcul.\n- Corriger la dérive vers le vent, puis passer du vrai au magnétique.\n- Vérifier chaque Vs et chaque dérive par leurs bornes.",
+      "content_en": "A complete leg is calculated in a fixed order. Following it prevents omissions, and a few simple limits reveal a wrong result before it is used.\n\n### From the wind to the estimated time\n\nData: true track 090°, 41 NM, TAS 100 kt, true wind from 060° at 20 kt, magnetic variation 2° E, starting landmark passed at 14:05.\n\n1. Fb = 60 ÷ 100 = 0.6, so Xm = 0.6 × 20 = 12°.\n2. Wind angle: 090 − 060 = 30°. The wind comes from the front left.\n3. Drift: 12 × 0.5 = 6° to the right. True heading: 090 − 6 = 084°.\n4. Magnetic heading: 084 − 2 = 082°, because true heading = magnetic heading + variation (positive when east, negative when west).\n5. Effective wind: 20 × 0.9 = 18 kt of headwind, so GS = 100 − 18 = 82 kt.\n6. Duration: 60 × 41 ÷ 82 = 30 min. Estimated time: 14:35.\n\nThe exact calculation gives a drift of 5.7° and a GS of 82.2 kt: mental arithmetic is good enough in flight.\n\n### Same track, other winds\n\nTrue track 090°, TAS 100 kt, wind 20 kt:\n\n| Wind from | Mental drift | Mental GS | Exact values |\n| --- | --- | --- | --- |\n| 090° | 0° | 80 kt | 0° and 80 kt |\n| 045° | 8° right | 86 kt | 8.1° and 84.9 kt |\n| 360° | 12° right | 100 kt | 11.5° and 98.0 kt |\n| 270° | 0° | 120 kt | 0° and 120 kt |\n\nWith a pure crosswind, the exact GS is slightly lower than the TAS: part of the TAS is used to fight the wind.\n\n### One reference for all angles\n\nThe track drawn on the chart and the winds on weather charts and in weather reports (WINTEM, METAR, TAF) are given in degrees **true**. The compass, the QFU (runway direction) and the wind announced by the tower are given in degrees **magnetic**. Before calculating a wind angle, put all directions into the same reference. The heading found is converted afterwards.\n\n### Checking before use\n\n- The GS stays between TAS − wind and TAS + wind.\n- The drift does not exceed Xm.\n- The heading is offset into the wind.\n- For the same wind, a slow aeroplane drifts more than a fast one, because its Fb is greater.\n- The duration has the right order of magnitude: at 100 kt, 10 NM takes 6 min.\n\nA result outside these limits usually comes from a reversed sign or a wind taken the wrong way round: the direction announced is the one the wind comes **from**.\n\n**Key points**\n\n- Track, heading and wind in the same reference before any calculation.\n- Correct the drift into the wind, then convert from true to magnetic.\n- Check every GS and every drift against their limits.",
       "difficulty": "intermediate",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed"
+        "navigation",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "learning_objective": "Exemple guidé"
+      "syllabus_items": [
+        "NAV.08",
+        "NAV.10"
+      ],
+      "learning_objective": "Exemple complet et contrôle du résultat",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé ; Triangle des vitesses"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_NAV_003_C01",
-      "concept_title": "Le principe de l'estime",
+      "concept_title": "Principe : prévoir une position",
       "level": 1,
-      "question": "À 90 kt sol, combien de temps faut-il pour 30 NM ?\n\n![Branche de 30 NM entre A et B, vitesse sol constante de 90 kt. Durée à déterminer.](/illustrations/quiz-ppl-nav-003-1.svg)",
-      "question_en": "At 90 kt groundspeed, how long does 30 NM take?\n\n![Exercise data: Dead Reckoning Navigation](/illustrations/en/quiz-ppl-nav-003-1.svg)",
+      "question": "En navigation à l’estime, le point estimé est :",
+      "question_en": "In dead reckoning navigation, the DR position is:",
       "options": [
-        "45 minutes",
-        "10 minutes",
-        "20 minutes",
-        "30 minutes"
+        "la position observée à la verticale d’un repère identifié avec certitude sur la carte",
+        "la position inscrite au journal avant le départ pour l’heure de passage considérée",
+        "la position calculée depuis le dernier point sûr avec la route, la vitesse sol et le temps",
+        "la position calculée depuis le dernier point sûr avec le cap, la vitesse propre et le temps"
       ],
-      "correct_answer": "20 minutes",
-      "explanation": "60 multiplié par 30 puis divisé par 90 donne 20 minutes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "60 multiplied by 30 and divided by 90 gives 20 minutes.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "options_en": [
+        "the position observed directly over a landmark identified with certainty on the chart",
+        "the position entered in the log before departure for the passage time considered",
+        "the position calculated from the last certain fix using track, groundspeed and time",
+        "the position calculated from the last certain fix using heading, true airspeed and time"
+      ],
+      "correct_answer": "la position calculée depuis le dernier point sûr avec la route, la vitesse sol et le temps",
+      "explanation": "L’estime part d’une position sûre et y ajoute le déplacement par rapport au sol : une direction, la route, et une distance, produit de la vitesse sol par le temps. Avec le cap et la vitesse propre, on trouve la position air, celle que l’avion aurait sans vent. Une position observée sur un repère sert à recaler l’estime, et celle du journal n’est qu’une prévision faite au sol.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Dead reckoning starts from a certain position and adds the movement relative to the ground: a direction, the track, and a distance, groundspeed multiplied by time. Heading and true airspeed give the air position, the one the aeroplane would have with no wind. A position observed over a landmark is used to update the reckoning, and the one in the log is only a forecast made on the ground.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "45 minutes",
-        "10 minutes",
-        "20 minutes",
-        "30 minutes"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 07 01 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
+      "concept_title": "Calcul mental : temps, vent et dérive",
       "level": 1,
-      "question": "Quelle vitesse sert à calculer le temps sur une distance au sol ?",
-      "question_en": "Which speed is used to calculate time over a ground distance?",
+      "question": "À 120 kt de vitesse propre, le facteur de base vaut 0,5. Cela signifie que, sans vent, l’avion parcourt :",
+      "question_en": "At a true airspeed of 120 kt, the base factor, sixty divided by TAS, is 0.5. This means that, with no wind, the aeroplane covers:",
       "options": [
-        "La vitesse de décrochage",
-        "La vitesse sol",
-        "La vitesse de rotation moteur",
-        "Toujours la vitesse indiquée"
+        "1 NM en 0,5 min",
+        "0,5 NM en 1 min",
+        "0,5 km en 1 min",
+        "1 km en 0,5 min"
       ],
-      "correct_answer": "La vitesse sol",
-      "explanation": "Le temps de trajet dépend du déplacement réel sur le sol.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "Journey time depends on actual movement over the ground.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "options_en": [
+        "1 NM in 0.5 min",
+        "0.5 NM in 1 min",
+        "0.5 km in 1 min",
+        "1 km in 0.5 min"
+      ],
+      "correct_answer": "1 NM en 0,5 min",
+      "explanation": "Le facteur de base est le temps, en minutes, nécessaire pour faire 1 NM : 60 ÷ 120 = 0,5 min, soit 30 s. L’avion parcourt donc 2 NM par minute. « 0,5 NM en 1 min » inverse le rapport et correspondrait à une vitesse de 30 kt. Le facteur de base se rapporte au mille marin, pas au kilomètre, plus court.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The base factor is the time, in minutes, needed to cover 1 NM: 60 ÷ 120 = 0.5 min, or 30 s. The aeroplane therefore covers 2 NM per minute. “0.5 NM in 1 min” inverts the ratio and would correspond to a speed of 30 kt. The base factor refers to the nautical mile, not to the kilometre, which is shorter.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Stall speed",
-        "Groundspeed",
-        "Engine rotational speed",
-        "Always indicated airspeed"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "60/120",
+        "value": 0.5,
+        "tol": 0.01
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "concept_title": "Exemple guidé",
-      "level": 1,
-      "question": "Une erreur de cap non corrigée tend à…",
-      "question_en": "An uncorrected heading error tends to…",
+      "concept_title": "Exemple complet et contrôle du résultat",
+      "level": 3,
+      "question": "Route vraie 210°, vitesse propre 100 kt, vent vrai du 240° pour 20 kt, déclinaison magnétique 2° E. Le cap magnétique qui permet de tenir cette route est proche de :",
+      "question_en": "True track 210°, true airspeed 100 kt, true wind from 240° at 20 kt, magnetic variation 2° E. The magnetic heading that holds this track is close to:",
       "options": [
-        "Augmenter l'écart latéral avec la distance",
-        "Disparaître automatiquement",
-        "Modifier le QNH",
-        "Réduire la distance restante à zéro"
+        "218°",
+        "214°",
+        "206°",
+        "202°"
       ],
-      "correct_answer": "Augmenter l'écart latéral avec la distance",
-      "explanation": "L'erreur de direction s'accumule au fil du trajet.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "A directional error accumulates along the route.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "options_en": [
+        "218°",
+        "214°",
+        "206°",
+        "202°"
+      ],
+      "correct_answer": "214°",
+      "explanation": "Dérive maximale : 0,6 × 20 = 12° ; angle au vent 30°, donc dérive 12 × 0,5 = 6°. Le vent vient de la droite : cap vrai 210 + 6 = 216°. La déclinaison est à l’est : cap magnétique 216 − 2 = 214°. Ajouter la déclinaison donne 218°. Corriger du côté opposé au vent donne 202°, et commettre les deux erreurs donne 206°.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Maximum drift: 0.6 × 20 = 12°; wind angle 30°, so drift 12 × 0.5 = 6°. The wind comes from the right: true heading 210 + 6 = 216°. The variation is east: magnetic heading 216 − 2 = 214°. Adding the variation gives 218°. Correcting away from the wind gives 202°, and making both mistakes gives 206°.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Increase lateral displacement with distance",
-        "Disappear automatically",
-        "Change QNH",
-        "Reduce remaining distance to zero"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "210+degrees(asin(20*sin(radians(240-210))/100))-2",
+        "value": 214,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
-      "level": 2,
-      "question": "À 120 kt de vitesse sol, combien de temps demande une branche de 40 NM ?\n\n![Branche de 40 NM entre A et B, vitesse sol constante de 120 kt. Durée à déterminer.](/illustrations/quiz-ppl-nav-003-4.svg)",
-      "question_en": "At 120 kt groundspeed, how long does a 40 NM leg take?\n\n![Exercise data: Dead Reckoning Navigation](/illustrations/en/quiz-ppl-nav-003-4.svg)",
+      "concept_title": "Calcul mental : temps, vent et dérive",
+      "level": 3,
+      "question": "Un avion vole à 100 kt de vitesse propre entre deux terrains distants de 60 NM, puis revient aussitôt. Le vent, constant, souffle à 20 kt de face à l’aller. Sans compter les manœuvres, la durée totale est de :",
+      "question_en": "An aeroplane flies at a true airspeed of 100 kt between two aerodromes 60 NM apart, then returns immediately. The wind is constant, a 20 kt headwind on the way out. Ignoring manoeuvring, the total time is:",
       "options": [
-        "30 minutes",
-        "40 minutes",
-        "15 minutes",
-        "20 minutes"
+        "60 min",
+        "72 min",
+        "90 min",
+        "75 min"
       ],
-      "correct_answer": "20 minutes",
-      "explanation": "Temps = 60 × distance / vitesse sol = 60 × 40 / 120 = 20 minutes. Les unités NM et kt sont cohérentes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "Time = 60 × distance / groundspeed = 60 × 40 / 120 = 20 minutes. NM and kt are consistent units.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "options_en": [
+        "60 min",
+        "72 min",
+        "90 min",
+        "75 min"
+      ],
+      "correct_answer": "75 min",
+      "explanation": "Aller : Vs = 100 − 20 = 80 kt, soit 60 × 60 ÷ 80 = 45 min. Retour : Vs = 120 kt, soit 30 min. Total : 75 min. Les 72 min supposent que le vent s’annule sur l’ensemble (120 NM à 100 kt) ; or l’avion passe plus de temps face au vent que vent dans le dos. Garder 80 kt sur les deux trajets donne 90 min, et 120 kt sur les deux donne 60 min.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Outbound: GS = 100 − 20 = 80 kt, so 60 × 60 ÷ 80 = 45 min. Return: GS = 120 kt, so 30 min. Total: 75 min. The 72 min answer assumes that the wind cancels out overall (120 NM at 100 kt); in fact the aeroplane spends more time into wind than downwind. Keeping 80 kt on both legs gives 90 min, and 120 kt on both gives 60 min.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "30 minutes",
-        "40 minutes",
-        "15 minutes",
-        "20 minutes"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "60*60/(100-20)+60*60/(100+20)",
+        "value": 75,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "concept_title": "Exemple guidé",
+      "concept_title": "Exemple complet et contrôle du résultat",
       "level": 2,
-      "question": "Le repère n'apparaît pas à l'heure estimée. Quelle démarche évite d'accumuler l'incertitude ?",
-      "question_en": "The landmark does not appear at the estimated time. What helps prevent uncertainty from accumulating?",
+      "question": "Quel couple de directions est exprimé dans une même référence et peut servir directement à calculer un angle au vent ?",
+      "question_en": "Which pair of directions is expressed in the same reference and can be used directly to calculate a wind angle?",
       "options": [
-        "Déclarer automatiquement la carte incorrecte",
-        "Modifier au hasard le cap pour trouver un village",
-        "Vérifier temps, direction, vent et identification avec une confirmation indépendante",
-        "Continuer indéfiniment au même cap"
+        "la route tracée sur la carte et le vent d’une carte WINTEM",
+        "le QFU de la piste et le vent d’une carte WINTEM",
+        "la route tracée sur la carte et le vent annoncé par la tour",
+        "le QFU de la piste et le vent d’un message METAR"
       ],
-      "correct_answer": "Vérifier temps, direction, vent et identification avec une confirmation indépendante",
-      "explanation": "L'estime doit être confrontée aux observations. Une recherche structurée et des recoupements évitent de prolonger une erreur tout en préservant carburant et marges d'espace.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "Compare dead reckoning with observations. A structured search and cross-checks avoid prolonging an error while preserving fuel and airspace margins.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "options_en": [
+        "the track drawn on the chart and the wind on a WINTEM chart",
+        "the runway QFU and the wind on a WINTEM chart",
+        "the track drawn on the chart and the wind announced by the tower",
+        "the runway QFU and the wind in a METAR"
+      ],
+      "correct_answer": "la route tracée sur la carte et le vent d’une carte WINTEM",
+      "explanation": "La route mesurée sur la carte est vraie, et les vents des cartes et messages météorologiques sont donnés par rapport au nord vrai. Le QFU et le vent annoncé par la tour sont magnétiques : ils vont ensemble, mais pas avec une donnée vraie. Croiser les deux références fausse l’angle au vent de la valeur de la déclinaison.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The track measured on the chart is true, and the winds on weather charts and in weather reports are given relative to true north. The QFU and the wind announced by the tower are magnetic: they go together, but not with a true value. Mixing the two references puts the wind angle out by the value of the variation.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
-        "dead reckoning",
-        "wind correction",
-        "heading",
-        "ground speed",
+        "navigation",
+        "PPL",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Automatically declare the chart wrong",
-        "Change heading randomly to find a village",
-        "Check time, direction, wind and identification with independent confirmation",
-        "Continue indefinitely on the same heading"
+      "syllabus_item": "NAV.10",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C01",
-      "concept_title": "Le principe de l'estime",
+      "concept_title": "Principe : prévoir une position",
       "level": 2,
-      "question": "Vrai ou faux ? L'estime part d'une position connue.",
-      "question_en": "True or false? Dead reckoning starts from a known position.",
+      "question": "En croisière, un avion garde le cap vrai 095°. Ses repères montrent qu’il suit en réalité la route vraie 088°. Que vaut la dérive, et d’où vient le vent ?",
+      "question_en": "In cruise, an aeroplane maintains a true heading of 095°. Its landmarks show that it is actually following a true track of 088°. What is the drift, and where does the wind come from?",
       "options": [
-        "Vrai",
-        "Faux"
+        "7° à droite, avec un vent venant de la gauche",
+        "7° à gauche, avec un vent venant de la droite",
+        "7° à droite, avec un vent venant de la droite",
+        "7° à gauche, avec un vent venant de la gauche"
       ],
       "options_en": [
-        "True",
-        "False"
+        "7° right, with a wind from the left",
+        "7° left, with a wind from the right",
+        "7° right, with a wind from the right",
+        "7° left, with a wind from the left"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa navigation à l'estime prévoit une position à partir d'une position connue, d'une direction, d'une vitesse et d'une durée. Elle reste utile pour contrôler une navigation électronique. La vitesse sol est issue de la combinaison vectorielle de la vitesse de l'avion dans l'air et du vent. Un vent traversier crée de la dérive, et non simplement une perte uniforme de vitesse.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nDead reckoning predicts position from a known position, direction, speed and elapsed time. It remains useful for checking electronic navigation. Ground velocity is the vector combination of the aircraft's velocity through the air and the wind. A crosswind produces drift, not merely a uniform reduction in speed.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "7° à gauche, avec un vent venant de la droite",
+      "explanation": "La dérive se compte de l’axe de l’avion vers la route. La route 088° est 7° à gauche du cap 095° : l’avion est poussé vers la gauche, donc le vent vient de la droite. Répondre « à droite » revient à compter de la route vers le cap : c’est le sens de la correction, pas celui de la dérive.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Drift is counted from the aeroplane’s axis towards the track. The track of 088° lies 7° to the left of the heading of 095°: the aeroplane is pushed to the left, so the wind comes from the right. Answering “right” means counting from the track to the heading: that is the direction of the correction, not of the drift.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (02)",
+      "check": {
+        "expr": "95-88",
+        "value": 7,
+        "tol": 0.1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C01",
-      "concept_title": "Le principe de l'estime",
-      "level": 2,
-      "question": "Vrai ou faux ? Le vent traversier produit seulement une baisse uniforme de vitesse, sans dérive.",
-      "question_en": "True or false? Crosswind produces only a uniform speed reduction, without drift.",
+      "concept_title": "Principe : prévoir une position",
+      "level": 1,
+      "question": "Un avion vole en air calme à altitude, cap et vitesse indiquée constants. Un vent de face de 20 kt se lève. Comment évoluent sa vitesse propre et sa vitesse sol ?",
+      "question_en": "An aeroplane is flying in calm air at constant altitude, heading and indicated airspeed. A headwind of 20 kt picks up. How do its true airspeed and groundspeed change?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la vitesse propre augmente de 20 kt, la vitesse sol ne change pas",
+        "la vitesse propre diminue de 20 kt, la vitesse sol diminue de 20 kt",
+        "la vitesse propre diminue de 20 kt, la vitesse sol ne change pas",
+        "la vitesse propre ne change pas, la vitesse sol diminue de 20 kt"
       ],
       "options_en": [
-        "True",
-        "False"
+        "true airspeed increases by 20 kt, groundspeed does not change",
+        "true airspeed decreases by 20 kt, groundspeed decreases by 20 kt",
+        "true airspeed decreases by 20 kt, groundspeed does not change",
+        "true airspeed does not change, groundspeed decreases by 20 kt"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLa navigation à l'estime prévoit une position à partir d'une position connue, d'une direction, d'une vitesse et d'une durée. Elle reste utile pour contrôler une navigation électronique. La vitesse sol est issue de la combinaison vectorielle de la vitesse de l'avion dans l'air et du vent. Un vent traversier crée de la dérive, et non simplement une perte uniforme de vitesse.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nDead reckoning predicts position from a known position, direction, speed and elapsed time. It remains useful for checking electronic navigation. Ground velocity is the vector combination of the aircraft's velocity through the air and the wind. A crosswind produces drift, not merely a uniform reduction in speed.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "la vitesse propre ne change pas, la vitesse sol diminue de 20 kt",
+      "explanation": "L’avion est porté par la masse d’air : l’anémomètre mesure une vitesse par rapport à cet air et ne perçoit pas un vent régulier. À altitude et vitesse indiquée constantes, la vitesse propre reste donc la même, et c’est la vitesse sol qui perd 20 kt. Croire que la vitesse propre change revient à confondre la vitesse dans l’air et la vitesse au-dessus du sol.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The aeroplane is carried by the air mass: the airspeed indicator measures a speed relative to that air and does not sense a steady wind. At constant altitude and indicated airspeed, the true airspeed therefore stays the same, and it is the groundspeed that loses 20 kt. Believing that true airspeed changes means confusing speed through the air with speed over the ground.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C01",
-      "concept_title": "Le principe de l'estime",
+      "concept_title": "Principe : prévoir une position",
       "level": 2,
-      "question": "Vrai ou faux ? L'estime peut servir à contrôler la navigation électronique.",
-      "question_en": "True or false? Dead reckoning can check electronic navigation.",
+      "question": "À 10 h 20, le point estimé d’un avion se trouve 3 NM avant un village. À cette même heure, l’avion passe à la verticale de ce village, sur la route prévue. Qu’en déduire, si le vent reste constant ?",
+      "question_en": "At 10:20, the DR position of an aeroplane is 3 NM short of a village. At that same time, the aeroplane passes overhead this village, on the planned track. What follows, if the wind remains constant?",
       "options": [
-        "Vrai",
-        "Faux"
+        "la vitesse sol est plus grande que prévu : les repères suivants arriveront plus tôt",
+        "la vitesse sol est plus petite que prévu : les repères suivants arriveront plus tard",
+        "la vitesse sol est plus petite que prévu : les repères suivants arriveront plus tôt",
+        "la vitesse sol est plus grande que prévu : les repères suivants arriveront plus tard"
       ],
       "options_en": [
-        "True",
-        "False"
+        "groundspeed is higher than planned: the next landmarks will come up earlier",
+        "groundspeed is lower than planned: the next landmarks will come up later",
+        "groundspeed is lower than planned: the next landmarks will come up earlier",
+        "groundspeed is higher than planned: the next landmarks will come up later"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLa navigation à l'estime prévoit une position à partir d'une position connue, d'une direction, d'une vitesse et d'une durée. Elle reste utile pour contrôler une navigation électronique. La vitesse sol est issue de la combinaison vectorielle de la vitesse de l'avion dans l'air et du vent. Un vent traversier crée de la dérive, et non simplement une perte uniforme de vitesse.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nDead reckoning predicts position from a known position, direction, speed and elapsed time. It remains useful for checking electronic navigation. Ground velocity is the vector combination of the aircraft's velocity through the air and the wind. A crosswind produces drift, not merely a uniform reduction in speed.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "la vitesse sol est plus grande que prévu : les repères suivants arriveront plus tôt",
+      "explanation": "L’avion se trouve 3 NM plus loin que ne le place le calcul : il a parcouru plus de distance dans le même temps, donc sa vitesse sol est plus grande que prévu. Avec le même vent, il atteindra aussi les repères suivants avant l’heure calculée. L’erreur courante est de prendre le point estimé pour la position réelle et le village pour un repère encore à atteindre.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The aeroplane is 3 NM further on than the calculation places it: it has covered more distance in the same time, so its groundspeed is higher than planned. With the same wind, it will also reach the next landmarks before the calculated time. The common mistake is to take the DR position for the actual position and the village for a landmark still to be reached.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 07 01 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
-      "level": 2,
-      "question": "Vrai ou faux ? Dans la formule en minutes, il suffit de diviser la distance en NM par la vitesse en kt.",
-      "question_en": "True or false? For time in minutes, simply divide NM distance by speed in kt.",
+      "concept_title": "Calcul mental : temps, vent et dérive",
+      "level": 1,
+      "question": "Un avion vole à 120 kt de vitesse propre avec un vent de 24 kt. Sa dérive maximale est proche de :",
+      "question_en": "An aeroplane is flying at a true airspeed of 120 kt with a wind of 24 kt. Its maximum drift is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "48°",
+        "20°",
+        "24°",
+        "12°"
       ],
       "options_en": [
-        "True",
-        "False"
+        "48°",
+        "20°",
+        "24°",
+        "12°"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe temps en minutes vaut 60 × distance en NM / vitesse sol en kt. Une erreur de cap ou de vent s'accumule avec le temps : un contrôle régulier sur des repères fiables est préférable à une grande correction tardive. La règle du 1 pour 60 fournit une approximation angulaire pour de petites erreurs, à utiliser avec prudence et unités cohérentes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nTime in minutes equals 60 × distance in NM / groundspeed in kt. A heading or wind error accumulates with time: regular checks against reliable landmarks are preferable to a large late correction. The 1-in-60 rule gives an angular approximation for small errors and must be used carefully with consistent units.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "12°",
+      "explanation": "Facteur de base : 60 ÷ 120 = 0,5. Dérive maximale : 0,5 × 24 = 12° (11,5° par le calcul exact). Prendre les 24 kt de vent pour des degrés donne 24°, et écrire 24 ÷ 120 en pourcentage donne 20 : ces nombres ne sont pas des angles. Diviser le vent par le facteur de base au lieu de le multiplier conduit à 48°.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Base factor: 60 ÷ 120 = 0.5. Maximum drift: 0.5 × 24 = 12° (11.5° by exact calculation). Taking the 24 kt of wind for degrees gives 24°, and writing 24 ÷ 120 as a percentage gives 20: these numbers are not angles. Dividing the wind by the base factor instead of multiplying it leads to 48°.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (01)",
+      "check": {
+        "expr": "degrees(asin(24/120))",
+        "value": 12,
+        "tol": 0.6
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
+      "concept_title": "Calcul mental : temps, vent et dérive",
       "level": 2,
-      "question": "Vrai ou faux ? Des contrôles réguliers évitent d'attendre une correction tardive importante.",
-      "question_en": "True or false? Regular checks avoid waiting for a large late correction.",
+      "question": "Un avion suit la route vraie 060° à 90 kt de vitesse propre. Le vent vrai est du 030° pour 30 kt. La dérive est proche de :",
+      "question_en": "An aeroplane is following a true track of 060° at a true airspeed of 90 kt. The true wind is from 030° at 30 kt. The drift is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "20° à droite",
+        "10° à gauche",
+        "10° à droite",
+        "20° à gauche"
       ],
       "options_en": [
-        "True",
-        "False"
+        "20° right",
+        "10° left",
+        "10° right",
+        "20° left"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe temps en minutes vaut 60 × distance en NM / vitesse sol en kt. Une erreur de cap ou de vent s'accumule avec le temps : un contrôle régulier sur des repères fiables est préférable à une grande correction tardive. La règle du 1 pour 60 fournit une approximation angulaire pour de petites erreurs, à utiliser avec prudence et unités cohérentes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nTime in minutes equals 60 × distance in NM / groundspeed in kt. A heading or wind error accumulates with time: regular checks against reliable landmarks are preferable to a large late correction. The 1-in-60 rule gives an angular approximation for small errors and must be used carefully with consistent units.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "10° à droite",
+      "explanation": "Facteur de base : 60 ÷ 90 ≈ 0,67, donc dérive maximale 0,67 × 30 ≈ 20°. L’angle au vent est de 30° : 20 × 0,5 = 10°. Le vent du 030° vient de la gauche de la route 060° et pousse l’avion vers la droite. S’arrêter à 20° revient à traiter ce vent comme un plein travers ; répondre « à gauche », c’est donner le sens de la correction au lieu de celui de la dérive.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Base factor: 60 ÷ 90 ≈ 0.67, so maximum drift 0.67 × 30 ≈ 20°. The wind angle is 30°: 20 × 0.5 = 10°. The wind from 030° comes from the left of the 060° track and pushes the aeroplane to the right. Stopping at 20° means treating this wind as a pure crosswind; answering “left” gives the direction of the correction instead of that of the drift.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 03 02 (01)",
+      "check": {
+        "expr": "degrees(asin(30*sin(radians(60-30))/90))",
+        "value": 10,
+        "tol": 0.6
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
+      "concept_title": "Calcul mental : temps, vent et dérive",
       "level": 2,
-      "question": "Vrai ou faux ? La règle du 1 pour 60 est une approximation pour de petites erreurs.",
-      "question_en": "True or false? The 1-in-60 rule is an approximation for small errors.",
+      "question": "Un avion suit la route vraie 270° avec un vent vrai du 330° pour 20 kt. Le vent effectif est proche de :",
+      "question_en": "An aeroplane is following a true track of 270° with a true wind from 330° at 20 kt. The wind component along the track is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "10 kt arrière",
+        "10 kt de face",
+        "18 kt de face",
+        "18 kt arrière"
       ],
       "options_en": [
-        "True",
-        "False"
+        "10 kt tailwind",
+        "10 kt headwind",
+        "18 kt headwind",
+        "18 kt tailwind"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe temps en minutes vaut 60 × distance en NM / vitesse sol en kt. Une erreur de cap ou de vent s'accumule avec le temps : un contrôle régulier sur des repères fiables est préférable à une grande correction tardive. La règle du 1 pour 60 fournit une approximation angulaire pour de petites erreurs, à utiliser avec prudence et unités cohérentes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nTime in minutes equals 60 × distance in NM / groundspeed in kt. A heading or wind error accumulates with time: regular checks against reliable landmarks are preferable to a large late correction. The 1-in-60 rule gives an angular approximation for small errors and must be used carefully with consistent units.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "10 kt de face",
+      "explanation": "L’angle entre la route et le vent est de 330 − 270 = 60°, et le vent vient de l’avant droit. Composante le long de la route : 20 × 0,5 = 10 kt, de face. Les 18 kt sont la composante traversière (20 × 0,9), celle qui crée la dérive. Croire que le vent souffle vers le 330° en ferait un vent arrière.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The angle between track and wind is 330 − 270 = 60°, and the wind comes from the front right. Component along the track: 20 × 0.5 = 10 kt, headwind. The 18 kt value is the crosswind component (20 × 0.9), the one that creates the drift. Believing that the wind blows towards 330° would make it a tailwind.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.10",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 04 (01)",
+      "check": {
+        "expr": "20*cos(radians(330-270))",
+        "value": 10,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C02",
-      "concept_title": "Temps et correction",
+      "concept_title": "Calcul mental : temps, vent et dérive",
       "level": 2,
-      "question": "Vrai ou faux ? Une erreur de vent initiale cesse d'influencer l'estime après une minute.",
-      "question_en": "True or false? An initial wind error stops affecting dead reckoning after one minute.",
+      "question": "Un avion survole un repère à 9 h 47. Le repère suivant est à 40 NM. La vitesse propre est de 120 kt et la vitesse sol de 96 kt. L’heure estimée à ce repère est :",
+      "question_en": "An aeroplane passes over a landmark at 09:47. The next landmark is 40 NM away. True airspeed is 120 kt and groundspeed is 96 kt. The estimated time at that landmark is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "10 h 29",
+        "10 h 27",
+        "10 h 12",
+        "10 h 07"
       ],
       "options_en": [
-        "True",
-        "False"
+        "10:29",
+        "10:27",
+        "10:12",
+        "10:07"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe temps en minutes vaut 60 × distance en NM / vitesse sol en kt. Une erreur de cap ou de vent s'accumule avec le temps : un contrôle régulier sur des repères fiables est préférable à une grande correction tardive. La règle du 1 pour 60 fournit une approximation angulaire pour de petites erreurs, à utiliser avec prudence et unités cohérentes.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nTime in minutes equals 60 × distance in NM / groundspeed in kt. A heading or wind error accumulates with time: regular checks against reliable landmarks are preferable to a large late correction. The 1-in-60 rule gives an angular approximation for small errors and must be used carefully with consistent units.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "10 h 12",
+      "explanation": "La durée se calcule avec la vitesse sol : 60 × 40 ÷ 96 = 25 min. Il reste 13 min jusqu’à 10 h 00, puis 12 min : 10 h 12. Avec la vitesse propre, on trouverait 20 min et 10 h 07. Lire 0,42 h comme 42 min donne 10 h 29, et compter 1 min par mille donne 10 h 27.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The duration is calculated with the groundspeed: 60 × 40 ÷ 96 = 25 min. There are 13 min left until 10:00, then 12 min: 10:12. True airspeed would give 20 min and 10:07. Reading 0.42 h as 42 min gives 10:29, and counting 1 min per mile gives 10:27.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 04 (05)",
+      "check": {
+        "expr": "47+60*40/96-60",
+        "value": 12,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "concept_title": "Exemple guidé",
-      "level": 2,
-      "question": "Vrai ou faux ? Un repère absent prouve immédiatement une erreur de carte.",
-      "question_en": "True or false? A missing landmark immediately proves the chart is wrong.",
+      "concept_title": "Exemple complet et contrôle du résultat",
+      "level": 1,
+      "question": "Deux avions suivent la même route avec le même vent traversier, l’un à 80 kt de vitesse propre, l’autre à 120 kt. Comparée à celle du plus rapide, la dérive du plus lent est :",
+      "question_en": "Two aeroplanes follow the same track with the same crosswind, one at a true airspeed of 80 kt, the other at 120 kt. Compared with that of the faster one, the drift of the slower one is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "identique, car le vent traversier est le même",
+        "plus grande, car son facteur de base est plus grand",
+        "plus petite, car son facteur de base est plus petit",
+        "plus grande, car son facteur de base est plus petit"
       ],
       "options_en": [
-        "True",
-        "False"
+        "identical, because the crosswind is the same",
+        "greater, because its base factor is greater",
+        "smaller, because its base factor is smaller",
+        "greater, because its base factor is smaller"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne branche de 30 NM parcourue à 90 kt sol demande 20 minutes. Si le point prévu n'est pas visible à cette heure, ne pas prolonger indéfiniment au même cap. Vérifier chronométrage, identification des repères, direction, vitesse et vent. Rechercher une confirmation indépendante de position, tout en surveillant le carburant et les limites d'espace.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nA 30 NM leg at 90 kt groundspeed takes 20 minutes. If the expected landmark is not visible then, do not continue indefinitely on the same heading. Check timing, landmark identification, direction, speed and wind. Seek an independent position confirmation while monitoring fuel and airspace boundaries.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "plus grande, car son facteur de base est plus grand",
+      "explanation": "La dérive vaut environ facteur de base × vent traversier. À 80 kt le facteur de base est 60 ÷ 80 = 0,75 ; à 120 kt il n’est que de 0,5. Le vent traversier est le même, mais l’avion lent met plus de temps à parcourir chaque mille et se fait donc déporter davantage. Dire que la dérive est identique oublie ce rôle du temps. Donner à l’avion lent un facteur de base plus petit, c’est oublier que la vitesse propre est au dénominateur : 60 ÷ Vp.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "Drift is roughly base factor × crosswind. At 80 kt the base factor is 60 ÷ 80 = 0.75; at 120 kt it is only 0.5. The crosswind is the same, but the slow aeroplane takes longer to cover each mile and is therefore carried further sideways. Saying that the drift is identical overlooks this role of time. Giving the slow aeroplane a smaller base factor means forgetting that true airspeed is the divisor: 60 ÷ TAS.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Triangle des vitesses",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "concept_title": "Exemple guidé",
-      "level": 2,
-      "question": "Vrai ou faux ? En recherchant sa position, il faut aussi surveiller carburant et limites d'espace.",
-      "question_en": "True or false? While finding position, fuel and airspace boundaries must also be monitored.",
+      "concept_title": "Exemple complet et contrôle du résultat",
+      "level": 3,
+      "question": "Un avion doit parcourir 47 NM sur la route vraie 360° à 120 kt de vitesse propre. Le vent vrai est du 330° pour 30 kt. La durée estimée est proche de :",
+      "question_en": "An aeroplane has to cover 47 NM on a true track of 360° at a true airspeed of 120 kt. The true wind is from 330° at 30 kt. The estimated time en route is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "30 min",
+        "24 min",
+        "19 min",
+        "27 min"
       ],
       "options_en": [
-        "True",
-        "False"
+        "30 min",
+        "24 min",
+        "19 min",
+        "27 min"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne branche de 30 NM parcourue à 90 kt sol demande 20 minutes. Si le point prévu n'est pas visible à cette heure, ne pas prolonger indéfiniment au même cap. Vérifier chronométrage, identification des repères, direction, vitesse et vent. Rechercher une confirmation indépendante de position, tout en surveillant le carburant et les limites d'espace.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is true.\n\nA 30 NM leg at 90 kt groundspeed takes 20 minutes. If the expected landmark is not visible then, do not continue indefinitely on the same heading. Check timing, landmark identification, direction, speed and wind. Seek an independent position confirmation while monitoring fuel and airspace boundaries.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "30 min",
+      "explanation": "L’angle au vent est de 30° et le vent vient de l’avant gauche : vent effectif 30 × 0,9 = 27 kt de face, donc Vs ≈ 120 − 27 = 93 kt. Durée : 60 × 47 ÷ 93 ≈ 30 min. Oublier le vent donne 24 min. Prendre la composante traversière (15 kt) donne 27 min, et traiter ce vent comme un vent arrière donne 19 min.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The wind angle is 30° and the wind comes from the front left: effective wind 30 × 0.9 = 27 kt of headwind, so GS ≈ 120 − 27 = 93 kt. Duration: 60 × 47 ÷ 93 ≈ 30 min. Ignoring the wind gives 24 min. Taking the crosswind component (15 kt) gives 27 min, and treating this wind as a tailwind gives 19 min.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      ],
+      "regulatory_reference": "061 01 05 04 (04)",
+      "check": {
+        "expr": "47*60/(sqrt(120**2-(30*sin(radians(30)))**2)-30*cos(radians(30)))",
+        "value": 30,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_NAV_003_C03",
-      "concept_title": "Exemple guidé",
+      "concept_title": "Exemple complet et contrôle du résultat",
       "level": 2,
-      "question": "Vrai ou faux ? Le temps de passage prévu dispense de vérifier l'identification du repère.",
-      "question_en": "True or false? The expected passage time removes the need to identify the landmark.",
+      "question": "Un pilote vole à 100 kt de vitesse propre avec un vent de 20 kt. Son calcul lui donne une vitesse sol de 126 kt. Que faut-il penser de ce résultat ?",
+      "question_en": "A pilot is flying at a true airspeed of 100 kt with a wind of 20 kt. The pilot’s calculation gives a groundspeed of 126 kt. What should be concluded about this result?",
       "options": [
-        "Vrai",
-        "Faux"
+        "il est plausible, si le vent souffle de trois quarts arrière",
+        "il est faux, car la vitesse sol ne peut pas dépasser 100 kt",
+        "il est faux, car la vitesse sol ne peut pas dépasser 120 kt",
+        "il est plausible, si le vent souffle presque plein arrière"
       ],
       "options_en": [
-        "True",
-        "False"
+        "it is plausible, if the wind is from the rear quarter",
+        "it is wrong, because groundspeed cannot exceed 100 kt",
+        "it is wrong, because groundspeed cannot exceed 120 kt",
+        "it is plausible, if the wind is almost directly from behind"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne branche de 30 NM parcourue à 90 kt sol demande 20 minutes. Si le point prévu n'est pas visible à cette heure, ne pas prolonger indéfiniment au même cap. Vérifier chronométrage, identification des repères, direction, vitesse et vent. Rechercher une confirmation indépendante de position, tout en surveillant le carburant et les limites d'espace.\n\n![Une branche fictive de 30 NM à 90 kt sol demande 20 minutes ; la carte et les repères permettent de contrôler l’estime.](/illustrations/ppl-nav-003.svg)",
-      "explanation_en": "This statement is false.\n\nA 30 NM leg at 90 kt groundspeed takes 20 minutes. If the expected landmark is not visible then, do not continue indefinitely on the same heading. Check timing, landmark identification, direction, speed and wind. Seek an independent position confirmation while monitoring fuel and airspace boundaries.\n\n![Diagram: Dead Reckoning Navigation](/illustrations/en/ppl-nav-003.svg)",
+      "correct_answer": "il est faux, car la vitesse sol ne peut pas dépasser 120 kt",
+      "explanation": "Le vent ajoute au plus sa propre valeur : plein arrière, 20 kt portent la vitesse sol à 100 + 20 = 120 kt. Une valeur de 126 kt révèle donc une erreur de calcul ou de lecture. Fixer la limite à 100 kt confond vitesse sol et vitesse propre : un vent arrière fait bien dépasser cette valeur.\n\n![Avion sur la route vraie 090° avec un vent du 060° pour 20 kt : 18 kt de face, 10 kt de travers, dérive de 6° à droite et vitesse sol de 82 kt.](/illustrations/ppl-nav-003.svg)",
+      "explanation_en": "The wind adds at most its own value: directly from behind, 20 kt brings the groundspeed to 100 + 20 = 120 kt. A value of 126 kt therefore reveals an error of calculation or reading. Setting the limit at 100 kt confuses groundspeed with true airspeed: a tailwind does take it above that value.\n\n![Aeroplane on a true track of 090° with a wind from 060° at 20 kt: 18 kt headwind, 10 kt crosswind, 6° drift to the right and a groundspeed of 82 kt.](/illustrations/en/ppl-nav-003.svg)",
       "tags": [
+        "navigation",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.08",
       "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "100+20",
+        "value": 120,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Estime : route, cap, vent, vitesses, dérive, heure estimée, point estimé",
+      "practice_format": "mcq"
     }
   ]
 }

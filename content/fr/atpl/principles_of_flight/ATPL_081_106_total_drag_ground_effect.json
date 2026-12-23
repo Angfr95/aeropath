@@ -1,0 +1,1669 @@
+{
+  "metadata": {
+    "module_id": "ATPL_081_106",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "principles_of_flight",
+    "chapter_title": "Traînée totale, effet de sol et vitesse en palier",
+    "chapter_title_en": "Total drag, ground effect and speed in level flight",
+    "learning_objective": "Le candidat saura nommer les composantes de la traînée, lire et déplacer la courbe traînée–vitesse, juger la stabilité de vitesse, prévoir l’effet de sol et relier CL et vitesse en palier.",
+    "learning_objective_en": "The candidate will be able to name the components of drag, read and shift the drag–speed curve, assess speed stability, predict ground effect and relate CL to speed in level flight.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "081",
+    "teaching_order": 6,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 081",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-081-106.svg",
+      "alt": "Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.",
+      "alt_en": "Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.",
+      "title": "L’effet de sol, vu de derrière",
+      "title_en": "Ground effect, seen from behind",
+      "subtitle": "La piste empêche l’air de descendre librement",
+      "subtitle_en": "The runway prevents the air from moving down freely"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_081_106_C01",
+      "title": "Les composantes de la traînée",
+      "title_en": "The components of drag",
+      "content": "![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)\n\nRentrer le train, laver l’avion ou caréner une jonction n’agissent pas sur la même traînée. Savoir laquelle, c’est savoir ce que l’on gagne.\n\nEn subsonique, la **traînée totale** (total drag) est la somme de deux parts :\n- la **traînée induite**, prix de la portance d’une aile d’envergure limitée ;\n- la **traînée parasite** (parasite drag), qui existerait même sans portance.\n\nLa traînée parasite réunit elle-même trois traînées.\n\nÀ vitesse, altitude et portance données, on agit sur chacune par la forme et l’état de l’avion.\n\n### La traînée de forme\nLa **traînée de forme**, ou de pression (form drag), vient de l’écart de pression entre l’avant et l’arrière d’un corps. Si l’air se décolle avant l’arrière, la pression n’y remonte pas. Elle croît avec :\n- la **surface frontale** ;\n- le manque de **profilage** : un train sorti ou un mât cylindrique laissent un large sillage ;\n- la **pression dynamique**, donc le carré de la vitesse.\n\n### La traînée de frottement\nLa **traînée de frottement** (friction drag) vient de la viscosité de l’air dans la **couche limite**, mince couche freinée contre la paroi. Elle croît avec :\n- la **surface mouillée**, en contact avec l’air ;\n- la **rugosité** : givre, saleté, rivets saillants ;\n- la part de couche limite **turbulente**, qui frotte plus qu’une couche **laminaire**, où l’air glisse en lames régulières ;\n- la pression dynamique.\n\nUne couche turbulente a pourtant un avantage : brassée, elle reçoit de l’énergie de l’air extérieur et **se décolle plus tard**. Sur un corps épais, elle augmente donc le frottement, mais réduit la traînée de forme.\n\n### La traînée d’interférence\nDeux éléments assemblés traînent plus que la somme de leurs traînées mesurées séparément. L’excédent est la **traînée d’interférence** (interference drag) : à la jonction, les deux écoulements se mêlent, accélèrent et se décollent. Elle dépend de l’**angle** entre les surfaces (un angle aigu est défavorable), de leur position relative et de la vitesse. On la réduit par des raccordements arrondis, les **carénages** (fairings), aux jonctions aile-fuselage, mât-aile ou nacelle-aile.\n\n**À retenir**\n- Totale = parasite + induite.\n- Parasite = forme + frottement + interférence.\n- Turbulente : plus de frottement, mais décollement retardé.",
+      "content_en": "![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)\n\nRaising the landing gear, washing the aeroplane or fairing a junction do not act on the same drag. Knowing which one means knowing what is gained.\n\nIn subsonic flight, **total drag** is the sum of two parts:\n- **induced drag**, the price of the lift of a wing of limited span;\n- **parasite drag**, which would exist even without lift.\n\nParasite drag itself brings together three kinds of drag.\n\nAt a given speed, altitude and lift, each one is acted upon through the shape and condition of the aeroplane.\n\n### Form drag\n**Form drag**, or pressure drag, comes from the pressure difference between the front and the rear of a body. If the air separates before the rear, the pressure does not recover there. It increases with:\n- the **frontal area**;\n- the lack of **streamlining**: extended landing gear or a cylindrical strut leaves a wide wake;\n- the **dynamic pressure**, hence the square of the speed.\n\n### Friction drag\n**Friction drag** comes from the viscosity of the air in the **boundary layer**, the thin layer slowed down against the skin. It increases with:\n- the **wetted area**, in contact with the air;\n- the **roughness**: frost, dirt, protruding rivets;\n- the share of **turbulent** boundary layer, which rubs more than a **laminar** one, where the air slides in regular sheets;\n- the dynamic pressure.\n\nA turbulent layer nevertheless has an advantage: being stirred, it receives energy from the outer air and **separates later**. On a thick body it therefore increases friction but reduces form drag.\n\n### Interference drag\nTwo parts joined together have more drag than the sum of their drags measured separately. The excess is **interference drag**: at the junction the two flows mix, accelerate and separate. It depends on the **angle** between the surfaces (an acute angle is unfavourable), on their relative position and on the speed. It is reduced by rounded **fairings** at the wing-fuselage, strut-wing or nacelle-wing junctions.\n\n**Remember**\n- Total = parasite + induced.\n- Parasite = form + friction + interference.\n- Turbulent: more friction, but delayed separation.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.05.01.01",
+        "081.01.05.02.01",
+        "081.01.05.02.02",
+        "081.01.05.02.03",
+        "081.01.05.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.01.01, 081.01.05.02.01, 081.01.05.02.02, 081.01.05.02.03, 081.01.05.02.04"
+    },
+    {
+      "concept_id": "ATPL_081_106_C02",
+      "title": "La courbe de traînée totale",
+      "title_en": "The total drag curve",
+      "content": "La poussée nécessaire en palier est égale à la traînée. La courbe traînée–vitesse dit donc quelle poussée afficher, et à quelle vitesse elle est la plus faible.\n\n### La part parasite\nÀ configuration donnée, le coefficient de traînée parasite est pratiquement constant. La force suit alors la pression dynamique : elle est **proportionnelle au carré de la vitesse** (EAS, ou IAS à basse vitesse). Une vitesse doublée donne quatre fois plus de traînée parasite.\n\n### La somme\nEn palier, à masse constante, la traînée induite varie au contraire comme 1 ÷ V². La somme d’une courbe qui descend et d’une courbe qui monte a la forme d’un **U** :\n- **à gauche**, à basse vitesse, l’induite domine ;\n- **à droite**, à grande vitesse, la parasite domine ;\n- **au point le plus bas** se trouve la **vitesse de traînée minimale, VMD** (minimum drag speed). Les deux parts y sont égales, comme l’a montré le chapitre sur la traînée induite, et la finesse y est maximale.\n\nLe U n’est pas symétrique. Et VMD n’est pas la vitesse la plus basse possible : l’avion peut voler plus lentement, avec **plus** de poussée.\n\n### Exemple\nÀ VMD, 200 kt, la traînée totale est de 50 kN, soit 25 kN pour chaque part. À 160 kt, la vitesse est multipliée par 0,8.\n- Parasite : 25 × 0,8² = 16 kN.\n- Induite : 25 ÷ 0,8² = 39,1 kN.\n- Totale : 55,1 kN. L’avion est plus lent et traîne davantage.\n\nPiège : on calcule chaque part séparément. Multiplier la traînée totale par le carré du rapport des vitesses n’a pas de sens.\n\n### Ce qui déplace VMD\nÀ masse et altitude constantes, sortir le train ou les aérofreins augmente la seule part parasite. Les deux courbes se croisent alors plus à gauche : la traînée minimale augmente et VMD **diminue**.\n\n**À retenir**\n- Parasite : proportionnelle à V² ; induite, en palier : à 1 ÷ V².\n- VMD : point bas de la courbe, parts égales.\n- Plus de traînée parasite : VMD plus faible.\n\n![Traînée totale, parasite et induite d’un avion en palier en fonction de la vitesse](/illustrations/pro-081-106-f3.svg)",
+      "content_en": "The thrust required in level flight is equal to the drag. The drag–speed curve therefore tells which thrust to set, and at which speed it is lowest.\n\n### The parasite part\nIn a given configuration, the parasite drag coefficient is practically constant. The force then follows the dynamic pressure: it is **proportional to the square of the speed** (EAS, or IAS at low speed). Doubling the speed gives four times as much parasite drag.\n\n### The sum\nIn level flight at constant mass, induced drag varies on the contrary as 1 ÷ V². The sum of a falling curve and a rising curve is **U-shaped**:\n- **on the left**, at low speed, induced drag dominates;\n- **on the right**, at high speed, parasite drag dominates;\n- **at the lowest point** lies the **minimum drag speed, VMD**. The two parts are equal there, as shown in the chapter on induced drag, and the lift-to-drag ratio is at its maximum.\n\nThe U is not symmetrical. And VMD is not the lowest possible speed: the aeroplane can fly more slowly, with **more** thrust.\n\n### Example\nAt VMD, 200 kt, total drag is 50 kN, that is 25 kN for each part. At 160 kt the speed is multiplied by 0.8.\n- Parasite: 25 × 0.8² = 16 kN.\n- Induced: 25 ÷ 0.8² = 39.1 kN.\n- Total: 55.1 kN. The aeroplane is slower and has more drag.\n\nPitfall: each part is calculated separately. Multiplying total drag by the square of the speed ratio is meaningless.\n\n### What moves VMD\nAt constant mass and altitude, extending the landing gear or the speed brakes increases only the parasite part. The two curves then cross further to the left: minimum drag increases and VMD **decreases**.\n\n**Remember**\n- Parasite: proportional to V²; induced, in level flight: to 1 ÷ V².\n- VMD: lowest point of the curve, equal parts.\n- More parasite drag: lower VMD.\n\n![Total, parasite and induced drag of an aeroplane in level flight against speed](/illustrations/en/pro-081-106-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.05.03.01",
+        "081.01.05.05.01",
+        "081.01.05.05.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.03.01, 081.01.05.05.01, 081.01.05.05.02"
+    },
+    {
+      "concept_id": "ATPL_081_106_C03",
+      "title": "Effet de la masse et de l’altitude",
+      "title_en": "Effect of mass and altitude",
+      "content": "Un avion qui a brûlé la moitié de son carburant n’a plus la même vitesse de traînée minimale qu’au départ. La courbe s’est déplacée.\n\n### La masse\nÀ altitude et configuration constantes, une masse plus grande exige plus de portance. À chaque vitesse, la traînée **induite** augmente ; la traînée parasite, elle, ne change pas. La courbe monte donc surtout à gauche, et son point bas se déplace **vers le haut et vers la droite**.\n\nLe point bas correspond à la finesse maximale, obtenue à un CL fixe. On en tire :\n- **traînée minimale** = poids ÷ finesse maximale : elle est **proportionnelle à la masse** ;\n- **VMD** : à CL fixe, le poids est proportionnel à V², donc VMD est proportionnelle à la **racine carrée** de la masse.\n\nExemple : 70 000 kg, VMD de 210 kt, traînée minimale de 45 kN. Après allègement à 56 700 kg, le rapport des masses est de 0,81.\n- VMD : 210 × √0,81 = 189 kt.\n- Traînée minimale : 45 × 0,81 = 36,5 kN.\n\n### L’altitude-pression\nLa masse et la configuration sont constantes. On néglige ici la compressibilité, ce qui est correct loin des grands nombres de Mach.\n- **Graphique traînée–IAS** : à une même IAS, la pression dynamique est la même à toute altitude, donc les deux parts aussi. La courbe **ne change pas**, ni VMD lue sur l’anémomètre.\n- **Graphique traînée–TAS** : à une même IAS correspond une TAS de plus en plus grande quand la masse volumique baisse. La courbe **se décale vers la droite** en s’étirant. La traînée minimale garde la **même valeur**, mais elle est atteinte à une TAS plus forte.\n\nPiège : « l’air moins dense freine moins » n’est vrai qu’à TAS égale et à grande vitesse. En palier à VMD, la traînée ne dépend que du poids et de la finesse.\n\n**À retenir**\n- Masse plus grande : courbe plus haute, point bas vers la droite.\n- Traînée minimale proportionnelle à la masse, VMD à sa racine carrée.\n- Altitude : courbe en IAS inchangée ; courbe en TAS décalée vers la droite, même minimum.\n\n![Traînée totale en palier d’un même avion à deux masses différentes](/illustrations/pro-081-106-f4.svg)",
+      "content_en": "An aeroplane that has burnt half its fuel no longer has the same minimum drag speed as at departure. The curve has moved.\n\n### Mass\nAt constant altitude and configuration, a greater mass requires more lift. At every speed **induced** drag increases; parasite drag does not change. The curve therefore rises mostly on the left, and its lowest point moves **upwards and to the right**.\n\nThe lowest point corresponds to the maximum lift-to-drag ratio, obtained at a fixed CL. It follows that:\n- **minimum drag** = weight ÷ maximum lift-to-drag ratio: it is **proportional to mass**;\n- **VMD**: at a fixed CL, weight is proportional to V², so VMD is proportional to the **square root** of the mass.\n\nExample: 70,000 kg, VMD of 210 kt, minimum drag of 45 kN. Once the aeroplane is down to 56,700 kg, the mass ratio is 0.81.\n- VMD: 210 × √0.81 = 189 kt.\n- Minimum drag: 45 × 0.81 = 36.5 kN.\n\n### Pressure altitude\nMass and configuration are constant. Compressibility is neglected here, which is correct well away from high Mach numbers.\n- **Drag–IAS graph**: at the same IAS the dynamic pressure is the same at any altitude, and so are both parts. The curve **does not change**, nor does VMD read on the airspeed indicator.\n- **Drag–TAS graph**: the same IAS corresponds to an ever greater TAS as density falls. The curve **shifts to the right** and stretches. Minimum drag keeps the **same value**, but it is reached at a higher TAS.\n\nPitfall: “thinner air slows the aeroplane less” is true only at equal TAS and at high speed. In level flight at VMD, drag depends only on weight and lift-to-drag ratio.\n\n**Remember**\n- Greater mass: higher curve, lowest point further right.\n- Minimum drag proportional to mass, VMD to its square root.\n- Altitude: IAS curve unchanged; TAS curve shifted to the right, same minimum.\n\n![Total drag in level flight of the same aeroplane at two different masses](/illustrations/en/pro-081-106-f4.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.05.07.01",
+        "081.01.05.07.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.01, 081.01.05.07.02"
+    },
+    {
+      "concept_id": "ATPL_081_106_C04",
+      "title": "La stabilité de vitesse",
+      "title_en": "Speed stability",
+      "content": "En approche, certains avions gardent leur vitesse d’eux-mêmes ; d’autres la laissent filer dès que l’on regarde ailleurs. La courbe de traînée dit pourquoi.\n\n### Le principe\nUn avion est en palier, à vitesse stabilisée : poussée = traînée. Une perturbation change un peu sa vitesse. Le pilote tient l’altitude et ne touche pas à la poussée, supposée indépendante de la vitesse, ce qui est à peu près le cas d’un réacteur. L’avion est **stable en vitesse** (speed stable) s’il revient de lui-même à la vitesse de départ. On compare pour cela la nouvelle traînée à la poussée.\n\n### Trois régions\n\n| Région | Si l’IAS baisse un peu | Résultat |\n|---|---|---|\n| **stable**, au-dessus de VMD | la traînée diminue : poussée en excès | l’avion accélère et revient |\n| **neutre**, près de VMD | la traînée ne change presque pas | il garde la nouvelle vitesse |\n| **instable** (non-stable), au-dessous de VMD | la traînée **augmente** : poussée insuffisante | il ralentit encore |\n\nLe raisonnement vaut dans l’autre sens : au-dessous de VMD, une petite hausse de vitesse réduit la traînée et l’avion continue d’accélérer.\n\nLa région instable s’appelle aussi **second régime** (back side of the drag curve) : voler plus lentement y demande **plus** de poussée.\n\n### Quand la vitesse chute dans la région instable\nUne rafale, un cisaillement de vent, une mise en virage ou une réduction de poussée trop longue peuvent faire perdre quelques nœuds. La suite s’enchaîne :\n1. pour garder le palier, il faut un CL plus grand, donc un angle d’attaque plus grand ;\n2. la traînée induite augmente plus que la parasite ne diminue ;\n3. la traînée dépasse la poussée : l’IAS baisse encore, et la traînée monte encore.\n\nSans correction, l’avion s’approche du décrochage. Il faut **ajouter vite plus de poussée** que la valeur d’équilibre, ou accepter de descendre. C’est l’une des raisons des vitesses d’approche assez élevées et de la surveillance de l’automanette sur avion à réaction.\n\nAvec une hélice, la traction augmente quand la vitesse baisse : l’avion reste stable un peu au-dessous de VMD.\n\n**À retenir**\n- Au-dessus de VMD : stable. Près de VMD : neutre. Au-dessous : instable.\n- Dans la région instable, moins de vitesse donne plus de traînée, donc encore moins de vitesse.\n- Le remède est la poussée, ou une perte d’altitude.",
+      "content_en": "On approach some aeroplanes hold their speed by themselves; others let it slip away as soon as one looks elsewhere. The drag curve tells why.\n\n### The principle\nAn aeroplane is in level flight at a steady speed: thrust = drag. A disturbance changes its speed slightly. The pilot holds the altitude and does not touch the thrust, assumed to be independent of speed, which is roughly the case for a jet engine. The aeroplane is **speed stable** if it returns by itself to the original speed. To find out, the new drag is compared with the thrust.\n\n### Three regions\n\n| Region | If IAS falls slightly | Result |\n|---|---|---|\n| **stable**, above VMD | drag decreases: excess thrust | the aeroplane accelerates and returns |\n| **neutral**, close to VMD | drag hardly changes | it keeps the new speed |\n| **non-stable**, below VMD | drag **increases**: insufficient thrust | it slows down further |\n\nThe reasoning also works the other way: below VMD, a small rise in speed reduces drag and the aeroplane keeps accelerating.\n\nThe non-stable region is also called the **back side of the drag curve**: flying more slowly there requires **more** thrust.\n\n### When speed drops in the non-stable region\nA gust, a wind shear, entering a turn or leaving the thrust reduced for too long can cost a few knots. The sequence follows:\n1. to hold level flight, a greater CL is needed, hence a greater angle of attack;\n2. induced drag increases by more than parasite drag decreases;\n3. drag exceeds thrust: IAS falls further, and drag rises further.\n\nWithout correction, the aeroplane approaches the stall. It is necessary to **add quickly more thrust** than the equilibrium value, or to accept a descent. This is one of the reasons for fairly high approach speeds and for monitoring the autothrottle on jet aeroplanes.\n\nWith a propeller, thrust increases as speed falls: the aeroplane remains stable a little below VMD.\n\n**Remember**\n- Above VMD: stable. Close to VMD: neutral. Below: non-stable.\n- In the non-stable region, less speed gives more drag, hence even less speed.\n- The remedy is thrust, or a loss of altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.05.07.03",
+        "081.01.05.07.04",
+        "081.01.05.07.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.03, 081.01.05.07.04, 081.01.05.07.05"
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "title": "L’effet de sol",
+      "title_en": "Ground effect",
+      "content": "Un avion qui refuse de se poser et un avion qui décolle puis retombe subissent le même phénomène.\n\n### Le mécanisme\nPrès du sol, l’air ne peut plus descendre librement derrière l’aile. L’**effet de sol** (ground effect) est cette gêne : la surface **affaiblit les tourbillons d’extrémité**, l’air dévié vers le haut devant l’aile et la **déflexion vers le bas** derrière elle. L’**angle induit** αi diminue donc. Comme α effectif = α − αi :\n- **à même CL**, l’avion a besoin d’un α plus **petit**, et le **CDi diminue** ;\n- **à même α**, l’angle d’attaque effectif augmente, donc le **CL augmente**.\n\nLa traînée parasite ne change presque pas.\n\n### Une question de hauteur\nL’effet dépend de la hauteur de l’**aile**, comparée à l’**envergure**. À même CL et même vitesse, la traînée induite baisse d’environ :\n\n| Hauteur de l’aile | Baisse de la traînée induite |\n|---|---|\n| une envergure | 1,4 % |\n| un quart d’envergure | 23,5 % |\n| un dixième d’envergure | 47,6 % |\n\nIl est donc négligeable au-dessus d’une envergure et ne devient fort que très près du sol.\n\n### L’angle d’attaque critique\nChaque profil décroche quand son angle **effectif** atteint sa limite. L’angle induit étant réduit, cette limite est atteinte à un α plus faible : dans l’effet de sol, **αCRIT diminue**.\n\n### Entrer, sortir\n- **Entrée**, à l’atterrissage : portance en plus, traînée en moins. L’avion **flotte** (floating) et la distance d’atterrissage s’allonge, surtout avec un excès de vitesse. L’empennage reçoit un air moins dévié vers le bas, donc sa force vers le bas diminue : le nez tend à **piquer**.\n- **Sortie**, au décollage : c’est l’inverse. À même α, le CL diminue ; pour le garder, il faut plus d’angle d’attaque et plus de poussée. Le nez tend à **cabrer**.\n\nLe danger est de quitter le sol trop lentement. La faible traînée le permet, mais, quelques mètres plus haut, la traînée induite revient : l’avion ne monte plus, ou retombe. D’où la règle : respecter la vitesse de rotation.\n\n### Aile basse, aile haute\nÀ envergure égale, une **aile basse** est plus près du sol : l’effet y est plus marqué, l’avion flotte davantage à l’arrondi et sent davantage la sortie de l’effet de sol au décollage. Sur une **aile haute**, tout cela est atténué.\n\n**À retenir**\n- Tourbillons, déflexion, angle induit et CDi diminuent.\n- Même α : CL plus grand ; αCRIT plus petit.\n- Effet fort sous un quart d’envergure ; plus marqué pour une aile basse.",
+      "content_en": "An aeroplane that refuses to land and an aeroplane that lifts off and then sinks back are subject to the same phenomenon.\n\n### The mechanism\nClose to the ground, the air can no longer move down freely behind the wing. **Ground effect** is this restriction: the surface **weakens the wing tip vortices**, the upwash ahead of the wing and the **downwash** behind it. The **induced angle** αi therefore decreases. Since effective α = α − αi:\n- **at the same CL**, the aeroplane needs a **smaller** α, and **CDi decreases**;\n- **at the same α**, the effective angle of attack increases, so **CL increases**.\n\nParasite drag hardly changes.\n\n### A matter of height\nThe effect depends on the height of the **wing** compared with the **span**. At the same CL and speed, induced drag falls by about:\n\n| Height of the wing | Reduction in induced drag |\n|---|---|\n| one span | 1.4 % |\n| one quarter of the span | 23.5 % |\n| one tenth of the span | 47.6 % |\n\nIt is therefore negligible above one span and becomes strong only very close to the ground.\n\n### The critical angle of attack\nEach section stalls when its **effective** angle reaches its limit. As the induced angle is reduced, this limit is reached at a lower α: in ground effect, **αCRIT decreases**.\n\n### Entering, leaving\n- **Entering**, on landing: more lift, less drag. The aeroplane **floats** and the landing distance increases, especially with excess speed. The tailplane receives air that is less deflected downwards, so its downward force decreases: the nose tends to **drop**.\n- **Leaving**, on take-off: the reverse. At the same α, CL decreases; to keep it, more angle of attack and more thrust are needed. The nose tends to **rise**.\n\nThe danger is leaving the ground too slowly. The low drag allows it but, a few metres higher, the induced drag returns: the aeroplane no longer climbs, or sinks back. Hence the rule: respect the rotation speed.\n\n### Low wing, high wing\nFor the same span, a **low wing** is closer to the ground: the effect is more marked, the aeroplane floats more in the flare and feels more strongly the exit from ground effect on take-off. With a **high wing**, all this is attenuated.\n\n**Remember**\n- Vortices, downwash, induced angle and CDi decrease.\n- Same α: greater CL; smaller αCRIT.\n- Strong effect below one quarter of the span; more marked for a low wing.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.06.01.01",
+        "081.01.06.01.02",
+        "081.01.06.01.03",
+        "081.01.06.02.01",
+        "081.01.06.03.01",
+        "081.01.06.04.01",
+        "081.01.06.04.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.01.01, 081.01.06.01.02, 081.01.06.01.03, 081.01.06.02.01, 081.01.06.03.01, 081.01.06.04.01, 081.01.06.04.02"
+    },
+    {
+      "concept_id": "ATPL_081_106_C06",
+      "title": "CL et vitesse en palier",
+      "title_en": "CL and speed in level flight",
+      "content": "En palier, choisir une vitesse, c’est choisir un angle d’attaque. Cette relation unique explique pourquoi l’assiette change quand on ralentit.\n\n### L’équation\nEn vol rectiligne horizontal stabilisé, la portance égale le poids : **poids = CL × ½ρV² × S**. À masse et altitude constantes, le produit **CL × V² est constant** :\n\n**CL2 ÷ CL1 = (V1 ÷ V2)²**\n\n- La vitesse **augmente** : la pression dynamique augmente, il faut **réduire** CL, donc α. Le nez s’abaisse.\n- La vitesse **diminue** : il faut **augmenter** CL, donc α. Si CLMAX est atteint, la portance ne peut plus égaler le poids.\n\nEn IAS, la relation reste vraie à toute altitude, à basse vitesse, puisque l’IAS représente la pression dynamique.\n\n### Exemple\nUn avion vole à 300 kt avec CL = 0,30. À 200 kt : CL = 0,30 × (300 ÷ 200)² = 0,30 × 2,25 = 0,675. Quel CL à 1,2 fois la vitesse de décrochage ? CLMAX ÷ 1,2² = 0,69 CLMAX.\n\n### Le graphique\nPortons CL en ordonnée et la vitesse en abscisse, pour un poids donné. La courbe descend de gauche à droite :\n- **très raide aux basses vitesses** : quelques nœuds en moins demandent beaucoup de CL ;\n- **presque plate aux grandes vitesses** : la vitesse change beaucoup pour un petit changement de CL.\n\nSon extrémité gauche est à CLMAX : c’est la vitesse minimale de vol en palier.\n\n### À une autre masse\nLa courbe d’une masse plus grande est au-dessus de la première. À **même CL**, la vitesse est proportionnelle à la **racine carrée** de la masse ; à **même vitesse**, CL est proportionnel à la masse.\n\nExemple : à CL = 0,5, un avion de 30 000 kg vole à 200 kt. À 36 000 kg, il lui faut 200 × √1,2 = 219 kt pour le même CL.\n\nPiège : doubler CL ne divise pas la vitesse par deux, mais par √2, soit 1,41.\n\n**À retenir**\n- En palier, à masse constante : CL × V² = constante.\n- Ralentir exige plus de CL ; la courbe se redresse à basse vitesse.\n- Même CL : vitesse proportionnelle à la racine carrée de la masse.",
+      "content_en": "In level flight, choosing a speed means choosing an angle of attack. This single relationship explains why the pitch attitude changes when slowing down.\n\n### The equation\nIn steady, straight and level flight, lift equals weight: **weight = CL × ½ρV² × S**. At constant mass and altitude, the product **CL × V² is constant**:\n\n**CL2 ÷ CL1 = (V1 ÷ V2)²**\n\n- Speed **increases**: dynamic pressure increases, CL and therefore α must be **reduced**. The nose goes down.\n- Speed **decreases**: CL and therefore α must be **increased**. Once CLMAX is reached, lift can no longer equal weight.\n\nIn terms of IAS, the relationship holds at any altitude, at low speed, since IAS represents dynamic pressure.\n\n### Example\nAn aeroplane flies at 300 kt with CL = 0.30. At 200 kt: CL = 0.30 × (300 ÷ 200)² = 0.30 × 2.25 = 0.675. What is CL at 1.2 times the stall speed? CLMAX ÷ 1.2² = 0.69 CLMAX.\n\n### The graph\nLet us plot CL vertically and speed horizontally, for a given weight. The curve falls from left to right:\n- **very steep at low speeds**: a few knots less require much more CL;\n- **almost flat at high speeds**: speed changes a lot for a small change of CL.\n\nIts left-hand end is at CLMAX: it is the minimum speed for level flight.\n\n### At another mass\nThe curve for a greater mass lies above the first one. At the **same CL**, speed is proportional to the **square root** of the mass; at the **same speed**, CL is proportional to the mass.\n\nExample: at CL = 0.5, an aeroplane of 30,000 kg flies at 200 kt. At 36,000 kg, it needs 200 × √1.2 = 219 kt for the same CL.\n\nPitfall: doubling CL does not halve the speed; it divides it by √2, that is 1.41.\n\n**Remember**\n- In level flight at constant mass: CL × V² = constant.\n- Slowing down requires more CL; the curve steepens at low speed.\n- Same CL: speed proportional to the square root of the mass.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "081.01.07.01.01",
+        "081.01.07.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.07.01.01, 081.01.07.02.01"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_081_106_C01",
+      "concept_title": "Les composantes de la traînée",
+      "level": 1,
+      "question": "On considère quatre origines de la traînée d’un avion en subsonique : 1. le contournement des extrémités de l’aile ; 2. le frottement de l’air sur le revêtement ; 3. le mélange des écoulements au raccord de l’aile et du fuselage ; 4. l’inclinaison vers l’arrière de la force portante. Lesquelles appartiennent à la traînée parasite ?",
+      "question_en": "Four origins of the drag of an aeroplane in subsonic flight are considered: 1. the flow around the wing tips; 2. the friction of the air on the skin; 3. the mixing of the flows where the wing joins the fuselage; 4. the rearward tilt of the lifting force. Which ones belong to parasite drag?",
+      "options": [
+        "1 et 4",
+        "2 et 3",
+        "3 et 4",
+        "1 et 2"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 3",
+        "3 and 4",
+        "1 and 2"
+      ],
+      "correct_answer": "2 et 3",
+      "explanation": "La traînée totale est la somme de la traînée parasite et de la traînée induite. La parasite réunit forme, frottement (2) et interférence (3). Le contournement des extrémités (1) crée les tourbillons qui inclinent la portance vers l’arrière (4) : ce sont deux aspects de la traînée induite, liée à la portance. Associer 1 et 4 revient donc à répondre pour l’autre part.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Total drag is the sum of parasite drag and induced drag. Parasite drag comprises form, friction (2) and interference (3). The flow around the tips (1) creates the vortices that tilt the lift rearwards (4): these are two aspects of induced drag, linked to lift. Choosing 1 and 4 therefore answers for the other part.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.01.01",
+        "081.01.05.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.01.01, 081.01.05.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C01",
+      "concept_title": "Les composantes de la traînée",
+      "level": 1,
+      "question": "Quelle modification vise d’abord à réduire la traînée d’interférence (interference drag) d’un avion ?",
+      "question_en": "Which modification is primarily intended to reduce the interference drag of an aeroplane?",
+      "options": [
+        "Polir la peinture de l’aile et du fuselage",
+        "Diminuer la surface frontale du fuselage",
+        "Allonger l’envergure à surface constante",
+        "Arrondir l’angle entre l’aile et le fuselage"
+      ],
+      "options_en": [
+        "Polishing the paint of the wing and fuselage",
+        "Decreasing the frontal area of the fuselage",
+        "Lengthening the span at constant area",
+        "Rounding off the angle between wing and fuselage"
+      ],
+      "correct_answer": "Arrondir l’angle entre l’aile et le fuselage",
+      "explanation": "La traînée d’interférence naît là où deux éléments se rejoignent : les écoulements se mêlent et se décollent dans l’angle. Un carénage de raccordement l’adoucit. Polir agit sur la traînée de frottement, réduire la surface frontale sur la traînée de forme, allonger l’envergure, à portance, vitesse et surface données, sur la traînée induite.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Interference drag arises where two parts meet: the flows mix and separate in the corner. A fairing smooths it. Polishing acts on friction drag, reducing the frontal area on form drag, and lengthening the span, at given lift, speed and area, on induced drag.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C01",
+      "concept_title": "Les composantes de la traînée",
+      "level": 2,
+      "question": "Sur un corps épais, la couche limite devient turbulente plus près de l’avant, à la même vitesse et à la même altitude. Quel est l’effet habituel sur la traînée de frottement et sur la traînée de forme ?",
+      "question_en": "On a thick body, the boundary layer becomes turbulent closer to the front, at the same speed and altitude. What is the usual effect on friction drag and on form drag?",
+      "options": [
+        "Le frottement augmente, la traînée de forme diminue",
+        "Le frottement diminue, la traînée de forme augmente",
+        "Le frottement augmente, la traînée de forme augmente",
+        "Le frottement diminue, la traînée de forme diminue"
+      ],
+      "options_en": [
+        "Friction increases, form drag decreases",
+        "Friction decreases, form drag increases",
+        "Friction increases, form drag increases",
+        "Friction decreases, form drag decreases"
+      ],
+      "correct_answer": "Le frottement augmente, la traînée de forme diminue",
+      "explanation": "Une couche limite turbulente frotte davantage qu’une couche laminaire. Mais elle est brassée : elle reçoit de l’énergie de l’air extérieur, résiste mieux à la remontée de pression et se décolle plus tard. Le sillage est plus étroit et la traînée de forme diminue. Croire que les deux augmentent confond turbulence de la couche limite et décollement.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "A turbulent boundary layer has more friction than a laminar one. But it is stirred: it receives energy from the outer air, copes better with the rising pressure and separates later. The wake is narrower and form drag decreases. Believing that both increase confuses a turbulent boundary layer with separated flow.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.02.02",
+        "081.01.05.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.02.02, 081.01.05.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C02",
+      "concept_title": "La courbe de traînée totale",
+      "level": 3,
+      "question": "En palier, un avion a une traînée totale de 36 kN à sa vitesse de traînée minimale (VMD). Il accélère, à masse, altitude et configuration constantes, jusqu’à 1,5 fois cette vitesse. Compressibilité négligée, ses traînées parasite et induite sont alors proches de :",
+      "question_en": "In level flight, an aeroplane has a total drag of 36 kN at its minimum drag speed (VMD). It accelerates, at constant mass, altitude and configuration, to 1.5 times this speed. Neglecting compressibility, its parasite and induced drag are then close to:",
+      "options": [
+        "27,0 kN de parasite et 12,0 kN d’induite",
+        "8,0 kN de parasite et 40,5 kN d’induite",
+        "81,0 kN de parasite et 16,0 kN d’induite",
+        "40,5 kN de parasite et 8,0 kN d’induite"
+      ],
+      "options_en": [
+        "27.0 kN parasite and 12.0 kN induced",
+        "8.0 kN parasite and 40.5 kN induced",
+        "81.0 kN parasite and 16.0 kN induced",
+        "40.5 kN parasite and 8.0 kN induced"
+      ],
+      "correct_answer": "40,5 kN de parasite et 8,0 kN d’induite",
+      "explanation": "À VMD, les deux parts sont égales : 18 kN chacune. La parasite varie comme le carré de la vitesse : 18 × 1,5² = 18 × 2,25 = 40,5 kN. L’induite, en palier, varie comme son inverse : 18 ÷ 2,25 = 8 kN. Le total atteint 48,5 kN. Échanger les deux valeurs inverse les lois. Oublier les carrés donne 27 et 12 kN. Attribuer 36 kN à chaque part, au lieu de la moitié, donne 81 et 16 kN.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "At VMD the two parts are equal: 18 kN each. Parasite drag varies as the square of the speed: 18 × 1.5² = 18 × 2.25 = 40.5 kN. Induced drag, in level flight, varies as its inverse: 18 ÷ 2.25 = 8 kN. The total reaches 48.5 kN. Swapping the two values reverses the laws. Forgetting the squares gives 27 and 12 kN. Giving each part 36 kN, instead of half of it, gives 81 and 16 kN.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.03.01",
+        "081.01.05.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.03.01, 081.01.05.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "18*1.5**2",
+        "value": 40.5,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C02",
+      "concept_title": "La courbe de traînée totale",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne la traînée totale d’un avion en palier, à masse, altitude et configuration constantes. À quelle vitesse indiquée la traînée parasite et la traînée induite sont-elles égales ?\n\n![Annexe : traînée totale d’un avion en palier en fonction de la vitesse indiquée, avec trois points P, Q et R](/illustrations/quiz-pro-081-106-f1.svg)",
+      "question_en": "Refer to the appendix, which gives the total drag of an aeroplane in level flight, at constant mass, altitude and configuration. At which indicated airspeed are parasite drag and induced drag equal?\n\n![Appendix: total drag of an aeroplane in level flight against indicated airspeed, with three points P, Q and R](/illustrations/en/quiz-pro-081-106-f1.svg)",
+      "options": [
+        "210 kt",
+        "160 kt",
+        "120 kt",
+        "240 kt"
+      ],
+      "options_en": [
+        "210 kt",
+        "160 kt",
+        "120 kt",
+        "240 kt"
+      ],
+      "correct_answer": "160 kt",
+      "explanation": "La traînée parasite croît comme le carré de la vitesse et l’induite décroît comme son inverse : leur somme est minimale là où elles sont égales. Le point bas de la courbe est à 160 kt : c’est VMD. À 120 kt, l’induite domine. À 210 kt, la tangente menée de l’origine touche la courbe : c’est un autre point remarquable, où la parasite domine déjà, comme à 240 kt.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Parasite drag increases as the square of the speed and induced drag decreases as its inverse: their sum is at a minimum where they are equal. The lowest point of the curve is at 160 kt: this is VMD. At 120 kt induced drag dominates. At 210 kt the tangent drawn from the origin touches the curve: this is another notable point, where parasite drag already dominates, as at 240 kt.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.05.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.05.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C03",
+      "concept_title": "Effet de la masse et de l’altitude",
+      "level": 3,
+      "question": "Un avion de 50 000 kg a une vitesse de traînée minimale (VMD) de 200 kt IAS et, à cette vitesse, une traînée de 30 kN. En palier, à la même altitude et dans la même configuration, à 60 500 kg, ces deux valeurs deviennent environ :",
+      "question_en": "An aeroplane of 50,000 kg has a minimum drag speed (VMD) of 200 kt IAS and, at this speed, a drag of 30 kN. In level flight, at the same altitude and in the same configuration, at 60,500 kg, these two values become about:",
+      "options": [
+        "220 kt et 33,0 kN",
+        "242 kt et 36,3 kN",
+        "242 kt et 33,0 kN",
+        "220 kt et 36,3 kN"
+      ],
+      "options_en": [
+        "220 kt and 33.0 kN",
+        "242 kt and 36.3 kN",
+        "242 kt and 33.0 kN",
+        "220 kt and 36.3 kN"
+      ],
+      "correct_answer": "220 kt et 36,3 kN",
+      "explanation": "Le rapport des masses est de 1,21. La finesse maximale est obtenue à un CL fixe : VMD est donc proportionnelle à la racine carrée de la masse, 200 × 1,1 = 220 kt. La traînée minimale égale le poids divisé par la finesse maximale : elle est proportionnelle à la masse, 30 × 1,21 = 36,3 kN. Les valeurs de 242 kt et de 33 kN échangent les deux lois.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "The mass ratio is 1.21. The maximum lift-to-drag ratio is obtained at a fixed CL: VMD is therefore proportional to the square root of the mass, 200 × 1.1 = 220 kt. Minimum drag equals weight divided by the maximum lift-to-drag ratio: it is proportional to the mass, 30 × 1.21 = 36.3 kN. The values of 242 kt and 33 kN swap the two laws.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30*60500/50000",
+        "value": 36.3,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C03",
+      "concept_title": "Effet de la masse et de l’altitude",
+      "level": 2,
+      "question": "On trace la courbe de traînée totale d’un avion en palier, d’abord à basse altitude, puis à une altitude-pression plus grande, à la même masse et dans la même configuration. Compressibilité négligée, comment change-t-elle selon la vitesse portée en abscisse ?",
+      "question_en": "The total drag curve of an aeroplane in level flight is plotted first at low altitude, then at a greater pressure altitude, at the same mass and in the same configuration. Neglecting compressibility, how does it change depending on the speed used on the horizontal axis?",
+      "options": [
+        "En IAS : pas de changement ; en TAS : décalage vers la gauche",
+        "En IAS : décalage vers la droite ; en TAS : pas de changement",
+        "En IAS : décalage vers la gauche ; en TAS : pas de changement",
+        "En IAS : pas de changement ; en TAS : décalage vers la droite"
+      ],
+      "options_en": [
+        "With IAS: no change; with TAS: shift to the left",
+        "With IAS: shift to the right; with TAS: no change",
+        "With IAS: shift to the left; with TAS: no change",
+        "With IAS: no change; with TAS: shift to the right"
+      ],
+      "correct_answer": "En IAS : pas de changement ; en TAS : décalage vers la droite",
+      "explanation": "À une même IAS, la pression dynamique est identique à toute altitude, donc la traînée parasite et la traînée induite aussi : la courbe tracée en IAS ne bouge pas. À cette IAS correspond une TAS plus grande en altitude : la courbe tracée en TAS se décale vers la droite, avec le même minimum. Laisser fixe la courbe en TAS revient à confondre les deux vitesses.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "At the same IAS, dynamic pressure is identical at any altitude, and so are parasite drag and induced drag: the curve plotted against IAS does not move. This IAS corresponds to a greater TAS at altitude: the curve plotted against TAS shifts to the right, with the same minimum. Keeping the TAS curve fixed amounts to confusing the two speeds.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C04",
+      "concept_title": "La stabilité de vitesse",
+      "level": 2,
+      "question": "Se reporter à l’annexe, qui donne la traînée totale d’un avion en palier, à masse, altitude et configuration constantes. La poussée, égale à la traînée au départ, ne dépend pas de la vitesse. Comment qualifier la stabilité de vitesse aux points P, Q et R ?\n\n![Annexe : traînée totale d’un avion en palier en fonction de la vitesse indiquée, avec trois points P, Q et R](/illustrations/quiz-pro-081-106-f1.svg)",
+      "question_en": "Refer to the appendix, which gives the total drag of an aeroplane in level flight, at constant mass, altitude and configuration. The thrust, initially equal to the drag, does not depend on speed. How would you describe speed stability at points P, Q and R?\n\n![Appendix: total drag of an aeroplane in level flight against indicated airspeed, with three points P, Q and R](/illustrations/en/quiz-pro-081-106-f1.svg)",
+      "options": [
+        "Stable en P, neutre en Q, instable en R",
+        "Instable en P, neutre en Q, stable en R",
+        "Instable en P, stable en Q, neutre en R",
+        "Neutre en P, stable en Q, instable en R"
+      ],
+      "options_en": [
+        "Stable at P, neutral at Q, non-stable at R",
+        "Non-stable at P, neutral at Q, stable at R",
+        "Non-stable at P, stable at Q, neutral at R",
+        "Neutral at P, stable at Q, non-stable at R"
+      ],
+      "correct_answer": "Instable en P, neutre en Q, stable en R",
+      "explanation": "Imaginez une petite baisse de vitesse. En P, la traînée augmente : l’avion ralentit encore, il est instable. En Q, au minimum, la courbe est plate : la traînée ne change presque pas, la stabilité est neutre. En R, la traînée diminue : la poussée en excès ramène la vitesse. Le minimum de traînée n’est pas un point de stabilité, même s’il ressemble à un creux.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Imagine a small drop in speed. At P drag increases: the aeroplane slows further, it is non-stable. At Q, the minimum, the curve is flat: drag hardly changes, stability is neutral. At R drag decreases: the excess thrust brings the speed back. The drag minimum is not a point of stability, even though it looks like a hollow.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.03",
+        "081.01.05.07.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.03, 081.01.05.07.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C04",
+      "concept_title": "La stabilité de vitesse",
+      "level": 2,
+      "question": "Un avion à réaction est en palier stabilisé au-dessous de VMD. Un cisaillement de vent lui fait perdre soudain quelques nœuds d’IAS. Le pilote garde l’altitude et la configuration sans toucher à la poussée. Dans les secondes qui suivent :",
+      "question_en": "A jet aeroplane is in steady level flight below VMD. A wind shear suddenly makes it lose a few knots of IAS. The pilot holds the altitude and configuration without touching the thrust. In the following seconds:",
+      "options": [
+        "la traînée est plus forte et l’IAS revient à sa valeur",
+        "la traînée est plus faible et l’IAS continue de baisser",
+        "la traînée est plus forte et l’IAS continue de baisser",
+        "la traînée est plus faible et l’IAS revient à sa valeur"
+      ],
+      "options_en": [
+        "drag is greater and IAS returns to its value",
+        "drag is lower and IAS keeps falling",
+        "drag is greater and IAS keeps falling",
+        "drag is lower and IAS returns to its value"
+      ],
+      "correct_answer": "la traînée est plus forte et l’IAS continue de baisser",
+      "explanation": "Au-dessous de VMD, la traînée induite domine : ralentir exige plus de CL et augmente la traînée totale. Elle dépasse alors la poussée, et l’avion ralentit encore, vers le décrochage. Une traînée plus faible suivie d’un retour à la vitesse de départ décrit la région stable, au-dessus de VMD.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Below VMD induced drag dominates: slowing down requires more CL and increases total drag. It then exceeds thrust, and the aeroplane slows further, towards the stall. Lower drag followed by a return to the original speed describes the stable region, above VMD.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 1,
+      "question": "Un avion descend dans l’effet de sol en gardant le même coefficient de portance, la même vitesse et la même configuration. On considère : 1. l’intensité des tourbillons d’extrémité ; 2. l’angle d’attaque effectif de l’aile ; 3. l’angle induit ; 4. le coefficient de traînée parasite. Lesquelles de ces grandeurs diminuent nettement ?",
+      "question_en": "An aeroplane descends into ground effect while keeping the same lift coefficient, speed and configuration. Consider: 1. the strength of the wing tip vortices; 2. the effective angle of attack of the wing; 3. the induced angle; 4. the parasite drag coefficient. Which of these quantities decrease significantly?",
+      "options": [
+        "1 et 3",
+        "1 et 2",
+        "2 et 4",
+        "3 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "1 and 2",
+        "2 and 4",
+        "3 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Le sol gêne le mouvement vertical de l’air : les tourbillons s’affaiblissent, la déflexion vers le bas et l’angle induit diminuent, donc le CDi aussi. À même CL, l’angle effectif reste le même ; c’est l’angle d’attaque de l’avion qui peut être réduit. La traînée parasite ne dépend presque pas de la proximité du sol.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "The ground restricts the vertical motion of the air: the vortices weaken, the downwash and the induced angle decrease, and so does CDi. At the same CL the effective angle stays the same; it is the angle of attack of the aeroplane that can be reduced. Parasite drag hardly depends on the proximity of the ground.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.01.01",
+        "081.01.06.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.01.01, 081.01.06.01.02",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 2,
+      "question": "Après le décollage, un avion sort de l’effet de sol. Pour garder le même coefficient de portance à la même vitesse, dans la même configuration, il lui faut :",
+      "question_en": "After take-off, an aeroplane leaves ground effect. To keep the same lift coefficient at the same speed, in the same configuration, it needs:",
+      "options": [
+        "un angle d’attaque plus petit et une poussée plus faible",
+        "un angle d’attaque plus petit et une poussée plus forte",
+        "un angle d’attaque plus grand et une poussée plus forte",
+        "un angle d’attaque plus grand et une poussée plus faible"
+      ],
+      "options_en": [
+        "a smaller angle of attack and a lower thrust",
+        "a smaller angle of attack and a higher thrust",
+        "a greater angle of attack and a higher thrust",
+        "a greater angle of attack and a lower thrust"
+      ],
+      "correct_answer": "un angle d’attaque plus grand et une poussée plus forte",
+      "explanation": "En s’éloignant du sol, les tourbillons et la déflexion vers le bas reprennent leur force. L’angle induit augmente : il faut plus d’angle d’attaque pour le même CL, et la traînée induite plus grande demande plus de poussée. Un angle plus petit et une poussée plus faible décrivent l’entrée dans l’effet de sol, à l’atterrissage.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Moving away from the ground, the vortices and the downwash regain their strength. The induced angle increases: a greater angle of attack is needed for the same CL, and the greater induced drag requires more thrust. A smaller angle and a lower thrust describe entering ground effect, on landing.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 2,
+      "question": "Une aile passe du vol libre à l’effet de sol, dans la même configuration. Comment changent son CL à un angle d’attaque donné et son angle d’attaque critique (αCRIT) ?",
+      "question_en": "A wing moves from free air into ground effect, in the same configuration. How do its CL at a given angle of attack and its critical angle of attack (αCRIT) change?",
+      "options": [
+        "Le CL augmente et αCRIT diminue",
+        "Le CL augmente et αCRIT augmente",
+        "Le CL diminue et αCRIT diminue",
+        "Le CL diminue et αCRIT augmente"
+      ],
+      "options_en": [
+        "CL increases and αCRIT decreases",
+        "CL increases and αCRIT increases",
+        "CL decreases and αCRIT decreases",
+        "CL decreases and αCRIT increases"
+      ],
+      "correct_answer": "Le CL augmente et αCRIT diminue",
+      "explanation": "Près du sol, l’angle induit est plus petit. À α donné, l’angle effectif est donc plus grand et le CL augmente. Pour la même raison, les profils atteignent leur limite effective à un α plus faible : αCRIT diminue. Penser que αCRIT augmente suppose que l’effet de sol retarde le décrochage, alors qu’il en rapproche l’aile à α égal.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Close to the ground the induced angle is smaller. At a given α the effective angle is therefore greater and CL increases. For the same reason the sections reach their effective limit at a lower α: αCRIT decreases. Thinking that αCRIT increases assumes that ground effect delays the stall, whereas it brings the wing closer to it at equal α.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.02.01",
+        "081.01.06.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.02.01, 081.01.06.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 1,
+      "question": "Deux avions ne diffèrent que par la position de l’aile, haute ou basse. À même vitesse au seuil et même technique, lequel tend à flotter le plus longtemps à l’arrondi ?",
+      "question_en": "Two aeroplanes differ only in the position of the wing, high or low. With the same threshold speed and technique, which one tends to float longer in the flare?",
+      "options": [
+        "Celui à aile basse, car la hauteur de son aile est plus faible",
+        "Celui à aile haute, car l’air est retenu entre aile et fuselage",
+        "Celui à aile haute, car ses tourbillons gardent leur intensité",
+        "Celui à aile basse, car sa traînée induite y augmente davantage"
+      ],
+      "options_en": [
+        "The low-wing one, because the height of its wing is smaller",
+        "The high-wing one, because air is held between wing and fuselage",
+        "The high-wing one, because its vortices keep their strength",
+        "The low-wing one, because its induced drag increases more there"
+      ],
+      "correct_answer": "Celui à aile basse, car la hauteur de son aile est plus faible",
+      "explanation": "L’effet de sol dépend de la hauteur de l’aile rapportée à l’envergure. Une aile basse est plus près de la piste : sa traînée induite diminue davantage et son CL augmente plus, l’avion flotte donc plus loin. Dire que sa traînée induite augmente inverse l’effet. Sur l’aile haute, des tourbillons presque intacts signifient au contraire peu d’effet de sol, donc moins de flottement.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Ground effect depends on the height of the wing relative to the span. A low wing is closer to the runway: its induced drag decreases more and its CL increases more, so the aeroplane floats further. Saying that its induced drag increases reverses the effect. With the high wing, almost intact vortices mean on the contrary little ground effect, hence less floating.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.04.01",
+        "081.01.06.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.04.01, 081.01.06.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C06",
+      "concept_title": "CL et vitesse en palier",
+      "level": 2,
+      "question": "Un avion vole en palier rectiligne à 250 kt IAS avec un coefficient de portance de 0,40. Il ralentit à 180 kt IAS, au même niveau et à la même masse. Son coefficient de portance est alors proche de :",
+      "question_en": "An aeroplane is in straight and level flight at 250 kt IAS with a lift coefficient of 0.40. It slows down to 180 kt IAS, at the same level and mass. Its lift coefficient is then close to:",
+      "options": [
+        "0,21",
+        "0,56",
+        "0,77",
+        "0,29"
+      ],
+      "options_en": [
+        "0.21",
+        "0.56",
+        "0.77",
+        "0.29"
+      ],
+      "correct_answer": "0,77",
+      "explanation": "En palier, CL × V² est constant : CL = 0,40 × (250 ÷ 180)² = 0,40 × 1,93 = 0,77. Oublier le carré donne 0,56. Inverser le rapport des vitesses donne 0,21 avec le carré, ou 0,29 sans lui : ces deux valeurs feraient baisser le CL alors que la pression dynamique diminue et que le poids reste le même.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "In level flight CL × V² is constant: CL = 0.40 × (250 ÷ 180)² = 0.40 × 1.93 = 0.77. Forgetting the square gives 0.56. Inverting the speed ratio gives 0.21 with the square, or 0.29 without it: both values would lower CL although dynamic pressure decreases and the weight stays the same.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.40*(250/180)**2",
+        "value": 0.77,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C06",
+      "concept_title": "CL et vitesse en palier",
+      "level": 3,
+      "question": "Se reporter à l’annexe, tracée pour un avion de 40 000 kg en palier rectiligne. À quelle vitesse indiquée le même avion, à 48 400 kg, volera-t-il en palier avec un coefficient de portance de 1,0 ?\n\n![Annexe : coefficient de portance nécessaire en palier en fonction de la vitesse, à masse donnée](/illustrations/quiz-pro-081-106-f2.svg)",
+      "question_en": "Refer to the appendix, plotted for an aeroplane of 40,000 kg in straight and level flight. At which indicated airspeed will the same aeroplane, at 48,400 kg, be in level flight with a lift coefficient of 1.0?\n\n![Appendix: lift coefficient required in level flight against speed, at a given mass](/illustrations/en/quiz-pro-081-106-f2.svg)",
+      "options": [
+        "150 kt",
+        "165 kt",
+        "182 kt",
+        "136 kt"
+      ],
+      "options_en": [
+        "150 kt",
+        "165 kt",
+        "182 kt",
+        "136 kt"
+      ],
+      "correct_answer": "165 kt",
+      "explanation": "Sur la courbe, CL = 1,0 correspond à 150 kt pour 40 000 kg. À même CL, la vitesse est proportionnelle à la racine carrée de la masse : 150 × √1,21 = 150 × 1,1 = 165 kt. S’arrêter à la lecture donne 150 kt ; multiplier par 1,21 sans racine donne 182 kt ; diviser par 1,1 au lieu de multiplier donne 136 kt.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "On the curve, CL = 1.0 corresponds to 150 kt for 40,000 kg. At the same CL, speed is proportional to the square root of the mass: 150 × √1.21 = 150 × 1.1 = 165 kt. Stopping at the reading gives 150 kt; multiplying by 1.21 without the root gives 182 kt; dividing by 1.1 instead of multiplying gives 136 kt.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.07.02.01",
+        "081.01.07.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.07.02.01, 081.01.07.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "150*sqrt(48400/40000)",
+        "value": 165,
+        "tol": 3
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C01",
+      "concept_title": "Les composantes de la traînée",
+      "level": 1,
+      "question": "À vitesse et altitude constantes, écoulement collé, quelle modification augmente surtout la traînée de frottement (friction drag) d’un fuselage ?",
+      "question_en": "At constant speed and altitude, with attached flow, which modification mainly increases the friction drag of a fuselage?",
+      "options": [
+        "Remplacer son nez arrondi par un nez plat",
+        "Ouvrir un panneau face à l’écoulement",
+        "Tronquer brusquement son arrière",
+        "L’allonger, à section constante"
+      ],
+      "options_en": [
+        "Replacing its rounded nose with a flat one",
+        "Opening a panel facing the airflow",
+        "Cutting its rear end off abruptly",
+        "Lengthening it, with a constant cross-section"
+      ],
+      "correct_answer": "L’allonger, à section constante",
+      "explanation": "Le frottement croît avec la surface mouillée : un fuselage plus long, de même section, offre plus de paroi à l’air sans élargir le sillage. Un arrière tronqué, un panneau ouvert ou un nez plat font surtout décoller l’air : la pression reste basse derrière, ce qui augmente la traînée de forme.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Friction increases with the wetted area: a longer fuselage with the same cross-section offers more skin to the air without widening the wake. A cut-off rear end, an open panel or a flat nose mainly makes the air separate: pressure stays low behind, which increases form drag.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.02.04",
+        "081.01.05.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.02.04, 081.01.05.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C03",
+      "concept_title": "Effet de la masse et de l’altitude",
+      "level": 3,
+      "question": "À la masse volumique du niveau de la mer, un avion a une traînée minimale de 30 kN en palier, à une TAS de 210 kt. À la même masse et dans la même configuration, il vole là où la masse volumique est de 49 % de cette valeur. Compressibilité négligée, sa traînée minimale est alors proche de :",
+      "question_en": "At sea level density, an aeroplane has a minimum drag of 30 kN in level flight, at a TAS of 210 kt. At the same mass and in the same configuration, it flies where density is 49 % of that value. Neglecting compressibility, its minimum drag is then close to:",
+      "options": [
+        "30 kN, à 210 kt de TAS",
+        "21 kN, à 429 kt de TAS",
+        "30 kN, à 300 kt de TAS",
+        "15 kN, à 300 kt de TAS"
+      ],
+      "options_en": [
+        "30 kN, at a TAS of 210 kt",
+        "21 kN, at a TAS of 429 kt",
+        "30 kN, at a TAS of 300 kt",
+        "15 kN, at a TAS of 300 kt"
+      ],
+      "correct_answer": "30 kN, à 300 kt de TAS",
+      "explanation": "La traînée minimale égale le poids divisé par la finesse maximale : elle ne dépend pas de l’altitude, soit 30 kN. L’EAS correspondante reste de 210 kt, donc la TAS devient 210 ÷ √0,49 = 210 ÷ 0,70 = 300 kt. Garder 210 kt confond EAS et TAS ; diviser par 0,49 sans racine donne 429 kt ; réduire la traînée avec la masse volumique oublie que l’avion vole plus vite.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Minimum drag equals weight divided by the maximum lift-to-drag ratio: it does not depend on altitude, so 30 kN. The corresponding EAS stays at 210 kt, so TAS becomes 210 ÷ √0.49 = 210 ÷ 0.70 = 300 kt. Keeping 210 kt confuses EAS with TAS; dividing by 0.49 without the root gives 429 kt; reducing drag with density forgets that the aeroplane flies faster.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "210/sqrt(0.49)",
+        "value": 300,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 3,
+      "question": "En courte finale, un avion a une traînée totale de 40 kN, dont 70 % de traînée induite. Très près de la piste, à même vitesse, même CL et même configuration, l’effet de sol réduit sa traînée induite de 48 %. Sa traînée totale devient proche de :",
+      "question_en": "On short final, an aeroplane has a total drag of 40 kN, of which 70 % is induced drag. Very close to the runway, at the same speed, CL and configuration, ground effect reduces its induced drag by 48 %. Its total drag becomes close to:",
+      "options": [
+        "14,6 kN",
+        "26,6 kN",
+        "20,8 kN",
+        "34,2 kN"
+      ],
+      "options_en": [
+        "14.6 kN",
+        "26.6 kN",
+        "20.8 kN",
+        "34.2 kN"
+      ],
+      "correct_answer": "26,6 kN",
+      "explanation": "Traînée induite : 40 × 0,70 = 28 kN ; parasite : 12 kN. L’effet de sol n’agit que sur l’induite : 28 × 0,52 = 14,6 kN. Total : 14,6 + 12 = 26,6 kN. Réduire toute la traînée de 48 % donne 20,8 kN. Appliquer la baisse à la part parasite donne 34,2 kN. S’arrêter à 14,6 kN oublie la traînée parasite, pratiquement inchangée.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Induced drag: 40 × 0.70 = 28 kN; parasite: 12 kN. Ground effect acts only on induced drag: 28 × 0.52 = 14.6 kN. Total: 14.6 + 12 = 26.6 kN. Reducing the whole drag by 48 % gives 20.8 kN. Applying the reduction to the parasite part gives 34.2 kN. Stopping at 14.6 kN forgets parasite drag, which is practically unchanged.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.01.02",
+        "081.01.06.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.01.02, 081.01.06.01.01",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ],
+      "check": {
+        "expr": "40*0.7*0.52+40*0.3",
+        "value": 26.6,
+        "tol": 0.2
+      }
+    },
+    {
+      "concept_id": "ATPL_081_106_C05",
+      "concept_title": "L’effet de sol",
+      "level": 2,
+      "question": "Par forte chaleur, un avion lourd quitte le sol au-dessous de la vitesse de rotation prévue, puis cesse de monter à quelques mètres de hauteur, sans changement de configuration ni de régime moteur. Quelle est l’explication la plus probable ?",
+      "question_en": "In very hot weather, a heavy aeroplane leaves the ground below the planned rotation speed, then stops climbing a few metres up, with no change of configuration or power setting. What is the most likely explanation?",
+      "options": [
+        "Hors de l’effet de sol, la traînée induite croît et absorbe la poussée en excès",
+        "Hors de l’effet de sol, la traînée parasite croît avec la hauteur de l’aile",
+        "Hors de l’effet de sol, l’angle d’attaque effectif croît et l’aile décroche",
+        "Hors de l’effet de sol, l’empennage porte moins et fait piquer l’avion"
+      ],
+      "options_en": [
+        "Out of ground effect, induced drag grows and absorbs the excess thrust",
+        "Out of ground effect, parasite drag grows with the height of the wing",
+        "Out of ground effect, the effective angle of attack grows and the wing stalls",
+        "Out of ground effect, the tailplane produces less force and the nose drops"
+      ],
+      "correct_answer": "Hors de l’effet de sol, la traînée induite croît et absorbe la poussée en excès",
+      "explanation": "Près du sol, la traînée induite réduite a permis un envol trop lent. Quelques mètres plus haut, les tourbillons reprennent leur force : à cette faible vitesse, la traînée induite domine et peut égaler la poussée, déjà réduite par la chaleur. La traînée parasite ne dépend guère de la hauteur. À la sortie, l’angle effectif diminue à α donné, et le nez tend à cabrer.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Close to the ground, the reduced induced drag allowed lift-off at too low a speed. A few metres higher, the vortices regain their strength: at this low speed induced drag dominates and may equal the thrust, already reduced by the heat. Parasite drag hardly depends on height. On leaving, the effective angle decreases at a given α, and the nose tends to rise.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.06.04.01",
+        "081.01.06.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.06.04.01, 081.01.06.01.03",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
+      ]
+    },
+    {
+      "concept_id": "ATPL_081_106_C04",
+      "concept_title": "La stabilité de vitesse",
+      "level": 2,
+      "question": "En palier stabilisé à 0,85 fois VMD, un avion à réaction perd 5 kt dans une rafale. Que doit faire le pilote pour retrouver sa vitesse sans perdre d’altitude, à configuration constante ?",
+      "question_en": "In steady level flight at 0.85 times VMD, a jet aeroplane loses 5 kt in a gust. What must the pilot do to recover the speed without losing altitude, in a constant configuration?",
+      "options": [
+        "Garder la poussée initiale et attendre le retour à l’équilibre",
+        "Réduire la poussée, puisqu’une vitesse plus faible en demande moins",
+        "Dépasser la poussée d’équilibre initiale, puis y revenir",
+        "Garder la poussée initiale et cabrer pour réduire la traînée"
+      ],
+      "options_en": [
+        "Keep the initial thrust and wait for equilibrium to return",
+        "Reduce the thrust, since a lower speed requires less of it",
+        "Exceed the initial equilibrium thrust, then come back to it",
+        "Keep the initial thrust and pitch up to reduce drag"
+      ],
+      "correct_answer": "Dépasser la poussée d’équilibre initiale, puis y revenir",
+      "explanation": "Au-dessous de VMD, ralentir augmente la traînée : la poussée initiale ne suffit plus, et l’avion continuerait de ralentir. Il faut un excédent de poussée pour accélérer, puis revenir à la valeur d’équilibre de la vitesse de départ. Attendre convient au-dessus de VMD, région stable. Une vitesse plus faible ne demande moins de poussée que dans cette région-là. Cabrer augmente la traînée induite.\n\n![Deux vues arrière du même avion : loin du sol avec de grands tourbillons d’extrémité, puis au ras de la piste avec des tourbillons aplatis et plus petits.](/illustrations/pro-081-106.svg)",
+      "explanation_en": "Below VMD, slowing down increases drag: the initial thrust is no longer enough, and the aeroplane would keep slowing. Excess thrust is needed to accelerate, then the equilibrium value for the original speed is restored. Waiting is suitable above VMD, the stable region. Only in that region does a lower speed require less thrust. Pitching up increases induced drag.\n\n![Two rear views of the same aeroplane: far from the ground with large wing tip vortices, then just above the runway with smaller, flattened vortices.](/illustrations/en/pro-081-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:081",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "081.01.05.07.05",
+        "081.01.05.07.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 081.01.05.07.05, 081.01.05.07.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-081-106-f1.svg",
+      "alt": "Annexe : traînée totale d’un avion en palier en fonction de la vitesse indiquée, avec trois points P, Q et R",
+      "alt_en": "Appendix: total drag of an aeroplane in level flight against indicated airspeed, with three points P, Q and R",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse indiquée (kt)",
+          "label_en": "Indicated airspeed (kt)",
+          "min": 100,
+          "max": 260,
+          "step": 20
+        },
+        "y": {
+          "label": "Traînée totale (kN)",
+          "label_en": "Total drag (kN)",
+          "min": 0,
+          "max": 70,
+          "step": 10
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                100,
+                59.01
+              ],
+              [
+                105,
+                55.05
+              ],
+              [
+                110,
+                51.77
+              ],
+              [
+                115,
+                49.05
+              ],
+              [
+                120,
+                46.81
+              ],
+              [
+                130,
+                43.5
+              ],
+              [
+                140,
+                41.43
+              ],
+              [
+                150,
+                40.33
+              ],
+              [
+                160,
+                40.0
+              ],
+              [
+                170,
+                40.29
+              ],
+              [
+                180,
+                41.11
+              ],
+              [
+                190,
+                42.39
+              ],
+              [
+                200,
+                44.05
+              ],
+              [
+                210,
+                46.06
+              ],
+              [
+                220,
+                48.39
+              ],
+              [
+                230,
+                51.01
+              ],
+              [
+                240,
+                53.89
+              ],
+              [
+                250,
+                57.02
+              ],
+              [
+                260,
+                60.39
+              ]
+            ]
+          }
+        ],
+        "points": {
+          "P": [
+            115,
+            49.05
+          ],
+          "Q": [
+            160,
+            40
+          ],
+          "R": [
+            225,
+            49.66
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-081-106-f2.svg",
+      "alt": "Annexe : coefficient de portance nécessaire en palier en fonction de la vitesse, à masse donnée",
+      "alt_en": "Appendix: lift coefficient required in level flight against speed, at a given mass",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse indiquée (kt)",
+          "label_en": "Indicated airspeed (kt)",
+          "min": 100,
+          "max": 300,
+          "step": 25
+        },
+        "y": {
+          "label": "Coefficient de portance CL",
+          "label_en": "Lift coefficient CL",
+          "min": 0,
+          "max": 2.4,
+          "step": 0.2
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                100,
+                2.25
+              ],
+              [
+                105,
+                2.0408
+              ],
+              [
+                110,
+                1.8595
+              ],
+              [
+                115,
+                1.7013
+              ],
+              [
+                120,
+                1.5625
+              ],
+              [
+                125,
+                1.44
+              ],
+              [
+                130,
+                1.3314
+              ],
+              [
+                140,
+                1.148
+              ],
+              [
+                150,
+                1.0
+              ],
+              [
+                160,
+                0.8789
+              ],
+              [
+                170,
+                0.7785
+              ],
+              [
+                180,
+                0.6944
+              ],
+              [
+                190,
+                0.6233
+              ],
+              [
+                200,
+                0.5625
+              ],
+              [
+                215,
+                0.4867
+              ],
+              [
+                230,
+                0.4253
+              ],
+              [
+                250,
+                0.36
+              ],
+              [
+                275,
+                0.2975
+              ],
+              [
+                300,
+                0.25
+              ]
+            ]
+          }
+        ],
+        "note": "Palier rectiligne stabilisé, masse 40 000 kg",
+        "note_en": "Steady, straight and level flight, mass 40,000 kg"
+      }
+    },
+    {
+      "src": "/illustrations/pro-081-106-f3.svg",
+      "alt": "Traînée totale, parasite et induite d’un avion en palier en fonction de la vitesse",
+      "alt_en": "Total, parasite and induced drag of an aeroplane in level flight against speed",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse indiquée (kt)",
+          "label_en": "Indicated airspeed (kt)",
+          "min": 120,
+          "max": 300,
+          "step": 20
+        },
+        "y": {
+          "label": "Traînée (kN)",
+          "label_en": "Drag (kN)",
+          "min": 0,
+          "max": 80,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "Totale",
+            "label_en": "Total",
+            "pts": [
+              [
+                130,
+                69.73
+              ],
+              [
+                140,
+                63.27
+              ],
+              [
+                150,
+                58.51
+              ],
+              [
+                160,
+                55.06
+              ],
+              [
+                170,
+                52.66
+              ],
+              [
+                180,
+                51.11
+              ],
+              [
+                190,
+                50.26
+              ],
+              [
+                200,
+                50.0
+              ],
+              [
+                210,
+                50.24
+              ],
+              [
+                220,
+                50.91
+              ],
+              [
+                230,
+                51.97
+              ],
+              [
+                240,
+                53.36
+              ],
+              [
+                250,
+                55.06
+              ],
+              [
+                260,
+                57.04
+              ],
+              [
+                270,
+                59.28
+              ],
+              [
+                280,
+                61.76
+              ],
+              [
+                290,
+                64.45
+              ],
+              [
+                300,
+                67.36
+              ]
+            ]
+          },
+          {
+            "label": "Parasite",
+            "label_en": "Parasite",
+            "pts": [
+              [
+                130,
+                10.56
+              ],
+              [
+                140,
+                12.25
+              ],
+              [
+                150,
+                14.06
+              ],
+              [
+                160,
+                16.0
+              ],
+              [
+                170,
+                18.06
+              ],
+              [
+                180,
+                20.25
+              ],
+              [
+                190,
+                22.56
+              ],
+              [
+                200,
+                25.0
+              ],
+              [
+                210,
+                27.56
+              ],
+              [
+                220,
+                30.25
+              ],
+              [
+                230,
+                33.06
+              ],
+              [
+                240,
+                36.0
+              ],
+              [
+                250,
+                39.06
+              ],
+              [
+                260,
+                42.25
+              ],
+              [
+                270,
+                45.56
+              ],
+              [
+                280,
+                49.0
+              ],
+              [
+                290,
+                52.56
+              ],
+              [
+                300,
+                56.25
+              ]
+            ]
+          },
+          {
+            "label": "Induite",
+            "label_en": "Induced",
+            "pts": [
+              [
+                130,
+                59.17
+              ],
+              [
+                140,
+                51.02
+              ],
+              [
+                150,
+                44.44
+              ],
+              [
+                160,
+                39.06
+              ],
+              [
+                170,
+                34.6
+              ],
+              [
+                180,
+                30.86
+              ],
+              [
+                190,
+                27.7
+              ],
+              [
+                200,
+                25.0
+              ],
+              [
+                210,
+                22.68
+              ],
+              [
+                220,
+                20.66
+              ],
+              [
+                230,
+                18.9
+              ],
+              [
+                240,
+                17.36
+              ],
+              [
+                250,
+                16.0
+              ],
+              [
+                260,
+                14.79
+              ],
+              [
+                270,
+                13.72
+              ],
+              [
+                280,
+                12.76
+              ],
+              [
+                290,
+                11.89
+              ],
+              [
+                300,
+                11.11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-081-106-f4.svg",
+      "alt": "Traînée totale en palier d’un même avion à deux masses différentes",
+      "alt_en": "Total drag in level flight of the same aeroplane at two different masses",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Vitesse indiquée (kt)",
+          "label_en": "Indicated airspeed (kt)",
+          "min": 120,
+          "max": 300,
+          "step": 20
+        },
+        "y": {
+          "label": "Traînée totale (kN)",
+          "label_en": "Total drag (kN)",
+          "min": 0,
+          "max": 80,
+          "step": 10
+        },
+        "curves": [
+          {
+            "label": "Avion lourd",
+            "label_en": "Heavy aircraft",
+            "pts": [
+              [
+                130,
+                67.34
+              ],
+              [
+                140,
+                60.63
+              ],
+              [
+                150,
+                55.58
+              ],
+              [
+                160,
+                51.82
+              ],
+              [
+                170,
+                49.08
+              ],
+              [
+                180,
+                47.16
+              ],
+              [
+                190,
+                45.9
+              ],
+              [
+                200,
+                45.21
+              ],
+              [
+                210,
+                45.0
+              ],
+              [
+                220,
+                45.19
+              ],
+              [
+                230,
+                45.75
+              ],
+              [
+                240,
+                46.61
+              ],
+              [
+                250,
+                47.76
+              ],
+              [
+                260,
+                49.17
+              ],
+              [
+                270,
+                50.8
+              ],
+              [
+                280,
+                52.66
+              ],
+              [
+                290,
+                54.71
+              ],
+              [
+                300,
+                56.94
+              ]
+            ]
+          },
+          {
+            "label": "Avion léger",
+            "label_en": "Light aircraft",
+            "pts": [
+              [
+                130,
+                47.14
+              ],
+              [
+                140,
+                43.22
+              ],
+              [
+                150,
+                40.41
+              ],
+              [
+                160,
+                38.49
+              ],
+              [
+                170,
+                37.27
+              ],
+              [
+                180,
+                36.62
+              ],
+              [
+                190,
+                36.45
+              ],
+              [
+                200,
+                36.68
+              ],
+              [
+                210,
+                37.26
+              ],
+              [
+                220,
+                38.14
+              ],
+              [
+                230,
+                39.3
+              ],
+              [
+                240,
+                40.69
+              ],
+              [
+                250,
+                42.3
+              ],
+              [
+                260,
+                44.12
+              ],
+              [
+                270,
+                46.12
+              ],
+              [
+                280,
+                48.3
+              ],
+              [
+                290,
+                50.65
+              ],
+              [
+                300,
+                53.15
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

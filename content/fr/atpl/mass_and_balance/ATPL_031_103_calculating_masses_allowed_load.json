@@ -1,0 +1,981 @@
+{
+  "metadata": {
+    "module_id": "ATPL_031_103",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "mass_and_balance",
+    "chapter_title": "Calculer les masses et la charge offerte",
+    "chapter_title_en": "Calculating masses and the allowed load",
+    "learning_objective": "Trouver la masse autorisée au décollage, en déduire la charge ou le carburant possible, et choisir les bonnes masses forfaitaires.",
+    "learning_objective_en": "Find the allowed take-off mass, deduce the possible load or fuel, and choose the right standard masses.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "031",
+    "teaching_order": 3,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 031",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-031-103.svg",
+      "alt": "Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse",
+      "alt_en": "Three columns of different heights cut by a line at the top of the lowest",
+      "title": "Trois plafonds, une seule masse",
+      "title_en": "Three ceilings, one mass",
+      "subtitle": "La plus basse des trois limites fixe le décollage",
+      "subtitle_en": "The lowest of the three limits sets the take-off"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_031_103_C01",
+      "title": "Masses réglementées au décollage et à l’atterrissage",
+      "title_en": "Regulated take-off and landing masses",
+      "content": "![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)\n\nAvant de savoir ce que l’on peut charger, il faut savoir jusqu’où l’on peut monter. On cherche d’abord deux plafonds, un pour chaque bout du vol.\n\n### Rappel des sigles\nMSTOM et MSLM : masses maximales **de structure** au décollage et à l’atterrissage. PLTOM et PLLM : masses limitées par les **performances** du jour. MZFM : masse maximale sans carburant utilisable.\n\n### Masse réglementée au décollage (RTOM)\n**RTOM = la plus petite de la MSTOM et de la PLTOM.**\n\nLa PLTOM peut elle-même venir de plusieurs calculs : longueur de piste, pente de montée, obstacles, freins, pneus. On garde le plus sévère. Beaucoup de ces limites se lisent sur un graphique : on entre par la température, on monte jusqu’à la courbe de l’altitude-pression, on lit la masse en face.\n\n### Masse réglementée à l’atterrissage (RLM)\n**RLM = la plus petite de la MSLM et de la PLLM.**\n\nLa PLLM dépend de la piste de destination (longueur, état) et de la pente de remise de gaz. Une correction, par exemple pour piste mouillée, ne s’applique **qu’à la limite qu’elle concerne**.\n\n**Exemple.** MSLM 30 500 kg. Limite de piste sèche 31 800 kg, à réduire de 1 900 kg sur piste mouillée. Limite de remise de gaz 30 200 kg. Piste mouillée : 31 800 − 1 900 = 29 900 kg. RLM = 29 900 kg.\n\nPiège : la limite la plus haute ne sert à rien. Si la structure limite, un vent de face plus fort ou une piste plus longue ne font pas gagner un kilogramme.\n\n**À retenir**\n\n- On compare **toutes** les limites, puis on garde la plus petite.\n- Une correction modifie sa limite, pas les autres.",
+      "content_en": "![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)\n\nBefore knowing what can be loaded, one must know how high one can go. Two ceilings are sought first, one for each end of the flight.\n\n### Reminder of the abbreviations\nMSTOM and MSLM: maximum **structural** take-off and landing masses. PLTOM and PLLM: masses limited by the **performance** of the day. MZFM: maximum mass with no usable fuel.\n\n### Regulated take-off mass (RTOM)\n**RTOM = the lower of the MSTOM and the PLTOM.**\n\nThe PLTOM may itself come from several calculations: runway length, climb gradient, obstacles, brakes, tyres. The most severe is kept. Many of these limits are read from a graph: enter with the temperature, go up to the pressure altitude curve, read the mass opposite.\n\n### Regulated landing mass (RLM)\n**RLM = the lower of the MSLM and the PLLM.**\n\nThe PLLM depends on the destination runway (length, condition) and on the go-around gradient. A correction, for example for a wet runway, applies **only to the limit it concerns**.\n\n**Example.** MSLM 30,500 kg. Dry runway limit 31,800 kg, to be reduced by 1,900 kg on a wet runway. Go-around limit 30,200 kg. Wet runway: 31,800 − 1,900 = 29,900 kg. RLM = 29,900 kg.\n\nTrap: the highest limit is of no use. If the structure is limiting, a stronger headwind or a longer runway does not gain a single kilogram.\n\n**Key points**\n\n- Compare **all** the limits, then keep the lowest.\n- A correction changes its own limit, not the others.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.02.03.01.01",
+        "031.02.03.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.01, 031.02.03.01.02"
+    },
+    {
+      "concept_id": "ATPL_031_103_C02",
+      "title": "La masse autorisée au décollage",
+      "title_en": "The allowed take-off mass",
+      "content": "Un avion peut décoller légalement et arriver trop lourd. La masse autorisée au décollage est celle qui respecte **les trois contraintes à la fois** : le décollage, l’atterrissage et la masse sans carburant.\n\n### Tout ramener au décollage\nOn traduit chaque limite en masse au décollage :\n1. **Décollage** : RTOM.\n2. **Atterrissage** : RLM **+ carburant d’étape**. Ce carburant sera brûlé en route : on peut donc partir plus lourd d’autant.\n3. **Sans carburant** : MZFM **+ carburant au décollage**. Tout le carburant à bord au décollage s’ajoute à la masse sans carburant.\n\n**Masse autorisée au décollage = la plus petite des trois.**\n\n### Pourquoi pas le même carburant ?\nÀ l’atterrissage, les réserves sont encore à bord et pèsent dans la RLM : seul le carburant d’étape a disparu. Dans la masse sans carburant, il n’y a ni étape ni réserves : on ajoute les deux. Le carburant de roulage n’entre dans aucune des trois lignes, car il est brûlé avant le décollage.\n\n**Exemple.** RTOM 44 000 kg, RLM 37 900 kg, MZFM 35 000 kg. Bloc 8 750 kg, roulage 150 kg, étape 6 300 kg.\n- Carburant au décollage : 8 750 − 150 = 8 600 kg.\n- Décollage : 44 000 kg.\n- Atterrissage : 37 900 + 6 300 = 44 200 kg.\n- Sans carburant : 35 000 + 8 600 = 43 600 kg.\n- Masse autorisée : **43 600 kg**, fixée ici par la MZFM.\n\n### Quelle limite domine ?\n- Étape **longue** : beaucoup de carburant brûlé, le décollage limite souvent.\n- Étape **courte**, ou carburant emporté pour le vol suivant : l’atterrissage limite souvent.\n- Cabine et soutes **pleines** avec peu de carburant : la MZFM limite souvent.\n\n**À retenir**\n\n- RTOM ; RLM + étape ; MZFM + carburant au décollage : la plus petite gagne.\n- Oublier une seule des trois conduit à une masse trop élevée.",
+      "content_en": "An aeroplane may take off legally and arrive too heavy. The allowed take-off mass is the one that meets **the three constraints at once**: take-off, landing and zero fuel mass.\n\n### Bring everything back to take-off\nEach limit is translated into a take-off mass:\n1. **Take-off**: RTOM.\n2. **Landing**: RLM **+ trip fuel**. This fuel will be burnt on the way: the aeroplane may therefore leave heavier by that amount.\n3. **Zero fuel**: MZFM **+ take-off fuel**. All the fuel on board at take-off is added to the zero fuel mass.\n\n**Allowed take-off mass = the lowest of the three.**\n\n### Why not the same fuel?\nOn landing, the reserves are still on board and count in the RLM: only the trip fuel has gone. In the zero fuel mass there is neither trip fuel nor reserves: both are added. Taxi fuel appears in none of the three lines, because it is burnt before take-off.\n\n**Example.** RTOM 44,000 kg, RLM 37,900 kg, MZFM 35,000 kg. Block 8,750 kg, taxi 150 kg, trip 6,300 kg.\n- Take-off fuel: 8,750 − 150 = 8,600 kg.\n- Take-off: 44,000 kg.\n- Landing: 37,900 + 6,300 = 44,200 kg.\n- Zero fuel: 35,000 + 8,600 = 43,600 kg.\n- Allowed mass: **43,600 kg**, set here by the MZFM.\n\n### Which limit governs?\n- **Long** sector: a lot of fuel burnt, take-off often limits.\n- **Short** sector, or fuel carried for the next flight: landing often limits.\n- **Full** cabin and holds with little fuel: the MZFM often limits.\n\n**Key points**\n\n- RTOM; RLM + trip; MZFM + take-off fuel: the lowest wins.\n- Forgetting just one of the three leads to too high a mass.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.02.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.03"
+    },
+    {
+      "concept_id": "ATPL_031_103_C03",
+      "title": "Charge offerte, carburant et sous-charge",
+      "title_en": "Allowed traffic load, fuel and underload",
+      "content": "La masse autorisée connue, il reste à la partager entre ce qui paie et ce qui brûle.\n\n### Charge marchande maximale\n**Charge maximale = masse autorisée au décollage − masse en opérations (OM).** L’OM est la masse de base en opérations (DOM) plus le carburant au décollage.\n\n**Exemple.** Masse autorisée 43 600 kg, DOM 24 900 kg, carburant au décollage 8 600 kg. OM = 33 500 kg ; charge maximale = 10 100 kg. Contrôle : ZFM = 24 900 + 10 100 = 35 000 kg, égale à la MZFM.\n\n### Carburant maximal\nSi la charge est déjà connue, on calcule la ZFM réelle (DOM + charge), puis le carburant au décollage maximal :\n- limite du décollage : RTOM − ZFM ;\n- limite de l’atterrissage : RLM + étape − ZFM ;\n- sans oublier la capacité des réservoirs.\n\nLa plus petite valeur s’impose. La ZFM réelle doit d’abord rester sous la MZFM ; mais c’est bien la ZFM **réelle**, et non la MZFM, qui entre dans la soustraction.\n\n### Sous-charge et surcharge\nOn compare la charge maximale à la charge réelle :\n- **sous-charge** (underload) : la charge réelle est plus faible, il reste de la place ;\n- **surcharge** (overload) : elle est plus forte, il faut débarquer du fret ou du carburant, ou changer le vol.\n\nLa sous-charge indique combien on peut accepter en **changement de dernière minute** (LMC, last minute change), dans la limite fixée par l’exploitant.\n\n**Exemple.** Charge maximale 10 100 kg, charge réelle 9 350 kg : sous-charge de 750 kg.\n\n### Comment gagner de la charge ?\nAgissez sur la limite **active**. Si le décollage limite, une piste plus longue ou un air plus frais aide. Si l’atterrissage limite, seule compte la masse à l’arrivée : il faut réduire le carburant qui restera à bord, ou améliorer la limite de destination.\n\n**À retenir**\n\n- Charge maximale = masse autorisée − DOM − carburant au décollage.\n- Sous-charge = maximale − réelle ; résultat négatif : surcharge.\n- Avant de chercher un gain, repérez la limite active.",
+      "content_en": "Once the allowed mass is known, it must be shared between what pays and what burns.\n\n### Maximum traffic load\n**Maximum load = allowed take-off mass − operating mass (OM).** The OM is the dry operating mass (DOM) plus the take-off fuel.\n\n**Example.** Allowed mass 43,600 kg, DOM 24,900 kg, take-off fuel 8,600 kg. OM = 33,500 kg; maximum load = 10,100 kg. Check: ZFM = 24,900 + 10,100 = 35,000 kg, equal to the MZFM.\n\n### Maximum fuel\nIf the load is already known, work out the actual ZFM (DOM + load), then the maximum take-off fuel:\n- take-off limit: RTOM − ZFM;\n- landing limit: RLM + trip − ZFM;\n- not forgetting the tank capacity.\n\nThe lowest value prevails. The actual ZFM must first stay below the MZFM; but it is the **actual** ZFM, not the MZFM, that goes into the subtraction.\n\n### Underload and overload\nThe maximum load is compared with the actual load:\n- **underload**: the actual load is smaller, there is room left;\n- **overload**: it is larger, and cargo or fuel must be taken off, or the flight changed.\n\nThe underload shows how much can be accepted as a **last minute change** (LMC), within the limit set by the operator.\n\n**Example.** Maximum load 10,100 kg, actual load 9,350 kg: underload of 750 kg.\n\n### How can load be gained?\nAct on the **active** limit. If take-off is limiting, a longer runway or cooler air helps. If landing is limiting, only the mass on arrival counts: the fuel that will remain on board must be reduced, or the destination limit improved.\n\n**Key points**\n\n- Maximum load = allowed mass − DOM − take-off fuel.\n- Underload = maximum − actual; a negative result: overload.\n- Before looking for a gain, find the active limit.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.02.03.02.01",
+        "031.02.03.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.02.01, 031.02.03.02.02"
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "title": "Les masses forfaitaires",
+      "title_en": "Standard masses",
+      "content": "Peser chaque passager prendrait des heures. Le règlement européen (AMC1 CAT.POL.MAB.100, points d et e) permet d’utiliser des **masses forfaitaires**, des moyennes fixées selon la taille de l’avion et le type de vol. À l’examen, le tableau est souvent fourni : il faut savoir choisir la bonne case.\n\n### Équipage\n**85 kg** par membre d’équipage de conduite, **75 kg** par membre d’équipage de cabine, bagage à main compris. Ces masses entrent dans la **DOM**, pas dans la charge marchande.\n\n### Passagers, bagage à main compris\n\n| Sièges passagers de l’avion | Homme | Femme | Tout adulte |\n|---|---|---|---|\n| 1 à 5 | 104 kg | 86 kg | — |\n| 6 à 9 | 96 kg | 78 kg | — |\n| 10 à 19 | 92 kg | 74 kg | — |\n| 20 et plus | 88 kg | 70 kg | 84 kg (30 sièges et plus) |\n| 20 et plus, charter de vacances | 83 kg | 69 kg | 76 kg (30 sièges et plus) |\n\n- Enfant (de 2 ans à moins de 12 ans) : **35 kg**, quel que soit l’avion.\n- Bébé (moins de 2 ans) sur les genoux d’un adulte : **déjà compris** dans la masse de l’adulte. Sur son propre siège, il compte comme un enfant.\n- Avion de 19 sièges au plus, sans bagage à main en cabine ou avec bagage à main compté à part : on peut retirer **6 kg** par homme et par femme.\n- C’est le nombre de **sièges de l’avion** qui choisit la ligne, pas le nombre de passagers du jour. Plus l’avion est petit, plus la masse est forte, car un groupe réduit s’écarte plus facilement de la moyenne.\n\n### Sur déclaration\nAvion de **moins de 10 sièges** : on peut partir de la masse déclarée par le passager, et y ajouter au moins **4 kg** de vêtements et **6 kg** de bagage à main.\n\n### Bagages enregistrés, par bagage\n\n| Vol (avion de 20 sièges et plus) | Masse par bagage |\n|---|---|\n| Intérieur | 11 kg |\n| Région européenne et autres vols | 13 kg |\n| Intercontinental | 15 kg |\n\nAvion de 19 sièges au plus : les bagages enregistrés sont **pesés**.\n\n### Quand ne pas les utiliser\nUne équipe de rugby ou un groupe de militaires s’écarte nettement de la moyenne : il faut peser, ou ajouter une majoration suffisante.\n\n**Exemple.** Avion de 150 sièges, vol régulier intérieur : 100 adultes, 10 enfants, 1 bébé sur les genoux, 60 bagages. Charge = 100 × 84 + 10 × 35 + 60 × 11 = 8 400 + 350 + 660 = 9 410 kg.\n\n**À retenir**\n\n- Choisir par le nombre de sièges, puis par le type de vol.\n- Équipage : 85 et 75 kg, dans la DOM.\n- Les bagages se comptent à la pièce, pas au passager.",
+      "content_en": "Weighing every passenger would take hours. The European regulation (AMC1 CAT.POL.MAB.100, points d and e) allows **standard masses** to be used, averages set according to the size of the aeroplane and the type of flight. In the examination the table is often supplied: the skill is to choose the right cell.\n\n### Crew\n**85 kg** per flight crew member, **75 kg** per cabin crew member, hand baggage included. These masses belong to the **DOM**, not to the traffic load.\n\n### Passengers, hand baggage included\n\n| Passenger seats of the aeroplane | Male | Female | All adult |\n|---|---|---|---|\n| 1 to 5 | 104 kg | 86 kg | — |\n| 6 to 9 | 96 kg | 78 kg | — |\n| 10 to 19 | 92 kg | 74 kg | — |\n| 20 and more | 88 kg | 70 kg | 84 kg (30 seats and more) |\n| 20 and more, holiday charter | 83 kg | 69 kg | 76 kg (30 seats and more) |\n\n- Child (from 2 to under 12 years): **35 kg**, whatever the aeroplane.\n- Infant (under 2 years) on an adult’s lap: **already included** in the mass of the adult. On its own seat, it counts as a child.\n- Aeroplane with 19 seats or less, with no hand baggage in the cabin or with hand baggage accounted for separately: **6 kg** may be deducted per male and per female.\n- It is the number of **seats of the aeroplane** that selects the row, not the number of passengers of the day. The smaller the aeroplane, the higher the mass, because a small group departs more easily from the average.\n\n### On declaration\nAeroplane with **fewer than 10 seats**: one may start from the mass stated by the passenger, and add at least **4 kg** for clothing and **6 kg** for hand baggage.\n\n### Checked baggage, per piece\n\n| Flight (aeroplane with 20 seats and more) | Mass per piece |\n|---|---|\n| Domestic | 11 kg |\n| European region and other flights | 13 kg |\n| Intercontinental | 15 kg |\n\nAeroplane with 19 seats or less: checked baggage is **weighed**.\n\n### When not to use them\nA rugby team or a group of military personnel departs clearly from the average: weigh them, or add a sufficient increment.\n\n**Example.** Aeroplane with 150 seats, scheduled domestic flight: 100 adults, 10 children, 1 infant on a lap, 60 bags. Load = 100 × 84 + 10 × 35 + 60 × 11 = 8,400 + 350 + 660 = 9,410 kg.\n\n**Key points**\n\n- Select by the number of seats, then by the type of flight.\n- Crew: 85 and 75 kg, in the DOM.\n- Baggage is counted by the piece, not by the passenger.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "031.02.03.03.01",
+        "031.02.03.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.01, 031.02.03.03.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_031_103_C01",
+      "concept_title": "Masses réglementées au décollage et à l’atterrissage",
+      "level": 2,
+      "question": "L’abaque en annexe donne la masse au décollage limitée par la pente de montée. Il fait 30 °C, l’altitude-pression est de 4 000 ft. La limite de piste est de 60,5 t et la masse maximale de structure de 62,0 t. La masse réglementée au décollage est proche de :\n\n![Annexe : abaque de masse au décollage limitée par la montée](/illustrations/quiz-pro-031-103-f1.svg)",
+      "question_en": "The graph in the appendix gives the climb-limited take-off mass. The temperature is 30 °C, the pressure altitude 4,000 ft. The runway limit is 60.5 t and the maximum structural mass 62.0 t. The regulated take-off mass is close to:\n\n![Appendix: graph of climb-limited take-off mass](/illustrations/en/quiz-pro-031-103-f1.svg)",
+      "options": [
+        "58,0 t",
+        "55,0 t",
+        "62,0 t",
+        "60,5 t"
+      ],
+      "options_en": [
+        "58.0 t",
+        "55.0 t",
+        "62.0 t",
+        "60.5 t"
+      ],
+      "correct_answer": "58,0 t",
+      "explanation": "À 30 °C, la courbe 4 000 ft donne 58,0 t. C’est la plus petite des trois limites (58,0 ; 60,5 ; 62,0), donc la masse réglementée. Lire une courbe d’altitude plus basse donne plus de 60,5 t et fait retenir la limite de piste ; lire la courbe 6 000 ft conduit à 55,0 t. Garder 62,0 t oublie les performances.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "At 30 °C the 4,000 ft curve gives 58.0 t. It is the lowest of the three limits (58.0; 60.5; 62.0), hence the regulated mass. Reading a curve for a lower altitude gives more than 60.5 t and leads to keeping the runway limit; reading the 6,000 ft curve leads to 55.0 t. Keeping 62.0 t forgets performance.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(61-0.25*12,60.5,62)",
+        "value": 58,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C01",
+      "concept_title": "Masses réglementées au décollage et à l’atterrissage",
+      "level": 2,
+      "question": "Un avion a une masse maximale de structure à l’atterrissage de 54 900 kg. À destination, la limite de piste est de 56 300 kg sur piste sèche, à réduire de 3 100 kg sur piste mouillée, et la limite de remise de gaz est de 53 800 kg. La piste est mouillée. La masse réglementée à l’atterrissage est de :",
+      "question_en": "An aeroplane has a maximum structural landing mass of 54,900 kg. At destination the runway limit is 56,300 kg on a dry runway, to be reduced by 3,100 kg on a wet runway, and the go-around limit is 53,800 kg. The runway is wet. The regulated landing mass is:",
+      "options": [
+        "53 800 kg",
+        "54 900 kg",
+        "53 200 kg",
+        "50 700 kg"
+      ],
+      "options_en": [
+        "53,800 kg",
+        "54,900 kg",
+        "53,200 kg",
+        "50,700 kg"
+      ],
+      "correct_answer": "53 200 kg",
+      "explanation": "La correction ne touche que la limite de piste : 56 300 − 3 100 = 53 200 kg. La plus petite des trois valeurs (54 900 ; 53 200 ; 53 800) est 53 200 kg. Oublier la piste mouillée fait retenir 53 800 kg ; retrancher la correction de la limite de remise de gaz donne 50 700 kg. S’en tenir à 54 900 kg ignore les performances.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "The correction affects only the runway limit: 56,300 − 3,100 = 53,200 kg. The lowest of the three values (54,900; 53,200; 53,800) is 53,200 kg. Forgetting the wet runway leads to 53,800 kg; subtracting the correction from the go-around limit gives 50,700 kg. Keeping 54,900 kg ignores performance.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(54900,56300-3100,53800)",
+        "value": 53200,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C01",
+      "concept_title": "Masses réglementées au décollage et à l’atterrissage",
+      "level": 1,
+      "question": "La masse maximale de structure au décollage est de 70 000 kg et la masse limitée par les performances de 72 400 kg. Le vent de face forcit et cette dernière passe à 74 000 kg. La masse réglementée au décollage est alors de :",
+      "question_en": "The maximum structural take-off mass is 70,000 kg and the performance-limited mass is 72,400 kg. The headwind strengthens and the latter becomes 74,000 kg. The regulated take-off mass is then:",
+      "options": [
+        "71 600 kg",
+        "72 400 kg",
+        "74 000 kg",
+        "70 000 kg"
+      ],
+      "options_en": [
+        "71,600 kg",
+        "72,400 kg",
+        "74,000 kg",
+        "70,000 kg"
+      ],
+      "correct_answer": "70 000 kg",
+      "explanation": "La masse réglementée est la plus petite des deux limites : c’est la structure, 70 000 kg, avant comme après le changement de vent. Ajouter le gain de 1 600 kg à la limite de structure donne 71 600 kg. Retenir 72 400 ou 74 000 kg suit la performance seule et dépasse la résistance de l’avion.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "The regulated mass is the lower of the two limits: it is the structure, 70,000 kg, before and after the change of wind. Adding the 1,600 kg gain to the structural limit gives 71,600 kg. Keeping 72,400 or 74,000 kg follows performance alone and exceeds the strength of the aeroplane.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(70000,74000)",
+        "value": 70000,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C02",
+      "concept_title": "La masse autorisée au décollage",
+      "level": 1,
+      "question": "La masse autorisée au décollage est la plus petite de trois valeurs. La première est la masse réglementée au décollage. Quelles sont les deux autres ?",
+      "question_en": "The allowed take-off mass is the lowest of three values. The first is the regulated take-off mass. What are the other two?",
+      "options": [
+        "Masse réglementée à l’atterrissage − étape ; MZFM − carburant au décollage",
+        "Masse réglementée à l’atterrissage + carburant au décollage ; MZFM + étape",
+        "Masse réglementée à l’atterrissage + étape ; MZFM + carburant au décollage",
+        "Masse réglementée à l’atterrissage − carburant au décollage ; MZFM − étape"
+      ],
+      "options_en": [
+        "Regulated landing mass − trip fuel; MZFM − take-off fuel",
+        "Regulated landing mass + take-off fuel; MZFM + trip fuel",
+        "Regulated landing mass + trip fuel; MZFM + take-off fuel",
+        "Regulated landing mass − take-off fuel; MZFM − trip fuel"
+      ],
+      "correct_answer": "Masse réglementée à l’atterrissage + étape ; MZFM + carburant au décollage",
+      "explanation": "On ramène chaque limite au décollage en ajoutant ce qui était encore à bord à ce moment. Entre décollage et atterrissage, seule l’étape est brûlée ; entre décollage et masse sans carburant (MZFM), tout le carburant au décollage manque, réserves comprises. Échanger les deux quantités est l’erreur la plus fréquente ; les soustraire va dans le mauvais sens.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Each limit is brought back to take-off by adding what was still on board at that moment. Between take-off and landing only the trip fuel is burnt; between take-off and zero fuel mass (MZFM) all the take-off fuel is missing, reserves included. Swapping the two quantities is the most common error; subtracting them goes the wrong way.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_103_C02",
+      "concept_title": "La masse autorisée au décollage",
+      "level": 2,
+      "question": "Masse réglementée au décollage : 68 000 kg. Masse réglementée à l’atterrissage : 58 500 kg. Masse maximale sans carburant : 56 000 kg. Carburant au décollage : 10 100 kg, dont 7 200 kg d’étape. La masse autorisée au décollage est de :",
+      "question_en": "Regulated take-off mass: 68,000 kg. Regulated landing mass: 58,500 kg. Maximum zero fuel mass: 56,000 kg. Take-off fuel: 10,100 kg, including 7,200 kg of trip fuel. The allowed take-off mass is:",
+      "options": [
+        "65 700 kg",
+        "68 000 kg",
+        "66 100 kg",
+        "63 200 kg"
+      ],
+      "options_en": [
+        "65,700 kg",
+        "68,000 kg",
+        "66,100 kg",
+        "63,200 kg"
+      ],
+      "correct_answer": "65 700 kg",
+      "explanation": "Trois valeurs : 68 000 ; 58 500 + 7 200 = 65 700 ; 56 000 + 10 100 = 66 100. La plus petite est 65 700 kg : l’atterrissage limite. Oublier l’atterrissage donne 66 100 kg, ne regarder que le décollage 68 000 kg. Ajouter l’étape à la masse maximale sans carburant conduit à 63 200 kg et prive le vol de charge.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Three values: 68,000; 58,500 + 7,200 = 65,700; 56,000 + 10,100 = 66,100. The lowest is 65,700 kg: landing is limiting. Forgetting the landing gives 66,100 kg, looking only at take-off 68,000 kg. Adding the trip fuel to the maximum zero fuel mass leads to 63,200 kg and deprives the flight of load.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(68000,58500+7200,56000+10100)",
+        "value": 65700,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C02",
+      "concept_title": "La masse autorisée au décollage",
+      "level": 3,
+      "question": "Déterminer la masse autorisée au décollage à partir de ces données :\n\n| Élément | Masse |\n|---|---|\n| Maximum de structure au décollage | 78 000 kg |\n| Limite de performance au décollage | 76 400 kg |\n| Masse réglementée à l’atterrissage | 66 000 kg |\n| Maximum sans carburant | 62 000 kg |\n| Carburant bloc | 14 300 kg |\n| Roulage | 300 kg |\n| Étape | 10 900 kg |",
+      "question_en": "Determine the allowed take-off mass from these data:\n\n| Item | Mass |\n|---|---|\n| Maximum structural take-off mass | 78,000 kg |\n| Performance-limited take-off mass | 76,400 kg |\n| Regulated landing mass | 66,000 kg |\n| Maximum zero fuel mass | 62,000 kg |\n| Block fuel | 14,300 kg |\n| Taxi | 300 kg |\n| Trip | 10,900 kg |",
+      "options": [
+        "76 400 kg",
+        "76 900 kg",
+        "76 000 kg",
+        "76 300 kg"
+      ],
+      "options_en": [
+        "76,400 kg",
+        "76,900 kg",
+        "76,000 kg",
+        "76,300 kg"
+      ],
+      "correct_answer": "76 000 kg",
+      "explanation": "Carburant au décollage : 14 300 − 300 = 14 000 kg. Limite sans carburant : 62 000 + 14 000 = 76 000 kg ; atterrissage : 66 000 + 10 900 = 76 900 kg ; décollage : 76 400 kg. La plus petite est 76 000 kg. Prendre le carburant bloc donne 76 300 kg ; oublier la limite sans carburant donne 76 400 kg ; oublier aussi la performance laisse 76 900 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Take-off fuel: 14,300 − 300 = 14,000 kg. Zero fuel limit: 62,000 + 14,000 = 76,000 kg; landing: 66,000 + 10,900 = 76,900 kg; take-off: 76,400 kg. The lowest is 76,000 kg. Using the block fuel gives 76,300 kg; forgetting the zero fuel limit gives 76,400 kg; forgetting performance as well leaves 76,900 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(78000,76400,66000+10900,62000+14300-300)",
+        "value": 76000,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C03",
+      "concept_title": "Charge offerte, carburant et sous-charge",
+      "level": 2,
+      "question": "Sur une étape courte, c’est la masse réglementée à l’atterrissage qui limite le chargement. Quelle mesure permet d’augmenter la charge marchande ?",
+      "question_en": "On a short sector, the regulated landing mass limits the loading. Which measure allows the traffic load to be increased?",
+      "options": [
+        "Emporter moins de carburant pour le vol suivant",
+        "Emporter moins de carburant pour le roulage",
+        "Décoller sur une piste plus longue",
+        "Décoller par une température plus basse"
+      ],
+      "options_en": [
+        "Carry less fuel for the next flight",
+        "Carry less fuel for the taxi",
+        "Take off from a longer runway",
+        "Take off in a lower temperature"
+      ],
+      "correct_answer": "Emporter moins de carburant pour le vol suivant",
+      "explanation": "Le carburant emporté pour le vol suivant s’ajoute à l’étape et aux réserves : il est encore à bord à l’arrivée et pèse dans la masse à l’atterrissage. Chaque kilogramme retiré libère un kilogramme de charge. Le carburant de roulage est brûlé avant le décollage, il ne compte pas à l’arrivée. Une piste plus longue ou un air plus frais relèvent la limite de décollage, qui n’est pas la limite active.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Fuel carried for the next flight comes on top of the trip fuel and the reserves: it is still on board at arrival and counts in the landing mass. Each kilogram removed frees one kilogram of load. Taxi fuel is burnt before take-off and does not count on arrival. A longer runway or cooler air raise the take-off limit, which is not the active one.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_031_103_C03",
+      "concept_title": "Charge offerte, carburant et sous-charge",
+      "level": 3,
+      "question": "Quelle est la charge marchande maximale de ce vol ?\n\n| Élément | Masse |\n|---|---|\n| Masse de base en opérations | 34 500 kg |\n| Masse réglementée au décollage | 63 800 kg |\n| Masse réglementée à l’atterrissage | 54 400 kg |\n| Maximum sans carburant | 53 000 kg |\n| Carburant au décollage | 11 300 kg |\n| dont étape | 8 600 kg |",
+      "question_en": "What is the maximum traffic load of this flight?\n\n| Item | Mass |\n|---|---|\n| Dry operating mass | 34,500 kg |\n| Regulated take-off mass | 63,800 kg |\n| Regulated landing mass | 54,400 kg |\n| Maximum zero fuel mass | 53,000 kg |\n| Take-off fuel | 11,300 kg |\n| of which trip | 8,600 kg |",
+      "options": [
+        "18 500 kg",
+        "17 200 kg",
+        "18 000 kg",
+        "15 800 kg"
+      ],
+      "options_en": [
+        "18,500 kg",
+        "17,200 kg",
+        "18,000 kg",
+        "15,800 kg"
+      ],
+      "correct_answer": "17 200 kg",
+      "explanation": "Masses possibles au décollage : 63 800 ; 54 400 + 8 600 = 63 000 ; 53 000 + 11 300 = 64 300. On garde 63 000 kg. Masse en opérations : 34 500 + 11 300 = 45 800 kg, donc charge 17 200 kg. Ne considérer que le décollage donne 18 000 kg, que la masse sans carburant 18 500 kg. Échanger étape et carburant au décollage conduit à 15 800 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Possible take-off masses: 63,800; 54,400 + 8,600 = 63,000; 53,000 + 11,300 = 64,300. Keep 63,000 kg. Operating mass: 34,500 + 11,300 = 45,800 kg, so the load is 17,200 kg. Considering take-off alone gives 18,000 kg, zero fuel mass alone 18,500 kg. Swapping trip and take-off fuel leads to 15,800 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(63800,54400+8600,53000+11300)-34500-11300",
+        "value": 17200,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C03",
+      "concept_title": "Charge offerte, carburant et sous-charge",
+      "level": 3,
+      "question": "La masse de base en opérations est de 36 100 kg et la charge marchande de 14 800 kg. Limites : 64 000 kg au décollage, 56 000 kg à l’atterrissage, 52 500 kg sans carburant. L’étape consomme 7 400 kg. Quel carburant au décollage peut-on emporter au plus ?",
+      "question_en": "The dry operating mass is 36,100 kg and the traffic load 14,800 kg. Limits: 64,000 kg at take-off, 56,000 kg on landing, 52,500 kg without fuel. The trip burns 7,400 kg. What is the most take-off fuel that can be carried?",
+      "options": [
+        "10 900 kg",
+        "12 500 kg",
+        "13 100 kg",
+        "11 500 kg"
+      ],
+      "options_en": [
+        "10,900 kg",
+        "12,500 kg",
+        "13,100 kg",
+        "11,500 kg"
+      ],
+      "correct_answer": "12 500 kg",
+      "explanation": "Masse sans carburant réelle : 36 100 + 14 800 = 50 900 kg, sous 52 500. Décollage : 64 000 − 50 900 = 13 100 kg. Atterrissage : 56 000 + 7 400 − 50 900 = 12 500 kg, plus sévère. Oublier l’atterrissage donne 13 100 kg. Partir de 52 500 kg au lieu de la masse réelle donne 11 500 kg au décollage et 10 900 kg à l’atterrissage.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Actual zero fuel mass: 36,100 + 14,800 = 50,900 kg, below 52,500. Take-off: 64,000 − 50,900 = 13,100 kg. Landing: 56,000 + 7,400 − 50,900 = 12,500 kg, more severe. Forgetting the landing gives 13,100 kg. Starting from 52,500 kg instead of the actual mass gives 11,500 kg for take-off and 10,900 kg for landing.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "min(64000,56000+7400)-36100-14800",
+        "value": 12500,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C03",
+      "concept_title": "Charge offerte, carburant et sous-charge",
+      "level": 1,
+      "question": "La masse autorisée au décollage est de 58 000 kg, la masse en opérations de 43 700 kg et la charge marchande réelle de 12 900 kg. Quel est le résultat ?",
+      "question_en": "The allowed take-off mass is 58,000 kg, the operating mass 43,700 kg and the actual traffic load 12,900 kg. What is the result?",
+      "options": [
+        "Une sous-charge de 14 300 kg",
+        "Une surcharge de 14 300 kg",
+        "Une surcharge de 1 400 kg",
+        "Une sous-charge de 1 400 kg"
+      ],
+      "options_en": [
+        "An underload of 14,300 kg",
+        "An overload of 14,300 kg",
+        "An overload of 1,400 kg",
+        "An underload of 1,400 kg"
+      ],
+      "correct_answer": "Une sous-charge de 1 400 kg",
+      "explanation": "La masse en opérations contient déjà le carburant : charge maximale = 58 000 − 43 700 = 14 300 kg. La charge réelle est plus faible de 1 400 kg : c’est une sous-charge, il reste de la place. Une surcharge supposerait une charge réelle plus forte que le maximum. La valeur de 14 300 kg est la charge maximale, pas l’écart cherché.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "The operating mass already contains the fuel: maximum load = 58,000 − 43,700 = 14,300 kg. The actual load is 1,400 kg smaller: this is an underload, there is room left. An overload would require an actual load greater than the maximum. The value of 14,300 kg is the maximum load, not the difference sought.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "58000-43700-12900",
+        "value": 1400,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "concept_title": "Les masses forfaitaires",
+      "level": 2,
+      "question": "Un avion de 150 sièges a 900 kg de sous-charge. Sur ce vol régulier entre la France et la Grèce, 9 passagers adultes se présentent en retard avec un bagage enregistré chacun. Avec les masses forfaitaires européennes (« tout adulte »), quelle est la situation après leur embarquement ?",
+      "question_en": "An aeroplane with 150 seats has 900 kg of underload. On this scheduled flight between France and Greece, 9 adult passengers arrive late with one checked bag each. With the European standard masses (“all adult”), what is the situation after they board?",
+      "options": [
+        "Une surcharge de 9 kg",
+        "Une sous-charge de 27 kg",
+        "Une sous-charge de 144 kg",
+        "Une sous-charge de 9 kg"
+      ],
+      "options_en": [
+        "An overload of 9 kg",
+        "An underload of 27 kg",
+        "An underload of 144 kg",
+        "An underload of 9 kg"
+      ],
+      "correct_answer": "Une sous-charge de 27 kg",
+      "explanation": "Vol régulier, 30 sièges et plus : 84 kg par adulte. Vol dans la région européenne : 13 kg par bagage. Ajout : 9 × (84 + 13) = 873 kg, il reste 27 kg. Compter 15 kg par bagage (intercontinental) laisse 9 kg ; prendre 88 kg, valeur des hommes, donne une surcharge de 9 kg. Oublier les bagages laisse 144 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Scheduled flight, 30 seats and more: 84 kg per adult. Flight within the European region: 13 kg per bag. Added: 9 × (84 + 13) = 873 kg, leaving 27 kg. Counting 15 kg per bag (intercontinental) leaves 9 kg; using 88 kg, the male value, gives an overload of 9 kg. Forgetting the bags leaves 144 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.03.01",
+        "031.02.03.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.01, 031.02.03.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.POL.MAB.100(e), tableaux 1 et 3",
+      "check": {
+        "expr": "900-9*(84+13)",
+        "value": 27,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "concept_title": "Les masses forfaitaires",
+      "level": 1,
+      "question": "Selon les masses forfaitaires européennes, quelle masse retenir dans la masse de base en opérations pour 2 pilotes et 4 membres d’équipage de cabine, bagage à main compris ?",
+      "question_en": "According to the European standard masses, what mass is to be used in the dry operating mass for 2 pilots and 4 cabin crew members, hand baggage included?",
+      "options": [
+        "470 kg",
+        "510 kg",
+        "450 kg",
+        "504 kg"
+      ],
+      "options_en": [
+        "470 kg",
+        "510 kg",
+        "450 kg",
+        "504 kg"
+      ],
+      "correct_answer": "470 kg",
+      "explanation": "La règle fixe 85 kg par membre d’équipage de conduite et 75 kg par membre d’équipage de cabine : 2 × 85 + 4 × 75 = 470 kg. Appliquer 75 kg à tous donne 450 kg, et 85 kg à tous 510 kg. La valeur de 84 kg est celle d’un passager adulte ; elle conduit à 504 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "The rule sets 85 kg per flight crew member and 75 kg per cabin crew member: 2 × 85 + 4 × 75 = 470 kg. Applying 75 kg to all gives 450 kg, and 85 kg to all 510 kg. The value of 84 kg is that of an adult passenger; it leads to 504 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC2 CAT.POL.MAB.100(d)",
+      "check": {
+        "expr": "2*85+4*75",
+        "value": 470,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "concept_title": "Les masses forfaitaires",
+      "level": 2,
+      "question": "Un avion de 9 sièges passagers emporte 5 hommes et 3 femmes. Leurs bagages à main, pesés à part, font 70 kg et les bagages enregistrés 110 kg. L’exploitant applique la réduction permise de 6 kg par passager. Avec l’extrait du tableau, la charge marchande est de :\n\n| Sièges | Homme | Femme |\n|---|---|---|\n| 6 à 9 | 96 kg | 78 kg |\n| 10 à 19 | 92 kg | 74 kg |",
+      "question_en": "An aeroplane with 9 passenger seats carries 5 men and 3 women. Their hand baggage, weighed separately, comes to 70 kg and the checked baggage to 110 kg. The operator applies the permitted reduction of 6 kg per passenger. Using the extract from the table, the traffic load is:\n\n| Seats | Male | Female |\n|---|---|---|\n| 6 to 9 | 96 kg | 78 kg |\n| 10 to 19 | 92 kg | 74 kg |",
+      "options": [
+        "776 kg",
+        "894 kg",
+        "814 kg",
+        "846 kg"
+      ],
+      "options_en": [
+        "776 kg",
+        "894 kg",
+        "814 kg",
+        "846 kg"
+      ],
+      "correct_answer": "846 kg",
+      "explanation": "Avec 9 sièges, on prend 96 et 78 kg, moins 6 kg, puisque les bagages à main sont comptés à part : 5 × 90 + 3 × 72 = 666 kg. On ajoute 70 + 110 kg : 846 kg. Sans la réduction, ils seraient comptés deux fois (894 kg). La ligne 10 à 19 sièges donne 814 kg ; oublier les 70 kg donne 776 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "With 9 seats, use 96 and 78 kg, less 6 kg, since hand baggage is accounted for separately: 5 × 90 + 3 × 72 = 666 kg. Add 70 + 110 kg: 846 kg. Without the reduction it would be counted twice (894 kg). The 10 to 19 seat row gives 814 kg; forgetting the 70 kg gives 776 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.03.02",
+        "031.02.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.02, 031.02.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.POL.MAB.100(e), tableau 2",
+      "check": {
+        "expr": "5*(96-6)+3*(78-6)+70+110",
+        "value": 846,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "concept_title": "Les masses forfaitaires",
+      "level": 3,
+      "question": "Un avion de 180 sièges effectue un charter de vacances entre deux pays de la région européenne. À bord : 140 adultes, 20 enfants, 3 bébés sur les genoux et 130 bagages enregistrés. Avec les masses forfaitaires européennes « tout adulte », la charge marchande est de :",
+      "question_en": "An aeroplane with 180 seats operates a holiday charter between two countries of the European region. On board: 140 adults, 20 children, 3 infants on laps and 130 checked bags. With the European “all adult” standard masses, the traffic load is:",
+      "options": [
+        "14 150 kg",
+        "13 030 kg",
+        "13 135 kg",
+        "12 770 kg"
+      ],
+      "options_en": [
+        "14,150 kg",
+        "13,030 kg",
+        "13,135 kg",
+        "12,770 kg"
+      ],
+      "correct_answer": "13 030 kg",
+      "explanation": "Charter de vacances : 76 kg par adulte ; enfant 35 kg ; bagage 13 kg dans la région européenne. 140 × 76 + 20 × 35 + 130 × 13 = 10 640 + 700 + 1 690 = 13 030 kg. Les bébés sur les genoux sont compris dans la masse de l’adulte : les compter à 35 kg donne 13 135 kg. Des bagages à 11 kg (vol intérieur) donnent 12 770 kg, des adultes à 84 kg 14 150 kg.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Holiday charter: 76 kg per adult; child 35 kg; bag 13 kg within the European region. 140 × 76 + 20 × 35 + 130 × 13 = 10,640 + 700 + 1,690 = 13,030 kg. Infants on laps are included in the mass of the adult: counting them at 35 kg gives 13,135 kg. Bags at 11 kg (domestic flight) give 12,770 kg, adults at 84 kg 14,150 kg.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.03.02",
+        "031.02.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.02, 031.02.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.POL.MAB.100(e), tableaux 1 et 3",
+      "check": {
+        "expr": "140*76+20*35+130*13",
+        "value": 13030,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_031_103_C04",
+      "concept_title": "Les masses forfaitaires",
+      "level": 1,
+      "question": "Avant un vol sur un avion de 8 sièges passagers, un passager déclare peser 72 kg. Si l’exploitant part de cette déclaration, quelle masse minimale doit-il retenir, vêtements et bagage à main compris ?",
+      "question_en": "Before a flight on an aeroplane with 8 passenger seats, a passenger states a mass of 72 kg. If the operator starts from this statement, what minimum mass must be used, clothing and hand baggage included?",
+      "options": [
+        "76 kg",
+        "78 kg",
+        "82 kg",
+        "72 kg"
+      ],
+      "options_en": [
+        "76 kg",
+        "78 kg",
+        "82 kg",
+        "72 kg"
+      ],
+      "correct_answer": "82 kg",
+      "explanation": "Sous 10 sièges, on peut partir de la masse déclarée en ajoutant au moins 4 kg de vêtements et 6 kg de bagage à main : 72 + 10 = 82 kg. N’ajouter que le bagage donne 78 kg, que les vêtements 76 kg. Garder 72 kg oublie que le passager s’est pesé sans ses affaires.\n\n![Trois colonnes de hauteurs différentes coupées par une ligne au sommet de la plus basse](/illustrations/pro-031-103.svg)",
+      "explanation_en": "Below 10 seats, one may start from the stated mass and add at least 4 kg for clothing and 6 kg for hand baggage: 72 + 10 = 82 kg. Adding only the baggage gives 78 kg, only the clothing 76 kg. Keeping 72 kg forgets that the passenger was weighed without these items.\n\n![Three columns of different heights cut by a line at the top of the lowest](/illustrations/en/pro-031-103.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:031",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "031.02.03.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 031.02.03.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.POL.MAB.100(e) (a)",
+      "check": {
+        "expr": "72+4+6",
+        "value": 82,
+        "tol": 0.5
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-031-103-f1.svg",
+      "alt": "Annexe : abaque de masse au décollage limitée par la montée",
+      "alt_en": "Appendix: graph of climb-limited take-off mass",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Température extérieure (°C)",
+          "label_en": "Outside air temperature (°C)",
+          "min": -10,
+          "max": 40,
+          "step": 10
+        },
+        "y": {
+          "label": "Masse limitée par la montée (t)",
+          "label_en": "Climb-limited mass (t)",
+          "min": 50,
+          "max": 68,
+          "step": 2
+        },
+        "curves": [
+          {
+            "label": "0 ft",
+            "label_en": "0 ft",
+            "pts": [
+              [
+                -10,
+                66
+              ],
+              [
+                0,
+                66
+              ],
+              [
+                10,
+                66
+              ],
+              [
+                20,
+                66
+              ],
+              [
+                22,
+                66
+              ],
+              [
+                25,
+                65.25
+              ],
+              [
+                30,
+                64.0
+              ],
+              [
+                35,
+                62.75
+              ],
+              [
+                40,
+                61.5
+              ]
+            ]
+          },
+          {
+            "label": "2 000 ft",
+            "label_en": "2,000 ft",
+            "pts": [
+              [
+                -10,
+                63.5
+              ],
+              [
+                0,
+                63.5
+              ],
+              [
+                10,
+                63.5
+              ],
+              [
+                20,
+                63.5
+              ],
+              [
+                25,
+                62.25
+              ],
+              [
+                30,
+                61.0
+              ],
+              [
+                35,
+                59.75
+              ],
+              [
+                40,
+                58.5
+              ]
+            ]
+          },
+          {
+            "label": "4 000 ft",
+            "label_en": "4,000 ft",
+            "pts": [
+              [
+                -10,
+                61
+              ],
+              [
+                0,
+                61
+              ],
+              [
+                10,
+                61
+              ],
+              [
+                18,
+                61
+              ],
+              [
+                20,
+                60.5
+              ],
+              [
+                25,
+                59.25
+              ],
+              [
+                30,
+                58.0
+              ],
+              [
+                35,
+                56.75
+              ],
+              [
+                40,
+                55.5
+              ]
+            ]
+          },
+          {
+            "label": "6 000 ft",
+            "label_en": "6,000 ft",
+            "pts": [
+              [
+                -10,
+                58.5
+              ],
+              [
+                0,
+                58.5
+              ],
+              [
+                10,
+                58.5
+              ],
+              [
+                16,
+                58.5
+              ],
+              [
+                20,
+                57.5
+              ],
+              [
+                25,
+                56.25
+              ],
+              [
+                30,
+                55.0
+              ],
+              [
+                35,
+                53.75
+              ],
+              [
+                40,
+                52.5
+              ]
+            ]
+          }
+        ],
+        "note": "Courbes : altitude-pression",
+        "note_en": "Curves: pressure altitude"
+      }
+    }
+  ]
+}

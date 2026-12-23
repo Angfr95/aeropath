@@ -18,8 +18,7 @@ def mass_bank(s,t,en):
         y=326+i*43
         for x,value in zip(xs,row):s.text(x,y,value,22,WHITE)
     s.line(65,519,1130,519,'#304961',1)
-    s.text(65,556,t('Virage coordonné et stabilisé · Données fictives',
-                    'Steady coordinated turn · Fictional data'),23,MUTED)
+    s.text(65,556,t('Virage coordonné et stabilisé','Steady coordinated turn'),23,MUTED)
     s.text(65,596,t('Facteur de charge = ? · Vs nouvelle = ?',
                     'Load factor = ? · New Vs = ?'),24,AMBER)
 

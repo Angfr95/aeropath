@@ -10,12 +10,12 @@ def obstacles(s,t,en):
     s.circle(cx,cy,5,WHITE,WHITE)
     s.text(cx-25,cy+28,'E',23,WHITE)
     s.line(cx,cy,cx,cy-8*scale,MUTED,1,True)
-    s.text(cx+12,cy-100,'8 km',23,CYAN)
-    points=[('A',0,-3),('B',7.4,0),('C',9.2/math.sqrt(2),9.2/math.sqrt(2))]
-    for name,dx,dy in points:
+    s.text(cx-72,cy-100,'8 km',23,CYAN)
+    points=[('A',0,-3,12),('B',7.4,0,-30),('C',9.2/math.sqrt(2),9.2/math.sqrt(2),12)]
+    for name,dx,dy,shift in points:
         x,y=cx+scale*dx,cy+scale*dy
         s.circle(x,y,6,AMBER,AMBER)
-        s.text(x+12,y-12,name,24,AMBER)
+        s.text(x+shift,y-12,name,24,AMBER)
     s.text(70,588,t('E : position estimée · Vue horizontale',
                     'E: estimated position · Horizontal view'),21,MUTED)
     for x,value in zip([650,765,925],[t('Point','Point'),t('Depuis E','From E'),'AMSL']):
@@ -29,8 +29,8 @@ def obstacles(s,t,en):
 
 
 def route(s,t,en):
-    s.text(65,211,t('Dossier fictif · Avion entre T et R · Espace contrôlé',
-                    'Fictional dossier · Aircraft between T and R · Controlled airspace'),22,CYAN)
+    s.text(65,211,t('Avion entre T et R · Espace contrôlé',
+                    'Aircraft between T and R · Controlled airspace'),22,CYAN)
     xs=[65,335,760]
     for x,value in zip(xs,[t('Phase','Phase'),t('Document / information','Document / information'),t('Donnée fournie','Supplied input')]):
         s.text(x,268,value,22,AMBER)
@@ -49,5 +49,5 @@ def route(s,t,en):
 
 
 if __name__=='__main__':
-    render('IR','IR_010_001_OBSTACLES',('IFR : dossier d’obstacles','IFR: obstacle dossier'),obstacles)
+    render('IR','IR_010_001_OBSTACLES',('IFR : obstacles autour de la position','IFR: obstacles around the position'),obstacles)
     render('IR','IR_010_001_ROUTE',('IFR : route, approche et clairance','IFR: route, approach and clearance'),route)

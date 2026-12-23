@@ -3,36 +3,32 @@
     "module_id": "LAPL_AIRLAW_004",
     "program": "LAPL",
     "subject": "Air Law",
-    "chapter_title": "Espaces aériens et conditions d’accès",
-    "chapter_title_en": "Airspace and access requirements",
-    "learning_objective_en": "Determine which airspace and restrictions a trajectory meets in three dimensions and time, then justify access or an alternative using the available information.",
+    "chapter_title": "Espaces aériens : volumes, limites et accès",
+    "chapter_title_en": "Airspace: volumes, limits and access",
+    "learning_objective": "Reconnaître la classe et le statut d’un espace, lire ses limites et son activité, et savoir ce qu’il faut avant d’y entrer.",
+    "learning_objective_en": "Recognise the class and status of an airspace, read its limits and activity, and know what is needed before entering it.",
     "difficulty": "beginner",
     "prerequisites": [],
     "tags": [
       "LAPL",
       "air_law"
     ],
-    "learning_objective": "Déterminer les espaces et restrictions rencontrés par une trajectoire en trois dimensions et dans le temps, puis justifier l’accès ou une solution de rechange avec les informations disponibles.",
-    "estimated_duration_minutes": 40,
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "EASA SERA — XML août 2025 : définitions, SERA.3145/.6001/.6005/.8015 et AMC1 SERA.6001",
-        "url": "https://www.easa.europa.eu/en/downloads/136676/en"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
-        "title": "923/2012 — article 2(30), (39), (78), (84), (111), (116), définitions (SERA août 2025, version 2024/1111)",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812"
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
       },
       {
-        "title": "AMC1 SERA.6001 GENERAL — moyen acceptable de conformité, ED Decision 2013/013/R (SERA août 2025)",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817"
-      },
-      {
-        "title": "SERA.8015(b)(4) — version 2024/1111 (SERA août 2025)",
-        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942"
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -41,11 +37,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-airlaw-004.svg",
-      "alt": "Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier."
+      "alt": "Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.",
+      "alt_en": "Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.",
+      "title": "Trois planchers, trois références",
+      "title_en": "Three floors, three references",
+      "subtitle": "AMSL reste plat, ASFC suit le relief, FL suit la pression.",
+      "subtitle_en": "AMSL stays level, ASFC follows the terrain, FL follows the pressure."
     },
     "exam_subject": "airlaw",
     "coverage_status": "partial",
-    "editorial_review": "2026-10-02: SERA provisions checked; bilingual pedagogical revision; instructor review pending",
+    "teaching_order": 14,
     "derived_from": "PPL_AIRLAW_004",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw"
@@ -53,241 +54,260 @@
   "concepts": [
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "title": "Un volume, pas une ligne",
-      "title_en": "A volume, not a line",
-      "content": "![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)\n\nUn espace aérien se définit par des limites horizontales et verticales ainsi que, parfois, une période d'activité. Sa classe précise les règles d'accès et les services fournis aux différents vols. Les classes A à G ne sont pas toutes utilisées partout. Les espaces à statut particulier, comme une zone interdite ou réglementée, ajoutent des contraintes distinctes de la classe.\n\n**Prérequis de lecture :** AMSL est une altitude rapportée au niveau moyen de la mer ; dans les exercices, AGL désigne par convention pédagogique une hauteur géométrique au-dessus du sol local ; l’article 2(84) définit seulement la hauteur depuis un repère spécifié ; un niveau de vol (FL) utilise la référence de pression 1 013,2 hPa. Un nombre identique avec deux références différentes ne décrit pas nécessairement la même surface. Pour les cas simplifiés avec données géométriques fournies : altitude AMSL = altitude du terrain + hauteur AGL. Cette addition pédagogique ne corrige pas les erreurs réelles de température ou de calage.\n\n**Règles et services à distinguer (SERA.6001) :** en A, seuls les vols IFR sont admis ; en B, tous les vols sont séparés entre eux ; en C, les VFR sont séparés des IFR et reçoivent des informations sur les autres VFR ; en D, les VFR reçoivent des informations sur les autres vols et des conseils d’évitement sur demande, sans séparation systématique VFR/IFR. C et D exigent une clairance et la communication vocale continue. En E, la classe seule n’impose pas de clairance au VFR ; en G, pas de clairance ATC et information de vol sur demande. Une RMZ ou TMZ publiée peut ajouter respectivement des exigences radio ou transpondeur (SERA.6005). Le tableau de classe ne remplace donc pas l’examen des autres couches.",
-      "content_en": "![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)\n\nAirspace is defined by horizontal and vertical boundaries and sometimes a period of activity. Its class specifies access rules and the services provided to different flights. Classes A to G are not all used everywhere. Special-use areas, such as prohibited or restricted areas, impose constraints separate from airspace classification.\n\n**Reading prerequisites:** AMSL is altitude relative to mean sea level; in these exercises, AGL denotes geometric height above local ground by a training convention; Article 2(84) defines height only from a specified datum; a flight level (FL) uses the 1 013.2 hPa pressure reference. Equal numbers with different references need not describe the same surface. In simplified cases with supplied geometric data: AMSL altitude = terrain elevation + AGL height. This training addition does not correct real temperature or altimeter-setting errors.\n\n**Separate rules from services (SERA.6001):** A admits IFR only; B separates all flights from each other; in C, VFR is separated from IFR and receives information on other VFR; in D, VFR receives information on other flights and avoidance advice on request, without systematic VFR/IFR separation. C and D require clearance and continuous voice communications. Class E alone does not require VFR clearance; G requires no ATC clearance and provides flight information on request. A published RMZ or TMZ may add radio or transponder requirements respectively (SERA.6005). A class table therefore does not replace checking other layers.",
+      "title": "Classe et statut : deux questions distinctes",
+      "title_en": "Class and status: two separate questions",
+      "content": "![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)\n\nAvant d’entrer dans un volume de la carte, le pilote VFR pose deux questions : quelle est sa **classe**, et a-t-il un **statut** particulier ? La classe fixe les services rendus et la nécessité d’une clairance. Le statut ajoute ses propres conditions. Les deux réponses sont indépendantes.\n\n### L’espace contrôlé\n\nUn **espace aérien contrôlé** est un espace de classe A, B, C, D ou E. La France utilise les classes A, C, D, E et G. La classe E est donc contrôlée, même si un vol VFR y entre sans clairance ni radio.\n\n- La **zone de contrôle** (CTR) part de la surface et monte jusqu’à une limite publiée. On ne peut pas passer dessous.\n- La **région de contrôle** commence au-dessus de la surface. Elle porte plusieurs noms : **CTA**, **TMA** autour des aérodromes importants, **AWY** (voie aérienne) quand elle a la forme d’un couloir, **LTA** pour la région inférieure de contrôle.\n\n### L’empilement français\n\nLa **région d’information de vol** (FIR) est un vaste espace où l’information de vol et l’alerte sont assurées. La métropole en compte cinq : Bordeaux, Brest, Marseille, Paris et Reims. Elles vont de la surface au FL 195. Elles sont de classe G, sauf là où existe une région ou une zone de contrôle.\n\nLa **LTA** commence au plus élevé des deux niveaux FL 115 ou 3 000 ft ASFC et finit au FL 195. Elle est de classe D, sauf dans des volumes publiés au-dessus des Alpes, des Pyrénées et du Verdon, qui sont de classe E. Au-dessus commence la région d’information de vol de l’espace supérieur (**UIR**) : du FL 195 au FL 660, elle forme la région supérieure de contrôle (**UTA**), de classe C.\n\nUn **secteur d’information de vol** (SIV) est la portion d’espace où un organisme désigné rend l’information de vol sur une fréquence donnée. Il ne change pas la classe et n’impose au VFR ni radio ni clairance.\n\n### Les statuts\n\n- **Zone interdite (P)** : le vol y est interdit, sauf autorisation de l’État.\n- **Zone réglementée (R)** : le vol y est soumis à des conditions publiées.\n- **Zone dangereuse (D)** : des activités dangereuses peuvent s’y dérouler. Y entrer n’est pas interdit en général, mais l’AIP le déconseille pour certaines.\n- **TRA** : espace réservé temporairement, que d’autres aéronefs peuvent traverser avec une clairance. **TSA** : espace réservé à l’usage exclusif de ses utilisateurs.\n\nLes zones P et R n’existent qu’au-dessus du territoire et des eaux territoriales, soit jusqu’à 12 NM des côtes. En haute mer, c’est une zone D qui signale le danger.\n\n**Le piège du D.** « Zone D » et « classe D » n’ont aucun rapport. Une zone P, R ou D n’a pas de lettre de classe à elle : établie en classe G, elle reste en classe G, et ses conditions s’ajoutent. Exception : l’AIP précise parfois qu’une zone R **se substitue** à la partie d’espace contrôlé qu’elle recoupe.\n\n**Exemple.** Un avion vole à 2 800 ft AMSL. Dessous, une CTR de classe D finit à 1 500 ft. Dessus, une TMA de classe D commence à 3 500 ft. Autour, une zone D active va du sol à 4 000 ft. L’avion est entre la CTR et la TMA, en classe G : aucune clairance. Il est dans la zone D : aucune interdiction, mais un danger à éviter.\n\n**À retenir**\n\n- Classes A à E : espace contrôlé. Classe G : espace non contrôlé.\n- La CTR part de la surface ; TMA, CTA, AWY et LTA commencent plus haut.\n- P interdit, R pose des conditions, D avertit. Le statut s’ajoute à la classe.\n\n![Coupe type au-dessus d’une plaine française : CTR et TMA de classe D, voie aérienne de classe E, reste de la FIR en classe G, LTA de classe D du FL 115 au FL 195, espace supérieur de classe C.](/illustrations/ppl-airlaw-004-c1.svg)",
+      "content_en": "![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)\n\nBefore entering a volume on the chart, the VFR pilot asks two questions: what is its **class**, and does it have a special **status**? The class sets the services provided and whether a clearance is needed. The status adds its own conditions. The two answers are independent.\n\n### Controlled airspace\n\n**Controlled airspace** is airspace of Class A, B, C, D or E. France uses Classes A, C, D, E and G. Class E is therefore controlled, even though a VFR flight enters it with neither clearance nor radio.\n\n- The **control zone** (CTR) starts at the surface and rises to a published limit. Nobody can pass beneath it.\n- The **control area** starts above the surface. It has several names: **CTA**, **TMA** around major aerodromes, **AWY** (airway) when it is shaped like a corridor, **LTA** for the lower control area.\n\n### The French stack\n\nThe **flight information region** (FIR) is a vast airspace where flight information and alerting are provided. Metropolitan France has five: Bordeaux, Brest, Marseille, Paris and Reims. They extend from the surface to FL 195. They are Class G, except where a control area or a control zone exists.\n\nThe **LTA** starts at the higher of the two levels FL 115 or 3,000 ft ASFC and ends at FL 195. It is Class D, except in published volumes above the Alps, the Pyrenees and the Verdon, which are Class E. Above it starts the upper flight information region (**UIR**): from FL 195 to FL 660, it forms the upper control area (**UTA**), Class C.\n\nA **flight information sector** (SIV) is the portion of airspace where a designated unit provides flight information on a given frequency. It does not change the class and requires neither radio nor clearance from VFR flights.\n\n### Statuses\n\n- **Prohibited area (P)**: flight is prohibited there, except with permission from the State.\n- **Restricted area (R)**: flight there is subject to published conditions.\n- **Danger area (D)**: dangerous activities may take place there. Entering is not generally prohibited, but the AIP advises against it for some of them.\n- **TRA**: airspace reserved temporarily, which other aircraft may cross with a clearance. **TSA**: airspace reserved for the exclusive use of its users.\n\nP and R areas exist only above the territory and territorial waters, that is, up to 12 NM from the coast. Over the high seas, a D area is what signals the danger.\n\n**The D trap.** “D area” and “Class D” are unrelated. A P, R or D area has no class letter of its own: established in Class G, it remains in Class G, and its conditions are added. Exception: the AIP sometimes states that an R area **replaces** the part of controlled airspace that it overlaps.\n\n**Example.** An aeroplane flies at 2,800 ft AMSL. Below, a Class D CTR ends at 1,500 ft. Above, a Class D TMA starts at 3,500 ft. Around it, an active D area extends from the ground to 4,000 ft. The aeroplane is between the CTR and the TMA, in Class G: no clearance. It is inside the D area: no prohibition, but a danger to avoid.\n\n**Key points**\n\n- Classes A to E: controlled airspace. Class G: uncontrolled airspace.\n- The CTR starts at the surface; TMA, CTA, AWY and LTA start higher.\n- P prohibits, R sets conditions, D warns. The status is added to the class.\n\n![Typical section above a French plain: Class D CTR and TMA, Class E airway, rest of the FIR in Class G, Class D LTA from FL 115 to FL 195, Class C upper airspace.](/illustrations/en/ppl-airlaw-004-c1.svg)",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "learning_objective": "Identifier volume, référence verticale et couches superposées."
+      "syllabus_items": [
+        "LAW.14"
+      ],
+      "learning_objective": "Classe et statut : deux questions distinctes",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "title": "Préparer une traversée",
-      "title_en": "Preparing a crossing",
-      "content": "Sur la carte et dans l'AIP, identifier classe, plancher, plafond, fréquence et conditions d'accès. Vérifier les NOTAM et l'activité lorsque nécessaire. En classe D, une entrée en VFR nécessite une clairance ; établir le contact radio ne suffit pas à l'obtenir. Un espace non contrôlé ne signifie pas absence de règles ni absence de trafic.\n\n**Croiser quatre informations :** (1) emplacement latéral, (2) niveau avec sa référence, (3) activité à l’heure de passage, (4) conditions d’accès. Les trois premières établissent si la trajectoire rencontre le volume ; la quatrième indique quoi obtenir ou respecter. Une clairance dans un espace contrôlé n’est pas une autorisation générique de traverser toutes les zones réglementées (SERA.3145). Lire les conditions publiées propres à chaque zone.\n\nEn RMZ, le VFR concerné doit effectuer l’appel initial prescrit avant l’entrée et maintenir la veille vocale continue, en établissant la communication bilatérale selon les besoins, sauf dispositions alternatives publiées (SERA.6005). Une RMZ en classe E ne transforme pas cette classe en D. Hors RMZ aussi, vérifier toute exigence particulière publiée.\n\n**Anticiper :** temps jusqu’à la limite en minutes = distance en NM ÷ vitesse sol en kt × 60. Ajouter le temps à l’heure de passage au point de référence pour vérifier l’activité. Utiliser la vitesse sol, non la vitesse indiquée. Une estimation de temps n’est pas une clairance : garder une route de rechange praticable. SERA.8015 impose d’obtenir la clairance avant la portion contrôlée ; une clairance insatisfaisante doit être signalée pour obtenir si possible une modification (SERA.8015(b)(4), version 2024/1111 applicable depuis le 1er mai 2025).",
-      "content_en": "Use the chart and AIP to identify the class, lower and upper limits, frequency and entry conditions. Check NOTAMs and activity when required. VFR entry into Class D requires a clearance; establishing radio contact does not provide one. Uncontrolled airspace does not mean an absence of rules or traffic.\n\n**Cross-check four items:** (1) lateral position, (2) level and reference, (3) activity at passage time, (4) access conditions. The first three establish whether the trajectory intersects the volume; the fourth identifies what must be obtained or complied with. A controlled-airspace clearance is not generic permission to enter every restricted area (SERA.3145). Read each area’s published conditions.\n\nIn an RMZ, the VFR flight concerned must make the prescribed initial call before entry and maintain continuous voice watch, establishing two-way communication as necessary, unless published alternative provisions apply (SERA.6005). An RMZ in E does not turn it into D. Check other published requirements outside RMZs too.\n\n**Anticipate:** minutes to boundary = distance in NM ÷ ground speed in kt × 60. Add this to passage time at the reference point to check activity. Use ground speed, not indicated airspeed. A time estimate is not a clearance: retain a practicable alternative route. SERA.8015 requires clearance before the controlled portion; an unsatisfactory clearance must be reported to obtain an amendment if practicable (SERA.8015(b)(4), version 2024/1111 applicable from 1 May 2025).",
+      "title": "Limites, activité et conditions d’entrée",
+      "title_en": "Limits, activity and entry conditions",
+      "content": "Un espace ne concerne un vol que si la trajectoire le coupe, à la bonne altitude et à l’heure de son activité. Le pilote lit donc ses limites, puis son activité, puis ce qu’il exige.\n\n### Lire une limite\n\n| Mention | Mesurée depuis | Comparée à |\n| --- | --- | --- |\n| SFC | la surface | le sol ou l’eau |\n| ft AMSL | le niveau moyen de la mer | l’altitude au QNH |\n| ft ASFC | la surface survolée | l’altitude au QNH moins celle du relief |\n| FL | la surface de pression 1 013,25 hPa | l’altimètre calé à 1 013,25 hPa |\n\nSi deux valeurs sont publiées pour la même limite, la **plus élevée** compte. **Exemple.** La LTA commence au FL 115 ou à 3 000 ft ASFC. Au-dessus d’un plateau à 2 000 ft, 3 000 ft ASFC donnent 5 000 ft, moins que les 11 500 ft du FL 115 en pression standard : le FL 115 l’emporte. En haute montagne, ce peut être l’inverse.\n\n### Savoir si l’espace est actif\n\n- **H24** : actif en permanence.\n- **HX** : pas d’heures précises. L’état réel se vérifie avant d’entrer, par l’ATIS ou sur la fréquence.\n- **Horaires publiés** : l’AIP les donne en UTC pour l’hiver ; en été, on retranche une heure.\n- **Par NOTAM** : l’espace est inactif tant qu’aucun NOTAM ne l’active.\n\nUne CTR ou une TMA **inactive** ne compte plus : la classe est alors celle de l’espace qui l’entoure, en général **G**. Aucune clairance n’y est exigée, aucun contrôle n’y est rendu.\n\nUne CTR peut rester active, sans NOTAM, dans l’heure qui suit la fin des horaires programmés : le pilote écoute la fréquence de la tour avant d’entrer. Les zones temporaires sont créées par un **supplément à l’AIP** ou un NOTAM ; la carte annuelle ne les montre pas.\n\n### Avant d’entrer, en VFR\n\n| Espace | Ce qu’il faut avant la limite |\n| --- | --- |\n| CTR ou TMA de classe D | contact radio et clairance reçue |\n| TMA de classe E | ni l’un ni l’autre, sauf la radio en RMZ et le transpondeur en TMZ |\n| Zone R active | la condition publiée : contournement, contact radio ou autorisation |\n| Zone D active | aucune démarche obligatoire, sauf mention contraire |\n| Zone P | une autorisation, demandée au moins 48 h avant pour les sites nucléaires |\n\nSi la condition d’une zone R est un contact radio et que personne ne répond, elle n’est pas remplie : on contourne la zone.\n\n### Ce que couvre une clairance\n\nUne **clairance** vaut pour la partie du vol qu’elle décrit, jusqu’à sa **limite de clairance**. Celle d’une tour pour sa CTR n’ouvre pas la TMA voisine : il faut celle de l’approche, reçue avant la limite. Ni un contact radio ni un code transpondeur ne la remplacent.\n\nÀ l’altitude exacte où deux espaces superposés se touchent, la classe la **moins restrictive** s’applique : entre E et D, c’est E.\n\n**À retenir**\n\n- Deux valeurs pour une limite : on prend la plus élevée.\n- HX se vérifie, H24 est permanent, « par NOTAM » suppose un NOTAM.\n- CTR ou TMA inactive : classe de l’espace qui l’entoure, en général G.\n- Classe D : clairance reçue avant la limite. Zone R : la condition publiée, et elle seule.",
+      "content_en": "Airspace concerns a flight only if the flight path cuts through it, at the right altitude and while it is active. The pilot therefore reads its limits, then its activity, then what it requires.\n\n### Reading a limit\n\n| Wording | Measured from | Compared with |\n| --- | --- | --- |\n| SFC | the surface | the ground or water |\n| ft AMSL | mean sea level | the altitude on QNH |\n| ft ASFC | the surface overflown | the altitude on QNH minus terrain elevation |\n| FL | the 1,013.25 hPa pressure surface | the altimeter set to 1,013.25 hPa |\n\nIf two values are published for the same limit, the **higher** one counts. **Example.** The LTA starts at FL 115 or 3,000 ft ASFC. Above a plateau at 2,000 ft, 3,000 ft ASFC gives 5,000 ft, less than the 11,500 ft of FL 115 in standard pressure: FL 115 prevails. In high mountains, it may be the other way round.\n\n### Finding out whether the airspace is active\n\n- **H24**: active at all times.\n- **HX**: no specific hours. The actual state is checked before entering, on the ATIS or on the frequency.\n- **Published hours**: the AIP gives them in UTC for winter; in summer, one hour is subtracted.\n- **By NOTAM**: the airspace is inactive as long as no NOTAM activates it.\n\nAn **inactive** CTR or TMA no longer counts: the class is then that of the surrounding airspace, generally **G**. No clearance is required there, and no control is provided.\n\nA CTR may remain active, without a NOTAM, during the hour after the end of the scheduled times: the pilot listens on the tower frequency before entering. Temporary areas are created by an **AIP supplement** or a NOTAM; the annual chart does not show them.\n\n### Before entering, under VFR\n\n| Airspace | What is needed before the boundary |\n| --- | --- |\n| Class D CTR or TMA | radio contact and a clearance received |\n| Class E TMA | neither, except radio in an RMZ and a transponder in a TMZ |\n| Active R area | the published condition: avoidance, radio contact or permission |\n| Active D area | no mandatory step, unless otherwise stated |\n| P area | a permission, requested at least 48 h in advance for nuclear sites |\n\nIf the condition of an R area is radio contact and nobody answers, it is not met: the pilot goes round the area.\n\n### What a clearance covers\n\nA **clearance** is valid for the part of the flight it describes, up to its **clearance limit**. The one given by a tower for its CTR does not open the neighbouring TMA: the approach unit’s clearance is needed, received before the boundary. Neither radio contact nor a transponder code replaces it.\n\nAt the exact altitude where two stacked airspaces meet, the **less restrictive** class applies: between E and D, it is E.\n\n**Key points**\n\n- Two values for one limit: take the higher one.\n- HX must be checked, H24 is permanent, “by NOTAM” requires a NOTAM.\n- Inactive CTR or TMA: class of the surrounding airspace, generally G.\n- Class D: clearance received before the boundary. R area: the published condition, and that one only.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "learning_objective": "Recouper heure de passage et conditions d’accès."
+      "syllabus_items": [
+        "LAW.14"
+      ],
+      "learning_objective": "Limites, activité et conditions d’entrée",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "title": "Exemple de limite verticale",
-      "title_en": "Example of a vertical boundary",
-      "content": "Une zone commence à 2 500 ft d'altitude : voler à cette valeur ne constitue pas une marge de contournement fiable. Les erreurs de calage, de tenue et la référence verticale doivent être prises en compte. Préparer soit une demande de clairance, soit une route de rechange suffisamment éloignée des limites. Une autorisation doit être claire et compatible avec les conditions VFR.\n\n**Exemple guidé :** sous ce plancher publié en AMSL, l’élève ne dispose que d’un croquis dont la référence verticale et l’altitude du terrain manquent. Ce croquis ne permet pas d’établir la position verticale de l’avion. Il retrouve d’abord les références et les données altimétriques nécessaires ; à défaut, il utilise une route latérale dont l’évitement est établi et dont les autres contraintes sont vérifiées. Une donnée manquante reste une donnée manquante, même si le tracé semble passer.\n\nPour deux espaces ATS superposés à un niveau commun, AMC1 SERA.6001 GENERAL propose, comme moyen acceptable de conformité, de suivre les exigences et de recevoir les services de la classe la moins restrictive (ED Decision 2013/013/R ; formulation « should »). Cela ne fournit aucune marge pratique contre une excursion : ne pas confondre ce moyen acceptable de conformité avec une méthode de contournement sur la limite. Dans les exercices, toute marge chiffrée de planification est une hypothèse pédagogique explicite, pas un minimum réglementaire. Vérifier aussi relief, obstacles, météo et carburant avant de retenir une route ; ce chapitre ne fournit pas à lui seul ces données.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "An area begins at an altitude of 2,500 ft: flying exactly at that value does not provide a reliable avoidance margin. Allow for setting errors, height-keeping errors and the vertical reference. Prepare either a clearance request or an alternative route sufficiently clear of the boundaries. Any clearance must be unambiguous and compatible with VFR conditions.\n\n**Worked example:** below this published AMSL floor, the student has only a sketch with no vertical reference or terrain elevation. This sketch cannot establish the aircraft’s vertical position. First establish the references and necessary altimetry data; otherwise use a lateral route whose avoidance is established and whose other constraints have been checked. Missing information remains missing even if the drawing appears to fit.\n\nFor vertically adjoining ATS airspaces at a common level, AMC1 SERA.6001 GENERAL proposes, as an acceptable means of compliance, following the less restrictive class’s requirements and receiving its services (ED Decision 2013/013/R; wording “should”). This offers no practical margin against an excursion: do not confuse this acceptable means of compliance with boundary-following as an avoidance method. Any numerical planning margin in these exercises is an explicit training assumption, not a regulatory minimum. Check terrain, obstacles, weather and fuel before selecting a route; this chapter alone does not supply those data.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Comparer la trajectoire et l’espace",
+      "title_en": "Comparing the flight path with the airspace",
+      "content": "Beaucoup d’infractions viennent d’une comparaison entre deux valeurs qui n’ont pas la même référence. La méthode tient en une phrase : ramener la limite **et** l’avion à une altitude au QNH, puis comparer.\n\n### Ramener la limite à une altitude\n\n- Limite **AMSL** : c’est déjà une altitude. Elle se lit avec l’altimètre au QNH, pas à 1 013 hPa.\n- Limite **ASFC** : ajouter l’altitude du relief. 1 500 ft ASFC donnent 1 900 ft au-dessus d’une plaine à 400 ft, et 3 300 ft au-dessus d’un plateau à 1 800 ft.\n- Limite en **FL** : altitude = FL × 100 + (QNH − 1 013) × 28 ft.\n\n**Exemple.** Un plancher est au FL 055, le QNH vaut 1 003 hPa. Altitude du plancher : 5 500 − 10 × 28 = 5 220 ft. À 5 300 ft au QNH, l’avion est déjà 80 ft dans l’espace, alors que 5 300 est inférieur à 5 500. Par basse pression, un plancher en FL se rapproche du sol ; par haute pression, il s’en éloigne.\n\n### Ramener l’avion à une altitude\n\nAu **QFE**, l’altimètre indique la hauteur au-dessus de l’aérodrome : il faut ajouter l’altitude de celui-ci. **Exemple.** Le terrain est à 500 ft et l’altimètre au QFE indique 1 600 ft : l’avion est à 2 100 ft. Sous un plancher à 2 000 ft AMSL, il est entré dans l’espace.\n\n### Savoir où et quand\n\nLe volume qui compte est celui que l’avion coupe **à son altitude**. Dans un escalier de TMA, la première limite dessinée sur la carte est souvent celle d’un étage plus haut. Une fois la bonne limite trouvée :\n\n- temps (min) = distance (NM) ÷ vitesse sol (kt) × 60 ;\n- distance (NM) = vitesse sol (kt) × temps (min) ÷ 60.\n\n**Exemple.** Une TMA commence 15 NM devant, la vitesse sol est de 90 kt : 15 ÷ 90 × 60 = 10 min. Un pilote à la verticale d’un repère à 9 h 20 atteint la limite à 9 h 30 ; pour appeler 5 min avant, il appelle à 9 h 25.\n\n### Garder une marge verticale\n\nAu ras d’un plancher, une turbulence ou un calage ancien suffit pour entrer dans l’espace. Une marge de 200 à 300 ft se retranche du plancher **avant** de calculer la descente.\n\n**Exemple.** À 2 900 ft AMSL, il faut passer sous un plancher à 2 500 ft avec 200 ft de marge. Altitude visée : 2 300 ft, soit 600 ft à perdre. À 500 ft/min, il faut 1,2 min ; à 100 kt, l’avion parcourt 2 NM. La descente commence donc au plus tard 2 NM avant la limite.\n\n**À retenir**\n\n- QNH bas : les planchers en FL descendent. QNH haut : ils montent.\n- ASFC suit le relief, AMSL reste à la même altitude, QFE donne une hauteur.\n- La bonne limite est celle du volume coupé à l’altitude de vol ; la marge se compte avant la descente.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Many infringements come from comparing two values that do not share the same reference. The method fits in one sentence: convert the limit **and** the aeroplane to an altitude on QNH, then compare.\n\n### Converting the limit to an altitude\n\n- **AMSL** limit: it is already an altitude. It is read with the altimeter on QNH, not on 1,013 hPa.\n- **ASFC** limit: add the terrain elevation. 1,500 ft ASFC gives 1,900 ft above a plain at 400 ft, and 3,300 ft above a plateau at 1,800 ft.\n- **FL** limit: altitude = FL × 100 + (QNH − 1,013) × 28 ft.\n\n**Example.** A floor is at FL 055 and the QNH is 1,003 hPa. Altitude of the floor: 5,500 − 10 × 28 = 5,220 ft. At 5,300 ft on QNH, the aeroplane is already 80 ft inside the airspace, although 5,300 is less than 5,500. In low pressure, a floor given as an FL comes closer to the ground; in high pressure, it moves away.\n\n### Converting the aeroplane to an altitude\n\nOn **QFE**, the altimeter shows the height above the aerodrome: the aerodrome elevation must be added. **Example.** The aerodrome is at 500 ft and the altimeter on QFE shows 1,600 ft: the aeroplane is at 2,100 ft. Under a floor at 2,000 ft AMSL, it has entered the airspace.\n\n### Knowing where and when\n\nThe volume that matters is the one the aeroplane cuts **at its altitude**. In a TMA staircase, the first boundary drawn on the chart often belongs to a higher step. Once the right boundary is found:\n\n- time (min) = distance (NM) ÷ ground speed (kt) × 60;\n- distance (NM) = ground speed (kt) × time (min) ÷ 60.\n\n**Example.** A TMA starts 15 NM ahead and the ground speed is 90 kt: 15 ÷ 90 × 60 = 10 min. A pilot overhead a landmark at 9:20 reaches the boundary at 9:30; to call 5 min before, the call is made at 9:25.\n\n### Keeping a vertical margin\n\nRight under a floor, turbulence or an old setting is enough to enter the airspace. A margin of 200 to 300 ft is subtracted from the floor **before** calculating the descent.\n\n**Example.** At 2,900 ft AMSL, the aeroplane must pass under a floor at 2,500 ft with a margin of 200 ft. Target altitude: 2,300 ft, so 600 ft to lose. At 500 ft/min, that takes 1.2 min; at 100 kt, the aeroplane covers 2 NM. The descent therefore starts no later than 2 NM before the boundary.\n\n**Key points**\n\n- Low QNH: floors given as FL come down. High QNH: they go up.\n- ASFC follows the terrain, AMSL stays at the same altitude, QFE gives a height.\n- The right boundary is that of the volume cut at the flight altitude; the margin is counted before the descent.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "beginner",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "learning_objective": "Justifier une marge et les limites d’une solution de rechange."
+      "syllabus_items": [
+        "LAW.14"
+      ],
+      "learning_objective": "Comparer la trajectoire et l’espace",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
+      "concept_title": "Classe et statut : deux questions distinctes",
       "level": 2,
-      "question": "Avant une classe D, le contrôleur répond « attendez », donne le QNH et un code transpondeur. Quelle action est justifiée ?",
-      "question_en": "Before Class D, the controller says “standby” and gives QNH and a transponder code. What action is justified?",
+      "question": "Sur la coupe en annexe, toute classe d’espace autre que G est inscrite. Quel point se trouve en espace aérien contrôlé ?\n\n![Annexe : coupe verticale fictive avec une TMA, deux zones et quatre points P, Q, S et T.](/illustrations/quiz-ppl-airlaw-004-f1.svg)",
+      "question_en": "On the section in the appendix, every airspace class other than G is written. Which point is in controlled airspace?\n\n![Appendix: fictitious vertical section with a TMA, two areas and four points P, Q, S and T.](/illustrations/en/quiz-ppl-airlaw-004-f1.svg)",
       "options": [
-        "Entrer dès que le code est affiché",
-        "Entrer après collationnement du QNH",
-        "Rester hors de D en suivant une solution sûre prévue",
-        "Poursuivre dedans tant qu’aucun refus n’est reçu"
+        "le point P",
+        "le point S",
+        "le point Q",
+        "le point T"
       ],
-      "correct_answer": "Rester hors de D en suivant une solution sûre prévue",
-      "explanation": "Aucune clairance d’entrée n’est donnée. Code, QNH et absence de refus ne remplacent pas l’autorisation requise. Il faut rester hors du volume sans improviser une manœuvre dangereuse et demander la suite de la clairance.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "No entry clearance has been given. Code, QNH and absence of refusal do not replace the required authorisation. Stay outside without improvising an unsafe manoeuvre and request further clearance.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "point P",
+        "point S",
+        "point Q",
+        "point T"
+      ],
+      "correct_answer": "le point Q",
+      "explanation": "Le point Q est dans une TMA de classe E, et l’espace contrôlé regroupe les classes A, B, C, D et E. Le point P est sous le plancher de cette TMA, donc en classe G. Les points S et T sont dans une zone réglementée et dans une zone dangereuse : ce sont des statuts, pas des classes, et le D de « D 874 » n’est pas la classe D.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "Point Q is in a Class E TMA, and controlled airspace covers Classes A, B, C, D and E. Point P is below the floor of that TMA, so in Class G. Points S and T are in a restricted area and in a danger area: these are statuses, not classes, and the D in “D 874” is not Class D.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "Enter as soon as the code is set",
-        "Enter after reading back QNH",
-        "Remain outside D using a safe planned alternative",
-        "Continue inside unless a refusal is received"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA, article 2, définitions 56 et 58 ; GM1 article 2 (58)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
+      "concept_title": "Limites, activité et conditions d’entrée",
       "level": 1,
-      "question": "VFR en G, hors RMZ/TMZ et restriction particulière : quelle description correspond à cette classe ?",
-      "question_en": "VFR in G, outside RMZ/TMZ and special restrictions: which description matches this class?",
+      "question": "La fiche d’une CTR de classe D porte la mention HX dans la colonne des horaires. Qu’en conclut un pilote VFR qui prévoit de la traverser ?",
+      "question_en": "The entry for a Class D CTR shows HX in the hours column. What does a VFR pilot who plans to cross it conclude?",
       "options": [
-        "Clairance ATC ; séparation avec tous les trafics",
-        "Pas de clairance ATC ; information de vol sur demande",
-        "Pas de clairance ; séparation VFR/IFR garantie",
-        "Clairance seulement lorsque le pilote demande des informations"
+        "elle est active sans heures précises : son état se vérifie avant d’entrer",
+        "elle est active de jour : la clairance est nécessaire jusqu’au coucher du soleil",
+        "elle est active lors des vols réguliers : leurs horaires suffisent pour conclure",
+        "elle est active en permanence : la clairance est nécessaire à toute heure"
       ],
-      "correct_answer": "Pas de clairance ATC ; information de vol sur demande",
-      "explanation": "SERA.6001(G) prévoit l’information de vol sur demande sans clairance ATC. Demander des informations ne crée pas de régime de clairance ; G ne fournit pas la séparation citée. Règles de l’air, vigilance et météo restent à respecter.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "SERA.6001(G) provides flight information on request without ATC clearance. Requesting information does not create a clearance regime; G does not provide the stated separation. Rules of the air, vigilance and weather requirements still apply.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "it is active at no specific hours: its state is checked before entering",
+        "it is active by day: the clearance is needed until sunset",
+        "it is active for scheduled flights: their timetable is enough to conclude",
+        "it is active at all times: the clearance is needed at all hours"
+      ],
+      "correct_answer": "elle est active sans heures précises : son état se vérifie avant d’entrer",
+      "explanation": "HX signifie « pas d’heures précises de fonctionnement » : la CTR peut être active à tout moment. L’ATIS ou la fréquence de la tour donnent son état réel. Un service permanent se note H24, un service de jour HJ, un service lié aux vols réguliers HS.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "HX means “no specific working hours”: the CTR may be active at any time. The ATIS or the tower frequency gives its actual state. A continuous service is shown as H24, a daytime service as HJ, a service tied to scheduled flights as HS.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "ATC clearance; separation from all traffic",
-        "No ATC clearance; flight information on request",
-        "No clearance; guaranteed VFR/IFR separation",
-        "Clearance only when the pilot requests information"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "AIP GEN 2.2 ; AIP AD 1.1.5.1 c)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
-      "level": 2,
-      "question": "La carte montre une emprise latérale ; la route la traverse. Quel ensemble permet de déterminer si l’avion rencontre réellement le volume actif ?",
-      "question_en": "A chart shows a lateral footprint crossed by the route. Which set establishes whether the aircraft actually meets the active volume?",
-      "options": [
-        "Niveau et référence, limites verticales, heure et activité",
-        "Vitesse indiquée, autonomie et fréquence de départ",
-        "Classe seule, sans niveau ni heure de passage",
-        "Distance au terrain, immatriculation et QNH seuls"
-      ],
-      "correct_answer": "Niveau et référence, limites verticales, heure et activité",
-      "explanation": "La vue de dessus ne suffit pas : niveau et activité doivent coïncider avec la position. Autonomie et fréquence aident à préparer mais ne situent pas le volume ; classe seule donne des règles ; QNH sans limites verticales ni horaire laisse le problème incomplet.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "Plan view is insufficient: level and activity must coincide with position. Endurance and frequency help planning but do not locate the volume; class alone gives rules; QNH without vertical limits and time leaves the problem incomplete.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
-      "tags": [
-        "LAPL",
-        "air_law",
-        "exam-mcq",
-        "exam-subject:airlaw"
-      ],
-      "options_en": [
-        "Level and reference, vertical limits, time and activity",
-        "Indicated speed, endurance and departure frequency",
-        "Class alone, without level or passage time",
-        "Distance to aerodrome, registration and QNH alone"
-      ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
-      "level": 2,
-      "question": "Une zone R publiée se superpose à G. Le service d’information donne un trafic mais ne se prononce pas sur R. Quelle vérification reste nécessaire ?",
-      "question_en": "A published R area overlays G. Flight information provides traffic information but says nothing about R. What still needs checking?",
-      "options": [
-        "Une clairance D supposée incluse dans l’information trafic",
-        "La seule règle d’accès à G",
-        "Le seul bon fonctionnement du transpondeur",
-        "Activité et conditions d’accès propres à R"
-      ],
-      "correct_answer": "Activité et conditions d’accès propres à R",
-      "explanation": "SERA.3145 rend les conditions publiées de R distinctes de la classe. Une information trafic ne répond pas à cette question ; ni l’accès à G ni un équipement ne démontrent que R est accessible.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "SERA.3145 makes published R conditions distinct from the class. Traffic information does not answer that question; neither access to G nor equipment establishes access to R.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
-      "tags": [
-        "LAPL",
-        "air_law",
-        "exam-mcq",
-        "exam-subject:airlaw"
-      ],
-      "options_en": [
-        "A D clearance assumed within the traffic information",
-        "Only the G entry rule",
-        "Only correct transponder operation",
-        "R’s own activity and entry conditions"
-      ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
+      "concept_title": "Comparer la trajectoire et l’espace",
       "level": 3,
-      "question": "Plancher 3 400 ft AMSL. Pour cet exercice, incertitude vers le haut de 90 ft et marge voulue de 180 ft sous le plancher, toutes autres contraintes vérifiées. Quel niveau cible respecte ces deux hypothèses ?",
-      "question_en": "Floor 3 400 ft AMSL. This exercise assumes 90 ft upward uncertainty and a desired 180 ft margin below the floor; all other constraints are checked. Which target meets both assumptions?",
+      "question": "Un avion en VFR passe à la verticale du point P de la carte en annexe, à 6 200 ft au QNH. Le QNH est de 997 hPa et 1 hPa vaut 28 ft. Où se trouve-t-il par rapport au plancher de la TMA VALBRUNE 3 ?\n\n![Annexe : extrait de carte fictif. TMA VALBRUNE 1, 2 et 3 emboîtées, CTR VALBRUNE, point P à l’ouest, aérodromes LORVAL et VALBRUNE.](/illustrations/quiz-ppl-airlaw-004-f2.svg)",
+      "question_en": "A VFR aeroplane passes overhead point P on the chart in the appendix, at 6,200 ft on QNH. The QNH is 997 hPa and 1 hPa equals 28 ft. Where is it in relation to the floor of the VALBRUNE 3 TMA?\n\n![Appendix: fictitious chart extract. Nested VALBRUNE 1, 2 and 3 TMAs, VALBRUNE CTR, point P to the west, LORVAL and VALBRUNE aerodromes.](/illustrations/en/quiz-ppl-airlaw-004-f2.svg)",
       "options": [
-        "3 220 ft AMSL",
-        "3 310 ft AMSL",
-        "3 100 ft AMSL",
-        "3 400 ft AMSL"
+        "environ 600 ft au-dessus : il est dans la TMA",
+        "environ 150 ft au-dessus : il est dans la TMA",
+        "environ 300 ft au-dessous : il est hors de la TMA",
+        "environ 750 ft au-dessous : il est hors de la TMA"
       ],
-      "correct_answer": "3 100 ft AMSL",
-      "explanation": "À 3 100, borne haute 3 190 : marge 210 ft ≥ 180. À 3 220, marge réelle 90 : incertitude oubliée. À 3 310, borne haute sur le plancher ; à 3 400, elle le dépasse. Ces marges sont des hypothèses de l’exercice, pas des minima réglementaires.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "At 3 100, upper bound is 3 190: margin 210 ft ≥ 180. At 3 220 the remaining margin is 90: uncertainty was ignored. At 3 310 the upper bound reaches the floor; at 3 400 it exceeds it. These margins are exercise assumptions, not regulatory minima.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "about 600 ft above: it is inside the TMA",
+        "about 150 ft above: it is inside the TMA",
+        "about 300 ft below: it is outside the TMA",
+        "about 750 ft below: it is outside the TMA"
+      ],
+      "correct_answer": "environ 150 ft au-dessus : il est dans la TMA",
+      "explanation": "Le plancher est au FL 065, soit 6 500 ft au calage 1 013 hPa. Avec un QNH de 997 hPa, il est à 6 500 − (1 013 − 997) × 28 ≈ 6 050 ft d’altitude : l’avion passe 150 ft plus haut. Comparer 6 200 à 6 500 oublie le QNH et donne 300 ft au-dessous ; ajouter la correction au lieu de la retrancher donne 750 ft au-dessous. Corriger à la fois le plancher et l’avion donne 600 ft au-dessus.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The floor is at FL 065, that is, 6,500 ft on the 1,013 hPa setting. With a QNH of 997 hPa, it is at an altitude of 6,500 − (1,013 − 997) × 28 ≈ 6,050 ft: the aeroplane passes 150 ft higher. Comparing 6,200 with 6,500 ignores the QNH and gives 300 ft below; adding the correction instead of subtracting it gives 750 ft below. Correcting both the floor and the aeroplane gives 600 ft above.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "3 220 ft AMSL",
-        "3 310 ft AMSL",
-        "3 100 ft AMSL",
-        "3 400 ft AMSL"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA, article 2, définition 78 et GM1 article 2 (78)",
+      "check": {
+        "expr": "6200-(6500-(1013-997)*28)",
+        "value": 150,
+        "tol": 10
+      },
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
+      "concept_title": "Classe et statut : deux questions distinctes",
       "level": 2,
-      "question": "Vrai ou faux ? Un espace aérien se définit aussi par ses limites verticales.",
-      "question_en": "True or false? Airspace is also defined by its vertical limits.",
+      "question": "Un avion est stable au FL 125 au-dessus d’une plaine du centre de la France, hors de toute TMA, CTA, voie aérienne et zone à statut particulier. Dans quel espace vole-t-il ?",
+      "question_en": "An aeroplane is level at FL 125 above a plain in central France, outside any TMA, CTA, airway and area with a special status. Which airspace is it flying in?",
+      "options": [
+        "l’UTA, région supérieure de contrôle, en classe C",
+        "la LTA, région inférieure de contrôle, en classe D",
+        "la FIR, région d’information de vol, en classe G",
+        "la LTA, région inférieure de contrôle, en classe E"
+      ],
+      "options_en": [
+        "the UTA, upper control area, in Class C",
+        "the LTA, lower control area, in Class D",
+        "the FIR, flight information region, in Class G",
+        "the LTA, lower control area, in Class E"
+      ],
+      "correct_answer": "la LTA, région inférieure de contrôle, en classe D",
+      "explanation": "En métropole, la LTA s’étend du plus élevé des niveaux FL 115 ou 3 000 ft ASFC jusqu’au FL 195, et elle est de classe D. La classe E n’y existe que dans des volumes publiés au-dessus des Alpes, des Pyrénées et du Verdon. La FIR n’est de classe G que hors des régions et zones de contrôle, et la classe C de l’espace supérieur ne commence qu’au FL 195.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "In metropolitan France, the LTA extends from the higher of the levels FL 115 or 3,000 ft ASFC up to FL 195, and it is Class D. Class E exists there only in published volumes above the Alps, the Pyrenees and the Verdon. The FIR is Class G only outside control areas and zones, and the Class C of the upper airspace starts only at FL 195.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
+      "tags": [
+        "LAPL",
+        "air_law",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP ENR 1.4.2, § 2",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AIRLAW_004_C03",
+      "concept_title": "Comparer la trajectoire et l’espace",
+      "level": 3,
+      "question": "Un avion passe à la verticale du point P de la carte en annexe à 13 h 46 UTC et vole droit vers S, à 2 000 ft AMSL et 120 kt de vitesse sol. La zone R 871, où le sol est partout à la cote inscrite, devient active à 14 h 00 UTC. Où se trouve l’avion à cette heure ?\n\n![Annexe : extrait de carte fictif entre les points P et S. TMA MIREL 1 et 2, CTR MIREL, zones R 871 et D 874, point coté 1100.](/illustrations/quiz-ppl-airlaw-004-f3.svg)",
+      "question_en": "An aeroplane passes overhead point P on the chart in the appendix at 13:46 UTC and flies straight towards S, at 2,000 ft AMSL and a ground speed of 120 kt. Area R 871, where the ground is everywhere at the elevation shown, becomes active at 14:00 UTC. Where is the aeroplane at that time?\n\n![Appendix: fictitious chart extract between points P and S. MIREL 1 and 2 TMAs, MIREL CTR, areas R 871 and D 874, spot height 1100.](/illustrations/en/quiz-ppl-airlaw-004-f3.svg)",
+      "options": [
+        "au-dessous de la TMA MIREL 2",
+        "dans la TMA MIREL 1",
+        "dans la zone R 871",
+        "au-dessus de la zone R 871"
+      ],
+      "options_en": [
+        "below the MIREL 2 TMA",
+        "inside the MIREL 1 TMA",
+        "inside area R 871",
+        "above area R 871"
+      ],
+      "correct_answer": "dans la zone R 871",
+      "explanation": "En 14 min à 120 kt, soit 2 NM par minute, l’avion parcourt 28 NM : reportés depuis P avec l’échelle, ils tombent sur la zone R 871. Son plafond est à 1 200 ft ASFC ; le relief coté 1100 le place à 2 300 ft d’altitude, plus haut que l’avion. Lire 1 200 ft comme une altitude fait croire que l’avion passe au-dessus. Prendre 14 min pour 0,14 h donne 17 NM et le laisse dans la TMA MIREL 1.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "In 14 min at 120 kt, that is, 2 NM per minute, the aeroplane covers 28 NM: measured from P with the scale, they end on area R 871. Its ceiling is at 1,200 ft ASFC; the terrain marked 1100 puts it at an altitude of 2,300 ft, higher than the aeroplane. Reading 1,200 ft as an altitude suggests that the aeroplane passes above. Taking 14 min as 0.14 h gives 17 NM and leaves it in the MIREL 1 TMA.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
+      "tags": [
+        "LAPL",
+        "air_law",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.3145 ; FRA.3145",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AIRLAW_004_C01",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 1,
+      "question": "Vrai ou faux ? Une voie aérienne (AWY) est une région de contrôle, ou une portion de région de contrôle, en forme de couloir.",
+      "question_en": "True or false? An airway (AWY) is a control area, or a portion of one, established in the form of a corridor.",
       "options": [
         "Vrai",
         "Faux"
@@ -297,30 +317,31 @@
         "False"
       ],
       "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn espace aérien se définit par des limites horizontales et verticales ainsi que, parfois, une période d'activité. Sa classe précise les règles d'accès et les services fournis aux différents vols. Les classes A à G ne sont pas toutes utilisées partout. Les espaces à statut particulier, comme une zone interdite ou réglementée, ajoutent des contraintes distinctes de la classe.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is true.\n\nAirspace is defined by horizontal and vertical boundaries and sometimes a period of activity. Its class specifies access rules and the services provided to different flights. Classes A to G are not all used everywhere. Special-use areas, such as prohibited or restricted areas, impose constraints separate from airspace classification.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "La voie aérienne est un espace contrôlé : comme la TMA ou la CTA, elle commence au-dessus de la surface, et sa forme est celle d’un couloir. Un vol VFR qui la traverse applique donc les règles de la classe publiée pour elle, et non celles de l’espace situé dessous.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "An airway is controlled airspace: like a TMA or a CTA, it starts above the surface, and it is shaped like a corridor. A VFR flight crossing it therefore applies the rules of the class published for it, not those of the airspace below.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 36",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
+      "concept_title": "Classe et statut : deux questions distinctes",
       "level": 2,
-      "question": "Vrai ou faux ? Toutes les classes A à G sont utilisées de manière identique partout.",
-      "question_en": "True or false? All classes A to G are used identically everywhere.",
+      "question": "Vrai ou faux ? Un État peut établir une zone réglementée R au-dessus de la haute mer, à 40 NM de ses côtes.",
+      "question_en": "True or false? A State may establish a restricted area R above the high seas, 40 NM from its coast.",
       "options": [
         "Vrai",
         "Faux"
@@ -330,30 +351,31 @@
         "False"
       ],
       "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn espace aérien se définit par des limites horizontales et verticales ainsi que, parfois, une période d'activité. Sa classe précise les règles d'accès et les services fournis aux différents vols. Les classes A à G ne sont pas toutes utilisées partout. Les espaces à statut particulier, comme une zone interdite ou réglementée, ajoutent des contraintes distinctes de la classe.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is false.\n\nAirspace is defined by horizontal and vertical boundaries and sometimes a period of activity. Its class specifies access rules and the services provided to different flights. Classes A to G are not all used everywhere. Special-use areas, such as prohibited or restricted areas, impose constraints separate from airspace classification.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Les zones P et R sont définies au-dessus du territoire ou des eaux territoriales d’un État, qui s’arrêtent à 12 NM de la côte. Plus loin, l’État n’est plus souverain : une activité dangereuse y est signalée par une zone D, qui avertit les pilotes.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "P and R areas are defined above the territory or territorial waters of a State, which end 12 NM from the coast. Further out, the State is no longer sovereign: a dangerous activity there is signalled by a D area, which warns pilots.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définitions 65, 103 et 111",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
-      "level": 2,
-      "question": "Vrai ou faux ? Une zone à statut particulier peut ajouter des contraintes distinctes de la classe.",
-      "question_en": "True or false? A special-use area may add constraints separate from the class.",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 1,
+      "question": "Vrai ou faux ? Une CTR s’étend toujours à partir de la surface, alors qu’une TMA commence plus haut.",
+      "question_en": "True or false? A CTR always extends upwards from the surface, whereas a TMA starts higher.",
       "options": [
         "Vrai",
         "Faux"
@@ -363,30 +385,31 @@
         "False"
       ],
       "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn espace aérien se définit par des limites horizontales et verticales ainsi que, parfois, une période d'activité. Sa classe précise les règles d'accès et les services fournis aux différents vols. Les classes A à G ne sont pas toutes utilisées partout. Les espaces à statut particulier, comme une zone interdite ou réglementée, ajoutent des contraintes distinctes de la classe.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is true.\n\nAirspace is defined by horizontal and vertical boundaries and sometimes a period of activity. Its class specifies access rules and the services provided to different flights. Classes A to G are not all used everywhere. Special-use areas, such as prohibited or restricted areas, impose constraints separate from airspace classification.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "La zone de contrôle part de la surface et monte jusqu’à une limite publiée ; la région de contrôle, dont la TMA est un type, commence à une limite située au-dessus de la surface. Un avion peut donc passer sous une TMA sans y entrer, mais pas sous une CTR.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "A control zone starts at the surface and rises to a published limit; a control area, of which the TMA is one type, starts at a limit above the surface. An aeroplane can therefore pass beneath a TMA without entering it, but not beneath a CTR.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définitions 56 et 61",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
+      "concept_title": "Limites, activité et conditions d’entrée",
       "level": 2,
-      "question": "Vrai ou faux ? Recevoir un QNH constitue toujours une autorisation d'entrée en classe D.",
-      "question_en": "True or false? Receiving QNH always constitutes a Class D entry clearance.",
+      "question": "Vrai ou faux ? Un vol VFR privé peut traverser la zone P d’un site nucléaire dès que le contact radio avec le gestionnaire est établi.",
+      "question_en": "True or false? A private VFR flight may cross the P area of a nuclear site as soon as radio contact with the managing unit is established.",
       "options": [
         "Vrai",
         "Faux"
@@ -396,30 +419,31 @@
         "False"
       ],
       "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSur la carte et dans l'AIP, identifier classe, plancher, plafond, fréquence et conditions d'accès. Vérifier les NOTAM et l'activité lorsque nécessaire. En classe D, une entrée en VFR nécessite une clairance ; établir le contact radio ne suffit pas à l'obtenir. Un espace non contrôlé ne signifie pas absence de règles ni absence de trafic.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is false.\n\nUse the chart and AIP to identify the class, lower and upper limits, frequency and entry conditions. Check NOTAMs and activity when required. VFR entry into Class D requires a clearance; establishing radio contact does not provide one. Uncontrolled airspace does not mean an absence of rules or traffic.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Une zone P est interdite en permanence. Pour celles des sites nucléaires, l’AIP demande au vol privé une autorisation sollicitée au moins 48 h à l’avance, puis les éléments de pénétration. C’est pour certaines zones R, quand leur fiche le prévoit, qu’un contact radio suffit.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "A P area is prohibited at all times. For those of nuclear sites, the AIP requires a private flight to have a permission requested at least 48 h in advance, then the entry instructions. It is for some R areas, when their entry says so, that radio contact is enough.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP ENR 5.1-1, § 1.2 ; SERA.3145",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
+      "concept_title": "Limites, activité et conditions d’entrée",
       "level": 2,
-      "question": "Vrai ou faux ? Les NOTAM peuvent être nécessaires pour connaître l'activité d'une zone.",
-      "question_en": "True or false? NOTAMs may be needed to determine an area's activity.",
+      "question": "Vrai ou faux ? Une zone R que l’AIP dit « activée par NOTAM » se traverse comme l’espace qui l’entoure tant qu’aucun NOTAM ne l’active.",
+      "question_en": "True or false? An R area that the AIP describes as “activated by NOTAM” is crossed like the surrounding airspace as long as no NOTAM activates it.",
       "options": [
         "Vrai",
         "Faux"
@@ -429,63 +453,31 @@
         "False"
       ],
       "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nSur la carte et dans l'AIP, identifier classe, plancher, plafond, fréquence et conditions d'accès. Vérifier les NOTAM et l'activité lorsque nécessaire. En classe D, une entrée en VFR nécessite une clairance ; établir le contact radio ne suffit pas à l'obtenir. Un espace non contrôlé ne signifie pas absence de règles ni absence de trafic.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is true.\n\nUse the chart and AIP to identify the class, lower and upper limits, frequency and entry conditions. Check NOTAMs and activity when required. VFR entry into Class D requires a clearance; establishing radio contact does not provide one. Uncontrolled airspace does not mean an absence of rules or traffic.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Les conditions d’une zone R valent pendant son activité. Si la fiche renvoie aux NOTAM, l’absence de NOTAM signifie une zone inactive : le pilote les lit avant le départ, puis peut interroger l’information de vol en route. Une zone à horaires publiés, elle, est active à ces heures sans aucun NOTAM.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The conditions of an R area apply while it is active. If the entry refers to NOTAM, the absence of a NOTAM means that the area is inactive: the pilot reads them before departure, then may ask the flight information service en route. An area with published hours, on the other hand, is active at those hours without any NOTAM.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP ENR 5.1 ; SERA.3145",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
+      "concept_title": "Limites, activité et conditions d’entrée",
       "level": 2,
-      "question": "Vrai ou faux ? L'absence de contrôle signifie forcément absence de trafic.",
-      "question_en": "True or false? Absence of control necessarily means absence of traffic.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSur la carte et dans l'AIP, identifier classe, plancher, plafond, fréquence et conditions d'accès. Vérifier les NOTAM et l'activité lorsque nécessaire. En classe D, une entrée en VFR nécessite une clairance ; établir le contact radio ne suffit pas à l'obtenir. Un espace non contrôlé ne signifie pas absence de règles ni absence de trafic.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is false.\n\nUse the chart and AIP to identify the class, lower and upper limits, frequency and entry conditions. Check NOTAMs and activity when required. VFR entry into Class D requires a clearance; establishing radio contact does not provide one. Uncontrolled airspace does not mean an absence of rules or traffic.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
-      "tags": [
-        "LAPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "airlaw",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
-      "level": 2,
-      "question": "Vrai ou faux ? Une marge verticale doit tenir compte des erreurs de tenue de hauteur.",
-      "question_en": "True or false? A vertical margin must account for height-keeping errors.",
+      "question": "Vrai ou faux ? Une TMA de classe D est posée sur un espace de classe E. À l’altitude exacte de leur limite commune, un vol VFR applique les exigences de la classe E.",
+      "question_en": "True or false? A Class D TMA sits on top of Class E airspace. At the exact altitude of their common boundary, a VFR flight applies the requirements of Class E.",
       "options": [
         "Vrai",
         "Faux"
@@ -495,30 +487,31 @@
         "False"
       ],
       "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne zone commence à 2 500 ft d'altitude : voler à cette valeur ne constitue pas une marge de contournement fiable. Les erreurs de calage, de tenue et la référence verticale doivent être prises en compte. Préparer soit une demande de clairance, soit une route de rechange suffisamment éloignée des limites. Une autorisation doit être claire et compatible avec les conditions VFR.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is true.\n\nAn area begins at an altitude of 2,500 ft: flying exactly at that value does not provide a reliable avoidance margin. Allow for setting errors, height-keeping errors and the vertical reference. Prepare either a clearance request or an alternative route sufficiently clear of the boundaries. Any clearance must be unambiguous and compatible with VFR conditions.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Entre deux espaces superposés, un vol au niveau commun se conforme à la classe la moins restrictive et reçoit ses services : c’est E, qui n’exige du VFR ni clairance ni radio. Cette règle fixe le droit, pas une marge : 50 ft d’erreur suffisent pour entrer dans la classe D.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "Between two stacked airspaces, a flight at the common level complies with the less restrictive class and receives its services: this is E, which requires neither clearance nor radio from VFR flights. This rule settles the law, not a margin: an error of 50 ft is enough to enter Class D.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AMC1 SERA.6001 ; GM1 SERA.6001 a)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
+      "concept_title": "Comparer la trajectoire et l’espace",
       "level": 2,
-      "question": "Vrai ou faux ? Voler exactement sur une limite publiée garantit d'éviter l'espace.",
-      "question_en": "True or false? Flying exactly on a published boundary guarantees avoiding the airspace.",
+      "question": "Vrai ou faux ? Un avion vole 300 ft sous un plancher publié en niveau de vol. Le QNH baisse de 15 hPa (28 ft par hPa), le pilote recale son altimètre et garde la même altitude : il reste sous ce plancher.",
+      "question_en": "True or false? An aeroplane flies 300 ft below a floor published as a flight level. The QNH falls by 15 hPa (28 ft per hPa), the pilot resets the altimeter and keeps the same altitude: the aeroplane stays below that floor.",
       "options": [
         "Vrai",
         "Faux"
@@ -528,30 +521,31 @@
         "False"
       ],
       "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne zone commence à 2 500 ft d'altitude : voler à cette valeur ne constitue pas une marge de contournement fiable. Les erreurs de calage, de tenue et la référence verticale doivent être prises en compte. Préparer soit une demande de clairance, soit une route de rechange suffisamment éloignée des limites. Une autorisation doit être claire et compatible avec les conditions VFR.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is false.\n\nAn area begins at an altitude of 2,500 ft: flying exactly at that value does not provide a reliable avoidance margin. Allow for setting errors, height-keeping errors and the vertical reference. Prepare either a clearance request or an alternative route sufficiently clear of the boundaries. Any clearance must be unambiguous and compatible with VFR conditions.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Un niveau de vol est une surface de pression liée à 1 013,25 hPa : quand le QNH baisse de 15 hPa, elle descend d’environ 15 × 28 = 420 ft. Le plancher passe donc sous l’avion, qui se retrouve 120 ft à l’intérieur de l’espace sans avoir changé d’altitude. Une marge calculée par haute pression ne vaut plus quand la pression baisse.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "A flight level is a pressure surface tied to 1,013.25 hPa: when the QNH falls by 15 hPa, it comes down by about 15 × 28 = 420 ft. The floor therefore passes below the aeroplane, which ends up 120 ft inside the airspace without having changed altitude. A margin calculated in high pressure no longer holds when the pressure falls.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 78 et GM1 article 2 (78)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
+      "concept_title": "Comparer la trajectoire et l’espace",
       "level": 2,
-      "question": "Vrai ou faux ? Une route alternative doit être préparée si l'autorisation n'est pas obtenue.",
-      "question_en": "True or false? An alternative route should be prepared if clearance is not obtained.",
+      "question": "Vrai ou faux ? Un avion vole en palier sous un plancher publié à 2 000 ft ASFC. Quand le relief descend sous lui, sa marge sous ce plancher diminue.",
+      "question_en": "True or false? An aeroplane flies level below a floor published at 2,000 ft ASFC. When the terrain falls away beneath it, its margin below that floor shrinks.",
       "options": [
         "Vrai",
         "Faux"
@@ -561,30 +555,65 @@
         "False"
       ],
       "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne zone commence à 2 500 ft d'altitude : voler à cette valeur ne constitue pas une marge de contournement fiable. Les erreurs de calage, de tenue et la référence verticale doivent être prises en compte. Préparer soit une demande de clairance, soit une route de rechange suffisamment éloignée des limites. Une autorisation doit être claire et compatible avec les conditions VFR.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is true.\n\nAn area begins at an altitude of 2,500 ft: flying exactly at that value does not provide a reliable avoidance margin. Allow for setting errors, height-keeping errors and the vertical reference. Prepare either a clearance request or an alternative route sufficiently clear of the boundaries. Any clearance must be unambiguous and compatible with VFR conditions.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Une limite ASFC se mesure depuis la surface : elle descend avec le relief. Au-dessus d’un plateau à 1 600 ft, ce plancher est à 3 600 ft d’altitude ; au-dessus d’une plaine à 300 ft, il n’est plus qu’à 2 300 ft. Un avion en palier à 2 400 ft, dessous au départ, se retrouve donc dans l’espace. Une limite AMSL, elle, garde partout la même altitude.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "An ASFC limit is measured from the surface: it comes down with the terrain. Above a plateau at 1,600 ft, this floor is at an altitude of 3,600 ft; above a plain at 300 ft, it is only at 2,300 ft. An aeroplane level at 2,400 ft, below it at first, therefore ends up inside the airspace. An AMSL limit, on the other hand, keeps the same altitude everywhere.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP GEN 2.1.1 d) ; AIP GEN 2.2",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
-      "level": 2,
-      "question": "Vrai ou faux ? Une clairance autorise à ignorer les conditions météorologiques du vol VFR.",
-      "question_en": "True or false? A clearance permits ignoring VFR weather conditions.",
+      "concept_title": "Comparer la trajectoire et l’espace",
+      "level": 3,
+      "question": "Vrai ou faux ? Avec un QNH de 1 030 hPa et 28 ft par hPa, un avion à 5 800 ft au QNH vole encore sous un plancher publié au FL 055.",
+      "question_en": "True or false? With a QNH of 1,030 hPa and 28 ft per hPa, an aeroplane at 5,800 ft on QNH is still flying below a floor published at FL 055.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "Vrai",
+      "explanation": "Le QNH dépasse 1 013 hPa de 17 hPa : le FL 055 se trouve à 5 500 + 17 × 28 = 5 976 ft d’altitude, et l’avion passe environ 180 ft dessous. Comparer directement 5 800 à 5 500 fait croire, à tort, qu’il est déjà dans l’espace. Par haute pression, un niveau de vol est plus haut que sa valeur en pieds.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The QNH exceeds 1,013 hPa by 17 hPa: FL 055 is at an altitude of 5,500 + 17 × 28 = 5,976 ft, and the aeroplane passes about 180 ft below. Comparing 5,800 directly with 5,500 wrongly suggests that it is already inside the airspace. In high pressure, a flight level is higher than its value in feet.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
+      "tags": [
+        "LAPL",
+        "air_law",
+        "true-false"
+      ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 78 et GM1 article 2 (78)",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
+      "practice_format": "true_false_revision"
+    },
+    {
+      "concept_id": "LAPL_AIRLAW_004_C03",
+      "concept_title": "Comparer la trajectoire et l’espace",
+      "level": 1,
+      "question": "Vrai ou faux ? Pour savoir s’il passe au-dessus d’un plafond publié à 3 000 ft AMSL, un pilote lit son altimètre calé à 1 013 hPa.",
+      "question_en": "True or false? To know whether they are passing above a ceiling published at 3,000 ft AMSL, a pilot reads the altimeter set to 1,013 hPa.",
       "options": [
         "Vrai",
         "Faux"
@@ -594,403 +623,511 @@
         "False"
       ],
       "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne zone commence à 2 500 ft d'altitude : voler à cette valeur ne constitue pas une marge de contournement fiable. Les erreurs de calage, de tenue et la référence verticale doivent être prises en compte. Préparer soit une demande de clairance, soit une route de rechange suffisamment éloignée des limites. Une autorisation doit être claire et compatible avec les conditions VFR.\n\n![Un volume d’espace aérien possède un plancher, un plafond et des limites latérales ; son activité et ses conditions d’accès sont à vérifier.](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "This statement is false.\n\nAn area begins at an altitude of 2,500 ft: flying exactly at that value does not provide a reliable avoidance margin. Allow for setting errors, height-keeping errors and the vertical reference. Prepare either a clearance request or an alternative route sufficiently clear of the boundaries. Any clearance must be unambiguous and compatible with VFR conditions.\n\n![Diagram: Airspace and access requirements](/illustrations/en/lapl-airlaw-004.svg)",
+      "explanation": "Une limite AMSL est une altitude : elle se lit avec l’altimètre calé au QNH du moment. À 1 013 hPa, l’instrument donne un niveau de vol. Si le QNH vaut 1 003 hPa, il indique 3 000 ft alors que l’avion n’est qu’à 2 720 ft d’altitude, donc encore sous le plafond.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "An AMSL limit is an altitude: it is read with the altimeter set to the current QNH. On 1,013 hPa, the instrument gives a flight level. If the QNH is 1,003 hPa, it shows 3,000 ft while the aeroplane is only at an altitude of 2,720 ft, so still below the ceiling.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
+        "air_law",
         "true-false"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 39 ; GM1 article 2 (78)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "true_false_revision"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
-      "level": 3,
-      "question": "Annexe : à 18 NM sur l’axe, altitude 4 700 ft AMSL, quel espace rencontre-t-on, indépendamment de toute clairance ?\n\n![Coupe fictive des volumes et horaires](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "question_en": "Appendix: at 18 NM on the axis, altitude 4 700 ft AMSL, which airspace is met, independently of any clearance?\n\n![Fictional airspace section and schedule](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 2,
+      "question": "Une zone réglementée R, du sol à 3 000 ft AMSL, est activée par NOTAM dans un espace de classe G. Que change cette activation, à cet endroit, pour un vol VFR prévu à 2 000 ft AMSL ?",
+      "question_en": "A restricted area R, from the ground to 3,000 ft AMSL, is activated by NOTAM in Class G airspace. What does this activation change, at that place, for a VFR flight planned at 2,000 ft AMSL?",
       "options": [
-        "G sous la TMA",
-        "Le volume D de la TMA",
-        "La zone R fictive",
-        "G au-delà de la TMA"
+        "la classe reste G, et les conditions publiées de la zone s’imposent",
+        "la classe devient D, et les conditions publiées de la zone s’imposent",
+        "la classe reste G, et la zone n’a qu’une valeur d’avertissement",
+        "la classe devient D, et une clairance remplace les conditions publiées"
       ],
-      "correct_answer": "Le volume D de la TMA",
-      "explanation": "18 est entre 12 et 28 NM, et 4 700 entre 4 300 et 6 000 ft : les deux dimensions situent l’avion dans D. G sous la TMA exige un niveau inférieur ; R commence à 31 NM ; G au-delà suppose être sorti latéralement.\n\n![PPL_AIRLAW_004](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "explanation_en": "18 lies between 12 and 28 NM and 4 700 between 4 300 and 6 000 ft: both dimensions place the aircraft in D. G below requires a lower level; R starts at 31 NM; G beyond requires lateral exit.\n\n![PPL_AIRLAW_004](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "options_en": [
+        "the class remains G, and the area’s published conditions are binding",
+        "the class becomes D, and the area’s published conditions are binding",
+        "the class remains G, and the area is only a warning to pilots",
+        "the class becomes D, and a clearance replaces the published conditions"
+      ],
+      "correct_answer": "la classe reste G, et les conditions publiées de la zone s’imposent",
+      "explanation": "Un statut s’ajoute à la classe sans la changer : une zone R n’a pas de lettre de classe à elle. Le vol ne la traverse qu’en respectant les restrictions publiées par l’État, par exemple un contact radio ou un contournement. Le simple avertissement décrit une zone dangereuse D, et c’est la création d’une région ou d’une zone de contrôle qui rend un espace contrôlé.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "A status is added to the class without changing it: an R area has no class letter of its own. The flight may cross it only by complying with the restrictions published by the State, for example radio contact or avoidance. A mere warning describes a danger area D, and it is the creation of a control area or control zone that makes airspace controlled.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "G below the TMA",
-        "The TMA’s D volume",
-        "The fictional R area",
-        "G beyond the TMA"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.3145 ; FRA.3145 ; SERA, article 2, définition 111",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
-      "level": 3,
-      "question": "Annexe : à 18 NM et 3 900 ft AMSL, quelle conclusion est limitée aux volumes représentés ?\n\n![Coupe fictive des volumes et horaires](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "question_en": "Appendix: at 18 NM and 3 900 ft AMSL, what follows only from the depicted volumes?\n\n![Fictional airspace section and schedule](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 1,
+      "question": "Sur une route VFR de jour en classe G se trouvent quatre espaces actifs : une zone P, une zone R à contournement obligatoire, une TSA et une zone D. Lequel le pilote peut-il traverser sans autorisation ?",
+      "question_en": "Along a daytime VFR route in Class G there are four active airspaces: a P area, an R area with mandatory avoidance, a TSA and a D area. Which one may the pilot cross without permission?",
       "options": [
-        "L’emprise latérale suffit à placer l’avion dans D",
-        "Passer sous D permet aussi de passer sous R",
-        "L’absence de D prouve que tout le vol est autorisé",
-        "L’avion est sous D, mais R reste à examiner plus loin"
+        "la zone D, en acceptant le risque d’une activité dangereuse",
+        "la TSA, en gardant une visibilité en vol d’au moins 5 km",
+        "la zone P, en la survolant à plus de 1 000 ft de hauteur",
+        "la zone R, en gardant l’écoute du service d’information de vol"
       ],
-      "correct_answer": "L’avion est sous D, mais R reste à examiner plus loin",
-      "explanation": "3 900 < 4 300 : à cet endroit on est sous D. La vue horizontale seule trompe ; R part de la surface et ne disparaît pas ; les autres exigences du vol ne sont pas fournies.\n\n![PPL_AIRLAW_004](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "explanation_en": "3 900 < 4 300: the aircraft is below D at this position. Plan view alone misleads; R starts at the surface and remains relevant; other flight requirements are not supplied.\n\n![PPL_AIRLAW_004](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "options_en": [
+        "the D area, accepting the risk of a dangerous activity",
+        "the TSA, keeping a flight visibility of at least 5 km",
+        "the P area, overflying it at a height of more than 1,000 ft",
+        "the R area, keeping a listening watch on flight information"
+      ],
+      "correct_answer": "la zone D, en acceptant le risque d’une activité dangereuse",
+      "explanation": "Le règlement ne ferme que les zones P et R, sauf respect des conditions ou autorisation de l’État. Une TSA est réservée à l’usage exclusif de ses utilisateurs. Une zone D avertit : y entrer reste en général légal, même si l’AIP le déconseille pour certaines, et le pilote répond de sa décision. Ni l’écoute radio, ni la visibilité, ni la hauteur n’ouvrent les trois autres.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The regulation closes only P and R areas, except when the conditions are met or the State gives permission. A TSA is reserved for the exclusive use of its users. A D area warns: entering it generally remains legal, even though the AIP advises against it for some of them, and the pilot answers for the decision. Neither a listening watch, nor visibility, nor height opens the other three.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "The lateral footprint alone places the aircraft in D",
-        "Passing below D also passes below R",
-        "Being outside D proves the whole flight is authorised",
-        "The aircraft is below D, but R still needs checking farther ahead"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.3145 ; SERA, article 2, définitions 65, 103 et 111 ; FRA, définition de la TSA",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
+      "concept_title": "Comparer la trajectoire et l’espace",
       "level": 3,
-      "question": "Au point 22 NM de l’annexe, terrain 1 750 ft AMSL et hauteur géométrique 2 100 ft AGL (convention pédagogique : au-dessus du sol local). En négligeant toute erreur pour ce calcul, quelle position verticale par rapport à D ?\n\n![Coupe fictive des volumes et horaires](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "question_en": "At the appendix’s 22 NM point, terrain is 1 750 ft AMSL and geometric height 2 100 ft AGL (training convention: above local ground). Ignoring all errors for this calculation, what is the vertical position relative to D?\n\n![Fictional airspace section and schedule](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "question": "Un avion en VFR passe à la verticale du point P de la carte en annexe à 10 h 12 et vole droit vers l’aérodrome VALBRUNE, à 2 500 ft AMSL et 100 kt de vitesse sol. Le pilote veut appeler l’approche 5 min avant d’entrer en espace de classe D. À quelle heure appelle-t-il ?\n\n![Annexe : extrait de carte fictif. TMA VALBRUNE 1, 2 et 3 emboîtées, CTR VALBRUNE, point P à l’ouest, aérodromes LORVAL et VALBRUNE.](/illustrations/quiz-ppl-airlaw-004-f2.svg)",
+      "question_en": "A VFR aeroplane passes overhead point P on the chart in the appendix at 10:12 and flies straight towards VALBRUNE aerodrome, at 2,500 ft AMSL and a ground speed of 100 kt. The pilot wants to call approach 5 min before entering Class D airspace. At what time is the call made?\n\n![Appendix: fictitious chart extract. Nested VALBRUNE 1, 2 and 3 TMAs, VALBRUNE CTR, point P to the west, LORVAL and VALBRUNE aerodromes.](/illustrations/en/quiz-ppl-airlaw-004-f2.svg)",
       "options": [
-        "3 850 ft AMSL, soit 450 ft sous le plancher",
-        "2 100 ft AMSL, soit 2 200 ft sous le plancher",
-        "6 050 ft AMSL, au-dessus du plafond",
-        "350 ft AMSL, soit 3 950 ft sous le plancher"
+        "10 h 22",
+        "10 h 13",
+        "10 h 19",
+        "10 h 24"
       ],
-      "correct_answer": "3 850 ft AMSL, soit 450 ft sous le plancher",
-      "explanation": "1 750 + 2 100 = 3 850 ; 4 300 − 3 850 = 450 ft. 2 100 confond AGL et AMSL ; 6 050 ajoute le terrain au plancher plutôt qu’à la hauteur de vol ; 350 soustrait au lieu d’additionner. La marge réelle exige encore les erreurs et contraintes du vol.\n\n![PPL_AIRLAW_004](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "explanation_en": "1 750 + 2 100 = 3 850; 4 300 − 3 850 = 450 ft. 2 100 confuses AGL and AMSL; 6 050 adds terrain to the floor instead of flight height; 350 subtracts instead of adding. Real margin still requires flight errors and constraints.\n\n![PPL_AIRLAW_004](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "options_en": [
+        "10:22",
+        "10:13",
+        "10:19",
+        "10:24"
+      ],
+      "correct_answer": "10 h 19",
+      "explanation": "À 2 500 ft, l’avion passe sous la TMA VALBRUNE 2, dont le plancher est à 3 500 ft, et coupe la TMA VALBRUNE 1, entre 2 000 et 3 500 ft. Sa limite est à 20 NM de P : 12 min à 100 kt, donc 10 h 24, et l’appel à 10 h 19. S’arrêter à la limite de la TMA VALBRUNE 2, à 10 NM, donne 10 h 13 ; viser la CTR, à 25 NM, donne 10 h 22 ; 10 h 24 oublie les 5 min.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "At 2,500 ft, the aeroplane passes below the VALBRUNE 2 TMA, whose floor is at 3,500 ft, and cuts the VALBRUNE 1 TMA, between 2,000 and 3,500 ft. Its boundary is 20 NM from P: 12 min at 100 kt, so 10:24, and the call at 10:19. Stopping at the boundary of the VALBRUNE 2 TMA, at 10 NM, gives 10:13; aiming at the CTR, at 25 NM, gives 10:22; 10:24 forgets the 5 min.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "3 850 ft AMSL, 450 ft below the floor",
-        "2 100 ft AMSL, 2 200 ft below the floor",
-        "6 050 ft AMSL, above the ceiling",
-        "350 ft AMSL, 3 950 ft below the floor"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.6001 a) 4) ; SERA.8015 b) 2)",
+      "check": {
+        "expr": "12+20/100*60-5",
+        "value": 19,
+        "tol": 0.5
+      },
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
-      "level": 3,
-      "question": "Annexe, avant D à 9 NM, niveau 4 700 ft AMSL. Vitesse sol constante 108 kt, trajectoire directe inchangée : quel temps jusqu’à la limite latérale de D ?\n\n![Coupe fictive des volumes et horaires](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "question_en": "Appendix, before D at 9 NM and 4 700 ft AMSL. Constant ground speed 108 kt on the unchanged direct track: what time remains to D’s lateral boundary?\n\n![Fictional airspace section and schedule](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "concept_title": "Limites, activité et conditions d’entrée",
+      "level": 2,
+      "question": "La fiche d’une zone R active porte : « Vols VFR : pénétration après contact radio avec Mirel Information. » À 5 NM de la limite, un pilote VFR appelle deux fois sans obtenir de réponse. Que fait-il ?",
+      "question_en": "The entry for an active R area reads: “VFR flights: entry after radio contact with Mirel Information.” At 5 NM from the boundary, a VFR pilot calls twice without getting an answer. What does the pilot do?",
       "options": [
-        "6 min 40 s",
-        "1 min 48 s",
-        "1 min 40 s",
-        "10 min 33 s"
+        "il contourne la zone, car la condition publiée n’est pas remplie",
+        "il traverse la zone, car ses deux appels remplissent la condition publiée",
+        "il contourne la zone, car une zone R active est fermée à tout vol VFR",
+        "il traverse la zone, car le silence indique une zone devenue inactive"
       ],
-      "correct_answer": "1 min 40 s",
-      "explanation": "Il reste 12 − 9 = 3 NM ; 3/108 × 60 = 1,666… min, soit 1 min 40 s. 6 min 40 utilise la distance depuis l’origine ; 1 min 48 traite 1,8 NM/min comme des minutes décimales ; 10 min 33 vise la sortie à 28 NM. Ce délai ne vaut pas autorisation d’attendre en poursuivant sans clairance.\n\n![PPL_AIRLAW_004](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "explanation_en": "Remaining distance is 12 − 9 = 3 NM; 3/108 × 60 = 1.666… min, or 1 min 40 s. 6 min 40 uses distance from the origin; 1 min 48 mistakes 1.8 NM/min for decimal minutes; 10 min 33 targets the exit at 28 NM. This time does not authorise continuing to wait on track without clearance.\n\n![PPL_AIRLAW_004](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "options_en": [
+        "goes round the area, because the published condition is not met",
+        "crosses the area, because the two calls meet the published condition",
+        "goes round the area, because an active R area is closed to all VFR flights",
+        "crosses the area, because the silence shows that the area is now inactive"
+      ],
+      "correct_answer": "il contourne la zone, car la condition publiée n’est pas remplie",
+      "explanation": "Une zone R se traverse aux conditions publiées. Un contact radio suppose un échange : deux appels sans réponse n’en sont pas un, et le silence ne prouve pas la fin de l’activité. Une zone R active n’est pas pour autant fermée par principe : certaines acceptent le VFR après contact radio ou sur autorisation, d’autres imposent le contournement.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "An R area is crossed under its published conditions. Radio contact implies an exchange: two unanswered calls are not one, and silence does not prove that the activity has ended. An active R area is not closed on principle either: some accept VFR after radio contact or with permission, others require avoidance.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "6 min 40 s",
-        "1 min 48 s",
-        "1 min 40 s",
-        "10 min 33 s"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.3145 ; FRA.3145 ; AIP ENR 5.1",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
+      "concept_title": "Limites, activité et conditions d’entrée",
       "level": 3,
-      "question": "Annexe : passage origine à 10:54 UTC, vitesse sol constante 90 kt, altitude 3 900 ft AMSL. À l’entrée de R, quelle conclusion est justifiée par les seules données publiées ?\n\n![Coupe fictive des volumes et horaires](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "question_en": "Appendix: origin passage at 10:54 UTC, constant ground speed 90 kt, altitude 3 900 ft AMSL. At R entry, what follows from the published data alone?\n\n![Fictional airspace section and schedule](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "question": "Un vol VFR de jour suit la ligne droite de P à S sur la carte en annexe, à 2 600 ft AMSL. Toutes les zones sont actives, et la fiche de la zone R 871 porte : « pénétration après contact radio ». Quelle est la seule démarche obligatoire sur ce trajet ?\n\n![Annexe : extrait de carte fictif entre les points P et S. TMA MIREL 1 et 2, CTR MIREL, zones R 871 et D 874, point coté 1100.](/illustrations/quiz-ppl-airlaw-004-f3.svg)",
+      "question_en": "A daytime VFR flight follows the straight line from P to S on the chart in the appendix, at 2,600 ft AMSL. All areas are active, and the entry for area R 871 reads: “entry after radio contact”. What is the only mandatory step on this route?\n\n![Appendix: fictitious chart extract between points P and S. MIREL 1 and 2 TMAs, MIREL CTR, areas R 871 and D 874, spot height 1100.](/illustrations/en/quiz-ppl-airlaw-004-f3.svg)",
       "options": [
-        "R est inactive car l’origine a été passée avant 11:10",
-        "R est active ; sa permission propre manque pour cette route",
-        "R est inactive car le calcul donne 10:34:40",
-        "R est évitée verticalement puisque l’avion reste sous D"
+        "une autorisation avant la zone D 874",
+        "une clairance avant la TMA MIREL 2",
+        "un contact radio avant la zone R 871",
+        "une clairance avant la TMA MIREL 1"
       ],
-      "correct_answer": "R est active ; sa permission propre manque pour cette route",
-      "explanation": "31/90 × 60 = 20 min 40 s ; entrée 11:14:40, dans 11:10–11:45. Le statut se vérifie à l’arrivée, pas au départ ; soustraire le temps donne une heure passée ; 3 900 ft est dans R, surface–5 200. Aucune permission R n’est fournie.\n\n![PPL_AIRLAW_004](/illustrations/ppl-airlaw-004-exercise.svg)",
-      "explanation_en": "31/90 × 60 = 20 min 40 s; entry 11:14:40, within 11:10–11:45. Check activity on arrival, not departure; subtracting time yields a past time; 3 900 ft lies inside R, surface–5 200. No R permission is supplied.\n\n![PPL_AIRLAW_004](/illustrations/en/ppl-airlaw-004-exercise.svg)",
+      "options_en": [
+        "a permission before area D 874",
+        "a clearance before the MIREL 2 TMA",
+        "radio contact before area R 871",
+        "a clearance before the MIREL 1 TMA"
+      ],
+      "correct_answer": "une clairance avant la TMA MIREL 2",
+      "explanation": "À 2 600 ft, l’avion coupe la TMA MIREL 1, de classe E, où le VFR entre sans clairance, puis passe au-dessus de la zone R 871 : son plafond est à 1 200 ft ASFC, soit 2 300 ft d’altitude sur le relief coté 1100. Il entre ensuite dans la TMA MIREL 2, de classe D à partir de 2 500 ft : la clairance est obligatoire. La zone D 874 avertit d’un danger, sans exiger d’autorisation.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "At 2,600 ft, the aeroplane cuts the MIREL 1 TMA, Class E, which VFR flights enter without a clearance, then passes above area R 871: its ceiling is at 1,200 ft ASFC, that is, an altitude of 2,300 ft over the terrain marked 1100. It then enters the MIREL 2 TMA, Class D from 2,500 ft: the clearance is mandatory. Area D 874 warns of a danger, without requiring a permission.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "R is inactive because the origin was passed before 11:10",
-        "R is active; its specific permission is missing for this route",
-        "R is inactive because calculation gives 10:34:40",
-        "R is avoided vertically because the aircraft remains below D"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.6001 a) 4) et 5) ; SERA.3145",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
-      "level": 3,
-      "question": "Clairance reçue jusqu’au point X, route au-delà vers Y demandée mais pas autorisée. À l’approche de X, quelle préparation respecte la limite de clairance ?",
-      "question_en": "Clearance received to X; onward routing to Y has been requested but not cleared. Approaching X, which preparation respects the clearance limit?",
+      "concept_title": "Limites, activité et conditions d’entrée",
+      "level": 2,
+      "question": "Un avion en VFR sort d’une CTR de classe D. La tour lui dit : « Quittez la fréquence, contactez Sorval Approche. » Sa route entre 4 NM plus loin dans une TMA de classe D. Que lui faut-il pour y entrer ?",
+      "question_en": "A VFR aeroplane leaves a Class D CTR. The tower says: “Leave the frequency, contact Sorval Approach.” Its route enters a Class D TMA 4 NM further on. What does it need to enter it?",
       "options": [
-        "Poursuivre vers Y car il figure dans la demande",
-        "Prendre un code transpondeur comme extension jusqu’à Y",
-        "Appliquer la route de la carte comme extension automatique",
-        "Obtenir la suite ou clarifier la conduite avant la limite"
+        "un contact radio avec l’approche, établi avant la limite de la TMA",
+        "une clairance de l’approche, reçue avant la limite de la TMA",
+        "une clairance de l’approche, demandée une fois dans la TMA",
+        "un contact radio avec la tour, gardé jusqu’à la sortie de la TMA"
       ],
-      "correct_answer": "Obtenir la suite ou clarifier la conduite avant la limite",
-      "explanation": "La limite X borne la clairance obtenue, distincte de la demande, du code et du tracé publié. Anticiper la suite avec ATC ; les données ne permettent pas d’inventer une attente ou une route au-delà de X.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "X bounds the clearance received, distinct from the request, code and published route. Anticipate further action with ATC; these data do not support inventing a hold or routing beyond X.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "radio contact with approach, established before the TMA boundary",
+        "a clearance from approach, received before the TMA boundary",
+        "a clearance from approach, requested once inside the TMA",
+        "radio contact with the tower, kept until leaving the TMA"
+      ],
+      "correct_answer": "une clairance de l’approche, reçue avant la limite de la TMA",
+      "explanation": "La clairance de la tour valait pour la CTR. La TMA de classe D est un autre espace contrôlé, qui demande sa propre clairance avant l’entrée. Un contact établi ne vaut pas clairance : l’approche peut répondre « attendez ». La demander une fois à l’intérieur arrive trop tard, l’avion étant déjà entré sans autorisation.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The tower’s clearance was valid for the CTR. The Class D TMA is another controlled airspace, which requires its own clearance before entry. Established contact is not a clearance: approach may answer “standby”. Requesting it once inside comes too late, since the aeroplane has already entered without authorisation.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "Continue to Y because it was in the request",
-        "Treat a transponder code as an extension to Y",
-        "Treat charted routing as an automatic extension",
-        "Obtain further clearance or clarify action before the limit"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.8015 b) 2) ; FRA.8015 b) 1) ; SERA.6001 a) 4)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C02",
-      "concept_title": "Préparer une traversée",
-      "level": 3,
-      "question": "VFR en classe E, dans une RMZ publiée sans disposition alternative. Quel ensemble découle de ces seules règles ?",
-      "question_en": "VFR in E within a published RMZ, with no alternative provisions. Which combination follows from these rules alone?",
+      "concept_title": "Limites, activité et conditions d’entrée",
+      "level": 2,
+      "question": "En France, la LTA commence « au plus élevé des deux niveaux FL 115 ou 3 000 ft ASFC ». Au-dessus d’un glacier des Alpes situé à 9 400 ft d’altitude, par un QNH de 1 013 hPa, elle commence à :",
+      "question_en": "In France, the LTA starts at “the higher of the two levels FL 115 or 3,000 ft ASFC”. Above a glacier in the Alps at an elevation of 9,400 ft, with a QNH of 1,013 hPa, it starts at:",
       "options": [
-        "Pas de clairance due à E ; appel initial et veille RMZ requis",
-        "Clairance D requise parce qu’une RMZ devient contrôlée",
-        "Pas d’appel radio puisque E dispense le VFR de clairance",
-        "Appel initial qui vaut aussi autorisation de toute zone R"
+        "11 500 ft",
+        "14 500 ft",
+        "12 400 ft",
+        "10 400 ft"
       ],
-      "correct_answer": "Pas de clairance due à E ; appel initial et veille RMZ requis",
-      "explanation": "SERA.6001 et .6005 s’appliquent ensemble : pas de clairance VFR du seul fait de E, mais appel initial et veille RMZ, liaison bilatérale selon les besoins. RMZ ne signifie ni reclassement en D, ni dispense radio, ni permission de zone R.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "SERA.6001 and .6005 apply together: E alone requires no VFR clearance, but RMZ initial call and watch apply, with two-way contact as necessary. RMZ means neither reclassification to D, radio exemption nor R permission.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "11,500 ft",
+        "14,500 ft",
+        "12,400 ft",
+        "10,400 ft"
+      ],
+      "correct_answer": "12 400 ft",
+      "explanation": "Les deux limites se comparent en altitude : 9 400 + 3 000 = 12 400 ft au-dessus du glacier, contre 11 500 ft pour le FL 115 avec ce QNH. La plus élevée l’emporte. S’arrêter au FL 115 oublie le relief, et l’additionner aux 3 000 ft donne 14 500 ft. Compter 1 000 ft au-dessus du relief, soit 10 400 ft, confond avec la limite des basses couches des minimums VMC.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The two limits are compared as altitudes: 9,400 + 3,000 = 12,400 ft above the glacier, against 11,500 ft for FL 115 with this QNH. The higher one prevails. Stopping at FL 115 ignores the terrain, and adding it to the 3,000 ft gives 14,500 ft. Counting 1,000 ft above the terrain, that is, 10,400 ft, confuses it with the lower-layer limit of the VMC minima.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "No clearance due to E; RMZ initial call and watch required",
-        "D clearance required because an RMZ becomes controlled",
-        "No radio call because E exempts VFR from clearance",
-        "Initial call also authorises every R area"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "AIP ENR 1.4.2, § 2 ; AIP GEN 2.1.1 d)",
+      "check": {
+        "expr": "max(11500,9400+3000)",
+        "value": 12400,
+        "tol": 50
+      },
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C01",
-      "concept_title": "Un volume, pas une ligne",
-      "level": 3,
-      "question": "VFR ordinaire en D : ATC signale un IFR convergent. Quelle interprétation du service est correcte ?",
-      "question_en": "Ordinary VFR in D: ATC reports converging IFR traffic. Which interpretation of the service is correct?",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 1,
+      "question": "Dans la documentation aéronautique, une portion d’espace de classe G porte la mention SIV et une fréquence. Que délimite cette mention ?",
+      "question_en": "In the aeronautical documentation, a portion of Class G airspace is marked SIV with a frequency. What does this marking delimit?",
       "options": [
-        "Séparation VFR/IFR fournie comme en C",
-        "Séparation VFR/VFR et VFR/IFR fournie comme en B",
-        "Information trafic ; rester vigilant, demander un conseil si nécessaire",
-        "Information donnée uniquement parce que la classe est G"
+        "le secteur où un organisme désigné sépare les aéronefs",
+        "le secteur où tout vol VFR doit recevoir une clairance",
+        "le secteur où tout vol VFR doit établir un contact radio",
+        "le secteur où un organisme désigné rend l’information de vol"
       ],
-      "correct_answer": "Information trafic ; rester vigilant, demander un conseil si nécessaire",
-      "explanation": "En D, le VFR reçoit des informations sur les autres vols et des conseils sur demande. La séparation avec IFR en C n’est pas à transposer ; B sépare tous les vols ; information trafic ne signifie pas G. Le pilote conserve sa responsabilité d’évitement.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "In D, VFR receives information on other flights and advice on request. C’s IFR separation must not be transferred; B separates all flights; traffic information does not imply G. The pilot retains collision-avoidance responsibility.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "the sector where a designated unit separates aircraft",
+        "the sector where every VFR flight must receive a clearance",
+        "the sector where every VFR flight must establish radio contact",
+        "the sector where a designated unit provides flight information"
+      ],
+      "correct_answer": "le secteur où un organisme désigné rend l’information de vol",
+      "explanation": "SIV signifie « secteur d’information de vol » : un organisme y rend ce service sur la fréquence indiquée. La classe ne change pas : en G, le VFR n’a besoin ni de radio ni de clairance, même si le contact est conseillé. Une radio obligatoire signalerait une RMZ ; la séparation et la clairance relèvent du contrôle, donc d’un espace contrôlé.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "SIV stands for “flight information sector” in French: a unit provides that service there on the frequency shown. The class does not change: in G, VFR flights need neither radio nor clearance, even though contact is advisable. Mandatory radio would indicate an RMZ; separation and clearance belong to control, hence to controlled airspace.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "VFR/IFR separation provided as in C",
-        "VFR/VFR and VFR/IFR separation provided as in B",
-        "Traffic information; maintain vigilance, seek advice if needed",
-        "Information provided only because the airspace is G"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "AIP GEN 2.2 ; AIP GEN 3.3.3.1 b)",
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
+      "concept_title": "Comparer la trajectoire et l’espace",
       "level": 3,
-      "question": "Un plafond est publié FL 045. Le pilote dispose d’une altitude 4 500 ft au QNH, sans autres données altimétriques. Que faut-il établir avant de conclure à leur coïncidence ?",
-      "question_en": "A ceiling is published as FL 045. The pilot has 4 500 ft on QNH without other altimetry data. What must be established before concluding the surfaces coincide?",
+      "question": "Un avion en VFR vole vers l’est à 3 000 ft AMSL et 120 kt de vitesse sol, à la verticale du point P de la carte en annexe. Pour contourner ensuite la CTR, le pilote veut passer sous la TMA VALBRUNE 1 avec 200 ft de marge, en descendant à 400 ft/min. À quelle distance de la limite de cette TMA commence-t-il à descendre, au plus tard ?\n\n![Annexe : extrait de carte fictif. TMA VALBRUNE 1, 2 et 3 emboîtées, CTR VALBRUNE, point P à l’ouest, aérodromes LORVAL et VALBRUNE.](/illustrations/quiz-ppl-airlaw-004-f2.svg)",
+      "question_en": "A VFR aeroplane flies east at 3,000 ft AMSL and a ground speed of 120 kt, overhead point P on the chart in the appendix. In order to go round the CTR afterwards, the pilot wants to pass below the VALBRUNE 1 TMA with a margin of 200 ft, descending at 400 ft/min. At what distance from the boundary of that TMA does the descent begin, at the latest?\n\n![Appendix: fictitious chart extract. Nested VALBRUNE 1, 2 and 3 TMAs, VALBRUNE CTR, point P to the west, LORVAL and VALBRUNE aerodromes.](/illustrations/en/quiz-ppl-airlaw-004-f2.svg)",
       "options": [
-        "La seule égalité numérique entre 045 et 4 500",
-        "La couleur de la classe sur la carte",
-        "Le fait que la route soit suivie au GNSS",
-        "La relation entre référence standard et QNH dans les conditions du vol"
+        "7,5 NM",
+        "4 NM",
+        "5 NM",
+        "6 NM"
       ],
-      "correct_answer": "La relation entre référence standard et QNH dans les conditions du vol",
-      "explanation": "Le FL relève de 1 013,2 hPa ; l’altitude au QNH utilise une autre référence. L’égalité de chiffres ne suffit pas ; couleur et guidage horizontal ne fournissent pas la relation manquante. Aucune conversion universelle n’est possible avec ces seules données.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "A FL uses 1 013.2 hPa; QNH altitude uses another reference. Matching numbers do not suffice; colour and horizontal guidance do not supply the missing relationship. These data cannot support a universal conversion.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "7.5 NM",
+        "4 NM",
+        "5 NM",
+        "6 NM"
+      ],
+      "correct_answer": "6 NM",
+      "explanation": "Le plancher de la TMA VALBRUNE 1 est à 2 000 ft AMSL : avec 200 ft de marge, il faut être à 1 800 ft, donc perdre 1 200 ft. À 400 ft/min, cela prend 3 min ; à 120 kt, l’avion parcourt 2 NM par minute, soit 6 NM. Oublier la marge donne 5 NM, la compter au-dessus du plancher donne 4 NM. Descendre du plancher de la TMA VALBRUNE 2 à celui de la TMA VALBRUNE 1, soit 1 500 ft, donne 7,5 NM.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The floor of the VALBRUNE 1 TMA is at 2,000 ft AMSL: with a margin of 200 ft, the aeroplane must be at 1,800 ft, so it loses 1,200 ft. At 400 ft/min, this takes 3 min; at 120 kt, the aeroplane covers 2 NM per minute, that is, 6 NM. Forgetting the margin gives 5 NM, counting it above the floor gives 4 NM. Descending from the floor of the VALBRUNE 2 TMA to that of the VALBRUNE 1 TMA, that is, 1,500 ft, gives 7.5 NM.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
-      "options_en": [
-        "Only the numerical equivalence of 045 and 4 500",
-        "The class colour on the chart",
-        "The fact that GNSS guidance is used",
-        "The relationship between standard pressure and QNH in flight conditions"
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
+      "regulatory_reference": "SERA.6001 a) 4) ; SERA, article 2, définition 56",
+      "check": {
+        "expr": "(3000-(2000-200))/400*120/60",
+        "value": 6,
+        "tol": 0.2
+      },
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_AIRLAW_004_C03",
-      "concept_title": "Exemple de limite verticale",
-      "level": 3,
-      "question": "Le dossier démontre qu’un détour évite D et R. Aucun relief, météo ni bilan carburant du détour n’est fourni. Quelle décision est défendable ?",
-      "question_en": "The file establishes that a detour avoids D and R. No terrain, weather or fuel assessment for it is supplied. Which decision is defensible?",
+      "concept_title": "Comparer la trajectoire et l’espace",
+      "level": 2,
+      "question": "Un avion décolle de l’aérodrome LORVAL, dont l’altitude figure sur la carte en annexe. Le pilote garde l’altimètre calé au QFE de ce terrain pour un vol local. Quelle indication ne doit-il pas dépasser pour rester 200 ft sous la TMA VALBRUNE 2 ?\n\n![Annexe : extrait de carte fictif. TMA VALBRUNE 1, 2 et 3 emboîtées, CTR VALBRUNE, point P à l’ouest, aérodromes LORVAL et VALBRUNE.](/illustrations/quiz-ppl-airlaw-004-f2.svg)",
+      "question_en": "An aeroplane takes off from LORVAL aerodrome, whose elevation is shown on the chart in the appendix. The pilot keeps the altimeter set to the QFE of this aerodrome for a local flight. Which reading must not be exceeded in order to stay 200 ft below the VALBRUNE 2 TMA?\n\n![Appendix: fictitious chart extract. Nested VALBRUNE 1, 2 and 3 TMAs, VALBRUNE CTR, point P to the west, LORVAL and VALBRUNE aerodromes.](/illustrations/en/quiz-ppl-airlaw-004-f2.svg)",
       "options": [
-        "Retenir l’évitement comme acquis et vérifier les autres contraintes",
-        "Conclure que le détour est praticable parce qu’il reste en G",
-        "Retenir la route directe car le détour manque de données",
-        "Demander une clairance D pour remplacer l’étude du détour"
+        "3 920 ft",
+        "2 880 ft",
+        "3 300 ft",
+        "2 680 ft"
       ],
-      "correct_answer": "Retenir l’évitement comme acquis et vérifier les autres contraintes",
-      "explanation": "Éviter les volumes ne prouve ni dégagement des obstacles, ni VMC, ni carburant suffisant. L’absence de données du détour ne valide pas la route directe ; une clairance D ne remplace pas cette préparation. Les pièces permettent une conclusion partielle explicite.\n\n![PPL_AIRLAW_004](/illustrations/lapl-airlaw-004.svg)",
-      "explanation_en": "Avoiding volumes does not establish obstacle clearance, VMC or sufficient fuel. Missing detour data do not validate the direct route; D clearance does not replace preparation. The evidence supports an explicit partial conclusion.\n\n![PPL_AIRLAW_004](/illustrations/en/lapl-airlaw-004.svg)",
+      "options_en": [
+        "3,920 ft",
+        "2,880 ft",
+        "3,300 ft",
+        "2,680 ft"
+      ],
+      "correct_answer": "2 680 ft",
+      "explanation": "Au QFE, l’altimètre indique la hauteur au-dessus de l’aérodrome. Le plancher est à 3 500 ft AMSL et le terrain à 620 ft : 3 500 − 200 − 620 = 2 680 ft. Lire l’altimètre comme une altitude donne 3 300 ft : l’avion serait alors à 3 920 ft, dans la TMA. Oublier la marge donne 2 880 ft.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "On QFE, the altimeter shows the height above the aerodrome. The floor is at 3,500 ft AMSL and the aerodrome at 620 ft: 3,500 − 200 − 620 = 2,680 ft. Reading the altimeter as an altitude gives 3,300 ft: the aeroplane would then be at 3,920 ft, inside the TMA. Forgetting the margin gives 2,880 ft.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
       "tags": [
         "LAPL",
         "air_law",
         "exam-mcq",
         "exam-subject:airlaw"
       ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP ENR 1.7.2.3 ; SERA, article 2, définition 84",
+      "check": {
+        "expr": "3500-200-620",
+        "value": 2680,
+        "tol": 10
+      },
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AIRLAW_004_C02",
+      "concept_title": "Limites, activité et conditions d’entrée",
+      "level": 2,
+      "question": "Une CTR de classe D est entourée d’un espace de classe G. L’ATIS annonce qu’elle est inactive. Quelles règles suit un vol VFR qui la traverse ?",
+      "question_en": "A Class D CTR is surrounded by Class G airspace. The ATIS reports that it is inactive. Which rules apply to a VFR flight crossing it?",
+      "options": [
+        "celles de la classe D, sans clairance à demander",
+        "celles de la classe D, avec une clairance du SIV",
+        "celles de la classe G, avec une clairance du SIV",
+        "celles de la classe G, sans clairance à demander"
+      ],
       "options_en": [
-        "Accept airspace avoidance and check the remaining constraints",
-        "Conclude the detour is usable because it stays in G",
-        "Select the direct route because detour data are incomplete",
-        "Request D clearance to replace assessing the detour"
+        "those of Class D, with no clearance to request",
+        "those of Class D, with a clearance from the SIV",
+        "those of Class G, with a clearance from the SIV",
+        "those of Class G, with no clearance to request"
+      ],
+      "correct_answer": "celles de la classe G, sans clairance à demander",
+      "explanation": "Une CTR inactive ne compte plus : l’espace reprend la classe de ce qui l’entoure, ici G. Aucune clairance n’est exigée et le contrôle n’est pas rendu. Garder les règles de la classe D confond l’espace dessiné sur la carte et son état réel. Un SIV donne des informations, il ne délivre pas de clairance de son propre chef.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "An inactive CTR no longer counts: the airspace takes the class of what surrounds it, here G. No clearance is required and no control is provided. Keeping the Class D rules confuses the airspace drawn on the chart with its actual state. A SIV (flight information sector) gives information; it does not issue clearances on its own authority.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
+      "tags": [
+        "LAPL",
+        "air_law",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "AIP France, ENR 1.4",
+      "exam_subject": "airlaw",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_AIRLAW_004_C01",
+      "concept_title": "Classe et statut : deux questions distinctes",
+      "level": 1,
+      "question": "Un vol VFR évolue dans une FIR, en dehors de tout espace contrôlé. Quels services de la circulation aérienne y sont assurés ?",
+      "question_en": "A VFR flight is in an FIR, outside any controlled airspace. Which air traffic services are provided there?",
+      "options": [
+        "l’information de vol et l’alerte",
+        "le contrôle, l’information de vol et l’alerte",
+        "le contrôle et l’alerte",
+        "l’information de vol et le contrôle"
+      ],
+      "options_en": [
+        "flight information and alerting",
+        "control, flight information and alerting",
+        "control and alerting",
+        "flight information and control"
+      ],
+      "correct_answer": "l’information de vol et l’alerte",
+      "explanation": "La région d’information de vol (FIR) porte le nom de son service : l’information de vol y est assurée, avec l’alerte, qui prévient les secours. Le contrôle, lui, n’est rendu que dans les espaces contrôlés et sur les aérodromes contrôlés. Un contact radio avec l’information de vol ne donne donc ni clairance ni séparation.\n\n![Coupe d’une plaine et d’un plateau. Le plancher à 2 500 ft AMSL est horizontal, celui à 1 500 ft ASFC monte avec le plateau, celui au FL 065 descend de 560 ft quand le QNH passe de 1 013 à 993 hPa.](/illustrations/lapl-airlaw-004.svg)",
+      "explanation_en": "The flight information region (FIR) is named after its service: flight information is provided there, together with alerting, which notifies the rescuers. Control is provided only in controlled airspace and at controlled aerodromes. Radio contact with flight information therefore gives neither a clearance nor separation.\n\n![Section of a plain and a plateau. The floor at 2,500 ft AMSL is level, the one at 1,500 ft ASFC rises with the plateau, the one at FL 065 comes down by 560 ft when the QNH goes from 1,013 to 993 hPa.](/illustrations/en/lapl-airlaw-004.svg)",
+      "tags": [
+        "LAPL",
+        "air_law",
+        "exam-mcq",
+        "exam-subject:airlaw"
+      ],
+      "syllabus_item": "LAW.14",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "airlaw",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — airlaw",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/downloads/136676/en",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9812#ERULES-1963177438-9812",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9817#ERULES-1963177438-9817",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?erules-id=ERULES-1963177438-9942#ERULES-1963177438-9942",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     }
   ]
 }

@@ -1,0 +1,1142 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_115",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Champ magnétique, protection des circuits et logique",
+    "chapter_title_en": "Magnetic field, circuit protection and logic",
+    "learning_objective": "Expliquer un relais, choisir une protection, juger s’il faut réarmer un disjoncteur et lire un schéma de portes logiques.",
+    "learning_objective_en": "Explain a relay, choose a protection, judge whether a circuit breaker should be reset and read a logic gate diagram.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 15,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      },
+      {
+        "title": "AESA — Air Operations, Part-CAT : transport aérien commercial",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-115.svg",
+      "alt": "Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur",
+      "alt_en": "Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter",
+      "title": "Le relais : petit courant, grand courant",
+      "title_en": "The relay: small current, large current",
+      "subtitle": "Deux circuits séparés, reliés par un champ magnétique",
+      "subtitle_en": "Two separate circuits, linked by a magnetic field"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_115_C01",
+      "title": "Courant et champ magnétique",
+      "title_en": "Current and magnetic field",
+      "content": "![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)\n\nUn interrupteur au poste de pilotage peut commander un démarreur de plusieurs centaines d’ampères. Le lien entre les deux est un champ magnétique.\n\n### Un courant crée un champ\nTout **courant** crée autour de son conducteur un **champ magnétique**. À distance égale :\n- le champ est **proportionnel au courant** : deux fois plus d’ampères, deux fois plus de champ ;\n- son **sens** suit celui du courant : inverser le courant inverse le champ.\n\nLa tension seule ne crée pas ce champ : il faut un courant. C’est pourquoi le compas de secours peut dévier quand on allume un gros consommateur. En enroulant le fil en **bobine**, on additionne le champ de chaque tour ; un noyau de fer le renforce encore.\n\n### Le solénoïde\nUn **solénoïde** est une bobine avec un **noyau mobile**. Sous courant, le champ attire le noyau. Il transforme donc un courant en un petit mouvement droit : ouvrir une vanne, tirer un verrou, bloquer un levier. À la coupure, le champ disparaît et un **ressort** ramène le noyau au repos.\n\nLe constructeur choisit cette position de repos : certaines vannes se ferment sans courant, d’autres s’ouvrent. Il faut donc savoir ce que devient chaque vanne en panne électrique.\n\n### Le relais\nUn **relais** est un interrupteur commandé par une bobine. Deux circuits séparés :\n- le **circuit de commande** : interrupteur, disjoncteur et bobine, avec un **petit** courant ;\n- le **circuit de puissance** : le contact du relais et la charge, avec un **grand** courant.\n\nIl permet de commander à distance une forte charge avec des fils fins, et d’éviter de faire passer les gros câbles par le poste de pilotage. Un gros relais s’appelle un **contacteur**.\n\nSur un schéma, un contact fermé est un trait continu, un contact ouvert un trait incliné. Un disjoncteur est un arc entre deux points : l’arc les touche s’il est fermé, il en est écarté s’il est ouvert.\n\nPour trouver une panne, partir de la bobine : est-elle alimentée ? Si non, le contact reste au repos, même si le circuit de puissance est intact.\n\n### L’induction\nUn champ magnétique qui **varie** à travers un conducteur y crée une tension : c’est l’**induction électromagnétique**. Le champ varie si le courant change (alternatif, mise en marche, coupure) ou si l’aimant bouge. Alternateurs et transformateurs en vivent.\n\nC’est aussi une source de **parasites** : un câble de puissance alternatif placé le long d’un câble de signal y induit une tension, sans aucun contact. Un courant continu bien stable ne gêne pas ainsi, sauf au moment où on l’établit ou le coupe. Remèdes : éloigner les câbles, torsader les deux fils du signal, les entourer d’un **blindage** relié à la masse.\n\n**À retenir**\n\n- Champ proportionnel au courant.\n- Solénoïde : un mouvement. Relais : un contact.\n- Pas d’induction sans variation du champ.",
+      "content_en": "![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)\n\nA switch on the flight deck can control a starter of several hundred amperes. The link between the two is a magnetic field.\n\n### A current creates a field\nEvery **current** creates a **magnetic field** around its conductor. At the same distance:\n- the field is **proportional to the current**: twice the amperes, twice the field;\n- its **direction** follows that of the current: reversing the current reverses the field.\n\nVoltage alone does not create this field: a current is needed. This is why the standby compass may deviate when a large consumer is switched on. Winding the wire into a **coil** adds up the field of each turn; an iron core strengthens it further.\n\n### The solenoid\nA **solenoid** is a coil with a **moving core**. When current flows, the field attracts the core. It therefore turns a current into a small straight movement: opening a valve, pulling a lock, blocking a lever. When the current is cut, the field disappears and a **spring** returns the core to rest.\n\nThe manufacturer chooses this rest position: some valves close without current, others open. It is therefore necessary to know what becomes of each valve in an electrical failure.\n\n### The relay\nA **relay** is a switch controlled by a coil. Two separate circuits:\n- the **control circuit**: switch, circuit breaker and coil, with a **small** current;\n- the **power circuit**: the relay contact and the load, with a **large** current.\n\nIt makes it possible to control a heavy load from a distance with thin wires, and avoids routing large cables through the flight deck. A large relay is called a **contactor**.\n\nOn a schematic, a closed contact is a continuous line, an open contact a slanted line. A circuit breaker is an arc between two dots: the arc touches them if it is closed, and is clear of them if it is open.\n\nTo find a fault, start from the coil: is it supplied? If not, the contact stays at rest, even if the power circuit is intact.\n\n### Induction\nA magnetic field that **varies** through a conductor creates a voltage in it: this is **electromagnetic induction**. The field varies if the current changes (AC, switching on, switching off) or if the magnet moves. Alternators and transformers depend on it.\n\nIt is also a source of **interference**: an AC power cable running along a signal cable induces a voltage in it, without any contact. A really steady direct current does not disturb in this way, except at the moment it is established or cut. Remedies: move the cables apart, twist the two signal wires together, surround them with a **shield** connected to earth.\n\n**Key points**\n\n- Field proportional to the current.\n- Solenoid: a movement. Relay: a contact.\n- No induction without a variation of the field.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.01.06.01",
+        "021.09.01.06.02",
+        "021.09.01.06.03",
+        "021.09.01.06.04",
+        "021.09.01.06.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.06.01, 021.09.01.06.02, 021.09.01.06.03, 021.09.01.06.04, 021.09.01.06.05"
+    },
+    {
+      "concept_id": "ATPL_021_115_C02",
+      "title": "Fusibles et disjoncteurs",
+      "title_en": "Fuses and circuit breakers",
+      "content": "Ces protections gardent d’abord le **câble**, qui traverse la cellule au milieu de matériaux combustibles. L’équipement vient après.\n\n### Deux principes\n- **Fusible** (fuse) : un fil calibré qui **fond** quand le courant est trop fort. Il sert une fois. Le remplacer par un autre du **même calibre**.\n- **Disjoncteur** (circuit breaker, CB) : un interrupteur qui **s’ouvre** seul. Son bouton sort ; on peut le réarmer. Sur un avion, il ouvre même si l’on tient le bouton enfoncé pendant le défaut (CS 25.1357).\n\n### Le calibre\nUn fusible est **calibré en ampères** : c’est le courant qu’il supporte en permanence sans fondre. Il doit être :\n- **au-dessus** du courant normal de l’équipement, avec une marge ;\n- **au-dessous** du courant que le câble supporte sans danger.\n\nExemple : un équipement de 224 W sous 28 V prend 8 A, et son câble supporte 15 A. Un calibre de 10 A convient ; 25 A laisserait brûler le câble. Le calibre ne dit pas à quelle vitesse il fond : plus la surintensité est forte, plus il est rapide.\n\n### Thermique ou magnétique\n\n| Disjoncteur | Ce qu’il détecte | Comment |\n|---|---|---|\n| **Thermique** | la **grandeur** du courant | un **bilame** (deux métaux collés) chauffe, se courbe et libère le contact |\n| **Magnétique**, à courant inverse | le **sens** du courant | le champ d’une bobine change de sens et ouvre le contact |\n\nLe second protège une génératrice : si sa tension tombe sous celle de la batterie, le courant s’inverse et la batterie se viderait dans la machine. C’est la distinction que retient le programme. Il existe aussi des disjoncteurs magnétiques sensibles à un courant très fort, plus rapides que les thermiques.\n\n### La surintensité passagère\nUne **surintensité** (overcurrent) n’est pas toujours un défaut. Un moteur prend au **démarrage** plusieurs fois son courant normal, pendant une fraction de seconde ou quelques secondes ; une lampe froide aussi.\n\nLe disjoncteur thermique tolère ces pointes, car son bilame met du **temps** à chauffer. Sa **courbe de déclenchement** donne ce temps selon le rapport courant ÷ calibre. On compare deux durées : celle de la pointe et celle lue sur la courbe. Sous 1 fois le calibre, il ne s’ouvre pas.\n\n**À retenir**\n\n- Protection : le câble d’abord.\n- Courant normal < calibre < limite du câble.\n- Thermique : combien. Magnétique à courant inverse : dans quel sens.\n- Pointe brève : le bilame n’a pas le temps de chauffer.",
+      "content_en": "These protections first guard the **cable**, which runs through the airframe among combustible materials. The equipment comes second.\n\n### Two principles\n- **Fuse**: a calibrated wire that **melts** when the current is too high. It works once. Replace it with another of the **same rating**.\n- **Circuit breaker** (CB): a switch that **opens** by itself. Its button pops out; it can be reset. On an aeroplane, it opens even if the button is held in during the fault (CS 25.1357).\n\n### The rating\nA fuse is **rated in amperes**: this is the current it carries continuously without melting. It must be:\n- **above** the normal current of the equipment, with a margin;\n- **below** the current that the cable carries without danger.\n\nExample: a 224 W item of equipment on 28 V takes 8 A, and its cable carries 15 A. A rating of 10 A is suitable; 25 A would let the cable burn. The rating does not say how quickly it melts: the higher the overcurrent, the faster it is.\n\n### Thermal or magnetic\n\n| Circuit breaker | What it detects | How |\n|---|---|---|\n| **Thermal** | the **magnitude** of the current | a **bimetallic strip** (two bonded metals) heats up, bends and releases the contact |\n| **Magnetic**, reverse current | the **direction** of the current | the field of a coil reverses and opens the contact |\n\nThe second protects a generator: if its voltage falls below that of the battery, the current reverses and the battery would discharge into the machine. This is the distinction made by the syllabus. There are also magnetic circuit breakers sensitive to a very high current, faster than thermal ones.\n\n### Transient overcurrent\nAn **overcurrent** is not always a fault. When **starting**, a motor takes several times its normal current, for a fraction of a second or a few seconds; so does a cold lamp.\n\nThe thermal circuit breaker tolerates these peaks, because its bimetallic strip takes **time** to heat up. Its **tripping curve** gives this time according to the ratio current ÷ rating. Two durations are compared: that of the peak and that read on the curve. Below 1 times the rating, it does not open.\n\n**Key points**\n\n- Protection: the cable first.\n- Normal current < rating < cable limit.\n- Thermal: how much. Magnetic reverse current: which way.\n- Brief peak: the bimetallic strip has no time to heat up.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.01.07.01",
+        "021.09.01.07.02",
+        "021.09.01.07.03",
+        "021.09.01.07.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.01, 021.09.01.07.02, 021.09.01.07.03, 021.09.01.07.07"
+    },
+    {
+      "concept_id": "ATPL_021_115_C03",
+      "title": "Court-circuit, feu et réarmement",
+      "title_en": "Short circuit, fire and reset",
+      "content": "Plusieurs incendies en vol ont suivi le réarmement d’un disjoncteur. Une multiplication suffit à comprendre pourquoi.\n\n### Ce qu’est un court-circuit\nUn **court-circuit** (short circuit) est un chemin de résistance presque nulle qui contourne la charge : isolant usé, fil contre la structure. Le courant n’est plus limité que par la petite résistance des câbles.\n\nExemple sous 28 V : une charge de 7 Ω prend 4 A et consomme 112 W. Un court-circuit ne laisse que 0,1 Ω de câble.\n- Courant : 28 ÷ 0,1 = 280 A.\n- Puissance dans le câble : P = U² ÷ R = 28 × 28 ÷ 0,1 = 7 840 W.\n\nAutant que quatre gros radiateurs électriques, concentrés dans un fil mince. L’énergie est cette puissance multipliée par le temps : la seule défense est de couper **vite**.\n\n### Pourquoi une surintensité met le feu\nLa chaleur produite chaque seconde dans un câble vaut **R × I²**. Le carré change tout : un courant 2 fois trop fort chauffe **4 fois** plus. L’isolant ramollit, fume, puis brûle ; le fil nu touche alors un voisin et crée un court-circuit.\n\nUne surcharge modérée mais longue est donc dangereuse elle aussi, sans étincelle visible.\n\n### Réarmer un disjoncteur\nUn disjoncteur ouvert a détecté quelque chose. L’ouvrir a arrêté les dégâts sans les réparer, et chaque réarmement en ajoute. L’AESA (bulletin SIB 2009-07) recommande :\n- **en vol**, ne pas réarmer, sauf si le système est nécessaire à la sécurité du vol et de l’atterrissage ;\n- dans ce cas, **une seule fois**, selon la documentation de l’avion ;\n- s’il s’ouvre de nouveau, le laisser ouvert ;\n- noter l’événement ; **au sol**, chercher la cause avec la maintenance.\n\n### Remplacer un fusible\nMême calibre, jamais plus. Un fusible trop fort laisse passer un courant que le câble ne supporte pas : le câble devient le fusible. Un calibre trop faible fond sans raison. Le transport commercial emporte des fusibles de rechange de chaque calibre remplaçable en vol (CAT.IDE.A.110).\n\n### Relancer un calculateur\nUn calculateur peut se figer alors que son alimentation est saine. Certaines procédures demandent alors de **tirer son disjoncteur**, d’attendre, puis de le repousser : la coupure efface l’état bloqué et l’appareil redémarre. Ici, le disjoncteur **ne s’est pas ouvert seul** : on s’en sert comme d’un interrupteur.\n\nOn ne le fait que si une **procédure décrite** le demande, pour le disjoncteur qu’elle nomme : un même disjoncteur peut alimenter d’autres systèmes. Ce n’est pas l’usage normal d’un disjoncteur, qui s’use à être manœuvré.\n\n**À retenir**\n\n- Court-circuit : R minuscule, I énorme.\n- Chaleur : avec le carré du courant.\n- En vol : ne pas réarmer, sauf besoin de sécurité, et une seule fois.\n- Fusible : même calibre.",
+      "content_en": "Several in-flight fires have followed the resetting of a circuit breaker. One multiplication is enough to understand why.\n\n### What a short circuit is\nA **short circuit** is a path of almost zero resistance that bypasses the load: worn insulation, a wire against the structure. The current is then limited only by the small resistance of the cables.\n\nExample on 28 V: a 7 Ω load takes 4 A and consumes 112 W. A short circuit leaves only 0.1 Ω of cable.\n- Current: 28 ÷ 0.1 = 280 A.\n- Power in the cable: P = U² ÷ R = 28 × 28 ÷ 0.1 = 7,840 W.\n\nAs much as four large electric heaters, concentrated in a thin wire. The energy is this power multiplied by time: the only defence is to cut it off **quickly**.\n\n### Why an overcurrent starts a fire\nThe heat produced each second in a cable is **R × I²**. The square changes everything: a current 2 times too high heats **4 times** more. The insulation softens, smokes, then burns; the bare wire then touches a neighbour and creates a short circuit.\n\nA moderate but long overload is therefore dangerous too, without any visible spark.\n\n### Resetting a circuit breaker\nAn open circuit breaker has detected something. Its opening has stopped the damage without repairing it, and each reset adds more. EASA (bulletin SIB 2009-07) recommends:\n- **in flight**, do not reset, unless the system is necessary for the safety of the flight and landing;\n- in that case, **once only**, in accordance with the aircraft documentation;\n- if it opens again, leave it open;\n- record the event; **on the ground**, look for the cause with maintenance.\n\n### Replacing a fuse\nSame rating, never higher. A fuse that is too strong lets through a current that the cable cannot carry: the cable becomes the fuse. A rating that is too low melts for no reason. Commercial air transport carries spare fuses of each rating that may be replaced in flight (CAT.IDE.A.110).\n\n### Restarting a computer\nA computer may freeze although its power supply is healthy. Some procedures then require **pulling its circuit breaker**, waiting, then pushing it back: the interruption clears the frozen state and the unit restarts. Here, the circuit breaker **has not opened by itself**: it is used as a switch.\n\nThis is done only if a **described procedure** requires it, for the circuit breaker it names: the same circuit breaker may supply other systems. This is not the normal use of a circuit breaker, which wears out when operated.\n\n**Key points**\n\n- Short circuit: tiny R, huge I.\n- Heat: with the square of the current.\n- In flight: do not reset, unless needed for safety, and once only.\n- Fuse: same rating.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.01.07.05",
+        "021.09.01.07.06",
+        "021.09.01.07.08",
+        "021.09.01.07.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.05, 021.09.01.07.06, 021.09.01.07.08, 021.09.01.07.04"
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "title": "Semi-conducteurs et portes logiques",
+      "title_en": "Semiconductors and logic gates",
+      "content": "Un manuel d’avion (FCOM, flight crew operating manual) explique une alarme par un petit schéma de portes. Savoir le lire dit pourquoi elle sonne, et ce qui la fera taire.\n\n### Les semi-conducteurs et la chaleur\nDiodes, transistors et circuits intégrés sont faits de **semi-conducteurs**. Quand ils chauffent :\n- leur résistance **diminue** et un **courant de fuite** apparaît là où rien ne devrait passer ;\n- leur fonctionnement dérive, puis devient faux ;\n- leur **durée de vie** se réduit, même si la panne ne vient que plus tard.\n\nD’où la ventilation des soutes électroniques. Un ventilateur en panne est un problème de calculateurs, pas de confort.\n\n### Les cinq fonctions\nChaque entrée et chaque sortie vaut **1** (vrai, présent) ou **0** (faux, absent).\n\n| Fonction | La sortie vaut 1 quand | Forme du symbole ANSI |\n|---|---|---|\n| **ET** (AND) | **toutes** les entrées sont à 1 | un **D** : côté entrée plat, côté sortie en demi-cercle |\n| **OU** (OR) | **au moins une** entrée est à 1 | un **bouclier** : côté entrée creux, côté sortie en pointe |\n| **NON** (NOT) | l’entrée est à 0 | un **triangle** suivi d’un petit rond |\n| **NON-ET** (NAND) | **au moins une** entrée est à 0 | un D suivi d’un petit rond |\n| **NON-OU** (NOR) | **toutes** les entrées sont à 0 | un bouclier suivi d’un petit rond |\n\nSur la figure, les entrées sont à gauche et la sortie à droite :\n- **V** : OU ; **Z** : NON-OU. Même bouclier, le petit rond en plus.\n- **Y** : ET ; **W** : NON-ET. Même D, le petit rond en plus.\n- **X** : NON, une seule entrée.\n\nLe **petit rond** inverse : on calcule la porte sans lui, puis on échange 0 et 1.\n\n### Table de vérité\n\n| E | F | ET | OU | NON-ET | NON-OU |\n|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 1 | 1 | 0 |\n| 1 | 1 | 1 | 1 | 0 | 0 |\n\n### Lire un schéma de logique\n1. Écrire 0 ou 1 sur chaque entrée, d’après l’état réel de l’avion. Attention au nom de l’entrée : « train verrouillé bas » vaut 1 quand le train est sorti.\n2. Avancer porte par porte, vers la sortie.\n3. Pour trouver ce qui arrête une alarme, chercher l’entrée qui bloque la porte finale : une porte ET s’arrête dès qu’**une** entrée passe à 0.\n\nExemple : une alarme de train sonne si « altitude basse » ET NON « train verrouillé bas ». À basse altitude, train sorti : l’entrée train vaut 1, la porte NON donne 0, la porte ET donne 0. L’alarme se tait.\n\n**À retenir**\n\n- Chaleur : fuite de courant, erreurs, vie plus courte.\n- ET : toutes. OU : au moins une. Petit rond : inverser.\n- Lire dans l’ordre : entrées, portes, sortie.\n\n![Les symboles ANSI des cinq portes logiques, repérés par les lettres V à Z](/illustrations/pro-021-115-f3.svg)",
+      "content_en": "An aeroplane manual (FCOM, flight crew operating manual) explains a warning with a small diagram of gates. Being able to read it tells why it sounds, and what will silence it.\n\n### Semiconductors and heat\nDiodes, transistors and integrated circuits are made of **semiconductors**. When they heat up:\n- their resistance **decreases** and a **leakage current** appears where nothing should flow;\n- their operation drifts, then becomes wrong;\n- their **life** is shortened, even if the failure only comes later.\n\nHence the ventilation of electronic bays. A failed fan is a computer problem, not a comfort problem.\n\n### The five functions\nEach input and each output is **1** (true, present) or **0** (false, absent).\n\n| Function | The output is 1 when | Shape of the ANSI symbol |\n|---|---|---|\n| **AND** | **all** the inputs are at 1 | a **D**: flat input side, semicircular output side |\n| **OR** | **at least one** input is at 1 | a **shield**: hollow input side, pointed output side |\n| **NOT** | the input is at 0 | a **triangle** followed by a small circle |\n| **NAND** | **at least one** input is at 0 | a D followed by a small circle |\n| **NOR** | **all** the inputs are at 0 | a shield followed by a small circle |\n\nIn the figure, the inputs are on the left and the output on the right:\n- **V**: OR; **Z**: NOR. Same shield, plus the small circle.\n- **Y**: AND; **W**: NAND. Same D, plus the small circle.\n- **X**: NOT, a single input.\n\nThe **small circle** inverts: work out the gate without it, then swap 0 and 1.\n\n### Truth table\n\n| E | F | AND | OR | NAND | NOR |\n|---|---|---|---|---|---|\n| 0 | 0 | 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 1 | 1 | 0 |\n| 1 | 1 | 1 | 1 | 0 | 0 |\n\n### Reading a logic diagram\n1. Write 0 or 1 on each input, from the actual state of the aeroplane. Beware of the name of the input: “gear locked down” is 1 when the gear is down.\n2. Move forward gate by gate, towards the output.\n3. To find what stops a warning, look for the input that blocks the final gate: an AND gate stops as soon as **one** input goes to 0.\n\nExample: a gear warning sounds if “low altitude” AND NOT “gear locked down”. At low altitude, gear down: the gear input is 1, the NOT gate gives 0, the AND gate gives 0. The warning is silent.\n\n**Key points**\n\n- Heat: current leakage, errors, shorter life.\n- AND: all. OR: at least one. Small circle: invert.\n- Read in order: inputs, gates, output.\n\n![The ANSI symbols of the five logic gates, identified by the letters V to Z](/illustrations/en/pro-021-115-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.01.08.01",
+        "021.09.01.08.02",
+        "021.09.01.08.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.01, 021.09.01.08.02, 021.09.01.08.03"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_115_C01",
+      "concept_title": "Courant et champ magnétique",
+      "level": 2,
+      "question": "Le câble du dégivrage de pare-brise, en courant continu, passe près du compas de secours. Son courant passe de 5 A à 15 A, dans le même sens. Que devient le champ magnétique de ce câble à l’endroit du compas ?",
+      "question_en": "The windscreen heating cable, carrying DC, runs near the standby compass. Its current goes from 5 A to 15 A, in the same direction. What happens to the magnetic field of this cable at the compass?",
+      "options": [
+        "Il devient 3 fois plus fort et garde son sens",
+        "Il devient 9 fois plus fort et garde son sens",
+        "Il garde sa force, car la tension est la même",
+        "Il devient 3 fois plus fort et change de sens"
+      ],
+      "options_en": [
+        "It becomes 3 times stronger and keeps its direction",
+        "It becomes 9 times stronger and keeps its direction",
+        "It keeps its strength, because the voltage is the same",
+        "It becomes 3 times stronger and reverses its direction"
+      ],
+      "correct_answer": "Il devient 3 fois plus fort et garde son sens",
+      "explanation": "Le champ créé par un courant est proportionnel à ce courant : 15 ÷ 5 = 3. Son sens ne change que si le courant s’inverse, ce qui n’est pas le cas. Répondre 9 applique la règle de la chaleur, qui suit le carré du courant. C’est bien le courant, et non la tension, qui crée le champ.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The field created by a current is proportional to that current: 15 ÷ 5 = 3. Its direction changes only if the current reverses, which is not the case. Answering 9 applies the rule for heat, which follows the square of the current. It is indeed the current, not the voltage, that creates the field.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.06.01",
+        "021.09.01.06.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.06.01, 021.09.01.06.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "15/5",
+        "value": 3,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_021_115_C01",
+      "concept_title": "Courant et champ magnétique",
+      "level": 1,
+      "question": "Une vanne à solénoïde est maintenue ouverte par le courant de sa bobine, contre l’effort d’un ressort. L’alimentation électrique est perdue. Que fait la vanne ?",
+      "question_en": "A solenoid valve is held open by the current in its coil, against the force of a spring. The electrical supply is lost. What does the valve do?",
+      "options": [
+        "Elle se ferme, car le champ disparaît et le ressort pousse le noyau",
+        "Elle reste ouverte, car le champ demeure dans le noyau de fer",
+        "Elle reste ouverte, car le ressort bloque le noyau en place",
+        "Elle se ferme, car le champ s’inverse et repousse le noyau"
+      ],
+      "options_en": [
+        "It closes, because the field disappears and the spring pushes the core",
+        "It stays open, because the field remains in the iron core",
+        "It stays open, because the spring locks the core in place",
+        "It closes, because the field reverses and repels the core"
+      ],
+      "correct_answer": "Elle se ferme, car le champ disparaît et le ressort pousse le noyau",
+      "explanation": "Le champ du solénoïde n’existe que tant que le courant passe. Courant coupé, plus rien ne s’oppose au ressort, qui ramène le noyau à sa position de repos : ici, vanne fermée. Le champ ne s’inverse pas, il s’annule. Le noyau est choisi pour ne presque pas garder d’aimantation, sinon la vanne ne reviendrait pas.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The field of the solenoid exists only while the current flows. With the current cut, nothing opposes the spring any longer, and it returns the core to its rest position: here, valve closed. The field does not reverse, it vanishes. The core is chosen to keep almost no magnetism, otherwise the valve would not return.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.06.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.06.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C01",
+      "concept_title": "Courant et champ magnétique",
+      "level": 3,
+      "question": "L’annexe montre l’alimentation d’une pompe par un relais, dans l’état où elle se trouve en vol. Un disjoncteur est fermé si son arc touche les deux points, ouvert si l’arc en est écarté. L’équipage a mis la pompe en marche, mais elle ne tourne pas. Quelle est la cause ?\n\n![Annexe : commande d’une pompe par un relais](/illustrations/quiz-pro-021-115-f1.svg)",
+      "question_en": "The appendix shows the supply of a pump through a relay, in its state in flight. A circuit breaker is closed if its arc touches both dots, open if the arc is clear of them. The crew has switched the pump on, but it is not running. What is the cause?\n\n![Appendix: control of a pump through a relay](/illustrations/en/quiz-pro-021-115-f1.svg)",
+      "options": [
+        "Le disjoncteur de commande est ouvert, donc la bobine n’est pas alimentée",
+        "L’interrupteur est ouvert, donc la bobine n’est pas alimentée",
+        "La bobine est alimentée, mais le contact du relais reste ouvert",
+        "Le disjoncteur de puissance est ouvert, donc la pompe n’est pas alimentée"
+      ],
+      "options_en": [
+        "The control circuit breaker is open, so the coil is not supplied",
+        "The switch is open, so the coil is not supplied",
+        "The coil is supplied, but the relay contact stays open",
+        "The power circuit breaker is open, so the pump is not supplied"
+      ],
+      "correct_answer": "Le disjoncteur de commande est ouvert, donc la bobine n’est pas alimentée",
+      "explanation": "On suit d’abord la commande : l’interrupteur est fermé, mais le disjoncteur de cette ligne est ouvert. Aucun courant ne va à la bobine, le relais reste au repos et son contact ouvert. Du côté puissance, le disjoncteur est fermé : la tension attend devant le contact. Accuser le contact suppose une bobine alimentée, ce que le schéma exclut.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The control side is followed first: the switch is closed, but the circuit breaker of this line is open. No current goes to the coil, the relay stays at rest and its contact stays open. On the power side, the circuit breaker is closed: the voltage is waiting in front of the contact. Blaming the contact assumes a supplied coil, which the schematic rules out.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.06.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.06.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C01",
+      "concept_title": "Courant et champ magnétique",
+      "level": 2,
+      "question": "Un câble de puissance alternatif longe un câble de casque sur plusieurs mètres, sans le toucher. Un ronflement apparaît dans le casque. Comment la perturbation passe-t-elle d’un câble à l’autre ?",
+      "question_en": "An AC power cable runs along a headset cable for several metres, without touching it. A hum appears in the headset. How does the disturbance pass from one cable to the other?",
+      "options": [
+        "La chaleur du premier augmente la résistance du second",
+        "Le champ variable du premier induit une tension dans le second",
+        "Le champ constant du premier aimante le cuivre du second",
+        "Le courant du premier traverse l’isolant jusqu’au second"
+      ],
+      "options_en": [
+        "The heat of the first increases the resistance of the second",
+        "The varying field of the first induces a voltage in the second",
+        "The constant field of the first magnetises the copper of the second",
+        "The current of the first passes through the insulation to the second"
+      ],
+      "correct_answer": "Le champ variable du premier induit une tension dans le second",
+      "explanation": "Le courant alternatif crée un champ qui varie sans cesse. Ce champ traverse le câble voisin et y induit une tension de même fréquence, que l’on entend. Un champ constant n’induirait rien, et le cuivre ne s’aimante pas. L’isolant n’a pas besoin d’être abîmé. On corrige en éloignant les câbles, en torsadant la paire de signal ou en la blindant.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The alternating current creates a field that varies continuously. This field passes through the neighbouring cable and induces in it a voltage of the same frequency, which is heard. A constant field would induce nothing, and copper does not become magnetised. The insulation need not be damaged. The remedy is to move the cables apart, twist the signal pair or shield it.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.06.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.06.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C02",
+      "concept_title": "Fusibles et disjoncteurs",
+      "level": 2,
+      "question": "Un disjoncteur d’avion certifié selon la CS-25 s’ouvre à cause d’un court-circuit. Un pilote repousse le bouton et le tient enfoncé avec le doigt, alors que le défaut existe toujours. Que fait le disjoncteur ?",
+      "question_en": "A circuit breaker of an aeroplane certified under CS-25 opens because of a short circuit. A pilot pushes the button back and holds it in with a finger, while the fault still exists. What does the circuit breaker do?",
+      "options": [
+        "Il laisse passer le courant, puis fond comme un fusible",
+        "Il coupe le circuit, mais seulement au relâchement du bouton",
+        "Il laisse passer le courant, limité à son calibre",
+        "Il coupe le circuit, même si le bouton est tenu"
+      ],
+      "options_en": [
+        "It lets the current through, then melts like a fuse",
+        "It breaks the circuit, but only when the button is released",
+        "It lets the current through, limited to its rating",
+        "It breaks the circuit, even though the button is held"
+      ],
+      "correct_answer": "Il coupe le circuit, même si le bouton est tenu",
+      "explanation": "La CS 25.1357 exige qu’un dispositif réarmable ouvre le circuit en cas de surcharge ou de défaut, quelle que soit la position de sa commande. Tenir le bouton ne sert donc à rien, mais chaque essai renvoie un instant le courant de défaut dans le câble. Un disjoncteur coupe ou laisse passer : il ne limite pas le courant à son calibre, et il ne fond pas.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "CS 25.1357 requires a resettable device to open the circuit in case of overload or fault, whatever the position of its control. Holding the button is therefore useless, but each attempt briefly sends the fault current back into the cable. A circuit breaker opens or lets current through: it does not limit the current to its rating, and it does not melt.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ],
+      "regulatory_reference": "CS 25.1357 c)"
+    },
+    {
+      "concept_id": "ATPL_021_115_C02",
+      "concept_title": "Fusibles et disjoncteurs",
+      "level": 2,
+      "question": "Un équipement de 140 W fonctionne sous 28 V. Son câble supporte 10 A au plus. Le fusible doit dépasser d’au moins 25 % le courant normal, sans dépasser la limite du câble. Quel calibre convient ?",
+      "question_en": "A 140 W item of equipment runs on 28 V. Its cable carries 10 A at most. The fuse must exceed the normal current by at least 25 %, without exceeding the cable limit. Which rating is suitable?",
+      "options": [
+        "20 A",
+        "7,5 A",
+        "5 A",
+        "12 A"
+      ],
+      "options_en": [
+        "20 A",
+        "7.5 A",
+        "5 A",
+        "12 A"
+      ],
+      "correct_answer": "7,5 A",
+      "explanation": "Courant normal : 140 ÷ 28 = 5 A ; avec 25 % de marge, il faut au moins 6,25 A. Le câble interdit plus de 10 A. Seul 7,5 A tient entre les deux. Un fusible de 5 A n’a aucune marge et fondrait sans défaut réel. Avec 12 A ou 20 A, le câble pourrait surchauffer avant que le fusible ne fonde.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "Normal current: 140 ÷ 28 = 5 A; with a 25 % margin, at least 6.25 A is needed. The cable forbids more than 10 A. Only 7.5 A lies between the two. A 5 A fuse has no margin and would melt without any real fault. With 12 A or 20 A, the cable could overheat before the fuse melts.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C02",
+      "concept_title": "Fusibles et disjoncteurs",
+      "level": 1,
+      "question": "Une génératrice à courant continu ralentit et sa tension passe sous celle de la batterie. Quel type de disjoncteur la sépare alors du réseau, et que détecte-t-il ?",
+      "question_en": "A DC generator slows down and its voltage falls below that of the battery. Which type of circuit breaker then disconnects it from the network, and what does it detect?",
+      "options": [
+        "Un disjoncteur magnétique, sensible à la fréquence du courant",
+        "Un disjoncteur thermique, sensible au sens du courant",
+        "Un disjoncteur thermique, sensible à la grandeur du courant",
+        "Un disjoncteur magnétique, sensible au sens du courant"
+      ],
+      "options_en": [
+        "A magnetic circuit breaker, sensitive to the frequency of the current",
+        "A thermal circuit breaker, sensitive to the direction of the current",
+        "A thermal circuit breaker, sensitive to the magnitude of the current",
+        "A magnetic circuit breaker, sensitive to the direction of the current"
+      ],
+      "correct_answer": "Un disjoncteur magnétique, sensible au sens du courant",
+      "explanation": "Quand la batterie a la tension la plus haute, le courant s’inverse et part vers la génératrice. Le champ de la bobine du disjoncteur magnétique change alors de sens et ouvre le contact. Le disjoncteur thermique mesure un échauffement : il réagit à la grandeur du courant et ignore son sens, donc un courant inverse modéré lui échappe. Un courant continu n’a pas de fréquence.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "When the battery has the higher voltage, the current reverses and flows to the generator. The field of the coil of the magnetic circuit breaker then changes direction and opens the contact. The thermal circuit breaker measures heating: it reacts to the magnitude of the current and ignores its direction, so a moderate reverse current escapes it. A direct current has no frequency.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C02",
+      "concept_title": "Fusibles et disjoncteurs",
+      "level": 3,
+      "question": "L’annexe donne la courbe de déclenchement d’un disjoncteur thermique de 10 A. Il protège un moteur qui prend 40 A pendant 3 s au démarrage, puis 8 A en marche. Que fait le disjoncteur ?\n\n![Annexe : courbe de déclenchement d’un disjoncteur thermique](/illustrations/quiz-pro-021-115-f2.svg)",
+      "question_en": "The appendix gives the tripping curve of a 10 A thermal circuit breaker. It protects a motor that takes 40 A for 3 s when starting, then 8 A when running. What does the circuit breaker do?\n\n![Appendix: tripping curve of a thermal circuit breaker](/illustrations/en/quiz-pro-021-115-f2.svg)",
+      "options": [
+        "Il reste fermé au démarrage, car à 40 A il lui faut environ 7 s pour s’ouvrir",
+        "Il s’ouvre au démarrage, car à 40 A il lui faut environ 1 s pour s’ouvrir",
+        "Il reste fermé au démarrage, puis s’ouvre en marche, après environ 2 s à 8 A",
+        "Il s’ouvre au démarrage, car il coupe aussitôt tout courant de plus de 10 A"
+      ],
+      "options_en": [
+        "It stays closed during starting, because at 40 A it needs about 7 s to open",
+        "It opens during starting, because at 40 A it needs about 1 s to open",
+        "It stays closed during starting, then opens when running, after about 2 s at 8 A",
+        "It opens during starting, because it cuts any current above 10 A at once"
+      ],
+      "correct_answer": "Il reste fermé au démarrage, car à 40 A il lui faut environ 7 s pour s’ouvrir",
+      "explanation": "Au démarrage, le rapport est 40 ÷ 10 = 4 fois le calibre : la courbe donne environ 7 s. La pointe ne dure que 3 s, le bilame n’a pas le temps de chauffer assez. En marche, 8 A font 0,8 fois le calibre : il n’y a pas de déclenchement. Lire la courbe à 8 au lieu de 0,8 donne le faux délai de 2 s ; le délai de 1 s correspond à 100 A.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "When starting, the ratio is 40 ÷ 10 = 4 times the rating: the curve gives about 7 s. The peak lasts only 3 s, so the bimetallic strip has no time to heat up enough. When running, 8 A is 0.8 times the rating: there is no tripping. Reading the curve at 8 instead of 0.8 gives the false delay of 2 s; the delay of 1 s corresponds to 100 A.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.07",
+        "021.09.01.07.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.07, 021.09.01.07.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C03",
+      "concept_title": "Court-circuit, feu et réarmement",
+      "level": 3,
+      "question": "Une barre de 28 V alimente une lampe par des câbles dont la résistance totale est de 0,05 Ω. La lampe seule a une résistance de 2,75 Ω. Un court-circuit se produit aux bornes de la lampe. En négligeant la résistance de la source, quelle puissance chauffe les câbles tant que le disjoncteur ne s’est pas ouvert ?",
+      "question_en": "A 28 V busbar supplies a lamp through cables whose total resistance is 0.05 Ω. The lamp alone has a resistance of 2.75 Ω. A short circuit occurs across the lamp. Neglecting the resistance of the source, what power heats the cables until the circuit breaker opens?",
+      "options": [
+        "Environ 0,005 kW",
+        "Environ 0,28 kW",
+        "Environ 15,7 kW",
+        "Environ 0,56 kW"
+      ],
+      "options_en": [
+        "About 0.005 kW",
+        "About 0.28 kW",
+        "About 15.7 kW",
+        "About 0.56 kW"
+      ],
+      "correct_answer": "Environ 15,7 kW",
+      "explanation": "Le court-circuit supprime la lampe : il ne reste que 0,05 Ω. Le courant devient 28 ÷ 0,05 = 560 A et la puissance 28 × 560 ≈ 15 700 W. Prendre 560 pour des watts confond courant et puissance. Garder la lampe dans le circuit (2,8 Ω) donne 10 A : 280 W au total, et 5 W dans les câbles. D’où le risque de feu si la coupure tarde.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The short circuit removes the lamp: only 0.05 Ω remains. The current becomes 28 ÷ 0.05 = 560 A and the power 28 × 560 ≈ 15,700 W. Taking 560 as watts confuses current with power. Keeping the lamp in the circuit (2.8 Ω) gives 10 A: 280 W in total, and 5 W in the cables. Hence the fire risk if the cut-off is slow.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.05",
+        "021.09.01.07.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.05, 021.09.01.07.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "28**2/0.05/1000",
+        "value": 15.7,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_021_115_C03",
+      "concept_title": "Court-circuit, feu et réarmement",
+      "level": 2,
+      "question": "En vol, le disjoncteur d’un équipement non nécessaire à la sécurité s’ouvre seul. Aucune fumée n’est perçue et aucune procédure de l’avion ne traite le cas. Que faire ?",
+      "question_en": "In flight, the circuit breaker of an item of equipment that is not needed for safety opens by itself. No smoke is noticed and no aircraft procedure covers the case. What should be done?",
+      "options": [
+        "Le réarmer une fois, après une minute de refroidissement",
+        "Le laisser ouvert et le refermer juste avant l’atterrissage",
+        "Le laisser ouvert et signaler l’événement à la maintenance",
+        "Le réarmer deux fois au plus, en surveillant l’ampèremètre"
+      ],
+      "options_en": [
+        "Reset it once, after one minute of cooling",
+        "Leave it open and close it again just before landing",
+        "Leave it open and report the event to maintenance",
+        "Reset it twice at most, while watching the ammeter"
+      ],
+      "correct_answer": "Le laisser ouvert et signaler l’événement à la maintenance",
+      "explanation": "L’AESA recommande de ne pas réarmer en vol, sauf si le système est nécessaire à la poursuite et à la fin du vol en sécurité ; ici, il ne l’est pas. L’ouverture signale peut-être un câble abîmé, et chaque réarmement aggrave le dégât. L’essai unique n’a de sens que pour un système nécessaire. L’absence de fumée ne prouve pas que le câble est sain, et refroidir ne répare rien.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "EASA recommends not resetting in flight, unless the system is necessary for continued safe flight and landing; here, it is not. The opening may indicate a damaged cable, and each reset makes the damage worse. A single attempt makes sense only for a necessary system. The absence of smoke does not prove that the cable is healthy, and cooling repairs nothing.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.08",
+        "021.09.01.07.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.08, 021.09.01.07.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "AESA, SIB 2009-07"
+    },
+    {
+      "concept_id": "ATPL_021_115_C03",
+      "concept_title": "Court-circuit, feu et réarmement",
+      "level": 1,
+      "question": "Un fusible de 5 A vient de fondre. Le seul fusible de rechange est de 15 A. Quel danger y a-t-il à le monter ?",
+      "question_en": "A 5 A fuse has just melted. The only spare fuse is a 15 A one. What is the danger of fitting it?",
+      "options": [
+        "L’équipement reçoit une tension trois fois plus forte",
+        "Le fusible fond dès que l’équipement est mis en marche",
+        "Le courant normal triple et décharge la batterie",
+        "Le câble peut surchauffer sans que le fusible fonde"
+      ],
+      "options_en": [
+        "The equipment receives a voltage three times higher",
+        "The fuse melts as soon as the equipment is switched on",
+        "The normal current triples and drains the battery",
+        "The cable may overheat without the fuse melting"
+      ],
+      "correct_answer": "Le câble peut surchauffer sans que le fusible fonde",
+      "explanation": "Le calibre est le courant supporté en permanence. Avec 15 A, un défaut de 12 A passerait sans limite de temps dans un câble prévu pour bien moins, qui chaufferait jusqu’à brûler son isolant. Un fusible ne change ni la tension ni le courant normal, que fixe l’équipement. Il fondrait plus tard, pas plus tôt.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The rating is the current carried continuously. With 15 A, a 12 A fault would flow indefinitely through a cable designed for much less, which would heat up until its insulation burns. A fuse changes neither the voltage nor the normal current, which is set by the equipment. It would melt later, not sooner.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C03",
+      "concept_title": "Court-circuit, feu et réarmement",
+      "level": 2,
+      "question": "Un calculateur se fige en vol. Une procédure du manuel demande de tirer son disjoncteur, d’attendre, puis de le repousser. En quoi ce cas diffère-t-il du réarmement d’un disjoncteur qui s’est ouvert seul ?",
+      "question_en": "A computer freezes in flight. A procedure in the manual requires its circuit breaker to be pulled, then pushed back after a delay. How does this case differ from resetting a circuit breaker that opened by itself?",
+      "options": [
+        "Aucune surintensité n’a eu lieu : la coupure sert à refroidir le câble",
+        "Une surintensité a eu lieu, mais l’appareil l’a déjà corrigée",
+        "Une surintensité a eu lieu, mais le manuel l’accepte deux fois",
+        "Aucune surintensité n’a eu lieu : la coupure sert à relancer l’appareil"
+      ],
+      "options_en": [
+        "No overcurrent occurred: the interruption is used to cool the cable",
+        "An overcurrent occurred, but the unit has already corrected it",
+        "An overcurrent occurred, but the manual accepts it twice",
+        "No overcurrent occurred: the interruption is used to restart the unit"
+      ],
+      "correct_answer": "Aucune surintensité n’a eu lieu : la coupure sert à relancer l’appareil",
+      "explanation": "Le disjoncteur n’a pas déclenché : l’équipage s’en sert comme d’un interrupteur pour effacer l’état bloqué du calculateur. Le câble n’a rien subi, donc il n’y a rien à refroidir. Quand le disjoncteur s’est ouvert seul, un courant trop fort est passé, et le remettre peut aggraver un défaut. Hors procédure décrite, on ne tire pas un disjoncteur : il peut alimenter d’autres systèmes.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The circuit breaker did not trip: the crew uses it as a switch to clear the frozen state of the computer. The cable has suffered nothing, so there is nothing to cool. When the circuit breaker opened by itself, too high a current flowed, and resetting it may make a fault worse. Outside a described procedure, a circuit breaker is not pulled: it may supply other systems.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.07.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.07.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "concept_title": "Semi-conducteurs et portes logiques",
+      "level": 1,
+      "question": "Le ventilateur d’une soute électronique tombe en panne et la température des circuits augmente. Quel effet cela a-t-il sur leurs semi-conducteurs ?",
+      "question_en": "The fan of an electronic bay fails and the temperature of the circuits rises. What effect does this have on their semiconductors?",
+      "options": [
+        "Une résistance plus forte, sans effet sur la durée de vie",
+        "Plus de courant de fuite, sans effet sur la durée de vie",
+        "Plus de courant de fuite et une durée de vie plus courte",
+        "Une résistance plus forte et une durée de vie plus courte"
+      ],
+      "options_en": [
+        "A higher resistance, with no effect on life",
+        "More leakage current, with no effect on life",
+        "More leakage current and a shorter life",
+        "A higher resistance and a shorter life"
+      ],
+      "correct_answer": "Plus de courant de fuite et une durée de vie plus courte",
+      "explanation": "La chaleur libère des électrons dans un semi-conducteur : sa résistance baisse et un courant de fuite passe là où le composant devrait bloquer. Le fonctionnement devient douteux et le vieillissement s’accélère, même si la panne n’arrive que des semaines plus tard. Une résistance qui augmente avec la température est le comportement d’un métal.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "Heat frees electrons in a semiconductor: its resistance falls and a leakage current flows where the component should block. Operation becomes doubtful and ageing speeds up, even if the failure comes only weeks later. A resistance that increases with temperature is the behaviour of a metal.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.08.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "concept_title": "Semi-conducteurs et portes logiques",
+      "level": 2,
+      "question": "Sur un schéma de logique aux normes ANSI, un symbole a un côté entrée plat, un côté sortie en demi-cercle et un petit rond sur la sortie. Ses deux entrées valent 1 et 0. Quelle est cette porte, et que vaut sa sortie ?",
+      "question_en": "On a logic diagram drawn to ANSI standards, a symbol has a flat input side, a semicircular output side and a small circle on the output. Its two inputs are 1 and 0. Which gate is it, and what is its output?",
+      "options": [
+        "NON-OU (NOR), sortie à 0",
+        "OU (OR), sortie à 1",
+        "NON-ET (NAND), sortie à 1",
+        "ET (AND), sortie à 0"
+      ],
+      "options_en": [
+        "NOR, output at 0",
+        "OR, output at 1",
+        "NAND, output at 1",
+        "AND, output at 0"
+      ],
+      "correct_answer": "NON-ET (NAND), sortie à 1",
+      "explanation": "La forme en D est celle de la porte ET ; le petit rond inverse la sortie : c’est une porte NON-ET. Avec 1 et 0, la porte ET donnerait 0, donc la sortie inversée vaut 1. Oublier le petit rond fait répondre ET et 0. Les portes OU et NON-OU ont un côté entrée creux et une pointe à la sortie.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The D shape is that of the AND gate; the small circle inverts the output: it is a NAND gate. With 1 and 0, the AND gate would give 0, so the inverted output is 1. Forgetting the small circle leads to the answer AND and 0. OR and NOR gates have a hollow input side and a pointed output.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.08.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "concept_title": "Semi-conducteurs et portes logiques",
+      "level": 3,
+      "question": "Sur un avion donné, une porte ET à trois entrées commande une alarme de configuration :\n- entrée P : avion au sol ;\n- entrée Q : manettes de poussée avancées ;\n- entrée R : sortie d’une porte OU, qui reçoit « volets rentrés » et la sortie d’une porte NON dont l’entrée est « aérofreins rentrés ».\n\nL’avion est au sol, manettes avancées, volets rentrés et aérofreins rentrés. Que fait l’alarme, et quelle action la fait changer d’état ?",
+      "question_en": "On a given aeroplane, a three-input AND gate controls a configuration warning:\n- input P: aeroplane on the ground;\n- input Q: thrust levers advanced;\n- input R: output of an OR gate, which receives “flaps up” and the output of a NOT gate whose input is “speedbrakes retracted”.\n\nThe aeroplane is on the ground, thrust levers advanced, flaps up and speedbrakes retracted. What does the warning do, and which action changes its state?",
+      "options": [
+        "Elle se tait ; sortir les aérofreins la fait sonner",
+        "Elle sonne ; sortir les volets la fait taire",
+        "Elle se tait ; sortir les volets la fait sonner",
+        "Elle sonne ; sortir les aérofreins la fait taire"
+      ],
+      "options_en": [
+        "It is silent; extending the speedbrakes makes it sound",
+        "It sounds; extending the flaps silences it",
+        "It is silent; extending the flaps makes it sound",
+        "It sounds; extending the speedbrakes silences it"
+      ],
+      "correct_answer": "Elle sonne ; sortir les volets la fait taire",
+      "explanation": "P = 1 et Q = 1. Aérofreins rentrés : l’entrée du NON vaut 1, sa sortie vaut 0. Volets rentrés : 1. La porte OU reçoit 1 et 0, donc R = 1. Les trois entrées de la porte ET sont à 1 : l’alarme sonne. Sortir les volets met les deux entrées du OU à 0 et la fait taire. Sortir les aérofreins mettrait la sortie du NON à 1 : l’alarme continuerait.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "P = 1 and Q = 1. Speedbrakes retracted: the input of the NOT gate is 1, its output is 0. Flaps up: 1. The OR gate receives 1 and 0, so R = 1. All three inputs of the AND gate are at 1: the warning sounds. Extending the flaps sets both OR inputs to 0 and silences it. Extending the speedbrakes would set the NOT output to 1: the warning would continue.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.08.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "concept_title": "Semi-conducteurs et portes logiques",
+      "level": 2,
+      "question": "Une porte logique reçoit deux signaux, qui valent 1 quand la pompe correspondante est en marche. Sa sortie doit allumer un voyant seulement si les deux pompes sont arrêtées. Quelle porte de l’annexe convient ?\n\n![Annexe : quatre portes logiques, P, Q, R et S](/illustrations/quiz-pro-021-115-f4.svg)",
+      "question_en": "A logic gate receives two signals, each at 1 when the corresponding pump is running. Its output must light an indicator only if both pumps are stopped. Which gate in the appendix is suitable?\n\n![Appendix: four logic gates, P, Q, R and S](/illustrations/en/quiz-pro-021-115-f4.svg)",
+      "options": [
+        "La porte R",
+        "La porte Q",
+        "La porte P",
+        "La porte S"
+      ],
+      "options_en": [
+        "Gate R",
+        "Gate Q",
+        "Gate P",
+        "Gate S"
+      ],
+      "correct_answer": "La porte Q",
+      "explanation": "Il faut une sortie à 1 pour les seules entrées 0 et 0 : c’est la porte NON-OU, un bouclier suivi d’un petit rond (Q). La porte NON-ET (R) allumerait aussi le voyant avec une seule pompe arrêtée. La porte ET (P) l’allumerait quand les deux pompes tournent. La porte OU (S), dès que l’une des deux tourne.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The output must be 1 only for inputs 0 and 0: this is the NOR gate, a shield followed by a small circle (Q). The NAND gate (R) would also light the indicator with only one pump stopped. The AND gate (P) would light it when both pumps are running. The OR gate (S), as soon as either one is running.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.08.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_115_C04",
+      "concept_title": "Semi-conducteurs et portes logiques",
+      "level": 3,
+      "question": "L’annexe montre la logique d’un voyant d’alarme ; chaque entrée vaut 1 quand ce qui est écrit est vrai. Dans quelle situation le voyant s’allume-t-il ?\n\n![Annexe : logique d’un voyant d’alarme, quatre entrées et trois portes logiques](/illustrations/quiz-pro-021-115-f5.svg)",
+      "question_en": "The appendix shows the logic of a warning light; each input is at 1 when what is written is true. In which situation does the light come on?\n\n![Appendix: logic of a warning light, four inputs and three logic gates](/illustrations/en/quiz-pro-021-115-f5.svg)",
+      "options": [
+        "Portes : une ouverte, une fermée ; moteur en marche ; 40 kt",
+        "Portes : deux ouvertes ; moteur en marche ; 100 kt",
+        "Portes : deux ouvertes ; moteur arrêté ; 40 kt",
+        "Portes : deux fermées ; moteur en marche ; 40 kt"
+      ],
+      "options_en": [
+        "Doors: one open, one closed; engine running; 40 kt",
+        "Doors: two open; engine running; 100 kt",
+        "Doors: two open; engine stopped; 40 kt",
+        "Doors: two closed; engine running; 40 kt"
+      ],
+      "correct_answer": "Portes : une ouverte, une fermée ; moteur en marche ; 40 kt",
+      "explanation": "La première porte logique est un NON-ET : sa sortie vaut 1 dès qu’une porte de l’avion n’est pas fermée. Le NON donne 1 à 80 kt ou moins. La porte ET finale demande ces deux 1 et le moteur en marche. À 100 kt, le NON donne 0 et bloque l’alarme ; moteur arrêté, son entrée à 0 la bloque aussi. Oublier le petit rond du NON-ET fait choisir les deux portes fermées.\n\n![Schéma d’un relais fermé : une bobine alimentée par un interrupteur attire le contact qui alimente un démarreur](/illustrations/pro-021-115.svg)",
+      "explanation_en": "The first gate is a NAND: its output is 1 as soon as one door of the aeroplane is not closed. The NOT gives 1 at 80 kt or less. The final AND gate needs these two 1s and the engine running. At 100 kt, the NOT gives 0 and blocks the warning; with the engine stopped, its input at 0 blocks it too. Missing the small circle of the NAND leads to choosing both doors closed.\n\n![Diagram of a closed relay: a coil supplied by a switch attracts the contact that feeds a starter](/illustrations/en/pro-021-115.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.01.08.03",
+        "021.09.01.08.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.01.08.03, 021.09.01.08.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-115-f1.svg",
+      "alt": "Annexe : commande d’une pompe par un relais",
+      "alt_en": "Appendix: control of a pump through a relay",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "B",
+            "type": "bus",
+            "at": [
+              0,
+              0
+            ],
+            "end": [
+              3,
+              0
+            ],
+            "name": "Barre 28 V",
+            "name_en": "28 V busbar"
+          },
+          {
+            "id": "D1",
+            "type": "breaker",
+            "at": [
+              0,
+              1
+            ],
+            "state": "open",
+            "name": "Disjoncteur de commande",
+            "name_en": "Control circuit breaker"
+          },
+          {
+            "id": "D2",
+            "type": "breaker",
+            "at": [
+              3,
+              1
+            ],
+            "state": "closed",
+            "name": "Disjoncteur de puissance",
+            "name_en": "Power circuit breaker"
+          },
+          {
+            "id": "I",
+            "type": "contactor",
+            "at": [
+              0,
+              2
+            ],
+            "state": "closed",
+            "name": "Interrupteur",
+            "name_en": "Switch"
+          },
+          {
+            "id": "BO",
+            "type": "box",
+            "at": [
+              0,
+              3
+            ],
+            "name": "Bobine du relais",
+            "name_en": "Relay coil"
+          },
+          {
+            "id": "K",
+            "type": "contactor",
+            "at": [
+              3,
+              2.5
+            ],
+            "state": "open",
+            "name": "Contact du relais",
+            "name_en": "Relay contact"
+          },
+          {
+            "id": "P",
+            "type": "user",
+            "at": [
+              3,
+              4
+            ],
+            "name": "Pompe",
+            "name_en": "Pump"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "D1",
+              "I",
+              "BO"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "D2",
+              "K",
+              "P"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-115-f2.svg",
+      "alt": "Annexe : courbe de déclenchement d’un disjoncteur thermique",
+      "alt_en": "Appendix: tripping curve of a thermal circuit breaker",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Courant ÷ calibre",
+          "label_en": "Current ÷ rating",
+          "min": 0,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "label": "Délai d’ouverture (s)",
+          "label_en": "Time to open (s)",
+          "min": 0,
+          "max": 30,
+          "step": 5
+        },
+        "curves": [
+          {
+            "label": "Disjoncteur",
+            "label_en": "Circuit breaker",
+            "pts": [
+              [
+                2,
+                30
+              ],
+              [
+                2.25,
+                23.5
+              ],
+              [
+                2.5,
+                18.8
+              ],
+              [
+                2.75,
+                15.4
+              ],
+              [
+                3,
+                12.7
+              ],
+              [
+                3.25,
+                10.7
+              ],
+              [
+                3.5,
+                9.1
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4.5,
+                5.4
+              ],
+              [
+                5,
+                4.3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                2.3
+              ],
+              [
+                8,
+                1.8
+              ],
+              [
+                9,
+                1.4
+              ],
+              [
+                10,
+                1.1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-021-115-f3.svg",
+      "alt": "Les symboles ANSI des cinq portes logiques, repérés par les lettres V à Z",
+      "alt_en": "The ANSI symbols of the five logic gates, identified by the letters V to Z",
+      "kind": "logic",
+      "params": {
+        "gates": [
+          {
+            "type": "or",
+            "name": "V"
+          },
+          {
+            "type": "nand",
+            "name": "W"
+          },
+          {
+            "type": "not",
+            "name": "X"
+          },
+          {
+            "type": "and",
+            "name": "Y"
+          },
+          {
+            "type": "nor",
+            "name": "Z"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-115-f4.svg",
+      "alt": "Annexe : quatre portes logiques, P, Q, R et S",
+      "alt_en": "Appendix: four logic gates, P, Q, R and S",
+      "kind": "logic",
+      "params": {
+        "gates": [
+          {
+            "type": "and",
+            "name": "P"
+          },
+          {
+            "type": "nor",
+            "name": "Q"
+          },
+          {
+            "type": "nand",
+            "name": "R"
+          },
+          {
+            "type": "or",
+            "name": "S"
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-115-f5.svg",
+      "alt": "Annexe : logique d’un voyant d’alarme, quatre entrées et trois portes logiques",
+      "alt_en": "Appendix: logic of a warning light, four inputs and three logic gates",
+      "kind": "logic",
+      "params": {
+        "inputs": [
+          {
+            "id": "AV",
+            "name": "Porte avant fermée",
+            "name_en": "Forward door closed"
+          },
+          {
+            "id": "AR",
+            "name": "Porte arrière fermée",
+            "name_en": "Aft door closed"
+          },
+          {
+            "id": "M",
+            "name": "Moteur en marche",
+            "name_en": "Engine running"
+          },
+          {
+            "id": "VI",
+            "name": "Vitesse > 80 kt",
+            "name_en": "Speed > 80 kt"
+          }
+        ],
+        "gates": [
+          {
+            "id": "G1",
+            "type": "nand",
+            "in": [
+              "AV",
+              "AR"
+            ]
+          },
+          {
+            "id": "G2",
+            "type": "not",
+            "in": [
+              "VI"
+            ]
+          },
+          {
+            "id": "G3",
+            "type": "and",
+            "in": [
+              "G1",
+              "M",
+              "G2"
+            ]
+          }
+        ],
+        "output": {
+          "name": "Voyant d’alarme",
+          "name_en": "Warning light"
+        }
+      }
+    }
+  ]
+}

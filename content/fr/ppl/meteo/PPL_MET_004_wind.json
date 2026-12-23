@@ -3,12 +3,11 @@
     "module_id": "PPL_MET_004",
     "program": "PPL",
     "subject": "Meteorology",
-    "chapter_title": "Vent et circulation atmosphérique",
-    "chapter_title_en": "Wind and Atmospheric Circulation",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : origine et description du vent; vent local et relief; exemple de composantes.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: the origin and description of wind; local wind and terrain; a component example.",
+    "chapter_title": "Vent, pression et circulation générale",
+    "chapter_title_en": "Wind, pressure and general circulation",
+    "learning_objective": "Déduire la direction et la force du vent d’une carte d’isobares, prévoir son évolution entre le sol et 3 000 ft, et calculer ses composantes de face et de travers sur une piste.",
+    "learning_objective_en": "Work out wind direction and strength from an isobar chart, predict how the wind changes between the ground and 3,000 ft, and calculate its headwind and crosswind components on a runway.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_MET_001"
     ],
@@ -19,569 +18,726 @@
       "geostrophic",
       "gradient"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — Aviation Weather Handbook",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      },
       {
         "title": "Météo-France — Guide aviation",
         "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
-        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-met-004.svg",
-      "alt": "Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face."
+      "alt": "Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.",
+      "alt_en": "View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.",
+      "title": "Le vent autour des centres de pression",
+      "title_en": "Wind around pressure centres",
+      "subtitle": "Hémisphère nord : en altitude le vent suit les isobares, au sol il les coupe",
+      "subtitle_en": "Northern hemisphere: aloft the wind follows the isobars, at the ground it crosses them"
     },
     "exam_subject": "meteorology",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 5
   },
   "concepts": [
     {
       "concept_id": "PPL_MET_004_C01",
-      "title": "Origine et description du vent",
-      "title_en": "The origin and description of wind",
-      "content": "![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)\n\nLe gradient de pression contribue à mettre l'air en mouvement. La rotation terrestre et le frottement modifient sa direction et sa vitesse. Des isobares rapprochées suggèrent généralement un gradient plus fort, sans fournir à elles seules le vent exact sur un terrain. Le vent est nommé par la direction d'où il vient : un vent du nord souffle vers le sud.",
-      "content_en": "![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)\n\nThe pressure gradient helps set air in motion. Earth's rotation and friction modify its direction and speed. Closely spaced isobars generally suggest a stronger gradient without directly giving the exact wind at an aerodrome. Wind is named for where it comes from: a northerly wind blows towards the south.",
+      "title": "De la pression au vent",
+      "title_en": "From pressure to wind",
+      "content": "![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)\n\nLe vent décide de la piste, de la dérive et du carburant. Il naît d’une différence de pression : qui sait lire les isobares sait d’où il souffle.\n\n### La pression\nLa **pression atmosphérique** est le poids de l’air situé au-dessus d’un mètre carré de surface. Elle se mesure en hectopascals (hPa), avec un baromètre à mercure ou une capsule anéroïde comme celle de l’altimètre. Elle diminue avec l’altitude : 1 hPa correspond à 27 ou 28 ft (environ 8,5 m) près de la mer, et à environ 50 ft vers 18 000 ft, où l’air est moins dense. Autres unités : 1 hPa = 100 Pa = 1 mbar ; 1 013,25 hPa = 760 mm ou 29,92 pouces de mercure (inHg).\n\nPour comparer des stations d’altitudes différentes, on ramène chaque mesure au niveau moyen de la mer. Une **isobare** relie les points où cette **pression réduite** est la même. Les cartes françaises en tracent une tous les 5 hPa ; elles entourent les **anticyclones** (A, hautes pressions) et les **dépressions** (D, basses pressions). Cette pression réduite est le **QFF** : le calcul emploie la température réelle de l’air. Le QNH, lui, suppose l’atmosphère type, comme l’altimètre auquel il est destiné ; les deux valeurs diffèrent un peu.\n\nDans l’air froid, plus dense, la pression baisse plus vite avec l’altitude. Un anticyclone d’air froid s’efface donc en altitude, et le centre d’une dépression s’y décale vers l’air le plus froid.\n\n### Deux forces\n- **Force de pression** : elle pousse l’air des hautes vers les basses pressions. Des isobares serrées indiquent une force élevée.\n- **Force de Coriolis** : effet de la rotation de la Terre. Elle dévie l’air vers la **droite dans l’hémisphère nord** (vers la gauche dans l’hémisphère sud). Nulle à l’équateur, maximale aux pôles, elle augmente avec la vitesse du vent.\n\nL’air part vers les basses pressions et se trouve dévié jusqu’à ce que les deux forces s’équilibrent. Il souffle alors **parallèlement aux isobares** : c’est le **vent géostrophique**, proche du vent réel au-dessus de 2 000 à 3 000 ft. À latitude égale, des isobares deux fois plus serrées donnent un vent deux fois plus fort. Si les isobares sont courbes, la force centrifuge s’ajoute aux deux autres : c’est le **vent de gradient**, parallèle lui aussi aux isobares. À écartement égal, il est un peu plus faible autour d’une dépression, un peu plus fort autour d’un anticyclone.\n\nPiège : en altitude, l’air ne va pas tout droit des hautes vers les basses pressions ; il les contourne.\n\n### Le sens du vent dans l’hémisphère nord\n- Autour d’une dépression : sens **inverse** des aiguilles d’une montre.\n- Autour d’un anticyclone : sens des aiguilles d’une montre.\n- **Loi de Buys-Ballot** : dos au vent, les basses pressions sont **à gauche**.\n\nExemple : à l’ouest d’une dépression, le vent vient du nord. Dos à ce vent, on regarde vers le sud et la dépression est bien à gauche, à l’est.\n\nEn vol, un vent venant de la gauche annonce des basses pressions **devant** ; un vent venant de la droite, des basses pressions derrière. Dans le premier cas, un altimètre qui n’est pas recalé indique peu à peu trop haut. Avec un cap à l’est et un vent du sud, donc de droite, l’avion s’éloigne de la dépression.\n\n**À retenir**\n\n- Isobares serrées : vent fort. En altitude, le vent les suit.\n- Hémisphère nord : horaire autour de A, antihoraire autour de D.\n- Dos au vent, basses pressions à gauche.",
+      "content_en": "![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)\n\nWind decides the runway, the drift and the fuel. It comes from a difference in pressure: whoever can read isobars knows where it blows from.\n\n### Pressure\n**Atmospheric pressure** is the weight of the air above one square metre of surface. It is measured in hectopascals (hPa), with a mercury barometer or an aneroid capsule like the one in the altimeter. It falls with altitude: 1 hPa corresponds to 27 or 28 ft (about 8.5 m) near the sea, and to about 50 ft at around 18,000 ft, where the air is less dense. Other units: 1 hPa = 100 Pa = 1 mbar; 1,013.25 hPa = 760 mm or 29.92 inches of mercury (inHg).\n\nTo compare stations at different elevations, each measurement is brought to mean sea level. An **isobar** joins the points where this **reduced pressure** is the same. French charts draw one every 5 hPa; they encircle the **anticyclones** (A on French charts, H in English, high pressure) and the **depressions** (D on French charts, L in English, low pressure). This reduced pressure is the **QFF**: the calculation uses the actual temperature of the air. QNH assumes the standard atmosphere instead, like the altimeter it is meant for; the two values differ slightly.\n\nIn cold air, which is denser, pressure falls faster with altitude. An anticyclone of cold air therefore fades aloft, and the centre of a depression shifts aloft towards the coldest air.\n\n### Two forces\n- **Pressure gradient force**: it pushes air from high to low pressure. Closely spaced isobars indicate a strong force.\n- **Coriolis force**: an effect of the Earth’s rotation. It deflects air to the **right in the northern hemisphere** (to the left in the southern hemisphere). Zero at the equator, greatest at the poles, it increases with wind speed.\n\nAir sets off towards low pressure and is deflected until the two forces balance. It then blows **parallel to the isobars**: this is the **geostrophic wind**, close to the actual wind above 2,000 to 3,000 ft. At equal latitude, isobars twice as close together give a wind twice as strong. If the isobars are curved, centrifugal force adds to the other two: this is the **gradient wind**, also parallel to the isobars. For equal spacing, it is slightly weaker around a depression, slightly stronger around an anticyclone.\n\nTrap: aloft, air does not go straight from high to low pressure; it flows around them.\n\n### Wind direction in the northern hemisphere\n- Around a depression: **anticlockwise**.\n- Around an anticyclone: clockwise.\n- **Buys Ballot’s law**: with your back to the wind, low pressure is **on your left**.\n\nExample: west of a depression, the wind comes from the north. With your back to that wind, you face south and the depression is indeed on your left, to the east.\n\nIn flight, wind from the left announces low pressure **ahead**; wind from the right, low pressure behind. In the first case, an altimeter that is not reset gradually reads too high. On an easterly heading with a southerly wind, so from the right, the aeroplane is flying away from the depression.\n\n**Key points**\n\n- Closely spaced isobars: strong wind. Aloft, the wind follows them.\n- Northern hemisphere: clockwise around a high, anticlockwise around a low.\n- Back to the wind, low pressure on the left.",
       "difficulty": "intermediate",
       "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Origine et description du vent"
+      "syllabus_items": [
+        "MET.06",
+        "MET.10"
+      ],
+      "learning_objective": "De la pression au vent",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Pression : baromètre, isobares, variation avec la hauteur, réduction au niveau de la mer, altitude des centres de pression ; Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient"
     },
     {
       "concept_id": "PPL_MET_004_C02",
-      "title": "Vent local et relief",
-      "title_en": "Local wind and terrain",
-      "content": "Les brises, les vallées et les obstacles modifient le vent régional. Sous le vent d'un relief, turbulences et mouvements descendants peuvent dépasser les capacités de montée d'un avion léger. Une manche à air montre une situation locale et instantanée ; elle ne décrit pas le vent à toute altitude. Les rafales imposent de considérer la variabilité, pas seulement la moyenne.",
-      "content_en": "Breezes, valleys and obstacles modify regional wind. On the lee side of terrain, turbulence and downdraughts may exceed a light aircraft's climbing capability. A windsock shows local, instantaneous conditions; it does not describe wind at every altitude. Gusts require consideration of variability, not just the mean.",
+      "title": "Frottement, mouvements verticaux et circulation générale",
+      "title_en": "Friction, vertical movements and general circulation",
+      "content": "Entre le sol et 3 000 ft, le vent change de force et de direction. C’est dans cette tranche que se jouent le décollage et l’atterrissage.\n\n### Le frottement\nDans la **couche de frottement**, du sol à 2 000 ou 3 000 ft, le relief et la végétation freinent l’air. Plus lent, il est moins dévié par la force de Coriolis : la force de pression l’emporte et le vent coupe les isobares **vers les basses pressions**.\n\n| Surface | Vitesse au sol | Déviation |\n|---|---|---|\n| Terre | environ la moitié du vent à 3 000 ft | environ 30° |\n| Mer | environ 70 % du vent à 3 000 ft | environ 10° |\n\nDans l’hémisphère nord, le vent **tourne vers la droite et se renforce quand on monte**. Exemple au-dessus de la terre : 180° pour 10 kt au sol, environ 210° pour 20 kt à 3 000 ft.\n\nPiège : en descente, c’est l’inverse. Le vent faiblit et tourne à gauche, et la dérive change jusqu’à la piste.\n\n### Le jour et la nuit\nLe jour, les ascendances brassent l’air et ramènent vers le sol du vent plus fort, par **rafales**. Le soir, le sol se refroidit et une inversion bloque ce brassage. Le vent tombe au sol, mais il se renforce au-dessus, où plus rien ne le freine. Un avion peut donc traverser 25 kt à 1 000 ft et se poser par vent calme : c’est un **cisaillement**.\n\n### Convergence et divergence\n- **Dépression** : au sol, l’air **converge**, puis monte et se refroidit. Nuages et précipitations.\n- **Anticyclone** : au sol, l’air **diverge** ; de l’air descend pour le remplacer (**subsidence**) et se réchauffe. Peu de nuages, mais une inversion et de la brume sèche possibles.\n\n### La circulation générale\nDe l’équateur vers le pôle Nord :\n- **zone de convergence intertropicale** : basses pressions, air chaud ascendant, orages ;\n- **alizés** de nord-est, de 0 à 30° de latitude environ ;\n- **hautes pressions subtropicales**, vers 30° (anticyclone des Açores) ;\n- **vents d’ouest**, de 30 à 60° environ : c’est la zone de la France ;\n- **front polaire**, vers 60°, zone de basses pressions entre l’air tropical et l’air polaire ;\n- vents d’est polaires, venus des **hautes pressions** du pôle.\n\nAu-dessus du front polaire souffle le **courant-jet**, un tube de vent d’ouest de plus de 60 kt, vers 30 000 ft, juste sous la tropopause. Il est plus fort et plus au sud en hiver, quand le contraste de température entre le pôle et les tropiques est le plus grand.\n\n**À retenir**\n\n- Au sol, sur terre : vent réduit de moitié et dévié d’environ 30° vers les basses pressions.\n- En montée : le vent tourne à droite et forcit (hémisphère nord).\n- Dépression : convergence et ascendance. Anticyclone : divergence et subsidence.",
+      "content_en": "Between the ground and 3,000 ft, the wind changes in strength and direction. Take-off and landing are decided in this slice of air.\n\n### Friction\nIn the **friction layer**, from the ground to 2,000 or 3,000 ft, terrain and vegetation slow the air down. Being slower, it is less deflected by the Coriolis force: the pressure force wins and the wind crosses the isobars **towards low pressure**.\n\n| Surface | Speed at the ground | Deflection |\n|---|---|---|\n| Land | about half the wind at 3,000 ft | about 30° |\n| Sea | about 70% of the wind at 3,000 ft | about 10° |\n\nIn the northern hemisphere, the wind **veers (turns right) and strengthens as you climb**. Example over land: 180° at 10 kt at the ground, about 210° at 20 kt at 3,000 ft.\n\nTrap: in descent, the opposite happens. The wind weakens and backs (turns left), and the drift changes all the way to the runway.\n\n### Day and night\nBy day, thermals stir the air and bring stronger wind down to the ground, in **gusts**. In the evening, the ground cools and an inversion blocks this mixing. The wind drops at the ground, but it strengthens above, where nothing slows it any more. An aeroplane can therefore fly through 25 kt at 1,000 ft and land in calm wind: this is **wind shear**.\n\n### Convergence and divergence\n- **Depression**: at the ground, air **converges**, then rises and cools. Cloud and precipitation.\n- **Anticyclone**: at the ground, air **diverges**; air sinks to replace it (**subsidence**) and warms. Little cloud, but an inversion and haze are possible.\n\n### The general circulation\nFrom the equator towards the North Pole:\n- **intertropical convergence zone**: low pressure, warm rising air, thunderstorms;\n- north-easterly **trade winds**, from 0 to about 30° latitude;\n- **subtropical highs**, at about 30° (the Azores anticyclone);\n- **westerlies**, from 30 to about 60°: this is where France lies;\n- **polar front**, at about 60°, an area of low pressure between tropical and polar air;\n- polar easterlies, coming from the **high pressure** at the pole.\n\nAbove the polar front blows the **jet stream**, a tube of westerly wind of more than 60 kt, at about 30,000 ft, just below the tropopause. It is stronger and further south in winter, when the temperature contrast between the pole and the tropics is greatest.\n\n**Key points**\n\n- At the ground, over land: wind halved and deflected by about 30° towards low pressure.\n- In the climb: the wind veers and strengthens (northern hemisphere).\n- Depression: convergence and ascent. Anticyclone: divergence and subsidence.",
       "difficulty": "intermediate",
       "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Vent local et relief"
+      "syllabus_items": [
+        "MET.11"
+      ],
+      "learning_objective": "Frottement, mouvements verticaux et circulation générale",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale"
     },
     {
       "concept_id": "PPL_MET_004_C03",
-      "title": "Exemple de composantes",
-      "title_en": "A component example",
-      "content": "Dans un exercice utilisant la même référence directionnelle, une piste orientée 090° reçoit un vent de 060° à 20 kt. L'angle est 30° : composante traversière = 20 × sin 30°, soit 10 kt ; composante de face ≈ 17 kt. Avant une application réelle, vérifier les références vrai/magnétique et les limites de l'avion ainsi que celles retenues pour le pilote.",
-      "content_en": "In an exercise using the same directional reference, a runway oriented 090° receives wind from 060° at 20 kt. The angle is 30°: crosswind = 20 × sin 30°, or 10 kt; the headwind component is approximately 17 kt. Before real use, check true/magnetic references, aircraft limits and the limits adopted for the pilot.",
+      "title": "Mesurer et décomposer le vent",
+      "title_en": "Measuring and resolving the wind",
+      "content": "Un vent de 20 kt peut être confortable ou dépasser les capacités de l’avion : tout dépend de son angle avec la piste.\n\n### Lire un vent\nLa direction est celle **d’où vient** le vent, la vitesse est en nœuds (1 kt = 1,852 km/h, environ 0,5 m/s). « 270° pour 20 kt » est un vent d’ouest. Le vent d’un METAR est mesuré à 10 m du sol et moyenné sur 10 minutes. Une **rafale**, notée G, n’y figure que si elle dépasse ce vent moyen d’au moins 10 kt. Le vent donné par la tour est moyenné sur 2 minutes seulement : il suit mieux les variations.\n\n- METAR, TAF et cartes en altitude : degrés **vrais**.\n- Tour et ATIS : degrés **magnétiques**, comme le numéro de piste.\n\nSur une carte, la hampe du symbole pointe vers l’endroit d’où vient le vent. Un **triangle** vaut 50 kt, une **barbule** 10 kt, une **demi-barbule** 5 kt. Un triangle, deux barbules et une demi-barbule : 50 + 20 + 5 = 75 kt.\n\n### Décomposer un vent\nSoit V la vitesse du vent et α l’angle entre le vent et la piste.\n- **Vent de travers = V × sin α**\n- **Vent de face = V × cos α**\n\n| Angle α | 20° | 30° | 45° | 60° | 90° |\n|---|---|---|---|---|---|\n| sin α (travers) | 0,3 | 0,5 | 0,7 | 0,9 | 1 |\n| cos α (face) | 0,9 | 0,9 | 0,7 | 0,5 | 0 |\n\nExemple : piste 27, vent de la tour 300° pour 16 kt. L’angle est de 300 − 270 = 30°. Travers : 16 × 0,5 = 8 kt, venant de la **droite**, car 300° se trouve à droite de 270°. Face : 16 × 0,9 ≈ 14 kt.\n\nAu-delà de 90°, le vent est **arrière**. Sur la piste 09, le même vent fait un angle de 300 − 90 = 210°, soit 30° par rapport à l’arrière : encore 8 kt de travers, mais 14 kt de vent arrière.\n\n### Le problème inverse\nLe manuel de vol donne une composante de travers maximale démontrée de 14 kt. Pour un vent à 30° de la piste, elle est atteinte avec 14 / 0,5 = 28 kt.\n\n### Choisir la piste\nÉcarter les pistes avec vent arrière. Parmi celles qui restent, celle qui fait le plus petit angle avec le vent a le moins de travers. Refaire le calcul avec la valeur des **rafales**.\n\nPièges : échanger sinus et cosinus, lire la direction comme celle où va le vent, ou comparer un vent vrai de METAR à un numéro de piste magnétique là où la déclinaison est forte.\n\n**À retenir**\n\n- Direction : d’où vient le vent. METAR en vrai, tour en magnétique.\n- Travers : sinus. Face : cosinus.\n- À 30°, la moitié du vent est de travers.",
+      "content_en": "A 20 kt wind can be comfortable or beyond what the aeroplane can handle: everything depends on its angle to the runway.\n\n### Reading a wind\nThe direction is that **from which** the wind comes; the speed is in knots (1 kt = 1.852 km/h, about 0.5 m/s). “270° at 20 kt” is a westerly wind. The wind in a METAR is measured 10 m above the ground and averaged over 10 minutes. A **gust**, marked G, appears in it only if it exceeds this mean wind by at least 10 kt. The wind given by the tower is averaged over only 2 minutes: it follows changes more closely.\n\n- METAR, TAF and upper wind charts: degrees **true**.\n- Tower and ATIS: degrees **magnetic**, like the runway number.\n\nOn a chart, the shaft of the symbol points towards where the wind comes from. A **triangle** is worth 50 kt, a **full barb** 10 kt, a **half barb** 5 kt. One triangle, two full barbs and one half barb: 50 + 20 + 5 = 75 kt.\n\n### Resolving a wind\nLet V be the wind speed and α the angle between the wind and the runway.\n- **Crosswind = V × sin α**\n- **Headwind = V × cos α**\n\n| Angle α | 20° | 30° | 45° | 60° | 90° |\n|---|---|---|---|---|---|\n| sin α (crosswind) | 0.3 | 0.5 | 0.7 | 0.9 | 1 |\n| cos α (headwind) | 0.9 | 0.9 | 0.7 | 0.5 | 0 |\n\nExample: runway 27, tower wind 300° at 16 kt. The angle is 300 − 270 = 30°. Crosswind: 16 × 0.5 = 8 kt, from the **right**, because 300° lies to the right of 270°. Headwind: 16 × 0.9 ≈ 14 kt.\n\nBeyond 90°, it is a **tailwind**. On runway 09, the same wind makes an angle of 300 − 90 = 210°, or 30° from directly behind: still 8 kt of crosswind, but 14 kt of tailwind.\n\n### The reverse problem\nThe flight manual gives a maximum demonstrated crosswind component of 14 kt. For a wind at 30° to the runway, it is reached with 14 / 0.5 = 28 kt.\n\n### Choosing the runway\nRule out the runways with a tailwind. Among those left, the one making the smallest angle with the wind has the least crosswind. Repeat the calculation with the **gust** value.\n\nTraps: swapping sine and cosine, reading the direction as the one the wind blows towards, or comparing a true METAR wind with a magnetic runway number where magnetic variation is large.\n\n**Key points**\n\n- Direction: where the wind comes from. METAR in true, tower in magnetic.\n- Crosswind: sine. Headwind: cosine.\n- At 30°, half the wind is crosswind.",
       "difficulty": "intermediate",
       "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient"
+        "meteo",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "learning_objective": "Exemple de composantes"
+      "syllabus_items": [
+        "MET.10"
+      ],
+      "learning_objective": "Mesurer et décomposer le vent",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MET_004_C01",
-      "concept_title": "Origine et description du vent",
+      "concept_title": "De la pression au vent",
       "level": 1,
-      "question": "D'où vient un vent annoncé 270° ?",
-      "question_en": "Where does a reported 270° wind come from?",
+      "question": "Sur une carte de surface, une isobare relie les points où :",
+      "question_en": "On a surface chart, an isobar joins the points where:",
       "options": [
-        "De l'ouest",
-        "De l'est",
-        "Du nord",
-        "Du sud"
+        "la pression réduite au niveau de la mer est la même",
+        "la pression a varié de la même valeur en trois heures",
+        "la pression mesurée au sol par chaque station est la même",
+        "la pression de 1 013,25 hPa se trouve à la même altitude"
       ],
-      "correct_answer": "De l'ouest",
-      "explanation": "La direction du vent indique son origine.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "Wind direction indicates its origin.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
+      "options_en": [
+        "the pressure reduced to sea level is the same",
+        "the pressure has changed by the same amount in three hours",
+        "the pressure measured at ground level by each station is the same",
+        "the pressure of 1,013.25 hPa lies at the same altitude"
+      ],
+      "correct_answer": "la pression réduite au niveau de la mer est la même",
+      "explanation": "Une station de montagne mesure toujours une pression plus faible qu’une station côtière, même par temps identique. On ramène donc chaque mesure au niveau moyen de la mer avant de tracer les isobares. Sans cette réduction, la carte dessinerait le relief et non les anticyclones et les dépressions. La variation en trois heures est la tendance, une autre information.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "A mountain station always measures a lower pressure than a coastal station, even in identical weather. Each measurement is therefore brought to mean sea level before the isobars are drawn. Without this reduction, the chart would show the terrain and not the anticyclones and depressions. The change in three hours is the tendency, a different piece of information.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
       "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "The west",
-        "The east",
-        "The north",
-        "The south"
+      "syllabus_item": "MET.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Pression : baromètre, isobares, variation avec la hauteur, réduction au niveau de la mer, altitude des centres de pression",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_004_C02",
-      "concept_title": "Vent local et relief",
-      "level": 1,
-      "question": "À 30° de l'axe, quelle composante traversière donne un vent de 20 kt ?",
-      "question_en": "At 30° to the runway axis, what crosswind component does a 20 kt wind produce?",
-      "options": [
-        "20 kt",
-        "0 kt",
-        "30 kt",
-        "10 kt"
-      ],
-      "correct_answer": "10 kt",
-      "explanation": "20 multiplié par sin 30° donne 10 kt.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "20 multiplied by sin 30° gives 10 kt.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "20 kt",
-        "0 kt",
-        "30 kt",
-        "10 kt"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C03",
-      "concept_title": "Exemple de composantes",
-      "level": 1,
-      "question": "Une manche à air décrit-elle tout le vent en altitude ?",
-      "question_en": "Does a windsock describe all wind conditions aloft?",
-      "options": [
-        "Oui par ciel bleu",
-        "Oui si elle est neuve",
-        "Non",
-        "Oui"
-      ],
-      "correct_answer": "Non",
-      "explanation": "Elle renseigne sur les conditions locales au voisinage du sol.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "It provides information about local conditions near the ground.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "Yes, under blue skies",
-        "Yes, if it is new",
-        "No",
-        "Yes"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C03",
-      "concept_title": "Exemple de composantes",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
       "level": 2,
-      "question": "Dans un exercice où les directions ont la même référence, un vent de 20 kt est exactement perpendiculaire à la piste. Quelle est sa composante traversière ?",
-      "question_en": "Using a common directional reference, a 20 kt wind is perpendicular to the runway. What is its crosswind component?",
+      "question": "Au-dessus d’une plaine de l’hémisphère nord, le vent à 3 000 ft est du 270° pour 26 kt. Au sol, le vent le plus probable est du :",
+      "question_en": "Over a plain in the northern hemisphere, the wind at 3,000 ft is 270° at 26 kt. At the ground, the most likely wind is:",
       "options": [
+        "300° pour 13 kt",
+        "240° pour 35 kt",
+        "240° pour 13 kt",
+        "300° pour 35 kt"
+      ],
+      "options_en": [
+        "300° at 13 kt",
+        "240° at 35 kt",
+        "240° at 13 kt",
+        "300° at 35 kt"
+      ],
+      "correct_answer": "240° pour 13 kt",
+      "explanation": "Près du sol, le frottement réduit le vent d’environ la moitié au-dessus de la terre. La force de Coriolis faiblit avec la vitesse et le vent dévie d’environ 30° vers les basses pressions, situées à gauche : 270 − 30 = 240°. Le vent tourne donc à droite en montée et à gauche en descente ; répondre 300° inverse ce sens, et 35 kt suppose que le sol accélère l’air.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "Near the ground, friction reduces the wind by about half over land. The Coriolis force weakens with speed and the wind is deflected by about 30° towards low pressure, on the left: 270 − 30 = 240°. The wind therefore veers in the climb and backs in the descent; answering 300° reverses this, and 35 kt assumes that the ground speeds the air up.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C03",
+      "concept_title": "Mesurer et décomposer le vent",
+      "level": 2,
+      "question": "Le symbole de vent présenté en annexe est orienté nord en haut. Il indique un vent :\n\n![Annexe : symbole de vent d’une carte en altitude, nord en haut.](/illustrations/quiz-ppl-met-004-f1.svg)",
+      "question_en": "The wind symbol shown in the appendix is oriented north up. It indicates a wind:\n\n![Appendix: wind symbol from an upper-air chart, north up.](/illustrations/en/quiz-ppl-met-004-f1.svg)",
+      "options": [
+        "du 120° pour 65 kt",
+        "du 120° pour 25 kt",
+        "du 300° pour 65 kt",
+        "du 300° pour 25 kt"
+      ],
+      "options_en": [
+        "from 120° at 65 kt",
+        "from 120° at 25 kt",
+        "from 300° at 65 kt",
+        "from 300° at 25 kt"
+      ],
+      "correct_answer": "du 300° pour 65 kt",
+      "explanation": "La hampe part de la station et pointe vers la direction d’où vient le vent, ici le 300°. Le triangle vaut 50 kt, la barbule 10 kt et la demi-barbule 5 kt : 50 + 10 + 5 = 65 kt. Lire 120° revient à indiquer la direction vers laquelle va le vent. Compter le triangle pour 10 kt donne 25 kt.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The shaft starts from the station and points towards where the wind comes from, here 300°. The triangle is worth 50 kt, the full barb 10 kt and the half barb 5 kt: 50 + 10 + 5 = 65 kt. Reading 120° amounts to giving the direction towards which the wind blows. Counting the triangle as 10 kt gives 25 kt.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C03",
+      "concept_title": "Mesurer et décomposer le vent",
+      "level": 2,
+      "question": "Pour un atterrissage en piste 13, la tour annonce un vent du 100° à 24 kt. La composante de vent de travers est de :",
+      "question_en": "For a landing on runway 13, the tower reports a wind of 100° at 24 kt. The crosswind component is:",
+      "options": [
+        "12 kt, venant de la droite",
+        "12 kt, venant de la gauche",
+        "21 kt, venant de la droite",
+        "21 kt, venant de la gauche"
+      ],
+      "options_en": [
+        "12 kt, from the right",
+        "12 kt, from the left",
+        "21 kt, from the right",
+        "21 kt, from the left"
+      ],
+      "correct_answer": "12 kt, venant de la gauche",
+      "explanation": "L’angle entre la piste (130°) et le vent (100°) est de 30°. Travers : 24 × sin 30° = 24 × 0,5 = 12 kt. Le 100° se trouve à gauche du 130° : le vent vient de la gauche. Utiliser le cosinus donne 21 kt, qui est la composante de face.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The angle between the runway (130°) and the wind (100°) is 30°. Crosswind: 24 × sin 30° = 24 × 0.5 = 12 kt. 100° lies to the left of 130°: the wind comes from the left. Using the cosine gives 21 kt, which is the headwind component.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "24*sin(radians(130-100))",
+        "value": 12,
+        "tol": 1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C02",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
+      "level": 3,
+      "question": "Par une soirée d’été claire, un aérodrome de plaine signale 4 kt au sol, alors qu’un avion en approche relève 25 kt à 1 000 ft. Cet écart s’explique surtout par :",
+      "question_en": "On a clear summer evening, an aerodrome on a plain reports 4 kt at the ground, while an aeroplane on approach records 25 kt at 1,000 ft. This difference is mainly explained by:",
+      "options": [
+        "une force de Coriolis plus faible la nuit, qui ralentit l’air du sol",
+        "une dépression thermique, qui aspire l’air du sol vers le haut",
+        "une inversion près du sol, qui soustrait l’air du dessus au frottement",
+        "une convection plus forte, qui transporte le vent du sol vers 1 000 ft"
+      ],
+      "options_en": [
+        "a weaker Coriolis force at night, which slows the air at the ground",
+        "a thermal low, which draws the air at the ground upwards",
+        "an inversion near the ground, which isolates the air above from friction",
+        "stronger convection, which carries the surface wind up to 1,000 ft"
+      ],
+      "correct_answer": "une inversion près du sol, qui soustrait l’air du dessus au frottement",
+      "explanation": "Le soir, le sol se refroidit et une inversion se forme. L’air ne se mélange plus : près du sol, le frottement arrête le vent, tandis qu’au-dessus plus rien ne le freine et il se renforce. La convection, au contraire, s’éteint avec le soleil et réduirait l’écart en brassant l’air. La force de Coriolis dépend de la latitude et de la vitesse, pas de l’heure.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "In the evening, the ground cools and an inversion forms. The air no longer mixes: near the ground, friction stops the wind, while above nothing slows it any more and it strengthens. Convection, on the contrary, dies out with the Sun and would reduce the difference by stirring the air. The Coriolis force depends on latitude and speed, not on the time of day.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C01",
+      "concept_title": "De la pression au vent",
+      "level": 1,
+      "question": "Quel énoncé décrit la force de Coriolis ?",
+      "question_en": "Which statement describes the Coriolis force?",
+      "options": [
+        "Elle dévie l’air vers la droite dans l’hémisphère nord et s’annule aux pôles",
+        "Elle dévie l’air vers la droite dans l’hémisphère nord et s’annule à l’équateur",
+        "Elle dévie l’air vers la gauche dans l’hémisphère nord et s’annule à l’équateur",
+        "Elle dévie l’air vers la gauche dans l’hémisphère nord et s’annule aux pôles"
+      ],
+      "options_en": [
+        "It deflects air to the right in the northern hemisphere and is zero at the poles",
+        "It deflects air to the right in the northern hemisphere and is zero at the equator",
+        "It deflects air to the left in the northern hemisphere and is zero at the equator",
+        "It deflects air to the left in the northern hemisphere and is zero at the poles"
+      ],
+      "correct_answer": "Elle dévie l’air vers la droite dans l’hémisphère nord et s’annule à l’équateur",
+      "explanation": "La force de Coriolis vient de la rotation de la Terre. Elle dévie tout mouvement vers la droite dans l’hémisphère nord et vers la gauche dans l’hémisphère sud. Elle est nulle à l’équateur et maximale aux pôles. L’erreur courante est de déduire une déviation à gauche du fait que l’air tourne en sens antihoraire autour des dépressions.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The Coriolis force comes from the Earth’s rotation. It deflects any movement to the right in the northern hemisphere and to the left in the southern hemisphere. It is zero at the equator and greatest at the poles. The common mistake is to deduce a deflection to the left from the fact that air turns anticlockwise around depressions.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C01",
+      "concept_title": "De la pression au vent",
+      "level": 2,
+      "question": "À la même latitude, des isobares rectilignes tracées tous les 5 hPa sont espacées de 120 NM dans une région A et de 60 NM dans une région B. Juste au-dessus de la couche de frottement, le vent de la région B est :",
+      "question_en": "At the same latitude, straight isobars drawn every 5 hPa are 120 NM apart in region A and 60 NM apart in region B. Just above the friction layer, the wind in region B is:",
+      "options": [
+        "environ deux fois plus fort que dans la région A",
+        "à peu près égal à celui de la région A",
+        "environ deux fois plus faible que dans la région A",
+        "environ quatre fois plus fort que dans la région A"
+      ],
+      "options_en": [
+        "about twice as strong as in region A",
+        "roughly equal to that of region A",
+        "about half as strong as in region A",
+        "about four times as strong as in region A"
+      ],
+      "correct_answer": "environ deux fois plus fort que dans la région A",
+      "explanation": "La force de pression est proportionnelle à la variation de pression par unité de distance. En B, 5 hPa sont perdus sur une distance deux fois plus courte : la force double, et le vent géostrophique aussi. Il varie comme le gradient, pas comme son carré. Regarder seulement l’écart de 5 hPa entre deux isobares fait croire à tort que les vents sont égaux.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The pressure force is proportional to the change in pressure per unit of distance. In B, 5 hPa are lost over a distance half as long: the force doubles, and so does the geostrophic wind. It varies with the gradient, not with its square. Looking only at the 5 hPa difference between two isobars leads to the false idea that the winds are equal.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C01",
+      "concept_title": "De la pression au vent",
+      "level": 2,
+      "question": "Dans l’hémisphère nord, un avion vole cap au nord à 4 000 ft avec un vent d’ouest. Les basses pressions se trouvent :",
+      "question_en": "In the northern hemisphere, an aeroplane is flying north at 4,000 ft with a westerly wind. The low pressure lies:",
+      "options": [
+        "à sa droite, à l’est",
+        "derrière lui, au sud",
+        "à sa gauche, à l’ouest",
+        "devant lui, au nord"
+      ],
+      "options_en": [
+        "to its right, to the east",
+        "behind it, to the south",
+        "to its left, to the west",
+        "ahead of it, to the north"
+      ],
+      "correct_answer": "devant lui, au nord",
+      "explanation": "Dos à un vent d’ouest, on regarde vers l’est et les basses pressions sont à gauche, donc au nord : devant l’avion. Répondre à l’est suppose que l’air va tout droit vers les basses pressions, alors qu’il souffle parallèlement aux isobares. Le sud serait exact dans l’hémisphère sud. En pratique, un vent venant de la gauche signale que l’on vole vers des basses pressions.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "With your back to a westerly wind, you face east and low pressure is on the left, so to the north: ahead of the aeroplane. Answering east assumes that air goes straight towards low pressure, whereas it blows parallel to the isobars. South would be correct in the southern hemisphere. In practice, wind from the left means that you are flying towards low pressure.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C01",
+      "concept_title": "De la pression au vent",
+      "level": 2,
+      "question": "Un aérodrome français est situé à l’est du centre d’une dépression. Vers 3 000 ft, le vent y souffle du secteur :",
+      "question_en": "A French aerodrome lies to the east of the centre of a depression. At about 3,000 ft, the wind there blows from the:",
+      "options": [
+        "nord",
+        "ouest",
+        "est",
+        "sud"
+      ],
+      "options_en": [
+        "north",
+        "west",
+        "east",
+        "south"
+      ],
+      "correct_answer": "sud",
+      "explanation": "Dans l’hémisphère nord, l’air tourne autour d’une dépression dans le sens inverse des aiguilles d’une montre : à l’est du centre, il remonte vers le nord, donc il vient du sud. Vérification : dos à un vent du sud, la gauche est à l’ouest, où se trouve bien la dépression. Répondre est suppose que l’air se dirige tout droit vers le centre, et répondre nord inverse le sens de rotation.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "In the northern hemisphere, air turns anticlockwise around a depression: east of the centre, it moves northwards, so it comes from the south. Check: with your back to a southerly wind, left is west, which is indeed where the depression is. Answering east assumes that the air heads straight for the centre, and answering north reverses the direction of rotation.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C02",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
+      "level": 1,
+      "question": "Dans un anticyclone, l’air :",
+      "question_en": "In an anticyclone, the air:",
+      "options": [
+        "converge au sol et monte en se refroidissant",
+        "converge au sol et descend en se réchauffant",
+        "diverge au sol et monte en se refroidissant",
+        "diverge au sol et descend en se réchauffant"
+      ],
+      "options_en": [
+        "converges at the ground and rises, cooling",
+        "converges at the ground and sinks, warming",
+        "diverges at the ground and rises, cooling",
+        "diverges at the ground and sinks, warming"
+      ],
+      "correct_answer": "diverge au sol et descend en se réchauffant",
+      "explanation": "Au sol, l’air s’échappe des hautes pressions : il diverge. Il est remplacé par de l’air qui descend, se comprime et se réchauffe : c’est la subsidence, qui dissipe les nuages et crée une inversion. Convergence et ascendance caractérisent la dépression. Une divergence au sol ne peut pas s’accompagner d’une ascendance : la colonne d’air se viderait.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "At the ground, air flows out of the high pressure: it diverges. It is replaced by air that sinks, is compressed and warms: this is subsidence, which clears the clouds and creates an inversion. Convergence and ascent are typical of a depression. Divergence at the ground cannot go with ascent: the column of air would empty.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C02",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
+      "level": 1,
+      "question": "Dans la circulation générale, la France métropolitaine se trouve la plupart du temps dans :",
+      "question_en": "In the general circulation, mainland France lies most of the time in:",
+      "options": [
+        "la zone des alizés de nord-est, au sud des hautes pressions subtropicales",
+        "la zone des vents d’ouest, au nord des hautes pressions subtropicales",
+        "la zone de convergence intertropicale, à la rencontre des alizés",
+        "la zone des vents d’est polaires, au nord du front polaire"
+      ],
+      "options_en": [
+        "the belt of north-easterly trade winds, south of the subtropical highs",
+        "the belt of westerlies, north of the subtropical highs",
+        "the intertropical convergence zone, where the trade winds meet",
+        "the belt of polar easterlies, north of the polar front"
+      ],
+      "correct_answer": "la zone des vents d’ouest, au nord des hautes pressions subtropicales",
+      "explanation": "La France est située entre 41 et 51° de latitude nord, entre les hautes pressions subtropicales, vers 30°, et le front polaire. L’air y circule en moyenne d’ouest en est, et les perturbations arrivent de l’Atlantique. Les alizés soufflent plus près de l’équateur, de l’autre côté de l’anticyclone des Açores.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "France lies between 41 and 51° north, between the subtropical highs, at about 30°, and the polar front. Air there moves on average from west to east, and weather systems arrive from the Atlantic. The trade winds blow closer to the equator, on the other side of the Azores anticyclone.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C02",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
+      "level": 1,
+      "question": "Où et quand le courant-jet associé au front polaire est-il le plus fort ?",
+      "question_en": "Where and when is the jet stream associated with the polar front strongest?",
+      "options": [
+        "Juste sous la tropopause, en hiver",
+        "Juste sous la tropopause, en été",
+        "Au sommet de la couche de frottement, en hiver",
+        "Au sommet de la couche de frottement, en été"
+      ],
+      "options_en": [
+        "Just below the tropopause, in winter",
+        "Just below the tropopause, in summer",
+        "At the top of the friction layer, in winter",
+        "At the top of the friction layer, in summer"
+      ],
+      "correct_answer": "Juste sous la tropopause, en hiver",
+      "explanation": "Le courant-jet naît du contraste entre l’air polaire et l’air tropical : ce contraste est maximal en hiver. Le vent se renforce avec l’altitude jusque sous la tropopause, vers 30 000 ft, où il dépasse 60 kt. La couche de frottement s’arrête vers 3 000 ft : le vent qui se renforce au-dessus d’une inversion nocturne est un autre phénomène, bien plus bas.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The jet stream comes from the contrast between polar and tropical air: this contrast is greatest in winter. The wind strengthens with altitude up to just below the tropopause, at about 30,000 ft, where it exceeds 60 kt. The friction layer stops at about 3,000 ft: the wind that strengthens above a night inversion is another phenomenon, much lower.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook"
+      ],
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C03",
+      "concept_title": "Mesurer et décomposer le vent",
+      "level": 2,
+      "question": "La tour annonce un vent du 100° à 12 kt. Pour un avion aligné au décollage sur la piste 31, la composante du vent dans l’axe de la piste est de :",
+      "question_en": "The tower reports a wind of 100° at 12 kt. For an aeroplane lined up for take-off on runway 31, the wind component along the runway is:",
+      "options": [
+        "10 kt de vent de face",
+        "10 kt de vent arrière",
+        "6 kt de vent de face",
+        "6 kt de vent arrière"
+      ],
+      "options_en": [
+        "10 kt of headwind",
+        "10 kt of tailwind",
+        "6 kt of headwind",
+        "6 kt of tailwind"
+      ],
+      "correct_answer": "10 kt de vent arrière",
+      "explanation": "L’angle entre 310° et 100° est de 210°, soit 30° par rapport à l’arrière de l’avion : le vent pousse. Composante axiale : 12 × cos 30° ≈ 10 kt de vent arrière. La valeur de 6 kt s’obtient avec le sinus : c’est la composante de travers. Oublier de comparer le vent au cap de la piste fait annoncer un vent de face.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The angle between 310° and 100° is 210°, or 30° from directly behind the aeroplane: the wind is pushing. Component along the runway: 12 × cos 30° ≈ 10 kt of tailwind. The value of 6 kt is obtained with the sine: it is the crosswind component. Forgetting to compare the wind with the runway heading leads to announcing a headwind.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
+      "tags": [
+        "meteo",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "abs(12*cos(radians(310-100)))",
+        "value": 10,
+        "tol": 0.6
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MET_004_C03",
+      "concept_title": "Mesurer et décomposer le vent",
+      "level": 3,
+      "question": "Le manuel de vol indique une composante de travers maximale démontrée de 20 kt. Le vent souffle à 60° de l’axe de la piste. Cette composante est atteinte pour un vent d’environ :",
+      "question_en": "The flight manual gives a maximum demonstrated crosswind component of 20 kt. The wind blows at 60° to the runway. This component is reached for a wind of about:",
+      "options": [
+        "23 kt",
+        "20 kt",
         "40 kt",
-        "20 kt",
-        "10 kt",
-        "0 kt"
-      ],
-      "correct_answer": "20 kt",
-      "explanation": "La composante traversière vaut vitesse du vent × sinus de l'angle avec l'axe. À 90°, le sinus vaut 1 : toute la vitesse de 20 kt est traversière.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "Crosswind equals wind speed multiplied by the sine of the angle to the axis. At 90°, the sine is 1, so the full 20 kt is crosswind.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient",
-        "exam-mcq",
-        "exam-subject:meteorology"
+        "17 kt"
       ],
       "options_en": [
+        "23 kt",
+        "20 kt",
         "40 kt",
-        "20 kt",
-        "10 kt",
-        "0 kt"
+        "17 kt"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C02",
-      "concept_title": "Vent local et relief",
-      "level": 2,
-      "question": "Pourquoi le secteur sous le vent d'un relief mérite-t-il une attention particulière ?",
-      "question_en": "Why does the lee side of terrain require particular attention?",
-      "options": [
-        "Des turbulences et mouvements descendants peuvent y être importants",
-        "Le vent y est toujours nul",
-        "La capacité de montée y augmente systématiquement",
-        "Les rafales y sont impossibles"
-      ],
-      "correct_answer": "Des turbulences et mouvements descendants peuvent y être importants",
-      "explanation": "Le relief peut provoquer des turbulences et des courants descendants, parfois supérieurs aux capacités de montée d'un avion léger. Le vent régional seul ne décrit pas ces effets locaux.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "Terrain may produce turbulence and downdraughts that sometimes exceed a light aircraft's climbing capability. Regional wind alone does not describe these local effects.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
+      "correct_answer": "23 kt",
+      "explanation": "Travers = V × sin 60°, donc V = 20 / 0,87 ≈ 23 kt (22 kt avec la valeur arrondie 0,9). Utiliser le cosinus, qui donne la composante de face, conduit à 20 / 0,5 = 40 kt. Multiplier par le sinus au lieu de diviser donne 17 kt, un vent plus faible que la composante cherchée. Répondre 20 kt suppose un vent perpendiculaire à la piste.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "Crosswind = V × sin 60°, so V = 20 / 0.87 ≈ 23 kt (22 kt with the rounded value 0.9). Using the cosine, which gives the headwind component, leads to 20 / 0.5 = 40 kt. Multiplying by the sine instead of dividing gives 17 kt, a wind weaker than the component itself. Answering 20 kt assumes a wind at right angles to the runway.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
       "tags": [
-        "wind",
-        "circulation",
-        "jet stream",
-        "geostrophic",
-        "gradient",
+        "meteo",
+        "PPL",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Turbulence and downdraughts may be significant",
-        "Wind is always zero there",
-        "Climbing capability always increases there",
-        "Gusts are impossible there"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.10",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C01",
-      "concept_title": "Origine et description du vent",
-      "level": 2,
-      "question": "Vrai ou faux ? Le gradient de pression contribue à mettre l'air en mouvement.",
-      "question_en": "True or false? The pressure gradient helps set air in motion.",
-      "options": [
-        "Vrai",
-        "Faux"
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe gradient de pression contribue à mettre l'air en mouvement. La rotation terrestre et le frottement modifient sa direction et sa vitesse. Des isobares rapprochées suggèrent généralement un gradient plus fort, sans fournir à elles seules le vent exact sur un terrain. Le vent est nommé par la direction d'où il vient : un vent du nord souffle vers le sud.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is true.\n\nThe pressure gradient helps set air in motion. Earth's rotation and friction modify its direction and speed. Closely spaced isobars generally suggest a stronger gradient without directly giving the exact wind at an aerodrome. Wind is named for where it comes from: a northerly wind blows towards the south.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "check": {
+        "expr": "20/sin(radians(60))",
+        "value": 23,
+        "tol": 0.5
+      },
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C01",
-      "concept_title": "Origine et description du vent",
-      "level": 2,
-      "question": "Vrai ou faux ? La rotation terrestre et le frottement n'influencent jamais le vent.",
-      "question_en": "True or false? Earth's rotation and friction never influence wind.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe gradient de pression contribue à mettre l'air en mouvement. La rotation terrestre et le frottement modifient sa direction et sa vitesse. Des isobares rapprochées suggèrent généralement un gradient plus fort, sans fournir à elles seules le vent exact sur un terrain. Le vent est nommé par la direction d'où il vient : un vent du nord souffle vers le sud.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is false.\n\nThe pressure gradient helps set air in motion. Earth's rotation and friction modify its direction and speed. Closely spaced isobars generally suggest a stronger gradient without directly giving the exact wind at an aerodrome. Wind is named for where it comes from: a northerly wind blows towards the south.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C01",
-      "concept_title": "Origine et description du vent",
-      "level": 2,
-      "question": "Vrai ou faux ? Des isobares serrées suggèrent généralement un gradient plus fort.",
-      "question_en": "True or false? Closely spaced isobars generally suggest a stronger gradient.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe gradient de pression contribue à mettre l'air en mouvement. La rotation terrestre et le frottement modifient sa direction et sa vitesse. Des isobares rapprochées suggèrent généralement un gradient plus fort, sans fournir à elles seules le vent exact sur un terrain. Le vent est nommé par la direction d'où il vient : un vent du nord souffle vers le sud.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is true.\n\nThe pressure gradient helps set air in motion. Earth's rotation and friction modify its direction and speed. Closely spaced isobars generally suggest a stronger gradient without directly giving the exact wind at an aerodrome. Wind is named for where it comes from: a northerly wind blows towards the south.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C01",
-      "concept_title": "Origine et description du vent",
-      "level": 2,
-      "question": "Vrai ou faux ? Un vent du nord souffle vers le nord.",
-      "question_en": "True or false? A northerly wind blows towards the north.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe gradient de pression contribue à mettre l'air en mouvement. La rotation terrestre et le frottement modifient sa direction et sa vitesse. Des isobares rapprochées suggèrent généralement un gradient plus fort, sans fournir à elles seules le vent exact sur un terrain. Le vent est nommé par la direction d'où il vient : un vent du nord souffle vers le sud.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is false.\n\nThe pressure gradient helps set air in motion. Earth's rotation and friction modify its direction and speed. Closely spaced isobars generally suggest a stronger gradient without directly giving the exact wind at an aerodrome. Wind is named for where it comes from: a northerly wind blows towards the south.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C02",
-      "concept_title": "Vent local et relief",
-      "level": 2,
-      "question": "Vrai ou faux ? Les obstacles peuvent modifier le vent régional à l'échelle locale.",
-      "question_en": "True or false? Obstacles can modify regional wind locally.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes brises, les vallées et les obstacles modifient le vent régional. Sous le vent d'un relief, turbulences et mouvements descendants peuvent dépasser les capacités de montée d'un avion léger. Une manche à air montre une situation locale et instantanée ; elle ne décrit pas le vent à toute altitude. Les rafales imposent de considérer la variabilité, pas seulement la moyenne.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is true.\n\nBreezes, valleys and obstacles modify regional wind. On the lee side of terrain, turbulence and downdraughts may exceed a light aircraft's climbing capability. A windsock shows local, instantaneous conditions; it does not describe wind at every altitude. Gusts require consideration of variability, not just the mean.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C02",
-      "concept_title": "Vent local et relief",
-      "level": 2,
-      "question": "Vrai ou faux ? La moyenne du vent suffit toujours, même en présence de rafales.",
-      "question_en": "True or false? Mean wind is always sufficient, even with gusts.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes brises, les vallées et les obstacles modifient le vent régional. Sous le vent d'un relief, turbulences et mouvements descendants peuvent dépasser les capacités de montée d'un avion léger. Une manche à air montre une situation locale et instantanée ; elle ne décrit pas le vent à toute altitude. Les rafales imposent de considérer la variabilité, pas seulement la moyenne.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is false.\n\nBreezes, valleys and obstacles modify regional wind. On the lee side of terrain, turbulence and downdraughts may exceed a light aircraft's climbing capability. A windsock shows local, instantaneous conditions; it does not describe wind at every altitude. Gusts require consideration of variability, not just the mean.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
-    },
-    {
-      "concept_id": "PPL_MET_004_C02",
-      "concept_title": "Vent local et relief",
-      "level": 2,
-      "question": "Vrai ou faux ? Les descendances peuvent dépasser la capacité de montée d'un avion léger.",
-      "question_en": "True or false? Downdraughts may exceed a light aircraft's climbing capability.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes brises, les vallées et les obstacles modifient le vent régional. Sous le vent d'un relief, turbulences et mouvements descendants peuvent dépasser les capacités de montée d'un avion léger. Une manche à air montre une situation locale et instantanée ; elle ne décrit pas le vent à toute altitude. Les rafales imposent de considérer la variabilité, pas seulement la moyenne.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is true.\n\nBreezes, valleys and obstacles modify regional wind. On the lee side of terrain, turbulence and downdraughts may exceed a light aircraft's climbing capability. A windsock shows local, instantaneous conditions; it does not describe wind at every altitude. Gusts require consideration of variability, not just the mean.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MET_004_C03",
-      "concept_title": "Exemple de composantes",
-      "level": 2,
-      "question": "Vrai ou faux ? On peut mélanger direction vraie du vent et axe magnétique sans vérification.",
-      "question_en": "True or false? True wind direction and magnetic runway direction can be mixed without checking.",
+      "concept_title": "Mesurer et décomposer le vent",
+      "level": 3,
+      "question": "Un aérodrome a deux pistes, 04/22 et 12/30. La tour annonce un vent du 250° à 20 kt. Pour atterrir face au vent avec le moins de vent de travers possible, le pilote choisit :",
+      "question_en": "An aerodrome has two runways, 04/22 and 12/30. The tower reports a wind of 250° at 20 kt. To land into wind with the least possible crosswind, the pilot chooses:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la piste 04, avec environ 10 kt de travers",
+        "la piste 30, avec environ 13 kt de travers",
+        "la piste 22, avec environ 10 kt de travers",
+        "la piste 12, avec environ 13 kt de travers"
       ],
       "options_en": [
-        "True",
-        "False"
+        "runway 04, with about 10 kt of crosswind",
+        "runway 30, with about 13 kt of crosswind",
+        "runway 22, with about 10 kt of crosswind",
+        "runway 12, with about 13 kt of crosswind"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans un exercice utilisant la même référence directionnelle, une piste orientée 090° reçoit un vent de 060° à 20 kt. L'angle est 30° : composante traversière = 20 × sin 30°, soit 10 kt ; composante de face ≈ 17 kt. Avant une application réelle, vérifier les références vrai/magnétique et les limites de l'avion ainsi que celles retenues pour le pilote.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is false.\n\nIn an exercise using the same directional reference, a runway oriented 090° receives wind from 060° at 20 kt. The angle is 30°: crosswind = 20 × sin 30°, or 10 kt; the headwind component is approximately 17 kt. Before real use, check true/magnetic references, aircraft limits and the limits adopted for the pilot.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
+      "correct_answer": "la piste 22, avec environ 10 kt de travers",
+      "explanation": "Le vent du 250° est de face pour les pistes 22 et 30, arrière pour 04 et 12. Piste 22 : angle de 30°, travers de 20 × 0,5 = 10 kt. Piste 30 : angle de 50°, travers d’environ 15 kt. Échanger sinus et cosinus donne 17 kt en 22 et 13 kt en 30, et fait choisir la mauvaise piste. La piste 04 a le même travers que la 22, mais avec 17 kt de vent arrière.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The wind from 250° is a headwind for runways 22 and 30, a tailwind for 04 and 12. Runway 22: angle of 30°, crosswind of 20 × 0.5 = 10 kt. Runway 30: angle of 50°, crosswind of about 15 kt. Swapping sine and cosine gives 17 kt on 22 and 13 kt on 30, and leads to choosing the wrong runway. Runway 04 has the same crosswind as 22, but with 17 kt of tailwind.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
       ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "MET.10",
       "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "20*sin(radians(250-220))",
+        "value": 10,
+        "tol": 0.5
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Vent : définition, mesure, gradient de pression, force de Coriolis, vent de gradient",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_004_C03",
-      "concept_title": "Exemple de composantes",
+      "concept_id": "PPL_MET_004_C01",
+      "concept_title": "De la pression au vent",
       "level": 2,
-      "question": "Vrai ou faux ? Pour le vent à 30° de l'exemple, une composante de face subsiste.",
-      "question_en": "True or false? For the example's wind at 30°, a headwind component remains.",
+      "question": "Près de la mer, 1 hPa correspond à environ 28 ft. Vers 18 000 ft, 1 hPa correspond à environ :",
+      "question_en": "Near the sea, 1 hPa corresponds to about 28 ft. At around 18,000 ft, 1 hPa corresponds to about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "15 ft, car l’air y est moins dense",
+        "15 ft, car l’air y est plus froid",
+        "50 ft, car l’air y est plus froid",
+        "50 ft, car l’air y est moins dense"
       ],
       "options_en": [
-        "True",
-        "False"
+        "15 ft, because the air is less dense there",
+        "15 ft, because the air is colder there",
+        "50 ft, because the air is colder there",
+        "50 ft, because the air is less dense there"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans un exercice utilisant la même référence directionnelle, une piste orientée 090° reçoit un vent de 060° à 20 kt. L'angle est 30° : composante traversière = 20 × sin 30°, soit 10 kt ; composante de face ≈ 17 kt. Avant une application réelle, vérifier les références vrai/magnétique et les limites de l'avion ainsi que celles retenues pour le pilote.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is true.\n\nIn an exercise using the same directional reference, a runway oriented 090° receives wind from 060° at 20 kt. The angle is 30°: crosswind = 20 × sin 30°, or 10 kt; the headwind component is approximately 17 kt. Before real use, check true/magnetic references, aircraft limits and the limits adopted for the pilot.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
+      "correct_answer": "50 ft, car l’air y est moins dense",
+      "explanation": "La pression est le poids de l’air situé au-dessus. Vers 18 000 ft, l’air est environ deux fois moins dense : il faut traverser une couche plus épaisse, environ 50 ft, pour que la pression change de 1 hPa. Le froid agit dans l’autre sens : à pression égale, il rend l’air plus dense et réduirait cette épaisseur.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "Pressure is the weight of the air above. At around 18,000 ft, the air is about half as dense: a thicker layer, about 50 ft, must be crossed for the pressure to change by 1 hPa. Cold acts the other way: at equal pressure, it makes the air denser and would reduce this thickness.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.06",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Pression : baromètre, isobares, variation avec la hauteur, réduction au niveau de la mer, altitude des centres de pression",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MET_004_C03",
-      "concept_title": "Exemple de composantes",
+      "concept_id": "PPL_MET_004_C02",
+      "concept_title": "Frottement, mouvements verticaux et circulation générale",
       "level": 2,
-      "question": "Vrai ou faux ? La limite retenue pour le pilote doit nécessairement être égale à celle de l'avion.",
-      "question_en": "True or false? The limit adopted for the pilot must equal the aircraft's limit.",
+      "question": "Près du sol, le vent coupe les isobares vers les basses pressions, alors qu’à 3 000 ft il leur est à peu près parallèle. Pourquoi ?",
+      "question_en": "Near the ground, the wind crosses the isobars towards low pressure, whereas at 3,000 ft it is roughly parallel to them. Why?",
       "options": [
-        "Vrai",
-        "Faux"
+        "L’air est plus dense près du sol, donc la force de pression s’annule",
+        "Le frottement ralentit l’air, donc la force de Coriolis diminue",
+        "Le frottement ralentit l’air, donc la force de Coriolis augmente",
+        "L’air est plus dense près du sol, donc la force de Coriolis s’annule"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The air is denser near the ground, so the pressure force vanishes",
+        "Friction slows the air, so the Coriolis force decreases",
+        "Friction slows the air, so the Coriolis force increases",
+        "The air is denser near the ground, so the Coriolis force vanishes"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans un exercice utilisant la même référence directionnelle, une piste orientée 090° reçoit un vent de 060° à 20 kt. L'angle est 30° : composante traversière = 20 × sin 30°, soit 10 kt ; composante de face ≈ 17 kt. Avant une application réelle, vérifier les références vrai/magnétique et les limites de l'avion ainsi que celles retenues pour le pilote.\n\n![Avec 30 degrés d’écart entre vent et piste, 20 kt de vent donnent 10 kt traversiers et environ 17 kt de face.](/illustrations/ppl-met-004.svg)",
-      "explanation_en": "This statement is false.\n\nIn an exercise using the same directional reference, a runway oriented 090° receives wind from 060° at 20 kt. The angle is 30°: crosswind = 20 × sin 30°, or 10 kt; the headwind component is approximately 17 kt. Before real use, check true/magnetic references, aircraft limits and the limits adopted for the pilot.\n\n![Diagram: Wind and Atmospheric Circulation](/illustrations/en/ppl-met-004.svg)",
+      "correct_answer": "Le frottement ralentit l’air, donc la force de Coriolis diminue",
+      "explanation": "La force de Coriolis augmente avec la vitesse du vent. Le frottement ralentit l’air près du sol : cette force diminue, la force de pression l’emporte et le vent est dévié vers les basses pressions. Si la force de Coriolis augmentait, le vent serait dévié vers les hautes pressions ; sans force de pression, il n’y aurait pas de vent.\n\n![Vue de dessus dans l’hémisphère nord : le vent tourne dans le sens des aiguilles d’une montre autour d’un anticyclone et en sens inverse autour d’une dépression ; au sol, il est dévié vers les basses pressions.](/illustrations/ppl-met-004.svg)",
+      "explanation_en": "The Coriolis force increases with wind speed. Friction slows the air near the ground: this force decreases, the pressure force prevails and the wind is turned towards low pressure. If the Coriolis force increased, the wind would be turned towards high pressure; without a pressure force, there would be no wind.\n\n![View from above in the northern hemisphere: the wind turns clockwise around an anticyclone and anticlockwise around a depression; at the ground, it is deflected towards low pressure.](/illustrations/en/ppl-met-004.svg)",
       "tags": [
+        "meteo",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
       ],
       "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — meteorology",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Couche de frottement, convergence, divergence, circulation générale",
+      "practice_format": "mcq"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-ppl-met-004-f1.svg",
+      "alt": "Annexe : symbole de vent d’une carte en altitude, nord en haut.",
+      "alt_en": "Appendix: wind symbol from an upper-air chart, north up.",
+      "kind": "wind_barb",
+      "params": {
+        "dir": 300,
+        "kt": 65
+      }
     }
   ]
 }

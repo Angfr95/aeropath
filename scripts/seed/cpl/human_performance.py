@@ -10,12 +10,12 @@ def build():
                   'chapter_title': 'Menaces, erreurs et décisions',
                   'chapter_title_en': 'Threats, errors and decisions',
                   'reference_checked_on': '2026-09-26',
-                  'learning_objective': "L'élève peut reconstruire une séquence menace–erreur–état indésirable, "
-                                        "choisir une barrière adaptée à l'instant de décision et expliquer les "
-                                        "limites d'une stratégie concurrente sans inventer de diagnostic.",
-                  'learning_objective_en': 'The learner can reconstruct a threat–error–undesired-state sequence, '
-                                           'select a defence suited to the decision point and explain the limits '
-                                           'of a competing strategy without inventing a diagnosis.',
+                  'learning_objective': 'Distinguer menace, erreur et état indésirable, choisir la bonne '
+                                        'contre-mesure au bon moment et décider malgré les biais, la fatigue et '
+                                        'la charge de travail.',
+                  'learning_objective_en': 'Tell threat, error and undesired aircraft state apart, choose the '
+                                           'right countermeasure at the right time and make decisions despite '
+                                           'bias, fatigue and workload.',
                   'estimated_duration_minutes': 50,
                   'difficulty': 'advanced',
                   'prerequisites': ['Trajectoire, configuration et critères de stabilisation du briefing / '
@@ -43,119 +43,135 @@ def build():
                   'quiz_format': 'chapter_practice',
                   'tags': ['CPL', 'mcq-four-options'],
                   'illustration': {'src': '/illustrations/cpl-040-001.svg',
-                                   'alt': 'Menaces, erreurs et décisions'}},
+                                   'title': 'Trois occasions de casser la chaîne',
+                                   'title_en': 'Three chances to break the chain',
+                                   'subtitle': 'Une menace n’est pas une erreur, et une erreur n’est pas '
+                                               'encore un danger.',
+                                   'subtitle_en': 'A threat is not an error, and an error is not yet a danger.',
+                                   'alt': 'Chaîne menace, erreur, état indésirable ; sous chaque maillon, la '
+                                          'barrière qui l’arrête : anticiper, détecter, récupérer.',
+                                   'alt_en': 'Chain of threat, error and undesired state; below each link, the '
+                                             'defence that stops it: anticipate, detect, recover.'}},
      'concepts': [{'concept_id': 'CPL_040_001_C01',
                    'title': 'Distinguer menace et erreur',
                    'title_en': 'Distinguish threat from error',
                    'content': '![CPL_040_001](/illustrations/cpl-040-001.svg)\n'
                               '\n'
                               'Une menace est une circonstance extérieure à l’action de l’équipage qui augmente '
-                              'la complexité : météo dégradée, piste contaminée ou clairance tardive. Une erreur '
-                              'est une action ou omission de l’équipage qui s’écarte de l’intention ou du '
+                              'la complexité : météo dégradée, terrain mal connu ou clairance tardive. Une '
+                              'erreur est une action ou omission de l’équipage qui s’écarte de l’intention ou du '
                               'résultat attendu : mauvais calage, oubli ou confusion de piste. Un état '
                               'indésirable de l’avion peut en résulter, par exemple une approche non stabilisée. '
-                              'L’objectif du TEM est d’anticiper les menaces, détecter et corriger les erreurs, '
-                              'puis récupérer les marges lorsque nécessaire.\n'
+                              'Le TEM (gestion des menaces et des erreurs) consiste à anticiper les menaces, à '
+                              'détecter et corriger les erreurs, puis à retrouver de la marge si l’avion est '
+                              'déjà dans un état indésirable. Les moyens employés s’appellent des '
+                              'contre-mesures, ou barrières : briefing, checklist, surveillance mutuelle, remise '
+                              'de gaz.\n'
                               '\n'
-                              '### Reconstituer la chaîne sans confondre ses éléments\n'
-                              'Une menace crée une difficulté ; elle ne démontre pas qu’une erreur aura lieu. '
-                              'Une erreur décrit ce que fait ou omet l’équipage. L’état indésirable décrit la '
-                              'situation physique de l’avion, pas la personne. Une interruption est un événement '
-                              'qui peut rompre une séquence ; elle ne prouve pas, à elle seule, une omission.\n'
+                              '### D’où vient le fait ?\n'
+                              'Pour classer un fait, demandez-vous d’où il vient. Il s’impose à l’équipage '
+                              '(météo, piste, contrôle, panne) : c’est une menace. L’équipage l’a fait ou oublié '
+                              ': c’est une erreur. Il décrit l’avion après une menace ou une erreur mal gérée '
+                              '(vitesse, trajectoire, configuration) : c’est un état indésirable. Deux pièges : '
+                              'une panne touche l’avion, et un contrôleur peut se tromper, mais l’équipage n’en '
+                              'est pas la cause ; ce sont donc des menaces. Une menace ne conduit pas toujours à '
+                              'une erreur : une interruption bien gérée ne laisse aucune trace.\n'
                               '\n'
-                              '**Exemple guidé au sol :** pendant une préparation fictive, une modification de '
-                              'chargement arrive après le devis. Recalculer depuis ce devis inchangé '
-                              'reproduirait une donnée dépassée. Retrouver la feuille de chargement actualisée '
-                              'et la confronter aux personnes et charges réellement embarquées traite la source '
-                              '; faire refaire la même addition ne suffit pas. Hypothèses : avion au sol, temps '
-                              'disponible, documents identifiés. On ne déduit ni le centrage réel ni l’aptitude '
-                              'au départ sans les données de masse et de bras.\n'
+                              '**Exemple au sol :** votre devis de masse est fini quand on ajoute un passager. '
+                              'Ce changement de dernière minute est la menace. Partir avec l’ancien devis serait '
+                              'l’erreur. Décoller avec un centrage hors limites serait l’état indésirable. La '
+                              'contre-mesure : reprendre la liste à jour, la comparer aux personnes et aux '
+                              'bagages réellement à bord, et refaire le calcul. Vérifier l’addition de l’ancien '
+                              'devis ne servirait à rien : elle est juste, mais les données ne le sont plus.\n'
                               '\n'
-                              'Une chronologie permet de proposer un mécanisme ; elle ne prouve pas une cause '
-                              'unique. Séparer faits observés, hypothèses et informations manquantes avant '
-                              'd’attribuer une panne, une intention ou un état médical.',
+                              'Une chronologie aide à comprendre un enchaînement ; elle ne prouve pas une cause '
+                              'unique. Séparez ce qui a été observé, ce que vous supposez et ce qui manque.',
                    'content_en': '![CPL_040_001](/illustrations/en/cpl-040-001.svg)\n'
                                  '\n'
                                  'A threat is a circumstance outside crew action that increases complexity: '
-                                 'deteriorating weather, a contaminated runway or a late clearance. An error is '
-                                 'a crew action or omission that deviates from intention or the expected '
+                                 'deteriorating weather, an unfamiliar aerodrome or a late clearance. An error '
+                                 'is a crew action or omission that deviates from intention or the expected '
                                  'outcome: an incorrect setting, omission or runway confusion. An undesired '
-                                 'aircraft state, such as an unstable approach, may result. TEM aims to '
-                                 'anticipate threats, detect and correct errors, and recover margins when '
-                                 'necessary.\n'
+                                 'aircraft state, such as an unstable approach, may result. TEM (threat and '
+                                 'error management) means anticipating threats, detecting and correcting errors, '
+                                 'then regaining margin if the aircraft is already in an undesired state. The '
+                                 'means used are called countermeasures, or defences: briefing, checklist, '
+                                 'cross-monitoring, go-around.\n'
                                  '\n'
-                                 '### Reconstruct the chain without conflating its elements\n'
-                                 'A threat creates difficulty; it does not establish that an error will occur. '
-                                 'An error describes what the crew does or omits. An undesired state describes '
-                                 "the aircraft's physical situation, not the person. An interruption may break a "
-                                 'sequence; by itself it does not prove an omission.\n'
+                                 '### Where does the fact come from?\n'
+                                 'To classify a fact, ask yourself where it comes from. It is imposed on the '
+                                 'crew (weather, runway, ATC, a failure): it is a threat. The crew did it or '
+                                 'forgot it: it is an error. It describes the aircraft after a poorly managed '
+                                 'threat or error (speed, flight path, configuration): it is an undesired state. '
+                                 'Two traps: a failure affects the aircraft, and a controller can make a '
+                                 'mistake, but the crew did not cause either; both are therefore threats. A '
+                                 'threat does not always lead to an error: an interruption that is well managed '
+                                 'leaves no trace.\n'
                                  '\n'
-                                 '**Worked ground example:** during fictional preparation, a loading change '
-                                 'arrives after the load sheet. Recalculating from the unchanged sheet would '
-                                 'repeat outdated input. Retrieve the updated loading record and compare it with '
-                                 'people and loads actually aboard to check the source; repeating the same '
-                                 'addition is insufficient. Assumptions: aircraft on the ground, time available, '
-                                 'documents identified. Actual CG and departure suitability remain unknown '
-                                 'without masses and arms.\n'
+                                 '**Example on the ground:** your mass and balance sheet is finished when a '
+                                 'passenger is added. This last-minute change is the threat. Departing with the '
+                                 'old sheet would be the error. Taking off with the CG out of limits would be '
+                                 'the undesired state. The countermeasure: take the updated list, compare it '
+                                 'with the people and baggage actually on board, and redo the calculation. '
+                                 'Checking the addition on the old sheet would be useless: it is correct, but '
+                                 'the data no longer are.\n'
                                  '\n'
-                                 'A timeline supports a proposed mechanism, not a unique cause. Separate '
-                                 'observed facts, hypotheses and missing information before attributing a '
-                                 'failure, an intention or a medical condition.',
+                                 'A timeline helps to understand a sequence of events; it does not prove a '
+                                 'single cause. Separate what was observed, what you assume and what is missing.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 040',
                    'tags': ['CPL']},
                   {'concept_id': 'CPL_040_001_C02',
                    'title': 'Installer des barrières',
                    'title_en': 'Build defences',
-                   'content': 'Le briefing associe chaque menace pertinente à une réponse concrète : limites, '
-                              'terrain de dégagement, répartition des tâches et critères d’interruption. Une '
-                              'checklist vérifie les actions selon la procédure ; réciter de mémoire sans '
-                              'contrôle de l’état réel peut laisser passer une erreur. Une vérification '
-                              'indépendante apporte davantage qu’une répétition du même raisonnement avec les '
-                              'mêmes données erronées. Après une interruption, reprendre au point prévu par la '
-                              'procédure, en vérifiant les éléments dont l’état est incertain.\n'
+                   'content': 'Le briefing prévoit une réponse à chaque menace : vos limites, le terrain de '
+                              'dégagement, qui fait quoi, et ce qui vous fera renoncer. Exemple : vous fixez le '
+                              'point où l’approche doit être stabilisée (vitesse, trajectoire, configuration, '
+                              'checklist terminée) ; si elle ne l’est pas, vous remettez les gaz sans en '
+                              'rediscuter. La checklist vérifie que les actions sont faites : la réciter de '
+                              'mémoire, sans regarder, laisse passer des erreurs. Et une vérification vaut '
+                              'surtout si elle part d’une autre source : refaire le même calcul avec les mêmes '
+                              'données fausses donne le même résultat faux.\n'
                               '\n'
                               '### Choisir une barrière qui agit au bon moment\n'
-                              'Une barrière préventive prépare une réponse avant la menace ; un contrôle détecte '
-                              'l’écart ; une correction rétablit l’état voulu ; une récupération traite un état '
-                              'déjà devenu indésirable. Une bonne idée appliquée trop tard peut ne plus protéger '
-                              'la trajectoire.\n'
+                              'Il y a un moment pour chaque barrière. Avant la menace, on se prépare. Quand un '
+                              'écart apparaît, on le détecte et on le corrige. Quand l’avion est déjà dans un '
+                              'état indésirable, on ne cherche plus l’erreur : on reprend de la marge. Une bonne '
+                              'idée appliquée trop tard ne protège plus.\n'
                               '\n'
-                              'Après interruption, nommer le dernier point confirmé et l’état resté incertain. '
-                              'La reprise suit la procédure propre à la checklist ; repartir arbitrairement au '
-                              'début peut refaire des actions ou accroître la charge. Une indication physique '
-                              'recoupée apporte autre chose que le souvenir d’avoir prononcé l’item.\n'
+                              'Une checklist interrompue se reprend là où votre manuel le demande : au début, ou '
+                              'au dernier item dont vous êtes certain. Dites cet item à voix haute, puis '
+                              'regardez l’état réel des suivants (levier, voyant, affichage) : se souvenir '
+                              'd’avoir lu un item ne prouve pas qu’il a été fait.\n'
                               '\n'
-                              'Comparer les interventions par quatre questions : quel danger traite-t-elle, '
-                              'quelle ressource demande-t-elle, quel résultat vérifier, que laisse-t-elle sans '
-                              'réponse ? Demander du temps peut permettre une reprise, mais ne rétablit pas une '
-                              'configuration. Une remise de gaz peut récupérer une marge d’approche ; elle ne '
-                              'résout pas à elle seule la météo, le carburant ou la suite du vol.',
-                   'content_en': 'The briefing links each relevant threat to a concrete response: limits, '
-                                 'alternate aerodrome, task allocation and discontinuation criteria. A checklist '
-                                 'verifies actions according to procedure; reciting from memory without checking '
-                                 'actual state can miss an error. Independent verification adds more than '
-                                 'repeating the same reasoning with the same wrong inputs. After interruption, '
-                                 'resume at the point specified by procedure and verify items whose state is '
-                                 'uncertain.\n'
+                              'Avant d’agir, demandez-vous ce que l’action règle et ce qu’elle laisse en '
+                              'suspens. Demander du temps au contrôle aide à finir une checklist, mais ne '
+                              'stabilise pas l’avion. Une remise de gaz vous rend de la marge ; il reste à '
+                              'revoir la météo, le carburant et la suite du vol.',
+                   'content_en': 'The briefing plans a response to each threat: your limits, the alternate '
+                                 'aerodrome, who does what, and what will make you discontinue. Example: you set '
+                                 'the point where the approach must be stabilised (speed, flight path, '
+                                 'configuration, checklist complete); if it is not, you go around without '
+                                 'further discussion. The checklist verifies that actions are done: reciting it '
+                                 'from memory, without looking, lets errors through. And a check is worth most '
+                                 'when it starts from another source: redoing the same calculation with the same '
+                                 'wrong data gives the same wrong result.\n'
                                  '\n'
                                  '### Select a defence that acts at the right time\n'
-                                 'A preventive defence prepares for a threat; a check detects a discrepancy; a '
-                                 'correction restores the intended state; recovery addresses an already '
-                                 'undesired state. A useful idea applied too late may no longer protect the '
-                                 'flight path.\n'
+                                 'There is a moment for each defence. Before the threat, you prepare. When a '
+                                 'deviation appears, you detect it and correct it. When the aircraft is already '
+                                 'in an undesired state, you no longer look for the error: you regain margin. A '
+                                 'good idea applied too late no longer protects.\n'
                                  '\n'
-                                 'After interruption, identify the last confirmed point and the state left '
-                                 'uncertain. Resume using the checklist-specific procedure; arbitrarily '
-                                 'restarting from the beginning may repeat actions or add workload. A '
-                                 'cross-checked physical indication adds information that remembering the spoken '
-                                 'item cannot supply.\n'
+                                 'An interrupted checklist is resumed where your manual requires: from the '
+                                 'beginning, or from the last item you are certain of. Say this item aloud, then '
+                                 'look at the actual state of the following ones (lever, light, display): '
+                                 'remembering that you read an item does not prove that it was done.\n'
                                  '\n'
-                                 'Compare interventions through four questions: which hazard does it address, '
-                                 'what resource does it require, what outcome must be checked, and what remains '
-                                 'unresolved? Requesting time may allow resumption but does not restore '
-                                 'configuration. A go-around may recover approach margin; it does not by itself '
-                                 'resolve weather, fuel or the onward plan.',
+                                 'Before acting, ask yourself what the action settles and what it leaves open. '
+                                 'Asking ATC for time helps you finish a checklist, but does not stabilise the '
+                                 'aircraft. A go-around gives you margin again; you still have to review the '
+                                 'weather, the fuel and the rest of the flight.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 040',
                    'tags': ['CPL']},
@@ -164,51 +180,52 @@ def build():
                    'title_en': 'Recognise biases',
                    'content': 'Le biais de confirmation pousse à retenir les indices favorables à l’hypothèse '
                               'initiale et à minimiser les contradictions. Le biais de poursuite du plan conduit '
-                              'à continuer malgré des conditions qui justifieraient une modification. Une '
-                              'décision déjà coûteuse ne rend pas la poursuite plus sûre. Définir des seuils '
-                              'avant le vol et rechercher volontairement des indices contraires aide à réévaluer '
-                              'la situation. L’automatisation doit être surveillée : vérifier le mode actif et '
-                              'le résultat réel.\n'
+                              'à continuer malgré des conditions qui justifieraient une modification. Avoir déjà '
+                              'beaucoup investi dans un vol ne rend pas la poursuite plus sûre. Deux parades : '
+                              'fixer vos limites avant le vol, et chercher volontairement ce qui contredit votre '
+                              'projet. Le pilote automatique se surveille aussi : vérifiez le mode actif et ce '
+                              'que fait vraiment l’avion.\n'
                               '\n'
-                              '### Tester une décision avec les données disponibles à cet instant\n'
-                              'Avant qu’un critère de décision soit atteint, rechercher les informations '
-                              'contradictoires pertinentes : date, terrain, validité et évolution. Des '
-                              'observations d’âges ou de lieux différents ne deviennent pas équivalentes par une '
-                              'moyenne. Quand le critère briefé d’interruption est atteint, recueillir encore '
-                              'des informations ne doit pas retarder l’action qu’il impose dans le scénario.\n'
+                              '### Mettre sa décision à l’épreuve\n'
+                              'Tant que vous avez le temps, cherchez ce qui pourrait vous donner tort : le '
+                              'bulletin le plus récent, la tendance, les terrains voisins. Deux bulletins '
+                              'd’heures différentes ne se moyennent pas : fiez-vous au plus récent valable pour '
+                              'votre lieu et votre heure. Mais une fois atteinte la limite fixée au briefing, on '
+                              'agit ; chercher encore des informations ne fait que retarder la décision.\n'
                               '\n'
-                              'Un résultat finalement favorable ne valide pas rétrospectivement une décision '
-                              'prise sans marge. Examiner ce qui était connu au moment du choix, les '
-                              'alternatives réalisables et les contraintes. De même, un mauvais résultat ne '
-                              'démontre pas que tout le raisonnement était erroné.\n'
+                              'Un vol qui finit bien ne prouve pas que la décision était bonne : la chance a pu '
+                              'suffire. Au débriefing, demandez-vous ce que vous saviez au moment de choisir, et '
+                              'quelles autres solutions vous aviez. À l’inverse, un mauvais résultat ne prouve '
+                              'pas que tout le raisonnement était faux.\n'
                               '\n'
-                              'L’automatisation fournit un autre exemple de différence entre intention et état '
-                              'réel : bouton pressé, mode armé, mode actif et trajectoire sont des observations '
-                              'distinctes. Recouper l’annonce du mode et l’effet obtenu ; répéter la sélection '
-                              'ne vérifie pas cet effet.',
+                              'Avec un pilote automatique, distinguez quatre choses : le bouton pressé, le mode '
+                              'armé (il attend une condition), le mode actif (c’est lui qui pilote) et ce que '
+                              'fait l’avion. Après chaque sélection, lisez l’affichage des modes, puis vérifiez '
+                              'l’effet. Presser encore le même bouton ne vérifie rien.',
                    'content_en': 'Confirmation bias favours evidence supporting the initial hypothesis and '
                                  'discounts contradictions. Plan continuation bias encourages continuing despite '
-                                 'conditions that warrant a change. A decision that has already cost time or '
-                                 'money does not make continuation safer. Setting thresholds before flight and '
-                                 'deliberately seeking contrary evidence helps reassessment. Monitor automation: '
-                                 'verify the active mode and actual result.\n'
+                                 'conditions that warrant a change. Having already invested a lot in a flight '
+                                 'does not make continuing safer. Two remedies: set your limits before the '
+                                 'flight, and deliberately look for what contradicts your plan. The autopilot '
+                                 'must be monitored too: check the active mode and what the aircraft is really '
+                                 'doing.\n'
                                  '\n'
-                                 '### Test a decision against information available at the time\n'
-                                 'Before a decision criterion is reached, seek relevant contradictory evidence: '
-                                 'date, aerodrome, validity and trend. Observations from different times or '
-                                 'places do not become equivalent through averaging. Once a briefed '
-                                 'discontinuation criterion is reached, further information gathering must not '
-                                 'delay the action required by that scenario.\n'
+                                 '### Put your decision to the test\n'
+                                 'While you have time, look for what could prove you wrong: the most recent '
+                                 'report, the trend, neighbouring aerodromes. Two reports from different times '
+                                 'cannot be averaged: rely on the most recent one valid for your place and time. '
+                                 'But once the limit set at the briefing is reached, act; looking for more '
+                                 'information only delays the decision.\n'
                                  '\n'
-                                 'A favourable eventual outcome does not retrospectively validate a decision '
-                                 'made without margin. Examine what was known when choosing, feasible '
-                                 'alternatives and constraints. Conversely, a poor outcome does not establish '
-                                 'that every part of the reasoning was wrong.\n'
+                                 'A flight that ends well does not prove that the decision was good: luck may '
+                                 'have been enough. At the debriefing, ask yourself what you knew when you '
+                                 'chose, and what other solutions you had. Conversely, a poor outcome does not '
+                                 'prove that all the reasoning was wrong.\n'
                                  '\n'
-                                 'Automation provides another distinction between intention and actual state: a '
-                                 'pressed button, an armed mode, an active mode and flight path are different '
-                                 'observations. Cross-check mode annunciation and achieved effect; repeating the '
-                                 'selection does not verify that effect.',
+                                 'With an autopilot, distinguish four things: the button pressed, the armed mode '
+                                 '(waiting for a condition), the active mode (the one flying) and what the '
+                                 'aircraft does. After each selection, read the mode display, then check the '
+                                 'effect. Pressing the same button again checks nothing.',
                    'difficulty': 'advanced',
                    'syllabus_reference': 'Appendix to AMC1 FCL.310; FCL.515(b); FCL.615(b) — 040',
                    'tags': ['CPL']},
@@ -216,58 +233,59 @@ def build():
                    'title': 'Gérer les ressources disponibles',
                    'title_en': 'Manage available resources',
                    'content': 'La fatigue peut altérer vigilance, mémoire de travail et jugement, même si le '
-                              'pilote se sent motivé. La caféine ne remplace pas un repos approprié. Sous forte '
-                              'charge, prioriser la maîtrise de la trajectoire, différer les tâches secondaires '
-                              'et demander de l’aide ou du temps à l’ATC. Une communication assertive décrit le '
-                              'problème et propose une action ; elle n’exige pas d’attendre l’accord silencieux '
-                              'de tous. Reconsidérer l’aptitude au vol avant le départ et réévaluer les risques '
-                              'pendant le vol.\n'
+                              'pilote se sent motivé. La caféine ne remplace pas un repos approprié. Quand la '
+                              'charge monte, gardez l’ordre : piloter, naviguer, communiquer. Reportez ce qui '
+                              'peut attendre et demandez de l’aide ou du temps au contrôle. Une communication '
+                              'assertive dit le problème et propose une action, clairement et sans agressivité. '
+                              'Vérifiez votre aptitude avant le départ, et réévaluez les risques pendant le '
+                              'vol.\n'
                               '\n'
-                              '### Réduire l’exposition sans prétendre établir une cause médicale\n'
-                              'Sommeil réduit, erreurs répétées et difficulté de concentration appellent une '
-                              'réévaluation opérationnelle. Ils ne suffisent pas à identifier une maladie. La '
-                              'motivation, une sensation d’éveil améliorée ou une aide automatique ne démontrent '
-                              'pas à eux seuls que les ressources nécessaires sont disponibles.\n'
+                              '### Fatigue : décider avant de partir\n'
+                              'Peu de sommeil, des erreurs répétées, du mal à se concentrer : arrêtez-vous et '
+                              'réévaluez. Se sentir motivé, ou mieux après un café, ne prouve pas que l’on est '
+                              'apte : la caféine masque la fatigue pendant un temps, seul le sommeil la répare. '
+                              'Le pilote automatique réduit le travail, pas la somnolence.\n'
                               '\n'
-                              'Avant départ, comparer report, relève appropriée ou modification du projet en '
-                              'fonction des moyens réels ; si l’aptitude demeure incertaine, ne pas transformer '
-                              'le respect de l’horaire en justification de départ. En vol, réduire les tâches '
-                              'différables et chercher une solution compatible avec la sécurité immédiate ; un '
-                              'examen de la cause viendra sans retarder la conduite du vol.\n'
+                              'Avant le départ, vous pouvez reporter le vol, vous faire remplacer ou changer de '
+                              'projet. Tant que vous doutez de votre aptitude, l’horaire n’est pas une raison de '
+                              'partir. Si la fatigue apparaît en vol, allégez votre travail, prévenez l’autre '
+                              'pilote ou le contrôle, et posez-vous plus tôt si nécessaire ; vous chercherez la '
+                              'cause au sol.\n'
                               '\n'
-                              'Une intervention assertive associe un fait vérifiable, son effet sur la marge et '
-                              'une action précise. Elle doit être entendue et suivie d’une réponse vérifiée. Les '
-                              'seuils d’approche des dossiers sont ceux d’un briefing fictif fourni ; aucune '
-                              'hauteur universelle de stabilisation n’est inventée ici.\n'
+                              'Pour intervenir, dites le fait, puis l’action : « On est 200 ft sous l’altitude '
+                              'minimale, remonte. » Vérifiez que l’autre pilote a compris et réagit ; sinon, '
+                              'répétez, puis prenez les commandes selon votre procédure. La hauteur à laquelle '
+                              'une approche doit être stabilisée dépend de l’exploitant et de l’approche : c’est '
+                              'votre manuel qui la fixe.\n'
                               '\n'
                               '**Format de travail :** 15 QCM de chapitre, quatre choix et une réponse correcte. '
                               'La matière 040 comporte 35 questions en 60 minutes dans le tableau EASA cité. Ce '
                               'chapitre ne couvre qu’une partie de la matière ; il ne constitue pas une épreuve '
                               'complète. Cadre EASA, même en anglais ou avec les unités US/britanniques.',
                    'content_en': 'Fatigue can impair vigilance, working memory and judgement even when the pilot '
-                                 'feels motivated. Caffeine does not replace appropriate rest. Under high '
-                                 'workload, prioritise aircraft control, defer secondary tasks and request '
-                                 'assistance or time from ATC. Assertive communication states the problem and '
-                                 'proposes an action; it does not require waiting for everyone’s silent '
-                                 'agreement. Reconsider fitness before departure and reassess risks during '
-                                 'flight.\n'
+                                 'feels motivated. Caffeine does not replace appropriate rest. When workload '
+                                 'rises, keep the order: aviate, navigate, communicate. Postpone what can wait '
+                                 'and ask ATC for help or time. Assertive communication states the problem and '
+                                 'proposes an action, clearly and without aggression. Check your fitness before '
+                                 'departure, and reassess risks during the flight.\n'
                                  '\n'
-                                 '### Reduce exposure without claiming a medical cause\n'
-                                 'Reduced sleep, repeated errors and difficulty concentrating call for '
-                                 'operational reassessment. They do not identify a medical condition. '
-                                 'Motivation, feeling more awake or automatic assistance alone does not '
-                                 'establish that the required resources are available.\n'
+                                 '### Fatigue: decide before you leave\n'
+                                 'Little sleep, repeated errors, trouble concentrating: stop and reassess. '
+                                 'Feeling motivated, or better after a coffee, does not prove that you are fit: '
+                                 'caffeine masks fatigue for a while, only sleep repairs it. The autopilot '
+                                 'reduces the work, not the drowsiness.\n'
                                  '\n'
-                                 'Before departure, compare delay, suitable replacement or a changed plan using '
-                                 'actual available resources; if fitness remains uncertain, schedule pressure is '
-                                 'not a justification for departure. In flight, defer non-essential tasks and '
-                                 'seek an option compatible with immediate safety; investigating the cause must '
-                                 'not delay aircraft control.\n'
+                                 'Before departure, you can postpone the flight, have someone replace you or '
+                                 'change the plan. As long as you doubt your fitness, the schedule is not a '
+                                 'reason to leave. If fatigue appears in flight, reduce your workload, tell the '
+                                 'other pilot or ATC, and land earlier if necessary; you will look for the cause '
+                                 'on the ground.\n'
                                  '\n'
-                                 'An assertive intervention connects an observable fact, its effect on margin '
-                                 'and a specific action. It must be heard and followed by a verified response. '
-                                 'Approach criteria in the dossiers come from a supplied fictional briefing; no '
-                                 'universal stabilisation height is invented here.\n'
+                                 'To intervene, state the fact, then the action: “We are 200 ft below the '
+                                 'minimum altitude, climb.” Check that the other pilot has understood and '
+                                 'reacts; if not, repeat, then take control according to your procedure. The '
+                                 'height at which an approach must be stabilised depends on the operator and the '
+                                 'approach: your manual sets it.\n'
                                  '\n'
                                  '**Practice format:** 15 chapter MCQs, four choices and one correct answer. '
                                  'Subject 040 has 35 questions in 60 minutes in the cited EASA table. This '
@@ -279,25 +297,29 @@ def build():
      'questions': [{'concept_id': 'CPL_040_001_C01',
                     'concept_title': 'Distinguer menace et erreur',
                     'level': 3,
-                    'question': 'Une piste contaminée annoncée avant le vol est principalement…',
-                    'question_en': 'A contaminated runway reported before flight is primarily…',
-                    'options': ['Une menace extérieure à anticiper',
-                                'Une erreur de sélection commise par l’équipage',
-                                'Un état de trajectoire déjà constaté sur l’avion',
-                                'Une barrière de détection déjà mise en œuvre'],
-                    'options_en': ['An external threat to anticipate',
-                                   'A selection error made by the crew',
-                                   'An aircraft flight-path state already observed',
-                                   'A detection defence already implemented'],
-                    'correct_answer': 'Une menace extérieure à anticiper',
-                    'explanation': 'La contamination est une condition extérieure qui complique l’opération. Une '
-                                   'erreur de sélection serait une action de l’équipage ; un état indésirable '
-                                   'décrirait l’avion ; une barrière serait une mesure de protection. Le '
-                                   'signalement ne prouve ni erreur commise ni perte de contrôle.',
-                    'explanation_en': 'Contamination is an external condition that increases operational '
-                                      'complexity. A selection error would be a crew action; an undesired state '
-                                      'would describe the aircraft; a defence would be a protective measure. The '
-                                      'report proves neither a crew error nor loss of control.',
+                    'question': 'Avant le départ, vous apprenez que la piste d’arrivée est contaminée. Dans le '
+                                'modèle TEM, de quoi s’agit-il ?',
+                    'question_en': 'Before departure, you learn that the destination runway is contaminated. In '
+                                   'the TEM model, what is this?',
+                    'options': ['Une menace',
+                                'Une erreur',
+                                'Un état indésirable de l’avion',
+                                'Une contre-mesure'],
+                    'options_en': ['A threat',
+                                   'An error',
+                                   'An undesired aircraft state',
+                                   'A countermeasure'],
+                    'correct_answer': 'Une menace',
+                    'explanation': 'La contamination vient de l’extérieur et complique le vol : c’est une '
+                                   'menace, à prendre en compte dès la préparation. Une erreur serait une action '
+                                   'ou un oubli de l’équipage. Un état indésirable décrirait l’avion : vitesse, '
+                                   'trajectoire, configuration. Une contre-mesure est ce que vous faites pour '
+                                   'vous protéger, par exemple recalculer la distance d’atterrissage.',
+                    'explanation_en': 'The contamination comes from outside and makes the flight more complex: '
+                                      'it is a threat, to be considered from the planning stage. An error would '
+                                      'be a crew action or omission. An undesired state would describe the '
+                                      'aircraft: speed, flight path, configuration. A countermeasure is what you '
+                                      'do to protect yourself, for example recalculating the landing distance.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -308,27 +330,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C01',
                     'concept_title': 'Distinguer menace et erreur',
                     'level': 3,
-                    'question': 'Annexe chronologique : quel fait décrit directement une omission de l’équipage, '
-                                'plutôt que la difficulté initiale ou son effet ?',
-                    'question_en': 'Timeline annex: which fact directly describes a crew omission rather than '
-                                   'the initial difficulty or its effect?',
-                    'options': ['Le changement tardif de piste annoncé',
-                                'La vitesse hors plage au point de décision',
-                                'L’appel ATC pendant la checklist',
-                                'La reprise sans vérification de l’item interrompu'],
-                    'options_en': ['The late announced runway change',
-                                   'Speed outside the band at the decision point',
-                                   'The ATC call during the checklist',
-                                   'Resuming without checking the interrupted item'],
-                    'correct_answer': 'La reprise sans vérification de l’item interrompu',
-                    'explanation': 'Reprendre sans le contrôle prescrit est l’omission observée. Le changement '
-                                   'de piste et l’appel sont des événements à gérer, pas en eux-mêmes des '
-                                   'erreurs du pilote ; la vitesse hors plage est un état de l’avion. La '
-                                   'chronologie ne prouve pas que cette omission explique seule cet état.',
-                    'explanation_en': 'Resuming without the prescribed check is the observed omission. Runway '
-                                      'change and radio call are events to manage, not themselves pilot errors; '
-                                      'speed outside the band is an aircraft state. The timeline does not '
-                                      'establish that the omission alone caused that state.',
+                    'question': 'Chronologie d’une arrivée : quel fait est une erreur de l’équipage ?',
+                    'question_en': 'Timeline of an arrival: which fact is a crew error?',
+                    'options': ['Le changement de piste, à 16:18',
+                                'La vitesse hors plage, à 16:21',
+                                'L’appel du contrôle pendant la checklist, à 16:19',
+                                'La reprise à l’item suivant, à 16:20'],
+                    'options_en': ['The runway change, at 16:18',
+                                   'The speed outside the band, at 16:21',
+                                   'The ATC call during the checklist, at 16:19',
+                                   'Resuming at the next item, at 16:20'],
+                    'correct_answer': 'La reprise à l’item suivant, à 16:20',
+                    'explanation': 'À 16:20, l’équipage passe à l’item suivant sans vérifier celui qui a été '
+                                   'interrompu : c’est un oubli, donc une erreur. Le changement de piste et '
+                                   'l’appel du contrôle viennent de l’extérieur : ce sont des menaces. La '
+                                   'vitesse hors plage décrit l’avion : c’est un état indésirable. Rien ne '
+                                   'prouve que l’oubli explique à lui seul cet état.',
+                    'explanation_en': 'At 16:20, the crew moves to the next item without checking the one that '
+                                      'was interrupted: this is an omission, hence an error. The runway change '
+                                      'and the ATC call come from outside: they are threats. The speed outside '
+                                      'the band describes the aircraft: it is an undesired state. Nothing proves '
+                                      'that the omission alone explains this state.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -339,26 +361,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C01',
                     'concept_title': 'Distinguer menace et erreur',
                     'level': 3,
-                    'question': 'Annexe : au dernier instant, quel élément constitue l’état indésirable à '
-                                'traiter ?',
-                    'question_en': 'Annex: at the final time, which element is the undesired state to address?',
-                    'options': ['Reprise de checklist sans contrôle de l’item incertain',
-                                'Souvenir de l’intention de terminer la configuration',
-                                'Vitesse hors plage et configuration incomplète au point briefé',
-                                'Annonce tardive de piste différente par le contrôle'],
-                    'options_en': ['Checklist resumption without checking the uncertain item',
-                                   'Memory of intending to finish configuration',
-                                   'Speed outside the band and incomplete configuration at the briefed point',
-                                   'Late ATC announcement of a different runway'],
-                    'correct_answer': 'Vitesse hors plage et configuration incomplète au point briefé',
-                    'explanation': 'L’état concerne vitesse et configuration de l’avion à cet instant. L’annonce '
-                                   'est une menace ; la reprise incorrecte est une action/omission ; le souvenir '
-                                   'décrit une intention. Il faut traiter l’état réel sans attendre de connaître '
-                                   'toute la chaîne causale.',
-                    'explanation_en': 'The state concerns aircraft speed and configuration at that instant. The '
-                                      'announcement is a threat; incorrect resumption is an action/omission; '
-                                      'memory describes intention. Address the actual state without waiting to '
-                                      'establish the entire causal chain.',
+                    'question': 'Chronologie d’une arrivée : quel élément est un état indésirable de l’avion ?',
+                    'question_en': 'Timeline of an arrival: which item is an undesired aircraft state?',
+                    'options': ['La reprise de la checklist à l’item suivant',
+                                'L’interruption de la checklist par le contrôle',
+                                'La vitesse et la configuration au point briefé',
+                                'Le changement de piste avant l’approche'],
+                    'options_en': ['Resuming the checklist at the next item',
+                                   'The interruption of the checklist by an ATC call',
+                                   'The speed and configuration at the briefed point',
+                                   'The runway change announced before the approach'],
+                    'correct_answer': 'La vitesse et la configuration au point briefé',
+                    'explanation': 'Un état indésirable décrit l’avion lui-même : position, vitesse, trajectoire '
+                                   'ou configuration. Ici, l’avion passe le point briefé hors plage de vitesse '
+                                   'et pas encore configuré. Le changement de piste et l’appel du contrôle sont '
+                                   'des menaces ; la reprise à l’item suivant est une erreur. On traite d’abord '
+                                   'l’état de l’avion, sans attendre d’en connaître la cause.',
+                    'explanation_en': 'An undesired state describes the aircraft itself: position, speed, flight '
+                                      'path or configuration. Here, the aircraft passes the briefed point '
+                                      'outside the speed band and not yet configured. The runway change and the '
+                                      'ATC call are threats; resuming at the next item is an error. Deal with '
+                                      'the aircraft state first, without waiting to know its cause.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -369,29 +392,30 @@ def build():
                    {'concept_id': 'CPL_040_001_C02',
                     'concept_title': 'Installer des barrières',
                     'level': 3,
-                    'question': 'Avant une arrivée où un changement de piste est plausible, quelle préparation '
-                                'réduit directement la charge d’une reconfiguration tardive ?',
-                    'question_en': 'Before an arrival where a runway change is plausible, which preparation '
-                                   'directly reduces late reconfiguration workload?',
-                    'options': ['Préparer plusieurs cartes sans attribuer les vérifications',
-                                'Préparer les options utilisables, tâches et critères de décision',
-                                'Relire plus longtemps la seule approche initialement envisagée',
-                                'Détailler l’horaire pour chiffrer le coût d’une remise de gaz'],
-                    'options_en': ['Prepare several charts without assigning verification tasks',
-                                   'Prepare usable options, tasks and decision criteria',
-                                   'Spend longer rereading only the initially planned approach',
-                                   'Detail the schedule to quantify the cost of a go-around'],
-                    'correct_answer': 'Préparer les options utilisables, tâches et critères de décision',
-                    'explanation': 'Options, tâches et critères rendent la réponse disponible au bon moment. '
-                                   'Approfondir seulement le plan initial ne prépare pas le changement ; '
-                                   'chiffrer le retard ne rétablit aucune marge ; des cartes disponibles sans '
-                                   'méthode de vérification laissent la charge non organisée. Le briefing ne '
-                                   'remplace pas la vérification des conditions réelles.',
-                    'explanation_en': 'Options, tasks and criteria make a response available at the relevant '
-                                      'time. Studying only the original plan does not prepare a change; costing '
-                                      'delay restores no margin; charts without verification responsibilities '
-                                      'leave workload unorganised. Briefing does not replace checks of actual '
-                                      'conditions.',
+                    'question': 'Le vent tourne, et la piste en service à destination va peut-être changer. '
+                                'Comment éviter d’être débordé si le contrôle vous l’annonce au dernier moment ?',
+                    'question_en': 'The wind is shifting, and the landing runway may change. How do you avoid '
+                                   'being overloaded if ATC tells you at the last moment?',
+                    'options': ['Briefer plus en détail la piste prévue au départ',
+                                'Briefer les deux pistes avant de commencer la descente',
+                                'Attendre l’annonce du contrôle pour briefer la bonne piste',
+                                'Demander au contrôle de garder la piste prévue'],
+                    'options_en': ['Brief the originally planned runway in more detail',
+                                   'Brief both runways before starting the descent',
+                                   'Wait for the ATC announcement to brief the right runway',
+                                   'Ask ATC to keep the planned runway'],
+                    'correct_answer': 'Briefer les deux pistes avant de commencer la descente',
+                    'explanation': 'Un changement tardif arrive quand la charge est déjà forte. Préparé en '
+                                   'croisière (cartes, trajectoire, remise de gaz, point limite pour accepter le '
+                                   'changement), il ne demande plus qu’une vérification. Approfondir la piste '
+                                   'prévue ne prépare pas l’autre, attendre l’annonce reporte tout le travail au '
+                                   'pire moment, et la piste en service dépend du vent et du trafic, pas de vous.',
+                    'explanation_en': 'A late change comes when workload is already high. Prepared in cruise '
+                                      '(charts, flight path, go-around, latest point for accepting the change), '
+                                      'it only needs a check. Studying the planned runway further does not '
+                                      'prepare the other one, waiting for the announcement moves all the work to '
+                                      'the worst moment, and the runway in use depends on wind and traffic, not '
+                                      'on you.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -402,28 +426,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C02',
                     'concept_title': 'Installer des barrières',
                     'level': 3,
-                    'question': 'Deux membres d’équipage ont confirmé la même fréquence erronée copiée d’une '
-                                'note. Quel contrôle vise la dépendance commune ?',
-                    'question_en': 'Two crew members confirmed the same incorrect frequency copied from one '
-                                   'note. Which check addresses the shared dependency?',
-                    'options': ['Comparer la note à la source publiée actuelle correctement identifiée',
-                                'Refaire chacun la lecture de la même note à voix haute',
-                                'Faire confirmer la note par un troisième lecteur de cette note',
-                                'Comparer les deux affichages réglés à partir de cette note'],
-                    'options_en': ['Compare the note with the correctly identified current published source',
-                                   'Have each person reread the same note aloud',
-                                   'Have a third person confirm the same note',
-                                   'Compare both displays tuned from that note'],
-                    'correct_answer': 'Comparer la note à la source publiée actuelle correctement identifiée',
-                    'explanation': 'Il faut remonter à une source pertinente indépendante de la copie. Une '
-                                   'nouvelle lecture peut détecter une faute de lecture, mais pas une valeur '
-                                   'source déjà fausse ; un troisième lecteur partage ce défaut ; deux '
-                                   'affichages concordants peuvent reproduire la même saisie. L’identification '
-                                   'et l’actualité de la publication restent à vérifier.',
-                    'explanation_en': 'Trace back to an applicable source independent of the copy. Rereading may '
-                                      'catch a reading error, but not a wrong source value; a third reader '
-                                      'shares that limitation; agreeing displays may repeat the same entry. '
-                                      'Publication identity and currency still need checking.',
+                    'question': 'Votre collègue et vous avez réglé une fréquence relevée sur la même note. '
+                                'Quelle vérification peut révéler une erreur dans cette note ?',
+                    'question_en': 'You and your colleague have tuned a frequency taken from the same note. '
+                                   'Which check can reveal an error in that note?',
+                    'options': ['Comparer la fréquence à celle de la carte en vigueur',
+                                'Relire la note à voix haute, chacun son tour',
+                                'Faire relire la note par une troisième personne',
+                                'Comparer les fréquences affichées sur les deux radios'],
+                    'options_en': ['Compare the frequency with that on the current chart',
+                                   'Read the note aloud, each in turn',
+                                   'Have a third person read the note',
+                                   'Compare the frequencies displayed on the two radio sets'],
+                    'correct_answer': 'Comparer la fréquence à celle de la carte en vigueur',
+                    'explanation': 'Si la note est fausse, la relire à deux ou à trois redonne la même valeur '
+                                   'fausse, et les deux radios affichent ce que disait la note. Il faut une '
+                                   'source indépendante de la note : la carte en vigueur, dont vous vérifiez '
+                                   'aussi la date.',
+                    'explanation_en': 'If the note is wrong, reading it with two or three people gives the same '
+                                      'wrong value again, and both radios display what the note said. You need a '
+                                      'source independent of the note: the current chart, whose date you also '
+                                      'check.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -434,32 +457,30 @@ def build():
                    {'concept_id': 'CPL_040_001_C02',
                     'concept_title': 'Installer des barrières',
                     'level': 3,
-                    'question': 'À l’instant de reprise de l’annexe, trajectoire maîtrisée et temps de '
-                                'vérification disponible. La procédure demande de reprendre au dernier bloc '
-                                'confirmé. Quelle intervention respecte cette logique ?',
-                    'question_en': 'At the annex resumption time, flight path is controlled and time is '
-                                   'available to check. Procedure requires resuming at the last confirmed block. '
-                                   'Which intervention follows that logic?',
-                    'options': ['Repartir de l’item suivant en se fiant à sa familiarité',
-                                'Recommencer toute la séquence sans vérifier ses effets',
-                                'Demander de répéter l’appel puis considérer la checklist achevée',
-                                'Reprendre ce bloc et vérifier l’état des éléments incertains'],
-                    'options_en': ['Start with the next item, relying on its familiarity',
-                                   'Restart the entire sequence without checking its effects',
-                                   'Ask for the call again then treat the checklist as complete',
-                                   'Resume that block and verify uncertain item states'],
-                    'correct_answer': 'Reprendre ce bloc et vérifier l’état des éléments incertains',
-                    'explanation': 'Le point de reprise et le contrôle de l’état répondent à la procédure '
-                                   'donnée. La familiarité ne prouve pas l’exécution ; un redémarrage intégral '
-                                   'arbitraire peut répéter des actions et charger inutilement ; répéter la '
-                                   'radio résout le message, pas l’état de la checklist. Si la maîtrise de '
-                                   'trajectoire ou le temps manque, cette hypothèse de reprise n’est plus '
-                                   'acquise.',
-                    'explanation_en': 'The resumption point and state check meet the supplied procedure. '
-                                      'Familiarity does not establish execution; an arbitrary full restart may '
-                                      'repeat actions and add workload; repeating the call resolves a message, '
-                                      'not checklist state. If flight-path control or time is unavailable, the '
-                                      'premise allowing resumption no longer holds.',
+                    'question': 'Chronologie d’une arrivée : à 16:19, le contrôle interrompt votre checklist. '
+                                'L’avion est stable et vous avez le temps. Comment la reprenez-vous ?',
+                    'question_en': 'Timeline of an arrival: at 16:19, ATC interrupts your checklist. The '
+                                   'aircraft is stable and you have time. How do you resume it?',
+                    'options': ['En lisant seulement les items restants',
+                                'Plus tard, une fois l’avion établi en finale',
+                                'De mémoire, pour rattraper le temps perdu',
+                                'Au dernier item dont vous êtes certain'],
+                    'options_en': ['By reading only the remaining items',
+                                   'Later, once the aircraft is established on final',
+                                   'From memory, to make up for lost time',
+                                   'From the last item you are certain of'],
+                    'correct_answer': 'Au dernier item dont vous êtes certain',
+                    'explanation': 'L’item interrompu a pu être lu sans être fait. On repart du dernier item sûr '
+                                   'et on regarde l’état réel : levier, voyant, affichage. Lire seulement les '
+                                   'items restants, comme l’équipage à 16:20, laisse le doute. Réciter de '
+                                   'mémoire ne vérifie rien, et en finale la charge augmente. Si votre manuel '
+                                   'demande de reprendre au début, suivez-le.',
+                    'explanation_en': 'The interrupted item may have been read without being done. Restart from '
+                                      'the last certain item and look at the actual state: lever, light, '
+                                      'display. Reading only the remaining items, as the crew did at 16:20, '
+                                      'leaves the doubt. Reciting from memory checks nothing, and on final the '
+                                      'workload rises. If your manual requires starting again from the '
+                                      'beginning, follow it.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -470,32 +491,32 @@ def build():
                    {'concept_id': 'CPL_040_001_C02',
                     'concept_title': 'Installer des barrières',
                     'level': 3,
-                    'question': 'Dernier instant de l’annexe : le briefing impose d’interrompre si vitesse ou '
-                                'configuration ne satisfait pas le critère à ce point. Remise de gaz préparée et '
-                                'réalisable. Quelle intervention traite d’abord l’état actuel ?',
-                    'question_en': 'Final annex time: briefing requires discontinuation if speed or '
-                                   'configuration fails its criterion at this point. Go-around is briefed and '
-                                   'feasible. Which intervention addresses the current state first?',
-                    'options': ['Demander une nouvelle météo en poursuivant la descente',
-                                'Réduire la vitesse puis attendre le prochain contrôle pour décider',
-                                'Appliquer la remise de gaz prévue puis réévaluer la suite',
-                                'Achever la checklist en poursuivant pour récupérer la configuration'],
-                    'options_en': ['Request new weather while continuing descent',
-                                   'Reduce speed then wait for the next check to decide',
-                                   'Apply the briefed go-around then reassess the onward plan',
-                                   'Finish the checklist while continuing to recover configuration'],
-                    'correct_answer': 'Appliquer la remise de gaz prévue puis réévaluer la suite',
-                    'explanation': 'Le critère donné est atteint : la récupération prévue traite l’exposition '
-                                   'immédiate. Finir la checklist ou réduire la vitesse peut agir sur une '
-                                   'composante, mais retarde l’action requise ; une météo plus récente ne '
-                                   'rétablit pas vitesse et configuration. La remise de gaz n’établit pas à elle '
-                                   'seule le choix du terrain suivant : carburant, météo et disponibilité '
-                                   'restent à réévaluer.',
-                    'explanation_en': 'The supplied criterion is met: briefed recovery addresses immediate '
-                                      'exposure. Finishing the checklist or reducing speed may address one '
-                                      'component but delays the required action; newer weather does not restore '
-                                      'speed and configuration. A go-around alone does not determine the next '
-                                      'aerodrome: fuel, weather and availability still need reassessment.',
+                    'question': 'Chronologie d’une arrivée : à 16:21, vous passez le point où l’approche doit '
+                                'être stabilisée. Que faites-vous ?',
+                    'question_en': 'Timeline of an arrival: at 16:21 you pass the point where the approach must '
+                                   'be stabilised. What do you do?',
+                    'options': ['Vous finissez la checklist en gardant la descente',
+                                'Vous corrigez la vitesse et vous décidez plus bas',
+                                'Vous remettez les gaz et revoyez la suite du vol',
+                                'Vous demandez au contrôle de revenir à la première piste'],
+                    'options_en': ['You finish the checklist while continuing the descent',
+                                   'You correct the speed and decide lower down',
+                                   'You go around and review the rest of the flight',
+                                   'You ask ATC to go back to the first runway'],
+                    'correct_answer': 'Vous remettez les gaz et revoyez la suite du vol',
+                    'explanation': 'La vitesse est hors plage et la configuration incomplète : l’approche n’est '
+                                   'pas stabilisée au point prévu. La décision a été prise au calme, pendant le '
+                                   'briefing ; on l’applique. Finir la checklist ou corriger la vitesse en '
+                                   'descendant réduit la marge et repousse la décision près du sol. Changer '
+                                   'encore de piste ne stabilise pas l’avion. Après la remise de gaz, revoyez le '
+                                   'carburant et la météo avant une nouvelle approche.',
+                    'explanation_en': 'The speed is outside the band and the configuration incomplete: the '
+                                      'approach is not stabilised at the planned point. The decision was made '
+                                      'calmly, during the briefing; you apply it. Finishing the checklist or '
+                                      'correcting the speed while descending reduces the margin and pushes the '
+                                      'decision closer to the ground. Changing runway again does not stabilise '
+                                      'the aircraft. After the go-around, review fuel and weather before another '
+                                      'approach.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -506,31 +527,30 @@ def build():
                    {'concept_id': 'CPL_040_001_C03',
                     'concept_title': 'Reconnaître les biais',
                     'level': 3,
-                    'question': 'Un pilote privilégie un ancien bulletin favorable et écarte un bulletin récent '
-                                'défavorable pourtant applicable. Quel contrôle met réellement à l’épreuve son '
-                                'hypothèse de poursuite ?',
-                    'question_en': 'A pilot favours an older favourable report and dismisses an applicable '
-                                   'recent unfavourable report. Which check actually tests the continuation '
-                                   'hypothesis?',
-                    'options': ['Retenir le bulletin qui ressemble le plus à l’expérience précédente',
-                                'Comparer validité et évolution aux critères de décision préparés',
-                                'Faire la moyenne des deux bulletins sans pondérer leur validité',
-                                'Faire confirmer seulement l’ancien bulletin par une seconde lecture'],
-                    'options_en': ['Choose the report most similar to previous experience',
-                                   'Compare validity and trend against prepared decision criteria',
-                                   'Average the reports without accounting for validity',
-                                   'Confirm only the older report by reading it again'],
-                    'correct_answer': 'Comparer validité et évolution aux critères de décision préparés',
-                    'explanation': 'Une recherche contradictoire examine l’indice qui pourrait invalider le '
-                                   'plan. La moyenne efface des différences de validité ; relire uniquement '
-                                   'l’ancien ne teste pas le nouveau ; ressemblance avec un autre vol n’établit '
-                                   'pas les conditions présentes. Un bulletin défavorable doit lui aussi être '
-                                   'interprété pour le lieu, la période et la procédure concernés.',
-                    'explanation_en': 'Seeking contrary evidence examines information that could invalidate the '
-                                      'plan. Averaging hides differences in validity; rereading only the old '
-                                      'report does not test the new one; similarity to another flight does not '
-                                      'establish present conditions. An unfavourable report must also be '
-                                      'interpreted for the relevant location, period and procedure.',
+                    'question': 'Pressé d’arriver, un pilote garde le bulletin de 14 h, favorable, et juge « '
+                                'trop pessimiste » celui de 17 h, défavorable. Quel mécanisme est en jeu ?',
+                    'question_en': 'In a hurry to arrive, a pilot keeps the 14:00 report, which is favourable, '
+                                   'and calls the 17:00 one, which is unfavourable, “too pessimistic”. Which '
+                                   'mechanism is at work?',
+                    'options': ['Une baisse de vigilance',
+                                'Le biais de confirmation',
+                                'Une surcharge de la mémoire de travail',
+                                'La pensée de groupe'],
+                    'options_en': ['Reduced vigilance',
+                                   'Confirmation bias',
+                                   'Working memory overload',
+                                   'Groupthink'],
+                    'correct_answer': 'Le biais de confirmation',
+                    'explanation': 'Il garde ce qui va dans le sens de son projet et cherche une raison '
+                                   'd’écarter le reste : c’est le biais de confirmation. Il n’est ni somnolent, '
+                                   'ni noyé sous les informations, ni influencé par un groupe. Le remède : '
+                                   'chercher d’abord ce qui contredit votre projet, et comparer le bulletin le '
+                                   'plus récent aux limites que vous aviez fixées avant le vol.',
+                    'explanation_en': 'The pilot keeps what supports the plan and looks for a reason to dismiss '
+                                      'the rest: this is confirmation bias. There is no drowsiness, no flood of '
+                                      'information and no group influence. The remedy: first look for what '
+                                      'contradicts your plan, and compare the most recent report with the limits '
+                                      'you had set before the flight.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -541,28 +561,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C03',
                     'concept_title': 'Reconnaître les biais',
                     'level': 3,
-                    'question': 'Après une poursuite contraire au critère briefé, l’atterrissage s’est '
-                                'finalement bien passé. Quel examen de décision reste pertinent ?',
-                    'question_en': 'After continuation contrary to the briefed criterion, landing was ultimately '
-                                   'uneventful. Which decision review remains relevant?',
-                    'options': ['Examiner les marges et options connues au moment du choix',
-                                'Utiliser l’absence de dommage pour valider le seuil dépassé',
-                                'Renforcer la même stratégie puisque son résultat a été favorable',
-                                'Comparer le temps gagné au temps qu’aurait pris l’interruption'],
-                    'options_en': ['Examine margins and options known when the choice was made',
-                                   'Use absence of damage to validate exceeding the criterion',
-                                   'Reinforce the same strategy because its outcome was favourable',
-                                   'Compare time saved with the time discontinuation would have taken'],
-                    'correct_answer': 'Examiner les marges et options connues au moment du choix',
-                    'explanation': 'L’issue ne modifie pas les informations disponibles lors de la décision. '
-                                   'Absence de dommage et répétition d’un succès peuvent masquer l’exposition ; '
-                                   'le gain de temps n’évalue pas la marge de sécurité. Reconstituer les '
-                                   'alternatives réalisables permet de discuter la décision sans inventer ce que '
-                                   'le pilote savait.',
-                    'explanation_en': 'Outcome does not change information available when deciding. Absence of '
-                                      'damage and repeated success can hide exposure; time saved does not '
-                                      'measure safety margin. Reconstructing feasible alternatives supports '
-                                      'review without inventing what the pilot knew.',
+                    'question': 'Vous avez poursuivi une approche non stabilisée, et l’atterrissage s’est bien '
+                                'passé. Au débriefing, qu’est-ce qui permet de juger votre décision ?',
+                    'question_en': 'You continued an unstabilised approach, and the landing went well. At the '
+                                   'debriefing, what allows you to judge your decision?',
+                    'options': ['Ce que vous saviez et pouviez faire à ce moment-là',
+                                'Le résultat : personne n’est blessé, l’avion est intact',
+                                'Votre expérience : cela s’était déjà bien passé',
+                                'Le temps gagné par rapport à une remise de gaz'],
+                    'options_en': ['What you knew and could do at that moment',
+                                   'The result: nobody is hurt, the aircraft is undamaged',
+                                   'Your experience: it had gone well before',
+                                   'The time saved compared with a go-around'],
+                    'correct_answer': 'Ce que vous saviez et pouviez faire à ce moment-là',
+                    'explanation': 'Un bon résultat peut venir de la chance : il ne rend pas bonne une décision '
+                                   'prise sans marge. On la juge avec ce que vous saviez alors : approche non '
+                                   'stabilisée, remise de gaz possible. Des succès répétés habituent à prendre '
+                                   'le même risque, et le temps gagné ne dit rien de la sécurité.',
+                    'explanation_en': 'A good result may come from luck: it does not make a decision taken '
+                                      'without margin a good one. Judge it with what you knew then: approach not '
+                                      'stabilised, go-around possible. Repeated successes get you used to taking '
+                                      'the same risk, and the time saved says nothing about safety.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -573,31 +592,29 @@ def build():
                    {'concept_id': 'CPL_040_001_C03',
                     'concept_title': 'Reconnaître les biais',
                     'level': 3,
-                    'question': 'Annexe : pour tester si un mode automatique a contribué à l’écart, quel '
-                                'complément documente directement ce qui s’est produit pendant la séquence ?',
-                    'question_en': 'Annex: to test whether an automatic mode contributed to the deviation, which '
-                                   'additional evidence directly documents what happened during the sequence?',
-                    'options': ['Photo des indications après retour à un vol stabilisé',
-                                'Liste des boutons pressés, sans chronologie ni modes confirmés',
-                                'Historique des alertes sans évolution des paramètres de vol',
-                                'Modes actifs et évolution des paramètres pendant la séquence'],
-                    'options_en': ['A display photograph after returning to stable flight',
-                                   'List of buttons pressed, without timing or confirmed modes',
-                                   'Warning history without flight-parameter evolution',
-                                   'Active modes and parameter evolution during the sequence'],
-                    'correct_answer': 'Modes actifs et évolution des paramètres pendant la séquence',
-                    'explanation': 'Il faut des observations correspondant à la période de l’écart pour '
-                                   'confronter mode actif et effet obtenu. La photo après récupération décrit un '
-                                   'autre instant ; les boutons documentent une intention sans confirmer '
-                                   'l’engagement ; les alertes seules ne décrivent pas toute la trajectoire ni '
-                                   'les modes. Même ce complément doit être recoupé avec les actions : l’annexe '
-                                   'actuelle ne prouve ni panne unique ni cause médicale.',
-                    'explanation_en': 'Observations from the deviation period are needed to compare active mode '
-                                      'with achieved effect. A photograph after recovery describes another '
-                                      'instant; button presses document intention without confirming engagement; '
-                                      'warnings alone describe neither the full flight path nor its modes. Even '
-                                      'these additional records need comparison with actions: the current annex '
-                                      'proves neither a unique failure nor a medical cause.',
+                    'question': 'Chronologie d’une arrivée : le pilote automatique a-t-il contribué à la '
+                                'situation de 16:21 ? Quelle information permettrait de le savoir ?',
+                    'question_en': 'Timeline of an arrival: did the autopilot contribute to the situation at '
+                                   '16:21? Which information would tell you?',
+                    'options': ['Une photo des écrans, prise une fois au parking',
+                                'La liste des boutons pressés par l’équipage',
+                                'La liste des alarmes sonores, de 16:18 à 16:21',
+                                'Les modes actifs et la vitesse, de 16:18 à 16:21'],
+                    'options_en': ['A photo of the displays, taken once parked',
+                                   'The list of buttons pressed by the crew',
+                                   'The list of aural warnings, from 16:18 to 16:21',
+                                   'The active modes and the speed, from 16:18 to 16:21'],
+                    'correct_answer': 'Les modes actifs et la vitesse, de 16:18 à 16:21',
+                    'explanation': 'Il faut voir, minute par minute, quel mode pilotait et ce que faisait '
+                                   'l’avion. Une photo prise après montre un autre moment ; un bouton pressé ne '
+                                   'prouve pas que le mode s’est engagé ; les alarmes ne donnent ni les modes ni '
+                                   'la vitesse. La chronologie précise que ces données n’ont pas été '
+                                   'enregistrées en continu : ici, la question reste ouverte.',
+                    'explanation_en': 'You need to see, minute by minute, which mode was flying and what the '
+                                      'aircraft was doing. A photo taken afterwards shows another moment; a '
+                                      'pressed button does not prove that the mode engaged; warnings give '
+                                      'neither the modes nor the speed. The timeline states that these data were '
+                                      'not recorded continuously: here, the question remains open.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -608,30 +625,30 @@ def build():
                    {'concept_id': 'CPL_040_001_C03',
                     'concept_title': 'Reconnaître les biais',
                     'level': 3,
-                    'question': 'Un mode de descente a été sélectionné, mais l’annonce conserve le maintien '
-                                'd’altitude actif et la trajectoire reste en palier. Quel contrôle traite '
-                                'l’écart intention/résultat ?',
-                    'question_en': 'A descent mode has been selected, but altitude hold remains annunciated '
-                                   'active and the aircraft stays level. Which check addresses the '
-                                   'intention/result discrepancy?',
-                    'options': ['Modifier l’estimée d’arrivée pour intégrer le retard de descente',
-                                'Répéter la sélection sans observer l’annonce ni la trajectoire',
-                                'Recouper mode actif, conditions d’engagement et trajectoire',
-                                'Confirmer le bouton pressé puis considérer la sélection aboutie'],
-                    'options_en': ['Update arrival estimate to account for delayed descent',
-                                   'Repeat selection without observing annunciation or flight path',
-                                   'Cross-check active mode, engagement conditions and flight path',
-                                   'Confirm the pressed button then treat selection as completed'],
-                    'correct_answer': 'Recouper mode actif, conditions d’engagement et trajectoire',
-                    'explanation': 'Le mode annoncé et le résultat réel doivent être confrontés à l’intention et '
-                                   'aux conditions propres à l’installation. Vérifier le bouton confirme '
-                                   'seulement une action ; recalculer l’heure traite une conséquence ; répéter '
-                                   'sans observer peut reproduire l’erreur. Les données ne permettent pas de '
-                                   'désigner une panne.',
-                    'explanation_en': 'Annunciated mode and actual result must be compared with intention and '
-                                      'installation-specific engagement conditions. Checking the button confirms '
-                                      'only an action; revising time addresses a consequence; repeating without '
-                                      'observing may repeat the error. The inputs do not identify a fault.',
+                    'question': 'Vous avez demandé une descente au pilote automatique, mais ALT HOLD reste actif '
+                                'et l’avion reste en palier. Que regardez-vous pour comprendre ?',
+                    'question_en': 'You commanded a descent on the autopilot, but ALT HOLD stays active and the '
+                                   'aircraft remains level. What do you look at to understand why?',
+                    'options': ['Le bouton du mode, pour voir s’il est enfoncé',
+                                'Le variomètre, pour confirmer le palier',
+                                'Les modes armés et l’altitude sélectionnée',
+                                'Le point de descente calculé par le GPS'],
+                    'options_en': ['The mode button, to see whether it is pressed in',
+                                   'The vertical speed indicator, to confirm level flight',
+                                   'The armed modes and the selected altitude',
+                                   'The descent point calculated by the GPS'],
+                    'correct_answer': 'Les modes armés et l’altitude sélectionnée',
+                    'explanation': 'La descente ne s’est pas engagée. L’affichage des modes montre ce qui est '
+                                   'actif et ce qui attend, et l’altitude sélectionnée dit vers où le système '
+                                   'peut aller : si elle n’est pas plus basse, la descente peut ne pas '
+                                   's’engager. Un bouton enfoncé ne prouve pas qu’un mode est actif ; le '
+                                   'variomètre et le GPS ne disent pas pourquoi. Refaites la sélection et '
+                                   'vérifiez l’effet ; sinon, pilotez à la main.',
+                    'explanation_en': 'The descent did not engage. The mode display shows what is active and '
+                                      'what is waiting, and the selected altitude tells where the system can go: '
+                                      'if it is not lower, the descent may not engage. A pressed button does not '
+                                      'prove that a mode is active; the vertical speed indicator and the GPS do '
+                                      'not say why. Select again and check the effect; otherwise, fly manually.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -642,32 +659,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C04',
                     'concept_title': 'Gérer les ressources disponibles',
                     'level': 3,
-                    'question': 'Avant départ, sommeil réduit et erreurs répétées pendant la préparation ; le '
-                                'pilote se sent motivé. Report et relève qualifiée sont possibles. Quelle '
-                                'stratégie traite le mieux l’incertitude sur les ressources disponibles ?',
-                    'question_en': 'Before departure, sleep was reduced and preparation errors recur; the pilot '
-                                   'feels motivated. Delay and qualified replacement are possible. Which '
-                                   'strategy best addresses uncertainty about available resources?',
-                    'options': ['Prendre du café et fonder le départ sur la sensation d’éveil',
-                                'Suspendre le départ, réévaluer et organiser report ou relève',
-                                'Partir avec davantage d’automatisation et un contrôle en croisière',
-                                'Raccourcir l’étape et partir après un briefing plus détaillé'],
-                    'options_en': ['Use coffee and base departure on feeling more awake',
-                                   'Hold departure, reassess and arrange delay or replacement',
-                                   'Depart using more automation and check again in cruise',
-                                   'Shorten the leg and depart after a more detailed briefing'],
-                    'correct_answer': 'Suspendre le départ, réévaluer et organiser report ou relève',
-                    'explanation': 'La réévaluation avant exposition utilise les solutions réellement '
-                                   'disponibles. Automatisation et étape courte peuvent réduire certaines '
-                                   'tâches, mais ne démontrent pas la vigilance nécessaire ; un briefing plus '
-                                   'long peut aussi augmenter la charge ; la sensation après café ne suffit pas '
-                                   'à valider l’aptitude. Ces observations justifient une décision prudente, pas '
-                                   'un diagnostic médical ni une durée universelle de repos.',
-                    'explanation_en': 'Reassessment before exposure uses genuinely available options. Automation '
-                                      'and a shorter leg may reduce some tasks but do not establish required '
-                                      'alertness; a longer briefing may also add workload; feeling awake after '
-                                      'coffee is insufficient to validate fitness. These observations support a '
-                                      'cautious decision, not a medical diagnosis or universal rest duration.',
+                    'question': 'Vous avez dormi quatre heures et fait deux erreurs dans votre devis de masse. '
+                                'Quelle mesure en traite la cause ?',
+                    'question_en': 'You slept four hours and made two errors in your mass and balance sheet. '
+                                   'Which measure deals with their cause?',
+                    'options': ['Un café fort juste avant le départ',
+                                'Un report du vol au lendemain matin',
+                                'Une croisière sous pilote automatique',
+                                'Un nouveau devis, relu par un collègue'],
+                    'options_en': ['A strong coffee just before departure',
+                                   'Postponing the flight to the next morning',
+                                   'Flying the cruise on autopilot',
+                                   'A new sheet, checked by a colleague'],
+                    'correct_answer': 'Un report du vol au lendemain matin',
+                    'explanation': 'Ces erreurs viennent du manque de sommeil, et seul le sommeil le répare : '
+                                   'reportez le vol, ou faites-vous remplacer. Le café masque la fatigue pendant '
+                                   'un temps ; le pilote automatique réduit le travail, pas la somnolence ; '
+                                   'faire relire le devis rattrape cette erreur, pas la suivante, en vol.',
+                    'explanation_en': 'These errors come from lack of sleep, and only sleep repairs it: postpone '
+                                      'the flight, or have someone replace you. Coffee masks fatigue for a '
+                                      'while; the autopilot reduces the work, not the drowsiness; having the '
+                                      'sheet checked catches this error, not the next one, in flight.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -678,31 +690,28 @@ def build():
                    {'concept_id': 'CPL_040_001_C04',
                     'concept_title': 'Gérer les ressources disponibles',
                     'level': 3,
-                    'question': 'Après une pause et une boisson caféinée, le pilote se sent plus éveillé mais '
-                                'répète des omissions lors d’une nouvelle vérification au sol. Quel poids donner '
-                                'à cette amélioration ressentie ?',
-                    'question_en': 'After a break and a caffeinated drink, the pilot feels more awake but '
-                                   'repeats omissions during another ground check. How should the perceived '
-                                   'improvement be weighted?',
-                    'options': ['Un indice subjectif à confronter aux omissions encore présentes',
-                                'Une validation suffisante si le pilote connaît bien la route',
-                                'Une raison de partir en confiant les contrôles à l’automatisation',
-                                'Une validation du départ si la prochaine étape est plus courte'],
-                    'options_en': ['A subjective indication to compare with continuing omissions',
-                                   'Sufficient validation if the pilot knows the route well',
-                                   'A reason to depart relying on automation for the checks',
-                                   'Validation for departure if the next leg is shorter'],
-                    'correct_answer': 'Un indice subjectif à confronter aux omissions encore présentes',
-                    'explanation': 'Le ressenti s’est amélioré, mais l’erreur observable persiste : il faut '
-                                   'poursuivre la réévaluation avant décision. Familiarité et durée courte '
-                                   'réduisent certains besoins, pas la preuve manquante ; l’automatisation ne '
-                                   'vérifie pas toute la préparation. Aucune quantité de café ni cause médicale '
-                                   'n’est déduite du dossier.',
-                    'explanation_en': 'Perceived alertness improved, but observable error persists: continue '
-                                      'reassessment before deciding. Familiarity and a short leg reduce some '
-                                      'demands, not the missing evidence; automation does not verify the entire '
-                                      'preparation. The dossier determines neither a caffeine quantity nor a '
-                                      'medical cause.',
+                    'question': 'Vous avez peu dormi. Après un café, vous vous sentez mieux, mais vous sautez '
+                                'encore des items de la checklist, au sol. À quoi vous fiez-vous pour décider ?',
+                    'question_en': 'You have slept little. After a coffee you feel better, but you still skip '
+                                   'checklist items on the ground. What do you rely on to decide?',
+                    'options': ['À ces erreurs, qui montrent que la fatigue est toujours là',
+                                'À votre sensation, qui montre que le café a agi',
+                                'À votre habitude de la route, qui compense la fatigue',
+                                'À la durée du vol, trop court pour que la fatigue compte'],
+                    'options_en': ['These errors, which show that the fatigue has not gone',
+                                   'Your feeling, which shows that the coffee has worked',
+                                   'Your familiarity with the route, which makes up for fatigue',
+                                   'The flight time, too short for fatigue to matter'],
+                    'correct_answer': 'À ces erreurs, qui montrent que la fatigue est toujours là',
+                    'explanation': 'Fatigué, on juge mal son propre état : la caféine améliore la sensation sans '
+                                   'rendre le sommeil perdu. Les items sautés, eux, se constatent. Bien '
+                                   'connaître la route ou voler peu de temps ne rend ni la vigilance ni la '
+                                   'mémoire, et le décollage et l’atterrissage restent aussi exigeants.',
+                    'explanation_en': 'When tired, you judge your own state poorly: caffeine improves the '
+                                      'feeling without giving back the lost sleep. The skipped items, however, '
+                                      'are facts. Knowing the route well or flying for a short time restores '
+                                      'neither vigilance nor memory, and take-off and landing remain just as '
+                                      'demanding.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -713,31 +722,27 @@ def build():
                    {'concept_id': 'CPL_040_001_C04',
                     'concept_title': 'Gérer les ressources disponibles',
                     'level': 3,
-                    'question': 'Pilote seul en croisière : trajectoire stable, message ATC à clarifier, appel '
-                                'commercial différable. La charge augmente. Quelle répartition traite les '
-                                'priorités données ?',
-                    'question_en': 'Single pilot in cruise: stable flight path, ATC message needing '
-                                   'clarification, deferrable business call. Workload is rising. Which '
-                                   'allocation addresses the supplied priorities?',
-                    'options': ['Finir l’appel pour libérer l’esprit puis clarifier le message',
-                                'Clarifier tout en terminant l’appel pour écourter les deux tâches',
-                                'Prolonger la consultation du dossier pour éviter de redemander',
-                                'Préserver la trajectoire, différer l’appel et clarifier le message'],
-                    'options_en': ['Finish the call to clear the mind then clarify the message',
-                                   'Clarify while finishing the call to shorten both tasks',
-                                   'Extend dossier consultation to avoid asking again',
-                                   'Protect the flight path, defer the call and clarify the message'],
-                    'correct_answer': 'Préserver la trajectoire, différer l’appel et clarifier le message',
-                    'explanation': 'Différer la tâche sans urgence libère de l’attention pour le pilotage et '
-                                   'l’information nécessaire. Terminer d’abord l’appel garde la priorité '
-                                   'inversée ; mener les deux tâches ensemble entretient la concurrence ; '
-                                   'chercher longtemps dans le dossier ne reconstitue pas un message incomplet. '
-                                   'La clarification reste à conduire en préservant la surveillance.',
-                    'explanation_en': 'Deferring a non-urgent task releases attention for control and necessary '
-                                      'information. Finishing the call first retains the wrong priority; doing '
-                                      'both together maintains competition; prolonged document search does not '
-                                      'reconstruct an incomplete message. Clarification must still preserve '
-                                      'monitoring.',
+                    'question': 'Seul à bord en croisière, vous n’avez pas compris un message du contrôle, et '
+                                'votre exploitant vous appelle sur l’autre radio. Dans quel ordre agissez-vous ?',
+                    'question_en': 'Alone on board in cruise, you did not understand an ATC message, and your '
+                                   'operator is calling you on the other radio. In which order do you act?',
+                    'options': ['Répondre à l’exploitant, piloter, puis rappeler le contrôle',
+                                'Rappeler le contrôle, piloter, puis répondre à l’exploitant',
+                                'Piloter, répondre à l’exploitant, puis rappeler le contrôle',
+                                'Piloter, rappeler le contrôle, puis répondre à l’exploitant'],
+                    'options_en': ['Answer the operator, fly the aircraft, then call ATC',
+                                   'Call ATC, fly the aircraft, then answer the operator',
+                                   'Fly the aircraft, answer the operator, then call ATC',
+                                   'Fly the aircraft, call ATC, then answer the operator'],
+                    'correct_answer': 'Piloter, rappeler le contrôle, puis répondre à l’exploitant',
+                    'explanation': 'D’abord l’avion : altitude, cap, vitesse. Ensuite le contrôle, car le '
+                                   'message mal compris est peut-être une clairance : demandez de répéter. '
+                                   'L’exploitant peut attendre. Mener deux conversations à la fois, seul à bord, '
+                                   'laisse l’avion sans surveillance.',
+                    'explanation_en': 'The aircraft first: altitude, heading, speed. Then ATC, because the '
+                                      'message you did not understand may be a clearance: ask them to say again. '
+                                      'The operator can wait. Holding two conversations at once, alone on board, '
+                                      'leaves the aircraft unmonitored.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',
@@ -748,29 +753,29 @@ def build():
                    {'concept_id': 'CPL_040_001_C04',
                     'concept_title': 'Gérer les ressources disponibles',
                     'level': 3,
-                    'question': 'Dans l’annexe, le critère d’interruption est atteint et la remise de gaz est '
-                                'réalisable. Quelle intervention verbale relie fait observé, limite et action ?',
-                    'question_en': 'In the annex, the discontinuation criterion is met and go-around is '
-                                   'feasible. Which verbal intervention links observed fact, limit and action?',
-                    'options': ['Configuration incomplète ; terminons les items pour garder l’horaire',
-                                'Écart visible ; annonçons une arrivée retardée puis poursuivons',
-                                'Vitesse hors plage au point prévu ; critère atteint ; remise de gaz',
-                                'Vitesse hors plage ; vérifions encore la météo avant de décider'],
-                    'options_en': ['Configuration incomplete; finish items to preserve the schedule',
-                                   'Deviation visible; report a late arrival then continue',
-                                   'Speed outside the band at the briefed point; criterion met; go around',
-                                   'Speed outside the band; check weather again before deciding'],
-                    'correct_answer': 'Vitesse hors plage au point prévu ; critère atteint ; remise de gaz',
-                    'explanation': 'L’intervention nomme l’écart, le relie au critère fourni et demande l’action '
-                                   'prévue. Actualiser la météo peut être utile ensuite mais retarde ici la '
-                                   'récupération ; finir pour tenir l’horaire privilégie l’objectif commercial ; '
-                                   'annoncer un retard informe sans traiter la trajectoire. Vérifier ensuite '
-                                   'compréhension, exécution et suite du vol.',
-                    'explanation_en': 'The intervention names the discrepancy, links it to the supplied '
-                                      'criterion and calls for the briefed action. Updating weather may help '
-                                      'later but delays recovery here; finishing to preserve schedule '
-                                      'prioritises the business goal; reporting delay informs without addressing '
-                                      'flight path. Then verify understanding, execution and the onward plan.',
+                    'question': 'Chronologie d’une arrivée : à 16:21, votre collègue pilote et continue sans '
+                                'réagir. Que lui dites-vous ?',
+                    'question_en': 'Timeline of an arrival: at 16:21, your colleague is flying and continues '
+                                   'without reacting. What do you say?',
+                    'options': ['« Configuration incomplète, je finis la checklist. »',
+                                '« Vitesse hors plage, on corrige en finale. »',
+                                '« Approche non stabilisée, remise de gaz. »',
+                                '« Vitesse hors plage, qu’en penses-tu ? »'],
+                    'options_en': ['“Configuration incomplete, I am finishing the checklist.”',
+                                   '“Speed outside the band, we will correct on final.”',
+                                   '“The approach is not stabilised, go around.”',
+                                   '“Speed outside the band, what do you think?”'],
+                    'correct_answer': '« Approche non stabilisée, remise de gaz. »',
+                    'explanation': 'Une annonce assertive dit le fait et demande l’action prévue. « Qu’en '
+                                   'penses-tu ? » laisse la décision en suspens près du sol ; finir la checklist '
+                                   'ou corriger en finale, c’est continuer une approche que le briefing demande '
+                                   'd’interrompre. Vérifiez que votre collègue réagit : sinon, répétez, puis '
+                                   'prenez les commandes selon votre procédure.',
+                    'explanation_en': 'An assertive call states the fact and asks for the planned action. “What '
+                                      'do you think?” leaves the decision open close to the ground; finishing '
+                                      'the checklist or correcting on final means continuing an approach that '
+                                      'the briefing requires you to discontinue. Check that your colleague '
+                                      'reacts: if not, repeat, then take control according to your procedure.',
                     'use_exercise_svg': False,
                     'tags': ['CPL', 'exam-mcq', 'exam-subject:040'],
                     'practice_format': 'mcq',

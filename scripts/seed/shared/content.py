@@ -15,11 +15,57 @@ CATEGORIES = {
 }
 
 def stable_id(seed):
-    # Preserve the identifiers produced by scripts/seed-from-json/main.go.
+    # Same hash as the former Go seed generator: keeps the identifiers already stored in production.
     value = 0
     for char in seed:
         value = (value * 31 + ord(char)) & 0x7fffffff
     return f'{value:08x}-0000-4000-8000-{value:012x}'
+
+def lesson_order(meta):
+    """Place of a lesson in its category: the teaching order when there is one, else the chapter number."""
+    return meta.get('teaching_order', int(meta['module_id'].rsplit('_', 1)[1]))
+
+def for_licence(data, program):
+    """A shared chapter as one of its licences sees it: own identifiers, exam tags only on the questions of its syllabus."""
+    meta = data['metadata']
+    master = meta['program']
+
+    def rename(value):
+        return value.replace(master + '_', program + '_', 1)
+
+    def tags(listed):
+        return [program if tag == master else tag for tag in listed]
+
+    def adapted(q):
+        listed = tags(q['tags'])
+        if program not in q['licences']:
+            listed = [tag for tag in listed if not tag.startswith('exam-')]
+        return {**q, 'concept_id': rename(q['concept_id']), 'tags': listed}
+
+    return {**data,
+            'metadata': {**meta, 'module_id': rename(meta['module_id']), 'program': program, 'tags': tags(meta['tags']),
+                         'scope': meta['scope'].replace(master + '(A)', program + '(A)')},
+            'concepts': [{**c, 'concept_id': rename(c['concept_id']), 'tags': tags(c['tags'])} for c in data['concepts']],
+            'questions': [adapted(q) for q in data['questions']]}
+
+def chapters(program):
+    """Every chapter of a licence, with its folder. The shared ones are written once, under ATPL, and name their licences."""
+    found = {}
+    for owner in dict.fromkeys((program, 'ATPL') if program in {'CPL', 'IR'} else (program,)):
+        for path in (ROOT / 'content/fr' / owner.lower()).rglob('*.json'):
+            data = json.loads(path.read_text(encoding='utf-8'))
+            meta = data['metadata']
+            assert meta['program'] == owner, path
+            if 'licences' in meta:
+                if program not in meta['licences']:
+                    continue
+                data = for_licence(data, program)
+            elif owner != program:
+                continue
+            place = (path.parent.name, path.name.replace(owner + '_', program + '_', 1))
+            assert place not in found, f'Duplicate chapter: {program} {place}'
+            found[place] = data
+    return [(folder, found[folder, name]) for folder, name in sorted(found)]
 
 def sql(value):
     if isinstance(value, (list, dict)):
@@ -39,14 +85,12 @@ def generate(program='PPL'):
     assert program in {'PPL', 'LAPL', 'CPL', 'ATPL', 'IR'}, program
     statements = [f'-- {program} content only. Preserves accounts, progress and answer history.\nBEGIN;\nSET LOCAL standard_conforming_strings = on;\n']
     ids, modules, question_count = set(), [], 0
-    for path in sorted((ROOT / 'content/fr' / program.lower()).rglob('*.json')):
-        data = json.loads(path.read_text(encoding='utf-8'))
+    for folder, data in chapters(program):
         meta, concepts, questions = data['metadata'], data['concepts'], data['questions']
         module = meta['module_id']
-        assert meta['program'] == program, path
-        assert concepts and len(questions) >= 15, f'At least fifteen questions required: {path}'
-        assert len({q['question'].strip().casefold() for q in questions}) == len(questions), f'Duplicate question text: {path}'
-        category = CATEGORIES[path.parent.name]
+        assert concepts and len(questions) >= 15, f'At least fifteen questions required: {module}'
+        assert len({q['question'].strip().casefold() for q in questions}) == len(questions), f'Duplicate question text: {module}'
+        category = CATEGORIES[folder]
         lesson_id = stable_id('lesson-' + program + '-' + module)
         assert lesson_id not in ids, f'Duplicate lesson: {module}'
         ids.add(lesson_id)
@@ -73,7 +117,7 @@ def generate(program='PPL'):
         if program != 'PPL':
             content = content.replace('**Support de révision PPL(A).**', '**Support de révision ' + program + '(A).**')
             content_en = content_en.replace('**PPL(A) revision material.**', '**' + program + '(A) revision material.**')
-        statements.append(upsert('lessons', dict(id=lesson_id, license=program, category=category, theme=category, title_fr=meta['chapter_title'], title_en=meta['chapter_title_en'], content_fr=content, content_en=content_en, difficulty=difficulty, order_index=int(module.rsplit('_', 1)[1]), level=1, duration_minutes=meta['estimated_duration_minutes'], tags=meta.get('tags', []), learning_objectives=[meta['learning_objective']] if meta.get('learning_objective') else [])))
+        statements.append(upsert('lessons', dict(id=lesson_id, license=program, category=category, theme=category, title_fr=meta['chapter_title'], title_en=meta['chapter_title_en'], content_fr=content, content_en=content_en, difficulty=difficulty, order_index=lesson_order(meta), level=1, duration_minutes=meta['estimated_duration_minutes'], tags=meta.get('tags', []), learning_objectives=[meta['learning_objective']] if meta.get('learning_objective') else [])))
         for index, q in enumerate(questions):
             assert q['concept_id'] in concept_ids, module
             assert 2 <= len(q['options']) <= 4 and len(set(q['options'])) == len(q['options']), (module, index)

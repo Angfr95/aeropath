@@ -3,12 +3,11 @@
     "module_id": "LAPL_NAV_005",
     "program": "LAPL",
     "subject": "Navigation",
-    "chapter_title": "Radio-navigation (VOR, NDB, DME)",
-    "chapter_title_en": "Radio Navigation (VOR, NDB, DME)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : trois aides différentes; identifier et interpréter; exemple de géométrie.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: three different aids; identifying and interpreting; a geometry example.",
+    "chapter_title": "VOR, NDB et DME : lire et se situer",
+    "chapter_title_en": "VOR, NDB and DME: reading and positioning",
+    "learning_objective": "Lire un VOR, un ADF et un DME, puis en déduire la position de l’avion par rapport à la station sans la confondre avec son cap.",
+    "learning_objective_en": "Read a VOR, an ADF and a DME, then work out the position of the aeroplane relative to the station without confusing it with its heading.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_NAV_001"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "navigation"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,7 +25,11 @@
         "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       },
       {
-        "title": "SIA — cartes et informations aéronautiques",
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "SIA — AIP France",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
       },
       {
@@ -35,10 +39,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-nav-005.svg",
-      "alt": "VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station."
+      "alt": "Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.",
+      "alt_en": "Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.",
+      "title": "Trois aides radio, trois informations",
+      "title_en": "Three radio aids, three pieces of information",
+      "subtitle": "Une direction depuis la station, une direction depuis le nez, une distance.",
+      "subtitle_en": "A direction from the station, a direction from the nose, a distance."
     },
     "exam_subject": "navigation",
     "coverage_status": "partial",
+    "teaching_order": 13,
     "derived_from": "PPL_NAV_004",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
@@ -46,554 +56,665 @@
   "concepts": [
     {
       "concept_id": "LAPL_NAV_005_C01",
-      "title": "Trois aides différentes",
-      "title_en": "Three different aids",
-      "content": "![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)\n\nLe VOR fournit une information angulaire autour d'une station. Un radial est défini comme une direction magnétique depuis la station. Le NDB est une balise non directionnelle dont le signal peut être exploité par un radiocompas ADF. Le DME mesure une distance oblique entre l'avion et la station : ce n'est pas exactement une distance horizontale.",
-      "content_en": "![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)\n\nVOR provides angular information around a station. A radial is a magnetic direction from the station. An NDB is a non-directional beacon whose signal can be used by an ADF. DME measures slant range between aircraft and station, not exactly horizontal distance.",
+      "title": "Trois aides, trois informations",
+      "title_en": "Three aids, three kinds of information",
+      "content": "![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)\n\nEn vol à vue, une aide radio confirme une position, donne une direction quand les repères manquent et révèle une erreur d’estime. Elle complète la carte et le regard dehors, elle ne les remplace pas.\n\n### Ce que mesure chaque aide\n\nLe **NDB** (radiophare non directionnel) émet le même signal dans toutes les directions. À bord, l’**ADF** (radiocompas) trouve d’où vient l’onde par rapport au nez de l’avion : c’est le **gisement** (relative bearing). Cette valeur change dès que l’avion change de cap.\n\nLe **VOR** (radiophare omnidirectionnel VHF) émet un signal différent dans chaque direction. Le récepteur en déduit la **radiale** sur laquelle se trouve l’avion, c’est-à-dire le relèvement magnétique de l’avion vu depuis la station. Le cap n’y joue aucun rôle : un avion sur la radiale 090 est à l’est du VOR, où que pointe son nez.\n\nLe **DME** (équipement de mesure de distance) travaille par question et réponse. L’appareil de bord émet des impulsions, la station au sol répond, et la durée aller-retour donne la distance. L’ADF, le récepteur VOR et le GNSS se contentent d’écouter ; le DME doit émettre. La distance est mesurée en ligne droite entre l’avion et la station : c’est une **distance oblique** (slant range), pas une distance au sol.\n\n| Aide | Bande | Fréquences | Information à bord |\n|---|---|---|---|\n| NDB et ADF | LF et MF | 190 à 1 750 kHz | gisement de la balise |\n| VOR | VHF | 108 à 117,95 MHz | radiale magnétique |\n| DME | UHF | 960 à 1 215 MHz | distance oblique en NM |\n\nLa bande de 118 à 136,975 MHz, voisine de celle du VOR, est réservée à la radiotéléphonie. Le pilote ne règle pas la fréquence UHF du DME : elle est **appariée** à celle du VOR, un seul réglage sélectionne les deux.\n\n### Identifier avant d’utiliser\n\nChaque station émet un **indicatif** en Morse, imprimé sur la carte. L’écouter évite deux erreurs : suivre une autre station après une faute de réglage, et utiliser une station en maintenance. Pendant une intervention, un VOR peut continuer d’émettre et faire bouger l’aiguille, mais son indicatif est supprimé : il ne doit pas être utilisé.\n\nPiège fréquent : croire qu’une aiguille stable prouve que le signal est bon.\n\n**À retenir**\n\n- ADF : gisement, lié au cap. VOR : radiale, indépendante du cap. DME : distance oblique.\n- Régler, identifier, puis lire.\n- Sans indicatif, pas d’utilisation, même si l’aiguille réagit normalement.",
+      "content_en": "![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)\n\nIn visual flight, a radio aid confirms a position, gives a direction when landmarks are missing and reveals a dead-reckoning error. It supplements the chart and the view outside; it does not replace them.\n\n### What each aid measures\n\nThe **NDB** (non-directional beacon) transmits the same signal in all directions. On board, the **ADF** (automatic direction finder) finds where the wave comes from relative to the nose of the aeroplane: this is the **relative bearing**. The value changes as soon as the aeroplane changes heading.\n\nThe **VOR** (VHF omnidirectional range) transmits a different signal in each direction. From it the receiver works out the **radial** on which the aeroplane lies, that is, the magnetic bearing of the aeroplane as seen from the station. Heading plays no part: an aeroplane on the 090 radial is east of the VOR, wherever its nose points.\n\n**DME** (distance measuring equipment) works by question and answer. The airborne unit transmits pulses, the ground station replies, and the round-trip time gives the distance. The ADF, the VOR receiver and GNSS only listen; the DME has to transmit. The distance is measured in a straight line between aeroplane and station: it is a **slant range**, not a ground distance.\n\n| Aid | Band | Frequencies | Information on board |\n|---|---|---|---|\n| NDB and ADF | LF and MF | 190 to 1,750 kHz | relative bearing of the beacon |\n| VOR | VHF | 108 to 117.95 MHz | magnetic radial |\n| DME | UHF | 960 to 1,215 MHz | slant range in NM |\n\nThe 118 to 136.975 MHz band, next to that of the VOR, is reserved for radiotelephony. The pilot does not tune the UHF frequency of the DME: it is **paired** with that of the VOR, and a single setting selects both.\n\n### Identify before use\n\nEach station transmits a Morse **identification**, printed on the chart. Listening to it avoids two errors: following another station after a tuning mistake, and using a station under maintenance. During maintenance a VOR may keep transmitting and move the needle, but its identification is removed: it must not be used.\n\nCommon trap: believing that a steady needle proves that the signal is good.\n\n**Key points**\n\n- ADF: relative bearing, tied to heading. VOR: radial, independent of heading. DME: slant range.\n- Tune, identify, then read.\n- No identification, no use, even if the needle behaves normally.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Trois aides différentes"
+      "syllabus_items": [
+        "NAV.14",
+        "NAV.15",
+        "NAV.16"
+      ],
+      "learning_objective": "Trois aides, trois informations",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "title": "Identifier et interpréter",
-      "title_en": "Identifying and interpreting",
-      "content": "Avant d'utiliser une aide, vérifier disponibilité, fréquence et identification. Sur un VOR, la sélection de route, l'indicateur TO/FROM et la déviation doivent être interprétés ensemble. L'aiguille d'un ADF donne une direction relative si l'instrument est configuré ainsi ; il faut tenir compte du cap pour obtenir un relèvement magnétique. Relief, portée et perturbations peuvent dégrader les indications.",
-      "content_en": "Before using an aid, check availability, frequency and identification. With VOR, interpret selected course, TO/FROM indication and deviation together. An ADF needle gives relative direction if configured that way; heading must be considered to obtain a magnetic bearing. Terrain, range and interference can degrade indications.",
+      "title": "Lire les indicateurs",
+      "title_en": "Reading the indicators",
+      "content": "Lire ces cadrans, c’est traduire une aiguille en relèvement magnétique ou en distance. Toute la suite en dépend.\n\n### ADF : du gisement au QDM\n\nLe gisement se compte de 000° à 360° dans le sens horaire, à partir du nez. Deux relèvements s’en déduisent :\n\n- le **QDM**, direction magnétique de la station vue de l’avion, donc le cap à prendre sans vent pour la rejoindre ;\n- le **QDR**, direction magnétique de l’avion vu de la station, égale à QDM ± 180°.\n\n**QDM = cap magnétique + gisement**, en retirant 360° si le total les dépasse.\n\nExemple : cap 210°, gisement 300°. 210 + 300 = 510, puis 510 − 360 = 150. QDM 150°, QDR 330°. Contrôle : un gisement de 300° place la balise 60° à gauche du nez, et 210 − 60 = 150.\n\n### VOR : OBS, TO/FROM, aiguille\n\nAvec l’**OBS** (sélecteur de route), le pilote choisit une route. L’indicateur répond alors à deux questions :\n\n- **TO ou FROM** : suivre cette route mènerait-il vers la station (TO) ou loin d’elle (FROM) ?\n- **aiguille (CDI)** : de quel côté se trouve cette route pour un avion orienté à peu près comme elle ? Un point vaut 2°, la pleine échelle 10°.\n\nAucune des deux réponses ne dépend du cap. Un avion qui vire garde la même indication VOR. À l’ADF, au contraire, le gisement diminue d’autant de degrés que l’avion tourne à droite.\n\nLa radiale s’obtient ainsi :\n\n- FROM, aiguille centrée : radiale = OBS ;\n- TO, aiguille centrée : radiale = OBS ± 180° ;\n- FROM, aiguille décalée : la route est du côté de l’aiguille, l’avion est de l’autre côté. Aiguille à droite : OBS − écart. Aiguille à gauche : OBS + écart.\n\nExemple : OBS 200, FROM, aiguille à gauche de 3 points, soit 6°. L’avion est sur la radiale 206.\n\n### DME : distance oblique\n\n1 NM vaut environ 6 000 ft. À la verticale de la station, le DME n’affiche pas 0 mais la hauteur de l’avion : 1 NM à 6 000 ft, 2 NM à 12 000 ft. Loin et bas, l’écart avec la distance au sol devient négligeable.\n\nPièges fréquents : lire l’aiguille du VOR comme un cap ou comme la position de l’avion ; lire le gisement comme un QDM.\n\n**À retenir**\n\n- QDM = cap magnétique + gisement ; QDR = QDM ± 180°.\n- TO/FROM et aiguille dépendent de la position et de l’OBS, pas du cap.\n- À la verticale, le DME affiche la hauteur en NM.\n\n![Exemples de lecture : quatre indicateurs VOR et deux ADF à cadran fixe](/illustrations/ppl-nav-004-f6.svg)",
+      "content_en": "Reading these dials means turning a needle into a magnetic bearing or a distance. Everything that follows depends on it.\n\n### ADF: from relative bearing to QDM\n\nRelative bearing is counted clockwise from 000° to 360°, starting at the nose. Two bearings follow from it:\n\n- the **QDM**, the magnetic direction of the station seen from the aeroplane, hence the heading to fly with no wind to reach it;\n- the **QDR**, the magnetic direction of the aeroplane seen from the station, equal to QDM ± 180°.\n\n**QDM = magnetic heading + relative bearing**, subtracting 360° if the total exceeds it.\n\nExample: heading 210°, relative bearing 300°. 210 + 300 = 510, then 510 − 360 = 150. QDM 150°, QDR 330°. Check: a relative bearing of 300° puts the beacon 60° left of the nose, and 210 − 60 = 150.\n\n### VOR: OBS, TO/FROM, needle\n\nWith the **OBS** (omnibearing selector), the pilot chooses a course. The indicator then answers two questions:\n\n- **TO or FROM**: would following this course lead towards the station (TO) or away from it (FROM)?\n- **needle (CDI)**: on which side is this course for an aeroplane pointing roughly along it? One dot is 2°, full scale is 10°.\n\nNeither answer depends on heading. An aeroplane that turns keeps the same VOR indication. On the ADF, by contrast, the relative bearing decreases by as many degrees as the aeroplane turns to the right.\n\nThe radial is found as follows:\n\n- FROM, needle centred: radial = OBS;\n- TO, needle centred: radial = OBS ± 180°;\n- FROM, needle deflected: the course is on the needle side, the aeroplane is on the other side. Needle right: OBS − deviation. Needle left: OBS + deviation.\n\nExample: OBS 200, FROM, needle 3 dots left, that is 6°. The aeroplane is on the 206 radial.\n\n### DME: slant range\n\n1 NM is about 6,000 ft. Overhead the station, the DME does not show 0 but the height of the aeroplane: 1 NM at 6,000 ft, 2 NM at 12,000 ft. Far away and low, the difference from ground distance becomes negligible.\n\nCommon traps: reading the VOR needle as a heading or as the position of the aeroplane; reading the relative bearing as a QDM.\n\n**Key points**\n\n- QDM = magnetic heading + relative bearing; QDR = QDM ± 180°.\n- TO/FROM and needle depend on position and OBS, not on heading.\n- Overhead, the DME shows height in NM.\n\n![Reading examples: four VOR indicators and two fixed-card ADFs](/illustrations/en/ppl-nav-004-f6.svg)",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Identifier et interpréter"
+      "syllabus_items": [
+        "NAV.14",
+        "NAV.15",
+        "NAV.16"
+      ],
+      "learning_objective": "Lire les indicateurs",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     },
     {
       "concept_id": "LAPL_NAV_005_C03",
-      "title": "Exemple de géométrie",
-      "title_en": "A geometry example",
-      "content": "Sur le radial 090 d'un VOR, l'avion est à l'est de la station, quelle que soit la direction de son nez. Pour rejoindre la station, une route proche de 270° serait cohérente en air calme, mais le cap dépend du vent. À la verticale d'un DME, l'indication n'est pas forcément nulle, car elle inclut la séparation verticale.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "On a VOR's 090 radial, the aircraft is east of the station regardless of where its nose points. A track near 270° would lead to the station in still air, but heading depends on wind. Directly over a DME, the indication is not necessarily zero because it includes vertical separation.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "title": "Situer l’avion",
+      "title_en": "Fixing the position",
+      "content": "Cette étape transforme des lectures en un point sur la carte. Elle sert à lever un doute ou à rejoindre un aérodrome.\n\n### Une lecture ne suffit pas\n\nUn relèvement donne une **ligne de position** : l’avion est quelque part sur une demi-droite issue de la station. Une distance DME donne un cercle. Un point demande deux informations : deux radiales, une radiale et un QDR, ou une radiale et une distance. Deux cercles DME se coupent en deux points : l’estime dit lequel est le bon.\n\n### Méthode\n\n- Identifier chaque station.\n- Convertir chaque lecture en direction **depuis la station** : radiale ou QDR, pas QDM.\n- Tracer ces directions à partir des stations et lire l’intersection.\n\nExemple avec un ADF : cap 300°, gisement 150°. QDM = 450 − 360 = 090°, donc QDR = 270° : l’avion est à l’ouest de la balise.\n\nExemple avec deux VOR : B est à 60 NM à l’est de A. L’avion est sur la radiale 135 de A et sur la radiale 225 de B. Les deux directions partent vers le sud et se coupent à angle droit. L’avion est donc au sud de la ligne AB, à 60 × cos 45° = 60 × 0,7 = 42 NM de chaque station.\n\nChoisir deux stations dont les directions se coupent près de **90°**. Chaque relèvement peut être faux de quelques degrés : à 30 NM, 5° valent déjà 2,5 NM. Si les lignes se coupent sous un angle faible, cette erreur étire la zone où l’avion peut se trouver.\n\nExemple avec radiale et DME : l’avion est sur la radiale 090 à 20 NM, donc 20 NM à l’est. L’aérodrome est sur la radiale 180 à 20 NM, donc 20 NM au sud. Pour y aller, il faut parcourir 20 NM vers l’ouest et 20 NM vers le sud : route 225°.\n\n### Passer par le travers\n\nUn avion passe par le **travers** d’une station quand elle se trouve à 90° de sa route. Station à droite : QDM = route + 90°, donc radiale = route − 90°. Station à gauche : radiale = route + 90°. Exemple : route 090°, VOR à droite, travers sur la radiale 360.\n\n### Quand ne pas croire l’instrument\n\nLe drapeau **OFF** (ou NAV) signale un signal absent ou trop faible. Privée de signal, l’aiguille peut revenir au centre : elle ne veut plus rien dire. L’ADF n’a pas de drapeau : seule l’écoute de l’indicatif révèle la perte de la balise.\n\nPiège fréquent : déduire la position du cap. Le cap dit où va l’avion, pas où il est.\n\n**À retenir**\n\n- Un relèvement donne une ligne, une distance un cercle, deux lectures un point.\n- Point le plus sûr : deux lignes qui se coupent près de 90°.\n- Pour se situer : radiale ou QDR. Le QDM est la direction inverse.\n- Drapeau OFF : aucune conclusion, même aiguille centrée.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "This step turns readings into a point on the chart. It is used to settle a doubt or to reach an aerodrome.\n\n### One reading is not enough\n\nA bearing gives a **position line**: the aeroplane is somewhere on a half-line starting at the station. A DME distance gives a circle. A point needs two pieces of information: two radials, a radial and a QDR, or a radial and a distance. Two DME circles cross at two points: dead reckoning tells which one is right.\n\n### Method\n\n- Identify each station.\n- Convert each reading into a direction **from the station**: radial or QDR, not QDM.\n- Draw these directions from the stations and read the intersection.\n\nExample with an ADF: heading 300°, relative bearing 150°. QDM = 450 − 360 = 090°, so QDR = 270°: the aeroplane is west of the beacon.\n\nExample with two VORs: B is 60 NM east of A. The aeroplane is on the 135 radial of A and on the 225 radial of B. Both directions run southwards and cross at a right angle. The aeroplane is therefore south of the line AB, at 60 × cos 45° = 60 × 0.7 = 42 NM from each station.\n\nChoose two stations whose directions cross near **90°**. Each bearing may be wrong by a few degrees: at 30 NM, 5° is already 2.5 NM. If the lines cross at a small angle, this error stretches the area where the aeroplane may be.\n\nExample with radial and DME: the aeroplane is on the 090 radial at 20 NM, so 20 NM to the east. The aerodrome is on the 180 radial at 20 NM, so 20 NM to the south. To get there, it must cover 20 NM westwards and 20 NM southwards: track 225°.\n\n### Passing abeam\n\nAn aeroplane passes **abeam** a station when the station lies at 90° to its track. Station on the right: QDM = track + 90°, so radial = track − 90°. Station on the left: radial = track + 90°. Example: track 090°, VOR on the right, abeam on the 360 radial.\n\n### When not to trust the instrument\n\nThe **OFF** (or NAV) flag means that the signal is absent or too weak. Without a signal, the needle may return to the centre: it no longer means anything. The ADF has no flag: only listening to the identification reveals the loss of the beacon.\n\nCommon trap: deducing position from heading. Heading tells where the aeroplane is going, not where it is.\n\n**Key points**\n\n- A bearing gives a line, a distance a circle, two readings a point.\n- Most reliable point: two lines crossing near 90°.\n- To fix a position: radial or QDR. The QDM is the opposite direction.\n- OFF flag: no conclusion, even with the needle centred.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
       "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "learning_objective": "Exemple de géométrie"
+      "syllabus_items": [
+        "NAV.14",
+        "NAV.15",
+        "NAV.16"
+      ],
+      "learning_objective": "Situer l’avion",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_NAV_005_C01",
-      "concept_title": "Trois aides différentes",
+      "concept_title": "Trois aides, trois informations",
       "level": 1,
-      "question": "Un avion sur le radial 090 est situé…",
-      "question_en": "An aircraft on the 090 radial is…",
+      "question": "Parmi ces associations entre un récepteur de bord et l’information qu’il fournit directement, laquelle est exacte ?",
+      "question_en": "Which of these associations between an on-board receiver and the information it supplies directly is correct?",
       "options": [
-        "Toujours en virage",
-        "À l'est du VOR",
-        "À l'ouest du VOR",
-        "Toujours cap au nord"
+        "VOR : gisement de la station par rapport au nez de l’avion",
+        "ADF à cadran fixe : relèvement magnétique de l’avion depuis la station",
+        "ADF à cadran fixe : cap magnétique à prendre pour rejoindre la station",
+        "VOR : relèvement magnétique de l’avion depuis la station"
       ],
-      "correct_answer": "À l'est du VOR",
-      "explanation": "Le radial est défini depuis la station.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "A radial is defined from the station.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "options_en": [
+        "VOR: relative bearing of the station from the aeroplane’s nose",
+        "Fixed-card ADF: magnetic bearing of the aeroplane from the station",
+        "Fixed-card ADF: magnetic heading to fly to reach the station",
+        "VOR: magnetic bearing of the aeroplane from the station"
+      ],
+      "correct_answer": "VOR : relèvement magnétique de l’avion depuis la station",
+      "explanation": "Le récepteur VOR reconnaît la direction dans laquelle il se trouve par rapport à la station : c’est la radiale, un relèvement magnétique qui ne dépend pas du cap de l’avion. Le gisement, compté depuis le nez, est l’information de l’ADF et non celle du VOR. Sur un cadran fixe, il faut encore lui ajouter le cap magnétique pour obtenir le QDM, cap à prendre sans vent vers la station, puis inverser ce QDM pour avoir le relèvement de l’avion depuis la station.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The VOR receiver recognises the direction in which it lies from the station: this is the radial, a magnetic bearing that does not depend on the aeroplane’s heading. The relative bearing, counted from the nose, is what the ADF gives, not the VOR. With a fixed card, the magnetic heading must still be added to it to obtain the QDM, the no-wind heading to the station, and this QDM must then be reversed to obtain the bearing of the aeroplane from the station.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "VOR",
-        "NDB",
-        "DME",
-        "radio navigation",
-        "tracking",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "Always turning",
-        "East of the VOR",
-        "West of the VOR",
-        "Always heading north"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 02 02 02 ; 062 02 03 02",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "concept_title": "Identifier et interpréter",
-      "level": 1,
-      "question": "Quelle distance mesure un DME ?",
-      "question_en": "What distance does DME measure?",
-      "options": [
-        "Une distance oblique",
-        "Uniquement une hauteur",
-        "Toujours la distance horizontale",
-        "La distance parcourue depuis le départ"
-      ],
-      "correct_answer": "Une distance oblique",
-      "explanation": "La mesure relie directement avion et station dans l'espace.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "The measurement directly links aircraft and station in space.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
-      "tags": [
-        "LAPL",
-        "VOR",
-        "NDB",
-        "DME",
-        "radio navigation",
-        "tracking",
-        "exam-mcq",
-        "exam-subject:navigation"
-      ],
-      "options_en": [
-        "Slant range",
-        "Only a height",
-        "Always horizontal distance",
-        "Distance travelled since departure"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
-      "level": 1,
-      "question": "Que vérifier avant d'utiliser une balise ?",
-      "question_en": "What should you check before using a beacon?",
-      "options": [
-        "Uniquement la couleur du cadran",
-        "Le nombre de passagers",
-        "Le réglage de chauffage",
-        "Son identification et sa disponibilité"
-      ],
-      "correct_answer": "Son identification et sa disponibilité",
-      "explanation": "Une fréquence affichée seule ne confirme pas la bonne station ni son état.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "A displayed frequency alone confirms neither the correct station nor its status.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
-      "tags": [
-        "LAPL",
-        "VOR",
-        "NDB",
-        "DME",
-        "radio navigation",
-        "tracking",
-        "exam-mcq",
-        "exam-subject:navigation"
-      ],
-      "options_en": [
-        "Only the instrument colour",
-        "The number of passengers",
-        "The heating setting",
-        "Its identification and availability"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
-    },
-    {
-      "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
+      "concept_title": "Lire les indicateurs",
       "level": 2,
-      "question": "Un avion est sur le radial 090 d'un VOR. En air calme, quelle route mène approximativement vers la station ?",
-      "question_en": "An aircraft is on a VOR's 090 radial. In still air, which track approximately leads towards the station?",
+      "question": "L’indicateur d’ADF à cadran fixe présenté en annexe est lu au cap magnétique 075°. Quel est le QDM de la balise ?\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-ppl-nav-004-f1.svg)",
+      "question_en": "The fixed-card ADF indicator shown in the appendix is read on a magnetic heading of 075°. What is the QDM of the beacon?\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-ppl-nav-004-f1.svg)",
       "options": [
-        "180°",
-        "000°",
-        "270°",
-        "090°"
+        "310°",
+        "125°",
+        "025°",
+        "205°"
       ],
-      "correct_answer": "270°",
-      "explanation": "Le radial 090 situe l'avion à l'est de la station. La route vers celle-ci est opposée, environ 270° ; avec du vent, le cap nécessaire peut différer.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "The 090 radial places the aircraft east of the station. The reciprocal track towards it is approximately 270°; with wind, the required heading may differ.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "options_en": [
+        "310°",
+        "125°",
+        "025°",
+        "205°"
+      ],
+      "correct_answer": "025°",
+      "explanation": "QDM = cap magnétique + gisement = 075 + 310 = 385, soit 385 − 360 = 025°. Autre façon de le voir : la balise est 50° à gauche du nez, et 75 − 50 = 25. Ajouter ces 50° au lieu de les retrancher donne 125°. Lire directement l’aiguille donne 310°, qui n’est que le gisement, et 205° est le QDR.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "QDM = magnetic heading + relative bearing = 075 + 310 = 385, that is 385 − 360 = 025°. Another way to see it: the beacon is 50° left of the nose, and 75 − 50 = 25. Adding these 50° instead of subtracting them gives 125°. Reading the needle directly gives 310°, which is only the relative bearing, and 205° is the QDR.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "VOR",
-        "NDB",
-        "DME",
-        "radio navigation",
-        "tracking",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "180°",
-        "000°",
-        "270°",
-        "090°"
-      ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "syllabus_item": "NAV.14",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "(75+310)%360",
+        "value": 25,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
+      "concept_title": "Situer l’avion",
       "level": 2,
-      "question": "À la verticale d'une station DME, pourquoi l'indication peut-elle rester supérieure à zéro ?",
-      "question_en": "Directly above a DME station, why can the indication remain greater than zero?",
+      "question": "L’indicateur VOR présenté en annexe est lu à bord d’un avion qui vole au cap magnétique 130°. Par rapport à la station, l’avion se trouve :\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-004-f3.svg)",
+      "question_en": "The VOR indicator shown in the appendix is read in an aeroplane flying a magnetic heading of 130°. Relative to the station, the aeroplane is:\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-004-f3.svg)",
       "options": [
-        "L'indication est nécessairement une panne",
-        "La distance mesurée inclut la séparation verticale",
-        "Le DME mesure seulement le temps depuis le départ",
-        "La station arrondit toujours à 10 NM"
+        "au sud-est, sur la radiale 130",
+        "au nord-ouest, sur la radiale 310",
+        "au sud-ouest, sur la radiale 240",
+        "au nord-est, sur la radiale 060"
       ],
-      "correct_answer": "La distance mesurée inclut la séparation verticale",
-      "explanation": "Le DME mesure une distance oblique entre l'avion et la station. Même à la verticale, une séparation en altitude crée une distance non nulle.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "DME measures slant range between aircraft and station. Even directly overhead, altitude separation creates a non-zero distance.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "options_en": [
+        "to the south-east, on the 130 radial",
+        "to the north-west, on the 310 radial",
+        "to the south-west, on the 240 radial",
+        "to the north-east, on the 060 radial"
+      ],
+      "correct_answer": "au nord-est, sur la radiale 060",
+      "explanation": "Aiguille centrée et TO avec l’OBS sur 240 : la route 240° mène à la station, donc l’avion est du côté opposé, sur la radiale 240 − 180 = 060, au nord-est. Oublier l’indication TO et lire l’OBS comme une radiale place l’avion au sud-ouest. Le cap 130° et son inverse 310° ne disent rien de la position : ils décrivent la direction du nez.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "Needle centred and TO with the OBS on 240: course 240° leads to the station, so the aeroplane is on the opposite side, on radial 240 − 180 = 060, to the north-east. Overlooking the TO indication and reading the OBS as a radial puts the aeroplane to the south-west. Heading 130° and its reciprocal 310° say nothing about position: they describe where the nose points.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "VOR",
-        "NDB",
-        "DME",
-        "radio navigation",
-        "tracking",
+        "navigation",
         "exam-mcq",
         "exam-subject:navigation"
       ],
-      "options_en": [
-        "The indication must be a failure",
-        "The measured distance includes vertical separation",
-        "DME measures only elapsed time since departure",
-        "The station always rounds to 10 NM"
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "mcq",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_005_C03",
+      "concept_title": "Situer l’avion",
+      "level": 3,
+      "question": "Le VOR B est situé à 40 NM à l’est magnétique du VOR A. Un avion est à la fois sur la radiale 045 de A et sur la radiale 315 de B. Sa position est :",
+      "question_en": "VOR B lies 40 NM magnetic east of VOR A. An aeroplane is on the 045 radial of A and on the 315 radial of B at the same time. Its position is:",
+      "options": [
+        "à 28 NM de chaque VOR, au nord de la ligne AB",
+        "à 20 NM de chaque VOR, au nord de la ligne AB",
+        "à 28 NM de chaque VOR, au sud de la ligne AB",
+        "à 20 NM de chaque VOR, au sud de la ligne AB"
+      ],
+      "options_en": [
+        "28 NM from each VOR, north of the line AB",
+        "20 NM from each VOR, north of the line AB",
+        "28 NM from each VOR, south of the line AB",
+        "20 NM from each VOR, south of the line AB"
+      ],
+      "correct_answer": "à 28 NM de chaque VOR, au nord de la ligne AB",
+      "explanation": "Une radiale se trace depuis la station : 045 part de A vers le nord-est, 315 part de B vers le nord-ouest. Elles se coupent au nord de AB, à angle droit, et la distance à chaque VOR vaut 40 × cos 45° = 40 × 0,7 = 28 NM. Placer l’avion au sud revient à lire les radiales comme des QDM. La valeur de 20 NM est la moitié de AB, c’est-à-dire la distance de l’avion à la ligne, pas aux stations.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "A radial is drawn from the station: 045 runs north-east from A, 315 runs north-west from B. They cross north of AB at a right angle, and the distance to each VOR is 40 × cos 45° = 40 × 0.7 = 28 NM. Putting the aeroplane to the south means reading radials as QDMs. The value of 20 NM is half of AB, that is, the distance from the aeroplane to the line, not to the stations.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "40*cos(radians(45))",
+        "value": 28,
+        "tol": 0.7
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_005_C03",
+      "concept_title": "Situer l’avion",
+      "level": 3,
+      "question": "Un avion est à 30 NM DME sur la radiale 360 d’un VOR/DME. Il veut rejoindre directement un aérodrome situé à 30 NM sur la radiale 090 de la même station. En négligeant l’écart entre distance oblique et distance au sol, la route magnétique à suivre est :",
+      "question_en": "An aeroplane is at 30 NM DME on the 360 radial of a VOR/DME. It wants to fly direct to an aerodrome located at 30 NM on the 090 radial of the same station. Neglecting the difference between slant range and ground distance, the magnetic track to follow is:",
+      "options": [
+        "090°",
+        "135°",
+        "315°",
+        "045°"
+      ],
+      "options_en": [
+        "090°",
+        "135°",
+        "315°",
+        "045°"
+      ],
+      "correct_answer": "135°",
+      "explanation": "L’avion est 30 NM au nord de la station, l’aérodrome 30 NM à l’est. Il faut donc parcourir 30 NM vers l’est et 30 NM vers le sud : la route est à mi-chemin entre 090° et 180°, soit 135°. La valeur 045° est la direction du milieu du trajet vue de la station, 090° la radiale de l’aérodrome, et 315° la route de retour.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The aeroplane is 30 NM north of the station, the aerodrome 30 NM east of it. It must therefore cover 30 NM eastwards and 30 NM southwards: the track is halfway between 090° and 180°, that is 135°. The value 045° is the direction of the middle of the leg seen from the station, 090° is the radial of the aerodrome, and 315° is the return track.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "degrees(atan2(30,-30))",
+        "value": 135,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C01",
-      "concept_title": "Trois aides différentes",
-      "level": 2,
-      "question": "Vrai ou faux ? Un radial VOR est défini depuis la station.",
-      "question_en": "True or false? A VOR radial is defined from the station.",
+      "concept_title": "Trois aides, trois informations",
+      "level": 1,
+      "question": "Les fréquences des VOR sont comprises entre :",
+      "question_en": "VOR frequencies lie between:",
       "options": [
-        "Vrai",
-        "Faux"
+        "190 et 1 750 kHz",
+        "118 et 136,975 MHz",
+        "960 et 1 215 MHz",
+        "108 et 117,95 MHz"
       ],
       "options_en": [
-        "True",
-        "False"
+        "190 and 1,750 kHz",
+        "118 and 136.975 MHz",
+        "960 and 1,215 MHz",
+        "108 and 117.95 MHz"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe VOR fournit une information angulaire autour d'une station. Un radial est défini comme une direction magnétique depuis la station. Le NDB est une balise non directionnelle dont le signal peut être exploité par un radiocompas ADF. Le DME mesure une distance oblique entre l'avion et la station : ce n'est pas exactement une distance horizontale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is true.\n\nVOR provides angular information around a station. A radial is a magnetic direction from the station. An NDB is a non-directional beacon whose signal can be used by an ADF. DME measures slant range between aircraft and station, not exactly horizontal distance.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "108 et 117,95 MHz",
+      "explanation": "Les VOR occupent la partie basse de la bande VHF aéronautique, de 108 à 117,95 MHz. Juste au-dessus, de 118 à 136,975 MHz, commence la radiotéléphonie, d’où la confusion fréquente. L’intervalle de 960 à 1 215 MHz, en UHF, est celui des DME, et celui de 190 à 1 750 kHz, en ondes longues et moyennes, celui des NDB.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "VORs use the lower part of the aeronautical VHF band, from 108 to 117.95 MHz. Just above it, from 118 to 136.975 MHz, radiotelephony begins, hence the frequent confusion. The range from 960 to 1,215 MHz, in UHF, is that of DME, and the range from 190 to 1,750 kHz, in long and medium waves, that of NDBs.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 02 03 01 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C01",
-      "concept_title": "Trois aides différentes",
+      "concept_title": "Trois aides, trois informations",
       "level": 2,
-      "question": "Vrai ou faux ? Un NDB est un appareil qui mesure directement la distance horizontale.",
-      "question_en": "True or false? An NDB directly measures horizontal distance.",
+      "question": "Un pilote règle la fréquence d’un VOR. Le drapeau OFF disparaît et l’aiguille réagit normalement à l’OBS, mais aucun indicatif Morse n’est audible, alors que les autres stations sont bien identifiées. Quelle conclusion est correcte ?",
+      "question_en": "A pilot tunes the frequency of a VOR. The OFF flag disappears and the needle responds normally to the OBS, but no Morse identification can be heard, although other stations are identified correctly. Which conclusion is correct?",
       "options": [
-        "Vrai",
-        "Faux"
+        "La station n’a sans doute pas de DME associé : l’azimut affiché reste utilisable",
+        "La station est sans doute en maintenance : ne pas utiliser ses indications",
+        "Le récepteur de bord est sans doute en panne : ne plus utiliser de VOR pendant ce vol",
+        "La station est sans doute trop loin pour l’audio : l’azimut affiché reste utilisable"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The station probably has no associated DME: the displayed bearing is usable",
+        "The station is probably under maintenance: do not use its indications",
+        "The airborne receiver has probably failed: use no VOR for the rest of this flight",
+        "The station is probably too far away for the audio: the displayed bearing is usable"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe VOR fournit une information angulaire autour d'une station. Un radial est défini comme une direction magnétique depuis la station. Le NDB est une balise non directionnelle dont le signal peut être exploité par un radiocompas ADF. Le DME mesure une distance oblique entre l'avion et la station : ce n'est pas exactement une distance horizontale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is false.\n\nVOR provides angular information around a station. A radial is a magnetic direction from the station. An NDB is a non-directional beacon whose signal can be used by an ADF. DME measures slant range between aircraft and station, not exactly horizontal distance.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "La station est sans doute en maintenance : ne pas utiliser ses indications",
+      "explanation": "Pendant une intervention, un VOR peut continuer d’émettre des signaux faux, mais son indicatif est supprimé pour avertir les usagers. Une aiguille vivante et un drapeau effacé ne prouvent donc rien. Le récepteur fonctionne, puisque les autres stations sont identifiées. L’éloignement ou l’absence de DME n’autorisent pas à utiliser une station non identifiée.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "During maintenance a VOR may keep transmitting incorrect signals, but its identification is removed to warn users. A live needle and a hidden flag therefore prove nothing. The receiver works, since other stations are identified. Neither distance nor the lack of a DME allows an unidentified station to be used.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "AIP GEN 3.4.3.1.2",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C01",
-      "concept_title": "Trois aides différentes",
-      "level": 2,
-      "question": "Vrai ou faux ? L'ADF peut exploiter le signal d'une balise non directionnelle.",
-      "question_en": "True or false? An ADF can use a non-directional beacon's signal.",
+      "concept_title": "Trois aides, trois informations",
+      "level": 1,
+      "question": "Lequel de ces équipements de bord doit émettre vers une station au sol pour fournir son information de navigation ?",
+      "question_en": "Which of these airborne units has to transmit to a ground station in order to provide its navigation information?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Le DME",
+        "L’ADF",
+        "Le GNSS",
+        "Le VOR"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The DME unit",
+        "The ADF unit",
+        "The GNSS unit",
+        "The VOR unit"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe VOR fournit une information angulaire autour d'une station. Un radial est défini comme une direction magnétique depuis la station. Le NDB est une balise non directionnelle dont le signal peut être exploité par un radiocompas ADF. Le DME mesure une distance oblique entre l'avion et la station : ce n'est pas exactement une distance horizontale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is true.\n\nVOR provides angular information around a station. A radial is a magnetic direction from the station. An NDB is a non-directional beacon whose signal can be used by an ADF. DME measures slant range between aircraft and station, not exactly horizontal distance.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "Le DME",
+      "explanation": "Le DME de bord interroge la station au sol, qui lui répond ; la durée aller-retour donne la distance. Le récepteur VOR et l’ADF exploitent des signaux que les stations diffusent en permanence. Le récepteur GNSS est lui aussi passif, contrairement à une idée répandue : il ne renvoie rien aux satellites.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The airborne DME interrogates the ground station, which replies; the round-trip time gives the distance. The VOR receiver and the ADF use signals that the stations broadcast continuously. The GNSS receiver is passive too, contrary to a widespread belief: it sends nothing back to the satellites.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.16",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 02 04 01 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "concept_title": "Identifier et interpréter",
+      "concept_title": "Lire les indicateurs",
       "level": 2,
-      "question": "Vrai ou faux ? La fréquence affichée suffit à identifier avec certitude une station disponible.",
-      "question_en": "True or false? The displayed frequency alone certainly identifies an available station.",
+      "question": "D’après l’indicateur VOR présenté en annexe, sur quelle radiale se trouve l’avion ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-004-f2.svg)",
+      "question_en": "According to the VOR indicator shown in the appendix, on which radial is the aeroplane?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-004-f2.svg)",
       "options": [
-        "Vrai",
-        "Faux"
+        "155",
+        "341",
+        "149",
+        "161"
       ],
       "options_en": [
-        "True",
-        "False"
+        "155",
+        "341",
+        "149",
+        "161"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAvant d'utiliser une aide, vérifier disponibilité, fréquence et identification. Sur un VOR, la sélection de route, l'indicateur TO/FROM et la déviation doivent être interprétés ensemble. L'aiguille d'un ADF donne une direction relative si l'instrument est configuré ainsi ; il faut tenir compte du cap pour obtenir un relèvement magnétique. Relief, portée et perturbations peuvent dégrader les indications.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is false.\n\nBefore using an aid, check availability, frequency and identification. With VOR, interpret selected course, TO/FROM indication and deviation together. An ADF needle gives relative direction if configured that way; heading must be considered to obtain a magnetic bearing. Terrain, range and interference can degrade indications.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "149",
+      "explanation": "FROM avec l’OBS sur 155 : l’avion est du côté de la radiale 155. L’aiguille est 3 points à droite, soit 6° : la route affichée est à droite, donc l’avion est à gauche de celle-ci, sur la radiale 155 − 6 = 149. Négliger l’écart donne 155, et prendre l’aiguille pour la position de l’avion conduit à 161. La valeur 341 est l’inverse de 161 : elle ajoute à cette erreur la confusion entre la radiale et la direction de la station.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "FROM with the OBS on 155: the aeroplane is on the side of the 155 radial. The needle is 3 dots right, that is 6°: the selected course is to the right, so the aeroplane is to the left of it, on radial 155 − 6 = 149. Ignoring the deviation gives 155, and taking the needle for the position of the aeroplane leads to 161. The value 341 is the reciprocal of 161: it adds to this error the confusion between the radial and the direction of the station.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "check": {
+        "expr": "155-3*2",
+        "value": 149,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "concept_title": "Identifier et interpréter",
+      "concept_title": "Lire les indicateurs",
       "level": 2,
-      "question": "Vrai ou faux ? Le sens TO/FROM doit être interprété avec le cours sélectionné et la déviation.",
-      "question_en": "True or false? TO/FROM must be interpreted with selected course and deviation.",
+      "question": "Un avion se trouve sur la radiale 180 d’un VOR et vole au cap magnétique 090°. L’OBS est réglé sur 360. L’indicateur affiche :",
+      "question_en": "An aeroplane is on the 180 radial of a VOR and is flying a magnetic heading of 090°. The OBS is set to 360. The indicator shows:",
       "options": [
-        "Vrai",
-        "Faux"
+        "FROM, aiguille centrée",
+        "TO, aiguille centrée",
+        "TO, aiguille en butée à gauche",
+        "FROM, aiguille en butée à gauche"
       ],
       "options_en": [
-        "True",
-        "False"
+        "FROM, needle centred",
+        "TO, needle centred",
+        "TO, needle fully deflected left",
+        "FROM, needle fully deflected left"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAvant d'utiliser une aide, vérifier disponibilité, fréquence et identification. Sur un VOR, la sélection de route, l'indicateur TO/FROM et la déviation doivent être interprétés ensemble. L'aiguille d'un ADF donne une direction relative si l'instrument est configuré ainsi ; il faut tenir compte du cap pour obtenir un relèvement magnétique. Relief, portée et perturbations peuvent dégrader les indications.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is true.\n\nBefore using an aid, check availability, frequency and identification. With VOR, interpret selected course, TO/FROM indication and deviation together. An ADF needle gives relative direction if configured that way; heading must be considered to obtain a magnetic bearing. Terrain, range and interference can degrade indications.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "TO, aiguille centrée",
+      "explanation": "Depuis le sud de la station, suivre la route 360° mène vers elle : l’indicateur affiche TO. L’avion est exactement sur la droite 180-360 passant par le VOR, donc l’aiguille est centrée. Le cap 090° n’entre pas dans le calcul : le VOR réagit à la position et à l’OBS. Croire l’aiguille en butée revient à lire le CDI comme un ADF, qui montrerait bien la station à gauche.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "From the south of the station, following course 360° leads towards it: the indicator shows TO. The aeroplane is exactly on the 180-360 line through the VOR, so the needle is centred. Heading 090° plays no part: the VOR responds to position and OBS. Expecting a full deflection means reading the CDI like an ADF, which would indeed show the station on the left.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "concept_title": "Identifier et interpréter",
+      "concept_title": "Lire les indicateurs",
       "level": 2,
-      "question": "Vrai ou faux ? Le cap intervient pour convertir un gisement relatif en relèvement magnétique.",
-      "question_en": "True or false? Heading is involved in converting a relative bearing to a magnetic bearing.",
+      "question": "Un avion passe à la verticale d’un VOR/DME, 9 000 ft au-dessus de la station. La distance affichée par le DME est d’environ :",
+      "question_en": "An aeroplane passes directly overhead a VOR/DME, 9,000 ft above the station. The distance shown by the DME is about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "1,5 NM",
+        "2,7 NM",
+        "9 NM",
+        "0 NM"
       ],
       "options_en": [
-        "True",
-        "False"
+        "1.5 NM",
+        "2.7 NM",
+        "9 NM",
+        "0 NM"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAvant d'utiliser une aide, vérifier disponibilité, fréquence et identification. Sur un VOR, la sélection de route, l'indicateur TO/FROM et la déviation doivent être interprétés ensemble. L'aiguille d'un ADF donne une direction relative si l'instrument est configuré ainsi ; il faut tenir compte du cap pour obtenir un relèvement magnétique. Relief, portée et perturbations peuvent dégrader les indications.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is true.\n\nBefore using an aid, check availability, frequency and identification. With VOR, interpret selected course, TO/FROM indication and deviation together. An ADF needle gives relative direction if configured that way; heading must be considered to obtain a magnetic bearing. Terrain, range and interference can degrade indications.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "1,5 NM",
+      "explanation": "Le DME mesure la distance oblique. À la verticale, elle se réduit à la hauteur : 9 000 / 6 000 = 1,5 NM. Répondre 0 NM suppose une distance au sol. La valeur 2,7 correspond à la hauteur exprimée en kilomètres, et 9 NM vient de l’équivalence fausse 1 000 ft = 1 NM.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The DME measures slant range. Overhead, this is simply the height: 9,000 / 6,000 = 1.5 NM. Answering 0 NM assumes a ground distance. The value 2.7 is the height expressed in kilometres, and 9 NM comes from the false equivalence 1,000 ft = 1 NM.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.16",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 02 04 02 (02)",
+      "check": {
+        "expr": "9000/6076",
+        "value": 1.5,
+        "tol": 0.1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C02",
-      "concept_title": "Identifier et interpréter",
+      "concept_title": "Lire les indicateurs",
       "level": 2,
-      "question": "Vrai ou faux ? Le relief ne peut jamais dégrader une indication radioélectrique.",
-      "question_en": "True or false? Terrain can never degrade a radio navigation indication.",
+      "question": "Loin des stations, un avion vire de 40° par la droite. Sa position change très peu et l’OBS n’est pas touché. Comment réagissent l’aiguille du CDI (VOR) et le gisement lu sur l’ADF à cadran fixe ?",
+      "question_en": "Far from the stations, an aeroplane turns 40° to the right. Its position hardly changes and the OBS is not touched. How do the CDI needle (VOR) and the relative bearing read on the fixed-card ADF respond?",
       "options": [
-        "Vrai",
-        "Faux"
+        "CDI inchangé, gisement diminué de 40°",
+        "CDI inchangé, gisement augmenté de 40°",
+        "CDI dévié à gauche, gisement diminué de 40°",
+        "CDI dévié à gauche, gisement inchangé"
       ],
       "options_en": [
-        "True",
-        "False"
+        "CDI unchanged, relative bearing down by 40°",
+        "CDI unchanged, relative bearing up by 40°",
+        "CDI deflected left, relative bearing down by 40°",
+        "CDI deflected left, relative bearing unchanged"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAvant d'utiliser une aide, vérifier disponibilité, fréquence et identification. Sur un VOR, la sélection de route, l'indicateur TO/FROM et la déviation doivent être interprétés ensemble. L'aiguille d'un ADF donne une direction relative si l'instrument est configuré ainsi ; il faut tenir compte du cap pour obtenir un relèvement magnétique. Relief, portée et perturbations peuvent dégrader les indications.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is false.\n\nBefore using an aid, check availability, frequency and identification. With VOR, interpret selected course, TO/FROM indication and deviation together. An ADF needle gives relative direction if configured that way; heading must be considered to obtain a magnetic bearing. Terrain, range and interference can degrade indications.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "CDI inchangé, gisement diminué de 40°",
+      "explanation": "Le CDI dépend de la position et de l’OBS : un virage sur place ne le modifie pas. Le gisement est compté depuis le nez ; si le nez tourne de 40° à droite, la balise recule de 40° vers la gauche sur le cadran, et le gisement diminue de 40°. On le vérifie avec gisement = QDM − cap : le QDM reste constant, le cap augmente. Faire bouger le CDI avec le cap est la confusion classique entre VOR et ADF.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The CDI depends on position and OBS: turning on the spot does not change it. Relative bearing is counted from the nose; if the nose turns 40° right, the beacon moves back 40° to the left on the dial, and the relative bearing decreases by 40°. This can be checked with relative bearing = QDM − heading: the QDM stays constant while the heading increases. Making the CDI move with heading is the classic confusion between VOR and ADF.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
-      "level": 2,
-      "question": "Vrai ou faux ? Sur le radial 090, le nez de l'avion pointe nécessairement vers l'est.",
-      "question_en": "True or false? On the 090 radial, the aircraft's nose must point east.",
+      "concept_title": "Situer l’avion",
+      "level": 3,
+      "question": "Au cap magnétique 250°, un ADF à cadran fixe donne l’indication présentée en annexe. Par rapport à la balise NDB, l’avion se trouve :\n\n![Annexe : indicateur ADF à cadran fixe](/illustrations/quiz-ppl-nav-004-f4.svg)",
+      "question_en": "On a magnetic heading of 250°, a fixed-card ADF gives the indication shown in the appendix. Relative to the NDB, the aeroplane is:\n\n![Appendix: fixed-card ADF indicator](/illustrations/en/quiz-ppl-nav-004-f4.svg)",
       "options": [
-        "Vrai",
-        "Faux"
+        "au nord",
+        "au sud",
+        "à l’est-sud-est",
+        "à l’ouest-nord-ouest"
       ],
       "options_en": [
-        "True",
-        "False"
+        "to the north",
+        "to the south",
+        "to the east-south-east",
+        "to the west-north-west"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSur le radial 090 d'un VOR, l'avion est à l'est de la station, quelle que soit la direction de son nez. Pour rejoindre la station, une route proche de 270° serait cohérente en air calme, mais le cap dépend du vent. À la verticale d'un DME, l'indication n'est pas forcément nulle, car elle inclut la séparation verticale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is false.\n\nOn a VOR's 090 radial, the aircraft is east of the station regardless of where its nose points. A track near 270° would lead to the station in still air, but heading depends on wind. Directly over a DME, the indication is not necessarily zero because it includes vertical separation.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "au sud",
+      "explanation": "QDM = 250 + 110 = 360° : la balise est au nord de l’avion. Vu de la balise, l’avion est dans la direction opposée, QDR = 180°, donc au sud. S’arrêter au QDM et le prendre pour la position place l’avion au nord. Les deux autres réponses viennent du gisement de 110° utilisé sans le cap, comme un QDR (est-sud-est) ou comme un QDM (ouest-nord-ouest).\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "QDM = 250 + 110 = 360°: the beacon is north of the aeroplane. Seen from the beacon, the aeroplane is in the opposite direction, QDR = 180°, so to the south. Stopping at the QDM and taking it for the position puts the aeroplane to the north. The other two answers come from using the relative bearing of 110° without the heading, as a QDR (east-south-east) or as a QDM (west-north-west).\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.14",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
-      "level": 2,
-      "question": "Vrai ou faux ? Le vent peut modifier le cap nécessaire pour rejoindre une station.",
-      "question_en": "True or false? Wind may change the heading needed to reach a station.",
+      "concept_title": "Situer l’avion",
+      "level": 1,
+      "question": "L’indicateur VOR présenté en annexe est observé en vol. Quelle interprétation est correcte ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-004-f5.svg)",
+      "question_en": "The VOR indicator shown in the appendix is observed in flight. Which interpretation is correct?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-004-f5.svg)",
       "options": [
-        "Vrai",
-        "Faux"
+        "Signal utilisable : avion sur la radiale 120 ou 300",
+        "Signal utilisable : avion sur la radiale 120 de la station",
+        "Signal inutilisable : position de l’avion indéterminée",
+        "Signal inutilisable : avion à la verticale de la station"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Signal usable: aeroplane on the 120 or 300 radial",
+        "Signal usable: aeroplane on the 120 radial of the station",
+        "Signal unusable: position of the aeroplane undetermined",
+        "Signal unusable: aeroplane directly above the station"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nSur le radial 090 d'un VOR, l'avion est à l'est de la station, quelle que soit la direction de son nez. Pour rejoindre la station, une route proche de 270° serait cohérente en air calme, mais le cap dépend du vent. À la verticale d'un DME, l'indication n'est pas forcément nulle, car elle inclut la séparation verticale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is true.\n\nOn a VOR's 090 radial, the aircraft is east of the station regardless of where its nose points. A track near 270° would lead to the station in still air, but heading depends on wind. Directly over a DME, the indication is not necessarily zero because it includes vertical separation.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "Signal inutilisable : position de l’avion indéterminée",
+      "explanation": "Le drapeau OFF signale un signal absent ou trop faible. Sans signal, l’aiguille peut rester au centre par construction : croire que l’avion est sur la route affichée, d’un côté ou de l’autre de la station, est l’erreur dangereuse. Le drapeau peut apparaître un instant à la verticale d’une station, mais aussi hors de portée, derrière un relief ou après une faute de réglage : il ne situe donc pas l’avion.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "The OFF flag means that the signal is absent or too weak. Without a signal, the needle may rest in the centre by design: believing that the aeroplane is on the selected course, on one side of the station or the other, is the dangerous mistake. The flag may appear briefly overhead a station, but also out of range, behind terrain or after a tuning error: it therefore does not fix the position.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
       "exam_subject": "navigation",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
-        "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_NAV_005_C03",
-      "concept_title": "Exemple de géométrie",
+      "concept_title": "Situer l’avion",
       "level": 2,
-      "question": "Vrai ou faux ? Le DME doit toujours indiquer zéro à la verticale, quelle que soit l'altitude.",
-      "question_en": "True or false? DME must always read zero overhead, regardless of altitude.",
+      "question": "Un avion suit la route magnétique 060°. Un VOR se trouve à gauche de cette route. Sur quelle radiale est l’avion quand il passe par le travers de la station ?",
+      "question_en": "An aeroplane is following a magnetic track of 060°. A VOR lies to the left of this track. On which radial is the aeroplane when it passes abeam the station?",
       "options": [
-        "Vrai",
-        "Faux"
+        "240",
+        "330",
+        "150",
+        "060"
       ],
       "options_en": [
-        "True",
-        "False"
+        "240",
+        "330",
+        "150",
+        "060"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nSur le radial 090 d'un VOR, l'avion est à l'est de la station, quelle que soit la direction de son nez. Pour rejoindre la station, une route proche de 270° serait cohérente en air calme, mais le cap dépend du vent. À la verticale d'un DME, l'indication n'est pas forcément nulle, car elle inclut la séparation verticale.\n\n![VOR : radial depuis la station ; ADF : direction vers la balise NDB ; DME : distance oblique entre avion et station.](/illustrations/lapl-nav-005.svg)",
-      "explanation_en": "This statement is false.\n\nOn a VOR's 090 radial, the aircraft is east of the station regardless of where its nose points. A track near 270° would lead to the station in still air, but heading depends on wind. Directly over a DME, the indication is not necessarily zero because it includes vertical separation.\n\n![Diagram: Radio Navigation (VOR, NDB, DME)](/illustrations/en/lapl-nav-005.svg)",
+      "correct_answer": "150",
+      "explanation": "Au travers, la station est à 90° à gauche de la route : son QDM est 060 − 90 = −30, soit 330°. L’avion est donc sur la radiale opposée, 330 − 180 = 150. Répondre 330 confond le QDM et la radiale. Les radiales 060 et 240 sont parallèles à la route : elles n’indiquent pas le travers.\n\n![Trois vues. VOR : l’avion est sur la radiale 090, à l’est de la station, quel que soit son cap. NDB et ADF : le gisement est l’angle entre le nez et la balise. DME : la distance est oblique, de l’avion à la station.](/illustrations/lapl-nav-005.svg)",
+      "explanation_en": "Abeam, the station is 90° to the left of the track: its QDM is 060 − 90 = −30, that is 330°. The aeroplane is therefore on the opposite radial, 330 − 180 = 150. Answering 330 confuses the QDM with the radial. Radials 060 and 240 are parallel to the track: they do not mark the abeam point.\n\n![Three views. VOR: the aircraft is on radial 090, east of the station, whatever its heading. NDB and ADF: the relative bearing is the angle between the nose and the beacon. DME: the distance is a slant range, from the aircraft to the station.](/illustrations/en/lapl-nav-005.svg)",
       "tags": [
         "LAPL",
-        "quiz-15-extension",
-        "true-false"
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
       ],
-      "exam_subject": "navigation",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "NAV.15",
       "source_references": [
         "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
         "https://www.sia.aviation-civile.gouv.fr/",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ]
+      ],
+      "regulatory_reference": "062 02 03 02 (05)",
+      "check": {
+        "expr": "60+90",
+        "value": 150,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
     }
   ]
 }

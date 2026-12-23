@@ -1,0 +1,1250 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Vitesses : CAS, TAS, Mach, vitesse sol et pentes",
+    "chapter_title_en": "Speeds: CAS, TAS, Mach, ground speed and gradients",
+    "learning_objective": "Passer de la CAS ou du Mach à la TAS, puis à la vitesse sol, et en tirer temps, carburant, pente et taux de descente.",
+    "learning_objective_en": "Go from CAS or Mach to TAS, then to ground speed, and derive time, fuel, gradient and rate of descent.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 4,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-104.svg",
+      "alt": "Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.",
+      "alt_en": "A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.",
+      "title": "De l’anémomètre à la vitesse sol",
+      "title_en": "From the airspeed indicator to ground speed",
+      "subtitle": "Une correction à chaque étape",
+      "subtitle_en": "One correction at each step"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "title_en": "Calculating TAS: from CAS, from Mach",
+      "content": "![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)\n\nL’anémomètre ne donne pas la vitesse dont le navigateur a besoin. Tout calcul de temps part de la vitesse propre.\n\nLa **vitesse conventionnelle** (Vc, CAS) est la vitesse indiquée corrigée des erreurs d’instrument et de position. La **vitesse propre** (Vp, TAS) est la vitesse réelle de l’avion par rapport à l’air. L’anémomètre mesure une pression, qui dépend de la densité : plus l’air est rare, plus la TAS dépasse la CAS.\n\n### De tête : 2 % par 1 000 ft\n**TAS = CAS × (1 + 0,02 × altitude en milliers de pieds)**\n\n- CAS 160 kt à 8 000 ft : 160 × 1,16 = 186 kt.\n- En sens inverse, on **divise** : TAS 250 kt à 11 000 ft, CAS = 250 / 1,22 = 205 kt. Retrancher 22 % donnerait 195 kt, faux.\n\nLa règle suppose une température proche de l’atmosphère type (ISA).\n\n### Au calculateur\nLe calculateur mécanique tient compte de la vraie densité. Dans la fenêtre des vitesses, placez l’altitude-pression en face de la température ; lisez la TAS sur l’échelle extérieure, en face de la CAS sur l’échelle intérieure. Il résout :\n\n**TAS = CAS × racine de [(1 013 / pression) × (T / 288)]**\n\navec la pression en hPa et T en kelvins (T = °C + 273). Exemple au FL 180 (506 hPa) à −30 °C, CAS 220 kt : 2,002 × 0,844 = 1,69, racine 1,30, TAS 286 kt. À même niveau, un air plus froid est plus dense : la TAS est plus faible. Au-delà de 300 kt de TAS environ, il faut aussi corriger la compressibilité.\n\n### Depuis le nombre de Mach\nLe **nombre de Mach** (M) est le rapport TAS / vitesse du son. La **vitesse du son** (LSS, local speed of sound) ne dépend que de la température :\n\n**LSS (kt) = 39 × racine de T** (constante plus précise : 38,95), T en kelvins ; **TAS = M × LSS**\n\nRepères en atmosphère type : 661 kt au niveau de la mer, environ 573 kt à −56,5 °C.\n\nExemple : TAS 380 kt à −25 °C. T = 248, racine 15,75, LSS 614 kt, M = 380 / 614 = 0,62.\n\nPiège : oublier les kelvins, ou prendre la vitesse du son au niveau de la mer.\n\n**À retenir**\n\n- 2 % par 1 000 ft : multiplier vers la TAS, diviser vers la CAS.\n- LSS = 39 × racine de la température en kelvins.\n- TAS = M × LSS. L’altitude n’agit que par la température.",
+      "content_en": "![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)\n\nThe airspeed indicator does not give the speed the navigator needs. Every time calculation starts from the true airspeed.\n\n**Calibrated airspeed** (CAS) is indicated airspeed corrected for instrument and position errors. **True airspeed** (TAS) is the actual speed of the aircraft relative to the air. The airspeed indicator measures a pressure, which depends on density: the thinner the air, the more TAS exceeds CAS.\n\n### Mentally: 2 % per 1,000 ft\n**TAS = CAS × (1 + 0.02 × altitude in thousands of feet)**\n\n- CAS 160 kt at 8,000 ft: 160 × 1.16 = 186 kt.\n- The other way, **divide**: TAS 250 kt at 11,000 ft, CAS = 250 / 1.22 = 205 kt. Subtracting 22 % would give 195 kt, which is wrong.\n\nThe rule assumes a temperature close to the standard atmosphere (ISA).\n\n### With the flight computer\nThe mechanical computer takes the actual density into account. In the airspeed window, set the pressure altitude against the temperature; read the TAS on the outer scale, opposite the CAS on the inner scale. It solves:\n\n**TAS = CAS × square root of [(1,013 / pressure) × (T / 288)]**\n\nwith the pressure in hPa and T in kelvins (T = °C + 273). Example at FL 180 (506 hPa) at −30 °C, CAS 220 kt: 2.002 × 0.844 = 1.69, square root 1.30, TAS 286 kt. At the same level, colder air is denser: the TAS is lower. Above about 300 kt TAS, compressibility must also be corrected.\n\n### From the Mach number\nThe **Mach number** (M) is the ratio TAS / speed of sound. The **local speed of sound** (LSS) depends only on temperature:\n\n**LSS (kt) = 39 × square root of T** (more precise constant: 38.95), T in kelvins; **TAS = M × LSS**\n\nReference values in the standard atmosphere: 661 kt at sea level, about 573 kt at −56.5 °C.\n\nExample: TAS 380 kt at −25 °C. T = 248, square root 15.75, LSS 614 kt, M = 380 / 614 = 0.62.\n\nTrap: forgetting the kelvins, or using the speed of sound at sea level.\n\n**Key points**\n\n- 2 % per 1,000 ft: multiply towards TAS, divide towards CAS.\n- LSS = 39 × square root of the temperature in kelvins.\n- TAS = M × LSS. Altitude acts only through temperature.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.05.01.01",
+        "061.01.05.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.01.01, 061.01.05.02.01"
+    },
+    {
+      "concept_id": "ATPL_061_104_C02",
+      "title": "CAS, TAS et Mach en montée et en descente",
+      "title_en": "CAS, TAS and Mach in climb and descent",
+      "content": "Un avion de transport monte d’abord à CAS constante, puis à Mach constant. Savoir ce que devient la TAS, c’est savoir ce que deviendra la vitesse sol.\n\n### La règle de l’éventail\nÉcrivez les trois vitesses dans cet ordre : **CAS – TAS – M**. En **montée**, sous la tropopause, celle qui est gardée constante sert de pivot :\n\n- celles placées à sa **droite augmentent** ;\n- celles placées à sa **gauche diminuent**.\n\nEn **descente**, c’est l’inverse.\n\n| Montée à | CAS | TAS | M |\n|---|---|---|---|\n| CAS constante | constante | augmente | augmente |\n| TAS constante | diminue | constante | augmente |\n| M constant | diminue | diminue | constant |\n\n### Pourquoi\n- **CAS constante** : la densité baisse, donc il faut une TAS plus forte pour garder la même pression dynamique. En même temps la température baisse, donc la vitesse du son aussi : le Mach augmente doublement.\n- **M constant** : la vitesse du son baisse avec la température, donc la TAS baisse. La CAS baisse encore plus vite, car la densité diminue aussi.\n\n### Au-dessus de la tropopause\nLa température type ne change plus : la vitesse du son est constante. À Mach constant, la **TAS reste alors constante** ; la CAS continue de diminuer. Dans une inversion, la règle ne s’applique plus : raisonnez avec la température.\n\n### Le niveau de conjonction\nEn montée à CAS constante, le Mach finit par atteindre la valeur choisie pour la croisière. À ce **niveau de conjonction** (crossover altitude), l’équipage passe au Mach constant. La TAS y est à son **maximum** : elle augmentait, elle va diminuer. En descente, l’ordre est inversé : Mach constant d’abord, puis CAS constante.\n\nEn croisière à Mach constant et niveau constant, une masse d’air plus froide fait baisser la TAS.\n\n**À retenir**\n\n- CAS – TAS – M : en montée, à droite ça augmente, à gauche ça diminue.\n- Mach constant au-dessus de la tropopause : TAS constante.\n- TAS maximale au niveau de conjonction.",
+      "content_en": "A transport aeroplane first climbs at constant CAS, then at constant Mach. Knowing what happens to TAS means knowing what will happen to ground speed.\n\n### The fan rule\nWrite the three speeds in this order: **CAS – TAS – M**. In a **climb**, below the tropopause, the one kept constant is the pivot:\n\n- those on its **right increase**;\n- those on its **left decrease**.\n\nIn a **descent**, it is the opposite.\n\n| Climb at | CAS | TAS | M |\n|---|---|---|---|\n| constant CAS | constant | increases | increases |\n| constant TAS | decreases | constant | increases |\n| constant M | decreases | decreases | constant |\n\n### Why\n- **Constant CAS**: density falls, so a higher TAS is needed to keep the same dynamic pressure. At the same time temperature falls, and so does the speed of sound: Mach increases for two reasons.\n- **Constant M**: the speed of sound falls with temperature, so TAS falls. CAS falls even faster, because density decreases too.\n\n### Above the tropopause\nThe standard temperature no longer changes: the speed of sound is constant. At constant Mach the **TAS then stays constant**; CAS continues to decrease. In an inversion the rule no longer applies: reason with temperature.\n\n### The crossover altitude\nIn a climb at constant CAS, Mach eventually reaches the value chosen for the cruise. At this **crossover altitude**, the crew changes to constant Mach. TAS is at its **maximum** there: it was increasing, it will now decrease. In the descent the order is reversed: constant Mach first, then constant CAS.\n\nIn the cruise at constant Mach and constant level, a colder air mass reduces the TAS.\n\n**Key points**\n\n- CAS – TAS – M: in a climb, to the right it increases, to the left it decreases.\n- Constant Mach above the tropopause: constant TAS.\n- Maximum TAS at the crossover altitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.05.03.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.03.01"
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "title": "Du vent à la vitesse sol",
+      "title_en": "From wind to ground speed",
+      "content": "La vitesse sol (Vs, GS) décide de l’heure d’arrivée et du carburant. Elle combine la TAS et le vent mesuré le long de la route.\n\n### La composante de face ou arrière\nLa **composante de face** (HWC, headwind component) et la **composante arrière** (TWC, tailwind component) sont la part du vent parallèle à la route.\n\n**Par trigonométrie** : composante = vitesse du vent × **cosinus** de l’angle au vent. Exemple : route 120°, vent 080°/50 kt. Angle 40°, HWC = 50 × 0,77 = 38 kt.\n\n- Angle inférieur à 90° : vent de face. Supérieur à 90° : vent arrière.\n\n**De tête** (MDR, mental dead reckoning) : prendre **90° − angle au vent**, puis la table des sinus arrondis.\n\n| 90° − angle au vent | 10° | 20° | 30° | 40° | 50° | 60° |\n|---|---|---|---|---|---|---|\n| Part du vent | 0,2 | 0,3 | 0,5 | 0,6 | 0,8 | 0,9 |\n\nMême exemple : 90 − 40 = 50°, HWC = 0,8 × 50 = 40 kt. Pour un vent arrière, comptez l’angle au vent depuis l’arrière de l’avion.\n\n### De la TAS à la GS\n- **GS = TAS − HWC** et **GS = TAS + TWC**.\n- Dans l’autre sens : **TAS = GS + HWC** et **TAS = GS − TWC**. Piège : inverser le signe quand on part de la GS.\n\nMême exemple, TAS 200 kt : GS = 200 − 40 = 160 kt.\n\n### Quand la correction de dérive grandit\nCette soustraction suppose une petite **correction de dérive** (WCA), l’angle entre la route et le cap. En réalité, l’avion vole en crabe : une part de sa TAS sert à annuler le vent traversier. Le long de la route, il ne reste que TAS × cos WCA :\n\n**GS = TAS × cos WCA ± composante**\n\n- WCA de 10° : perte de 1,5 % de la TAS, négligeable.\n- WCA de 20° : perte de 6 %.\n- WCA de 30° : perte de 13 %.\n\nAvec un vent plein travers, la GS est donc **inférieure à la TAS**, bien que la composante de face soit nulle.\n\n### Au calculateur\nLe calculateur résout exactement le triangle des vitesses (TOV, triangle of velocities). Une méthode courante :\n\n1. mettre la direction du vent sous l’index et marquer sa force **vers le haut** à partir du centre ;\n2. mettre la route sous l’index ;\n3. faire glisser la planche pour amener la marque sur l’arc de la TAS ;\n4. lire la WCA à la marque, à gauche ou à droite de l’axe, et la GS au centre.\n\nD’autres notices marquent le vent vers le bas et placent le cap sous l’index : ne mélangez pas les deux méthodes.\n\nSans calculateur : sin WCA = composante traversière / TAS, puis la formule complète.\n\n**À retenir**\n\n- Composante de face ou arrière : cosinus. De tête : table avec 90° − angle.\n- GS = TAS − face, ou + arrière ; l’inverse pour retrouver la TAS.\n- Grande WCA : la GS est plus faible que TAS ± composante.",
+      "content_en": "Ground speed (GS) decides the arrival time and the fuel. It combines TAS and the wind measured along the track.\n\n### The headwind or tailwind component\nThe **headwind component** (HWC) and the **tailwind component** (TWC) are the part of the wind parallel to the track.\n\n**By trigonometry**: component = wind speed × **cosine** of the wind angle. Example: track 120°, wind 080°/50 kt. Angle 40°, HWC = 50 × 0.77 = 38 kt.\n\n- Angle less than 90°: headwind. Greater than 90°: tailwind.\n\n**Mentally** (MDR, mental dead reckoning): take **90° − wind angle**, then the table of rounded sines.\n\n| 90° − wind angle | 10° | 20° | 30° | 40° | 50° | 60° |\n|---|---|---|---|---|---|---|\n| Part of the wind | 0.2 | 0.3 | 0.5 | 0.6 | 0.8 | 0.9 |\n\nSame example: 90 − 40 = 50°, HWC = 0.8 × 50 = 40 kt. For a tailwind, count the wind angle from the tail of the aircraft.\n\n### From TAS to GS\n- **GS = TAS − HWC** and **GS = TAS + TWC**.\n- The other way: **TAS = GS + HWC** and **TAS = GS − TWC**. Trap: getting the sign wrong when starting from GS.\n\nSame example, TAS 200 kt: GS = 200 − 40 = 160 kt.\n\n### When the wind correction angle grows\nThis subtraction assumes a small **wind correction angle** (WCA), the angle between track and heading. In reality the aircraft flies crabwise: part of its TAS is used to cancel the crosswind. Along the track only TAS × cos WCA remains:\n\n**GS = TAS × cos WCA ± component**\n\n- WCA of 10°: loss of 1.5 % of TAS, negligible.\n- WCA of 20°: loss of 6 %.\n- WCA of 30°: loss of 13 %.\n\nWith a direct crosswind, GS is therefore **less than TAS**, although the headwind component is zero.\n\n### With the flight computer\nThe computer solves the triangle of velocities (TOV) exactly. A common method:\n\n1. set the wind direction under the index and mark its speed **upwards** from the centre;\n2. set the track under the index;\n3. slide the plate to bring the mark onto the TAS arc;\n4. read the WCA at the mark, left or right of the axis, and the GS at the centre.\n\nOther instructions mark the wind downwards and place the heading under the index: do not mix the two methods.\n\nWithout a computer: sin WCA = crosswind component / TAS, then the complete formula.\n\n**Key points**\n\n- Headwind or tailwind component: cosine. Mentally: table with 90° − angle.\n- GS = TAS − headwind, or + tailwind; the opposite to find TAS.\n- Large WCA: GS is lower than TAS ± component.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.05.04.01",
+        "061.01.05.04.02",
+        "061.01.05.04.03",
+        "061.01.05.04.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.01, 061.01.05.04.02, 061.01.05.04.03, 061.01.05.04.04"
+    },
+    {
+      "concept_id": "ATPL_061_104_C04",
+      "title": "Temps, vitesse à tenir et journal de navigation",
+      "title_en": "Time, speed to fly and the flight log",
+      "content": "Une heure de passage à respecter, un vent différent de la prévision : en vol, on recalcule sans cesse les trois mêmes grandeurs.\n\n### Distance, vitesse, temps\n**temps (min) = distance × 60 / GS**, **distance = GS × temps / 60**, **GS = distance × 60 / temps**\n\nExemple : 84 NM à 210 kt : 84 × 60 / 210 = 24 min. C’est la **GS** qui compte ici, pas la TAS : un écran de navigation affiche souvent les deux, côte à côte.\n\n### Vitesse moyenne entre deux points observés\nDeux positions sûres et deux heures donnent la GS réelle, sans connaître le vent. Exemple : 63 NM parcourus de 08:12 à 08:21, soit 9 min : GS = 63 × 60 / 9 = 420 kt. Avec cette GS, et non celle de la prévision, on calcule l’heure au point suivant : elle se compte **à partir du dernier point observé**.\n\n### GS à tenir pour passer à une heure donnée\n**GS nécessaire = distance restante × 60 / temps restant**\n\nExemple : 150 NM à parcourir en 25 min : 360 kt. Le changement de vitesse à faire est l’écart avec la **GS actuelle**. À vent constant, la TAS change du même nombre de nœuds.\n\n### Mettre à jour le journal de navigation\nLe **journal de navigation** (flight log, ou plan de vol exploitation) porte, branche par branche, la route, la distance, le vent, la GS, le temps et le carburant prévus. Quand le vent réel diffère, on inscrit le vent et la GS révisés, puis on refait les branches concernées :\n\n1. nouveau temps = distance × 60 / GS révisée ;\n2. écart de temps = nouveau temps − temps prévu ;\n3. écart de carburant = écart de temps × débit / 60 ;\n4. reporter l’écart sur l’heure d’arrivée et sur le carburant restant de toutes les branches suivantes.\n\nExemple : branche de 180 NM prévue à 360 kt, 30 min. GS réelle 300 kt : 36 min, soit 6 min de perte. Avec un débit de 1 500 kg/h, 150 kg de plus.\n\nPiège : une GS plus faible de 10 % n’allonge pas le temps de 10 %, mais de 11 % : recalculez le temps.\n\n**À retenir**\n\n- Le temps au sol se calcule avec la GS.\n- GS moyenne = distance entre deux points sûrs / temps écoulé.\n- Journal : temps révisé d’abord, puis écart de temps, puis carburant.",
+      "content_en": "A crossing time to meet, a wind different from the forecast: in flight, the same three quantities are constantly recalculated.\n\n### Distance, speed, time\n**time (min) = distance × 60 / GS**, **distance = GS × time / 60**, **GS = distance × 60 / time**\n\nExample: 84 NM at 210 kt: 84 × 60 / 210 = 24 min. It is **GS** that counts here, not TAS: a navigation display often shows both, side by side.\n\n### Average speed between two observed fixes\nTwo reliable positions and two times give the actual GS, without knowing the wind. Example: 63 NM covered from 08:12 to 08:21, that is 9 min: GS = 63 × 60 / 9 = 420 kt. With this GS, and not the forecast one, calculate the time at the next point: it is counted **from the last observed fix**.\n\n### GS needed to pass at a given time\n**Required GS = remaining distance × 60 / remaining time**\n\nExample: 150 NM to cover in 25 min: 360 kt. The speed change to make is the difference from the **current GS**. In a constant wind, TAS changes by the same number of knots.\n\n### Updating the flight log\nThe **flight log** (or operational flight plan) shows, leg by leg, the planned track, distance, wind, GS, time and fuel. When the actual wind differs, enter the revised wind and GS, then rework the legs concerned:\n\n1. new time = distance × 60 / revised GS;\n2. time difference = new time − planned time;\n3. fuel difference = time difference × fuel flow / 60;\n4. carry the difference to the arrival time and to the remaining fuel of all following legs.\n\nExample: a leg of 180 NM planned at 360 kt, 30 min. Actual GS 300 kt: 36 min, that is a loss of 6 min. With a fuel flow of 1,500 kg/h, 150 kg more.\n\nTrap: a GS lower by 10 % does not lengthen the time by 10 %, but by 11 %: recalculate the time.\n\n**Key points**\n\n- Time over the ground is calculated with GS.\n- Average GS = distance between two reliable fixes / elapsed time.\n- Log: revised time first, then time difference, then fuel.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.05.04.05",
+        "061.01.05.04.06",
+        "061.01.05.04.07",
+        "061.01.05.05.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.05, 061.01.05.04.06, 061.01.05.04.07, 061.01.05.05.01"
+    },
+    {
+      "concept_id": "ATPL_061_104_C05",
+      "title": "Pente et taux de montée ou de descente",
+      "title_en": "Gradient and rate of climb or descent",
+      "content": "La **pente** décrit une trajectoire dans l’espace ; le **taux** (vitesse verticale) dit à quelle allure on monte ou descend. La vitesse sol relie les deux.\n\n### Estimer une pente\nRègles du programme, qui arrondissent 1 NM à 6 000 ft et reposent sur la règle du 1 pour 60 :\n\n- **pente en degrés = (hauteur en ft / 100) / distance en NM**\n- **pente en % = (hauteur en ft / 60) / distance en NM**\n- plus exactement : **pente en degrés = arctan (hauteur / distance)**, les deux en pieds.\n\nRepères : 1° fait environ 100 ft par NM ; 1 % fait environ 60 ft par NM ; 3° font donc 5 %, soit 300 ft par NM.\n\nExemple : perdre 6 000 ft en 24 NM. En degrés : 60 / 24 = 2,5°. En % : 100 / 24 = 4,2 %. Le nombre en % est toujours le plus grand des deux.\n\nPrenez la **hauteur à perdre**, pas l’altitude de départ, et la distance entre les deux points.\n\n### Calculer le taux de descente\nLe **taux de descente** (ROD, rate of descent) s’obtient par deux règles :\n\n- **ROD (ft/min) = pente en degrés × GS en NM/min × 100** ;\n- **ROD (ft/min) = pente en % × GS en kt**.\n\nExemple à 120 kt sur 3° (5 %) : 3 × 2 × 100 = 600 ft/min ; 5 × 120 = 600 ft/min.\n\n### Avec une pente en ft par NM\n**vitesse verticale (ft/min) = GS (kt) × pente (ft/NM) / 60**\n\nExemple : 300 ft/NM à 150 kt : 150 × 300 / 60 = 750 ft/min. La formule se retourne pour trouver la pente ou la GS. Elle sert surtout en départ aux instruments, quand la carte impose une pente minimale en ft/NM.\n\n### L’effet du vent\nC’est toujours la **vitesse sol** qui entre dans ces formules. Pour tenir la même pente par rapport au sol, un vent arrière oblige à descendre ou à monter **plus vite**, un vent de face moins vite. À taux égal, le vent arrière aplatit la trajectoire de montée : il réduit la marge sur les obstacles.\n\n### Avant de descendre\nUne pente juste, commencée au mauvais endroit, conduit dans le relief. Il est nécessaire de **déterminer avec précision la position de l’avion avant de commencer la descente**, pour garantir la hauteur de sécurité au-dessus du sol. Dans le doute, on garde le niveau jusqu’à ce que la position soit confirmée : ni une descente plus lente, ni une heure estimée ne remplacent un point sûr.\n\n**À retenir**\n\n- Degrés : diviser par 100 puis par les NM. Pourcentage : diviser par 60 puis par les NM.\n- ROD = degrés × NM/min × 100, ou % × kt, avec la GS.\n- Position sûre d’abord, descente ensuite.",
+      "content_en": "The **gradient** describes a path in space; the **rate** (vertical speed) says how fast one climbs or descends. Ground speed links the two.\n\n### Estimating a gradient\nRules of the syllabus, which round 1 NM to 6,000 ft and rest on the 1 in 60 rule:\n\n- **gradient in degrees = (height in ft / 100) / distance in NM**\n- **gradient in % = (height in ft / 60) / distance in NM**\n- more exactly: **gradient in degrees = arctan (height / distance)**, both in feet.\n\nReference values: 1° is about 100 ft per NM; 1 % is about 60 ft per NM; 3° is therefore 5 %, or 300 ft per NM.\n\nExample: losing 6,000 ft in 24 NM. In degrees: 60 / 24 = 2.5°. In %: 100 / 24 = 4.2 %. The number in % is always the larger of the two.\n\nUse the **height to lose**, not the starting altitude, and the distance between the two points.\n\n### Calculating the rate of descent\nThe **rate of descent** (ROD) is obtained from two rules:\n\n- **ROD (ft/min) = gradient in degrees × GS in NM/min × 100**;\n- **ROD (ft/min) = gradient in % × GS in kt**.\n\nExample at 120 kt on 3° (5 %): 3 × 2 × 100 = 600 ft/min; 5 × 120 = 600 ft/min.\n\n### With a gradient in ft per NM\n**vertical speed (ft/min) = GS (kt) × gradient (ft/NM) / 60**\n\nExample: 300 ft/NM at 150 kt: 150 × 300 / 60 = 750 ft/min. The formula can be turned round to find the gradient or the GS. It is mainly used for instrument departures, when the chart requires a minimum gradient in ft/NM.\n\n### The effect of wind\nIt is always the **ground speed** that enters these formulae. To hold the same gradient relative to the ground, a tailwind requires a **faster** descent or climb, a headwind a slower one. At the same rate, a tailwind flattens the climb path: it reduces the obstacle clearance.\n\n### Before descending\nA correct gradient started at the wrong place leads into terrain. It is necessary to **determine the position of the aircraft accurately before commencing the descent**, in order to ensure safe ground clearance. If in doubt, keep the level until the position is confirmed: neither a slower descent nor an estimated time replaces a reliable fix.\n\n**Key points**\n\n- Degrees: divide by 100, then by the NM. Percentage: divide by 60, then by the NM.\n- ROD = degrees × NM/min × 100, or % × kt, with GS.\n- Reliable position first, descent afterwards.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.05.06.01",
+        "061.01.05.06.02",
+        "061.01.05.06.03",
+        "061.01.05.06.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.06.01, 061.01.05.06.02, 061.01.05.06.03, 061.01.05.06.04"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "concept_title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "level": 1,
+      "question": "Un avion vole au FL 150 à 240 kt de vitesse conventionnelle (CAS). Avec la règle de 2 % par 1 000 ft, sa vitesse propre (TAS) est proche de :",
+      "question_en": "An aircraft is flying at FL 150 at a calibrated airspeed (CAS) of 240 kt. Using the rule of 2 % per 1,000 ft, its true airspeed (TAS) is close to:",
+      "options": [
+        "185 kt",
+        "255 kt",
+        "312 kt",
+        "276 kt"
+      ],
+      "options_en": [
+        "185 kt",
+        "255 kt",
+        "312 kt",
+        "276 kt"
+      ],
+      "correct_answer": "312 kt",
+      "explanation": "15 × 2 % = 30 % : 240 × 1,30 = 312 kt. Compter 1 % par 1 000 ft donne 276 kt. Ajouter 15 kt au lieu d’un pourcentage donne 255 kt. Diviser par 1,30, opération qui mène de la TAS à la CAS, donne 185 kt, alors que la TAS doit dépasser la CAS en altitude.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "15 × 2 % = 30 %: 240 × 1.30 = 312 kt. Counting 1 % per 1,000 ft gives 276 kt. Adding 15 kt instead of a percentage gives 255 kt. Dividing by 1.30, the operation that goes from TAS to CAS, gives 185 kt, whereas TAS must exceed CAS at altitude.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "240*(1+.02*15)",
+        "value": 312,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "concept_title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "level": 2,
+      "question": "Pour tenir son horaire, un avion doit voler à 279 kt de vitesse propre (TAS) au FL 120. Avec la règle de 2 % par 1 000 ft, quelle vitesse conventionnelle (CAS) faut-il afficher ?",
+      "question_en": "To keep to its schedule, an aircraft must fly at a true airspeed (TAS) of 279 kt at FL 120. Using the rule of 2 % per 1,000 ft, which calibrated airspeed (CAS) is needed?",
+      "options": [
+        "255 kt",
+        "346 kt",
+        "225 kt",
+        "212 kt"
+      ],
+      "options_en": [
+        "255 kt",
+        "346 kt",
+        "225 kt",
+        "212 kt"
+      ],
+      "correct_answer": "225 kt",
+      "explanation": "Au FL 120, TAS = CAS × 1,24, donc CAS = 279 / 1,24 = 225 kt. Retrancher 24 % de la TAS donne 212 kt : le pourcentage se rapporte à la CAS, il faut donc diviser. Retrancher 24 kt donne 255 kt. Multiplier par 1,24 donne 346 kt, une CAS supérieure à la TAS.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "At FL 120, TAS = CAS × 1.24, so CAS = 279 / 1.24 = 225 kt. Subtracting 24 % from the TAS gives 212 kt: the percentage applies to CAS, so one must divide. Subtracting 24 kt gives 255 kt. Multiplying by 1.24 gives 346 kt, a CAS higher than the TAS.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "279/1.24",
+        "value": 225,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "concept_title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "level": 3,
+      "question": "Au FL 100, où la pression est de 697 hPa, la température extérieure est de −20 °C. La vitesse conventionnelle (CAS) est de 180 kt. La vitesse propre (TAS) donnée par le calculateur est proche de :",
+      "question_en": "At FL 100, where the pressure is 697 hPa, the outside air temperature is −20 °C. The calibrated airspeed (CAS) is 180 kt. The true airspeed (TAS) given by the flight computer is close to:",
+      "options": [
+        "230 kt",
+        "203 kt",
+        "159 kt",
+        "219 kt"
+      ],
+      "options_en": [
+        "230 kt",
+        "203 kt",
+        "159 kt",
+        "219 kt"
+      ],
+      "correct_answer": "203 kt",
+      "explanation": "Rapport des densités : (1 013 / 697) × (253 / 288) = 1,277, dont la racine vaut 1,13 : TAS = 180 × 1,13 = 203 kt. Placer +20 °C au lieu de −20 °C donne 219 kt ; la règle de 2 % donne 216 kt, trop, car l’air est plus froid que l’atmosphère type. Oublier la racine donne 230 kt. Lire l’échelle à l’envers donne 159 kt.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Density ratio: (1,013 / 697) × (253 / 288) = 1.277, whose square root is 1.13: TAS = 180 × 1.13 = 203 kt. Setting +20 °C instead of −20 °C gives 219 kt; the 2 % rule gives 216 kt, too much, because the air is colder than the standard atmosphere. Forgetting the square root gives 230 kt. Reading the scale the wrong way gives 159 kt.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "180*sqrt(1013/697*253/288)",
+        "value": 203,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "concept_title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "level": 2,
+      "question": "Un avion vole à Mach 0,78 dans un air à −47 °C. Sa vitesse propre (TAS) est proche de :",
+      "question_en": "An aircraft is flying at Mach 0.78 in air at −47 °C. Its true airspeed (TAS) is close to:",
+      "options": [
+        "209 kt",
+        "516 kt",
+        "585 kt",
+        "457 kt"
+      ],
+      "options_en": [
+        "209 kt",
+        "516 kt",
+        "585 kt",
+        "457 kt"
+      ],
+      "correct_answer": "457 kt",
+      "explanation": "T = 273 − 47 = 226 K. Vitesse du son : 38,95 × racine de 226 = 585 kt. TAS = 0,78 × 585 = 457 kt. S’arrêter à 585 kt donne la vitesse du son. Prendre 661 kt, sa valeur au niveau de la mer, donne 516 kt. Garder 47 sans passer en kelvins donne 209 kt.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "T = 273 − 47 = 226 K. Speed of sound: 38.95 × square root of 226 = 585 kt. TAS = 0.78 × 585 = 457 kt. Stopping at 585 kt gives the speed of sound. Using 661 kt, its value at sea level, gives 516 kt. Keeping 47 without converting to kelvins gives 209 kt.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.78*38.95*sqrt(273-47)",
+        "value": 457,
+        "tol": 2
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C01",
+      "concept_title": "Calculer la TAS : depuis la CAS, depuis le Mach",
+      "level": 3,
+      "question": "Un avion vole à Mach 0,76 dans un air à −30 °C. Il monte ensuite à un niveau où la température est de −55 °C, en gardant la même vitesse propre (TAS). Son nombre de Mach devient :",
+      "question_en": "An aircraft is flying at Mach 0.76 in air at −30 °C. It then climbs to a level where the temperature is −55 °C, keeping the same true airspeed (TAS). Its Mach number becomes:",
+      "options": [
+        "0,85",
+        "0,80",
+        "0,72",
+        "0,76"
+      ],
+      "options_en": [
+        "0.85",
+        "0.80",
+        "0.72",
+        "0.76"
+      ],
+      "correct_answer": "0,80",
+      "explanation": "À TAS constante, le Mach varie comme l’inverse de la vitesse du son, donc comme l’inverse de la racine de la température en kelvins : 0,76 × racine de (243 / 218) = 0,80. Inverser le rapport donne 0,72, comme si le froid accélérait le son. Oublier la racine donne 0,85. Garder 0,76 suppose que la vitesse du son ne change pas.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "At constant TAS, Mach varies as the inverse of the speed of sound, hence as the inverse of the square root of the temperature in kelvins: 0.76 × square root of (243 / 218) = 0.80. Inverting the ratio gives 0.72, as if cold air made sound faster. Forgetting the square root gives 0.85. Keeping 0.76 assumes that the speed of sound does not change.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.76*sqrt(243/218)",
+        "value": 0.8,
+        "tol": 0.01
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C02",
+      "concept_title": "CAS, TAS et Mach en montée et en descente",
+      "level": 1,
+      "question": "En atmosphère type, sous la tropopause, un avion monte à vitesse conventionnelle (CAS) constante. Comment évoluent sa vitesse propre (TAS) et son nombre de Mach ?",
+      "question_en": "In the standard atmosphere, below the tropopause, an aircraft climbs at constant calibrated airspeed (CAS). How do its true airspeed (TAS) and Mach number change?",
+      "options": [
+        "La TAS et le Mach diminuent",
+        "La TAS diminue, le Mach augmente",
+        "La TAS augmente, le Mach diminue",
+        "La TAS et le Mach augmentent"
+      ],
+      "options_en": [
+        "TAS and Mach decrease",
+        "TAS decreases, Mach increases",
+        "TAS increases, Mach decreases",
+        "TAS and Mach increase"
+      ],
+      "correct_answer": "La TAS et le Mach augmentent",
+      "explanation": "La densité baisse en montée : il faut une TAS plus forte pour garder la même CAS. La vitesse du son baisse avec la température : le Mach, rapport des deux, augmente encore plus vite. C’est pourquoi une montée à CAS constante finit par buter sur la limite de Mach. Les baisses décrivent la descente.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Density falls during the climb: a higher TAS is needed to keep the same CAS. The speed of sound falls with temperature: Mach, the ratio of the two, increases even faster. This is why a climb at constant CAS eventually meets the Mach limit. Decreases describe the descent.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_104_C02",
+      "concept_title": "CAS, TAS et Mach en montée et en descente",
+      "level": 2,
+      "question": "En atmosphère type, un avion descend du FL 340 au FL 280 à Mach constant. Comment évoluent sa vitesse conventionnelle (CAS) et sa vitesse propre (TAS) ?",
+      "question_en": "In the standard atmosphere, an aircraft descends from FL 340 to FL 280 at constant Mach. How do its calibrated airspeed (CAS) and true airspeed (TAS) change?",
+      "options": [
+        "La CAS et la TAS augmentent",
+        "La CAS diminue, la TAS augmente",
+        "La CAS et la TAS diminuent",
+        "La CAS augmente, la TAS diminue"
+      ],
+      "options_en": [
+        "CAS and TAS increase",
+        "CAS decreases, TAS increases",
+        "CAS and TAS decrease",
+        "CAS increases, TAS decreases"
+      ],
+      "correct_answer": "La CAS et la TAS augmentent",
+      "explanation": "En descendant sous la tropopause, l’air se réchauffe : la vitesse du son augmente, donc la TAS aussi à Mach constant. L’air devient plus dense : la CAS augmente plus vite encore, et il faudra la surveiller près de la vitesse maximale. Dire que la TAS baisse en descente n’est vrai qu’à CAS constante.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Descending below the tropopause, the air becomes warmer: the speed of sound increases, and so does TAS at constant Mach. The air becomes denser: CAS increases even faster, and it must be watched as it nears the maximum speed. Saying that TAS falls in a descent is true only at constant CAS.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_104_C02",
+      "concept_title": "CAS, TAS et Mach en montée et en descente",
+      "level": 3,
+      "question": "Le graphique en annexe montre la montée d’un avion de transport en atmosphère type : une courbe est la vitesse conventionnelle (CAS), l’autre la vitesse propre (TAS). À quel niveau l’équipage passe-t-il de la CAS constante au Mach constant, et quelle courbe est la TAS ?\n\n![Annexe : deux vitesses en fonction du niveau de vol pendant une montée](/illustrations/quiz-pro-061-104-f1.svg)",
+      "question_en": "The graph in the appendix shows the climb of a transport aeroplane in the standard atmosphere: one curve is the calibrated airspeed (CAS), the other the true airspeed (TAS). At which level does the crew change from constant CAS to constant Mach, and which curve is the TAS?\n\n![Appendix: two speeds against flight level during a climb](/illustrations/en/quiz-pro-061-104-f1.svg)",
+      "options": [
+        "Au FL 280 ; la courbe 2",
+        "Au FL 360 ; la courbe 1",
+        "Au FL 360 ; la courbe 2",
+        "Au FL 280 ; la courbe 1"
+      ],
+      "options_en": [
+        "At FL 280; curve 2",
+        "At FL 360; curve 1",
+        "At FL 360; curve 2",
+        "At FL 280; curve 1"
+      ],
+      "correct_answer": "Au FL 280 ; la courbe 2",
+      "explanation": "La courbe 1 reste à 300 kt puis diminue : c’est la CAS, gardée constante jusqu’au FL 280. La courbe 2 monte pendant ce temps, puis baisse lentement avec la vitesse du son : c’est la TAS, maximale au changement de consigne. Vers le FL 360, elle devient constante parce que la température ne baisse plus : c’est la tropopause, pas un changement de vitesse de montée.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Curve 1 stays at 300 kt and then decreases: it is the CAS, held constant up to FL 280. Curve 2 rises meanwhile, then falls slowly with the speed of sound: it is the TAS, at its maximum when the target changes. Near FL 360 it becomes constant because the temperature no longer falls: this is the tropopause, not a change of climb speed.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "concept_title": "Du vent à la vitesse sol",
+      "level": 1,
+      "question": "Un avion suit la route vraie 330°. Le vent vrai vient du 005° pour 60 kt. Par trigonométrie, la composante du vent le long de la route est proche de :",
+      "question_en": "An aircraft is following a true track of 330°. The true wind is from 005° at 60 kt. By trigonometry, the wind component along the track is close to:",
+      "options": [
+        "34 kt arrière",
+        "49 kt arrière",
+        "49 kt de face",
+        "34 kt de face"
+      ],
+      "options_en": [
+        "34 kt tailwind",
+        "49 kt tailwind",
+        "49 kt headwind",
+        "34 kt headwind"
+      ],
+      "correct_answer": "49 kt de face",
+      "explanation": "De 330° à 005°, l’angle au vent est de 35° : le vent vient de l’avant droit. La composante le long de la route prend le cosinus : 60 × cos 35° = 49 kt de face. Le sinus donne 34 kt, la composante traversière. Un vent arrière demanderait un angle supérieur à 90°.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "From 330° to 005° the wind angle is 35°: the wind comes from the front right. The component along the track uses the cosine: 60 × cos 35° = 49 kt headwind. The sine gives 34 kt, the crosswind component. A tailwind would require an angle greater than 90°.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "60*cos(radians(35))",
+        "value": 49,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "concept_title": "Du vent à la vitesse sol",
+      "level": 2,
+      "question": "À l’aller, un avion a une vitesse sol de 468 kt avec un vent arrière de 35 kt. Au retour, sur la route inverse, la vitesse propre et le vent sont les mêmes. Quelle est la vitesse sol au retour ?",
+      "question_en": "Outbound, an aircraft has a ground speed of 468 kt with a tailwind of 35 kt. On the return, on the reciprocal track, the true airspeed and the wind are the same. What is the ground speed on the return?",
+      "options": [
+        "468 kt",
+        "398 kt",
+        "433 kt",
+        "503 kt"
+      ],
+      "options_en": [
+        "468 kt",
+        "398 kt",
+        "433 kt",
+        "503 kt"
+      ],
+      "correct_answer": "398 kt",
+      "explanation": "À l’aller, TAS = GS − vent arrière = 468 − 35 = 433 kt. Au retour, le même vent est de face : GS = 433 − 35 = 398 kt. S’arrêter à 433 kt donne la vitesse propre, ou ne retranche le vent qu’une fois. Ajouter le vent à la vitesse sol donne 503 kt.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Outbound, TAS = GS − tailwind = 468 − 35 = 433 kt. On the return, the same wind is a headwind: GS = 433 − 35 = 398 kt. Stopping at 433 kt gives the true airspeed, or subtracts the wind only once. Adding the wind to the ground speed gives 503 kt.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "468-2*35",
+        "value": 398,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "concept_title": "Du vent à la vitesse sol",
+      "level": 2,
+      "question": "Le vent souffle exactement en travers de la route et se renforce. Le pilote augmente sa correction de dérive (WCA) pour rester sur la route, à vitesse propre (TAS) constante. Que devient la vitesse sol ?",
+      "question_en": "The wind blows exactly across the track and strengthens. The pilot increases the wind correction angle (WCA) to stay on track, at constant true airspeed (TAS). What happens to the ground speed?",
+      "options": [
+        "Elle diminue, car une part croissante de la TAS compense le vent",
+        "Elle augmente, car le vent s’ajoute à la TAS le long de la route",
+        "Elle reste égale à la TAS, car la composante de face est nulle",
+        "Elle diminue, car un vent de travers garde une part de face"
+      ],
+      "options_en": [
+        "It decreases, because a growing share of the TAS offsets the wind",
+        "It increases, because the wind adds to the TAS along the track",
+        "It stays equal to the TAS, because the headwind component is zero",
+        "It decreases, because a crosswind keeps a headwind part"
+      ],
+      "correct_answer": "Elle diminue, car une part croissante de la TAS compense le vent",
+      "explanation": "Le long de la route, il ne reste que TAS × cos WCA : plus l’angle grandit, plus la vitesse sol passe sous la vitesse propre. Le vent perpendiculaire à la route n’a aucune composante de face : la perte vient du vol en crabe, pas du vent lui-même. L’égalité entre vitesse sol et vitesse propre n’est acceptable que pour une petite correction.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Along the track, only TAS × cos WCA remains: the larger the angle, the further the ground speed drops below the true airspeed. A wind perpendicular to the track has no headwind component: the loss comes from flying crabwise, not from the wind itself. Equality between ground speed and true airspeed is acceptable only for a small correction.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "concept_title": "Du vent à la vitesse sol",
+      "level": 2,
+      "question": "Un avion suit la route vraie 075° à 240 kt de vitesse propre (TAS). Le vent vrai est du 195° pour 50 kt. Par le calcul mental (MDR) et la table ci-après, sa vitesse sol est proche de :\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° |\n|---|---|---|---|---|---|---|\n| Sinus arrondi | 0,2 | 0,3 | 0,5 | 0,6 | 0,8 | 0,9 |",
+      "question_en": "An aircraft is following a true track of 075° at a true airspeed (TAS) of 240 kt. The true wind is from 195° at 50 kt. Using mental dead reckoning (MDR) and the table below, its ground speed is close to:\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° |\n|---|---|---|---|---|---|---|\n| Rounded sine | 0.2 | 0.3 | 0.5 | 0.6 | 0.8 | 0.9 |",
+      "options": [
+        "215 kt",
+        "285 kt",
+        "195 kt",
+        "265 kt"
+      ],
+      "options_en": [
+        "215 kt",
+        "285 kt",
+        "195 kt",
+        "265 kt"
+      ],
+      "correct_answer": "265 kt",
+      "explanation": "De 075° à 195°, l’angle est de 120° : le vent vient de l’arrière, à 60° de l’axe. On entre dans la table avec 90 − 60 = 30° : 0,5 × 50 = 25 kt de vent arrière, et 240 + 25 = 265 kt. Le retrancher donne 215 kt. Entrer avec 60°, valeur de la composante traversière, donne 45 kt, donc 285 kt, ou 195 kt avec le mauvais signe.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "From 075° to 195° the angle is 120°: the wind comes from behind, 60° from the axis. Enter the table with 90 − 60 = 30°: 0.5 × 50 = 25 kt of tailwind, and 240 + 25 = 265 kt. Subtracting it gives 215 kt. Entering with 60°, the value for the crosswind component, gives 45 kt, hence 285 kt, or 195 kt with the wrong sign.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.02",
+        "061.01.05.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.02, 061.01.05.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "240+0.5*50",
+        "value": 265,
+        "tol": 4
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C03",
+      "concept_title": "Du vent à la vitesse sol",
+      "level": 3,
+      "question": "Un avion suit la route vraie 090° à 120 kt de vitesse propre (TAS), avec un vent vrai du 010° pour 45 kt. Le triangle des vitesses, résolu au calculateur, donne une vitesse sol proche de :",
+      "question_en": "An aircraft is following a true track of 090° at a true airspeed (TAS) of 120 kt, with a true wind from 010° at 45 kt. The triangle of velocities, solved with the flight computer, gives a ground speed close to:",
+      "options": [
+        "128 kt",
+        "112 kt",
+        "104 kt",
+        "119 kt"
+      ],
+      "options_en": [
+        "128 kt",
+        "112 kt",
+        "104 kt",
+        "119 kt"
+      ],
+      "correct_answer": "104 kt",
+      "explanation": "Angle au vent 80° : composante traversière 45 × sin 80° = 44 kt, composante de face 45 × cos 80° = 7,8 kt. sin WCA = 44 / 120, donc WCA = 22° et TAS × cos WCA = 111,5 kt. Vitesse sol : 111,5 − 7,8 = 104 kt environ. Retrancher seulement la composante de face donne 112 kt : l’angle est trop grand pour le négliger. Prendre 8 kt de vent arrière donne 119 kt, ou 128 kt sans l’effet de l’angle.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Wind angle 80°: crosswind component 45 × sin 80° = 44 kt, headwind component 45 × cos 80° = 7.8 kt. sin WCA = 44 / 120, so WCA = 22° and TAS × cos WCA = 111.5 kt. Ground speed: 111.5 − 7.8 = 104 kt approximately. Subtracting only the headwind component gives 112 kt: the angle is too large to be ignored. Taking 8 kt of tailwind gives 119 kt, or 128 kt without the effect of the angle.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.03",
+        "061.01.05.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.03, 061.01.05.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "120*cos(asin(45*sin(radians(80))/120))-45*cos(radians(80))",
+        "value": 104,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C04",
+      "concept_title": "Temps, vitesse à tenir et journal de navigation",
+      "level": 2,
+      "question": "L’écran de navigation en annexe montre la situation actuelle. Le point KOLAD est à 88 NM et le contrôle demande de le passer dans 12 min exactement. À vent constant, comment faut-il changer la vitesse sol ?\n\n![Annexe : écran de navigation](/illustrations/quiz-pro-061-104-f2.svg)",
+      "question_en": "The navigation display in the appendix shows the present situation. Point KOLAD is 88 NM away and ATC asks for it to be crossed in exactly 12 min. With a constant wind, how must the ground speed be changed?\n\n![Appendix: navigation display](/illustrations/en/quiz-pro-061-104-f2.svg)",
+      "options": [
+        "L’augmenter de 40 kt",
+        "La réduire de 40 kt",
+        "La réduire de 80 kt",
+        "La garder inchangée"
+      ],
+      "options_en": [
+        "Increase it by 40 kt",
+        "Reduce it by 40 kt",
+        "Reduce it by 80 kt",
+        "Keep it unchanged"
+      ],
+      "correct_answer": "La réduire de 40 kt",
+      "explanation": "Vitesse sol nécessaire : 88 × 60 / 12 = 440 kt. L’écran affiche GS 480 et TAS 440 : il faut perdre 40 kt de vitesse sol, donc 40 kt de vitesse propre à vent constant. Comparer 440 kt à la vitesse propre fait croire que rien n’est à changer. L’augmenter ferait passer le point en avance ; la réduire de 80 kt le ferait passer plus d’une minute trop tard.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Required ground speed: 88 × 60 / 12 = 440 kt. The display shows GS 480 and TAS 440: 40 kt of ground speed must be lost, hence 40 kt of true airspeed in a constant wind. Comparing 440 kt with the true airspeed suggests that nothing needs changing. Increasing it would bring the aircraft to the point early; reducing it by 80 kt would bring it there more than a minute late.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.05",
+        "061.01.05.04.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.05, 061.01.05.04.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "480-88*60/12",
+        "value": 40,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C04",
+      "concept_title": "Temps, vitesse à tenir et journal de navigation",
+      "level": 3,
+      "question": "Un avion passe un point A à 14:09, puis un point B, 148 NM plus loin, à 14:31. Le point C est à 215 NM après B. La vitesse sol prévue était de 360 kt. Si la vitesse sol moyenne observée se maintient, à quelle heure passe-t-il C ?",
+      "question_en": "An aircraft passes point A at 14:09, then point B, 148 NM further on, at 14:31. Point C is 215 NM beyond B. The planned ground speed was 360 kt. If the average ground speed observed is maintained, at what time does it pass C?",
+      "options": [
+        "15:03",
+        "14:41",
+        "15:25",
+        "15:07"
+      ],
+      "options_en": [
+        "15:03",
+        "14:41",
+        "15:25",
+        "15:07"
+      ],
+      "correct_answer": "15:03",
+      "explanation": "De A à B : 148 NM en 22 min, soit 148 × 60 / 22 = 404 kt. De B à C : 215 × 60 / 404 = 32 min, donc 14:31 + 32 min = 15:03. Garder la vitesse prévue de 360 kt donne 36 min et 15:07. Ajouter 32 min à l’heure de A donne 14:41. Compter toute la distance de A à C, 54 min, à partir de B donne 15:25.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "From A to B: 148 NM in 22 min, that is 148 × 60 / 22 = 404 kt. From B to C: 215 × 60 / 404 = 32 min, hence 14:31 + 32 min = 15:03. Keeping the planned speed of 360 kt gives 36 min and 15:07. Adding 32 min to the time at A gives 14:41. Counting the whole distance from A to C, 54 min, from B gives 15:25.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.04.05",
+        "061.01.05.04.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.04.05, 061.01.05.04.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "floor(((14*60+31)+215*22/148)/60)",
+        "value": 15,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C04",
+      "concept_title": "Temps, vitesse à tenir et journal de navigation",
+      "level": 2,
+      "question": "Sur le journal de navigation, une branche de 260 NM est prévue à 390 kt de vitesse sol avec un débit de 2 400 kg/h. En vol, le vent réel ramène la vitesse sol à 325 kt. Quels écarts de temps et de carburant faut-il inscrire pour cette branche ?",
+      "question_en": "On the flight log, a leg of 260 NM is planned at a ground speed of 390 kt with a fuel flow of 2,400 kg/h. In flight, the actual wind reduces the ground speed to 325 kt. Which time and fuel differences must be entered for this leg?",
+      "options": [
+        "8 min et 320 kg de moins",
+        "8 min et 320 kg de plus",
+        "7 min et 267 kg de plus",
+        "8 min et 1 920 kg de plus"
+      ],
+      "options_en": [
+        "8 min and 320 kg less",
+        "8 min and 320 kg more",
+        "7 min and 267 kg more",
+        "8 min and 1,920 kg more"
+      ],
+      "correct_answer": "8 min et 320 kg de plus",
+      "explanation": "Temps prévu : 260 × 60 / 390 = 40 min ; temps révisé : 260 × 60 / 325 = 48 min. Écart : 8 min de plus, soit 2 400 × 8 / 60 = 320 kg de plus. Le nombre 1 920 kg est la consommation totale de la branche, pas l’écart. Appliquer au temps la baisse de vitesse de 65 / 390 donne 7 min et 267 kg : le temps varie comme l’inverse de la vitesse. Une perte de vitesse sol ne peut pas faire gagner de carburant ici.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Planned time: 260 × 60 / 390 = 40 min; revised time: 260 × 60 / 325 = 48 min. Difference: 8 min more, that is 2,400 × 8 / 60 = 320 kg more. The number 1,920 kg is the total fuel for the leg, not the difference. Applying the speed reduction of 65 / 390 to the time gives 7 min and 267 kg: time varies as the inverse of speed. A loss of ground speed cannot save fuel here.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.05.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(260*60/325-260*60/390)*2400/60",
+        "value": 320,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C05",
+      "concept_title": "Pente et taux de montée ou de descente",
+      "level": 2,
+      "question": "Un avion quitte 9 200 ft à 24 NM d’une balise et doit la survoler à 2 200 ft. Avec les règles approchées (1 NM = 6 000 ft), la pente moyenne est proche de :",
+      "question_en": "An aircraft leaves 9,200 ft at 24 NM from a beacon and must cross the beacon at 2,200 ft. Using the rules of thumb (1 NM = 6,000 ft), the average gradient is close to:",
+      "options": [
+        "3,8°, soit 6,4 %",
+        "4,9°, soit 2,9 %",
+        "2,9°, soit 4,9 %",
+        "6,4°, soit 3,8 %"
+      ],
+      "options_en": [
+        "3.8°, or 6.4 %",
+        "4.9°, or 2.9 %",
+        "2.9°, or 4.9 %",
+        "6.4°, or 3.8 %"
+      ],
+      "correct_answer": "2,9°, soit 4,9 %",
+      "explanation": "Hauteur à perdre : 9 200 − 2 200 = 7 000 ft. En degrés : (7 000 / 100) / 24 = 2,9°. En pourcentage : (7 000 / 60) / 24 = 4,9 %. Partir de 9 200 ft, sans retrancher l’altitude d’arrivée, donne 3,8° et 6,4 %. Le nombre en pourcentage est le plus grand des deux : les réponses où il est plus petit ont échangé les deux règles.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Height to lose: 9,200 − 2,200 = 7,000 ft. In degrees: (7,000 / 100) / 24 = 2.9°. As a percentage: (7,000 / 60) / 24 = 4.9 %. Starting from 9,200 ft, without subtracting the final altitude, gives 3.8° and 6.4 %. The number in per cent is the larger of the two: the answers in which it is smaller have swapped the two rules.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.06.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.06.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(9200-2200)/100/24",
+        "value": 2.9,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C05",
+      "concept_title": "Pente et taux de montée ou de descente",
+      "level": 2,
+      "question": "Un avion descend sur une pente de 3,5° à 180 kt de vitesse propre, avec un vent de face de 24 kt. Avec les règles approchées (1 pour 60, 1 NM = 6 000 ft), son taux de descente est proche de :",
+      "question_en": "An aircraft is descending on a 3.5° glide path at a true airspeed of 180 kt, with a headwind of 24 kt. Using the rules of thumb (1 in 60, 1 NM = 6,000 ft), its rate of descent is close to:",
+      "options": [
+        "910 ft/min",
+        "1 190 ft/min",
+        "550 ft/min",
+        "1 050 ft/min"
+      ],
+      "options_en": [
+        "910 ft/min",
+        "1,190 ft/min",
+        "550 ft/min",
+        "1,050 ft/min"
+      ],
+      "correct_answer": "910 ft/min",
+      "explanation": "Vitesse sol : 180 − 24 = 156 kt, soit 2,6 NM/min. Taux = 3,5 × 2,6 × 100 = 910 ft/min. Employer la vitesse propre donne 1 050 ft/min ; ajouter le vent donne 1 190 ft/min. Multiplier 3,5 par 156 donne 546 ft/min : cette règle demande une pente en pourcentage, pas en degrés.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Ground speed: 180 − 24 = 156 kt, that is 2.6 NM/min. Rate = 3.5 × 2.6 × 100 = 910 ft/min. Using the true airspeed gives 1,050 ft/min; adding the wind gives 1,190 ft/min. Multiplying 3.5 by 156 gives 546 ft/min: that rule needs a gradient in per cent, not in degrees.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.06.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.06.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3.5*(180-24)/60*100",
+        "value": 910,
+        "tol": 10
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C05",
+      "concept_title": "Pente et taux de montée ou de descente",
+      "level": 2,
+      "question": "Un départ aux instruments impose une pente de montée d’au moins 380 ft/NM. La vitesse propre est de 190 kt et le vent arrière de 20 kt. Le taux de montée minimal est de :",
+      "question_en": "An instrument departure requires a climb gradient of at least 380 ft/NM. The true airspeed is 190 kt and the tailwind is 20 kt. The minimum rate of climb is:",
+      "options": [
+        "1 080 ft/min",
+        "1 200 ft/min",
+        "800 ft/min",
+        "1 330 ft/min"
+      ],
+      "options_en": [
+        "1,080 ft/min",
+        "1,200 ft/min",
+        "800 ft/min",
+        "1,330 ft/min"
+      ],
+      "correct_answer": "1 330 ft/min",
+      "explanation": "Vitesse sol : 190 + 20 = 210 kt. Taux = 210 × 380 / 60 = 1 330 ft/min. Avec la vitesse propre seule, on trouve 1 200 ft/min ; avec un vent de face, 1 080 ft/min. Dans les deux cas, l’avion passerait sous la pente exigée : le vent arrière oblige à monter plus vite. Diviser par 100 au lieu de 60 donne 800 ft/min.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "Ground speed: 190 + 20 = 210 kt. Rate = 210 × 380 / 60 = 1,330 ft/min. With the true airspeed alone one finds 1,200 ft/min; with a headwind, 1,080 ft/min. In both cases the aircraft would pass below the required gradient: a tailwind requires a faster climb. Dividing by 100 instead of 60 gives 800 ft/min.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.06.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.06.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(190+20)*380/60",
+        "value": 1330,
+        "tol": 5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_104_C05",
+      "concept_title": "Pente et taux de montée ou de descente",
+      "level": 1,
+      "question": "En croisière au-dessus d’un relief, un équipage prêt à descendre doute de sa position. Quelle conduite garantit la hauteur de sécurité au-dessus du sol ?",
+      "question_en": "In the cruise over high ground, a crew ready to descend is in doubt about its position. Which action ensures safe ground clearance?",
+      "options": [
+        "Garder le niveau, attendre l’heure estimée, puis descendre",
+        "Descendre au taux prévu à partir du point estimé",
+        "Descendre à taux réduit en confirmant la position",
+        "Garder le niveau, confirmer la position, puis descendre"
+      ],
+      "options_en": [
+        "Keep the level, wait for the estimated time, then descend",
+        "Descend at the planned rate from the estimated point",
+        "Descend at a reduced rate while confirming the position",
+        "Keep the level, confirm the position, then descend"
+      ],
+      "correct_answer": "Garder le niveau, confirmer la position, puis descendre",
+      "explanation": "La position doit être déterminée avec précision avant le début de la descente : une pente correcte, commencée au mauvais endroit, peut mener au relief. Une heure ou un point estimés portent la même erreur que la position dont on doute. Un taux réduit retarde le danger sans l’écarter.\n\n![Chaîne de quatre vitesses, CAS, TAS, vitesse sol et vitesse verticale, avec la correction qui mène de l’une à l’autre.](/illustrations/pro-061-104.svg)",
+      "explanation_en": "The position must be determined accurately before the descent begins: a correct gradient started at the wrong place can lead into terrain. An estimated time or point carries the same error as the position in doubt. A reduced rate delays the danger without removing it.\n\n![A chain of four speeds, CAS, TAS, ground speed and vertical speed, with the correction leading from each to the next.](/illustrations/en/pro-061-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.05.06.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.05.06.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-061-104-f1.svg",
+      "alt": "Annexe : deux vitesses en fonction du niveau de vol pendant une montée",
+      "alt_en": "Appendix: two speeds against flight level during a climb",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Niveau de vol (FL)",
+          "label_en": "Flight level (FL)",
+          "min": 0,
+          "max": 400,
+          "step": 40
+        },
+        "y": {
+          "label": "Vitesse (kt)",
+          "label_en": "Speed (kt)",
+          "min": 200,
+          "max": 500,
+          "step": 50
+        },
+        "curves": [
+          {
+            "label": "Courbe 1",
+            "label_en": "Curve 1",
+            "pts": [
+              [
+                0,
+                300
+              ],
+              [
+                20,
+                300
+              ],
+              [
+                40,
+                300
+              ],
+              [
+                60,
+                300
+              ],
+              [
+                80,
+                300
+              ],
+              [
+                100,
+                300
+              ],
+              [
+                120,
+                300
+              ],
+              [
+                140,
+                300
+              ],
+              [
+                160,
+                300
+              ],
+              [
+                180,
+                300
+              ],
+              [
+                200,
+                300
+              ],
+              [
+                220,
+                300
+              ],
+              [
+                240,
+                300
+              ],
+              [
+                260,
+                300
+              ],
+              [
+                280,
+                300
+              ],
+              [
+                300,
+                287.4
+              ],
+              [
+                320,
+                275.0
+              ],
+              [
+                340,
+                262.9
+              ],
+              [
+                360,
+                251.1
+              ],
+              [
+                380,
+                239.7
+              ],
+              [
+                400,
+                228.8
+              ]
+            ]
+          },
+          {
+            "label": "Courbe 2",
+            "label_en": "Curve 2",
+            "pts": [
+              [
+                0,
+                300.0
+              ],
+              [
+                20,
+                308.4
+              ],
+              [
+                40,
+                317.1
+              ],
+              [
+                60,
+                326.2
+              ],
+              [
+                80,
+                335.6
+              ],
+              [
+                100,
+                345.4
+              ],
+              [
+                120,
+                355.5
+              ],
+              [
+                140,
+                366.0
+              ],
+              [
+                160,
+                377.0
+              ],
+              [
+                180,
+                388.3
+              ],
+              [
+                200,
+                400.1
+              ],
+              [
+                220,
+                412.3
+              ],
+              [
+                240,
+                425.0
+              ],
+              [
+                260,
+                438.2
+              ],
+              [
+                280,
+                451.8
+              ],
+              [
+                300,
+                447.9
+              ],
+              [
+                320,
+                444.0
+              ],
+              [
+                340,
+                440.1
+              ],
+              [
+                360,
+                436.1
+              ],
+              [
+                380,
+                436.0
+              ],
+              [
+                400,
+                436.0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-104-f2.svg",
+      "alt": "Annexe : écran de navigation",
+      "alt_en": "Appendix: navigation display",
+      "kind": "nd",
+      "params": {
+        "mode": "ARC",
+        "hdg": 97,
+        "trk": 95,
+        "range_nm": 160,
+        "gs": 480,
+        "tas": 440,
+        "wind": {
+          "dir": 250,
+          "kt": 44
+        },
+        "wpts": [
+          {
+            "name": "KOLAD",
+            "brg": 95,
+            "dist": 88,
+            "active": true
+          },
+          {
+            "name": "VIRUM",
+            "brg": 112,
+            "dist": 138
+          }
+        ]
+      }
+    }
+  ]
+}

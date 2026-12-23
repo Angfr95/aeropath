@@ -5,7 +5,8 @@
     "subject": "Communications",
     "chapter_title": "Panne radio et communications d’urgence",
     "chapter_title_en": "Radio failure and emergency communications",
-    "learning_objective_en": "Assess remaining radio capability, apply the VFR failure branch, interpret signals and construct an urgency or distress message.",
+    "learning_objective": "Distinguer une panne d’une erreur d’affichage, poursuivre un vol VFR sans radio et lancer un message de détresse ou d’urgence utile aux secours.",
+    "learning_objective_en": "Tell a failure from a selection error, continue a VFR flight without radio, and send a distress or urgency message that helps the rescuers.",
     "difficulty": "intermediate",
     "prerequisites": [
       "Alphabet radiotéléphonique et prononciation des nombres",
@@ -16,27 +17,22 @@
       "LAPL",
       "communications"
     ],
-    "learning_objective": "Diagnostiquer les capacités radio restantes, appliquer la branche VFR de panne, interpréter les signaux et composer un message d’urgence ou de détresse.",
-    "estimated_duration_minutes": 50,
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
     "sources": [
       {
-        "title": "EASA — SERA, section 14 : radiotéléphonie",
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
         "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
       },
       {
-        "title": "SIA — procédures publiées",
+        "title": "SIA — AIP France",
         "url": "https://www.sia.aviation-civile.gouv.fr/"
-      },
-      {
-        "title": "Référence pédagogique vérifiée",
-        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
-      },
-      {
-        "title": "DGAC — SERA France 17 janvier 2026, SERA.14095(a)(1)",
-        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -45,11 +41,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-com-002.svg",
-      "alt": "Une absence de réponse amène à vérifier l’installation, identifier les moyens restants et appliquer la procédure adaptée au contexte."
+      "alt": "Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.",
+      "alt_en": "Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.",
+      "title": "Plus de réponse : quatre marches",
+      "title_en": "No reply: four steps",
+      "subtitle": "On ne passe à la marche suivante que si la précédente échoue.",
+      "subtitle_en": "Move to the next step only if the previous one fails."
     },
     "exam_subject": "communications",
     "coverage_status": "partial",
-    "editorial_review": "2026-09-30: FR/EN lesson text read; pedagogical gaps recorded in ppl-content-review-2026-09-30.md; coverage remains partial.",
+    "teaching_order": 5,
     "derived_from": "PPL_COM_002",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
@@ -57,614 +58,755 @@
   "concepts": [
     {
       "concept_id": "LAPL_COM_002_C01",
-      "title": "Reconnaître la panne et rechercher le contact",
-      "title_en": "Recognise failure and seek contact",
-      "content": "![Panne radio et communications d’urgence](/illustrations/lapl-com-002.svg)\n\n### Un diagnostic à partir d'indices\nL'objectif est de distinguer réglage incorrect, émission défaillante et réception défaillante, puis d'utiliser les moyens restants sans abandonner le pilotage. Connaître fréquence active et secours, sélection audio, volume, casque, microphone et alternat. Les vérifications électriques et toute manipulation de protection de circuit suivent la procédure de l'avion ; ne pas improviser de réarmements.\n\nAprès un changement de canal sans réponse, vérifier le canal réellement actif et la sélection audio. Un affichage de fréquence en attente n'est pas la fréquence utilisée. Écouter d'autres transmissions renseigne sur la réception, pas sur la capacité d'être entendu. Inversement, un relais par un autre avion confirmant votre message démontre qu'une émission a été reçue, même si vous n'entendez pas l'ATC. Un voyant d'émission seul ne prouve pas la réception au sol. La portée et les obstacles restent à considérer.\n\nSERA.14083 prévoit d'essayer le canal précédemment utilisé, puis un autre canal approprié à la route. Si ces essais échouent, rechercher l'ATS concerné, d'autres ATS ou d'autres aéronefs par les moyens disponibles, y compris un relais ou un téléphone si utilisable. Informer que le contact sur le canal assigné a échoué lorsqu'une liaison est retrouvée.\n\n**Exemple :** après transfert, silence complet. La fréquence correcte est affichée en attente, l'ancienne est encore active. Corriger la sélection selon l'installation et réessayer peut restaurer la liaison ; sélectionner immédiatement un code de panne ne répare pas cette erreur. Si la panne persiste après les tentatives prévues, appliquer la procédure correspondant au vol.",
-      "content_en": "![Radio failure and emergency communications](/illustrations/en/lapl-com-002.svg)\n\n### Diagnose from evidence\nDistinguish incorrect selection, failed transmission and failed reception, then use remaining means while maintaining aircraft control. Know active and standby channels, audio selection, volume, headset, microphone and transmit switch. Electrical checks and circuit-protection actions follow the aircraft procedure; do not improvise resets.\n\nAfter an unanswered frequency change, check the active channel and audio selection. A channel shown in standby is not the channel in use. Hearing other transmissions provides evidence about reception, not whether others hear you. Conversely, another aircraft relaying confirmation of your message shows that a transmission was received even if you cannot hear ATC. A transmit indicator alone does not prove ground reception. Range and obstruction also matter.\n\nSERA.14083 calls for attempts on the previously used channel and then another channel appropriate to the route. If unsuccessful, seek the relevant ATS unit, other ATS units or other aircraft by available means, including relay or a usable telephone. When contact is restored, report failure to establish contact on the assigned channel.\n\n**Example:** silence after transfer. The correct channel is displayed in standby while the old one remains active. Correct selection under the installation procedure and another call may restore contact; selecting a failure code does not repair this error. If failure persists after the prescribed attempts, apply the procedure appropriate to the flight.",
-      "difficulty": "beginner",
+      "title": "Reconnaître la panne et chercher un contact",
+      "title_en": "Recognising the failure and seeking contact",
+      "content": "![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)\n\nUn silence n’est pas toujours une panne. Deux minutes de vérifications évitent d’interrompre un vol pour un chiffre mal affiché.\n\n### Vérifier, du plus simple au plus rare\n\n- **La fréquence** : le bon chiffre, sur le canal actif et non sur celui en attente.\n- **Le son** : volume, prises du casque, sélecteur d’écoute. Silencieux ouvert, on doit entendre un souffle.\n- **L’alternat** : le voyant d’émission s’allume quand on parle et s’éteint quand on relâche.\n- **La portée** : trop bas ou derrière un relief, la VHF ne passe pas. Monter suffit parfois.\n- **L’alimentation** : disjoncteur du poste. S’il y a un **second poste**, l’essayer.\n\n### Lire les symptômes\n\n| Constat | Ce qui marche | Ce qui est en cause |\n| --- | --- | --- |\n| Réponse sur l’ancienne fréquence, silence sur la nouvelle | émetteur et récepteur | fréquence mal notée, ou station hors de portée |\n| On entend les autres, mais personne ne répond nulle part | récepteur | émetteur ou microphone |\n| Plus aucun son, pas même un souffle | peut-être l’émetteur | récepteur, volume ou casque |\n| Voyant d’émission allumé sans parler | émetteur | alternat coincé |\n\n### Dans quel ordre appeler\n\n- La **fréquence précédente** : l’organisme connaît le vol et peut redonner la bonne.\n- Une **autre fréquence adaptée à la route**.\n- Ensuite **tous les moyens** : l’organisme compétent, un autre organisme, un autre avion, y compris par téléphone mobile. On signale à celui qui répond que la fréquence assignée n’a pas pu être jointe.\n\n**121,500 MHz** n’est pas le premier essai. Elle est réservée aux vraies situations d’urgence. L’une d’elles est la défaillance de bord qui empêche d’utiliser les fréquences ordinaires. On n’y fait pas d’essai radio, on n’y converse pas entre avions, et on n’y appelle pas un organisme parce que sa fréquence est chargée. En France, sur un aérodrome sans organisme ni fréquence assignée, c’est sur 123,500 MHz qu’on s’annonce.\n\n### Le récepteur marche encore\n\nLe contrôleur peut le vérifier : « F-LM, si vous me recevez, transpondeur IDENT. » Il peut aussi demander un changement de code ou une manœuvre. S’il voit la réponse, il **continue le contrôle**, et le pilote accuse chaque clairance de la même façon. On suit donc ce que l’on entend, même si personne ne nous entend.\n\n### L’émetteur marche encore\n\nLe pilote fait une **transmission en l’air** : il envoie son message **deux fois**, sans attendre de réponse. Si son récepteur est en panne, il le dit, et il transmet aux heures ou aux positions prévues :\n\n- le message, puis sa répétition complète ;\n- ses intentions, s’il reçoit un service de la circulation aérienne ;\n- l’heure de sa prochaine transmission.\n\nExemple : « Transmission en l’air par suite de panne de récepteur, Belval Approche, F-GTLM, verticale du lac, 2 400 pieds, je continue vers Morlac. » Le pilote répète le tout, puis ajoute : « Prochaine transmission à 14 h 20. »\n\n**À retenir**\n\n- Fréquence, son, alternat, portée : vérifier avant de conclure.\n- Fréquence précédente, puis une autre adaptée à la route, puis tous les moyens.\n- Récepteur seul : écouter et répondre par IDENT. Émetteur seul : transmettre deux fois et donner l’heure du prochain message.",
+      "content_en": "![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)\n\nSilence is not always a failure. Two minutes of checks avoid interrupting a flight because of one wrongly selected digit.\n\n### Check, from the simplest to the rarest\n\n- **The frequency**: the right digits, on the active channel and not on the standby one.\n- **The sound**: volume, headset plugs, audio selector. With the squelch open, a hiss must be heard.\n- **The push-to-talk button**: the transmit light comes on when speaking and goes out on release.\n- **The range**: too low or behind high ground, VHF does not get through. Climbing is sometimes enough.\n- **The power supply**: circuit breaker of the set. If there is a **second radio**, try it.\n\n### Reading the symptoms\n\n| Observation | What works | What is suspect |\n| --- | --- | --- |\n| Reply on the old frequency, silence on the new one | transmitter and receiver | frequency noted wrongly, or station out of range |\n| Others are heard, but nobody replies anywhere | receiver | transmitter or microphone |\n| No sound at all, not even a hiss | perhaps the transmitter | receiver, volume or headset |\n| Transmit light on without speaking | transmitter | stuck push-to-talk button |\n\n### In what order to call\n\n- The **previous frequency**: the unit knows the flight and can give the right one again.\n- **Another frequency appropriate to the route**.\n- Then **all available means**: the appropriate unit, another unit, another aircraft, including by mobile phone. Whoever answers is told that contact could not be made on the assigned frequency.\n\n**121.500 MHz** is not the first attempt. It is reserved for genuine emergencies. One of them is an airborne equipment failure that prevents the use of the ordinary frequencies. It is not used for radio checks, for conversation between aircraft, or to call a unit because its frequency is busy. In France, at an aerodrome with no unit and no assigned frequency, position calls are made on 123.500 MHz.\n\n### The receiver still works\n\nThe controller can check it: “F-LM, if you read, squawk IDENT.” A code change or a manoeuvre may also be requested. If the response is seen, the controller **continues to provide control**, and the pilot acknowledges each clearance in the same way. What is heard is therefore followed, even if nobody hears us.\n\n### The transmitter still works\n\nThe pilot makes a **blind transmission**: the message is sent **twice**, without waiting for a reply. If the receiver has failed, the pilot says so, and transmits at the scheduled times or positions:\n\n- the message, then its complete repetition;\n- the pilot’s intentions, if an air traffic service is being provided;\n- the time of the next transmission.\n\nExample: “Transmitting blind due to receiver failure, Belval Approach, F-GTLM, over the lake, 2,400 feet, continuing to Morlac.” The pilot repeats it all, then adds: “Next transmission at 14 h 20.”\n\n**Key points**\n\n- Frequency, sound, push-to-talk, range: check before concluding.\n- Previous frequency, then another one appropriate to the route, then all available means.\n- Receiver only: listen and reply with IDENT. Transmitter only: transmit twice and give the time of the next message.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Reconnaître la panne et rechercher le contact"
+      "syllabus_items": [
+        "COM.12"
+      ],
+      "learning_objective": "Reconnaître la panne et chercher un contact",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "title": "Appliquer la procédure VFR et lire les signaux",
-      "title_en": "Apply the VFR procedure and interpret signals",
-      "content": "### Périmètre : vol VFR, France / SERA\nAprès échec des tentatives prévues, sélectionner 7600 en mode A et/ou l'indication ADS-B de perte de communication. En VFR, poursuivre en VMC, atterrir à l'aérodrome approprié le plus proche et signaler l'arrivée à l'ATS compétent par le moyen le plus rapide. « Approprié » prend en compte piste, installations et environnement : le terrain géographiquement le plus proche peut ne pas convenir. Dans la circulation d'un aérodrome contrôlé, surveiller les signaux visuels. Préparer les particularités publiées sur les cartes et à l'AIP.\n\nNe pas appliquer 7601 à tout vol en VMC : SERA.14083(c)(6) le prévoit pour un vol IFR en panne radio dont le commandant décide de continuer en VMC. Ce chapitre enseigne la branche VFR ; la procédure IFR complète, notamment ses branches SID/STAR, demande son propre travail. Une panne ne crée pas une clairance de pénétration dans un espace que l'on attendait de recevoir.\n\n### Émettre sans entendre\nAprès échec des contacts prévus, une transmission en l'air est précédée de « TRANSMISSION EN L'AIR » / “TRANSMITTING BLIND” et le message est envoyé deux fois. En panne de récepteur, annoncer ce motif, répéter le message complet, indiquer la prochaine heure d'émission et, sous ATS, les intentions de poursuite du vol. Exemple de contenu : F-GABC, position cinq NM est de Valmont, altitude 2 000 ft QNH 1016, panne de récepteur, intentions, prochaine émission 14 h 20 UTC. Une transmission n'est pas une preuve d'accusé de réception.\n\n### Signaux dirigés vers l'avion\n- **Vert continu** — En vol : autorisé à atterrir. Au sol : autorisé à décoller.\n- **Éclats verts** — En vol : revenez pour atterrir, autorisation d'atterrissage à suivre. Au sol : autorisé à circuler.\n- **Rouge continu** — En vol : cédez le passage et restez dans le circuit. Au sol : arrêtez.\n- **Éclats rouges** — En vol : aérodrome dangereux, n'atterrissez pas. Au sol : dégagez l'aire d'atterrissage en service.\n- **Éclats blancs** — En vol : atterrissez ici et gagnez l'aire de trafic, autorisations à suivre. Au sol : retournez au point de départ sur l'aérodrome.\n\nL'artifice rouge signifie de ne pas atterrir pour le moment malgré les instructions antérieures. Pour accuser réception de jour en vol, balancer les ailes sauf en base et en finale ; au sol, mouvoir ailerons ou gouverne de direction. De nuit, allumer et éteindre deux fois les phares, ou les feux de navigation si l'avion n'a pas de phares. Lire d'abord la colonne correspondant à la situation : vert fixe n'a pas la même portée au sol et en vol.",
-      "content_en": "### Scope: VFR flight, France / SERA\nAfter unsuccessful prescribed contact attempts, select Mode A 7600 and/or the ADS-B communication-failure indication. Under VFR, remain in VMC, land at the nearest suitable aerodrome and report arrival to the appropriate ATS unit by the quickest means. Suitability includes runway, facilities and operating environment: the geographically closest field may be unsuitable. In controlled-aerodrome traffic, watch for visual signals. Brief published chart and AIP particulars.\n\nDo not apply 7601 to every flight in VMC: SERA.14083(c)(6) provides it for an IFR flight with communication failure whose pilot decides to continue in VMC. This chapter teaches the VFR branch; the full IFR procedure, including SID/STAR branches, needs separate study. Failure does not create an awaited clearance to enter airspace.\n\n### Transmit without hearing\nAfter failed prescribed contact attempts, prefix a blind transmission with “TRANSMITTING BLIND” and send the message twice. With receiver failure, announce that reason, repeat the entire message, give the next transmission time and, when receiving ATS, intentions for continuation of flight. Example content: F-GABC, five NM east of Valmont, altitude 2,000 ft QNH 1016, receiver failure, intentions, next transmission 1420 UTC. Transmission does not establish acknowledgement.\n\n### Signals directed at the aircraft\n- **Steady green** — In flight: cleared to land. On ground: cleared for take-off.\n- **Green flashes** — In flight: return for landing, landing clearance to follow. On ground: cleared to taxi.\n- **Steady red** — In flight: give way and continue circling. On ground: stop.\n- **Red flashes** — In flight: aerodrome unsafe, do not land. On ground: taxi clear of landing area in use.\n- **White flashes** — In flight: land here and proceed to apron, clearances to follow. On ground: return to starting point on aerodrome.\n\nA red pyrotechnic signal means do not land for the time being despite previous instructions. Acknowledge by day in flight by rocking wings, except on base and final; on the ground, move ailerons or rudder. At night, flash landing lights twice, or navigation lights if landing lights are not fitted. First choose the correct column: steady green has different meanings on the ground and in flight.",
-      "difficulty": "beginner",
+      "title": "Poursuivre le vol sans radio",
+      "title_en": "Continuing the flight without radio",
+      "content": "Quand aucune tentative n’aboutit, le contrôleur ne peut plus rien demander au pilote. Il protège l’avion en supposant qu’il suit la procédure. La respecter, c’est rester prévisible.\n\n### La conduite d’un vol VFR\n\n- Afficher **7600**.\n- **Rester en VMC** jusqu’au sol.\n- Se poser sur **l’aérodrome approprié le plus proche**, même si ce n’est pas la destination.\n- **Signaler son arrivée** à l’organisme compétent par la voie la plus rapide, en général le téléphone. Sans cette nouvelle, il continue à protéger l’avion et peut lancer des recherches.\n\nLa règle est écrite pour le vol contrôlé, tenu à une écoute permanente. Hors espace contrôlé, la même conduite reste la plus sûre.\n\n### Approprié d’abord, proche ensuite\n\nUn aérodrome est **approprié** selon ses pistes, ses installations et la complexité de sa circulation. On écarte ceux qui ne conviennent pas, puis on prend le plus proche des autres.\n\nExemple : l’avion demande 550 m de piste. A est à 5 NM, mais il est fermé. B est à 11 NM, avec 700 m. La destination, C, est à 30 NM, avec 1 100 m. Le pilote va en B.\n\n### Les codes\n\n| Code | Emploi |\n| --- | --- |\n| **7600** | panne de radio, en VFR comme en IFR |\n| **7601** | vol **IFR** en panne de radio, qui rencontre les VMC et décide de continuer à vue |\n| **7700** | urgence ou détresse |\n| **7500** | intervention illicite (détournement) |\n| **7000** | vol VFR sans code assigné, quand tout va bien |\n\nUn vol VFR reste à 7600. Ce code signale une panne ; il **n’ouvre aucun espace**.\n\n### Les espaces où la radio est obligatoire\n\n- **Classe D** (CTR ou TMA) : il faut le contact radio et une clairance avant d’entrer.\n- **RMZ** : un vol VFR appelle avant d’entrer, puis garde l’écoute, même si la zone est en classe E ou G.\n\nSans radio, on reste donc dehors, sauf disposition particulière publiée. Une clairance reçue avant la panne vaut pour l’espace qu’elle cite, pas pour le suivant.\n\n### Dans le circuit d’un aérodrome contrôlé\n\nLe pilote déjà intégré poursuit son circuit et **surveille la tour**, qui peut lui parler par signaux lumineux.\n\n| Signal | Reçu en vol | Reçu au sol |\n| --- | --- | --- |\n| Vert continu | autorisé à atterrir | autorisé à décoller |\n| Éclats verts | revenez pour atterrir ; l’autorisation viendra ensuite | autorisé à rouler |\n| Rouge continu | cédez le passage et restez dans le circuit | arrêtez |\n| Éclats rouges | aérodrome dangereux, n’atterrissez pas | dégagez l’aire d’atterrissage |\n| Éclats blancs | atterrissez ici et gagnez l’aire de trafic | retournez à votre point de départ |\n| Fusée rouge | n’atterrissez pas pour le moment, malgré les instructions reçues | – |\n\nDe jour, on répond en balançant les ailes, sauf en base et en finale. De nuit, on éteint et on rallume deux fois les phares. Au sol, de jour, on remue les ailerons ou la gouverne de direction. L’autorisation de s’intégrer n’est pas une autorisation d’atterrir.\n\n**À retenir**\n\n- 7600, VMC, aérodrome approprié le plus proche, arrivée signalée.\n- 7601 ne concerne que l’IFR.\n- Sans radio, on n’entre ni en classe D ni dans une RMZ.\n- Dans un circuit contrôlé : regarder la tour et attendre son signal.\n\n![Les cinq signaux lumineux de la tour vers un avion en vol, avec le sens de chacun.](/illustrations/ppl-com-002-c1.svg)\n\n![Les cinq signaux lumineux de la tour vers un avion au sol, avec le sens de chacun.](/illustrations/ppl-com-002-c2.svg)",
+      "content_en": "When no attempt succeeds, the controller can no longer ask the pilot anything. The aeroplane is protected on the assumption that it follows the procedure. Complying with it means staying predictable.\n\n### What a VFR flight does\n\n- Set **7600**.\n- **Stay in VMC** all the way to the ground.\n- Land at **the nearest suitable aerodrome**, even if it is not the destination.\n- **Report arrival** to the appropriate unit by the quickest means, usually the telephone. Without this news, it goes on protecting the aeroplane and may start a search.\n\nThe rule is written for controlled flights, which must keep a continuous listening watch. Outside controlled airspace, the same conduct remains the safest.\n\n### Suitable first, near second\n\nAn aerodrome is **suitable** depending on its runways, its facilities and the complexity of its traffic. Those that do not fit are ruled out, then the nearest of the others is chosen.\n\nExample: the aeroplane needs 550 m of runway. A is 5 NM away, but closed. B is 11 NM away, with 700 m. The destination, C, is 30 NM away, with 1,100 m. The pilot goes to B.\n\n### The codes\n\n| Code | Use |\n| --- | --- |\n| **7600** | radio failure, VFR and IFR alike |\n| **7601** | **IFR** flight with radio failure that meets VMC and decides to continue visually |\n| **7700** | urgency or distress |\n| **7500** | unlawful interference (hijacking) |\n| **7000** | VFR flight with no assigned code, when all is well |\n\nA VFR flight stays on 7600. This code signals a failure; it **opens no airspace**.\n\n### Airspace where radio is mandatory\n\n- **Class D** (CTR or TMA): radio contact and a clearance are required before entering.\n- **RMZ**: a VFR flight calls before entering, then keeps a listening watch, even if the zone is Class E or G.\n\nWithout radio, the aeroplane therefore stays outside, unless a special provision is published. A clearance received before the failure is valid for the airspace it mentions, not for the next one.\n\n### In the circuit of a controlled aerodrome\n\nA pilot already in the circuit continues it and **watches the tower**, which may communicate by light signals.\n\n| Signal | Received in flight | Received on the ground |\n| --- | --- | --- |\n| Steady green | cleared to land | cleared for take-off |\n| Green flashes | return for landing; the clearance will follow | cleared to taxi |\n| Steady red | give way and stay in the circuit | stop |\n| Red flashes | aerodrome unsafe, do not land | clear the landing area |\n| White flashes | land here and proceed to the apron | return to your starting point |\n| Red flare | do not land for the time being, whatever the instructions received | – |\n\nBy day, the reply is a rocking of the wings, except on base and final. By night, the landing lights are switched off and on twice. On the ground, by day, the ailerons or the rudder are moved. A clearance to join is not a clearance to land.\n\n**Key points**\n\n- 7600, VMC, nearest suitable aerodrome, arrival reported.\n- 7601 concerns IFR only.\n- Without radio, no entry into Class D or an RMZ.\n- In a controlled circuit: watch the tower and wait for its signal.\n\n![The five light signals from the tower to an aeroplane in flight, with the meaning of each.](/illustrations/en/ppl-com-002-c1.svg)\n\n![The five light signals from the tower to an aeroplane on the ground, with the meaning of each.](/illustrations/en/ppl-com-002-c2.svg)",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Appliquer la procédure VFR et lire les signaux"
+      "syllabus_items": [
+        "COM.12"
+      ],
+      "learning_objective": "Poursuivre le vol sans radio",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "title": "Distinguer urgence et détresse, composer le message",
-      "title_en": "Distinguish urgency and distress, compose the message",
-      "content": "Une **détresse**, signal MAYDAY, associe danger grave et imminent et besoin d'assistance immédiate. Une **urgence**, signal PAN PAN, concerne la sécurité sans nécessiter cette assistance immédiate. Le nom de la panne ne décide pas seul : apprécier ses effets et leur évolution. Un problème initialement gérable peut devenir une détresse ; ne pas attendre que le premier diagnostic soit confirmé pour demander l'aide nécessaire.\n\nSur la fréquence air-sol en cours d'utilisation, annoncer le signal, de préférence trois fois, puis autant d'éléments utiles que les circonstances permettent : organisme appelé, identification, nature du problème, intentions, position, niveau et cap, autres renseignements utiles. Le 121.5 MHz peut servir si nécessaire ou souhaitable ; quitter automatiquement une fréquence où l'aide est déjà disponible peut perdre du temps. Donner les informations sans retarder le pilotage pour compléter un formulaire parfait.\n\n**Message fictif de détresse, contenu écrit :** « MAYDAY MAYDAY MAYDAY, Valmont Tour, F-GABC, panne moteur, atterrissage forcé dans un champ, cinq nautiques au sud de Valmont, 1 800 pieds QNH 1018, cap 360, deux personnes à bord ». Nature, intentions et position expliquent à l'ATS l'assistance nécessaire. Cette structure reste utilisable en anglais : “engine failure, forced landing in a field, five miles south of Valmont…”.\n\n**Contre-exemple :** passager malade, avion et trajectoire maîtrisés, assistance à l'arrivée souhaitée sans besoin d'assistance immédiate : PAN PAN correspond aux hypothèses. Si l'état se dégrade et exige une assistance immédiate, réévaluer le signal. Ne pas déduire PAN PAN du seul mot « passager ».\n\n**À restituer sans le cours :** à partir d'une fiche position/niveau/cap, problème et intention, composer un message ; justifier sa catégorie ; expliquer ce qui serait omis faute de temps. Après une arrivée en panne radio, inclure le compte rendu d'arrivée dans les actions à terminer.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "**Distress**, signalled by MAYDAY, involves serious and imminent danger requiring immediate assistance. **Urgency**, signalled by PAN PAN, concerns safety without requiring immediate assistance. The fault name alone does not decide the category: assess consequences and development. A manageable problem may become distress; do not wait for diagnostic certainty before requesting necessary help.\n\nOn the air-ground frequency in use, announce the signal, preferably three times, then as many relevant elements as circumstances permit: addressed unit, identification, nature of the problem, intentions, position, level and heading, and other useful information. Use 121.5 MHz if necessary or desirable; automatically leaving a frequency where help is available may waste time. Do not delay aircraft control to complete a perfect form.\n\n**Fictional distress message, written content:** “MAYDAY MAYDAY MAYDAY, Valmont Tower, F-GABC, engine failure, forced landing in a field, five miles south of Valmont, 1,800 feet QNH 1018, heading 360, two persons on board”. Nature, intentions and position help ATS understand the assistance required. This structure also applies when using French phraseology.\n\n**Counterexample:** an ill passenger, aircraft and flight path under control, assistance wanted on arrival but no immediate assistance required: PAN PAN fits these assumptions. If the condition deteriorates and requires immediate assistance, reassess the signal. Do not infer PAN PAN merely from the word “passenger”.\n\n**Recall without the lesson:** use a position/level/heading, problem and intention brief to compose a message; justify its category; explain what would be omitted if time were short. After landing following radio failure, include the arrival report among the actions still to complete.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
-      "difficulty": "beginner",
+      "title": "Détresse et urgence : un message qui fait agir",
+      "title_en": "Distress and urgency: a message that gets action",
+      "content": "Le premier mot du message décide de la réaction des autres : se taire, dégager la fréquence, envoyer des secours.\n\n### Deux états, deux signaux\n\n| | Détresse | Urgence |\n| --- | --- | --- |\n| Situation | danger grave et imminent | sécurité en jeu |\n| Aide immédiate | nécessaire | pas nécessaire |\n| Signal, de préférence trois fois | **MAYDAY** | **PAN PAN** |\n\nL’urgence ne concerne pas que l’avion qui parle. Elle couvre aussi un autre véhicule, comme un voilier à la dérive, et toute personne **à bord ou en vue**. **PAN PAN MEDICAL** annonce un transport sanitaire protégé par les conventions de Genève, et non un malade ou un blessé.\n\n- **Détresse** : feu à bord, arrêt du moteur, pilote égaré presque à court de carburant.\n- **Urgence** : moteur irrégulier qui tient encore l’altitude, passager malade.\n\nDans tous les cas, on **pilote** d’abord ; on parle ensuite.\n\n### Le contenu\n\nLe message part sur la **fréquence en cours**, lentement, chaque mot détaché :\n\n- le signal ;\n- l’organisme appelé, si le temps le permet ;\n- l’indicatif ;\n- la nature du problème ;\n- les intentions ;\n- la **position**, le niveau et le cap ;\n- enfin, tout renseignement utile : autonomie, nombre de personnes à bord, couleur de l’avion.\n\nSi les secondes manquent, on sacrifie le nom de l’organisme et on garde la position : c’est elle qui conduit les secours. L’aérodrome de départ ne les aide pas.\n\nExemple : « PAN PAN, PAN PAN, PAN PAN, Belval Approche, F-GTLM, pression d’huile en baisse, je me déroute vers Belval, 6 NM à l’est, 2 100 pieds, cap 280. » En France, l’organisme répond « Pan Pan Roger », ou « Mayday Roger » à une détresse.\n\nEn détresse : « MAYDAY, MAYDAY, MAYDAY, Belval Approche, F-GTLM, panne moteur, atterrissage en campagne, 3 NM au sud de Belval, 1 500 pieds, cap 180, deux personnes à bord. »\n\n### Les deux messages de carburant\n\n- « **MINIMUM FUEL** » : l’avion ne peut plus se poser que sur un aérodrome précis, et un retard entamerait la réserve finale. Ce n’est **pas une urgence** ; le contrôleur annonce le retard prévu.\n- « **MAYDAY, MAYDAY, MAYDAY, CARBURANT** » (fuel) : l’avion se posera avec moins que la réserve finale. C’est une **détresse**.\n\n### La fréquence et le code\n\n- Sans réponse sur la fréquence en cours, on appelle sur **121,500 MHz**.\n- Au transpondeur, **7700**, sauf si le contrôle a assigné un code particulier. Même alors, le pilote peut choisir 7700 s’il a une raison précise.\n- Le 7600 n’est pas un code assigné par le contrôle : si la panne de radio se double d’une détresse, on passe à 7700.\n\n### Quand la radio marche mal\n\n- **Récepteur muet, émetteur bon** : on émet quand même, deux fois. L’organisme ou un autre avion peut entendre le message.\n- **Plus de radio du tout** : des **fusées rouges** tirées l’une après l’autre, ou une fusée rouge à parachute, signalent une **détresse**. Le signal **SOS** en morse, par exemple avec une lampe, a le même sens.\n- **Allumer et éteindre plusieurs fois** les phares d’atterrissage ou les feux de navigation signale des **difficultés qui obligent à atterrir**, sans besoin de secours immédiat.\n\nNe pas confondre avec la réponse à un signal lumineux : les phares n’y servent que la nuit, deux fois. De jour, on balance les ailes.\n\n### Les autres pilotes\n\n- Ils **se taisent** dès qu’ils entendent un MAYDAY et **gardent l’écoute** jusqu’à ce qu’un secours soit assuré.\n- L’avion en détresse, ou l’organisme qui gère la détresse, peut l’imposer : « Arrêtez toutes transmissions, MAYDAY ».\n- Si personne ne répond au MAYDAY, un autre avion en accuse réception et le **relaie**. Il précise qu’il n’est pas lui-même en détresse.\n- Un PAN PAN passe avant tout le reste, sauf la détresse : on ne le brouille pas.\n\n### La fin de la détresse\n\nSi le danger disparaît, le pilote **transmet un message de fin de détresse**. Changer de code sans rien dire laisserait partir les secours. L’organisme lève ensuite le silence par « Trafic de détresse terminé », une formule qui lui est réservée.\n\n**À retenir**\n\n- MAYDAY : aide immédiate. PAN PAN : sécurité en jeu, à bord ou en vue, sans aide immédiate.\n- La position est le cœur du message.\n- MINIMUM FUEL prévient ; MAYDAY CARBURANT appelle à l’aide.\n- Un récepteur muet n’empêche pas d’appeler.\n- Une détresse finie s’annonce par radio.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The first word of the message decides how others react: falling silent, clearing the frequency, sending rescuers.\n\n### Two conditions, two signals\n\n| | Distress | Urgency |\n| --- | --- | --- |\n| Situation | grave and imminent danger | safety at stake |\n| Immediate assistance | required | not required |\n| Signal, preferably three times | **MAYDAY** | **PAN PAN** |\n\nUrgency is not only about the aircraft that is speaking. It also covers another vehicle, such as a drifting sailing boat, and any person **on board or within sight**. **PAN PAN MEDICAL** announces a medical transport protected by the Geneva Conventions, not a sick or injured person.\n\n- **Distress**: fire on board, engine stopped, lost pilot almost out of fuel.\n- **Urgency**: rough-running engine that still holds altitude, sick passenger.\n\nIn every case, **fly** the aeroplane first; speak afterwards.\n\n### The content\n\nThe message goes out on the **frequency in use**, slowly, each word distinct:\n\n- the signal;\n- the unit called, if time permits;\n- the call sign;\n- the nature of the problem;\n- the intentions;\n- the **position**, level and heading;\n- lastly, any useful information: endurance, number of persons on board, colour of the aeroplane.\n\nIf seconds are short, the name of the unit is sacrificed and the position is kept: it is what guides the rescuers. The departure aerodrome does not help them.\n\nExample: “PAN PAN, PAN PAN, PAN PAN, Belval Approach, F-GTLM, oil pressure dropping, diverting to Belval, 6 NM to the east, 2,100 feet, heading 280.” In France, the unit replies “Pan Pan Roger”, or “Mayday Roger” to a distress message.\n\nIn distress: “MAYDAY, MAYDAY, MAYDAY, Belval Approach, F-GTLM, engine failure, landing in a field, 3 NM south of Belval, 1,500 feet, heading 180, two persons on board.”\n\n### The two fuel messages\n\n- “**MINIMUM FUEL**”: the aeroplane can now land only at one specific aerodrome, and a delay would eat into the final reserve. It is **not an emergency**; the controller gives the expected delay.\n- “**MAYDAY, MAYDAY, MAYDAY, FUEL**” (carburant): the aeroplane will land with less than the final reserve. This is **distress**.\n\n### The frequency and the code\n\n- With no reply on the frequency in use, the call is made on **121.500 MHz**.\n- On the transponder, **7700**, unless control has assigned a specific code. Even then, the pilot may choose 7700 for a specific reason.\n- 7600 is not a code assigned by control: if the radio failure is compounded by distress, the pilot changes to 7700.\n\n### When the radio works badly\n\n- **Receiver dead, transmitter good**: the pilot transmits all the same, twice. The unit or another aircraft may hear the message.\n- **No radio at all**: **red flares** fired one after the other, or a red parachute flare, signal **distress**. The Morse signal **SOS**, for example with a torch, has the same meaning.\n- **Switching** the landing lights or navigation lights **on and off repeatedly** signals **difficulties that compel the aircraft to land**, without immediate assistance being required.\n\nThis must not be confused with the reply to a light signal: the lights are used for that only at night, twice. By day, the wings are rocked.\n\n### The other pilots\n\n- They **fall silent** as soon as they hear a MAYDAY and **keep listening** until assistance is assured.\n- The aircraft in distress, or the unit handling the distress, may impose it: “Stop transmitting, MAYDAY”.\n- If nobody answers the MAYDAY, another aircraft acknowledges it and **relays** it. It states that it is not itself in distress.\n- A PAN PAN takes priority over everything else except distress: it must not be jammed.\n\n### The end of the distress\n\nIf the danger disappears, the pilot **transmits a message ending the distress**. Changing the code without a word would let the rescuers set off. The unit then lifts the silence with “Distress traffic ended”, a phrase reserved for it.\n\n**Key points**\n\n- MAYDAY: immediate assistance. PAN PAN: safety at stake, on board or within sight, without immediate assistance.\n- The position is the heart of the message.\n- MINIMUM FUEL gives warning; MAYDAY FUEL calls for help.\n- A dead receiver does not prevent calling.\n- A distress that is over is announced by radio.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "learning_objective": "Distinguer urgence et détresse, composer le message"
+      "syllabus_items": [
+        "COM.13"
+      ],
+      "learning_objective": "Détresse et urgence : un message qui fait agir",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_COM_002_C01",
-      "concept_title": "Reconnaître la panne et rechercher le contact",
+      "concept_title": "Reconnaître la panne et chercher un contact",
       "level": 1,
-      "question": "Après transfert, le nouveau canal est en attente et l'ancien reste actif. Quelle action traite d'abord cet indice ?",
-      "question_en": "After transfer, the new channel is in standby and the old remains active. Which action first addresses this clue?",
+      "question": "Un pilote n’arrive pas à établir le contact sur la fréquence qu’un contrôleur vient de lui assigner. Selon les règles européennes, laquelle essaie-t-il d’abord ?",
+      "question_en": "A pilot cannot establish contact on the frequency a controller has just assigned. Under European rules, which one is tried first?",
       "options": [
-        "Sélectionner le canal assigné selon l'installation puis réessayer",
-        "Sélectionner 7600 sans modifier la radio",
-        "Conclure à une panne de réception",
-        "Augmenter la puissance d'émission si disponible"
+        "la fréquence du centre d’information de vol",
+        "la fréquence de l’aérodrome de destination",
+        "la fréquence qu’il utilisait juste avant",
+        "la fréquence d’urgence, 121,500 MHz"
       ],
-      "correct_answer": "Sélectionner le canal assigné selon l'installation puis réessayer",
-      "explanation": "L'indice désigne une sélection incorrecte, pas une panne prouvée. Un code transpondeur n'agit pas sur le canal ; amplifier un appel sur le mauvais canal ne corrige pas l'erreur.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "The evidence indicates wrong selection, not proven failure. A transponder code does not change the channel; a stronger call on the wrong channel does not correct selection.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "options_en": [
+        "the frequency of the flight information centre",
+        "the frequency of the destination aerodrome",
+        "the frequency used just before",
+        "the emergency frequency, 121.500 MHz"
+      ],
+      "correct_answer": "la fréquence qu’il utilisait juste avant",
+      "explanation": "La règle est progressive : d’abord la fréquence précédente, où l’organisme connaît le vol et peut redonner la bonne ; puis une autre fréquence adaptée à la route ; enfin tous les moyens, y compris un autre avion ou un téléphone mobile. 121,500 MHz est réservée aux vraies situations d’urgence : ce n’est pas le premier essai après un simple transfert manqué.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The rule is progressive: first the previous frequency, where the unit knows the flight and can give the right one again; then another frequency appropriate to the route; finally all available means, including another aircraft or a mobile phone. 121.500 MHz is reserved for genuine emergencies: it is not the first attempt after a mere failed transfer.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Select the assigned channel under the installation procedure and try again",
-        "Select 7600 without changing the radio",
-        "Conclude receiver failure",
-        "Increase transmitter power if available"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 a)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "concept_title": "Appliquer la procédure VFR et lire les signaux",
+      "concept_title": "Poursuivre le vol sans radio",
       "level": 1,
-      "question": "Vol VFR en VMC, panne confirmée après tentatives de contact. Quelle suite correspond à SERA ?",
-      "question_en": "VFR flight in VMC, confirmed failure after contact attempts. Which sequence matches SERA?",
+      "question": "Un vol VFR et un vol IFR perdent tous deux la radio. Le vol IFR rencontre les VMC et décide de continuer à vue. Selon les règles européennes, quels codes transpondeur affichent-ils ?",
+      "question_en": "A VFR flight and an IFR flight both lose their radio. The IFR flight meets VMC and decides to continue visually. Under European rules, which transponder codes do they set?",
       "options": [
-        "7601, rester VMC, destination prévue, signaler l'arrivée",
-        "7600, poursuivre obligatoirement jusqu'à destination",
-        "7600, atterrir au terrain le plus proche même inapproprié",
-        "7600, rester VMC, aérodrome approprié le plus proche, signaler l'arrivée"
+        "VFR : 7600 ; IFR : 7601",
+        "VFR : 7601 ; IFR : 7601",
+        "VFR : 7600 ; IFR : 7600",
+        "VFR : 7601 ; IFR : 7600"
       ],
-      "correct_answer": "7600, rester VMC, aérodrome approprié le plus proche, signaler l'arrivée",
-      "explanation": "La branche VFR exige VMC et le plus proche aérodrome approprié. 7601 relève du cas IFR décidant de continuer en VMC ; le critère de suitability ne se réduit pas à la distance.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "The VFR branch requires VMC and the nearest suitable aerodrome. 7601 concerns IFR continuing in VMC; suitability is not distance alone.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "options_en": [
+        "VFR: 7600; IFR: 7601",
+        "VFR: 7601; IFR: 7601",
+        "VFR: 7600; IFR: 7600",
+        "VFR: 7601; IFR: 7600"
+      ],
+      "correct_answer": "VFR : 7600 ; IFR : 7601",
+      "explanation": "7600 signale une panne de radio, en VFR comme en IFR. 7601 répond à un cas précis : le vol IFR qui rencontre les VMC et choisit d’y rester. Le contrôleur sait alors qu’il ira se poser au plus proche, au lieu de suivre son plan de vol. Un vol VFR n’a pas besoin de ce second code, puisqu’il doit de toute façon rester en VMC.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "7600 signals a radio failure, for VFR and IFR alike. 7601 answers one precise case: the IFR flight that meets VMC and chooses to stay in them. The controller then knows that it will land at the nearest aerodrome instead of following its flight plan. A VFR flight does not need this second code, since it has to remain in VMC anyway.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "7601, remain VMC, planned destination, report arrival",
-        "7600, necessarily continue to destination",
-        "7600, land at the closest field even if unsuitable",
-        "7600, remain VMC, nearest suitable aerodrome, report arrival"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 c) 2) et c) 6)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "concept_title": "Distinguer urgence et détresse, composer le message",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
       "level": 1,
-      "question": "Vous entendez nettement deux autres avions mais personne ne confirme vos appels. Quelle capacité est étayée par ces observations ?",
-      "question_en": "You clearly hear two aircraft but nobody confirms your calls. Which capability is supported by this evidence?",
+      "question": "Un pilote a lancé un MAYDAY pour un arrêt du moteur. Le moteur repart et le vol redevient normal. Que doit-il faire ?",
+      "question_en": "A pilot has sent a MAYDAY because the engine stopped. The engine restarts and the flight returns to normal. What must the pilot do?",
       "options": [
-        "L'émission fonctionne puisque le récepteur fonctionne",
-        "La radio entière est nécessairement hors service",
-        "Une réception fonctionne ; l'émission reste à vérifier",
-        "La liaison bidirectionnelle avec l'ATC est établie"
+        "transmettre un message de fin de détresse",
+        "remplacer le code 7700 par 7000 sans autre message",
+        "transmettre « trafic de détresse terminé »",
+        "remplacer MAYDAY par PAN PAN jusqu’à l’atterrissage"
       ],
-      "correct_answer": "Une réception fonctionne ; l'émission reste à vérifier",
-      "explanation": "Entendre prouve la réception de ces signaux, pas leur trajet inverse. L'absence de réponse reste compatible avec plusieurs causes ; rechercher d'autres indices sans conclure prématurément.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Hearing establishes reception of those signals, not the reverse path. No reply still has several possible causes; seek further evidence without premature diagnosis.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "options_en": [
+        "transmit a message ending the distress",
+        "replace code 7700 with 7000 without another message",
+        "transmit “distress traffic ended”",
+        "replace MAYDAY with PAN PAN until landing"
+      ],
+      "correct_answer": "transmettre un message de fin de détresse",
+      "explanation": "Quand la détresse prend fin, l’aéronef le dit par radio : sinon, le silence et les secours seraient maintenus pour rien. La formule « trafic de détresse terminé » lève le silence pour tous ; elle est réservée à l’organisme qui a géré la détresse. Un changement de code peut passer inaperçu et n’explique rien. PAN PAN annoncerait une urgence, alors que le vol est redevenu normal.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "When the distress ends, the aircraft says so by radio: otherwise the silence and the rescue effort would be kept up for nothing. The phrase “distress traffic ended” lifts the silence for everyone; it is reserved for the unit that handled the distress. A change of code may go unnoticed and explains nothing. PAN PAN would announce an urgency, whereas the flight is back to normal.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Transmission works because reception works",
-        "The whole radio is necessarily inoperative",
-        "Some reception works; transmission remains unverified",
-        "Two-way contact with ATC is established"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.13",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14095 b) 5)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C01",
-      "concept_title": "Reconnaître la panne et rechercher le contact",
+      "concept_title": "Reconnaître la panne et chercher un contact",
       "level": 2,
-      "question": "Le canal assigné est correct, les vérifications prévues sont faites, aucun contact. Quelle tentative vient ensuite selon SERA.14083(a) ?",
-      "question_en": "Assigned channel correct, prescribed checks complete, no contact. What attempt follows under SERA.14083(a)?",
+      "question": "En VFR dans une TMA de classe D, un pilote reçoit parfaitement le contrôleur, qui ne l’entend plus et transmet : « F-BC, si vous me recevez, transpondeur IDENT. » Que fait le pilote, et comment se poursuit le vol ?",
+      "question_en": "Under VFR in a Class D TMA, a pilot receives the controller perfectly, but the controller no longer hears the pilot and transmits: “F-BC, if you read, squawk IDENT.” What does the pilot do, and how does the flight continue?",
       "options": [
-        "Déduire que l'ATC a accepté la route annoncée",
-        "Essayer le canal précédemment utilisé",
-        "Attendre le prochain point de report sans autre essai",
-        "Passer directement à la fréquence de destination quel que soit le secteur"
+        "il appuie sur IDENT ; le contrôle continue, chaque clairance étant accusée ainsi",
+        "il affiche 7600 à la place ; le contrôle cesse, et il sort de la TMA de lui-même",
+        "il affiche 7600 à la place ; le contrôle continue, par signaux lumineux",
+        "il appuie sur IDENT ; le contrôle cesse, et il sort de la TMA de lui-même"
       ],
-      "correct_answer": "Essayer le canal précédemment utilisé",
-      "explanation": "Le précédent canal est la première tentative prévue, puis un canal approprié à la route et les autres moyens disponibles. Le silence ne vaut ni réception ni clairance.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "The previous channel is the specified first attempt, followed by a route-appropriate channel and other available means. Silence proves neither receipt nor clearance.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "options_en": [
+        "presses IDENT; control continues, each clearance being acknowledged this way",
+        "sets 7600 instead; control ceases, and the pilot leaves the TMA unaided",
+        "sets 7600 instead; control continues, by means of light signals",
+        "presses IDENT; control ceases, and the pilot leaves the TMA unaided"
+      ],
+      "correct_answer": "il appuie sur IDENT ; le contrôle continue, chaque clairance étant accusée ainsi",
+      "explanation": "L’impulsion d’identification prouve au contrôleur que le récepteur de bord fonctionne. Il continue donc à donner des clairances, et le pilote en accuse réception par IDENT ou par un changement de code. Afficher 7600 au lieu de suivre l’instruction priverait le contrôleur de cette preuve. Les signaux lumineux servent dans la circulation d’un aérodrome, pas en route dans une TMA.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The identification pulse proves to the controller that the airborne receiver works. Clearances therefore continue, and the pilot acknowledges them with IDENT or a code change. Setting 7600 instead of following the instruction would deprive the controller of that proof. Light signals are used in aerodrome traffic, not en route in a TMA.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Assume ATC accepted the transmitted route",
-        "Try the previously used channel",
-        "Wait until the next reporting point without another attempt",
-        "Go straight to destination frequency regardless of sector"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 b) 1) ; AIP ENR 1.6.2.2.1",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "concept_title": "Appliquer la procédure VFR et lire les signaux",
-      "level": 2,
-      "question": "Panne de récepteur, émetteur utilisable. Quel contenu rend une transmission en l'air exploitable ?",
-      "question_en": "Receiver failure, transmitter usable. Which content makes a blind transmission useful?",
+      "concept_title": "Poursuivre le vol sans radio",
+      "level": 3,
+      "question": "Un vol VFR contrôlé, dans une TMA de classe D, perd toute liaison radio en VMC. L’avion a besoin de 500 m de piste. Vers lequel de ces aérodromes se dirige-t-il ?\n\n| Aérodrome | Distance | Piste | Espace et services |\n| --- | --- | --- | --- |\n| Luzac | 6 NM | 380 m | classe G, sans organisme |\n| Valmont | 9 NM | 1 800 m | CTR de classe D, interdite en panne de radio |\n| Sarzac | 14 NM | 750 m | classe G, sans organisme |\n| Belval (destination) | 38 NM | 900 m | classe G, sans organisme |",
+      "question_en": "A controlled VFR flight in a Class D TMA loses all radio contact in VMC. The aeroplane needs 500 m of runway. Towards which of these aerodromes does it head?\n\n| Aerodrome | Distance | Runway | Airspace and services |\n| --- | --- | --- | --- |\n| Luzac | 6 NM | 380 m | Class G, no unit |\n| Valmont | 9 NM | 1,800 m | Class D CTR, no entry with a radio failure |\n| Sarzac | 14 NM | 750 m | Class G, no unit |\n| Belval (destination) | 38 NM | 900 m | Class G, no unit |",
       "options": [
-        "Annonce de panne récepteur, message répété, prochaine heure d'émission et intentions",
-        "Position seule répétée sans identification",
-        "Demande de clairance puis exécution faute de réponse",
-        "Message envoyé une fois puis arrêt des comptes rendus"
+        "Belval",
+        "Valmont",
+        "Sarzac",
+        "Luzac"
       ],
-      "correct_answer": "Annonce de panne récepteur, message répété, prochaine heure d'émission et intentions",
-      "explanation": "La répétition complète et la prochaine heure aident les stations qui écoutent. Les intentions informent sans créer de clairance ; annoncer seulement une position laisse le problème de liaison inconnu.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Full repetition and the next transmission time help listening stations. Intentions inform without creating clearance; position alone leaves the communication problem undisclosed.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "options_en": [
+        "Belval",
+        "Valmont",
+        "Sarzac",
+        "Luzac"
+      ],
+      "correct_answer": "Sarzac",
+      "explanation": "La règle demande l’aérodrome approprié le plus proche. Luzac est le plus près, mais sa piste est trop courte. Valmont a la plus longue piste, mais sa CTR est interdite en panne de radio : en classe D, il faut un contact radio et une clairance avant d’entrer. Belval convient, mais Sarzac convient aussi et se trouve 24 NM plus près : la destination prévue n’a pas de priorité.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The rule calls for the nearest suitable aerodrome. Luzac is the closest, but its runway is too short. Valmont has the longest runway, but its CTR may not be entered with a radio failure: Class D requires radio contact and a clearance before entry. Belval is suitable, but Sarzac is suitable too and is 24 NM closer: the planned destination has no priority.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "options_en": [
-        "Receiver-failure announcement, repeated message, next transmission time and intentions",
-        "Position alone repeated without identification",
-        "Request clearance then execute if unanswered",
-        "Send once then stop reports"
-      ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 c) 3) et GM2 SERA.14083 c)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C01",
-      "concept_title": "Reconnaître la panne et rechercher le contact",
+      "concept_title": "Reconnaître la panne et chercher un contact",
       "level": 2,
-      "question": "Vol VFR en panne, deux terrains : A à 6 NM, piste trop courte selon les données avion ; B à 11 NM, piste et conditions vérifiées appropriées. Lequel répond au critère fourni ?",
-      "question_en": "VFR radio failure: A 6 NM away has an insufficient runway under aircraft data; B 11 NM away has verified suitable runway and conditions. Which meets the stated criterion?",
+      "question": "Un pilote est certain que son récepteur est en panne, alors que son émetteur fonctionne. Il commence son compte rendu de position par « transmission en l’air par suite de panne de récepteur ». Comment le transmet-il ?",
+      "question_en": "A pilot is certain that the receiver has failed while the transmitter still works, and begins a position report with “transmitting blind due to receiver failure”. How is the report transmitted?",
       "options": [
-        "A, la distance seule commande",
-        "La destination même si elle est plus éloignée et non évaluée",
-        "A, car 7600 dispense des limites de piste",
-        "B, le plus proche approprié parmi ces deux terrains"
+        "une fois, avec une demande d’accusé de réception",
+        "deux fois en entier, avec l’heure de sa prochaine transmission",
+        "une fois, avec l’heure de sa prochaine transmission",
+        "deux fois en entier, avec une demande d’accusé de réception"
       ],
       "options_en": [
-        "A, distance alone controls",
-        "Destination even if farther and unassessed",
-        "A, because 7600 waives runway limits",
-        "B, nearest suitable among these two"
+        "once, with a request for acknowledgement",
+        "twice in full, with the time of the next transmission",
+        "once, with the time of the next transmission",
+        "twice in full, with a request for acknowledgement"
       ],
-      "correct_answer": "B, le plus proche approprié parmi ces deux terrains",
-      "explanation": "A est exclu par une contrainte explicite. B est le plus proche approprié dans ce choix limité ; ce raisonnement suppose les données fournies vérifiées et ne dispense pas des procédures locales.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "An explicit constraint excludes A. B is nearest suitable within this pair; the reasoning relies on verified inputs and does not waive local procedures.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "deux fois en entier, avec l’heure de sa prochaine transmission",
+      "explanation": "Personne ne peut lui demander de répéter : il transmet donc son message, puis sa répétition complète. Il annonce aussi l’heure de sa prochaine transmission, pour que l’organisme sache quand l’écouter, et ses intentions s’il reçoit un service. Demander un accusé de réception n’a pas de sens quand on ne peut pas l’entendre.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "Nobody can ask the pilot to repeat, so the message is sent and then repeated in full. The time of the next transmission is also given, so that the unit knows when to listen, as well as the pilot’s intentions if a service is being provided. Requesting an acknowledgement makes no sense when it cannot be heard.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14085 b)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C01",
-      "concept_title": "Reconnaître la panne et rechercher le contact",
-      "level": 2,
-      "question": "Vous êtes en vol dans le circuit d'un aérodrome contrôlé, radio en panne. Des éclats verts vous sont adressés. Quelle distinction est essentielle ?",
-      "question_en": "Airborne in a controlled aerodrome circuit with radio failure, you receive green flashes. Which distinction matters?",
+      "concept_title": "Reconnaître la panne et chercher un contact",
+      "level": 3,
+      "question": "Transféré à la tour, un pilote quitte 124,355 et affiche 118,305. Deux appels restent sans réponse. Il fait alors les essais du tableau. Quelle est la cause la plus probable ?\n\n| Essai | Résultat |\n| --- | --- |\n| Voyant d’émission | allumé pendant l’appel, puis éteint |\n| Silencieux (squelch) ouvert | souffle normal |\n| Appel sur 124,355 | réponse immédiate |\n| Nouvel appel sur 118,305 | pas de réponse, pas de trafic entendu |",
+      "question_en": "Transferred to the tower, a pilot leaves 124.355 and selects 118.305. Two calls go unanswered. The pilot then makes the checks in the table. What is the most likely cause?\n\n| Check | Result |\n| --- | --- |\n| Transmit light | on during the call, then off |\n| Squelch open | normal hiss |\n| Call on 124.355 | immediate reply |\n| New call on 118.305 | no reply, no traffic heard |",
       "options": [
-        "Roulage autorisé dès maintenant",
-        "Maintien obligatoire dans le circuit pour céder le passage",
-        "Revenir pour atterrir ; autorisation d'atterrissage encore à recevoir",
-        "Atterrissage déjà autorisé comme avec vert continu"
+        "un alternat coincé, ou un silencieux trop fermé",
+        "une fréquence fausse, ou une station hors de portée",
+        "un récepteur en panne, ou un volume au minimum",
+        "un émetteur en panne, ou un microphone débranché"
       ],
       "options_en": [
-        "Taxi cleared now",
-        "Give way and keep circling",
-        "Return for landing; landing clearance still to follow",
-        "Landing already cleared as with steady green"
+        "a stuck push-to-talk button, or the squelch set too high",
+        "a wrong frequency, or a station out of range",
+        "a failed receiver, or the volume at minimum",
+        "a failed transmitter, or an unplugged microphone"
       ],
-      "correct_answer": "Revenir pour atterrir ; autorisation d'atterrissage encore à recevoir",
-      "explanation": "En vol, éclats verts et vert continu diffèrent. La première instruction appelle le retour ; le vert continu autorise l'atterrissage. Le roulage appartient à la colonne au sol ; céder le passage correspond au rouge continu.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Airborne green flashes differ from steady green: return versus cleared to land. Taxiing is the ground-column meaning; give way and circle belongs to steady red.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "une fréquence fausse, ou une station hors de portée",
+      "explanation": "La réponse obtenue sur 124,355 prouve à elle seule que l’émetteur et le récepteur fonctionnent. Le voyant qui s’éteint écarte l’alternat coincé, et le souffle écarte un son coupé. Le défaut suit donc la fréquence 118,305 et non le poste : un chiffre faux, ou une station masquée ou trop lointaine. Le pilote revient sur 124,355 et se fait confirmer la fréquence de la tour.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The reply obtained on 124.355 is enough to prove that the transmitter and the receiver work. The light going out rules out a stuck button, and the hiss rules out a muted output. The fault therefore goes with frequency 118.305 and not with the set: a wrong digit, or a station that is masked or too far away. The pilot returns to 124.355 and asks for the tower frequency to be confirmed.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 a) ; AIP GEN 3.4.3.2.1 (portée VHF)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C01",
-      "concept_title": "Reconnaître la panne et rechercher le contact",
-      "level": 2,
-      "question": "Au sol, un feu rouge continu est dirigé vers votre avion. Quelle action correspond au tableau ?",
-      "question_en": "On the ground, a steady red light is directed at your aircraft. Which action matches the table?",
+      "concept_title": "Reconnaître la panne et chercher un contact",
+      "level": 1,
+      "question": "Dans laquelle de ces situations les règles européennes permettent-elles d’utiliser la fréquence 121,500 MHz ?",
+      "question_en": "In which of these situations do European rules allow the frequency 121.500 MHz to be used?",
       "options": [
-        "Circuler avec prudence",
-        "Arrêter",
-        "Dégager l'aire d'atterrissage en service",
-        "Revenir au point de départ"
+        "une défaillance de bord empêche d’utiliser les fréquences ordinaires",
+        "une radio réparée est à essayer avant un départ en navigation",
+        "la fréquence de l’approche est trop chargée pour un premier appel",
+        "un aérodrome sans organisme n’a pas de fréquence assignée"
       ],
       "options_en": [
-        "Taxi with caution",
-        "Stop",
-        "Vacate the landing area in use",
-        "Return to starting point"
+        "an equipment failure on board prevents use of the ordinary frequencies",
+        "a repaired radio has to be tested before a cross-country flight",
+        "the approach frequency is too busy for a first call to get through",
+        "an aerodrome with no unit has no assigned frequency"
       ],
-      "correct_answer": "Arrêter",
-      "explanation": "Choisir la colonne au sol : rouge continu signifie arrêter. Dégager correspond aux éclats rouges ; revenir au départ aux éclats blancs. La couleur seule sans cadence ne suffit pas.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Use the ground column: steady red means stop. Red flashes mean vacate; white flashes mean return to starting point. Colour without cadence is insufficient.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "une défaillance de bord empêche d’utiliser les fréquences ordinaires",
+      "explanation": "121,500 MHz est réservée aux vraies situations d’urgence ; assurer la liaison quand une défaillance de bord interdit les canaux ordinaires en fait partie. Une fréquence chargée n’est pas une urgence : on attend un silence pour appeler. Un essai radio se fait sur une fréquence ordinaire. En France, sans organisme ni fréquence assignée, on s’annonce sur 123,500 MHz.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "121.500 MHz is reserved for genuine emergencies; keeping contact when an airborne failure rules out the ordinary channels is one of them. A busy frequency is not an emergency: the pilot waits for a pause to call. A radio check is made on an ordinary frequency. In France, with no unit and no assigned frequency, position calls are made on 123.500 MHz.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14095 d) 4)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "concept_title": "Appliquer la procédure VFR et lire les signaux",
+      "concept_title": "Poursuivre le vol sans radio",
       "level": 2,
-      "question": "Vous attendiez une autorisation d'entrée en espace contrôlé avant la panne. Quel effet a le passage à 7600 sur cette autorisation ?",
-      "question_en": "You awaited clearance to enter controlled airspace before failure. What does selecting 7600 do to that clearance?",
+      "question": "Hors espace contrôlé, un vol VFR perd toute liaison radio à 8 NM d’une RMZ de classe G. Rien de particulier n’est publié pour les avions sans radio. Que fait le pilote ?",
+      "question_en": "Outside controlled airspace, a VFR flight loses all radio contact 8 NM from a Class G RMZ. Nothing special is published for aircraft without radio. What does the pilot do?",
       "options": [
-        "Il signale la panne sans accorder l'entrée",
-        "Il remplace la clairance si le plan de vol est déposé",
-        "Il autorise l'entrée après une transmission en l'air",
-        "Il autorise l'entrée si les conditions restent VMC"
+        "il affiche 7600 et traverse la RMZ, ce code valant appel",
+        "il garde 7000 et contourne la RMZ, faute d’appel possible",
+        "il affiche 7600 et contourne la RMZ, faute d’appel possible",
+        "il garde 7000 et traverse la RMZ, la classe G étant libre"
       ],
       "options_en": [
-        "It signals failure without granting entry",
-        "It replaces clearance if a flight plan was filed",
-        "It permits entry after blind transmission",
-        "It permits entry if VMC continues"
+        "sets 7600 and crosses the RMZ, this code counting as a call",
+        "keeps 7000 and goes round the RMZ, as no call is possible",
+        "sets 7600 and goes round the RMZ, as no call is possible",
+        "keeps 7000 and crosses the RMZ, Class G being open to all"
       ],
-      "correct_answer": "Il signale la panne sans accorder l'entrée",
-      "explanation": "Un code informe sur l'état des communications. Il ne contient ni route autorisée ni instruction d'entrée ; plan de vol, VMC et annonce d'intention ne valent pas clairance.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "A code reports communication status. It contains no route or entry clearance; a flight plan, VMC and transmitted intention are not clearance.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "il affiche 7600 et contourne la RMZ, faute d’appel possible",
+      "explanation": "Dans une RMZ, un vol VFR doit appeler avant d’entrer, puis garder une écoute permanente. Sans radio, il ne peut faire ni l’un ni l’autre : il contourne, même si la zone est en classe G. Le code 7600 signale la panne à ceux qui voient l’avion sur leur écran ; il ne remplace pas l’appel. Garder 7000 cacherait cette panne.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "In an RMZ, a VFR flight must call before entering, then keep a continuous listening watch. Without radio, neither is possible: the pilot goes round, even if the zone is Class G. Code 7600 signals the failure to those who see the aircraft on their screens; it does not replace the call. Keeping 7000 would hide the failure.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.6005 a) ; SERA.13005 a) 2)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "concept_title": "Appliquer la procédure VFR et lire les signaux",
+      "concept_title": "Poursuivre le vol sans radio",
       "level": 2,
-      "question": "Un vol IFR en panne radio rencontre des VMC et le commandant décide d'y poursuivre. Quel code correspond à cette branche particulière de SERA ?",
-      "question_en": "An IFR flight with radio failure encounters VMC and the pilot decides to continue in VMC. Which code belongs to this specific SERA branch?",
+      "question": "Autorisé à s’intégrer dans le circuit d’un aérodrome contrôlé, un pilote VFR perd toute liaison radio en vent arrière. Que fait-il ?",
+      "question_en": "Cleared to join the circuit of a controlled aerodrome, a VFR pilot loses all radio contact on the downwind leg. What does the pilot do?",
       "options": [
-        "7600 pour tout cas sans distinction",
-        "7000 dès que les VMC sont atteintes",
-        "7700 uniquement parce que le vol est IFR",
-        "7601"
+        "il quitte la CTR au plus court et attend le retour de la radio",
+        "il quitte la CTR au plus court et se pose sur un autre aérodrome",
+        "il poursuit le circuit et se pose, l’intégration valant autorisation",
+        "il poursuit le circuit et surveille les signaux lumineux de la tour"
       ],
       "options_en": [
-        "7600 in every case without distinction",
-        "7000 as soon as VMC is reached",
-        "7700 solely because the flight is IFR",
-        "7601"
+        "leaves the CTR by the shortest way and waits for the radio to return",
+        "leaves the CTR by the shortest way and lands at another aerodrome",
+        "continues the circuit and lands, the joining clearance being enough",
+        "continues the circuit and watches for light signals from the tower"
       ],
-      "correct_answer": "7601",
-      "explanation": "7601 signale cette décision d'un vol IFR ; il ne remplace pas 7600 dans tous les cas VFR. La branche comprend aussi atterrissage au plus proche approprié et signalement rapide de l'arrivée.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "7601 signals this IFR-flight decision; it does not replace 7600 for all VFR cases. The branch also requires landing at the nearest suitable aerodrome and prompt arrival reporting.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "il poursuit le circuit et surveille les signaux lumineux de la tour",
+      "explanation": "Dans la circulation d’un aérodrome contrôlé, la tour peut parler par signaux lumineux : le pilote reste dans le circuit et la regarde. S’intégrer n’est pas atterrir : un feu vert continu donnera l’autorisation de se poser. Quitter la CTR ferait couper d’autres trajectoires sans prévenir, alors qu’un aérodrome approprié se trouve juste à côté.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "In the traffic of a controlled aerodrome, the tower can communicate by light signals: the pilot stays in the circuit and watches it. Joining is not landing: a steady green light will give the clearance to land. Leaving the CTR would cut across other flight paths without warning, although a suitable aerodrome is right alongside.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 c) 1) ; SERA, appendice 1, 3.1.1",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C02",
-      "concept_title": "Appliquer la procédure VFR et lire les signaux",
-      "level": 2,
-      "question": "Après atterrissage en panne radio, pourquoi signaler rapidement l'arrivée à l'ATS compétent ?",
-      "question_en": "After landing with radio failure, why promptly report arrival to the appropriate ATS unit?",
+      "concept_title": "Poursuivre le vol sans radio",
+      "level": 1,
+      "question": "Un vol VFR contrôlé a perdu la radio. Il est sorti de la TMA et s’est posé sur un aérodrome sans organisme. Que doit encore faire le pilote envers les services de la circulation aérienne ?",
+      "question_en": "A controlled VFR flight has lost its radio. It has left the TMA and landed at an aerodrome with no unit. What must the pilot still do with regard to air traffic services?",
       "options": [
-        "Pour remplacer le compte rendu par le seul arrêt du transpondeur",
-        "Pour prouver que la radio fonctionne de nouveau",
-        "Pour lui permettre d'actualiser la situation connue du vol",
-        "Pour obtenir rétroactivement une clairance de route"
+        "leur prouver que la radio est réparée avant de repartir",
+        "leur signaler son arrivée par le moyen le plus rapide",
+        "attendre leur appel, le code 7600 les ayant prévenus",
+        "leur envoyer un compte rendu écrit sous 72 heures"
       ],
       "options_en": [
-        "To replace the report by merely switching off the transponder",
-        "To prove the radio works again",
-        "To let ATS update the known flight situation",
-        "To obtain retrospective route clearance"
+        "prove to them that the radio is repaired before leaving again",
+        "report the arrival to them by the quickest means",
+        "wait for their call, code 7600 having warned them",
+        "send them a written report within 72 hours"
       ],
-      "correct_answer": "Pour lui permettre d'actualiser la situation connue du vol",
-      "explanation": "L'atterrissage peut rester inconnu à l'organisme qui suit le vol. Le compte rendu ferme cette incertitude ; il n'atteste pas une réparation et ne régularise pas rétroactivement une clairance.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "The landing may be unknown to the unit following the flight. Reporting resolves that uncertainty; it neither proves repair nor retrospectively supplies clearance.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "leur signaler son arrivée par le moyen le plus rapide",
+      "explanation": "L’organisme qui contrôlait le vol le protège encore et ignore où il se trouve : le pilote lui signale son arrivée par la voie la plus rapide, en général le téléphone. Le code 7600 a signalé la panne, pas l’atterrissage. Un écrit sous 72 heures peut être exigé pour certains événements, mais il arriverait trop tard pour éviter des recherches. La réparation ne concerne que le vol suivant.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The unit that was controlling the flight is still protecting it and does not know where it is: the pilot reports the arrival by the quickest means, usually the telephone. Code 7600 signalled the failure, not the landing. A written report within 72 hours may be required for some occurrences, but it would come too late to avoid a search. The repair only concerns the next flight.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.12",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14083 c) 3)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "concept_title": "Distinguer urgence et détresse, composer le message",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
       "level": 2,
-      "question": "Moteur arrêté, atterrissage forcé imminent, assistance immédiate nécessaire. Quel signal correspond à ces données ?",
-      "question_en": "Engine stopped, forced landing imminent, immediate assistance required. Which signal fits?",
+      "question": "Moteur arrêté à basse hauteur, un pilote en contact avec Valmont Information n’a le temps que d’une phrase. Laquelle choisit-il ?",
+      "question_en": "With the engine stopped at low height, a pilot in contact with Valmont Information has time for only one sentence. Which one should it be?",
       "options": [
-        "TRANSMITTING BLIND même avec liaison normale",
-        "MAYDAY",
-        "PAN PAN tant que l'avion reste contrôlable",
-        "ROGER suivi de la position"
+        "« MAYDAY, MAYDAY, MAYDAY, Valmont Information, F-GABC parti de Luzac, panne moteur, j’atterris. »",
+        "« PAN PAN, PAN PAN, PAN PAN, F-GABC, panne moteur, j’atterris dans un pré 4 NM au nord de Sarzac. »",
+        "« PAN PAN, PAN PAN, PAN PAN, Valmont Information, F-GABC parti de Luzac, panne moteur, j’atterris. »",
+        "« MAYDAY, MAYDAY, MAYDAY, F-GABC, panne moteur, j’atterris dans un pré 4 NM au nord de Sarzac. »"
       ],
       "options_en": [
-        "TRANSMITTING BLIND even with normal contact",
-        "MAYDAY",
-        "PAN PAN while the aircraft remains controllable",
-        "ROGER followed by position"
+        "“MAYDAY, MAYDAY, MAYDAY, Valmont Information, F-GABC from Luzac, engine failure, landing.”",
+        "“PAN PAN, PAN PAN, PAN PAN, F-GABC, engine failure, landing in a meadow 4 NM north of Sarzac.”",
+        "“PAN PAN, PAN PAN, PAN PAN, Valmont Information, F-GABC from Luzac, engine failure, landing.”",
+        "“MAYDAY, MAYDAY, MAYDAY, F-GABC, engine failure, landing in a meadow 4 NM north of Sarzac.”"
       ],
-      "correct_answer": "MAYDAY",
-      "explanation": "Le besoin d'assistance immédiate face au danger justifie MAYDAY. La contrôlabilité seule ne retire pas la détresse ; transmission en l'air décrit un état de liaison, pas la gravité.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Immediate assistance required in danger supports MAYDAY. Controllability alone does not remove distress; blind transmission describes communication status, not severity.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "« MAYDAY, MAYDAY, MAYDAY, F-GABC, panne moteur, j’atterris dans un pré 4 NM au nord de Sarzac. »",
+      "explanation": "L’atterrissage forcé est un danger grave et imminent qui demande une aide immédiate : c’est MAYDAY. Le nom de l’organisme n’est donné que si le temps le permet ; la position est indispensable, car elle conduit les secours. « Parti de Luzac » ne dit pas où se trouve l’avion. PAN PAN annonce une urgence qui n’exige pas d’aide immédiate.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "A forced landing is a grave and imminent danger that requires immediate assistance: it is a MAYDAY. The name of the unit is given only if time permits; the position is essential, because it guides the rescuers. “From Luzac” does not tell where the aeroplane is. PAN PAN announces an urgency that does not require immediate assistance.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.13",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14095 a) 1) et b) 1) ii)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "concept_title": "Distinguer urgence et détresse, composer le message",
-      "level": 2,
-      "question": "Passager malade, sécurité concernée, aucun besoin d'assistance immédiate selon l'évaluation ; aide médicale demandée à l'arrivée. Quel signal convient à ces hypothèses ?",
-      "question_en": "Ill passenger, safety affected, assessed as not requiring immediate assistance; medical help requested on arrival. Which signal fits these assumptions?",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
+      "level": 3,
+      "question": "En VFR, un avion a perdu son récepteur ; son émetteur fonctionne et le pilote a affiché 7600. Le moteur s’arrête alors et l’atterrissage forcé est inévitable. Que fait le pilote pour alerter les secours ?",
+      "question_en": "Under VFR, an aeroplane has lost its receiver; its transmitter works and the pilot has set 7600. The engine then stops and a forced landing is unavoidable. What does the pilot do to alert the rescue services?",
       "options": [
-        "PAN PAN",
-        "MAYDAY dans toute situation médicale",
-        "STANDBY en attendant l'atterrissage",
-        "7600 pour transmettre l'urgence médicale"
+        "il transmet son MAYDAY en l’air et garde 7600",
+        "il n’émet pas, faute de liaison, et affiche 7700",
+        "il n’émet pas, faute de liaison, et garde 7600",
+        "il transmet son MAYDAY en l’air et affiche 7700"
       ],
       "options_en": [
-        "PAN PAN",
-        "MAYDAY for every medical problem",
-        "STANDBY until landing",
-        "7600 to convey medical urgency"
+        "transmits the MAYDAY blind and keeps 7600",
+        "does not transmit, for lack of a link, and sets 7700",
+        "does not transmit, for lack of a link, and keeps 7600",
+        "transmits the MAYDAY blind and sets 7700"
       ],
-      "correct_answer": "PAN PAN",
-      "explanation": "PAN PAN correspond à l'urgence définie par l'énoncé. Si l'état exige ensuite une assistance immédiate, réévaluer en détresse ; le diagnostic médical seul ne fixe pas la catégorie pour toute l'évolution.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "PAN PAN matches the stated urgency. Reassess as distress if immediate assistance becomes necessary; a medical label does not fix the category throughout its development.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "il transmet son MAYDAY en l’air et affiche 7700",
+      "explanation": "Un récepteur muet n’empêche pas d’être entendu : le message, dit deux fois sur la fréquence en cours, peut atteindre l’organisme ou un autre avion, qui le relaiera. Un avion en détresse utilise tous ses moyens, dont le transpondeur : 7700 signale une détresse, alors que 7600 n’annonce qu’une panne de radio. Le pilote est libre d’en changer, puisque le contrôle ne lui a pas assigné ce code.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "A dead receiver does not prevent being heard: the message, sent twice on the frequency in use, may reach the unit or another aircraft, which will relay it. An aircraft in distress uses all its means, including the transponder: 7700 signals distress, whereas 7600 only announces a radio failure. The pilot is free to change it, since control did not assign that code.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.13",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14095 b) 1) et GM1 ; SERA.14085 ; SERA.13005 a) 1)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "concept_title": "Distinguer urgence et détresse, composer le message",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
       "level": 2,
-      "question": "Message MAYDAY reçu : indicatif, panne moteur, intention d'atterrir dans un champ, deux personnes. Quelle information manque pour situer l'intervention ?",
-      "question_en": "MAYDAY message gives callsign, engine failure, field-landing intention and two persons. What is missing to locate assistance?",
+      "question": "De jour, deux avions sans radio approchent d’un aérodrome. Le premier tire des fusées rouges, l’une après l’autre. Le second allume et éteint plusieurs fois ses phares d’atterrissage. Que signalent-ils ?",
+      "question_en": "By day, two aircraft without radio approach an aerodrome. The first fires red flares, one after the other. The second switches its landing lights on and off several times. What do they signal?",
       "options": [
-        "Type d'assurance et terrain habituel",
-        "Ancien canal et code précédent",
-        "Heure du dernier entretien",
-        "Position actuelle, niveau et cap"
+        "le premier, une détresse ; le second, qu’il a compris un signal de la tour",
+        "le premier, une détresse ; le second, des difficultés qui l’obligent à atterrir",
+        "le premier, des difficultés qui l’obligent à atterrir ; le second, une détresse",
+        "le premier, des difficultés qui l’obligent à atterrir ; le second, qu’il a compris un signal de la tour"
       ],
       "options_en": [
-        "Insurance type and home base",
-        "Previous channel and previous code",
-        "Time of last maintenance",
-        "Current position, level and heading"
+        "the first, distress; the second, that it has understood a tower signal",
+        "the first, distress; the second, difficulties that compel it to land",
+        "the first, difficulties that compel it to land; the second, distress",
+        "the first, difficulties that compel it to land; the second, that it has understood a tower signal"
       ],
-      "correct_answer": "Position actuelle, niveau et cap",
-      "explanation": "Le problème et l'intention sont connus, mais pas la localisation. Position, niveau et cap situent l'avion ; les autres renseignements ne comblent pas cette lacune immédiate.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Problem and intention are known, but location is missing. Position, level and heading locate the aircraft; the other details do not fill that immediate gap.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "le premier, une détresse ; le second, des difficultés qui l’obligent à atterrir",
+      "explanation": "Des fusées rouges tirées à courts intervalles signifient un danger grave et imminent et demandent un secours immédiat. Des phares allumés et éteints plusieurs fois signalent des difficultés qui obligent à atterrir, sans besoin de secours immédiat. Les phares servent aussi à accuser réception d’un signal lumineux, mais la nuit et deux fois ; de jour, un avion en vol balance les ailes.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "Red flares fired at short intervals mean grave and imminent danger and request immediate assistance. Landing lights switched on and off repeatedly signal difficulties that compel the aircraft to land, without immediate assistance being needed. The lights are also used to acknowledge a light signal, but at night and twice; by day, an aircraft in flight rocks its wings.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.13",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA, appendice 1, 1.2.1, 1.3.1 et 3.1.2",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_COM_002_C03",
-      "concept_title": "Distinguer urgence et détresse, composer le message",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
       "level": 2,
-      "question": "Une urgence devient une détresse pendant un échange clair avec l'ATC. Quelle action évite de retarder inutilement l'aide ?",
-      "question_en": "Urgency develops into distress during clear contact with ATC. Which action avoids unnecessary delay?",
+      "question": "En vol, un pilote voit dans une clairière isolée un promeneur blessé qui lui fait signe. Rien n’indique que sa vie soit menacée dans l’immédiat. Par quoi le pilote commence-t-il son message radio ?",
+      "question_en": "In flight, a pilot sees an injured walker waving in a remote clearing. Nothing suggests that the walker’s life is in immediate danger. How does the pilot begin the radio message?",
       "options": [
-        "Conserver PAN PAN parce que le dialogue a commencé ainsi",
-        "Attendre un message complet avant toute annonce",
-        "Annoncer MAYDAY et la nouvelle situation sur la fréquence en cours",
-        "Quitter d'abord la fréquence pour 121.5 dans tous les cas"
+        "MAYDAY : une personne blessée relève de la détresse",
+        "son indicatif : le vol lui-même n’est pas menacé",
+        "PAN PAN : la sécurité d’une personne en vue est en jeu",
+        "PAN PAN MEDICAL : une personne a besoin de soins"
       ],
       "options_en": [
-        "Keep PAN PAN because the exchange began that way",
-        "Wait for a complete message before any announcement",
-        "Announce MAYDAY and the new situation on the current frequency",
-        "Always leave for 121.5 before announcing"
+        "MAYDAY: an injured person comes under distress",
+        "the call sign: the flight itself is not threatened",
+        "PAN PAN: the safety of a person within sight is at stake",
+        "PAN PAN MEDICAL: a person needs medical care"
       ],
-      "correct_answer": "Annoncer MAYDAY et la nouvelle situation sur la fréquence en cours",
-      "explanation": "La catégorie suit la situation actuelle. La fréquence en cours permet déjà l'aide ; 121.5 reste un moyen si nécessaire, pas une étape obligatoire avant chaque message de détresse.\n\n![Schéma / Diagram](/illustrations/lapl-com-002.svg)",
-      "explanation_en": "Category follows the current situation. The current frequency already provides assistance; 121.5 remains an option when needed, not a mandatory step before every distress message.\n\n![Schéma / Diagram](/illustrations/en/lapl-com-002.svg)",
+      "correct_answer": "PAN PAN : la sécurité d’une personne en vue est en jeu",
+      "explanation": "L’urgence concerne la sécurité d’un aéronef, d’un autre véhicule, ou d’une personne à bord ou en vue, sans nécessité d’une aide immédiate : c’est PAN PAN, de préférence trois fois. MAYDAY suppose un danger grave et imminent. PAN PAN MEDICAL annonce un transport sanitaire protégé par les conventions de Genève, pas un blessé aperçu. Sans signal, le message n’aurait pas la priorité qui lui revient.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "Urgency concerns the safety of an aircraft, of another vehicle, or of a person on board or within sight, without the need for immediate assistance: it is PAN PAN, preferably three times. MAYDAY supposes grave and imminent danger. PAN PAN MEDICAL announces a medical transport protected by the Geneva Conventions, not an injured person seen from the air. Without a signal, the message would not have the priority it deserves.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
       "tags": [
         "LAPL",
+        "communications",
         "exam-mcq",
         "exam-subject:communications"
       ],
-      "exam_subject": "communications",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
-      "practice_format": "mcq",
+      "syllabus_item": "COM.13",
       "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
         "https://www.sia.aviation-civile.gouv.fr/",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
-        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "SERA.14095 a) 1) ii) et c)",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_COM_002_C02",
+      "concept_title": "Poursuivre le vol sans radio",
+      "level": 2,
+      "question": "La tour d’un aérodrome contrôlé envoie des éclats rouges à un avion sans radio. Que lui demande-t-elle, selon qu’il est en vol ou au sol ?",
+      "question_en": "The tower of a controlled aerodrome sends red flashes to an aeroplane without radio. What is it asking, depending on whether the aeroplane is in flight or on the ground?",
+      "options": [
+        "en vol, céder le passage ; au sol, s’arrêter sur place",
+        "en vol, ne pas atterrir ; au sol, s’arrêter sur place",
+        "en vol, céder le passage ; au sol, dégager l’aire d’atterrissage",
+        "en vol, ne pas atterrir ; au sol, dégager l’aire d’atterrissage"
+      ],
+      "options_en": [
+        "in flight, give way; on the ground, stop at once",
+        "in flight, do not land; on the ground, stop at once",
+        "in flight, give way; on the ground, clear the landing area",
+        "in flight, do not land; on the ground, clear the landing area"
+      ],
+      "correct_answer": "en vol, ne pas atterrir ; au sol, dégager l’aire d’atterrissage",
+      "explanation": "Des éclats rouges signifient en vol « aérodrome dangereux, n’atterrissez pas » et au sol « dégagez l’aire d’atterrissage ». Céder le passage en vol et s’arrêter au sol sont les deux sens du rouge continu. La même couleur change donc de sens selon qu’elle est fixe ou à éclats.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "Red flashes mean “aerodrome unsafe, do not land” in flight and “clear the landing area” on the ground. Giving way in flight and stopping on the ground are the two meanings of a steady red light. The same colour therefore changes meaning depending on whether it is steady or flashing.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
+      "tags": [
+        "LAPL",
+        "communications",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.12",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, appendice 1",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_COM_002_C03",
+      "concept_title": "Détresse et urgence : un message qui fait agir",
+      "level": 2,
+      "question": "Un pilote en approche annonce : « minimum fuel ». Que doit comprendre le contrôleur ?",
+      "question_en": "A pilot on approach announces: “minimum fuel”. What should the controller understand?",
+      "options": [
+        "l’avion est en détresse et se posera avec moins que sa réserve finale",
+        "l’avion n’est pas en urgence, mais un retard entamerait sa réserve finale",
+        "l’avion est prioritaire, car il a déjà consommé sa réserve finale",
+        "l’avion est en urgence et demande à passer avant les autres vols"
+      ],
+      "options_en": [
+        "the aeroplane is in distress and will land with less than its final reserve",
+        "the aeroplane is not in an emergency, but a delay would eat into its final reserve",
+        "the aeroplane has priority, as it has already used its final reserve",
+        "the aeroplane is in an emergency and asks to go ahead of the other flights"
+      ],
+      "correct_answer": "l’avion n’est pas en urgence, mais un retard entamerait sa réserve finale",
+      "explanation": "L’avion est engagé vers un aérodrome précis et n’a plus de marge pour attendre : le contrôleur lui indique le retard prévu, sans lui donner de priorité. Se poser avec moins que la réserve finale est une détresse, annoncée par « MAYDAY » trois fois, suivi de « CARBURANT ».\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "The aeroplane is committed to one specific aerodrome and has no margin left for waiting: the controller gives the expected delay, without granting priority. Landing with less than the final reserve is distress, announced by “MAYDAY” three times, followed by “FUEL”.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
+      "tags": [
+        "LAPL",
+        "communications",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.13",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.11012",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_COM_002_C02",
+      "concept_title": "Poursuivre le vol sans radio",
+      "level": 1,
+      "question": "Un passager menace le pilote et exige une autre destination. Quel code transpondeur est prévu pour signaler cette situation ?",
+      "question_en": "A passenger threatens the pilot and demands another destination. Which transponder code is intended to signal this situation?",
+      "options": [
+        "7600",
+        "7700",
+        "7500",
+        "7000"
+      ],
+      "options_en": [
+        "7600",
+        "7700",
+        "7500",
+        "7000"
+      ],
+      "correct_answer": "7500",
+      "explanation": "Le code 7500 signale une intervention illicite, comme un détournement. 7600 signale une panne de radio et 7700 une urgence ou une détresse ; ce dernier reste possible si les circonstances le justifient. 7000 est le code d’un vol VFR ordinaire sans code assigné.\n\n![Quatre marches descendantes : vérifier, rappeler sur la fréquence précédente, essayer tous les moyens, puis afficher 7600 et se poser.](/illustrations/lapl-com-002.svg)",
+      "explanation_en": "Code 7500 signals unlawful interference, such as a hijacking. 7600 signals a radio failure and 7700 urgency or distress; the latter remains possible if circumstances warrant it. 7000 is the code of an ordinary VFR flight with no assigned code.\n\n![Four descending steps: check, call on the previous frequency, try all available means, then set 7600 and land.](/illustrations/en/lapl-com-002.svg)",
+      "tags": [
+        "LAPL",
+        "communications",
+        "exam-mcq",
+        "exam-subject:communications"
+      ],
+      "syllabus_item": "COM.13",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA.13005",
+      "exam_subject": "communications",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — communications",
+      "practice_format": "mcq"
     }
   ]
 }

@@ -1,0 +1,774 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_128",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Observer le temps présent, les nuages et la température",
+    "chapter_title_en": "Observing present weather, clouds and temperature",
+    "learning_objective": "Dire comment sont observés le temps présent, les nuages et la température, et lire sans erreur une base, un plafond ou une visibilité verticale.",
+    "learning_objective_en": "State how present weather, clouds and temperature are observed, and read a cloud base, a ceiling or a vertical visibility without error.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 28,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-128.svg",
+      "alt": "Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol",
+      "alt_en": "Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground",
+      "title": "Plafond ou visibilité verticale ?",
+      "title_en": "Ceiling or vertical visibility?",
+      "subtitle": "Ce que voit le célomètre dans les deux cas",
+      "subtitle_en": "What the ceilometer sees in each case"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "title": "Temps présent et nuages : qui observe, avec quoi",
+      "title_en": "Present weather and clouds: who observes, and how",
+      "content": "![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)\n\nUn message d’observation vaut ce que vaut l’œil ou le capteur qui l’a produit. Savoir comment une donnée est obtenue dit jusqu’où s’y fier.\n\n### Le temps présent\nLe **temps présent** regroupe les phénomènes en cours au moment de l’observation : précipitations, brouillard, brume, orage. Il s’observe de deux façons.\n- **Un observateur** regarde et écoute : nature de la précipitation, intensité, tonnerre, bancs de brouillard.\n- **Des capteurs** le remplacent dans une station automatique. Un capteur optique mesure la lumière que diffusent les gouttes et les flocons ; un réseau de **détection de la foudre** signale les orages.\n\nLa station automatique est moins complète. Si elle détecte une précipitation sans pouvoir l’identifier, elle code **UP** (unknown precipitation). Le message porte alors la mention **AUTO**.\n\n### Les nuages\n\n| Élément | Moyen d’observation |\n|---|---|\n| Genre | l’œil de l’observateur ; en automatique, radar et foudre pour les nuages d’orage |\n| Quantité | l’œil ; en automatique, calcul à partir des échos qui défilent au-dessus du capteur |\n| Hauteur de la base | le **célomètre** (ceilometer), à défaut une estimation |\n| Sommet | image satellite infrarouge, radar, comptes rendus d’équipage |\n\nLe **célomètre** envoie vers le haut une impulsion laser et mesure le temps de retour de l’écho renvoyé par la base du nuage. L’impulsion fait l’aller **et** le retour :\n\nhauteur = vitesse de la lumière × temps ÷ 2.\n\nExemple : un écho revient après 2 µs (2 millionièmes de seconde). La lumière parcourt 300 m par µs, donc 600 m au total : la base est à 300 m, soit environ 1 000 ft.\n\nDeux limites : le célomètre ne voit que la verticale de l’appareil, et il ne mesure pas le sommet d’une couche épaisse, car le laser s’y perd. Le sommet se déduit surtout de sa **température**, lue par satellite : plus il est froid, plus il est haut.\n\n### Quels nuages sont signalés ?\nLe METAR (observation régulière) et le TAF (prévision d’aérodrome) ne donnent que les **nuages significatifs pour l’exploitation** :\n- ceux dont la base est au-dessous de **5 000 ft**, ou de l’altitude minimale de secteur la plus élevée si elle est plus haute ;\n- le **cumulonimbus (CB)** et le **cumulus bourgeonnant (TCU)**, à toute hauteur.\n\nLe genre n’est écrit que pour ces deux-là. Un stratus et un stratocumulus se codent de la même façon.\n\nLe SIGMET (avertissement de phénomène dangereux en route) vise le nuage d’orage, le cumulonimbus, quand il est **caché** par la brume (OBSC), **noyé** dans une couche (EMBD), **fréquent** (FRQ) ou en **ligne de grains** (SQL).\n\n**À retenir**\n\n- Temps présent : observateur, ou capteurs optiques et détection de la foudre.\n- Base : célomètre, temps d’aller-retour divisé par 2. Sommet : satellite infrarouge.\n- Genre écrit dans un METAR ou un TAF : CB et TCU.",
+      "content_en": "![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)\n\nAn observation report is only as good as the eye or the sensor that produced it. Knowing how a value is obtained tells you how far to trust it.\n\n### Present weather\n**Present weather** covers the phenomena occurring at the time of the observation: precipitation, fog, mist, thunderstorm. It is observed in two ways.\n- **An observer** looks and listens: type of precipitation, intensity, thunder, fog patches.\n- **Sensors** replace the observer at an automatic station. An optical sensor measures the light scattered by drops and flakes; a **lightning detection** network reports thunderstorms.\n\nThe automatic station is less complete. If it detects precipitation but cannot identify it, it codes **UP** (unknown precipitation). The report then carries the word **AUTO**.\n\n### Clouds\n\n| Element | Means of observation |\n|---|---|\n| Type | the observer’s eye; at automatic stations, radar and lightning data for thunderstorm clouds |\n| Amount | the eye; at automatic stations, a computation from the echoes passing over the sensor |\n| Height of base | the **ceilometer**, otherwise an estimate |\n| Top | infrared satellite image, radar, crew reports |\n\nThe **ceilometer** sends a laser pulse upwards and measures the return time of the echo sent back by the cloud base. The pulse travels up **and** down:\n\nheight = speed of light × time ÷ 2.\n\nExample: an echo returns after 2 µs (2 millionths of a second). Light travels 300 m per µs, so 600 m in total: the base is at 300 m, about 1,000 ft.\n\nTwo limits: the ceilometer sees only what is vertically above it, and it does not measure the top of a thick layer, because the laser is lost inside. The top is mainly deduced from its **temperature**, read by satellite: the colder it is, the higher it is.\n\n### Which clouds are reported?\nThe METAR (routine observation) and the TAF (aerodrome forecast) give only the **clouds of operational significance**:\n- those with a base below **5,000 ft**, or below the highest minimum sector altitude if that is higher;\n- **cumulonimbus (CB)** and **towering cumulus (TCU)**, at any height.\n\nThe type is written only for these two. A stratus and a stratocumulus are coded in the same way.\n\nThe SIGMET (warning of dangerous en-route phenomena) concerns the thunderstorm cloud, the cumulonimbus, when it is **obscured** by haze (OBSC), **embedded** in a layer (EMBD), **frequent** (FRQ) or in a **squall line** (SQL).\n\n**Key points**\n\n- Present weather: an observer, or optical sensors and lightning detection.\n- Base: ceilometer, two-way time divided by 2. Top: infrared satellite.\n- Type written in a METAR or a TAF: CB and TCU.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.14",
+        "050.10.01.01.15",
+        "050.10.01.01.16"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.14, 050.10.01.01.15, 050.10.01.01.16"
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "title": "Octas, base des nuages et plafond",
+      "title_en": "Oktas, cloud base and ceiling",
+      "content": "Le plafond décide souvent de la faisabilité d’une approche. Encore faut-il choisir la bonne couche et la bonne référence.\n\n### La quantité : l’octa\nUn **octa** est un **huitième de la voûte céleste** couvert par des nuages. On imagine le ciel partagé en 8 parts égales.\n\n| Abréviation | Ciel couvert |\n|---|---|\n| FEW (peu) | 1 à 2 octas |\n| SCT (épars) | 3 à 4 octas |\n| BKN (fragmenté) | 5 à 7 octas |\n| OVC (couvert) | 8 octas |\n\n### La base et sa référence\nLa **base d’un nuage** est sa partie la plus basse : le niveau où l’air clair laisse place aux gouttelettes. Dans un message d’aérodrome, on donne sa **hauteur**, en **pieds (ft)**, au-dessus de l’**altitude officielle de l’aérodrome**.\n\nLe code l’exprime en centaines de pieds : SCT025 = 3 à 4 octas à 2 500 ft. Une valeur intermédiaire est arrondie à la centaine **inférieure**, du côté prudent.\n\nDeux cas particuliers :\n- si le seuil d’une piste avec approche de précision est au moins 50 ft plus bas que l’aérodrome, la hauteur annoncée aux arrivées peut se rapporter au seuil ;\n- sur une plate-forme en mer, la référence est le niveau moyen de la mer.\n\nPiège : sur une carte de temps significatif, les bases sont des **altitudes** ou des **niveaux de vol**, pas des hauteurs.\n\n### Le plafond\nLe **plafond** (ceiling) est la hauteur, au-dessus du sol ou de l’eau, de la base de la **plus basse couche** de nuages située au-dessous de **20 000 ft** et couvrant **plus de la moitié du ciel**. En clair : la première couche BKN ou OVC en partant du bas. FEW et SCT ne font pas un plafond.\n\n### Exemple\nUn aérodrome est à 900 ft d’altitude. Le METAR porte FEW007 SCT012 BKN021 OVC060.\n- Plafond : la première couche de plus de 4 octas est BKN021, donc **2 100 ft**.\n- Altitude de cette base : 900 + 2 100 = **3 000 ft**. C’est ce que lit un altimètre calé au QNH quand l’avion sort de la couche en descente.\n\nLe QNH étant déjà affiché, il n’y a aucune correction de pression à ajouter.\n\n**À retenir**\n\n- 1 octa = 1/8 du ciel. BKN commence à 5.\n- Base : en pieds, au-dessus de l’altitude de l’aérodrome.\n- Plafond : plus basse couche BKN ou OVC, sous 20 000 ft.",
+      "content_en": "The ceiling often decides whether an approach is possible. You still have to pick the right layer and the right reference.\n\n### The amount: the okta\nAn **okta** is **one eighth of the sky** covered by cloud. Imagine the sky divided into 8 equal parts.\n\n| Abbreviation | Sky covered |\n|---|---|\n| FEW | 1 to 2 oktas |\n| SCT (scattered) | 3 to 4 oktas |\n| BKN (broken) | 5 to 7 oktas |\n| OVC (overcast) | 8 oktas |\n\n### The base and its reference\nThe **cloud base** is the lowest part of the cloud: the level where clear air gives way to droplets. In an aerodrome report, its **height** is given in **feet (ft)** above the **aerodrome elevation**.\n\nThe code expresses it in hundreds of feet: SCT025 = 3 to 4 oktas at 2,500 ft. An intermediate value is rounded **down** to the lower hundred, on the safe side.\n\nTwo special cases:\n- if the threshold of a precision approach runway is at least 50 ft lower than the aerodrome, the height given to arrivals may refer to the threshold;\n- on an offshore platform, the reference is mean sea level.\n\nTrap: on a significant weather chart, bases are **altitudes** or **flight levels**, not heights.\n\n### The ceiling\nThe **ceiling** is the height, above the ground or water, of the base of the **lowest layer** of cloud below **20,000 ft** covering **more than half the sky**. In plain words: the first BKN or OVC layer counting from the bottom. FEW and SCT do not make a ceiling.\n\n### Example\nAn aerodrome is at an elevation of 900 ft. The METAR reads FEW007 SCT012 BKN021 OVC060.\n- Ceiling: the first layer of more than 4 oktas is BKN021, so **2,100 ft**.\n- Altitude of that base: 900 + 2,100 = **3,000 ft**. This is what an altimeter set to QNH reads when the aeroplane leaves the layer in the descent.\n\nAs QNH is already set, there is no pressure correction to add.\n\n**Key points**\n\n- 1 okta = 1/8 of the sky. BKN starts at 5.\n- Base: in feet, above the aerodrome elevation.\n- Ceiling: lowest BKN or OVC layer, below 20,000 ft.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.17",
+        "050.10.01.01.18",
+        "050.10.01.01.19",
+        "050.10.01.01.20"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.17, 050.10.01.01.18, 050.10.01.01.19, 050.10.01.01.20"
+    },
+    {
+      "concept_id": "ATPL_050_128_C03",
+      "title": "La visibilité verticale",
+      "title_en": "Vertical visibility",
+      "content": "Dans un brouillard épais, l’observateur ne voit aucune base de nuage : le ciel a disparu. Il faut alors une autre mesure.\n\n### Définition\nLa **visibilité verticale** (vertical visibility, VV) est la distance maximale à laquelle on voit **vers le haut, à la verticale, depuis le sol**, quand le ciel est obscurci. Elle remplace le groupe de nuages, puisque ni quantité, ni genre, ni base ne peuvent être observés.\n\n### Quand ?\nQuand un phénomène **posé au sol** cache le ciel : brouillard épais, forte chute de neige, forte pluie, tempête de poussière ou de sable. Un stratus dont la base est nette n’est pas dans ce cas, même à 100 ft : il se code OVC001. Un brouillard mince à travers lequel on voit le ciel non plus.\n\n### Comment ?\nLe **célomètre** donne la mesure. En brouillard, l’impulsion laser n’est pas renvoyée par une base nette, mais un peu à toutes les hauteurs. L’appareil en déduit jusqu’où la lumière traverse. Sans appareil, un observateur peut l’estimer d’après ce qu’il distingue d’un mât ou d’un bâtiment.\n\n### Unités et code\nLa visibilité verticale se donne en **pieds** dans les messages européens ; l’OACI (Organisation de l’aviation civile internationale) admet aussi les **mètres**. Le code compte en centaines de pieds, comme pour les nuages.\n- VV003 : ciel invisible, visibilité verticale de 300 ft, soit environ 90 m.\n- VV/// : ciel invisible, valeur non disponible.\n\n### Ce qu’elle ne dit pas\nVV002 n’est pas « un plafond à 200 ft ». Sous un plafond, l’air est clair et la piste se voit de loin. Dans un ciel obscurci, il n’y a **pas d’air clair dessous** : le pilote en finale regarde en oblique, à travers une épaisseur bien plus grande. Voir le sol à la verticale ne garantit donc pas de voir les feux de la piste.\n\n**À retenir**\n\n- VV : distance vue vers le haut depuis le sol, ciel obscurci.\n- Mesure par célomètre, en brouillard ou en forte précipitation.\n- VV003 = 300 ft. Ce n’est pas une base de nuage.",
+      "content_en": "In thick fog the observer sees no cloud base: the sky has disappeared. Another measurement is needed.\n\n### Definition\n**Vertical visibility** (VV) is the maximum distance that can be seen **upwards, vertically, from the ground**, when the sky is obscured. It replaces the cloud group, since neither amount, nor type, nor base can be observed.\n\n### When?\nWhen a phenomenon **resting on the ground** hides the sky: thick fog, heavy snowfall, heavy rain, dust storm or sandstorm. A stratus with a distinct base is not such a case, even at 100 ft: it is coded OVC001. Nor is shallow fog through which the sky can be seen.\n\n### How?\nThe **ceilometer** provides the measurement. In fog, the laser pulse is not returned by a distinct base, but a little from every height. The instrument works out how far the light gets through. Without an instrument, an observer can estimate it from how much of a mast or building can be seen.\n\n### Units and code\nVertical visibility is given in **feet** in European reports; ICAO (International Civil Aviation Organization) also allows **metres**. The code counts in hundreds of feet, as for clouds.\n- VV003: sky obscured, vertical visibility 300 ft, about 90 m.\n- VV///: sky obscured, value not available.\n\n### What it does not tell you\nVV002 is not “a ceiling at 200 ft”. Below a ceiling, the air is clear and the runway is seen from afar. In an obscured sky there is **no clear air underneath**: the pilot on final looks along a slant, through a much greater thickness. Seeing the ground vertically therefore does not guarantee seeing the runway lights.\n\n**Key points**\n\n- VV: distance seen upwards from the ground, sky obscured.\n- Measured by ceilometer, in fog or heavy precipitation.\n- VV003 = 300 ft. It is not a cloud base.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.21",
+        "050.10.01.01.22",
+        "050.10.01.01.23"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.21, 050.10.01.01.22, 050.10.01.01.23"
+    },
+    {
+      "concept_id": "ATPL_050_128_C04",
+      "title": "Température, point de rosée et humidité",
+      "title_en": "Temperature, dew point and humidity",
+      "content": "La température entre dans le calcul de la masse maximale au décollage ; son écart avec le point de rosée annonce le brouillard.\n\n### La température de l’air\nElle se mesure avec un **thermomètre**, aujourd’hui une sonde électrique dont la résistance varie avec la température. Elle est placée :\n- **sous abri**, à l’ombre et ventilée, pour mesurer l’air et non l’effet du soleil sur l’instrument ;\n- entre **1 et 2 m** du sol environ, au-dessus d’un terrain naturel.\n\nCe n’est donc pas la température de la piste. Au soleil d’été, le revêtement est bien plus chaud ; par nuit claire, il peut geler alors que l’abri indique +2 °C.\n\n### L’humidité\n- L’**humidité relative** (relative humidity, RH) est la quantité de vapeur présente rapportée au maximum possible à cette température. Elle s’exprime en **pour cent (%)**.\n- Le **point de rosée** (dew point, Td) est la température à laquelle il faut refroidir l’air, à pression constante, pour le saturer. C’est une température : il s’exprime en **degrés Celsius (°C)**, ou en **degrés Fahrenheit (°F)** dans quelques pays.\n\nUn **hygromètre** mesure l’humidité relative ; le point de rosée s’en déduit par calcul.\n\n### Dans les messages\nLe METAR donne l’air puis le point de rosée, en degrés Celsius entiers : 07/M02 = air 7 °C, point de rosée −2 °C (M signifie « moins »). L’humidité relative n’y figure pas.\n\n### Convertir\n- °C = (°F − 32) ÷ 1,8\n- °F = °C × 1,8 + 32\n\nExemple : 50 °F donnent (50 − 32) ÷ 1,8 = 10 °C.\n\nPiège : pour convertir un **écart** de température, on divise par 1,8 **sans** retirer 32, car le 32 s’annule dans la soustraction. Un écart de 9 °F vaut 9 ÷ 1,8 = 5 °C.\n\n**À retenir**\n\n- Température de l’air : thermomètre sous abri ventilé, entre 1 et 2 m.\n- Humidité relative en % ; point de rosée en °C ou en °F.\n- °C = (°F − 32) ÷ 1,8 ; pour un écart, diviser seulement par 1,8.",
+      "content_en": "Temperature goes into the calculation of the maximum take-off mass; its difference from the dew point gives warning of fog.\n\n### Air temperature\nIt is measured with a **thermometer**, nowadays an electrical probe whose resistance varies with temperature. It is placed:\n- **in a screen**, shaded and ventilated, to measure the air and not the effect of the sun on the instrument;\n- between about **1 and 2 m** above the ground, over natural terrain.\n\nIt is therefore not the runway temperature. In summer sunshine the surface is much hotter; on a clear night it can freeze while the screen reads +2 °C.\n\n### Humidity\n- **Relative humidity** (RH) is the amount of vapour present compared with the maximum possible at that temperature. It is expressed as a **percentage (%)**.\n- The **dew point** (Td) is the temperature to which air must be cooled, at constant pressure, to become saturated. It is a temperature: it is expressed in **degrees Celsius (°C)**, or in **degrees Fahrenheit (°F)** in a few countries.\n\nA **hygrometer** measures relative humidity; the dew point is calculated from it.\n\n### In the reports\nThe METAR gives the air temperature, then the dew point, in whole degrees Celsius: 07/M02 = air 7 °C, dew point −2 °C (M means “minus”). Relative humidity is not included.\n\n### Converting\n- °C = (°F − 32) ÷ 1.8\n- °F = °C × 1.8 + 32\n\nExample: 50 °F gives (50 − 32) ÷ 1.8 = 10 °C.\n\nTrap: to convert a temperature **difference**, divide by 1.8 **without** subtracting 32, because the 32 cancels out in the subtraction. A difference of 9 °F is 9 ÷ 1.8 = 5 °C.\n\n**Key points**\n\n- Air temperature: thermometer in a ventilated screen, between 1 and 2 m.\n- Relative humidity in %; dew point in °C or in °F.\n- °C = (°F − 32) ÷ 1.8; for a difference, just divide by 1.8.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.24",
+        "050.10.01.01.25"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.24, 050.10.01.01.25"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "concept_title": "Temps présent et nuages : qui observe, avec quoi",
+      "level": 2,
+      "question": "Une station automatique émet un METAR AUTO qui contient le code UP. Que faut-il comprendre ?",
+      "question_en": "An automatic station issues a METAR AUTO containing the code UP. What does it mean?",
+      "options": [
+        "Une précipitation est détectée, mais sa nature reste inconnue",
+        "Le capteur de précipitations est en panne, sa donnée manque",
+        "Une précipitation est détectée, et son intensité augmente",
+        "Une précipitation tombe d’un nuage, mais s’évapore avant le sol"
+      ],
+      "options_en": [
+        "Precipitation is detected, but its type remains unknown",
+        "The precipitation sensor has failed, its data are missing",
+        "Precipitation is detected, and its intensity is increasing",
+        "Precipitation is falling from a cloud, but evaporates above the ground"
+      ],
+      "correct_answer": "Une précipitation est détectée, mais sa nature reste inconnue",
+      "explanation": "UP signifie « unknown precipitation » : le capteur optique voit passer des particules sans pouvoir dire s’il s’agit de pluie, de neige ou de granules. Lire « up » comme une hausse d’intensité est un contresens : l’intensité se code par les signes + et −. Une panne laisse des barres obliques à la place du groupe, et une pluie qui s’évapore en altitude n’atteint pas le capteur.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "UP means “unknown precipitation”: the optical sensor sees particles passing without being able to tell whether they are rain, snow or pellets. Reading “up” as an increase in intensity is a misreading: intensity is coded with the + and − signs. A failure leaves slashes in place of the group, and rain evaporating aloft does not reach the sensor.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "UE 2017/373, annexe V, appendice 1"
+    },
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "concept_title": "Temps présent et nuages : qui observe, avec quoi",
+      "level": 3,
+      "question": "Un célomètre reçoit l’écho de la base d’un nuage 5 µs après l’émission de l’impulsion laser. La lumière parcourt 300 m par µs et 1 m vaut 3,28 ft. La hauteur de la base est proche de :",
+      "question_en": "A ceilometer receives the echo from a cloud base 5 µs after the laser pulse was sent. Light travels 300 m per µs and 1 m equals 3.28 ft. The height of the base is close to:",
+      "options": [
+        "1 500 ft",
+        "4 920 ft",
+        "2 460 ft",
+        "750 ft"
+      ],
+      "options_en": [
+        "1,500 ft",
+        "4,920 ft",
+        "2,460 ft",
+        "750 ft"
+      ],
+      "correct_answer": "2 460 ft",
+      "explanation": "L’impulsion parcourt 5 × 300 = 1 500 m, aller et retour. La base est donc à 750 m, soit 750 × 3,28 = 2 460 ft. Oublier que le trajet est double donne 4 920 ft. Les valeurs 1 500 et 750 sont des mètres : les lire en pieds oublie la conversion.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The pulse travels 5 × 300 = 1,500 m, up and down. The base is therefore at 750 m, that is 750 × 3.28 = 2,460 ft. Forgetting that the path is travelled twice gives 4,920 ft. The values 1,500 and 750 are metres: reading them as feet leaves out the conversion.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "5*300/2*3.28",
+        "value": 2460,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "concept_title": "Temps présent et nuages : qui observe, avec quoi",
+      "level": 2,
+      "question": "Un prévisionniste cherche l’altitude du sommet d’une épaisse couche de nuages. Quelle observation la lui donne le mieux ?",
+      "question_en": "A forecaster wants the altitude of the top of a thick cloud layer. Which observation provides it best?",
+      "options": [
+        "L’image satellite infrarouge, par la température du nuage",
+        "Le transmissomètre au sol, par l’affaiblissement de la lumière",
+        "L’image satellite visible, par la blancheur du nuage",
+        "Le célomètre au sol, par le temps de retour de l’écho"
+      ],
+      "options_en": [
+        "The infrared satellite image, from the temperature of the cloud",
+        "The ground transmissometer, from the weakening of the light",
+        "The visible satellite image, from the whiteness of the cloud",
+        "The ground ceilometer, from the return time of the echo"
+      ],
+      "correct_answer": "L’image satellite infrarouge, par la température du nuage",
+      "explanation": "Dans la troposphère, plus un sommet est haut, plus il est froid : le canal infrarouge mesure cette température, que l’on compare à celle de l’atmosphère. La blancheur en lumière visible renseigne sur l’épaisseur, pas sur l’altitude. Le célomètre donne la base ; son laser se perd dans une couche épaisse. Le transmissomètre mesure la visibilité près de la piste.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "In the troposphere, the higher a cloud top, the colder it is: the infrared channel measures this temperature, which is compared with that of the atmosphere. Whiteness in visible light tells about thickness, not altitude. The ceilometer gives the base; its laser is lost inside a thick layer. The transmissometer measures visibility near the runway.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.15",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "concept_title": "Temps présent et nuages : qui observe, avec quoi",
+      "level": 1,
+      "question": "Dans un METAR, le genre des nuages n’est précisé que pour deux d’entre eux. Lesquels ?",
+      "question_en": "In a METAR, the cloud type is stated for only two clouds. Which ones?",
+      "options": [
+        "Le stratus et le nimbostratus",
+        "Le stratus et le cumulus bourgeonnant",
+        "Le cumulonimbus et le nimbostratus",
+        "Le cumulonimbus et le cumulus bourgeonnant"
+      ],
+      "options_en": [
+        "Stratus and nimbostratus",
+        "Stratus and towering cumulus",
+        "Cumulonimbus and nimbostratus",
+        "Cumulonimbus and towering cumulus"
+      ],
+      "correct_answer": "Le cumulonimbus et le cumulus bourgeonnant",
+      "explanation": "Seuls CB et TCU suivent un groupe de nuages, car ils annoncent averses, givrage fort et turbulence. Le nimbostratus donne une pluie continue et le stratus un plafond bas, mais ils se codent comme les autres couches, par leur quantité et leur hauteur.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "Only CB and TCU follow a cloud group, because they mean showers, severe icing and turbulence. Nimbostratus brings continuous rain and stratus a low ceiling, but they are coded like any other layer, by amount and height.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.16",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, 4.5.1 e)"
+    },
+    {
+      "concept_id": "ATPL_050_128_C01",
+      "concept_title": "Temps présent et nuages : qui observe, avec quoi",
+      "level": 3,
+      "question": "L’altitude minimale de secteur la plus élevée d’un aérodrome correspond à une hauteur de 4 200 ft. On y observe : FEW à 4 600 ft, SCT à 7 000 ft et un cumulus bourgeonnant à 9 000 ft. Au sens de la réglementation, quels nuages sont significatifs pour l’exploitation ?",
+      "question_en": "The highest minimum sector altitude of an aerodrome corresponds to a height of 4,200 ft. The observed clouds are: FEW at 4,600 ft, SCT at 7,000 ft and a towering cumulus at 9,000 ft. According to the regulation, which clouds are of operational significance?",
+      "options": [
+        "Celui à 9 000 ft",
+        "Ceux à 4 600 ft et à 9 000 ft",
+        "Ceux à 4 600 ft et à 7 000 ft",
+        "Celui à 4 600 ft"
+      ],
+      "options_en": [
+        "The one at 9,000 ft",
+        "Those at 4,600 ft and 9,000 ft",
+        "Those at 4,600 ft and 7,000 ft",
+        "The one at 4,600 ft"
+      ],
+      "correct_answer": "Ceux à 4 600 ft et à 9 000 ft",
+      "explanation": "La limite est la plus grande des deux valeurs : 5 000 ft ou la hauteur de l’altitude minimale de secteur. Ici 5 000 ft l’emporte, donc FEW à 4 600 ft compte, et SCT à 7 000 ft ne compte pas. Le cumulus bourgeonnant compte à toute hauteur. Prendre 4 200 ft comme limite fait écarter la première couche ; oublier l’exception des CB et TCU fait écarter le nuage à 9 000 ft.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The limit is the greater of two values: 5,000 ft or the height of the minimum sector altitude. Here 5,000 ft prevails, so FEW at 4,600 ft counts and SCT at 7,000 ft does not. Towering cumulus counts at any height. Taking 4,200 ft as the limit rejects the first layer; forgetting the exception for CB and TCU rejects the cloud at 9,000 ft.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 53"
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "concept_title": "Octas, base des nuages et plafond",
+      "level": 1,
+      "question": "Un observateur constate que les nuages couvrent les cinq huitièmes du ciel. Quelle abréviation emploie-t-il ?",
+      "question_en": "An observer finds that clouds cover five eighths of the sky. Which abbreviation is used?",
+      "options": [
+        "BKN",
+        "OVC",
+        "FEW",
+        "SCT"
+      ],
+      "options_en": [
+        "BKN",
+        "OVC",
+        "FEW",
+        "SCT"
+      ],
+      "correct_answer": "BKN",
+      "explanation": "Cinq huitièmes font 5 octas, et BKN couvre de 5 à 7 octas. SCT s’arrête à 4 octas, la moitié du ciel : c’est la confusion la plus fréquente. OVC exige 8 octas, un ciel entièrement couvert, et FEW ne dépasse pas 2 octas.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "Five eighths make 5 oktas, and BKN covers 5 to 7 oktas. SCT stops at 4 oktas, half the sky: this is the most common confusion. OVC requires 8 oktas, a completely covered sky, and FEW does not exceed 2 oktas.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.17"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.17",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "concept_title": "Octas, base des nuages et plafond",
+      "level": 2,
+      "question": "Un METAR donne : FEW006 SCT014 BKN032 OVC080. Quel est le plafond ?",
+      "question_en": "A METAR reads: FEW006 SCT014 BKN032 OVC080. What is the ceiling?",
+      "options": [
+        "600 ft",
+        "1 400 ft",
+        "8 000 ft",
+        "3 200 ft"
+      ],
+      "options_en": [
+        "600 ft",
+        "1,400 ft",
+        "8,000 ft",
+        "3,200 ft"
+      ],
+      "correct_answer": "3 200 ft",
+      "explanation": "Le plafond est la base de la plus basse couche qui couvre plus de la moitié du ciel : BKN032, soit 3 200 ft. SCT couvre au plus 4 octas, la moitié du ciel, sans la dépasser : 1 400 ft n’est pas un plafond, pas plus que FEW à 600 ft. Attendre un ciel entièrement couvert conduit à 8 000 ft, alors que 5 octas suffisent.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The ceiling is the base of the lowest layer covering more than half the sky: BKN032, that is 3,200 ft. SCT covers at most 4 oktas, half the sky, without exceeding it: 1,400 ft is not a ceiling, nor is FEW at 600 ft. Waiting for a completely covered sky leads to 8,000 ft, whereas 5 oktas are enough.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 50"
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "concept_title": "Octas, base des nuages et plafond",
+      "level": 3,
+      "question": "Un aérodrome est situé à 1 640 ft et son METAR indique OVC014, avec un QNH de 1 003 hPa. L’altimètre d’un avion en approche est calé sur ce QNH. Avec 30 ft par hPa, à quelle indication l’avion sort-il des nuages ?",
+      "question_en": "An aerodrome is at an elevation of 1,640 ft and its METAR reads OVC014, with a QNH of 1,003 hPa. The altimeter of an approaching aeroplane is set to this QNH. Using 30 ft per hPa, at what indication does the aeroplane leave the clouds?",
+      "options": [
+        "1 400 ft",
+        "3 040 ft",
+        "3 340 ft",
+        "2 740 ft"
+      ],
+      "options_en": [
+        "1,400 ft",
+        "3,040 ft",
+        "3,340 ft",
+        "2,740 ft"
+      ],
+      "correct_answer": "3 040 ft",
+      "explanation": "La base d’un METAR est une hauteur au-dessus de l’aérodrome : 1 640 + 1 400 = 3 040 ft d’altitude. Calé au QNH, l’altimètre indique directement cette altitude. Lire 1 400 ft prend la hauteur pour une altitude. Ajouter 10 × 30 = 300 ft donne 3 340 ft, l’indication avec 1 013 hPa ; les retrancher donne 2 740 ft.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The base in a METAR is a height above the aerodrome: 1,640 + 1,400 = 3,040 ft altitude. Set to QNH, the altimeter indicates this altitude directly. Reading 1,400 ft takes the height for an altitude. Adding 10 × 30 = 300 ft gives 3,340 ft, the indication with 1,013 hPa; subtracting it gives 2,740 ft.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.18",
+        "050.10.01.01.20"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.18, 050.10.01.01.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "MET.TR.210 e) 4)",
+      "check": {
+        "expr": "1640+14*100",
+        "value": 3040,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "concept_title": "Octas, base des nuages et plafond",
+      "level": 2,
+      "question": "Dans la réglementation européenne, le plafond est la hauteur de la base de la plus basse couche de nuages qui, au-dessous d’une certaine limite, couvre une certaine part du ciel. Quelles sont cette limite et cette part ?",
+      "question_en": "In European regulations, the ceiling is the height of the base of the lowest layer of cloud that, below a certain limit, covers a certain share of the sky. What are this limit and this share?",
+      "options": [
+        "5 000 ft ; plus du quart",
+        "5 000 ft ; plus de la moitié",
+        "20 000 ft ; plus du quart",
+        "20 000 ft ; plus de la moitié"
+      ],
+      "options_en": [
+        "5,000 ft; more than a quarter",
+        "5,000 ft; more than half",
+        "20,000 ft; more than a quarter",
+        "20,000 ft; more than half"
+      ],
+      "correct_answer": "20 000 ft ; plus de la moitié",
+      "explanation": "La définition retient la plus basse couche située au-dessous de 20 000 ft et couvrant plus de la moitié du ciel, donc BKN ou OVC. La valeur de 5 000 ft sert à autre chose : elle définit les nuages significatifs pour l’exploitation et les conditions CAVOK. Plus du quart du ciel inclurait les nuages épars (SCT).\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The definition takes the lowest layer below 20,000 ft covering more than half the sky, that is BKN or OVC. The value of 5,000 ft serves another purpose: it defines clouds of operational significance and CAVOK conditions. More than a quarter of the sky would include scattered clouds (SCT).\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, définition 50"
+    },
+    {
+      "concept_id": "ATPL_050_128_C02",
+      "concept_title": "Octas, base des nuages et plafond",
+      "level": 1,
+      "question": "Dans un METAR européen, la hauteur de la base des nuages est donnée :",
+      "question_en": "In a European METAR, the height of the cloud base is given:",
+      "options": [
+        "en mètres, au-dessus du niveau moyen de la mer",
+        "en pieds, au-dessus du niveau moyen de la mer",
+        "en pieds, au-dessus de l’altitude de l’aérodrome",
+        "en mètres, au-dessus de l’altitude de l’aérodrome"
+      ],
+      "options_en": [
+        "in metres, above mean sea level",
+        "in feet, above mean sea level",
+        "in feet, above the aerodrome elevation",
+        "in metres, above the aerodrome elevation"
+      ],
+      "correct_answer": "en pieds, au-dessus de l’altitude de l’aérodrome",
+      "explanation": "Le groupe compte en centaines de pieds, à partir de l’altitude officielle de l’aérodrome : le pilote le compare à ses minimums exprimés en hauteur. Le niveau moyen de la mer est la référence des cartes basse altitude, ce qui explique la confusion. Le mètre sert pour la visibilité et la portée visuelle de piste.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The group counts in hundreds of feet, from the official aerodrome elevation: the pilot compares it with minima expressed as a height. Mean sea level is the reference on low-level charts, which explains the confusion. The metre is used for visibility and runway visual range.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.20"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.20",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "MET.TR.210 e)"
+    },
+    {
+      "concept_id": "ATPL_050_128_C03",
+      "concept_title": "La visibilité verticale",
+      "level": 1,
+      "question": "Quand le ciel est obscurci, la visibilité verticale signalée est la distance maximale à laquelle :",
+      "question_en": "When the sky is obscured, the reported vertical visibility is the maximum distance at which:",
+      "options": [
+        "un pilote en vol voit le sol sous l’avion",
+        "un pilote en finale voit les feux de la piste",
+        "un observateur au sol voit vers le haut",
+        "un observateur au sol voit une base de nuage nette"
+      ],
+      "options_en": [
+        "a pilot in flight can see the ground below the aeroplane",
+        "a pilot on final can see the runway lights",
+        "an observer on the ground can see upwards",
+        "an observer on the ground can see a distinct cloud base"
+      ],
+      "correct_answer": "un observateur au sol voit vers le haut",
+      "explanation": "La visibilité verticale se mesure depuis le sol, vers le haut, dans le phénomène qui cache le ciel. Il n’y a pas alors de base nette : si elle existait, on coderait une couche et sa hauteur. Ce que voit le pilote est différent : en finale, il regarde en oblique, à travers une épaisseur plus grande.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "Vertical visibility is measured from the ground, upwards, inside the phenomenon hiding the sky. There is then no distinct base: if there were one, a layer and its height would be coded. What the pilot sees is different: on final, the line of sight is slanted, through a greater thickness.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.21"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.21",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_128_C03",
+      "concept_title": "La visibilité verticale",
+      "level": 2,
+      "question": "Un METAR contient « FG VV002 ». Que décrit le groupe VV002 ?",
+      "question_en": "A METAR contains “FG VV002”. What does the group VV002 describe?",
+      "options": [
+        "Un ciel invisible, avec une vue verticale de 200 ft",
+        "Un ciel invisible, avec une vue verticale de 20 ft",
+        "Un ciel couvert, avec une base nette à 20 ft",
+        "Un ciel couvert, avec une base nette à 200 ft"
+      ],
+      "options_en": [
+        "An obscured sky, with a vertical view of 200 ft",
+        "An obscured sky, with a vertical view of 20 ft",
+        "An overcast sky, with a distinct base at 20 ft",
+        "An overcast sky, with a distinct base at 200 ft"
+      ],
+      "correct_answer": "Un ciel invisible, avec une vue verticale de 200 ft",
+      "explanation": "VV signale un ciel caché, ici par le brouillard, et le nombre compte en centaines de pieds : 002 vaut 200 ft. Compter en dizaines donne 20 ft. Un ciel couvert avec une base nette à 200 ft se coderait OVC002 : l’air serait clair sous la couche, ce qui n’est pas le cas en brouillard.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "VV reports a hidden sky, here because of fog, and the number counts in hundreds of feet: 002 is 200 ft. Counting in tens gives 20 ft. An overcast sky with a distinct base at 200 ft would be coded OVC002: the air would be clear below the layer, which is not the case in fog.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.23"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.23",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "MET.TR.210 e) 1) ; annexe V, appendice 1"
+    },
+    {
+      "concept_id": "ATPL_050_128_C03",
+      "concept_title": "La visibilité verticale",
+      "level": 2,
+      "question": "Dans laquelle de ces situations le message donne-t-il une visibilité verticale à la place des nuages ?",
+      "question_en": "In which of these situations does the report give a vertical visibility instead of clouds?",
+      "options": [
+        "Un nimbostratus donne de la pluie, sa base est à 1 500 ft",
+        "Un brouillard épais cache le ciel au-dessus de l’observateur",
+        "Un brouillard mince laisse voir un ciel bleu au zénith",
+        "Un stratus couvre 8 octas, avec une base nette à 200 ft"
+      ],
+      "options_en": [
+        "Nimbostratus gives rain, its base is at 1,500 ft",
+        "Thick fog hides the sky above the observer",
+        "Shallow fog lets a blue sky show at the zenith",
+        "Stratus covers 8 oktas, with a distinct base at 200 ft"
+      ],
+      "correct_answer": "Un brouillard épais cache le ciel au-dessus de l’observateur",
+      "explanation": "La visibilité verticale remplace les nuages quand un phénomène posé au sol empêche de voir le ciel. Une base nette, même à 200 ft, se mesure et se code comme une couche. À travers un brouillard mince, le ciel reste observable. Le nimbostratus a ici une base mesurable à 1 500 ft.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "Vertical visibility replaces clouds when a phenomenon resting on the ground prevents the sky from being seen. A distinct base, even at 200 ft, is measured and coded as a layer. Through shallow fog, the sky can still be observed. The nimbostratus here has a measurable base at 1,500 ft.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.22"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.22",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, 4.6.5.1"
+    },
+    {
+      "concept_id": "ATPL_050_128_C04",
+      "concept_title": "Température, point de rosée et humidité",
+      "level": 1,
+      "question": "La température de l’air d’un METAR est mesurée par un thermomètre placé :",
+      "question_en": "The air temperature in a METAR is measured by a thermometer placed:",
+      "options": [
+        "sous un abri ventilé, au contact de la piste",
+        "sous un abri ventilé, entre 1 et 2 m du sol",
+        "en plein soleil, entre 1 et 2 m du sol",
+        "en plein soleil, au contact de la piste"
+      ],
+      "options_en": [
+        "in a ventilated screen, in contact with the runway",
+        "in a ventilated screen, between 1 and 2 m above the ground",
+        "in full sunshine, between 1 and 2 m above the ground",
+        "in full sunshine, in contact with the runway"
+      ],
+      "correct_answer": "sous un abri ventilé, entre 1 et 2 m du sol",
+      "explanation": "On veut la température de l’air : l’instrument est donc à l’ombre, ventilé, un peu au-dessus du sol. En plein soleil, il mesurerait son propre échauffement. Au contact du revêtement, il donnerait la température de la piste, bien plus élevée un après-midi d’été et parfois négative par nuit claire.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "The air temperature is wanted: the instrument is therefore shaded, ventilated and slightly above the ground. In full sunshine it would measure its own heating. In contact with the surface it would give the runway temperature, much higher on a summer afternoon and sometimes below zero on a clear night.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.24"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.24",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_128_C04",
+      "concept_title": "Température, point de rosée et humidité",
+      "level": 2,
+      "question": "Un bulletin étranger donne une température de 68 °F et un point de rosée de 50 °F. L’écart entre les deux, en degrés Celsius, est de :",
+      "question_en": "A foreign bulletin gives a temperature of 68 °F and a dew point of 50 °F. The difference between the two, in degrees Celsius, is:",
+      "options": [
+        "8 °C",
+        "18 °C",
+        "10 °C",
+        "32 °C"
+      ],
+      "options_en": [
+        "8 °C",
+        "18 °C",
+        "10 °C",
+        "32 °C"
+      ],
+      "correct_answer": "10 °C",
+      "explanation": "68 °F font (68 − 32) ÷ 1,8 = 20 °C et 50 °F font 10 °C : l’écart est de 10 °C. On peut aussi diviser l’écart de 18 °F par 1,8. Donner 18 °C oublie la conversion ; multiplier par 1,8 donne environ 32 °C ; appliquer la formule complète à l’écart, (18 − 32) ÷ 1,8, donne environ 8 °C au signe près.\n\n![Deux aérodromes côte à côte : à gauche une couche nette au-dessus d’un air clair, à droite un brouillard posé au sol](/illustrations/pro-050-128.svg)",
+      "explanation_en": "68 °F is (68 − 32) ÷ 1.8 = 20 °C and 50 °F is 10 °C: the difference is 10 °C. The 18 °F difference can also be divided by 1.8. Answering 18 °C forgets the conversion; multiplying by 1.8 gives about 32 °C; applying the full formula to the difference, (18 − 32) ÷ 1.8, gives about 8 °C apart from the sign.\n\n![Two aerodromes side by side: on the left a distinct layer above clear air, on the right fog resting on the ground](/illustrations/en/pro-050-128.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.25"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.25",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(68-32)/1.8-(50-32)/1.8",
+        "value": 10,
+        "tol": 0.1
+      }
+    }
+  ]
+}

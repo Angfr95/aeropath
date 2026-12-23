@@ -1,0 +1,873 @@
+{
+  "metadata": {
+    "module_id": "LAPL_NAV_015",
+    "program": "LAPL",
+    "subject": "Navigation",
+    "chapter_title": "VOR et DME : radiales, erreurs et portée",
+    "chapter_title_en": "VOR and DME: radials, errors and range",
+    "learning_objective": "Situer l’avion et intercepter une route avec un CDI, prévoir la portée et les erreurs d’un VOR, et corriger une distance ou une vitesse DME.",
+    "learning_objective_en": "Fix the position and intercept a course with a CDI, predict the range and errors of a VOR, and correct a DME distance or speed.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "LAPL",
+      "navigation"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "reference_checked_on": "2026-09-26",
+    "scope": "LAPL(A), France / EASA",
+    "sources": [
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "EASA — Aircrew : Part-FCL, Part-MED et programme PPL(A)",
+        "url": "https://www.easa.europa.eu/en/downloads/115485/en#page=170"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "EASA — programme théorique commun LAPL/PPL",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/lapl-nav-015.svg",
+      "alt": "Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.",
+      "alt_en": "Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.",
+      "title": "TO et FROM ne dépendent pas du cap",
+      "title_en": "TO and FROM do not depend on heading",
+      "subtitle": "Même radiale, même OBS : trois caps, un seul affichage.",
+      "subtitle_en": "Same radial, same OBS: three headings, one display."
+    },
+    "exam_subject": "navigation",
+    "coverage_status": "partial",
+    "teaching_order": 15,
+    "derived_from": "PPL_NAV_014",
+    "quiz_format": "chapter_practice",
+    "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+  },
+  "concepts": [
+    {
+      "concept_id": "LAPL_NAV_015_C01",
+      "title": "VOR : principe, fréquences et nord de référence",
+      "title_en": "VOR: principle, frequencies and reference north",
+      "content": "![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)\n\nSavoir comment naît une radiale dit sur quelle fréquence la chercher et comment la reporter sur la carte.\n\n### Deux signaux comparés\n\nLe VOR émet deux signaux à 30 Hz :\n\n- le signal de **référence**, identique dans toutes les directions ;\n- le signal **variable**, dont la phase change avec la direction.\n\nIls sont en phase au nord magnétique de la station. Le récepteur mesure leur **différence de phase** : 90° d’écart signifient radiale 090. La **radiale** est donc le relèvement magnétique de l’avion pris depuis la station. Le cap n’intervient pas.\n\nLe **CVOR** (classique) fait tourner son diagramme de rayonnement. Le **DVOR** (Doppler) emploie une couronne d’antennes fixes et supporte mieux les obstacles voisins. À bord, la lecture est la même.\n\n### Fréquences\n\nLa bande va de 108 à 117,975 MHz. Jusqu’à 111,975 MHz, elle est partagée avec l’ILS, et la première décimale tranche :\n\n- **paire** : VOR, par exemple 108,20 ou 110,45 MHz ;\n- **impaire** : ILS, par exemple 108,10 ou 110,35 MHz.\n\nDe 112 à 117,95 MHz, il n’y a plus d’ILS : la décimale peut être paire ou impaire.\n\n### Du cadran à la carte\n\nLa radiale est magnétique, la carte est orientée au nord vrai. La référence étant le nord magnétique de la station, on emploie la déclinaison **à la station** :\n\n**relèvement vrai = radiale + déclinaison Est** (ou − déclinaison Ouest)\n\nExemple : radiale 040, déclinaison 3° E au VOR et 1° E à l’avion. Relèvement vrai : 40 + 3 = 043°.\n\nPiège fréquent : prendre la déclinaison à l’avion. Cela convient pour un QDM d’ADF, qui vient du compas de bord, pas pour une radiale.\n\n**À retenir**\n\n- Différence de phase = radiale, comptée depuis le nord magnétique de la station.\n- De 108 à 111,975 MHz : première décimale paire = VOR.\n- Radiale vers relèvement vrai : déclinaison à la station.",
+      "content_en": "![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)\n\nKnowing how a radial is created tells you on which frequency to look for it and how to transfer it to the chart.\n\n### Two signals compared\n\nThe VOR transmits two 30 Hz signals:\n\n- the **reference** signal, identical in all directions;\n- the **variable** signal, whose phase changes with direction.\n\nThey are in phase at the magnetic north of the station. The receiver measures their **phase difference**: 90° of difference means radial 090. The **radial** is therefore the magnetic bearing of the aeroplane taken from the station. Heading plays no part.\n\nThe **CVOR** (conventional) rotates its radiation pattern. The **DVOR** (Doppler) uses a ring of fixed antennas and copes better with nearby obstacles. On board, the reading is the same.\n\n### Frequencies\n\nThe band runs from 108 to 117.975 MHz. Up to 111.975 MHz it is shared with the ILS, and the first decimal settles the matter:\n\n- **even**: VOR, for example 108.20 or 110.45 MHz;\n- **odd**: ILS, for example 108.10 or 110.35 MHz.\n\nFrom 112 to 117.95 MHz there is no ILS any more: the decimal may be even or odd.\n\n### From the dial to the chart\n\nThe radial is magnetic, the chart is oriented to true north. Since the reference is the magnetic north of the station, the variation **at the station** is used:\n\n**true bearing = radial + easterly variation** (or − westerly variation)\n\nExample: radial 040, variation 3° E at the VOR and 1° E at the aeroplane. True bearing: 40 + 3 = 043°.\n\nCommon trap: using the variation at the aeroplane. That is right for an ADF QDM, which comes from the on-board compass, not for a radial.\n\n**Key points**\n\n- Phase difference = radial, counted from the magnetic north of the station.\n- From 108 to 111.975 MHz: even first decimal = VOR.\n- Radial to true bearing: variation at the station.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.15"
+      ],
+      "learning_objective": "VOR : principe, fréquences et nord de référence",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C02",
+      "title": "CDI : situer l’avion sans hésiter",
+      "title_en": "CDI: fixing the position without hesitation",
+      "content": "Une lecture méthodique du CDI situe l’avion en quelques secondes.\n\n### Trois données\n\n- **OBS** : la route choisie.\n- **TO** ou **FROM** : suivre cette route rapprocherait de la station, ou en éloignerait.\n- **Aiguille** : 2° par point, 10° en butée. Pour un avion orienté comme l’OBS, la route est du côté de l’aiguille, donc l’avion est de l’autre côté.\n\nLa radiale s’en déduit, avec un écart e en degrés :\n\n| Aiguille | FROM | TO |\n|---|---|---|\n| centrée | OBS | OBS + 180 |\n| à gauche de e | OBS + e | OBS + 180 − e |\n| à droite de e | OBS − e | OBS + 180 + e |\n\nExemple : OBS 300, TO, 2 points à droite, soit 4°. 300 + 180 + 4 = 484, puis 484 − 360 = 124. L’avion est sur la radiale 124 ; la route directe vers la station est l’inverse, 304°.\n\nLes quatre indicateurs de la figure décrivent la même position : radiale 200.\n\n### Aiguille en butée\n\nL’écart atteint ou dépasse 10°, mais le secteur reste lisible. Exemple : OBS 360, TO, butée à gauche. TO : l’avion est au sud de la station. Aiguille à gauche : la route est à l’ouest de l’avion, qui est donc à l’est. L’avion est au sud-est.\n\n### Les quatre quadrants\n\nDeux lignes se croisent à la station : la route de l’OBS et sa perpendiculaire. Elles découpent l’espace en **quatre quadrants**.\n\n- **TO ou FROM** dit de quel côté de la perpendiculaire est l’avion. FROM : sa radiale est à moins de 90° de l’OBS. TO : à plus de 90°.\n- **L’aiguille** dit de quel côté de la route il est.\n\nAvec l’OBS 360 :\n\n| Affichage | Avion |\n|---|---|\n| FROM, aiguille à droite | nord-ouest |\n| FROM, aiguille à gauche | nord-est |\n| TO, aiguille à droite | sud-ouest |\n| TO, aiguille à gauche | sud-est |\n\nPour un autre OBS, tourner tout le tableau du même angle. Exemple : OBS 090, FROM, aiguille à droite. Le nord-ouest (315°) devient 315 + 90 − 360 = 045 : l’avion est au nord-est.\n\nDans l’autre sens, on prévoit l’affichage. L’avion est sur la radiale 200, l’OBS sur 120. L’écart est de 80°, moins de 90° : FROM. L’avion est à droite de la route 120 : l’aiguille est à gauche.\n\nSur la perpendiculaire, l’avion passe par le **travers** de la station : ni TO ni FROM, et le drapeau peut apparaître.\n\n### Piège : l’indication inversée\n\nL’affichage ne dépend pas du cap. Mais si l’avion vole à l’opposé de l’OBS, corriger vers l’aiguille éloigne de la route : c’est l’**indication inversée** (reverse sensing). Remède : afficher à l’OBS la route que l’on suit. En passant à l’OBS opposé, TO et FROM s’échangent et l’aiguille change de côté, puisque l’avion n’a pas bougé.\n\n**À retenir**\n\n- L’aiguille montre où est la route, pas où est l’avion.\n- Avec TO, ajouter 180° et inverser le signe de l’écart.\n- FROM : radiale à moins de 90° de l’OBS. TO : à plus de 90°.\n- Pour suivre une route, OBS et cap vont dans le même sens.\n\n![Quatre indicateurs VOR lus au même endroit, sur la radiale 200](/illustrations/ppl-nav-014-f6.svg)\n\n![VOR vu de dessus, OBS 360 : quatre avions, un par quadrant, chacun relié à son indicateur ; FROM au nord, TO au sud, aiguille du côté de la route.](/illustrations/ppl-nav-014-c1.svg)",
+      "content_en": "A methodical reading of the CDI fixes the position within seconds.\n\n### Three items\n\n- **OBS**: the selected course.\n- **TO** or **FROM**: following this course would bring the aeroplane closer to the station, or take it away.\n- **Needle**: 2° per dot, 10° at full scale. For an aeroplane pointing the same way as the OBS, the course is on the needle side, so the aeroplane is on the other side.\n\nThe radial follows, with a deviation e in degrees:\n\n| Needle | FROM | TO |\n|---|---|---|\n| centred | OBS | OBS + 180 |\n| left by e | OBS + e | OBS + 180 − e |\n| right by e | OBS − e | OBS + 180 + e |\n\nExample: OBS 300, TO, 2 dots right, that is 4°. 300 + 180 + 4 = 484, then 484 − 360 = 124. The aeroplane is on radial 124; the direct track to the station is the reciprocal, 304°.\n\nThe four indicators in the figure describe the same position: radial 200.\n\n### Needle at full scale\n\nThe deviation is 10° or more, but the sector can still be read. Example: OBS 360, TO, full scale left. TO: the aeroplane is south of the station. Needle left: the course is west of the aeroplane, which is therefore to the east. The aeroplane is to the south-east.\n\n### The four quadrants\n\nTwo lines cross at the station: the OBS course and its perpendicular. They divide the space into **four quadrants**.\n\n- **TO or FROM** tells on which side of the perpendicular the aeroplane is. FROM: its radial is less than 90° from the OBS. TO: more than 90°.\n- **The needle** tells on which side of the course it is.\n\nWith OBS 360:\n\n| Display | Aeroplane |\n|---|---|\n| FROM, needle right | north-west |\n| FROM, needle left | north-east |\n| TO, needle right | south-west |\n| TO, needle left | south-east |\n\nFor another OBS, rotate the whole table by the same angle. Example: OBS 090, FROM, needle right. North-west (315°) becomes 315 + 90 − 360 = 045: the aeroplane is to the north-east.\n\nThe other way round, the display can be predicted. The aeroplane is on radial 200, the OBS on 120. The difference is 80°, less than 90°: FROM. The aeroplane is to the right of course 120: the needle is to the left.\n\nOn the perpendicular, the aeroplane is **abeam** the station: neither TO nor FROM, and the flag may appear.\n\n### Trap: reverse sensing\n\nThe display does not depend on heading. But if the aeroplane is flying opposite to the OBS, correcting towards the needle moves it away from the course: this is **reverse sensing**. Remedy: set the OBS to the course being flown. When changing to the opposite OBS, TO and FROM swap and the needle changes sides, since the aeroplane has not moved.\n\n**Key points**\n\n- The needle shows where the course is, not where the aeroplane is.\n- With TO, add 180° and reverse the sign of the deviation.\n- FROM: radial less than 90° from the OBS. TO: more than 90°.\n- To follow a course, OBS and heading go the same way.\n\n![Four VOR indicators read at the same place, on radial 200](/illustrations/en/ppl-nav-014-f6.svg)\n\n![VOR seen from above, OBS 360: four aeroplanes, one in each quadrant, each linked to its indicator; FROM to the north, TO to the south, needle on the side of the course.](/illustrations/en/ppl-nav-014-c1.svg)",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.15"
+      ],
+      "learning_objective": "CDI : situer l’avion sans hésiter",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C03",
+      "title": "Intercepter, suivre, passer la station",
+      "title_en": "Intercepting, tracking, passing the station",
+      "content": "Ces gestes ramènent l’avion sur une route et l’y maintiennent.\n\n### De l’angle à la distance\n\nL’écart lu est un angle. Sa valeur en NM grandit avec la distance : **1° vaut 1 NM à 60 NM**.\n\n**écart en NM ≈ écart en degrés × distance / 60**\n\nExemple : 6° à 20 NM donnent 6 × 20 / 60 = 2 NM. À 5 NM, les mêmes 6° ne valent plus que 0,5 NM. Près de la station, l’aiguille devient donc très sensible.\n\n### Intercepter\n\n- Afficher à l’OBS la route voulue, vers la station ou depuis elle.\n- Prendre un cap décalé du côté de l’aiguille : OBS + angle si elle est à droite, OBS − angle si elle est à gauche.\n- Quand l’aiguille revient vers le centre, virer au cap de la route.\n\nExemple : OBS 100, FROM, aiguille en butée à droite, interception à 45°. Cap 100 + 45 = 145°.\n\n### Suivre\n\nGarder l’aiguille centrée avec un cap constant, corrigé de la dérive. Si elle part à droite, la route est à droite : corriger de quelques degrés à droite, puis attendre l’effet.\n\nExemple : radiale 090 à suivre en éloignement, vent du nord. Au cap 082°, l’aiguille reste centrée : la dérive vaut 8° et le cap est bon. Revenir au cap 090° ferait dériver l’avion vers le sud.\n\n### Passer la station\n\nÀ la verticale, l’avion traverse le **cône de confusion** : l’aiguille s’agite, le drapeau peut apparaître, puis TO devient FROM. Garder le cap jusqu’à ce que l’affichage se stabilise. Le DME n’indique pas 0, mais la hauteur.\n\nPiège fréquent : courir après l’aiguille près de la station.\n\n**À retenir**\n\n- Même angle, distance plus courte : écart plus petit en NM.\n- Interception : cap du côté de l’aiguille.\n- Verticale : aiguille instable, puis TO devient FROM.",
+      "content_en": "These actions bring the aeroplane onto a course and keep it there.\n\n### From angle to distance\n\nThe deviation read is an angle. Its value in NM grows with distance: **1° is 1 NM at 60 NM**.\n\n**offset in NM ≈ deviation in degrees × distance / 60**\n\nExample: 6° at 20 NM gives 6 × 20 / 60 = 2 NM. At 5 NM, the same 6° is only 0.5 NM. Close to the station, the needle therefore becomes very sensitive.\n\n### Intercepting\n\n- Set the OBS to the desired course, to or from the station.\n- Fly a heading offset to the needle side: OBS + angle if it is to the right, OBS − angle if it is to the left.\n- When the needle moves back to the centre, turn to the heading of the course.\n\nExample: OBS 100, FROM, needle at full scale right, interception at 45°. Heading 100 + 45 = 145°.\n\n### Tracking\n\nKeep the needle centred with a constant heading, corrected for drift. If it moves right, the course is to the right: correct a few degrees to the right, then wait for the effect.\n\nExample: radial 090 to be followed outbound, wind from the north. On heading 082°, the needle stays centred: the drift is 8° and the heading is right. Returning to heading 090° would let the aeroplane drift south.\n\n### Passing the station\n\nOverhead, the aeroplane crosses the **cone of confusion**: the needle swings, the flag may appear, then TO becomes FROM. Hold the heading until the display settles. The DME does not show 0, but the height.\n\nCommon trap: chasing the needle close to the station.\n\n**Key points**\n\n- Same angle, shorter distance: smaller offset in NM.\n- Interception: heading on the needle side.\n- Overhead: unstable needle, then TO becomes FROM.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.15"
+      ],
+      "learning_objective": "Intercepter, suivre, passer la station",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C04",
+      "title": "Portée, erreurs et contrôles du VOR",
+      "title_en": "VOR range, errors and checks",
+      "content": "Avant de croire un VOR, vérifier qu’il est à portée et que son signal est sain.\n\n### Portée\n\nL’onde directe VHF s’arrête à l’horizon radio. Avec D en NM et h, hauteur de l’avion au-dessus de la station, en ft :\n\n**D = 1,23 × √h**\n\nExemple : VOR à 400 ft d’altitude, avion à 2 000 ft AMSL. h = 1 600 ft, √1 600 = 40, donc D = 49 NM. Il faut quatre fois plus de hauteur pour doubler la portée, et le relief peut la réduire. L’AIP publie aussi, pour chaque station, les distances et hauteurs à ne pas dépasser. Au-delà, une station lointaine de même fréquence peut brouiller le signal.\n\nPiège fréquent : utiliser l’altitude AMSL au lieu de la hauteur au-dessus de la station.\n\nL’altitude du terrain où se trouve la station se retranche donc. La hauteur de l’antenne au-dessus de ce terrain, elle, augmente la portée. Si l’énoncé la donne, compter les deux hauteurs au-dessus du même sol et additionner les deux portées : **D = 1,23 × (√h avion + √h antenne)**. Exemple : avion à 3 600 ft et antenne à 225 ft au-dessus d’une plaine, 1,23 × (60 + 15) ≈ 92 NM. Sinon, garder D = 1,23 × √h.\n\n### Erreurs\n\nL’erreur totale est d’environ ±5°, soit 3 NM à 36 NM de la station. Elle vient :\n\n- du **site** : obstacles proches de la station ;\n- du **relief** : des réflexions courbent les radiales, l’aiguille ondule (**scalloping**) ;\n- de l’**équipement** de bord.\n\nLa VHF ne subit ni l’effet de nuit ni l’effet de côte, qui touchent les NDB.\n\n### Contrôles\n\n- Indicatif audible, drapeau effacé.\n- Recoupement avec la carte ou une autre aide.\n- **VOT**, station d’essai : elle fait lire la radiale 360 où que soit l’avion. L’aiguille se centre sur OBS 360 avec FROM, ou sur OBS 180 avec TO.\n\n**À retenir**\n\n- D = 1,23 × √h, avec h au-dessus de la station.\n- Antenne en hauteur : ajouter 1,23 × √(sa hauteur).\n- Aiguille qui ondule en montagne : réflexions sur le relief.\n- Précision d’ensemble : environ ±5°.",
+      "content_en": "Before trusting a VOR, check that it is within range and that its signal is sound.\n\n### Range\n\nThe direct VHF wave stops at the radio horizon. With D in NM and h, the height of the aeroplane above the station, in ft:\n\n**D = 1.23 × √h**\n\nExample: VOR at an elevation of 400 ft, aeroplane at 2,000 ft AMSL. h = 1,600 ft, √1,600 = 40, so D = 49 NM. It takes four times the height to double the range, and terrain may reduce it. The AIP also publishes, for each station, the distances and heights that must not be exceeded. Beyond them, a distant station on the same frequency may interfere with the signal.\n\nCommon trap: using the altitude AMSL instead of the height above the station.\n\nThe elevation of the ground where the station stands is therefore subtracted. The height of the antenna above that ground, however, increases the range. If the question gives it, count both heights above the same ground and add the two ranges: **D = 1.23 × (√h aeroplane + √h antenna)**. Example: aeroplane at 3,600 ft and antenna at 225 ft above a plain, 1.23 × (60 + 15) ≈ 92 NM. Otherwise, keep D = 1.23 × √h.\n\n### Errors\n\nThe total error is about ±5°, that is 3 NM at 36 NM from the station. It comes from:\n\n- the **site**: obstacles close to the station;\n- **terrain**: reflections bend the radials, the needle waves (**scalloping**);\n- the on-board **equipment**.\n\nVHF suffers neither night effect nor coastal effect, which affect NDBs.\n\n### Checks\n\n- Identification audible, flag hidden.\n- Cross-check with the chart or another aid.\n- **VOT**, a test station: it gives radial 360 wherever the aeroplane is. The needle centres on OBS 360 with FROM, or on OBS 180 with TO.\n\n**Key points**\n\n- D = 1.23 × √h, with h above the station.\n- High antenna: add 1.23 × √(its height).\n- Needle waving in mountains: reflections from terrain.\n- Overall accuracy: about ±5°.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.12",
+        "NAV.15"
+      ],
+      "learning_objective": "Portée, erreurs et contrôles du VOR",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C05",
+      "title": "DME : temps, distance et vitesse sol",
+      "title_en": "DME: time, distance and ground speed",
+      "content": "Le DME donne une distance et une vitesse sol, justes à certaines conditions.\n\n### Mesurer un temps\n\nL’**interrogateur** de bord émet des paires d’impulsions en UHF. Le **transpondeur** au sol répond sur une autre fréquence, après un délai fixe de 50 µs. L’onde parcourt environ 162 000 NM/s, à l’aller puis au retour :\n\n**distance = 162 000 × (durée − 50 µs) / 2**\n\nExemple : durée 300 µs. Il reste 250 µs, et 162 000 × 0,00025 = 40,5 NM aller-retour, donc environ 20 NM.\n\nLa station répond à environ 100 avions. Au-delà, elle sert les signaux les plus forts, souvent les plus proches.\n\n### Distance oblique\n\n**distance au sol = √(distance DME² − hauteur²)**, avec 1 NM ≈ 6 000 ft.\n\nExemple : DME 1,3 NM à 3 000 ft au-dessus de la station, soit 0,5 NM. √(1,69 − 0,25) = 1,2 NM. L’écart ne compte que près de la station. Précision annoncée : environ ±0,25 NM plus 1,25 % de la distance.\n\nLa **portée** est optique, comme celle du VOR : l’UHF va en ligne droite. Les stations publiées en France couvrent au plus 200 NM.\n\n### Vitesse sol\n\nL’appareil la déduit de la variation de la distance oblique. Elle est juste en vol direct vers la station ou depuis elle, et loin d’elle. Ailleurs, elle est trop faible : presque nulle par le travers ou sur un arc, et de plus en plus fausse à l’approche de la verticale. Le **temps** jusqu’à la station, calculé avec cette vitesse, a les mêmes limites.\n\n### Indicatif\n\nUne seule fréquence règle le VOR et son DME. L’indicatif du DME est plus aigu et revient toutes les 40 s environ ; celui du VOR est plus fréquent. Si un seul est audible, seul l’équipement identifié est utilisable.\n\nUn **TACAN**, balise militaire, donne aussi la distance à un DME civil. Installé avec un VOR, il forme un **VORTAC**.\n\nPièges fréquents : oublier le délai de 50 µs, ou de diviser par deux.\n\n**À retenir**\n\n- Retirer 50 µs, puis diviser par deux.\n- Oblique vers sol : √(d² − h²), avec h en NM.\n- Vitesse sol fiable : trajet direct, loin de la station.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "The DME gives a distance and a ground speed, which are right under certain conditions.\n\n### Measuring a time\n\nThe on-board **interrogator** transmits pairs of pulses in UHF. The **transponder** on the ground replies on another frequency, after a fixed delay of 50 µs. The wave travels at about 162,000 NM/s, out and then back:\n\n**distance = 162,000 × (time − 50 µs) / 2**\n\nExample: time 300 µs. This leaves 250 µs, and 162,000 × 0.00025 = 40.5 NM for the round trip, so about 20 NM.\n\nThe station replies to about 100 aeroplanes. Beyond that, it serves the strongest signals, often the closest ones.\n\n### Slant range\n\n**ground distance = √(DME distance² − height²)**, with 1 NM ≈ 6,000 ft.\n\nExample: DME 1.3 NM at 3,000 ft above the station, that is 0.5 NM. √(1.69 − 0.25) = 1.2 NM. The difference matters only close to the station. Stated accuracy: about ±0.25 NM plus 1.25% of the distance.\n\n**Range** is line of sight, like that of the VOR: UHF travels in a straight line. The stations published in France cover 200 NM at most.\n\n### Ground speed\n\nThe unit derives it from the change in slant range. It is right when flying directly to or from the station, and far from it. Elsewhere it is too low: almost zero abeam or on an arc, and more and more wrong when approaching the overhead. The **time** to the station, calculated from this speed, has the same limits.\n\n### Identification\n\nA single frequency tunes the VOR and its DME. The DME identification has a higher tone and is repeated about every 40 s; that of the VOR is more frequent. If only one is audible, only the identified equipment may be used.\n\nA **TACAN**, a military beacon, also gives the distance to a civil DME. Installed with a VOR, it forms a **VORTAC**.\n\nCommon traps: forgetting the 50 µs delay, or forgetting to divide by two.\n\n**Key points**\n\n- Subtract 50 µs, then divide by two.\n- Slant to ground: √(d² − h²), with h in NM.\n- Reliable ground speed: direct track, far from the station.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
+      "tags": [
+        "LAPL"
+      ],
+      "syllabus_items": [
+        "NAV.16"
+      ],
+      "learning_objective": "DME : temps, distance et vitesse sol",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "LAPL_NAV_015_C01",
+      "concept_title": "VOR : principe, fréquences et nord de référence",
+      "level": 1,
+      "question": "Pour déterminer la radiale sur laquelle se trouve l’avion, un récepteur VOR mesure :",
+      "question_en": "To determine the radial on which the aeroplane lies, a VOR receiver measures:",
+      "options": [
+        "la différence de phase entre un signal de référence et un signal variable",
+        "l’angle d’arrivée de l’onde par rapport à l’axe longitudinal de l’avion",
+        "la durée aller-retour d’impulsions échangées avec la station au sol",
+        "la différence d’amplitude entre une modulation à 90 Hz et une autre à 150 Hz"
+      ],
+      "options_en": [
+        "the phase difference between a reference signal and a variable signal",
+        "the angle of arrival of the wave relative to the longitudinal axis of the aeroplane",
+        "the round-trip time of pulses exchanged with the ground station",
+        "the amplitude difference between one modulation at 90 Hz and another at 150 Hz"
+      ],
+      "correct_answer": "la différence de phase entre un signal de référence et un signal variable",
+      "explanation": "Le signal de référence est le même partout ; la phase du signal variable change avec la direction. Leur écart de phase, compté depuis le nord magnétique de la station, donne la radiale. La comparaison de modulations à 90 Hz et 150 Hz est le principe de l’ILS, la durée aller-retour celui du DME et l’angle d’arrivée de l’onde celui de l’ADF.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The reference signal is the same everywhere; the phase of the variable signal changes with direction. Their phase difference, counted from the magnetic north of the station, gives the radial. Comparing modulations at 90 Hz and 150 Hz is the principle of the ILS, round-trip time that of the DME and angle of arrival of the wave that of the ADF.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 03 01 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C01",
+      "concept_title": "VOR : principe, fréquences et nord de référence",
+      "level": 1,
+      "question": "Laquelle de ces fréquences peut être attribuée à un VOR ?",
+      "question_en": "Which of these frequencies may be assigned to a VOR?",
+      "options": [
+        "109,50 MHz",
+        "111,70 MHz",
+        "109,60 MHz",
+        "118,20 MHz"
+      ],
+      "options_en": [
+        "109.50 MHz",
+        "111.70 MHz",
+        "109.60 MHz",
+        "118.20 MHz"
+      ],
+      "correct_answer": "109,60 MHz",
+      "explanation": "De 108 à 111,975 MHz, la bande est partagée : première décimale paire pour les VOR, impaire pour les ILS. La fréquence 109,60 est donc possible pour un VOR, tandis que 109,50 et 111,70 désignent des ILS. Au-delà de 117,975 MHz commence la radiotéléphonie : 118,20 est une fréquence de communication.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "From 108 to 111.975 MHz, the band is shared: even first decimal for VORs, odd for ILS. The frequency 109.60 is therefore possible for a VOR, whereas 109.50 and 111.70 are ILS frequencies. Above 117.975 MHz radiotelephony begins: 118.20 is a communication frequency.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 03 01 (03)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C01",
+      "concept_title": "VOR : principe, fréquences et nord de référence",
+      "level": 2,
+      "question": "Un avion est sur la radiale 150 d’un VOR. La déclinaison est de 2° E à la station et de 4° E à la position de l’avion. Sur une carte orientée au nord vrai, la ligne à tracer depuis la station a pour direction :",
+      "question_en": "An aeroplane is on the 150 radial of a VOR. The variation is 2° E at the station and 4° E at the position of the aeroplane. On a chart oriented to true north, the direction of the line to draw from the station is:",
+      "options": [
+        "146°",
+        "152°",
+        "154°",
+        "148°"
+      ],
+      "options_en": [
+        "146°",
+        "152°",
+        "154°",
+        "148°"
+      ],
+      "correct_answer": "152°",
+      "explanation": "La radiale est comptée depuis le nord magnétique de la station : on applique donc la déclinaison du VOR. Une déclinaison Est s’ajoute pour passer du magnétique au vrai : 150 + 2 = 152°. Prendre la déclinaison à l’avion donne 154°. Retrancher au lieu d’ajouter conduit à 148° ou 146°.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The radial is counted from the magnetic north of the station: the variation at the VOR is therefore applied. An easterly variation is added to go from magnetic to true: 150 + 2 = 152°. Using the variation at the aeroplane gives 154°. Subtracting instead of adding leads to 148° or 146°.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 03 02 (06)",
+      "check": {
+        "expr": "150+2",
+        "value": 152,
+        "tol": 0.5
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C02",
+      "concept_title": "CDI : situer l’avion sans hésiter",
+      "level": 2,
+      "question": "L’indicateur VOR présenté en annexe est lu en vol. Sans vent, quelle route magnétique mène directement de la position actuelle à la station ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-014-f1.svg)",
+      "question_en": "The VOR indicator shown in the appendix is read in flight. With no wind, which magnetic track leads directly from the present position to the station?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-014-f1.svg)",
+      "options": [
+        "114°",
+        "306°",
+        "126°",
+        "294°"
+      ],
+      "options_en": [
+        "114°",
+        "306°",
+        "126°",
+        "294°"
+      ],
+      "correct_answer": "114°",
+      "explanation": "Avec TO, la radiale vaut OBS + 180 − écart quand l’aiguille est à gauche : 120 + 180 − 6 = 294. La route directe vers la station est l’inverse de la radiale, 294 − 180 = 114°. Garder 294° revient à suivre la radiale, donc à s’éloigner de la station. Appliquer du mauvais côté l’écart de 3 points, soit 6°, conduit à 126°, ou à 306° si l’on confond en plus la radiale et la route.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "With TO, the radial is OBS + 180 − deviation when the needle is left: 120 + 180 − 6 = 294. The direct track to the station is the reciprocal of the radial, 294 − 180 = 114°. Keeping 294° means following the radial, and so flying away from the station. Applying the deviation of 3 dots, that is 6°, to the wrong side leads to 126°, or to 306° if the radial and the track are confused as well.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "120-3*2",
+        "value": 114,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C02",
+      "concept_title": "CDI : situer l’avion sans hésiter",
+      "level": 2,
+      "question": "Un avion vole au cap magnétique 180° et son indicateur VOR est présenté en annexe. Dans quel secteur se trouve-t-il par rapport à la station ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-014-f2.svg)",
+      "question_en": "An aeroplane is flying a magnetic heading of 180° and its VOR indicator is shown in the appendix. In which sector is it relative to the station?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-014-f2.svg)",
+      "options": [
+        "sud-ouest",
+        "nord-est",
+        "sud-est",
+        "nord-ouest"
+      ],
+      "options_en": [
+        "south-west",
+        "north-east",
+        "south-east",
+        "north-west"
+      ],
+      "correct_answer": "sud-est",
+      "explanation": "TO avec l’OBS sur 270 : une route vers l’ouest mène à la station, donc l’avion est à l’est. L’aiguille est en butée à droite : en regardant vers le 270°, la route est à droite, c’est-à-dire au nord, donc l’avion est au sud : il est au sud-est. Lire TO comme FROM place l’avion à l’ouest, et prendre l’aiguille pour l’avion le place au nord. Le cap 180° n’intervient pas.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "TO with the OBS on 270: a westerly course leads to the station, so the aeroplane is to the east. The needle is at full scale right: looking towards 270°, the course is on the right, that is, to the north, so the aeroplane is to the south: it is to the south-east. Reading TO as FROM puts the aeroplane to the west, and taking the needle for the aeroplane puts it to the north. Heading 180° plays no part.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C02",
+      "concept_title": "CDI : situer l’avion sans hésiter",
+      "level": 3,
+      "question": "Un avion vole au cap magnétique 150° et son indicateur VOR est présenté en annexe. L’avion n’ayant pratiquement pas changé de place, le pilote règle l’OBS sur 150. L’indicateur affiche alors :\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-014-f3.svg)",
+      "question_en": "An aeroplane is flying a magnetic heading of 150° and its VOR indicator is shown in the appendix. With the aeroplane in practically the same place, the pilot sets the OBS to 150. The indicator then shows:\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-014-f3.svg)",
+      "options": [
+        "TO, aiguille à droite",
+        "FROM, aiguille à gauche",
+        "FROM, aiguille à droite",
+        "TO, aiguille à gauche"
+      ],
+      "options_en": [
+        "TO, needle right",
+        "FROM, needle left",
+        "FROM, needle right",
+        "TO, needle left"
+      ],
+      "correct_answer": "TO, aiguille à gauche",
+      "explanation": "FROM, OBS 330, aiguille à droite de 8° : l’avion est sur la radiale 330 − 8 = 322, au nord-ouest. La route 150° le rapproche de la station : l’indication devient TO. La droite 150-330 n’a pas bougé, mais on la regarde dans l’autre sens : elle était à droite, elle passe à gauche. Ne changer qu’une des deux indications, ou aucune, oublie que l’avion est resté sur la même radiale.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "FROM, OBS 330, needle 8° right: the aeroplane is on radial 330 − 8 = 322, to the north-west. Course 150° brings it closer to the station: the indication becomes TO. The 150-330 line has not moved, but it is now looked at from the other direction: it was on the right, it moves to the left. Changing only one of the two indications, or neither, forgets that the aeroplane has stayed on the same radial.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C03",
+      "concept_title": "Intercepter, suivre, passer la station",
+      "level": 1,
+      "question": "Un avion suit vers la station la route affichée à l’OBS et passe à la verticale d’un VOR/DME. Le pilote observe :",
+      "question_en": "An aeroplane is following the course set on the OBS towards the station and passes overhead a VOR/DME. The pilot observes:",
+      "options": [
+        "une aiguille stable, avec une distance DME égale à 0",
+        "une aiguille instable, puis le passage de FROM à TO",
+        "une aiguille instable, puis le passage de TO à FROM",
+        "une aiguille en butée, avec une indication TO inchangée"
+      ],
+      "options_en": [
+        "a stable needle, with a DME distance equal to 0",
+        "an unstable needle, then the change from FROM to TO",
+        "an unstable needle, then the change from TO to FROM",
+        "a needle at full scale, with an unchanged TO indication"
+      ],
+      "correct_answer": "une aiguille instable, puis le passage de TO à FROM",
+      "explanation": "Au-dessus de la station, l’avion traverse le cône de confusion : l’aiguille s’agite. Il passe ensuite du côté où la route l’éloigne de la station, d’où le changement de TO en FROM. L’ordre inverse correspondrait à un OBS réglé à l’opposé de la route suivie. Le DME n’affiche pas 0 : il donne la hauteur au-dessus de la station.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "Above the station, the aeroplane crosses the cone of confusion: the needle swings. It then passes to the side where the course takes it away from the station, hence the change from TO to FROM. The reverse order would correspond to an OBS set opposite to the track being flown. The DME does not show 0: it gives the height above the station.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 03 02 (05)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C03",
+      "concept_title": "Intercepter, suivre, passer la station",
+      "level": 2,
+      "question": "Un pilote veut suivre, en éloignement, la radiale affichée à l’OBS de l’indicateur VOR présenté en annexe. Il choisit un angle d’interception de 45°. Sans vent, quel cap magnétique doit-il prendre ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-014-f4.svg)",
+      "question_en": "A pilot wants to follow, outbound, the radial set on the OBS of the VOR indicator shown in the appendix. The interception angle chosen is 45°. With no wind, which magnetic heading must be flown?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-014-f4.svg)",
+      "options": [
+        "115°",
+        "205°",
+        "025°",
+        "295°"
+      ],
+      "options_en": [
+        "115°",
+        "205°",
+        "025°",
+        "295°"
+      ],
+      "correct_answer": "205°",
+      "explanation": "En éloignement sur la radiale 250, la route est 250°. L’aiguille est en butée à gauche : la route se trouve à gauche, il faut donc retrancher l’angle, 250 − 45 = 205°. L’ajouter donne 295°, qui éloigne de la radiale. Les caps 025° et 115° partent de la route inverse, 070°, comme pour un vol vers la station.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "Outbound on radial 250, the track is 250°. The needle is at full scale left: the course lies to the left, so the angle must be subtracted, 250 − 45 = 205°. Adding it gives 295°, which leads away from the radial. Headings 025° and 115° start from the reciprocal track, 070°, as for a flight towards the station.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "250-45",
+        "value": 205,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C03",
+      "concept_title": "Intercepter, suivre, passer la station",
+      "level": 3,
+      "question": "À 75 NM DME de la station et au cap magnétique 320°, un pilote lit l’indicateur VOR présenté en annexe. Quel est environ son écart latéral par rapport à la route affichée ?\n\n![Annexe : indicateur VOR](/illustrations/quiz-ppl-nav-014-f5.svg)",
+      "question_en": "At 75 NM DME from the station and on a magnetic heading of 320°, a pilot reads the VOR indicator shown in the appendix. What is the approximate lateral offset of the aeroplane from the selected course?\n\n![Appendix: VOR indicator](/illustrations/en/quiz-ppl-nav-014-f5.svg)",
+      "options": [
+        "4 NM à gauche",
+        "4 NM à droite",
+        "5 NM à droite",
+        "5 NM à gauche"
+      ],
+      "options_en": [
+        "4 NM to the left",
+        "4 NM to the right",
+        "5 NM to the right",
+        "5 NM to the left"
+      ],
+      "correct_answer": "5 NM à gauche",
+      "explanation": "Un point vaut 2° : l’écart est de 4°. Comme 1° vaut 1 NM à 60 NM, l’écart latéral est 4 × 75 / 60 = 5 NM. L’avion vole dans le sens de l’OBS et l’aiguille est à droite : la route est à droite, l’avion est à gauche. Répondre 4 NM prend les degrés pour des milles, et placer l’avion à droite prend l’aiguille pour l’avion.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "One dot is 2°: the deviation is 4°. Since 1° is 1 NM at 60 NM, the lateral offset is 4 × 75 / 60 = 5 NM. The aeroplane is flying in the direction of the OBS and the needle is to the right: the course is to the right, the aeroplane is to the left. Answering 4 NM takes degrees for miles, and putting the aeroplane to the right takes the needle for the aeroplane.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "75*tan(radians(4))",
+        "value": 5,
+        "tol": 0.3
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C04",
+      "concept_title": "Portée, erreurs et contrôles du VOR",
+      "level": 2,
+      "question": "En VHF, la portée théorique est D = 1,23 × √h, avec D en NM et h, hauteur de l’avion au-dessus de la station, en ft. Un VOR est implanté à 1 300 ft d’altitude. Pour un avion volant à 4 900 ft AMSL, sa portée est proche de :",
+      "question_en": "In VHF, the theoretical range is D = 1.23 × √h, with D in NM and h, the height of the aeroplane above the station, in ft. A VOR is installed at an elevation of 1,300 ft. For an aeroplane flying at 4,900 ft AMSL, its range is close to:",
+      "options": [
+        "74 NM",
+        "97 NM",
+        "60 NM",
+        "86 NM"
+      ],
+      "options_en": [
+        "74 NM",
+        "97 NM",
+        "60 NM",
+        "86 NM"
+      ],
+      "correct_answer": "74 NM",
+      "explanation": "La hauteur au-dessus de la station est 4 900 − 1 300 = 3 600 ft. √3 600 = 60, et 1,23 × 60 ≈ 74 NM. Prendre l’altitude de 4 900 ft au lieu de la hauteur donne 86 NM, et ajouter l’altitude de la station conduit à 97 NM. S’arrêter à 60 oublie le coefficient 1,23.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The height above the station is 4,900 − 1,300 = 3,600 ft. √3,600 = 60, and 1.23 × 60 ≈ 74 NM. Taking the altitude of 4,900 ft instead of the height gives 86 NM, and adding the elevation of the station leads to 97 NM. Stopping at 60 forgets the factor 1.23.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.12",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 01 03 (01)",
+      "check": {
+        "expr": "1.23*sqrt(4900-1300)",
+        "value": 74,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C04",
+      "concept_title": "Portée, erreurs et contrôles du VOR",
+      "level": 1,
+      "question": "Au-dessus d’une région montagneuse, l’aiguille d’un CDI ondule de part et d’autre de la route, alors que le drapeau reste effacé et l’indicatif audible. La cause la plus probable est :",
+      "question_en": "Above a mountainous region, the needle of a CDI waves on either side of the course, although the flag stays hidden and the identification audible. The most probable cause is:",
+      "options": [
+        "la réflexion du signal sur le relief, qui courbe les radiales",
+        "la diffraction de l’onde de sol, qui contourne le relief",
+        "la traversée du cône de confusion, au-dessus de la station",
+        "le retour de l’onde ionosphérique, mêlée à l’onde directe"
+      ],
+      "options_en": [
+        "the reflection of the signal from terrain, which bends the radials",
+        "the diffraction of the ground wave, which bends around terrain",
+        "the crossing of the cone of confusion, above the station",
+        "the return of the sky wave, mixed with the direct wave"
+      ],
+      "correct_answer": "la réflexion du signal sur le relief, qui courbe les radiales",
+      "explanation": "En VHF, le signal direct et des signaux réfléchis par le relief arrivent ensemble : la radiale paraît ondulée, ce que l’on nomme scalloping. L’onde de sol et l’onde ionosphérique concernent les LF et MF, donc l’ADF. La traversée du cône de confusion est brève et s’accompagne du passage de TO à FROM.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "In VHF, the direct signal and signals reflected by terrain arrive together: the radial appears wavy, which is called scalloping. Ground wave and sky wave concern LF and MF, hence the ADF. Crossing the cone of confusion is brief and comes with the change from TO to FROM.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 03 04 (02)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C05",
+      "concept_title": "DME : temps, distance et vitesse sol",
+      "level": 3,
+      "question": "Entre l’émission d’une interrogation DME et la réception de la réponse, il s’écoule 620 µs, dont 50 µs de délai dans la station au sol. En prenant 162 000 NM/s pour la vitesse des ondes, la distance oblique est d’environ :",
+      "question_en": "Between the transmission of a DME interrogation and the reception of the reply, 620 µs elapse, of which 50 µs is delay in the ground station. Taking 162,000 NM/s as the speed of radio waves, the slant range is about:",
+      "options": [
+        "50 NM",
+        "46 NM",
+        "100 NM",
+        "92 NM"
+      ],
+      "options_en": [
+        "50 NM",
+        "46 NM",
+        "100 NM",
+        "92 NM"
+      ],
+      "correct_answer": "46 NM",
+      "explanation": "Temps de trajet : 620 − 50 = 570 µs, aller et retour. Distance parcourue par l’onde : 162 000 × 0,00057 ≈ 92 NM, à diviser par deux, soit 46 NM. Oublier le délai de la station donne 50 NM, oublier le retour 92 NM, et oublier les deux 100 NM.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "Travel time: 620 − 50 = 570 µs, out and back. Distance covered by the wave: 162,000 × 0.00057 ≈ 92 NM, to be divided by two, that is 46 NM. Forgetting the station delay gives 50 NM, forgetting the return trip 92 NM, and forgetting both 100 NM.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 04 01 (03)",
+      "check": {
+        "expr": "162000*(620-50)*1e-6/2",
+        "value": 46,
+        "tol": 1
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C05",
+      "concept_title": "DME : temps, distance et vitesse sol",
+      "level": 2,
+      "question": "Un avion vole 12 000 ft au-dessus d’une station DME et l’indicateur affiche 2,5 NM. En prenant 1 NM = 6 000 ft, la distance horizontale à la station est d’environ :",
+      "question_en": "An aeroplane is flying 12,000 ft above a DME station and the indicator shows 2.5 NM. Taking 1 NM = 6,000 ft, the horizontal distance to the station is about:",
+      "options": [
+        "2,5 NM",
+        "0,5 NM",
+        "1,5 NM",
+        "3,2 NM"
+      ],
+      "options_en": [
+        "2.5 NM",
+        "0.5 NM",
+        "1.5 NM",
+        "3.2 NM"
+      ],
+      "correct_answer": "1,5 NM",
+      "explanation": "La hauteur vaut 12 000 / 6 000 = 2 NM. La distance DME est l’hypoténuse : distance horizontale = √(2,5² − 2²) = √2,25 = 1,5 NM. Soustraire simplement 2 de 2,5 donne 0,5 NM, et ajouter les carrés 3,2 NM. Garder 2,5 NM revient à prendre la distance oblique pour une distance au sol.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The height is 12,000 / 6,000 = 2 NM. The DME distance is the hypotenuse: horizontal distance = √(2.5² − 2²) = √2.25 = 1.5 NM. Simply subtracting 2 from 2.5 gives 0.5 NM, and adding the squares 3.2 NM. Keeping 2.5 NM means taking slant range for ground distance.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 04 02 (02)",
+      "check": {
+        "expr": "sqrt(2.5**2-(12000/6000)**2)",
+        "value": 1.5,
+        "tol": 0.05
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C05",
+      "concept_title": "DME : temps, distance et vitesse sol",
+      "level": 1,
+      "question": "La vitesse sol affichée par un DME est la plus proche de la vitesse sol réelle quand l’avion vole :",
+      "question_en": "The ground speed displayed by a DME is closest to the actual ground speed when the aeroplane is flying:",
+      "options": [
+        "droit vers la station, presque à sa verticale",
+        "en arc autour de la station, à grande distance",
+        "en arc autour de la station, à faible distance",
+        "droit vers la station, à grande distance"
+      ],
+      "options_en": [
+        "straight to the station, almost overhead",
+        "in an arc around the station, at long range",
+        "in an arc around the station, at short range",
+        "straight to the station, at long range"
+      ],
+      "correct_answer": "droit vers la station, à grande distance",
+      "explanation": "Le DME calcule la vitesse à partir de la variation de la distance oblique. Elle égale la vitesse sol quand l’avion vole droit vers la station et assez loin pour que la hauteur ne compte plus. Presque à la verticale, la distance oblique varie peu, et la valeur est trop faible. Sur un arc, proche ou lointain, la distance reste la même : l’affichage tombe vers 0.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The DME calculates speed from the change in slant range. It equals ground speed when the aeroplane is flying straight to the station and far enough away for height not to matter. Almost overhead, the slant range changes little, and the value is too low. On an arc, near or far, the distance stays the same: the display falls towards 0.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 04 05 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C05",
+      "concept_title": "DME : temps, distance et vitesse sol",
+      "level": 2,
+      "question": "Un pilote a réglé la fréquence d’un VOR/DME. Pendant 3 minutes d’écoute, il n’entend qu’un indicatif aigu, répété environ toutes les 40 s. Que peut-il utiliser ?",
+      "question_en": "A pilot has tuned the frequency of a VOR/DME. During 3 minutes of listening, only a high-pitched identification is heard, repeated about every 40 s. What may be used?",
+      "options": [
+        "ni la distance du DME, ni l’azimut du VOR",
+        "la distance du DME, mais pas l’azimut du VOR",
+        "la distance du DME ainsi que l’azimut du VOR",
+        "l’azimut du VOR, mais pas la distance du DME"
+      ],
+      "options_en": [
+        "neither the distance from the DME nor the bearing from the VOR",
+        "the distance from the DME, but not the bearing from the VOR",
+        "the distance from the DME as well as the bearing from the VOR",
+        "the bearing from the VOR, but not the distance from the DME"
+      ],
+      "correct_answer": "la distance du DME, mais pas l’azimut du VOR",
+      "explanation": "L’indicatif aigu, espacé d’environ 40 s, est celui du DME : il est identifié et utilisable. Celui du VOR, plus grave et plus fréquent, manque : le VOR n’est pas identifié, sans doute parce qu’il est en maintenance, et son azimut ne doit pas être utilisé. Attribuer ce signal au VOR inverse la conclusion. Un seul réglage sélectionne les deux équipements, mais chacun doit être identifié.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The high-pitched identification, about 40 s apart, is that of the DME: it is identified and usable. That of the VOR, lower in pitch and more frequent, is missing: the VOR is not identified, probably because it is under maintenance, and its bearing must not be used. Attributing this signal to the VOR reverses the conclusion. A single setting selects both units, but each must be identified.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "062 02 04 02 (01)",
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C02",
+      "concept_title": "CDI : situer l’avion sans hésiter",
+      "level": 3,
+      "question": "Un avion se trouve sur la radiale 140 d’un VOR. Le pilote règle l’OBS sur 060. L’indicateur affiche :",
+      "question_en": "An aeroplane is on the 140 radial of a VOR. The pilot sets the OBS to 060. The indicator shows:",
+      "options": [
+        "TO, aiguille en butée à gauche",
+        "TO, aiguille en butée à droite",
+        "FROM, aiguille en butée à droite",
+        "FROM, aiguille en butée à gauche"
+      ],
+      "options_en": [
+        "TO, needle at full scale left",
+        "TO, needle at full scale right",
+        "FROM, needle at full scale right",
+        "FROM, needle at full scale left"
+      ],
+      "correct_answer": "FROM, aiguille en butée à gauche",
+      "explanation": "La radiale 140 est à 80° de la route 060, donc à moins de 90° : l’affichage est FROM. Depuis la station, l’avion est à droite de cette route ; la route est donc à sa gauche, et l’écart dépasse de loin les 10° de la butée. Placer l’aiguille à droite revient à lui faire montrer l’avion au lieu de la route.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "The 140 radial is 80° from the 060 course, so less than 90°: the display is FROM. Seen from the station, the aeroplane is to the right of this course; the course is therefore to its left, and the deviation is far beyond the 10° of full scale. Placing the needle on the right means making it show the aeroplane instead of the course.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C03",
+      "concept_title": "Intercepter, suivre, passer la station",
+      "level": 2,
+      "question": "Un pilote suit la radiale 270 d’un VOR en éloignement, OBS sur 270, affichage FROM. Au cap magnétique 278°, l’aiguille reste centrée depuis plusieurs minutes. Que doit-il conclure ?",
+      "question_en": "A pilot is following the 270 radial of a VOR outbound, OBS on 270, FROM displayed. On magnetic heading 278°, the needle has stayed centred for several minutes. What should the pilot conclude?",
+      "options": [
+        "Le vent vient de la gauche : garder le cap 278°",
+        "Le vent vient de la gauche : revenir au cap 270°",
+        "Le vent vient de la droite : revenir au cap 270°",
+        "Le vent vient de la droite : garder le cap 278°"
+      ],
+      "options_en": [
+        "The wind is from the left: hold heading 278°",
+        "The wind is from the left: return to heading 270°",
+        "The wind is from the right: return to heading 270°",
+        "The wind is from the right: hold heading 278°"
+      ],
+      "correct_answer": "Le vent vient de la droite : garder le cap 278°",
+      "explanation": "Une aiguille qui reste centrée prouve que l’avion se maintient sur la radiale : le cap 278° compense exactement la dérive et doit être gardé. Le nez est tourné de 8° à droite de la route, donc vers le vent, qui vient de la droite. Revenir au cap 270° ferait dériver l’avion à gauche de la radiale.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "A needle that stays centred proves that the aeroplane remains on the radial: heading 278° exactly compensates for the drift and must be held. The nose is turned 8° to the right of the course, so towards the wind, which comes from the right. Returning to heading 270° would let the aeroplane drift left of the radial.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_NAV_015_C04",
+      "concept_title": "Portée, erreurs et contrôles du VOR",
+      "level": 2,
+      "question": "L’erreur totale d’un VOR est d’environ ±5°. À 48 NM de la station, avec l’aiguille centrée, l’écart latéral réel peut donc atteindre environ :",
+      "question_en": "The total error of a VOR is about ±5°. At 48 NM from the station, with the needle centred, the actual lateral offset may therefore be up to about:",
+      "options": [
+        "0,8 NM",
+        "4 NM",
+        "8 NM",
+        "5 NM"
+      ],
+      "options_en": [
+        "0.8 NM",
+        "4 NM",
+        "8 NM",
+        "5 NM"
+      ],
+      "correct_answer": "4 NM",
+      "explanation": "Un degré vaut 1 NM à 60 NM : l’écart est de 5 × 48 / 60 = 4 NM. Répondre 5 NM applique cette équivalence sans tenir compte de la distance. La valeur de 0,8 NM correspond à 1° seulement, celle de 8 NM à la déviation totale de 10°.\n\n![Vue de dessus d’un VOR : une ligne sépare le côté TO du côté FROM ; trois avions sur la même radiale, à des caps différents, ont le même indicateur.](/illustrations/lapl-nav-015.svg)",
+      "explanation_en": "One degree is 1 NM at 60 NM: the offset is 5 × 48 / 60 = 4 NM. Answering 5 NM applies this equivalence without taking the distance into account. The value of 0.8 NM corresponds to only 1°, that of 8 NM to the full-scale deviation of 10°.\n\n![Top view of a VOR: a line separates the TO side from the FROM side; three aeroplanes on the same radial, on different headings, have the same indicator.](/illustrations/en/lapl-nav-015.svg)",
+      "tags": [
+        "LAPL",
+        "navigation",
+        "exam-mcq",
+        "exam-subject:navigation"
+      ],
+      "syllabus_item": "NAV.15",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation",
+        "https://www.easa.europa.eu/en/downloads/115485/en#page=170",
+        "https://www.sia.aviation-civile.gouv.fr/",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "check": {
+        "expr": "5*48/60",
+        "value": 4,
+        "tol": 0.05
+      },
+      "exam_subject": "navigation",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — navigation",
+      "practice_format": "mcq"
+    }
+  ]
+}

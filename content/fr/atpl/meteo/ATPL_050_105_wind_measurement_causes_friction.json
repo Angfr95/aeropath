@@ -1,0 +1,813 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_105",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Le vent : mesure, causes et frottement",
+    "chapter_title_en": "Wind: measurement, causes and friction",
+    "learning_objective": "Interpréter un vent observé, déduire le vent d’une carte d’isobares et estimer son changement entre le sol et l’altitude.",
+    "learning_objective_en": "Interpret an observed wind, deduce the wind from an isobar chart and estimate its change between the ground and altitude.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 5,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Annexe 5 : unités de mesure",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/2FjvUIMpeByT/icao_annex_5_unitsofmeasurementtobeusedinairandgroundoperations.pdf"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-105.svg",
+      "alt": "Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle",
+      "alt_en": "Path of an air parcel between straight isobars, with the forces acting on it",
+      "title": "Naissance d’un vent parallèle aux isobares",
+      "title_en": "Birth of a wind parallel to the isobars",
+      "subtitle": "Hémisphère nord, au-dessus de la couche de frottement",
+      "subtitle_en": "Northern hemisphere, above the friction layer"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_105_C01",
+      "title": "Définir et mesurer le vent",
+      "title_en": "Defining and measuring the wind",
+      "content": "![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)\n\nLe vent du METAR et celui que donne la tour peuvent différer au même instant sans que personne ne se trompe. Ils n’ont ni la même référence ni la même durée de mesure.\n\n### Définitions\n- **Vent** : déplacement **horizontal** de l’air par rapport à la surface de la Terre. Sa direction est celle **d’où il vient** : un vent du 270° vient de l’ouest.\n- **Vent de surface** : vent mesuré par un anémomètre placé à **10 m au-dessus du sol**, dans un endroit dégagé, pour que les obstacles proches ne le faussent pas.\n\n### Les unités\nLa vitesse se donne en **nœuds (kt)** ou en **mètres par seconde (m/s)** selon les pays. Les annexes de l’OACI (Organisation de l’aviation civile internationale) retiennent **1 kt = 0,5 m/s** : 12 m/s valent environ 24 kt.\n\nLa direction se donne en degrés, par rapport à deux nords différents :\n- **nord vrai** dans les messages météorologiques et sur les cartes ;\n- **nord magnétique** quand la tour l’annonce, car les pistes sont numérotées d’après leur orientation magnétique.\n\nPassage de l’un à l’autre : on **ajoute** une déclinaison ouest à la direction vraie, on **retranche** une déclinaison est. Un vent vrai du 100° avec 6° de déclinaison est devient un vent magnétique du 094°.\n\n### Un vent moyen\nLe vent varie sans cesse. On communique donc une moyenne :\n\n| Message | Durée de la moyenne |\n|---|---|\n| Messages d’observations régulières et spéciales **locales**, organismes de la circulation aérienne | **2 minutes** |\n| **METAR et SPECI** | **10 minutes** |\n\nLa moyenne courte suit mieux les conditions de l’atterrissage. La moyenne longue représente mieux l’aérodrome pour préparer un vol.\n\n**À retenir**\n\n- Vent de surface : 10 m au-dessus du sol, nommé d’après sa provenance.\n- METAR et SPECI : 10 minutes, nord vrai. Tour : 2 minutes, nord magnétique.\n- 1 kt vaut environ 0,5 m/s.",
+      "content_en": "![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)\n\nThe wind in the METAR and the wind given by the tower may differ at the same moment without anyone being wrong. They have neither the same reference nor the same measuring period.\n\n### Definitions\n- **Wind**: **horizontal** motion of the air relative to the surface of the Earth. Its direction is the one **from which it comes**: a 270° wind comes from the west.\n- **Surface wind**: wind measured by an anemometer placed **10 m above the ground**, in an open place, so that nearby obstacles do not distort it.\n\n### The units\nSpeed is given in **knots (kt)** or in **metres per second (m/s)** depending on the country. The annexes of ICAO (International Civil Aviation Organization) use **1 kt = 0.5 m/s**: 12 m/s is about 24 kt.\n\nDirection is given in degrees, relative to two different norths:\n- **true north** in meteorological reports and on charts;\n- **magnetic north** when the tower announces it, because runways are numbered from their magnetic orientation.\n\nTo go from one to the other: **add** a westerly variation to the true direction, **subtract** an easterly variation. A true wind of 100° with 6° of easterly variation becomes a magnetic wind of 094°.\n\n### A mean wind\nWind varies all the time. A mean value is therefore given:\n\n| Report | Averaging period |\n|---|---|\n| **Local** routine and special reports, air traffic services units | **2 minutes** |\n| **METAR and SPECI** | **10 minutes** |\n\nThe short mean follows landing conditions better. The long mean represents the aerodrome better for planning a flight.\n\n**Key points**\n\n- Surface wind: 10 m above the ground, named after where it comes from.\n- METAR and SPECI: 10 minutes, true north. Tower: 2 minutes, magnetic north.\n- 1 kt is about 0.5 m/s.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.02.01.01.01",
+        "050.02.01.01.02",
+        "050.02.01.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.01.01.01, 050.02.01.01.02, 050.02.01.01.03"
+    },
+    {
+      "concept_id": "ATPL_050_105_C02",
+      "title": "Gradient de pression, force de Coriolis et vent géostrophique",
+      "title_en": "Pressure gradient, Coriolis force and geostrophic wind",
+      "content": "Une carte d’isobares suffit pour estimer le vent de croisière : sa direction se lit sur les lignes, sa force sur leur écartement.\n\n### La force de pression\nLe **gradient horizontal de pression** est la variation de pression par unité de distance horizontale, mesurée **perpendiculairement aux isobares** (lignes d’égale pression). Isobares serrées : gradient fort.\n\nLa **force de pression** pousse l’air des **hautes vers les basses pressions**, perpendiculairement aux isobares. Elle est la cause première du vent, et elle est d’autant plus forte que le gradient est fort.\n\n### La force de Coriolis\nLa Terre tourne sous l’air en mouvement. Pour un observateur au sol, tout se passe comme si une force déviait cet air : la **force de Coriolis**.\n- Elle agit **perpendiculairement au vent** : à sa **droite dans l’hémisphère nord**, à sa **gauche dans l’hémisphère sud**.\n- Elle augmente avec la **vitesse du vent** et avec la **latitude** : nulle à l’équateur, maximale aux pôles.\n- Elle change la direction de l’air, pas sa vitesse. Sans vent, elle n’existe pas.\n\n### Naissance du vent géostrophique\nL’air immobile est d’abord poussé vers les basses pressions. Il accélère ; la force de Coriolis grandit et le dévie. Quand les deux forces deviennent **égales et opposées**, l’air avance sans accélérer, **parallèlement aux isobares** : c’est le **vent géostrophique**. Il suppose des isobares droites, et une altitude où le frottement du sol n’agit plus.\n\n- **Hémisphère nord** : dos au vent, les basses pressions sont à **gauche**.\n- **Hémisphère sud** : dos au vent, elles sont à **droite**.\n\nEn altitude, la règle est la même avec les **isohypses**, lignes d’égale altitude d’une surface de pression constante.\n\n### L’effet de la latitude (programme ATPL)\nLa vitesse du vent géostrophique est proportionnelle au gradient et inversement proportionnelle à la masse volumique de l’air et au **sinus de la latitude**. Pour un même écartement d’isobares, le vent est donc **plus fort aux basses latitudes** : la force de Coriolis y est faible pour une vitesse donnée, et l’air doit aller plus vite pour équilibrer la force de pression.\n\nExemple : 40 kt à 50° (sinus 0,77) deviennent à 35° (sinus 0,57), avec le même gradient, 40 × 0,77 ÷ 0,57 = 54 kt. Près de l’équateur, l’équilibre n’existe plus et la formule ne s’applique pas.\n\n**À retenir**\n\n- Force de pression : des hautes vers les basses pressions, perpendiculaire aux isobares.\n- Coriolis : à droite du vent au nord, à gauche au sud, croît avec la vitesse et la latitude.\n- Vent géostrophique : parallèle aux isobares, basses pressions à gauche dans l’hémisphère nord.",
+      "content_en": "An isobar chart is enough to estimate the cruising wind: its direction is read along the lines, its strength from their spacing.\n\n### The pressure force\nThe **horizontal pressure gradient** is the change of pressure per unit of horizontal distance, measured **at right angles to the isobars** (lines of equal pressure). Closely spaced isobars: strong gradient.\n\nThe **pressure gradient force** pushes the air from **high towards low pressure**, at right angles to the isobars. It is the primary cause of wind, and the stronger the gradient, the stronger the force.\n\n### The Coriolis force\nThe Earth turns beneath the moving air. For an observer on the ground, everything happens as if a force were deflecting this air: the **Coriolis force**.\n- It acts **at right angles to the wind**: to its **right in the northern hemisphere**, to its **left in the southern hemisphere**.\n- It increases with **wind speed** and with **latitude**: zero at the equator, greatest at the poles.\n- It changes the direction of the air, not its speed. Without wind, it does not exist.\n\n### How the geostrophic wind develops\nAir at rest is first pushed towards low pressure. It accelerates; the Coriolis force grows and deflects it. When the two forces become **equal and opposite**, the air moves without accelerating, **parallel to the isobars**: this is the **geostrophic wind**. It assumes straight isobars, and an altitude where the friction of the ground no longer acts.\n\n- **Northern hemisphere**: with your back to the wind, low pressure is on the **left**.\n- **Southern hemisphere**: with your back to the wind, it is on the **right**.\n\nAloft, the rule is the same with **contours** (isohypses), lines of equal altitude of a constant-pressure surface.\n\n### The effect of latitude (ATPL syllabus)\nGeostrophic wind speed is proportional to the gradient and inversely proportional to the density of the air and to the **sine of the latitude**. For the same spacing of isobars, the wind is therefore **stronger at low latitudes**: the Coriolis force there is weak for a given speed, and the air must move faster to balance the pressure force.\n\nExample: 40 kt at 50° (sine 0.77) becomes at 35° (sine 0.57), with the same gradient, 40 × 0.77 ÷ 0.57 = 54 kt. Near the equator the balance no longer exists and the formula does not apply.\n\n**Key points**\n\n- Pressure gradient force: from high to low pressure, at right angles to the isobars.\n- Coriolis: to the right of the wind in the north, to the left in the south, grows with speed and latitude.\n- Geostrophic wind: parallel to the isobars, low pressure on the left in the northern hemisphere.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.02.02.01.01",
+        "050.02.02.01.02",
+        "050.02.02.01.03",
+        "050.02.02.01.04",
+        "050.02.02.01.05",
+        "050.02.02.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.01, 050.02.02.01.02, 050.02.02.01.03, 050.02.02.01.04, 050.02.02.01.05, 050.02.02.01.06"
+    },
+    {
+      "concept_id": "ATPL_050_105_C03",
+      "title": "Le vent du gradient autour des centres",
+      "title_en": "The gradient wind around pressure centres",
+      "content": "À écartement égal des isobares, le vent n’est pas le même autour d’une dépression et autour d’un anticyclone. Le vent géostrophique, prévu pour des lignes droites, doit être corrigé.\n\n### Une troisième force\nQuand les isobares sont courbes, l’air tourne. Il subit alors une **force centrifuge**, dirigée vers l’extérieur du virage. Le vent qui équilibre la force de pression, la force de Coriolis et la force centrifuge est le **vent du gradient**. Il reste parallèle aux isobares.\n\n### Autour d’une dépression\nLa force de pression est dirigée vers le centre. La force centrifuge s’y **oppose** : il reste moins de force à équilibrer par Coriolis. Le vent est **plus faible** que le vent géostrophique.\n\n### Autour d’un anticyclone\nLa force de pression est dirigée vers l’extérieur. La force centrifuge s’y **ajoute** : Coriolis doit équilibrer davantage. Le vent est **plus fort** que le vent géostrophique.\n\n| | Dépression | Anticyclone |\n|---|---|---|\n| Force centrifuge et force de pression | sens opposés | même sens |\n| Vent du gradient | inférieur au géostrophique | supérieur au géostrophique |\n| Rotation dans l’hémisphère nord | sens inverse des aiguilles d’une montre | sens des aiguilles d’une montre |\n| Rotation dans l’hémisphère sud | sens des aiguilles d’une montre | sens inverse |\n\n### Le piège\nCette comparaison se fait **à latitude et écartement d’isobares égaux**. Dans la réalité, les vents les plus forts se trouvent autour des dépressions, parce que les isobares y sont en général bien plus serrées.\n\n**À retenir**\n\n- Isobares courbes : une force centrifuge s’ajoute au bilan.\n- Dépression : vent plus faible que le géostrophique. Anticyclone : vent plus fort.",
+      "content_en": "For equal spacing of the isobars, the wind is not the same around a depression and around an anticyclone. The geostrophic wind, designed for straight lines, must be corrected.\n\n### A third force\nWhen the isobars are curved, the air turns. It then undergoes a **centrifugal force**, directed towards the outside of the turn. The wind that balances the pressure gradient force, the Coriolis force and the centrifugal force is the **gradient wind**. It remains parallel to the isobars.\n\n### Around a depression\nThe pressure gradient force is directed towards the centre. The centrifugal force **opposes** it: less force remains to be balanced by Coriolis. The wind is **weaker** than the geostrophic wind.\n\n### Around an anticyclone\nThe pressure gradient force is directed outwards. The centrifugal force **adds** to it: Coriolis must balance more. The wind is **stronger** than the geostrophic wind.\n\n| | Depression | Anticyclone |\n|---|---|---|\n| Centrifugal force and pressure gradient force | opposite directions | same direction |\n| Gradient wind | less than geostrophic | more than geostrophic |\n| Rotation in the northern hemisphere | anticlockwise | clockwise |\n| Rotation in the southern hemisphere | clockwise | anticlockwise |\n\n### The trap\nThis comparison is made **for equal latitude and equal isobar spacing**. In reality the strongest winds are found around depressions, because the isobars there are generally much closer together.\n\n**Key points**\n\n- Curved isobars: a centrifugal force joins the balance.\n- Depression: wind weaker than geostrophic. Anticyclone: wind stronger.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.02.02.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.07"
+    },
+    {
+      "concept_id": "ATPL_050_105_C04",
+      "title": "Le vent dans la couche de frottement",
+      "title_en": "Wind in the friction layer",
+      "content": "Entre 3 000 ft et la piste, le vent tourne et faiblit. Le savoir permet de prévoir la correction de dérive et la perte de vent de face en finale.\n\n### Pourquoi le vent change\nLa **couche de frottement** est la couche basse, épaisse en moyenne de 2 000 à 3 000 ft, où les obstacles et le relief freinent l’air. Un vent freiné subit une force de Coriolis plus faible. La force de pression l’emporte un peu, et l’air **traverse les isobares vers les basses pressions**.\n\n### Les valeurs à utiliser à l’examen\n\n| Surface | Vitesse par rapport au vent géostrophique | Angle avec les isobares |\n|---|---|---|\n| Mer | environ **70 %** | environ **10°** |\n| Terre | environ **50 %** | environ **30°** |\n\nSens de la rotation, **en descendant vers le sol** :\n- hémisphère **nord** : la direction **diminue** (le vent tourne à gauche) ;\n- hémisphère **sud** : la direction **augmente** (le vent tourne à droite).\n\nEn montant, c’est l’inverse, et le vent se renforce.\n\nExemple, hémisphère nord, vent géostrophique du 270° à 40 kt :\n- sur terre, au sol : 240° pour 20 kt ;\n- sur mer, en surface : 260° pour 28 kt.\n\nDans l’hémisphère sud, le même vent géostrophique donnerait 300° pour 20 kt sur terre.\n\n### Le jour et la nuit\nLe jour, le soleil chauffe le sol et la convection brasse la couche : l’air rapide du haut descend, l’air lent du bas monte. Le vent de surface **se renforce** et sa direction **se rapproche** du vent d’altitude. La nuit, par ciel clair, l’air du bas devient stable et ne se mélange plus : le vent de surface **faiblit** et s’écarte davantage du vent d’altitude, tandis que le vent se renforce quelques centaines de pieds plus haut. Sur mer, cette variation est faible.\n\n### L’épaisseur de la couche\nTrois facteurs l’augmentent :\n- un **relief** accidenté ;\n- un **vent fort** ;\n- un air **instable**, qui se mélange facilement.\n\nElle peut dépasser 5 000 ft un après-midi instable et se réduire à quelques centaines de pieds par une nuit claire.\n\n**À retenir**\n\n- Mer : 70 % et 10°. Terre : 50 % et 30°. Toujours vers les basses pressions.\n- Hémisphère nord, en montant : le vent tourne à droite et se renforce.\n- Nuit claire : vent de surface plus faible, couche plus mince.",
+      "content_en": "Between 3,000 ft and the runway the wind turns and weakens. Knowing this lets you foresee the drift correction and the loss of headwind on final.\n\n### Why the wind changes\nThe **friction layer** is the low layer, on average 2,000 to 3,000 ft deep, in which obstacles and terrain slow the air. A slowed wind undergoes a weaker Coriolis force. The pressure gradient force slightly prevails, and the air **crosses the isobars towards low pressure**.\n\n### The values to be used in the examination\n\n| Surface | Speed compared with the geostrophic wind | Angle with the isobars |\n|---|---|---|\n| Sea | about **70 %** | about **10°** |\n| Land | about **50 %** | about **30°** |\n\nDirection of turning, **when descending towards the ground**:\n- **northern** hemisphere: the direction **decreases** (the wind backs);\n- **southern** hemisphere: the direction **increases** (the wind veers).\n\nWhen climbing the reverse applies, and the wind strengthens.\n\nExample, northern hemisphere, geostrophic wind 270° at 40 kt:\n- over land, at the ground: 240° at 20 kt;\n- over the sea, at the surface: 260° at 28 kt.\n\nIn the southern hemisphere the same geostrophic wind would give 300° at 20 kt over land.\n\n### Day and night\nBy day the sun heats the ground and convection stirs the layer: fast air from above comes down, slow air from below goes up. The surface wind **strengthens** and its direction **comes closer** to that of the wind aloft. On a clear night the lowest air becomes stable and no longer mixes: the surface wind **weakens** and departs further from the wind aloft, while the wind strengthens a few hundred feet higher. Over the sea this variation is small.\n\n### The depth of the layer\nThree factors increase it:\n- rough **terrain**;\n- a **strong wind**;\n- **unstable** air, which mixes easily.\n\nIt may exceed 5,000 ft on an unstable afternoon and shrink to a few hundred feet on a clear night.\n\n**Key points**\n\n- Sea: 70 % and 10°. Land: 50 % and 30°. Always towards low pressure.\n- Northern hemisphere, when climbing: the wind veers and strengthens.\n- Clear night: weaker surface wind, thinner layer.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.02.02.02.01",
+        "050.02.02.02.02",
+        "050.02.02.02.03",
+        "050.02.02.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.02.01, 050.02.02.02.02, 050.02.02.02.03, 050.02.02.02.04"
+    },
+    {
+      "concept_id": "ATPL_050_105_C05",
+      "title": "Convergence et divergence",
+      "title_en": "Convergence and divergence",
+      "content": "Une dépression se creuse ou se comble selon ce qui se passe à 30 000 ft au-dessus d’elle. C’est la clé des bulletins qui parlent d’un « courant-jet actif ».\n\n### Définitions\n- **Convergence** : dans une zone, il **entre** horizontalement plus d’air qu’il n’en sort.\n- **Divergence** : il en **sort** plus qu’il n’en entre.\n\nElles naissent de deux façons :\n- par la **direction** : des vents qui se rapprochent ou s’écartent, par exemple l’air qui traverse les isobares vers le centre d’une dépression ;\n- par la **vitesse** : un vent qui ralentit d’amont en aval accumule l’air (convergence), un vent qui accélère le disperse (divergence).\n\n### Le lien avec les mouvements verticaux\nL’air accumulé près du sol ne peut que monter ; l’air qui manque est remplacé par de l’air venu du dessus.\n\n| Système en surface | Près du sol | Mouvement vertical | En altitude |\n|---|---|---|---|\n| Dépression | convergence | **ascendance**, refroidissement, nuages | divergence |\n| Anticyclone | divergence | **subsidence** (descente lente), réchauffement, ciel souvent dégagé | convergence |\n\n### Qui l’emporte ?\nLa pression au sol dépend de la masse d’air de toute la colonne.\n- La divergence en altitude retire **plus** d’air que la convergence du bas n’en apporte : la pression au sol **baisse**, la dépression se **creuse**.\n- Elle en retire **moins** : la pression monte, la dépression se **comble**.\n- La convergence en altitude dépasse la divergence du bas : l’anticyclone se **renforce**.\n\nExemple : au FL 300, le vent passe de 70 kt à 40 kt le long du même courant d’ouest. L’air s’accumule : il y a convergence en altitude, ce qui favorise la hausse de la pression au sol et la subsidence.\n\n**À retenir**\n\n- Convergence : il entre plus d’air qu’il n’en sort. Divergence : l’inverse.\n- Dépression : convergence en bas, ascendance, divergence en haut.\n- Divergence d’altitude dominante : la dépression se creuse.",
+      "content_en": "A depression deepens or fills according to what happens 30,000 ft above it. This is the key to bulletins that mention an “active jet stream”.\n\n### Definitions\n- **Convergence**: in an area, more air **enters** horizontally than leaves.\n- **Divergence**: more air **leaves** than enters.\n\nThey arise in two ways:\n- through **direction**: winds that come together or spread apart, for example air crossing the isobars towards the centre of a depression;\n- through **speed**: a wind that slows down along its path accumulates air (convergence), a wind that speeds up scatters it (divergence).\n\n### The link with vertical motion\nAir accumulated near the ground can only rise; missing air is replaced by air from above.\n\n| Surface system | Near the ground | Vertical motion | Aloft |\n|---|---|---|---|\n| Depression | convergence | **ascent**, cooling, cloud | divergence |\n| Anticyclone | divergence | **subsidence** (slow descent), warming, sky often clear | convergence |\n\n### Which one prevails?\nSurface pressure depends on the mass of air in the whole column.\n- Divergence aloft removes **more** air than low-level convergence brings in: surface pressure **falls**, the depression **deepens**.\n- It removes **less**: pressure rises, the depression **fills**.\n- Convergence aloft exceeds low-level divergence: the anticyclone **intensifies**.\n\nExample: at FL 300 the wind goes from 70 kt to 40 kt along the same westerly flow. Air accumulates: there is convergence aloft, which favours a rise in surface pressure and subsidence.\n\n**Key points**\n\n- Convergence: more air enters than leaves. Divergence: the reverse.\n- Depression: convergence below, ascent, divergence above.\n- Dominant divergence aloft: the depression deepens.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.02.02.03.01",
+        "050.02.02.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.03.01, 050.02.02.03.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_105_C01",
+      "concept_title": "Définir et mesurer le vent",
+      "level": 1,
+      "question": "Un message indique un vent de surface du 240°. Il s’agit d’un déplacement horizontal de l’air mesuré :",
+      "question_en": "A report gives a surface wind of 240°. This is a horizontal motion of the air measured:",
+      "options": [
+        "à 10 m au-dessus du sol et allant vers le 240°",
+        "à 2 m au-dessus du sol et allant vers le 240°",
+        "à 2 m au-dessus du sol et venant du 240°",
+        "à 10 m au-dessus du sol et venant du 240°"
+      ],
+      "options_en": [
+        "at 10 m above the ground and going towards 240°",
+        "at 2 m above the ground and going towards 240°",
+        "at 2 m above the ground and coming from 240°",
+        "at 10 m above the ground and coming from 240°"
+      ],
+      "correct_answer": "à 10 m au-dessus du sol et venant du 240°",
+      "explanation": "Le vent de surface est mesuré à 10 m au-dessus du sol, dans un endroit dégagé, et sa direction est celle d’où il vient. La hauteur de 2 m est voisine de celle du thermomètre sous abri, pas de l’anémomètre. Prendre la direction du vent pour celle vers laquelle il va inverse le vent de face et le vent arrière.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Surface wind is measured at 10 m above the ground, in an open place, and its direction is the one from which it comes. The height of 2 m is close to that of the screened thermometer, not of the anemometer. Taking the wind direction as the one towards which it goes swaps headwind and tailwind.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C01",
+      "concept_title": "Définir et mesurer le vent",
+      "level": 1,
+      "question": "Comment sont donnés le vent d’un METAR et celui qu’annonce la tour de contrôle ?",
+      "question_en": "How are the wind in a METAR and the wind announced by the control tower given?",
+      "options": [
+        "METAR : 10 minutes, degrés vrais ; tour : 2 minutes, degrés magnétiques",
+        "METAR : 2 minutes, degrés vrais ; tour : 10 minutes, degrés magnétiques",
+        "METAR : 2 minutes, degrés magnétiques ; tour : 10 minutes, degrés vrais",
+        "METAR : 10 minutes, degrés magnétiques ; tour : 2 minutes, degrés vrais"
+      ],
+      "options_en": [
+        "METAR: 10 minutes, degrees true; tower: 2 minutes, degrees magnetic",
+        "METAR: 2 minutes, degrees true; tower: 10 minutes, degrees magnetic",
+        "METAR: 2 minutes, degrees magnetic; tower: 10 minutes, degrees true",
+        "METAR: 10 minutes, degrees magnetic; tower: 2 minutes, degrees true"
+      ],
+      "correct_answer": "METAR : 10 minutes, degrés vrais ; tour : 2 minutes, degrés magnétiques",
+      "explanation": "Le METAR donne un vent moyen sur 10 minutes, rapporté au nord vrai comme tous les messages météorologiques. La tour transmet un vent moyen sur 2 minutes, plus proche des conditions de l’atterrissage, en degrés magnétiques, comme l’orientation des pistes. Permuter les durées ou les nords est l’erreur habituelle.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The METAR gives a wind averaged over 10 minutes, relative to true north like all meteorological reports. The tower passes a wind averaged over 2 minutes, closer to landing conditions, in degrees magnetic, like the orientation of runways. Swapping the periods or the norths is the usual mistake.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.01.01.03",
+        "050.02.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.01.01.03, 050.02.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "regulatory_reference": "LO 050.02.01.01.03 ; Doc 4444, 11.4.3.2.3 a)"
+    },
+    {
+      "concept_id": "ATPL_050_105_C01",
+      "concept_title": "Définir et mesurer le vent",
+      "level": 2,
+      "question": "Le METAR d’un aérodrome donne un vent du 250° à 10 m/s. La déclinaison magnétique y est de 10° ouest. Si le vent ne change pas, la tour, qui utilise les nœuds, annonce un vent proche du :",
+      "question_en": "The METAR of an aerodrome gives a wind of 250° at 10 m/s. The magnetic variation there is 10° west. If the wind does not change, the tower, which uses knots, announces a wind close to:",
+      "options": [
+        "260° à 5 kt",
+        "240° à 20 kt",
+        "260° à 20 kt",
+        "240° à 5 kt"
+      ],
+      "options_en": [
+        "260° at 5 kt",
+        "240° at 20 kt",
+        "260° at 20 kt",
+        "240° at 5 kt"
+      ],
+      "correct_answer": "260° à 20 kt",
+      "explanation": "Le METAR est en degrés vrais, la tour annonce en degrés magnétiques. Avec une déclinaison ouest, on ajoute : 250 + 10 = 260°. Un nœud vaut environ 0,5 m/s, donc 10 m/s valent environ 20 kt. Retrancher la déclinaison ouest donne 240°. Multiplier la vitesse par 0,5 au lieu de la diviser donne 5 kt.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The METAR is in degrees true, the tower announces in degrees magnetic. With a westerly variation, add: 250 + 10 = 260°. One knot is about 0.5 m/s, so 10 m/s is about 20 kt. Subtracting the westerly variation gives 240°. Multiplying the speed by 0.5 instead of dividing it gives 5 kt.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.01.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Doc 4444, 11.4.3.2.3 a) ; Annexe 5"
+    },
+    {
+      "concept_id": "ATPL_050_105_C02",
+      "concept_title": "Gradient de pression, force de Coriolis et vent géostrophique",
+      "level": 1,
+      "question": "La force horizontale de pression, cause première du vent, est dirigée perpendiculairement aux isobares :",
+      "question_en": "The horizontal pressure gradient force, the primary cause of wind, is directed at right angles to the isobars:",
+      "options": [
+        "vers les hautes pressions, et elle est plus forte si les isobares sont écartées",
+        "vers les basses pressions, et elle est plus forte si les isobares sont serrées",
+        "vers les hautes pressions, et elle est plus forte si les isobares sont serrées",
+        "vers les basses pressions, et elle est plus forte si les isobares sont écartées"
+      ],
+      "options_en": [
+        "towards high pressure, and it is stronger if the isobars are far apart",
+        "towards low pressure, and it is stronger if the isobars are close together",
+        "towards high pressure, and it is stronger if the isobars are close together",
+        "towards low pressure, and it is stronger if the isobars are far apart"
+      ],
+      "correct_answer": "vers les basses pressions, et elle est plus forte si les isobares sont serrées",
+      "explanation": "L’air est poussé des hautes vers les basses pressions. Le gradient est la variation de pression par unité de distance : des isobares serrées indiquent une forte variation sur une courte distance, donc une force importante. Des isobares écartées correspondent à un gradient faible et à un vent faible.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Air is pushed from high towards low pressure. The gradient is the change of pressure per unit of distance: closely spaced isobars indicate a large change over a short distance, hence a large force. Widely spaced isobars correspond to a weak gradient and a light wind.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.01",
+        "050.02.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.01, 050.02.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C02",
+      "concept_title": "Gradient de pression, force de Coriolis et vent géostrophique",
+      "level": 2,
+      "question": "Dans l’hémisphère sud, la force de Coriolis qui s’exerce sur l’air en mouvement est dirigée :",
+      "question_en": "In the southern hemisphere, the Coriolis force acting on moving air is directed:",
+      "options": [
+        "à gauche du vent, et elle diminue quand le vent se renforce",
+        "à gauche du vent, et elle augmente quand le vent se renforce",
+        "à droite du vent, et elle augmente quand le vent se renforce",
+        "à droite du vent, et elle diminue quand le vent se renforce"
+      ],
+      "options_en": [
+        "to the left of the wind, and it decreases when the wind strengthens",
+        "to the left of the wind, and it increases when the wind strengthens",
+        "to the right of the wind, and it increases when the wind strengthens",
+        "to the right of the wind, and it decreases when the wind strengthens"
+      ],
+      "correct_answer": "à gauche du vent, et elle augmente quand le vent se renforce",
+      "explanation": "La force de Coriolis agit perpendiculairement au vent : à droite dans l’hémisphère nord, à gauche dans l’hémisphère sud. Elle est proportionnelle à la vitesse du vent et augmente avec la latitude. Répondre « à droite » applique la règle de l’hémisphère nord. Si elle diminuait quand le vent se renforce, elle ne pourrait jamais équilibrer la force de pression.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The Coriolis force acts at right angles to the wind: to the right in the northern hemisphere, to the left in the southern hemisphere. It is proportional to wind speed and increases with latitude. Answering “to the right” applies the rule of the northern hemisphere. If it decreased when the wind strengthens, it could never balance the pressure force.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C02",
+      "concept_title": "Gradient de pression, force de Coriolis et vent géostrophique",
+      "level": 1,
+      "question": "Le vent géostrophique s’établit quand deux forces deviennent égales et opposées. Ce sont :",
+      "question_en": "The geostrophic wind becomes established when two forces become equal and opposite. They are:",
+      "options": [
+        "la force centrifuge et la force de Coriolis",
+        "la force de pression et la force de frottement",
+        "la force centrifuge et la force de frottement",
+        "la force de pression et la force de Coriolis"
+      ],
+      "options_en": [
+        "the centrifugal force and the Coriolis force",
+        "the pressure gradient force and the friction force",
+        "the centrifugal force and the friction force",
+        "the pressure gradient force and the Coriolis force"
+      ],
+      "correct_answer": "la force de pression et la force de Coriolis",
+      "explanation": "L’air accélère vers les basses pressions ; la force de Coriolis grandit avec sa vitesse et le dévie jusqu’à équilibrer exactement la force de pression. Le vent suit alors les isobares. Le frottement n’agit que dans la couche basse et fait justement quitter cet équilibre. La force centrifuge intervient quand les isobares sont courbes, pour le vent du gradient.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The air accelerates towards low pressure; the Coriolis force grows with its speed and deflects it until it exactly balances the pressure gradient force. The wind then follows the isobars. Friction acts only in the low layer and is precisely what upsets this balance. The centrifugal force comes in when the isobars are curved, for the gradient wind.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C02",
+      "concept_title": "Gradient de pression, force de Coriolis et vent géostrophique",
+      "level": 3,
+      "question": "À 60° de latitude nord, le vent géostrophique est de 30 kt. Avec le même écartement des isobares et la même masse volumique, il serait à 30° de latitude nord proche de (sin 60° = 0,87 et sin 30° = 0,50) :",
+      "question_en": "At latitude 60° north, the geostrophic wind is 30 kt. With the same isobar spacing and the same air density, at latitude 30° north it would be close to (sin 60° = 0.87 and sin 30° = 0.50):",
+      "options": [
+        "17 kt",
+        "30 kt",
+        "60 kt",
+        "52 kt"
+      ],
+      "options_en": [
+        "17 kt",
+        "30 kt",
+        "60 kt",
+        "52 kt"
+      ],
+      "correct_answer": "52 kt",
+      "explanation": "La vitesse du vent géostrophique est inversement proportionnelle au sinus de la latitude : 30 × 0,87 ÷ 0,50 ≈ 52 kt. Prendre le rapport des latitudes, 60 ÷ 30, au lieu de celui des sinus donne 60 kt. Inverser le rapport des sinus donne 17 kt. Garder 30 kt suppose que seul l’écartement des isobares compte.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Geostrophic wind speed is inversely proportional to the sine of the latitude: 30 × 0.87 ÷ 0.50 ≈ 52 kt. Taking the ratio of the latitudes, 60 ÷ 30, instead of that of the sines gives 60 kt. Inverting the ratio of the sines gives 17 kt. Keeping 30 kt assumes that only the isobar spacing matters.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.06"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "30*sin(radians(60))/sin(radians(30))",
+        "value": 52,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_050_105_C03",
+      "concept_title": "Le vent du gradient autour des centres",
+      "level": 2,
+      "question": "À la même latitude et avec le même écartement d’isobares, le vent autour d’une dépression comparé au vent géostrophique est :",
+      "question_en": "At the same latitude and with the same isobar spacing, the wind around a depression compared with the geostrophic wind is:",
+      "options": [
+        "plus faible, car la force centrifuge s’ajoute à la force de pression",
+        "plus faible, car la force centrifuge s’oppose à la force de pression",
+        "plus fort, car la force centrifuge s’ajoute à la force de pression",
+        "plus fort, car la force centrifuge s’oppose à la force de pression"
+      ],
+      "options_en": [
+        "weaker, because the centrifugal force adds to the pressure gradient force",
+        "weaker, because the centrifugal force opposes the pressure gradient force",
+        "stronger, because the centrifugal force adds to the pressure gradient force",
+        "stronger, because the centrifugal force opposes the pressure gradient force"
+      ],
+      "correct_answer": "plus faible, car la force centrifuge s’oppose à la force de pression",
+      "explanation": "Autour d’une dépression, la force de pression pointe vers le centre et la force centrifuge vers l’extérieur : elles s’opposent. La force de Coriolis nécessaire est plus petite, donc le vent aussi. Dans un anticyclone, elles s’ajoutent et le vent dépasse le vent géostrophique. Répondre « plus fort » pense aux tempêtes réelles, dont les isobares sont plus serrées.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Around a depression the pressure gradient force points towards the centre and the centrifugal force outwards: they oppose each other. The Coriolis force required is smaller, and so is the wind. In an anticyclone they add up and the wind exceeds the geostrophic wind. Answering “stronger” thinks of real storms, whose isobars are closer together.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C03",
+      "concept_title": "Le vent du gradient autour des centres",
+      "level": 2,
+      "question": "Dans l’hémisphère nord, au-dessus de la couche de frottement, un avion fait le tour d’un anticyclone où les isobares sont également espacées. Le vent y tourne :",
+      "question_en": "In the northern hemisphere, above the friction layer, an aeroplane flies around an anticyclone in which the isobars are evenly spaced. The wind there blows:",
+      "options": [
+        "dans le sens des aiguilles d’une montre, plus faible que le vent géostrophique",
+        "en sens inverse des aiguilles d’une montre, plus faible que le vent géostrophique",
+        "dans le sens des aiguilles d’une montre, plus fort que le vent géostrophique",
+        "en sens inverse des aiguilles d’une montre, plus fort que le vent géostrophique"
+      ],
+      "options_en": [
+        "clockwise, weaker than the geostrophic wind",
+        "anticlockwise, weaker than the geostrophic wind",
+        "clockwise, stronger than the geostrophic wind",
+        "anticlockwise, stronger than the geostrophic wind"
+      ],
+      "correct_answer": "dans le sens des aiguilles d’une montre, plus fort que le vent géostrophique",
+      "explanation": "Dos au vent dans l’hémisphère nord, les basses pressions sont à gauche et les hautes à droite : l’air tourne autour de l’anticyclone dans le sens des aiguilles d’une montre. La force centrifuge s’ajoute à la force de pression, toutes deux vers l’extérieur, et le vent dépasse le vent géostrophique. Un vent plus faible et une rotation inverse décrivent une dépression.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "With your back to the wind in the northern hemisphere, low pressure is on the left and high pressure on the right: the air turns clockwise around the anticyclone. The centrifugal force adds to the pressure gradient force, both acting outwards, and the wind exceeds the geostrophic wind. A weaker wind and the opposite rotation describe a depression.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.01.07",
+        "050.02.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.01.07, 050.02.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C04",
+      "concept_title": "Le vent dans la couche de frottement",
+      "level": 3,
+      "question": "La carte de surface en annexe concerne l’hémisphère nord. Au point P, situé en plaine, le vent à 10 m au-dessus du sol vient d’environ :\n\n![Annexe : carte de surface avec un anticyclone, une dépression et un point P](/illustrations/quiz-pro-050-105-f1.svg)",
+      "question_en": "The surface chart in the appendix covers the northern hemisphere. At point P, located over flat land, the wind at 10 m above the ground comes from about:\n\n![Appendix: surface chart with a high, a low and a point P](/illustrations/en/quiz-pro-050-105-f1.svg)",
+      "options": [
+        "330°",
+        "150°",
+        "030°",
+        "360°"
+      ],
+      "options_en": [
+        "330°",
+        "150°",
+        "030°",
+        "360°"
+      ],
+      "correct_answer": "330°",
+      "explanation": "Les isobares sont orientées nord-sud, avec les hautes pressions à l’ouest et les basses à l’est. Dos au vent, les basses pressions sont à gauche : le vent géostrophique vient du 360°. Sur terre, le frottement le dévie d’environ 30° vers les basses pressions : il vient du 330°. Le 030° le ferait souffler vers les hautes pressions ; le 360° oublie le frottement ; le 150° vient de placer les basses pressions à droite, puis de retrancher 30°.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The isobars run north-south, with high pressure to the west and low pressure to the east. With your back to the wind, low pressure is on the left: the geostrophic wind comes from 360°. Over land, friction turns it by about 30° towards low pressure: it comes from 330°. A wind from 030° would blow towards high pressure; 360° forgets friction; 150° results from placing low pressure on the right and then subtracting 30°.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.02.04",
+        "050.02.02.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.02.04, 050.02.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C04",
+      "concept_title": "Le vent dans la couche de frottement",
+      "level": 3,
+      "question": "Dans l’hémisphère nord, au-dessus d’une plaine, le vent de surface est du 120° à 15 kt. Avec les valeurs usuelles du frottement, le vent juste au-dessus de la couche de frottement est proche du :",
+      "question_en": "In the northern hemisphere, over a plain, the surface wind is 120° at 15 kt. Using the usual values for friction, the wind just above the friction layer is close to:",
+      "options": [
+        "150° à 30 kt",
+        "090° à 30 kt",
+        "130° à 21 kt",
+        "110° à 21 kt"
+      ],
+      "options_en": [
+        "150° at 30 kt",
+        "090° at 30 kt",
+        "130° at 21 kt",
+        "110° at 21 kt"
+      ],
+      "correct_answer": "150° à 30 kt",
+      "explanation": "Sur terre, le vent de surface vaut environ 50 % du vent géostrophique et s’en écarte de 30°. En montant dans l’hémisphère nord, le vent tourne à droite et se renforce : 120 + 30 = 150° et 15 ÷ 0,5 = 30 kt. Tourner à gauche donne 090°. Les valeurs de la mer, 10° et 70 %, conduisent à 130° ou 110° et à 21 kt.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Over land the surface wind is about 50 % of the geostrophic wind and differs from it by 30°. When climbing in the northern hemisphere, the wind veers and strengthens: 120 + 30 = 150° and 15 ÷ 0.5 = 30 kt. Turning to the left gives 090°. The values for the sea, 10° and 70 %, lead to 130° or 110° and to 21 kt.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.02.01",
+        "050.02.02.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.02.01, 050.02.02.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C04",
+      "concept_title": "Le vent dans la couche de frottement",
+      "level": 2,
+      "question": "Hémisphère nord, plaine, ciel clair, gradient de pression constant. Entre le milieu de l’après-midi et la nuit, le vent de surface :",
+      "question_en": "Northern hemisphere, plain, clear sky, constant pressure gradient. Between mid-afternoon and night, the surface wind:",
+      "options": [
+        "faiblit et tourne à gauche",
+        "se renforce et tourne à gauche",
+        "se renforce et tourne à droite",
+        "faiblit et tourne à droite"
+      ],
+      "options_en": [
+        "weakens and backs",
+        "strengthens and backs",
+        "strengthens and veers",
+        "weakens and veers"
+      ],
+      "correct_answer": "faiblit et tourne à gauche",
+      "explanation": "L’après-midi, la convection mélange l’air rapide du haut avec l’air du bas. Après le coucher du Soleil, l’air proche du sol se refroidit et devient stable : ce mélange cesse. Le frottement freine davantage le vent de surface, qui faiblit et s’incline plus vers les basses pressions, donc tourne à gauche dans l’hémisphère nord. Le renforcement et la rotation à droite décrivent la matinée.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "In the afternoon, convection mixes the fast air above with the air below. After sunset the air near the ground cools and becomes stable: this mixing stops. Friction slows the surface wind further; it weakens and leans more towards low pressure, hence it backs in the northern hemisphere. Strengthening and veering describe the morning.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C04",
+      "concept_title": "Le vent dans la couche de frottement",
+      "level": 2,
+      "question": "Dans laquelle de ces situations la couche de frottement est-elle la plus épaisse ?",
+      "question_en": "In which of these situations is the friction layer deepest?",
+      "options": [
+        "Vent fort, air stable, plaine unie",
+        "Vent fort, air instable, relief accidenté",
+        "Vent faible, air instable, plaine unie",
+        "Vent faible, air stable, relief accidenté"
+      ],
+      "options_en": [
+        "Strong wind, stable air, smooth plain",
+        "Strong wind, unstable air, rough terrain",
+        "Light wind, unstable air, smooth plain",
+        "Light wind, stable air, rough terrain"
+      ],
+      "correct_answer": "Vent fort, air instable, relief accidenté",
+      "explanation": "Trois facteurs étendent le frottement vers le haut : un vent fort et un relief accidenté créent de la turbulence, et un air instable la laisse se propager. Leur réunion donne la couche la plus épaisse. Un air stable freine les mouvements verticaux et une plaine unie crée peu de tourbillons : chacune des autres situations ne réunit qu’un seul facteur favorable.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Three factors extend friction upwards: a strong wind and rough terrain create turbulence, and unstable air lets it spread. Together they give the deepest layer. Stable air restrains vertical motion and a smooth plain creates few eddies: each of the other situations has only one favourable factor.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C05",
+      "concept_title": "Convergence et divergence",
+      "level": 2,
+      "question": "Dans un anticyclone de l’hémisphère nord, on trouve en général :",
+      "question_en": "In a northern hemisphere anticyclone, one generally finds:",
+      "options": [
+        "une divergence près du sol et un air qui monte",
+        "une convergence près du sol et un air qui descend",
+        "une divergence près du sol et un air qui descend",
+        "une convergence près du sol et un air qui monte"
+      ],
+      "options_en": [
+        "divergence near the ground and air that rises",
+        "convergence near the ground and air that sinks",
+        "divergence near the ground and air that sinks",
+        "convergence near the ground and air that rises"
+      ],
+      "correct_answer": "une divergence près du sol et un air qui descend",
+      "explanation": "Le frottement fait sortir l’air de l’anticyclone près du sol : il y a divergence. L’air qui part est remplacé par de l’air venu du dessus, qui descend, se comprime et se réchauffe, d’où un ciel souvent dégagé. Une convergence près du sol suivie d’une ascendance décrit une dépression, avec ses nuages.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "Friction makes the air leave the anticyclone near the ground: there is divergence. The departing air is replaced by air from above, which sinks, is compressed and warms, hence an often clear sky. Convergence near the ground followed by ascent describes a depression, with its clouds.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.03.01",
+        "050.02.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.03.01, 050.02.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_105_C05",
+      "concept_title": "Convergence et divergence",
+      "level": 3,
+      "question": "Au FL 300, le vent d’ouest est de 50 kt en un point et de 100 kt à 200 NM plus à l’est, sur le même courant rectiligne. Entre ces deux points, la variation de vitesse crée en altitude une :",
+      "question_en": "At FL 300 the westerly wind is 50 kt at one point and 100 kt 200 NM further east, along the same straight flow. Between these two points, the change of speed creates aloft:",
+      "options": [
+        "convergence, qui favorise une baisse de la pression au sol",
+        "convergence, qui favorise une hausse de la pression au sol",
+        "divergence, qui favorise une baisse de la pression au sol",
+        "divergence, qui favorise une hausse de la pression au sol"
+      ],
+      "options_en": [
+        "convergence, which favours a fall in surface pressure",
+        "convergence, which favours a rise in surface pressure",
+        "divergence, which favours a fall in surface pressure",
+        "divergence, which favours a rise in surface pressure"
+      ],
+      "correct_answer": "divergence, qui favorise une baisse de la pression au sol",
+      "explanation": "Le vent accélère vers l’est : il sort plus d’air de la zone qu’il n’en entre, c’est une divergence. Elle retire de l’air à la colonne, ce qui favorise une baisse de la pression au sol, des ascendances et le creusement d’une dépression. Il y aurait convergence, et tendance à la hausse, si le vent ralentissait d’ouest en est.\n\n![Trajectoire d’une particule d’air entre des isobares droites, avec les forces qui agissent sur elle](/illustrations/pro-050-105.svg)",
+      "explanation_en": "The wind accelerates eastwards: more air leaves the area than enters it, which is divergence. It removes air from the column, which favours a fall in surface pressure, ascent and the deepening of a depression. There would be convergence, and a tendency to rise, if the wind slowed down from west to east.\n\n![Path of an air parcel between straight isobars, with the forces acting on it](/illustrations/en/pro-050-105.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.02.02.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.02.02.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-050-105-f1.svg",
+      "alt": "Annexe : carte de surface avec un anticyclone, une dépression et un point P",
+      "alt_en": "Appendix: surface chart with a high, a low and a point P",
+      "kind": "isobars",
+      "params": {
+        "centres": [
+          {
+            "t": "A",
+            "x": 14,
+            "y": 50,
+            "hpa": 1033
+          },
+          {
+            "t": "D",
+            "x": 86,
+            "y": 50,
+            "hpa": 993
+          }
+        ],
+        "step": 5,
+        "points": {
+          "P": [
+            50,
+            50
+          ]
+        }
+      }
+    }
+  ]
+}

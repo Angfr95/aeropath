@@ -3,12 +3,11 @@
     "module_id": "PPL_PERF_002",
     "program": "PPL",
     "subject": "Performance",
-    "chapter_title": "Taux de montée, pente et altitude-densité",
-    "chapter_title_en": "Climb rate, gradient and density altitude",
-    "learning_objective": "Distinguer hauteur gagnée par minute et par distance, puis expliquer l'effet du vent et de la densité.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: two ways of measuring a climb; a groundspeed example; understanding the effect of wind; density and speed selection.",
+    "chapter_title": "Monter : taux, pente et altitude-densité",
+    "chapter_title_en": "Climbing: rate, gradient and density altitude",
+    "learning_objective": "Distinguer taux et pente de montée, les calculer avec la vitesse sol, et prévoir l’effet du vent, de l’altitude-densité et de la masse.",
+    "learning_objective_en": "Distinguish rate and gradient of climb, calculate them with the ground speed, and predict the effect of wind, density altitude and mass.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 15,
     "prerequisites": [
       "PPL_PERF_001",
       "PPL_MET_001"
@@ -17,578 +16,674 @@
       "performance",
       "PPL"
     ],
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-16",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — altitude-densité",
-        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html"
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       },
       {
-        "title": "FAA — départs : relation taux de montée et pente",
-        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html"
+        "title": "FAA — PHAK, chapitre 5 : aérodynamique",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
       },
       {
-        "title": "FAA — Airplane Flying Handbook, décollage et montée",
-        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-perf-002.svg",
-      "alt": "À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur."
+      "alt": "Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.",
+      "alt_en": "Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.",
+      "title": "Même taux de montée, pente différente",
+      "title_en": "Same rate of climb, different gradient",
+      "subtitle": "En une minute, 450 ft gagnés dans les deux cas. Hauteurs exagérées.",
+      "subtitle_en": "In one minute, 450 ft gained in both cases. Heights exaggerated."
     },
     "exam_subject": "flight_performance_planning",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 3
   },
   "concepts": [
     {
       "concept_id": "PPL_PERF_002_C01",
-      "title": "Deux façons de mesurer une montée",
-      "title_en": "Two ways of measuring a climb",
-      "content": "![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)\n\nLe taux de montée exprime une hauteur gagnée par unité de temps, souvent en ft/min. La pente par rapport au sol exprime une hauteur gagnée par distance horizontale au sol, par exemple en ft/NM ou en pourcentage. Une montée de 500 ft/min peut être satisfaisante pour atteindre une altitude mais insuffisante pour franchir un obstacle proche. Avant un calcul, identifier la grandeur réellement nécessaire et ne pas confondre les unités.",
-      "content_en": "![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)\n\nRate of climb is height gained per unit of time, often ft/min. Gradient relative to the ground is height gained per horizontal ground distance, for example ft/NM or a percentage. A 500 ft/min climb may be satisfactory for reaching an altitude but insufficient to clear a nearby obstacle. Before calculating, identify the quantity actually required and do not confuse units.",
+      "title": "Taux et pente, VX et VY",
+      "title_en": "Rate and gradient, VX and VY",
+      "content": "![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)\n\nDeux questions reviennent à chaque montée : quand arrivera-t-on à l’altitude prévue, et passera-t-on au-dessus de l’obstacle ? La première demande un taux, la seconde une pente.\n\n### Deux mesures\n- Le **taux de montée** est la hauteur gagnée par unité de **temps**, en ft/min. Le variomètre l’indique.\n- La **pente de montée** est la hauteur gagnée par unité de **distance horizontale**, en % ou en ft/NM. Elle se calcule.\n\nLe taux vient de l’excédent de **puissance**, la pente de l’excédent de **traction**. Leurs maximums ne se trouvent donc pas à la même vitesse.\n\n### VX et VY\n- **VX** est la vitesse de **pente maximale** : le plus de hauteur par mille parcouru. Elle sert à franchir un obstacle.\n- **VY** est la vitesse de **taux maximal** : le plus de hauteur par minute. Elle sert à la montée normale.\n\nSur un avion léger, VX est plus faible que VY. À VX, l’assiette est très cabrée, le moteur est moins refroidi et la marge au-dessus du décrochage est réduite. L’obstacle franchi, on accélère vers VY.\n\n### Quand l’altitude augmente\nEn vitesse indiquée, VX augmente et VY diminue. Exemple fictif :\n\n| Altitude-densité | VX | VY | Taux maximal |\n|---|---|---|---|\n| 0 ft | 62 kt | 78 kt | 700 ft/min |\n| 7 000 ft | 66 kt | 74 kt | 350 ft/min |\n| 14 000 ft | 70 kt | 70 kt | 0 ft/min |\n\nQuand les deux vitesses se rejoignent, il ne reste aucun excédent de puissance. L’avion tient tout juste le palier, à cette vitesse et à pleine puissance : c’est le **plafond absolu**, où le taux maximal est nul. Le **plafond pratique** est plus bas : il reste 100 ft/min.\n\n**À retenir**\n- Taux : par minute. Pente : par mille.\n- Obstacle : VX. Montée normale : VY.\n- VX = VY : l’avion ne monte plus.",
+      "content_en": "![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)\n\nTwo questions come up on every climb: when will the planned altitude be reached, and will the aeroplane clear the obstacle? The first requires a rate, the second a gradient.\n\n### Two measurements\n- The **rate of climb** is the height gained per unit of **time**, in ft/min. The vertical speed indicator shows it.\n- The **climb gradient** is the height gained per unit of **horizontal distance**, in % or in ft/NM. It is calculated.\n\nThe rate comes from the excess **power**, the gradient from the excess **thrust**. Their maximum values are therefore not found at the same speed.\n\n### VX and VY\n- **VX** is the **best angle of climb** speed: the most height per mile covered. It is used to clear an obstacle.\n- **VY** is the **best rate of climb** speed: the most height per minute. It is used for the normal climb.\n\nOn a light aeroplane, VX is lower than VY. At VX, the attitude is very nose-high, the engine is cooled less and the margin above the stall is reduced. Once the obstacle is cleared, accelerate towards VY.\n\n### When altitude increases\nAs indicated airspeeds, VX increases and VY decreases. Fictitious example:\n\n| Density altitude | VX | VY | Maximum rate |\n|---|---|---|---|\n| 0 ft | 62 kt | 78 kt | 700 ft/min |\n| 7,000 ft | 66 kt | 74 kt | 350 ft/min |\n| 14,000 ft | 70 kt | 70 kt | 0 ft/min |\n\nWhen the two speeds meet, no excess power is left. The aeroplane can only just hold level flight, at this speed and at full power: this is the **absolute ceiling**, where the maximum rate is zero. The **service ceiling** is lower: 100 ft/min remain.\n\n**Key points**\n- Rate: per minute. Gradient: per mile.\n- Obstacle: VX. Normal climb: VY.\n- VX = VY: the aeroplane no longer climbs.",
       "difficulty": "intermediate",
       "tags": [
         "performance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Deux façons de mesurer une montée"
+      "syllabus_items": [
+        "FPP.10"
+      ],
+      "learning_objective": "Taux et pente, VX et VY",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "title": "Exemple avec vitesse sol",
-      "title_en": "A groundspeed example",
-      "content": "À 90 kt sol, l'avion parcourt 1,5 NM par minute. Avec un taux constant fictif de 450 ft/min, la pente vaut 450 / 1,5 = 300 ft/NM. À 120 kt sol pour le même taux, il parcourt 2 NM/min : la pente n'est plus que 225 ft/NM. Le calcul suppose un mouvement stabilisé et ne décrit ni la rotation ni les transitions. Un obstacle ne doit pas être évalué à partir d'une seule lecture momentanée du variomètre.",
-      "content_en": "At 90 kt groundspeed, the aircraft travels 1.5 NM per minute. With a fictional constant climb rate of 450 ft/min, gradient is 450 / 1.5 = 300 ft/NM. At 120 kt groundspeed with the same rate, it travels 2 NM/min: gradient is only 225 ft/NM. The calculation assumes steady motion and does not describe rotation or transitions. Do not assess an obstacle using one momentary vertical-speed indication.",
+      "title": "Calculer avec la vitesse sol",
+      "title_en": "Calculating with the ground speed",
+      "content": "Un obstacle est fixé au sol. Pour savoir si on le franchira, la pente se calcule avec la **vitesse sol** (Vs, GS), pas avec la vitesse indiquée.\n\n### Pente en %\n**Pente (%) ≈ taux (ft/min) / vitesse sol (kt)**. L’erreur est d’environ 1 %, car 1 kt vaut 101 ft/min. Exemple : 450 ft/min à 90 kt donnent 5 %. Une pente en % n’est pas un angle : 100 % correspondent à 45°, et 5 % à environ 3°.\n\n### Pente en ft/NM\nLa vitesse sol divisée par 60 donne les milles parcourus en une minute. **Pente (ft/NM) = taux / (vitesse sol / 60)**. Pour 450 ft/min :\n- à 90 kt, 1,5 NM par minute : 450 / 1,5 = 300 ft/NM ;\n- à 120 kt, 2 NM par minute : 450 / 2 = 225 ft/NM.\n\nÀ taux égal, l’avion le plus rapide a la pente la plus faible.\n\n### Franchir un obstacle\nUn relief culmine 500 ft au-dessus de la piste. L’avion est à 50 ft de hauteur, 2,5 NM avant ce relief, avec une vitesse sol de 75 kt. On veut 300 ft de marge.\n- Hauteur à gagner : 500 + 300 − 50 = 750 ft.\n- Temps disponible : 2,5 / 75 × 60 = 2 min.\n- Taux nécessaire : 750 / 2 = 375 ft/min.\n\n### Temps, distance et carburant de montée\nDe 1 000 à 4 000 ft à 600 ft/min : 3 000 / 600 = 5 min. Avec une vitesse sol de 84 kt : 84 × 5 / 60 = 7 NM. Ce point est la **fin de montée** (TOC, top of climb). Le même calcul, avec le taux de descente, place le **début de descente** (TOD, top of descent) avant l’arrivée.\n\nLe manuel donne souvent des valeurs **cumulées depuis le niveau de la mer**. Il faut alors **retrancher** la ligne de départ :\n\n| Altitude-pression | Temps | Carburant |\n|---|---|---|\n| 1 000 ft | 2 min | 1,5 L |\n| 5 000 ft | 9 min | 6,5 L |\n\nDe 1 000 à 5 000 ft : 9 − 2 = 7 min et 6,5 − 1,5 = 5 L.\n\n**À retenir**\n- En % : taux / vitesse sol. En ft/NM : taux / (vitesse sol / 60).\n- Un tableau cumulé se lit par différence entre l’arrivée et le départ.",
+      "content_en": "An obstacle is fixed to the ground. To know whether it will be cleared, the gradient is calculated with the **ground speed** (GS), not with the indicated airspeed.\n\n### Gradient in %\n**Gradient (%) ≈ rate (ft/min) / ground speed (kt)**. The error is about 1%, because 1 kt equals 101 ft/min. Example: 450 ft/min at 90 kt give 5%. A gradient in % is not an angle: 100% corresponds to 45°, and 5% to about 3°.\n\n### Gradient in ft/NM\nThe ground speed divided by 60 gives the miles covered in one minute. **Gradient (ft/NM) = rate / (ground speed / 60)**. For 450 ft/min:\n- at 90 kt, 1.5 NM per minute: 450 / 1.5 = 300 ft/NM;\n- at 120 kt, 2 NM per minute: 450 / 2 = 225 ft/NM.\n\nAt the same rate, the faster aeroplane has the lower gradient.\n\n### Clearing an obstacle\nA hill rises to 500 ft above the runway. The aeroplane is at a height of 50 ft, 2.5 NM before this hill, with a ground speed of 75 kt. A margin of 300 ft is wanted.\n- Height to gain: 500 + 300 − 50 = 750 ft.\n- Time available: 2.5 / 75 × 60 = 2 min.\n- Rate required: 750 / 2 = 375 ft/min.\n\n### Time, distance and fuel to climb\nFrom 1,000 to 4,000 ft at 600 ft/min: 3,000 / 600 = 5 min. With a ground speed of 84 kt: 84 × 5 / 60 = 7 NM. This point is the **top of climb** (TOC). The same calculation, with the rate of descent, places the **top of descent** (TOD) before arrival.\n\nThe manual often gives values that are **cumulative from sea level**. The departure row must then be **subtracted**:\n\n| Pressure altitude | Time | Fuel |\n|---|---|---|\n| 1,000 ft | 2 min | 1.5 L |\n| 5,000 ft | 9 min | 6.5 L |\n\nFrom 1,000 to 5,000 ft: 9 − 2 = 7 min and 6.5 − 1.5 = 5 L.\n\n**Key points**\n- In %: rate / ground speed. In ft/NM: rate / (ground speed / 60).\n- A cumulative table is read as the difference between arrival and departure.",
       "difficulty": "intermediate",
       "tags": [
         "performance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Exemple avec vitesse sol"
+      "syllabus_items": [
+        "FPP.10"
+      ],
+      "learning_objective": "Calculer avec la vitesse sol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité"
     },
     {
       "concept_id": "PPL_PERF_002_C03",
-      "title": "Comprendre le rôle du vent",
-      "title_en": "Understanding the effect of wind",
-      "content": "À conditions aérodynamiques et taux de montée identiques, un vent arrière augmente la distance au sol parcourue pendant la montée et dégrade la pente par rapport au sol. Un vent de face a l'effet inverse. Cela ne signifie pas que le moteur produit davantage de puissance face au vent. Les variations de vent et les rabattants ajoutent d'autres effets. Distinguer ainsi les performances dans la masse d'air et la trajectoire par rapport au terrain.",
-      "content_en": "At identical aerodynamic conditions and rate of climb, a tailwind increases ground distance travelled during the climb and reduces the gradient relative to the ground. A headwind has the opposite effect. This does not mean the engine produces more power into wind. Wind variations and downdraughts introduce other effects. Distinguish performance within the air mass from the path relative to terrain.",
+      "title": "Le vent change la pente, pas le taux",
+      "title_en": "Wind changes the gradient, not the rate",
+      "content": "Décoller face au vent ne fait pas monter plus vite : cela fait monter plus raide. Devant un obstacle, la différence compte.\n\n### Le vent horizontal\nL’avion monte **dans** la masse d’air. Un vent constant déplace l’air et l’avion ensemble : le taux lu au variomètre reste le même. La vitesse sol change, donc la pente par rapport au sol aussi.\n- **Vent de face** : vitesse sol plus faible, pente sol plus **forte**.\n- **Vent arrière** : vitesse sol plus élevée, pente sol plus **faible**.\n\nExemple : 500 ft/min à une vitesse propre (Vp, TAS) de 84 kt.\n\n| Vent | Vitesse sol | Taux | Pente sol |\n|---|---|---|---|\n| nul | 84 kt | 500 ft/min | 6,0 % |\n| de face, 20 kt | 64 kt | 500 ft/min | 7,8 % |\n| arrière, 20 kt | 104 kt | 500 ft/min | 4,8 % |\n\nUn vent arrière peut donc rendre infranchissable un obstacle qui passait largement sans vent.\n\n### L’air qui descend\nSous le vent d’un relief, l’air descend : c’est un **rabattant**. Le variomètre mesure le mouvement réel de l’avion, celui de l’air compris. Avec 600 ft/min en air calme et un rabattant de 450 ft/min, il indique 150 ft/min. Cette fois, le taux **et** la pente s’effondrent. Si l’air descend plus vite que l’avion ne monte, l’avion descend à pleine puissance : il faut quitter la zone, vers la vallée ou en s’éloignant du relief.\n\nLe piège est d’appliquer à un rabattant la règle du vent horizontal.\n\n**À retenir**\n- Vent de face ou arrière : même taux, pente sol différente.\n- Rabattant : taux et pente réduits.\n- La pente se calcule avec la vitesse sol du jour.",
+      "content_en": "Taking off into the wind does not make the aeroplane climb faster: it makes it climb more steeply. In front of an obstacle, the difference matters.\n\n### Horizontal wind\nThe aeroplane climbs **within** the air mass. A constant wind carries the air and the aeroplane together: the rate shown by the vertical speed indicator stays the same. The ground speed changes, and so does the gradient relative to the ground.\n- **Headwind**: lower ground speed, **steeper** ground gradient.\n- **Tailwind**: higher ground speed, **shallower** ground gradient.\n\nExample: 500 ft/min at a true airspeed (TAS) of 84 kt.\n\n| Wind | Ground speed | Rate | Ground gradient |\n|---|---|---|---|\n| none | 84 kt | 500 ft/min | 6.0% |\n| headwind, 20 kt | 64 kt | 500 ft/min | 7.8% |\n| tailwind, 20 kt | 104 kt | 500 ft/min | 4.8% |\n\nA tailwind can therefore make it impossible to clear an obstacle that was easily cleared in still air.\n\n### Sinking air\nOn the lee side of high ground, the air sinks: this is a **downdraught**. The vertical speed indicator measures the actual movement of the aeroplane, that of the air included. With 600 ft/min in still air and a downdraught of 450 ft/min, it shows 150 ft/min. This time, the rate **and** the gradient collapse. If the air sinks faster than the aeroplane climbs, the aeroplane descends at full power: the area must be left, towards the valley or away from the high ground.\n\nThe trap is to apply the horizontal wind rule to a downdraught.\n\n**Key points**\n- Headwind or tailwind: same rate, different ground gradient.\n- Downdraught: rate and gradient reduced.\n- The gradient is calculated with the ground speed of the day.",
       "difficulty": "intermediate",
       "tags": [
         "performance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Comprendre le rôle du vent"
+      "syllabus_items": [
+        "FPP.10",
+        "FPP.08"
+      ],
+      "learning_objective": "Le vent change la pente, pas le taux",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité ; Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes"
     },
     {
       "concept_id": "PPL_PERF_002_C04",
-      "title": "Densité et choix de vitesse",
-      "title_en": "Density and speed selection",
-      "content": "L'altitude-densité représente l'altitude du modèle standard correspondant à la densité rencontrée. Air chaud et pression faible peuvent conduire à une altitude-densité élevée même sans terrain très élevé. Les performances de propulsion et de montée peuvent alors diminuer. VX et VY répondent à des objectifs différents de montée et leurs valeurs dépendent de l'avion et des conditions ; elles se recherchent dans le manuel. Décoller du sol ne garantit pas de pouvoir poursuivre la montée au-dessus des obstacles.",
-      "content_en": "Density altitude is the altitude in the standard model corresponding to the density encountered. Hot air and low pressure can produce a high density altitude even at a relatively low aerodrome. Propulsive and climb performance may then decrease. VX and VY serve different climbing objectives and their values depend on aircraft and conditions; find them in the manual. Leaving the ground does not guarantee continued climb above obstacles.",
+      "title": "Altitude-densité, masse et plafond",
+      "title_en": "Density altitude, mass and ceiling",
+      "content": "« Haut, chaud, lourd » : ces trois mots résument les jours où un avion monte mal.\n\n### L’altitude-densité\nL’**altitude-densité** est l’altitude de l’atmosphère type où l’air a la même densité qu’ici. On part de l’altitude-pression (Zp) et de l’écart de température :\n\n**Altitude-densité = Zp + 120 ft × (température − température type)**\n\nLa température type vaut 15 °C moins 2 °C par 1 000 ft de Zp. Exemple : Zp 2 000 ft et 31 °C.\n- Température type : 15 − 4 = 11 °C. Écart : 31 − 11 = 20 °C.\n- Altitude-densité : 2 000 + 20 × 120 = 4 400 ft. L’avion se comporte comme à 4 400 ft.\n\nLe piège est de comparer la température aux 15 °C du niveau de la mer. Par temps froid, l’écart est négatif et l’altitude-densité passe sous l’altitude-pression.\n\n### Pourquoi l’avion monte moins\nDans un air moins dense :\n- le moteur non suralimenté aspire moins d’air et perd de la **puissance** ;\n- l’hélice accélère moins d’air et perd de la **traction** ;\n- à vitesse **indiquée** égale, la portance, l’incidence et la traînée ne changent pas, mais la vitesse propre est plus élevée.\n\nC’est donc l’excédent de puissance qui fond. L’humidité agit dans le même sens, car la vapeur d’eau est plus légère que l’air sec. Les tableaux n’en tiennent pas compte, d’où l’utilité d’une marge.\n\n### La masse\nPlus lourd, l’avion demande plus de portance, donc plus de traînée induite et plus de puissance. Le taux, la pente et le plafond diminuent ; VX et VY **augmentent**.\n\n### Le plafond du jour\nUn plafond s’exprime en altitude-densité. Exemple : un avion monte à 800 ft/min au niveau de la mer et perd 50 ft/min par 1 000 ft. Il lui reste 100 ft/min après une perte de 700 ft/min, soit à 14 000 ft d’altitude-densité. Un jour où celle-ci dépasse l’altitude-pression de 3 000 ft, le plafond pratique est atteint dès l’altitude-pression de 11 000 ft.\n\n**À retenir**\n- 120 ft par degré d’écart avec la température type **à cette altitude**.\n- Haut, chaud, humide, lourd : taux, pente et plafond en baisse.\n- Plus lourd : VX et VY plus élevées.",
+      "content_en": "“High, hot, heavy”: these three words sum up the days when an aeroplane climbs badly.\n\n### Density altitude\nThe **density altitude** is the altitude in the standard atmosphere where the air has the same density as here. Start from the pressure altitude (PA) and the temperature deviation:\n\n**Density altitude = PA + 120 ft × (temperature − standard temperature)**\n\nThe standard temperature is 15 °C minus 2 °C per 1,000 ft of PA. Example: PA 2,000 ft and 31 °C.\n- Standard temperature: 15 − 4 = 11 °C. Deviation: 31 − 11 = 20 °C.\n- Density altitude: 2,000 + 20 × 120 = 4,400 ft. The aeroplane behaves as it would at 4,400 ft.\n\nThe trap is to compare the temperature with the 15 °C of sea level. In cold weather, the deviation is negative and the density altitude falls below the pressure altitude.\n\n### Why the aeroplane climbs less well\nIn less dense air:\n- the normally aspirated engine draws in less air and loses **power**;\n- the propeller accelerates less air and loses **thrust**;\n- at the same **indicated** airspeed, lift, angle of attack and drag do not change, but the true airspeed is higher.\n\nIt is therefore the excess power that melts away. Humidity acts in the same direction, because water vapour is lighter than dry air. The tables do not allow for it, hence the usefulness of a margin.\n\n### Mass\nWhen heavier, the aeroplane needs more lift, therefore more induced drag and more power. The rate, the gradient and the ceiling decrease; VX and VY **increase**.\n\n### The ceiling of the day\nA ceiling is expressed as a density altitude. Example: an aeroplane climbs at 800 ft/min at sea level and loses 50 ft/min per 1,000 ft. It has 100 ft/min left after a loss of 700 ft/min, that is at a density altitude of 14,000 ft. On a day when the density altitude exceeds the pressure altitude by 3,000 ft, the service ceiling is reached as early as the pressure altitude of 11,000 ft.\n\n**Key points**\n- 120 ft per degree of deviation from the standard temperature **at that altitude**.\n- High, hot, humid, heavy: rate, gradient and ceiling decrease.\n- Heavier: higher VX and VY.",
       "difficulty": "intermediate",
       "tags": [
         "performance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Densité et choix de vitesse"
+      "syllabus_items": [
+        "FPP.10",
+        "FPP.08"
+      ],
+      "learning_objective": "Altitude-densité, masse et plafond",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité ; Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_PERF_002_C01",
-      "concept_title": "Deux façons de mesurer une montée",
-      "level": 2,
-      "question": "Le taux de montée s'exprime couramment en…",
-      "question_en": "Rate of climb is commonly expressed in…",
+      "concept_title": "Taux et pente, VX et VY",
+      "level": 1,
+      "question": "La pente de montée d’un avion est le rapport entre :",
+      "question_en": "The climb gradient of an aeroplane is the ratio between:",
       "options": [
-        "kt/min",
-        "ft/NM uniquement",
-        "kg/min",
-        "ft/min"
+        "le taux de montée et la vitesse indiquée",
+        "la hauteur gagnée et le temps écoulé pendant la montée",
+        "la hauteur gagnée et la distance horizontale parcourue",
+        "la distance horizontale parcourue et le temps écoulé"
       ],
-      "correct_answer": "ft/min",
-      "explanation": "Il décrit une hauteur gagnée pendant une durée.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "It describes height gained over time.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "options_en": [
+        "the rate of climb and the indicated airspeed",
+        "the height gained and the time elapsed during the climb",
+        "the height gained and the horizontal distance covered",
+        "the horizontal distance covered and the time elapsed"
+      ],
+      "correct_answer": "la hauteur gagnée et la distance horizontale parcourue",
+      "explanation": "La pente compare la hauteur gagnée à la distance horizontale : elle dit si l’avion passera au-dessus d’un obstacle. Rapporter la hauteur au temps donne le taux de montée, celui du variomètre. Rapporter la distance au temps donne une vitesse. La vitesse indiquée ne suffit pas à calculer une pente par rapport au sol : il faut la vitesse sol.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "The gradient compares the height gained with the horizontal distance: it tells whether the aeroplane will clear an obstacle. Relating the height to time gives the rate of climb, the one shown by the vertical speed indicator. Relating the distance to time gives a speed. The indicated airspeed is not enough to calculate a gradient relative to the ground: the ground speed is needed.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
         "performance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "kt/min",
-        "ft/NM only",
-        "kg/min",
-        "ft/min"
+      "syllabus_item": "FPP.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "concept_title": "Exemple avec vitesse sol",
+      "concept_title": "Calculer avec la vitesse sol",
       "level": 2,
-      "question": "90 kt sol représentent…",
-      "question_en": "90 kt groundspeed represents…",
+      "question": "Un avion monte à 600 ft/min avec une vitesse sol de 75 kt. Sa pente de montée par rapport au sol est proche de :",
+      "question_en": "An aeroplane climbs at 600 ft/min with a ground speed of 75 kt. Its climb gradient relative to the ground is close to:",
       "options": [
-        "90 NM/min",
-        "2 NM/min",
-        "1,5 NM/min",
-        "0,9 NM/min"
+        "8°",
+        "8 %",
+        "12,5 %",
+        "12,5°"
       ],
-      "correct_answer": "1,5 NM/min",
-      "explanation": "90 NM par heure divisés par 60 donnent 1,5 NM par minute.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "90 NM per hour divided by 60 gives 1.5 NM per minute.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "options_en": [
+        "8°",
+        "8%",
+        "12.5%",
+        "12.5°"
+      ],
+      "correct_answer": "8 %",
+      "explanation": "La pente en % est proche du taux en ft/min divisé par la vitesse sol en kt : 600 / 75 = 8 %. Ce n’est pas un angle : 8 % correspondent à moins de 5°. Diviser la vitesse par le taux (75 / 600 = 0,125) inverse le rapport et conduit à 12,5.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "The gradient in % is close to the rate in ft/min divided by the ground speed in kt: 600 / 75 = 8%. It is not an angle: 8% corresponds to less than 5°. Dividing the speed by the rate (75 / 600 = 0.125) inverts the ratio and leads to 12.5.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
         "performance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "90 NM/min",
-        "2 NM/min",
-        "1.5 NM/min",
-        "0.9 NM/min"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "600/(75*6076.1/60)*100",
+        "value": 8,
+        "tol": 0.2
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "concept_title": "Exemple avec vitesse sol",
+      "concept_title": "Calculer avec la vitesse sol",
       "level": 2,
-      "question": "450 ft/min à 90 kt sol donnent une pente de…",
-      "question_en": "450 ft/min at 90 kt groundspeed gives a gradient of…",
+      "question": "Une carte de départ demande une pente minimale en ft/NM. Un avion monte à 640 ft/min avec une vitesse sol de 80 kt. Sa pente est proche de :",
+      "question_en": "A departure chart requires a minimum gradient in ft/NM. An aeroplane climbs at 640 ft/min with a ground speed of 80 kt. Its gradient is close to:",
       "options": [
-        "675 ft/NM",
-        "300 ft/NM",
-        "225 ft/NM",
-        "450 ft/NM"
+        "480 ft/NM",
+        "640 ft/NM",
+        "800 ft/NM",
+        "853 ft/NM"
       ],
-      "correct_answer": "300 ft/NM",
-      "explanation": "On divise le taux de montée par la distance parcourue au sol en une minute.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "Divide rate of climb by the ground distance travelled in one minute.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "options_en": [
+        "480 ft/NM",
+        "640 ft/NM",
+        "800 ft/NM",
+        "853 ft/NM"
+      ],
+      "correct_answer": "480 ft/NM",
+      "explanation": "À 80 kt, l’avion parcourt 80 / 60 ≈ 1,33 NM par minute : 640 / 1,33 ≈ 480 ft par mille. Multiplier par 1,33 au lieu de diviser donne 853 ft/NM. Compter 0,8 NM par minute donne 800 ft/NM. Répondre 640 ft/NM confond taux et pente, ce qui n’est juste qu’à 60 kt.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "At 80 kt, the aeroplane covers 80 / 60 ≈ 1.33 NM per minute: 640 / 1.33 ≈ 480 ft per mile. Multiplying by 1.33 instead of dividing gives 853 ft/NM. Counting 0.8 NM per minute gives 800 ft/NM. Answering 640 ft/NM confuses rate and gradient, which is only right at 60 kt.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
         "performance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "675 ft/NM",
-        "300 ft/NM",
-        "225 ft/NM",
-        "450 ft/NM"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "640/(80/60)",
+        "value": 480,
+        "tol": 3
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C03",
-      "concept_title": "Comprendre le rôle du vent",
-      "level": 2,
-      "question": "À taux de montée identique, davantage de vent arrière produit généralement…",
-      "question_en": "At the same rate of climb, more tailwind generally produces…",
+      "concept_title": "Le vent change la pente, pas le taux",
+      "level": 1,
+      "question": "À la même puissance et à la même vitesse indiquée, une montée face à un vent constant, comparée à une montée sans vent, se fait avec :",
+      "question_en": "At the same power and the same indicated airspeed, a climb into a constant headwind, compared with a climb in still air, takes place with:",
       "options": [
-        "Une pente par rapport au sol plus faible",
-        "Une pente par rapport au sol plus forte",
-        "Un taux automatiquement doublé",
-        "Une distance horizontale plus faible"
+        "un taux de montée plus fort et une pente sol plus forte",
+        "un taux de montée plus fort et une pente sol plus faible",
+        "le même taux de montée et une pente sol plus forte",
+        "le même taux de montée et une pente sol plus faible"
       ],
-      "correct_answer": "Une pente par rapport au sol plus faible",
-      "explanation": "Le même gain de hauteur est réparti sur une plus grande distance au sol.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "The same height gain is spread over a greater ground distance.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "options_en": [
+        "a higher rate of climb and a steeper ground gradient",
+        "a higher rate of climb and a shallower ground gradient",
+        "the same rate of climb and a steeper ground gradient",
+        "the same rate of climb and a shallower ground gradient"
+      ],
+      "correct_answer": "le même taux de montée et une pente sol plus forte",
+      "explanation": "Le vent constant déplace l’air et l’avion ensemble : le taux, qui dépend de l’excédent de puissance, ne change pas. La vitesse sol diminue, donc la même hauteur est gagnée sur une distance plus courte et la pente sol augmente. Croire que le taux augmente revient à confondre monter plus vite et monter plus raide.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "A constant wind carries the air and the aeroplane together: the rate, which depends on the excess power, does not change. The ground speed decreases, so the same height is gained over a shorter distance and the ground gradient increases. Believing that the rate increases is confusing climbing faster with climbing more steeply.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
         "performance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "A shallower gradient relative to the ground",
-        "A steeper gradient relative to the ground",
-        "An automatically doubled climb rate",
-        "A shorter horizontal distance"
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C04",
-      "concept_title": "Densité et choix de vitesse",
-      "level": 2,
-      "question": "Un avion quitte le sol par forte chaleur : que peut-on conclure sur la suite ?",
-      "question_en": "An aircraft lifts off in hot weather. What can be concluded about the next phase?",
+      "concept_title": "Altitude-densité, masse et plafond",
+      "level": 3,
+      "question": "Un aérodrome est à l’altitude-pression de 3 000 ft et la température y est de 34 °C. En comptant 120 ft par degré d’écart avec la température type, quel taux de montée le tableau donne-t-il au décollage ?\n\n| Altitude-densité | 2 000 ft | 4 000 ft | 6 000 ft | 8 000 ft |\n|---|---|---|---|---|\n| Taux (ft/min) | 620 | 510 | 400 | 290 |",
+      "question_en": "An aerodrome is at a pressure altitude of 3,000 ft and the temperature there is 34 °C. Using 120 ft per degree of deviation from the standard temperature, what rate of climb does the table give at take-off?\n\n| Density altitude | 2,000 ft | 4,000 ft | 6,000 ft | 8,000 ft |\n|---|---|---|---|---|\n| Rate (ft/min) | 620 | 510 | 400 | 290 |",
       "options": [
-        "Il franchira nécessairement tous les obstacles",
-        "Sa densité d'air est devenue standard",
-        "Le calcul de montée devient inutile",
-        "Il faut encore disposer de performances de montée suffisantes"
+        "340 ft/min",
+        "565 ft/min",
+        "400 ft/min",
+        "440 ft/min"
       ],
-      "correct_answer": "Il faut encore disposer de performances de montée suffisantes",
-      "explanation": "La sustentation près du sol ne garantit pas une montée suffisante dans les conditions réelles.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "Becoming airborne near the ground does not guarantee an adequate climb in the actual conditions.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "options_en": [
+        "340 ft/min",
+        "565 ft/min",
+        "400 ft/min",
+        "440 ft/min"
+      ],
+      "correct_answer": "400 ft/min",
+      "explanation": "Température type à 3 000 ft : 15 − 2 × 3 = 9 °C, soit un écart de 25 °C. Altitude-densité : 3 000 + 25 × 120 = 6 000 ft, donc 400 ft/min. Entrer dans le tableau avec l’altitude-pression donne 565 ft/min. Comparer 34 °C aux 15 °C du niveau de la mer donne environ 440 ft/min, et prendre 34 °C comme écart environ 340 ft/min.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "Standard temperature at 3,000 ft: 15 − 2 × 3 = 9 °C, that is a deviation of 25 °C. Density altitude: 3,000 + 25 × 120 = 6,000 ft, therefore 400 ft/min. Entering the table with the pressure altitude gives 565 ft/min. Comparing 34 °C with the 15 °C of sea level gives about 440 ft/min, and taking 34 °C as the deviation about 340 ft/min.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
         "performance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "It will necessarily clear every obstacle",
-        "Air density has become standard",
-        "Climb calculations are now unnecessary",
-        "Sufficient climb performance is still required"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "620-(3000+120*(34-(15-2*3))-2000)/1000*55",
+        "value": 400,
+        "tol": 5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C01",
-      "concept_title": "Deux façons de mesurer une montée",
-      "level": 2,
-      "question": "Vrai ou faux ? Un gradient de montée peut s'exprimer en pourcentage.",
-      "question_en": "True or false? A climb gradient may be expressed as a percentage.",
+      "concept_title": "Taux et pente, VX et VY",
+      "level": 1,
+      "question": "Juste après le décollage, un rideau d’arbres barre l’axe de montée. Pour le franchir avec le plus de marge possible, le pilote adopte la vitesse :",
+      "question_en": "Just after take-off, a row of trees lies across the climb path. To clear it with as much margin as possible, the pilot flies at:",
       "options": [
-        "Vrai",
-        "Faux"
+        "VX, qui donne le plus de hauteur par minute de vol",
+        "VY, qui donne le plus de hauteur par mille parcouru",
+        "VY, qui donne le plus de hauteur par minute de vol",
+        "VX, qui donne le plus de hauteur par mille parcouru"
       ],
       "options_en": [
-        "True",
-        "False"
+        "VX, which gives the most height per minute of flight",
+        "VY, which gives the most height per mile covered",
+        "VY, which gives the most height per minute of flight",
+        "VX, which gives the most height per mile covered"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe taux de montée exprime une hauteur gagnée par unité de temps, souvent en ft/min. La pente par rapport au sol exprime une hauteur gagnée par distance horizontale au sol, par exemple en ft/NM ou en pourcentage. Une montée de 500 ft/min peut être satisfaisante pour atteindre une altitude mais insuffisante pour franchir un obstacle proche. Avant un calcul, identifier la grandeur réellement nécessaire et ne pas confondre les unités.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is true.\n\nRate of climb is height gained per unit of time, often ft/min. Gradient relative to the ground is height gained per horizontal ground distance, for example ft/NM or a percentage. A 500 ft/min climb may be satisfactory for reaching an altitude but insufficient to clear a nearby obstacle. Before calculating, identify the quantity actually required and do not confuse units.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "VX, qui donne le plus de hauteur par mille parcouru",
+      "explanation": "Les arbres sont à une distance fixée : ce qui compte est la hauteur gagnée sur cette distance, donc la pente, maximale à VX. VY donne bien le plus de hauteur par minute, mais l’avion, plus rapide, arrive plus tôt sur les arbres et passe plus bas. Les deux autres associations échangent les définitions de VX et de VY.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "The trees are at a fixed distance: what matters is the height gained over this distance, therefore the gradient, which is greatest at VX. VY does give the most height per minute, but the aeroplane, being faster, reaches the trees sooner and passes lower. The two other combinations swap the definitions of VX and VY.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C01",
-      "concept_title": "Deux façons de mesurer une montée",
+      "concept_title": "Taux et pente, VX et VY",
       "level": 2,
-      "question": "Vrai ou faux ? Un taux de montée et un gradient décrivent forcément la même grandeur.",
-      "question_en": "True or false? Rate of climb and gradient necessarily describe the same quantity.",
+      "question": "Le tableau donne les vitesses indiquées VX et VY d’un avion à pleine puissance et à sa masse maximale. Que peut-on dire de cet avion à 12 000 ft d’altitude-densité ?\n\n| Altitude-densité | 0 ft | 6 000 ft | 12 000 ft |\n|---|---|---|---|\n| VX | 60 kt | 64 kt | 68 kt |\n| VY | 76 kt | 72 kt | 68 kt |",
+      "question_en": "The table gives the indicated airspeeds VX and VY of an aeroplane at full power and maximum mass. What can be said of this aeroplane at a density altitude of 12,000 ft?\n\n| Density altitude | 0 ft | 6,000 ft | 12,000 ft |\n|---|---|---|---|\n| VX | 60 kt | 64 kt | 68 kt |\n| VY | 76 kt | 72 kt | 68 kt |",
       "options": [
-        "Vrai",
-        "Faux"
+        "Il ne monte plus, car son excédent de puissance est nul",
+        "Il ne monte plus, car sa vitesse de décrochage est atteinte",
+        "Il monte à 100 ft/min, car c’est son plafond pratique",
+        "Il monte à son taux maximal, car VX et VY sont égales"
       ],
       "options_en": [
-        "True",
-        "False"
+        "It no longer climbs, because its excess power is zero",
+        "It no longer climbs, because its stall speed has been reached",
+        "It climbs at 100 ft/min, because this is its service ceiling",
+        "It climbs at its maximum rate, because VX and VY are equal"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe taux de montée exprime une hauteur gagnée par unité de temps, souvent en ft/min. La pente par rapport au sol exprime une hauteur gagnée par distance horizontale au sol, par exemple en ft/NM ou en pourcentage. Une montée de 500 ft/min peut être satisfaisante pour atteindre une altitude mais insuffisante pour franchir un obstacle proche. Avant un calcul, identifier la grandeur réellement nécessaire et ne pas confondre les unités.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is false.\n\nRate of climb is height gained per unit of time, often ft/min. Gradient relative to the ground is height gained per horizontal ground distance, for example ft/NM or a percentage. A 500 ft/min climb may be satisfactory for reaching an altitude but insufficient to clear a nearby obstacle. Before calculating, identify the quantity actually required and do not confuse units.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "Il ne monte plus, car son excédent de puissance est nul",
+      "explanation": "Quand VX et VY se rejoignent, il n’y a plus d’excédent de puissance : le taux maximal est nul, c’est le plafond absolu. À 68 kt, l’avion tient encore le palier, au-dessus de sa vitesse de décrochage. Le plafond pratique, où il reste 100 ft/min, se trouve plus bas, là où VY dépasse encore VX. L’égalité des deux vitesses ne signale donc pas un taux élevé, mais un taux nul.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "When VX and VY meet, there is no excess power left: the maximum rate is zero, this is the absolute ceiling. At 68 kt, the aeroplane still holds level flight, above its stall speed. The service ceiling, where 100 ft/min remain, is lower, where VY is still greater than VX. The two speeds being equal therefore does not indicate a high rate, but a rate of zero.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.10",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "concept_title": "Exemple avec vitesse sol",
-      "level": 2,
-      "question": "Vrai ou faux ? À 120 kt sol, l'avion parcourt 2 NM par minute.",
-      "question_en": "True or false? At 120 kt groundspeed, the aircraft travels 2 NM per minute.",
+      "concept_title": "Calculer avec la vitesse sol",
+      "level": 3,
+      "question": "En fin de piste, un avion passe à 50 ft de hauteur. 2 NM plus loin, un relief culmine 650 ft au-dessus de la piste. Avec une vitesse sol de 90 kt, le taux de montée moyen qui permet de le franchir avec 300 ft de marge est proche de :",
+      "question_en": "At the end of the runway, an aeroplane is at a height of 50 ft. 2 NM further on, a hill rises to 650 ft above the runway. With a ground speed of 90 kt, the average rate of climb needed to clear it with a margin of 300 ft is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "450 ft/min",
+        "1 350 ft/min",
+        "713 ft/min",
+        "675 ft/min"
       ],
       "options_en": [
-        "True",
-        "False"
+        "450 ft/min",
+        "1,350 ft/min",
+        "713 ft/min",
+        "675 ft/min"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nÀ 90 kt sol, l'avion parcourt 1,5 NM par minute. Avec un taux constant fictif de 450 ft/min, la pente vaut 450 / 1,5 = 300 ft/NM. À 120 kt sol pour le même taux, il parcourt 2 NM/min : la pente n'est plus que 225 ft/NM. Le calcul suppose un mouvement stabilisé et ne décrit ni la rotation ni les transitions. Un obstacle ne doit pas être évalué à partir d'une seule lecture momentanée du variomètre.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is true.\n\nAt 90 kt groundspeed, the aircraft travels 1.5 NM per minute. With a fictional constant climb rate of 450 ft/min, gradient is 450 / 1.5 = 300 ft/NM. At 120 kt groundspeed with the same rate, it travels 2 NM/min: gradient is only 225 ft/NM. The calculation assumes steady motion and does not describe rotation or transitions. Do not assess an obstacle using one momentary vertical-speed indication.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "675 ft/min",
+      "explanation": "Hauteur à gagner : 650 + 300 − 50 = 900 ft. À 90 kt, 2 NM prennent 2 / 90 × 60 = 1,33 min, donc 900 / 1,33 = 675 ft/min. Répondre 450 confond la pente (900 / 2 = 450 ft/NM) et le taux, ou oublie la marge. Répondre 713 oublie les 50 ft déjà gagnés en bout de piste, et 1 350 place le relief à 1 NM.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "Height to gain: 650 + 300 − 50 = 900 ft. At 90 kt, 2 NM take 2 / 90 × 60 = 1.33 min, so 900 / 1.33 = 675 ft/min. Answering 450 confuses the gradient (900 / 2 = 450 ft/NM) with the rate, or forgets the margin. Answering 713 forgets the 50 ft already gained at the end of the runway, and 1,350 places the hill at 1 NM.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(650+300-50)/(2/90*60)",
+        "value": 675,
+        "tol": 5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "concept_title": "Exemple avec vitesse sol",
+      "concept_title": "Calculer avec la vitesse sol",
       "level": 2,
-      "question": "Vrai ou faux ? À 450 ft/min et 120 kt sol, le gradient est de 450 ft/NM.",
-      "question_en": "True or false? At 450 ft/min and 120 kt groundspeed, gradient is 450 ft/NM.",
+      "question": "Le tableau donne le temps et le carburant de montée, cumulés depuis le niveau de la mer. Un avion décolle d’un aérodrome à l’altitude-pression de 2 000 ft et monte à 6 000 ft. Que demande cette montée ?\n\n| Altitude-pression | 2 000 ft | 4 000 ft | 6 000 ft |\n|---|---|---|---|\n| Temps | 3 min | 7 min | 11 min |\n| Carburant | 2,5 L | 5,0 L | 8,0 L |",
+      "question_en": "The table gives the time and fuel to climb, cumulative from sea level. An aeroplane takes off from an aerodrome at a pressure altitude of 2,000 ft and climbs to 6,000 ft. What does this climb require?\n\n| Pressure altitude | 2,000 ft | 4,000 ft | 6,000 ft |\n|---|---|---|---|\n| Time | 3 min | 7 min | 11 min |\n| Fuel | 2.5 L | 5.0 L | 8.0 L |",
       "options": [
-        "Vrai",
-        "Faux"
+        "8 min et 5,5 L",
+        "14 min et 10,5 L",
+        "4 min et 3,0 L",
+        "11 min et 8,0 L"
       ],
       "options_en": [
-        "True",
-        "False"
+        "8 min and 5.5 L",
+        "14 min and 10.5 L",
+        "4 min and 3.0 L",
+        "11 min and 8.0 L"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ 90 kt sol, l'avion parcourt 1,5 NM par minute. Avec un taux constant fictif de 450 ft/min, la pente vaut 450 / 1,5 = 300 ft/NM. À 120 kt sol pour le même taux, il parcourt 2 NM/min : la pente n'est plus que 225 ft/NM. Le calcul suppose un mouvement stabilisé et ne décrit ni la rotation ni les transitions. Un obstacle ne doit pas être évalué à partir d'une seule lecture momentanée du variomètre.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is false.\n\nAt 90 kt groundspeed, the aircraft travels 1.5 NM per minute. With a fictional constant climb rate of 450 ft/min, gradient is 450 / 1.5 = 300 ft/NM. At 120 kt groundspeed with the same rate, it travels 2 NM/min: gradient is only 225 ft/NM. The calculation assumes steady motion and does not describe rotation or transitions. Do not assess an obstacle using one momentary vertical-speed indication.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "8 min et 5,5 L",
+      "explanation": "Les valeurs partent du niveau de la mer : il faut retrancher ce que l’avion n’a pas à faire, puisqu’il part déjà de 2 000 ft. 11 − 3 = 8 min et 8,0 − 2,5 = 5,5 L. Lire directement la colonne 6 000 ft donne 11 min et 8,0 L. Additionner les deux colonnes donne 14 min et 10,5 L, et retrancher celle de 4 000 ft ne compte que la fin de la montée.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "The values start from sea level: what the aeroplane does not have to do must be subtracted, since it already starts from 2,000 ft. 11 − 3 = 8 min and 8.0 − 2.5 = 5.5 L. Reading the 6,000 ft column directly gives 11 min and 8.0 L. Adding the two columns gives 14 min and 10.5 L, and subtracting that of 4,000 ft only counts the end of the climb.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "8.0-2.5",
+        "value": 5.5,
+        "tol": 0.05
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C02",
-      "concept_title": "Exemple avec vitesse sol",
+      "concept_title": "Calculer avec la vitesse sol",
       "level": 2,
-      "question": "Vrai ou faux ? Une indication instantanée de variomètre ne suffit pas à évaluer un obstacle.",
-      "question_en": "True or false? A momentary vertical speed reading is insufficient to assess an obstacle.",
+      "question": "Un avion monte de 1 500 ft à 5 500 ft à 500 ft/min, avec une vitesse sol moyenne de 75 kt. La distance parcourue au sol pendant la montée est proche de :",
+      "question_en": "An aeroplane climbs from 1,500 ft to 5,500 ft at 500 ft/min, with an average ground speed of 75 kt. The distance covered over the ground during the climb is close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "6,4 NM",
+        "8 NM",
+        "13,8 NM",
+        "10 NM"
       ],
       "options_en": [
-        "True",
-        "False"
+        "6.4 NM",
+        "8 NM",
+        "13.8 NM",
+        "10 NM"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nÀ 90 kt sol, l'avion parcourt 1,5 NM par minute. Avec un taux constant fictif de 450 ft/min, la pente vaut 450 / 1,5 = 300 ft/NM. À 120 kt sol pour le même taux, il parcourt 2 NM/min : la pente n'est plus que 225 ft/NM. Le calcul suppose un mouvement stabilisé et ne décrit ni la rotation ni les transitions. Un obstacle ne doit pas être évalué à partir d'une seule lecture momentanée du variomètre.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is true.\n\nAt 90 kt groundspeed, the aircraft travels 1.5 NM per minute. With a fictional constant climb rate of 450 ft/min, gradient is 450 / 1.5 = 300 ft/NM. At 120 kt groundspeed with the same rate, it travels 2 NM/min: gradient is only 225 ft/NM. The calculation assumes steady motion and does not describe rotation or transitions. Do not assess an obstacle using one momentary vertical-speed indication.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "10 NM",
+      "explanation": "Hauteur à gagner : 4 000 ft, soit 4 000 / 500 = 8 min. À 75 kt, l’avion parcourt 75 / 60 = 1,25 NM par minute : 8 × 1,25 = 10 NM. Compter un mille par minute donne 8 NM, et diviser par 1,25 donne 6,4 NM. Partir de 0 ft au lieu de 1 500 ft allonge la montée à 11 min et conduit à 13,8 NM.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "Height to gain: 4,000 ft, that is 4,000 / 500 = 8 min. At 75 kt, the aeroplane covers 75 / 60 = 1.25 NM per minute: 8 × 1.25 = 10 NM. Counting one mile per minute gives 8 NM, and dividing by 1.25 gives 6.4 NM. Starting from 0 ft instead of 1,500 ft lengthens the climb to 11 min and leads to 13.8 NM.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(5500-1500)/500/60*75",
+        "value": 10,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C03",
-      "concept_title": "Comprendre le rôle du vent",
+      "concept_title": "Le vent change la pente, pas le taux",
       "level": 2,
-      "question": "Vrai ou faux ? Un meilleur gradient sol face au vent prouve une hausse de puissance moteur.",
-      "question_en": "True or false? A better ground gradient into wind proves increased engine power.",
+      "question": "Un avion monte à 560 ft/min à une vitesse propre de 80 kt. Avec 20 kt de vent arrière, son taux de montée et sa pente par rapport au sol sont proches de :",
+      "question_en": "An aeroplane climbs at 560 ft/min at a true airspeed of 80 kt. With a 20 kt tailwind, its rate of climb and its gradient relative to the ground are close to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "560 ft/min et 7,0 %",
+        "700 ft/min et 7,0 %",
+        "560 ft/min et 5,6 %",
+        "700 ft/min et 5,6 %"
       ],
       "options_en": [
-        "True",
-        "False"
+        "560 ft/min and 7.0%",
+        "700 ft/min and 7.0%",
+        "560 ft/min and 5.6%",
+        "700 ft/min and 5.6%"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nÀ conditions aérodynamiques et taux de montée identiques, un vent arrière augmente la distance au sol parcourue pendant la montée et dégrade la pente par rapport au sol. Un vent de face a l'effet inverse. Cela ne signifie pas que le moteur produit davantage de puissance face au vent. Les variations de vent et les rabattants ajoutent d'autres effets. Distinguer ainsi les performances dans la masse d'air et la trajectoire par rapport au terrain.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is false.\n\nAt identical aerodynamic conditions and rate of climb, a tailwind increases ground distance travelled during the climb and reduces the gradient relative to the ground. A headwind has the opposite effect. This does not mean the engine produces more power into wind. Wind variations and downdraughts introduce other effects. Distinguish performance within the air mass from the path relative to terrain.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "560 ft/min et 5,6 %",
+      "explanation": "Un vent horizontal ne change pas le taux : il reste de 560 ft/min. La vitesse sol passe à 80 + 20 = 100 kt, donc la pente vaut environ 560 / 100 = 5,6 %. Répondre 7,0 % garde la vitesse propre (560 / 80) et oublie le vent. Répondre 700 ft/min suppose à tort que le taux augmente avec la vitesse sol.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "A horizontal wind does not change the rate: it stays at 560 ft/min. The ground speed becomes 80 + 20 = 100 kt, so the gradient is about 560 / 100 = 5.6%. Answering 7.0% keeps the true airspeed (560 / 80) and forgets the wind. Answering 700 ft/min wrongly assumes that the rate increases with the ground speed.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "560/((80+20)*6076.1/60)*100",
+        "value": 5.6,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C03",
-      "concept_title": "Comprendre le rôle du vent",
+      "concept_title": "Le vent change la pente, pas le taux",
       "level": 2,
-      "question": "Vrai ou faux ? Il faut distinguer performance dans la masse d'air et trajectoire sur le terrain.",
-      "question_en": "True or false? Performance within the air mass must be distinguished from the path over the ground.",
+      "question": "En air calme, un avion monterait à 500 ft/min. Sous le vent d’une crête, il traverse à la même vitesse sol un air qui descend à 300 ft/min. Le variomètre indique alors environ :",
+      "question_en": "In still air, an aeroplane would climb at 500 ft/min. On the lee side of a ridge, it crosses, at the same ground speed, air that is sinking at 300 ft/min. The vertical speed indicator then shows about:",
       "options": [
-        "Vrai",
-        "Faux"
+        "500 ft/min, et la pente sol diminue",
+        "200 ft/min, et la pente sol diminue",
+        "500 ft/min, et la pente sol reste la même",
+        "200 ft/min, et la pente sol reste la même"
       ],
       "options_en": [
-        "True",
-        "False"
+        "500 ft/min, and the ground gradient decreases",
+        "200 ft/min, and the ground gradient decreases",
+        "500 ft/min, and the ground gradient stays the same",
+        "200 ft/min, and the ground gradient stays the same"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nÀ conditions aérodynamiques et taux de montée identiques, un vent arrière augmente la distance au sol parcourue pendant la montée et dégrade la pente par rapport au sol. Un vent de face a l'effet inverse. Cela ne signifie pas que le moteur produit davantage de puissance face au vent. Les variations de vent et les rabattants ajoutent d'autres effets. Distinguer ainsi les performances dans la masse d'air et la trajectoire par rapport au terrain.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is true.\n\nAt identical aerodynamic conditions and rate of climb, a tailwind increases ground distance travelled during the climb and reduces the gradient relative to the ground. A headwind has the opposite effect. This does not mean the engine produces more power into wind. Wind variations and downdraughts introduce other effects. Distinguish performance within the air mass from the path relative to terrain.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "200 ft/min, et la pente sol diminue",
+      "explanation": "Le variomètre mesure le mouvement réel de l’avion, celui de l’air compris : 500 − 300 = 200 ft/min. À vitesse sol égale, un taux plus faible donne une pente plus faible : le relief sera franchi plus bas que prévu. Répondre 500 ft/min applique à un air qui descend la règle du vent horizontal, qui ne change pas le taux.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "The vertical speed indicator measures the actual movement of the aeroplane, that of the air included: 500 − 300 = 200 ft/min. At the same ground speed, a lower rate gives a lower gradient: the high ground will be cleared lower than planned. Answering 500 ft/min applies to sinking air the rule of horizontal wind, which does not change the rate.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C04",
-      "concept_title": "Densité et choix de vitesse",
-      "level": 2,
-      "question": "Vrai ou faux ? Un terrain bas garantit toujours une faible altitude-densité.",
-      "question_en": "True or false? A low aerodrome always guarantees low density altitude.",
+      "concept_title": "Altitude-densité, masse et plafond",
+      "level": 1,
+      "question": "À pleine puissance et à altitude-densité égale, un avion chargé à sa masse maximale, comparé au même avion plus léger, monte :",
+      "question_en": "At full power and at the same density altitude, an aeroplane loaded to its maximum mass, compared with the same aeroplane when lighter, climbs:",
       "options": [
-        "Vrai",
-        "Faux"
+        "avec le même taux, à une VY plus élevée",
+        "avec un taux plus faible, à une VY plus élevée",
+        "avec le même taux, à une VY plus basse",
+        "avec un taux plus faible, à une VY plus basse"
       ],
       "options_en": [
-        "True",
-        "False"
+        "at the same rate, with a higher VY",
+        "at a lower rate, with a higher VY",
+        "at the same rate, with a lower VY",
+        "at a lower rate, with a lower VY"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'altitude-densité représente l'altitude du modèle standard correspondant à la densité rencontrée. Air chaud et pression faible peuvent conduire à une altitude-densité élevée même sans terrain très élevé. Les performances de propulsion et de montée peuvent alors diminuer. VX et VY répondent à des objectifs différents de montée et leurs valeurs dépendent de l'avion et des conditions ; elles se recherchent dans le manuel. Décoller du sol ne garantit pas de pouvoir poursuivre la montée au-dessus des obstacles.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is false.\n\nDensity altitude is the altitude in the standard model corresponding to the density encountered. Hot air and low pressure can produce a high density altitude even at a relatively low aerodrome. Propulsive and climb performance may then decrease. VX and VY serve different climbing objectives and their values depend on aircraft and conditions; find them in the manual. Leaving the ground does not guarantee continued climb above obstacles.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "avec un taux plus faible, à une VY plus élevée",
+      "explanation": "Plus lourd, l’avion a besoin de plus de portance : la traînée induite et la puissance nécessaire augmentent, et il reste moins de puissance pour monter. Il lui faut aussi voler plus vite pour porter ce poids à la même incidence, donc VY augmente. Croire que le taux ne change pas oublie que la puissance disponible, elle, reste la même.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "When heavier, the aeroplane needs more lift: the induced drag and the power required increase, and less power is left for climbing. It must also fly faster to carry this weight at the same angle of attack, so VY increases. Believing that the rate does not change forgets that the power available remains the same.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-5-aerodynamics-flight"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C04",
-      "concept_title": "Densité et choix de vitesse",
-      "level": 2,
-      "question": "Vrai ou faux ? VX et VY répondent à des objectifs de montée différents.",
-      "question_en": "True or false? VX and VY serve different climb objectives.",
+      "concept_title": "Altitude-densité, masse et plafond",
+      "level": 3,
+      "question": "Au niveau de la mer en atmosphère type, un avion monte à 700 ft/min. Il perd 50 ft/min par 1 000 ft d’altitude-densité. Un jour où l’altitude-densité dépasse l’altitude-pression de 2 000 ft, son plafond pratique (100 ft/min) correspond à une altitude-pression de :",
+      "question_en": "At sea level in the standard atmosphere, an aeroplane climbs at 700 ft/min. It loses 50 ft/min per 1,000 ft of density altitude. On a day when the density altitude exceeds the pressure altitude by 2,000 ft, its service ceiling (100 ft/min) corresponds to a pressure altitude of:",
       "options": [
-        "Vrai",
-        "Faux"
+        "10 000 ft",
+        "14 000 ft",
+        "16 000 ft",
+        "12 000 ft"
       ],
       "options_en": [
-        "True",
-        "False"
+        "10,000 ft",
+        "14,000 ft",
+        "16,000 ft",
+        "12,000 ft"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nL'altitude-densité représente l'altitude du modèle standard correspondant à la densité rencontrée. Air chaud et pression faible peuvent conduire à une altitude-densité élevée même sans terrain très élevé. Les performances de propulsion et de montée peuvent alors diminuer. VX et VY répondent à des objectifs différents de montée et leurs valeurs dépendent de l'avion et des conditions ; elles se recherchent dans le manuel. Décoller du sol ne garantit pas de pouvoir poursuivre la montée au-dessus des obstacles.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is true.\n\nDensity altitude is the altitude in the standard model corresponding to the density encountered. Hot air and low pressure can produce a high density altitude even at a relatively low aerodrome. Propulsive and climb performance may then decrease. VX and VY serve different climbing objectives and their values depend on aircraft and conditions; find them in the manual. Leaving the ground does not guarantee continued climb above obstacles.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "10 000 ft",
+      "explanation": "Il reste 100 ft/min quand l’avion en a perdu 600, soit à une altitude-densité de 12 000 ft. L’altitude-pression est 2 000 ft plus basse : 10 000 ft. Répondre 12 000 ft oublie l’écart du jour, et 14 000 ft l’ajoute au lieu de le retrancher. Répondre 16 000 ft l’ajoute en plus au plafond absolu, où le taux est nul.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "100 ft/min remain when the aeroplane has lost 600 of them, that is at a density altitude of 12,000 ft. The pressure altitude is 2,000 ft lower: 10,000 ft. Answering 12,000 ft forgets the deviation of the day, and 14,000 ft adds it instead of subtracting it. Answering 16,000 ft, moreover, adds it to the absolute ceiling, where the rate is zero.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.10",
       "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(700-100)/50*1000-2000",
+        "value": 10000,
+        "tol": 50
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Montée : taux, pente, altitude-densité",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_PERF_002_C04",
-      "concept_title": "Densité et choix de vitesse",
+      "concept_title": "Altitude-densité, masse et plafond",
       "level": 2,
-      "question": "Vrai ou faux ? Décoller suffit à prouver qu'on franchira tous les obstacles suivants.",
-      "question_en": "True or false? Becoming airborne proves every subsequent obstacle will be cleared.",
+      "question": "À masse et vitesse indiquée égales, un avion léger monte moins vite par une journée très chaude. La cause principale est :",
+      "question_en": "At the same mass and indicated airspeed, a light aeroplane climbs more slowly on a very hot day. The main cause is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "la hausse de l’incidence de l’aile et de sa traînée induite",
+        "la baisse de puissance du moteur et de traction de l’hélice",
+        "la baisse de portance de l’aile et d’efficacité des gouvernes",
+        "la hausse de traînée de la cellule et du train d’atterrissage"
       ],
       "options_en": [
-        "True",
-        "False"
+        "the rise in angle of attack and in induced drag",
+        "the drop in engine power and in propeller thrust",
+        "the drop in wing lift and in control effectiveness",
+        "the rise in airframe drag and in landing gear drag"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nL'altitude-densité représente l'altitude du modèle standard correspondant à la densité rencontrée. Air chaud et pression faible peuvent conduire à une altitude-densité élevée même sans terrain très élevé. Les performances de propulsion et de montée peuvent alors diminuer. VX et VY répondent à des objectifs différents de montée et leurs valeurs dépendent de l'avion et des conditions ; elles se recherchent dans le manuel. Décoller du sol ne garantit pas de pouvoir poursuivre la montée au-dessus des obstacles.\n\n![À 450 ft par minute, 90 kt sol donnent 300 ft par NM ; 120 kt sol donnent 225 ft par NM pour le même gain de hauteur.](/illustrations/ppl-perf-002.svg)",
-      "explanation_en": "This statement is false.\n\nDensity altitude is the altitude in the standard model corresponding to the density encountered. Hot air and low pressure can produce a high density altitude even at a relatively low aerodrome. Propulsive and climb performance may then decrease. VX and VY serve different climbing objectives and their values depend on aircraft and conditions; find them in the manual. Leaving the ground does not guarantee continued climb above obstacles.\n\n![Diagram: Climb rate, gradient and density altitude](/illustrations/en/ppl-perf-002.svg)",
+      "correct_answer": "la baisse de puissance du moteur et de traction de l’hélice",
+      "explanation": "L’air chaud est moins dense : un moteur non suralimenté en aspire moins et l’hélice en accélère moins, donc l’excédent de puissance fond. À vitesse indiquée égale, la pression dynamique est la même : la portance, l’incidence, la traînée et l’efficacité des gouvernes ne changent pas. C’est la vitesse propre qui est plus élevée dans l’air chaud.\n\n![Deux montées de 450 ft en une minute. À 90 kt de vitesse sol, l’avion a parcouru 1,5 NM et passe au-dessus de l’obstacle : 300 ft par NM. À 120 kt, il a parcouru 2 NM et le touche : 225 ft par NM.](/illustrations/ppl-perf-002.svg)",
+      "explanation_en": "Hot air is less dense: a normally aspirated engine draws in less of it and the propeller accelerates less of it, so the excess power melts away. At the same indicated airspeed, the dynamic pressure is the same: lift, angle of attack, drag and control effectiveness do not change. It is the true airspeed that is higher in hot air.\n\n![Two climbs of 450 ft in one minute. At 90 kt ground speed, the aircraft has covered 1.5 NM and clears the obstacle: 300 ft per NM. At 120 kt, it has covered 2 NM and hits it: 225 ft per NM.](/illustrations/en/ppl-perf-002.svg)",
       "tags": [
+        "performance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.08",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap7_section_6.html",
-        "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/chap5_section_2.html",
-        "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/07_afh_ch6.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances : phases du vol, effets de la masse, du vent, de l’altitude, de la pente et de l’état de piste, pentes",
+      "practice_format": "mcq"
     }
   ]
 }

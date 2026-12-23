@@ -1,0 +1,838 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_106",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "DME : distance, vitesse sol et arc",
+    "chapter_title_en": "DME: distance, ground speed and arc",
+    "learning_objective": "Expliquer la mesure de distance du DME, passer de la distance oblique à la distance sol, exploiter la vitesse sol affichée et voler un arc DME.",
+    "learning_objective_en": "Explain DME distance measurement, convert slant range to ground distance, use the displayed ground speed and fly a DME arc.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 40,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 20,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "OACI — Doc 8168, volume I : procédures de vol (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/BXuuLBFrFv0e/icao_doc_8168_aircraftoperations.pdf"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-106.svg",
+      "alt": "Triangle rectangle entre une station DME, un avion et sa verticale au sol.",
+      "alt_en": "Right-angled triangle between a DME station, an aircraft and the point below it on the ground.",
+      "title": "Distance oblique et distance sol",
+      "title_en": "Slant range and ground distance",
+      "subtitle": "Ce que le DME mesure vraiment",
+      "subtitle_en": "What the DME really measures"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_106_C01",
+      "title": "Mesurer une distance par le temps",
+      "title_en": "Measuring distance by time",
+      "content": "![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)\n\nLe **DME** (distance measuring equipment, équipement de mesure de distance) affiche à bord la distance entre l’avion et une station. Il complète le VOR : l’un donne une direction, l’autre une distance.\n\n### Qui interroge, qui répond ?\n- À bord : l’**interrogateur**. Il émet des paires d’impulsions.\n- Au sol : le **transpondeur**. Il reçoit ces impulsions et répond.\n\nLe DME travaille en **UHF** (ultra high frequency, ultra haute fréquence), entre 960 et 1 215 MHz. L’interrogation et la réponse se font sur deux fréquences différentes. Ainsi, le transpondeur ne reçoit pas ses propres émissions et l’interrogateur ne confond pas une réponse avec l’écho de son propre signal.\n\n### Le calcul\n1. L’interrogateur émet une paire d’impulsions et lance un chronomètre.\n2. Le transpondeur répond après un retard fixe, en général de 50 μs (microsecondes).\n3. L’équipement de bord retire ce retard, puis divise par deux le temps restant, car l’onde fait un aller et un retour.\n\nUne onde parcourt 1 NM (mille marin) aller et retour en 12,36 μs. Donc :\n\ndistance en NM = (temps total − 50) ÷ 12,36.\n\nExemple : temps total 297,2 μs. (297,2 − 50) ÷ 12,36 = 20 NM.\n\n### Reconnaître ses réponses\nLa station répond à tous les avions en même temps. Chaque interrogateur espace donc ses impulsions de façon irrégulière, selon un rythme qui lui est propre. Il ne garde que les réponses synchronisées avec ce rythme.\n\n### La ligne de position\nUne distance seule ne dit pas dans quelle direction se trouve la station. L’avion est quelque part sur un **cercle centré sur la station**. Deux DME donnent deux cercles, donc en général deux points possibles. Un radial VOR ou un troisième DME lève le doute.\n\n**À retenir**\n- Interrogateur à bord, transpondeur au sol, en UHF.\n- Temps aller-retour, moins le retard fixe, divisé par deux.\n- Ligne de position : un cercle.",
+      "content_en": "![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)\n\nThe **DME** (distance measuring equipment) displays on board the distance between the aircraft and a station. It complements the VOR: one gives a direction, the other a distance.\n\n### Who interrogates, who replies?\n- On board: the **interrogator**. It transmits pairs of pulses.\n- On the ground: the **transponder**. It receives these pulses and replies.\n\nThe DME works in **UHF** (ultra high frequency), between 960 and 1,215 MHz. The interrogation and the reply use two different frequencies. In this way, the transponder does not receive its own transmissions, and the interrogator does not confuse a reply with the echo of its own signal.\n\n### The calculation\n1. The interrogator transmits a pair of pulses and starts a timer.\n2. The transponder replies after a fixed delay, generally 50 μs (microseconds).\n3. The airborne equipment removes this delay, then divides the remaining time by two, because the wave travels out and back.\n\nA wave travels 1 NM (nautical mile) out and back in 12.36 μs. Therefore:\n\ndistance in NM = (total time − 50) ÷ 12.36.\n\nExample: total time 297.2 μs. (297.2 − 50) ÷ 12.36 = 20 NM.\n\n### Recognising your own replies\nThe station replies to all aircraft at the same time. Each interrogator therefore spaces its pulses irregularly, following its own rhythm. It keeps only the replies synchronised with that rhythm.\n\n### The position line\nA distance alone does not tell you in which direction the station lies. The aircraft is somewhere on a **circle centred on the station**. Two DMEs give two circles, so generally two possible points. A VOR radial or a third DME removes the doubt.\n\n**Key points**\n- Interrogator on board, transponder on the ground, in UHF.\n- Round-trip time, minus the fixed delay, divided by two.\n- Position line: a circle.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.04.01.01",
+        "062.02.04.01.02",
+        "062.02.04.01.03",
+        "062.02.04.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.01, 062.02.04.01.02, 062.02.04.01.03, 062.02.04.01.05"
+    },
+    {
+      "concept_id": "ATPL_062_106_C02",
+      "title": "Fréquences appariées et identification",
+      "title_en": "Paired frequencies and identification",
+      "content": "Le pilote ne règle presque jamais une fréquence UHF. Il faut comprendre pourquoi, et savoir vérifier que la distance vient de la bonne station.\n\n### L’appariement\nUn DME est souvent **co-implanté** avec un VOR ou un ILS, c’est-à-dire installé au même endroit ou tout près. À chaque fréquence VHF du VOR ou de l’ILS correspond un canal UHF du DME, fixé par l’Annexe 10. C’est l’**appariement** des fréquences.\n\nLe pilote affiche la fréquence VHF ; l’équipement choisit seul le canal UHF. Un seul réglage donne donc deux informations :\n\n- avec un VOR/DME : un radial et une distance, donc une position ;\n- avec un ILS/DME : le guidage vers la piste et une distance, qui peut remplacer les radiobornes (markers).\n\nAvec un ILS, la station peut être réglée pour afficher zéro près du seuil de piste et non à l’antenne. La carte d’approche l’indique.\n\n### L’identification\nLes deux stations associées transmettent le même indicatif en Morse, chacune à son tour. Le cycle dure environ 40 secondes : la station VHF s’identifie plusieurs fois, le DME une fois.\n\n| Émetteur | Tonalité | Rythme |\n|---|---|---|\n| VOR ou ILS | 1 020 Hz, plus grave | plusieurs fois par cycle |\n| DME | 1 350 Hz, plus aiguë | une fois toutes les 40 s environ |\n\nConséquence : si vous n’entendez que l’indicatif aigu, toutes les 40 secondes, le DME fonctionne mais le VOR ou l’ILS n’est pas garanti. Si l’indicatif aigu manque, c’est la distance qu’il ne faut pas utiliser.\n\n### Le TACAN\nLe **TACAN** (tactical air navigation) est une aide militaire en UHF. Il fournit une direction et une distance aux avions militaires. Sa partie distance fonctionne comme un DME : un avion civil peut donc l’utiliser pour la **distance**. La partie azimut (la direction) n’est pas lisible par un récepteur VOR. Un VOR et un TACAN réunis s’appellent un VORTAC.\n\n**À retenir**\n- Une fréquence VHF réglée = deux informations.\n- Indicatif DME : plus aigu, environ toutes les 40 s.\n- TACAN : distance utilisable par les civils.",
+      "content_en": "The pilot hardly ever sets a UHF frequency. You need to understand why, and know how to check that the distance comes from the right station.\n\n### Pairing\nA DME is often **co-located** with a VOR or an ILS, that is, installed at the same place or very close. Each VHF frequency of the VOR or ILS corresponds to a UHF channel of the DME, fixed by Annex 10. This is frequency **pairing**.\n\nThe pilot sets the VHF frequency; the equipment selects the UHF channel by itself. One setting therefore gives two items of information:\n\n- with a VOR/DME: a radial and a distance, therefore a position;\n- with an ILS/DME: guidance to the runway and a distance, which can replace the marker beacons.\n\nWith an ILS, the station may be adjusted to show zero near the runway threshold and not at the antenna. The approach chart states this.\n\n### Identification\nThe two associated stations transmit the same Morse identifier, each in turn. The cycle lasts about 40 seconds: the VHF station identifies itself several times, the DME once.\n\n| Transmitter | Tone | Rhythm |\n|---|---|---|\n| VOR or ILS | 1,020 Hz, lower | several times per cycle |\n| DME | 1,350 Hz, higher | once every 40 s approximately |\n\nConsequence: if you hear only the high-pitched identifier, every 40 seconds, the DME is working but the VOR or ILS is not guaranteed. If the high-pitched identifier is missing, it is the distance that must not be used.\n\n### TACAN\n**TACAN** (tactical air navigation) is a military UHF aid. It provides a direction and a distance to military aircraft. Its distance part works like a DME: a civil aircraft can therefore use it for **distance**. The azimuth part (the direction) cannot be read by a VOR receiver. A VOR and a TACAN combined are called a VORTAC.\n\n**Key points**\n- One VHF frequency set = two items of information.\n- DME identifier: higher tone, about every 40 s.\n- TACAN: distance usable by civil aircraft.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.04.01.06",
+        "062.02.04.01.07",
+        "062.02.04.01.08",
+        "062.02.04.02.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.06, 062.02.04.01.07, 062.02.04.01.08, 062.02.04.02.01"
+    },
+    {
+      "concept_id": "ATPL_062_106_C03",
+      "title": "Distance oblique et distance sol",
+      "title_en": "Slant range and ground distance",
+      "content": "Le DME mesure en ligne droite, de l’avion à l’antenne. Ce n’est pas la distance que l’on lit sur la carte.\n\n### Le triangle\nLa **distance oblique** (slant range) est la longueur directe entre l’avion et la station. La **distance sol** est la distance horizontale entre la station et le point situé sous l’avion. Avec la hauteur de l’avion, elles forment un triangle rectangle :\n\ndistance sol = √(distance oblique² − hauteur²).\n\nLes trois longueurs doivent être dans la même unité. On convertit la hauteur : 1 NM = 6 076 ft.\n\n### Exemple résolu\nUn avion vole à 25 000 ft. La station est à 700 ft d’altitude. Le DME affiche 5,0 NM.\n\n1. Hauteur au-dessus de la station : 25 000 − 700 = 24 300 ft.\n2. En milles marins : 24 300 ÷ 6 076 = 4,0 NM.\n3. Distance sol : √(5,0² − 4,0²) = √9 = 3,0 NM.\n\nSoustraire directement, 5,0 − 4,0 = 1,0 NM, est une erreur fréquente.\n\n### Quand l’écart compte-t-il ?\nLoin de la station, l’écart est négligeable. On le considère comme tel si la distance affichée atteint au moins 1 NM par 1 000 ft de hauteur. Près de la station et en altitude, il devient important. **À la verticale**, la distance sol est nulle, mais le DME affiche la hauteur de l’avion en milles marins. À 12 150 ft au-dessus de la station, il indique 2,0 NM.\n\n**À retenir**\n- Le DME affiche une distance oblique, toujours au moins égale à la distance sol.\n- Convertir la hauteur en NM, puis utiliser le triangle rectangle.\n- À la verticale : affichage = hauteur en NM, pas zéro.",
+      "content_en": "The DME measures in a straight line, from the aircraft to the antenna. This is not the distance you read on the chart.\n\n### The triangle\n**Slant range** is the direct length between the aircraft and the station. **Ground distance** is the horizontal distance between the station and the point below the aircraft. With the height of the aircraft, they form a right-angled triangle:\n\nground distance = √(slant range² − height²).\n\nAll three lengths must be in the same unit. Convert the height: 1 NM = 6,076 ft.\n\n### Worked example\nAn aircraft flies at 25,000 ft. The station elevation is 700 ft. The DME shows 5.0 NM.\n\n1. Height above the station: 25,000 − 700 = 24,300 ft.\n2. In nautical miles: 24,300 ÷ 6,076 = 4.0 NM.\n3. Ground distance: √(5.0² − 4.0²) = √9 = 3.0 NM.\n\nSubtracting directly, 5.0 − 4.0 = 1.0 NM, is a frequent error.\n\n### When does the difference matter?\nFar from the station, the difference is negligible. It is considered so if the displayed distance is at least 1 NM per 1,000 ft of height. Close to the station and at altitude, it becomes significant. **Overhead**, the ground distance is zero, but the DME shows the height of the aircraft in nautical miles. At 12,150 ft above the station, it indicates 2.0 NM.\n\n**Key points**\n- The DME shows a slant range, always at least equal to the ground distance.\n- Convert height to NM, then use the right-angled triangle.\n- Overhead: reading = height in NM, not zero.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.04.01.04",
+        "062.02.04.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.04, 062.02.04.02.02"
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "title": "Vitesse sol, temps et arc DME",
+      "title_en": "Ground speed, time and DME arc",
+      "content": "### La vitesse sol affichée\nBeaucoup d’équipements affichent, avec la distance, une **vitesse sol** (**Vs**, en anglais GS pour ground speed) et un **temps jusqu’à la station**. L’appareil ne mesure pas la vraie vitesse sol : il calcule la **variation de la distance oblique** avec le temps.\n\nL’affichage n’est juste que si l’avion va droit vers la station ou s’en éloigne tout droit, et assez loin d’elle. Dans les autres cas, il est **trop faible** :\n\n- **Route oblique** : loin de la station, Vs affichée ≈ Vs réelle × cos(angle entre la route et la direction de la station). Exemple : 200 kt et 30° donnent 200 × 0,87 = 173 kt.\n- **Près de la verticale** : l’avion avance, mais la distance oblique varie peu.\n- **Sur un arc DME** : la distance est constante, donc la vitesse affichée est nulle.\n\nLe temps affiché est la distance divisée par cette vitesse. À 30 NM et 120 kt : 30 ÷ 120 = 0,25 h, soit 15 min. Il est faux dès que la vitesse affichée l’est.\n\n### L’arc DME\nUn **arc DME** est une trajectoire en arc de cercle, à distance DME constante de la station. Il sert souvent à relier une route à l’axe d’approche finale. Le Doc 8168 de l’OACI s’en sert aussi pour l’entrée dans certaines attentes VOR/DME. La carte donne la distance, le sens et le radial de sortie.\n\n**Rejoindre l’arc.** On vire d’environ 90° avant d’atteindre la distance publiée. Règle pratique, que le Doc 8168 ne fixe pas : une avance de 0,5 NM convient jusqu’à 150 kt de vitesse sol ; il en faut davantage plus vite. Pour un arc de 10 NM, on commence le virage à 10,5 NM en se rapprochant, à 9,5 NM en s’éloignant.\n\n**Tenir l’arc.** Sans vent, la station reste à 90° du nez : l’aiguille du RMI est sur le bout de l’aile. On vole une suite de petits segments droits :\n\n1. Au cap constant, l’aiguille recule de 5° à 10° derrière l’aile et la distance augmente un peu.\n2. On vire vers la station pour placer l’aiguille 5° à 10° devant l’aile.\n3. On recommence.\n\nSi la distance est trop grande, on vire vers la station. Si elle est trop petite, on garde le cap : l’arc revient vers l’avion. Avec un vent qui éloigne de la station, on garde l’aiguille devant l’aile.\n\n**Quitter l’arc.** On anticipe le virage vers l’axe final avec un radial d’avance.\n\n**À retenir**\n- Vs affichée = variation de la distance oblique : exacte en route directe, nulle sur un arc.\n- Avance de 0,5 NM jusqu’à 150 kt.\n- Trop loin : virer vers la station.",
+      "content_en": "### The displayed ground speed\nMany units display, along with distance, a **ground speed** (**GS**) and a **time to station**. The equipment does not measure the true ground speed: it calculates the **change of slant range** with time.\n\nThe display is correct only if the aircraft flies straight to the station or straight away from it, and far enough from it. In other cases, it is **too low**:\n\n- **Oblique track**: far from the station, displayed GS ≈ actual GS × cos(angle between the track and the direction of the station). Example: 200 kt and 30° give 200 × 0.87 = 173 kt.\n- **Near the overhead**: the aircraft moves forward, but the slant range changes little.\n- **On a DME arc**: the distance is constant, so the displayed speed is zero.\n\nThe displayed time is the distance divided by that speed. At 30 NM and 120 kt: 30 ÷ 120 = 0.25 h, that is 15 min. It is wrong whenever the displayed speed is wrong.\n\n### The DME arc\nA **DME arc** is a circular path at a constant DME distance from the station. It is often used to link a route to the final approach course. ICAO Doc 8168 also uses it for entry into some VOR/DME holding patterns. The chart gives the distance, the direction and the exit radial.\n\n**Joining the arc.** Turn about 90° before reaching the published distance. Rule of thumb, not laid down in Doc 8168: a lead of 0.5 NM is suitable up to 150 kt ground speed; more is needed at higher speeds. For a 10 NM arc, start the turn at 10.5 NM when inbound, at 9.5 NM when outbound.\n\n**Holding the arc.** Without wind, the station stays at 90° to the nose: the RMI needle is on the wing tip. Fly a series of short straight segments:\n\n1. On a constant heading, the needle falls 5° to 10° behind the wing tip and the distance increases slightly.\n2. Turn towards the station to place the needle 5° to 10° ahead of the wing tip.\n3. Repeat.\n\nIf the distance is too great, turn towards the station. If it is too small, hold the heading: the arc comes back to the aircraft. With a wind that pushes you away from the station, keep the needle ahead of the wing tip.\n\n**Leaving the arc.** Anticipate the turn onto the final course with a lead radial.\n\n**Key points**\n- Displayed GS = change of slant range: exact on a direct track, zero on an arc.\n- Lead of 0.5 NM up to 150 kt.\n- Too far out: turn towards the station.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.04.02.03",
+        "062.02.04.02.04",
+        "062.02.04.05.01"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.02.03, 062.02.04.02.04, 062.02.04.05.01"
+    },
+    {
+      "concept_id": "ATPL_062_106_C05",
+      "title": "Capacité de la station",
+      "title_en": "Station capacity",
+      "content": "En zone très fréquentée, la distance peut disparaître alors que la station fonctionne. Il faut savoir pourquoi.\n\nChaque réponse occupe le transpondeur pendant un court instant. Il ne peut donc fournir qu’un nombre limité de réponses par seconde : environ 2 700 paires d’impulsions. Chaque avion en demande une vingtaine ou une trentaine par seconde une fois la distance acquise. Cela correspond à une **centaine d’avions**, la capacité de référence de l’Annexe 10.\n\nQuand la demande dépasse cette limite, la station **réduit la sensibilité de son récepteur**. Elle n’entend plus les interrogations les plus faibles. Ce sont en général celles des **avions les plus éloignés** : ils perdent la distance les premiers. Les avions proches, dont le signal est fort, restent servis. L’ordre d’arrivée ne compte pas.\n\nComparaison utile : un VOR ne fait qu’émettre. Son nombre d’utilisateurs est illimité.\n\n**À retenir**\n- Limite d’environ 100 avions, due au nombre de réponses par seconde.\n- Saturation : sensibilité réduite, les avions les plus éloignés perdent la distance d’abord.",
+      "content_en": "In very busy airspace, the distance may disappear although the station is working. You need to know why.\n\nEach reply occupies the transponder for a short moment. It can therefore provide only a limited number of replies per second: about 2,700 pairs of pulses. Each aircraft asks for some twenty or thirty per second once the distance is acquired. This corresponds to about **one hundred aircraft**, the reference capacity in Annex 10.\n\nWhen demand exceeds this limit, the station **reduces the sensitivity of its receiver**. It no longer hears the weakest interrogations. These are generally those of the **most distant aircraft**: they lose the distance first. Nearby aircraft, whose signal is strong, are still served. The order of arrival does not matter.\n\nUseful comparison: a VOR only transmits. Its number of users is unlimited.\n\n**Key points**\n- Limit of about 100 aircraft, due to the number of replies per second.\n- Saturation: reduced sensitivity, the most distant aircraft lose the distance first.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.02.04.03.01",
+        "062.02.04.03.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.03.01, 062.02.04.03.02"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_106_C01",
+      "concept_title": "Mesurer une distance par le temps",
+      "level": 1,
+      "question": "Comment se répartissent les rôles et les bandes de fréquences dans un DME ?",
+      "question_en": "How are the roles and the frequency bands shared in a DME?",
+      "options": [
+        "La station interroge en UHF et l’avion répond en UHF",
+        "L’avion interroge en VHF et la station répond en UHF",
+        "L’avion interroge en UHF et la station répond en UHF",
+        "La station interroge en VHF et l’avion répond en VHF"
+      ],
+      "options_en": [
+        "The station interrogates in UHF and the aircraft replies in UHF",
+        "The aircraft interrogates in VHF and the station replies in UHF",
+        "The aircraft interrogates in UHF and the station replies in UHF",
+        "The station interrogates in VHF and the aircraft replies in VHF"
+      ],
+      "correct_answer": "L’avion interroge en UHF et la station répond en UHF",
+      "explanation": "L’interrogateur est à bord et le transpondeur au sol ; les deux émettent en UHF, entre 960 et 1 215 MHz, sur deux fréquences différentes. Une station qui interroge et un avion qui répond, c’est le radar secondaire. La VHF sert au VOR ou à l’ILS associé, pas à la mesure de distance.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The interrogator is on board and the transponder on the ground; both transmit in UHF, between 960 and 1,215 MHz, on two different frequencies. A station that interrogates and an aircraft that replies is secondary radar. VHF is used by the associated VOR or ILS, not for distance measurement.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.01",
+        "062.02.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.01, 062.02.04.01.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.2 et 3.5.3.2"
+    },
+    {
+      "concept_id": "ATPL_062_106_C01",
+      "concept_title": "Mesurer une distance par le temps",
+      "level": 3,
+      "question": "Un interrogateur DME reçoit sa réponse 668 μs après l’interrogation. Le transpondeur ajoute un retard fixe de 50 μs et l’onde parcourt 1 NM aller et retour en 12,36 μs. Quelle distance est affichée ?",
+      "question_en": "A DME interrogator receives its reply 668 μs after the interrogation. The transponder adds a fixed delay of 50 μs and the wave travels 1 NM out and back in 12.36 μs. Which distance is displayed?",
+      "options": [
+        "100 NM",
+        "54 NM",
+        "50 NM",
+        "108 NM"
+      ],
+      "options_en": [
+        "100 NM",
+        "54 NM",
+        "50 NM",
+        "108 NM"
+      ],
+      "correct_answer": "50 NM",
+      "explanation": "On retire d’abord le retard : 668 − 50 = 618 μs, puis 618 ÷ 12,36 = 50 NM. Oublier le retard donne 54 NM. Traiter le temps comme un trajet simple double le résultat : 100 NM, ou 108 NM si le retard est aussi oublié.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "First remove the delay: 668 − 50 = 618 μs, then 618 ÷ 12.36 = 50 NM. Forgetting the delay gives 54 NM. Treating the time as a one-way trip doubles the result: 100 NM, or 108 NM if the delay is also forgotten.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.4",
+      "check": {
+        "expr": "(668-50)/12.36",
+        "value": 50,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_106_C01",
+      "concept_title": "Mesurer une distance par le temps",
+      "level": 2,
+      "question": "Deux stations DME sont distantes de 40 NM. Un avion lit 25 NM sur la première et 30 NM sur la seconde, à basse altitude. Que sait-on de sa position avec ces deux seules mesures ?",
+      "question_en": "Two DME stations are 40 NM apart. An aircraft at low altitude reads 25 NM from the first and 30 NM from the second. What is known of its position from these two measurements alone?",
+      "options": [
+        "Il est à l’un des deux points communs aux cercles des stations",
+        "Il est sur un cercle centré au milieu des deux stations",
+        "Il est sur une droite perpendiculaire à la ligne des stations",
+        "Il est au point unique situé sur la ligne entre les stations"
+      ],
+      "options_en": [
+        "It is at one of the two points shared by the circles of the stations",
+        "It is on a circle centred midway between the two stations",
+        "It is on a straight line perpendicular to the line of stations",
+        "It is at the single point located on the line between the stations"
+      ],
+      "correct_answer": "Il est à l’un des deux points communs aux cercles des stations",
+      "explanation": "Chaque distance donne un cercle centré sur sa station. Comme 25 + 30 dépasse 40, les cercles se coupent en deux points, de part et d’autre de la ligne des stations. Un point unique sur cette ligne demanderait une somme égale à 40. Il faut un radial ou une troisième distance pour choisir.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "Each distance gives a circle centred on its station. Because 25 + 30 exceeds 40, the circles intersect at two points, one on each side of the line of stations. A single point on that line would need a sum equal to 40. A radial or a third distance is needed to choose.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_106_C02",
+      "concept_title": "Fréquences appariées et identification",
+      "level": 2,
+      "question": "Un VOR/DME co-implanté est réglé. Pendant deux minutes, le pilote n’entend que l’indicatif à tonalité aiguë, environ toutes les 40 s. Quelle conclusion tirer ?",
+      "question_en": "A co-located VOR/DME is tuned. For two minutes, the pilot hears only the high-pitched identifier, about every 40 s. What should be concluded?",
+      "options": [
+        "Le radial et la distance sont tous deux utilisables",
+        "Le radial est utilisable, la distance ne l’est pas",
+        "La distance est utilisable, le radial ne l’est pas",
+        "Le radial et la distance sont tous deux inutilisables"
+      ],
+      "options_en": [
+        "The radial and the distance are both usable",
+        "The radial is usable, the distance is not",
+        "The distance is usable, the radial is not",
+        "The radial and the distance are both unusable"
+      ],
+      "correct_answer": "La distance est utilisable, le radial ne l’est pas",
+      "explanation": "La tonalité aiguë, une fois par cycle de 40 s environ, est celle du DME : il est donc identifié. Le VOR devrait s’identifier plusieurs fois par cycle avec une tonalité plus grave ; son silence indique qu’il est hors tolérance ou en maintenance. Attribuer le son aigu au VOR conduit à la conclusion inverse.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The high tone, once per cycle of about 40 s, is that of the DME: it is therefore identified. The VOR should identify itself several times per cycle with a lower tone; its silence shows that it is out of tolerance or under maintenance. Attributing the high tone to the VOR leads to the opposite conclusion.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.07",
+        "062.02.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.07, 062.02.04.02.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.3.6"
+    },
+    {
+      "concept_id": "ATPL_062_106_C02",
+      "concept_title": "Fréquences appariées et identification",
+      "level": 1,
+      "question": "Pour recevoir un VOR et le DME qui lui est associé, que règle le pilote ?",
+      "question_en": "To receive a VOR and its associated DME, what does the pilot set?",
+      "options": [
+        "La fréquence VHF, puis le canal UHF publié sur la carte",
+        "La fréquence VHF ; le canal UHF est choisi automatiquement",
+        "Le canal UHF ; la fréquence VHF est choisie automatiquement",
+        "La fréquence VHF ; la distance arrive sur cette même onde"
+      ],
+      "options_en": [
+        "The VHF frequency, then the UHF channel published on the chart",
+        "The VHF frequency; the UHF channel is selected automatically",
+        "The UHF channel; the VHF frequency is selected automatically",
+        "The VHF frequency; the distance arrives on that same wave"
+      ],
+      "correct_answer": "La fréquence VHF ; le canal UHF est choisi automatiquement",
+      "explanation": "Les fréquences sont appariées : à chaque fréquence VHF correspond un canal UHF, et un seul réglage donne le radial et la distance. Il n’y a pas de second réglage à faire. La distance n’est pas portée par l’onde du VOR : elle vient d’un échange d’impulsions en UHF.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The frequencies are paired: each VHF frequency has a corresponding UHF channel, and one setting gives both the radial and the distance. No second setting is needed. The distance is not carried by the VOR wave: it comes from an exchange of pulses in UHF.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.06",
+        "062.02.04.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.06, 062.02.04.01.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.2.5"
+    },
+    {
+      "concept_id": "ATPL_062_106_C02",
+      "concept_title": "Fréquences appariées et identification",
+      "level": 1,
+      "question": "Un avion civil, équipé d’un récepteur VOR et d’un DME, est à portée d’une station TACAN militaire isolée. Quelle information peut-il en tirer ?",
+      "question_en": "A civil aircraft fitted with a VOR receiver and a DME is within range of a stand-alone military TACAN station. Which information can it obtain?",
+      "options": [
+        "Le radial et la distance, avec son DME",
+        "La distance, avec son DME",
+        "La distance, avec son récepteur VOR",
+        "Le radial, avec son récepteur VOR"
+      ],
+      "options_en": [
+        "The radial and the distance, with its DME",
+        "The distance, with its DME",
+        "The distance, with its VOR receiver",
+        "The radial, with its VOR receiver"
+      ],
+      "correct_answer": "La distance, avec son DME",
+      "explanation": "La partie distance du TACAN fonctionne en UHF comme un DME : l’équipement DME de bord peut donc l’interroger. L’azimut du TACAN est lui aussi en UHF : le récepteur VOR, qui est en VHF, ne le reçoit pas, et un DME civil ne calcule pas de direction.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The distance part of TACAN works in UHF like a DME, so the airborne DME can interrogate it. TACAN azimuth is also in UHF: the VOR receiver, which is VHF, cannot receive it, and a civil DME does not calculate a direction.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_106_C03",
+      "concept_title": "Distance oblique et distance sol",
+      "level": 2,
+      "question": "Un avion vole à 37 000 ft d’altitude et reçoit un VOR/DME de montagne, situé à 6 620 ft d’altitude. Son HSI, avec la distance DME, est représenté en annexe. Avec 1 NM = 6 076 ft, quelle est sa distance sol à la station ?\n\n![Annexe : HSI au cap 045°, flèche de route sur 045°, barre centrée, indication TO, DME 13 NM.](/illustrations/quiz-pro-062-106-f1.svg)",
+      "question_en": "An aircraft flies at an altitude of 37,000 ft and receives a mountain VOR/DME at an elevation of 6,620 ft. Its HSI, with the DME distance, is shown in the appendix. With 1 NM = 6,076 ft, what is its ground distance to the station?\n\n![Appendix: HSI heading 045°, course arrow on 045°, bar centred, TO indication, DME 13 NM.](/illustrations/en/quiz-pro-062-106-f1.svg)",
+      "options": [
+        "13,9 NM",
+        "8,0 NM",
+        "12,0 NM",
+        "11,5 NM"
+      ],
+      "options_en": [
+        "13.9 NM",
+        "8.0 NM",
+        "12.0 NM",
+        "11.5 NM"
+      ],
+      "correct_answer": "12,0 NM",
+      "explanation": "La hauteur est 37 000 − 6 620 = 30 380 ft, soit 5,0 NM. Avec 13 NM affichés : √(13² − 5²) = 12,0 NM. Oublier l’altitude de la station donne 6,1 NM de hauteur et 11,5 NM. Soustraire la hauteur donne 8,0 NM. Additionner les carrés donne 13,9 NM, plus que la distance oblique, ce qui est impossible.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The height is 37,000 − 6,620 = 30,380 ft, that is 5.0 NM. With 13 NM displayed: √(13² − 5²) = 12.0 NM. Ignoring the station elevation gives a height of 6.1 NM and 11.5 NM. Subtracting the height gives 8.0 NM. Adding the squares gives 13.9 NM, more than the slant range, which is impossible.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(13**2-((37000-6620)/6076)**2)",
+        "value": 12,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_062_106_C03",
+      "concept_title": "Distance oblique et distance sol",
+      "level": 2,
+      "question": "Un avion passe à la verticale d’une station DME, 18 230 ft au-dessus d’elle. Avec 1 NM = 6 076 ft, que peut-on lire sur le DME à cet instant ?",
+      "question_en": "An aircraft passes overhead a DME station, 18,230 ft above it. With 1 NM = 6,076 ft, what can be read on the DME at that moment?",
+      "options": [
+        "3,0 NM",
+        "1,5 NM",
+        "1,8 NM",
+        "0,0 NM"
+      ],
+      "options_en": [
+        "3.0 NM",
+        "1.5 NM",
+        "1.8 NM",
+        "0.0 NM"
+      ],
+      "correct_answer": "3,0 NM",
+      "explanation": "À la verticale, la distance oblique est égale à la hauteur : 18 230 ÷ 6 076 = 3,0 NM. Lire 0,0 NM serait lire la distance sol. La valeur 1,8 NM vient d’une conversion fausse, 1 NM pour 10 000 ft, et 1,5 NM divise le résultat par deux, comme pour un temps aller-retour.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "Overhead, the slant range equals the height: 18,230 ÷ 6,076 = 3.0 NM. Reading 0.0 NM would be reading ground distance. The value 1.8 NM comes from a wrong conversion, 1 NM for 10,000 ft, and 1.5 NM halves the result, as for a round-trip time.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.01.04",
+        "062.02.04.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.01.04, 062.02.04.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "18230/6076",
+        "value": 3,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "concept_title": "Vitesse sol, temps et arc DME",
+      "level": 2,
+      "question": "Un avion suit un arc DME de 12 NM avec une vitesse sol réelle de 150 kt. Quelle vitesse sol son DME affiche-t-il, et pourquoi ?",
+      "question_en": "An aircraft flies a 12 NM DME arc at an actual ground speed of 150 kt. Which ground speed does its DME display, and why?",
+      "options": [
+        "Près de 0 kt, car l’aile masque l’antenne de la station",
+        "Près de 0 kt, car la distance oblique reste constante",
+        "Près de 150 kt, car la hauteur de l’avion reste constante",
+        "Près de 150 kt, car la distance parcourue est mesurée"
+      ],
+      "options_en": [
+        "Close to 0 kt, because the wing hides the station antenna",
+        "Close to 0 kt, because the slant range remains constant",
+        "Close to 150 kt, because the aircraft height remains constant",
+        "Close to 150 kt, because the distance flown is measured"
+      ],
+      "correct_answer": "Près de 0 kt, car la distance oblique reste constante",
+      "explanation": "Le DME déduit la vitesse de la variation de la distance oblique. Sur un arc, cette distance ne change pas : l’affichage tombe à zéro alors que l’avion avance. Il ne mesure pas le chemin parcouru, et un masquage par l’aile ferait perdre toute la distance, pas seulement la vitesse.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The DME derives speed from the change of slant range. On an arc, that distance does not change: the display falls to zero although the aircraft is moving. It does not measure the distance flown, and masking by the wing would lose the whole distance, not just the speed.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.05.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.05.01",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "concept_title": "Vitesse sol, temps et arc DME",
+      "level": 3,
+      "question": "Loin d’un DME, un avion vole à une vitesse sol réelle de 240 kt. Sa route fait un angle de 60° avec la direction de la station. Quelle vitesse sol le DME affiche-t-il à peu près ?",
+      "question_en": "Far from a DME, an aircraft flies at an actual ground speed of 240 kt. Its track makes an angle of 60° with the direction of the station. Which ground speed does the DME display approximately?",
+      "options": [
+        "208 kt",
+        "277 kt",
+        "240 kt",
+        "120 kt"
+      ],
+      "options_en": [
+        "208 kt",
+        "277 kt",
+        "240 kt",
+        "120 kt"
+      ],
+      "correct_answer": "120 kt",
+      "explanation": "Seule la part de la vitesse dirigée vers la station fait varier la distance : 240 × cos 60° = 120 kt. Employer le sinus donne 208 kt. L’affichage de 240 kt vaudrait en route directe. Une valeur supérieure à la vitesse réelle, comme 277 kt, est impossible.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "Only the part of the speed directed towards the station changes the distance: 240 × cos 60° = 120 kt. Using the sine gives 208 kt. A display of 240 kt would apply on a direct track. A value above the actual speed, such as 277 kt, is impossible.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.05.01",
+        "062.02.04.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.05.01, 062.02.04.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "240*cos(radians(60))",
+        "value": 120,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "concept_title": "Vitesse sol, temps et arc DME",
+      "level": 2,
+      "question": "Un avion suit un arc DME de 15 NM, sans vent, avec la station à sa droite. Le DME indique 15,6 NM et le RMI est celui de l’annexe ; l’aiguille double est celle du VOR. Quelle correction faire ?\n\n![Annexe : RMI au cap 360°, pointe de l’aiguille double sur 100°.](/illustrations/quiz-pro-062-106-f2.svg)",
+      "question_en": "An aircraft flies a 15 NM DME arc, in still air, with the station on its right. The DME reads 15.6 NM and the RMI is shown in the appendix; the double needle is the VOR needle. Which correction is needed?\n\n![Appendix: RMI heading 360°, head of the double needle on 100°.](/illustrations/en/quiz-pro-062-106-f2.svg)",
+      "options": [
+        "Virer à gauche pour amener l’aiguille devant l’aile",
+        "Virer à gauche pour amener l’aiguille derrière l’aile",
+        "Virer à droite pour amener l’aiguille derrière l’aile",
+        "Virer à droite pour amener l’aiguille devant l’aile"
+      ],
+      "options_en": [
+        "Turn left to bring the needle ahead of the wing",
+        "Turn left to bring the needle behind the wing",
+        "Turn right to bring the needle behind the wing",
+        "Turn right to bring the needle ahead of the wing"
+      ],
+      "correct_answer": "Virer à droite pour amener l’aiguille devant l’aile",
+      "explanation": "Au cap 360°, l’aiguille sur 100° est à 10° derrière l’aile droite et la distance dépasse 15 NM : l’avion s’éloigne. Il faut virer vers la station, à droite ; l’aiguille passe alors devant l’aile. Virer à gauche augmenterait encore la distance et reculerait l’aiguille.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "On heading 360°, the needle on 100° is 10° behind the right wing and the distance exceeds 15 NM: the aircraft is moving away. Turn towards the station, to the right; the needle then comes ahead of the wing. Turning left would increase the distance further and move the needle back.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.02.03",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "concept_title": "Vitesse sol, temps et arc DME",
+      "level": 3,
+      "question": "Un avion s’éloigne d’un VOR/DME sur le radial 090°, à 150 kt de vitesse sol. Il doit rejoindre un arc de 12 NM parcouru dans le sens horaire autour de la station. Quand et de quel côté virer ?",
+      "question_en": "An aircraft flies outbound from a VOR/DME on radial 090°, at 150 kt ground speed. It must join a 12 NM arc flown clockwise around the station. When and which way should it turn?",
+      "options": [
+        "À 12,5 NM, à droite",
+        "À 11,5 NM, à droite",
+        "À 11,5 NM, à gauche",
+        "À 12,5 NM, à gauche"
+      ],
+      "options_en": [
+        "At 12.5 NM, to the right",
+        "At 11.5 NM, to the right",
+        "At 11.5 NM, to the left",
+        "At 12.5 NM, to the left"
+      ],
+      "correct_answer": "À 11,5 NM, à droite",
+      "explanation": "En éloignement, l’avance de 0,5 NM se prend avant 12 NM, donc à 11,5 NM ; 12,5 NM conviendrait en rapprochement. Le sens horaire fait passer du radial 090° vers le 180° : à l’est de la station, il faut partir vers le sud, donc virer à droite au départ d’une route à l’est.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "Outbound, the 0.5 NM lead is taken before 12 NM, therefore at 11.5 NM; 12.5 NM would suit an inbound aircraft. Clockwise means going from radial 090° towards 180°: east of the station, the aircraft must head south, so it turns right from an easterly track.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.02.03",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_106_C04",
+      "concept_title": "Vitesse sol, temps et arc DME",
+      "level": 1,
+      "question": "Un avion vole droit vers un VOR/DME à basse altitude. Son HSI est représenté en annexe et le DME affiche une vitesse sol de 180 kt. Quel temps jusqu’à la station est indiqué ?\n\n![Annexe : HSI au cap 280°, flèche de route sur 280°, barre centrée, indication TO, DME 42 NM.](/illustrations/quiz-pro-062-106-f3.svg)",
+      "question_en": "An aircraft flies straight towards a VOR/DME at low altitude. Its HSI is shown in the appendix and the DME displays a ground speed of 180 kt. Which time to station is indicated?\n\n![Appendix: HSI heading 280°, course arrow on 280°, bar centred, TO indication, DME 42 NM.](/illustrations/en/quiz-pro-062-106-f3.svg)",
+      "options": [
+        "14 min",
+        "4 min",
+        "26 min",
+        "42 min"
+      ],
+      "options_en": [
+        "14 min",
+        "4 min",
+        "26 min",
+        "42 min"
+      ],
+      "correct_answer": "14 min",
+      "explanation": "Le DME affiche 42 NM : 42 ÷ 180 × 60 = 14 min. Diviser la vitesse par la distance donne environ 4 min. Convertir la distance en kilomètres sans convertir la vitesse donne 26 min. Compter 1 NM par minute, soit 60 kt, donne 42 min.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The DME shows 42 NM: 42 ÷ 180 × 60 = 14 min. Dividing the speed by the distance gives about 4 min. Converting the distance to kilometres without converting the speed gives 26 min. Counting 1 NM per minute, that is 60 kt, gives 42 min.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "42/180*60",
+        "value": 14,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_062_106_C05",
+      "concept_title": "Capacité de la station",
+      "level": 1,
+      "question": "Pourquoi une station DME ne peut-elle servir qu’une centaine d’avions à la fois ?",
+      "question_en": "Why can a DME station serve only about one hundred aircraft at a time?",
+      "options": [
+        "Sa puissance d’émission est partagée entre les avions présents",
+        "Son canal UHF est découpé en cent intervalles de temps réservés",
+        "Son récepteur attribue à chaque avion une fréquence de réponse",
+        "Son transpondeur fournit un nombre limité de réponses par seconde"
+      ],
+      "options_en": [
+        "Its transmitting power is shared between the aircraft present",
+        "Its UHF channel is divided into one hundred reserved time slots",
+        "Its receiver assigns a reply frequency to each aircraft",
+        "Its transponder provides a limited number of replies per second"
+      ],
+      "correct_answer": "Son transpondeur fournit un nombre limité de réponses par seconde",
+      "explanation": "Chaque interrogation demande une réponse, et le transpondeur n’en fournit qu’environ 2 700 par seconde, de quoi servir à peu près 100 avions. Il n’y a ni créneau réservé ni fréquence par avion : tous reçoivent toutes les réponses et trient les leurs. La puissance de chaque réponse ne dépend pas du nombre d’avions.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "Each interrogation needs a reply, and the transponder provides only about 2,700 per second, enough for roughly 100 aircraft. There is no reserved slot or individual frequency: all aircraft receive all replies and sort out their own. The power of each reply does not depend on the number of aircraft.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.03.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.3.5 et 3.5.4.1.5"
+    },
+    {
+      "concept_id": "ATPL_062_106_C05",
+      "concept_title": "Capacité de la station",
+      "level": 2,
+      "question": "Une station DME est saturée par le nombre d’interrogations. Quel avion perd la distance en premier, et pourquoi ?",
+      "question_en": "A DME station is saturated by the number of interrogations. Which aircraft loses the distance first, and why?",
+      "options": [
+        "Le plus éloigné, car son interrogation est reçue trop faiblement",
+        "Le plus éloigné, car sa réponse revient après l’interrogation suivante",
+        "Le plus proche, car son interrogation sature le récepteur au sol",
+        "Le dernier arrivé, car son interrogation est placée en attente"
+      ],
+      "options_en": [
+        "The most distant, because its interrogation is received too weakly",
+        "The most distant, because its reply returns after the next interrogation",
+        "The nearest, because its interrogation saturates the ground receiver",
+        "The last to arrive, because its interrogation is placed in a queue"
+      ],
+      "correct_answer": "Le plus éloigné, car son interrogation est reçue trop faiblement",
+      "explanation": "La station saturée baisse la sensibilité de son récepteur : les interrogations les plus faibles, donc celles des avions lointains, ne sont plus traitées. Le temps de retour de la réponse n’intervient pas. Il n’existe pas de file d’attente, et un avion proche, au signal fort, reste servi.\n\n![Triangle rectangle entre une station DME, un avion et sa verticale au sol.](/illustrations/pro-062-106.svg)",
+      "explanation_en": "The saturated station lowers the sensitivity of its receiver: the weakest interrogations, therefore those of distant aircraft, are no longer processed. The return time of the reply plays no part. There is no queue, and a nearby aircraft, with a strong signal, is still served.\n\n![Right-angled triangle between a DME station, an aircraft and the point below it on the ground.](/illustrations/en/pro-062-106.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:02"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.02.04.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.02.04.03.02",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.5.4.2.4"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-062-106-f1.svg",
+      "alt": "Annexe : HSI au cap 045°, flèche de route sur 045°, barre centrée, indication TO, DME 13 NM.",
+      "alt_en": "Appendix: HSI heading 045°, course arrow on 045°, bar centred, TO indication, DME 13 NM.",
+      "kind": "hsi",
+      "params": {
+        "hdg": 45,
+        "crs": 45,
+        "dev": 0,
+        "to": "TO",
+        "dme": 13.0,
+        "src": "VOR"
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-106-f2.svg",
+      "alt": "Annexe : RMI au cap 360°, pointe de l’aiguille double sur 100°.",
+      "alt_en": "Appendix: RMI heading 360°, head of the double needle on 100°.",
+      "kind": "rmi",
+      "params": {
+        "hdg": 0,
+        "vor": 100
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-062-106-f3.svg",
+      "alt": "Annexe : HSI au cap 280°, flèche de route sur 280°, barre centrée, indication TO, DME 42 NM.",
+      "alt_en": "Appendix: HSI heading 280°, course arrow on 280°, bar centred, TO indication, DME 42 NM.",
+      "kind": "hsi",
+      "params": {
+        "hdg": 280,
+        "crs": 280,
+        "dev": 0,
+        "to": "TO",
+        "dme": 42.0,
+        "src": "VOR"
+      }
+    }
+  ]
+}

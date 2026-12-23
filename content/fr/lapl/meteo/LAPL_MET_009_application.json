@@ -3,12 +3,11 @@
     "module_id": "LAPL_MET_009",
     "program": "LAPL",
     "subject": "Meteorology",
-    "chapter_title": "METAR, TAF et SIGMET",
-    "chapter_title_en": "METAR, TAF and SIGMET",
-    "learning_objective": "Décoder un METAR complet, appliquer les critères CAVOK, interpréter un TAF à l’heure d’arrivée et croiser un SIGMET avec espace, temps et niveaux.",
-    "learning_objective_en": "Decode a complete METAR, apply CAVOK criteria, interpret a TAF at arrival time and intersect a SIGMET with area, time and levels.",
+    "chapter_title": "METAR, TAF et SIGMET : décoder et décider",
+    "chapter_title_en": "METAR, TAF and SIGMET: decoding and deciding",
+    "learning_objective": "Décoder un METAR, un TAF et un SIGMET, puis en tirer les conditions à attendre à son heure d’arrivée.",
+    "learning_objective_en": "Decode a METAR, a TAF and a SIGMET, then work out the conditions to expect at the time of arrival.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 50,
     "prerequisites": [
       "Heures UTC, unités aéronautiques et lecture des cartes"
     ],
@@ -16,6 +15,7 @@
       "LAPL",
       "meteo"
     ],
+    "estimated_duration_minutes": 50,
     "content_status": "draft",
     "reference_checked_on": "2026-09-26",
     "scope": "LAPL(A), France / EASA",
@@ -25,20 +25,12 @@
         "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
       },
       {
-        "title": "FAA — PHAK, chapitre 12 : théorie météorologique",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory"
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
       },
       {
-        "title": "Met Office — SIGMET",
-        "url": "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets"
-      },
-      {
-        "title": "Météo-France — guide aviation, décodage TAF",
-        "url": "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf"
-      },
-      {
-        "title": "Référence pédagogique vérifiée",
-        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf"
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
       },
       {
         "title": "EASA — programme théorique commun LAPL/PPL",
@@ -47,10 +39,16 @@
     ],
     "illustration": {
       "src": "/illustrations/lapl-met-009.svg",
-      "alt": "Décodage de 151200Z, 24012KT, 9999, SCT025, 18/10 et Q1015 ; exemple pédagogique et non bulletin opérationnel."
+      "alt": "TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.",
+      "alt_en": "TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.",
+      "title": "Un TAF sur une ligne de temps",
+      "title_en": "A TAF on a time line",
+      "subtitle": "BECMG : le changement survient à une heure inconnue. TEMPO : des épisodes brefs.",
+      "subtitle_en": "BECMG: the change comes at an unknown time. TEMPO: short episodes only."
     },
     "exam_subject": "meteorology",
     "coverage_status": "partial",
+    "teaching_order": 15,
     "derived_from": "PPL_MET_009",
     "quiz_format": "chapter_practice",
     "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
@@ -58,629 +56,766 @@
   "concepts": [
     {
       "concept_id": "LAPL_MET_009_C01",
-      "title": "Choisir le produit et lire ses références",
-      "title_en": "Choose the product and read its references",
-      "content": "![METAR, TAF et SIGMET](/illustrations/lapl-met-009.svg)\n\nLe METAR rapporte une observation d'aérodrome, le TAF une prévision d'aérodrome, le SIGMET un avertissement de phénomènes significatifs sur une zone. Commencer par station ou zone, date, heure UTC, validité et statut observation/prévision. Le groupe horaire d'un METAR est l'heure d'observation ; ne pas le confondre avec le moment où le message a été reçu sur une application. Un TAF émis à 10 h 30 peut commencer sa validité à 12 h.\n\n**METAR fictif complet sans tendance :** `METAR LFFF 211030Z 26014G24KT 8000 -RA SCT020 BKN035 16/12 Q1009=`. LFFF est ici un identifiant d'exercice, sans valeur opérationnelle. Le 21 à 10 h 30 UTC : vent venant du 260° vrai, 14 kt, rafales 24 kt ; visibilité dominante 8 km ; pluie faible ; SCT 3 à 4 octas à 2 000 ft au-dessus de l'aérodrome ; BKN 5 à 7 octas à 3 500 ft ; température 16 °C, rosée 12 °C, QNH 1009 hPa. FEW vaut 1–2 octas, OVC 8. Les bases en centaines de pieds ne sont pas des altitudes AMSL.\n\n**Exemple guidé :** aérodrome à 600 ft AMSL, base BKN035 à 3 500 ft au-dessus de l'aérodrome : altitude géométrique approximative de la base 4 100 ft AMSL. Cette addition n'est pas une correction altimétrique. Une couche SCT n'est pas un plafond BKN/OVC. Les groupes d'un message local ne décrivent pas à eux seuls les nuages le long du trajet.",
-      "content_en": "![METAR, TAF and SIGMET](/illustrations/en/lapl-met-009.svg)\n\nA METAR reports aerodrome observations, a TAF forecasts aerodrome conditions, and a SIGMET warns of significant phenomena over an area. Start with station or area, date, UTC time, validity and observation-versus-forecast status. A METAR time group gives observation time, not when an application received it. A TAF issued at 1030 may start validity at 1200.\n\n**Fictional complete METAR without trend:** `METAR LFFF 211030Z 26014G24KT 8000 -RA SCT020 BKN035 16/12 Q1009=`. LFFF is an exercise identifier, not operational data. On the 21st at 1030 UTC: wind from 260° true at 14 kt, gusting 24 kt; prevailing visibility 8 km; light rain; SCT 3–4 oktas at 2,000 ft above aerodrome; BKN 5–7 oktas at 3,500 ft; temperature 16 °C, dew point 12 °C, QNH 1009 hPa. FEW is 1–2 oktas, OVC 8. Bases in hundreds of feet are not AMSL altitudes.\n\n**Worked example:** aerodrome elevation 600 ft AMSL, BKN035 base 3,500 ft above it: approximate geometric base altitude 4,100 ft AMSL. This addition is not an altimeter correction. SCT is not a BKN/OVC ceiling. Local cloud groups alone do not describe clouds along the route.",
-      "difficulty": "advanced",
+      "title": "Décoder un METAR, groupe par groupe",
+      "title_en": "Decoding a METAR, group by group",
+      "content": "![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)\n\nUn **METAR** décrit le temps **observé** sur un aérodrome, à une heure précise. En France, il paraît toutes les 30 minutes. Un **SPECI** est une observation spéciale, publiée entre deux METAR ; la France n’en publie pas, car ses METAR sont assez rapprochés. Les groupes suivent un ordre fixe : qui le connaît lit le message comme une phrase.\n\n| METAR |\n|---|\n| METAR LFPO 101300Z 27012G25KT 240V310 6000 1400NW R25/1500D -SHRA SCT012 BKN020CB 04/M01 Q0995 NOSIG= |\n\n| Groupe | Signification |\n|---|---|\n| LFPO 101300Z | Paris-Orly, observation du 10 du mois à 13:00 UTC |\n| 27012G25KT | Vent venant du 270° vrai, 12 kt en moyenne, rafales à 25 kt |\n| 240V310 | Direction variant de 240° à 310° |\n| 6000 1400NW | Visibilité dominante de 6 000 m, minimale de 1 400 m vers le nord-ouest |\n| R25/1500D | Portée visuelle de piste (RVR) de 1 500 m sur la piste 25, en baisse |\n| -SHRA | Averse de pluie faible |\n| SCT012 BKN020CB | 3 à 4 octas à 1 200 ft, puis 5 à 7 octas de cumulonimbus à 2 000 ft |\n| 04/M01 | Température 4 °C, point de rosée −1 °C (M : négatif) |\n| Q0995 | QNH 995 hPa, arrondi à l’hectopascal inférieur |\n| NOSIG | Aucun changement significatif prévu dans les 2 heures |\n\n### Vent\n- La direction indique **d’où vient** le vent. Au cap 360°, un vent du 270° vient de la gauche.\n- Le nombre placé après **G** est la vitesse des rafales elle-même. Il ne s’ajoute pas au vent moyen.\n- « VRB02KT » : vent faible, de direction variable. « 00000KT » : vent calme.\n\n### Visibilité\n- « 9999 » signifie 10 km ou plus.\n- La **visibilité dominante** est atteinte sur au moins la moitié de l’horizon, pas forcément de tous les côtés. La seconde valeur est la plus faible : elle concerne le pilote qui arrive par ce secteur.\n- La **RVR** se mesure le long d’une piste. Elle ne dit rien des abords. La lettre finale donne la tendance : U (up) en hausse, D (down) en baisse, N (no change) stable. Devant la valeur, M signifie « moins de » et P « plus de » : « R14/P2000 », plus de 2 000 m sur la piste 14.\n\n### Temps présent\nLe code se lit de gauche à droite : l’intensité (« - » faible, rien pour modéré, « + » fort), le descripteur, puis le phénomène.\n\n| Descripteurs | Phénomènes |\n|---|---|\n| SH averse, TS orage | RA pluie, DZ bruine, SN neige, GR grêle, GS grésil |\n| FZ se congelant, BC en bancs, MI mince | FG brouillard, BR brume, HZ brume sèche, FU fumée, VA cendres volcaniques |\n| PR partiel, BL ou DR soulevé par le vent (neige, sable) | SQ grain, FC trombe |\n\n**VC** place le phénomène au voisinage, entre 8 et 16 km du point de référence de l’aérodrome, et non dessus. **RE** signale un phénomène récent, qui n’est plus observé. « +TSRA » est un orage avec forte pluie, sur place ; « VCSH », des averses au voisinage. En fin de message, **WS** signale un cisaillement de vent : « WS R27 », sur la piste 27.\n\n### Nuages et plafond\n- FEW : 1 à 2 octas. SCT : 3 à 4. BKN : 5 à 7. OVC : 8.\n- La base est donnée en centaines de pieds **au-dessus de l’aérodrome**. Le type n’est précisé que pour les cumulonimbus (CB) et les cumulus bourgeonnants (TCU).\n- Le **plafond** est la base de la couche la plus basse qui couvre plus de la moitié du ciel, sous 20 000 ft : le premier BKN ou OVC. Un SCT plus bas n’est pas un plafond, mais il peut barrer le tour de piste.\n- **NSC** : pas de nuage significatif, donc en général aucun sous 5 000 ft, ni CB ni TCU. **NCD**, réservé aux stations automatiques (AUTO) : rien n’est détecté, mais un CB peut échapper au système.\n- **VV///** : ciel invisible, souvent dans le brouillard. À l’étranger, un nombre remplace les barres : la visibilité verticale en centaines de pieds. La France ne la communique pas.\n\n### Tendance\nElle vaut pour les 2 heures qui suivent l’observation, pas davantage. « TEMPO FM1130 TL1230 » : par moments, de 11:30 à 12:30 UTC.\n\n**À retenir**\n- Vent : d’où il vient, en degrés vrais. G : la rafale elle-même.\n- Plafond : premier BKN ou OVC, en hauteur au-dessus de l’aérodrome.\n- VC : au voisinage. RE : récent. NOSIG : 2 heures, pas plus.",
+      "content_en": "![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)\n\nA **METAR** describes the weather **observed** at an aerodrome, at a precise time. In France, it is published every 30 minutes. A **SPECI** is a special observation, published between two METARs; France does not publish any, because its METARs are close enough together. The groups follow a fixed order: anyone who knows it reads the message like a sentence.\n\n| METAR |\n|---|\n| METAR LFPO 101300Z 27012G25KT 240V310 6000 1400NW R25/1500D -SHRA SCT012 BKN020CB 04/M01 Q0995 NOSIG= |\n\n| Group | Meaning |\n|---|---|\n| LFPO 101300Z | Paris-Orly, observation on the 10th of the month at 13:00 UTC |\n| 27012G25KT | Wind from 270° true, 12 kt on average, gusts to 25 kt |\n| 240V310 | Direction varying from 240° to 310° |\n| 6000 1400NW | Prevailing visibility 6,000 m, minimum 1,400 m towards the north-west |\n| R25/1500D | Runway visual range (RVR) 1,500 m on runway 25, decreasing |\n| -SHRA | Light rain shower |\n| SCT012 BKN020CB | 3 to 4 oktas at 1,200 ft, then 5 to 7 oktas of cumulonimbus at 2,000 ft |\n| 04/M01 | Temperature 4 °C, dew point −1 °C (M: negative) |\n| Q0995 | QNH 995 hPa, rounded down to the lower hectopascal |\n| NOSIG | No significant change expected in the next 2 hours |\n\n### Wind\n- The direction shows **where the wind comes from**. On heading 360°, a wind from 270° comes from the left.\n- The number after **G** is the speed of the gusts themselves. It is not added to the mean wind.\n- “VRB02KT”: light wind, variable direction. “00000KT”: calm.\n\n### Visibility\n- “9999” means 10 km or more.\n- The **prevailing visibility** is reached over at least half of the horizon, not necessarily on all sides. The second value is the lowest one: it matters to a pilot arriving through that sector.\n- **RVR** is measured along a runway. It says nothing about the surroundings. The final letter gives the trend: U (up) increasing, D (down) decreasing, N (no change) steady. In front of the value, M means “less than” and P “more than”: “R14/P2000”, more than 2,000 m on runway 14.\n\n### Present weather\nThe code is read from left to right: the intensity (“-” light, nothing for moderate, “+” heavy), the descriptor, then the phenomenon.\n\n| Descriptors | Phenomena |\n|---|---|\n| SH shower, TS thunderstorm | RA rain, DZ drizzle, SN snow, GR hail, GS small hail |\n| FZ freezing, BC patches, MI shallow | FG fog, BR mist, HZ haze, FU smoke, VA volcanic ash |\n| PR partial, BL or DR raised by the wind (snow, sand) | SQ squall, FC funnel cloud |\n\n**VC** places the phenomenon in the vicinity, between 8 and 16 km from the aerodrome reference point, not over it. **RE** reports a recent phenomenon, which is no longer observed. “+TSRA” is a thunderstorm with heavy rain, on the spot; “VCSH”, showers in the vicinity. At the end of the message, **WS** reports wind shear: “WS R27”, on runway 27.\n\n### Cloud and ceiling\n- FEW: 1 to 2 oktas. SCT: 3 to 4. BKN: 5 to 7. OVC: 8.\n- The base is given in hundreds of feet **above the aerodrome**. The type is stated only for cumulonimbus (CB) and towering cumulus (TCU).\n- The **ceiling** is the base of the lowest layer covering more than half of the sky, below 20,000 ft: the first BKN or OVC. A lower SCT is not a ceiling, but it can block the circuit.\n- **NSC**: no significant cloud, so usually none below 5,000 ft, no CB and no TCU. **NCD**, used only by automatic stations (AUTO): nothing is detected, but a CB can escape the system.\n- **VV///**: sky not visible, often in fog. Abroad, a number replaces the slashes: the vertical visibility in hundreds of feet. France does not report it.\n\n### Trend\nIt is valid for the 2 hours following the observation, no longer. “TEMPO FM1130 TL1230”: at times, from 11:30 to 12:30 UTC.\n\n**Key points**\n- Wind: where it comes from, in degrees true. G: the gust itself.\n- Ceiling: first BKN or OVC, as a height above the aerodrome.\n- VC: in the vicinity. RE: recent. NOSIG: 2 hours, no longer.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Choisir le produit et lire ses références"
+      "syllabus_items": [
+        "MET.32"
+      ],
+      "learning_objective": "Décoder un METAR, groupe par groupe",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_009_C02",
-      "title": "Interpréter la visibilité et CAVOK",
-      "title_en": "Interpret visibility and CAVOK",
-      "content": "`9999` signifie une visibilité dominante d'au moins 10 km, et non exactement 9 999 m. Les codes ne sont pas tous des mesures littérales. `24012KT` est un vent venant du 240° vrai à 12 kt, pas soufflant vers ce cap ; `G22` ajouterait des rafales à 22 kt. `18/10` sépare température et rosée ; `Q1015` exprime le QNH en hPa.\n\n**CAVOK rassemble des conditions :** visibilité au moins 10 km ; aucun nuage sous 5 000 ft ou sous la plus haute altitude minimale de secteur, si elle est supérieure ; aucun CB ni TCU ; aucun phénomène météorologique significatif pour l'aviation. Cela n'impose ni vent nul, ni absence de nuages élevés. Pour comparer hauteur de base et altitude minimale de secteur, mettre les valeurs sur la même référence : ne pas comparer directement une hauteur au-dessus de l'aérodrome à une altitude AMSL.\n\n**Cas guidé :** aérodrome au niveau de la mer, minimum de secteur 3 500 ft, visibilité 15 km, pas de temps significatif ni CB/TCU, couche SCT à 6 000 ft. CAVOK est compatible avec ces données. Si cette couche est à 4 500 ft, le critère nuageux n'est plus rempli même si la visibilité reste 15 km. Si un CB est présent à 7 000 ft, son type exclut également CAVOK. La visibilité seule ne suffit donc pas.\n\nDécrire les conditions ne vaut pas autorisation de vol : comparer ensuite route, espace, relief, minima applicables et limites personnelles avec les autres informations météo.",
-      "content_en": "`9999` means prevailing visibility of at least 10 km, not exactly 9,999 m. Not every code is a literal measurement. `24012KT` is wind from 240° true at 12 kt, not towards that heading; `G22` would add gusts of 22 kt. `18/10` separates temperature and dew point; `Q1015` gives QNH in hPa.\n\n**CAVOK combines conditions:** visibility at least 10 km; no cloud below 5,000 ft or the highest minimum sector altitude, whichever is higher; no CB or TCU; no weather significant to aviation. It requires neither calm wind nor absence of high cloud. Put cloud-base height and minimum sector altitude on a common reference before comparison: do not directly compare height above aerodrome with AMSL altitude.\n\n**Worked case:** sea-level aerodrome, sector minimum 3,500 ft, visibility 15 km, no significant weather or CB/TCU, SCT layer at 6,000 ft. CAVOK is compatible with these inputs. At 4,500 ft the same layer fails the cloud criterion despite unchanged visibility. A CB at 7,000 ft also excludes CAVOK because of its type. Visibility alone is insufficient.\n\nA weather description is not permission to fly: compare the route, airspace, terrain, applicable minima and personal limits using the other relevant weather information.",
-      "difficulty": "advanced",
+      "title": "Lire un TAF à son heure d’arrivée",
+      "title_en": "Reading a TAF for the time of arrival",
+      "content": "Un **TAF** prévoit le temps sur un aérodrome. Il ne se lit pas d’un bout à l’autre : on part de son heure d’arrivée, en UTC, et on cherche les groupes qui la concernent.\n\n### L’en-tête\n« TAF LFBO 160500Z 1606/1712 » : émis le 16 à 05:00 UTC, valable du 16 à 06:00 au 17 à 12:00 UTC. Dans « 1606 », le jour vient d’abord, l’heure ensuite. Le lire « 16 h 06 » est l’erreur classique. Un TAF court couvre 9 h ; un TAF long, 24 ou 30 h. Au-delà, il ne dit plus rien.\n\n### Quatre groupes d’évolution\n\n| Groupe | Ce qu’il annonce | Ce qui change |\n|---|---|---|\n| FM160915 | Un changement à partir du 16 à 09:15 UTC | Tout : une nouvelle période commence |\n| BECMG 1609/1611 | Le passage à d’autres conditions, à un moment inconnu entre 09:00 et 11:00 UTC ; la fenêtre dépasse rarement 2 h | Les éléments cités, jusqu’à la fin du TAF ou au groupe suivant |\n| TEMPO 1609/1613 | Des épisodes de moins de 1 h chacun, et de moins de la moitié de la période au total | Rien de durable : les conditions de base reviennent |\n| PROB30 ou PROB40 | Une probabilité de 30 % (faible) ou de 40 % (modérée) | S’applique à ce qui suit, souvent un TEMPO |\n\nSeul FM porte six chiffres : jour, heure, minutes. PROB donne une probabilité ; il ne dit ni combien de temps dure le phénomène, ni quelle part du ciel il occupe.\n\nDeux autres codes : **NSW** annonce la fin du temps significatif, pluie ou brouillard par exemple. **TX** et **TN** donnent les températures maximale et minimale prévues : « TNM02/1606Z », −2 °C le 16 à 06:00 UTC.\n\n### Le TAF du schéma, pas à pas\n\n| TAF |\n|---|\n| TAF LFBL 211100Z 2112/2121 24010KT 9999 SCT030 BECMG 2114/2116 5000 RA BKN012 TEMPO 2116/2120 2500 SHRA BKN006= |\n\n- Jusqu’à 14:00 UTC : 10 km ou plus, nuages épars à 3 000 ft.\n- De 14:00 à 16:00 UTC : la pluie arrive, à une heure que le TAF ne fixe pas. À 14:30, elle est déjà possible.\n- À partir de 16:00 UTC : 5 000 m, pluie, plafond à 1 200 ft, jusqu’à la fin.\n- De 16:00 à 20:00 UTC : par moments, 2 500 m et 600 ft. Sur ces 4 h, les épisodes durent moins de 2 h au total.\n- Le vent n’est plus cité après le début : il reste du 240° pour 10 kt.\n\n### Dégradation ou amélioration\nLa même fenêtre BECMG se lit de deux façons.\n- **Dégradation** : la compter dès le **début** de la fenêtre.\n- **Amélioration** : ne la tenir pour acquise qu’à la **fin**.\n\nExemple : du brouillard, puis « BECMG 1207/1209 CAVOK ». Pour un vol de 50 min, l’arrivée se prévoit à 09:00 UTC au plus tôt, donc le décollage à 08:10 UTC, et non à 06:10 UTC.\n\n### Un TAF sans groupe d’évolution\nLes valeurs d’un TAF sont les plus probables, pas des garanties. Sans aucun groupe d’évolution, « 4000 BR BKN014 » laisse encore la visibilité varier de 3 000 à 5 000 m et le plafond de 1 000 à 1 500 ft.\n\n**À retenir**\n- BECMG : dégradation dès le début, amélioration à la fin.\n- TEMPO : bref, mais à prendre en compte pour l’arrivée et le carburant.\n- Un élément non cité ne change pas, sauf après FM, où tout est décrit de nouveau.",
+      "content_en": "A **TAF** forecasts the weather at an aerodrome. It is not read from end to end: start from the time of arrival, in UTC, and look for the groups that apply to it.\n\n### The heading\n“TAF LFBO 160500Z 1606/1712”: issued on the 16th at 05:00 UTC, valid from the 16th at 06:00 to the 17th at 12:00 UTC. In “1606”, the day comes first, then the hour. Reading it as “16:06” is the classic mistake. A short TAF covers 9 h; a long TAF, 24 or 30 h. Beyond that, it says nothing.\n\n### Four change groups\n\n| Group | What it announces | What changes |\n|---|---|---|\n| FM160915 | A change from the 16th at 09:15 UTC | Everything: a new period begins |\n| BECMG 1609/1611 | The move to other conditions, at an unknown moment between 09:00 and 11:00 UTC; the window rarely exceeds 2 h | The elements mentioned, until the end of the TAF or the next group |\n| TEMPO 1609/1613 | Episodes of less than 1 h each, and less than half of the period in total | Nothing lasting: the basic conditions return |\n| PROB30 or PROB40 | A probability of 30% (low) or 40% (moderate) | Applies to what follows, often a TEMPO |\n\nOnly FM has six digits: day, hour, minutes. PROB gives a probability; it does not say how long the phenomenon lasts, nor what part of the sky it covers.\n\nTwo other codes: **NSW** announces the end of significant weather, such as rain or fog. **TX** and **TN** give the forecast maximum and minimum temperatures: “TNM02/1606Z”, −2 °C on the 16th at 06:00 UTC.\n\n### The TAF on the diagram, step by step\n\n| TAF |\n|---|\n| TAF LFBL 211100Z 2112/2121 24010KT 9999 SCT030 BECMG 2114/2116 5000 RA BKN012 TEMPO 2116/2120 2500 SHRA BKN006= |\n\n- Until 14:00 UTC: 10 km or more, scattered cloud at 3,000 ft.\n- From 14:00 to 16:00 UTC: the rain arrives, at a time the TAF does not fix. At 14:30, it is already possible.\n- From 16:00 UTC: 5,000 m, rain, ceiling 1,200 ft, until the end.\n- From 16:00 to 20:00 UTC: at times, 2,500 m and 600 ft. Over these 4 h, the episodes last less than 2 h in total.\n- The wind is not mentioned again after the beginning: it remains 240° at 10 kt.\n\n### Deterioration or improvement\nThe same BECMG window is read in two ways.\n- **Deterioration**: allow for it from the **start** of the window.\n- **Improvement**: take it as established only at the **end**.\n\nExample: fog, then “BECMG 1207/1209 CAVOK”. For a flight of 50 min, the arrival is planned for 09:00 UTC at the earliest, so take-off at 08:10 UTC, not at 06:10 UTC.\n\n### A TAF without any change group\nThe values in a TAF are the most probable ones, not guarantees. Without any change group, “4000 BR BKN014” still allows the visibility to vary from 3,000 to 5,000 m and the ceiling from 1,000 to 1,500 ft.\n\n**Key points**\n- BECMG: deterioration from the start, improvement at the end.\n- TEMPO: brief, but to be allowed for in the arrival and the fuel.\n- An element that is not mentioned does not change, except after FM, where everything is described again.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Interpréter la visibilité et CAVOK"
+      "syllabus_items": [
+        "MET.32"
+      ],
+      "learning_objective": "Lire un TAF à son heure d’arrivée",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     },
     {
       "concept_id": "LAPL_MET_009_C03",
-      "title": "Lire une évolution et construire une décision",
-      "title_en": "Read changes and build a decision",
-      "content": "### TAF expliqué\nExercice fictif : `TAF LFFF 211000Z 2112/2121 24010KT 9999 SCT030 BECMG 2114/2116 5000 RA BKN012 TEMPO 2116/2120 2500 SHRA BKN006=`.\n\nÉmis le 21 à 10 h UTC, valable de 12 h à 21 h UTC le même jour. Avant 14 h, le régime de base prévoit visibilité au moins 10 km et SCT à 3 000 ft. Entre 14 h et 16 h, BECMG annonce une transition vers 5 km, pluie, BKN à 1 200 ft. Le moment exact de la transition n'est pas fixé ; il ne faut pas attendre 16 h pour considérer une dégradation possible. Après 16 h, ces nouvelles conditions de base persistent, sauf évolution ultérieure.\n\nDe 16 h à 20 h, TEMPO ajoute des fluctuations temporaires à 2 500 m, averses, BKN à 600 ft. Chaque épisode prévu dure moins d'une heure et leur durée cumulée moins de la moitié de la période indiquée. Il ne remplace pas le régime de base pendant quatre heures continues et ne fixe pas l'heure de chaque épisode. Le vent reste 24010KT : seuls les éléments modifiés dans les groupes de changement sont remplacés. Lorsqu'un changement porte sur les nuages, lire l'ensemble des couches du nouveau groupe, et non ajouter arbitrairement une couche à l'ancienne liste. BECMG n'indique pas une probabilité ; PROB30/PROB40 expriment une probabilité de 30/40 %, pas une fraction de la durée.\n\n**Raisonnement guidé à 17 h :** base BKN012, mais BKN006 temporaire prévu. Un projet nécessitant une base au moins à 1 000 ft ne doit pas être déclaré compatible en ignorant TEMPO. La conclusion dépend ensuite des règles et décisions applicables ; le bulletin seul ne garantit pas les conditions rencontrées. À 20 h 30, le TEMPO indiqué est terminé, mais BKN012 reste le régime de base ; l'amélioration antérieure à BECMG n'est pas rétablie par la fin de TEMPO.\n\n### SIGMET et trajet\nDans un SIGMET, relever l'identifiant et la région, le numéro, la validité, le phénomène, son caractère observé ou prévu et l'heure associée, la zone, les niveaux, le déplacement et l'évolution. Une zone peut se déplacer vers la route ; ne pas se limiter à une intersection sur la carte à l'heure de départ. Les phénomènes comprennent notamment orages selon les critères SIGMET, turbulence sévère, givrage sévère et cendres volcaniques. L'absence de SIGMET ne signifie pas absence de tout danger.\n\n**Fiche décodée fictive pour s'entraîner, pas un SIGMET codé :** givrage sévère observé à 12 h dans zone Z ; validité 12–16 h UTC ; FL060–FL100 ; déplacement vers l'est à 15 kt. Une route traversant Z à 13 h au FL080 croise la tranche verticale et temporelle annoncée ; un METAR CAVOK au départ ne neutralise pas cet avertissement. Vérifier l'évolution de la zone et les derniers produits avant de conclure. Les QCM utilisent d'autres heures et bulletins.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
-      "content_en": "### Worked TAF\nFictional exercise: `TAF LFFF 211000Z 2112/2121 24010KT 9999 SCT030 BECMG 2114/2116 5000 RA BKN012 TEMPO 2116/2120 2500 SHRA BKN006=`.\n\nIssued on the 21st at 1000 UTC, valid 1200–2100 UTC that day. Before 1400, prevailing conditions forecast at least 10 km visibility and SCT at 3,000 ft. Between 1400 and 1600, BECMG indicates transition to 5 km, rain and BKN at 1,200 ft. The exact change time is unspecified; do not wait until 1600 to consider deterioration possible. After 1600, these new prevailing conditions persist unless changed later.\n\nFrom 1600 to 2000, TEMPO adds temporary fluctuations to 2,500 m, showers and BKN at 600 ft. Each forecast episode lasts less than an hour and their combined duration less than half the stated period. It does not replace prevailing conditions continuously for four hours or specify each episode's time. Wind remains 24010KT: only elements changed by the change groups are replaced. When cloud changes, read the complete cloud layers in the new group rather than arbitrarily adding a layer to the old list. BECMG is not a probability; PROB30/PROB40 indicate 30/40% probability, not a fraction of the time.\n\n**Worked reasoning at 1700:** prevailing BKN012, with temporary BKN006 forecast. A plan requiring a base of at least 1,000 ft cannot be declared compatible by ignoring TEMPO. Applicable rules and decisions still need consideration; a bulletin does not guarantee actual conditions. At 2030 the stated TEMPO period has ended, but BKN012 remains prevailing; the end of TEMPO does not restore pre-BECMG conditions.\n\n### SIGMET and route\nIdentify issuing identifiers and region, sequence number, validity, phenomenon, observed/forecast status and associated time, area, levels, movement and development. A zone can move towards a route; departure-time map intersection alone is insufficient. Phenomena include thunderstorms meeting SIGMET criteria, severe turbulence, severe icing and volcanic ash. No SIGMET does not mean no hazards.\n\n**Fictional decoded practice brief, not a coded SIGMET:** severe icing observed at 1200 in zone Z; valid 1200–1600 UTC; FL060–FL100; moving east at 15 kt. A route crossing Z at 1300 at FL080 intersects the stated vertical and time ranges; CAVOK at departure does not neutralise that warning. Check zone development and latest products before concluding. The MCQs use different times and bulletins.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
-      "difficulty": "advanced",
+      "title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "title_en": "Deciding: CAVOK, METAR and TAF together, SIGMET",
+      "content": "Décoder ne suffit pas. Il faut encore savoir ce qu’un message garantit, jusqu’à quelle heure et à quel endroit.\n\n### CAVOK : quatre conditions à la fois\n**CAVOK** remplace la visibilité, le temps présent et les nuages. Il signifie :\n- visibilité de 10 km ou plus ;\n- aucun nuage sous 5 000 ft au-dessus de l’aérodrome, ou sous l’altitude minimale de secteur la plus élevée si elle est plus haute ;\n- ni cumulonimbus ni cumulus bourgeonnant, quelle que soit leur hauteur ;\n- aucun temps significatif.\n\nExemple : l’aérodrome est à 900 ft et l’altitude minimale de secteur la plus élevée est de 7 400 ft. 7 400 − 900 = 6 500 ft : la limite passe de 5 000 à 6 500 ft de hauteur. Un ciel couvert à 8 000 ft reste compatible avec CAVOK ; quelques nuages à 6 000 ft ne le sont pas.\n\nCAVOK ne dit rien du **vent**. Un aérodrome peut être CAVOK avec des rafales qui interdisent l’atterrissage.\n\nSi seule la visibilité est insuffisante, le message la donne et met NSC à la place des nuages : « 8000 NSC ».\n\n### METAR et TAF ensemble\nLe METAR dit ce qui est ; sa tendance ne porte que sur 2 heures. Au-delà, seul le TAF renseigne. On écrit donc son heure d’arrivée en UTC, on vérifie quel message la couvre, puis on retient les conditions **les plus défavorables** prévues pour cette heure, TEMPO compris. On les compare à ses limites, et on fait de même pour le déroutement.\n\nExemple : METAR de 09:00 UTC « 9999 FEW040 NOSIG », TAF « TEMPO 0811/0815 3000 SHRA BKN008 », arrivée le 8 à 12:00 UTC. NOSIG s’arrête à 11:00 UTC. Le temps de base restera bon, mais une averse peut ramener le plafond à 800 ft à l’arrivée. Chaque épisode dure moins de 1 h : on emporte de quoi attendre ou se dérouter.\n\n### SIGMET : le lieu, l’heure, le niveau\nUn **SIGMET** avertit d’un phénomène dangereux en route, dans une région d’information de vol (FIR) : orages, turbulence forte, givrage fort, onde orographique forte, tempête de sable ou de poussière, cendres volcaniques, cyclone tropical, nuage radioactif. Il est valable 4 h au plus, 6 h pour les cendres et les cyclones.\n\n| SIGMET |\n|---|\n| LFFF SIGMET U01 VALID 051000/051400 LFPW- LFFF PARIS FIR/UIR SEV TURB OBS AT 0930Z WI N4800 E00100 - N4900 E00100 - N4900 E00300 - N4800 E00300 SFC/FL080 MOV E 15KT NC= |\n\n- « U01 » : premier SIGMET de turbulence du jour (T pour les orages, I pour le givrage). « LFPW » : le centre de Toulouse, qui le rédige.\n- « VALID 051000/051400 » : le 5, de 10:00 à 14:00 UTC.\n- « SEV TURB » : turbulence forte. « SEV ICE » : givrage fort. « EMBD TS » : orages noyés dans la masse nuageuse, donc invisibles de loin.\n- « OBS AT 0930Z » : observé à 09:30 UTC. « FCST » : prévu.\n- « WI » : à l’intérieur des points cités. « N4830 E00215 » se lit 48° 30’ nord, 2° 15’ est.\n- « SFC/FL080 » : de la surface au FL 080. « TOP FL340 » : sommet au FL 340.\n- « MOV E 15KT » : se déplace **vers** l’est à 15 kt. « STNR » : stationnaire.\n- « NC » : intensité inchangée. « INTSF » : elle augmente. « WKN » : elle diminue.\n\nUn vol est concerné si le **lieu**, l’**heure** et le **niveau** concordent. Quand la zone se déplace, on la fait avancer jusqu’à l’heure du passage, à partir de l’heure d’**observation** et non du début de validité. Ici, à 11:30 UTC, elle a avancé de 2 × 15 = 30 NM vers l’est.\n\nUn **AIRMET** joue le même rôle pour des phénomènes moins forts, sous le FL 100. La France n’en publie pas : ces phénomènes figurent sur la carte TEMSI France.\n\n**À retenir**\n- CAVOK : visibilité, nuages, CB et TCU, temps significatif ; jamais le vent.\n- À l’heure d’arrivée, retenir le pire de ce qui est prévu.\n- SIGMET : lieu, heure, niveau, puis déplacement depuis l’heure d’observation.\n\n**Parcours LAPL(A).** Chapitre du programme théorique commun PPL/LAPL. Les comparaisons de licences gardent leurs intitulés propres. Les questions vrai/faux sont des exercices de révision ; seules les questions à quatre choix sont marquées pour un entraînement au format examen.",
+      "content_en": "Decoding is not enough. The pilot must also know what a message guarantees, until what time and at what place.\n\n### CAVOK: four conditions at once\n**CAVOK** replaces the visibility, the present weather and the cloud. It means:\n- visibility 10 km or more;\n- no cloud below 5,000 ft above the aerodrome, or below the highest minimum sector altitude if that is higher;\n- neither cumulonimbus nor towering cumulus, whatever their height;\n- no significant weather.\n\nExample: the aerodrome is at 900 ft and the highest minimum sector altitude is 7,400 ft. 7,400 − 900 = 6,500 ft: the limit rises from 5,000 to 6,500 ft of height. An overcast sky at 8,000 ft is still compatible with CAVOK; a few clouds at 6,000 ft are not.\n\nCAVOK says nothing about the **wind**. An aerodrome can be CAVOK with gusts that rule out a landing.\n\nIf only the visibility falls short, the message states it and puts NSC in place of the cloud: “8000 NSC”.\n\n### METAR and TAF together\nThe METAR says what is; its trend covers only 2 hours. Beyond that, only the TAF gives information. So write down the time of arrival in UTC, check which message covers it, then take the **worst** conditions forecast for that time, TEMPO included. Compare them with your limits, and do the same for the alternate.\n\nExample: METAR of 09:00 UTC “9999 FEW040 NOSIG”, TAF “TEMPO 0811/0815 3000 SHRA BKN008”, arrival on the 8th at 12:00 UTC. NOSIG stops at 11:00 UTC. The basic weather will remain good, but a shower can bring the ceiling down to 800 ft on arrival. Each episode lasts less than 1 h: carry enough fuel to wait or divert.\n\n### SIGMET: the place, the time, the level\nA **SIGMET** warns of a dangerous phenomenon en route, in a flight information region (FIR): thunderstorms, severe turbulence, severe icing, severe mountain waves, sandstorm or dust storm, volcanic ash, tropical cyclone, radioactive cloud. It is valid for 4 h at most, 6 h for ash and cyclones.\n\n| SIGMET |\n|---|\n| LFFF SIGMET U01 VALID 051000/051400 LFPW- LFFF PARIS FIR/UIR SEV TURB OBS AT 0930Z WI N4800 E00100 - N4900 E00100 - N4900 E00300 - N4800 E00300 SFC/FL080 MOV E 15KT NC= |\n\n- “U01”: first turbulence SIGMET of the day (T for thunderstorms, I for icing). “LFPW”: the Toulouse centre, which issues it.\n- “VALID 051000/051400”: on the 5th, from 10:00 to 14:00 UTC.\n- “SEV TURB”: severe turbulence. “SEV ICE”: severe icing. “EMBD TS”: thunderstorms embedded in the cloud mass, so invisible from a distance.\n- “OBS AT 0930Z”: observed at 09:30 UTC. “FCST”: forecast.\n- “WI”: within the points listed. “N4830 E00215” reads 48° 30’ north, 2° 15’ east.\n- “SFC/FL080”: from the surface to FL 080. “TOP FL340”: top at FL 340.\n- “MOV E 15KT”: moving **towards** the east at 15 kt. “STNR”: stationary.\n- “NC”: intensity unchanged. “INTSF”: it is increasing. “WKN”: it is decreasing.\n\nA flight is affected if the **place**, the **time** and the **level** all match. When the area is moving, move it forward to the time of passage, starting from the time of **observation** and not from the start of validity. Here, at 11:30 UTC, it has moved 2 × 15 = 30 NM to the east.\n\nAn **AIRMET** plays the same part for less severe phenomena, below FL 100. France does not publish any: these phenomena appear on the TEMSI France chart.\n\n**Key points**\n- CAVOK: visibility, cloud, CB and TCU, significant weather; never the wind.\n- At the time of arrival, take the worst of what is forecast.\n- SIGMET: place, time, level, then movement from the time of observation.\n\n**LAPL(A) pathway.** Chapter from the shared PPL/LAPL theoretical syllabus. Licence comparisons retain their own licence names. True/false questions are revision exercises; only four-choice questions are tagged for exam-format practice.",
+      "difficulty": "intermediate",
       "tags": [
         "LAPL"
       ],
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "learning_objective": "Lire une évolution et construire une décision"
+      "syllabus_items": [
+        "MET.32",
+        "MET.33"
+      ],
+      "learning_objective": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology"
     }
   ],
   "questions": [
     {
       "concept_id": "LAPL_MET_009_C01",
-      "concept_title": "Choisir le produit et lire ses références",
+      "concept_title": "Décoder un METAR, groupe par groupe",
+      "level": 2,
+      "question": "Un avion est en finale pour la piste 18. De quel côté vient le vent, et quelle vitesse atteignent les rafales ?\n\n| METAR |\n|---|\n| METAR LFLB 181300Z 24015G27KT 210V280 9999 SCT028 BKN045 16/10 Q1008 NOSIG= |",
+      "question_en": "An aeroplane is on final for runway 18. From which side does the wind come, and what speed do the gusts reach?\n\n| METAR |\n|---|\n| METAR LFLB 181300Z 24015G27KT 210V280 9999 SCT028 BKN045 16/10 Q1008 NOSIG= |",
+      "options": [
+        "de la droite, avec des rafales à 42 kt",
+        "de la gauche, avec des rafales à 42 kt",
+        "de la droite, avec des rafales à 27 kt",
+        "de la gauche, avec des rafales à 27 kt"
+      ],
+      "options_en": [
+        "from the right, with gusts to 42 kt",
+        "from the left, with gusts to 42 kt",
+        "from the right, with gusts to 27 kt",
+        "from the left, with gusts to 27 kt"
+      ],
+      "correct_answer": "de la droite, avec des rafales à 27 kt",
+      "explanation": "La direction d’un METAR est celle d’où vient le vent : 240°. En finale au cap 180°, il arrive donc de l’avant droit, et la variation de 210° à 280° ne change pas de côté. G27 donne la vitesse des rafales elle-même : 27 kt. L’ajouter au vent moyen de 15 kt donne 42 kt, un vent que le message n’annonce pas. Placer le vent à gauche, c’est croire qu’il souffle vers le 240°.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "The direction in a METAR is the one the wind comes from: 240°. On final on heading 180°, it therefore comes from the front right, and the variation from 210° to 280° does not change sides. G27 gives the speed of the gusts themselves: 27 kt. Adding it to the mean wind of 15 kt gives 42 kt, a wind the message does not report. Placing the wind on the left means believing that it blows towards 240°.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 16",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C02",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
       "level": 1,
-      "question": "Un METAR 221150Z est reçu à 12 h 03 UTC. À quel instant rattacher l'observation ?",
-      "question_en": "A METAR 221150Z is received at 1203 UTC. What time belongs to the observation?",
+      "question": "Que prévoit la fin de ce TAF, à partir du groupe PROB30 ?\n\n| TAF |\n|---|\n| TAF LFLC 231100Z 2312/2321 20008KT 9999 SCT040 PROB30 TEMPO 2315/2319 4000 TSRA BKN020CB= |",
+      "question_en": "What does the end of this TAF forecast, from the PROB30 group onwards?\n\n| TAF |\n|---|\n| TAF LFLC 231100Z 2312/2321 20008KT 9999 SCT040 PROB30 TEMPO 2315/2319 4000 TSRA BKN020CB= |",
       "options": [
-        "Le 22 à 11 h 50 UTC",
-        "Le 22 à 12 h 03 UTC",
-        "Le 22 à 11 h 50 locale",
-        "Toute la période jusqu'au prochain METAR"
+        "des orages durant 30 % du temps, entre 23:15 et 23:19 UTC",
+        "des orages durant 30 % du temps, entre 15:00 et 19:00 UTC",
+        "30 % de risque d’orages passagers, entre 23:15 et 23:19 UTC",
+        "30 % de risque d’orages passagers, entre 15:00 et 19:00 UTC"
       ],
-      "correct_answer": "Le 22 à 11 h 50 UTC",
-      "explanation": "Le groupe indique jour et heure UTC de l'observation. L'heure de réception n'actualise pas la mesure ; un METAR ne garantit pas le maintien des conditions jusqu'au suivant.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "The group gives the observation's day and UTC time. Receipt time does not update the measurement; a METAR does not guarantee unchanged conditions until the next one.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
+      "options_en": [
+        "thunderstorms for 30% of the time, between 23:15 and 23:19 UTC",
+        "thunderstorms for 30% of the time, between 15:00 and 19:00 UTC",
+        "a 30% risk of passing thunderstorms, between 23:15 and 23:19 UTC",
+        "a 30% risk of passing thunderstorms, between 15:00 and 19:00 UTC"
+      ],
+      "correct_answer": "30 % de risque d’orages passagers, entre 15:00 et 19:00 UTC",
+      "explanation": "PROB30 donne une probabilité de 30 %, dite faible, que se produise ce qui suit : ici des orages avec pluie, temporaires. Il ne mesure pas une durée ; celle de chaque épisode est fixée par TEMPO, à moins de 1 h. Dans 2315/2319, les deux premiers chiffres sont le jour, les deux suivants l’heure : le 23, de 15:00 à 19:00 UTC. Lire 23:15, c’est prendre le jour pour l’heure.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "PROB30 gives a probability of 30%, described as low, that what follows will occur: here, temporary thunderstorms with rain. It does not measure a duration; that of each episode is set by TEMPO, at less than 1 h. In 2315/2319, the first two digits are the day, the next two the hour: on the 23rd, from 15:00 to 19:00 UTC. Reading 23:15 means taking the day for the hour.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
       "tags": [
         "LAPL",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "22nd at 1150 UTC",
-        "22nd at 1203 UTC",
-        "22nd at 1150 local",
-        "The entire period until the next METAR"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.32",
       "source_references": [
         "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "Guide aviation 2024, p. 21",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C03",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "level": 2,
+      "question": "Cet aérodrome est au niveau de la mer et l’altitude minimale de secteur la plus élevée y est de 4 300 ft. Laquelle de ces situations est compatible avec le message ?\n\n| METAR |\n|---|\n| METAR LFXX 101300Z 29024G38KT CAVOK 14/03 Q1019 NOSIG= |",
+      "question_en": "This aerodrome is at sea level and its highest minimum sector altitude is 4,300 ft. Which of these situations is compatible with the message?\n\n| METAR |\n|---|\n| METAR LFXX 101300Z 29024G38KT CAVOK 14/03 Q1019 NOSIG= |",
+      "options": [
+        "un ciel couvert à 7 000 ft, avec 12 km de visibilité",
+        "un cumulonimbus à 9 000 ft, avec 15 km de visibilité",
+        "un ciel couvert à 7 000 ft, avec 9 km de visibilité",
+        "quelques nuages à 4 500 ft, avec 15 km de visibilité"
+      ],
+      "options_en": [
+        "an overcast sky at 7,000 ft, with 12 km visibility",
+        "a cumulonimbus at 9,000 ft, with 15 km visibility",
+        "an overcast sky at 7,000 ft, with 9 km visibility",
+        "a few clouds at 4,500 ft, with 15 km visibility"
+      ],
+      "correct_answer": "un ciel couvert à 7 000 ft, avec 12 km de visibilité",
+      "explanation": "L’altitude minimale de secteur est inférieure à 5 000 ft : la limite des nuages reste donc à 5 000 ft de hauteur. Un ciel couvert à 7 000 ft est permis, si la visibilité atteint 10 km. Quelques nuages à 4 500 ft suffisent à exclure CAVOK, même s’ils ne forment pas un plafond. Un cumulonimbus l’exclut à toute hauteur, et 9 km de visibilité ne suffisent pas. CAVOK ne dit rien du vent : ici, des rafales à 38 kt.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "The minimum sector altitude is below 5,000 ft: the cloud limit therefore remains at a height of 5,000 ft. An overcast sky at 7,000 ft is allowed, if the visibility reaches 10 km. A few clouds at 4,500 ft are enough to rule out CAVOK, even though they do not form a ceiling. A cumulonimbus rules it out at any height, and 9 km of visibility is not enough. CAVOK says nothing about the wind: here, gusts to 38 kt.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 17",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
+      "level": 2,
+      "question": "Quelles conditions ce TAF prévoit-il pour une arrivée le 15 à 15:00 UTC ?\n\n| TAF |\n|---|\n| TAF LFOB 151100Z 1512/1521 17010KT 4000 RA BKN008 FM151430 28015KT 9999 SCT035= |",
+      "question_en": "What conditions does this TAF forecast for an arrival on the 15th at 15:00 UTC?\n\n| TAF |\n|---|\n| TAF LFOB 151100Z 1512/1521 17010KT 4000 RA BKN008 FM151430 28015KT 9999 SCT035= |",
+      "options": [
+        "vent du 280° pour 15 kt, 10 km ou plus, nuages épars à 3 500 ft",
+        "vent du 170° pour 10 kt, 4 000 m sous la pluie, plafond à 800 ft",
+        "vent du 170° pour 10 kt, 10 km ou plus, nuages épars à 3 500 ft",
+        "vent du 280° pour 15 kt, 4 000 m sous la pluie, plafond à 800 ft"
+      ],
+      "options_en": [
+        "wind 280° at 15 kt, 10 km or more, scattered cloud at 3,500 ft",
+        "wind 170° at 10 kt, 4,000 m in rain, ceiling at 800 ft",
+        "wind 170° at 10 kt, 10 km or more, scattered cloud at 3,500 ft",
+        "wind 280° at 15 kt, 4,000 m in rain, ceiling at 800 ft"
+      ],
+      "correct_answer": "vent du 280° pour 15 kt, 10 km ou plus, nuages épars à 3 500 ft",
+      "explanation": "FM151430 se lit : à partir du 15, à 14:30 UTC. À 15:00 UTC, la nouvelle période a commencé et le groupe la décrit en entier : vent, visibilité et nuages. Garder la pluie et le plafond à 800 ft, c’est lire 15:14 dans le groupe, alors que 15 est le jour. Ne changer que le vent, ou que la visibilité et les nuages, c’est mélanger deux périodes. Ce tournant du vent accompagne souvent un front froid.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "FM151430 reads: from the 15th, at 14:30 UTC. At 15:00 UTC, the new period has begun and the group describes it in full: wind, visibility and cloud. Keeping the rain and the ceiling at 800 ft means reading 15:14 in the group, whereas 15 is the day. Changing only the wind, or only the visibility and the cloud, means mixing two periods. Such a wind shift often goes with a cold front.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 21 ; règlement (UE) 2017/373, MET.TR.220",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C01",
+      "concept_title": "Décoder un METAR, groupe par groupe",
+      "level": 2,
+      "question": "Un pilote VFR rejoint cet aérodrome par le sud-est. Quelle visibilité ce METAR lui fait-il craindre dans ce secteur ?\n\n| METAR |\n|---|\n| METAR LFLY 090630Z 15003KT 4000 1200SE R16/1300N BR SCT006 08/07 Q1024= |",
+      "question_en": "A VFR pilot is approaching this aerodrome from the south-east. What visibility does this METAR lead the pilot to expect in that sector?\n\n| METAR |\n|---|\n| METAR LFLY 090630Z 15003KT 4000 1200SE R16/1300N BR SCT006 08/07 Q1024= |",
+      "options": [
+        "4 000 m",
+        "1 200 m",
+        "1 300 m",
+        "2 600 m"
+      ],
+      "options_en": [
+        "4,000 m",
+        "1,200 m",
+        "1,300 m",
+        "2,600 m"
+      ],
+      "correct_answer": "1 200 m",
+      "explanation": "Le premier nombre, 4000, est la visibilité dominante : elle est atteinte sur la moitié de l’horizon au moins, mais pas partout. Le second, 1200SE, est la visibilité minimale, observée vers le sud-est, justement le secteur d’arrivée. La valeur de 1 300 m est la portée visuelle mesurée le long de la piste 16. Faire la moyenne, 2 600 m, n’a pas de sens : elle ne décrit aucun secteur.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "The first number, 4000, is the prevailing visibility: it is reached over at least half of the horizon, but not everywhere. The second, 1200SE, is the minimum visibility, observed towards the south-east, precisely the arrival sector. The value of 1,300 m is the visual range measured along runway 16. Taking the average, 2,600 m, makes no sense: it does not describe any sector.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 16",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C01",
+      "concept_title": "Décoder un METAR, groupe par groupe",
+      "level": 2,
+      "question": "Sur cet aérodrome, le tour de piste se fait à une hauteur de 1 000 ft. Quelle conclusion tirer de ce METAR ?\n\n| METAR |\n|---|\n| METAR LFOV 141030Z 29012KT 9999 SCT009 BKN021 OVC045 12/09 Q1017= |",
+      "question_en": "At this aerodrome, the circuit is flown at a height of 1,000 ft. What should be concluded from this METAR?\n\n| METAR |\n|---|\n| METAR LFOV 141030Z 29012KT 9999 SCT009 BKN021 OVC045 12/09 Q1017= |",
+      "options": [
+        "plafond à 2 100 ft, tour de piste gêné par des nuages",
+        "plafond à 900 ft, tour de piste gêné par des nuages",
+        "plafond à 2 100 ft, tour de piste libre de nuages",
+        "plafond à 4 500 ft, tour de piste libre de nuages"
+      ],
+      "options_en": [
+        "ceiling at 2,100 ft, circuit hindered by cloud",
+        "ceiling at 900 ft, circuit hindered by cloud",
+        "ceiling at 2,100 ft, circuit clear of cloud",
+        "ceiling at 4,500 ft, circuit clear of cloud"
+      ],
+      "correct_answer": "plafond à 2 100 ft, tour de piste gêné par des nuages",
+      "explanation": "Le plafond est la base de la couche la plus basse qui couvre plus de la moitié du ciel, donc du premier BKN ou OVC : ici 2 100 ft. SCT, 3 à 4 octas, n’est pas un plafond. Mais ces nuages épars ont leur base à 900 ft, soit 100 ft sous la hauteur du tour de piste : ils le gênent. Retenir 4 500 ft, c’est attendre un ciel entièrement couvert pour parler de plafond.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "The ceiling is the base of the lowest layer covering more than half of the sky, so of the first BKN or OVC: here 2,100 ft. SCT, 3 to 4 oktas, is not a ceiling. But this scattered cloud has its base at 900 ft, that is 100 ft below circuit height: it hinders the circuit. Choosing 4,500 ft means waiting for a fully overcast sky before speaking of a ceiling.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "SERA, article 2(50) ; Guide aviation 2024, p. 17",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C01",
+      "concept_title": "Décoder un METAR, groupe par groupe",
       "level": 1,
-      "question": "Que permet d'affirmer 9999, sans autre groupe du message ?",
-      "question_en": "What does 9999 establish without other message groups?",
+      "question": "Quel temps ce METAR signale-t-il ?\n\n| METAR |\n|---|\n| METAR LFBT 231500Z 25008KT 8000 -SHRA VCTS FEW020CB SCT030 BKN050 19/15 Q1013= |",
+      "question_en": "What weather does this METAR report?\n\n| METAR |\n|---|\n| METAR LFBT 231500Z 25008KT 8000 -SHRA VCTS FEW020CB SCT030 BKN050 19/15 Q1013= |",
       "options": [
-        "Visibilité exactement 9 999 m",
-        "CAVOK nécessairement",
-        "Visibilité oblique garantie sur toute la route",
-        "Visibilité dominante au moins 10 km"
+        "pluie continue faible, orage sur l’aérodrome",
+        "pluie continue faible, orage au voisinage",
+        "averse de pluie faible, orage sur l’aérodrome",
+        "averse de pluie faible, orage au voisinage"
       ],
-      "correct_answer": "Visibilité dominante au moins 10 km",
-      "explanation": "9999 est un seuil codé. Il ne donne ni une distance exacte ni les critères de nuages et de temps de CAVOK ; il ne décrit pas une visibilité de route complète.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "9999 is a coded threshold. It provides neither an exact distance nor the cloud/weather criteria for CAVOK, and does not describe full-route visibility.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
+      "options_en": [
+        "light continuous rain, thunderstorm over the aerodrome",
+        "light continuous rain, thunderstorm in the vicinity",
+        "light rain shower, thunderstorm over the aerodrome",
+        "light rain shower, thunderstorm in the vicinity"
+      ],
+      "correct_answer": "averse de pluie faible, orage au voisinage",
+      "explanation": "Le signe « - » signifie faible, SH averse et RA pluie : une averse de pluie faible. Sans SH, « -RA » serait une pluie faible sans caractère d’averse. VC place l’orage (TS) au voisinage, entre 8 et 16 km du point de référence de l’aérodrome. Sur l’aérodrome même, le message donnerait TSRA. Un orage aussi proche peut déjà envoyer ses rafales sur la piste.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "The “-” sign means light, SH shower and RA rain: a light rain shower. Without SH, “-RA” would be light rain that is not showery. VC places the thunderstorm (TS) in the vicinity, between 8 and 16 km from the aerodrome reference point. Over the aerodrome itself, the message would give TSRA. A thunderstorm this close can already send its gusts over the runway.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
       "tags": [
         "LAPL",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Visibility exactly 9,999 m",
-        "Necessarily CAVOK",
-        "Guaranteed slant visibility along the entire route",
-        "Prevailing visibility at least 10 km"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.32",
       "source_references": [
         "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
+      "regulatory_reference": "Guide aviation 2024, p. 16 et 18",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C01",
+      "concept_title": "Décoder un METAR, groupe par groupe",
+      "level": 3,
+      "question": "Un aéro-club n’autorise le vol solo d’un élève que si la visibilité atteint 8 km, si le plafond est d’au moins 2 000 ft et si le vent, rafales comprises, ne dépasse pas 15 kt. Quel aérodrome remplit les trois conditions ?\n\n| Aérodrome | METAR de 14:00 UTC |\n|---|---|\n| Agen | 21010KT 7000 SCT030 BKN045 18/12 Q1012= |\n| Albi | 21013KT 9999 FEW012 BKN018 17/13 Q1012= |\n| Auch | 21012KT 8000 -RA SCT012 BKN022 15/13 Q1011= |\n| Cahors | 21009G21KT 9999 SCT025 BKN040 18/11 Q1012= |",
+      "question_en": "A flying club allows a student to fly solo only if the visibility reaches 8 km, if the ceiling is at least 2,000 ft and if the wind, gusts included, does not exceed 15 kt. Which aerodrome meets the three conditions?\n\n| Aerodrome | METAR of 14:00 UTC |\n|---|---|\n| Agen | 21010KT 7000 SCT030 BKN045 18/12 Q1012= |\n| Albi | 21013KT 9999 FEW012 BKN018 17/13 Q1012= |\n| Auch | 21012KT 8000 -RA SCT012 BKN022 15/13 Q1011= |\n| Cahors | 21009G21KT 9999 SCT025 BKN040 18/11 Q1012= |",
+      "options": [
+        "Cahors",
+        "Auch",
+        "Agen",
+        "Albi"
+      ],
+      "options_en": [
+        "Cahors",
+        "Auch",
+        "Agen",
+        "Albi"
+      ],
+      "correct_answer": "Auch",
+      "explanation": "À Auch, la visibilité est de 8 km, le vent de 12 kt sans rafales et le plafond, premier BKN, de 2 200 ft. Les nuages épars à 1 200 ft ne sont pas un plafond, et la pluie faible n’est pas un critère. À Albi, le plafond n’est qu’à 1 800 ft. À Agen, la visibilité n’est que de 7 km. À Cahors, le vent moyen de 9 kt rassure, mais les rafales atteignent 21 kt.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "At Auch, the visibility is 8 km, the wind 12 kt without gusts and the ceiling, the first BKN, 2,200 ft. The scattered cloud at 1,200 ft is not a ceiling, and light rain is not a criterion. At Albi, the ceiling is only 1,800 ft. At Agen, the visibility is only 7 km. At Cahors, the mean wind of 9 kt is reassuring, but the gusts reach 21 kt.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 16 et 17",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C02",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
+      "level": 3,
+      "question": "Un pilote arrivera le 12 à 16:30 UTC. Il exige 5 km de visibilité et un plafond d’au moins 1 500 ft, en retenant les conditions les plus défavorables prévues pour cette heure. Quel aérodrome convient ?\n\n| Aérodrome | TAF émis à 11:00 UTC, valable 1212/1221 |\n|---|---|\n| Blois | 24008KT 9999 SCT025 BECMG 1216/1218 3000 RA BKN008= |\n| Bourges | 24008KT 3000 BR BKN006 BECMG 1213/1215 9999 NSW SCT025= |\n| Nevers | 24008KT 9999 SCT025 TEMPO 1215/1219 3000 SHRA BKN010= |\n| Orléans | 24008KT 3000 BR BKN006 BECMG 1216/1218 9999 NSW SCT025= |",
+      "question_en": "A pilot will arrive on the 12th at 16:30 UTC. The pilot requires 5 km visibility and a ceiling of at least 1,500 ft, using the worst conditions forecast for that time. Which aerodrome is suitable?\n\n| Aerodrome | TAF issued at 11:00 UTC, valid 1212/1221 |\n|---|---|\n| Blois | 24008KT 9999 SCT025 BECMG 1216/1218 3000 RA BKN008= |\n| Bourges | 24008KT 3000 BR BKN006 BECMG 1213/1215 9999 NSW SCT025= |\n| Nevers | 24008KT 9999 SCT025 TEMPO 1215/1219 3000 SHRA BKN010= |\n| Orleans | 24008KT 3000 BR BKN006 BECMG 1216/1218 9999 NSW SCT025= |",
+      "options": [
+        "Nevers",
+        "Orléans",
+        "Bourges",
+        "Blois"
+      ],
+      "options_en": [
+        "Nevers",
+        "Orleans",
+        "Bourges",
+        "Blois"
+      ],
+      "correct_answer": "Bourges",
+      "explanation": "À Bourges, l’amélioration s’achève à 15:00 UTC : à 16:30 UTC, le TAF prévoit 10 km ou plus et des nuages épars, sans plafond. À Orléans, la même amélioration peut attendre 18:00 UTC. À Blois, la dégradation a pu commencer dès 16:00 UTC, avec un plafond à 800 ft. À Nevers, les averses temporaires amènent 3 000 m et 1 000 ft. Le mauvais temps du début de TAF ne doit donc pas faire écarter Bourges.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "At Bourges, the improvement is complete by 15:00 UTC: at 16:30 UTC, the TAF forecasts 10 km or more and scattered cloud, with no ceiling. At Orleans, the same improvement may wait until 18:00 UTC. At Blois, the deterioration may have begun as early as 16:00 UTC, with a ceiling at 800 ft. At Nevers, the temporary showers bring 3,000 m and 1,000 ft. The bad weather at the start of the TAF should therefore not rule out Bourges.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 21",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C02",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
+      "level": 2,
+      "question": "Quelles conditions dominantes ce TAF prévoit-il le 6 à 10:30 UTC ?\n\n| TAF |\n|---|\n| TAF LFLS 060500Z 0606/0615 VRB02KT 0600 FG VV/// BECMG 0608/0610 5000 BR BKN012 BECMG 0611/0613 30012KT 9999 NSW SCT035= |",
+      "question_en": "What prevailing conditions does this TAF forecast on the 6th at 10:30 UTC?\n\n| TAF |\n|---|\n| TAF LFLS 060500Z 0606/0615 VRB02KT 0600 FG VV/// BECMG 0608/0610 5000 BR BKN012 BECMG 0611/0613 30012KT 9999 NSW SCT035= |",
+      "options": [
+        "vent du 300° pour 12 kt, 10 km ou plus, nuages épars à 3 500 ft",
+        "vent du 300° pour 12 kt, 5 000 m dans la brume, plafond à 1 200 ft",
+        "vent variable de 2 kt, 5 000 m dans la brume, plafond à 1 200 ft",
+        "vent variable de 2 kt, 600 m dans le brouillard, ciel invisible"
+      ],
+      "options_en": [
+        "wind 300° at 12 kt, 10 km or more, scattered cloud at 3,500 ft",
+        "wind 300° at 12 kt, 5,000 m in mist, ceiling at 1,200 ft",
+        "variable wind of 2 kt, 5,000 m in mist, ceiling at 1,200 ft",
+        "variable wind of 2 kt, 600 m in fog, sky obscured"
+      ],
+      "correct_answer": "vent variable de 2 kt, 5 000 m dans la brume, plafond à 1 200 ft",
+      "explanation": "À 10:30 UTC, le premier changement est achevé depuis 10:00 et le second ne commence qu’à 11:00. On prend donc 5 000 m, brume et BKN012. Le premier BECMG ne cite pas le vent : il reste variable pour 2 kt, comme au début du TAF. Le vent du 300° appartient au groupe suivant, avec les 10 km de visibilité. Rester au brouillard de 600 m, c’est oublier que le premier changement est terminé.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "At 10:30 UTC, the first change has been complete since 10:00 and the second does not begin until 11:00. So take 5,000 m, mist and BKN012. The first BECMG does not mention the wind: it remains variable at 2 kt, as at the start of the TAF. The wind from 300° belongs to the next group, with the 10 km visibility. Staying with the 600 m fog means forgetting that the first change is over.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 21",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C02",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
+      "level": 2,
+      "question": "D’après ce TAF, combien de temps les averses peuvent-elles ramener la visibilité à 3 000 m ?\n\n| TAF |\n|---|\n| TAF LFBP 141100Z 1412/1421 29010KT 9999 BKN030 TEMPO 1412/1418 3000 SHRA BKN009= |",
+      "question_en": "According to this TAF, for how long can the showers bring the visibility down to 3,000 m?\n\n| TAF |\n|---|\n| TAF LFBP 141100Z 1412/1421 29010KT 9999 BKN030 TEMPO 1412/1418 3000 SHRA BKN009= |",
+      "options": [
+        "moins de 2 h à chaque fois, moins de 3 h au total",
+        "moins de 1 h à chaque fois, moins de 6 h au total",
+        "moins de 1 h à chaque fois, moins de 3 h au total",
+        "moins de 2 h à chaque fois, moins de 6 h au total"
+      ],
+      "options_en": [
+        "less than 2 h each time, less than 3 h in total",
+        "less than 1 h each time, less than 6 h in total",
+        "less than 1 h each time, less than 3 h in total",
+        "less than 2 h each time, less than 6 h in total"
+      ],
+      "correct_answer": "moins de 1 h à chaque fois, moins de 3 h au total",
+      "explanation": "TEMPO annonce des fluctuations de moins de 1 h chacune, qui couvrent moins de la moitié de la période. La période va de 12:00 à 18:00 UTC, soit 6 h : le total reste donc inférieur à 3 h. Compter 6 h, c’est traiter TEMPO comme un temps continu. La durée de 2 h est celle que dépasse rarement une fenêtre BECMG. Entre deux averses, la visibilité de base, 10 km ou plus, revient.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "TEMPO announces fluctuations of less than 1 h each, covering less than half of the period. The period runs from 12:00 to 18:00 UTC, that is 6 h: the total therefore stays below 3 h. Counting 6 h means treating TEMPO as continuous weather. The duration of 2 h is the one that a BECMG window rarely exceeds. Between two showers, the basic visibility, 10 km or more, returns.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 21",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C02",
+      "concept_title": "Lire un TAF à son heure d’arrivée",
+      "level": 3,
+      "question": "Le vol vers cet aérodrome dure 1 h 20. Le pilote veut arriver quand l’amélioration annoncée sera acquise. Selon ce TAF, il décolle au plus tôt à :\n\n| TAF |\n|---|\n| TAF LFOP 030500Z 0306/0315 35004KT 0400 FG VV/// BECMG 0308/0310 9999 NSW SCT018= |",
+      "question_en": "The flight to this aerodrome takes 1 h 20 min. The pilot wants to arrive when the forecast improvement is established. According to this TAF, the earliest take-off time is:\n\n| TAF |\n|---|\n| TAF LFOP 030500Z 0306/0315 35004KT 0400 FG VV/// BECMG 0308/0310 9999 NSW SCT018= |",
+      "options": [
+        "07:40 UTC",
+        "10:00 UTC",
+        "06:40 UTC",
+        "08:40 UTC"
+      ],
+      "options_en": [
+        "07:40 UTC",
+        "10:00 UTC",
+        "06:40 UTC",
+        "08:40 UTC"
+      ],
+      "correct_answer": "08:40 UTC",
+      "explanation": "BECMG 0308/0310 annonce un changement à un moment inconnu entre 08:00 et 10:00 UTC. Une amélioration n’est donc acquise qu’à la fin de la fenêtre, à 10:00 UTC. En retranchant 1 h 20, on trouve 08:40 UTC. Partir à 06:40, c’est compter sur le début de la fenêtre ; à 07:40, sur son milieu. Décoller à 10:00 oublie la durée du vol et fait attendre pour rien.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "BECMG 0308/0310 announces a change at an unknown moment between 08:00 and 10:00 UTC. An improvement is therefore established only at the end of the window, at 10:00 UTC. Subtracting 1 h 20 min gives 08:40 UTC. Leaving at 06:40 means relying on the start of the window; at 07:40, on its middle. Taking off at 10:00 forgets the flight time and makes the pilot wait for nothing.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 21",
+      "check": {
+        "expr": "floor((10*60-(60+20))/60)",
+        "value": 8,
+        "tol": 0.1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "LAPL_MET_009_C03",
-      "concept_title": "Lire une évolution et construire une décision",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "level": 2,
+      "question": "Il est 13:45 UTC, le 27. Un pilote compte arriver à 16:00 UTC. Sur quelles conditions doit-il préparer son arrivée, et pour quelle raison ?\n\n| Messages |\n|---|\n| METAR LFRN 271330Z 21014KT 9999 SCT030 15/10 Q1009 NOSIG= |\n| TAF LFRN 271100Z 2712/2721 21012KT 9999 SCT030 BECMG 2715/2717 4000 RA BKN009= |",
+      "question_en": "It is 13:45 UTC, on the 27th. A pilot expects to arrive at 16:00 UTC. For what conditions should the arrival be prepared, and for what reason?\n\n| Messages |\n|---|\n| METAR LFRN 271330Z 21014KT 9999 SCT030 15/10 Q1009 NOSIG= |\n| TAF LFRN 271100Z 2712/2721 21012KT 9999 SCT030 BECMG 2715/2717 4000 RA BKN009= |",
+      "options": [
+        "4 000 m et un plafond à 900 ft : la dégradation du TAF a pu commencer",
+        "4 000 m et un plafond à 900 ft : NOSIG annonce cette dégradation",
+        "10 km ou plus et aucun plafond : la dégradation du TAF débute à 17:00 UTC",
+        "10 km ou plus et aucun plafond : NOSIG couvre encore l’heure d’arrivée"
+      ],
+      "options_en": [
+        "4,000 m and a ceiling at 900 ft: the deterioration in the TAF may have begun",
+        "4,000 m and a ceiling at 900 ft: NOSIG announces this deterioration",
+        "10 km or more and no ceiling: the deterioration in the TAF starts at 17:00 UTC",
+        "10 km or more and no ceiling: NOSIG still covers the time of arrival"
+      ],
+      "correct_answer": "4 000 m et un plafond à 900 ft : la dégradation du TAF a pu commencer",
+      "explanation": "NOSIG ne vaut que 2 h après l’observation, jusqu’à 15:30 UTC : il ne couvre pas 16:00 UTC, et il annonce l’absence de changement, pas une dégradation. Le TAF prend le relais. Sa fenêtre BECMG va de 15:00 à 17:00 UTC, à un moment inconnu : à 16:00 UTC, la pluie, 4 000 m et 900 ft sont déjà possibles. Attendre 17:00 UTC pour y croire revient à parier sur la fin de la fenêtre.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "NOSIG is valid only for 2 h after the observation, until 15:30 UTC: it does not cover 16:00 UTC, and it announces no change, not a deterioration. The TAF takes over. Its BECMG window runs from 15:00 to 17:00 UTC, at an unknown moment: at 16:00 UTC, the rain, 4,000 m and 900 ft are already possible. Waiting until 17:00 UTC to believe in it amounts to betting on the end of the window.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 18 et 21",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C03",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "level": 2,
+      "question": "Le 17, quatre avions passent aux points suivants. Lequel est concerné par ce SIGMET ?\n\n| SIGMET |\n|---|\n| LFMM SIGMET I02 VALID 171200/171600 LFPW- LFMM MARSEILLE FIR/UIR SEV ICE FCST WI N4400 E00430 - N4500 E00430 - N4500 E00600 - N4400 E00600 FL060/120 STNR NC= |",
+      "question_en": "On the 17th, four aeroplanes pass the following points. Which one is affected by this SIGMET?\n\n| SIGMET |\n|---|\n| LFMM SIGMET I02 VALID 171200/171600 LFPW- LFMM MARSEILLE FIR/UIR SEV ICE FCST WI N4400 E00430 - N4500 E00430 - N4500 E00600 - N4400 E00600 FL060/120 STNR NC= |",
+      "options": [
+        "N4340 E00515, à 15:00 UTC, au FL 075",
+        "N4440 E00500, à 13:30 UTC, au FL 085",
+        "N4420 E00530, à 16:30 UTC, au FL 095",
+        "N4450 E00445, à 14:00 UTC, au FL 045"
+      ],
+      "options_en": [
+        "N4340 E00515, at 15:00 UTC, at FL 075",
+        "N4440 E00500, at 13:30 UTC, at FL 085",
+        "N4420 E00530, at 16:30 UTC, at FL 095",
+        "N4450 E00445, at 14:00 UTC, at FL 045"
+      ],
+      "correct_answer": "N4440 E00500, à 13:30 UTC, au FL 085",
+      "explanation": "Le givrage fort est prévu entre 44° et 45° nord, entre 4° 30’ et 6° est, du FL 060 au FL 120, de 12:00 à 16:00 UTC, dans une zone stationnaire. L’avion qui passe à 13:30 UTC au FL 085 réunit le lieu, l’heure et le niveau. À 16:30 UTC, le message n’est plus valable. Le FL 045 passe sous la couche. Le point situé à 43° 40’ nord est au sud de la zone.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "Severe icing is forecast between 44° and 45° north, between 4° 30’ and 6° east, from FL 060 to FL 120, from 12:00 to 16:00 UTC, in a stationary area. The aeroplane passing at 13:30 UTC at FL 085 combines the place, the time and the level. At 16:30 UTC, the message is no longer valid. FL 045 passes below the layer. The point at 43° 40’ north is south of the area.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.33",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 23 à 25",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C03",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "level": 3,
+      "question": "À l’heure de l’observation, la limite orientale de cette zone se trouvait à 45 NM à l’ouest de la destination. Si le déplacement annoncé se maintient, les orages atteindront la destination vers :\n\n| SIGMET |\n|---|\n| LFBB SIGMET T02 VALID 231230/231630 LFPW- LFBB BORDEAUX FIR/UIR EMBD TS OBS AT 1200Z WI N4300 W00130 - N4430 W00130 - N4430 W00030 - N4300 W00030 TOP FL340 MOV E 30KT INTSF= |",
+      "question_en": "At the time of the observation, the eastern edge of this area was 45 NM west of the destination. If the movement stated continues, the thunderstorms will reach the destination at about:\n\n| SIGMET |\n|---|\n| LFBB SIGMET T02 VALID 231230/231630 LFPW- LFBB BORDEAUX FIR/UIR EMBD TS OBS AT 1200Z WI N4300 W00130 - N4430 W00130 - N4430 W00030 - N4300 W00030 TOP FL340 MOV E 30KT INTSF= |",
+      "options": [
+        "14:00 UTC",
+        "13:30 UTC",
+        "12:40 UTC",
+        "16:30 UTC"
+      ],
+      "options_en": [
+        "14:00 UTC",
+        "13:30 UTC",
+        "12:40 UTC",
+        "16:30 UTC"
+      ],
+      "correct_answer": "13:30 UTC",
+      "explanation": "MOV E 30KT signifie que la zone se déplace vers l’est à 30 kt : elle couvre 45 NM en 1 h 30. L’observation date de 12:00 UTC, donc les orages sont attendus vers 13:30 UTC. Compter depuis 12:30 UTC, début de validité, donne 14:00 UTC, une demi-heure trop tard. Diviser 30 par 45 au lieu de l’inverse donne 40 minutes, soit 12:40 UTC. À 16:30 UTC, le message cesse d’être valable. INTSF ajoute que l’intensité augmente.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "MOV E 30KT means that the area is moving towards the east at 30 kt: it covers 45 NM in 1 h 30 min. The observation dates from 12:00 UTC, so the thunderstorms are expected at about 13:30 UTC. Counting from 12:30 UTC, the start of validity, gives 14:00 UTC, half an hour too late. Dividing 30 by 45 instead of the reverse gives 40 minutes, that is 12:40 UTC. At 16:30 UTC, the message ceases to be valid. INTSF adds that the intensity is increasing.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.33",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 23 à 25",
+      "check": {
+        "expr": "floor(12+45/30)",
+        "value": 13,
+        "tol": 0.1
+      },
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C01",
+      "concept_title": "Décoder un METAR, groupe par groupe",
+      "level": 2,
+      "question": "Que dit ce METAR de la portée visuelle sur la piste 03 ?\n\n| METAR |\n|---|\n| METAR LFLX 120630Z 04003KT 1200 R03/P2000N BR OVC003 06/05 Q1021= |",
+      "question_en": "What does this METAR say about the runway visual range on runway 03?\n\n| METAR |\n|---|\n| METAR LFLX 120630Z 04003KT 1200 R03/P2000N BR OVC003 06/05 Q1021= |",
+      "options": [
+        "elle est inférieure à 2 000 m et reste stable",
+        "elle dépasse 2 000 m et s’améliore",
+        "elle est inférieure à 2 000 m et s’améliore",
+        "elle dépasse 2 000 m et reste stable"
+      ],
+      "options_en": [
+        "it is less than 2,000 m and steady",
+        "it is more than 2,000 m and improving",
+        "it is less than 2,000 m and improving",
+        "it is more than 2,000 m and steady"
+      ],
+      "correct_answer": "elle dépasse 2 000 m et reste stable",
+      "explanation": "Dans R03/P2000N, P (plus) signifie que la portée visuelle de piste dépasse la valeur indiquée, ici 2 000 m. La lettre finale N (no change) annonce l’absence de tendance ; une amélioration s’écrirait U, une baisse D. Une valeur inférieure à la limite de mesure s’écrirait avec M. La visibilité dominante, 1 200 m, est plus faible, car les deux mesures ne décrivent pas la même chose.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "In R03/P2000N, P (plus) means that the runway visual range is more than the value given, here 2,000 m. The final letter N (no change) means there is no trend; an improvement would be written U, a decrease D. A value below the measuring limit would be written with M. The prevailing visibility, 1,200 m, is lower because the two measurements do not describe the same thing.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 16",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C03",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
+      "level": 2,
+      "question": "Pourquoi ce METAR n’emploie-t-il pas CAVOK ?\n\n| METAR |\n|---|\n| METAR LFLX 151400Z 09012KT 8000 NSC 27/14 Q1016 NOSIG= |",
+      "question_en": "Why does this METAR not use CAVOK?\n\n| METAR |\n|---|\n| METAR LFLX 151400Z 09012KT 8000 NSC 27/14 Q1016 NOSIG= |",
+      "options": [
+        "des nuages épars se trouvent sous 5 000 ft",
+        "la visibilité est inférieure à 10 km",
+        "des cumulonimbus se trouvent à proximité",
+        "le vent moyen est supérieur à 10 kt"
+      ],
+      "options_en": [
+        "scattered cloud is present below 5,000 ft",
+        "the visibility is less than 10 km",
+        "cumulonimbus are present nearby",
+        "the mean wind is more than 10 kt"
+      ],
+      "correct_answer": "la visibilité est inférieure à 10 km",
+      "explanation": "CAVOK exige une visibilité de 10 km ou plus : ici, elle est de 8 000 m, et le message doit la donner. NSC indique que les conditions sur les nuages sont remplies : rien sous 5 000 ft en général, ni cumulonimbus ni cumulus bourgeonnant. Le vent n’entre pas dans la définition : un aérodrome peut être CAVOK avec un vent fort.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "CAVOK requires a visibility of 10 km or more: here it is 8,000 m, and the message must state it. NSC shows that the cloud conditions are met: usually nothing below 5,000 ft, no cumulonimbus and no towering cumulus. Wind is not part of the definition: an aerodrome can be CAVOK in a strong wind.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
+      "tags": [
+        "LAPL",
+        "meteo",
+        "exam-mcq",
+        "exam-subject:meteorology"
+      ],
+      "syllabus_item": "MET.32",
+      "source_references": [
+        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
+      ],
+      "regulatory_reference": "Guide aviation 2024, p. 17",
+      "exam_subject": "meteorology",
+      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "LAPL_MET_009_C03",
+      "concept_title": "Décider : CAVOK, METAR et TAF ensemble, SIGMET",
       "level": 1,
-      "question": "Aérodrome au niveau de la mer, minimum de secteur 3 000 ft, visibilité 12 km, aucun temps significatif. Quel nuage exclut CAVOK ?",
-      "question_en": "Sea-level aerodrome, sector minimum 3,000 ft, visibility 12 km, no significant weather. Which cloud excludes CAVOK?",
+      "question": "Quelle est la durée de validité maximale d’un SIGMET qui annonce une turbulence forte ?",
+      "question_en": "What is the maximum period of validity of a SIGMET that announces severe turbulence?",
       "options": [
-        "BKN non convectifs à 8 000 ft",
-        "FEW non convectifs à 5 500 ft",
-        "FEW CB à 7 000 ft",
-        "SCT non convectifs à 6 000 ft"
+        "6 h",
+        "9 h",
+        "4 h",
+        "2 h"
       ],
-      "correct_answer": "FEW CB à 7 000 ft",
-      "explanation": "Un CB exclut CAVOK quelle que soit sa base. Les autres couches sont au-dessus du seuil de 5 000 ft dans ce cas et ne sont ni CB ni TCU ; leur seule présence ne l'exclut pas.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "CB excludes CAVOK regardless of base. The other layers exceed this case's 5,000 ft threshold and are neither CB nor TCU; their mere presence does not exclude it.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
+      "options_en": [
+        "6 h",
+        "9 h",
+        "4 h",
+        "2 h"
+      ],
+      "correct_answer": "4 h",
+      "explanation": "Un SIGMET est valable 4 h au plus pour la turbulence, le givrage, les orages ou les ondes. La durée de 6 h est réservée aux cendres volcaniques et aux cyclones tropicaux. Les 2 h sont celles de la tendance ajoutée à un METAR, et les 9 h celles d’un TAF court.\n\n![TAF du 21, de 12 h à 21 h UTC. Jusqu’à 14 h : nuages épars à 3 000 ft, 10 km ou plus. De 14 h à 16 h, fenêtre BECMG : la dégradation est possible dès 14 h. Après 16 h : pluie, plafond à 1 200 ft, 5 000 m. De 16 h à 20 h, TEMPO : averses de moins de 1 h, plafond à 600 ft, 2 500 m.](/illustrations/lapl-met-009.svg)",
+      "explanation_en": "A SIGMET is valid for 4 h at most for turbulence, icing, thunderstorms or mountain waves. The 6 h period is reserved for volcanic ash and tropical cyclones. The 2 h period is that of the trend added to a METAR, and the 9 h period that of a short TAF.\n\n![TAF for the 21st, 12:00 to 21:00 UTC. Until 14:00: scattered cloud at 3,000 ft, 10 km or more. From 14:00 to 16:00, BECMG window: the worsening is possible from 14:00. After 16:00: rain, ceiling 1,200 ft, 5,000 m. From 16:00 to 20:00, TEMPO: showers under 1 h each, ceiling 600 ft, 2,500 m.](/illustrations/en/lapl-met-009.svg)",
       "tags": [
         "LAPL",
+        "meteo",
         "exam-mcq",
         "exam-subject:meteorology"
       ],
-      "options_en": [
-        "Non-convective BKN at 8,000 ft",
-        "Non-convective FEW at 5,500 ft",
-        "FEW CB at 7,000 ft",
-        "Non-convective SCT at 6,000 ft"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
+      "syllabus_item": "MET.33",
       "source_references": [
         "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf",
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services",
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
       ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
-      "level": 2,
-      "question": "Décoder 31016G28KT.",
-      "question_en": "Decode 31016G28KT.",
-      "options": [
-        "Vent du 310° vrai, 16 kt, rafales supplémentaires de 28 kt",
-        "Vent du 310° vrai, 16 kt, rafales 28 kt",
-        "Vent vers le 310° vrai, 16 kt, rafales 28 kt",
-        "Vent du 310° magnétique, 28 kt, rafales 16 kt"
-      ],
-      "correct_answer": "Vent du 310° vrai, 16 kt, rafales 28 kt",
-      "explanation": "La direction METAR est la provenance vraie. G28 est la vitesse de rafale, pas une augmentation à ajouter à 16 ; ce n'est pas une direction magnétique de piste.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "METAR direction is true origin. G28 is gust speed, not an increment added to 16; it is not a magnetic runway direction.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "Wind from 310° true, 16 kt, gusts an additional 28 kt",
-        "Wind from 310° true, 16 kt, gusts 28 kt",
-        "Wind towards 310° true, 16 kt, gusts 28 kt",
-        "Wind from 310° magnetic, 28 kt, gusts 16 kt"
-      ],
+      "regulatory_reference": "Guide aviation 2024, p. 23",
       "exam_subject": "meteorology",
       "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C01",
-      "concept_title": "Choisir le produit et lire ses références",
-      "level": 2,
-      "question": "TAF LFFF 220500Z 2206/2218 : arrivée le 22 à 18 h 30 UTC. Que conclure de sa validité ?",
-      "question_en": "TAF LFFF 220500Z 2206/2218: arrival on the 22nd at 1830 UTC. What follows from validity?",
-      "options": [
-        "L'arrivée dépasse la fin de validité de ce TAF",
-        "Le TAF couvre l'arrivée car émis le même jour",
-        "Le TAF reste valable 18 heures après 05 h",
-        "Le TAF commence à 22 h 06 UTC"
-      ],
-      "correct_answer": "L'arrivée dépasse la fin de validité de ce TAF",
-      "explanation": "2206/2218 signifie le 22 de 06 à 18 h UTC. L'émission à 05 h et la validité sont distinctes ; obtenir une prévision pertinente pour l'heure d'arrivée.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "2206/2218 means the 22nd from 0600 to 1800 UTC. Issue time and validity differ; obtain a forecast relevant to arrival time.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "options_en": [
-        "Arrival is beyond this TAF's validity",
-        "It covers arrival because issued the same day",
-        "It remains valid 18 hours after 0500",
-        "It begins at 2206 UTC"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C01",
-      "concept_title": "Choisir le produit et lire ses références",
-      "level": 2,
-      "question": "SIGMET décodé fictif : turbulence sévère, 10–14 h UTC, FL080–FL140, zone Z. Quel passage croise les trois dimensions indiquées ?",
-      "question_en": "Fictional decoded SIGMET: severe turbulence, 1000–1400 UTC, FL080–FL140, zone Z. Which transit intersects all stated dimensions?",
-      "options": [
-        "Zone Z, 09 h, FL100",
-        "Zone Z, 12 h, FL060",
-        "Hors zone Z, 12 h, FL100",
-        "Zone Z, 12 h, FL100"
-      ],
-      "options_en": [
-        "Zone Z, 0900, FL100",
-        "Zone Z, 1200, FL060",
-        "Outside zone Z, 1200, FL100",
-        "Zone Z, 1200, FL100"
-      ],
-      "correct_answer": "Zone Z, 12 h, FL100",
-      "explanation": "12 h appartient à la validité et FL100 à la tranche, dans Z. Les autres propositions manquent une dimension ; elles ne sont pas pour autant certifiées sans danger par cet exercice.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "1200 lies within validity and FL100 within the band, inside Z. Each other option misses a dimension; this exercise does not thereby certify those flights hazard-free.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C01",
-      "concept_title": "Choisir le produit et lire ses références",
-      "level": 2,
-      "question": "Aérodrome à 800 ft AMSL, METAR BKN018. Altitude approximative de cette base en AMSL ?",
-      "question_en": "Aerodrome elevation 800 ft AMSL, METAR BKN018. Approximate base altitude AMSL?",
-      "options": [
-        "1 000 ft",
-        "18 800 ft",
-        "2 600 ft",
-        "1 800 ft"
-      ],
-      "options_en": [
-        "1,000 ft",
-        "18,800 ft",
-        "2,600 ft",
-        "1,800 ft"
-      ],
-      "correct_answer": "2 600 ft",
-      "explanation": "BKN018 donne 1 800 ft au-dessus de l'aérodrome. Ajouter 800 donne 2 600 ft AMSL. Soustraire inverse la référence ; multiplier par mille au lieu de cent décode mal 018.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "BKN018 gives 1,800 ft above aerodrome. Add 800 for 2,600 ft AMSL. Subtraction reverses the reference; multiplying by a thousand misreads the hundreds-of-feet code.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C01",
-      "concept_title": "Choisir le produit et lire ses références",
-      "level": 2,
-      "question": "METAR : SCT008 BKN025. Quelle couche constitue ici la première couche BKN/OVC ?",
-      "question_en": "METAR: SCT008 BKN025. Which is the first BKN/OVC layer here?",
-      "options": [
-        "SCT à 8 000 ft AMSL",
-        "BKN à 2 500 ft au-dessus de l'aérodrome",
-        "SCT à 800 ft au-dessus de l'aérodrome",
-        "BKN à 250 ft AMSL"
-      ],
-      "options_en": [
-        "SCT at 8,000 ft AMSL",
-        "BKN at 2,500 ft above aerodrome",
-        "SCT at 800 ft above aerodrome",
-        "BKN at 250 ft AMSL"
-      ],
-      "correct_answer": "BKN à 2 500 ft au-dessus de l'aérodrome",
-      "explanation": "SCT est plus bas mais ne répond pas au critère BKN/OVC. 025 signifie 2 500 ft au-dessus de l'aérodrome. La couche basse reste pertinente au vol, même si elle n'est pas ce plafond.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "SCT is lower but is not BKN/OVC. 025 means 2,500 ft above aerodrome. The lower layer still matters operationally even though it is not that ceiling.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
-      "level": 2,
-      "question": "TAF fictif : 2206/2218 18008KT 9999 SCT030 BECMG 2209/2211 4000 RA BKN010. À 10 h UTC, quelle lecture est fondée ?",
-      "question_en": "Fictional TAF: 2206/2218 18008KT 9999 SCT030 BECMG 2209/2211 4000 RA BKN010. At 1000 UTC, which reading is justified?",
-      "options": [
-        "La transition peut déjà avoir amené 4 km et BKN010",
-        "Les conditions initiales sont garanties jusqu'à 11 h",
-        "La dégradation commence exactement à 10 h",
-        "BECMG signifie 40 % de probabilité"
-      ],
-      "options_en": [
-        "The transition may already have brought 4 km and BKN010",
-        "Initial conditions are guaranteed until 1100",
-        "Deterioration starts exactly at 1000",
-        "BECMG means 40% probability"
-      ],
-      "correct_answer": "La transition peut déjà avoir amené 4 km et BKN010",
-      "explanation": "10 h est dans la fenêtre 09–11 h. BECMG n'indique pas l'instant précis de la transition ni une probabilité ; attendre sa fin pour considérer la dégradation serait injustifié.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "1000 lies within 0900–1100. BECMG specifies neither the exact change time nor a probability; ignoring deterioration until the end is unjustified.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
-      "level": 2,
-      "question": "Même TAF : 18008KT 9999 SCT030 BECMG 2209/2211 4000 RA BKN010. Sans autre groupe, quel vent est prévu à 12 h ?",
-      "question_en": "Same TAF: 18008KT 9999 SCT030 BECMG 2209/2211 4000 RA BKN010. With no other group, what wind is forecast at 1200?",
-      "options": [
-        "Vent calme, car absent de BECMG",
-        "Vent inconnu après tout BECMG",
-        "110° à 22 kt d'après 2209/2211",
-        "180° vrai à 8 kt"
-      ],
-      "options_en": [
-        "Calm, because omitted from BECMG",
-        "Unknown after every BECMG",
-        "110° at 22 kt from 2209/2211",
-        "180° true at 8 kt"
-      ],
-      "correct_answer": "180° vrai à 8 kt",
-      "explanation": "Le groupe modifie visibilité, temps et nuages, pas le vent. Les valeurs horaires ne deviennent pas des données de vent ; l'omission d'un élément conserve la prévision applicable.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "The group changes visibility, weather and cloud, not wind. Time digits are not wind data; omission retains the applicable forecast element.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
-      "level": 2,
-      "question": "TAF fictif : base 6000 BKN020, TEMPO 2212/2215 2000 SHRA BKN007. À 13 h, quelle combinaison faut-il considérer ?",
-      "question_en": "Fictional TAF: prevailing 6000 BKN020, TEMPO 2212/2215 2000 SHRA BKN007. At 1300, which combination matters?",
-      "options": [
-        "6 km/BKN020 uniquement car TEMPO est facultatif",
-        "2 km/BKN007 seulement à 12 h exactement",
-        "Base 6 km/BKN020, fluctuations temporaires 2 km/BKN007",
-        "2 km/BKN007 continus de 12 à 15 h"
-      ],
-      "options_en": [
-        "Only 6 km/BKN020 because TEMPO is optional",
-        "2 km/BKN007 only exactly at 1200",
-        "Prevailing 6 km/BKN020, temporary 2 km/BKN007 fluctuations",
-        "Continuous 2 km/BKN007 from 1200 to 1500"
-      ],
-      "correct_answer": "Base 6 km/BKN020, fluctuations temporaires 2 km/BKN007",
-      "explanation": "TEMPO n'est ni continu ni facultatif. L'heure est dans sa fenêtre, sans préciser l'instant de chaque épisode ; la base et les fluctuations doivent être distinguées.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "TEMPO is neither continuous nor optional. The time falls inside its window without specifying individual episodes; distinguish prevailing conditions and fluctuations.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C02",
-      "concept_title": "Interpréter la visibilité et CAVOK",
-      "level": 2,
-      "question": "Projet d'exercice à 13 h : besoin de visibilité au moins 5 km et base BKN/OVC au moins 1 000 ft. TAF base 6000 BKN020, TEMPO 2212/2215 2000 SHRA BKN007. Conclusion selon ces seuls seuils ?",
-      "question_en": "Practice plan at 1300 needs visibility at least 5 km and BKN/OVC base at least 1,000 ft. TAF prevailing 6000 BKN020, TEMPO 2212/2215 2000 SHRA BKN007. Conclusion under these thresholds only?",
-      "options": [
-        "Seule la base temporaire est sous le seuil",
-        "La base satisfait les seuils mais les fluctuations prévues les franchissent vers le bas",
-        "Le projet satisfait les seuils puisqu'on utilise seulement la base",
-        "Seule la visibilité temporaire est sous le seuil"
-      ],
-      "options_en": [
-        "Only temporary cloud base is below threshold",
-        "Prevailing conditions meet thresholds but forecast fluctuations fall below both",
-        "The plan meets thresholds because only prevailing conditions count",
-        "Only temporary visibility is below threshold"
-      ],
-      "correct_answer": "La base satisfait les seuils mais les fluctuations prévues les franchissent vers le bas",
-      "explanation": "6 km/2 000 ft satisfont 5 km/1 000 ft ; 2 km/700 ft ne les satisfont pas. Ces seuils sont ceux de l'exercice, pas des minima réglementaires universels. Ne pas masquer l'écart en ignorant TEMPO.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "6 km/2,000 ft meet 5 km/1,000 ft; 2 km/700 ft do not. These are exercise thresholds, not universal legal minima. Ignoring TEMPO conceals the mismatch.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C03",
-      "concept_title": "Lire une évolution et construire une décision",
-      "level": 2,
-      "question": "TAF : BECMG 2209/2211 4000 RA BKN010 TEMPO 2212/2215 2000 SHRA BKN007, valable jusqu'à 18 h. Sans autre changement, régime de base à 16 h ?",
-      "question_en": "TAF: BECMG 2209/2211 4000 RA BKN010 TEMPO 2212/2215 2000 SHRA BKN007, valid until 1800. With no further change, prevailing conditions at 1600?",
-      "options": [
-        "4000 RA BKN010",
-        "2000 SHRA BKN007",
-        "Retour automatique aux conditions avant BECMG",
-        "Fin de toute prévision à 15 h"
-      ],
-      "options_en": [
-        "4000 RA BKN010",
-        "2000 SHRA BKN007",
-        "Automatic return to pre-BECMG conditions",
-        "All forecasting ends at 1500"
-      ],
-      "correct_answer": "4000 RA BKN010",
-      "explanation": "TEMPO est terminé mais le régime établi par BECMG persiste. La fin d'une fluctuation ne réinitialise pas le bulletin ; la validité générale continue jusqu'à 18 h.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "TEMPO has ended but BECMG's prevailing regime persists. Ending a fluctuation does not reset the bulletin; overall validity continues until 1800.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C03",
-      "concept_title": "Lire une évolution et construire une décision",
-      "level": 2,
-      "question": "SIGMET valide 12–16 h : zone dangereuse se déplaçant vers l'est. Route à l'est, hors de la zone dessinée à 12 h ; passage prévu 14 h. Quelle donnée manque avant d'écarter l'intersection ?",
-      "question_en": "SIGMET valid 1200–1600: hazard area moving east. Route is east, outside the area drawn at 1200; crossing planned at 1400. What is missing before excluding intersection?",
-      "options": [
-        "Seulement le METAR du départ",
-        "Seulement la direction magnétique de la piste",
-        "Le fait que le vol ait décollé avant 12 h",
-        "Position et extension prévues de la zone au moment du passage"
-      ],
-      "options_en": [
-        "Only the departure METAR",
-        "Only runway magnetic direction",
-        "Whether take-off was before 1200",
-        "Forecast area position and extent at crossing time"
-      ],
-      "correct_answer": "Position et extension prévues de la zone au moment du passage",
-      "explanation": "Une intersection doit être évaluée au bon instant, avec niveaux et évolution. La carte initiale hors route ne garantit pas la position future ; l'heure de départ n'annule pas une validité en route.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "Assess intersection at the relevant time with levels and development. An initially off-route area does not guarantee its future position; departure time does not cancel en-route validity.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
-    },
-    {
-      "concept_id": "LAPL_MET_009_C03",
-      "concept_title": "Lire une évolution et construire une décision",
-      "level": 2,
-      "question": "PROB30 TEMPO 2214/2218 1500 TSRA : que signifie 30 ?",
-      "question_en": "PROB30 TEMPO 2214/2218 1500 TSRA: what does 30 mean?",
-      "options": [
-        "Début du phénomène à 14 h 30",
-        "Visibilité réduite de 30 % par rapport à la base",
-        "Probabilité de 30 % des fluctuations décrites dans cette période",
-        "Phénomène pendant 30 % exactement des quatre heures"
-      ],
-      "options_en": [
-        "Phenomenon starts at 1430",
-        "Visibility reduced by 30% from prevailing",
-        "30% probability of the described fluctuations during the period",
-        "Phenomenon lasting exactly 30% of the four hours"
-      ],
-      "correct_answer": "Probabilité de 30 % des fluctuations décrites dans cette période",
-      "explanation": "PROB chiffre une probabilité, pas une durée ou un horaire. TEMPO décrit la nature temporaire des fluctuations ; la période reste celle du groupe 2214/2218.\n\n![Schéma / Diagram](/illustrations/lapl-met-009.svg)",
-      "explanation_en": "PROB quantifies probability, not duration or clock time. TEMPO describes temporary fluctuations; the window remains 2214/2218.\n\n![Schéma / Diagram](/illustrations/en/lapl-met-009.svg)",
-      "tags": [
-        "LAPL",
-        "exam-mcq",
-        "exam-subject:meteorology"
-      ],
-      "exam_subject": "meteorology",
-      "syllabus_reference": "AMC1 FCL.115; FCL.120 — meteorology",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://aviation.meteo.fr/documentation/guide_aviation.pdf",
-        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-12-weather-theory",
-        "https://www.metoffice.gov.uk/services/transport/aviation/regulated/training-resources-for-aviation/sigmets",
-        "https://meteofrance.fr/sites/meteofrance.fr/files/files/editorial/guide_aviation_2021.pdf",
-        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/training-resources/02413-getmet-update-v6.pdf",
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?kw=LAPL&page=2"
-      ],
-      "use_exercise_svg": false
+      "practice_format": "mcq"
     }
   ]
 }

@@ -38,10 +38,11 @@ class PerformanceFuelPedagogy(unittest.TestCase):
         self.assertEqual(sum(times)*60,75)
         burn=sum(t*f for t,f in zip(times,[32,28]))
         self.answer('CPL_033_001',2,f'{burn} L',f'{burn} L')
-        required=sum([4,8,38,6,9,24]);usable=104-4
+        required=sum([4,8,38,6,9,24])
         self.answer('CPL_033_001',4,f'{required} L',f'{required} L')
-        self.answer('CPL_033_001',5,f'{usable-required} L',f'{usable-required} L')
-        self.answer('CPL_033_001',6,f'{usable-required} L',f'{usable-required} L')
+        # Each question has its own figures: 98 L in the tanks, 4 L unusable; then 87 L already usable.
+        self.answer('CPL_033_001',5,f'{98-4-83} L',f'{98-4-83} L')
+        self.answer('CPL_033_001',6,f'{87-76} L',f'{87-76} L')
         margin=64-F(45,60)*40-5-24
         self.answer('CPL_033_001',9,f'{margin} L',f'{margin} L')
         self.assertEqual(F(21.6).limit_denominator()/F('.72'),30)
@@ -52,15 +53,15 @@ class PerformanceFuelPedagogy(unittest.TestCase):
         self.assertEqual(arrivals,{'A':26,'B':33,'C':19})
         viable=[name for name,_,suitable in candidates if suitable and arrivals[name]>=24]
         self.assertEqual(viable,['A'])
-        self.answer('CPL_033_001',13,'A, arrivée 26 L','A, arrival 26 L')
+        self.answer('CPL_033_001',13,'Terrain A, 26 L à l’arrivée','Aerodrome A, 26 L on arrival')
 
     def test_prompt_diagrams_supply_inputs_without_solution(self):
         for lang in ['', 'en']:
             assets=ROOT/'web/frontend-react/public/illustrations'/lang
-            perf=' '.join(ET.parse(assets/'cpl-032-001.svg').getroot().itertext())
+            perf=' '.join(ET.parse(assets/'cpl-032-001-table.svg').getroot().itertext())
             for value in ['600 m','720 m','800 m','960 m','5 °C','25 °C']:self.assertIn(value,perf)
             for value in ['787','882','953','18 m']:self.assertNotIn(value,perf)
-            fuel=' '.join(ET.parse(assets/'cpl-033-001.svg').getroot().itertext())
+            fuel=' '.join(ET.parse(assets/'cpl-033-001-options.svg').getroot().itertext())
             for value in ['58 L','24 L','40 min','30 min','50 min','42 L/h','4 L']:self.assertIn(value,fuel)
             for value in ['26 L','33 L','19 L']:self.assertNotIn(value,fuel)
 

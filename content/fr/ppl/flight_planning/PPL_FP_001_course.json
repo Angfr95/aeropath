@@ -3,538 +3,679 @@
     "module_id": "PPL_FP_001",
     "program": "PPL",
     "subject": "Flight Planning",
-    "chapter_title": "Bilan carburant, autonomie et réserves",
-    "chapter_title_en": "Fuel planning, endurance and reserves",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: building the fuel plan; reserve and monitoring; a training example.",
+    "chapter_title": "Calculer le carburant et les réserves",
+    "chapter_title_en": "Calculating fuel and reserves",
+    "learning_objective": "Établir le bilan carburant d’un vol VFR, protéger la réserve finale en vol et convertir sans erreur litres, gallons et kilogrammes.",
+    "learning_objective_en": "Build the fuel plan of a VFR flight, protect the final reserve in flight and convert litres, gallons and kilograms without error.",
     "difficulty": "beginner",
     "prerequisites": [],
     "tags": [
       "flight_planning",
       "PPL"
     ],
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : construire le bilan carburant; réserve et suivi; exemple pédagogique.",
-    "estimated_duration_minutes": 10,
+    "estimated_duration_minutes": 45,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "EASA — Air Operations, Part-NCO, NCO.OP.125",
+        "title": "EASA — Air Operations, Part-NCO",
         "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-fp-001.svg",
-      "alt": "72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte."
+      "alt": "Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.",
+      "alt_en": "A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.",
+      "title": "Où passent les litres du réservoir",
+      "title_en": "Where the litres in the tank go",
+      "subtitle": "Réservoirs pleins : 90 L au total, 86 L utilisables. Débit 24 L/h.",
+      "subtitle_en": "Full tanks: 90 L in total, 86 L usable. Fuel flow 24 L/h."
     },
     "exam_subject": "flight_performance_planning",
     "coverage_status": "partial",
-    "editorial_review": "2026-09-30: FR/EN lesson text read; pedagogical gaps recorded in ppl-content-review-2026-09-30.md; coverage remains partial."
+    "teaching_order": 2
   },
   "concepts": [
     {
       "concept_id": "PPL_FP_001_C01",
-      "title": "Construire le bilan carburant",
+      "title": "Établir le bilan carburant",
       "title_en": "Building the fuel plan",
-      "content": "![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)\n\nLe bilan tient compte du carburant utilisable, des phases prévues, du vent, des aléas et des réserves applicables. La consommation horaire doit correspondre au régime et aux conditions retenus. L'autonomie exprime une durée ; la distance franchissable exprime une distance et dépend aussi de la vitesse sol. Le rayon d'action avec retour suppose de pouvoir effectuer l'aller et le retour : ne pas le confondre avec une distance aller simple. Avec du vent, les durées aller et retour peuvent différer. Un vent contraire augmente le temps nécessaire pour une même distance.",
-      "content_en": "![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)\n\nThe fuel plan considers usable fuel, planned phases, wind, contingencies and applicable reserves. Hourly consumption must match the selected power setting and conditions. Endurance is a duration; range is a distance and also depends on groundspeed. A radius of action with return requires enough fuel for both outbound and inbound legs; it is not a one-way range. Wind can make outbound and inbound times different. A headwind increases the time needed for a given distance.",
+      "content": "![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)\n\nUne panne sèche se prépare au sol. Le **bilan carburant** dit, avant le départ, combien il faut emporter et combien il restera à l’arrivée.\n\n### Total, inutilisable, utilisable\n\n- Le **carburant total** est tout ce que contiennent les réservoirs.\n- Le **carburant inutilisable** est le fond de réservoir qui n’arrive pas au moteur dans toutes les attitudes de vol. Le manuel de vol en donne la quantité.\n- Le **carburant utilisable** est la différence. L’autonomie et les réserves se calculent sur lui, pas sur le total.\n\nExemple : 2 réservoirs de 56 L, avec 3 L inutilisables dans chacun, contiennent 112 L mais n’en offrent que 106.\n\n### Les postes du bilan\n\n| Poste | Ce qu’il couvre | Calcul |\n|---|---|---|\n| Roulage | mise en route, essais, roulage | forfait du manuel de vol |\n| Étape | montée, croisière, arrivée prévues | durée × débit |\n| Imprévus | vent plus fort, contournement, attente | marge choisie par le pilote |\n| Dégagement | de la destination au terrain de repli | durée × débit |\n| Réserve finale | rien : elle doit rester à l’atterrissage | minutes fixées × débit d’attente |\n| Supplémentaire | choix du commandant de bord | libre, dans la limite de masse |\n\nLa Part-NCO, règlement européen de l’aviation privée, ne fixe pas de pourcentage pour les imprévus ; les exemples de cette page prennent 10 % de l’étape.\n\n### La réserve finale\n\nLa **réserve finale** est le carburant qui doit encore être utilisable à l’atterrissage. Le commandant de bord la fixe selon la gravité des dangers qu’entraînerait une panne sèche et la probabilité d’un imprévu. Les moyens acceptables de conformité donnent les minimums d’un avion, calculés à 1 500 ft au-dessus de la destination :\n\n| Vol | Réserve finale minimale |\n|---|---|\n| VFR de jour, départ et arrivée au même aérodrome, toujours en vue de celui-ci | 10 min au régime maximal continu de croisière |\n| Autre VFR de jour | 30 min à la vitesse d’attente |\n| VFR de nuit | 45 min à la vitesse d’attente |\n\nLe départ n’est permis que si le carburant utilisable couvre le trajet jusqu’à la destination et la réserve finale. Le trajet de dégagement s’y ajoute quand un aérodrome de dégagement est exigé. En VFR, ce texte n’en impose pas ; il faut pourtant emporter le carburant de la solution de repli sur laquelle on compte.\n\nLa réserve finale n’est pas une marge pour imprévus. L’entamer est une situation d’urgence.\n\n### Le vent et le débit\n\nUn moteur consomme par **heure**, pas par mille nautique. Un vent de face réduit la vitesse sol (Vs, GS), allonge l’étape et augmente donc le carburant d’étape, à débit égal.\n\nExemple : 120 NM à 100 kt de vitesse propre (Vp, TAS), avec 25 L/h.\n\n- Sans vent : 1 h 12, soit 30 L.\n- Avec 20 kt de face : Vs 80 kt, 1 h 30, soit 37,5 L.\n\nUn vent égal à 20 % de la vitesse propre coûte ici 25 % de carburant en plus. Le rapport des carburants est celui des temps : 100 ÷ 80.\n\nLe débit des tables suppose un régime, une altitude et un mélange réglé selon le manuel. Un mélange laissé riche ou un régime plus fort le font monter.\n\n**À retenir**\n\n- L’utilisable compte ; l’inutilisable ne sert pas en vol.\n- Réserve finale en VFR : 30 min de jour, 45 min de nuit, 10 min en tour de piste de jour.\n- Les imprévus se consomment ; la réserve finale se garde.\n- Vent de face : le temps augmente d’un pourcentage plus grand que celui du vent.",
+      "content_en": "![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)\n\nFuel starvation is prevented on the ground. The **fuel plan** tells you, before departure, how much to carry and how much will be left on arrival.\n\n### Total, unusable, usable\n\n- **Total fuel** is everything the tanks contain.\n- **Unusable fuel** is what stays at the bottom of the tanks and cannot reach the engine in every flight attitude. The flight manual gives the quantity.\n- **Usable fuel** is the difference. Endurance and reserves are worked out from it, not from the total.\n\nExample: 2 tanks of 56 L, with 3 L unusable in each, contain 112 L but offer only 106.\n\n### The items of the plan\n\n| Item | What it covers | Calculation |\n|---|---|---|\n| Taxi | start-up, run-up, taxiing | flight manual allowance |\n| Trip | planned climb, cruise and arrival | time × fuel flow |\n| Contingency | stronger wind, detour, holding | margin chosen by the pilot |\n| Alternate | from destination to the fallback aerodrome | time × fuel flow |\n| Final reserve | nothing: it must remain at landing | set minutes × holding flow |\n| Extra | the pilot-in-command’s choice | free, within the mass limit |\n\nPart-NCO, the European regulation for private flying, sets no percentage for contingencies; the examples on this page use 10% of the trip fuel.\n\n### The final reserve\n\nThe **final reserve** is the fuel that must still be usable at landing. The pilot-in-command sets it according to how severe the hazards of running out of fuel would be and how likely the unexpected is. The acceptable means of compliance give the minimum values for an aeroplane, calculated at 1,500 ft above the destination:\n\n| Flight | Minimum final reserve |\n|---|---|\n| VFR by day, same departure and arrival aerodrome, always within sight of it | 10 min at maximum continuous cruise power |\n| Other VFR by day | 30 min at holding speed |\n| VFR by night | 45 min at holding speed |\n\nDeparture is permitted only if the usable fuel covers the flight to the destination and the final reserve. The flight to an alternate is added when an alternate aerodrome is required. Under VFR this text does not require one; even so, you must carry the fuel for the fallback you are counting on.\n\nThe final reserve is not a margin for contingencies. Using part of it is an emergency.\n\n### Wind and fuel flow\n\nAn engine burns fuel per **hour**, not per nautical mile. A headwind lowers the groundspeed (GS), lengthens the trip and so increases the trip fuel, at the same fuel flow.\n\nExample: 120 NM at a true airspeed (TAS) of 100 kt, with 25 L/h.\n\n- No wind: 1 h 12, which is 30 L.\n- With 20 kt of headwind: GS 80 kt, 1 h 30, which is 37.5 L.\n\nA wind equal to 20% of the true airspeed costs 25% more fuel here. The ratio of the fuel quantities is that of the times: 100 ÷ 80.\n\nThe flow given in the tables assumes a power setting, an altitude and a mixture adjusted as the manual says. A mixture left rich or a higher power setting makes it rise.\n\n**Key points**\n\n- Usable fuel counts; unusable fuel is of no use in flight.\n- VFR final reserve: 30 min by day, 45 min by night, 10 min for daytime circuits.\n- Contingency fuel is there to be used; the final reserve is there to be kept.\n- Headwind: time rises faster than the wind percentage.",
       "difficulty": "beginner",
       "tags": [
         "flight_planning",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Construire le bilan carburant"
+      "syllabus_items": [
+        "FPP.13"
+      ],
+      "learning_objective": "Établir le bilan carburant",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan"
     },
     {
       "concept_id": "PPL_FP_001_C02",
-      "title": "Réserve et suivi",
-      "title_en": "Reserve and monitoring",
-      "content": "Les exigences de carburant se vérifient dans Part-NCO et les moyens de conformité applicables au vol. La réserve finale n'est pas un supplément à consommer volontairement pour tenir l'horaire. Fixer des points de contrôle en vol pour comparer consommation attendue et indications disponibles. Une divergence doit être expliquée et intégrée à la décision.",
-      "content_en": "Check fuel requirements in Part-NCO and the means of compliance applicable to the flight. Final reserve is not extra fuel to deliberately use to keep to a schedule. Set in-flight checkpoints to compare expected consumption with available indications. Explain and incorporate discrepancies into decisions.",
+      "title": "Protéger le carburant en vol",
+      "title_en": "Protecting fuel in flight",
+      "content": "Le bilan est une prévision. En vol, le commandant de bord vérifie que le carburant utilisable restant lui permet encore de rejoindre un aérodrome où se poser en sécurité, réserve finale intacte.\n\n### Mesurer le débit réel\n\nAu décollage, noter l’heure et le carburant utilisable. Plus tard, **débit réel** = carburant consommé ÷ temps de vol.\n\nExemple : 100 L au départ, 62 L après 1 h 20. L’avion a consommé 38 L en 1,33 h : 28,5 L/h, alors que 25 L/h étaient prévus. Toute la suite du vol se recalcule avec 28,5 L/h.\n\nTemps de vol encore possible = (restant − réserve finale) ÷ débit réel. Ici, avec 14 L de réserve finale : (62 − 14) ÷ 28,5 = 1,68 h, soit 1 h 41.\n\nErreur fréquente : écrire 1,20 h au lieu de 1,33 h pour 1 h 20.\n\n### Jauge et calcul\n\nLes jauges d’un avion léger sont imprécises ; avant le vol, on vérifie donc les niveaux dans les réservoirs. En vol, une indication basse ne s’ignore pourtant pas. Entre la jauge et le calcul, on retient la valeur la **plus faible** et on cherche la cause : fuite, bouchon mal fermé, débit plus fort que prévu.\n\n### Changer de réservoir\n\nSans position « both » (les deux), le moteur est alimenté par un réservoir à la fois. L’heure du changement se prévoit au sol et se note en vol.\n\nExemple : décollage à 9 h 00 sur le réservoir gauche, 36 L utilisables, 24 L/h. Il serait vide après 1 h 30, à 10 h 30. Pour y laisser 12 L, on change après 24 L, soit à 10 h 00.\n\nIl ne faut pas attendre que le moteur s’arrête : de l’air entre alors dans le circuit et le redémarrage prend du temps. On change en altitude, à portée d’un terrain, ni juste avant le décollage ni en finale. Puis on surveille la pression de carburant.\n\n### Deux messages à ne pas confondre\n\n- « **MINIMUM FUEL** » : l’avion est engagé vers un aérodrome précis, et un retard ou un changement de clairance peut le faire atterrir avec moins que la réserve finale prévue. Ce n’est ni une urgence ni une demande de priorité. Le contrôleur indique les retards attendus.\n- « **MAYDAY MAYDAY MAYDAY FUEL** » : le calcul montre que l’avion se posera, sur l’aérodrome sûr le plus proche, avec moins que la réserve finale prévue. C’est une urgence.\n\nExemple avec une réserve finale de 15 L :\n\n- 17 L prévus à l’atterrissage, mais une attente en coûterait 5 : MINIMUM FUEL ;\n- 11 L prévus à l’atterrissage : MAYDAY MAYDAY MAYDAY FUEL.\n\n**À retenir**\n\n- Débit réel = consommé ÷ temps, en heures décimales.\n- Jauge et calcul en désaccord : garder la valeur la plus basse.\n- Changer de réservoir à une heure prévue, avant qu’il soit vide.\n- Réserve finale menacée : MINIMUM FUEL. Réserve finale perdue : MAYDAY FUEL.",
+      "content_en": "The plan is a forecast. In flight, the pilot-in-command checks that the remaining usable fuel is still enough to reach an aerodrome where a safe landing can be made, with the final reserve intact.\n\n### Measuring the actual fuel flow\n\nAt take-off, note the time and the usable fuel. Later, **actual fuel flow** = fuel used ÷ flight time.\n\nExample: 100 L at departure, 62 L after 1 h 20. The aeroplane has used 38 L in 1.33 h: 28.5 L/h, whereas 25 L/h was planned. The rest of the flight is recalculated with 28.5 L/h.\n\nFlight time still possible = (remaining − final reserve) ÷ actual flow. Here, with 14 L of final reserve: (62 − 14) ÷ 28.5 = 1.68 h, or 1 h 41.\n\nFrequent error: writing 1.20 h instead of 1.33 h for 1 h 20.\n\n### Gauge and calculation\n\nThe fuel gauges of a light aeroplane are imprecise, so the levels in the tanks are checked before the flight. In flight, however, a low reading is never ignored. Between the gauge and the calculation, keep the **lower** value and look for the cause: a leak, a badly closed cap, a higher flow than planned.\n\n### Changing tanks\n\nWithout a “both” position, the engine is fed by one tank at a time. The time of the change is planned on the ground and noted in flight.\n\nExample: take-off at 9:00 on the left tank, 36 L usable, 24 L/h. It would be empty after 1 h 30, at 10:30. To leave 12 L in it, change after 24 L, that is at 10:00.\n\nDo not wait for the engine to stop: air then enters the fuel lines and a restart takes time. Change at altitude, within reach of an aerodrome, neither just before take-off nor on final. Then watch the fuel pressure.\n\n### Two messages not to be confused\n\n- “**MINIMUM FUEL**”: the aeroplane is committed to one specific aerodrome, and a delay or a change of clearance may make it land with less than the planned final reserve. It is neither an emergency nor a request for priority. The controller states the expected delays.\n- “**MAYDAY MAYDAY MAYDAY FUEL**”: the calculation shows that the aeroplane will land, at the nearest safe aerodrome, with less than the planned final reserve. This is an emergency.\n\nExample with a final reserve of 15 L:\n\n- 17 L expected at landing, but holding would cost 5: MINIMUM FUEL;\n- 11 L expected at landing: MAYDAY MAYDAY MAYDAY FUEL.\n\n**Key points**\n\n- Actual flow = fuel used ÷ time, in decimal hours.\n- Gauge and calculation disagree: keep the lower value.\n- Change tanks at a planned time, before the tank is empty.\n- Final reserve threatened: MINIMUM FUEL. Final reserve lost: MAYDAY FUEL.",
       "difficulty": "beginner",
       "tags": [
         "flight_planning",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Réserve et suivi"
+      "syllabus_items": [
+        "FPP.13"
+      ],
+      "learning_objective": "Protéger le carburant en vol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "title": "Exemple pédagogique",
-      "title_en": "A training example",
-      "content": "Avec 72 L utilisables et un débit constant fictif de 24 L/h, l'autonomie théorique est de 3 heures. Cela ne signifie pas qu'un trajet de 3 heures soit acceptable : départ, montée, aléas, déroutement et réserve doivent être comptés. Si le vent rallonge la route, recalculer l'heure et le carburant prévus à l'atterrissage suffisamment tôt pour changer de destination.",
-      "content_en": "With 72 L usable and a fictional constant flow of 24 L/h, theoretical endurance is 3 hours. This does not mean a 3-hour journey is acceptable: departure, climb, contingencies, diversion and reserve must be accounted for. If wind increases journey time, recalculate landing time and expected fuel early enough to change destination.",
+      "title": "Convertir, calculer, décider",
+      "title_en": "Converting, calculating, deciding",
+      "content": "Le débit s’exprime souvent en litres par heure, la jauge d’un avion américain en gallons, le devis de masse en kilogrammes : il faut passer de l’un à l’autre sans erreur.\n\n### Litres, gallons, kilogrammes\n\n| De | Vers | Opération |\n|---|---|---|\n| US gal | L | × 3,785 |\n| L | US gal | ÷ 3,785 |\n| L | kg | × densité |\n| kg | L | ÷ densité |\n\nLa **densité** vaut environ 0,72 kg/L pour l’AVGAS 100LL et 0,80 kg/L pour le Jet A-1. Un litre pèse donc moins d’un kilogramme : le nombre de kilogrammes est plus petit que le nombre de litres. Le gallon impérial britannique, de 4,546 L, n’est pas le gallon US.\n\nExemple : 40 US gal font 151,4 L, soit 109 kg d’AVGAS.\n\n### Autonomie et heures décimales\n\nL’**autonomie** est le carburant utilisable divisé par le débit. La calculatrice donne des heures décimales : la partie après la virgule se multiplie par 60.\n\nExemple : 80 L ÷ 25 L/h = 3,2 h. 0,2 × 60 = 12 : l’autonomie est de 3 h 12, et non de 3 h 20.\n\n### Un bilan complet\n\nVol VFR de jour de 117 NM, Vs prévue 78 kt, 24 L/h en croisière et en attente, terrain de repli à 26 NM de la destination.\n\n| Poste | Calcul | Litres |\n|---|---|---|\n| Roulage | forfait | 3,0 |\n| Étape | 1 h 30 à 24 L/h | 36,0 |\n| Imprévus | 10 % de l’étape | 3,6 |\n| Dégagement | 20 min à 24 L/h | 8,0 |\n| Réserve finale | 30 min à 24 L/h | 12,0 |\n| Total minimal | somme | 62,6 |\n\nAvec 86 L utilisables à bord, il reste 23,4 L de carburant supplémentaire.\n\nQuestion inverse : quelle étape ce plein permet-il ? On retire le reste : 86 − 3 − 8 − 12 = 63 L. Puis 63 ÷ 24 = 2,625 h, soit environ 2 h 37, sans marge pour imprévus. L’autonomie totale de 3 h 35 n’est donc pas une durée d’étape.\n\n### Décider\n\nLe bilan peut dépasser la contenance des réservoirs ou la masse maximale au décollage.\n\nExemple : un avion pèse 846 kg sans carburant, pour un maximum de 900 kg. Il peut emporter 54 kg, soit 54 ÷ 0,72 = 75 L, et non 54 L.\n\nQuand le compte n’y est pas, une ligne ne se réduit pas : la réserve finale. Les vraies solutions sont une escale d’avitaillement, une charge plus légère, une étape plus courte ou un départ par vent plus favorable.\n\n**À retenir**\n\n- L × 0,72 = kg d’AVGAS ; kg ÷ 0,72 = L ; US gal × 3,785 = L.\n- 2,4 h font 2 h 24, pas 2 h 40.\n- Étape maximale = utilisable moins roulage, dégagement et réserve finale, divisé par le débit.\n- Carburant insuffisant : escale ou charge réduite, réserve finale intacte.",
+      "content_en": "Fuel flow is often given in litres per hour, the gauge of an American aeroplane in gallons, the mass sheet in kilograms: you must move from one to the other without error.\n\n### Litres, gallons, kilograms\n\n| From | To | Operation |\n|---|---|---|\n| US gal | L | × 3.785 |\n| L | US gal | ÷ 3.785 |\n| L | kg | × density |\n| kg | L | ÷ density |\n\n**Density** is about 0.72 kg/L for AVGAS 100LL and 0.80 kg/L for Jet A-1. A litre therefore weighs less than a kilogram: the number of kilograms is smaller than the number of litres. The British imperial gallon, 4.546 L, is not the US gallon.\n\nExample: 40 US gal make 151.4 L, which is 109 kg of AVGAS.\n\n### Endurance and decimal hours\n\n**Endurance** is the usable fuel divided by the fuel flow. The calculator gives decimal hours: multiply the part after the decimal point by 60.\n\nExample: 80 L ÷ 25 L/h = 3.2 h. 0.2 × 60 = 12: the endurance is 3 h 12, not 3 h 20.\n\n### A complete fuel plan\n\nVFR flight by day over 117 NM, planned GS 78 kt, 24 L/h in cruise and holding, fallback aerodrome 26 NM from the destination.\n\n| Item | Calculation | Litres |\n|---|---|---|\n| Taxi | allowance | 3.0 |\n| Trip | 1 h 30 at 24 L/h | 36.0 |\n| Contingency | 10% of the trip | 3.6 |\n| Alternate | 20 min at 24 L/h | 8.0 |\n| Final reserve | 30 min at 24 L/h | 12.0 |\n| Minimum total | sum | 62.6 |\n\nWith 86 L usable on board, 23.4 L of extra fuel is left.\n\nReverse question: what trip does this fuel allow? Remove the rest: 86 − 3 − 8 − 12 = 63 L. Then 63 ÷ 24 = 2.625 h, about 2 h 37, with no contingency margin. The total endurance of 3 h 35 is therefore not a trip time.\n\n### Deciding\n\nThe plan may exceed the capacity of the tanks or the maximum take-off mass.\n\nExample: an aeroplane weighs 846 kg without fuel, for a maximum of 900 kg. It can carry 54 kg, which is 54 ÷ 0.72 = 75 L, not 54 L.\n\nWhen the figures do not add up, one line cannot be reduced: the final reserve. The real solutions are a refuelling stop, a lighter load, a shorter trip or a departure with a more favourable wind.\n\n**Key points**\n\n- L × 0.72 = kg of AVGAS; kg ÷ 0.72 = L; US gal × 3.785 = L.\n- 2.4 h is 2 h 24, not 2 h 40.\n- Longest trip = usable fuel minus taxi, alternate and final reserve, divided by the flow.\n- Not enough fuel: a stop or a lighter load, with the final reserve intact.",
       "difficulty": "beginner",
       "tags": [
         "flight_planning",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Exemple pédagogique"
+      "syllabus_items": [
+        "FPP.13"
+      ],
+      "learning_objective": "Convertir, calculer, décider",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_FP_001_C01",
-      "concept_title": "Construire le bilan carburant",
+      "concept_title": "Établir le bilan carburant",
       "level": 1,
-      "question": "72 L utilisables à 24 L/h donnent quelle autonomie théorique ?\n\n![72 L utilisables et débit fictif constant de 24 L/h. Autonomie théorique à déterminer.](/illustrations/quiz-ppl-fp-001-1.svg)",
-      "question_en": "What theoretical endurance do 72 L usable at 24 L/h provide?\n\n![Exercise data: Fuel planning, endurance and reserves](/illustrations/en/quiz-ppl-fp-001-1.svg)",
+      "question": "Trois vols VFR en avion sont prévus : des tours de piste de jour, toujours en vue de l’aérodrome ; un voyage de jour ; un voyage de nuit. Selon les moyens acceptables de conformité de la Part-NCO, leurs réserves finales minimales sont, dans cet ordre :",
+      "question_en": "Three VFR flights in an aeroplane are planned: daytime circuits, always within sight of the aerodrome; a cross-country flight by day; a cross-country flight by night. Under the acceptable means of compliance of Part-NCO, their minimum final reserves are, in this order:",
       "options": [
-        "2 heures",
-        "4 heures",
-        "1 heure",
-        "3 heures"
+        "30 min, 30 min et 45 min",
+        "10 min, 20 min et 30 min",
+        "10 min, 30 min et 45 min",
+        "30 min, 45 min et 60 min"
       ],
-      "correct_answer": "3 heures",
-      "explanation": "72 divisé par 24 donne 3 ; les autres besoins restent à prendre en compte.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "72 divided by 24 is 3; other needs must still be considered.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "options_en": [
+        "30 min, 30 min and 45 min",
+        "10 min, 20 min and 30 min",
+        "10 min, 30 min and 45 min",
+        "30 min, 45 min and 60 min"
+      ],
+      "correct_answer": "10 min, 30 min et 45 min",
+      "explanation": "Pour un avion, le vol local de jour gardé en vue de l’aérodrome admet 10 min ; tout autre VFR de jour demande 30 min et le VFR de nuit 45 min. Appliquer 30 min aux tours de piste oublie ce cas particulier. La série 10, 20, 30 reprend les valeurs des hélicoptères, et celle qui finit par 60 décale chaque valeur d’un cran.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "For an aeroplane, a local flight by day kept within sight of the aerodrome may use 10 min; any other VFR flight by day needs 30 min and VFR by night 45 min. Applying 30 min to circuits forgets this special case. The series 10, 20, 30 uses the helicopter values, and the one ending in 60 shifts every value by one step.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
         "flight_planning",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "2 hours",
-        "4 hours",
-        "1 hour",
-        "3 hours"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      ],
+      "regulatory_reference": "AMC1 NCO.OP.125(b)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C02",
-      "concept_title": "Réserve et suivi",
+      "concept_title": "Protéger le carburant en vol",
+      "level": 3,
+      "question": "Un avion décolle avec 92 L utilisables, dont 15 L de réserve finale. Le débit prévu est de 24 L/h. Après 1 h 45 de vol, il reste 43 L. Au débit réel constaté, combien de temps peut-il encore voler sans entamer la réserve finale ?",
+      "question_en": "An aeroplane takes off with 92 L of usable fuel, including 15 L of final reserve. The planned fuel flow is 24 L/h. After 1 h 45 of flight, 43 L are left. At the actual flow observed, how much longer can it fly without using the final reserve?",
+      "options": [
+        "1 h 10",
+        "1 h 00",
+        "1 h 32",
+        "1 h 48"
+      ],
+      "options_en": [
+        "1 h 10",
+        "1 h 00",
+        "1 h 32",
+        "1 h 48"
+      ],
+      "correct_answer": "1 h 00",
+      "explanation": "Consommé : 92 − 43 = 49 L en 1,75 h, soit un débit réel de 28 L/h. Disponible avant la réserve : 43 − 15 = 28 L, donc 1 h 00. Garder le débit prévu de 24 L/h donne 1 h 10. Oublier la réserve finale conduit à 1 h 32, et cumuler les deux erreurs à 1 h 48.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Used: 92 − 43 = 49 L in 1.75 h, an actual flow of 28 L/h. Available before the reserve: 43 − 15 = 28 L, hence 1 h 00. Keeping the planned flow of 24 L/h gives 1 h 10. Forgetting the final reserve leads to 1 h 32, and combining both errors to 1 h 48.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "(43-15)/((92-43)/1.75)",
+        "value": 1,
+        "tol": 0.01
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_001_C03",
+      "concept_title": "Convertir, calculer, décider",
       "level": 1,
-      "question": "Autonomie et distance franchissable sont-elles identiques ?",
-      "question_en": "Are endurance and range identical?",
+      "question": "Le pilote connaît le volume d’un plein d’AVGAS 100LL, dont la densité est de 0,72 kg/L. Quelle opération en donne la masse en kilogrammes ?",
+      "question_en": "The pilot knows the volume of a load of AVGAS 100LL, whose density is 0.72 kg/L. Which operation gives its mass in kilograms?",
       "options": [
-        "Oui sans vent annoncé",
-        "Oui avec les pleins",
-        "Non",
-        "Oui"
+        "multiplier les US gal par 0,72",
+        "diviser les litres par 0,72",
+        "diviser les US gal par 0,72",
+        "multiplier les litres par 0,72"
       ],
-      "correct_answer": "Non",
-      "explanation": "L'une est une durée, l'autre une distance dépendant notamment de la vitesse sol.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "One is a duration; the other is a distance depending particularly on groundspeed.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "options_en": [
+        "multiply the US gal by 0.72",
+        "divide the litres by 0.72",
+        "divide the US gal by 0.72",
+        "multiply the litres by 0.72"
+      ],
+      "correct_answer": "multiplier les litres par 0,72",
+      "explanation": "La densité est la masse d’un litre : 0,72 kg. On multiplie donc les litres par 0,72, et le nombre de kilogrammes est plus petit que le nombre de litres. Diviser sert au calcul inverse, des kilogrammes vers les litres. Un volume en gallons US se convertit d’abord en litres : 25 US gal font 94,6 L, soit 68 kg.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Density is the mass of one litre: 0.72 kg. The litres are therefore multiplied by 0.72, and the number of kilograms is smaller than the number of litres. Dividing is for the reverse calculation, from kilograms to litres. A volume in US gallons is first converted to litres: 25 US gal are 94.6 L, or 68 kg.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
         "flight_planning",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Yes, if no wind is reported",
-        "Yes, with full tanks",
-        "No",
-        "Yes"
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
+      "concept_title": "Convertir, calculer, décider",
+      "level": 2,
+      "question": "À l’escale, il reste 30 L utilisables à bord. Le pilote veut repartir avec 106 L utilisables. La pompe compte en gallons US de 3,785 L. Il doit demander environ :",
+      "question_en": "At a stopover, 30 L of usable fuel are left on board. The pilot wants to depart with 106 L usable. The pump counts in US gallons of 3.785 L. The pilot must ask for about:",
+      "options": [
+        "20 US gal",
+        "28 US gal",
+        "17 US gal",
+        "36 US gal"
+      ],
+      "options_en": [
+        "20 US gal",
+        "28 US gal",
+        "17 US gal",
+        "36 US gal"
+      ],
+      "correct_answer": "20 US gal",
+      "explanation": "Il manque 106 − 30 = 76 L, soit 76 ÷ 3,785 = 20 US gal. Convertir les 106 L entiers donne 28 : le reste à bord est oublié. Ajouter les 30 L au lieu de les retrancher conduit à 36. Le résultat de 17 vient du gallon impérial de 4,546 L, plus grand que le gallon US.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The shortfall is 106 − 30 = 76 L, which is 76 ÷ 3.785 = 20 US gal. Converting the whole 106 L gives 28: the fuel left on board is forgotten. Adding the 30 L instead of subtracting it leads to 36. The result of 17 comes from the imperial gallon of 4.546 L, larger than the US gallon.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(106-30)/3.785",
+        "value": 20,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_001_C01",
+      "concept_title": "Établir le bilan carburant",
       "level": 1,
-      "question": "La réserve finale sert-elle à prolonger volontairement le trajet normal ?",
-      "question_en": "Is final reserve intended to deliberately extend the normal journey?",
+      "question": "En route, un pilote contourne des averses et vole 8 min de plus que prévu. Dans son bilan carburant, quel poste est destiné à couvrir ce détour ?",
+      "question_en": "En route, a pilot flies around showers and is airborne 8 min longer than planned. In the fuel plan, which item is intended to cover this detour?",
       "options": [
-        "Oui si le terrain est proche",
-        "Non",
-        "Oui",
-        "Oui pour respecter l'horaire"
+        "L’étape",
+        "La réserve finale",
+        "Le dégagement",
+        "Les imprévus"
       ],
-      "correct_answer": "Non",
-      "explanation": "Elle constitue une protection à préserver conformément aux critères applicables.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "It is a protection to preserve under the applicable criteria.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "options_en": [
+        "Trip fuel",
+        "Final reserve fuel",
+        "Alternate fuel",
+        "Contingency fuel"
+      ],
+      "correct_answer": "Les imprévus",
+      "explanation": "La marge pour imprévus sert aux écarts rencontrés en route : détour, vent plus fort, attente. Compter sur la réserve finale est l’erreur la plus dangereuse, car elle doit rester intacte jusqu’à l’atterrissage. Le poste étape correspond à la route prévue, et le dégagement au trajet entre la destination et le terrain de repli.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The contingency margin is for deviations met en route: a detour, a stronger wind, holding. Counting on the final reserve is the most dangerous error, because it must stay intact until landing. Trip fuel matches the planned route, and alternate fuel the leg from the destination to the fallback aerodrome.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
         "flight_planning",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Yes, if the aerodrome is nearby",
-        "No",
-        "Yes",
-        "Yes, to keep the schedule"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      ],
+      "regulatory_reference": "AMC3 NCO.OP.125(b)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
+      "concept_id": "PPL_FP_001_C01",
+      "concept_title": "Établir le bilan carburant",
       "level": 2,
-      "question": "Dans un exercice à débit constant de 24 L/h, combien consomment 45 minutes de vol ?\n\n![Durée de 45 minutes à un débit fictif constant de 24 L/h. Consommation à déterminer.](/illustrations/quiz-ppl-fp-001-4.svg)",
-      "question_en": "In an exercise with a constant flow of 24 L/h, how much fuel does 45 minutes consume?\n\n![Exercise data: Fuel planning, endurance and reserves](/illustrations/en/quiz-ppl-fp-001-4.svg)",
+      "question": "Avant le départ, le pilote mesure un contenu total de 32 L dans chacun des deux réservoirs. Le manuel de vol indique 4 L inutilisables par réservoir. À 28 L/h et avant de déduire une réserve, l’autonomie est de :",
+      "question_en": "Before departure, the pilot measures a total content of 32 L in each of the two tanks. The flight manual gives 4 L of unusable fuel per tank. At 28 L/h and before deducting any reserve, the endurance is:",
       "options": [
-        "18 L",
-        "24 L",
-        "32 L",
-        "1,8 L"
+        "2 h 00",
+        "1 h 30",
+        "2 h 17",
+        "2 h 09"
       ],
-      "correct_answer": "18 L",
-      "explanation": "45 minutes représentent 0,75 heure. Le calcul est 24 × 0,75 = 18 L. Cette consommation d'exercice n'inclut pas à elle seule l'ensemble des postes du bilan carburant.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "45 minutes is 0.75 hour. The calculation is 24 × 0.75 = 18 L. This exercise consumption does not by itself include every fuel-planning item.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "options_en": [
+        "2 h 00",
+        "1 h 30",
+        "2 h 17",
+        "2 h 09"
+      ],
+      "correct_answer": "2 h 00",
+      "explanation": "Carburant utilisable : 2 × (32 − 4) = 56 L ; 56 ÷ 28 = 2 h 00. Diviser le total de 64 L donne 2 h 17 : ces litres existent mais n’alimentent pas le moteur. N’enlever les 4 L qu’une fois conduit à 2 h 09. Trouver 1 h 30, c’est déduire une réserve de 30 min que l’énoncé exclut.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Usable fuel: 2 × (32 − 4) = 56 L; 56 ÷ 28 = 2 h 00. Dividing the total of 64 L gives 2 h 17: those litres exist but do not feed the engine. Removing the 4 L only once leads to 2 h 09. Finding 1 h 30 means deducting a 30 min reserve that the question excludes.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
         "flight_planning",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "18 L",
-        "24 L",
-        "32 L",
-        "1.8 L"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.13",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "check": {
+        "expr": "2*(32-4)/28",
+        "value": 2,
+        "tol": 0.02
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C01",
-      "concept_title": "Construire le bilan carburant",
+      "concept_title": "Établir le bilan carburant",
       "level": 2,
-      "question": "À débit horaire inchangé, un vent de face augmente le temps de trajet. Quel effet attendre sur le carburant de trajet ?",
-      "question_en": "At unchanged hourly flow, a headwind increases journey time. What happens to trip fuel?",
+      "question": "Sur une étape donnée, le vent de face vaut le quart de la vitesse propre. À débit horaire constant, et par rapport au même trajet sans vent, le carburant d’étape :",
+      "question_en": "On a given leg, the headwind is one quarter of the true airspeed. At a constant hourly fuel flow, and compared with the same leg in still air, the trip fuel:",
       "options": [
-        "Une consommation de trajet inchangée par définition",
-        "Une consommation nécessairement plus faible",
-        "Une augmentation du carburant utilisable à bord",
-        "Une consommation de trajet plus élevée"
+        "augmente d’un quart",
+        "diminue d’un cinquième",
+        "augmente d’un tiers",
+        "reste le même"
       ],
-      "correct_answer": "Une consommation de trajet plus élevée",
-      "explanation": "Le carburant consommé dépend du débit et de la durée. Si la vitesse sol diminue sur la même distance, le temps puis le carburant de trajet augmentent.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "Fuel consumed depends on flow and duration. If groundspeed decreases over the same distance, time and then trip fuel increase.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "options_en": [
+        "increases by one quarter",
+        "decreases by one fifth",
+        "increases by one third",
+        "stays the same"
+      ],
+      "correct_answer": "augmente d’un tiers",
+      "explanation": "La vitesse sol tombe aux trois quarts de la vitesse propre. Le temps est donc multiplié par quatre tiers, et le carburant avec lui : un tiers de plus. Reporter tel quel le rapport du vent donne un quart, trop peu. Une baisse d’un cinquième correspond au même vent dans le dos. Le débit horaire ne change pas, mais il s’applique plus longtemps.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Groundspeed drops to three quarters of the true airspeed. Time is therefore multiplied by four thirds, and fuel with it: one third more. Carrying over the wind ratio as it stands gives one quarter, which is too little. A decrease of one fifth matches the same wind from behind. The hourly flow does not change, but it applies for longer.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
         "flight_planning",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Trip consumption is unchanged by definition",
-        "Consumption must decrease",
-        "Usable fuel on board increases",
-        "Trip consumption increases"
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C01",
-      "concept_title": "Construire le bilan carburant",
-      "level": 2,
-      "question": "Vrai ou faux ? Le débit retenu doit correspondre au régime et aux conditions envisagés.",
-      "question_en": "True or false? The selected fuel flow must match the planned power setting and conditions.",
+      "concept_title": "Établir le bilan carburant",
+      "level": 1,
+      "question": "En VFR de jour, sans aérodrome de dégagement exigé, la Part-NCO n’autorise le départ que si le carburant utilisable permet :",
+      "question_en": "Under VFR by day, with no alternate aerodrome required, Part-NCO allows departure only if the usable fuel is enough to:",
       "options": [
-        "Vrai",
-        "Faux"
+        "d’atteindre la destination en gardant intacte la réserve finale",
+        "d’atteindre la destination, la réserve finale couvrant les imprévus",
+        "d’atteindre la destination, puis de revenir à l’aérodrome de départ",
+        "d’atteindre la destination avec une marge de 10 % de l’étape"
       ],
       "options_en": [
-        "True",
-        "False"
+        "reach the destination and keep the final reserve intact",
+        "reach the destination, the final reserve covering contingencies",
+        "reach the destination, then return to the departure aerodrome",
+        "reach the destination with a margin of 10% of the trip fuel"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe bilan tient compte du carburant utilisable, des phases prévues, du vent, des aléas et des réserves applicables. La consommation horaire doit correspondre au régime et aux conditions retenus. L'autonomie exprime une durée ; la distance franchissable exprime une distance et dépend aussi de la vitesse sol. Le rayon d'action avec retour suppose de pouvoir effectuer l'aller et le retour : ne pas le confondre avec une distance aller simple. Avec du vent, les durées aller et retour peuvent différer. Un vent contraire augmente le temps nécessaire pour une même distance.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuel plan considers usable fuel, planned phases, wind, contingencies and applicable reserves. Hourly consumption must match the selected power setting and conditions. Endurance is a duration; range is a distance and also depends on groundspeed. A radius of action with return requires enough fuel for both outbound and inbound legs; it is not a one-way range. Wind can make outbound and inbound times different. A headwind increases the time needed for a given distance.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "d’atteindre la destination en gardant intacte la réserve finale",
+      "explanation": "La règle exige le carburant jusqu’à la destination, plus la réserve finale, encore disponible à l’atterrissage. Faire payer les imprévus par la réserve finale revient à prévoir une urgence : ils ont leur propre marge. Le retour au départ n’est pas demandé, et la règle ne fixe pas de pourcentage d’étape.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The rule requires the fuel to the destination plus the final reserve, still available at landing. Letting the final reserve pay for contingencies amounts to planning an emergency: they have their own margin. A return to the departure point is not required, and the rule sets no percentage of the trip fuel.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
-    },
-    {
-      "concept_id": "PPL_FP_001_C01",
-      "concept_title": "Construire le bilan carburant",
-      "level": 2,
-      "question": "Vrai ou faux ? Le carburant non utilisable peut être compté pour prolonger l'autonomie moteur.",
-      "question_en": "True or false? Unusable fuel may be counted to extend engine endurance.",
-      "options": [
-        "Vrai",
-        "Faux"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe bilan tient compte du carburant utilisable, des phases prévues, du vent, des aléas et des réserves applicables. La consommation horaire doit correspondre au régime et aux conditions retenus. L'autonomie exprime une durée ; la distance franchissable exprime une distance et dépend aussi de la vitesse sol. Le rayon d'action avec retour suppose de pouvoir effectuer l'aller et le retour : ne pas le confondre avec une distance aller simple. Avec du vent, les durées aller et retour peuvent différer. Un vent contraire augmente le temps nécessaire pour une même distance.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is false.\n\nThe fuel plan considers usable fuel, planned phases, wind, contingencies and applicable reserves. Hourly consumption must match the selected power setting and conditions. Endurance is a duration; range is a distance and also depends on groundspeed. A radius of action with return requires enough fuel for both outbound and inbound legs; it is not a one-way range. Wind can make outbound and inbound times different. A headwind increases the time needed for a given distance.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "regulatory_reference": "NCO.OP.125(c)",
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
-    },
-    {
-      "concept_id": "PPL_FP_001_C01",
-      "concept_title": "Construire le bilan carburant",
-      "level": 2,
-      "question": "Vrai ou faux ? Le vent intervient dans le temps nécessaire pour une distance donnée.",
-      "question_en": "True or false? Wind affects the time needed for a given distance.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe bilan tient compte du carburant utilisable, des phases prévues, du vent, des aléas et des réserves applicables. La consommation horaire doit correspondre au régime et aux conditions retenus. L'autonomie exprime une durée ; la distance franchissable exprime une distance et dépend aussi de la vitesse sol. Le rayon d'action avec retour suppose de pouvoir effectuer l'aller et le retour : ne pas le confondre avec une distance aller simple. Avec du vent, les durées aller et retour peuvent différer. Un vent contraire augmente le temps nécessaire pour une même distance.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is true.\n\nThe fuel plan considers usable fuel, planned phases, wind, contingencies and applicable reserves. Hourly consumption must match the selected power setting and conditions. Endurance is a duration; range is a distance and also depends on groundspeed. A radius of action with return requires enough fuel for both outbound and inbound legs; it is not a one-way range. Wind can make outbound and inbound times different. A headwind increases the time needed for a given distance.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C02",
-      "concept_title": "Réserve et suivi",
+      "concept_title": "Protéger le carburant en vol",
       "level": 2,
-      "question": "Vrai ou faux ? La réserve finale est une marge destinée à être consommée pour respecter l'horaire.",
-      "question_en": "True or false? Final reserve is intended to be consumed to keep the schedule.",
+      "question": "Un avion sans position « both » décolle à 10 h 10 UTC sur le réservoir gauche, qui contient 40 L utilisables. Le débit est de 24 L/h. Pour garder 10 L dans ce réservoir, il faut passer sur le droit au plus tard à :",
+      "question_en": "An aeroplane with no “both” position takes off at 10:10 UTC on the left tank, which contains 40 L of usable fuel. The fuel flow is 24 L/h. To keep 10 L in this tank, the pilot must switch to the right one no later than:",
       "options": [
-        "Vrai",
-        "Faux"
+        "11 h 25",
+        "11 h 50",
+        "11 h 35",
+        "10 h 35"
       ],
       "options_en": [
-        "True",
-        "False"
+        "11:25",
+        "11:50",
+        "11:35",
+        "10:35"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes exigences de carburant se vérifient dans Part-NCO et les moyens de conformité applicables au vol. La réserve finale n'est pas un supplément à consommer volontairement pour tenir l'horaire. Fixer des points de contrôle en vol pour comparer consommation attendue et indications disponibles. Une divergence doit être expliquée et intégrée à la décision.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is false.\n\nCheck fuel requirements in Part-NCO and the means of compliance applicable to the flight. Final reserve is not extra fuel to deliberately use to keep to a schedule. Set in-flight checkpoints to compare expected consumption with available indications. Explain and incorporate discrepancies into decisions.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "11 h 25",
+      "explanation": "Le réservoir gauche peut fournir 40 − 10 = 30 L : 30 ÷ 24 = 1,25 h, soit 1 h 15, donc 11 h 25. Attendre 11 h 50 le viderait complètement. Lire 1,25 h comme 1 h 25 donne 11 h 35. Calculer le temps que durent les 10 L à garder, soit 25 min, conduit à 10 h 35.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The left tank can supply 40 − 10 = 30 L: 30 ÷ 24 = 1.25 h, that is 1 h 15, hence 11:25. Waiting until 11:50 would empty it completely. Reading 1.25 h as 1 h 25 gives 11:35. Working out how long the 10 L to be kept would last, 25 min, leads to 10:35.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "check": {
+        "expr": "10+(40-10)/24*60-60",
+        "value": 25,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C02",
-      "concept_title": "Réserve et suivi",
+      "concept_title": "Protéger le carburant en vol",
       "level": 2,
-      "question": "Vrai ou faux ? Des points de contrôle servent à confronter consommation prévue et indications disponibles.",
-      "question_en": "True or false? Checkpoints compare planned consumption with available indications.",
+      "question": "Deux vols contrôlés ont prévu une réserve finale de 12 L. L’avion X, engagé vers un aérodrome, s’y posera avec 14 L sans retard ; 10 min d’attente lui en coûteraient 4. L’avion Y se posera avec 9 L sur l’aérodrome sûr le plus proche. Que doivent-ils annoncer ?",
+      "question_en": "Two controlled flights have planned a final reserve of 12 L. Aeroplane X, committed to an aerodrome, will land there with 14 L if not delayed; 10 min of holding would cost it 4. Aeroplane Y will land with 9 L at the nearest safe aerodrome. What must they declare?",
       "options": [
-        "Vrai",
-        "Faux"
+        "X : MAYDAY FUEL ; Y : MINIMUM FUEL",
+        "X : MINIMUM FUEL ; Y : MAYDAY FUEL",
+        "X : PAN PAN ; Y : MAYDAY FUEL",
+        "X : MINIMUM FUEL ; Y : MINIMUM FUEL"
       ],
       "options_en": [
-        "True",
-        "False"
+        "X: MAYDAY FUEL; Y: MINIMUM FUEL",
+        "X: MINIMUM FUEL; Y: MAYDAY FUEL",
+        "X: PAN PAN; Y: MAYDAY FUEL",
+        "X: MINIMUM FUEL; Y: MINIMUM FUEL"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLes exigences de carburant se vérifient dans Part-NCO et les moyens de conformité applicables au vol. La réserve finale n'est pas un supplément à consommer volontairement pour tenir l'horaire. Fixer des points de contrôle en vol pour comparer consommation attendue et indications disponibles. Une divergence doit être expliquée et intégrée à la décision.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is true.\n\nCheck fuel requirements in Part-NCO and the means of compliance applicable to the flight. Final reserve is not extra fuel to deliberately use to keep to a schedule. Set in-flight checkpoints to compare expected consumption with available indications. Explain and incorporate discrepancies into decisions.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "X : MINIMUM FUEL ; Y : MAYDAY FUEL",
+      "explanation": "X garde sa réserve finale tant que rien ne le retarde ; une attente le ferait descendre à 10 L, sous les 12 L prévus. Il annonce MINIMUM FUEL, qui n’est pas une urgence. Y se posera avec 9 L, déjà sous la réserve : il annonce « MAYDAY MAYDAY MAYDAY FUEL ». Un moteur qui tourne normalement ne change rien au message de Y.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "X keeps its final reserve as long as nothing delays it; holding would bring it down to 10 L, below the planned 12 L. It declares MINIMUM FUEL, which is not an emergency. Y will land with 9 L, already below the reserve: it declares “MAYDAY MAYDAY MAYDAY FUEL”. An engine running normally does not change Y’s message.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      ],
+      "regulatory_reference": "NCO.OP.185(b) et (c)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C02",
-      "concept_title": "Réserve et suivi",
+      "concept_title": "Protéger le carburant en vol",
       "level": 2,
-      "question": "Vrai ou faux ? Une consommation supérieure au plan n'a pas à modifier les décisions.",
-      "question_en": "True or false? Consumption above the plan need not affect decisions.",
+      "question": "Après 1 h 30 de vol, le calcul donne 50 L utilisables restants, alors que les jauges en indiquent 36. Quelle valeur le pilote retient-il pour la suite ?",
+      "question_en": "After 1 h 30 of flight, the calculation gives 50 L of usable fuel remaining, whereas the gauges show 36. Which value does the pilot use for the rest of the flight?",
       "options": [
-        "Vrai",
-        "Faux"
+        "43 L, en prenant la moyenne pour limiter l’erreur des deux",
+        "36 L, en cherchant une fuite ou un débit plus fort que prévu",
+        "50 L, en attendant qu’un second contrôle confirme l’écart",
+        "50 L, en attribuant l’écart à l’imprécision des jauges"
       ],
       "options_en": [
-        "True",
-        "False"
+        "43 L, taking the average to limit the error of both methods",
+        "36 L, while looking for a leak or a higher flow than planned",
+        "50 L, waiting for a second check to confirm the difference",
+        "50 L, blaming the difference on the imprecision of the gauges"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLes exigences de carburant se vérifient dans Part-NCO et les moyens de conformité applicables au vol. La réserve finale n'est pas un supplément à consommer volontairement pour tenir l'horaire. Fixer des points de contrôle en vol pour comparer consommation attendue et indications disponibles. Une divergence doit être expliquée et intégrée à la décision.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is false.\n\nCheck fuel requirements in Part-NCO and the means of compliance applicable to the flight. Final reserve is not extra fuel to deliberately use to keep to a schedule. Set in-flight checkpoints to compare expected consumption with available indications. Explain and incorporate discrepancies into decisions.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "36 L, en cherchant une fuite ou un débit plus fort que prévu",
+      "explanation": "Le calcul ne voit ni une fuite, ni un bouchon mal fermé, ni un débit anormal : une jauge plus basse que lui peut révéler l’un des trois. On retient donc 36 L et on cherche la cause. Les jauges sont imprécises, c’est vrai, mais cela justifie de se méfier d’une indication haute, pas d’ignorer une indication basse. La moyenne n’a pas de sens physique.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The calculation sees neither a leak, nor a badly closed cap, nor an abnormal flow: a gauge reading lower than it may reveal one of the three. So the pilot keeps 36 L and looks for the cause. Gauges are indeed imprecise, but that is a reason to distrust a high reading, not to ignore a low one. The average has no physical meaning.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
-      "level": 2,
-      "question": "Vrai ou faux ? À débit constant de 24 L/h, 48 L donnent deux heures d'autonomie théorique.\n\n![48 L utilisables et débit fictif constant de 24 L/h. Autonomie théorique à déterminer.](/illustrations/quiz-ppl-fp-001-12.svg)",
-      "question_en": "True or false? At a constant 24 L/h, 48 L gives two hours of theoretical endurance.\n\n![Exercise data: Fuel planning, endurance and reserves](/illustrations/en/quiz-ppl-fp-001-12.svg)",
+      "concept_title": "Convertir, calculer, décider",
+      "level": 3,
+      "question": "Le tableau décrit un vol VFR de jour entre deux aérodromes. Avec la réserve finale minimale admise par la Part-NCO, quel carburant utilisable faut-il au parking avant la mise en route ?\n\n| Donnée | Valeur |\n|---|---|\n| Roulage | 4 L |\n| Étape | 126 NM à 84 kt de Vs |\n| Imprévus | 10 % du carburant d’étape |\n| Dégagement retenu | 28 NM à 84 kt de Vs |\n| Débit, croisière et attente | 30 L/h |",
+      "question_en": "The table describes a VFR flight by day between two aerodromes. With the minimum final reserve accepted under Part-NCO, how much usable fuel is needed on the stand before start-up?\n\n| Data | Value |\n|---|---|\n| Taxi | 4 L |\n| Trip | 126 NM at 84 kt GS |\n| Contingency | 10% of the trip fuel |\n| Chosen alternate | 28 NM at 84 kt GS |\n| Fuel flow, cruise and holding | 30 L/h |",
       "options": [
-        "Vrai",
-        "Faux"
+        "74,0 L",
+        "86,0 L",
+        "68,5 L",
+        "78,5 L"
       ],
       "options_en": [
-        "True",
-        "False"
+        "74.0 L",
+        "86.0 L",
+        "68.5 L",
+        "78.5 L"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\n48 / 24 = 2 heures, avant prise en compte des autres besoins.\n\nAvec 72 L utilisables et un débit constant fictif de 24 L/h, l'autonomie théorique est de 3 heures. Cela ne signifie pas qu'un trajet de 3 heures soit acceptable : départ, montée, aléas, déroutement et réserve doivent être comptés. Si le vent rallonge la route, recalculer l'heure et le carburant prévus à l'atterrissage suffisamment tôt pour changer de destination.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is true.\n\n48 / 24 = 2 hours, before allowing for other needs.\n\nWith 72 L usable and a fictional constant flow of 24 L/h, theoretical endurance is 3 hours. This does not mean a 3-hour journey is acceptable: departure, climb, contingencies, diversion and reserve must be accounted for. If wind increases journey time, recalculate landing time and expected fuel early enough to change destination.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "78,5 L",
+      "explanation": "Étape : 126 ÷ 84 = 1,5 h, soit 45 L. Imprévus : 4,5 L. Dégagement : 28 ÷ 84 = 20 min, soit 10 L. Réserve finale de jour : 30 min, soit 15 L. Avec 4 L de roulage, le total est 78,5 L. Oublier le dégagement donne 68,5 L, oublier les imprévus 74,0 L. Le total de 86,0 L applique la réserve de nuit, 45 min.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Trip: 126 ÷ 84 = 1.5 h, which is 45 L. Contingency: 4.5 L. Alternate: 28 ÷ 84 = 20 min, which is 10 L. Final reserve by day: 30 min, which is 15 L. With 4 L for taxi, the total is 78.5 L. Leaving out the alternate gives 68.5 L, leaving out contingency 74.0 L. The total of 86.0 L uses the night reserve, 45 min.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      ],
+      "regulatory_reference": "NCO.OP.125 ; AMC1 NCO.OP.125(b)",
+      "check": {
+        "expr": "4+126/84*30*1.1+28/84*30+0.5*30",
+        "value": 78.5,
+        "tol": 0.05
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
-      "level": 2,
-      "question": "Vrai ou faux ? À débit constant de 20 L/h, 60 L donnent quatre heures d'autonomie théorique.\n\n![60 L utilisables et débit fictif constant de 20 L/h. Autonomie théorique à déterminer.](/illustrations/quiz-ppl-fp-001-13.svg)",
-      "question_en": "True or false? At a constant 20 L/h, 60 L gives four hours of theoretical endurance.\n\n![Exercise data: Fuel planning, endurance and reserves](/illustrations/en/quiz-ppl-fp-001-13.svg)",
+      "concept_title": "Convertir, calculer, décider",
+      "level": 3,
+      "question": "Un avion dispose de 90 L utilisables et consomme 25 L/h. Le pilote compte 5 L de roulage, 30 min de vol vers un dégagement et 30 min de réserve finale. L’étape peut durer au plus :",
+      "question_en": "An aeroplane has 90 L of usable fuel and burns 25 L/h. The pilot allows 5 L for taxi, 30 min of flight to an alternate and 30 min of final reserve. The trip can last at most:",
       "options": [
-        "Vrai",
-        "Faux"
+        "3 h 36",
+        "2 h 24",
+        "2 h 54",
+        "2 h 40"
       ],
       "options_en": [
-        "True",
-        "False"
+        "3 h 36",
+        "2 h 24",
+        "2 h 54",
+        "2 h 40"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\n60 / 20 = 3 heures, et non 4.\n\nAvec 72 L utilisables et un débit constant fictif de 24 L/h, l'autonomie théorique est de 3 heures. Cela ne signifie pas qu'un trajet de 3 heures soit acceptable : départ, montée, aléas, déroutement et réserve doivent être comptés. Si le vent rallonge la route, recalculer l'heure et le carburant prévus à l'atterrissage suffisamment tôt pour changer de destination.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is false.\n\n60 / 20 = 3 hours, not 4.\n\nWith 72 L usable and a fictional constant flow of 24 L/h, theoretical endurance is 3 hours. This does not mean a 3-hour journey is acceptable: departure, climb, contingencies, diversion and reserve must be accounted for. If wind increases journey time, recalculate landing time and expected fuel early enough to change destination.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "2 h 24",
+      "explanation": "Dégagement et réserve finale prennent chacun 12,5 L : 90 − 5 − 12,5 − 12,5 = 60 L pour l’étape. 60 ÷ 25 = 2,4 h, et 0,4 h vaut 24 min. Lire 2,4 h comme 2 h 40 fait partir avec 16 min de trop. Oublier le dégagement ou la réserve donne 2 h 54. La durée de 3 h 36 est l’autonomie totale, sans rien déduire.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Alternate and final reserve take 12.5 L each: 90 − 5 − 12.5 − 12.5 = 60 L for the trip. 60 ÷ 25 = 2.4 h, and 0.4 h is 24 min. Reading 2.4 h as 2 h 40 means leaving with 16 min too many. Leaving out the alternate or the reserve gives 2 h 54. The time of 3 h 36 is the total endurance, with nothing deducted.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "((90-5-12.5-12.5)/25-2)*60",
+        "value": 24,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
+      "concept_title": "Convertir, calculer, décider",
       "level": 2,
-      "question": "Vrai ou faux ? Le calcul d'autonomie théorique ne valide pas à lui seul la durée acceptable du voyage.",
-      "question_en": "True or false? Theoretical endurance alone does not validate an acceptable journey duration.",
+      "question": "Un avion à moteur diesel emporte 88 kg de Jet A-1 utilisable, de densité 0,80 kg/L. Son débit est de 20 L/h. Avant de déduire une réserve, son autonomie est de :",
+      "question_en": "A diesel-engined aeroplane carries 88 kg of usable Jet A-1, with a density of 0.80 kg/L. Its fuel flow is 20 L/h. Before deducting any reserve, its endurance is:",
       "options": [
-        "Vrai",
-        "Faux"
+        "6 h 07",
+        "3 h 31",
+        "5 h 30",
+        "4 h 24"
       ],
       "options_en": [
-        "True",
-        "False"
+        "6 h 07",
+        "3 h 31",
+        "5 h 30",
+        "4 h 24"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nAvec 72 L utilisables et un débit constant fictif de 24 L/h, l'autonomie théorique est de 3 heures. Cela ne signifie pas qu'un trajet de 3 heures soit acceptable : départ, montée, aléas, déroutement et réserve doivent être comptés. Si le vent rallonge la route, recalculer l'heure et le carburant prévus à l'atterrissage suffisamment tôt pour changer de destination.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is true.\n\nWith 72 L usable and a fictional constant flow of 24 L/h, theoretical endurance is 3 hours. This does not mean a 3-hour journey is acceptable: departure, climb, contingencies, diversion and reserve must be accounted for. If wind increases journey time, recalculate landing time and expected fuel early enough to change destination.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "5 h 30",
+      "explanation": "Le débit est en litres : il faut convertir. 88 ÷ 0,80 = 110 L, puis 110 ÷ 20 = 5,5 h, soit 5 h 30. Diviser directement 88 par 20 mélange kilogrammes et litres et donne 4 h 24. Multiplier par la densité au lieu de diviser conduit à 3 h 31. Avec 0,72 kg/L, la densité de l’AVGAS, on trouve 6 h 07.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "The flow is in litres, so a conversion is needed. 88 ÷ 0.80 = 110 L, then 110 ÷ 20 = 5.5 h, that is 5 h 30. Dividing 88 directly by 20 mixes kilograms and litres and gives 4 h 24. Multiplying by the density instead of dividing leads to 3 h 31. With 0.72 kg/L, the density of AVGAS, the result is 6 h 07.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
-        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "(88/0.80/20-5)*60",
+        "value": 30,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_FP_001_C03",
-      "concept_title": "Exemple pédagogique",
-      "level": 2,
-      "question": "Vrai ou faux ? Un vent de face plus fort justifie d'attendre l'arrivée pour recalculer le carburant.",
-      "question_en": "True or false? A stronger headwind justifies waiting until arrival to recalculate fuel.",
+      "concept_title": "Convertir, calculer, décider",
+      "level": 3,
+      "question": "Sans carburant, un avion chargé pèse 828 kg ; sa masse maximale au décollage est de 900 kg. L’AVGAS pèse 0,72 kg/L et le débit est de 30 L/h. L’étape, en VFR de jour vers un autre aérodrome, dure 3 h 10. Quelle décision convient ?",
+      "question_en": "Without fuel, a loaded aeroplane weighs 828 kg; its maximum take-off mass is 900 kg. AVGAS weighs 0.72 kg/L and the fuel flow is 30 L/h. The trip, under VFR by day to another aerodrome, takes 3 h 10. Which decision is appropriate?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Partir avec 110 L : la consommation ramènera vite l’avion sous 900 kg",
+        "Partir avec 100 L : l’autonomie de 3 h 20 dépasse la durée de l’étape",
+        "Faire une escale : avec 100 L au plus, la réserve finale serait entamée",
+        "Faire une escale : la masse maximale ne laisse emporter que 72 L"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Leave with 110 L: fuel burn will soon bring the mass below 900 kg",
+        "Leave with 100 L: the endurance of 3 h 20 exceeds the trip time",
+        "Make a stop: with 100 L at most, the final reserve would not be kept",
+        "Make a stop: the maximum mass allows only 72 L to be carried"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nAvec 72 L utilisables et un débit constant fictif de 24 L/h, l'autonomie théorique est de 3 heures. Cela ne signifie pas qu'un trajet de 3 heures soit acceptable : départ, montée, aléas, déroutement et réserve doivent être comptés. Si le vent rallonge la route, recalculer l'heure et le carburant prévus à l'atterrissage suffisamment tôt pour changer de destination.\n\n![72 litres utilisables divisés par 24 litres par heure donnent 3 heures théoriques ; phases de vol, aléas et réserves restent à prendre en compte.](/illustrations/ppl-fp-001.svg)",
-      "explanation_en": "This statement is false.\n\nWith 72 L usable and a fictional constant flow of 24 L/h, theoretical endurance is 3 hours. This does not mean a 3-hour journey is acceptable: departure, climb, contingencies, diversion and reserve must be accounted for. If wind increases journey time, recalculate landing time and expected fuel early enough to change destination.\n\n![Diagram: Fuel planning, endurance and reserves](/illustrations/en/ppl-fp-001.svg)",
+      "correct_answer": "Faire une escale : avec 100 L au plus, la réserve finale serait entamée",
+      "explanation": "Marge de masse : 900 − 828 = 72 kg, soit 72 ÷ 0,72 = 100 L. Il en faudrait 95 pour l’étape et 15 pour les 30 min de réserve finale, donc 110 L : l’escale s’impose. Partir avec 100 L ne laisserait que 10 min à l’arrivée. Décoller avec 110 L dépasse la masse maximale au moment où elle compte. Confondre 72 kg et 72 L fausse le raisonnement.\n\n![Une jauge verticale de 90 L est découpée en tranches. De bas en haut : inutilisable 4 L, réserve finale 12 L, dégagement 8 L, imprévus 3,6 L, étape 36 L, roulage 3 L, supplémentaire 23,4 L.](/illustrations/ppl-fp-001.svg)",
+      "explanation_en": "Mass margin: 900 − 828 = 72 kg, which is 72 ÷ 0.72 = 100 L. The trip would need 95 L and the 30 min final reserve 15 L, so 110 L: a stop is necessary. Leaving with 100 L would leave only 10 min on arrival. Taking off with 110 L exceeds the maximum mass at the very moment it matters. Confusing 72 kg with 72 L spoils the reasoning.\n\n![A vertical 90 L gauge is cut into slices. From bottom to top: unusable 4 L, final reserve 12 L, alternate 8 L, contingency 3.6 L, trip 36 L, taxi 3 L, extra 23.4 L.](/illustrations/en/ppl-fp-001.svg)",
       "tags": [
+        "flight_planning",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.13",
       "source_references": [
         "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
-      ]
+      ],
+      "regulatory_reference": "NCO.OP.125(c)",
+      "check": {
+        "expr": "(900-828)/0.72",
+        "value": 100,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
     }
   ]
 }

@@ -3,12 +3,11 @@
     "module_id": "PPL_AC_002",
     "program": "PPL",
     "subject": "Aircraft General",
-    "chapter_title": "Groupe motopropulseur (moteur, hélice)",
-    "chapter_title_en": "Powerplant (Engine, Propeller)",
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : du carburant à la traction; surveiller le fonctionnement; mise en situation.",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: from fuel to thrust; monitoring engine operation; a practical situation.",
+    "chapter_title": "Le moteur à pistons : principe et surveillance",
+    "chapter_title_en": "The piston engine: principle and monitoring",
+    "learning_objective": "Expliquer d’où vient la puissance d’un moteur à pistons, lire ses instruments et reconnaître une anomalie avant la panne.",
+    "learning_objective_en": "Explain where a piston engine gets its power, read its instruments and recognise a fault before it becomes a failure.",
     "difficulty": "intermediate",
-    "estimated_duration_minutes": 10,
     "prerequisites": [
       "PPL_AC_001"
     ],
@@ -18,542 +17,674 @@
       "powerplant",
       "piston"
     ],
+    "estimated_duration_minutes": 35,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
-        "title": "FAA — Pilot’s Handbook of Aeronautical Knowledge, chapitres 3 et 6 à 11",
-        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "FAA — Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-ac-002.svg",
-      "alt": "Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée."
+      "alt": "Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.",
+      "alt_en": "Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.",
+      "title": "Le cycle à quatre temps",
+      "title_en": "The four-stroke cycle",
+      "subtitle": "Quelle soupape est ouverte, et dans quel sens va le piston",
+      "subtitle_en": "Which valve is open, and which way the piston moves"
     },
     "exam_subject": "aircraft_general",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 4
   },
   "concepts": [
     {
       "concept_id": "PPL_AC_002_C01",
-      "title": "Du carburant à la traction",
-      "title_en": "From fuel to thrust",
-      "content": "![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)\n\nUn moteur à pistons transforme l'énergie du carburant en rotation. Dans un moteur quatre temps, admission, compression, combustion-détente et échappement se succèdent. L'hélice accélère une masse d'air et produit une force propulsive. Les réglages disponibles dépendent de l'installation : gaz, richesse et, sur certaines hélices, commande de régime. Un moteur électrique ou diesel possède des commandes et des procédures différentes.",
-      "content_en": "![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)\n\nA piston engine converts fuel energy into rotation. In a four-stroke engine, intake, compression, combustion-expansion and exhaust occur in sequence. The propeller accelerates a mass of air and produces thrust. Available controls depend on the installation: throttle, mixture and, with some propellers, RPM control. Electric and diesel engines have different controls and procedures.",
+      "title": "Du mélange à la puissance : le cycle à quatre temps",
+      "title_en": "From mixture to power: the four-stroke cycle",
+      "content": "![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)\n\nLe moteur transforme la chaleur d’une combustion en rotation de l’hélice. Ces étapes expliquent pourquoi un seul cylindre en panne fait vibrer tout l’avion, et pourquoi la chaleur se surveille autant que le régime.\n\n### Les pièces principales\n\n- Le **piston** coulisse dans le **cylindre**, fermé en haut par la **culasse**.\n- La **bielle** relie le piston au **vilebrequin**, qui change le va-et-vient en rotation.\n- Les **soupapes** d’admission et d’échappement ouvrent et ferment la culasse. L’**arbre à cames** les commande.\n- Les **bougies** allument le mélange d’air et d’essence.\n\nLa plupart des avions légers ont quatre ou six **cylindres opposés à plat** : le moteur est peu haut et chaque cylindre reçoit directement son air de refroidissement.\n\nSouvent, l’hélice est fixée au bout du vilebrequin et tourne au même régime, 2 700 tr/min au plus en général. Un moteur plus petit tire sa puissance d’un régime élevé : 5 800 tr/min au décollage pour un Rotax 912. Un **réducteur** à engrenages fait alors tourner l’hélice moins vite, car une pale dont le bout approche de la vitesse du son perd son rendement et devient très bruyante.\n\n### Le cycle à quatre temps\n\n| Temps | Piston | Soupapes | Ce qui se passe |\n|---|---|---|---|\n| Admission | descend | admission ouverte | le mélange est aspiré |\n| Compression | monte | fermées | le mélange est comprimé ; l’étincelle éclate juste avant la fin |\n| Détente (combustion) | descend | fermées | les gaz chauds poussent le piston |\n| Échappement | monte | échappement ouverte | les gaz brûlés sont chassés |\n\nUn seul temps sur quatre fournit du travail. Les trois autres sont entraînés par l’élan du vilebrequin et par les autres cylindres.\n\nQuatre courses du piston font **deux tours de vilebrequin**. Pendant ce cycle, chaque soupape ne s’ouvre qu’une fois : l’arbre à cames tourne donc à la **moitié** du régime du vilebrequin. À 2 600 tr/min, chaque cylindre brûle 1 300 charges par minute, et un moteur à quatre cylindres en brûle 5 200.\n\n### Cylindrée et taux de compression\n\nLe piston s’arrête un instant en haut, au **point mort haut** (PMH), puis en bas, au **point mort bas** (PMB). La **course** est la distance entre ces deux points ; l’**alésage** est le diamètre du cylindre. La **cylindrée unitaire** est le volume balayé par un piston entre les deux points. La **chambre de combustion** est l’espace qui reste au-dessus du piston au point haut. Le **taux de compression**, ou rapport volumétrique, divise le volume au point bas par le volume au point haut :\n\ntaux = (cylindrée unitaire + chambre) ÷ chambre.\n\nExemple : cylindrée unitaire 1 470 cm³, chambre 210 cm³. Taux = (1 470 + 210) ÷ 210 = 8. Diviser 1 470 par 210 donnerait 7 : c’est oublier que la chambre est pleine aussi au point bas.\n\nUn taux élevé améliore le rendement, mais il échauffe davantage le mélange et demande un carburant d’indice d’octane plus élevé.\n\n### Puissance et rendement\n\nLa puissance est le produit du **couple**, l’effort de rotation sur l’arbre, par le régime. Elle se donne en kilowatts (kW) ou en chevaux (ch) : un cheval vaut à peu près trois quarts de kilowatt.\n\nLa **puissance indiquée** est celle que les gaz donnent aux pistons. Les frottements et les accessoires en prennent une partie. Ce qui reste sur l’arbre est la **puissance au frein** (brake horsepower), celle des manuels. L’hélice en perd encore un peu en la transmettant à l’air.\n\nLe **rendement** global est voisin de 30 % : environ 30 % de l’énergie du carburant arrive sur l’arbre. Le reste devient de la chaleur, emportée par l’échappement, les ailettes et l’huile. Exemple : pour 60 kW à l’hélice, le carburant doit fournir 60 ÷ 0,30 = 200 kW, et le moteur évacue donc 140 kW de chaleur.\n\n**À retenir**\n- Admission, compression, détente, échappement : deux tours de vilebrequin, un seul temps moteur.\n- Les deux soupapes sont fermées pendant la compression et la détente.\n- Environ 30 % de l’énergie du carburant arrive sur l’arbre ; le reste est de la chaleur à évacuer.",
+      "content_en": "![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)\n\nThe engine turns the heat of combustion into rotation of the propeller. These stages explain why a single failed cylinder makes the whole aeroplane vibrate, and why heat is monitored as closely as rpm.\n\n### The main parts\n\n- The **piston** slides in the **cylinder**, closed at the top by the **cylinder head**.\n- The **connecting rod** links the piston to the **crankshaft**, which turns the back-and-forth movement into rotation.\n- The intake and exhaust **valves** open and close the cylinder head. The **camshaft** operates them.\n- The **spark plugs** ignite the mixture of air and petrol.\n\nMost light aeroplanes have four or six **horizontally opposed cylinders**: the engine is not tall and each cylinder receives its cooling air directly.\n\nOften, the propeller is fixed to the end of the crankshaft and turns at the same rpm, generally 2,700 rpm at most. A smaller engine gets its power from high rpm: 5,800 rpm at take-off for a Rotax 912. A **reduction gear** then makes the propeller turn more slowly, because a blade whose tip approaches the speed of sound loses efficiency and becomes very noisy.\n\n### The four-stroke cycle\n\n| Stroke | Piston | Valves | What happens |\n|---|---|---|---|\n| Intake | moves down | intake open | the mixture is drawn in |\n| Compression | moves up | closed | the mixture is compressed; the spark occurs just before the end |\n| Power (combustion) | moves down | closed | the hot gases push the piston |\n| Exhaust | moves up | exhaust open | the burnt gases are expelled |\n\nOnly one stroke in four provides work. The other three are driven by the momentum of the crankshaft and by the other cylinders.\n\nFour piston strokes make **two crankshaft revolutions**. During this cycle each valve opens only once: the camshaft therefore turns at **half** the crankshaft speed. At 2,600 rpm, each cylinder burns 1,300 charges per minute, and a four-cylinder engine burns 5,200.\n\n### Displacement and compression ratio\n\nThe piston stops for an instant at the top, at **top dead centre** (TDC), then at the bottom, at **bottom dead centre** (BDC). The **stroke** is the distance between these two points; the **bore** is the diameter of the cylinder. The **cylinder displacement** is the volume swept by one piston between the two points. The **combustion chamber** is the space left above the piston at the top. The **compression ratio** divides the volume at the bottom by the volume at the top:\n\nratio = (cylinder displacement + chamber) ÷ chamber.\n\nExample: cylinder displacement 1,470 cm³, chamber 210 cm³. Ratio = (1,470 + 210) ÷ 210 = 8. Dividing 1,470 by 210 would give 7: this forgets that the chamber is also full at the bottom.\n\nA high ratio improves efficiency, but it heats the mixture more and requires a fuel with a higher octane rating.\n\n### Power and efficiency\n\nPower is the **torque**, the turning effort on the shaft, multiplied by the rpm. It is given in kilowatts (kW) or in horsepower (hp): one horsepower is roughly three quarters of a kilowatt.\n\n**Indicated power** is the power the gases give to the pistons. Friction and the accessories take part of it. What remains at the shaft is the **brake horsepower**, the figure given in manuals. The propeller loses a little more when passing it to the air.\n\nThe overall **efficiency** is close to 30%: about 30% of the energy in the fuel reaches the shaft. The rest becomes heat, carried away by the exhaust, the cooling fins and the oil. Example: for 60 kW at the propeller, the fuel must supply 60 ÷ 0.30 = 200 kW, so the engine gets rid of 140 kW of heat.\n\n**Key points**\n- Intake, compression, power, exhaust: two crankshaft revolutions, only one stroke giving power.\n- Both valves are closed during compression and the power stroke.\n- About 30% of the energy in the fuel reaches the shaft; the rest is heat to be removed.",
       "difficulty": "intermediate",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Du carburant à la traction"
+      "syllabus_items": [
+        "AGK.11"
+      ],
+      "learning_objective": "Du mélange à la puissance : le cycle à quatre temps",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution"
     },
     {
       "concept_id": "PPL_AC_002_C02",
-      "title": "Surveiller le fonctionnement",
-      "title_en": "Monitoring engine operation",
-      "content": "Pression et température d'huile renseignent sur la lubrification et le refroidissement. Une indication anormale se traite selon le manuel de vol. Sur de nombreux moteurs à essence, les magnétos assurent l'allumage indépendamment de la batterie : couper le contact général électrique ne garantit pas que l'hélice soit inoffensive. Sur un moteur à carburateur, détente et vaporisation refroidissent l'air ; le givrage peut apparaître même par température extérieure positive.",
-      "content_en": "Oil pressure and temperature give information about lubrication and cooling. Handle abnormal indications according to the flight manual. On many petrol engines, magnetos provide ignition independently of the battery: switching off the electrical master does not guarantee a harmless propeller. In a carburettor, expansion and vaporisation cool the air; icing can occur even with a positive outside temperature.",
+      "title": "Lire les instruments, comprendre la détonation",
+      "title_en": "Reading the instruments, understanding detonation",
+      "content": "Au tableau de bord, quelques aiguilles résument l’état du moteur. Savoir ce que chacune surveille permet d’agir avant la panne.\n\n### Ce que surveille chaque instrument\n\n| Instrument | Ce qu’il surveille |\n|---|---|\n| Tachymètre | le régime ; avec une hélice à calage fixe, il reflète la puissance |\n| Pression d’huile | l’envoi de l’huile dans le circuit par la pompe |\n| Température d’huile | l’échauffement général, avec plusieurs minutes de retard |\n| Température de culasse (CHT, cylinder head temperature) | l’échauffement du métal des cylindres, en quelques minutes |\n| Température des gaz d’échappement (EGT, exhaust gas temperature) | la richesse du mélange, en quelques secondes |\n\nArc vert : plage normale. Arc jaune : plage de précaution. Trait rouge : limite à ne pas dépasser.\n\n### Pourquoi la puissance baisse\n\nUn moteur **atmosphérique**, c’est-à-dire sans compresseur, aspire à chaque cycle le même volume d’air. Or la puissance dépend de la **masse** d’oxygène admise. Tout ce qui rend l’air moins dense réduit la puissance :\n- l’altitude : environ 3 % de la puissance du niveau de la mer par 1 000 ft. À 5 000 ft, un moteur de 180 ch en donne 180 × 0,85 = 153 ch ;\n- la chaleur : environ 1 % pour 5 à 6 °C au-dessus de la température type ;\n- l’humidité : la vapeur d’eau prend la place d’une partie de l’oxygène.\n\n### Détonation\n\nDans une combustion normale, l’étincelle lance une flamme qui traverse le cylindre et pousse le piston progressivement. La **détonation** est l’explosion brutale du mélange qui n’a pas encore brûlé, **après** l’étincelle. La pression et la température sont devenues trop fortes pour ce carburant. Ses causes :\n- un indice d’octane inférieur à celui exigé ;\n- un mélange trop appauvri à forte puissance ;\n- des culasses trop chaudes, par exemple après une longue montée lente.\n\nCette explosion chauffe le métal au lieu de pousser le piston. Le pilote voit donc la CHT monter et la puissance baisser : avec une hélice à calage fixe, le régime diminue. Des vibrations s’ajoutent souvent, mais le bruit du moteur couvre les cognements. Un piston peut se percer en peu de temps.\n\n### Auto-allumage\n\nL’**auto-allumage**, ou pré-allumage (pre-ignition), est l’allumage du mélange **avant** l’étincelle, pendant la compression, par un **point chaud** : dépôt incandescent, isolant de bougie fêlé, soupape brûlée. Le piston remonte alors contre des gaz déjà en feu. Les deux phénomènes s’entretiennent : la détonation crée des points chauds, et l’auto-allumage surchauffe le cylindre.\n\n### Raté\n\nUn **raté** est une combustion qui n’a pas lieu : mélange trop pauvre ou trop riche pour brûler, bougie encrassée, soupape bloquée. Le cylindre concerné refroidit et le moteur tourne irrégulièrement.\n\n**À retenir**\n- EGT : richesse, réponse rapide. CHT : métal des cylindres, réponse plus lente.\n- Environ 3 % de puissance en moins par 1 000 ft pour un moteur atmosphérique.\n- Détonation : après l’étincelle, le mélange restant explose. Auto-allumage : avant l’étincelle, sur un point chaud.\n- Une détonation se voit par une CHT qui monte et une puissance qui baisse.",
+      "content_en": "On the instrument panel, a few needles sum up the condition of the engine. Knowing what each one monitors lets you act before a failure.\n\n### What each instrument monitors\n\n| Instrument | What it monitors |\n|---|---|\n| Tachometer | rpm; with a fixed-pitch propeller, it reflects power |\n| Oil pressure | the oil being sent into the circuit by the pump |\n| Oil temperature | overall heating, several minutes late |\n| Cylinder head temperature (CHT) | the heating of the cylinder metal, within minutes |\n| Exhaust gas temperature (EGT) | the richness of the mixture, within seconds |\n\nGreen arc: normal range. Yellow arc: caution range. Red line: a limit that must not be exceeded.\n\n### Why power falls\n\nA **normally aspirated** engine, meaning one without a compressor, draws in the same volume of air on each cycle. Power, however, depends on the **mass** of oxygen admitted. Anything that makes the air less dense reduces power:\n- altitude: about 3% of sea-level power per 1,000 ft. At 5,000 ft, a 180 hp engine gives 180 × 0.85 = 153 hp;\n- heat: about 1% for every 5 to 6 °C above the standard temperature;\n- humidity: water vapour takes the place of part of the oxygen.\n\n### Detonation\n\nIn normal combustion, the spark starts a flame that crosses the cylinder and pushes the piston progressively. **Detonation** is the violent explosion of the mixture that has not yet burnt, **after** the spark. Pressure and temperature have become too high for that fuel. Its causes:\n- an octane rating lower than the one required;\n- a mixture leaned too far at high power;\n- cylinder heads that are too hot, for example after a long, slow climb.\n\nThis explosion heats the metal instead of pushing the piston. The pilot therefore sees the CHT rise and power fall: with a fixed-pitch propeller, rpm decreases. Vibration is often felt too, but engine noise hides the knocking. A piston can be holed in a short time.\n\n### Pre-ignition\n\n**Pre-ignition** is the ignition of the mixture **before** the spark, during compression, by a **hot spot**: a glowing deposit, a cracked spark plug insulator, a burnt valve. The piston then rises against gases that are already burning. The two phenomena feed each other: detonation creates hot spots, and pre-ignition overheats the cylinder.\n\n### Misfire\n\nA **misfire** is a combustion that does not take place: a mixture too lean or too rich to burn, a fouled spark plug, a stuck valve. The cylinder concerned cools down and the engine runs unevenly.\n\n**Key points**\n- EGT: mixture, fast response. CHT: cylinder metal, slower response.\n- About 3% less power per 1,000 ft for a normally aspirated engine.\n- Detonation: after the spark, the remaining mixture explodes. Pre-ignition: before the spark, on a hot spot.\n- Detonation shows as a rising CHT and falling power.",
       "difficulty": "intermediate",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Surveiller le fonctionnement"
+      "syllabus_items": [
+        "AGK.17"
+      ],
+      "learning_objective": "Lire les instruments, comprendre la détonation",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation"
     },
     {
       "concept_id": "PPL_AC_002_C03",
-      "title": "Mise en situation",
-      "title_en": "A practical situation",
-      "content": "Une baisse progressive de régime sur une hélice à pas fixe, en air humide, peut évoquer un givrage carburateur sans constituer un diagnostic unique. Appliquer la procédure du type d'avion, surveiller les indications et préparer une option d'atterrissage si nécessaire. Ne pas improviser un réglage de richesse ou une utilisation du réchauffage : les consignes du manuel et l'instruction sur type priment.",
-      "content_en": "A progressive RPM reduction with a fixed-pitch propeller in humid air may suggest carburettor icing, but it is not a unique diagnosis. Apply the aircraft type's procedure, monitor indications and prepare a landing option if necessary. Do not improvise mixture settings or carburettor heat use: the manual and training on type take precedence.",
+      "title": "Reconnaître une anomalie et ménager le moteur",
+      "title_en": "Recognising a fault and looking after the engine",
+      "content": "Un moteur prévient souvent avant de s’arrêter. La méthode ne change pas : piloter d’abord, croiser au moins deux indications, agir sur la cause probable, puis choisir un terrain.\n\n### Croiser les indications\n\n| Indications | Cause probable | Conduite |\n|---|---|---|\n| Pression d’huile qui baisse, température d’huile qui monte | manque d’huile ou pompe défaillante | réduire la puissance et se poser dès que possible |\n| Pression d’huile à zéro, températures stables depuis plusieurs minutes | indicateur ou capteur en panne | rejoindre l’aérodrome proche en surveillant les températures |\n| CHT trop haute en montée, vibrations | surchauffe, détonation possible | enrichir, abaisser le nez pour gagner de la vitesse, puis réduire la puissance si besoin |\n| EGT et CHT d’un seul cylindre qui s’effondrent, vibrations | ce cylindre ne brûle plus son mélange | chercher le régime qui vibre le moins et se poser |\n| Régime qui baisse, gaz et assiette inchangés (calage fixe) | perte de puissance, souvent du givre au carburateur | réchauffe du carburateur à fond, puis vérifier mélange, essence et magnétos |\n\nLa pression d’huile seule ne suffit pas pour conclure. Sans huile, le frottement fait monter la température en quelques minutes ; si elle reste stable, l’huile circule encore. Un doute subsiste pourtant, et une vraie panne ne serait plus signalée : on ne poursuit pas le voyage.\n\nÀ l’inverse, une EGT et une CHT qui chutent ensemble, avec des vibrations, accusent le cylindre et non les sondes.\n\n### Démarrer à froid\n\nL’huile froide est épaisse : elle donne une bonne pression, parfois élevée, alors qu’elle arrive encore mal aux paliers. Cette pression prouve que la pompe fonctionne, pas que l’huile est assez chaude ni que son niveau suffit. Après le démarrage :\n- contrôler la pression d’huile dans le délai du manuel, souvent 30 secondes (10 sur un Rotax 912), et couper le moteur si elle reste nulle ;\n- chauffer au régime modéré du manuel, souvent 1 000 à 1 200 tr/min ;\n- attendre la température d’huile minimale du manuel avant les essais et le décollage.\n\n### Descendre sans choc thermique\n\nEn descente au ralenti, le moteur produit peu de chaleur et l’air rapide le refroidit fort. Les culasses se contractent vite et peuvent se fissurer : c’est le **choc thermique**. Un grand motoriste recommande de ne pas dépasser environ 28 °C de baisse par minute. Une CHT qui passe de 190 °C à 110 °C en 2 minutes perd 40 °C par minute : c’est trop.\n\nPour l’éviter :\n- commencer la descente tôt et réduire par paliers ;\n- garder un peu de puissance, sans dépasser la vitesse de croisière ;\n- fermer les **volets de capot**, qui règlent la sortie de l’air de refroidissement ;\n- enrichir peu à peu, car un mélange plein riche refroidit aussi.\n\n**À retenir**\n- Pression d’huile basse et température en hausse : se poser dès que possible.\n- Une seule indication anormale, contredite par les autres : l’indicateur est suspect, mais on se rapproche d’un aérodrome.\n- CHT haute en montée : enrichir et accélérer.\n- À froid, attendre la température d’huile ; en descente, réduire par paliers.",
+      "content_en": "An engine often gives a warning before it stops. The method does not change: fly the aeroplane first, cross-check at least two indications, act on the probable cause, then choose an airfield.\n\n### Cross-checking the indications\n\n| Indications | Probable cause | Action |\n|---|---|---|\n| Oil pressure falling, oil temperature rising | lack of oil or failing pump | reduce power and land as soon as possible |\n| Oil pressure at zero, temperatures steady for several minutes | failed indicator or sensor | go to the nearby aerodrome while watching the temperatures |\n| CHT too high in the climb, vibration | overheating, possible detonation | enrich, lower the nose to gain speed, then reduce power if needed |\n| EGT and CHT of one cylinder collapsing, vibration | this cylinder no longer burns its mixture | find the rpm that vibrates least and land |\n| Rpm falling, throttle and attitude unchanged (fixed pitch) | loss of power, often carburettor ice | full carburettor heat, then check mixture, fuel and magnetos |\n\nOil pressure alone is not enough to conclude. Without oil, friction raises the temperature within minutes; if it stays steady, the oil is still circulating. Some doubt remains, however, and a real failure would no longer be signalled: the journey is not continued.\n\nConversely, an EGT and a CHT that fall together, with vibration, point to the cylinder and not to the probes.\n\n### Starting in cold weather\n\nCold oil is thick: it gives a good pressure, sometimes a high one, while still reaching the bearings poorly. This pressure proves that the pump is working, not that the oil is warm enough or that its level is sufficient. After starting:\n- check the oil pressure within the time given in the manual, often 30 seconds (10 on a Rotax 912), and stop the engine if it stays at zero;\n- warm up at the moderate rpm given in the manual, often 1,000 to 1,200 rpm;\n- wait for the minimum oil temperature in the manual before the run-up checks and take-off.\n\n### Descending without shock cooling\n\nIn an idle descent, the engine produces little heat and the fast air cools it strongly. The cylinder heads contract quickly and may crack: this is **shock cooling**. A major engine manufacturer recommends not exceeding a fall of about 28 °C per minute. A CHT that goes from 190 °C to 110 °C in 2 minutes loses 40 °C per minute: this is too much.\n\nTo avoid it:\n- start the descent early and reduce power in steps;\n- keep some power, without exceeding cruise speed;\n- close the **cowl flaps**, which control the cooling air outlet;\n- enrich gradually, because a full rich mixture also cools.\n\n**Key points**\n- Low oil pressure and rising temperature: land as soon as possible.\n- A single abnormal indication, contradicted by the others: the indicator is suspect, but you move closer to an aerodrome.\n- High CHT in the climb: enrich and accelerate.\n- When cold, wait for the oil temperature; in the descent, reduce power in steps.",
       "difficulty": "intermediate",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston"
+        "aircraft_general",
+        "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "learning_objective": "Mise en situation"
+      "syllabus_items": [
+        "AGK.17"
+      ],
+      "learning_objective": "Reconnaître une anomalie et ménager le moteur",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_AC_002_C01",
-      "concept_title": "Du carburant à la traction",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
       "level": 1,
-      "question": "Quelle est la fonction propulsive de l'hélice ?",
-      "question_en": "What is the propeller's propulsive function?",
+      "question": "Dans un cylindre de moteur à quatre temps, les deux soupapes sont fermées et le piston descend vers son point bas. Quel temps est en cours ?",
+      "question_en": "In a cylinder of a four-stroke engine, both valves are closed and the piston is moving down towards the bottom of its travel. Which stroke is taking place?",
       "options": [
-        "Accélérer de l'air",
-        "Mesurer l'altitude",
-        "Produire le QNH",
-        "Refroidir uniquement la cabine"
+        "L’admission",
+        "La détente",
+        "La compression",
+        "L’échappement"
       ],
-      "correct_answer": "Accélérer de l'air",
-      "explanation": "L'hélice transforme la puissance mécanique en force propulsive.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "The propeller converts mechanical power into thrust.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "options_en": [
+        "Intake",
+        "Power",
+        "Compression",
+        "Exhaust"
+      ],
+      "correct_answer": "La détente",
+      "explanation": "Le piston descend pendant deux temps : l’admission, avec la soupape d’admission ouverte, et la détente, soupapes fermées, quand les gaz en combustion le poussent. La compression se fait aussi soupapes fermées, mais le piston monte. À l’échappement, le piston monte et la soupape d’échappement est ouverte.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The piston moves down during two strokes: intake, with the intake valve open, and power, with both valves closed, when the burning gases push it. Compression also takes place with both valves closed, but the piston is rising. On the exhaust stroke, the piston is rising and the exhaust valve is open.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Accelerate air",
-        "Measure altitude",
-        "Produce QNH",
-        "Only cool the cabin"
+      "syllabus_item": "AGK.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C02",
-      "concept_title": "Surveiller le fonctionnement",
+      "concept_title": "Lire les instruments, comprendre la détonation",
+      "level": 2,
+      "question": "Au niveau de la mer, en atmosphère type, un moteur atmosphérique donne 160 ch à pleins gaz. En comptant une perte de 3 % de cette puissance par 1 000 ft, que donne-t-il à pleins gaz à 8 000 ft ?",
+      "question_en": "At sea level in the standard atmosphere, a normally aspirated engine gives 160 hp at full throttle. Allowing for a loss of 3% of this power per 1,000 ft, what does it give at full throttle at 8,000 ft?",
+      "options": [
+        "Environ 122 ch",
+        "Environ 148 ch",
+        "Environ 136 ch",
+        "Environ 155 ch"
+      ],
+      "options_en": [
+        "About 122 hp",
+        "About 148 hp",
+        "About 136 hp",
+        "About 155 hp"
+      ],
+      "correct_answer": "Environ 122 ch",
+      "explanation": "La perte vaut 8 × 3 = 24 % de 160 ch, soit environ 38 ch ; il reste 160 − 38 = 122 ch. Retrancher 24 ch au lieu de 24 % donne 136 ch. N’appliquer les 3 % qu’une fois conduit à 155 ch. Convertir l’altitude en mètres et compter 3 % par 1 000 m, soit environ 7 % en tout, donne 148 ch.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The loss is 8 × 3 = 24% of 160 hp, or about 38 hp; 160 − 38 = 122 hp remain. Subtracting 24 hp instead of 24% gives 136 hp. Applying the 3% only once leads to 155 hp. Converting the altitude to metres and counting 3% per 1,000 m, about 7% in all, gives 148 hp.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "check": {
+        "expr": "160*(1-0.03*8)",
+        "value": 122,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_002_C03",
+      "concept_title": "Reconnaître une anomalie et ménager le moteur",
+      "level": 3,
+      "question": "En croisière, l’indicateur de pression d’huile tombe à zéro. Cinq minutes plus tard, la température d’huile et la température de culasse n’ont pas bougé et le moteur tourne rond. Quelle interprétation et quelle conduite conviennent ?",
+      "question_en": "In cruise, the oil pressure indicator drops to zero. Five minutes later, the oil temperature and the cylinder head temperature have not changed and the engine is running smoothly. Which interpretation and which action are appropriate?",
+      "options": [
+        "La pompe à huile est sans doute en panne ; rejoindre l’aérodrome proche à puissance réduite",
+        "L’indicateur est sans doute en panne ; rejoindre l’aérodrome proche en surveillant les températures",
+        "L’indicateur est sans doute en panne ; poursuivre l’étape prévue en surveillant les températures",
+        "La pompe à huile est sans doute en panne ; couper le moteur et se poser dans un champ"
+      ],
+      "options_en": [
+        "The oil pump has probably failed; go to the nearby aerodrome at reduced power",
+        "The indicator has probably failed; go to the nearby aerodrome while watching the temperatures",
+        "The indicator has probably failed; continue the planned leg while watching the temperatures",
+        "The oil pump has probably failed; stop the engine and land in a field"
+      ],
+      "correct_answer": "L’indicateur est sans doute en panne ; rejoindre l’aérodrome proche en surveillant les températures",
+      "explanation": "Sans pression réelle, les paliers chauffent et la température d’huile monte en quelques minutes. Deux températures stables et un moteur régulier contredisent l’indicateur : c’est lui qui est suspect, et non la pompe. Le doute interdit pourtant de continuer le voyage, car une vraie baisse de pression ne serait plus signalée. Couper un moteur qui tourne rond transforme une indication douteuse en panne certaine.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Without real pressure, the bearings heat up and the oil temperature rises within minutes. Two steady temperatures and a smooth engine contradict the indicator: it is the suspect, not the pump. The doubt nevertheless rules out continuing the journey, because a real loss of pressure would no longer be signalled. Stopping an engine that runs smoothly turns a doubtful indication into a certain failure.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_002_C01",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
+      "level": 2,
+      "question": "Un moteur à quatre temps et quatre cylindres tourne à 2 400 tr/min. Quel est le régime de son arbre à cames, et combien de combustions se produisent chaque minute dans l’ensemble du moteur ?",
+      "question_en": "A four-stroke, four-cylinder engine is running at 2,400 rpm. What is the speed of its camshaft, and how many combustions take place each minute in the whole engine?",
+      "options": [
+        "1 200 tr/min et 4 800 combustions",
+        "2 400 tr/min et 4 800 combustions",
+        "1 200 tr/min et 9 600 combustions",
+        "2 400 tr/min et 9 600 combustions"
+      ],
+      "options_en": [
+        "1,200 rpm and 4,800 combustions",
+        "2,400 rpm and 4,800 combustions",
+        "1,200 rpm and 9,600 combustions",
+        "2,400 rpm and 9,600 combustions"
+      ],
+      "correct_answer": "1 200 tr/min et 4 800 combustions",
+      "explanation": "Un cycle complet demande 2 tours de vilebrequin. Chaque soupape s’ouvre une fois par cycle : l’arbre à cames tourne donc à 2 400 ÷ 2 = 1 200 tr/min. Chaque cylindre brûle aussi 1 200 charges par minute, soit 4 × 1 200 = 4 800 pour le moteur. Croire qu’un cycle tient en un tour conduit à 2 400 tr/min et à 9 600 combustions.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "A complete cycle takes 2 crankshaft revolutions. Each valve opens once per cycle, so the camshaft turns at 2,400 ÷ 2 = 1,200 rpm. Each cylinder also burns 1,200 charges per minute, which makes 4 × 1,200 = 4,800 for the engine. Believing that a cycle fits in one revolution leads to 2,400 rpm and 9,600 combustions.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "check": {
+        "expr": "2400/2*4",
+        "value": 4800,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_002_C02",
+      "concept_title": "Lire les instruments, comprendre la détonation",
       "level": 1,
-      "question": "Le givrage carburateur est-il possible au-dessus de 0 °C ?",
-      "question_en": "Can carburettor icing occur above 0 °C?",
+      "question": "Un moteur atmosphérique fonctionne à pleins gaz. Dans quelle atmosphère donne-t-il le plus de puissance ?",
+      "question_en": "A normally aspirated engine is running at full throttle. In which atmosphere does it give the most power?",
       "options": [
-        "Non",
-        "Seulement au sol",
-        "Seulement sur moteur électrique",
-        "Oui"
+        "Air froid et sec, pression élevée",
+        "Air chaud et humide, pression élevée",
+        "Air chaud et sec, pression basse",
+        "Air froid et humide, pression basse"
       ],
-      "correct_answer": "Oui",
-      "explanation": "Le refroidissement interne peut amener le mélange sous le point de congélation.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "Internal cooling can bring the mixture below freezing.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "options_en": [
+        "Cold and dry air, high pressure",
+        "Warm and humid air, high pressure",
+        "Warm and dry air, low pressure",
+        "Cold and humid air, low pressure"
+      ],
+      "correct_answer": "Air froid et sec, pression élevée",
+      "explanation": "La puissance dépend de la masse d’oxygène admise à chaque cycle. L’air est plus dense quand il est froid et que la pression est élevée, et l’air sec ne cède pas de place à la vapeur d’eau. Chacune des trois autres atmosphères réunit deux facteurs défavorables parmi la chaleur, l’humidité et la pression basse.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Power depends on the mass of oxygen admitted on each cycle. Air is denser when it is cold and the pressure is high, and dry air gives up no room to water vapour. Each of the other three atmospheres combines two unfavourable factors among heat, humidity and low pressure.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "No",
-        "Only on the ground",
-        "Only on an electric motor",
-        "Yes"
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_AC_002_C03",
-      "concept_title": "Mise en situation",
+      "concept_id": "PPL_AC_002_C01",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
+      "level": 2,
+      "question": "La cylindrée unitaire d’un cylindre est de 1 300 cm³ et le volume de sa chambre de combustion de 200 cm³. Quel est son taux de compression ?",
+      "question_en": "A cylinder has a displacement of 1,300 cm³ and a combustion chamber volume of 200 cm³. What is its compression ratio?",
+      "options": [
+        "8,5",
+        "6,5",
+        "7,5",
+        "5,5"
+      ],
+      "options_en": [
+        "8.5",
+        "6.5",
+        "7.5",
+        "5.5"
+      ],
+      "correct_answer": "7,5",
+      "explanation": "Au point bas, le gaz occupe la cylindrée et la chambre : 1 300 + 200 = 1 500 cm³. Au point haut, il n’occupe plus que la chambre : 1 500 ÷ 200 = 7,5. Diviser directement 1 300 par 200 donne 6,5, car la chambre est oubliée au point bas. La retrancher au lieu de l’ajouter conduit à 5,5 et la compter deux fois à 8,5.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "At the bottom, the gas fills the displacement and the chamber: 1,300 + 200 = 1,500 cm³. At the top, it fills only the chamber: 1,500 ÷ 200 = 7.5. Dividing 1,300 directly by 200 gives 6.5, because the chamber is forgotten at the bottom. Subtracting it instead of adding it leads to 5.5, and counting it twice leads to 8.5.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "check": {
+        "expr": "(1300+200)/200",
+        "value": 7.5,
+        "tol": 0.1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_002_C01",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
       "level": 1,
-      "question": "Couper le contact général rend-il toujours une hélice sans danger ?",
-      "question_en": "Does switching off the master always make a propeller safe?",
+      "question": "La puissance au frein d’un moteur à pistons est la puissance :",
+      "question_en": "The brake horsepower of a piston engine is the power:",
       "options": [
-        "Oui si le frein est serré",
-        "Oui si la radio est éteinte",
-        "Non, des magnétos peuvent encore produire l'allumage",
-        "Oui, sans exception"
+        "donnée aux pistons par les gaz, avant les pertes mécaniques",
+        "contenue dans le carburant brûlé, avant les pertes de chaleur",
+        "disponible sur l’arbre, une fois les pertes mécaniques déduites",
+        "transmise à l’air, une fois les pertes de l’hélice déduites"
       ],
-      "correct_answer": "Non, des magnétos peuvent encore produire l'allumage",
-      "explanation": "L'allumage par magnétos peut être indépendant de la batterie.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "Magneto ignition can be independent of the battery.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "options_en": [
+        "given to the pistons by the gases, before mechanical losses",
+        "contained in the fuel being burnt, before heat losses",
+        "available at the shaft, once mechanical losses are deducted",
+        "passed to the air, once propeller losses are deducted"
+      ],
+      "correct_answer": "disponible sur l’arbre, une fois les pertes mécaniques déduites",
+      "explanation": "La puissance au frein se mesure sur l’arbre du moteur, une fois retirés les frottements et l’entraînement des accessoires. Celle que les gaz donnent aux pistons est la puissance indiquée, plus grande. Celle que l’hélice transmet à l’air est plus petite, car l’hélice a ses propres pertes. L’énergie du carburant est environ trois fois plus élevée, puisque le rendement est voisin de 30 %.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Brake horsepower is measured at the engine shaft, once friction and the drive of the accessories have been taken off. The power the gases give to the pistons is the indicated power, which is greater. The power the propeller passes to the air is smaller, because the propeller has its own losses. The energy in the fuel is about three times greater, since efficiency is close to 30%.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Yes, if the brake is set",
-        "Yes, if the radio is off",
-        "No, magnetos may still produce ignition",
-        "Yes, without exception"
+      "syllabus_item": "AGK.11",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C01",
-      "concept_title": "Du carburant à la traction",
-      "level": 2,
-      "question": "Quel est l'ordre des phases d'un moteur à pistons quatre temps ?",
-      "question_en": "What is the sequence of a four-stroke piston engine?",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
+      "level": 3,
+      "question": "Un moteur à pistons fournit 75 kW à l’hélice avec un rendement global de 30 %. Quelle puissance doit-il évacuer sous forme de chaleur, par l’échappement, les ailettes et l’huile ?",
+      "question_en": "A piston engine delivers 75 kW to the propeller with an overall efficiency of 30%. How much power must it get rid of as heat, through the exhaust, the cooling fins and the oil?",
       "options": [
-        "Combustion-détente, admission, compression, échappement",
-        "Admission, compression, combustion-détente, échappement",
-        "Compression, admission, échappement, combustion-détente",
-        "Admission, échappement, compression, combustion-détente"
+        "Environ 175 kW",
+        "Environ 250 kW",
+        "Environ 53 kW",
+        "Environ 23 kW"
       ],
-      "correct_answer": "Admission, compression, combustion-détente, échappement",
-      "explanation": "Le mélange est admis, comprimé, puis la combustion provoque la détente motrice. Les gaz sont ensuite évacués pendant l'échappement.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "The mixture is admitted and compressed, then combustion causes the power-producing expansion. The gases are subsequently expelled during exhaust.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "options_en": [
+        "About 175 kW",
+        "About 250 kW",
+        "About 53 kW",
+        "About 23 kW"
+      ],
+      "correct_answer": "Environ 175 kW",
+      "explanation": "Les 75 kW représentent 30 % de l’énergie du carburant, qui vaut donc 75 ÷ 0,30 = 250 kW. La chaleur à évacuer est le reste : 250 − 75 = 175 kW. S’arrêter à 250 kW oublie de retirer la part utile. Prendre 70 % ou 30 % de 75 kW donne 53 ou 23 kW : c’est appliquer le rendement à la puissance fournie, et non à l’énergie du carburant.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The 75 kW represent 30% of the energy in the fuel, which is therefore 75 ÷ 0.30 = 250 kW. The heat to be removed is the rest: 250 − 75 = 175 kW. Stopping at 250 kW forgets to take off the useful part. Taking 70% or 30% of 75 kW gives 53 or 23 kW: this applies the efficiency to the power delivered, not to the energy in the fuel.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Combustion-expansion, intake, compression, exhaust",
-        "Intake, compression, combustion-expansion, exhaust",
-        "Compression, intake, exhaust, combustion-expansion",
-        "Intake, exhaust, compression, combustion-expansion"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
+      "syllabus_item": "AGK.11",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "check": {
+        "expr": "75/0.3-75",
+        "value": 175,
+        "tol": 1
+      },
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C02",
-      "concept_title": "Surveiller le fonctionnement",
+      "concept_title": "Lire les instruments, comprendre la détonation",
       "level": 2,
-      "question": "Une pression d'huile anormale apparaît en vol. Quelle démarche est adaptée ?",
-      "question_en": "An abnormal oil pressure indication appears in flight. What is appropriate?",
+      "question": "Qu’est-ce qui distingue la détonation de l’auto-allumage (pré-allumage) dans un moteur à pistons ?",
+      "question_en": "What is the difference between detonation and pre-ignition in a piston engine?",
       "options": [
-        "Recouper les indications et appliquer la procédure du manuel",
-        "Ignorer l'indication tant que l'hélice tourne",
-        "Appliquer un réglage trouvé pour un autre moteur",
-        "Attendre obligatoirement une seconde panne"
+        "La détonation a lieu à l’admission, l’auto-allumage à l’échappement",
+        "La détonation précède l’étincelle, l’auto-allumage la suit",
+        "La détonation a lieu à l’échappement, l’auto-allumage à l’admission",
+        "La détonation suit l’étincelle, l’auto-allumage la précède"
       ],
-      "correct_answer": "Recouper les indications et appliquer la procédure du manuel",
-      "explanation": "La pression et la température d'huile renseignent sur le fonctionnement du moteur. Une anomalie exige la procédure du type, tout en maintenant le pilotage et en préparant les options utiles.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "Oil pressure and temperature provide information about engine operation. An anomaly requires the type-specific procedure while maintaining aircraft control and preparing useful options.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "options_en": [
+        "Detonation occurs in the intake, pre-ignition in the exhaust",
+        "Detonation comes before the spark, pre-ignition follows it",
+        "Detonation occurs in the exhaust, pre-ignition in the intake",
+        "Detonation follows the spark, pre-ignition comes before it"
+      ],
+      "correct_answer": "La détonation suit l’étincelle, l’auto-allumage la précède",
+      "explanation": "Dans la détonation, la bougie a déjà allumé le mélange ; la partie qui n’a pas encore brûlé explose d’un coup sous l’effet de la pression et de la chaleur. Dans l’auto-allumage, un point chaud allume le mélange avant l’étincelle, pendant la compression. Les deux ont lieu dans le cylindre : une combustion dans les conduits d’admission ou d’échappement est un autre défaut, le retour de flamme ou l’explosion à l’échappement.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "In detonation, the spark plug has already ignited the mixture; the part that has not yet burnt explodes all at once under the effect of pressure and heat. In pre-ignition, a hot spot ignites the mixture before the spark, during compression. Both take place in the cylinder: combustion in the intake or exhaust ducts is a different fault, a backfire or an afterfire.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
-        "engine",
-        "propeller",
-        "powerplant",
-        "piston",
+        "aircraft_general",
+        "PPL",
         "exam-mcq",
         "exam-subject:aircraft_general"
       ],
-      "options_en": [
-        "Cross-check indications and apply the manual's procedure",
-        "Ignore it while the propeller is turning",
-        "Use a setting found for another engine",
-        "Always wait for a second failure"
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
-    },
-    {
-      "concept_id": "PPL_AC_002_C01",
-      "concept_title": "Du carburant à la traction",
-      "level": 2,
-      "question": "Vrai ou faux ? Le moteur à pistons transforme l'énergie du carburant en rotation.",
-      "question_en": "True or false? A piston engine converts fuel energy into rotation.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn moteur à pistons transforme l'énergie du carburant en rotation. Dans un moteur quatre temps, admission, compression, combustion-détente et échappement se succèdent. L'hélice accélère une masse d'air et produit une force propulsive. Les réglages disponibles dépendent de l'installation : gaz, richesse et, sur certaines hélices, commande de régime. Un moteur électrique ou diesel possède des commandes et des procédures différentes.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is true.\n\nA piston engine converts fuel energy into rotation. In a four-stroke engine, intake, compression, combustion-expansion and exhaust occur in sequence. The propeller accelerates a mass of air and produces thrust. Available controls depend on the installation: throttle, mixture and, with some propellers, RPM control. Electric and diesel engines have different controls and procedures.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
-    },
-    {
-      "concept_id": "PPL_AC_002_C01",
-      "concept_title": "Du carburant à la traction",
-      "level": 2,
-      "question": "Vrai ou faux ? Tous les avions à hélice disposent nécessairement d'une commande de régime séparée.",
-      "question_en": "True or false? Every propeller aircraft necessarily has a separate RPM control.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUn moteur à pistons transforme l'énergie du carburant en rotation. Dans un moteur quatre temps, admission, compression, combustion-détente et échappement se succèdent. L'hélice accélère une masse d'air et produit une force propulsive. Les réglages disponibles dépendent de l'installation : gaz, richesse et, sur certaines hélices, commande de régime. Un moteur électrique ou diesel possède des commandes et des procédures différentes.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is false.\n\nA piston engine converts fuel energy into rotation. In a four-stroke engine, intake, compression, combustion-expansion and exhaust occur in sequence. The propeller accelerates a mass of air and produces thrust. Available controls depend on the installation: throttle, mixture and, with some propellers, RPM control. Electric and diesel engines have different controls and procedures.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
-    },
-    {
-      "concept_id": "PPL_AC_002_C01",
-      "concept_title": "Du carburant à la traction",
-      "level": 2,
-      "question": "Vrai ou faux ? Les commandes d'un moteur diesel peuvent différer de celles d'un moteur à essence.",
-      "question_en": "True or false? Diesel engine controls may differ from petrol engine controls.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUn moteur à pistons transforme l'énergie du carburant en rotation. Dans un moteur quatre temps, admission, compression, combustion-détente et échappement se succèdent. L'hélice accélère une masse d'air et produit une force propulsive. Les réglages disponibles dépendent de l'installation : gaz, richesse et, sur certaines hélices, commande de régime. Un moteur électrique ou diesel possède des commandes et des procédures différentes.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is true.\n\nA piston engine converts fuel energy into rotation. In a four-stroke engine, intake, compression, combustion-expansion and exhaust occur in sequence. The propeller accelerates a mass of air and produces thrust. Available controls depend on the installation: throttle, mixture and, with some propellers, RPM control. Electric and diesel engines have different controls and procedures.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C02",
-      "concept_title": "Surveiller le fonctionnement",
-      "level": 2,
-      "question": "Vrai ou faux ? La température d'huile renseigne directement sur la quantité de carburant utilisable.",
-      "question_en": "True or false? Oil temperature directly indicates usable fuel quantity.",
+      "concept_title": "Lire les instruments, comprendre la détonation",
+      "level": 1,
+      "question": "En croisière, un pilote règle la richesse, puis vérifie que le métal des cylindres ne surchauffe pas. Quels instruments utilise-t-il ?",
+      "question_en": "In cruise, a pilot adjusts the mixture, then checks that the cylinder metal is not overheating. Which instruments are used?",
       "options": [
-        "Vrai",
-        "Faux"
+        "La CHT pour la richesse, la température d’huile pour le métal",
+        "L’EGT pour la richesse, la pression d’huile pour le métal",
+        "L’EGT pour la richesse, la CHT pour le métal",
+        "La CHT pour la richesse, l’EGT pour le métal"
       ],
       "options_en": [
-        "True",
-        "False"
+        "CHT for the mixture, oil temperature for the metal",
+        "EGT for the mixture, oil pressure for the metal",
+        "EGT for the mixture, CHT for the metal",
+        "CHT for the mixture, EGT for the metal"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPression et température d'huile renseignent sur la lubrification et le refroidissement. Une indication anormale se traite selon le manuel de vol. Sur de nombreux moteurs à essence, les magnétos assurent l'allumage indépendamment de la batterie : couper le contact général électrique ne garantit pas que l'hélice soit inoffensive. Sur un moteur à carburateur, détente et vaporisation refroidissent l'air ; le givrage peut apparaître même par température extérieure positive.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is false.\n\nOil pressure and temperature give information about lubrication and cooling. Handle abnormal indications according to the flight manual. On many petrol engines, magnetos provide ignition independently of the battery: switching off the electrical master does not guarantee a harmless propeller. In a carburettor, expansion and vaporisation cool the air; icing can occur even with a positive outside temperature.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "L’EGT pour la richesse, la CHT pour le métal",
+      "explanation": "L’EGT, température des gaz d’échappement, suit la combustion en quelques secondes : c’est elle qui sert à régler la richesse. La CHT, température de culasse, mesure le métal des cylindres et réagit en quelques minutes. Les inverser fait attendre une réponse lente pour régler le mélange. La pression d’huile renseigne sur le travail de la pompe, et la température d’huile sur l’échauffement général, avec plus de retard.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The EGT, exhaust gas temperature, follows combustion within seconds: it is the one used to adjust the mixture. The CHT, cylinder head temperature, measures the cylinder metal and responds within minutes. Swapping them means waiting for a slow response when adjusting the mixture. Oil pressure tells you about the work of the pump, and oil temperature about overall heating, with more delay.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C02",
-      "concept_title": "Surveiller le fonctionnement",
+      "concept_title": "Lire les instruments, comprendre la détonation",
       "level": 2,
-      "question": "Vrai ou faux ? La vaporisation dans le carburateur contribue au refroidissement du mélange.",
-      "question_en": "True or false? Vaporisation in the carburettor contributes to cooling the mixture.",
+      "question": "Une détonation s’installe pendant une montée à pleins gaz. L’avion a une hélice à calage fixe. Que montrent les instruments du moteur ?",
+      "question_en": "Detonation sets in during a full-throttle climb. The aeroplane has a fixed-pitch propeller. What do the engine instruments show?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Une température de culasse en baisse et un régime en hausse",
+        "Une température de culasse en hausse et un régime en hausse",
+        "Une température de culasse en baisse et un régime en baisse",
+        "Une température de culasse en hausse et un régime en baisse"
       ],
       "options_en": [
-        "True",
-        "False"
+        "A falling cylinder head temperature and rising rpm",
+        "A rising cylinder head temperature and rising rpm",
+        "A falling cylinder head temperature and falling rpm",
+        "A rising cylinder head temperature and falling rpm"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nPression et température d'huile renseignent sur la lubrification et le refroidissement. Une indication anormale se traite selon le manuel de vol. Sur de nombreux moteurs à essence, les magnétos assurent l'allumage indépendamment de la batterie : couper le contact général électrique ne garantit pas que l'hélice soit inoffensive. Sur un moteur à carburateur, détente et vaporisation refroidissent l'air ; le givrage peut apparaître même par température extérieure positive.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is true.\n\nOil pressure and temperature give information about lubrication and cooling. Handle abnormal indications according to the flight manual. On many petrol engines, magnetos provide ignition independently of the battery: switching off the electrical master does not guarantee a harmless propeller. In a carburettor, expansion and vaporisation cool the air; icing can occur even with a positive outside temperature.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "Une température de culasse en hausse et un régime en baisse",
+      "explanation": "L’explosion brutale du mélange chauffe le métal au lieu de pousser le piston. La température de culasse monte et la puissance diminue, donc le régime baisse avec une hélice à calage fixe. Croire que l’explosion donne plus de puissance conduit à attendre un régime en hausse. Une culasse qui refroidit pendant que le régime baisse évoque plutôt un cylindre qui ne brûle plus son mélange.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The violent explosion of the mixture heats the metal instead of pushing the piston. The cylinder head temperature rises and power falls, so rpm decreases with a fixed-pitch propeller. Believing that the explosion gives more power leads to expecting rising rpm. A cylinder head that cools while rpm falls suggests instead a cylinder that no longer burns its mixture.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
-    },
-    {
-      "concept_id": "PPL_AC_002_C02",
-      "concept_title": "Surveiller le fonctionnement",
-      "level": 2,
-      "question": "Vrai ou faux ? Une batterie débranchée exclut tout allumage par magnétos.",
-      "question_en": "True or false? A disconnected battery rules out magneto ignition.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nPression et température d'huile renseignent sur la lubrification et le refroidissement. Une indication anormale se traite selon le manuel de vol. Sur de nombreux moteurs à essence, les magnétos assurent l'allumage indépendamment de la batterie : couper le contact général électrique ne garantit pas que l'hélice soit inoffensive. Sur un moteur à carburateur, détente et vaporisation refroidissent l'air ; le givrage peut apparaître même par température extérieure positive.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is false.\n\nOil pressure and temperature give information about lubrication and cooling. Handle abnormal indications according to the flight manual. On many petrol engines, magnetos provide ignition independently of the battery: switching off the electrical master does not guarantee a harmless propeller. In a carburettor, expansion and vaporisation cool the air; icing can occur even with a positive outside temperature.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C03",
-      "concept_title": "Mise en situation",
+      "concept_title": "Reconnaître une anomalie et ménager le moteur",
       "level": 2,
-      "question": "Vrai ou faux ? Une baisse progressive de régime en air humide peut faire suspecter du givrage carburateur.",
-      "question_en": "True or false? A gradual RPM decrease in humid air can suggest carburettor icing.",
+      "question": "Par −5 °C, 30 secondes après la mise en route, la pression d’huile est dans l’arc vert. Que peut en déduire le pilote ?",
+      "question_en": "At −5 °C, 30 seconds after starting, the oil pressure is in the green arc. What can the pilot conclude from this?",
       "options": [
-        "Vrai",
-        "Faux"
+        "La pompe fonctionne ; l’huile est assez chaude pour commencer les essais",
+        "La quantité d’huile suffit pour le vol ; sa température convient aux essais",
+        "La quantité d’huile suffit pour le vol ; sa température peut être trop basse",
+        "La pompe fonctionne ; l’huile peut être encore trop froide pour les essais"
       ],
       "options_en": [
-        "True",
-        "False"
+        "The pump is working; the oil is already warm and ready for the run-up",
+        "There is enough oil for the flight; its temperature suits the run-up",
+        "There is enough oil for the flight; its temperature may be too low",
+        "The pump is working; the oil may still be too cold for the run-up"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne baisse progressive de régime sur une hélice à pas fixe, en air humide, peut évoquer un givrage carburateur sans constituer un diagnostic unique. Appliquer la procédure du type d'avion, surveiller les indications et préparer une option d'atterrissage si nécessaire. Ne pas improviser un réglage de richesse ou une utilisation du réchauffage : les consignes du manuel et l'instruction sur type priment.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is true.\n\nA progressive RPM reduction with a fixed-pitch propeller in humid air may suggest carburettor icing, but it is not a unique diagnosis. Apply the aircraft type's procedure, monitor indications and prepare a landing option if necessary. Do not improvise mixture settings or carburettor heat use: the manual and training on type take precedence.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "La pompe fonctionne ; l’huile peut être encore trop froide pour les essais",
+      "explanation": "La pression montre que la pompe envoie l’huile dans le circuit, rien de plus. Une huile froide et épaisse donne une bonne pression alors qu’elle arrive encore mal aux paliers : c’est la température d’huile qui autorise les essais. La pression ne mesure pas non plus la quantité, car elle reste normale tant que la pompe n’aspire pas d’air ; le niveau se lit sur la jauge d’huile, avant le vol.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Pressure shows that the pump is sending oil into the circuit, nothing more. Cold, thick oil gives a good pressure while still reaching the bearings poorly: it is the oil temperature that allows the run-up. Nor does pressure measure the quantity, because it stays normal as long as the pump does not draw in air; the level is read on the dipstick, before the flight.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C03",
-      "concept_title": "Mise en situation",
+      "concept_title": "Reconnaître une anomalie et ménager le moteur",
       "level": 2,
-      "question": "Vrai ou faux ? Une baisse de régime suffit à identifier une seule cause avec certitude.",
-      "question_en": "True or false? An RPM decrease identifies a single cause with certainty.",
+      "question": "Un avion à moteur refroidi par air quitte 8 000 ft pour rejoindre un circuit à 1 500 ft. Quelle technique de descente refroidit les culasses le moins brutalement ?",
+      "question_en": "An aeroplane with an air-cooled engine leaves 8,000 ft to join a circuit at 1,500 ft. Which descent technique cools the cylinder heads least abruptly?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Puissance réduite par paliers, volets de capot ouverts, vitesse plus élevée",
+        "Moteur au ralenti, volets de capot fermés, vitesse plus élevée",
+        "Puissance réduite par paliers, volets de capot fermés, vitesse de croisière",
+        "Moteur au ralenti, volets de capot ouverts, vitesse de croisière"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Power reduced in steps, cowl flaps open, higher speed",
+        "Engine at idle, cowl flaps closed, higher speed",
+        "Power reduced in steps, cowl flaps closed, cruise speed",
+        "Engine at idle, cowl flaps open, cruise speed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne baisse progressive de régime sur une hélice à pas fixe, en air humide, peut évoquer un givrage carburateur sans constituer un diagnostic unique. Appliquer la procédure du type d'avion, surveiller les indications et préparer une option d'atterrissage si nécessaire. Ne pas improviser un réglage de richesse ou une utilisation du réchauffage : les consignes du manuel et l'instruction sur type priment.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is false.\n\nA progressive RPM reduction with a fixed-pitch propeller in humid air may suggest carburettor icing, but it is not a unique diagnosis. Apply the aircraft type's procedure, monitor indications and prepare a landing option if necessary. Do not improvise mixture settings or carburettor heat use: the manual and training on type take precedence.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "Puissance réduite par paliers, volets de capot fermés, vitesse de croisière",
+      "explanation": "Le choc thermique vient d’un moteur qui produit peu de chaleur dans un fort courant d’air. Garder de la puissance maintient la production de chaleur ; fermer les volets de capot et ne pas dépasser la vitesse de croisière limitent le débit d’air. Chacune des trois autres techniques cumule deux causes de refroidissement rapide parmi le ralenti, les volets ouverts et la vitesse élevée.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Shock cooling comes from an engine that produces little heat in a strong airflow. Keeping some power maintains heat production; closing the cowl flaps and not exceeding cruise speed limit the airflow. Each of the other three techniques combines two causes of rapid cooling among idle power, open cowl flaps and high speed.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C03",
-      "concept_title": "Mise en situation",
+      "concept_title": "Reconnaître une anomalie et ménager le moteur",
       "level": 2,
-      "question": "Vrai ou faux ? Lors d'une anomalie moteur, préparer une possibilité d'atterrissage peut être nécessaire.",
-      "question_en": "True or false? Preparing a landing option may be necessary during an engine anomaly.",
+      "question": "En montée avec un mélange appauvri, la température de culasse approche du trait rouge et le moteur se met à vibrer. Que fait d’abord le pilote ?",
+      "question_en": "In a climb with a leaned mixture, the cylinder head temperature approaches the red line and the engine starts to vibrate. What does the pilot do first?",
       "options": [
-        "Vrai",
-        "Faux"
+        "Il appauvrit le mélange et cabre davantage pour écourter la montée",
+        "Il enrichit le mélange et abaisse le nez pour gagner de la vitesse",
+        "Il appauvrit le mélange et abaisse le nez pour gagner de la vitesse",
+        "Il enrichit le mélange et cabre davantage pour écourter la montée"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Leans the mixture and pitches up to shorten the climb",
+        "Enriches the mixture and lowers the nose to gain speed",
+        "Leans the mixture and lowers the nose to gain speed",
+        "Enriches the mixture and pitches up to shorten the climb"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nUne baisse progressive de régime sur une hélice à pas fixe, en air humide, peut évoquer un givrage carburateur sans constituer un diagnostic unique. Appliquer la procédure du type d'avion, surveiller les indications et préparer une option d'atterrissage si nécessaire. Ne pas improviser un réglage de richesse ou une utilisation du réchauffage : les consignes du manuel et l'instruction sur type priment.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is true.\n\nA progressive RPM reduction with a fixed-pitch propeller in humid air may suggest carburettor icing, but it is not a unique diagnosis. Apply the aircraft type's procedure, monitor indications and prepare a landing option if necessary. Do not improvise mixture settings or carburettor heat use: the manual and training on type take precedence.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "Il enrichit le mélange et abaisse le nez pour gagner de la vitesse",
+      "explanation": "Un mélange pauvre à forte puissance et une montée lente surchauffent les cylindres et peuvent déclencher une détonation. L’excès d’essence refroidit la combustion, et la vitesse augmente le débit d’air sur les ailettes. Appauvrir encore aggraverait la surchauffe. Cabrer pour arriver plus vite en haut réduit la vitesse, donc le refroidissement.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "A lean mixture at high power and a slow climb overheat the cylinders and can trigger detonation. The excess fuel cools combustion, and speed increases the airflow over the cooling fins. Leaning further would make the overheating worse. Pitching up to reach the top sooner reduces speed, and therefore cooling.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_AC_002_C03",
-      "concept_title": "Mise en situation",
-      "level": 2,
-      "question": "Vrai ou faux ? Le réglage de richesse peut être improvisé sans tenir compte du manuel.",
-      "question_en": "True or false? Mixture settings may be improvised without considering the manual.",
+      "concept_title": "Reconnaître une anomalie et ménager le moteur",
+      "level": 3,
+      "question": "Un moteur à quatre cylindres, équipé d’une sonde EGT et d’une sonde CHT par cylindre, se met à vibrer en croisière. Quelle explication s’accorde avec ces relevés, en °C ?\n\n| Cylindre | EGT avant | EGT après | CHT avant | CHT après |\n|---|---|---|---|---|\n| 1 | 730 | 730 | 185 | 185 |\n| 2 | 735 | 735 | 188 | 188 |\n| 3 | 740 | 310 | 190 | 128 |\n| 4 | 725 | 725 | 186 | 186 |",
+      "question_en": "A four-cylinder engine, fitted with one EGT probe and one CHT probe per cylinder, starts to vibrate in cruise. Which explanation agrees with these readings, in °C?\n\n| Cylinder | EGT before | EGT after | CHT before | CHT after |\n|---|---|---|---|---|\n| 1 | 730 | 730 | 185 | 185 |\n| 2 | 735 | 735 | 188 | 188 |\n| 3 | 740 | 310 | 190 | 128 |\n| 4 | 725 | 725 | 186 | 186 |",
       "options": [
-        "Vrai",
-        "Faux"
+        "Le cylindre 3 subit une forte détonation",
+        "Le cylindre 3 ne brûle plus son mélange",
+        "Le cylindre 3 subit un auto-allumage",
+        "Les sondes du cylindre 3 sont en panne"
       ],
       "options_en": [
-        "True",
-        "False"
+        "Cylinder 3 is suffering heavy detonation",
+        "Cylinder 3 no longer burns its mixture",
+        "Cylinder 3 is suffering pre-ignition",
+        "The probes on cylinder 3 have failed"
       ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nUne baisse progressive de régime sur une hélice à pas fixe, en air humide, peut évoquer un givrage carburateur sans constituer un diagnostic unique. Appliquer la procédure du type d'avion, surveiller les indications et préparer une option d'atterrissage si nécessaire. Ne pas improviser un réglage de richesse ou une utilisation du réchauffage : les consignes du manuel et l'instruction sur type priment.\n\n![Cycle quatre temps : admission avec descente du piston, compression avec remontée, détente avec descente et échappement avec remontée.](/illustrations/ppl-ac-002.svg)",
-      "explanation_en": "This statement is false.\n\nA progressive RPM reduction with a fixed-pitch propeller in humid air may suggest carburettor icing, but it is not a unique diagnosis. Apply the aircraft type's procedure, monitor indications and prepare a landing option if necessary. Do not improvise mixture settings or carburettor heat use: the manual and training on type take precedence.\n\n![Diagram: Powerplant (Engine, Propeller)](/illustrations/en/ppl-ac-002.svg)",
+      "correct_answer": "Le cylindre 3 ne brûle plus son mélange",
+      "explanation": "L’EGT et la CHT du cylindre 3 s’effondrent ensemble : il ne produit plus de chaleur, donc il ne brûle plus son mélange. Une détonation ou un auto-allumage ferait au contraire monter la CHT de ce cylindre. Deux sondes indépendantes ont peu de chances de tomber en panne au même moment, et les vibrations confirment un vrai défaut du moteur.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "The EGT and CHT of cylinder 3 collapse together: it no longer produces heat, so it no longer burns its mixture. Detonation or pre-ignition would on the contrary raise the CHT of this cylinder. Two independent probes are unlikely to fail at the same moment, and the vibration confirms a real engine fault.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
       "tags": [
+        "aircraft_general",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.17",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"
       ],
       "exam_subject": "aircraft_general",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — aircraft_general",
-      "practice_format": "true_false_revision",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Performances et conduite du moteur, suralimentation, détonation",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_AC_002_C01",
+      "concept_title": "Du mélange à la puissance : le cycle à quatre temps",
+      "level": 1,
+      "question": "Dans un moteur à pistons, à quoi sert le vilebrequin ?",
+      "question_en": "In a piston engine, what is the crankshaft for?",
+      "options": [
+        "à faire tourner l’hélice moins vite que le moteur",
+        "à ouvrir et fermer les soupapes au bon moment",
+        "à fermer le haut des cylindres et porter les bougies",
+        "à changer le va-et-vient des pistons en rotation"
+      ],
+      "options_en": [
+        "to make the propeller turn more slowly than the engine itself",
+        "to open and close the intake and exhaust valves at the right moment",
+        "to close the top of the cylinders and hold the spark plugs",
+        "to turn the back-and-forth movement of the pistons into rotation"
+      ],
+      "correct_answer": "à changer le va-et-vient des pistons en rotation",
+      "explanation": "Chaque bielle relie un piston au vilebrequin, un arbre coudé : quand le piston descend, il le fait tourner, et cette rotation entraîne l’hélice. Les soupapes sont commandées par l’arbre à cames, qui tourne deux fois moins vite. Faire tourner l’hélice moins vite que le moteur est le travail d’un réducteur, et c’est la culasse qui ferme le haut des cylindres.\n\n![Quatre cylindres en coupe. Admission : soupape d’admission ouverte, le piston descend. Compression : soupapes fermées, le piston monte. Détente : soupapes fermées, le piston descend. Échappement : soupape d’échappement ouverte, le piston monte. Les deux premiers temps font le premier tour de vilebrequin, les deux derniers le second.](/illustrations/ppl-ac-002.svg)",
+      "explanation_en": "Each connecting rod links a piston to the crankshaft, a cranked shaft: as the piston goes down, it turns the shaft, and this rotation drives the propeller. The valves are operated by the camshaft, which turns at half the speed. Making the propeller turn more slowly than the engine is the job of a reduction gear, and it is the cylinder head that closes the top of the cylinders.\n\n![Four cylinders in section. Intake: intake valve open, piston moving down. Compression: valves closed, piston moving up. Power: valves closed, piston moving down. Exhaust: exhaust valve open, piston moving up. The first two strokes make the first crankshaft turn, the last two the second.](/illustrations/en/ppl-ac-002.svg)",
+      "tags": [
+        "aircraft_general",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:aircraft_general"
+      ],
+      "syllabus_item": "AGK.11",
       "source_references": [
-        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
-      ]
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      ],
+      "exam_subject": "aircraft_general",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Moteur à pistons : principe, constitution",
+      "practice_format": "mcq"
     }
   ]
 }

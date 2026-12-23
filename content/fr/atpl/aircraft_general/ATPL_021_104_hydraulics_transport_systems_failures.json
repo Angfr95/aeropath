@@ -1,0 +1,846 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_104",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Hydraulique : circuits de transport et pannes",
+    "chapter_title_en": "Hydraulics: transport systems and failures",
+    "learning_objective": "Décrire les pompes et organes d’un circuit d’avion de transport, lire un schéma et interpréter les indications d’une panne.",
+    "learning_objective_en": "Describe the pumps and components of a transport aeroplane system, read a schematic and interpret the indications of a failure.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 55,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 4,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 7 : systèmes de l’avion",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-7-aircraft-systems"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-104.svg",
+      "alt": "Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour",
+      "alt_en": "Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return",
+      "title": "Un circuit, ses sources, ses priorités",
+      "title_en": "One system, its sources, its priorities",
+      "subtitle": "Le liquide part du réservoir et y revient",
+      "subtitle_en": "The fluid leaves the reservoir and returns to it"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_104_C01",
+      "title": "Basse pression, haute pression",
+      "title_en": "Low pressure, high pressure",
+      "content": "![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)\n\nLa pression choisie par le constructeur décide de la taille des vérins, de la masse du circuit et de sa sensibilité aux fuites.\n\n### Les valeurs\nUn circuit **haute pression** travaille le plus souvent à **3 000 psi** ; certains avions utilisent **4 000 à 5 000 psi**. Un circuit **basse pression** reste entre 0 et 2 000 psi.\n\n### Le circuit basse pression\nOn le trouve sur des avions légers, pour le train, les volets ou les freins. Une pompe simple, entraînée par le moteur ou électrique, aspire dans un réservoir non pressurisé. Son débit **suit son régime de rotation** ; un **régulateur** ou un **clapet de décharge** renvoie l’excédent au réservoir. La pression ne monte que si un consommateur résiste.\n\n### Pourquoi monter en pression ?\nForce = pression × surface. À force égale, une pression plus élevée permet une **surface de piston plus petite** : vérins, tuyaux et volume de liquide diminuent, donc la masse et l’encombrement.\n\nExemple : de 3 000 à 4 000 psi, la surface nécessaire devient 3 000 ÷ 4 000 = 75 % de la surface de départ.\n\nEn contrepartie :\n- joints, raccords et tuyaux sont **plus sollicités** et doivent être plus résistants ;\n- une fuite vide le circuit **plus vite** et un jet fin est dangereux ;\n- pompes et entretien coûtent plus cher.\n\n**À retenir**\n\n- 3 000 psi en général ; 4 000 à 5 000 psi sur certains avions.\n- Plus de pression : pièces plus petites, joints plus chargés.\n- Surface et pression varient en sens inverse, à force égale.",
+      "content_en": "![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)\n\nThe pressure chosen by the manufacturer decides the size of the actuators, the weight of the system and its sensitivity to leaks.\n\n### The values\nA **high-pressure** system most often works at **3,000 psi**; some aircraft use **4,000 to 5,000 psi**. A **low-pressure** system stays between 0 and 2,000 psi.\n\n### The low-pressure system\nIt is found on light aeroplanes, for the gear, flaps or brakes. A simple pump, engine-driven or electric, draws from an unpressurised reservoir. Its output **follows its rotational speed**; a **regulator** or a **relief valve** sends the excess back to the reservoir. The pressure rises only if a consumer offers resistance.\n\n### Why increase the pressure?\nForce = pressure × area. For the same force, a higher pressure allows a **smaller piston area**: actuators, pipes and fluid volume decrease, and so do weight and size.\n\nExample: from 3,000 to 4,000 psi, the area needed becomes 3,000 ÷ 4,000 = 75 % of the original area.\n\nIn return:\n- seals, unions and pipes are **more heavily loaded** and must be stronger;\n- a leak empties the system **faster** and a fine jet is dangerous;\n- pumps and maintenance cost more.\n\n**Key points**\n\n- 3,000 psi as a rule; 4,000 to 5,000 psi on some aircraft.\n- More pressure: smaller parts, more heavily loaded seals.\n- Area and pressure vary inversely, for the same force.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.03.02.02.07",
+        "021.03.02.02.08",
+        "021.03.02.02.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.07, 021.03.02.02.08, 021.03.02.02.09"
+    },
+    {
+      "concept_id": "ATPL_021_104_C02",
+      "title": "Pompes et sources de pression",
+      "title_en": "Pumps and pressure sources",
+      "content": "Un avion de ligne ne dépend jamais d’une seule pompe. Chaque source a son emploi et sa faiblesse.\n\n### Deux pompes\n- **Pompe à engrenages** (gear pump) : deux roues dentées poussent un volume fixe à chaque tour. Le **débit est proportionnel au régime** ; il faut un régulateur ou un clapet pour l’excédent.\n- **Pompe à pression constante** à pistons et **plateau inclinable** (swash plate, cam plate) : les pistons tournent contre un plateau incliné, et l’**angle** du plateau fixe leur **course**. Quand la pression atteint sa valeur nominale, un compensateur **redresse le plateau** : la course devient presque nulle et le débit aussi. Quand un consommateur s’ouvre, la pression baisse un peu, le plateau s’incline et le débit remonte. Un petit débit de fuite la graisse et la refroidit toujours.\n\n### Les sources\n\n| Source | Emploi | Limite |\n|---|---|---|\n| **Moteur**, par le boîtier d’accessoires (engine gearbox) | source principale | perdue si le moteur s’arrête, sauf reste de rotation |\n| **Électrique** | appoint, secours, sol | débit plus faible ; dépend du réseau |\n| **Pneumatique** (air de prélèvement) | fortes demandes | dépend de l’air disponible |\n| **Éolienne** (RAT, ram-air turbine) | secours après perte des moteurs | puissance **limitée**, qui dépend de la **vitesse de l’avion** |\n| **PTU** (power transfer unit) ou moteur-pompe réversible | un circuit sain entraîne la pompe d’un autre | inutile si le circuit receveur n’a plus de liquide |\n| **Accessoire**, sur la transmission ou le groupe auxiliaire | selon l’avion | disponible seulement si l’organe tourne |\n| **Manuelle** | freins, train de secours, portes de soute | faible débit, effort humain |\n\nLe **PTU** transmet de la **puissance**, **sans échanger de liquide** : un moteur hydraulique dans un circuit, une pompe dans l’autre, un arbre entre les deux. Une fuite d’un côté ne vide donc pas l’autre.\n\n### La pompe de demande\nBeaucoup d’avions de transport ajoutent une **pompe de demande** (demand pump), électrique ou pneumatique. Elle **se met en marche quand la pompe principale ne suffit plus** : sortie du train et des volets, pression en baisse, moteur arrêté. Le reste du temps, elle attend, sur position automatique.\n\n**À retenir**\n\n- Engrenages : débit lié au régime. Plateau inclinable : débit ajusté, pression tenue.\n- PTU : puissance, pas de liquide.\n- RAT : secours limité, dépend de la vitesse.\n- Pompe de demande : renfort automatique.",
+      "content_en": "An airliner never depends on a single pump. Each source has its use and its weakness.\n\n### Two pumps\n- **Gear pump**: two toothed wheels push a fixed volume on each revolution. **Output is proportional to rpm**; a regulator or valve is needed for the excess.\n- **Constant-pressure pump** with pistons and a **swash plate** (cam plate): the pistons rotate against an inclined plate, and the **angle** of the plate sets their **stroke**. When the pressure reaches its nominal value, a compensator **straightens the plate**: the stroke becomes almost zero, and so does the flow. When a consumer opens, the pressure drops a little, the plate tilts and the flow rises again. A small leakage flow always lubricates and cools it.\n\n### The sources\n\n| Source | Use | Limitation |\n|---|---|---|\n| **Engine**, through the engine gearbox | main source | lost if the engine stops, except for residual rotation |\n| **Electric** | support, standby, ground | lower flow; depends on the network |\n| **Pneumatic** (bleed air) | high demands | depends on the air available |\n| **Ram-air turbine** (RAT) | emergency after loss of the engines | **limited** power, which depends on the **aircraft’s speed** |\n| **PTU** (power transfer unit) or reversible motor pump | a healthy system drives the pump of another | useless if the receiving system has no fluid left |\n| **Accessory**, on the transmission or the auxiliary power unit | depends on the aircraft | available only if that unit is turning |\n| **Manual** | brakes, emergency gear, cargo doors | low flow, human effort |\n\nThe **PTU** transmits **power**, **without exchanging fluid**: a hydraulic motor in one system, a pump in the other, a shaft between them. A leak on one side therefore does not empty the other.\n\n### The demand pump\nMany transport aeroplanes add an electric or pneumatic **demand pump**. It **starts when the main pump is no longer sufficient**: gear and flap extension, falling pressure, engine shut down. The rest of the time it waits, in the automatic position.\n\n**Key points**\n\n- Gears: flow tied to rpm. Swash plate: flow adjusted, pressure held.\n- PTU: power, no fluid.\n- RAT: limited emergency supply, depends on speed.\n- Demand pump: automatic support.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.03.02.02.10",
+        "021.03.02.02.11",
+        "021.03.02.02.14"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.10, 021.03.02.02.11, 021.03.02.02.14"
+    },
+    {
+      "concept_id": "ATPL_021_104_C03",
+      "title": "Les organes du circuit",
+      "title_en": "The components of the system",
+      "content": "Chaque organe répond à une question : stocker, transformer, protéger ou diriger.\n\n### Stocker et refroidir\n- **Réservoir** (reservoir) : réserve de liquide. **Pressurisé** par de l’air sur les avions volant haut, pour que la pompe aspire sans former de bulles (cavitation) ; non pressurisé à basse altitude.\n- **Accumulateur** : une membrane, une vessie ou un piston sépare le liquide d’un gaz (azote). Il **amortit les à-coups**, répond aux demandes brèves et **garde une réserve** pour quelques manœuvres, comme le frein de parc. Il n’augmente pas la pression nominale.\n- **Drain de carter** (case drain) : ramène le liquide qui graisse et refroidit la pompe ; il passe souvent par un **échangeur**.\n- **Filtres** : arrêtent les particules.\n\n### Transformer\n- **Vérin simple effet** : poussé par la pression d’un côté, rappelé par un ressort.\n- **Vérin double effet** : pression d’un côté ou de l’autre. **À la rentrée, la tige occupe une partie de la surface** : la force est plus faible qu’à la sortie.\n- **Moteur hydraulique** : fournit une rotation (volets, PTU).\n\nExemple : 100 bar, piston 50 cm², tige 20 cm². À la rentrée, la surface utile est 50 − 20 = 30 cm². Comme 100 bar valent 1 000 N/cm², la force est 30 000 N, soit 30 kN.\n\n### Protéger et diriger\n\n| Organe | Ce qu’il fait |\n|---|---|\n| **Clapet antiretour** (non-return, check valve) | un seul sens de passage |\n| **Clapet de décharge** (relief valve) | s’ouvre quand la **pression** est trop forte |\n| **Restricteur** | ralentit un mouvement |\n| **Sélecteur** linéaire ou rotatif, à deux ou quatre orifices | ouvre un passage, ou inverse le sens d’un vérin |\n| **Clapet de dérivation** (bypass valve) | laisse passer le liquide si un filtre se bouche, ou isole un organe |\n| **Navette** (shuttle valve) | passe de l’alimentation normale à celle de secours |\n| **Robinet coupe-feu** (fire shut-off valve) | coupe l’arrivée de liquide au moteur en feu |\n| **Clapet de priorité** (priority valve) | **pression basse** : réserve le liquide aux organes vitaux |\n| **Clapet fusible** (fuse valve) | **débit** anormal : se ferme pour limiter la perte après une rupture |\n\nLes tuyaux de pression sont rigides et épais, ceux de retour plus légers.\n\n**À retenir**\n\n- Accumulateur : réserve et amortisseur.\n- Décharge = trop de pression ; priorité = pas assez ; fusible = trop de débit.\n- Rentrée d’un double effet : surface moins la tige.",
+      "content_en": "Each component answers a need: storing, converting, protecting or directing.\n\n### Storing and cooling\n- **Reservoir**: supply of fluid. **Pressurised** with air on high-flying aircraft, so that the pump draws without forming bubbles (cavitation); unpressurised at low altitude.\n- **Accumulator**: a diaphragm, a bladder or a piston separates the fluid from a gas (nitrogen). It **damps surges**, meets brief demands and **keeps a reserve** for a few operations, such as the parking brake. It does not increase the nominal pressure.\n- **Case drain**: returns the fluid that lubricates and cools the pump; it often passes through a **fluid cooler**.\n- **Filters**: stop particles.\n\n### Converting\n- **Single-acting actuator**: pushed by pressure on one side, returned by a spring.\n- **Double-acting actuator**: pressure on one side or the other. **On retraction, the rod takes up part of the area**: the force is lower than on extension.\n- **Hydraulic motor**: provides rotation (flaps, PTU).\n\nExample: 100 bar, piston 50 cm², rod 20 cm². On retraction, the effective area is 50 − 20 = 30 cm². As 100 bar equals 1,000 N/cm², the force is 30,000 N, that is 30 kN.\n\n### Protecting and directing\n\n| Component | What it does |\n|---|---|\n| **Non-return valve** (check valve) | one direction of flow only |\n| **Relief valve** | opens when the **pressure** is too high |\n| **Restrictor valve** | slows down a movement |\n| **Selector valve**, linear or rotary, with two or four ports | opens a passage, or reverses the direction of an actuator |\n| **Bypass valve** | lets fluid through if a filter clogs, or isolates a component |\n| **Shuttle valve** | changes from normal to emergency supply |\n| **Fire shut-off valve** | cuts the fluid supply to the engine on fire |\n| **Priority valve** | **low pressure**: reserves the fluid for the vital components |\n| **Fuse valve** | abnormal **flow**: closes to limit the loss after a rupture |\n\nPressure pipes are rigid and thick, return pipes lighter.\n\n**Key points**\n\n- Accumulator: reserve and damper.\n- Relief = too much pressure; priority = not enough; fuse = too much flow.\n- Retraction of a double-acting actuator: area minus the rod.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.03.02.02.13"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.13"
+    },
+    {
+      "concept_id": "ATPL_021_104_C04",
+      "title": "Redondance et lecture d’un schéma",
+      "title_en": "Redundancy and reading a schematic",
+      "content": "Perdre toute l’hydraulique d’un avion de ligne, c’est presque perdre l’avion. Le concepteur multiplie donc les chemins.\n\n### Comment on obtient la redondance\n- **Plusieurs circuits séparés**, deux à quatre selon l’avion, chacun avec **son réservoir**, ses pompes et ses tuyaux.\n- **Plusieurs sources par circuit** : moteur, électricité, PTU, éolienne.\n- **Plusieurs vérins par gouverne**, alimentés par des circuits différents : un circuit perdu, la gouverne bouge encore.\n- **Des tuyaux éloignés** les uns des autres, avec des clapets fusibles.\n\nUn réservoir commun ruinerait tout : une seule fuite viderait l’ensemble.\n\n### Lire un schéma de manuel d’équipage\nLe schéma du FCOM (flight crew operating manual) se lit dans le sens du liquide :\n1. le réservoir et sa quantité ;\n2. le robinet coupe-feu, puis les pompes et leur source d’énergie ;\n3. la ligne de pression et sa valeur ;\n4. le clapet de priorité : ce qui est avant lui est vital, ce qui est après est délesté ;\n5. les consommateurs, puis le retour.\n\n### Raisonner sur une panne\nPour chaque circuit, posez deux questions : **a-t-il encore du liquide ? a-t-il encore une source ?** Il faut deux « oui ».\n\nExemple : un circuit A n’a qu’une pompe de moteur et un PTU relié au circuit B. Le moteur s’arrête, B est sain : B entraîne le PTU et A reste sous pression. Si A avait perdu son liquide, le PTU tournerait pour rien. Si c’est B qui n’a plus de liquide, il ne peut plus rien entraîner.\n\n**À retenir**\n\n- Circuits séparés, réservoirs séparés, sources variées.\n- Un circuit vit s’il a du liquide **et** une source.",
+      "content_en": "Losing all the hydraulics of an airliner almost means losing the aircraft. The designer therefore multiplies the paths.\n\n### How redundancy is obtained\n- **Several separate systems**, two to four depending on the aircraft, each with **its own reservoir**, pumps and pipes.\n- **Several sources per system**: engine, electricity, PTU, ram-air turbine.\n- **Several actuators per control surface**, supplied by different systems: with one system lost, the surface still moves.\n- **Pipes kept apart** from one another, with fuse valves.\n\nA common reservoir would ruin everything: a single leak would empty the whole.\n\n### Reading a crew manual schematic\nThe schematic in the FCOM (flight crew operating manual) is read in the direction of the fluid:\n1. the reservoir and its quantity;\n2. the fire shut-off valve, then the pumps and their power source;\n3. the pressure line and its value;\n4. the priority valve: what comes before it is vital, what comes after it is shed;\n5. the consumers, then the return.\n\n### Reasoning about a failure\nFor each system, ask two questions: **does it still have fluid? does it still have a source?** Two “yes” answers are needed.\n\nExample: a system A has only an engine pump and a PTU connected to system B. The engine stops, B is healthy: B drives the PTU and A stays pressurised. If A had lost its fluid, the PTU would turn for nothing. If it is B that has no fluid left, it can no longer drive anything.\n\n**Key points**\n\n- Separate systems, separate reservoirs, varied sources.\n- A system lives if it has fluid **and** a source.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.03.02.02.15",
+        "021.03.02.02.16"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.15, 021.03.02.02.16"
+    },
+    {
+      "concept_id": "ATPL_021_104_C05",
+      "title": "Surveiller le circuit et reconnaître une panne",
+      "title_en": "Monitoring the system and recognising a failure",
+      "content": "Trois aiguilles suffisent pour raconter une panne : quantité, pression, température. C’est leur combinaison qui parle.\n\n### Les indications\n- **Quantité** de chaque réservoir.\n- **Pression** de chaque circuit.\n- **Température** du liquide, ou alarme de surchauffe d’une pompe.\n- **Alarmes** : pression basse d’une pompe ou d’un circuit, niveau bas, surchauffe.\n\n### Une forte demande\nQuand plusieurs gros consommateurs agissent ensemble (train et volets en approche), le débit demandé grimpe. La pompe tient la pression **jusqu’à son débit maximal** ; au-delà, la pression **s’effondre**. Les mouvements ralentissent, la pompe de demande démarre, et sous un seuil le **clapet de priorité isole les consommateurs secondaires**. Les commandes de vol retrouvent alors leur pression.\n\nMéthode : additionner les débits, lire la pression sur la courbe de la pompe, comparer au seuil du clapet.\n\n### Trois pannes\n\n| Indications | Cause probable | Conséquence |\n|---|---|---|\n| Niveau qui **baisse sans cesse**, pression encore normale | **fuite externe** | la pression tombera quand le réservoir sera presque vide |\n| Pression **basse**, niveau normal | pompe en panne, ou demande trop forte | consommateurs lents ou perdus ; une autre source peut reprendre |\n| Température **élevée**, niveau normal | pompe fatiguée ou **fuite interne** : le liquide passe de force par un jeu et chauffe sans quitter le circuit | liquide trop fluide, joints abîmés : arrêter la pompe concernée selon la check-list |\n\nUne fuite externe perd du liquide ; une fuite interne perd de l’énergie. Le liquide se contracte un peu au froid : une faible baisse stable en croisière est normale.\n\nAvant de mettre en marche un PTU ou une pompe de secours, vérifiez le niveau : pomper dans un circuit percé le vide plus vite.\n\n**À retenir**\n\n- Niveau en baisse : fuite. Pression basse seule : pompe ou demande.\n- Chaleur sans perte : pompe ou fuite interne.\n- Trop de débit demandé : la pression s’effondre, la priorité joue.",
+      "content_en": "Three needles are enough to tell the story of a failure: quantity, pressure, temperature. It is their combination that speaks.\n\n### The indications\n- **Quantity** in each reservoir.\n- **Pressure** in each system.\n- **Temperature** of the fluid, or pump overheat warning.\n- **Alerts**: low pressure of a pump or system, low level, overheat.\n\n### A high demand\nWhen several large consumers act together (gear and flaps on approach), the flow demanded climbs. The pump holds the pressure **up to its maximum flow**; beyond that, the pressure **collapses**. Movements slow down, the demand pump starts, and below a threshold the **priority valve isolates the secondary consumers**. The flight controls then recover their pressure.\n\nMethod: add up the flows, read the pressure on the pump curve, compare with the valve threshold.\n\n### Three failures\n\n| Indications | Probable cause | Consequence |\n|---|---|---|\n| Level that **keeps falling**, pressure still normal | **external leak** | the pressure will fall when the reservoir is almost empty |\n| **Low** pressure, normal level | pump failed, or demand too high | consumers slow or lost; another source may take over |\n| **High** temperature, normal level | worn pump or **internal leak**: the fluid is forced through a clearance and heats up without leaving the system | fluid too thin, damaged seals: switch off the pump concerned according to the checklist |\n\nAn external leak loses fluid; an internal leak loses energy. The fluid contracts a little in the cold: a small, stable drop in cruise is normal.\n\nBefore starting a PTU or a standby pump, check the level: pumping into a punctured system empties it faster.\n\n**Key points**\n\n- Falling level: leak. Low pressure alone: pump or demand.\n- Heat without loss: pump or internal leak.\n- Too much flow demanded: the pressure collapses, priority comes into play.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.03.02.02.17",
+        "021.03.02.02.18",
+        "021.03.02.02.19"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.17, 021.03.02.02.18, 021.03.02.02.19"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_104_C01",
+      "concept_title": "Basse pression, haute pression",
+      "level": 2,
+      "question": "Un constructeur fait passer la pression d’un circuit de 3 000 à 5 000 psi. Pour garder la même force, la surface du piston d’un vérin devient, par rapport à la surface de départ :",
+      "question_en": "A manufacturer raises the pressure of a system from 3,000 to 5,000 psi. To keep the same force, the piston area of an actuator becomes, relative to the original area:",
+      "options": [
+        "40 %",
+        "167 %",
+        "60 %",
+        "36 %"
+      ],
+      "options_en": [
+        "40 %",
+        "167 %",
+        "60 %",
+        "36 %"
+      ],
+      "correct_answer": "60 %",
+      "explanation": "Force = pression × surface : à force égale, la surface varie à l’inverse de la pression, soit 3 000 ÷ 5 000 = 60 %. C’est le gain de masse et de place de la haute pression. Répondre 40 % donne la réduction et non la surface restante. Répondre 167 % renverse le rapport, et 36 % l’élève au carré comme s’il s’agissait de diamètres.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "Force = pressure × area: for the same force, the area varies inversely with pressure, that is 3,000 ÷ 5,000 = 60 %. This is the weight and size benefit of high pressure. Answering 40 % gives the reduction and not the remaining area. Answering 167 % inverts the ratio, and 36 % squares it as if diameters were involved.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.07",
+        "021.03.02.02.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.07, 021.03.02.02.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "3000/5000*100",
+        "value": 60,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_104_C01",
+      "concept_title": "Basse pression, haute pression",
+      "level": 2,
+      "question": "Le circuit basse pression d’un avion léger est alimenté par une pompe à engrenages entraînée par le moteur. Que se passe-t-il quand le régime moteur augmente ?",
+      "question_en": "The low-pressure system of a light aeroplane is supplied by an engine-driven gear pump. What happens when the engine speed increases?",
+      "options": [
+        "Le débit augmente, et la pompe réduit elle-même la course de ses pistons",
+        "Le débit augmente, et un clapet renvoie l’excédent au réservoir",
+        "Le débit reste constant, et un clapet laisse monter la pression au réservoir",
+        "Le débit reste constant, car le volume déplacé à chaque tour est fixe"
+      ],
+      "options_en": [
+        "The flow increases, and the pump itself reduces the stroke of its pistons",
+        "The flow increases, and a valve sends the excess back to the reservoir",
+        "The flow stays constant, and a valve lets the pressure rise in the reservoir",
+        "The flow stays constant, because the volume displaced per revolution is fixed"
+      ],
+      "correct_answer": "Le débit augmente, et un clapet renvoie l’excédent au réservoir",
+      "explanation": "Une pompe à engrenages déplace un volume fixe par tour : plus elle tourne vite, plus elle débite. L’excédent passe par un régulateur ou un clapet de décharge vers le réservoir. Dire que le volume par tour est fixe est vrai, mais en conclure un débit constant oublie le nombre de tours. La course de pistons réglable appartient aux pompes à plateau inclinable.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "A gear pump displaces a fixed volume per revolution: the faster it turns, the more it delivers. The excess goes through a regulator or relief valve to the reservoir. Saying that the volume per revolution is fixed is true, but concluding that the flow is constant forgets the number of revolutions. An adjustable piston stroke belongs to swash-plate pumps.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.08",
+        "021.03.02.02.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.08, 021.03.02.02.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C02",
+      "concept_title": "Pompes et sources de pression",
+      "level": 2,
+      "question": "Une pompe à pistons et plateau inclinable tourne à régime constant. Tous les consommateurs se ferment et la pression atteint sa valeur nominale. Que fait le plateau ?",
+      "question_en": "A swash-plate piston pump turns at constant rpm. All consumers close and the pressure reaches its nominal value. What does the plate do?",
+      "options": [
+        "Il s’incline davantage, et la course des pistons devient presque nulle",
+        "Il se redresse, et la course des pistons devient presque nulle",
+        "Il s’incline davantage, et la course des pistons devient maximale",
+        "Il se redresse, et la course des pistons devient maximale"
+      ],
+      "options_en": [
+        "It tilts further, and the stroke of the pistons becomes almost zero",
+        "It straightens, and the stroke of the pistons becomes almost zero",
+        "It tilts further, and the stroke of the pistons becomes maximum",
+        "It straightens, and the stroke of the pistons becomes maximum"
+      ],
+      "correct_answer": "Il se redresse, et la course des pistons devient presque nulle",
+      "explanation": "L’inclinaison du plateau commande la course des pistons, donc le débit. Sans consommateur, le compensateur redresse le plateau : les pistons tournent presque sans aller et venir, la pression tient et le débit est presque nul. Un plateau plus incliné augmenterait la course et le débit : c’est ce qui se passe quand un consommateur s’ouvre.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The tilt of the plate controls the stroke of the pistons, hence the flow. Without a consumer, the compensator straightens the plate: the pistons rotate almost without moving in and out, the pressure holds and the flow is almost zero. A more tilted plate would increase the stroke and the flow: this is what happens when a consumer opens.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C02",
+      "concept_title": "Pompes et sources de pression",
+      "level": 1,
+      "question": "Que transmet une unité de transfert de puissance (PTU) placée entre deux circuits hydrauliques ?",
+      "question_en": "What does a power transfer unit (PTU) placed between two hydraulic systems transmit?",
+      "options": [
+        "Du liquide sous pression, pour refroidir le circuit en panne",
+        "De l’énergie mécanique, avec un léger mélange des deux liquides",
+        "De l’énergie mécanique, les deux liquides restant séparés",
+        "Du liquide sous pression, pour remplir le circuit qui fuit"
+      ],
+      "options_en": [
+        "Pressurised fluid, to cool the failed system",
+        "Mechanical energy, with a slight mixing of the two fluids",
+        "Mechanical energy, with the two fluids kept separate",
+        "Pressurised fluid, to refill the leaking system"
+      ],
+      "correct_answer": "De l’énergie mécanique, les deux liquides restant séparés",
+      "explanation": "Dans un PTU, un moteur hydraulique entraîné par le circuit sain fait tourner, par un arbre, la pompe de l’autre circuit. Aucun liquide ne passe : une fuite d’un côté ne vide pas l’autre. C’est aussi pourquoi un PTU ne sert à rien si le circuit receveur n’a plus de liquide. Le voir comme un remplissage est l’erreur habituelle.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "In a PTU, a hydraulic motor driven by the healthy system turns, through a shaft, the pump of the other system. No fluid passes: a leak on one side does not empty the other. This is also why a PTU is useless if the receiving system has no fluid left. Seeing it as a refill is the usual mistake.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C02",
+      "concept_title": "Pompes et sources de pression",
+      "level": 1,
+      "question": "Après l’arrêt de tous les moteurs, l’éolienne de secours (RAT) entraîne une pompe hydraulique. De quoi dépend surtout la puissance disponible ?",
+      "question_en": "After all engines have stopped, the ram-air turbine (RAT) drives a hydraulic pump. What does the available power mainly depend on?",
+      "options": [
+        "De la vitesse air de l’avion, donc elle baisse en approche lente",
+        "De la rotation résiduelle des moteurs, donc elle baisse avec le temps",
+        "De la pression de cabine, donc elle baisse en descente",
+        "De la charge des batteries, donc elle baisse avec le temps"
+      ],
+      "options_en": [
+        "On the airspeed of the aircraft, so it falls on a slow approach",
+        "On the residual rotation of the engines, so it falls with time",
+        "On the cabin pressure, so it falls in the descent",
+        "On the charge of the batteries, so it falls with time"
+      ],
+      "correct_answer": "De la vitesse air de l’avion, donc elle baisse en approche lente",
+      "explanation": "L’éolienne est une hélice sortie dans le vent relatif : sa puissance, déjà limitée, augmente avec la vitesse de l’avion et diminue quand il ralentit. Les moteurs en moulinet entraînent leurs propres pompes, pas l’éolienne. Les batteries alimentent des pompes électriques. La pression de cabine ne joue aucun rôle.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The ram-air turbine is a propeller lowered into the relative wind: its power, already limited, increases with the speed of the aircraft and falls when it slows down. Windmilling engines drive their own pumps, not the ram-air turbine. Batteries supply electric pumps. Cabin pressure plays no part.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C02",
+      "concept_title": "Pompes et sources de pression",
+      "level": 2,
+      "question": "Sur un avion de transport, une pompe de demande est laissée sur la position automatique. Quand fonctionne-t-elle ?",
+      "question_en": "On a transport aeroplane, a demand pump is left in the automatic position. When does it operate?",
+      "options": [
+        "Quand la pression dépasse sa valeur nominale, par exemple tous les consommateurs fermés",
+        "En continu, à égalité avec la pompe principale, pour partager l’usure entre les deux",
+        "Au sol moteurs arrêtés, pour les essais de maintenance, puis elle reste coupée en vol",
+        "Quand la pompe principale ne tient plus la pression, par exemple train et volets en mouvement"
+      ],
+      "options_en": [
+        "When the pressure exceeds its nominal value, for example with all consumers closed",
+        "Continuously, equally with the main pump, to share the wear between the two",
+        "On the ground with engines stopped, for maintenance tests, then it stays off in flight",
+        "When the main pump can no longer hold the pressure, for example with gear and flaps moving"
+      ],
+      "correct_answer": "Quand la pompe principale ne tient plus la pression, par exemple train et volets en mouvement",
+      "explanation": "La pompe de demande vient en renfort : elle démarre quand la pression baisse ou quand on prévoit un fort débit, comme la sortie du train et des volets. Une pression trop haute concerne le clapet de décharge. Elle ne tourne pas en continu : c’est le rôle de la pompe principale. La limiter à la maintenance ignore sa raison d’être en vol.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The demand pump provides support: it starts when the pressure falls or when a high flow is expected, such as gear and flap extension. Excessive pressure concerns the relief valve. It does not run continuously: that is the role of the main pump. Restricting it to maintenance ignores its purpose in flight.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.14"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.14",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C03",
+      "concept_title": "Les organes du circuit",
+      "level": 2,
+      "question": "Quelles fonctions un accumulateur hydraulique à azote remplit-il ?\n\n1. Il élève la pression au-dessus de la valeur nominale.\n2. Il amortit les variations brusques de pression.\n3. Il refroidit le liquide de retour des pompes.\n4. Il garde une réserve pour quelques manœuvres, pompes arrêtées.\n\nLes affirmations exactes sont :",
+      "question_en": "Which functions does a nitrogen hydraulic accumulator perform?\n\n1. It raises the pressure above the nominal value.\n2. It damps sudden pressure variations.\n3. It cools the fluid returning from the pumps.\n4. It keeps a reserve for a few operations with the pumps stopped.\n\nThe correct statements are:",
+      "options": [
+        "1 et 3",
+        "2 et 3",
+        "2 et 4",
+        "1 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "2 and 3",
+        "2 and 4",
+        "1 and 4"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "Le gaz se comprime et se détend : il absorbe les à-coups et restitue du liquide sous pression quand les pompes sont arrêtées, par exemple pour le frein de parc. Il est rempli par les pompes et ne peut donc pas dépasser leur pression. Le refroidissement revient au circuit de drainage des pompes et à son échangeur.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The gas compresses and expands: it absorbs surges and gives back pressurised fluid when the pumps are stopped, for example for the parking brake. It is filled by the pumps and therefore cannot exceed their pressure. Cooling is the task of the pump case drain and its cooler.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C03",
+      "concept_title": "Les organes du circuit",
+      "level": 3,
+      "question": "Un vérin double effet travaille sous 200 bar (1 bar = 10 N/cm²). Son piston mesure 30 cm² et sa tige 10 cm² de section. Pression de retour négligée, quelle force fournit-il à la rentrée de la tige ?",
+      "question_en": "A double-acting actuator works at 200 bar (1 bar = 10 N/cm²). Its piston measures 30 cm² and its rod has a cross-section of 10 cm². Neglecting return pressure, what force does it supply when the rod retracts?",
+      "options": [
+        "80 kN",
+        "20 kN",
+        "60 kN",
+        "40 kN"
+      ],
+      "options_en": [
+        "80 kN",
+        "20 kN",
+        "60 kN",
+        "40 kN"
+      ],
+      "correct_answer": "40 kN",
+      "explanation": "À la rentrée, la pression agit du côté de la tige : la surface utile est 30 − 10 = 20 cm². La pression vaut 200 × 10 = 2 000 N/cm², donc la force est 2 000 × 20 = 40 000 N, soit 40 kN. Garder 30 cm² donne 60 kN, la force à la sortie. Ajouter la tige donne 80 kN ; prendre la tige seule donne 20 kN.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "On retraction, the pressure acts on the rod side: the effective area is 30 − 10 = 20 cm². The pressure is 200 × 10 = 2,000 N/cm², so the force is 2,000 × 20 = 40,000 N, that is 40 kN. Keeping 30 cm² gives 60 kN, the extension force. Adding the rod gives 80 kN; taking the rod alone gives 20 kN.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "200*10*(30-10)/1000",
+        "value": 40,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_021_104_C03",
+      "concept_title": "Les organes du circuit",
+      "level": 1,
+      "question": "Une conduite hydraulique se rompt près d’une roue. Quel organe limite la perte de liquide en réagissant à un débit anormalement élevé ?",
+      "question_en": "A hydraulic pipe breaks near a wheel. Which component limits the loss of fluid by reacting to an abnormally high flow?",
+      "options": [
+        "Le clapet fusible (fuse valve)",
+        "Le clapet de décharge (relief valve)",
+        "Le clapet de priorité (priority valve)",
+        "Le clapet antiretour (check valve)"
+      ],
+      "options_en": [
+        "The fuse valve",
+        "The relief valve",
+        "The priority valve",
+        "The check valve"
+      ],
+      "correct_answer": "Le clapet fusible (fuse valve)",
+      "explanation": "Le clapet fusible se ferme quand le débit ou le volume qui le traverse dépasse une valeur : il isole la conduite rompue. Le clapet de priorité réagit à une pression basse et délaisse les consommateurs secondaires. Le clapet de décharge s’ouvre quand la pression est trop forte. Le clapet antiretour empêche seulement le liquide de revenir en arrière.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The fuse valve closes when the flow or volume passing through it exceeds a value: it isolates the broken pipe. The priority valve reacts to low pressure and sheds the secondary consumers. The relief valve opens when the pressure is too high. The check valve only prevents the fluid from flowing back.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C03",
+      "concept_title": "Les organes du circuit",
+      "level": 2,
+      "question": "Le réservoir hydraulique d’un avion de ligne est pressurisé avec de l’air. Dans quel but ?",
+      "question_en": "The hydraulic reservoir of an airliner is pressurised with air. For what purpose?",
+      "options": [
+        "Alimenter la pompe sans formation de bulles, malgré la faible pression en altitude",
+        "Fournir la pression nominale du circuit quand les pompes sont arrêtées",
+        "Dissoudre de l’air dans le liquide pour amortir les à-coups de pression",
+        "Refroidir le liquide qui revient des vérins avant qu’il ne rejoigne la pompe"
+      ],
+      "options_en": [
+        "To feed the pump without bubbles forming, despite the low pressure at altitude",
+        "To supply the nominal system pressure when the pumps are stopped",
+        "To dissolve air in the fluid in order to damp pressure surges",
+        "To cool the fluid returning from the actuators before it reaches the pump"
+      ],
+      "correct_answer": "Alimenter la pompe sans formation de bulles, malgré la faible pression en altitude",
+      "explanation": "En altitude, la pression ambiante est faible et le liquide aspiré peut former des bulles de vapeur : la pompe cavite et s’abîme. Une légère pression d’air pousse le liquide vers elle. Cette pression est très loin des 3 000 psi du circuit. Le refroidissement revient à un échangeur, l’amortissement à l’accumulateur ; de l’air dans le liquide serait au contraire un défaut.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "At altitude, the ambient pressure is low and the fluid being drawn may form vapour bubbles: the pump cavitates and is damaged. A slight air pressure pushes the fluid towards it. This pressure is very far from the 3,000 psi of the system. Cooling is the task of a cooler, damping that of the accumulator; air in the fluid would on the contrary be a defect.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C04",
+      "concept_title": "Redondance et lecture d’un schéma",
+      "level": 3,
+      "question": "Le tableau décrit les trois circuits hydrauliques d’un bimoteur. En vol, le moteur 1 est arrêté et le circuit Y a perdu tout son liquide. L’alimentation électrique est normale. Quels circuits peuvent encore être sous pression ?\n\n| Circuit | Sources de pression |\n|---|---|\n| X | pompe du moteur 1 ; PTU entraîné par le circuit Y |\n| Y | pompe du moteur 2 ; pompe électrique |\n| Z | pompe électrique ; éolienne (RAT) |",
+      "question_en": "The table describes the three hydraulic systems of a twin-engine aeroplane. In flight, engine 1 is shut down and system Y has lost all its fluid. The electrical supply is normal. Which systems can still be pressurised?\n\n| System | Pressure sources |\n|---|---|\n| X | engine 1 pump; PTU driven by system Y |\n| Y | engine 2 pump; electric pump |\n| Z | electric pump; ram-air turbine (RAT) |",
+      "options": [
+        "Y et Z",
+        "X et Z",
+        "X",
+        "Z"
+      ],
+      "options_en": [
+        "Y and Z",
+        "X and Z",
+        "X",
+        "Z"
+      ],
+      "correct_answer": "Z",
+      "explanation": "Un circuit a besoin de liquide et d’une source. X a son liquide, mais sa pompe de moteur est perdue et son PTU est entraîné par Y, qui est vide : X est sans pression. Y n’a plus de liquide, donc sa pompe électrique tourne pour rien. Z garde son liquide et sa pompe électrique. Compter X oublie que le PTU dépend de Y ; compter Y regarde les pompes sans regarder le niveau.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "A system needs fluid and a source. X has its fluid, but its engine pump is lost and its PTU is driven by Y, which is empty: X has no pressure. Y has no fluid left, so its electric pump turns for nothing. Z keeps its fluid and its electric pump. Counting X forgets that the PTU depends on Y; counting Y looks at the pumps without looking at the level.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.15",
+        "021.03.02.02.16"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.15, 021.03.02.02.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C04",
+      "concept_title": "Redondance et lecture d’un schéma",
+      "level": 1,
+      "question": "Quelle disposition donne la meilleure redondance hydraulique à un avion de transport ?",
+      "question_en": "Which arrangement gives a transport aeroplane the best hydraulic redundancy?",
+      "options": [
+        "Plusieurs circuits séparés, remplis à partir d’un réservoir commun",
+        "Plusieurs circuits séparés, ayant chacun son réservoir et ses pompes",
+        "Un circuit unique, alimenté par plusieurs pompes de types différents",
+        "Un circuit unique, dont chaque tuyau est doublé par un second"
+      ],
+      "options_en": [
+        "Several separate systems, filled from a common reservoir",
+        "Several separate systems, each with its own reservoir and pumps",
+        "A single system, supplied by several pumps of different types",
+        "A single system, in which each pipe is duplicated by a second one"
+      ],
+      "correct_answer": "Plusieurs circuits séparés, ayant chacun son réservoir et ses pompes",
+      "explanation": "La redondance demande des voies indépendantes : si un circuit se vide, les autres gardent leur liquide et leurs sources. Un réservoir commun crée une cause commune, car une fuite viderait tout. Un circuit unique, même avec plusieurs pompes ou des tuyaux doublés, reste à la merci d’une seule perte de liquide.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "Redundancy requires independent channels: if one system empties, the others keep their fluid and their sources. A common reservoir creates a common cause, because one leak would empty everything. A single system, even with several pumps or duplicated pipes, remains at the mercy of a single loss of fluid.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.15"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.15",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C05",
+      "concept_title": "Surveiller le circuit et reconnaître une panne",
+      "level": 3,
+      "question": "La figure en annexe donne la pression d’un circuit selon le débit demandé. Les commandes de vol prennent 12 L/min, les volets 13 L/min et le train 20 L/min. Un clapet de priorité coupe volets et train sous 2 000 psi. Que se passe-t-il si les trois agissent ensemble ?\n\n![Annexe : pression fournie par une pompe selon le débit demandé](/illustrations/quiz-pro-021-104-f1.svg)",
+      "question_en": "The figure in the appendix gives the pressure of a system against the flow demanded. The flight controls take 12 L/min, the flaps 13 L/min and the gear 20 L/min. A priority valve cuts off flaps and gear below 2,000 psi. What happens if all three operate together?\n\n![Appendix: pressure supplied by a pump against the flow demanded](/illustrations/en/quiz-pro-021-104-f1.svg)",
+      "options": [
+        "La pression chute vers 1 500 psi et y reste, volets et train ralentis",
+        "La pression chute vers 1 500 psi, puis remonte une fois volets et train isolés",
+        "La pression se maintient vers 2 850 psi, et les trois consommateurs restent servis",
+        "La pression se maintient vers 2 950 psi, une fois les commandes de vol isolées"
+      ],
+      "options_en": [
+        "The pressure drops to about 1,500 psi and stays there, with flaps and gear slowed",
+        "The pressure drops to about 1,500 psi, then recovers once flaps and gear are isolated",
+        "The pressure holds at about 2,850 psi, and the three consumers remain supplied",
+        "The pressure holds at about 2,950 psi, once the flight controls are isolated"
+      ],
+      "correct_answer": "La pression chute vers 1 500 psi, puis remonte une fois volets et train isolés",
+      "explanation": "Débit total : 12 + 13 + 20 = 45 L/min. La courbe donne alors environ 1 500 psi, sous le seuil de 2 000 psi : le clapet isole volets et train. Il ne reste que 12 L/min et la pression remonte vers 2 950 psi. Rester à 1 500 psi oublie l’action du clapet. Lire 2 850 psi revient à oublier un consommateur. Les commandes de vol sont protégées, pas délestées.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "Total flow: 12 + 13 + 20 = 45 L/min. The curve then gives about 1,500 psi, below the 2,000 psi threshold: the valve isolates flaps and gear. Only 12 L/min remain and the pressure recovers to about 2,950 psi. Staying at 1,500 psi forgets the action of the valve. Reading 2,850 psi amounts to forgetting a consumer. The flight controls are protected, not shed.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.17",
+        "021.03.02.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.17, 021.03.02.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C05",
+      "concept_title": "Surveiller le circuit et reconnaître une panne",
+      "level": 2,
+      "question": "En croisière, la quantité d’un réservoir hydraulique passe de 90 % à 40 % en vingt minutes, avec une pression et une température normales. Quelle interprétation est la bonne ?",
+      "question_en": "In cruise, the quantity of a hydraulic reservoir goes from 90 % to 40 % in twenty minutes, with normal pressure and temperature. Which interpretation is correct?",
+      "options": [
+        "Une contraction du liquide froid ; la pression restera normale jusqu’à l’arrivée",
+        "Une fuite interne ; la pression tombera quand le réservoir sera presque vide",
+        "Une fuite externe ; la pression tombera quand le réservoir sera presque vide",
+        "Une usure de la pompe ; la pression restera normale tant qu’elle tourne"
+      ],
+      "options_en": [
+        "A contraction of the cold fluid; the pressure will stay normal until arrival",
+        "An internal leak; the pressure will fall when the reservoir is almost empty",
+        "An external leak; the pressure will fall when the reservoir is almost empty",
+        "Wear of the pump; the pressure will stay normal as long as it turns"
+      ],
+      "correct_answer": "Une fuite externe ; la pression tombera quand le réservoir sera presque vide",
+      "explanation": "Du liquide quitte le circuit : c’est une fuite externe. La pompe tient la pression tant qu’elle aspire du liquide, puis tout s’effondre : il faut agir avant. Une fuite interne ramène le liquide au réservoir, sans baisse de niveau. Le froid ne fait perdre que quelques pour cent, puis le niveau se stabilise. Une pompe usée ne consomme pas de liquide.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "Fluid is leaving the system: this is an external leak. The pump holds the pressure as long as it draws fluid, then everything collapses: action must be taken before. An internal leak returns the fluid to the reservoir, without a drop in level. Cold causes a loss of only a few per cent, then the level stabilises. A worn pump does not consume fluid.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_104_C05",
+      "concept_title": "Surveiller le circuit et reconnaître une panne",
+      "level": 2,
+      "question": "L’écran d’un circuit hydraulique affiche une quantité normale, une pression à peine réduite et une température qui monte vers la limite. Quelle cause est la plus probable ?",
+      "question_en": "The display of a hydraulic system shows a normal quantity, a slightly reduced pressure and a temperature rising towards the limit. Which cause is the most likely?",
+      "options": [
+        "Une fuite interne : le liquide passe de force par un jeu et revient au réservoir",
+        "Un robinet coupe-feu fermé : la pompe ne reçoit plus de liquide du réservoir",
+        "Un accumulateur vidé de son azote : le gaz perdu réchauffe le liquide de retour",
+        "Une fuite externe : le liquide restant circule plus vite et frotte davantage"
+      ],
+      "options_en": [
+        "An internal leak: the fluid is forced through a clearance and returns to the reservoir",
+        "A closed fire shut-off valve: the pump no longer receives fluid from the reservoir",
+        "An accumulator that has lost its nitrogen: the lost gas heats the return fluid",
+        "An external leak: the remaining fluid circulates faster and rubs more"
+      ],
+      "correct_answer": "Une fuite interne : le liquide passe de force par un jeu et revient au réservoir",
+      "explanation": "La quantité est normale : rien ne sort du circuit. Le liquide qui passe de force par un jeu, dans un vérin ou une pompe usée, transforme sa pression en chaleur et revient au réservoir. Une fuite externe ferait baisser la quantité. Un accumulateur sans azote donne des à-coups, pas de chaleur. Un robinet coupe-feu fermé ferait tomber la pression.\n\n![Schéma d’un circuit hydraulique : réservoir, pompes, clapet de priorité, consommateurs, retour](/illustrations/pro-021-104.svg)",
+      "explanation_en": "The quantity is normal: nothing is leaving the system. Fluid forced through a clearance, in an actuator or a worn pump, turns its pressure into heat and returns to the reservoir. An external leak would lower the quantity. An accumulator without nitrogen causes surges, not heat. A closed fire shut-off valve would make the pressure fall.\n\n![Diagram of a hydraulic system: reservoir, pumps, priority valve, consumers, return](/illustrations/en/pro-021-104.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:03"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.03.02.02.18",
+        "021.03.02.02.19"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.03.02.02.18, 021.03.02.02.19",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-021-104-f1.svg",
+      "alt": "Annexe : pression fournie par une pompe selon le débit demandé",
+      "alt_en": "Appendix: pressure supplied by a pump against the flow demanded",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Débit total demandé (L/min)",
+          "label_en": "Total flow demanded (L/min)",
+          "min": 0,
+          "max": 50,
+          "step": 5
+        },
+        "y": {
+          "label": "Pression (psi)",
+          "label_en": "Pressure (psi)",
+          "min": 0,
+          "max": 3500,
+          "step": 500
+        },
+        "curves": [
+          {
+            "label": "Pompe du circuit",
+            "label_en": "System pump",
+            "pts": [
+              [
+                0,
+                3000
+              ],
+              [
+                5,
+                2975
+              ],
+              [
+                10,
+                2950
+              ],
+              [
+                15,
+                2925
+              ],
+              [
+                20,
+                2900
+              ],
+              [
+                25,
+                2875
+              ],
+              [
+                30,
+                2850
+              ],
+              [
+                35,
+                2825
+              ],
+              [
+                38,
+                2780
+              ],
+              [
+                40,
+                2650
+              ],
+              [
+                42,
+                2300
+              ],
+              [
+                44,
+                1780
+              ],
+              [
+                45,
+                1500
+              ],
+              [
+                46,
+                1180
+              ],
+              [
+                47,
+                800
+              ],
+              [
+                48,
+                350
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

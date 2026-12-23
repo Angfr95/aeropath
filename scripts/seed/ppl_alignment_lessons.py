@@ -200,6 +200,7 @@ def applications():
         ('Pendant le vol','During flight','Retirer la masse consommée et son moment.','Subtract burned mass and its moment.')],
         objective='Établir un bilan de masse et moments, lire une enveloppe à la masse étudiée et recalculer le centrage après ajout, retrait ou déplacement.', objective_en='Build a mass and moment balance, read an envelope at the relevant mass and recalculate CG after addition, removal or movement.', prerequisites=['Masse, longueur et unités', 'Multiplication, division et proportions'], duration_minutes=40, reference_checked_on='2026-09-27')
 
-if __name__=='__main__':
+if __name__ == '__main__':
+    raise SystemExit('Lot de septembre 2026, déjà appliqué : le relancer remplacerait des chapitres récrits en décembre 2026.')
     main()
     applications()

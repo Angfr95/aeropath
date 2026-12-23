@@ -3,537 +3,750 @@
     "module_id": "PPL_MB_001",
     "program": "PPL",
     "subject": "Mass and Balance",
-    "chapter_title": "Calcul de masse et de centrage",
-    "chapter_title_en": "Mass and balance calculation",
-    "learning_objective_en": "By the end of this lesson, be able to explain and apply: mass, arm and moment; checking the whole envelope; a worked example.",
+    "chapter_title": "Calculer la masse et le centrage",
+    "chapter_title_en": "Calculating mass and balance",
+    "learning_objective": "Établir un devis de masse et centrage, situer le centre de gravité et corriger un chargement en ajoutant ou en déplaçant une charge.",
+    "learning_objective_en": "Draw up a mass and balance calculation, locate the centre of gravity and correct a loading by adding or moving a load.",
     "difficulty": "beginner",
     "prerequisites": [],
     "tags": [
       "mass_and_balance",
       "PPL"
     ],
-    "learning_objective": "À la fin de cette leçon, savoir expliquer et appliquer : masse, bras et moment; vérifier toute l'enveloppe; exemple corrigé.",
-    "estimated_duration_minutes": 10,
+    "estimated_duration_minutes": 40,
     "content_status": "draft",
-    "reference_checked_on": "2026-09-15",
+    "reference_checked_on": "2026-12-22",
     "scope": "PPL(A), France / cadre européen",
     "sources": [
       {
         "title": "FAA — PHAK, chapitre 10 : masse et centrage",
-        "url": "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      },
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "EASA — Air Operations",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
       }
     ],
     "illustration": {
       "src": "/illustrations/ppl-mb-001.svg",
-      "alt": "Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence."
+      "alt": "Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.",
+      "alt_en": "A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.",
+      "title": "Le centre de gravité, point d’équilibre des masses",
+      "title_en": "The centre of gravity, balance point of the masses",
+      "subtitle": "Il se place plus près de la charge la plus lourde.",
+      "subtitle_en": "It lies closer to the heavier load."
     },
     "exam_subject": "flight_performance_planning",
-    "coverage_status": "partial"
+    "coverage_status": "partial",
+    "teaching_order": 1
   },
   "concepts": [
     {
       "concept_id": "PPL_MB_001_C01",
-      "title": "Masse, bras et moment",
-      "title_en": "Mass, arm and moment",
-      "content": "![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)\n\nLe calcul de centrage situe le centre de gravité du chargement. Le bras est la distance d'une masse à une référence définie par le constructeur. Le moment vaut masse × bras. En additionnant les moments puis en divisant par la masse totale, on obtient le bras du centre de gravité, à comparer à l'enveloppe autorisée pour cette masse.",
-      "content_en": "![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)\n\nA balance calculation locates the centre of gravity of the load. An arm is the distance of a mass from the manufacturer's datum. Moment equals mass × arm. Adding all moments and dividing by total mass gives the centre-of-gravity arm, which must be compared with the approved envelope at that mass.",
+      "title": "Référence, bras et moment",
+      "title_en": "Datum, arm and moment",
+      "content": "![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)\n\nUn avion en vol pivote autour de son **centre de gravité** (CG, centre of gravity). C’est le point où s’applique son **poids** total. Le calcul de centrage sert à savoir où se trouve ce point avant le décollage.\n\n### Trois définitions\n- La **référence** (datum) est un plan vertical choisi par le constructeur : cloison pare-feu, bord d’attaque de l’aile ou nez de l’avion. Le manuel de vol dit où elle se trouve.\n- Le **bras de levier**, ou bras (arm), est la distance horizontale entre la référence et une charge.\n- Le **moment** mesure la tendance de cette charge à faire basculer l’avion : **moment = masse × bras**. Avec des kg et des m, il s’exprime en kg·m.\n\n### Le signe du bras\nEn général, un bras est positif vers l’arrière et négatif vers l’avant. Une charge placée devant la référence a donc un moment négatif. Exemple : 7 kg d’huile à 0,60 m devant la cloison pare-feu donnent 7 × (−0,60) = −4,2 kg·m. Oublier le signe fait apparaître le centre de gravité plus en arrière qu’il ne l’est.\n\nLa référence n’est qu’une origine de mesure. En changer modifie tous les bras et tous les moments, mais pas la place du centre de gravité dans l’avion.\n\n### L’équilibre des moments\nAutour du centre de gravité, les moments avant et arrière se compensent, comme sur une balance. Un corps est en **équilibre** à deux conditions : la somme des forces est nulle, et la somme des moments aussi. Une petite masse éloignée équilibre une grosse masse proche. Exemple : 30 kg placés 1,20 m en arrière sont équilibrés par 60 kg placés 0,60 m en avant, car 30 × 1,20 = 60 × 0,60 = 36 kg·m.\n- Une masse ajoutée devant le centre de gravité l’attire vers l’avant ; derrière, elle l’attire vers l’arrière.\n- Une masse ajoutée exactement au centre de gravité ne le déplace pas.\n\n### Des litres aux kilogrammes\nLa pompe et les jaugeurs donnent des litres, le devis demande des kilogrammes : **masse = volume × densité**. L’essence aviation (AVGAS) pèse environ 0,72 kg/L, le kérosène environ 0,8 kg/L et l’huile environ 0,9 kg/L. Exemple : 100 L d’AVGAS pèsent 72 kg ; au bras 1,10 m, leur moment est de 79,2 kg·m.\n\nLes pièges : compter 1 kg par litre, prendre la densité d’un autre carburant, diviser au lieu de multiplier.\n\n### Un manuel en livres et en pouces\nLe manuel d’un avion américain est souvent en livres (lb) et en pouces (in) : **1 kg = 2,205 lb**, soit 1 lb = 0,454 kg, et 1 in = 2,54 cm. Un gallon américain (US gal) d’AVGAS pèse environ 6 lb. Exemple : un pilote de 77 kg, au bras 37 in. 77 × 2,205 ≈ 170 lb ; son moment est de 170 × 37 = 6 290 lb·in. Un devis se fait dans **un seul** système : on convertit tout avant de commencer.\n\n**À retenir**\n- Moment = masse × bras, avec le signe du bras.\n- Changer de référence ne déplace pas le centre de gravité.\n- Litres d’AVGAS × 0,72 = kilogrammes.\n- Kilogrammes × 2,205 = livres : un seul système d’unités par devis.",
+      "content_en": "![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)\n\nAn aeroplane in flight pivots about its **centre of gravity** (CG). It is the point at which its total **weight** acts. The balance calculation tells the pilot where this point is before take-off.\n\n### Three definitions\n- The **datum** is a vertical plane chosen by the manufacturer: firewall, wing leading edge or nose of the aeroplane. The flight manual says where it is.\n- The **arm** is the horizontal distance between the datum and a load.\n- The **moment** measures the tendency of this load to tip the aeroplane: **moment = mass × arm**. With kg and m, it is expressed in kg·m.\n\n### The sign of the arm\nAn arm is usually positive towards the rear and negative towards the front. A load placed ahead of the datum therefore has a negative moment. Example: 7 kg of oil 0.60 m ahead of the firewall give 7 × (−0.60) = −4.2 kg·m. Forgetting the sign makes the centre of gravity appear further aft than it is.\n\nThe datum is only an origin for measurement. Changing it alters every arm and every moment, but not the place of the centre of gravity in the aeroplane.\n\n### Balancing the moments\nAbout the centre of gravity, the forward and aft moments cancel out, as on a pair of scales. A body is in **equilibrium** on two conditions: the sum of the forces is zero, and so is the sum of the moments. A small mass far away balances a large mass close by. Example: 30 kg placed 1.20 m aft are balanced by 60 kg placed 0.60 m forward, because 30 × 1.20 = 60 × 0.60 = 36 kg·m.\n- A mass added ahead of the centre of gravity pulls it forward; behind, it pulls it aft.\n- A mass added exactly at the centre of gravity does not move it.\n\n### From litres to kilograms\nThe pump and the fuel gauges give litres, the calculation needs kilograms: **mass = volume × density**. Aviation gasoline (AVGAS) weighs about 0.72 kg/L, jet fuel about 0.8 kg/L and oil about 0.9 kg/L. Example: 100 L of AVGAS weigh 72 kg; at an arm of 1.10 m, their moment is 79.2 kg·m.\n\nThe traps: counting 1 kg per litre, using the density of another fuel, dividing instead of multiplying.\n\n### A manual in pounds and inches\nThe manual of an American aeroplane is often in pounds (lb) and inches (in): **1 kg = 2.205 lb**, that is 1 lb = 0.454 kg, and 1 in = 2.54 cm. One US gallon (US gal) of AVGAS weighs about 6 lb. Example: a pilot of 77 kg, at an arm of 37 in. 77 × 2.205 ≈ 170 lb; the moment is 170 × 37 = 6,290 lb·in. A load sheet is worked out in **a single** system: convert everything before starting.\n\n**Key points**\n- Moment = mass × arm, with the sign of the arm.\n- Changing the datum does not move the centre of gravity.\n- Litres of AVGAS × 0.72 = kilograms.\n- Kilograms × 2.205 = pounds: a single system of units per load sheet.",
       "difficulty": "beginner",
       "tags": [
         "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Masse, bras et moment"
+      "syllabus_items": [
+        "FPP.05",
+        "FPP.04"
+      ],
+      "learning_objective": "Référence, bras et moment",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre ; Calculs de masse, masses forfaitaires"
     },
     {
       "concept_id": "PPL_MB_001_C02",
-      "title": "Vérifier toute l'enveloppe",
-      "title_en": "Checking the whole envelope",
-      "content": "Respecter la masse maximale ne garantit pas le centrage. La fiche de pesée, les positions des sièges, les bagages et le carburant doivent correspondre à l'avion réel. La consommation peut déplacer le centre de gravité ; vérifier les phases pertinentes du vol. Un centrage trop arrière peut réduire la stabilité longitudinale et les marges de contrôle.",
-      "content_en": "Meeting maximum mass does not guarantee correct balance. The weighing report, seat positions, baggage and fuel must match the actual aircraft. Fuel consumption can move the centre of gravity; check relevant flight phases. An excessively aft CG may reduce longitudinal stability and control margins.",
+      "title": "Du devis au centre de gravité",
+      "title_en": "From the load sheet to the centre of gravity",
+      "content": "Un avion peut être sous sa masse maximale et mal centré, ou bien centré et trop lourd. Le devis vérifie les deux.\n\n### La méthode\n- Relever la masse à vide et son bras sur la fiche de pesée de l’avion.\n- Noter chaque charge avec le bras de son poste, lu dans le manuel de vol, puis calculer chaque moment.\n- Additionner les masses d’un côté, les moments de l’autre.\n- Diviser : **bras du centre de gravité = somme des moments / somme des masses**.\n- Comparer la masse et le bras aux limites du manuel de vol.\n\nExemple : 600 kg au bras 1 m et 100 kg au bras 2 m donnent 700 kg et 600 + 200 = 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Prendre la moyenne des deux bras, 1,5 m, serait faux : 100 kg compteraient autant que 600 kg.\n\n### Les masses à contrôler\n- **Au décollage** : la masse ne dépasse pas la masse maximale au décollage (MTOM).\n- **À l’atterrissage** : masse au décollage moins carburant consommé. Certains avions ont une masse maximale à l’atterrissage (MLM) plus faible. Exemple : décollage à 950 kg, maximum de 930 kg à l’atterrissage. Il faut consommer 20 kg avant de se poser, soit 20 / 0,72 ≈ 28 L.\n- **Sans carburant** : l’avion doit se poser avec sa réserve, mais ce calcul donne la position extrême que la consommation peut imposer au centre de gravité.\n\n### Pourquoi le centrage change en vol\nConsommer du carburant retire une masse à l’endroit des réservoirs. Le centre de gravité **s’éloigne des réservoirs qui se vident** :\n- réservoirs derrière lui : il avance ;\n- réservoirs devant lui : il recule.\n\nUn centrage correct au départ peut donc sortir des limites en vol. L’allègement n’y change rien si la limite est la même à toutes les masses. Avec un seul groupe de réservoirs, si les points « décollage » et « sans carburant » sont tous deux dans les limites, tout le vol se passe entre eux. Le règlement européen demande de respecter les limites du manuel de vol pendant toutes les phases de l’exploitation (NCO.POL.100).\n\n**À retenir**\n- Centre de gravité = somme des moments / somme des masses.\n- Contrôler la masse **et** le centrage, au décollage, à l’atterrissage et sans carburant.\n- Le centre de gravité s’éloigne des réservoirs qui se vident.",
+      "content_en": "An aeroplane can be below its maximum mass and badly balanced, or well balanced and too heavy. The calculation checks both.\n\n### The method\n- Read the empty mass and its arm from the weighing report of the aeroplane.\n- Write down each load with the arm of its station, read in the flight manual, then work out each moment.\n- Add the masses on one side, the moments on the other.\n- Divide: **arm of the centre of gravity = sum of the moments / sum of the masses**.\n- Compare the mass and the arm with the limits in the flight manual.\n\nExample: 600 kg at an arm of 1 m and 100 kg at an arm of 2 m give 700 kg and 600 + 200 = 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. Taking the average of the two arms, 1.5 m, would be wrong: 100 kg would count as much as 600 kg.\n\n### The masses to check\n- **At take-off**: the mass does not exceed the maximum take-off mass (MTOM).\n- **On landing**: take-off mass minus fuel burnt. Some aeroplanes have a lower maximum landing mass (MLM). Example: take-off at 950 kg, maximum of 930 kg for landing. 20 kg must be burnt before landing, that is 20 / 0.72 ≈ 28 L.\n- **Without fuel**: the aeroplane must land with its reserve, but this calculation gives the extreme position that fuel burn can impose on the centre of gravity.\n\n### Why the balance changes in flight\nBurning fuel removes mass at the position of the tanks. The centre of gravity **moves away from the tanks being emptied**:\n- tanks behind it: it moves forward;\n- tanks ahead of it: it moves aft.\n\nA balance that is correct at departure can therefore go outside the limits in flight. Being lighter changes nothing if the limit is the same at all masses. With a single group of tanks, if the “take-off” and “no fuel” points are both within limits, the whole flight takes place between them. The European regulation requires the flight manual limits to be met during all phases of operation (NCO.POL.100).\n\n**Key points**\n- Centre of gravity = sum of the moments / sum of the masses.\n- Check the mass **and** the balance, at take-off, on landing and without fuel.\n- The centre of gravity moves away from the tanks being emptied.",
       "difficulty": "beginner",
       "tags": [
         "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Vérifier toute l'enveloppe"
+      "syllabus_items": [
+        "FPP.05",
+        "FPP.04"
+      ],
+      "learning_objective": "Du devis au centre de gravité",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre ; Calculs de masse, masses forfaitaires"
     },
     {
       "concept_id": "PPL_MB_001_C03",
-      "title": "Exemple corrigé",
-      "title_en": "A worked example",
-      "content": "Dans un exercice simplifié, une masse de 600 kg au bras 1,00 m et une charge de 100 kg au bras 2,00 m donnent 700 kg et 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Ce résultat n'est acceptable qu'après comparaison avec l'enveloppe du manuel ; aucun intervalle universel ne peut être appliqué.",
-      "content_en": "In a simplified exercise, 600 kg at an arm of 1.00 m and a 100 kg load at 2.00 m give 700 kg and 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. This result is acceptable only after comparison with the manual's envelope; no universal range can be applied.",
+      "title": "Exercice complet, charges déplacées et masse des passagers",
+      "title_en": "Full exercise, moved loads and passenger mass",
+      "content": "### Un devis complet\nAvion fictif : masse maximale 1 000 kg, centrage autorisé de 0,35 à 0,56 m.\n\n| Élément | Masse (kg) | Bras (m) | Moment (kg·m) |\n|---|---|---|---|\n| Avion à vide | 590 | 0,35 | 206,5 |\n| Places avant | 155 | 0,40 | 62,0 |\n| Places arrière et soute | 85 | 1,32 | 112,2 |\n| 100 L d’AVGAS | 72 | 1,10 | 79,2 |\n| **Au décollage** | **902** | **0,510** | **459,9** |\n\nSans carburant : 830 kg et 380,7 kg·m, soit 0,459 m. Les deux points sont dans les limites. Les réservoirs sont derrière le centre de gravité : il avance pendant le vol.\n\n### Ajouter une charge\nIl faut ajouter la masse **et** le moment, puis diviser. Exemple : 20 kg de plus en soute, au bras 1,90 m : (459,9 + 38) / (902 + 20) ≈ 0,540 m. Le piège est de garder l’ancienne masse totale, ou d’oublier le nouveau moment.\n\n### Déplacer une charge\nLa masse totale ne change pas : **déplacement du centre de gravité = masse déplacée × distance parcourue / masse totale**. Exemple : 15 kg passent de la soute (1,90 m) à l’avant (0,40 m). La distance est l’écart entre les deux bras, 1,50 m : 15 × 1,50 / 902 ≈ 0,025 m, soit 2,5 cm vers l’avant. Le piège est d’utiliser le bras de départ.\n\nLa formule se retourne : **masse à déplacer = masse totale × correction voulue / distance parcourue**.\n\n### Combien pèse un passager ?\nLa Part-NCO, qui régit les vols non commerciaux sur avion léger, ne fixe **aucune masse forfaitaire** par passager. Elle exige que la masse et le centrage respectent le manuel de vol. Le pilote prend donc les masses réelles, vêtements et bagages compris : il les demande ou il pèse. Peser tout le monde n’est pas une obligation.\n\nLe transport commercial admet des **masses forfaitaires**, bagage à main compris, qui dépendent du nombre de sièges passagers :\n\n| Sièges passagers | Homme | Femme |\n|---|---|---|\n| 1 à 5 | 104 kg | 86 kg |\n| 20 et plus | 88 kg | 70 kg |\n\nUne valeur unique de 84 kg par adulte n’est admise qu’à partir de 30 sièges. Un enfant, de 2 ans à moins de 12 ans, compte 35 kg quel que soit le nombre de sièges ; un membre de l’équipage de conduite, 85 kg. Ces forfaits sont des moyennes : dans un grand avion, les écarts entre passagers se compensent. Avec quelques passagers, ils ne se compensent pas ; la valeur est donc majorée par prudence. Sur un avion à quatre places, un passager de 110 kg compté 84 kg fausse le devis de 26 kg.\n\n**À retenir**\n- Ajout : nouvelle somme des moments / nouvelle masse.\n- Déplacement : masse × distance parcourue / masse totale.\n- Vol non commercial : masses réelles, pas de forfait.",
+      "content_en": "### A full calculation\nFictitious aeroplane: maximum mass 1,000 kg, allowed centre of gravity range from 0.35 to 0.56 m.\n\n| Item | Mass (kg) | Arm (m) | Moment (kg·m) |\n|---|---|---|---|\n| Empty aeroplane | 590 | 0.35 | 206.5 |\n| Front seats | 155 | 0.40 | 62.0 |\n| Rear seats and hold | 85 | 1.32 | 112.2 |\n| 100 L of AVGAS | 72 | 1.10 | 79.2 |\n| **At take-off** | **902** | **0.510** | **459.9** |\n\nWithout fuel: 830 kg and 380.7 kg·m, that is 0.459 m. Both points are within limits. The tanks are behind the centre of gravity: it moves forward during the flight.\n\n### Adding a load\nBoth the mass **and** the moment must be added, then divided. Example: 20 kg more in the hold, at an arm of 1.90 m: (459.9 + 38) / (902 + 20) ≈ 0.540 m. The trap is to keep the old total mass, or to forget the new moment.\n\n### Moving a load\nThe total mass does not change: **shift of the centre of gravity = mass moved × distance travelled / total mass**. Example: 15 kg go from the hold (1.90 m) to the front (0.40 m). The distance is the difference between the two arms, 1.50 m: 15 × 1.50 / 902 ≈ 0.025 m, that is 2.5 cm forward. The trap is to use the starting arm.\n\nThe formula can be turned round: **mass to be moved = total mass × correction wanted / distance travelled**.\n\n### How much does a passenger weigh?\nPart-NCO, which governs non-commercial flights in light aeroplanes, sets **no standard mass** per passenger. It requires the mass and balance to comply with the flight manual. The pilot therefore uses actual masses, including clothing and baggage: by asking or by weighing. Weighing everyone is not an obligation.\n\nCommercial air transport accepts **standard masses**, hand baggage included, which depend on the number of passenger seats:\n\n| Passenger seats | Man | Woman |\n|---|---|---|\n| 1 to 5 | 104 kg | 86 kg |\n| 20 and more | 88 kg | 70 kg |\n\nA single value of 84 kg per adult is accepted only from 30 seats upwards. A child, from 2 to under 12 years old, counts as 35 kg whatever the number of seats; a flight crew member, 85 kg. These standard masses are averages: in a large aeroplane, the differences between passengers cancel out. With a few passengers they do not; the value is therefore increased as a precaution. In a four-seat aeroplane, a passenger of 110 kg counted as 84 kg makes the calculation wrong by 26 kg.\n\n**Key points**\n- Adding: new sum of the moments / new mass.\n- Moving: mass × distance travelled / total mass.\n- Non-commercial flight: actual masses, no standard value.",
       "difficulty": "beginner",
       "tags": [
         "mass_and_balance",
         "PPL"
       ],
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "learning_objective": "Exemple corrigé"
+      "syllabus_items": [
+        "FPP.05",
+        "FPP.04"
+      ],
+      "learning_objective": "Exercice complet, charges déplacées et masse des passagers",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre ; Calculs de masse, masses forfaitaires"
     }
   ],
   "questions": [
     {
       "concept_id": "PPL_MB_001_C01",
-      "concept_title": "Masse, bras et moment",
+      "concept_title": "Référence, bras et moment",
       "level": 1,
-      "question": "Comment calcule-t-on un moment de masse ?",
-      "question_en": "How is a mass moment calculated?",
+      "question": "Dans un devis de masse et centrage, la référence (datum) est :",
+      "question_en": "In a mass and balance calculation, the datum is:",
       "options": [
-        "Carburant multiplié par QNH",
-        "Altitude divisée par temps",
-        "Masse multipliée par bras",
-        "Masse divisée par vitesse"
+        "le centre de gravité de l’avion à vide, relevé lors de la dernière pesée",
+        "le point d’appui des roues principales, autour duquel l’avion bascule au sol",
+        "la limite avant de centrage, à partir de laquelle on compte la plage autorisée",
+        "un plan vertical choisi par le constructeur, d’où se mesurent les bras"
       ],
-      "correct_answer": "Masse multipliée par bras",
-      "explanation": "Le moment associe la masse à sa distance à la référence.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "Moment relates mass to its distance from the datum.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "options_en": [
+        "the centre of gravity of the empty aeroplane, found at the last weighing",
+        "the contact point of the main wheels, about which the aeroplane tips on the ground",
+        "the forward centre of gravity limit, from which the allowed range is counted",
+        "a vertical plane chosen by the manufacturer, from which arms are measured"
+      ],
+      "correct_answer": "un plan vertical choisi par le constructeur, d’où se mesurent les bras",
+      "explanation": "La référence est une origine de mesure fixée par le constructeur et indiquée dans le manuel de vol : cloison pare-feu, bord d’attaque ou nez de l’avion, par exemple. Le centre de gravité à vide, la limite avant et le train principal ont tous un bras compté depuis cette référence : ce sont des points mesurés, pas l’origine.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The datum is an origin for measurement set by the manufacturer and stated in the flight manual: firewall, leading edge or nose of the aeroplane, for example. The empty centre of gravity, the forward limit and the main wheels all have an arm counted from this datum: they are measured points, not the origin.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
         "mass_and_balance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Fuel multiplied by QNH",
-        "Altitude divided by time",
-        "Mass multiplied by arm",
-        "Mass divided by speed"
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_001_C02",
-      "concept_title": "Vérifier toute l'enveloppe",
+      "concept_title": "Du devis au centre de gravité",
       "level": 1,
-      "question": "800 kg·m divisés par 700 kg donnent environ…",
-      "question_en": "800 kg·m divided by 700 kg gives approximately…",
+      "question": "Le bras du centre de gravité d’un avion chargé s’obtient en divisant :",
+      "question_en": "The arm of the centre of gravity of a loaded aeroplane is found by dividing:",
       "options": [
-        "100 kg",
-        "1,143 m",
-        "700 m",
-        "0,875 kg"
+        "la somme des moments par la somme des bras",
+        "la somme des bras par le nombre de charges",
+        "la somme des masses par la somme des moments",
+        "la somme des moments par la somme des masses"
       ],
-      "correct_answer": "1,143 m",
-      "explanation": "Le rapport moment total sur masse totale donne un bras.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "Total moment divided by total mass gives an arm.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "options_en": [
+        "the sum of the moments by the sum of the arms",
+        "the sum of the arms by the number of loads",
+        "the sum of the masses by the sum of the moments",
+        "the sum of the moments by the sum of the masses"
+      ],
+      "correct_answer": "la somme des moments par la somme des masses",
+      "explanation": "Un moment en kg·m divisé par une masse en kg donne bien une longueur en m. Diviser les moments par les bras donnerait une masse. La somme des bras divisée par le nombre de charges est une simple moyenne : un sac de 10 kg y compterait autant que l’avion à vide.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "A moment in kg·m divided by a mass in kg does give a length in m. Dividing the moments by the arms would give a mass. The sum of the arms divided by the number of loads is a simple average: a 10 kg bag would count as much as the empty aeroplane.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
         "mass_and_balance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "100 kg",
-        "1.143 m",
-        "700 m",
-        "0.875 kg"
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_001_C03",
-      "concept_title": "Exemple corrigé",
+      "concept_title": "Exercice complet, charges déplacées et masse des passagers",
+      "level": 2,
+      "question": "Un avion pèse 800 kg. On déplace 40 kg de bagages de la soute, au bras 2,00 m, aux places arrière, au bras 1,40 m. Le centre de gravité :",
+      "question_en": "An aeroplane weighs 800 kg. 40 kg of baggage is moved from the hold, at an arm of 2.00 m, to the rear seats, at an arm of 1.40 m. The centre of gravity:",
+      "options": [
+        "avance de 10 cm",
+        "recule de 3 cm",
+        "avance de 3 cm",
+        "recule de 10 cm"
+      ],
+      "options_en": [
+        "moves forward by 10 cm",
+        "moves aft by 3 cm",
+        "moves forward by 3 cm",
+        "moves aft by 10 cm"
+      ],
+      "correct_answer": "avance de 3 cm",
+      "explanation": "La distance parcourue est 2,00 − 1,40 = 0,60 m, donc le centre de gravité se déplace de 40 × 0,60 / 800 = 0,03 m, soit 3 cm, dans le sens des bagages : vers l’avant. Prendre le bras de la soute, 2,00 m, au lieu de la distance donne 10 cm.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The distance travelled is 2.00 − 1.40 = 0.60 m, so the centre of gravity shifts by 40 × 0.60 / 800 = 0.03 m, that is 3 cm, in the same direction as the baggage: forward. Using the arm of the hold, 2.00 m, instead of the distance gives 10 cm.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "40*(2.00-1.40)/800*100",
+        "value": 3,
+        "tol": 0.1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C01",
+      "concept_title": "Référence, bras et moment",
+      "level": 2,
+      "question": "La référence d’un avion est la cloison pare-feu et les bras sont positifs vers l’arrière. Son centre de gravité est derrière cette cloison ; ses 8 kg d’huile se trouvent 0,50 m devant elle. Par rapport à un calcul sans huile, ces 8 kg :",
+      "question_en": "The datum of an aeroplane is the firewall and arms are positive towards the rear. Its centre of gravity is behind this firewall; its 8 kg of oil are 0.50 m ahead of it. Compared with a calculation without oil, these 8 kg:",
+      "options": [
+        "ajoutent un moment de −4 kg·m et font reculer le centre de gravité",
+        "ajoutent un moment de −4 kg·m et font avancer le centre de gravité",
+        "ajoutent un moment de +4 kg·m et font reculer le centre de gravité",
+        "ajoutent un moment de +4 kg·m et font avancer le centre de gravité"
+      ],
+      "options_en": [
+        "add a moment of −4 kg·m and move the centre of gravity aft",
+        "add a moment of −4 kg·m and move the centre of gravity forward",
+        "add a moment of +4 kg·m and move the centre of gravity aft",
+        "add a moment of +4 kg·m and move the centre of gravity forward"
+      ],
+      "correct_answer": "ajoutent un moment de −4 kg·m et font avancer le centre de gravité",
+      "explanation": "L’huile est devant la référence, son bras est donc négatif : 8 × (−0,50) = −4 kg·m. Une masse ajoutée devant le centre de gravité l’attire vers elle, donc vers l’avant. Oublier le signe donne +4 kg·m et place le centre de gravité trop en arrière dans le devis.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The oil is ahead of the datum, so its arm is negative: 8 × (−0.50) = −4 kg·m. A mass added ahead of the centre of gravity pulls it towards itself, so forward. Forgetting the sign gives +4 kg·m and puts the centre of gravity too far aft in the calculation.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "8*(-0.50)",
+        "value": -4,
+        "tol": 0.01
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C02",
+      "concept_title": "Du devis au centre de gravité",
+      "level": 3,
+      "question": "L’avion décrit ici est ravitaillé avec de l’AVGAS à 0,72 kg/L. Son centre de gravité se trouve à environ :\n\n| Élément | Quantité | Bras |\n|---|---|---|\n| Avion à vide | 600 kg | 0,34 m |\n| Places avant | 160 kg | 0,40 m |\n| Place arrière | 60 kg | 1,20 m |\n| Réservoir arrière | 110 L | 1,60 m |",
+      "question_en": "The aeroplane described here is refuelled with AVGAS at 0.72 kg/L. Its centre of gravity is at about:\n\n| Item | Quantity | Arm |\n|---|---|---|\n| Empty aeroplane | 600 kg | 0.34 m |\n| Front seats | 160 kg | 0.40 m |\n| Rear seat | 60 kg | 1.20 m |\n| Rear tank | 110 L | 1.60 m |",
+      "options": [
+        "0,41 m",
+        "0,52 m",
+        "0,55 m",
+        "0,89 m"
+      ],
+      "options_en": [
+        "0.41 m",
+        "0.52 m",
+        "0.55 m",
+        "0.89 m"
+      ],
+      "correct_answer": "0,52 m",
+      "explanation": "Carburant : 110 × 0,72 = 79,2 kg. Somme des moments : 204 + 64 + 72 + 126,7 ≈ 466,7 kg·m ; somme des masses : 899,2 kg ; quotient : 0,52 m. Compter 110 kg pour 110 L donne 0,55 m. Oublier le carburant donne 0,41 m. La simple moyenne des quatre bras donne 0,89 m.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Fuel: 110 × 0.72 = 79.2 kg. Sum of the moments: 204 + 64 + 72 + 126.7 ≈ 466.7 kg·m; sum of the masses: 899.2 kg; quotient: 0.52 m. Counting 110 kg for 110 L gives 0.55 m. Forgetting the fuel gives 0.41 m. The simple average of the four arms gives 0.89 m.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "(600*0.34+160*0.40+60*1.20+110*0.72*1.60)/(600+160+60+110*0.72)",
+        "value": 0.52,
+        "tol": 0.006
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C01",
+      "concept_title": "Référence, bras et moment",
+      "level": 2,
+      "question": "Un avion emporte 110 L d’AVGAS, de densité 0,72 kg/L, dans des réservoirs situés au bras 1,10 m. Le moment de ce carburant est proche de :",
+      "question_en": "An aeroplane carries 110 L of AVGAS, density 0.72 kg/L, in tanks located at an arm of 1.10 m. The moment of this fuel is close to:",
+      "options": [
+        "97 kg·m",
+        "87 kg·m",
+        "121 kg·m",
+        "168 kg·m"
+      ],
+      "options_en": [
+        "97 kg·m",
+        "87 kg·m",
+        "121 kg·m",
+        "168 kg·m"
+      ],
+      "correct_answer": "87 kg·m",
+      "explanation": "Masse : 110 × 0,72 = 79,2 kg. Moment : 79,2 × 1,10 ≈ 87 kg·m. Compter 1 kg par litre donne 121 kg·m, prendre la densité du kérosène (0,8) donne 97 kg·m, et diviser par la densité au lieu de multiplier donne 168 kg·m.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Mass: 110 × 0.72 = 79.2 kg. Moment: 79.2 × 1.10 ≈ 87 kg·m. Counting 1 kg per litre gives 121 kg·m, using the density of jet fuel (0.8) gives 97 kg·m, and dividing by the density instead of multiplying gives 168 kg·m.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.04",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "check": {
+        "expr": "110*0.72*1.10",
+        "value": 87,
+        "tol": 1
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculs de masse, masses forfaitaires",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C01",
+      "concept_title": "Référence, bras et moment",
+      "level": 2,
+      "question": "Un bagage de 40 kg est chargé 0,90 m en arrière du centre de gravité. Quelle masse faut-il placer 0,60 m en avant de ce centre de gravité pour qu’il ne bouge pas ?",
+      "question_en": "A 40 kg bag is loaded 0.90 m aft of the centre of gravity. What mass must be placed 0.60 m forward of this centre of gravity so that it does not move?",
+      "options": [
+        "27 kg",
+        "36 kg",
+        "60 kg",
+        "40 kg"
+      ],
+      "options_en": [
+        "27 kg",
+        "36 kg",
+        "60 kg",
+        "40 kg"
+      ],
+      "correct_answer": "60 kg",
+      "explanation": "Les deux moments autour du centre de gravité doivent être égaux : 40 × 0,90 = 36 kg·m, donc 36 / 0,60 = 60 kg. Répondre 40 kg revient à égaliser les masses en oubliant les bras. Répondre 36 kg prend le moment pour une masse. On trouve 27 kg en inversant le rapport des bras.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The two moments about the centre of gravity must be equal: 40 × 0.90 = 36 kg·m, so 36 / 0.60 = 60 kg. Answering 40 kg makes the masses equal and forgets the arms. Answering 36 kg takes the moment for a mass. 27 kg comes from inverting the ratio of the arms.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "40*0.90/0.60",
+        "value": 60,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C01",
+      "concept_title": "Référence, bras et moment",
+      "level": 2,
+      "question": "Un même chargement est calculé deux fois : avec la cloison pare-feu comme référence, puis avec une référence placée 2 m plus en avant. Dans le second calcul, le bras du centre de gravité :",
+      "question_en": "The same loading is calculated twice: with the firewall as datum, then with a datum placed 2 m further forward. In the second calculation, the arm of the centre of gravity:",
+      "options": [
+        "augmente de 2 m et sa place dans l’avion ne change pas",
+        "reste le même et sa place dans l’avion ne change pas",
+        "augmente de 2 m et sa place dans l’avion recule de 2 m",
+        "reste le même et sa place dans l’avion recule de 2 m"
+      ],
+      "options_en": [
+        "increases by 2 m and its place in the aeroplane does not change",
+        "stays the same and its place in the aeroplane does not change",
+        "increases by 2 m and its place in the aeroplane moves aft by 2 m",
+        "stays the same and its place in the aeroplane moves aft by 2 m"
+      ],
+      "correct_answer": "augmente de 2 m et sa place dans l’avion ne change pas",
+      "explanation": "La référence n’est qu’une origine de mesure. Placée 2 m plus en avant, elle allonge de 2 m tous les bras, celui du centre de gravité comme ceux des limites. Le point réel ne bouge pas, puisque aucune charge n’a été déplacée. Croire qu’il recule confond la mesure et le point mesuré ; croire que le bras ne change pas oublie d’où il est compté.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The datum is only an origin for measurement. Placed 2 m further forward, it lengthens every arm by 2 m, that of the centre of gravity as well as those of the limits. The real point does not move, since no load has been moved. Thinking that it moves aft confuses the measurement with the point being measured; thinking that the arm does not change forgets where it is counted from.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C02",
+      "concept_title": "Du devis au centre de gravité",
+      "level": 2,
+      "question": "Un avion décolle à 1 100 kg. Sa masse maximale à l’atterrissage est de 1 055 kg et son carburant pèse 0,72 kg/L. Avant de se poser, il doit avoir consommé au moins :",
+      "question_en": "An aeroplane takes off at 1,100 kg. Its maximum landing mass is 1,055 kg and its fuel weighs 0.72 kg/L. Before landing, it must have burnt at least:",
+      "options": [
+        "45 L",
+        "32 L",
+        "56 L",
+        "63 L"
+      ],
+      "options_en": [
+        "45 L",
+        "32 L",
+        "56 L",
+        "63 L"
+      ],
+      "correct_answer": "63 L",
+      "explanation": "Il faut perdre 1 100 − 1 055 = 45 kg, soit 45 / 0,72 = 62,5 L, arrondis à 63 L par sécurité. Répondre 45 L confond litres et kilogrammes. Multiplier par 0,72 au lieu de diviser donne 32 L, et la densité du kérosène (0,8) donne 56 L.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The aeroplane must lose 1,100 − 1,055 = 45 kg, that is 45 / 0.72 = 62.5 L, rounded up to 63 L for safety. Answering 45 L confuses litres and kilograms. Multiplying by 0.72 instead of dividing gives 32 L, and the density of jet fuel (0.8) gives 56 L.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.04",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "(1100-1055)/0.72",
+        "value": 63,
+        "tol": 0.6
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculs de masse, masses forfaitaires",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C02",
+      "concept_title": "Du devis au centre de gravité",
+      "level": 2,
+      "question": "Les réservoirs d’un avion sont en avant du centre de gravité. Au décollage, celui-ci est à 1 cm de la limite arrière, qui est la même à toutes les masses. Pendant le vol, la consommation de carburant :",
+      "question_en": "The tanks of an aeroplane are ahead of the centre of gravity. At take-off, the latter is 1 cm from the aft limit, which is the same at all masses. During the flight, fuel burn:",
+      "options": [
+        "allège l’avion sans déplacer le centre de gravité, fixé au décollage",
+        "fait avancer le centre de gravité, qui s’éloigne de la limite arrière",
+        "fait reculer le centre de gravité, qui peut dépasser la limite arrière",
+        "fait reculer le centre de gravité, mais l’avion allégé reste dans les limites"
+      ],
+      "options_en": [
+        "makes the aeroplane lighter without moving the centre of gravity, set at take-off",
+        "moves the centre of gravity forward, away from the aft limit",
+        "moves the centre of gravity aft, and it may go beyond the aft limit",
+        "moves the centre of gravity aft, but the lighter aeroplane stays within limits"
+      ],
+      "correct_answer": "fait reculer le centre de gravité, qui peut dépasser la limite arrière",
+      "explanation": "Retirer une masse devant le centre de gravité le fait reculer : il s’éloigne des réservoirs qui se vident. Avec 1 cm de marge, il peut dépasser la limite en vol. L’allègement ne protège pas, puisque la limite arrière est la même à toutes les masses. Le centre de gravité avancerait si les réservoirs étaient derrière lui.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Removing mass ahead of the centre of gravity moves it aft: it moves away from the tanks being emptied. With a 1 cm margin, it may go beyond the limit in flight. Being lighter gives no protection, since the aft limit is the same at all masses. The centre of gravity would move forward if the tanks were behind it.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.POL.100(a)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C02",
+      "concept_title": "Du devis au centre de gravité",
+      "level": 2,
+      "question": "Un devis comprend souvent un calcul de centrage sans carburant, alors que l’avion doit se poser avec sa réserve. Ce calcul sert à connaître :",
+      "question_en": "A mass and balance calculation often includes the balance without fuel, although the aeroplane must land with its reserve. This calculation is used to find:",
+      "options": [
+        "la position du centre de gravité relevée lors de la pesée de l’avion à vide",
+        "la masse que l’avion ne doit pas dépasser au moment du toucher des roues",
+        "la position extrême que la consommation en vol peut donner au centre de gravité",
+        "la position du centre de gravité au moment de l’atterrissage à destination"
+      ],
+      "options_en": [
+        "the position of the centre of gravity found when the empty aeroplane was weighed",
+        "the mass that the aeroplane must not exceed at the moment of touchdown",
+        "the extreme position to which consumption in flight can move the centre of gravity",
+        "the position of the centre of gravity at the time of landing at destination"
+      ],
+      "correct_answer": "la position extrême que la consommation en vol peut donner au centre de gravité",
+      "explanation": "En se vidant, les réservoirs déplacent le centre de gravité dans un seul sens ; il atteint sa position extrême quand ils sont vides. Si le décollage et ce point sont dans les limites, le vol l’est aussi. À l’atterrissage, la réserve est encore à bord : le centre de gravité n’est pas allé jusque-là. La pesée concerne l’avion sans occupants ni bagages, et la masse maximale au toucher des roues est donnée par le manuel de vol.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "As they empty, the tanks move the centre of gravity in one direction only; it reaches its extreme position when they are empty. If take-off and this point are within limits, so is the flight. On landing, the reserve is still on board: the centre of gravity has not gone that far. The weighing concerns the aeroplane without occupants or baggage, and the maximum mass at touchdown is given by the flight manual.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C03",
+      "concept_title": "Exercice complet, charges déplacées et masse des passagers",
+      "level": 3,
+      "question": "Un avion de 900 kg a son centre de gravité 2 cm en arrière de la limite arrière. Le pilote transfère des bagages de la soute (bras 1,90 m) aux places arrière (bras 1,20 m). Quelle masse doit-il transférer au minimum pour revenir à la limite ?",
+      "question_en": "A 900 kg aeroplane has its centre of gravity 2 cm behind the aft limit. The pilot transfers baggage from the hold (arm 1.90 m) to the rear seats (arm 1.20 m). What is the minimum mass to be transferred to return to the limit?",
+      "options": [
+        "26 kg",
+        "18 kg",
+        "10 kg",
+        "15 kg"
+      ],
+      "options_en": [
+        "26 kg",
+        "18 kg",
+        "10 kg",
+        "15 kg"
+      ],
+      "correct_answer": "26 kg",
+      "explanation": "Masse à déplacer = masse totale × correction / distance parcourue = 900 × 0,02 / (1,90 − 1,20) = 18 / 0,70 ≈ 26 kg. S’arrêter à 18 oublie la division par la distance. Diviser par le bras des places arrière donne 15 kg, et par celui de la soute environ 10 kg : c’est l’écart entre les deux bras qui compte.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Mass to be moved = total mass × correction / distance travelled = 900 × 0.02 / (1.90 − 1.20) = 18 / 0.70 ≈ 26 kg. Stopping at 18 forgets to divide by the distance. Dividing by the arm of the rear seats gives 15 kg, and by that of the hold about 10 kg: it is the difference between the two arms that counts.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "900*0.02/(1.90-1.20)",
+        "value": 26,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C03",
+      "concept_title": "Exercice complet, charges déplacées et masse des passagers",
+      "level": 3,
+      "question": "Un avion pèse 860 kg et son centre de gravité est au bras 0,45 m. On ajoute 40 kg de bagages en soute, au bras 1,90 m. Le nouveau centre de gravité est proche de :",
+      "question_en": "An aeroplane weighs 860 kg and its centre of gravity is at an arm of 0.45 m. 40 kg of baggage are added in the hold, at an arm of 1.90 m. The new centre of gravity is close to:",
+      "options": [
+        "0,43 m",
+        "0,51 m",
+        "0,54 m",
+        "1,18 m"
+      ],
+      "options_en": [
+        "0.43 m",
+        "0.51 m",
+        "0.54 m",
+        "1.18 m"
+      ],
+      "correct_answer": "0,51 m",
+      "explanation": "Les moments donnent 860 × 0,45 = 387 et 40 × 1,90 = 76, soit 463 kg·m pour 900 kg : 0,51 m. Garder l’ancienne masse de 860 kg donne 0,54 m. Ajouter la masse mais oublier le moment des bagages donne 387 / 900 = 0,43 m. Faire la moyenne des deux bras donne 1,18 m, comme si 40 kg pesaient autant que l’avion.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The moments give 860 × 0.45 = 387 and 40 × 1.90 = 76, that is 463 kg·m for 900 kg: 0.51 m. Keeping the old mass of 860 kg gives 0.54 m. Adding the mass but forgetting the moment of the baggage gives 387 / 900 = 0.43 m. Averaging the two arms gives 1.18 m, as if 40 kg weighed as much as the aeroplane.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
+      "tags": [
+        "mass_and_balance",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
+      ],
+      "check": {
+        "expr": "(860*0.45+40*1.90)/(860+40)",
+        "value": 0.51,
+        "tol": 0.006
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_MB_001_C03",
+      "concept_title": "Exercice complet, charges déplacées et masse des passagers",
       "level": 1,
-      "question": "À quoi comparer le centrage calculé ?",
-      "question_en": "What should the calculated CG be compared with?",
+      "question": "Pour les passagers d’un vol privé sur un avion léger à quatre places, la Part-NCO :",
+      "question_en": "For the passengers of a private flight in a four-seat light aeroplane, Part-NCO:",
       "options": [
-        "À l'enveloppe autorisée pour la masse considérée",
-        "À une limite universelle",
-        "À la vitesse sol",
-        "Au nombre de sièges seulement"
+        "impose les limites du manuel de vol, sans fixer de masse forfaitaire",
+        "fixe une masse forfaitaire de 104 kg par homme et de 86 kg par femme",
+        "impose de peser les passagers et leurs bagages avant chaque départ",
+        "fixe une masse forfaitaire de 84 kg par adulte, bagage à main compris"
       ],
-      "correct_answer": "À l'enveloppe autorisée pour la masse considérée",
-      "explanation": "La plage autorisée est propre à l'avion et peut dépendre de la masse.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "The approved range is aircraft-specific and may depend on mass.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "options_en": [
+        "requires the flight manual limits to be met, without setting a standard mass",
+        "sets a standard mass of 104 kg per man and 86 kg per woman",
+        "requires the passengers and their baggage to be weighed before each departure",
+        "sets a standard mass of 84 kg per adult, hand baggage included"
+      ],
+      "correct_answer": "impose les limites du manuel de vol, sans fixer de masse forfaitaire",
+      "explanation": "La Part-NCO exige que le chargement, la masse et le centrage respectent le manuel de vol, sans donner de masse par passager : le pilote prend les masses réelles, déclarées ou pesées. Les forfaits de 104 et 86 kg (1 à 5 sièges passagers) et celui de 84 kg (30 sièges et plus) appartiennent au transport commercial. Aucune pesée systématique n’est imposée.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Part-NCO requires the loading, mass and balance to comply with the flight manual, without giving a mass per passenger: the pilot uses actual masses, declared or weighed. The standard values of 104 and 86 kg (1 to 5 passenger seats) and that of 84 kg (30 seats and more) belong to commercial air transport. No systematic weighing is imposed.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
         "mass_and_balance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "The approved envelope for the mass concerned",
-        "A universal limit",
-        "Groundspeed",
-        "Only the number of seats"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.04",
       "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.POL.100(a)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculs de masse, masses forfaitaires",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MB_001_C01",
-      "concept_title": "Masse, bras et moment",
+      "concept_id": "PPL_MB_001_C03",
+      "concept_title": "Exercice complet, charges déplacées et masse des passagers",
       "level": 2,
-      "question": "Un bagage de 20 kg est placé à un bras de 1,5 m. Quel est son moment ?\n\n![Bagage de 20 kg à un bras de 1,5 m de la référence. Moment à déterminer.](/illustrations/quiz-ppl-mb-001-4.svg)",
-      "question_en": "A 20 kg bag is placed at an arm of 1.5 m. What is its moment?\n\n![Exercise data: Mass and balance calculation](/illustrations/en/quiz-ppl-mb-001-4.svg)",
+      "question": "En transport commercial, la masse forfaitaire d’un homme est de 104 kg dans un avion de 1 à 5 sièges passagers, mais de 88 kg à partir de 20 sièges. Cette différence s’explique parce que :",
+      "question_en": "In commercial air transport, the standard mass of a man is 104 kg in an aeroplane with 1 to 5 passenger seats, but 88 kg from 20 seats upwards. This difference exists because:",
       "options": [
-        "13,3 kg·m",
-        "21,5 kg·m",
-        "0,075 kg·m",
-        "30 kg·m"
+        "avec peu de passagers, les écarts à la moyenne ne se compensent pas",
+        "dans un petit avion, le siège et la ceinture sont comptés avec le passager",
+        "dans un petit avion, la masse du pilote est répartie entre les passagers",
+        "avec peu de passagers, chacun a droit à davantage de bagages à main"
       ],
-      "correct_answer": "30 kg·m",
-      "explanation": "Le moment vaut masse × bras : 20 × 1,5 = 30 kg·m. Il sera ajouté aux autres moments avant de calculer le centrage total.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "Moment = mass × arm: 20 × 1.5 = 30 kg·m. Add it to the other moments before calculating total balance.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "options_en": [
+        "with few passengers, the differences from the average do not cancel out",
+        "in a small aeroplane, the seat and belt are counted with the passenger",
+        "in a small aeroplane, the mass of the pilot is shared between the passengers",
+        "with few passengers, each one is allowed more hand baggage"
+      ],
+      "correct_answer": "avec peu de passagers, les écarts à la moyenne ne se compensent pas",
+      "explanation": "Une masse forfaitaire est une moyenne. Sur un grand nombre de passagers, les plus lourds et les plus légers se compensent. Avec un, deux ou trois passagers, l’erreur peut être forte : la valeur est donc majorée. Les deux forfaits comprennent le même bagage à main ; le siège fait partie de la masse à vide et le pilote est compté à part.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "A standard mass is an average. Over a large number of passengers, the heaviest and the lightest cancel out. With one, two or three passengers the error can be large: the value is therefore increased. Both values include the same hand baggage; the seat belongs to the empty mass and the pilot is counted separately.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
         "mass_and_balance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "13.3 kg·m",
-        "21.5 kg·m",
-        "0.075 kg·m",
-        "30 kg·m"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
+      "syllabus_item": "FPP.04",
       "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
+      ],
+      "regulatory_reference": "AMC1 CAT.POL.MAB.100(e)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculs de masse, masses forfaitaires",
+      "practice_format": "mcq"
     },
     {
-      "concept_id": "PPL_MB_001_C02",
-      "concept_title": "Vérifier toute l'enveloppe",
-      "level": 2,
-      "question": "Un chargement est conforme au départ. Pourquoi vérifier aussi les autres phases pertinentes ?",
-      "question_en": "Loading complies at departure. Why also check other relevant phases?",
+      "concept_id": "PPL_MB_001_C01",
+      "concept_title": "Référence, bras et moment",
+      "level": 1,
+      "question": "Le centre de gravité d’un avion est le point :",
+      "question_en": "The centre of gravity of an aeroplane is the point:",
       "options": [
-        "La masse totale augmente toujours pendant la croisière",
-        "Le centrage ne dépend que du nombre de sièges occupés",
-        "La consommation de carburant peut déplacer le centre de gravité",
-        "Le bras de référence change nécessairement à chaque minute"
+        "d’où se mesurent tous les bras de levier",
+        "où s’applique la portance totale de l’aile",
+        "situé au milieu de la plage de centrage autorisée",
+        "où s’applique le poids total de l’avion chargé"
       ],
-      "correct_answer": "La consommation de carburant peut déplacer le centre de gravité",
-      "explanation": "La consommation retire de la masse à l'emplacement des réservoirs. Selon leur position, le centre de gravité peut se déplacer ; la conformité au départ ne suffit pas à vérifier tout le vol.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "Consumption removes mass at the tanks' locations. Depending on their position, CG may move; departure compliance does not verify the whole flight.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "options_en": [
+        "from which all the arms are measured",
+        "at which the total lift of the wing acts",
+        "located in the middle of the permitted balance range",
+        "at which the total weight of the loaded aeroplane acts"
+      ],
+      "correct_answer": "où s’applique le poids total de l’avion chargé",
+      "explanation": "Le centre de gravité est le point où s’applique le poids total : l’avion pivote autour de lui en vol. Le point d’application de la portance est le centre de poussée. Les bras se mesurent depuis la référence, un plan choisi par le constructeur. Le milieu de la plage autorisée est fixe, alors que le centre de gravité dépend du chargement.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "The centre of gravity is the point at which the total weight acts: the aeroplane pivots about it in flight. The point at which lift acts is the centre of pressure. Arms are measured from the datum, a plane chosen by the manufacturer. The middle of the permitted range is fixed, whereas the centre of gravity depends on the loading.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
         "mass_and_balance",
         "PPL",
         "exam-mcq",
         "exam-subject:flight_performance_planning"
       ],
-      "options_en": [
-        "Total mass always increases in cruise",
-        "CG depends only on occupied seats",
-        "Fuel consumption can move the centre of gravity",
-        "The datum arm necessarily changes every minute"
+      "syllabus_item": "FPP.05",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
       ],
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "mcq",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Principes du calcul de centrage : référence, bras, moment, équilibre",
+      "practice_format": "mcq"
     },
     {
       "concept_id": "PPL_MB_001_C01",
-      "concept_title": "Masse, bras et moment",
+      "concept_title": "Référence, bras et moment",
       "level": 2,
-      "question": "Vrai ou faux ? Le bras est mesuré par rapport à une référence définie par le constructeur.",
-      "question_en": "True or false? The arm is measured from a manufacturer-defined datum.",
+      "question": "Le manuel de vol d’un avion américain demande des livres (lb). Le pilote pèse 80 kg, bagage compris, et embarque 30 US gal d’AVGAS. Avec 1 kg = 2,205 lb et 6 lb par US gal, quelle masse totale ajoute-t-il au devis pour lui et ce carburant ?",
+      "question_en": "The flight manual of an American aeroplane requires pounds (lb). The pilot weighs 80 kg, baggage included, and loads 30 US gal of AVGAS. With 1 kg = 2.205 lb and 6 lb per US gal, what total mass is added to the load sheet for the pilot and this fuel?",
       "options": [
-        "Vrai",
-        "Faux"
+        "environ 206 lb",
+        "environ 356 lb",
+        "environ 260 lb",
+        "environ 216 lb"
       ],
       "options_en": [
-        "True",
-        "False"
+        "about 206 lb",
+        "about 356 lb",
+        "about 260 lb",
+        "about 216 lb"
       ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe calcul de centrage situe le centre de gravité du chargement. Le bras est la distance d'une masse à une référence définie par le constructeur. Le moment vaut masse × bras. En additionnant les moments puis en divisant par la masse totale, on obtient le bras du centre de gravité, à comparer à l'enveloppe autorisée pour cette masse.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is true.\n\nA balance calculation locates the centre of gravity of the load. An arm is the distance of a mass from the manufacturer's datum. Moment equals mass × arm. Adding all moments and dividing by total mass gives the centre-of-gravity arm, which must be compared with the approved envelope at that mass.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
+      "correct_answer": "environ 356 lb",
+      "explanation": "Pilote : 80 × 2,205 ≈ 176 lb. Carburant : 30 × 6 = 180 lb. Total : environ 356 lb. Compter les 80 kg comme des livres donne 260 lb ; diviser par 2,205 au lieu de multiplier donne 36 + 180 = 216 lb ; compter les 30 US gal comme 30 lb donne 206 lb.\n\n![Une poutre graduée à partir de la référence porte 600 kg à 1 m et 100 kg à 2 m. Elle tient en équilibre sur un appui placé à 1,143 m, le centre de gravité. Calcul : 800 kg·m divisés par 700 kg.](/illustrations/ppl-mb-001.svg)",
+      "explanation_en": "Pilot: 80 × 2.205 ≈ 176 lb. Fuel: 30 × 6 = 180 lb. Total: about 356 lb. Counting the 80 kg as pounds gives 260 lb; dividing by 2.205 instead of multiplying gives 36 + 180 = 216 lb; counting the 30 US gal as 30 lb gives 206 lb.\n\n![A beam graduated from the datum carries 600 kg at 1 m and 100 kg at 2 m. It balances on a support placed at 1.143 m, the centre of gravity. Calculation: 800 kg·m divided by 700 kg.](/illustrations/en/ppl-mb-001.svg)",
       "tags": [
+        "mass_and_balance",
         "PPL",
-        "quiz-15-extension",
-        "true-false"
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
       ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
+      "syllabus_item": "FPP.04",
       "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C01",
-      "concept_title": "Masse, bras et moment",
-      "level": 2,
-      "question": "Vrai ou faux ? Additionner seulement les bras donne directement le centrage total.",
-      "question_en": "True or false? Adding only the arms directly gives total centre of gravity.",
-      "options": [
-        "Vrai",
-        "Faux"
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-10-weight-and-balance"
       ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nLe calcul de centrage situe le centre de gravité du chargement. Le bras est la distance d'une masse à une référence définie par le constructeur. Le moment vaut masse × bras. En additionnant les moments puis en divisant par la masse totale, on obtient le bras du centre de gravité, à comparer à l'enveloppe autorisée pour cette masse.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is false.\n\nA balance calculation locates the centre of gravity of the load. An arm is the distance of a mass from the manufacturer's datum. Moment equals mass × arm. Adding all moments and dividing by total mass gives the centre-of-gravity arm, which must be compared with the approved envelope at that mass.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
+      "check": {
+        "expr": "80*2.205+30*6",
+        "value": 356,
+        "tol": 1
+      },
       "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C01",
-      "concept_title": "Masse, bras et moment",
-      "level": 2,
-      "question": "Vrai ou faux ? Le moment total doit être divisé par la masse totale pour obtenir un bras.",
-      "question_en": "True or false? Total moment must be divided by total mass to obtain an arm.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nLe calcul de centrage situe le centre de gravité du chargement. Le bras est la distance d'une masse à une référence définie par le constructeur. Le moment vaut masse × bras. En additionnant les moments puis en divisant par la masse totale, on obtient le bras du centre de gravité, à comparer à l'enveloppe autorisée pour cette masse.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is true.\n\nA balance calculation locates the centre of gravity of the load. An arm is the distance of a mass from the manufacturer's datum. Moment equals mass × arm. Adding all moments and dividing by total mass gives the centre-of-gravity arm, which must be compared with the approved envelope at that mass.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C02",
-      "concept_title": "Vérifier toute l'enveloppe",
-      "level": 2,
-      "question": "Vrai ou faux ? La position des réservoirs n'a aucun rôle dans l'évolution du centrage avec la consommation.",
-      "question_en": "True or false? Tank location has no role in CG movement as fuel is consumed.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nRespecter la masse maximale ne garantit pas le centrage. La fiche de pesée, les positions des sièges, les bagages et le carburant doivent correspondre à l'avion réel. La consommation peut déplacer le centre de gravité ; vérifier les phases pertinentes du vol. Un centrage trop arrière peut réduire la stabilité longitudinale et les marges de contrôle.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is false.\n\nMeeting maximum mass does not guarantee correct balance. The weighing report, seat positions, baggage and fuel must match the actual aircraft. Fuel consumption can move the centre of gravity; check relevant flight phases. An excessively aft CG may reduce longitudinal stability and control margins.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C02",
-      "concept_title": "Vérifier toute l'enveloppe",
-      "level": 2,
-      "question": "Vrai ou faux ? Un centrage trop arrière peut réduire la stabilité longitudinale.",
-      "question_en": "True or false? An excessively aft CG can reduce longitudinal stability.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nRespecter la masse maximale ne garantit pas le centrage. La fiche de pesée, les positions des sièges, les bagages et le carburant doivent correspondre à l'avion réel. La consommation peut déplacer le centre de gravité ; vérifier les phases pertinentes du vol. Un centrage trop arrière peut réduire la stabilité longitudinale et les marges de contrôle.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is true.\n\nMeeting maximum mass does not guarantee correct balance. The weighing report, seat positions, baggage and fuel must match the actual aircraft. Fuel consumption can move the centre of gravity; check relevant flight phases. An excessively aft CG may reduce longitudinal stability and control margins.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C02",
-      "concept_title": "Vérifier toute l'enveloppe",
-      "level": 2,
-      "question": "Vrai ou faux ? Respecter la masse maximale prouve que le centrage est dans l'enveloppe.",
-      "question_en": "True or false? Meeting maximum mass proves CG is within the envelope.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nRespecter la masse maximale ne garantit pas le centrage. La fiche de pesée, les positions des sièges, les bagages et le carburant doivent correspondre à l'avion réel. La consommation peut déplacer le centre de gravité ; vérifier les phases pertinentes du vol. Un centrage trop arrière peut réduire la stabilité longitudinale et les marges de contrôle.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is false.\n\nMeeting maximum mass does not guarantee correct balance. The weighing report, seat positions, baggage and fuel must match the actual aircraft. Fuel consumption can move the centre of gravity; check relevant flight phases. An excessively aft CG may reduce longitudinal stability and control margins.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Un bagage de 10 kg placé à 2 m produit un moment de 20 kg·m.\n\n![Bagage de 10 kg à un bras de 2 m de la référence. Moment à déterminer.](/illustrations/quiz-ppl-mb-001-12.svg)",
-      "question_en": "True or false? A 10 kg bag at 2 m produces a 20 kg·m moment.\n\n![Exercise data: Mass and balance calculation](/illustrations/en/quiz-ppl-mb-001-12.svg)",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\n10 × 2 = 20 kg·m.\n\nDans un exercice simplifié, une masse de 600 kg au bras 1,00 m et une charge de 100 kg au bras 2,00 m donnent 700 kg et 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Ce résultat n'est acceptable qu'après comparaison avec l'enveloppe du manuel ; aucun intervalle universel ne peut être appliqué.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is true.\n\n10 × 2 = 20 kg·m.\n\nIn a simplified exercise, 600 kg at an arm of 1.00 m and a 100 kg load at 2.00 m give 700 kg and 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. This result is acceptable only after comparison with the manual's envelope; no universal range can be applied.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Un bagage de 30 kg placé à 1 m produit un moment de 15 kg·m.\n\n![Bagage de 30 kg à un bras de 1 m de la référence. Moment à déterminer.](/illustrations/quiz-ppl-mb-001-13.svg)",
-      "question_en": "True or false? A 30 kg bag at 1 m produces a 15 kg·m moment.\n\n![Exercise data: Mass and balance calculation](/illustrations/en/quiz-ppl-mb-001-13.svg)",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\n30 × 1 = 30 kg·m, et non 15.\n\nDans un exercice simplifié, une masse de 600 kg au bras 1,00 m et une charge de 100 kg au bras 2,00 m donnent 700 kg et 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Ce résultat n'est acceptable qu'après comparaison avec l'enveloppe du manuel ; aucun intervalle universel ne peut être appliqué.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is false.\n\n30 × 1 = 30 kg·m, not 15.\n\nIn a simplified exercise, 600 kg at an arm of 1.00 m and a 100 kg load at 2.00 m give 700 kg and 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. This result is acceptable only after comparison with the manual's envelope; no universal range can be applied.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Dans l'exemple du cours, la somme des deux masses vaut 700 kg.",
-      "question_en": "True or false? In the lesson example, the two masses total 700 kg.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Vrai",
-      "explanation": "Cette affirmation est vraie.\n\nDans un exercice simplifié, une masse de 600 kg au bras 1,00 m et une charge de 100 kg au bras 2,00 m donnent 700 kg et 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Ce résultat n'est acceptable qu'après comparaison avec l'enveloppe du manuel ; aucun intervalle universel ne peut être appliqué.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is true.\n\nIn a simplified exercise, 600 kg at an arm of 1.00 m and a 100 kg load at 2.00 m give 700 kg and 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. This result is acceptable only after comparison with the manual's envelope; no universal range can be applied.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
-    },
-    {
-      "concept_id": "PPL_MB_001_C03",
-      "concept_title": "Exemple corrigé",
-      "level": 2,
-      "question": "Vrai ou faux ? Une valeur de centrage calculée peut être acceptée sans consulter l'enveloppe du type.",
-      "question_en": "True or false? A calculated CG may be accepted without consulting the type's envelope.",
-      "options": [
-        "Vrai",
-        "Faux"
-      ],
-      "options_en": [
-        "True",
-        "False"
-      ],
-      "correct_answer": "Faux",
-      "explanation": "Cette affirmation est fausse.\n\nDans un exercice simplifié, une masse de 600 kg au bras 1,00 m et une charge de 100 kg au bras 2,00 m donnent 700 kg et 800 kg·m. Le centre de gravité est à 800 / 700 ≈ 1,143 m. Ce résultat n'est acceptable qu'après comparaison avec l'enveloppe du manuel ; aucun intervalle universel ne peut être appliqué.\n\n![Une masse de 600 kg au bras de 1 m et 100 kg au bras de 2 m donnent un centre de gravité à environ 1,143 m de la référence.](/illustrations/ppl-mb-001.svg)",
-      "explanation_en": "This statement is false.\n\nIn a simplified exercise, 600 kg at an arm of 1.00 m and a 100 kg load at 2.00 m give 700 kg and 800 kg·m. The centre of gravity is at 800 / 700 ≈ 1.143 m. This result is acceptable only after comparison with the manual's envelope; no universal range can be applied.\n\n![Diagram: Mass and balance calculation](/illustrations/en/ppl-mb-001.svg)",
-      "tags": [
-        "PPL",
-        "quiz-15-extension",
-        "true-false"
-      ],
-      "exam_subject": "flight_performance_planning",
-      "syllabus_reference": "AMC1 FCL.210; FCL.215 — flight_performance_planning",
-      "practice_format": "true_false_revision",
-      "source_references": [
-        "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
-      ]
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Calculs de masse, masses forfaitaires",
+      "practice_format": "mcq"
     }
   ]
 }

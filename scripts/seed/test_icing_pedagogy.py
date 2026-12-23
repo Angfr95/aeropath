@@ -15,9 +15,9 @@ class IcingPedagogy(unittest.TestCase):
         self.assertEqual(feasible,[('B',9)])
         self.assertEqual(60*routes[0][1]/routes[0][2],6)
         q = LESSON['questions'][13]
-        self.assertEqual(q['correct_answer'],'B, 9 minutes')
+        self.assertEqual(q['correct_answer'],'Route B, 9 minutes')
         self.assertEqual(q['options_en'][q['options'].index(q['correct_answer'])],
-                         'B, 9 minutes')
+                         'Route B, 9 minutes')
         for text,markers in [(q['question'],['12 NM','21 NM','6 500','8 000','7 000','140 kt','10 kg']),
                              (q['question_en'],['12 NM','21 NM','6,500','8,000','7,000','140 kt','10 kg'])]:
             for marker in markers:self.assertIn(marker,text)
@@ -34,15 +34,13 @@ class IcingPedagogy(unittest.TestCase):
     def test_diagram_matches_case_without_showing_correction_in_prompt(self):
         q = LESSON['questions'][13]
         for suffix,lang in [('', ''),('_en','en/')]:
-            self.assertNotIn('ir-icing-exit.svg',q['question'+suffix])
-            self.assertIn('/illustrations/'+lang+'ir-050-001.svg',q['explanation'+suffix])
-            path = ROOT/'web/frontend-react/public/illustrations'/lang/'ir-050-001.svg'
+            self.assertIn('/illustrations/'+lang+'ir-050-001-exits.svg',q['explanation'+suffix])
+            path = ROOT/'web/frontend-react/public/illustrations'/lang/'ir-050-001-exits.svg'
             text = ' '.join(ET.parse(path).getroot().itertext())
             for marker in ['21','140','10','8 kg']:self.assertIn(marker,text)
             self.assertNotIn('9 min',text)  # Inputs shown, calculated answer withheld.
-            for slug in ['ir-icing-exit.svg','ir-icing-effects.svg']:
-                for units in ['','units/us/','units/imperial/']:
-                    self.assertTrue((ROOT/'web/frontend-react/public/illustrations'/units/lang/slug).exists())
+            for units in ['','units/us/','units/imperial/']:
+                self.assertTrue((ROOT/'web/frontend-react/public/illustrations'/units/lang/'ir-icing-effects.svg').exists())
 
 
 if __name__ == '__main__':

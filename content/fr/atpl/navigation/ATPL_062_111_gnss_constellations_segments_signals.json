@@ -1,0 +1,989 @@
+{
+  "metadata": {
+    "module_id": "ATPL_062_111",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "navigation",
+    "chapter_title": "GNSS : constellations, segments et signaux",
+    "chapter_title_en": "GNSS: constellations, segments and signals",
+    "learning_objective": "Nommer les constellations et les trois segments du GNSS, distinguer les services SPS et PPS, et expliquer ce que transportent les signaux des satellites.",
+    "learning_objective_en": "Name the GNSS constellations and the three GNSS segments, distinguish the SPS and PPS services, and explain what the satellite signals carry.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 45,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "062",
+    "teaching_order": 25,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 062",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 10, volume I : aides radio à la navigation",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      },
+      {
+        "title": "GPS.gov — le système GPS et ses performances",
+        "url": "https://www.gps.gov/"
+      },
+      {
+        "title": "Centre de service européen du GNSS (GSC) — Galileo",
+        "url": "https://www.gsc-europa.eu/"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-062-111.svg",
+      "alt": "Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.",
+      "alt_en": "Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.",
+      "title": "Les trois segments du GNSS",
+      "title_en": "The three GNSS segments",
+      "subtitle": "Qui surveille, qui émet, qui calcule",
+      "subtitle_en": "Who monitors, who transmits, who computes"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_062_111_C01",
+      "title": "Quatre constellations",
+      "title_en": "Four constellations",
+      "content": "![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)\n\nL’écran affiche souvent « GPS », mais l’avion peut écouter plusieurs systèmes. Savoir lesquels évite de confondre un système de navigation et un système qui l’améliore.\n\n### Les quatre systèmes mondiaux\n**GNSS** (global navigation satellite system) désigne l’ensemble des systèmes mondiaux de navigation par satellite. Il y en a quatre principaux :\n\n| Système | Exploitant |\n|---|---|\n| **NAVSTAR GPS** (navigation system with timing and ranging, global positioning system) | États-Unis |\n| **GLONASS** (global navigation satellite system) | Russie |\n| **Galileo** | Union européenne |\n| **BeiDou** (BDS) | Chine |\n\nLe programme officiel décrit encore Galileo et BeiDou comme « en construction ». Aujourd’hui, tous deux fournissent un service, et l’Annexe 10 de l’OACI (Organisation de l’aviation civile internationale) les compte parmi les constellations de base.\n\n### Le même principe pour les quatre\nChaque système est une **constellation** de satellites en orbite. Un récepteur **équipé pour ce système** en tire une position. Deux conséquences :\n- un récepteur prévu pour le GPS seul ignore les satellites Galileo, même très bien placés ;\n- un récepteur prévu pour plusieurs constellations dispose de plus de satellites, donc d’une meilleure géométrie et d’une réserve en cas de panne.\n\n### Ne pas confondre\nEGNOS en Europe et WAAS aux États-Unis ne sont **pas** des constellations mondiales. Ce sont des **systèmes de renforcement** : ils envoient des corrections et surveillent les signaux du GPS.\n\n**À retenir**\n- GPS (États-Unis), GLONASS (Russie), Galileo (Union européenne), BeiDou (Chine).\n- Le récepteur doit être conçu pour le système écouté.\n- EGNOS et WAAS renforcent, ils ne remplacent pas.",
+      "content_en": "![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)\n\nThe screen often shows \"GPS\", but the aircraft can listen to several systems. Knowing which ones avoids confusing a navigation system with a system that improves it.\n\n### The four global systems\n**GNSS** (global navigation satellite system) refers to all the global satellite navigation systems. There are four main ones:\n\n| System | Operator |\n|---|---|\n| **NAVSTAR GPS** (navigation system with timing and ranging, global positioning system) | United States |\n| **GLONASS** (global navigation satellite system) | Russia |\n| **Galileo** | European Union |\n| **BeiDou** (BDS) | China |\n\nThe official syllabus still describes Galileo and BeiDou as \"under construction\". Today both provide a service, and ICAO Annex 10 (International Civil Aviation Organization) counts them among the core constellations.\n\n### The same principle for all four\nEach system is a **constellation** of satellites in orbit. A receiver **equipped for that system** derives a position from it. Two consequences:\n- a receiver designed for GPS alone ignores Galileo satellites, however well placed;\n- a receiver designed for several constellations has more satellites, hence better geometry and a reserve in case of failure.\n\n### Do not confuse\nEGNOS in Europe and WAAS in the United States are **not** global constellations. They are **augmentation systems**: they send corrections and monitor GPS signals.\n\n**Key points**\n- GPS (United States), GLONASS (Russia), Galileo (European Union), BeiDou (China).\n- The receiver must be designed for the system being used.\n- EGNOS and WAAS augment, they do not replace.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.01.01",
+        "062.06.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.01.01, 062.06.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "title": "Trois segments",
+      "title_en": "Three segments",
+      "content": "Quand un NOTAM annonce un satellite hors service, c’est le sol qui l’a décidé. Le système ne se réduit donc pas aux satellites.\n\n### Les trois segments\n- **Segment spatial** : les satellites.\n- **Segment de contrôle** : les stations au sol qui surveillent et pilotent le système.\n- **Segment utilisateur** : les récepteurs et leurs antennes, dont ceux de votre avion.\n\n### Le segment spatial, exemple du GPS\n- Constellation de base de **24 satellites**, sur **6 plans orbitaux** ; il y en a davantage en service.\n- Altitude d’environ **20 200 km**.\n- Chaque satellite fait le tour de la Terre en 12 h environ.\n\nLes satellites se déplacent donc sans cesse dans le ciel : la géométrie change au fil de la journée.\n\n### Le segment de contrôle\nIl comprend trois éléments, qui travaillent en chaîne :\n1. des **stations de surveillance** (monitoring stations) reçoivent les signaux des satellites et les mesurent ;\n2. une **station de contrôle principale** (master control station) calcule les orbites et les erreurs d’horloge, puis prépare les nouvelles données ;\n3. des **antennes au sol** (ground antennas) envoient ces données aux satellites.\n\nIl assure trois fonctions :\n- **surveiller** l’état de la constellation ;\n- **corriger** les paramètres d’orbite ;\n- **télécharger** les données de navigation vers les satellites.\n\nSi cette mise à jour s’arrêtait, les satellites continueraient d’émettre. Mais leurs données d’orbite et d’horloge vieilliraient, et la précision se dégraderait peu à peu.\n\n### Le segment utilisateur\nLe récepteur est **passif** : il écoute et n’émet rien vers les satellites. Le nombre d’utilisateurs est donc illimité. C’est lui, et non le satellite, qui **calcule la position**.\n\n**À retenir**\n- Spatial, de contrôle, utilisateur.\n- Contrôle : stations de surveillance, station principale, antennes au sol.\n- Le contrôle met à jour les données ; le récepteur calcule la position.",
+      "content_en": "When a NOTAM announces a satellite out of service, it was the ground that decided so. The system is therefore not limited to satellites.\n\n### The three segments\n- **Space segment**: the satellites.\n- **Control segment**: the ground stations that monitor and run the system.\n- **User segment**: the receivers and their antennas, including those of your aircraft.\n\n### The space segment, example of GPS\n- Baseline constellation of **24 satellites**, on **6 orbital planes**; there are more in service.\n- Altitude of about **20,200 km**.\n- Each satellite goes round the Earth in about 12 h.\n\nThe satellites therefore move constantly across the sky: the geometry changes through the day.\n\n### The control segment\nIt comprises three elements, which work as a chain:\n1. **monitoring stations** receive the satellite signals and measure them;\n2. a **master control station** computes the orbits and clock errors, then prepares the new data;\n3. **ground antennas** send these data to the satellites.\n\nIt performs three functions:\n- **monitoring** the status of the constellation;\n- **correcting** the orbital parameters;\n- **uploading** navigation data to the satellites.\n\nIf this updating stopped, the satellites would continue to transmit. But their orbit and clock data would age, and accuracy would degrade little by little.\n\n### The user segment\nThe receiver is **passive**: it listens and transmits nothing to the satellites. The number of users is therefore unlimited. It is the receiver, not the satellite, that **computes the position**.\n\n**Key points**\n- Space, control, user.\n- Control: monitoring stations, master station, ground antennas.\n- The control segment updates the data; the receiver computes the position.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.03",
+        "062.06.01.02.12",
+        "062.06.01.02.13"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.03, 062.06.01.02.12, 062.06.01.02.13"
+    },
+    {
+      "concept_id": "ATPL_062_111_C03",
+      "title": "Services et fréquences",
+      "title_en": "Services and frequencies",
+      "content": "Votre récepteur n’utilise pas tout ce que le satellite émet : une partie du signal est réservée.\n\n### Deux services\nLe GPS offre deux niveaux de service :\n- **SPS** (standard positioning service), service de positionnement standard, pour les **utilisateurs civils** ;\n- **PPS** (precise positioning service), service de positionnement précis, pour les **utilisateurs autorisés**, surtout militaires.\n\nÀ l’origine, le SPS était volontairement **moins précis** que le PPS : le signal civil était dégradé. Cette dégradation a été supprimée en 2000.\n\n### Deux fréquences UHF\nChaque satellite émet des signaux de mesure de distance sur deux fréquences de la bande **UHF** (300 à 3 000 MHz) :\n- **L1 = 1 575,42 MHz** ;\n- **L2 = 1 227,60 MHz**.\n\nLeur longueur d’onde est d’environ 19 cm pour L1 et 24 cm pour L2. À ces fréquences, l’onde traverse l’ionosphère mais se propage en ligne droite : l’antenne doit « voir » le satellite.\n\n### Deux codes sur L1\n- Le code **C/A** (coarse acquisition, acquisition grossière), ouvert à tous.\n- Le code **P** (precision), réservé et **non utilisé par le SPS**.\n\n| | SPS | PPS |\n|---|---|---|\n| Utilisateurs | civils | autorisés |\n| Fréquences | **L1** | **L1 et L2** |\n| Code principal | C/A | P |\n\nPourquoi deux fréquences ? L’ionosphère retarde différemment L1 et L2. En comparant les deux, on calcule ce retard et on l’élimine presque.\n\n### Ce qui change\nLes satellites récents diffusent aussi un signal civil sur une troisième fréquence, **L5** (1 176,45 MHz). L’Annexe 10 l’a ajouté au SPS. À l’examen, retenez la description du programme : SPS sur L1, PPS sur L1 et L2.\n\n**À retenir**\n- SPS : civil, L1, code C/A. PPS : autorisé, L1 et L2, code P.\n- L1 et L2 sont en UHF.\n- Deux codes sont émis sur L1 : C/A et P.",
+      "content_en": "Your receiver does not use everything the satellite transmits: part of the signal is reserved.\n\n### Two services\nGPS offers two levels of service:\n- **SPS** (standard positioning service), for **civilian users**;\n- **PPS** (precise positioning service), for **authorised users**, mainly military.\n\nOriginally, SPS was deliberately **less accurate** than PPS: the civilian signal was degraded. This degradation was removed in 2000.\n\n### Two UHF frequencies\nEach satellite transmits ranging signals on two frequencies in the **UHF** band (300 to 3,000 MHz):\n- **L1 = 1,575.42 MHz**;\n- **L2 = 1,227.60 MHz**.\n\nTheir wavelength is about 19 cm for L1 and 24 cm for L2. At these frequencies, the wave passes through the ionosphere but travels in a straight line: the antenna must \"see\" the satellite.\n\n### Two codes on L1\n- The **C/A** code (coarse acquisition), open to all.\n- The **P** code (precision), reserved and **not used by SPS**.\n\n| | SPS | PPS |\n|---|---|---|\n| Users | civilian | authorised |\n| Frequencies | **L1** | **L1 and L2** |\n| Main code | C/A | P |\n\nWhy two frequencies? The ionosphere delays L1 and L2 differently. By comparing the two, this delay is calculated and almost eliminated.\n\n### What is changing\nRecent satellites also broadcast a civilian signal on a third frequency, **L5** (1,176.45 MHz). Annex 10 has added it to the SPS. For the examination, remember the syllabus description: SPS on L1, PPS on L1 and L2.\n\n**Key points**\n- SPS: civilian, L1, C/A code. PPS: authorised, L1 and L2, P code.\n- L1 and L2 are in UHF.\n- Two codes are transmitted on L1: C/A and P.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.01",
+        "062.06.01.02.02",
+        "062.06.01.02.04",
+        "062.06.01.02.05",
+        "062.06.01.02.06",
+        "062.06.01.02.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.01, 062.06.01.02.02, 062.06.01.02.04, 062.06.01.02.05, 062.06.01.02.06, 062.06.01.02.10"
+    },
+    {
+      "concept_id": "ATPL_062_111_C04",
+      "title": "Ce que transporte le signal",
+      "title_en": "What the signal carries",
+      "content": "Tous les satellites GPS émettent sur la même fréquence. Le récepteur les distingue pourtant sans effort, grâce au code.\n\n### Un signal codé, quatre usages\nChaque satellite répète un **code pseudo-aléatoire** (PRN, pseudo-random noise) : une suite de 0 et de 1 qui paraît due au hasard, mais que le récepteur connaît d’avance. Chaque satellite a **son propre code PRN**.\n\nLe signal codé sert à :\n- la **mesure de distance** : le récepteur compare le code reçu à sa copie et mesure le décalage de temps ;\n- l’**identification** : un code, un satellite ;\n- la **référence de temps** : le signal est daté ;\n- la **navigation** : il porte le message de navigation.\n\n### Le message de navigation\nCe message, lent (50 bits par seconde), est superposé au code. Il contient :\n- les **paramètres de correction de l’horloge** du satellite ;\n- les paramètres du **temps universel coordonné** (UTC), pour passer du temps du système à l’heure UTC ;\n- un **modèle de l’ionosphère** ;\n- les données d’**état de santé** du satellite : utilisable ou non ;\n- les données d’orbite, qui permettent de calculer la position du satellite : les **éphémérides**, précises, et l’**almanach**, plus grossier, pour toute la constellation.\n\nUn satellite déclaré « hors service » dans son message est **écarté** par le récepteur, même si son signal est fort.\n\n### Ce que le message ne contient pas\n- La **position de l’avion** : le satellite l’ignore.\n- Les **procédures et les points de route** : ils viennent de la base de données de bord.\n- La **qualité de la géométrie** des satellites : elle dépend du lieu, le récepteur la calcule.\n\n**À retenir**\n- PRN : l’identité du satellite, sur une fréquence commune.\n- Usages : distance, identification, temps, navigation.\n- Message : horloge, UTC, ionosphère, santé, orbites.",
+      "content_en": "All GPS satellites transmit on the same frequency. Yet the receiver tells them apart without effort, thanks to the code.\n\n### One coded signal, four uses\nEach satellite repeats a **pseudo-random code** (PRN, pseudo-random noise): a sequence of 0s and 1s that looks random but that the receiver knows in advance. Each satellite has **its own PRN code**.\n\nThe coded signal is used for:\n- **ranging**: the receiver compares the received code with its copy and measures the time shift;\n- **identification**: one code, one satellite;\n- **timing**: the signal is dated;\n- **navigation**: it carries the navigation message.\n\n### The navigation message\nThis message is slow (50 bits per second) and superimposed on the code. It contains:\n- the satellite **clock correction parameters**;\n- the **Coordinated Universal Time** (UTC) parameters, to convert system time into UTC;\n- an **ionospheric model**;\n- satellite **health data**: usable or not;\n- orbit data, from which the position of the satellite is computed: the **ephemerides**, which are precise, and the **almanac**, which is coarser and covers the whole constellation.\n\nA satellite declared \"unhealthy\" in its message is **excluded** by the receiver, even if its signal is strong.\n\n### What the message does not contain\n- The **position of the aircraft**: the satellite does not know it.\n- **Procedures and waypoints**: they come from the on-board database.\n- The **quality of the geometry** of the satellites: it depends on the location, and the receiver computes it.\n\n**Key points**\n- PRN: the identity of the satellite, on a common frequency.\n- Uses: ranging, identification, timing, navigation.\n- Message: clock, UTC, ionosphere, health, orbits.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.07",
+        "062.06.01.02.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.07, 062.06.01.02.08"
+    },
+    {
+      "concept_id": "ATPL_062_111_C05",
+      "title": "Horloges atomiques et modèle de l’ionosphère",
+      "title_en": "Atomic clocks and ionospheric model",
+      "content": "Le GNSS mesure des distances avec un chronomètre. Une erreur infime sur le temps devient une erreur visible sur la carte.\n\n### Pourquoi des horloges atomiques ?\nL’onde parcourt 300 000 km en 1 s, donc **300 m en 1 µs** (microseconde) et **0,3 m en 1 ns** (nanoseconde, un milliardième de seconde).\n\nChaque satellite emporte des **horloges atomiques**, qui donnent au système une référence de temps très exacte. Le récepteur de bord se contente d’une horloge à quartz, bien moins stable : il corrige son erreur par le calcul, avec un quatrième satellite.\n\nExemple : une erreur d’horloge de 50 ns sur un satellite fausse la distance de 50 × 0,3 = 15 m. On ne divise pas par deux : le trajet est un **aller simple**.\n\n### Une horloge parfaite n’existe pas\nMême une horloge atomique dérive un peu. Chacun des trois segments joue alors son rôle :\n1. le segment de contrôle **mesure** l’écart et calcule la correction ;\n2. le satellite **diffuse** cette correction dans son message ;\n3. le récepteur **l’applique** à sa mesure.\n\n### Le temps du système et l’UTC\nL’heure du GPS avance sans tenir compte des secondes intercalaires ajoutées à l’UTC. L’écart est un nombre entier de secondes, transmis dans les paramètres UTC du message. Le récepteur peut ainsi afficher l’heure UTC exacte.\n\n### Le modèle de l’ionosphère\nL’**ionosphère** est une couche électrisée, située au-dessus de 60 km environ. Le signal y prend du retard : la distance mesurée est trop **longue**. Ce retard dépend de l’heure, du Soleil et de la hauteur du satellite sur l’horizon.\n\nUn récepteur qui n’écoute que L1 ne peut pas mesurer ce retard. Il utilise le **modèle** reçu dans le message pour le **calculer**, puis le retranche de sa mesure. Le résultat est une estimation : une erreur subsiste.\n\n**À retenir**\n- 1 µs = 300 m ; 1 ns = 0,3 m ; aller simple.\n- Horloges atomiques à bord des satellites, quartz dans le récepteur.\n- Le modèle sert à calculer le retard ionosphérique, sans l’annuler tout à fait.",
+      "content_en": "GNSS measures distances with a stopwatch. A tiny error in time becomes a visible error on the map.\n\n### Why atomic clocks?\nThe wave travels 300,000 km in 1 s, hence **300 m in 1 µs** (microsecond) and **0.3 m in 1 ns** (nanosecond, one billionth of a second).\n\nEach satellite carries **atomic clocks**, which give the system a very accurate time reference. The airborne receiver makes do with a quartz clock, which is much less stable: it corrects its error by calculation, with a fourth satellite.\n\nExample: a clock error of 50 ns on a satellite puts the distance wrong by 50 × 0.3 = 15 m. There is no division by two: the path is **one way**.\n\n### There is no perfect clock\nEven an atomic clock drifts slightly. Each of the three segments then plays its part:\n1. the control segment **measures** the difference and computes the correction;\n2. the satellite **broadcasts** this correction in its message;\n3. the receiver **applies** it to its measurement.\n\n### System time and UTC\nGPS time runs without taking account of the leap seconds added to UTC. The difference is a whole number of seconds, transmitted in the UTC parameters of the message. The receiver can thus display the exact UTC time.\n\n### The ionospheric model\nThe **ionosphere** is an electrified layer, located above about 60 km. The signal is delayed in it: the measured distance is too **long**. This delay depends on the time of day, the Sun and the elevation of the satellite above the horizon.\n\nA receiver that listens only to L1 cannot measure this delay. It uses the **model** received in the message to **calculate** it, then subtracts it from its measurement. The result is an estimate: some error remains.\n\n**Key points**\n- 1 µs = 300 m; 1 ns = 0.3 m; one-way path.\n- Atomic clocks on board the satellites, quartz in the receiver.\n- The model is used to calculate the ionospheric delay, without cancelling it completely.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "062.06.01.02.09",
+        "062.06.01.02.11",
+        "062.06.01.02.08",
+        "062.06.01.02.13"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.09, 062.06.01.02.11, 062.06.01.02.08, 062.06.01.02.13"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_062_111_C01",
+      "concept_title": "Quatre constellations",
+      "level": 1,
+      "question": "Lequel de ces groupes ne contient que des constellations mondiales de navigation par satellite ?",
+      "question_en": "Which of these groups contains only global satellite navigation constellations?",
+      "options": [
+        "GPS, BeiDou, WAAS",
+        "GPS, Galileo, EGNOS",
+        "GLONASS, Galileo, BeiDou",
+        "GLONASS, EGNOS, WAAS"
+      ],
+      "options_en": [
+        "GPS, BeiDou, WAAS",
+        "GPS, Galileo, EGNOS",
+        "GLONASS, Galileo, BeiDou",
+        "GLONASS, EGNOS, WAAS"
+      ],
+      "correct_answer": "GLONASS, Galileo, BeiDou",
+      "explanation": "Les quatre constellations mondiales sont NAVSTAR GPS, GLONASS, Galileo et BeiDou. EGNOS et WAAS sont des systèmes de renforcement régionaux : ils diffusent des corrections et des informations d’intégrité pour le GPS, sans former une constellation capable de donner seule une position partout dans le monde.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The four global constellations are NAVSTAR GPS, GLONASS, Galileo and BeiDou. EGNOS and WAAS are regional augmentation systems: they broadcast corrections and integrity information for GPS, without forming a constellation able to give a position on its own anywhere in the world.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.1"
+    },
+    {
+      "concept_id": "ATPL_062_111_C01",
+      "concept_title": "Quatre constellations",
+      "level": 1,
+      "question": "Quel exploitant correspond à chacun de ces systèmes ?",
+      "question_en": "Which operator corresponds to each of these systems?",
+      "options": [
+        "Galileo : États-Unis ; BeiDou : Russie",
+        "Galileo : Union européenne ; BeiDou : Russie",
+        "Galileo : Union européenne ; BeiDou : Chine",
+        "Galileo : États-Unis ; BeiDou : Chine"
+      ],
+      "options_en": [
+        "Galileo: United States; BeiDou: Russia",
+        "Galileo: European Union; BeiDou: Russia",
+        "Galileo: European Union; BeiDou: China",
+        "Galileo: United States; BeiDou: China"
+      ],
+      "correct_answer": "Galileo : Union européenne ; BeiDou : Chine",
+      "explanation": "Galileo est le système de l’Union européenne et BeiDou celui de la Chine. Les États-Unis exploitent NAVSTAR GPS et la Russie GLONASS. La confusion la plus fréquente porte sur les deux derniers noms, BeiDou et GLONASS.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "Galileo is the European Union’s system and BeiDou is China’s. The United States operates NAVSTAR GPS and Russia operates GLONASS. The most frequent confusion concerns the last two names, BeiDou and GLONASS.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.01.01",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.1"
+    },
+    {
+      "concept_id": "ATPL_062_111_C01",
+      "concept_title": "Quatre constellations",
+      "level": 2,
+      "question": "Un avion a un récepteur conçu pour le GPS seul. À un instant donné, 6 satellites GPS, 5 Galileo et 4 GLONASS en bon état sont au-dessus de l’horizon. Combien de satellites au plus ce récepteur peut-il utiliser ?",
+      "question_en": "An aircraft has a receiver designed for GPS only. At a given moment, 6 GPS, 5 Galileo and 4 GLONASS satellites, all healthy, are above the horizon. How many satellites at most can this receiver use?",
+      "options": [
+        "15",
+        "4",
+        "11",
+        "6"
+      ],
+      "options_en": [
+        "15",
+        "4",
+        "11",
+        "6"
+      ],
+      "correct_answer": "6",
+      "explanation": "Un récepteur ne traite que les systèmes pour lesquels il est équipé : ici, les 6 satellites GPS. Compter aussi Galileo donne 11, et ajouter tous les systèmes donne 15 : il faudrait un récepteur multiconstellation. Quatre satellites sont le minimum pour une position en trois dimensions, pas une limite : un récepteur utilise ceux qu’il reçoit en plus.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "A receiver processes only the systems for which it is equipped: here, the 6 GPS satellites. Counting Galileo as well gives 11, and adding all the systems gives 15: that would require a multi-constellation receiver. Four satellites are the minimum for a three-dimensional position, not a limit: a receiver uses the extra ones it receives.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "concept_title": "Trois segments",
+      "level": 1,
+      "question": "Quels sont les trois segments d’un GNSS ?",
+      "question_en": "What are the three segments of a GNSS?",
+      "options": [
+        "Spatial, de contrôle, utilisateur",
+        "Spatial, de contrôle, de renforcement",
+        "Spatial, de contrôle, terrestre",
+        "Spatial, de renforcement, utilisateur"
+      ],
+      "options_en": [
+        "Space, control, user",
+        "Space, control, augmentation",
+        "Space, control, ground",
+        "Space, augmentation, user"
+      ],
+      "correct_answer": "Spatial, de contrôle, utilisateur",
+      "explanation": "Un GNSS comprend le segment spatial (les satellites), le segment de contrôle (les stations au sol) et le segment utilisateur (les récepteurs). Les systèmes de renforcement, comme EGNOS, s’ajoutent au GNSS de base et n’en forment pas un segment. Un segment « terrestre » ferait double emploi avec le segment de contrôle et oublierait les récepteurs.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "A GNSS comprises the space segment (the satellites), the control segment (the ground stations) and the user segment (the receivers). Augmentation systems, such as EGNOS, are added to the basic GNSS and do not form one of its segments. A “ground” segment would duplicate the control segment and forget the receivers.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "concept_title": "Trois segments",
+      "level": 1,
+      "question": "De quels éléments se compose le segment de contrôle du GPS ?",
+      "question_en": "Which elements make up the GPS control segment?",
+      "options": [
+        "Station de contrôle principale, stations de surveillance, récepteurs de bord",
+        "Station de contrôle principale, stations de surveillance, antennes au sol",
+        "Satellites de réserve, récepteurs de bord, antennes au sol",
+        "Station de contrôle principale, satellites de réserve, antennes au sol"
+      ],
+      "options_en": [
+        "Master control station, monitoring stations, airborne receivers",
+        "Master control station, monitoring stations, ground antennas",
+        "Spare satellites, airborne receivers, ground antennas",
+        "Master control station, spare satellites, ground antennas"
+      ],
+      "correct_answer": "Station de contrôle principale, stations de surveillance, antennes au sol",
+      "explanation": "Le segment de contrôle est entièrement au sol : une station principale, des stations de surveillance et des antennes. Les satellites, même de réserve, relèvent du segment spatial. Les récepteurs de bord forment le segment utilisateur : ils écoutent le système sans le surveiller ni le corriger.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The control segment is entirely on the ground: a master station, monitoring stations and antennas. Satellites, even spares, belong to the space segment. Airborne receivers form the user segment: they listen to the system without monitoring or correcting it.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.12",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "concept_title": "Trois segments",
+      "level": 2,
+      "question": "Une nouvelle éphéméride doit être mise à bord d’un satellite GPS. Dans quel ordre les éléments du segment de contrôle interviennent-ils ?",
+      "question_en": "A new ephemeris has to be placed on board a GPS satellite. In what order do the elements of the control segment act?",
+      "options": [
+        "Station principale, antennes au sol, stations de surveillance",
+        "Station principale, stations de surveillance, antennes au sol",
+        "Stations de surveillance, antennes au sol, station principale",
+        "Stations de surveillance, station principale, antennes au sol"
+      ],
+      "options_en": [
+        "Master station, ground antennas, monitoring stations",
+        "Master station, monitoring stations, ground antennas",
+        "Monitoring stations, ground antennas, master station",
+        "Monitoring stations, master station, ground antennas"
+      ],
+      "correct_answer": "Stations de surveillance, station principale, antennes au sol",
+      "explanation": "Il faut d’abord mesurer, puis calculer, puis envoyer. Les stations de surveillance reçoivent les signaux ; la station principale en déduit l’orbite et l’erreur d’horloge ; les antennes au sol transmettent les nouvelles données au satellite. Placer la station principale en premier suppose un calcul sans mesures ; la placer en dernier, un envoi avant le calcul.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "You must first measure, then compute, then send. The monitoring stations receive the signals; the master station deduces the orbit and the clock error; the ground antennas transmit the new data to the satellite. Putting the master station first assumes a computation without measurements; putting it last assumes sending before computing.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.12",
+        "062.06.01.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.12, 062.06.01.02.13",
+      "source_references": [
+        "https://www.gps.gov/"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "concept_title": "Trois segments",
+      "level": 3,
+      "question": "On suppose que le segment de contrôle du GPS cesse tout envoi de données pendant plusieurs semaines, les satellites restant en bon état. Que constaterait un utilisateur ?",
+      "question_en": "Suppose that the GPS control segment stops sending any data for several weeks, the satellites remaining in good condition. What would a user observe?",
+      "options": [
+        "Une perte immédiate, car les satellites relaient un signal venu du sol",
+        "Une dégradation lente, car les éphémérides des satellites vieillissent",
+        "Une dégradation lente, car les satellites épuisent leur énergie",
+        "Aucun effet, car le récepteur mesure lui-même l’orbite des satellites"
+      ],
+      "options_en": [
+        "An immediate loss, because the satellites relay a signal from the ground",
+        "A slow degradation, because the ephemerides of the satellites grow old",
+        "A slow degradation, because the satellites use up their energy",
+        "No effect, because the receiver itself measures the satellite orbits"
+      ],
+      "correct_answer": "Une dégradation lente, car les éphémérides des satellites vieillissent",
+      "explanation": "Les satellites produisent eux-mêmes leur signal : il ne disparaît pas. Mais les données d’orbite et d’horloge qu’ils diffusent vieillissent, et l’écart avec la réalité grandit. Le récepteur ne mesure pas les orbites, il fait confiance au message. Les panneaux solaires alimentent les satellites sans l’aide du sol.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The satellites generate their own signal: it does not disappear. But the orbit and clock data they broadcast grow old, and the difference from reality increases. The receiver does not measure the orbits, it trusts the message. Solar panels power the satellites without help from the ground.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C02",
+      "concept_title": "Trois segments",
+      "level": 2,
+      "question": "Dans un GNSS, quel segment corrige les paramètres d’orbite des satellites, et lequel calcule la position de l’avion ?",
+      "question_en": "In a GNSS, which segment corrects the orbital parameters of the satellites, and which one computes the position of the aircraft?",
+      "options": [
+        "Le segment spatial ; le segment de contrôle",
+        "Le segment de contrôle ; le segment utilisateur",
+        "Le segment de contrôle ; le segment de contrôle",
+        "Le segment spatial ; le segment utilisateur"
+      ],
+      "options_en": [
+        "The space segment; the control segment",
+        "The control segment; the user segment",
+        "The control segment; the control segment",
+        "The space segment; the user segment"
+      ],
+      "correct_answer": "Le segment de contrôle ; le segment utilisateur",
+      "explanation": "Les stations au sol suivent les satellites et mettent à jour leurs paramètres d’orbite. La position est calculée à bord, par le récepteur, qui appartient au segment utilisateur. Le satellite diffuse ses données sans savoir qui les reçoit : il ne peut pas connaître la position de l’avion. Le sol ne la connaît pas non plus, car le récepteur n’émet rien.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The ground stations track the satellites and update their orbital parameters. The position is computed on board, by the receiver, which belongs to the user segment. The satellite broadcasts its data without knowing who receives them: it cannot know the position of the aircraft. Nor does the ground know it, because the receiver transmits nothing.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.03",
+        "062.06.01.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.03, 062.06.01.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C03",
+      "concept_title": "Services et fréquences",
+      "level": 2,
+      "question": "Le signal L1 du GPS est émis sur 1 575,42 MHz. Dans quelle bande se trouve-t-il, et quelle est sa longueur d’onde ?",
+      "question_en": "The GPS L1 signal is transmitted on 1,575.42 MHz. In which band is it, and what is its wavelength?",
+      "options": [
+        "SHF ; environ 1,9 m",
+        "UHF ; environ 1,9 m",
+        "UHF ; environ 19 cm",
+        "SHF ; environ 19 cm"
+      ],
+      "options_en": [
+        "SHF; about 1.9 m",
+        "UHF; about 1.9 m",
+        "UHF; about 19 cm",
+        "SHF; about 19 cm"
+      ],
+      "correct_answer": "UHF ; environ 19 cm",
+      "explanation": "La bande UHF va de 300 à 3 000 MHz : 1 575,42 MHz y est, comme L2. La SHF ne commence qu’à 3 000 MHz. Longueur d’onde : 300 ÷ 1 575,42 = 0,19 m, soit 19 cm ; trouver 1,9 m est une erreur d’un facteur dix. Une onde si courte se propage en ligne droite.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The UHF band runs from 300 to 3,000 MHz: 1,575.42 MHz is in it, like L2. SHF starts only at 3,000 MHz. Wavelength: 300 ÷ 1,575.42 = 0.19 m, or 19 cm; finding 1.9 m is a factor-of-ten error. Such a short wave travels in a straight line.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.04",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.1.1.8.1"
+    },
+    {
+      "concept_id": "ATPL_062_111_C03",
+      "concept_title": "Services et fréquences",
+      "level": 1,
+      "question": "Selon la description classique du GPS, sur quelles fréquences reposent le service standard (SPS) et le service précis (PPS) ?",
+      "question_en": "According to the classic description of GPS, on which frequencies do the standard service (SPS) and the precise service (PPS) rely?",
+      "options": [
+        "SPS sur L1 ; PPS sur L1 et L2",
+        "SPS sur L1 et L2 ; PPS sur L2",
+        "SPS sur L1 ; PPS sur L2",
+        "SPS sur L1 et L2 ; PPS sur L1 et L2"
+      ],
+      "options_en": [
+        "SPS on L1; PPS on L1 and L2",
+        "SPS on L1 and L2; PPS on L2",
+        "SPS on L1; PPS on L2",
+        "SPS on L1 and L2; PPS on L1 and L2"
+      ],
+      "correct_answer": "SPS sur L1 ; PPS sur L1 et L2",
+      "explanation": "Le service standard utilise L1. Le service précis utilise L1 et L2, ce qui lui permet de mesurer le retard dû à l’ionosphère. Limiter le service précis à L2 lui retirerait cette comparaison, et donner L2 au service standard efface la différence entre les deux. Depuis, des satellites récents diffusent aussi un signal civil sur L5, que l’Annexe 10 a ajouté au service standard : la description classique, celle du programme, ne le compte pas.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The standard service uses L1. The precise service uses L1 and L2, which allows it to measure the delay caused by the ionosphere. Limiting the precise service to L2 would deprive it of this comparison, and giving L2 to the standard service removes the difference between the two. Since then, recent satellites also broadcast a civilian signal on L5, which Annex 10 has added to the standard service: the classic description, that of the syllabus, does not include it.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.05",
+        "062.06.01.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.05, 062.06.01.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C03",
+      "concept_title": "Services et fréquences",
+      "level": 2,
+      "question": "Un satellite GPS émet deux codes sur la fréquence L1. Lequel un récepteur civil, limité au service standard, utilise-t-il ?",
+      "question_en": "A GPS satellite transmits two codes on the L1 frequency. Which one does a civilian receiver, limited to the standard service, use?",
+      "options": [
+        "Le code C/A, le code P étant réservé",
+        "Le code P en route et le code C/A en approche",
+        "Le code P, le code C/A étant réservé",
+        "Le code C/A pour la distance et le code P pour l’heure"
+      ],
+      "options_en": [
+        "The C/A code, the P code being reserved",
+        "The P code en route and the C/A code on approach",
+        "The P code, the C/A code being reserved",
+        "The C/A code for ranging and the P code for time"
+      ],
+      "correct_answer": "Le code C/A, le code P étant réservé",
+      "explanation": "Le code C/A est ouvert à tous et sert au service standard. Le code P est réservé aux utilisateurs autorisés. « Coarse » (grossier) et « precision » décrivent les codes eux-mêmes ; un récepteur civil ne passe pas de l’un à l’autre selon la phase de vol, et tire du seul code C/A la distance et l’heure.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The C/A code is open to all and is used for the standard service. The P code is reserved for authorised users. \"Coarse\" and \"precision\" describe the codes themselves; a civilian receiver does not switch from one to the other according to the phase of flight, and derives both range and time from the C/A code alone.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C03",
+      "concept_title": "Services et fréquences",
+      "level": 1,
+      "question": "Comment les deux services du GPS ont-ils été conçus à l’origine ?",
+      "question_en": "How were the two GPS services originally designed?",
+      "options": [
+        "Le SPS pour les civils, plus précis que le PPS",
+        "Le PPS pour les civils, moins précis que le SPS",
+        "Le SPS pour les civils, moins précis que le PPS",
+        "Le PPS pour les civils, plus précis que le SPS"
+      ],
+      "options_en": [
+        "SPS for civilians, more accurate than PPS",
+        "PPS for civilians, less accurate than SPS",
+        "SPS for civilians, less accurate than PPS",
+        "PPS for civilians, more accurate than SPS"
+      ],
+      "correct_answer": "Le SPS pour les civils, moins précis que le PPS",
+      "explanation": "SPS signifie service standard : il est ouvert aux civils, et le PPS, service précis, est réservé aux utilisateurs autorisés. À l’origine, le signal civil était volontairement dégradé, donc moins précis. La dégradation a pris fin en 2000, mais les deux services existent toujours.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "SPS means standard service: it is open to civilians, and PPS, the precise service, is reserved for authorised users. Originally, the civilian signal was deliberately degraded, hence less accurate. The degradation ended in 2000, but the two services still exist.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.01",
+        "062.06.01.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.01, 062.06.01.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C04",
+      "concept_title": "Ce que transporte le signal",
+      "level": 2,
+      "question": "Tous les satellites GPS émettent leur signal civil sur la même fréquence L1. Comment le récepteur distingue-t-il un satellite d’un autre ?",
+      "question_en": "All GPS satellites transmit their civilian signal on the same L1 frequency. How does the receiver distinguish one satellite from another?",
+      "options": [
+        "Par le décalage Doppler attribué à chaque satellite",
+        "Par le code pseudo-aléatoire propre à chaque satellite",
+        "Par le créneau de temps attribué à chaque satellite",
+        "Par la puissance du signal reçu de chaque satellite"
+      ],
+      "options_en": [
+        "By the Doppler shift allocated to each satellite",
+        "By the pseudo-random code specific to each satellite",
+        "By the time slot allocated to each satellite",
+        "By the power of the signal received from each satellite"
+      ],
+      "correct_answer": "Par le code pseudo-aléatoire propre à chaque satellite",
+      "explanation": "Chaque satellite répète son propre code PRN. Le récepteur garde une copie de tous ces codes et cherche celui qui correspond. Les satellites émettent en permanence, sans partage du temps. La puissance et le décalage Doppler changent sans cesse avec la position du satellite : ils ne peuvent pas servir d’identité.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "Each satellite repeats its own PRN code. The receiver holds a copy of all these codes and looks for the one that matches. The satellites transmit continuously, without time sharing. Power and Doppler shift change constantly with the position of the satellite: they cannot be used as an identity.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.07",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, 3.7.3.1.1.8"
+    },
+    {
+      "concept_id": "ATPL_062_111_C04",
+      "concept_title": "Ce que transporte le signal",
+      "level": 1,
+      "question": "À quoi sert le signal codé émis par un satellite GNSS ?",
+      "question_en": "What is the coded signal transmitted by a GNSS satellite used for?",
+      "options": [
+        "Mesure de distance, communication vocale, temps et météo",
+        "Interrogation du récepteur, communication vocale et météo",
+        "Mesure de distance, identification, temps et navigation",
+        "Interrogation du récepteur, identification, temps et navigation"
+      ],
+      "options_en": [
+        "Ranging, voice communication, timing and weather",
+        "Interrogating the receiver, voice communication and weather",
+        "Ranging, identification, timing and navigation",
+        "Interrogating the receiver, identification, timing and navigation"
+      ],
+      "correct_answer": "Mesure de distance, identification, temps et navigation",
+      "explanation": "Le code donne la distance par son décalage de temps, l’identité du satellite et une référence de temps ; il porte aussi le message de navigation. Le récepteur est passif : aucun satellite ne l’interroge, contrairement à un transpondeur. Les communications et la météo passent par d’autres systèmes.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The code gives the range through its time shift, the identity of the satellite and a time reference; it also carries the navigation message. The receiver is passive: no satellite interrogates it, unlike a transponder. Communications and weather go through other systems.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C04",
+      "concept_title": "Ce que transporte le signal",
+      "level": 2,
+      "question": "Parmi ces données, laquelle n’est pas transmise dans le message de navigation d’un satellite GPS ?",
+      "question_en": "Which of these data is not transmitted in the navigation message of a GPS satellite?",
+      "options": [
+        "Les paramètres de correction de l’horloge du satellite",
+        "Les coefficients d’un modèle de l’ionosphère",
+        "Les paramètres qui relient le temps du système à l’UTC",
+        "La qualité de la géométrie vue par le récepteur"
+      ],
+      "options_en": [
+        "The correction parameters of the satellite clock",
+        "The coefficients of an ionospheric model",
+        "The parameters linking system time to UTC",
+        "The quality of the geometry seen by the receiver"
+      ],
+      "correct_answer": "La qualité de la géométrie vue par le récepteur",
+      "explanation": "La géométrie dépend de l’endroit où se trouve le récepteur : c’est lui qui la calcule, d’après les satellites qu’il reçoit. Le message diffusé est le même pour tous les utilisateurs. Il contient la correction d’horloge, les paramètres UTC, le modèle ionosphérique, l’état de santé et les données d’orbite.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The geometry depends on where the receiver is: the receiver computes it, from the satellites it receives. The broadcast message is the same for all users. It contains the clock correction, the UTC parameters, the ionospheric model, the health data and the orbit data.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C04",
+      "concept_title": "Ce que transporte le signal",
+      "level": 2,
+      "question": "Un satellite GPS envoie un signal puissant, mais son message de navigation le déclare hors service. Que fait le récepteur de bord ?",
+      "question_en": "A GPS satellite sends a strong signal, but its navigation message declares it unhealthy. What does the airborne receiver do?",
+      "options": [
+        "Il l’écarte du calcul, malgré la force de son signal",
+        "Il l’écarte après confirmation par le pilote",
+        "Il l’utilise pour l’heure, mais pas pour la distance",
+        "Il l’utilise, car la force du signal garantit la mesure"
+      ],
+      "options_en": [
+        "It excludes it from the computation, despite the strength of its signal",
+        "It excludes it after confirmation by the pilot",
+        "It uses it for the time, but not for the range",
+        "It uses it, because the strength of the signal guarantees the measurement"
+      ],
+      "correct_answer": "Il l’écarte du calcul, malgré la force de son signal",
+      "explanation": "Les données de santé disent si le satellite est utilisable : le récepteur en tient compte de lui-même. Un signal fort peut transporter des données fausses, par exemple si l’horloge est en panne. L’heure et la distance viennent de la même mesure : l’une ne peut pas être bonne si l’autre est écartée.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "Health data say whether the satellite is usable: the receiver takes them into account by itself. A strong signal can carry wrong data, for example if the clock has failed. Time and range come from the same measurement: one cannot be good if the other is rejected.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.08",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/8uK1mTR6IvZh/an10_v1_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 10, vol. I, supplément D, 4.1.1.1"
+    },
+    {
+      "concept_id": "ATPL_062_111_C05",
+      "concept_title": "Horloges atomiques et modèle de l’ionosphère",
+      "level": 2,
+      "question": "À quoi sert le modèle ionosphérique reçu par un récepteur GPS qui ne reçoit que L1 ?",
+      "question_en": "What is the ionospheric model used for by a GPS receiver that receives only L1?",
+      "options": [
+        "À corriger la dérive de l’horloge à quartz du récepteur",
+        "À mesurer le retard du signal, puis à l’éliminer entièrement",
+        "À choisir l’heure où les satellites sont le mieux placés",
+        "À calculer le retard du signal et le retrancher"
+      ],
+      "options_en": [
+        "To correct the drift of the receiver’s quartz clock",
+        "To measure the signal delay, then eliminate it entirely",
+        "To choose the time when the satellites are best placed",
+        "To calculate the signal delay and subtract it"
+      ],
+      "correct_answer": "À calculer le retard du signal et le retrancher",
+      "explanation": "Avec une seule fréquence, le retard ne peut pas être mesuré : il est estimé par un modèle, puis retranché, et une erreur subsiste. La mesure presque complète du retard demande deux fréquences. L’erreur d’horloge du récepteur se résout avec un quatrième satellite, et la géométrie dépend des orbites.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "With a single frequency, the delay cannot be measured: it is estimated by a model, then subtracted, and some error remains. Measuring the delay almost completely requires two frequencies. The receiver clock error is resolved with a fourth satellite, and geometry depends on the orbits.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C05",
+      "concept_title": "Horloges atomiques et modèle de l’ionosphère",
+      "level": 3,
+      "question": "L’horloge d’un satellite présente une erreur non corrigée de 20 ns (nanosecondes). Avec une vitesse de propagation de 300 000 km/s, quelle erreur en résulte sur la distance mesurée jusqu’à ce satellite ?",
+      "question_en": "A satellite clock has an uncorrected error of 20 ns (nanoseconds). Using a propagation speed of 300,000 km/s, what error results in the measured distance to this satellite?",
+      "options": [
+        "3 m",
+        "60 m",
+        "0,6 m",
+        "6 m"
+      ],
+      "options_en": [
+        "3 m",
+        "60 m",
+        "0.6 m",
+        "6 m"
+      ],
+      "correct_answer": "6 m",
+      "explanation": "300 000 km/s valent 0,3 m par nanoseconde : 20 × 0,3 = 6 m. Diviser par deux, comme pour un radar ou un DME, donne 3 m : c’est faux, car le signal ne fait qu’un aller. Les résultats 0,6 m et 60 m viennent d’une erreur d’un facteur dix. C’est pourquoi les satellites emportent des horloges atomiques.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "300,000 km/s is 0.3 m per nanosecond: 20 × 0.3 = 6 m. Dividing by two, as for a radar or a DME, gives 3 m: this is wrong, because the signal travels one way only. The results 0.6 m and 60 m come from a factor-of-ten error. This is why satellites carry atomic clocks.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.11"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "300000*1000*20/1000000000",
+        "value": 6,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_062_111_C05",
+      "concept_title": "Horloges atomiques et modèle de l’ionosphère",
+      "level": 3,
+      "question": "L’horloge atomique d’un satellite dérive légèrement. Comment cette erreur est-elle corrigée dans la position calculée à bord ?",
+      "question_en": "A satellite’s atomic clock drifts slightly. How is this error corrected in the position computed on board?",
+      "options": [
+        "Le sol la mesure, le satellite diffuse la correction, le récepteur l’applique",
+        "Le récepteur la mesure, le sol la calcule, le satellite l’applique",
+        "Le récepteur la mesure, le satellite se recale, le sol le vérifie",
+        "Le sol la mesure, le sol émet la correction, l’avion la reçoit en VHF"
+      ],
+      "options_en": [
+        "The ground measures it, the satellite broadcasts the correction, the receiver applies it",
+        "The receiver measures it, the ground computes it, the satellite applies it",
+        "The receiver measures it, the satellite resets itself, the ground checks it",
+        "The ground measures it, the ground transmits the correction, the aircraft receives it on VHF"
+      ],
+      "correct_answer": "Le sol la mesure, le satellite diffuse la correction, le récepteur l’applique",
+      "explanation": "Le segment de contrôle compare l’horloge du satellite au temps du système et calcule la correction. Elle est envoyée au satellite, qui la diffuse dans son message de navigation ; le récepteur la prend en compte. Le récepteur n’envoie rien : il ne peut pas signaler l’écart. Des corrections reçues en VHF décrivent un système de renforcement au sol.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "The control segment compares the satellite clock with system time and computes the correction. It is sent to the satellite, which broadcasts it in its navigation message; the receiver takes it into account. The receiver sends nothing: it cannot report the difference. Corrections received on VHF describe a ground-based augmentation system.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.11",
+        "062.06.01.02.08",
+        "062.06.01.02.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.11, 062.06.01.02.08, 062.06.01.02.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_062_111_C05",
+      "concept_title": "Horloges atomiques et modèle de l’ionosphère",
+      "level": 2,
+      "question": "Pourquoi le message de navigation du GPS contient-il des paramètres UTC ?",
+      "question_en": "Why does the GPS navigation message contain UTC parameters?",
+      "options": [
+        "Le récepteur a besoin de l’UTC pour reconnaître les satellites",
+        "Le temps du système et l’UTC diffèrent de plusieurs secondes entières",
+        "Le temps du système et l’UTC diffèrent selon le fuseau horaire survolé",
+        "Le récepteur a besoin de l’UTC pour corriger l’ionosphère"
+      ],
+      "options_en": [
+        "The receiver needs UTC to recognise the satellites",
+        "System time and UTC differ by several whole seconds",
+        "System time and UTC differ according to the time zone overflown",
+        "The receiver needs UTC to correct for the ionosphere"
+      ],
+      "correct_answer": "Le temps du système et l’UTC diffèrent de plusieurs secondes entières",
+      "explanation": "Le temps du GPS ne suit pas les secondes intercalaires ajoutées à l’UTC. Le message donne l’écart, et le récepteur peut afficher l’heure UTC. L’UTC est la même partout : les fuseaux horaires n’interviennent pas. Les satellites se reconnaissent à leur code, et le retard ionosphérique se calcule avec un modèle distinct.\n\n![Trois satellites en haut, des stations au sol à gauche et un avion à droite, reliés par des flèches.](/illustrations/pro-062-111.svg)",
+      "explanation_en": "GPS time does not follow the leap seconds added to UTC. The message gives the difference, and the receiver can display UTC. UTC is the same everywhere: time zones play no part. Satellites are recognised by their code, and the ionospheric delay is calculated with a separate model.\n\n![Three satellites at the top, ground stations on the left and an aircraft on the right, linked by arrows.](/illustrations/en/pro-062-111.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:062",
+        "exam-topic:06"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "062.06.01.02.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 062.06.01.02.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ]
+}

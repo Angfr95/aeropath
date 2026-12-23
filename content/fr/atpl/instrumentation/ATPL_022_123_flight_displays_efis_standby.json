@@ -1,0 +1,823 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_123",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Écrans de vol : EFIS, secours et écran principal (PFD)",
+    "chapter_title_en": "Flight displays: EFIS, standby and primary flight display (PFD)",
+    "learning_objective": "Expliquer comment un EFIS fabrique et affiche ses images, reconnaître ses pannes et lire chaque zone d’un PFD.",
+    "learning_objective_en": "Explain how an EFIS makes and shows its images, recognise its failures and read each area of a PFD.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 23,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      },
+      {
+        "title": "FAA — Advanced Avionics Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/advanced_avionics_handbook"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-123.svg",
+      "alt": "Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande",
+      "alt_en": "Four-step diagram: sensors, symbol generators, screens, and control panel",
+      "title": "De la mesure à l’écran",
+      "title_en": "From measurement to screen",
+      "subtitle": "Le chemin des données dans un EFIS",
+      "subtitle_en": "The data path in an EFIS"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_123_C01",
+      "title": "Des aiguilles aux écrans : ADI, HSI, CRT et LCD",
+      "title_en": "From pointers to screens: ADI, HSI, CRT and LCD",
+      "content": "![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)\n\nLes écrans d’aujourd’hui ont repris la disposition de deux instruments mécaniques. Qui connaît ceux-ci lit n’importe quel écran de vol.\n\n### Deux instruments intégrés\nUn **instrument intégré** réunit sur un seul cadran ce que montraient plusieurs instruments.\n\n| | ADI (attitude and director indicator) | HSI (horizontal situation indicator) |\n|---|---|---|\n| Question à laquelle il répond | « Quelle est mon attitude, et que dois-je corriger ? » | « Où suis-je par rapport à ma route ? » |\n| Fond | horizon artificiel : tangage et roulis | rose des caps, cap lu en haut |\n| Guidage | **barres du directeur de vol** | **flèche de route sélectionnée**, barre d’écart |\n| Autres informations | écarts de localizer et de glide, bille, taux de virage, écart de vitesse, hauteur radioaltimétrique et voyant de hauteur de décision, drapeaux | index de cap sélectionné, **TO/FROM**, écart de glide, distance DME, route ou cap, drapeaux |\n\nLes écarts d’ILS peuvent donc figurer sur les deux. Les barres du directeur de vol sont propres à l’ADI ; la flèche de route, le TO/FROM et la distance sont propres au HSI.\n\n### Deux technologies d’écran\n- **CRT** (cathode ray tube, tube cathodique) : un faisceau d’électrons frappe un écran luminescent. Il est **lourd, profond**, consomme beaucoup et **chauffe** : il lui faut une ventilation. Si elle s’arrête, l’écran baisse sa luminosité ou s’éteint.\n- **LCD** (liquid crystal display, cristaux liquides) : des cristaux laissent passer ou bloquent la lumière d’un éclairage placé derrière. Il est **plat, léger**, et consomme moins.\n\n### Leurs limites\n- **Température du poste** : dans un avion resté au grand froid, les cristaux liquides réagissent lentement et l’image traîne, jusqu’au réchauffement. Une forte chaleur diminue le contraste du LCD et fatigue l’électronique du CRT.\n- **Éblouissement** (glare) : le soleil direct pâlit l’image, surtout sur un CRT, et crée des reflets. Un LCD se lit moins bien de biais.\n- **Résolution** (finesse de l’image) : trop de symboles sur un petit écran deviennent illisibles. On retire des données au lieu de tout afficher.\n\n**À retenir**\n\n- ADI : attitude et directeur de vol. HSI : cap, route, écart, TO/FROM.\n- CRT : lourd et chaud. LCD : léger, sensible au froid et à l’angle de vue.\n- Trois limites : température, éblouissement, résolution.",
+      "content_en": "![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)\n\nToday’s screens have taken over the layout of two mechanical instruments. Whoever knows these can read any flight display.\n\n### Two integrated instruments\nAn **integrated instrument** brings together on one dial what several instruments used to show.\n\n| | ADI (attitude and director indicator) | HSI (horizontal situation indicator) |\n|---|---|---|\n| Question it answers | “What is my attitude, and what must I correct?” | “Where am I relative to my track?” |\n| Background | artificial horizon: pitch and roll | compass rose, heading read at the top |\n| Guidance | **flight director bars** | **selected course arrow**, deviation bar |\n| Other information | localizer and glide deviations, slip ball, rate of turn, speed error, radio height and decision height light, flags | selected heading bug, **TO/FROM**, glide deviation, DME distance, course or heading, flags |\n\nILS deviations can therefore appear on both. The flight director bars belong to the ADI; the course arrow, the TO/FROM and the distance belong to the HSI.\n\n### Two screen technologies\n- **CRT** (cathode ray tube): an electron beam strikes a luminescent screen. It is **heavy, deep**, uses a lot of power and **heats up**: it needs ventilation. If this stops, the screen reduces its brightness or goes off.\n- **LCD** (liquid crystal display): crystals let through or block the light of a source placed behind them. It is **flat, light**, and uses less power.\n\n### Their limitations\n- **Cockpit temperature**: in an aeroplane left in severe cold, the liquid crystals react slowly and the image lags, until it warms up. Great heat reduces the contrast of the LCD and strains the electronics of the CRT.\n- **Glare**: direct sunlight washes out the image, especially on a CRT, and creates reflections. An LCD is harder to read from the side.\n- **Resolution** (fineness of the image): too many symbols on a small screen become unreadable. Data are removed instead of displaying everything.\n\n**Remember**\n\n- ADI: attitude and flight director. HSI: heading, course, deviation, TO/FROM.\n- CRT: heavy and hot. LCD: light, sensitive to cold and viewing angle.\n- Three limitations: temperature, glare, resolution.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.01.01.01",
+        "022.13.02.01.01",
+        "022.13.02.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.01.01.01, 022.13.02.01.01, 022.13.02.01.02"
+    },
+    {
+      "concept_id": "ATPL_022_123_C02",
+      "title": "L’EFIS : qui fabrique l’image, qui la montre",
+      "title_en": "The EFIS: who makes the image, who shows it",
+      "content": "Un écran noir n’est pas toujours un écran en panne. Pour choisir le bon bouton, il faut savoir quelle pièce a cessé de travailler.\n\n### Les quatre parties\nUn **EFIS** (electronic flight instrument system, système d’instruments de vol électroniques) comprend :\n- le **panneau de commande** (control panel) : le pilote y choisit ce qu’il veut voir ;\n- le **générateur de symboles** (symbol generator) : il reçoit les données des capteurs (attitude, air, radio, FMS, radar) et **fabrique l’image** ;\n- les **unités d’affichage** (display units) : elles **montrent** l’image, sans la calculer ;\n- le **capteur de lumière déporté** (remote light sensor) : il mesure l’éclairage du poste, pour régler la luminosité des écrans.\n\n### La disposition typique\nChaque pilote a deux écrans : le **PFD** (primary flight display, écran de vol principal) et le **ND** (navigation display, écran de navigation), côte à côte ou l’un au-dessus de l’autre. Les écrans moteurs et systèmes sont au centre.\n\n### Quelle panne ?\n\n| Panne | Ce que l’on voit | Remède |\n|---|---|---|\n| **Une unité d’affichage** | **un seul** écran noir | **transférer** l’image sur l’écran voisin : le PFD, prioritaire, remplace le ND, automatiquement ou par une commande |\n| **Un générateur de symboles** | **tous** les écrans qu’il alimente perdent leur image | **sélectionner un autre générateur** ; déplacer l’image ne sert à rien |\n\nAvec un **troisième générateur en secours**, on retrouve tout. Avec deux seulement, un même générateur alimente les deux pilotes : les images reviennent, mais elles viennent de la **même source**. Comparer la gauche et la droite ne permet plus de découvrir une erreur de ce générateur.\n\n### Le panneau de commande EFIS\nOn y trouve typiquement :\n- le **calage altimétrique** (QNH ou standard) ;\n- le **mode** et l’**échelle** du ND ;\n- les données à montrer sur le ND : points, balises, aérodromes, contraintes ;\n- le choix des aiguilles **VOR 1/2 ou ADF 1/2** ;\n- la **DA ou DH** (altitude ou hauteur de décision).\n\nPiège : il ne commande que l’**affichage**. Le cap, l’altitude ou la vitesse que doit suivre le pilote automatique se règlent sur un autre panneau.\n\n**À retenir**\n\n- Générateur : fabrique. Unité d’affichage : montre. Panneau : choisit. Capteur : luminosité.\n- Un écran noir : transférer. Tous les écrans d’un côté : changer de générateur.\n- Une source unique pour deux pilotes : plus de comparaison possible.",
+      "content_en": "A black screen is not always a failed screen. To choose the right switch, you must know which part has stopped working.\n\n### The four parts\nAn **EFIS** (electronic flight instrument system) comprises:\n- the **control panel**: where the pilot chooses what to see;\n- the **symbol generator**: it receives the sensor data (attitude, air data, radio, FMS, radar) and **makes the image**;\n- the **display units**: they **show** the image, without computing it;\n- the **remote light sensor**: it measures the light in the cockpit, in order to adjust the brightness of the screens.\n\n### The typical layout\nEach pilot has two screens: the **PFD** (primary flight display) and the **ND** (navigation display), side by side or one above the other. The engine and system screens are in the centre.\n\n### Which failure?\n\n| Failure | What is seen | Remedy |\n|---|---|---|\n| **One display unit** | **a single** black screen | **transfer** the image to the neighbouring screen: the PFD, which has priority, replaces the ND, automatically or by a switch |\n| **One symbol generator** | **all** the screens it feeds lose their image | **select another generator**; moving the image is of no use |\n\nWith a **third generator on standby**, everything is recovered. With only two, a single generator feeds both pilots: the images come back, but they come from the **same source**. Comparing left and right no longer reveals an error of this generator.\n\n### The EFIS control panel\nIt typically includes:\n- the **altimeter setting** (QNH or standard);\n- the **mode** and the **range** of the ND;\n- the data to be shown on the ND: waypoints, navigation aids, aerodromes, constraints;\n- the choice of **VOR 1/2 or ADF 1/2** pointers;\n- the **DA or DH** (decision altitude or height).\n\nTrap: it controls only the **display**. The heading, altitude or speed to be followed by the autopilot are set on another panel.\n\n**Remember**\n\n- Generator: makes. Display unit: shows. Panel: chooses. Sensor: brightness.\n- One black screen: transfer. All screens on one side: change the generator.\n- A single source for two pilots: no more comparison possible.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.01.01",
+        "022.13.03.01.02",
+        "022.13.03.01.04",
+        "022.13.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.01, 022.13.03.01.02, 022.13.03.01.04, 022.13.03.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_123_C03",
+      "title": "Les instruments de secours",
+      "title_en": "The standby instruments",
+      "content": "Les écrans dépendent de l’électricité et de calculateurs. Si **tous** s’éteignent, l’avion vole encore, mais il faut une attitude, une vitesse et une altitude pour le piloter.\n\n### Pourquoi des instruments séparés\nLes **instruments de secours** (standby instruments) donnent au minimum l’**assiette**, la **vitesse** et l’**altitude**, avec un compas magnétique. Ils peuvent être mécaniques ou réunis sur un petit écran. Leur intérêt vient de leur **indépendance** : alimentation de secours par batterie, prises de pression distinctes, aucun passage par les générateurs de symboles.\n\nEn exploitation normale, ils servent aussi d’**arbitre** : si les deux PFD ne sont pas d’accord, le troisième instrument aide à trouver le côté faux.\n\n### Pourquoi c’est difficile\n- **Taille** : l’échelle est petite, un écart de 5 kt ou de 2° se voit mal.\n- **Position** : ils sont souvent au milieu de la planche. Le pilote tourne la tête, les lit de biais (erreur de parallaxe) et change toute sa façon de balayer les instruments.\n- **Contenu** : pas de directeur de vol, pas de tendance de vitesse, peu de guidage.\n- **Rareté** : on s’en sert presque uniquement au simulateur, puis un jour de panne, de nuit, dans les nuages.\n\n### Comment s’en servir\nRépartir les tâches, ralentir ses gestes, tenir des assiettes et des poussées connues, faire de petites corrections et demander des vecteurs radar. L’avion est aussi stable qu’avant : c’est la lecture qui est devenue plus difficile.\n\n**À retenir**\n\n- Secours : assiette, vitesse, altitude, avec des sources indépendantes.\n- Difficulté : petits, loin de l’axe du regard, sans guidage.\n- Ils départagent aussi deux écrans qui se contredisent.",
+      "content_en": "The screens depend on electricity and on computers. If **all** of them go off, the aeroplane still flies, but an attitude, a speed and an altitude are needed to control it.\n\n### Why separate instruments\nThe **standby instruments** give at least **attitude**, **airspeed** and **altitude**, with a magnetic compass. They may be mechanical or grouped on one small screen. Their value comes from their **independence**: standby power from a battery, separate pressure sources, no path through the symbol generators.\n\nIn normal operation they also act as a **referee**: if the two PFDs disagree, the third instrument helps to find the wrong side.\n\n### Why it is difficult\n- **Size**: the scale is small, a deviation of 5 kt or 2° is hard to see.\n- **Position**: they are often in the middle of the instrument panel. The pilot turns the head, reads them from the side (parallax error) and changes the whole instrument scan.\n- **Content**: no flight director, no speed trend, little guidance.\n- **Rarity**: they are used almost solely in the simulator, then one day during a failure, at night, in cloud.\n\n### How to use them\nShare the tasks, slow down your actions, hold known pitch attitudes and thrust settings, make small corrections and ask for radar vectors. The aeroplane is as stable as before: it is the reading that has become harder.\n\n**Remember**\n\n- Standby: attitude, speed, altitude, with independent sources.\n- Difficulty: small, away from the line of sight, without guidance.\n- They also decide between two displays that contradict each other.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.01.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.03"
+    },
+    {
+      "concept_id": "ATPL_022_123_C04",
+      "title": "Le PFD : attitude et vitesse",
+      "title_en": "The PFD: attitude and speed",
+      "content": "Le PFD, ou **EADI** (electronic attitude director indicator) sur les premiers EFIS, réunit en couleurs et en mouvement tout ce qu’il faut pour **piloter** l’avion.\n\n### Le T de base\nLa disposition reprend le « **T de base** » (basic T) :\n- **attitude** au centre ;\n- **vitesse** à gauche ;\n- **altitude** à droite ;\n- **cap ou route** en bas, au centre ;\n- **annonces de modes** (FMA) en haut.\n\n### L’attitude\nUn horizon artificiel mobile derrière une **maquette d’avion** fixe, avec des échelles de tangage et d’inclinaison. Les **barres du directeur de vol** se superposent à cet horizon.\n\n### Le ruban de vitesse\n- Une **échelle qui défile** et, au milieu, la vitesse actuelle **en chiffres**.\n- Les **limites**, en bandes de couleur : vitesse maximale en haut (elle change avec les volets et le train), vitesse minimale en bas (vitesse minimale sélectionnable, puis décrochage).\n- Les vitesses de référence de décollage et d’atterrissage : V1, VR, V2, VREF.\n- Un **index** (bug) à la vitesse sélectionnée.\n- Le **vecteur de tendance** (speed trend vector) : une flèche partant de la vitesse actuelle. Sa pointe montre la vitesse **prévue dans quelques secondes**, souvent **10 s**, si l’accélération ne change pas.\n\nExemple : 210 kt, flèche de 20 kt vers le haut, limite des volets à 220 kt. L’accélération est de 2 kt par seconde : la limite sera franchie dans 10 ÷ 2 = 5 s. La flèche prévient avant que l’aiguille n’y soit.\n\n### Le nombre de Mach (ATPL)\nLe Mach actuel s’affiche **en chiffres, hors du ruban**. Quand le pilote sélectionne un **Mach**, l’index du ruban se place sur la **vitesse indiquée correspondante** (Vi, IAS), et la valeur du Mach choisi s’écrit à côté du ruban.\n\nCe couple n’est pas fixe. En montée à Mach constant, l’air devient moins dense et plus froid : la même valeur de Mach correspond à une Vi de plus en plus **faible**. L’index **descend** donc sur le ruban, sans que personne ne l’ait touché. En descente à Mach constant, il monte vers la limite.\n\n**À retenir**\n\n- Vitesse à gauche, attitude au centre, altitude à droite, cap en bas.\n- La flèche de tendance montre le futur, pas la vitesse choisie.\n- Mach sélectionné : index sur la Vi équivalente, qui change avec le niveau.\n\n![Un PFD en approche ILS : modes en haut, vitesse à gauche, attitude au centre, altitude à droite, cap en bas](/illustrations/pro-022-123-f2.svg)",
+      "content_en": "The PFD, or **EADI** (electronic attitude director indicator) on early EFIS, brings together, in colour and in motion, everything needed to **control** the aeroplane.\n\n### The basic T\nThe layout follows the “**basic T**”:\n- **attitude** in the centre;\n- **airspeed** on the left;\n- **altitude** on the right;\n- **heading or track** at the bottom, in the centre;\n- **flight mode annunciations** (FMA) at the top.\n\n### Attitude\nA moving artificial horizon behind a fixed **aircraft symbol**, with pitch and bank scales. The **flight director bars** are superimposed on this horizon.\n\n### The speed tape\n- A **rolling scale** and, in the middle, the present speed **in figures**.\n- The **limits**, as coloured bands: maximum speed at the top (it changes with flaps and gear), minimum speed at the bottom (minimum selectable speed, then stall).\n- The take-off and landing reference speeds: V1, VR, V2, VREF.\n- A **bug** at the selected speed.\n- The **speed trend vector**: an arrow starting from the present speed. Its tip shows the speed **predicted in a few seconds**, often **10 s**, if the acceleration does not change.\n\nExample: 210 kt, a 20 kt arrow pointing up, flap limit at 220 kt. The acceleration is 2 kt per second: the limit will be crossed in 10 ÷ 2 = 5 s. The arrow warns before the pointer gets there.\n\n### The Mach number (ATPL)\nThe present Mach number is shown **in figures, outside the tape**. When the pilot selects a **Mach number**, the bug on the tape moves to the **corresponding indicated airspeed** (IAS), and the selected Mach value is written beside the tape.\n\nThis pair is not fixed. In a climb at constant Mach, the air becomes less dense and colder: the same Mach value corresponds to a lower and **lower** IAS. The bug therefore moves **down** the tape, without anyone having touched it. In a descent at constant Mach, it moves up towards the limit.\n\n**Remember**\n\n- Speed on the left, attitude in the centre, altitude on the right, heading at the bottom.\n- The trend arrow shows the future, not the selected speed.\n- Selected Mach: bug at the equivalent IAS, which changes with the level.\n\n![A PFD on an ILS approach: modes at the top, airspeed on the left, attitude in the centre, altitude on the right, heading at the bottom](/illustrations/en/pro-022-123-f2.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.02.01",
+        "022.13.03.02.02",
+        "022.13.03.02.03",
+        "022.13.03.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.01, 022.13.03.02.02, 022.13.03.02.03, 022.13.03.02.04"
+    },
+    {
+      "concept_id": "ATPL_022_123_C05",
+      "title": "Le PFD : altitude, cap et guidage d’approche",
+      "title_en": "The PFD: altitude, heading and approach guidance",
+      "content": "Autour de l’attitude, chaque information a une place fixe. En approche, le regard doit y aller sans chercher.\n\n### L’altitude\n- Un **ruban qui défile**, avec l’altitude actuelle en chiffres.\n- Le **calage** utilisé, en hPa ou « STD » (1 013,25 hPa).\n- L’index de l’**altitude sélectionnée**.\n- Des **mises en évidence** quand un critère est rempli : l’altitude clignote ou change de couleur à l’approche de l’altitude choisie ou en cas d’écart, sous la DA, ou quand le calage ne convient plus. Exemple : « STD » entouré ou clignotant en descente sous le niveau de transition signifie que le **QNH** n’a pas été affiché.\n\n### Le cap et la route\nUne échelle de compas qui défile, ou une portion de rose, avec la valeur en chiffres, un index du cap ou de la route **sélectionnés** et un repère de la route sol. L’écart entre cap et route est la dérive.\n\n### Les autres informations\n\n| Information | Place habituelle |\n|---|---|\n| Annonces de modes (FMA) | tout en haut |\n| Vitesse verticale, avec les zones rouge et verte d’un **RA du TCAS** | à droite de l’altitude |\n| Hauteur radioaltimétrique | au bas de l’horizon, sous 2 500 ft |\n| Écart latéral : localizer (LOC), RNP, GBAS ou SBAS | échelle horizontale **sous** l’attitude |\n| Écart vertical : glide ou trajectoire calculée | échelle verticale **à droite** de l’attitude |\n| DA ou DH choisie | près de l’altitude ou de la radiohauteur |\n\nSur certains avions, le RA est montré par une zone rouge sur l’horizon : les assiettes à éviter. La **position** du trafic, elle, est sur le ND.\n\nRNP désigne une navigation de surface à performance surveillée, GBAS et SBAS les corrections du GNSS par station au sol ou par satellite. Le PFD présente ces écarts comme ceux d’un ILS.\n\n### Lire les losanges\nLe **losange** montre **où est l’axe ou la pente**, le centre de l’échelle montre l’avion. Losange de glide **au-dessus** du centre : la pente est au-dessus, donc l’avion est **trop bas**. Losange de localizer à droite : l’axe est à droite, donc l’avion est **à gauche** de l’axe. On va **vers** le losange.\n\n**À retenir**\n\n- Altitude en évidence : lire pourquoi (altitude choisie, DA, calage).\n- LOC sous l’attitude, glide à droite, modes en haut.\n- Aller vers le losange ; ordre du RA sur le PFD, trafic sur le ND.",
+      "content_en": "Around the attitude, each item of information has a fixed place. On approach, the eyes must go there without searching.\n\n### Altitude\n- A **rolling tape**, with the present altitude in figures.\n- The **setting** in use, in hPa or “STD” (1,013.25 hPa).\n- The bug of the **selected altitude**.\n- **Highlighting** when a criterion is met: the altitude flashes or changes colour when approaching the selected altitude or in case of deviation, below the DA, or when the setting is no longer suitable. Example: “STD” boxed or flashing in the descent below the transition level means that the **QNH** has not been set.\n\n### Heading and track\nA rolling compass scale, or part of a rose, with the value in figures, a bug for the **selected** heading or track and a ground track marker. The difference between heading and track is the drift.\n\n### The other information\n\n| Information | Usual place |\n|---|---|\n| Flight mode annunciations (FMA) | at the very top |\n| Vertical speed, with the red and green areas of a **TCAS RA** | to the right of the altitude |\n| Radio height | at the bottom of the horizon, below 2,500 ft |\n| Lateral deviation: localizer (LOC), RNP, GBAS or SBAS | horizontal scale **below** the attitude |\n| Vertical deviation: glide or computed path | vertical scale to the **right** of the attitude |\n| Selected DA or DH | near the altitude or the radio height |\n\nOn some aeroplanes the RA is shown by a red area on the horizon: the pitch attitudes to avoid. The **position** of the traffic is on the ND.\n\nRNP means area navigation with monitored performance, GBAS and SBAS mean GNSS corrections by a ground station or by satellite. The PFD presents these deviations like those of an ILS.\n\n### Reading the diamonds\nThe **diamond** shows **where the axis or the slope is**, the centre of the scale shows the aeroplane. Glide diamond **above** the centre: the slope is above, so the aeroplane is **too low**. Localizer diamond to the right: the axis is to the right, so the aeroplane is **left** of the axis. You fly **towards** the diamond.\n\n**Remember**\n\n- Highlighted altitude: read why (selected altitude, DA, setting).\n- LOC below the attitude, glide on the right, modes at the top.\n- Fly towards the diamond; RA command on the PFD, traffic on the ND.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.13.03.02.05",
+        "022.13.03.02.06",
+        "022.13.03.02.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.05, 022.13.03.02.06, 022.13.03.02.07"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_123_C01",
+      "concept_title": "Des aiguilles aux écrans : ADI, HSI, CRT et LCD",
+      "level": 1,
+      "question": "Par rapport à un écran à cristaux liquides (LCD) de même surface, un écran à tube cathodique (CRT) est :",
+      "question_en": "Compared with a liquid crystal display (LCD) of the same area, a cathode ray tube (CRT) display is:",
+      "options": [
+        "plus léger, mais il dégage plus de chaleur",
+        "plus lourd, mais il dégage moins de chaleur",
+        "plus lourd, et il dégage plus de chaleur",
+        "plus léger, et il dégage moins de chaleur"
+      ],
+      "options_en": [
+        "lighter, but it gives off more heat",
+        "heavier, but it gives off less heat",
+        "heavier, and it gives off more heat",
+        "lighter, and it gives off less heat"
+      ],
+      "correct_answer": "plus lourd, et il dégage plus de chaleur",
+      "explanation": "Le tube cathodique est profond, lourd et gourmand en énergie : il chauffe et doit être ventilé. Le LCD, plat et léger, consomme moins ; c’est pourquoi il a remplacé le CRT. Attribuer au CRT une chaleur moindre revient à inverser les deux technologies, qui diffèrent à la fois par la masse et par la chaleur.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The cathode ray tube is deep, heavy and power-hungry: it heats up and must be ventilated. The LCD, flat and light, uses less power; this is why it has replaced the CRT. Crediting the CRT with less heat means swapping the two technologies, which differ in both mass and heat.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C01",
+      "concept_title": "Des aiguilles aux écrans : ADI, HSI, CRT et LCD",
+      "level": 2,
+      "question": "Un avion à écrans LCD a passé la nuit dehors par −25 °C. À la mise sous tension, les images sont complètes mais traînent quand elles bougent. Quelle est l’explication la plus probable, et que faire ?",
+      "question_en": "An aeroplane with LCD screens has spent the night outside at −25 °C. When powered up, the images are complete but lag when they move. What is the most likely explanation, and what should be done?",
+      "options": [
+        "le capteur de lumière est givré : régler la luminosité à la main",
+        "le générateur de symboles est en panne : passer sur un autre",
+        "les cristaux liquides sont trop froids : attendre le réchauffement du poste",
+        "la résolution baisse avec le froid : retirer des données de l’écran"
+      ],
+      "options_en": [
+        "the light sensor is frosted: adjust the brightness by hand",
+        "the symbol generator has failed: switch to another one",
+        "the liquid crystals are too cold: wait for the cockpit to warm up",
+        "the resolution drops with cold: remove data from the screen"
+      ],
+      "correct_answer": "les cristaux liquides sont trop froids : attendre le réchauffement du poste",
+      "explanation": "À très basse température, les cristaux liquides changent d’état lentement : l’image est juste, mais en retard, et redevient normale en se réchauffant. Le capteur de lumière n’agit que sur la luminosité. Un générateur de symboles en panne ferait disparaître l’image. La résolution est un nombre de points fixe, qui ne dépend pas du froid.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "At very low temperature, liquid crystals change state slowly: the image is correct but late, and becomes normal again as it warms up. The light sensor affects only the brightness. A failed symbol generator would make the image disappear. The resolution is a fixed number of dots, which does not depend on the cold.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C01",
+      "concept_title": "Des aiguilles aux écrans : ADI, HSI, CRT et LCD",
+      "level": 1,
+      "question": "Laquelle de ces informations est propre à un HSI et ne figure pas sur un ADI ?",
+      "question_en": "Which of these items is specific to an HSI and does not appear on an ADI?",
+      "options": [
+        "les ordres du directeur de vol",
+        "la route sélectionnée, avec TO/FROM",
+        "la hauteur du radioaltimètre",
+        "l’inclinaison, avec son échelle"
+      ],
+      "options_en": [
+        "the flight director commands",
+        "the selected course, with TO/FROM",
+        "the radio altimeter height",
+        "the bank angle, with its scale"
+      ],
+      "correct_answer": "la route sélectionnée, avec TO/FROM",
+      "explanation": "Le HSI montre la situation dans le plan horizontal : rose des caps, flèche de route sélectionnée, écart et indication TO/FROM. L’ADI montre l’attitude : tangage, inclinaison, barres du directeur de vol et souvent la hauteur radioaltimétrique près du sol. Placer ces trois éléments sur le HSI confond situation horizontale et attitude.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The HSI shows the situation in the horizontal plane: compass rose, selected course arrow, deviation and TO/FROM indication. The ADI shows the attitude: pitch, bank, flight director bars and often the radio height near the ground. Placing these three items on the HSI confuses horizontal situation with attitude.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.02.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.02.01.01",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C01",
+      "concept_title": "Des aiguilles aux écrans : ADI, HSI, CRT et LCD",
+      "level": 2,
+      "question": "On considère quatre informations.\n1. La distance DME.\n2. Les barres du directeur de vol.\n3. L’indication TO/FROM.\n4. L’écart par rapport au localizer.\nLesquelles peuvent être affichées sur un ADI ?",
+      "question_en": "Consider four items.\n1. The DME distance.\n2. The flight director bars.\n3. The TO/FROM indication.\n4. The deviation from the localizer.\nWhich of them can be displayed on an ADI?",
+      "options": [
+        "1 et 4",
+        "2 et 4",
+        "1 et 3",
+        "2 et 3"
+      ],
+      "options_en": [
+        "1 and 4",
+        "2 and 4",
+        "1 and 3",
+        "2 and 3"
+      ],
+      "correct_answer": "2 et 4",
+      "explanation": "L’ADI réunit l’attitude, les ordres du directeur de vol et les écarts d’ILS, pour garder tout le guidage d’approche sous les yeux. La distance DME et le TO/FROM décrivent la position par rapport à une balise : ils appartiennent au HSI. L’écart de localizer peut figurer sur les deux instruments, ce qui fait hésiter à tort sur l’ADI.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The ADI brings together the attitude, the flight director commands and the ILS deviations, to keep all the approach guidance in view. The DME distance and the TO/FROM describe the position relative to a station: they belong to the HSI. The localizer deviation can appear on both instruments, which wrongly raises doubts about the ADI.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.02.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.02.01.02",
+      "source_references": [
+        "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C02",
+      "concept_title": "L’EFIS : qui fabrique l’image, qui la montre",
+      "level": 1,
+      "question": "Dans un EFIS, quel élément transforme les données des capteurs en une image prête à afficher ?",
+      "question_en": "In an EFIS, which element turns the sensor data into an image ready to be displayed?",
+      "options": [
+        "l’unité d’affichage",
+        "le capteur de lumière",
+        "le générateur de symboles",
+        "le panneau de commande"
+      ],
+      "options_en": [
+        "the display unit",
+        "the light sensor",
+        "the symbol generator",
+        "the control panel"
+      ],
+      "correct_answer": "le générateur de symboles",
+      "explanation": "Le générateur de symboles reçoit l’attitude, les données air, la radio, le FMS et le radar, puis fabrique l’image. L’unité d’affichage se contente de la montrer. Le panneau de commande transmet les choix du pilote, et le capteur de lumière sert à régler la luminosité des écrans.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The symbol generator receives attitude, air data, radio, FMS and radar data, then makes the image. The display unit merely shows it. The control panel passes on the pilot’s choices, and the light sensor is used to adjust the brightness of the screens.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C02",
+      "concept_title": "L’EFIS : qui fabrique l’image, qui la montre",
+      "level": 3,
+      "question": "Un avion a un générateur de symboles par pilote et un troisième en secours. En croisière, le PFD et le ND du commandant perdent leur image au même instant. Leur alimentation électrique est normale et les écrans du copilote fonctionnent. Que conclure, et que faire ?",
+      "question_en": "An aeroplane has one symbol generator per pilot and a third on standby. In the cruise, the captain’s PFD and ND lose their image at the same instant. Their electrical supply is normal and the co-pilot’s screens are working. What should be concluded, and done?",
+      "options": [
+        "les deux écrans en panne : sélectionner le générateur de secours",
+        "générateur gauche en panne : sélectionner celui de secours",
+        "générateur gauche en panne : transférer le PFD sur le ND",
+        "les deux écrans en panne : transférer le PFD sur le ND"
+      ],
+      "options_en": [
+        "both screens failed: select the standby generator",
+        "left generator failed: select the standby one",
+        "left generator failed: transfer the PFD to the ND",
+        "both screens failed: transfer the PFD to the ND"
+      ],
+      "correct_answer": "générateur gauche en panne : sélectionner celui de secours",
+      "explanation": "Deux écrans qui perdent leur image ensemble ont une cause commune : le générateur qui les alimente. Un autre générateur rend les deux images. Transférer le PFD sur l’écran voisin est le remède d’une unité d’affichage en panne ; ici, il n’y a plus d’image à transférer. Deux écrans indépendants qui lâchent au même instant sont très improbables.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "Two screens that lose their image together have a common cause: the generator that feeds them. Another generator restores both images. Transferring the PFD to the neighbouring screen is the remedy for a failed display unit; here there is no image left to transfer. Two independent screens failing at the same instant is very unlikely.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C02",
+      "concept_title": "L’EFIS : qui fabrique l’image, qui la montre",
+      "level": 2,
+      "question": "L’écran PFD du commandant devient noir ; son ND et tous les autres écrans restent normaux. Que prévoit typiquement un EFIS dans ce cas ?",
+      "question_en": "The captain’s PFD screen goes black; the ND and all the other screens remain normal. What does an EFIS typically provide in this case?",
+      "options": [
+        "afficher le ND à la place du PFD, sur l’écran noir",
+        "faire alimenter l’écran noir par le générateur du copilote",
+        "réunir le PFD et le ND sur les instruments de secours",
+        "afficher le PFD à la place du ND, sur l’écran voisin"
+      ],
+      "options_en": [
+        "showing the ND in place of the PFD, on the black screen",
+        "having the black screen fed by the co-pilot’s generator",
+        "combining the PFD and the ND on the standby instruments",
+        "showing the PFD in place of the ND, on the neighbouring screen"
+      ],
+      "correct_answer": "afficher le PFD à la place du ND, sur l’écran voisin",
+      "explanation": "Un seul écran noir désigne l’unité d’affichage, pas le générateur, qui alimente encore le ND. L’image du PFD, prioritaire, est donc transférée sur l’écran voisin, automatiquement ou par une commande. Changer de générateur ne répare pas un écran, et rien ne peut s’afficher sur celui qui est en panne. Les instruments de secours ne reçoivent pas l’image de l’EFIS.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "A single black screen points to the display unit, not to the generator, which is still feeding the ND. The PFD image, which has priority, is therefore transferred to the neighbouring screen, automatically or by a switch. Changing the generator does not repair a screen, and nothing can be shown on the failed one. The standby instruments do not receive the EFIS image.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C02",
+      "concept_title": "L’EFIS : qui fabrique l’image, qui la montre",
+      "level": 1,
+      "question": "Quel réglage se fait typiquement sur le panneau de commande d’un EFIS ?",
+      "question_en": "Which setting is typically made on the control panel of an EFIS?",
+      "options": [
+        "la route active du système de gestion du vol",
+        "le cap que suivra le pilote automatique",
+        "le code du transpondeur de bord",
+        "l’échelle de l’écran de navigation"
+      ],
+      "options_en": [
+        "the active route of the flight management system",
+        "the heading the autopilot will follow",
+        "the code of the on-board transponder",
+        "the range of the navigation display"
+      ],
+      "correct_answer": "l’échelle de l’écran de navigation",
+      "explanation": "Le panneau EFIS commande l’affichage : calage altimétrique, mode et échelle du ND, données montrées, aiguilles VOR ou ADF, DA ou DH. Le cap à suivre se règle au panneau du pilote automatique, la route active au clavier du FMS, et le code du transpondeur sur sa propre boîte de commande.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The EFIS panel controls the display: altimeter setting, ND mode and range, data shown, VOR or ADF pointers, DA or DH. The heading to follow is set on the autopilot panel, the active route on the FMS keyboard, and the transponder code on its own control box.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C03",
+      "concept_title": "Les instruments de secours",
+      "level": 2,
+      "question": "Tous les écrans d’un avion s’éteignent dans les nuages. Le pilote vole aux instruments de secours. Pourquoi le pilotage devient-il plus difficile ?",
+      "question_en": "All the screens of an aeroplane go off in cloud. The pilot flies on the standby instruments. Why does flying become more difficult?",
+      "options": [
+        "ils sont petits et loin de l’axe du regard",
+        "ils réagissent avec un retard de quelques secondes",
+        "ils perdent aussi leur source d’alimentation",
+        "ils donnent l’assiette, mais pas la vitesse"
+      ],
+      "options_en": [
+        "they are small and away from the line of sight",
+        "they respond with a delay of a few seconds",
+        "they also lose their power source",
+        "they give attitude, but not airspeed"
+      ],
+      "correct_answer": "ils sont petits et loin de l’axe du regard",
+      "explanation": "Les instruments de secours sont petits et souvent placés au milieu de la planche : les écarts se voient mal, la lecture se fait de biais et le balayage habituel change. Ils donnent bien l’assiette, la vitesse et l’altitude, sans retard particulier. Leur alimentation est indépendante, justement pour rester disponible quand tous les écrans s’éteignent.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The standby instruments are small and often placed in the middle of the instrument panel: deviations are hard to see, reading is done from the side and the usual scan changes. They do give attitude, airspeed and altitude, with no particular delay. Their power supply is independent, precisely so that they remain available when all the screens go off.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C03",
+      "concept_title": "Les instruments de secours",
+      "level": 2,
+      "question": "Pourquoi un avion équipé de deux PFD garde-t-il des instruments de secours séparés ?",
+      "question_en": "Why does an aeroplane fitted with two PFDs keep separate standby instruments?",
+      "options": [
+        "ils sont plus précis que les PFD lors des approches",
+        "ils alimentent les PFD en vitesse et en altitude",
+        "la règle interdit de piloter dans les nuages sur un seul PFD",
+        "une même cause peut éteindre les deux PFD à la fois"
+      ],
+      "options_en": [
+        "they are more accurate than the PFDs during approaches",
+        "they supply the PFDs with airspeed and altitude",
+        "the rules forbid flying in cloud on a single PFD",
+        "a single cause can turn off both PFDs at the same time"
+      ],
+      "correct_answer": "une même cause peut éteindre les deux PFD à la fois",
+      "explanation": "Les écrans partagent l’électricité et des calculateurs : une même cause peut les éteindre tous. Les instruments de secours ont une alimentation et des prises de pression distinctes, donc ils restent. Ils ne sont pas plus précis, ils sont même plus difficiles à lire. Ils n’alimentent pas les PFD : ce lien supprimerait leur indépendance.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The screens share electricity and computers: a single cause can turn them all off. The standby instruments have a separate power supply and separate pressure sources, so they remain. They are not more accurate, and are even harder to read. They do not feed the PFDs: such a link would remove their independence.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C04",
+      "concept_title": "Le PFD : attitude et vitesse",
+      "level": 1,
+      "question": "Selon la disposition en « T de base », où se trouvent la vitesse, l’altitude et le cap sur un PFD ?",
+      "question_en": "According to the “basic T” layout, where are airspeed, altitude and heading on a PFD?",
+      "options": [
+        "vitesse à gauche, altitude à droite, cap en bas",
+        "vitesse à droite, altitude en bas, cap à gauche",
+        "vitesse à droite, altitude à gauche, cap en bas",
+        "vitesse à gauche, altitude en bas, cap à droite"
+      ],
+      "options_en": [
+        "airspeed on the left, altitude on the right, heading at the bottom",
+        "airspeed on the right, altitude at the bottom, heading on the left",
+        "airspeed on the right, altitude on the left, heading at the bottom",
+        "airspeed on the left, altitude at the bottom, heading on the right"
+      ],
+      "correct_answer": "vitesse à gauche, altitude à droite, cap en bas",
+      "explanation": "L’attitude est au centre ; la vitesse est à gauche, l’altitude à droite, le cap ou la route en bas. Cette disposition vient des planches de bord classiques et permet le même balayage du regard sur tous les avions. Inverser vitesse et altitude, ou placer le cap sur le côté, rendrait ce balayage inutilisable en changeant d’appareil.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The attitude is in the centre; the airspeed is on the left, the altitude on the right, the heading or track at the bottom. This layout comes from classic instrument panels and allows the same scan on all aeroplanes. Swapping airspeed and altitude, or placing the heading at the side, would make this scan useless when changing aircraft.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C04",
+      "concept_title": "Le PFD : attitude et vitesse",
+      "level": 3,
+      "question": "Sur l’écran de l’annexe, la flèche jaune du ruban de vitesse montre la vitesse prévue dans 10 s, et la bande rouge les vitesses au-dessus de la limite. Si l’accélération ne change pas, que va-t-il se passer ?\n\n![Annexe : écran de vol principal (PFD)](/illustrations/quiz-pro-022-123-f1.svg)",
+      "question_en": "On the display in the appendix, the yellow arrow on the speed tape shows the speed predicted in 10 s, and the red band the speeds above the limit. If the acceleration does not change, what will happen?\n\n![Appendix: primary flight display (PFD)](/illustrations/en/quiz-pro-022-123-f1.svg)",
+      "options": [
+        "la limite sera dépassée dans 6 à 7 s",
+        "la limite sera dépassée dans 12 à 15 s",
+        "la vitesse se stabilisera à la valeur choisie",
+        "la vitesse se stabilisera juste sous la limite"
+      ],
+      "options_en": [
+        "the limit will be exceeded in 6 to 7 s",
+        "the limit will be exceeded in 12 to 15 s",
+        "the speed will stabilise at the selected value",
+        "the speed will stabilise just below the limit"
+      ],
+      "correct_answer": "la limite sera dépassée dans 6 à 7 s",
+      "explanation": "La vitesse est de 268 kt, la flèche atteint 286 kt et la bande rouge commence à 280 kt. L’accélération est de 18 kt en 10 s, soit 1,8 kt par seconde ; il reste 12 kt, donc 12 ÷ 1,8 ≈ 6,7 s. La pointe de la flèche est déjà dans le rouge : la limite sera franchie avant 10 s. La flèche ne tient compte ni de l’index de vitesse choisie, ni de la limite.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The speed is 268 kt, the arrow reaches 286 kt and the red band starts at 280 kt. The acceleration is 18 kt in 10 s, that is 1.8 kt per second; 12 kt remain, so 12 ÷ 1.8 ≈ 6.7 s. The tip of the arrow is already in the red: the limit will be crossed before 10 s. The arrow takes account neither of the selected speed bug nor of the limit.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C04",
+      "concept_title": "Le PFD : attitude et vitesse",
+      "level": 2,
+      "question": "Un avion monte à Mach constant, le Mach étant la consigne choisie. Comment se déplace l’index de vitesse sélectionnée sur le ruban du PFD ?",
+      "question_en": "An aeroplane is climbing at constant Mach, the Mach number being the selected target. How does the selected speed bug move on the PFD tape?",
+      "options": [
+        "il disparaît, car le ruban n’indique pas le Mach",
+        "il descend, car la Vi équivalente diminue",
+        "il monte, car la Vi équivalente augmente",
+        "il reste fixe, car le Mach ne change pas"
+      ],
+      "options_en": [
+        "it disappears, because the tape does not show Mach",
+        "it moves down, because the equivalent IAS decreases",
+        "it moves up, because the equivalent IAS increases",
+        "it stays fixed, because the Mach number does not change"
+      ],
+      "correct_answer": "il descend, car la Vi équivalente diminue",
+      "explanation": "L’index est placé sur la vitesse indiquée (Vi) qui correspond au Mach choisi. En montée, à Mach constant, cette Vi diminue, donc l’index descend, sans action du pilote. Croire qu’il reste fixe confond Mach et Vi. Le ruban est bien gradué en Vi, mais le Mach choisi y est converti, et sa valeur s’écrit en chiffres à côté.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The bug is placed at the indicated airspeed (IAS) that corresponds to the selected Mach number. In a climb at constant Mach, this IAS decreases, so the bug moves down, without any pilot action. Believing that it stays fixed confuses Mach with IAS. The tape is indeed graduated in IAS, but the selected Mach is converted to it, and its value is written in figures beside it.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.02.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C05",
+      "concept_title": "Le PFD : altitude, cap et guidage d’approche",
+      "level": 2,
+      "question": "En descente, un avion vient de passer sous le niveau de transition. Sur le PFD, l’indication « STD », sous le ruban d’altitude, se met à clignoter. Que demande cette mise en évidence ?",
+      "question_en": "In the descent, an aeroplane has just passed below the transition level. On the PFD, the “STD” indication, below the altitude tape, starts flashing. What does this highlighting call for?",
+      "options": [
+        "comparer les deux altimètres, car leur écart est trop grand",
+        "afficher 1 013 hPa, car le QNH est resté en service",
+        "afficher le QNH, car le calage standard est resté en service",
+        "remettre l’avion en palier, car l’altitude choisie est atteinte"
+      ],
+      "options_en": [
+        "comparing the two altimeters, because they differ too much",
+        "setting 1,013 hPa, because the QNH is still in use",
+        "setting the QNH, because the standard setting is still in use",
+        "levelling off, because the selected altitude has been reached"
+      ],
+      "correct_answer": "afficher le QNH, car le calage standard est resté en service",
+      "explanation": "« STD » signifie que l’altimètre est calé sur 1 013,25 hPa. Sous le niveau de transition, on vole en altitude, donc avec le QNH : l’écran signale que ce changement n’a pas été fait. Afficher 1 013 hPa est l’action de la montée, à l’altitude de transition. Un écart entre altimètres ou l’altitude choisie se signalent autrement, sur le ruban ou par un message.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "“STD” means that the altimeter is set to 1,013.25 hPa. Below the transition level, you fly at an altitude, and so on QNH: the display shows that this change has not been made. Setting 1,013 hPa is the climb action, at the transition altitude. A difference between altimeters or the selected altitude is signalled in another way, on the tape or by a message.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_123_C05",
+      "concept_title": "Le PFD : altitude, cap et guidage d’approche",
+      "level": 2,
+      "question": "En approche ILS, le PFD montre le losange du localizer à gauche du centre de son échelle et le losange du glide sous le centre de la sienne. Où se trouve l’avion ?",
+      "question_en": "On an ILS approach, the PFD shows the localizer diamond to the left of the centre of its scale and the glide diamond below the centre of its own. Where is the aeroplane?",
+      "options": [
+        "à droite de l’axe et au-dessus de la pente",
+        "à droite de l’axe et au-dessous de la pente",
+        "à gauche de l’axe et au-dessus de la pente",
+        "à gauche de l’axe et au-dessous de la pente"
+      ],
+      "options_en": [
+        "right of the axis and above the slope",
+        "right of the axis and below the slope",
+        "left of the axis and above the slope",
+        "left of the axis and below the slope"
+      ],
+      "correct_answer": "à droite de l’axe et au-dessus de la pente",
+      "explanation": "Le losange montre où se trouvent l’axe et la pente par rapport à l’avion, représenté par le centre de l’échelle. Axe à gauche : l’avion est à droite de l’axe. Pente en dessous : l’avion est au-dessus. Prendre le losange pour l’avion lui-même inverse les deux réponses ; on corrige en allant vers les losanges, à gauche et vers le bas.\n\n![Schéma en quatre étapes : capteurs, générateurs de symboles, écrans, et panneau de commande](/illustrations/pro-022-123.svg)",
+      "explanation_en": "The diamond shows where the axis and the slope are relative to the aeroplane, represented by the centre of the scale. Axis to the left: the aeroplane is right of the axis. Slope below: the aeroplane is above. Taking the diamond for the aeroplane itself reverses both answers; the correction is towards the diamonds, to the left and down.\n\n![Four-step diagram: sensors, symbol generators, screens, and control panel](/illustrations/en/pro-022-123.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:13"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.13.03.02.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.13.03.02.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-123-f1.svg",
+      "alt": "Annexe : écran de vol principal (PFD)",
+      "alt_en": "Appendix: primary flight display (PFD)",
+      "kind": "pfd",
+      "params": {
+        "spd": 268,
+        "alt": 13400,
+        "hdg": 62,
+        "vs": -1800,
+        "pitch": -3,
+        "bank": 0,
+        "spd_sel": 270,
+        "alt_sel": 9000,
+        "hdg_sel": 62,
+        "qnh": "STD",
+        "vmax": 280,
+        "vmin": 195,
+        "trend": 18
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-123-f2.svg",
+      "alt": "Un PFD en approche ILS : modes en haut, vitesse à gauche, attitude au centre, altitude à droite, cap en bas",
+      "alt_en": "A PFD on an ILS approach: modes at the top, airspeed on the left, attitude in the centre, altitude on the right, heading at the bottom",
+      "kind": "pfd",
+      "params": {
+        "spd": 142,
+        "alt": 2380,
+        "hdg": 274,
+        "vs": -750,
+        "pitch": 2,
+        "bank": 0,
+        "spd_sel": 140,
+        "alt_sel": 4000,
+        "hdg_sel": 274,
+        "qnh": 1006,
+        "vmin": 118,
+        "vmax": 175,
+        "fma": [
+          [
+            "SPEED",
+            ""
+          ],
+          [
+            "G/S",
+            ""
+          ],
+          [
+            "LOC",
+            ""
+          ],
+          [
+            "AP1",
+            ""
+          ]
+        ],
+        "loc": 0.4,
+        "gs": 0.3,
+        "fd": {
+          "pitch": 3,
+          "bank": 2
+        }
+      }
+    }
+  ]
+}

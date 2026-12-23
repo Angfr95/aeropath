@@ -1,0 +1,3141 @@
+{
+  "metadata": {
+    "module_id": "ATPL_022_110",
+    "program": "ATPL",
+    "licences": [
+      "ATPL"
+    ],
+    "subject": "instrumentation",
+    "chapter_title": "Navigation inertielle",
+    "chapter_title_en": "Inertial navigation",
+    "learning_objective": "Expliquer comment une centrale inertielle trouve sa position, l’aligner sans erreur et juger sa précision après le vol.",
+    "learning_objective_en": "Explain how an inertial system finds its position, align it without error and judge its accuracy after the flight.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "022",
+    "teaching_order": 10,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 022",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "FAA — manuels du mécanicien (AMT Handbooks : General, Airframe, Powerplant)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      },
+      {
+        "title": "FAA — Instrument Flying Handbook",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-TD4-PURL-gpo56187/pdf/GOVPUB-TD4-PURL-gpo56187.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-022-110.svg",
+      "alt": "Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure",
+      "alt_en": "Two banked aircraft, one with a level platform, the other with sensors fixed to the structure",
+      "title": "Plateforme stabilisée ou capteurs fixés",
+      "title_en": "Stabilised platform or fixed sensors",
+      "subtitle": "L’INS garde sa plateforme horizontale, l’IRS calcule l’horizontale",
+      "subtitle_en": "The INS keeps its platform level, the IRS calculates the horizontal"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "title": "Deux intégrations et des corrections",
+      "title_en": "Two integrations and some corrections",
+      "content": "![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)\n\nUne centrale inertielle (inertial system) est la source principale d’**assiette** des avions de transport commercial, et l’une de leurs sources principales de **navigation**. Elle ne reçoit aucun signal du sol ni d’un satellite : elle sent les mouvements de l’avion.\n\n### De l’accélération à la position\nUn **accéléromètre** mesure une accélération le long d’un axe. Le calculateur l’**intègre** deux fois, c’est-à-dire qu’il l’additionne au fil du temps :\n\n1. accélération → première intégration → **vitesse** ;\n2. vitesse → deuxième intégration → **distance** parcourue.\n\nExemple : partant de l’arrêt, 0,2 m/s² pendant 100 s donnent une vitesse de 20 m/s. La vitesse moyenne a été de 10 m/s, donc la distance est de 1 000 m.\n\nLe calcul se fait selon trois directions : **nord-sud**, **est-ouest** et **verticale**. La distance vers le nord change la latitude ; la distance vers l’est change la longitude. Ces distances s’ajoutent à la **position de départ**, entrée au parking.\n\n### Quatre corrections\nLes accéléromètres et les gyroscopes ont pour repère l’espace, alors que l’avion se déplace au-dessus d’une Terre ronde qui tourne. Il faut donc corriger :\n\n- **La rotation de la Terre** (Earth rate) : 15° par heure. Sans correction, une plateforme de niveau au départ pencherait peu à peu.\n- **Le déplacement de l’avion** (transport rate). La verticale change de direction quand on avance : 60 NM font 1°. À 300 kt vers le nord, il faut incliner la référence de 5° par heure.\n- **La force de Coriolis**. Au-dessus d’une Terre qui tourne, une route droite donne une petite accélération latérale, à retrancher.\n- **La pesanteur**. L’accéléromètre vertical la sent toujours : on la retranche. Les deux autres ne doivent pas la sentir, d’où l’importance de l’horizontale. Si la référence penche, ils mesurent une partie de la pesanteur, et le calculateur croit que l’avion accélère.\n\nAprès l’alignement, la plateforme d’une INS est ainsi maintenue **horizontale et orientée au nord** pendant tout le vol.\n\n### Ce qu’elle donne\nSeule, la centrale fournit : assiette et inclinaison, **cap vrai**, **route vraie**, **dérive** (route moins cap), **vitesse sol**, **position**, et, vers un point de report entré par l’équipage, distance, temps et écart de route.\n\nUne seule donnée extérieure lui sert : la **vitesse vraie** (TAS). En comparant TAS et cap avec vitesse sol et route, elle calcule le **vent**. Pour le cap magnétique, elle ajoute une déclinaison gardée en mémoire.\n\n**À retenir**\n\n- Accélération, puis vitesse, puis distance : deux intégrations.\n- Corriger la rotation de la Terre, le déplacement, Coriolis et la pesanteur.\n- La TAS ne sert qu’au vent ; la vitesse sol et la position s’en passent.\n\n![Voie nord d’une centrale inertielle : accélération, vitesse, distance, latitude](/illustrations/pro-022-110-f3.svg)",
+      "content_en": "![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)\n\nAn inertial system is the main source of **attitude** in commercial air transport aeroplanes, and one of their main sources of **navigation**. It receives no signal from the ground or from a satellite: it senses the movements of the aircraft.\n\n### From acceleration to position\nAn **accelerometer** measures an acceleration along one axis. The computer **integrates** it twice, that is, it adds it up over time:\n\n1. acceleration → first integration → **speed**;\n2. speed → second integration → **distance** travelled.\n\nExample: starting from rest, 0.2 m/s² for 100 s gives a speed of 20 m/s. The mean speed was 10 m/s, so the distance is 1,000 m.\n\nThe calculation is made in three directions: **north-south**, **east-west** and **vertical**. The distance north changes the latitude; the distance east changes the longitude. These distances are added to the **starting position**, entered at the stand.\n\n### Four corrections\nAccelerometers and gyroscopes take space as their reference, whereas the aircraft moves above a round Earth that turns. Corrections are therefore needed for:\n\n- **The rotation of the Earth** (Earth rate): 15° per hour. Without correction, a platform that was level at departure would gradually tilt.\n- **The movement of the aircraft** (transport rate). The vertical changes direction as one moves along: 60 NM make 1°. At 300 kt northbound, the reference must be tilted by 5° per hour.\n- **The Coriolis force**. Above a turning Earth, a straight track gives a small sideways acceleration, to be subtracted.\n- **Gravity**. The vertical accelerometer always senses it: it is subtracted. The other two must not sense it, hence the importance of being level. If the reference tilts, they measure part of gravity, and the computer believes the aircraft is accelerating.\n\nAfter alignment, the platform of an INS is thus kept **level and north-aligned** throughout the flight.\n\n### What it provides\nOn its own, the system provides: pitch and bank, **true heading**, **true track**, **drift** (track minus heading), **ground speed**, **position**, and, to a waypoint entered by the crew, distance, time and cross-track error.\n\nIt uses only one item of outside data: **true airspeed** (TAS). By comparing TAS and heading with ground speed and track, it calculates the **wind**. For magnetic heading, it applies a variation held in its memory.\n\n**Key points**\n\n- Acceleration, then speed, then distance: two integrations.\n- Correct for Earth rotation, movement, Coriolis and gravity.\n- TAS is used only for the wind; ground speed and position do without it.\n\n![North channel of an inertial system: acceleration, speed, distance, latitude](/illustrations/en/pro-022-110-f3.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.05.01.01.01",
+        "022.05.01.01.02",
+        "022.05.01.01.04",
+        "022.05.01.01.05",
+        "022.05.01.01.07",
+        "022.05.02.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.01, 022.05.01.01.02, 022.05.01.01.04, 022.05.01.01.05, 022.05.01.01.07, 022.05.02.01.04"
+    },
+    {
+      "concept_id": "ATPL_022_110_C02",
+      "title": "INS à cardans, IRS fixée à la structure",
+      "title_en": "Gimballed INS, strapdown IRS",
+      "content": "Deux générations font le même calcul. Elles diffèrent par la façon de garder une référence horizontale.\n\n### L’INS : une plateforme stabilisée\nLes accéléromètres sont montés sur une **plateforme** (platform) portée par des cardans (gimbals). Des **gyroscopes mécaniques** détectent toute rotation, et des moteurs maintiennent la plateforme horizontale et au nord. L’avion tourne autour d’elle. L’assiette se lit sur l’angle des cardans.\n\n### L’IRS : des capteurs liés à l’avion\nDans un système **strapdown** (fixé à la structure), rien n’est stabilisé. Les capteurs tournent avec l’avion. Il y a normalement **trois gyrolasers** (laser ring gyros) et **trois accéléromètres**, un par axe de l’avion. Les gyrolasers mesurent les vitesses de rotation ; le calculateur en déduit l’orientation, puis **transforme** les accélérations de l’avion en accélérations nord, est et verticale. La plateforme existe toujours, mais dans le calcul.\n\n### Les mots\nL’usage appelle **INS** (inertial navigation system) les anciens systèmes à plateforme, et **IRS** (inertial reference system) les systèmes modernes fixés à la structure. Ce n’est pas rigoureux, mais c’est la convention de l’examen. L’INS travaille **seule** : l’équipage y entre ses points de report. L’IRS est **intégrée au FMS**, qui gère la route.\n\n### Le gyrolaser\nDeux faisceaux laser parcourent en sens opposés un même circuit fermé. Quand l’ensemble tourne, un faisceau a plus de chemin à faire et l’autre moins : leurs fréquences diffèrent. **L’écart de fréquence est proportionnel à la vitesse de rotation**.\n\n| | Gyroscope mécanique | Gyrolaser |\n|---|---|---|\n| Principe | rigidité d’une masse qui tourne | écart de fréquence entre deux faisceaux |\n| Pièce tournante | un rotor à grande vitesse | aucune |\n| Précession due aux frottements | oui | non |\n| Mise en route | attendre la vitesse du rotor | presque immédiate |\n| Entretien | régulier | très faible |\n\nUn défaut lui est propre. Aux très faibles rotations, les deux faisceaux se calent sur la même fréquence, et la rotation n’est plus vue : c’est le **verrouillage** (lock-in). On l’évite en faisant vibrer le gyrolaser par un petit moteur (dither), d’où le bourdonnement de certaines centrales.\n\n**À retenir**\n\n- INS : la plateforme reste horizontale. IRS : les capteurs suivent l’avion, le calcul fait le reste.\n- Strapdown : trois gyrolasers et trois accéléromètres.\n- Gyrolaser : un écart de fréquence, aucune masse tournante, une vibration contre le verrouillage.",
+      "content_en": "Two generations make the same calculation. They differ in the way they keep a level reference.\n\n### The INS: a stabilised platform\nThe accelerometers are mounted on a **platform** carried by gimbals. **Mechanical gyroscopes** detect any rotation, and motors keep the platform level and pointing north. The aircraft turns around it. Attitude is read from the angle of the gimbals.\n\n### The IRS: sensors attached to the aircraft\nIn a **strapdown** system (fixed to the structure), nothing is stabilised. The sensors turn with the aircraft. There are normally **three laser ring gyros** and **three accelerometers**, one per aircraft axis. The laser gyros measure the rates of rotation; from these the computer works out the orientation, then **transforms** the accelerations of the aircraft into north, east and vertical accelerations. The platform still exists, but in the calculation.\n\n### The words\nBy convention, **INS** (inertial navigation system) refers to the older platform systems, and **IRS** (inertial reference system) to modern systems fixed to the structure. This is not rigorous, but it is the examination convention. The INS works **on its own**: the crew enters its waypoints. The IRS is **integrated with the FMS**, which manages the route.\n\n### The laser gyro\nTwo laser beams travel in opposite directions around the same closed path. When the unit rotates, one beam has further to go and the other less far: their frequencies differ. **The frequency difference is proportional to the rate of rotation**.\n\n| | Mechanical gyroscope | Laser gyro |\n|---|---|---|\n| Principle | rigidity of a spinning mass | frequency difference between two beams |\n| Rotating part | a high-speed rotor | none |\n| Precession due to friction | yes | no |\n| Start-up | wait for rotor speed | almost immediate |\n| Maintenance | regular | very low |\n\nIt has one fault of its own. At very low rates of rotation, the two beams settle on the same frequency, and the rotation is no longer seen: this is **lock-in**. It is avoided by vibrating the laser gyro with a small motor (dither), hence the humming of some units.\n\n**Key points**\n\n- INS: the platform stays level. IRS: the sensors follow the aircraft, the calculation does the rest.\n- Strapdown: three laser gyros and three accelerometers.\n- Laser gyro: a frequency difference, no spinning mass, a vibration against lock-in.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.05.01.01.03",
+        "022.05.01.01.08",
+        "022.05.01.01.09"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.03, 022.05.01.01.08, 022.05.01.01.09"
+    },
+    {
+      "concept_id": "ATPL_022_110_C03",
+      "title": "L’alignement",
+      "title_en": "Alignment",
+      "content": "Avant de naviguer, la centrale doit savoir où est la verticale, où est le nord, et où est l’avion. Elle trouve seule les deux premières réponses.\n\n### Les étapes, avion immobile\n1. **La verticale**. À l’arrêt, la seule accélération est la pesanteur. L’INS met sa plateforme de niveau ; l’IRS calcule la direction de la verticale.\n2. **Le nord vrai**. Les gyroscopes mesurent la rotation de la Terre. Sa partie horizontale est dirigée vers le nord vrai : la centrale en déduit le **cap vrai** de l’avion.\n3. **La position**. L’équipage entre latitude et longitude, ou les confirme si le GPS les fournit.\n\nTout mouvement de l’avion se mélange à ces mesures très fines. Un repoussage interrompt donc l’alignement, et il faut le recommencer.\n\n### La durée\nAux latitudes moyennes, il faut environ **10 à 20 minutes**. C’est **plus long aux hautes latitudes** : la partie horizontale de la rotation terrestre vaut 15°/h × cos(latitude). Elle est de 15°/h à l’équateur, 7,5°/h à 60° de latitude, et nulle au pôle, où la centrale ne peut plus trouver le nord.\n\n### Une position fausse\nLe calculateur compare la position entrée avec ses propres données.\n\n- **La latitude se vérifie**. La rotation mesurée dépend de la latitude, donc la centrale en calcule une et la compare à celle de l’équipage. Un désaccord peut faire **échouer l’alignement**. Une latitude fausse est **la plus grave** : les corrections de rotation terrestre seraient fausses, et le nord, le niveau et la position se dégraderaient.\n- **La longitude ne se mesure pas** : la rotation est la même tout le long d’un parallèle. Beaucoup de centrales la comparent à la dernière position enregistrée, sans plus. Une erreur acceptée **décale la position** d’autant pendant tout le vol, sans fausser l’assiette, le cap ni la vitesse sol.\n\nIl faut donc vérifier chaque chiffre et chaque lettre : N ou S, E ou W.\n\n### En vol\nUne centrale autonome **ne se réaligne pas en vol**, car l’avion n’est jamais immobile. Si l’alignement est perdu, par exemple après une coupure de courant, la **navigation** est perdue jusqu’au prochain alignement au sol. L’**assiette** peut rester disponible en mode ATT.\n\n**À retenir**\n\n- Verticale par la pesanteur, nord par la rotation de la Terre, position par l’équipage.\n- Avion immobile, 10 à 20 minutes, plus aux hautes latitudes.\n- Latitude fausse : alignement compromis. Longitude fausse : position décalée.\n- Alignement perdu en vol : plus de navigation, peut-être encore l’assiette.",
+      "content_en": "Before navigating, the system must know where the vertical is, where north is, and where the aircraft is. It finds the first two answers by itself.\n\n### The steps, with the aircraft stationary\n1. **The vertical**. At rest, the only acceleration is gravity. The INS levels its platform; the IRS calculates the direction of the vertical.\n2. **True north**. The gyros measure the rotation of the Earth. Its horizontal part points to true north: from it the system works out the **true heading** of the aircraft.\n3. **The position**. The crew enters latitude and longitude, or confirms them if the GPS supplies them.\n\nAny movement of the aircraft mixes with these very fine measurements. A pushback therefore interrupts the alignment, and it must be started again.\n\n### The duration\nAt mid latitudes, allow about **10 to 20 minutes**. It takes **longer at high latitudes**: the horizontal part of the Earth’s rotation is 15°/h × cos(latitude). It is 15°/h at the equator, 7.5°/h at latitude 60°, and zero at the pole, where the system can no longer find north.\n\n### A wrong position\nThe computer compares the position entered with its own data.\n\n- **Latitude can be checked**. The rotation measured depends on latitude, so the system calculates one and compares it with that of the crew. A disagreement may make the **alignment fail**. A wrong latitude is **the more serious**: the Earth-rate corrections would be wrong, and north, level and position would degrade.\n- **Longitude cannot be measured**: the rotation is the same all along a parallel. Many systems compare it with the last stored position, and nothing more. An accepted error **shifts the position** by the same amount throughout the flight, without falsifying attitude, heading or ground speed.\n\nSo check every digit and every letter: N or S, E or W.\n\n### In flight\nA stand-alone system **cannot be realigned in flight**, because the aircraft is never stationary. If alignment is lost, for example after a power interruption, **navigation** is lost until the next alignment on the ground. **Attitude** may remain available in ATT mode.\n\n**Key points**\n\n- Vertical from gravity, north from the rotation of the Earth, position from the crew.\n- Aircraft stationary, 10 to 20 minutes, more at high latitudes.\n- Wrong latitude: alignment compromised. Wrong longitude: position shifted.\n- Alignment lost in flight: no more navigation, perhaps still attitude.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.05.02.01.01",
+        "022.05.02.01.02",
+        "022.05.02.01.03",
+        "022.05.02.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.01, 022.05.02.01.02, 022.05.02.01.03, 022.05.02.01.05"
+    },
+    {
+      "concept_id": "ATPL_022_110_C04",
+      "title": "Les erreurs et le contrôle après le vol",
+      "title_en": "Errors and the check after flight",
+      "content": "Une centrale seule ne se recale sur rien : ses petites erreurs s’additionnent.\n\n### L’ordre de grandeur\nPour une INS autonome, on cite **1 à 2 NM par heure**. C’est une **moyenne sur la durée du vol**. Elle ne dit pas ce que l’erreur a fait pendant une heure donnée.\n\nL’erreur vient de quatre causes : la **dérive des gyroscopes**, le **biais des accéléromètres**, un **défaut d’alignement** de la plateforme et les **erreurs de calcul**.\n\n### Deux allures à distinguer\n- **L’oscillation de Schuler**. Une référence qui penche un peu crée une fausse accélération, donc une fausse position, et la correction qui suit la ramène de l’autre côté. L’erreur va et vient avec une période d’environ **84 minutes**. Un biais d’accéléromètre donne une erreur de ce type : elle reste **bornée**.\n- **La dérive**. Un gyroscope qui dérive fait tourner la référence sans arrêt. L’erreur de position **grandit** avec le temps, avec une ondulation de 84 minutes par-dessus. C’est elle qui limite la précision d’un long vol.\n\nL’erreur de vitesse sol ondule de la même façon.\n\n### Après le vol, au parking\nAvant de couper les centrales, l’équipage évalue **chacune d’elles** :\n\n1. **La vitesse sol résiduelle** (residual ground speed). L’avion est arrêté : elle devrait être nulle. Une valeur de quelques nœuds est courante.\n2. **La dérive en NM/h**. On compare la position de la centrale avec celle du parking, et on divise l’écart par le temps passé en navigation. Certains systèmes l’affichent directement.\n\nPour l’écart : 1′ de latitude vaut 1 NM ; 1′ de longitude vaut 1 NM × cos(latitude). Les deux côtés forment un angle droit.\n\nExemple, à 60° de latitude après 10 h : 12′ de latitude, soit 12 NM ; 10′ de longitude, soit 5 NM. L’écart est de √(12² + 5²) = 13 NM, donc la dérive est de 1,3 NM/h.\n\nLes **limites** sont celles du manuel de l’exploitant. Une centrale qui dépasse l’une d’elles est signalée à la maintenance, même si l’autre valeur est bonne : la vitesse résiduelle ne montre que l’instant présent, à un point quelconque de l’oscillation.\n\n**À retenir**\n\n- 1 à 2 NM/h : une moyenne sur le vol, pour une INS autonome.\n- Schuler : 84 minutes, borné. Dérive de gyroscope : l’erreur grandit.\n- Au parking : vitesse sol résiduelle et dérive en NM/h, pour chaque centrale.\n\n![Erreur de position : biais d’un accéléromètre et dérive d’un gyroscope](/illustrations/pro-022-110-f4.svg)",
+      "content_en": "A system on its own has nothing to update itself from: its small errors add up.\n\n### The order of magnitude\nFor a stand-alone INS, the figure quoted is **1 to 2 NM per hour**. It is a **mean over the duration of the flight**. It does not say what the error did during a given hour.\n\nThe error has four causes: **gyro drift**, **accelerometer bias**, a **misalignment** of the platform and **computational errors**.\n\n### Two shapes to tell apart\n- **The Schuler oscillation**. A reference that tilts slightly creates a false acceleration, hence a false position, and the correction that follows brings it back to the other side. The error comes and goes with a period of about **84 minutes**. An accelerometer bias gives an error of this type: it remains **bounded**.\n- **Drift**. A drifting gyro keeps turning the reference. The position error **grows** with time, with an 84-minute ripple on top. It is what limits the accuracy of a long flight.\n\nThe ground speed error ripples in the same way.\n\n### After the flight, at the stand\nBefore switching the units off, the crew assesses **each one of them**:\n\n1. **Residual ground speed**. The aircraft is stopped: it should be zero. A value of a few knots is common.\n2. **Drift in NM/h**. The position of the unit is compared with that of the stand, and the difference is divided by the time spent in navigation. Some systems display it directly.\n\nFor the difference: 1′ of latitude is 1 NM; 1′ of longitude is 1 NM × cos(latitude). The two sides form a right angle.\n\nExample, at latitude 60° after 10 h: 12′ of latitude, that is 12 NM; 10′ of longitude, that is 5 NM. The difference is √(12² + 5²) = 13 NM, so the drift is 1.3 NM/h.\n\nThe **limits** are those of the operator’s manual. A unit that exceeds either of them is reported to maintenance, even if the other value is good: residual ground speed only shows the present moment, at some point of the oscillation.\n\n**Key points**\n\n- 1 to 2 NM/h: a mean over the flight, for a stand-alone INS.\n- Schuler: 84 minutes, bounded. Gyro drift: the error grows.\n- At the stand: residual ground speed and drift in NM/h, for each unit.\n\n![Position error: accelerometer bias and gyro drift](/illustrations/en/pro-022-110-f4.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.05.02.01.06",
+        "022.05.02.01.11"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.06, 022.05.02.01.11"
+    },
+    {
+      "concept_id": "ATPL_022_110_C05",
+      "title": "L’IRS dans l’avion moderne",
+      "title_en": "The IRS in a modern aircraft",
+      "content": "Aujourd’hui, la centrale inertielle n’est plus un appareil isolé. Elle partage son boîtier, ses écrans et sa position avec d’autres.\n\n### L’ADIRU\nUne **ADIRU** (air-data inertial reference unit) réunit une **centrale inertielle** (IRU) et un **calculateur aérodynamique** (ADC). La première donne assiette, cap, vitesse sol et position ; le second, altitude, IAS, TAS et Mach. La TAS nécessaire au vent est donc disponible dans la même unité. Un avion de ligne en a souvent trois, et chaque partie peut se couper séparément.\n\n### Le panneau de commande\nIl porte un **sélecteur de mode par centrale**, des voyants (alignement en cours, défaut, alimentation par batterie) et, parfois, un clavier et un petit écran. Les positions courantes :\n\n| Position | Effet |\n|---|---|\n| OFF | centrale arrêtée, alignement perdu |\n| ALIGN (sur certains panneaux) | alignement, avion immobile |\n| **NAV** | fonctionnement normal : assiette, cap, vitesse sol, position |\n| **ATT** | secours : **assiette et cap seulement** |\n\nSur les panneaux sans ALIGN, l’alignement commence en passant de OFF à NAV.\n\nEn **ATT**, position et vitesse sol disparaissent. La centrale ne connaît plus le nord : l’équipage **entre un cap**, lu sur le compas de secours, et le recale régulièrement, car il dérive. Passer sur ATT en vol **ne se rattrape pas** : revenir sur NAV ne rend pas la navigation. Il faut donc vérifier deux fois quel sélecteur on tient.\n\n### Lire les données\nLa plupart des données des IRS se lisent sur l’écran-clavier du FMS : la **CDU**, ou **MCDU** quand elle sert à plusieurs systèmes. On y trouve la position et la vitesse sol de chaque centrale, et on y entre la position au départ.\n\n### La position du FMC\nLe calculateur de gestion du vol (**FMC**) ne suit pas une seule source. Il combine par le calcul les **IRS**, le **GPS**, les **DME**, les **VOR** et le **LOC**.\n\n- L’IRS est continue et ne dépend d’aucun signal, mais son erreur grandit.\n- Le GPS et les DME ne dérivent pas, mais leur signal peut manquer.\n\nTant qu’une source extérieure est bonne, l’erreur des IRS est corrigée. Si toutes manquent, le FMC continue avec les **IRS seules**, à partir de la dernière position corrigée ; sa précision baisse avec le temps.\n\n**À retenir**\n\n- ADIRU = centrale inertielle + calculateur aérodynamique.\n- NAV : tout. ATT : assiette, et un cap à entrer et à recaler ; sans retour en vol.\n- Position du FMC : un mélange d’IRS, GPS, DME, VOR et LOC.",
+      "content_en": "Today the inertial unit is no longer an isolated device. It shares its box, its displays and its position with others.\n\n### The ADIRU\nAn **ADIRU** (air-data inertial reference unit) combines an **inertial reference unit** (IRU) and an **air-data computer** (ADC). The first gives attitude, heading, ground speed and position; the second, altitude, IAS, TAS and Mach. The TAS needed for the wind is therefore available in the same unit. An airliner often has three, and each part can be switched off separately.\n\n### The control panel\nIt carries one **mode selector per unit**, some lights (alignment in progress, fault, battery supply) and sometimes a keypad and a small display. The usual positions:\n\n| Position | Effect |\n|---|---|\n| OFF | unit stopped, alignment lost |\n| ALIGN (on some panels) | alignment, aircraft stationary |\n| **NAV** | normal operation: attitude, heading, ground speed, position |\n| **ATT** | backup: **attitude and heading only** |\n\nOn panels without ALIGN, alignment starts when moving from OFF to NAV.\n\nIn **ATT**, position and ground speed disappear. The unit no longer knows where north is: the crew **enters a heading**, read from the standby compass, and resets it regularly, because it drifts. Moving to ATT in flight **cannot be undone**: returning to NAV does not restore navigation. So check twice which selector you are holding.\n\n### Reading the data\nMost IRS data can be read on the display and keypad of the FMS: the **CDU**, or **MCDU** when it serves several systems. It shows the position and ground speed of each unit, and the departure position is entered there.\n\n### The FMC position\nThe flight management computer (**FMC**) does not follow a single source. It combines by calculation the **IRSs**, the **GPS**, the **DMEs**, the **VORs** and the **LOC**.\n\n- The IRS is continuous and depends on no signal, but its error grows.\n- The GPS and the DMEs do not drift, but their signal may be missing.\n\nAs long as one outside source is good, the IRS error is corrected. If all are missing, the FMC continues with the **IRSs alone**, from the last corrected position; its accuracy falls with time.\n\n**Key points**\n\n- ADIRU = inertial reference unit + air-data computer.\n- NAV: everything. ATT: attitude, and a heading to enter and reset; no way back in flight.\n- FMC position: a blend of IRS, GPS, DME, VOR and LOC.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "022.05.01.01.06",
+        "022.05.02.01.07",
+        "022.05.02.01.08",
+        "022.05.02.01.09",
+        "022.05.02.01.10"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.06, 022.05.02.01.07, 022.05.02.01.08, 022.05.02.01.09, 022.05.02.01.10"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "Le schéma en annexe montre la voie nord d’une centrale inertielle. Quelles grandeurs trouve-t-on aux points P et Q ?\n\n![Annexe : voie nord d’une centrale inertielle, avec deux points repérés](/illustrations/quiz-pro-022-110-f1.svg)",
+      "question_en": "The diagram in the appendix shows the north channel of an inertial system. Which quantities are found at points P and Q?\n\n![Appendix: north channel of an inertial system, with two marked points](/illustrations/en/quiz-pro-022-110-f1.svg)",
+      "options": [
+        "P : distance parcourue vers le nord ; Q : vitesse sol vers le nord",
+        "P : vitesse vraie vers le nord ; Q : distance air vers le nord",
+        "P : accélération vers le nord, corrigée ; Q : vitesse sol vers le nord",
+        "P : vitesse sol vers le nord ; Q : distance parcourue vers le nord"
+      ],
+      "options_en": [
+        "P: distance travelled northwards; Q: ground speed northwards",
+        "P: true airspeed northwards; Q: air distance northwards",
+        "P: corrected acceleration northwards; Q: ground speed northwards",
+        "P: ground speed northwards; Q: distance travelled northwards"
+      ],
+      "correct_answer": "P : vitesse sol vers le nord ; Q : distance parcourue vers le nord",
+      "explanation": "L’accélération corrigée entre dans le premier intégrateur, qui donne au point P une vitesse. Le deuxième intégrateur donne au point Q une distance, d’où la latitude. L’accélération corrigée se trouve avant le premier intégrateur, pas en P. Il s’agit de vitesse sol : la centrale sent les mouvements par rapport à la Terre, pas par rapport à l’air.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The corrected acceleration enters the first integrator, which gives a speed at point P. The second integrator gives a distance at point Q, hence the latitude. The corrected acceleration is found before the first integrator, not at P. This is ground speed: the system senses movement relative to the Earth, not relative to the air.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 3,
+      "question": "Au départ d’un essai, une centrale inertielle est immobile. Elle mesure ensuite une accélération constante de 0,5 m/s² vers le nord pendant 2 minutes. Quelle distance calcule-t-elle vers le nord ?",
+      "question_en": "At the start of a test, an inertial unit is stationary. It then measures a constant acceleration of 0.5 m/s² northwards for 2 minutes. What distance northwards does it calculate?",
+      "options": [
+        "60 m",
+        "3 600 m",
+        "1 800 m",
+        "7 200 m"
+      ],
+      "options_en": [
+        "60 m",
+        "3,600 m",
+        "1,800 m",
+        "7,200 m"
+      ],
+      "correct_answer": "3 600 m",
+      "explanation": "Première intégration : 0,5 × 120 s = 60 m/s à la fin. La vitesse part de zéro et augmente régulièrement, donc sa moyenne est de 30 m/s. Deuxième intégration : 30 × 120 = 3 600 m. On trouve 7 200 m en gardant la vitesse finale pendant tout l’essai, et 1 800 m en divisant par deux une fois de trop. La valeur 60 est la vitesse finale en m/s, pas une distance.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "First integration: 0.5 × 120 s = 60 m/s at the end. The speed starts from zero and increases steadily, so its mean is 30 m/s. Second integration: 30 × 120 = 3,600 m. You get 7,200 m by using the final speed for the whole test, and 1,800 m by halving once too often. The value 60 is the final speed in m/s, not a distance.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "0.5*0.5*120**2",
+        "value": 3600,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "En croisière à vitesse constante, la plateforme d’une INS penche légèrement par rapport à l’horizontale, vers le nord. Que mesure son accéléromètre nord ?",
+      "question_en": "In the cruise at constant speed, the platform of an INS tilts slightly from the horizontal, towards the north. What does its north accelerometer measure?",
+      "options": [
+        "une partie de la rotation terrestre, prise à tort pour une vitesse",
+        "la pesanteur entière, que le calculateur retranche ensuite",
+        "une partie de la pesanteur, prise à tort pour une accélération",
+        "une valeur nulle, puisque la vitesse de l’avion ne change pas"
+      ],
+      "options_en": [
+        "part of the Earth’s rotation, wrongly taken for a speed",
+        "the whole of gravity, which the computer then subtracts",
+        "part of gravity, wrongly taken for an acceleration",
+        "a zero value, since the speed of the aircraft does not change"
+      ],
+      "correct_answer": "une partie de la pesanteur, prise à tort pour une accélération",
+      "explanation": "Un accéléromètre incliné sent une petite partie de la pesanteur le long de son axe. Le calculateur ne peut pas la distinguer d’un vrai mouvement et l’intègre en vitesse, puis en distance. La valeur ne serait nulle que sur une plateforme parfaitement horizontale. La rotation de la Terre est mesurée par les gyroscopes. La pesanteur entière n’agit que sur l’accéléromètre vertical.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "A tilted accelerometer senses a small part of gravity along its axis. The computer cannot tell it from a real movement and integrates it into speed, then distance. The value would be zero only on a perfectly level platform. The rotation of the Earth is measured by the gyros. The whole of gravity acts only on the vertical accelerometer.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "Un avion vole vers le nord à une vitesse sol de 480 kt et passe la latitude 40° N. Pour garder sa plateforme horizontale, de combien l’INS doit-elle l’incliner par heure, au seul titre du déplacement de l’avion ?",
+      "question_en": "An aircraft is flying north at a ground speed of 480 kt and is passing latitude 40° N. To keep its platform level, by how much must the INS tilt it per hour, for the movement of the aircraft alone?",
+      "options": [
+        "8°",
+        "23°",
+        "11,5°",
+        "15°"
+      ],
+      "options_en": [
+        "8°",
+        "23°",
+        "11.5°",
+        "15°"
+      ],
+      "correct_answer": "8°",
+      "explanation": "Vers le nord, 60 NM font 1° à la surface de la Terre. En une heure l’avion parcourt 480 NM, donc la verticale tourne de 480 ÷ 60 = 8°. La latitude n’intervient pas dans ce calcul. La rotation de la Terre, 15° par heure, est une autre correction ; 11,5° est sa partie horizontale à 40° (15 × cos 40°), et 23° est la somme de 15° et de 8°.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "Northwards, 60 NM make 1° on the surface of the Earth. In one hour the aircraft covers 480 NM, so the vertical turns by 480 ÷ 60 = 8°. Latitude plays no part in this calculation. The rotation of the Earth, 15° per hour, is another correction; 11.5° is its horizontal part at 40° (15 × cos 40°), and 23° is the sum of 15° and 8°.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.05",
+        "022.05.02.01.04"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.05, 022.05.02.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "480/60",
+        "value": 8,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "En vol, une centrale inertielle ne reçoit plus la vitesse vraie (TAS). Elle n’utilise aucune autre donnée extérieure. Quelle information perd-elle ?",
+      "question_en": "In flight, an inertial system no longer receives true airspeed (TAS). It uses no other outside data. Which information does it lose?",
+      "options": [
+        "la vitesse sol et la position",
+        "la direction et la force du vent",
+        "l’assiette et l’inclinaison",
+        "la route vraie et la dérive"
+      ],
+      "options_en": [
+        "ground speed and position",
+        "wind direction and wind speed",
+        "pitch and bank",
+        "true track and drift"
+      ],
+      "correct_answer": "la direction et la force du vent",
+      "explanation": "Le vent se calcule en comparant le mouvement dans l’air (TAS et cap) avec le mouvement au-dessus du sol (vitesse sol et route). Sans TAS, ce calcul est impossible. La vitesse sol et la position viennent des accéléromètres, la dérive est l’écart entre la route et le cap, et l’assiette vient des gyroscopes : rien de cela ne demande la TAS.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "Wind is calculated by comparing the movement through the air (TAS and heading) with the movement over the ground (ground speed and track). Without TAS, this calculation is impossible. Ground speed and position come from the accelerometers, drift is the difference between track and heading, and attitude comes from the gyros: none of this requires TAS.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.02",
+        "022.05.01.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.02, 022.05.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "Une centrale inertielle fonctionne seule, sans calculateur aérodynamique ni récepteur radio. Voici quatre données : 1. cap vrai ; 2. altitude-pression ; 3. nombre de Mach ; 4. écart latéral par rapport à la route entre deux points entrés. Lesquelles peut-elle fournir ?",
+      "question_en": "An inertial system is working on its own, with no air-data computer or radio receiver. Here are four items of data: 1. true heading; 2. pressure altitude; 3. Mach number; 4. cross-track error from the track between two waypoints entered. Which ones can it provide?",
+      "options": [
+        "2 et 3",
+        "2 et 4",
+        "1 et 4",
+        "1 et 3"
+      ],
+      "options_en": [
+        "2 and 3",
+        "2 and 4",
+        "1 and 4",
+        "1 and 3"
+      ],
+      "correct_answer": "1 et 4",
+      "explanation": "La centrale trouve le nord vrai à l’alignement, donc elle connaît le cap vrai (1). Elle connaît aussi sa position et la compare à la route entre deux points entrés par l’équipage (4). L’altitude-pression (2) demande une prise statique. Le nombre de Mach (3) se tire des pressions totale et statique. Ces deux dernières données viennent du calculateur aérodynamique.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The system finds true north during alignment, so it knows true heading (1). It also knows its position and compares it with the track between two waypoints entered by the crew (4). Pressure altitude (2) requires a static port. Mach number (3) is derived from total and static pressures. These last two items come from the air-data computer.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.07"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C02",
+      "concept_title": "INS à cardans, IRS fixée à la structure",
+      "level": 1,
+      "question": "Comment une centrale inertielle « strapdown » obtient-elle les accélérations vers le nord et vers l’est ?",
+      "question_en": "How does a strapdown inertial system obtain the accelerations northwards and eastwards?",
+      "options": [
+        "ses capteurs sont tenus horizontaux par des cardans, que commandent des gyrolasers",
+        "ses capteurs suivent l’avion ; le calculateur convertit leurs mesures à l’aide des gyrolasers",
+        "ses capteurs sont tenus au nord par des moteurs, que commandent les accéléromètres",
+        "ses capteurs suivent l’avion ; une vanne de flux leur donne la direction du nord"
+      ],
+      "options_en": [
+        "its sensors are held level by gimbals, which are controlled by laser gyros",
+        "its sensors follow the aircraft; the computer converts their measurements using the laser gyros",
+        "its sensors are held to the north by motors, which are controlled by the accelerometers",
+        "its sensors follow the aircraft; a flux valve gives them the direction of north"
+      ],
+      "correct_answer": "ses capteurs suivent l’avion ; le calculateur convertit leurs mesures à l’aide des gyrolasers",
+      "explanation": "« Strapdown » veut dire fixé à la structure : trois gyrolasers et trois accéléromètres tournent avec l’avion. Les gyrolasers donnent l’orientation, et le calculateur convertit les accélérations mesurées en accélérations nord, est et verticale. Les cardans et les moteurs appartiennent à la plateforme des anciennes INS. Une vanne de flux donne le nord magnétique à d’autres systèmes.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "Strapdown means fixed to the structure: three laser gyros and three accelerometers turn with the aircraft. The laser gyros give the orientation, and the computer converts the measured accelerations into north, east and vertical accelerations. Gimbals and motors belong to the platform of older INSs. A flux valve gives magnetic north to other systems.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.03",
+        "022.05.01.01.08"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.03, 022.05.01.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C02",
+      "concept_title": "INS à cardans, IRS fixée à la structure",
+      "level": 2,
+      "question": "Pourquoi fait-on vibrer un gyrolaser avec un petit moteur (dither) ?",
+      "question_en": "Why is a laser ring gyro vibrated by a small motor (dither)?",
+      "options": [
+        "pour que les vibrations des moteurs soient compensées",
+        "pour que les frottements ne causent pas de précession",
+        "pour que le rotor garde sa rigidité dans l’espace",
+        "pour que les très faibles rotations restent mesurables"
+      ],
+      "options_en": [
+        "so that the vibrations of the engines are cancelled out",
+        "so that friction does not cause precession",
+        "so that the rotor keeps its rigidity in space",
+        "so that very low rates of rotation can still be measured"
+      ],
+      "correct_answer": "pour que les très faibles rotations restent mesurables",
+      "explanation": "Aux très faibles rotations, les deux faisceaux se calent sur la même fréquence : l’écart disparaît et la rotation n’est plus vue. La vibration empêche ce verrouillage (lock-in). Un gyrolaser n’a ni rotor ni palier : la rigidité et la précession par frottement concernent le gyroscope mécanique. Le petit moteur ne sert pas à compenser les vibrations de l’avion.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "At very low rates of rotation, the two beams settle on the same frequency: the difference disappears and the rotation is no longer seen. The vibration prevents this lock-in. A laser gyro has neither rotor nor bearing: rigidity and precession due to friction concern the mechanical gyroscope. The small motor is not there to cancel the vibrations of the aircraft.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.09"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.09",
+      "source_references": [
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C03",
+      "concept_title": "L’alignement",
+      "level": 1,
+      "question": "Pendant l’alignement, avion immobile, de quoi une centrale inertielle se sert-elle pour trouver la verticale, puis le nord vrai ?",
+      "question_en": "During alignment, with the aircraft stationary, what does an inertial system use to find the vertical, then true north?",
+      "options": [
+        "de la position entrée, puis d’une déclinaison en mémoire",
+        "de la position entrée, puis de la rotation de la Terre",
+        "de la pesanteur, puis du champ magnétique terrestre",
+        "de la pesanteur, puis de la rotation de la Terre"
+      ],
+      "options_en": [
+        "the position entered, then a variation held in memory",
+        "the position entered, then the rotation of the Earth",
+        "gravity, then the Earth’s magnetic field",
+        "gravity, then the rotation of the Earth"
+      ],
+      "correct_answer": "de la pesanteur, puis de la rotation de la Terre",
+      "explanation": "À l’arrêt, la seule accélération sentie est la pesanteur : elle donne la verticale. Les gyroscopes mesurent ensuite la rotation de la Terre, dont la partie horizontale indique le nord vrai. Le champ magnétique n’intervient pas. La position entrée sert au point de départ et aux corrections, et la déclinaison en mémoire sert seulement à afficher un cap magnétique.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "At rest, the only acceleration sensed is gravity: it gives the vertical. The gyros then measure the rotation of the Earth, whose horizontal part points to true north. The magnetic field plays no part. The position entered is used for the starting point and the corrections, and the variation held in memory is only used to display a magnetic heading.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C03",
+      "concept_title": "L’alignement",
+      "level": 2,
+      "question": "Pourquoi l’alignement d’une centrale inertielle dure-t-il plus longtemps à 70° N qu’à 45° N ?",
+      "question_en": "Why does the alignment of an inertial system take longer at 70° N than at 45° N?",
+      "options": [
+        "la partie horizontale de la rotation terrestre y est plus faible",
+        "les méridiens s’y resserrent, ce qui gêne le calcul de longitude",
+        "la partie verticale de la rotation terrestre y est plus faible",
+        "le champ magnétique terrestre y est presque vertical"
+      ],
+      "options_en": [
+        "the horizontal part of the Earth’s rotation is weaker there",
+        "the meridians converge there, which hampers the longitude calculation",
+        "the vertical part of the Earth’s rotation is weaker there",
+        "the Earth’s magnetic field is almost vertical there"
+      ],
+      "correct_answer": "la partie horizontale de la rotation terrestre y est plus faible",
+      "explanation": "La centrale trouve le nord avec la partie horizontale de la rotation terrestre, égale à 15°/h × cos(latitude) : environ 10,6°/h à 45°, mais 5,1°/h à 70°. Plus ce signal est faible, plus il faut de temps pour le mesurer. La partie verticale, elle, augmente vers le pôle. Le champ magnétique ne sert pas à l’alignement, et la longitude n’est pas calculée : elle est entrée.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The system finds north using the horizontal part of the Earth’s rotation, equal to 15°/h × cos(latitude): about 10.6°/h at 45°, but 5.1°/h at 70°. The weaker this signal, the more time is needed to measure it. The vertical part increases towards the pole. The magnetic field is not used for alignment, and longitude is not calculated: it is entered.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.02"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C03",
+      "concept_title": "L’alignement",
+      "level": 3,
+      "question": "Au parking, l’équipage entre une longitude fausse de 1°, avec la bonne latitude. La centrale, autonome, accepte cette position et termine son alignement. Quelle est la conséquence en vol ?",
+      "question_en": "At the stand, the crew enters a longitude that is wrong by 1°, with the correct latitude. The stand-alone system accepts this position and completes its alignment. What is the consequence in flight?",
+      "options": [
+        "la position reste décalée de 1° ; cap et vitesse sol restent justes",
+        "la position se recale peu à peu ; cap et vitesse sol restent justes",
+        "la position se dégrade de plus en plus ; l’assiette devient fausse",
+        "la position reste décalée de 1° ; cap et vitesse sol deviennent faux"
+      ],
+      "options_en": [
+        "the position stays offset by 1°; heading and ground speed stay correct",
+        "the position gradually corrects itself; heading and ground speed stay correct",
+        "the position degrades more and more; attitude becomes wrong",
+        "the position stays offset by 1°; heading and ground speed become wrong"
+      ],
+      "correct_answer": "la position reste décalée de 1° ; cap et vitesse sol restent justes",
+      "explanation": "La rotation de la Terre est la même tout le long d’un parallèle. Une longitude fausse ne change donc aucune correction : niveau, cap et vitesse sol sont justes, mais tout le trajet est décalé de 1°. Rien ne le corrige dans une centrale autonome. C’est une latitude fausse qui fausserait les corrections, puis dégraderait le cap, le niveau et la position.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The rotation of the Earth is the same all along a parallel. A wrong longitude therefore changes no correction: level, heading and ground speed are correct, but the whole path is shifted by 1°. Nothing corrects it in a stand-alone system. It is a wrong latitude that would falsify the corrections, then degrade heading, level and position.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.05"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C03",
+      "concept_title": "L’alignement",
+      "level": 2,
+      "question": "En croisière, une centrale inertielle autonome perd son alimentation électrique, puis la retrouve après deux minutes. Que peut encore en attendre l’équipage ?",
+      "question_en": "In the cruise, a stand-alone inertial unit loses its electrical supply, then recovers it after two minutes. What can the crew still expect from it?",
+      "options": [
+        "l’assiette en mode ATT, mais plus de navigation avant le prochain alignement au sol",
+        "ni assiette ni navigation, quel que soit le mode, avant le prochain alignement au sol",
+        "la navigation en mode NAV, une fois la position actuelle entrée au clavier",
+        "l’assiette en mode ATT, puis la navigation après 10 à 20 minutes de vol en palier"
+      ],
+      "options_en": [
+        "attitude in ATT mode, but no navigation before the next alignment on the ground",
+        "neither attitude nor navigation, in any mode, before the next alignment on the ground",
+        "navigation in NAV mode, once the present position has been entered on the keypad",
+        "attitude in ATT mode, then navigation after 10 to 20 minutes of level flight"
+      ],
+      "correct_answer": "l’assiette en mode ATT, mais plus de navigation avant le prochain alignement au sol",
+      "explanation": "La coupure a fait perdre l’alignement. Le retrouver demande un avion immobile : un vol en palier ne suffit pas, et entrer la position ne rend ni le nord ni la vitesse. La navigation est donc perdue jusqu’au sol. Le mode ATT peut encore retrouver une assiette, car il lui suffit d’une verticale approchée, en vol stabilisé.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The interruption caused the loss of alignment. Recovering it requires a stationary aircraft: level flight is not enough, and entering the position restores neither north nor speed. Navigation is therefore lost until on the ground. ATT mode can still recover an attitude, because an approximate vertical, in steady flight, is enough for it.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.03"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C04",
+      "concept_title": "Les erreurs et le contrôle après le vol",
+      "level": 3,
+      "question": "Arrivé au parking, à 60° N, après 4 h en mode NAV, une centrale inertielle autonome affiche une position fausse de 6′ en latitude et de 16′ en longitude. Quelle est sa dérive moyenne ?",
+      "question_en": "On arrival at the stand, at 60° N, after 4 h in NAV mode, a stand-alone inertial unit displays a position that is wrong by 6′ in latitude and 16′ in longitude. What is its mean drift?",
+      "options": [
+        "3,5 NM/h",
+        "4,3 NM/h",
+        "5,5 NM/h",
+        "2,5 NM/h"
+      ],
+      "options_en": [
+        "3.5 NM/h",
+        "4.3 NM/h",
+        "5.5 NM/h",
+        "2.5 NM/h"
+      ],
+      "correct_answer": "2,5 NM/h",
+      "explanation": "En latitude, 6′ font 6 NM. En longitude, 16′ × cos 60° = 8 NM. Les deux écarts forment un angle droit : √(6² + 8²) = 10 NM, soit 10 ÷ 4 = 2,5 NM/h. On trouve 3,5 en additionnant 6 et 8, 4,3 en oubliant le cosinus de la latitude, et 5,5 en faisant les deux erreurs à la fois.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "In latitude, 6′ are 6 NM. In longitude, 16′ × cos 60° = 8 NM. The two differences form a right angle: √(6² + 8²) = 10 NM, that is 10 ÷ 4 = 2.5 NM/h. You get 3.5 by adding 6 and 8, 4.3 by forgetting the cosine of the latitude, and 5.5 by making both mistakes at once.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.11"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "sqrt(6**2+(16*cos(radians(60)))**2)/4",
+        "value": 2.5,
+        "tol": 0.02
+      }
+    },
+    {
+      "concept_id": "ATPL_022_110_C04",
+      "concept_title": "Les erreurs et le contrôle après le vol",
+      "level": 3,
+      "question": "Après 6 h en mode NAV, avion arrêté au parking, l’équipage relève : IRS 1, vitesse sol 4 kt, écart de position 12 NM ; IRS 2, 17 kt et 6 NM ; IRS 3, 2 kt et 24 NM. Le manuel demande de signaler une centrale au-delà de 10 kt ou de 3 NM/h. Lesquelles signaler ?",
+      "question_en": "After 6 h in NAV mode, with the aircraft stopped at the stand, the crew notes: IRS 1, ground speed 4 kt, position difference 12 NM; IRS 2, 17 kt and 6 NM; IRS 3, 2 kt and 24 NM. The manual requires a unit to be reported above 10 kt or 3 NM/h. Which ones should be reported?",
+      "options": [
+        "l’IRS 2 seulement",
+        "les IRS 1 et 3",
+        "les IRS 2 et 3",
+        "l’IRS 3 seulement"
+      ],
+      "options_en": [
+        "IRS 2 only",
+        "IRS 1 and IRS 3",
+        "IRS 2 and IRS 3",
+        "IRS 3 only"
+      ],
+      "correct_answer": "les IRS 2 et 3",
+      "explanation": "On divise chaque écart par 6 h : IRS 1, 2 NM/h ; IRS 2, 1 NM/h ; IRS 3, 4 NM/h. L’IRS 3 dépasse 3 NM/h, malgré une vitesse sol presque nulle. L’IRS 2 dépasse 10 kt, malgré une faible dérive. Dépasser une seule limite suffit. L’IRS 1 respecte les deux : ses 12 NM paraissent beaucoup, mais ils se sont formés en 6 h.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "Divide each difference by 6 h: IRS 1, 2 NM/h; IRS 2, 1 NM/h; IRS 3, 4 NM/h. IRS 3 exceeds 3 NM/h, despite a ground speed close to zero. IRS 2 exceeds 10 kt, despite a low drift. Exceeding one limit is enough. IRS 1 meets both: its 12 NM look large, but they built up over 6 h.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.11"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.11",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C04",
+      "concept_title": "Les erreurs et le contrôle après le vol",
+      "level": 3,
+      "question": "Le graphique en annexe donne l’erreur de position de deux centrales inertielles autonomes. Chacune n’a qu’un défaut. Lequel ?\n\n![Annexe : erreur de position de deux centrales inertielles pendant 6 heures](/illustrations/quiz-pro-022-110-f2.svg)",
+      "question_en": "The graph in the appendix gives the position error of two stand-alone inertial units. Each has only one fault. Which one?\n\n![Appendix: position error of two inertial units over 6 hours](/illustrations/en/quiz-pro-022-110-f2.svg)",
+      "options": [
+        "P : dérive d’un gyroscope ; Q : biais d’un accéléromètre",
+        "P : biais d’un accéléromètre ; Q : dérive d’un gyroscope",
+        "P : longitude de départ fausse ; Q : biais d’un accéléromètre",
+        "P : dérive d’un gyroscope ; Q : longitude de départ fausse"
+      ],
+      "options_en": [
+        "P: drift of a gyro; Q: bias of an accelerometer",
+        "P: bias of an accelerometer; Q: drift of a gyro",
+        "P: wrong starting longitude; Q: bias of an accelerometer",
+        "P: drift of a gyro; Q: wrong starting longitude"
+      ],
+      "correct_answer": "P : biais d’un accéléromètre ; Q : dérive d’un gyroscope",
+      "explanation": "La courbe P va et vient avec une période d’environ 84 minutes et revient à zéro : c’est l’oscillation de Schuler, que provoque un biais d’accéléromètre. La courbe Q ondule aussi, mais elle monte sans cesse, comme avec un gyroscope qui dérive. Une longitude de départ fausse donnerait une erreur présente dès le temps zéro, sans oscillation.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "Curve P comes and goes with a period of about 84 minutes and returns to zero: this is the Schuler oscillation, caused by an accelerometer bias. Curve Q also ripples, but it keeps climbing, as with a gyro that drifts. A wrong starting longitude would give an error present from time zero, with no oscillation.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.06"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C05",
+      "concept_title": "L’IRS dans l’avion moderne",
+      "level": 2,
+      "question": "En croisière, l’équipage place le sélecteur d’une IRS de NAV sur ATT, comme le demande sa procédure de panne. Que doit-il faire ensuite pour cette centrale ?",
+      "question_en": "In the cruise, the crew moves the selector of an IRS from NAV to ATT, as required by its failure procedure. What must it then do for this unit?",
+      "options": [
+        "entrer un cap et le recaler régulièrement",
+        "revenir sur NAV dès que l’assiette est stable",
+        "entrer la position et la recaler régulièrement",
+        "entrer la vitesse vraie pour garder le vent"
+      ],
+      "options_en": [
+        "enter a heading and reset it regularly",
+        "return to NAV as soon as the attitude is stable",
+        "enter the position and reset it regularly",
+        "enter the true airspeed to keep the wind"
+      ],
+      "correct_answer": "entrer un cap et le recaler régulièrement",
+      "explanation": "En ATT, la centrale ne donne plus que l’assiette et un cap. Elle ne connaît plus le nord : l’équipage entre le cap lu sur le compas de secours et le recale, car il dérive. La position et la vitesse sol ne sont plus calculées, donc le vent non plus. Revenir sur NAV ne rend pas la navigation : il faudrait un alignement, avion immobile.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "In ATT, the unit gives only attitude and a heading. It no longer knows where north is: the crew enters the heading read from the standby compass and resets it, because it drifts. Position and ground speed are no longer calculated, so neither is the wind. Returning to NAV does not restore navigation: that would need an alignment, with the aircraft stationary.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.08",
+        "022.05.02.01.09"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.08, 022.05.02.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C05",
+      "concept_title": "L’IRS dans l’avion moderne",
+      "level": 2,
+      "question": "Au-dessus de l’océan, hors de portée de tout VOR et de tout DME, un avion perd la réception GPS. Ses IRS fonctionnent. Que devient la position calculée par le FMC ?",
+      "question_en": "Over the ocean, out of range of any VOR or DME, an aircraft loses GPS reception. Its IRSs are working. What happens to the position calculated by the FMC?",
+      "options": [
+        "elle reste figée au dernier point GPS, jusqu’au prochain DME",
+        "elle suit les IRS seules, et sa précision reste celle du GPS",
+        "elle suit les IRS seules, et sa précision baisse avec le temps",
+        "elle disparaît, car il lui faut au moins un signal radio"
+      ],
+      "options_en": [
+        "it stays frozen at the last GPS point, until the next DME",
+        "it follows the IRSs alone, and its accuracy remains that of the GPS",
+        "it follows the IRSs alone, and its accuracy falls with time",
+        "it disappears, because it needs at least one radio signal"
+      ],
+      "correct_answer": "elle suit les IRS seules, et sa précision baisse avec le temps",
+      "explanation": "Le FMC combine les IRS avec les sources disponibles : GPS, DME, VOR, LOC. Sans aucune source extérieure, il continue avec les IRS, à partir de la dernière position corrigée. Leur erreur n’est plus corrigée, donc elle grandit. La position ne se fige pas et ne disparaît pas : les IRS n’ont besoin d’aucun signal. Elle redeviendra précise avec le GPS ou les DME.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "The FMC combines the IRSs with the sources available: GPS, DME, VOR, LOC. With no outside source, it continues with the IRSs, from the last corrected position. Their error is no longer corrected, so it grows. The position neither freezes nor disappears: the IRSs need no signal. It will become accurate again with the GPS or the DMEs.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.06"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C05",
+      "concept_title": "L’IRS dans l’avion moderne",
+      "level": 1,
+      "question": "Sur un avion de ligne moderne, que réunit une ADIRU, et où l’équipage lit-il la plupart des données inertielles de chaque unité ?",
+      "question_en": "On a modern airliner, what does an ADIRU combine, and where does the crew read most of the inertial data of each unit?",
+      "options": [
+        "une centrale inertielle et un récepteur GPS ; sur l’horizon de secours",
+        "une centrale inertielle et un calculateur aérodynamique ; sur la CDU ou la MCDU",
+        "une centrale inertielle et un calculateur aérodynamique ; sur l’horizon de secours",
+        "une centrale inertielle et un récepteur GPS ; sur la CDU ou la MCDU"
+      ],
+      "options_en": [
+        "an inertial reference unit and a GPS receiver; on the standby horizon",
+        "an inertial reference unit and an air-data computer; on the CDU or MCDU",
+        "an inertial reference unit and an air-data computer; on the standby horizon",
+        "an inertial reference unit and a GPS receiver; on the CDU or MCDU"
+      ],
+      "correct_answer": "une centrale inertielle et un calculateur aérodynamique ; sur la CDU ou la MCDU",
+      "explanation": "ADIRU veut dire « air-data inertial reference unit » : une centrale inertielle (IRU) et un calculateur aérodynamique (ADC) dans la même unité. Le récepteur GPS est un autre équipement, même si sa position peut servir à l’alignement. La position et la vitesse sol de chaque centrale se lisent sur l’écran-clavier du FMS. L’horizon de secours est indépendant et ne montre que l’assiette.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "ADIRU stands for air-data inertial reference unit: an inertial reference unit (IRU) and an air-data computer (ADC) in the same unit. The GPS receiver is another piece of equipment, even if its position can be used for alignment. The position and ground speed of each unit are read on the display and keypad of the FMS. The standby horizon is independent and shows only attitude.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.02.01.07",
+        "022.05.02.01.10"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.02.01.07, 022.05.02.01.10",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_022_110_C01",
+      "concept_title": "Deux intégrations et des corrections",
+      "level": 2,
+      "question": "Sur un avion de ligne moderne, l’écran principal (PFD) du commandant perd son assiette, et la position calculée par la même source disparaît. Vitesse, altitude et position GPS restent valides. Quelle source est en cause ?",
+      "question_en": "On a modern airliner, the captain’s primary flight display (PFD) loses its attitude, and the position calculated by the same source disappears. Airspeed, altitude and GPS position remain valid. Which source is at fault?",
+      "options": [
+        "l’horizon de secours",
+        "le récepteur GPS",
+        "la centrale inertielle",
+        "la centrale aérodynamique"
+      ],
+      "options_en": [
+        "the standby horizon",
+        "the GPS receiver",
+        "the inertial unit",
+        "the air-data computer"
+      ],
+      "correct_answer": "la centrale inertielle",
+      "explanation": "Sur un avion de transport commercial, les centrales inertielles sont la source principale d’assiette et l’une des sources principales de navigation : une seule panne peut donc toucher les deux. Vitesse et altitude viennent de la centrale aérodynamique, qui fonctionne encore. Le GPS donne une position, pas l’assiette du PFD. L’horizon de secours est un instrument séparé, qui ne calcule aucune position.\n\n![Deux avions inclinés, l’un avec une plateforme horizontale, l’autre avec des capteurs fixés à la structure](/illustrations/pro-022-110.svg)",
+      "explanation_en": "On a commercial air transport aeroplane, the inertial units are the main source of attitude and one of the main sources of navigation: a single failure can therefore affect both. Airspeed and altitude come from the air-data computer, which is still working. The GPS gives a position, not the attitude on the PFD. The standby horizon is a separate instrument, which calculates no position.\n\n![Two banked aircraft, one with a level platform, the other with sensors fixed to the structure](/illustrations/en/pro-022-110.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:022",
+        "exam-topic:05"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "022.05.01.01.01"
+      ],
+      "licences": [
+        "ATPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 022.05.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-022-110-f1.svg",
+      "alt": "Annexe : voie nord d’une centrale inertielle, avec deux points repérés",
+      "alt_en": "Appendix: north channel of an inertial system, with two marked points",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "A",
+            "type": "sensor",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Accéléromètre nord",
+            "name_en": "North accelerometer"
+          },
+          {
+            "id": "K",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Corrections",
+            "name_en": "Corrections"
+          },
+          {
+            "id": "I1",
+            "type": "box",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Intégrateur 1",
+            "name_en": "Integrator 1"
+          },
+          {
+            "id": "P",
+            "type": "junction",
+            "at": [
+              4,
+              0
+            ],
+            "name": "P"
+          },
+          {
+            "id": "I2",
+            "type": "box",
+            "at": [
+              4,
+              1.5
+            ],
+            "name": "Intégrateur 2",
+            "name_en": "Integrator 2"
+          },
+          {
+            "id": "Q",
+            "type": "junction",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Q"
+          },
+          {
+            "id": "L",
+            "type": "user",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "Latitude",
+            "name_en": "Latitude"
+          },
+          {
+            "id": "D",
+            "type": "box",
+            "at": [
+              0,
+              1.5
+            ],
+            "name": "Position de départ",
+            "name_en": "Starting position"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "A",
+              "K",
+              "I1",
+              "P",
+              "I2",
+              "Q",
+              "L"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "D",
+              "L"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-022-110-f2.svg",
+      "alt": "Annexe : erreur de position de deux centrales inertielles pendant 6 heures",
+      "alt_en": "Appendix: position error of two inertial units over 6 hours",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps en mode NAV (h)",
+          "label_en": "Time in NAV mode (h)",
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "label": "Erreur de position (NM)",
+          "label_en": "Position error (NM)",
+          "min": 0,
+          "max": 8,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Courbe P",
+            "label_en": "Curve P",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                0.025
+              ],
+              [
+                0.1,
+                0.098
+              ],
+              [
+                0.15,
+                0.216
+              ],
+              [
+                0.2,
+                0.373
+              ],
+              [
+                0.25,
+                0.561
+              ],
+              [
+                0.3,
+                0.771
+              ],
+              [
+                0.35,
+                0.993
+              ],
+              [
+                0.4,
+                1.214
+              ],
+              [
+                0.45,
+                1.425
+              ],
+              [
+                0.5,
+                1.615
+              ],
+              [
+                0.55,
+                1.774
+              ],
+              [
+                0.6,
+                1.895
+              ],
+              [
+                0.65,
+                1.972
+              ],
+              [
+                0.7,
+                2.0
+              ],
+              [
+                0.75,
+                1.978
+              ],
+              [
+                0.8,
+                1.908
+              ],
+              [
+                0.85,
+                1.793
+              ],
+              [
+                0.9,
+                1.638
+              ],
+              [
+                0.95,
+                1.452
+              ],
+              [
+                1.0,
+                1.243
+              ],
+              [
+                1.05,
+                1.022
+              ],
+              [
+                1.1,
+                0.8
+              ],
+              [
+                1.15,
+                0.588
+              ],
+              [
+                1.2,
+                0.397
+              ],
+              [
+                1.25,
+                0.235
+              ],
+              [
+                1.3,
+                0.111
+              ],
+              [
+                1.35,
+                0.032
+              ],
+              [
+                1.4,
+                0.0
+              ],
+              [
+                1.45,
+                0.019
+              ],
+              [
+                1.5,
+                0.086
+              ],
+              [
+                1.55,
+                0.198
+              ],
+              [
+                1.6,
+                0.35
+              ],
+              [
+                1.65,
+                0.535
+              ],
+              [
+                1.7,
+                0.742
+              ],
+              [
+                1.75,
+                0.963
+              ],
+              [
+                1.8,
+                1.185
+              ],
+              [
+                1.85,
+                1.398
+              ],
+              [
+                1.9,
+                1.591
+              ],
+              [
+                1.95,
+                1.755
+              ],
+              [
+                2.0,
+                1.882
+              ],
+              [
+                2.05,
+                1.964
+              ],
+              [
+                2.1,
+                1.999
+              ],
+              [
+                2.15,
+                1.984
+              ],
+              [
+                2.2,
+                1.92
+              ],
+              [
+                2.25,
+                1.811
+              ],
+              [
+                2.3,
+                1.661
+              ],
+              [
+                2.35,
+                1.478
+              ],
+              [
+                2.4,
+                1.272
+              ],
+              [
+                2.45,
+                1.052
+              ],
+              [
+                2.5,
+                0.83
+              ],
+              [
+                2.55,
+                0.616
+              ],
+              [
+                2.6,
+                0.421
+              ],
+              [
+                2.65,
+                0.255
+              ],
+              [
+                2.7,
+                0.125
+              ],
+              [
+                2.75,
+                0.04
+              ],
+              [
+                2.8,
+                0.002
+              ],
+              [
+                2.85,
+                0.013
+              ],
+              [
+                2.9,
+                0.074
+              ],
+              [
+                2.95,
+                0.181
+              ],
+              [
+                3.0,
+                0.328
+              ],
+              [
+                3.05,
+                0.509
+              ],
+              [
+                3.1,
+                0.714
+              ],
+              [
+                3.15,
+                0.933
+              ],
+              [
+                3.2,
+                1.156
+              ],
+              [
+                3.25,
+                1.371
+              ],
+              [
+                3.3,
+                1.567
+              ],
+              [
+                3.35,
+                1.735
+              ],
+              [
+                3.4,
+                1.867
+              ],
+              [
+                3.45,
+                1.956
+              ],
+              [
+                3.5,
+                1.997
+              ],
+              [
+                3.55,
+                1.989
+              ],
+              [
+                3.6,
+                1.932
+              ],
+              [
+                3.65,
+                1.828
+              ],
+              [
+                3.7,
+                1.683
+              ],
+              [
+                3.75,
+                1.504
+              ],
+              [
+                3.8,
+                1.301
+              ],
+              [
+                3.85,
+                1.082
+              ],
+              [
+                3.9,
+                0.859
+              ],
+              [
+                3.95,
+                0.643
+              ],
+              [
+                4.0,
+                0.445
+              ],
+              [
+                4.05,
+                0.275
+              ],
+              [
+                4.1,
+                0.14
+              ],
+              [
+                4.15,
+                0.048
+              ],
+              [
+                4.2,
+                0.004
+              ],
+              [
+                4.25,
+                0.009
+              ],
+              [
+                4.3,
+                0.063
+              ],
+              [
+                4.35,
+                0.164
+              ],
+              [
+                4.4,
+                0.306
+              ],
+              [
+                4.45,
+                0.483
+              ],
+              [
+                4.5,
+                0.685
+              ],
+              [
+                4.55,
+                0.903
+              ],
+              [
+                4.6,
+                1.126
+              ],
+              [
+                4.65,
+                1.343
+              ],
+              [
+                4.7,
+                1.542
+              ],
+              [
+                4.75,
+                1.715
+              ],
+              [
+                4.8,
+                1.852
+              ],
+              [
+                4.85,
+                1.947
+              ],
+              [
+                4.9,
+                1.995
+              ],
+              [
+                4.95,
+                1.993
+              ],
+              [
+                5.0,
+                1.942
+              ],
+              [
+                5.05,
+                1.844
+              ],
+              [
+                5.1,
+                1.704
+              ],
+              [
+                5.15,
+                1.53
+              ],
+              [
+                5.2,
+                1.329
+              ],
+              [
+                5.25,
+                1.111
+              ],
+              [
+                5.3,
+                0.889
+              ],
+              [
+                5.35,
+                0.671
+              ],
+              [
+                5.4,
+                0.47
+              ],
+              [
+                5.45,
+                0.296
+              ],
+              [
+                5.5,
+                0.156
+              ],
+              [
+                5.55,
+                0.058
+              ],
+              [
+                5.6,
+                0.007
+              ],
+              [
+                5.65,
+                0.005
+              ],
+              [
+                5.7,
+                0.053
+              ],
+              [
+                5.75,
+                0.148
+              ],
+              [
+                5.8,
+                0.285
+              ],
+              [
+                5.85,
+                0.458
+              ],
+              [
+                5.9,
+                0.657
+              ],
+              [
+                5.95,
+                0.874
+              ],
+              [
+                6.0,
+                1.097
+              ]
+            ]
+          },
+          {
+            "label": "Courbe Q",
+            "label_en": "Curve Q",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                0.0
+              ],
+              [
+                0.1,
+                0.004
+              ],
+              [
+                0.15,
+                0.013
+              ],
+              [
+                0.2,
+                0.031
+              ],
+              [
+                0.25,
+                0.059
+              ],
+              [
+                0.3,
+                0.098
+              ],
+              [
+                0.35,
+                0.151
+              ],
+              [
+                0.4,
+                0.218
+              ],
+              [
+                0.45,
+                0.297
+              ],
+              [
+                0.5,
+                0.388
+              ],
+              [
+                0.55,
+                0.49
+              ],
+              [
+                0.6,
+                0.6
+              ],
+              [
+                0.65,
+                0.717
+              ],
+              [
+                0.7,
+                0.836
+              ],
+              [
+                0.75,
+                0.956
+              ],
+              [
+                0.8,
+                1.072
+              ],
+              [
+                0.85,
+                1.184
+              ],
+              [
+                0.9,
+                1.287
+              ],
+              [
+                0.95,
+                1.38
+              ],
+              [
+                1.0,
+                1.461
+              ],
+              [
+                1.05,
+                1.529
+              ],
+              [
+                1.1,
+                1.583
+              ],
+              [
+                1.15,
+                1.625
+              ],
+              [
+                1.2,
+                1.654
+              ],
+              [
+                1.25,
+                1.673
+              ],
+              [
+                1.3,
+                1.683
+              ],
+              [
+                1.35,
+                1.687
+              ],
+              [
+                1.4,
+                1.688
+              ],
+              [
+                1.45,
+                1.688
+              ],
+              [
+                1.5,
+                1.691
+              ],
+              [
+                1.55,
+                1.7
+              ],
+              [
+                1.6,
+                1.716
+              ],
+              [
+                1.65,
+                1.742
+              ],
+              [
+                1.7,
+                1.78
+              ],
+              [
+                1.75,
+                1.832
+              ],
+              [
+                1.8,
+                1.896
+              ],
+              [
+                1.85,
+                1.974
+              ],
+              [
+                1.9,
+                2.063
+              ],
+              [
+                1.95,
+                2.164
+              ],
+              [
+                2.0,
+                2.273
+              ],
+              [
+                2.05,
+                2.389
+              ],
+              [
+                2.1,
+                2.508
+              ],
+              [
+                2.15,
+                2.628
+              ],
+              [
+                2.2,
+                2.745
+              ],
+              [
+                2.25,
+                2.857
+              ],
+              [
+                2.3,
+                2.962
+              ],
+              [
+                2.35,
+                3.056
+              ],
+              [
+                2.4,
+                3.139
+              ],
+              [
+                2.45,
+                3.208
+              ],
+              [
+                2.5,
+                3.265
+              ],
+              [
+                2.55,
+                3.308
+              ],
+              [
+                2.6,
+                3.339
+              ],
+              [
+                2.65,
+                3.359
+              ],
+              [
+                2.7,
+                3.37
+              ],
+              [
+                2.75,
+                3.375
+              ],
+              [
+                2.8,
+                3.376
+              ],
+              [
+                2.85,
+                3.376
+              ],
+              [
+                2.9,
+                3.379
+              ],
+              [
+                2.95,
+                3.386
+              ],
+              [
+                3.0,
+                3.401
+              ],
+              [
+                3.05,
+                3.426
+              ],
+              [
+                3.1,
+                3.463
+              ],
+              [
+                3.15,
+                3.512
+              ],
+              [
+                3.2,
+                3.575
+              ],
+              [
+                3.25,
+                3.65
+              ],
+              [
+                3.3,
+                3.739
+              ],
+              [
+                3.35,
+                3.838
+              ],
+              [
+                3.4,
+                3.946
+              ],
+              [
+                3.45,
+                4.061
+              ],
+              [
+                3.5,
+                4.18
+              ],
+              [
+                3.55,
+                4.3
+              ],
+              [
+                3.6,
+                4.418
+              ],
+              [
+                3.65,
+                4.531
+              ],
+              [
+                3.7,
+                4.636
+              ],
+              [
+                3.75,
+                4.732
+              ],
+              [
+                3.8,
+                4.816
+              ],
+              [
+                3.85,
+                4.888
+              ],
+              [
+                3.9,
+                4.946
+              ],
+              [
+                3.95,
+                4.991
+              ],
+              [
+                4.0,
+                5.024
+              ],
+              [
+                4.05,
+                5.045
+              ],
+              [
+                4.1,
+                5.057
+              ],
+              [
+                4.15,
+                5.063
+              ],
+              [
+                4.2,
+                5.064
+              ],
+              [
+                4.25,
+                5.064
+              ],
+              [
+                4.3,
+                5.066
+              ],
+              [
+                4.35,
+                5.073
+              ],
+              [
+                4.4,
+                5.087
+              ],
+              [
+                4.45,
+                5.11
+              ],
+              [
+                4.5,
+                5.145
+              ],
+              [
+                4.55,
+                5.193
+              ],
+              [
+                4.6,
+                5.253
+              ],
+              [
+                4.65,
+                5.328
+              ],
+              [
+                4.7,
+                5.414
+              ],
+              [
+                4.75,
+                5.512
+              ],
+              [
+                4.8,
+                5.619
+              ],
+              [
+                4.85,
+                5.734
+              ],
+              [
+                4.9,
+                5.852
+              ],
+              [
+                4.95,
+                5.972
+              ],
+              [
+                5.0,
+                6.09
+              ],
+              [
+                5.05,
+                6.204
+              ],
+              [
+                5.1,
+                6.311
+              ],
+              [
+                5.15,
+                6.408
+              ],
+              [
+                5.2,
+                6.494
+              ],
+              [
+                5.25,
+                6.567
+              ],
+              [
+                5.3,
+                6.627
+              ],
+              [
+                5.35,
+                6.674
+              ],
+              [
+                5.4,
+                6.708
+              ],
+              [
+                5.45,
+                6.731
+              ],
+              [
+                5.5,
+                6.744
+              ],
+              [
+                5.55,
+                6.75
+              ],
+              [
+                5.6,
+                6.752
+              ],
+              [
+                5.65,
+                6.752
+              ],
+              [
+                5.7,
+                6.754
+              ],
+              [
+                5.75,
+                6.759
+              ],
+              [
+                5.8,
+                6.772
+              ],
+              [
+                5.85,
+                6.794
+              ],
+              [
+                5.9,
+                6.828
+              ],
+              [
+                5.95,
+                6.873
+              ],
+              [
+                6.0,
+                6.933
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-110-f3.svg",
+      "alt": "Voie nord d’une centrale inertielle : accélération, vitesse, distance, latitude",
+      "alt_en": "North channel of an inertial system: acceleration, speed, distance, latitude",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "A",
+            "type": "sensor",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Accéléromètre nord",
+            "name_en": "North accelerometer"
+          },
+          {
+            "id": "K",
+            "type": "box",
+            "at": [
+              1.5,
+              0
+            ],
+            "name": "Corrections",
+            "name_en": "Corrections"
+          },
+          {
+            "id": "I1",
+            "type": "box",
+            "at": [
+              3,
+              0
+            ],
+            "name": "Intégrateur 1",
+            "name_en": "Integrator 1"
+          },
+          {
+            "id": "V",
+            "type": "junction",
+            "at": [
+              4,
+              0
+            ],
+            "name": "Vitesse sol",
+            "name_en": "Ground speed"
+          },
+          {
+            "id": "I2",
+            "type": "box",
+            "at": [
+              4,
+              1.5
+            ],
+            "name": "Intégrateur 2",
+            "name_en": "Integrator 2"
+          },
+          {
+            "id": "S",
+            "type": "junction",
+            "at": [
+              3,
+              1.5
+            ],
+            "name": "Distance",
+            "name_en": "Distance"
+          },
+          {
+            "id": "L",
+            "type": "user",
+            "at": [
+              1.5,
+              1.5
+            ],
+            "name": "Latitude",
+            "name_en": "Latitude"
+          },
+          {
+            "id": "D",
+            "type": "box",
+            "at": [
+              0,
+              1.5
+            ],
+            "name": "Position de départ",
+            "name_en": "Starting position"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "A",
+              "K",
+              "I1",
+              "V",
+              "I2",
+              "S",
+              "L"
+            ],
+            "arrow": true
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "D",
+              "L"
+            ],
+            "arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/pro-022-110-f4.svg",
+      "alt": "Erreur de position : biais d’un accéléromètre et dérive d’un gyroscope",
+      "alt_en": "Position error: accelerometer bias and gyro drift",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps en mode NAV (h)",
+          "label_en": "Time in NAV mode (h)",
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "label": "Erreur de position (NM)",
+          "label_en": "Position error (NM)",
+          "min": 0,
+          "max": 8,
+          "step": 1
+        },
+        "curves": [
+          {
+            "label": "Biais d’accéléromètre",
+            "label_en": "Accelerometer bias",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                0.018
+              ],
+              [
+                0.1,
+                0.069
+              ],
+              [
+                0.15,
+                0.153
+              ],
+              [
+                0.2,
+                0.264
+              ],
+              [
+                0.25,
+                0.396
+              ],
+              [
+                0.3,
+                0.544
+              ],
+              [
+                0.35,
+                0.7
+              ],
+              [
+                0.4,
+                0.856
+              ],
+              [
+                0.45,
+                1.004
+              ],
+              [
+                0.5,
+                1.136
+              ],
+              [
+                0.55,
+                1.247
+              ],
+              [
+                0.6,
+                1.331
+              ],
+              [
+                0.65,
+                1.382
+              ],
+              [
+                0.7,
+                1.4
+              ],
+              [
+                0.75,
+                1.382
+              ],
+              [
+                0.8,
+                1.331
+              ],
+              [
+                0.85,
+                1.247
+              ],
+              [
+                0.9,
+                1.136
+              ],
+              [
+                0.95,
+                1.004
+              ],
+              [
+                1.0,
+                0.856
+              ],
+              [
+                1.05,
+                0.7
+              ],
+              [
+                1.1,
+                0.544
+              ],
+              [
+                1.15,
+                0.396
+              ],
+              [
+                1.2,
+                0.264
+              ],
+              [
+                1.25,
+                0.153
+              ],
+              [
+                1.3,
+                0.069
+              ],
+              [
+                1.35,
+                0.018
+              ],
+              [
+                1.4,
+                0.0
+              ],
+              [
+                1.45,
+                0.018
+              ],
+              [
+                1.5,
+                0.069
+              ],
+              [
+                1.55,
+                0.153
+              ],
+              [
+                1.6,
+                0.264
+              ],
+              [
+                1.65,
+                0.396
+              ],
+              [
+                1.7,
+                0.544
+              ],
+              [
+                1.75,
+                0.7
+              ],
+              [
+                1.8,
+                0.856
+              ],
+              [
+                1.85,
+                1.004
+              ],
+              [
+                1.9,
+                1.136
+              ],
+              [
+                1.95,
+                1.247
+              ],
+              [
+                2.0,
+                1.331
+              ],
+              [
+                2.05,
+                1.382
+              ],
+              [
+                2.1,
+                1.4
+              ],
+              [
+                2.15,
+                1.382
+              ],
+              [
+                2.2,
+                1.331
+              ],
+              [
+                2.25,
+                1.247
+              ],
+              [
+                2.3,
+                1.136
+              ],
+              [
+                2.35,
+                1.004
+              ],
+              [
+                2.4,
+                0.856
+              ],
+              [
+                2.45,
+                0.7
+              ],
+              [
+                2.5,
+                0.544
+              ],
+              [
+                2.55,
+                0.396
+              ],
+              [
+                2.6,
+                0.264
+              ],
+              [
+                2.65,
+                0.153
+              ],
+              [
+                2.7,
+                0.069
+              ],
+              [
+                2.75,
+                0.018
+              ],
+              [
+                2.8,
+                0.0
+              ],
+              [
+                2.85,
+                0.018
+              ],
+              [
+                2.9,
+                0.069
+              ],
+              [
+                2.95,
+                0.153
+              ],
+              [
+                3.0,
+                0.264
+              ],
+              [
+                3.05,
+                0.396
+              ],
+              [
+                3.1,
+                0.544
+              ],
+              [
+                3.15,
+                0.7
+              ],
+              [
+                3.2,
+                0.856
+              ],
+              [
+                3.25,
+                1.004
+              ],
+              [
+                3.3,
+                1.136
+              ],
+              [
+                3.35,
+                1.247
+              ],
+              [
+                3.4,
+                1.331
+              ],
+              [
+                3.45,
+                1.382
+              ],
+              [
+                3.5,
+                1.4
+              ],
+              [
+                3.55,
+                1.382
+              ],
+              [
+                3.6,
+                1.331
+              ],
+              [
+                3.65,
+                1.247
+              ],
+              [
+                3.7,
+                1.136
+              ],
+              [
+                3.75,
+                1.004
+              ],
+              [
+                3.8,
+                0.856
+              ],
+              [
+                3.85,
+                0.7
+              ],
+              [
+                3.9,
+                0.544
+              ],
+              [
+                3.95,
+                0.396
+              ],
+              [
+                4.0,
+                0.264
+              ],
+              [
+                4.05,
+                0.153
+              ],
+              [
+                4.1,
+                0.069
+              ],
+              [
+                4.15,
+                0.018
+              ],
+              [
+                4.2,
+                0.0
+              ],
+              [
+                4.25,
+                0.018
+              ],
+              [
+                4.3,
+                0.069
+              ],
+              [
+                4.35,
+                0.153
+              ],
+              [
+                4.4,
+                0.264
+              ],
+              [
+                4.45,
+                0.396
+              ],
+              [
+                4.5,
+                0.544
+              ],
+              [
+                4.55,
+                0.7
+              ],
+              [
+                4.6,
+                0.856
+              ],
+              [
+                4.65,
+                1.004
+              ],
+              [
+                4.7,
+                1.136
+              ],
+              [
+                4.75,
+                1.247
+              ],
+              [
+                4.8,
+                1.331
+              ],
+              [
+                4.85,
+                1.382
+              ],
+              [
+                4.9,
+                1.4
+              ],
+              [
+                4.95,
+                1.382
+              ],
+              [
+                5.0,
+                1.331
+              ],
+              [
+                5.05,
+                1.247
+              ],
+              [
+                5.1,
+                1.136
+              ],
+              [
+                5.15,
+                1.004
+              ],
+              [
+                5.2,
+                0.856
+              ],
+              [
+                5.25,
+                0.7
+              ],
+              [
+                5.3,
+                0.544
+              ],
+              [
+                5.35,
+                0.396
+              ],
+              [
+                5.4,
+                0.264
+              ],
+              [
+                5.45,
+                0.153
+              ],
+              [
+                5.5,
+                0.069
+              ],
+              [
+                5.55,
+                0.018
+              ],
+              [
+                5.6,
+                0.0
+              ],
+              [
+                5.65,
+                0.018
+              ],
+              [
+                5.7,
+                0.069
+              ],
+              [
+                5.75,
+                0.153
+              ],
+              [
+                5.8,
+                0.264
+              ],
+              [
+                5.85,
+                0.396
+              ],
+              [
+                5.9,
+                0.544
+              ],
+              [
+                5.95,
+                0.7
+              ],
+              [
+                6.0,
+                0.856
+              ]
+            ]
+          },
+          {
+            "label": "Dérive de gyroscope",
+            "label_en": "Gyro drift",
+            "pts": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.05,
+                0.0
+              ],
+              [
+                0.1,
+                0.003
+              ],
+              [
+                0.15,
+                0.01
+              ],
+              [
+                0.2,
+                0.023
+              ],
+              [
+                0.25,
+                0.044
+              ],
+              [
+                0.3,
+                0.074
+              ],
+              [
+                0.35,
+                0.114
+              ],
+              [
+                0.4,
+                0.164
+              ],
+              [
+                0.45,
+                0.224
+              ],
+              [
+                0.5,
+                0.293
+              ],
+              [
+                0.55,
+                0.37
+              ],
+              [
+                0.6,
+                0.453
+              ],
+              [
+                0.65,
+                0.54
+              ],
+              [
+                0.7,
+                0.63
+              ],
+              [
+                0.75,
+                0.72
+              ],
+              [
+                0.8,
+                0.807
+              ],
+              [
+                0.85,
+                0.89
+              ],
+              [
+                0.9,
+                0.967
+              ],
+              [
+                0.95,
+                1.036
+              ],
+              [
+                1.0,
+                1.096
+              ],
+              [
+                1.05,
+                1.146
+              ],
+              [
+                1.1,
+                1.186
+              ],
+              [
+                1.15,
+                1.216
+              ],
+              [
+                1.2,
+                1.237
+              ],
+              [
+                1.25,
+                1.25
+              ],
+              [
+                1.3,
+                1.257
+              ],
+              [
+                1.35,
+                1.26
+              ],
+              [
+                1.4,
+                1.26
+              ],
+              [
+                1.45,
+                1.26
+              ],
+              [
+                1.5,
+                1.263
+              ],
+              [
+                1.55,
+                1.27
+              ],
+              [
+                1.6,
+                1.283
+              ],
+              [
+                1.65,
+                1.304
+              ],
+              [
+                1.7,
+                1.334
+              ],
+              [
+                1.75,
+                1.374
+              ],
+              [
+                1.8,
+                1.424
+              ],
+              [
+                1.85,
+                1.484
+              ],
+              [
+                1.9,
+                1.553
+              ],
+              [
+                1.95,
+                1.63
+              ],
+              [
+                2.0,
+                1.713
+              ],
+              [
+                2.05,
+                1.8
+              ],
+              [
+                2.1,
+                1.89
+              ],
+              [
+                2.15,
+                1.98
+              ],
+              [
+                2.2,
+                2.067
+              ],
+              [
+                2.25,
+                2.15
+              ],
+              [
+                2.3,
+                2.227
+              ],
+              [
+                2.35,
+                2.296
+              ],
+              [
+                2.4,
+                2.356
+              ],
+              [
+                2.45,
+                2.406
+              ],
+              [
+                2.5,
+                2.446
+              ],
+              [
+                2.55,
+                2.476
+              ],
+              [
+                2.6,
+                2.497
+              ],
+              [
+                2.65,
+                2.51
+              ],
+              [
+                2.7,
+                2.517
+              ],
+              [
+                2.75,
+                2.52
+              ],
+              [
+                2.8,
+                2.52
+              ],
+              [
+                2.85,
+                2.52
+              ],
+              [
+                2.9,
+                2.523
+              ],
+              [
+                2.95,
+                2.53
+              ],
+              [
+                3.0,
+                2.543
+              ],
+              [
+                3.05,
+                2.564
+              ],
+              [
+                3.1,
+                2.594
+              ],
+              [
+                3.15,
+                2.634
+              ],
+              [
+                3.2,
+                2.684
+              ],
+              [
+                3.25,
+                2.744
+              ],
+              [
+                3.3,
+                2.813
+              ],
+              [
+                3.35,
+                2.89
+              ],
+              [
+                3.4,
+                2.973
+              ],
+              [
+                3.45,
+                3.06
+              ],
+              [
+                3.5,
+                3.15
+              ],
+              [
+                3.55,
+                3.24
+              ],
+              [
+                3.6,
+                3.327
+              ],
+              [
+                3.65,
+                3.41
+              ],
+              [
+                3.7,
+                3.487
+              ],
+              [
+                3.75,
+                3.556
+              ],
+              [
+                3.8,
+                3.616
+              ],
+              [
+                3.85,
+                3.666
+              ],
+              [
+                3.9,
+                3.706
+              ],
+              [
+                3.95,
+                3.736
+              ],
+              [
+                4.0,
+                3.757
+              ],
+              [
+                4.05,
+                3.77
+              ],
+              [
+                4.1,
+                3.777
+              ],
+              [
+                4.15,
+                3.78
+              ],
+              [
+                4.2,
+                3.78
+              ],
+              [
+                4.25,
+                3.78
+              ],
+              [
+                4.3,
+                3.783
+              ],
+              [
+                4.35,
+                3.79
+              ],
+              [
+                4.4,
+                3.803
+              ],
+              [
+                4.45,
+                3.824
+              ],
+              [
+                4.5,
+                3.854
+              ],
+              [
+                4.55,
+                3.894
+              ],
+              [
+                4.6,
+                3.944
+              ],
+              [
+                4.65,
+                4.004
+              ],
+              [
+                4.7,
+                4.073
+              ],
+              [
+                4.75,
+                4.15
+              ],
+              [
+                4.8,
+                4.233
+              ],
+              [
+                4.85,
+                4.32
+              ],
+              [
+                4.9,
+                4.41
+              ],
+              [
+                4.95,
+                4.5
+              ],
+              [
+                5.0,
+                4.587
+              ],
+              [
+                5.05,
+                4.67
+              ],
+              [
+                5.1,
+                4.747
+              ],
+              [
+                5.15,
+                4.816
+              ],
+              [
+                5.2,
+                4.876
+              ],
+              [
+                5.25,
+                4.926
+              ],
+              [
+                5.3,
+                4.966
+              ],
+              [
+                5.35,
+                4.996
+              ],
+              [
+                5.4,
+                5.017
+              ],
+              [
+                5.45,
+                5.03
+              ],
+              [
+                5.5,
+                5.037
+              ],
+              [
+                5.55,
+                5.04
+              ],
+              [
+                5.6,
+                5.04
+              ],
+              [
+                5.65,
+                5.04
+              ],
+              [
+                5.7,
+                5.043
+              ],
+              [
+                5.75,
+                5.05
+              ],
+              [
+                5.8,
+                5.063
+              ],
+              [
+                5.85,
+                5.084
+              ],
+              [
+                5.9,
+                5.114
+              ],
+              [
+                5.95,
+                5.154
+              ],
+              [
+                6.0,
+                5.204
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

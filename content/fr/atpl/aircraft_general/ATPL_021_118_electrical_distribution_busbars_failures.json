@@ -1,0 +1,1826 @@
+{
+  "metadata": {
+    "module_id": "ATPL_021_118",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "aircraft_general",
+    "chapter_title": "Distribution électrique : barres, pannes et protections",
+    "chapter_title_en": "Electrical distribution: busbars, failures and protections",
+    "learning_objective": "Lire un schéma électrique, dire quelles barres et quelles charges sont perdues après une panne, et expliquer l’action des protections.",
+    "learning_objective_en": "Read an electrical schematic, say which busbars and loads are lost after a failure, and explain the action of the protections.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "021",
+    "teaching_order": 18,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 021",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "AESA — CS-25 : certification des gros avions",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      },
+      {
+        "title": "EASA — CS-23 Amendement 4 : certification des avions légers",
+        "url": "https://www.easa.europa.eu/en/document-library/certification-specifications/cs-23-amendment-4"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-021-118.svg",
+      "alt": "Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert",
+      "alt_en": "Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open",
+      "title": "Panne de source ou panne de barre ?",
+      "title_en": "Supply failure or bus failure?",
+      "subtitle": "Coupler dans un cas, isoler dans l’autre",
+      "subtitle_en": "Tie in one case, isolate in the other"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_021_118_C01",
+      "title": "Barres, retour par la structure et consommateurs",
+      "title_en": "Busbars, return through the structure and consumers",
+      "content": "![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)\n\nEn panne électrique, un manuel ne parle pas de fils : il parle de barres. Savoir quelle barre est perdue, c’est savoir quels équipements manquent.\n\n### La barre\nUne **barre** (busbar, bus) est un conducteur commun, une sorte de grosse multiprise. Une ou plusieurs **sources** l’alimentent, et de nombreux circuits en repartent, chacun derrière son disjoncteur. Elle **répartit** le courant ; elle ne le produit pas et ne le transforme pas.\n\nPiège : dans un système numérique, un « bus » transporte des **données**.\n\n### La hiérarchie des barres\n\n| Barre | Ce qu’elle nourrit | Alimentation |\n|---|---|---|\n| **Principale** (AC bus, DC bus) | le service normal : fours, pompes électriques, confort | alternateurs, ou transformateurs-redresseurs (TRU) pour le continu |\n| **Essentielle** (essential AC, DC) | ce qu’exige la poursuite sûre du vol | plusieurs sources possibles, avec transfert |\n| **Secours** (emergency AC, DC) | le minimum pour voler et se poser | éolienne de secours (RAT), ou batterie avec onduleur |\n| **Batterie** (battery bus) | circuits de démarrage et de secours | batterie, par un contacteur ; réseau en vol normal |\n| **Directe** (hot bus, hot battery bus) | extinction incendie, déverrouillages, mémoires, horloge | batterie, **sans interrupteur** |\n| **Servitude au sol** (ground servicing, maintenance bus) | éclairage de soute, nettoyage, prises | groupe de parc ou APU, sans mettre tout l’avion sous tension |\n\nLes noms changent d’un constructeur à l’autre : le schéma du manuel fait foi.\n\n### Le retour par la structure\nSur un avion métallique, un seul fil va vers l’équipement. Le courant revient à la source **par la structure**, reliée à la borne négative : c’est la **masse commune** (common earth). Les liaisons de **métallisation** (bonding) entre l’équipement et la structure portent donc ce courant. La CS 25.1353 demande qu’elles offrent un retour suffisant, en marche normale comme en défaut : leur résistance doit donc rester très faible. Une tresse desserrée ou corrodée donne :\n- un équipement faible ou intermittent, car une partie de la tension se perd au contact ;\n- un **échauffement** à cet endroit, sans que le disjoncteur s’ouvre : le courant n’est pas trop fort ;\n- des parasites radio.\n\nAutre conséquence : un fil positif dénudé qui touche la structure est aussitôt en court-circuit. Une structure composite conduit mal : il faut y ajouter un réseau de retour.\n\n### Qui consomme quoi ?\n- **Alternatif** : les fortes puissances et les moteurs. Pompes hydrauliques électriques, pompes de gavage, ventilateurs, fours des offices, réchauffage des glaces.\n- **Continu** : les faibles puissances et la commande. Relais et solénoïdes, radios VHF, calculateurs, éclairage de secours, allumage de l’APU, recharge de la batterie.\n\n**À retenir**\n\n- Une barre répartit ; elle ne produit rien.\n- Masse commune : la métallisation porte le courant de retour.\n- Gros moteurs et chauffage : alternatif. Commande et radio : continu.",
+      "content_en": "![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)\n\nIn an electrical failure, a manual does not speak of wires: it speaks of busbars. Knowing which busbar is lost means knowing which equipment is missing.\n\n### The busbar\nA **busbar** (bus) is a common conductor, a kind of large multi-socket. One or more **sources** feed it, and many circuits leave it, each behind its circuit breaker. It **distributes** the current; it neither produces nor converts it.\n\nTrap: in a digital system, a “bus” carries **data**.\n\n### The hierarchy of busbars\n\n| Busbar | What it feeds | Supply |\n|---|---|---|\n| **Main** (AC bus, DC bus) | normal service: ovens, electric pumps, comfort | generators, or transformer rectifier units (TRU) for DC |\n| **Essential** (AC, DC) | what the safe continuation of the flight requires | several possible sources, with transfer |\n| **Emergency** (AC, DC) | the minimum to fly and land | ram air turbine (RAT), or battery with inverter |\n| **Battery bus** | starting and emergency circuits | battery, through a contactor; network in normal flight |\n| **Hot bus** (hot battery bus) | fire extinguishing, unlocking, memories, clock | battery, **with no switch** |\n| **Ground servicing** (maintenance bus) | hold lighting, cleaning, sockets | external power or APU, without powering the whole aeroplane |\n\nNames change from one manufacturer to another: the schematic in the manual is the reference.\n\n### Return through the structure\nOn a metal aeroplane, a single wire goes to the equipment. The current returns to the source **through the structure**, connected to the negative terminal: this is the **common earth**. So the **bonding** connections between the equipment and the structure carry this current. CS 25.1353 requires them to give an adequate return path, both in normal operation and in fault conditions: so their resistance must stay very low. A loose or corroded bonding strap gives:\n- weak or intermittent equipment, because part of the voltage is lost at the contact;\n- **heating** at that point, without the circuit breaker opening: the current is not too high;\n- radio interference.\n\nAnother consequence: a bare positive wire that touches the structure is immediately in short circuit. A composite structure conducts poorly: a return network must be added to it.\n\n### Who uses what?\n- **AC**: high powers and motors. Electric hydraulic pumps, fuel boost pumps, fans, galley ovens, window heating.\n- **DC**: low powers and control. Relays and solenoids, VHF radios, computers, emergency lighting, APU ignition, battery charging.\n\n**Remember**\n\n- A busbar distributes; it produces nothing.\n- Common earth: bonding carries the return current.\n- Large motors and heating: AC. Control and radio: DC.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.01.01",
+        "021.09.04.01.02",
+        "021.09.04.01.03",
+        "021.09.04.02.04",
+        "021.09.04.03.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.01, 021.09.04.01.02, 021.09.04.01.03, 021.09.04.02.04, 021.09.04.03.03"
+    },
+    {
+      "concept_id": "ATPL_021_118_C02",
+      "title": "Sources, priorités, partage et délestage",
+      "title_en": "Sources, priorities, sharing and shedding",
+      "content": "Les écrans clignotent au repoussage, les fours s’éteignent après une panne : ce sont des décisions automatiques, prises dans un ordre fixé d’avance.\n\n### Le groupe de parc\nLe **groupe de parc** (external power, ground power unit) alimente l’avion au sol, moteurs et APU arrêtés. Il ménage la batterie et évite de faire tourner l’APU.\n\nAvant de fermer son contacteur, l’avion vérifie la qualité du courant. Selon la CS 25.1351, rien ne doit pouvoir passer en cas de polarité inversée, d’**ordre des phases** inversé, de fil coupé, de **fréquence** ou de **tension** incorrecte.\n\n### L’ordre de priorité\nSur la plupart des avions, les sources ne se couplent pas : une logique choisit, barre par barre, la **première disponible** dans une liste. Ordre fréquent en vol :\n1. l’alternateur du moteur de ce côté ;\n2. l’alternateur de l’APU ;\n3. l’alternateur de l’autre moteur ;\n4. la source de secours, RAT ou batterie.\n\nAu sol, le groupe de parc s’insère dans cette liste, à une place qui varie selon l’avion et selon ce que l’équipage a sélectionné.\n\n### Le partage de charge\nLe **partage de charge** (load sharing) répartit **également** la charge totale entre des sources **couplées sur les mêmes barres**. Sans lui, l’une serait surchargée et l’autre presque à vide.\n- En **continu**, la génératrice dont la tension est la plus haute prend le plus de charge : des régulateurs liés corrigent les excitations.\n- En **alternatif**, il faut accorder deux grandeurs : la part **active**, qui fournit le travail, par une petite correction du **couple** d’entraînement (CSD) ; la part **réactive**, qui fait l’aller-retour sans travail, par l’**excitation**.\n\n### Le délestage\nLe **délestage** (load shedding) **coupe** des charges non indispensables, quand les sources restantes ne suffisent plus. Il peut être automatique ou manuel, et suit un ordre écrit. Partent en premier :\n- les **offices** (fours, cafetières), très gourmands ;\n- le **divertissement** des passagers et les prises de courant ;\n- puis une partie de l’éclairage de cabine, des ventilateurs ou des pompes doublées.\n\nExemple : un alternateur limité à 100 kVA (unité de puissance en alternatif) doit porter 130 kVA. On coupe les offices, 25 kVA : reste 105, encore trop. On coupe le divertissement, 8 kVA : reste 97. On s’arrête là.\n\n**À retenir**\n\n- Une barre prend la première source disponible de sa liste.\n- Partage : répartir. Délestage : couper.",
+      "content_en": "Screens flicker at pushback, ovens go off after a failure: these are automatic decisions, taken in an order fixed in advance.\n\n### External power\n**External power** (ground power unit) supplies the aeroplane on the ground, engines and APU stopped. It spares the battery and avoids running the APU.\n\nBefore closing its contactor, the aeroplane checks the quality of the current. According to CS 25.1351, nothing must be able to pass with a reversed polarity, a reversed **phase sequence**, an open line, or an incorrect **frequency** or **voltage**.\n\n### The priority order\nOn most aeroplanes the sources are not paralleled: a logic selects, busbar by busbar, the **first one available** in a list. A frequent order in flight:\n1. the generator of the engine on that side;\n2. the APU generator;\n3. the generator of the other engine;\n4. the emergency source, RAT or battery.\n\nOn the ground, external power fits into this list, at a place that varies with the aeroplane and with what the crew has selected.\n\n### Load sharing\n**Load sharing** spreads the total load **equally** between sources **paralleled on the same busbars**. Without it, one would be overloaded and the other almost off load.\n- In **DC**, the generator with the highest voltage takes the most load: linked regulators correct the field currents.\n- In **AC**, two quantities must be matched: the **active** part, which does the work, by a small correction of the drive **torque** (CSD); the **reactive** part, which goes back and forth without doing work, by the **field current**.\n\n### Load shedding\n**Load shedding** **cuts off** non-essential loads when the remaining sources are no longer enough. It can be automatic or manual, and follows a written order. The first to go are:\n- the **galleys** (ovens, coffee makers), which use a lot of power;\n- passenger **entertainment** and power sockets;\n- then part of the cabin lighting, of the fans or of duplicated pumps.\n\nExample: a generator limited to 100 kVA (the unit of power in AC) has to carry 130 kVA. The galleys are cut, 25 kVA: 105 remains, still too much. The entertainment is cut, 8 kVA: 97 remains. It stops there.\n\n**Remember**\n\n- A busbar takes the first available source in its list.\n- Sharing: spread. Shedding: cut.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.01.04",
+        "021.09.04.01.05",
+        "021.09.04.01.06",
+        "021.09.04.01.07",
+        "021.09.04.01.08"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.04, 021.09.04.01.05, 021.09.04.01.06, 021.09.04.01.07, 021.09.04.01.08"
+    },
+    {
+      "concept_id": "ATPL_021_118_C03",
+      "title": "Lire un schéma : réseaux continus et pannes",
+      "title_en": "Reading a schematic: DC networks and failures",
+      "content": "Un schéma du manuel d’exploitation de l’équipage (FCOM) se lit de la barre vers la source, contacteur par contacteur.\n\n### La méthode\n1. Repérer les **sources** qui fonctionnent.\n2. Suivre chaque liaison : un contacteur **fermé** laisse passer, un contacteur **ouvert** coupe.\n3. Une barre est alimentée si **un** chemin complet la relie à une source.\n\n### Panne de source ou panne de barre ?\n\n| | Panne de **source** (génératrice, TRU) | Panne de **barre** |\n|---|---|---|\n| **Cause** | la machine ne produit plus | court-circuit sur la barre ou coupure |\n| **Reconfiguration** | une autre source reprend la barre par le **couplage** | **interdite** : le couplage reste ouvert pour isoler le défaut |\n| **On perd** | de la réserve, parfois des charges délestées | **toutes** les charges reliées à cette seule barre |\n| **Conduite** | surveiller la charge, prévoir la panne suivante | appliquer la liste des équipements perdus |\n\nRelier une barre en court-circuit à une barre saine ferait tomber les deux.\n\n### Le monomoteur\nUn alternateur de 28 V (ou 14 V) et une batterie nourrissent **une barre**. L’interrupteur général relie la batterie ; un interrupteur ALT commande l’excitation de l’alternateur. La figure montre un réseau de ce type.\n\nAlternateur perdu : tout reste alimenté par la **batterie**, pour un temps limité. On coupe les charges inutiles et on se pose. Le moteur à pistons continue de tourner, car ses **magnétos** ne dépendent pas du réseau ; un moteur à gestion électronique, lui, peut en dépendre.\n\n### Le bimoteur léger\nChaque génératrice nourrit sa barre, et un **contacteur de couplage** (bus tie) peut les réunir.\n- Une **génératrice** en panne : l’autre porte tout, dans la limite de sa puissance ; on déleste au besoin.\n- **Deux** génératrices en panne : batterie seule. La CS-23 (amendement 4, 23.1353) demandait 30 minutes pour les charges essentielles.\n- Une **barre** en défaut : ses charges sont perdues.\n\n### L’avion de transport\nLe continu vient de l’alternatif, par des **TRU**. Schéma courant : TRU 1 → barre DC 1, TRU 2 → barre DC 2, une barre DC **essentielle** que plusieurs chemins peuvent nourrir, et la batterie en réserve.\n- Un **TRU** perdu : le couplage continu se ferme, et le TRU restant porte les deux barres.\n- **Tous** les TRU perdus : la batterie ne garde que l’essentiel, pour un temps compté.\n- Une **barre alternative** perdue prive aussi le TRU qu’elle nourrit : une panne descend le schéma, jamais l’inverse.\n\n**À retenir**\n\n- Barre alimentée = un chemin complet jusqu’à une source.\n- Source perdue : on couple. Barre en défaut : on isole.\n\n![Schéma du réseau électrique continu d’un avion monomoteur](/illustrations/pro-021-118-f0.svg)",
+      "content_en": "A schematic in a flight crew operating manual (FCOM) is read from the busbar to the source, contactor by contactor.\n\n### The method\n1. Find the **sources** that work.\n2. Follow each link: a **closed** contactor lets current through, an **open** contactor cuts it.\n3. A busbar is supplied if **one** complete path links it to a source.\n\n### Supply failure or bus failure?\n\n| | **Supply** failure (generator, TRU) | **Bus** failure |\n|---|---|---|\n| **Cause** | the machine no longer produces | short circuit on the busbar, or a break |\n| **Reconfiguration** | another source takes over the busbar through the **bus tie** | **not allowed**: the tie stays open to isolate the fault |\n| **What is lost** | reserve, sometimes shed loads | **all** the loads connected to that busbar alone |\n| **Action** | monitor the load, plan for the next failure | apply the list of lost equipment |\n\nConnecting a short-circuited busbar to a healthy one would bring both down.\n\n### The single-engine aeroplane\nA 28 V (or 14 V) alternator and a battery feed **one busbar**. The master switch connects the battery; an ALT switch controls the alternator field. The figure shows a network of this type.\n\nAlternator lost: everything is still supplied by the **battery**, for a limited time. Unnecessary loads are switched off and the aeroplane is landed. The piston engine keeps running, because its **magnetos** do not depend on the network; an electronically managed engine may depend on it.\n\n### The light twin\nEach generator feeds its own busbar, and a **bus-tie contactor** can join them.\n- One **generator** failed: the other carries everything, within its power limit; loads are shed if necessary.\n- **Two** generators failed: battery only. CS-23 (amendment 4, 23.1353) required 30 minutes for the essential loads.\n- A **busbar** fault: its loads are lost.\n\n### The transport aeroplane\nDC comes from AC, through **TRUs**. A common layout: TRU 1 → DC bus 1, TRU 2 → DC bus 2, an **essential** DC bus that several paths can feed, and the battery in reserve.\n- One **TRU** lost: the DC tie closes, and the remaining TRU carries both busbars.\n- **All** TRUs lost: the battery keeps only the essentials, for a limited time.\n- An **AC busbar** lost also deprives the TRU it feeds: a failure goes down the schematic, never up.\n\n**Remember**\n\n- Busbar supplied = one complete path to a source.\n- Source lost: tie. Busbar at fault: isolate.\n\n![Schematic of the DC electrical network of a single-engine aeroplane](/illustrations/en/pro-021-118-f0.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.01.09",
+        "021.09.04.01.10",
+        "021.09.04.02.01",
+        "021.09.04.02.02",
+        "021.09.04.02.03"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.09, 021.09.04.01.10, 021.09.04.02.01, 021.09.04.02.02, 021.09.04.02.03"
+    },
+    {
+      "concept_id": "ATPL_021_118_C04",
+      "title": "Le réseau alternatif : séparé ou couplé",
+      "title_en": "The AC network: split or parallel",
+      "content": "Deux alternateurs de 400 Hz ne se branchent pas ensemble comme deux piles. Il y a deux écoles : ne jamais les réunir, ou les accorder avec soin.\n\n### Réseau séparé\nDans un **réseau séparé** (split system), chaque alternateur nourrit **sa** barre et le couplage est ouvert. Les fréquences peuvent différer un peu, sans conséquence. C’est la solution courante des biréacteurs : simple, et un défaut d’un côté n’atteint pas l’autre.\n\nEn cas de panne d’un alternateur, sa barre est **transférée** à une autre source. Les deux sources n’étant pas accordées, on **ouvre la première avant de fermer la seconde** : d’où une brève coupure.\n\n### Réseau couplé\nDans un **réseau couplé** (parallel system), courant sur les quadriréacteurs classiques, tous les alternateurs alimentent ensemble les barres réunies. La perte de l’un ne provoque aucune coupure et les pointes se partagent. En échange, il est plus complexe.\n\n### Les conditions du couplage\nAvant de fermer le contacteur, il faut, dans des tolérances étroites :\n- la même **tension** ;\n- la même **fréquence** ;\n- la même **phase** : les deux sinusoïdes passent par zéro au même instant ;\n- le même **ordre des phases**.\n\nSinon, un courant énorme circule d’un alternateur à l’autre et leurs arbres subissent un choc. La charge portée avant le couplage n’est pas une condition : le partage se règle après.\n\n### Perte de tout l’alternatif normal\nMoteurs, APU : plus aucune source normale. Les barres AC 1 et AC 2 sont mortes, et avec elles leurs TRU. Il reste, selon l’avion :\n- une **RAT**, sortie en général automatiquement : elle nourrit la barre AC essentielle, et par un TRU la barre DC essentielle. Elle n’est pas limitée par une réserve, mais par la **vitesse** : trop lente, elle décroche du réseau ;\n- la **batterie**, pendant la sortie de la RAT, puis à basse vitesse et au sol. Un onduleur en tire un peu d’alternatif.\n\nLa CS 25.1351 demande que l’on puisse encore voler et se poser. Ses moyens acceptables de conformité (AMC) indiquent, pour une source limitée dans le temps, au moins 60 minutes, sauf justification d’une durée plus courte.\n\n### Le voltampère\nEn alternatif, le courant peut être décalé par rapport à la tension, à cause des moteurs et des transformateurs. Une part du courant, dite réactive, fait alors l’aller-retour sans fournir de travail. On distingue :\n- la **puissance apparente** : tension × courant, en **voltampères** (VA, kVA). C’est la puissance totale appelée ;\n- la **puissance active** : celle qui travaille, en **watts** (W, kW). Active = apparente × **facteur de puissance**, un nombre de 0 à 1.\n\nUn alternateur se dimensionne en **kVA** : ses bobinages chauffent selon tout le courant, utile ou non.\n\nExemple : une phase à 115 V débite 200 A avec un facteur de puissance de 0,9. Apparente : 23 kVA. Active : 23 × 0,9 = 20,7 kW.\n\n**À retenir**\n\n- Séparé : fréquences libres, brève coupure au transfert.\n- Couplé : même tension, fréquence, phase et ordre des phases.\n- RAT : limitée par la vitesse. Batterie : limitée par le temps.",
+      "content_en": "Two 400 Hz generators are not connected together like two torch batteries. There are two schools: never join them, or match them with care.\n\n### Split system\nIn a **split system**, each generator feeds **its own** busbar and the tie is open. The frequencies may differ slightly, with no consequence. This is the usual solution on twin-jets: simple, and a fault on one side does not reach the other.\n\nIf a generator fails, its busbar is **transferred** to another source. As the two sources are not matched, **the first is opened before the second is closed**: hence a brief interruption.\n\n### Parallel system\nIn a **parallel system**, common on classic four-engine jets, all the generators together feed the joined busbars. The loss of one causes no interruption and peaks are shared. In exchange, it is more complex.\n\n### The conditions for paralleling\nBefore the contactor is closed, within narrow tolerances, there must be:\n- the same **voltage**;\n- the same **frequency**;\n- the same **phase**: the two sine waves pass through zero at the same instant;\n- the same **phase sequence**.\n\nOtherwise a very large current flows from one generator to the other and their shafts suffer a shock. The load carried before paralleling is not a condition: sharing is adjusted afterwards.\n\n### Loss of all normal AC\nEngines, APU: no normal source is left. AC buses 1 and 2 are dead, and their TRUs with them. What remains, depending on the aeroplane, is:\n- a **RAT**, usually deployed automatically: it feeds the essential AC bus and, through a TRU, the essential DC bus. It is not limited by a reserve but by **speed**: if too slow, it drops off the network;\n- the **battery**, while the RAT is deploying, then at low speed and on the ground. An inverter draws a little AC from it.\n\nCS 25.1351 requires that the aeroplane can still be flown and landed. Its acceptable means of compliance (AMC) give, for a time-limited source, at least 60 minutes, unless a shorter time is justified.\n\n### The volt-ampere\nIn AC the current can be out of step with the voltage, because of motors and transformers. Part of the current, called reactive, then goes back and forth without doing any work. A distinction is made between:\n- **apparent power**: voltage × current, in **volt-amperes** (VA, kVA). This is the total power drawn;\n- **active power**: the part that does work, in **watts** (W, kW). Active = apparent × **power factor**, a number from 0 to 1.\n\nA generator is rated in **kVA**: its windings heat up with all the current, useful or not.\n\nExample: one phase at 115 V delivers 200 A with a power factor of 0.9. Apparent: 23 kVA. Active: 23 × 0.9 = 20.7 kW.\n\n**Remember**\n\n- Split: frequencies free, brief interruption at transfer.\n- Parallel: same voltage, frequency, phase and phase sequence.\n- RAT: limited by speed. Battery: limited by time.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.03.01",
+        "021.09.04.03.02",
+        "021.09.04.03.04",
+        "021.09.04.03.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.03.01, 021.09.04.03.02, 021.09.04.03.04, 021.09.04.03.05"
+    },
+    {
+      "concept_id": "ATPL_021_118_C05",
+      "title": "GCU, contacteurs et protections",
+      "title_en": "GCU, contactors and protections",
+      "content": "Au poste, quelques interrupteurs ; derrière, des contacteurs automatiques. Il faut savoir lequel fait quoi.\n\n### Les organes\n\n| Organe | Rôle |\n|---|---|\n| **GCU** (generator control unit) | règle la tension, surveille la sortie de l’alternateur, protège le réseau |\n| **Contacteur d’excitation** (exciter contactor) | établit ou coupe le courant d’excitation : sans lui, plus de tension utile |\n| **Contacteur d’alternateur** (generator contactor ; GCB, generator circuit breaker, ou GLC, generator line contactor) | relie l’alternateur à **sa barre** |\n| **Contacteur de couplage** (bus-tie contactor ; BTB, bus-tie breaker) | relie **les barres** entre elles |\n\nSelon l’avion, le même organe s’appelle contacteur, disjoncteur (breaker) ou relais.\n\n### Les commandes au poste\n- **Interrupteur d’alternateur** (GEN) : commande manuelle du contacteur d’excitation. OFF, puis ON, sert aussi à **réarmer** après un déclenchement, en général une seule fois. Sur certains avions, il ouvre seulement le contacteur d’alternateur : la machine garde sa tension, sans nourrir sa barre.\n- **Débrayage IDG/CSD**, sous cache : sépare la machine du moteur, sans retour possible en vol.\n- **Couplage** (BUS TIE) : deux positions, **AUTO** et **OFF**. Sur AUTO, la logique ferme le couplage quand une source manque et le garde ouvert si une barre est en défaut. Sur OFF, il reste ouvert : les barres sont isolées. Il n’y a pas de position « fermé ».\n\n### En marche normale\nMoteur lancé, le GCU vérifie tension et fréquence, puis ferme le contacteur d’alternateur. Les écrans montrent tension, fréquence et **charge**, en pourcentage. Un gestionnaire de charge répartit, surveille et déleste, au sol et en vol.\n\n### Les protections\n\n| Défaut | Cause probable | Action du GCU |\n|---|---|---|\n| **Tension** trop haute ou trop basse | régulation, excitation | coupe l’excitation, ouvre le contacteur d’alternateur |\n| **Fréquence** trop haute ou trop basse | vitesse : CSD, ou moteur qui ralentit | ouvre le contacteur d’alternateur |\n| **Défaut différentiel** (differential fault) | courant qui s’échappe entre l’alternateur et la barre | coupe l’excitation, ouvre le contacteur, sans attendre |\n\nLa protection **différentielle** compare le courant qui **sort** de l’alternateur et celui qui **arrive** à la barre. S’ils sont égaux, tout va bien, même si le courant est fort. S’ils diffèrent, une partie fuit vers la structure : le câble est en défaut, un feu est possible, et un réarmement alimenterait de nouveau ce défaut.\n\nRaisonnement utile : **tension** fausse et fréquence juste, chercher l’excitation ; **fréquence** fausse, chercher l’entraînement.\n\nAprès le déclenchement, le couplage se ferme et une autre source reprend la barre, sauf si c’est la barre elle-même qui est en défaut.\n\n**À retenir**\n\n- Couplage : AUTO ou OFF, jamais « fermé ».\n- Différentiel : ce qui sort doit arriver.",
+      "content_en": "On the flight deck, a few switches; behind them, automatic contactors. You need to know which does what.\n\n### The units\n\n| Unit | Role |\n|---|---|\n| **GCU** (generator control unit) | controls the voltage, monitors the generator output, protects the network |\n| **Exciter contactor** | makes or breaks the field current: without it, no useful voltage |\n| **Generator contactor** (GCB, generator circuit breaker, or GLC, generator line contactor) | connects the generator to **its busbar** |\n| **Bus-tie contactor** (BTB, bus-tie breaker) | connects **the busbars** together |\n\nDepending on the aeroplane, the same unit is called a contactor, a breaker or a relay.\n\n### The controls on the flight deck\n- **Generator switch** (GEN): manual control of the exciter contactor. OFF, then ON, is also used to **reset** after a trip, usually once only. On some aeroplanes it opens only the generator contactor: the machine keeps its voltage, without feeding its busbar.\n- **IDG/CSD disconnect**, guarded: separates the machine from the engine, with no way back in flight.\n- **BUS TIE** switch: two positions, **AUTO** and **OFF**. In AUTO, the logic closes the tie when a source is missing and keeps it open if a busbar is at fault. In OFF, it stays open: the busbars are isolated. There is no “closed” position.\n\n### In normal operation\nOnce the engine is running, the GCU checks voltage and frequency, then closes the generator contactor. The displays show voltage, frequency and **load**, in per cent. A load management system distributes, monitors and sheds, on the ground and in flight.\n\n### The protections\n\n| Fault | Probable cause | GCU action |\n|---|---|---|\n| **Voltage** too high or too low | regulation, field | cuts the field, opens the generator contactor |\n| **Frequency** too high or too low | speed: CSD, or an engine slowing down | opens the generator contactor |\n| **Differential fault** | current escaping between the generator and the busbar | cuts the field, opens the contactor, without delay |\n\n**Differential** protection compares the current that **leaves** the generator with the current that **arrives** at the busbar. If they are equal all is well, even if the current is high. If they differ, part of it is leaking to the structure: the cable is faulty, a fire is possible, and a reset would feed that fault again.\n\nA useful line of reasoning: wrong **voltage** and correct frequency, look at the field; wrong **frequency**, look at the drive.\n\nAfter the trip, the tie closes and another source takes over the busbar, unless it is the busbar itself that is at fault.\n\n**Remember**\n\n- Bus tie: AUTO or OFF, never “closed”.\n- Differential: what leaves must arrive.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.04.01",
+        "021.09.04.04.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.01, 021.09.04.04.02"
+    },
+    {
+      "concept_id": "ATPL_021_118_C06",
+      "title": "Surveiller la batterie",
+      "title_en": "Monitoring the battery",
+      "content": "La batterie est la dernière source, et aussi un feu possible.\n\n### Ce qu’il faut savoir d’elle\n- **Avant le départ** : son état de charge. Une batterie faible ne tiendra pas le temps annoncé en secours. On lit sa tension, si possible sous une charge connue.\n- **Après un démarrage sur batterie** : son courant de charge doit **retomber** avant le décollage. Tant qu’il est fort, la réserve n’est pas reconstituée.\n- **En vol** : charge ou décharge, et température.\n\n### Pourquoi la température ?\nLes batteries **nickel-cadmium** et **lithium** peuvent s’emballer : la chaleur accroît la réaction, qui dégage plus de chaleur.\n\nPour une batterie nickel-cadmium, la CS 25.1353 laisse trois solutions :\n- une charge réglée automatiquement pour éviter la surchauffe ;\n- une sonde de température, une **alarme** et un moyen de **séparer la batterie de sa source de charge** ;\n- une détection de panne de batterie, avec alarme et le même moyen de séparation.\n\nLe geste logique en découle : sur alarme de surchauffe, on **coupe la charge**, en isolant la batterie selon la procédure. Continuer à la charger entretiendrait l’échauffement. Une batterie au **lithium** a en plus une électronique qui surveille chaque cellule et peut l’isoler seule.\n\n### Lire l’ampèremètre de batterie\nCet ampèremètre a son **zéro au centre**. Il montre le courant de la batterie, pas la charge de l’alternateur.\n\n| Lecture | Sens |\n|---|---|\n| fort **+** juste après le démarrage, qui retombe peu à peu | normal : la batterie se recharge |\n| léger **+**, presque zéro, en croisière | normal : batterie pleine, alternateur en service |\n| **−** en croisière | la batterie se **décharge** : l’alternateur ne fournit plus assez, ou plus du tout |\n| fort **+** qui ne retombe pas, ou qui apparaît en vol | surcharge : régulateur ou batterie en défaut, danger de surchauffe |\n\nLe **chargemètre** (loadmeter), dont le zéro est à **gauche**, montre au contraire ce que débite l’alternateur. S’il tombe à zéro en vol, c’est l’alternateur qui est perdu.\n\n**À retenir**\n\n- Surchauffe : isoler la batterie de sa charge.\n- Ampèremètre de batterie : + charge, − décharge.",
+      "content_en": "The battery is the last source, and also a possible fire.\n\n### What you need to know about it\n- **Before departure**: its state of charge. A weak battery will not last the time stated for an emergency. Its voltage is read, if possible under a known load.\n- **After a battery start**: its charging current must **fall back** before take-off. As long as it is high, the reserve has not been restored.\n- **In flight**: charging or discharging, and temperature.\n\n### Why the temperature?\n**Nickel-cadmium** and **lithium** batteries can run away: heat speeds up the reaction, which gives off more heat.\n\nFor a nickel-cadmium battery, CS 25.1353 leaves three solutions:\n- a charge controlled automatically to prevent overheating;\n- a temperature sensor, a **warning** and a means of **disconnecting the battery from its charging source**;\n- battery failure sensing, with a warning and the same means of disconnection.\n\nThe logical action follows: on an overheat warning, the **charge is cut** by isolating the battery according to the procedure. Continuing to charge it would keep it heating. A **lithium** battery also has electronics that monitor each cell and can isolate it by themselves.\n\n### Reading the battery ammeter\nThis ammeter has its **zero in the centre**. It shows the battery current, not the load on the alternator.\n\n| Reading | Meaning |\n|---|---|\n| high **+** just after starting, falling back gradually | normal: the battery is recharging |\n| slight **+**, almost zero, in the cruise | normal: battery full, alternator working |\n| **−** in the cruise | the battery is **discharging**: the alternator no longer supplies enough, or nothing at all |\n| high **+** that does not fall back, or that appears in flight | overcharge: faulty regulator or battery, danger of overheating |\n\nThe **loadmeter**, whose zero is on the **left**, shows instead what the alternator delivers. If it falls to zero in flight, it is the alternator that is lost.\n\n**Remember**\n\n- Overheat: isolate the battery from its charge.\n- Battery ammeter: + charging, − discharging.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "021.09.04.04.03",
+        "021.09.04.04.04",
+        "021.09.04.04.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.03, 021.09.04.04.04, 021.09.04.04.05"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_021_118_C01",
+      "concept_title": "Barres, retour par la structure et consommateurs",
+      "level": 1,
+      "question": "Dans un circuit électrique d’avion, quel est le rôle d’une barre (busbar) ?",
+      "question_en": "In an aeroplane electrical system, what is the role of a busbar?",
+      "options": [
+        "Répartir le courant d’une ou plusieurs sources entre plusieurs circuits",
+        "Ramener le courant des équipements vers la borne négative de la source",
+        "Transmettre les données d’un calculateur aux autres équipements",
+        "Limiter le courant de chaque circuit à ce que son câble supporte"
+      ],
+      "options_en": [
+        "To distribute the current of one or more sources between several circuits",
+        "To return the current from the equipment to the negative terminal of the source",
+        "To transmit the data of one computer to the other equipment",
+        "To limit the current of each circuit to what its cable can carry"
+      ],
+      "correct_answer": "Répartir le courant d’une ou plusieurs sources entre plusieurs circuits",
+      "explanation": "La barre est un conducteur commun : des sources l’alimentent, et chaque circuit y prend son courant. Le retour vers la borne négative se fait par la structure ou par un fil de retour. La limitation du courant est la tâche des disjoncteurs, placés entre la barre et chaque circuit. Transmettre des données est le rôle d’un bus numérique, qui porte le même nom sans avoir le même usage.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The busbar is a common conductor: sources feed it, and each circuit takes its current from it. The return to the negative terminal is through the structure or a return wire. Limiting the current is the task of the circuit breakers, placed between the busbar and each circuit. Transmitting data is the role of a digital bus, which has the same name but not the same use.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C01",
+      "concept_title": "Barres, retour par la structure et consommateurs",
+      "level": 1,
+      "question": "Un avion est au parking, sans groupe de parc, moteurs et APU arrêtés. La batterie est en place mais tous les interrupteurs sont sur arrêt. Quelle barre est encore sous tension ?",
+      "question_en": "An aeroplane is on the ramp, without external power, engines and APU stopped. The battery is fitted but all switches are off. Which busbar is still live?",
+      "options": [
+        "La barre de servitude (ground servicing bus)",
+        "La barre directe (hot bus)",
+        "La barre de secours (emergency bus)",
+        "La barre essentielle (essential bus)"
+      ],
+      "options_en": [
+        "The ground servicing bus",
+        "The hot bus",
+        "The emergency bus",
+        "The essential bus"
+      ],
+      "correct_answer": "La barre directe (hot bus)",
+      "explanation": "La barre directe est reliée à la batterie sans interrupteur : elle reste sous tension tant que la batterie est montée, pour l’extinction incendie ou les mémoires par exemple. Les barres essentielle et de secours peuvent recevoir la batterie, mais à travers un contacteur, ici ouvert. La barre de servitude attend un groupe de parc ou l’APU : son nom évoque le sol, pas une alimentation permanente.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The hot bus is connected to the battery with no switch: it stays live as long as the battery is fitted, for fire extinguishing or memories, for example. The essential and emergency buses can receive the battery, but through a contactor, which is open here. The ground servicing bus needs external power or the APU: its name suggests the ground, not a permanent supply.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C01",
+      "concept_title": "Barres, retour par la structure et consommateurs",
+      "level": 1,
+      "question": "Un avion de transport a un réseau de 115 V alternatif et un réseau de 28 V continu. Quelle répartition des consommateurs est typique ?",
+      "question_en": "A transport aeroplane has a 115 V AC network and a 28 V DC network. Which allocation of consumers is typical?",
+      "options": [
+        "Relais et radios VHF en alternatif ; fours et pompes hydrauliques en continu",
+        "Fours et pompes hydrauliques en alternatif ; relais et radios VHF en continu",
+        "Fours et radios VHF en alternatif ; relais et pompes hydrauliques en continu",
+        "Relais et pompes hydrauliques en alternatif ; fours et radios VHF en continu"
+      ],
+      "options_en": [
+        "Relays and VHF radios on AC; ovens and hydraulic pumps on DC",
+        "Ovens and hydraulic pumps on AC; relays and VHF radios on DC",
+        "Ovens and VHF radios on AC; relays and hydraulic pumps on DC",
+        "Relays and hydraulic pumps on AC; ovens and VHF radios on DC"
+      ],
+      "correct_answer": "Fours et pompes hydrauliques en alternatif ; relais et radios VHF en continu",
+      "explanation": "Les fortes puissances vont sur l’alternatif : à 115 V, le courant est plus faible et les câbles plus légers, et un moteur triphasé est simple et robuste. C’est le cas des fours et des pompes hydrauliques électriques. Les circuits de commande et les radios demandent peu et doivent souvent rester alimentés par la batterie : ils sont en 28 V continu. Un four en 28 V demanderait environ quatre fois plus de courant.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "High powers go on AC: at 115 V the current is lower and the cables lighter, and a three-phase motor is simple and rugged. This is the case for ovens and electric hydraulic pumps. Control circuits and radios need little and must often remain supplied by the battery: they are on 28 V DC. An oven on 28 V would need about four times as much current.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.02.04",
+        "021.09.04.03.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.02.04, 021.09.04.03.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C01",
+      "concept_title": "Barres, retour par la structure et consommateurs",
+      "level": 2,
+      "question": "Sur un avion métallique, la structure sert de retour au courant. La tresse qui relie une pompe électrique à la structure est très corrodée. Que faut-il craindre ?",
+      "question_en": "On a metal aeroplane, the structure is used as the return path for the current. The strap that connects an electric pump to the structure is badly corroded. What is to be feared?",
+      "options": [
+        "Une pompe plus faible et un contact qui chauffe, disjoncteur fermé",
+        "Une pompe intacte, car le retour se fait alors par le fil d’arrivée",
+        "Une pompe plus rapide et un disjoncteur qui s’ouvre par surintensité",
+        "Une pompe intacte, mais une structure portée à 28 V partout"
+      ],
+      "options_en": [
+        "A weaker pump and a contact that heats up, circuit breaker closed",
+        "An unaffected pump, because the return is then through the supply wire",
+        "A faster pump and a circuit breaker that opens through overcurrent",
+        "An unaffected pump, but a structure at 28 V everywhere"
+      ],
+      "correct_answer": "Une pompe plus faible et un contact qui chauffe, disjoncteur fermé",
+      "explanation": "La tresse est en série avec la pompe : sa résistance plus forte prend une partie de la tension et réduit le courant. La pompe faiblit et la chaleur se dégage au mauvais contact. Comme le courant baisse, le disjoncteur ne voit rien d’anormal. Le fil d’arrivée ne peut pas servir en même temps de retour. La structure reste reliée au négatif de la source : elle ne monte pas à 28 V.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The strap is in series with the pump: its higher resistance takes part of the voltage and reduces the current. The pump weakens and heat is released at the poor contact. As the current falls, the circuit breaker sees nothing abnormal. The supply wire cannot act as a return at the same time. The structure remains connected to the negative side of the source: it does not rise to 28 V.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ],
+      "regulatory_reference": "CS 25.1353(e)"
+    },
+    {
+      "concept_id": "ATPL_021_118_C02",
+      "concept_title": "Sources, priorités, partage et délestage",
+      "level": 1,
+      "question": "Un groupe de parc est branché sur un avion de transport. Quelles caractéristiques de son courant l’avion doit-il contrôler avant de l’accepter sur son réseau ?",
+      "question_en": "External power is plugged into a transport aeroplane. Which characteristics of its current must the aeroplane check before accepting it on its network?",
+      "options": [
+        "Sa tension, sa fréquence et l’ordre de ses phases",
+        "Sa tension, sa puissance et sa durée disponible",
+        "Son accord de phase avec l’alternateur de l’APU",
+        "Son accord de tension avec la batterie de bord"
+      ],
+      "options_en": [
+        "Its voltage, its frequency and its phase sequence",
+        "Its voltage, its power and its available duration",
+        "Its phase match with the APU generator",
+        "Its voltage match with the aeroplane battery"
+      ],
+      "correct_answer": "Sa tension, sa fréquence et l’ordre de ses phases",
+      "explanation": "Une tension ou une fréquence fausse abîme les équipements, et un ordre des phases inversé ferait tourner les moteurs à l’envers : la CS-25 demande que rien de tel ne puisse passer. La puissance disponible se surveille en service, mais ce n’est pas un critère de qualité du courant. L’accord avec l’APU n’a de sens que si l’on couple les deux, ce que ces avions évitent. La batterie est en continu : on ne la compare pas à un groupe alternatif.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "A wrong voltage or frequency damages equipment, and a reversed phase sequence would make motors turn backwards: CS-25 requires that nothing of the kind can get through. The available power is monitored in service, but it is not a criterion of the quality of the current. A match with the APU makes sense only if the two are paralleled, which these aeroplanes avoid. The battery is DC: it is not compared with an AC unit.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ],
+      "regulatory_reference": "CS 25.1351(c)"
+    },
+    {
+      "concept_id": "ATPL_021_118_C02",
+      "concept_title": "Sources, priorités, partage et délestage",
+      "level": 2,
+      "question": "Sur un avion donné, chaque barre alternative prend la première source disponible, dans cet ordre : alternateur de son moteur, groupe de parc, alternateur de l’APU, alternateur de l’autre moteur. En vol, les deux moteurs et l’APU tournent, alternateurs en service. L’alternateur 2 tombe en panne. Qui alimente alors la barre 2 ?",
+      "question_en": "On a given aeroplane, each AC busbar takes the first available source, in this order: generator of its engine, external power, APU generator, generator of the other engine. In flight, both engines and the APU are running with their generators on. Generator 2 fails. What then feeds busbar 2?",
+      "options": [
+        "L’alternateur de l’APU",
+        "Aucune source, jusqu’au réarmement",
+        "La batterie, par un onduleur",
+        "L’alternateur du moteur 1"
+      ],
+      "options_en": [
+        "The APU generator",
+        "No source, until the reset",
+        "The battery, through an inverter",
+        "The engine 1 generator"
+      ],
+      "correct_answer": "L’alternateur de l’APU",
+      "explanation": "On descend la liste : l’alternateur 2 est perdu, le groupe de parc n’existe pas en vol, l’APU est disponible ; il prend la barre 2. L’alternateur 1 n’arrive qu’en quatrième position : il ne servirait que si l’APU était arrêté. La batterie et l’onduleur sont une solution de secours, quand tout l’alternatif est perdu. Le transfert est automatique : il n’attend pas un réarmement.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Go down the list: generator 2 is lost, there is no external power in flight, the APU is available; it takes busbar 2. Generator 1 comes only in fourth position: it would be used only if the APU were stopped. The battery and inverter are an emergency solution, when all AC is lost. The transfer is automatic: it does not wait for a reset.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C02",
+      "concept_title": "Sources, priorités, partage et délestage",
+      "level": 2,
+      "question": "Deux alternateurs identiques sont couplés sur le même réseau. L’un fournit 60 kW, l’autre 20 kW. Que fait le partage de charge (load sharing) ?",
+      "question_en": "Two identical generators are paralleled on the same network. One delivers 60 kW, the other 20 kW. What does load sharing do?",
+      "options": [
+        "Il sépare les barres, et chacun garde sa part actuelle",
+        "Il laisse le premier porter 80 kW et garde le second en réserve",
+        "Il coupe des charges jusqu’à ce que chacun fournisse 20 kW",
+        "Il ramène chacun près de 40 kW, sans changer le total"
+      ],
+      "options_en": [
+        "It separates the busbars, and each one keeps its present share",
+        "It lets the first carry 80 kW and keeps the second in reserve",
+        "It cuts loads until each one delivers 20 kW",
+        "It brings each one close to 40 kW, without changing the total"
+      ],
+      "correct_answer": "Il ramène chacun près de 40 kW, sans changer le total",
+      "explanation": "Le partage répartit également la charge totale, ici 80 kW, entre les sources couplées : 40 kW chacune, par une petite correction de leurs entraînements. Couper des charges est un délestage : on y vient quand la puissance manque, ce qui n’est pas le cas. Tout donner au premier le surchargerait. Séparer les barres met fin au couplage et laisserait le déséquilibre.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Sharing spreads the total load, here 80 kW, equally between the paralleled sources: 40 kW each, by a small correction of their drives. Cutting loads is load shedding: it is used when power is lacking, which is not the case. Giving everything to the first would overload it. Separating the busbars ends the paralleling and would leave the imbalance.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C02",
+      "concept_title": "Sources, priorités, partage et délestage",
+      "level": 3,
+      "question": "Après une panne, un seul alternateur, limité à 90 kVA, doit porter 126 kVA. Le délestage automatique coupe des groupes entiers, dans l’ordre du tableau, et s’arrête dès que la limite est respectée. Quelle charge l’alternateur porte-t-il ensuite ?\n\n| Ordre | Groupe | Charge |\n|---|---|---|\n| 1 | Offices | 24 kVA |\n| 2 | Divertissement des passagers | 9 kVA |\n| 3 | Éclairage de cabine | 8 kVA |\n| 4 | Ventilateurs de recirculation | 12 kVA |",
+      "question_en": "After a failure, a single generator, limited to 90 kVA, has to carry 126 kVA. Automatic load shedding cuts complete groups, in the order of the table, and stops as soon as the limit is respected. What load does the generator then carry?\n\n| Order | Group | Load |\n|---|---|---|\n| 1 | Galleys | 24 kVA |\n| 2 | Passenger entertainment | 9 kVA |\n| 3 | Cabin lighting | 8 kVA |\n| 4 | Recirculation fans | 12 kVA |",
+      "options": [
+        "90 kVA",
+        "93 kVA",
+        "85 kVA",
+        "102 kVA"
+      ],
+      "options_en": [
+        "90 kVA",
+        "93 kVA",
+        "85 kVA",
+        "102 kVA"
+      ],
+      "correct_answer": "85 kVA",
+      "explanation": "Offices coupés : 126 − 24 = 102 kVA. Divertissement coupé : 102 − 9 = 93 kVA, encore au-dessus de 90. Éclairage coupé : 93 − 8 = 85 kVA ; la limite est respectée, on s’arrête. Répondre 93 oublie de comparer à la limite, 102 s’arrête au premier groupe. 90 suppose que l’on coupe juste ce qu’il faut, alors que les groupes partent en entier.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Galleys cut: 126 − 24 = 102 kVA. Entertainment cut: 102 − 9 = 93 kVA, still above 90. Lighting cut: 93 − 8 = 85 kVA; the limit is respected, so it stops. Answering 93 forgets to compare with the limit, 102 stops at the first group. 90 assumes that just the right amount is cut, whereas the groups go as a whole.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.07",
+        "021.09.04.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.07, 021.09.04.01.08",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "126-24-9-8",
+        "value": 85,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_021_118_C03",
+      "concept_title": "Lire un schéma : réseaux continus et pannes",
+      "level": 3,
+      "question": "L’annexe montre le réseau continu d’un bimoteur léger, en vol. La barre droite est en court-circuit ; les deux alternateurs sont en état. Chaque charge n’est reliée qu’à la barre dessinée au-dessus d’elle. Que perd-on, et que faire du contacteur de couplage ?\n\n![Annexe : réseau continu d’un bimoteur léger, une barre en défaut](/illustrations/quiz-pro-021-118-f1.svg)",
+      "question_en": "The appendix shows the DC network of a light twin, in flight. The right busbar is short-circuited; both alternators are serviceable. Each load is connected only to the busbar drawn above it. What is lost, and what should be done with the bus-tie contactor?\n\n![Appendix: DC network of a light twin, one busbar at fault](/illustrations/en/quiz-pro-021-118-f1.svg)",
+      "options": [
+        "La radio 2 et le dégivrage ; le fermer pour les rendre par la gauche",
+        "L’alternateur 2 et lui seul ; le fermer pour soulager la gauche",
+        "La radio 2 et le dégivrage ; le laisser ouvert pour isoler le défaut",
+        "Aucune charge ; le laisser ouvert, car la batterie nourrit la droite"
+      ],
+      "options_en": [
+        "Radio 2 and the de-icing; close it to restore them from the left",
+        "Alternator 2 and that alone; close it to relieve the left side",
+        "Radio 2 and the de-icing; leave it open to isolate the fault",
+        "No load; leave it open, because the battery feeds the right side"
+      ],
+      "correct_answer": "La radio 2 et le dégivrage ; le laisser ouvert pour isoler le défaut",
+      "explanation": "La barre droite est elle-même en défaut : tout ce qu’elle seule nourrit est perdu, donc la radio 2 et le dégivrage. Fermer le couplage relierait le court-circuit à la barre gauche, qui tomberait à son tour. Ce couplage serait la bonne réponse à une panne d’alternateur, où la barre reste saine. La batterie est reliée à la barre gauche, et le chemin vers la droite est coupé.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The right busbar itself is at fault: everything that it alone feeds is lost, hence radio 2 and the de-icing. Closing the tie would connect the short circuit to the left busbar, which would fail in turn. That tie would be the right answer to an alternator failure, in which the busbar stays healthy. The battery is connected to the left busbar, and the path to the right is cut.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.01.10",
+        "021.09.04.02.02",
+        "021.09.04.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.01.10, 021.09.04.02.02, 021.09.04.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C03",
+      "concept_title": "Lire un schéma : réseaux continus et pannes",
+      "level": 2,
+      "question": "De jour, l’unique alternateur d’un monomoteur à pistons, équipé de magnétos, tombe en panne en croisière. Que se passe-t-il ensuite si le pilote n’agit pas ?",
+      "question_en": "By day, the only alternator of a single-engine piston aeroplane fitted with magnetos fails in the cruise. What happens next if the pilot does not act?",
+      "options": [
+        "La barre perd aussitôt sa tension ; la batterie ne sert qu’à remettre en route",
+        "La batterie nourrit la barre jusqu’à s’épuiser ; le moteur continue de tourner",
+        "La batterie nourrit la barre jusqu’à s’épuiser ; l’allumage s’arrête avec elle",
+        "La batterie nourrit la barre sans limite ; les magnétos la rechargent en vol"
+      ],
+      "options_en": [
+        "The busbar loses its voltage at once; the battery is used only for restarting",
+        "The battery feeds the busbar until it is exhausted; the engine keeps running",
+        "The battery feeds the busbar until it is exhausted; the ignition stops with it",
+        "The battery feeds the busbar without limit; the magnetos recharge it in flight"
+      ],
+      "correct_answer": "La batterie nourrit la barre jusqu’à s’épuiser ; le moteur continue de tourner",
+      "explanation": "La batterie prend le relais de l’alternateur sans intervention, mais plus rien ne la recharge : la tension finit par tomber. Les magnétos produisent elles-mêmes l’étincelle, sans le réseau : le moteur tourne donc encore, et elles ne peuvent pas alimenter la barre. Le pilote gagne du temps en coupant les charges inutiles et se pose avant la fin de la batterie.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The battery takes over from the alternator without any action, but nothing recharges it any more: the voltage eventually falls. The magnetos produce the spark themselves, without the network: so the engine still runs, and they cannot feed the busbar. The pilot gains time by switching off unnecessary loads and lands before the battery is exhausted.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C03",
+      "concept_title": "Lire un schéma : réseaux continus et pannes",
+      "level": 2,
+      "question": "L’annexe montre la partie continue du réseau d’un avion de transport, en vol, avec un TRU en panne. Dans l’état dessiné, par quoi sont alimentées les barres DC 2 et DC essentielle ?\n\n![Annexe : réseau continu d’un avion de transport, un TRU en panne](/illustrations/quiz-pro-021-118-f2.svg)",
+      "question_en": "The appendix shows the DC part of the network of a transport aeroplane, in flight, with one TRU failed. In the state drawn, what feeds the DC 2 bus and the DC essential bus?\n\n![Appendix: DC network of a transport aeroplane, one TRU failed](/illustrations/en/quiz-pro-021-118-f2.svg)",
+      "options": [
+        "DC 2 par le TRU 1 ; essentielle par la batterie",
+        "DC 2 par aucune source ; essentielle par le TRU 1",
+        "DC 2 par le TRU 1 ; essentielle par le TRU 1",
+        "DC 2 par la batterie ; essentielle par la batterie"
+      ],
+      "options_en": [
+        "DC 2 by TRU 1; essential by the battery",
+        "DC 2 by no source; essential by TRU 1",
+        "DC 2 by TRU 1; essential by TRU 1",
+        "DC 2 by the battery; essential by the battery"
+      ],
+      "correct_answer": "DC 2 par le TRU 1 ; essentielle par le TRU 1",
+      "explanation": "On part de chaque barre et on remonte vers une source. DC 1 reçoit le TRU 1. DC 2 a perdu son TRU, mais le contacteur de couplage est fermé : elle est nourrie par DC 1. La barre essentielle est reliée à DC 1 par un contacteur fermé. Le contacteur de la batterie est ouvert : elle ne nourrit que la barre directe. Un seul TRU porte donc tout : la prochaine panne sera plus grave.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Start from each busbar and go back to a source. DC 1 receives TRU 1. DC 2 has lost its TRU, but the tie contactor is closed: it is fed from DC 1. The essential bus is connected to DC 1 by a closed contactor. The battery contactor is open: it feeds only the hot bus. So a single TRU carries everything: the next failure will be more serious.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.02.03",
+        "021.09.04.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.02.03, 021.09.04.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C04",
+      "concept_title": "Le réseau alternatif : séparé ou couplé",
+      "level": 1,
+      "question": "Qu’est-ce qui caractérise un réseau alternatif séparé (split system) sur un biréacteur, en marche normale ?",
+      "question_en": "What characterises a split AC system on a twin-jet, in normal operation?",
+      "options": [
+        "Les alternateurs partagent les barres, mais un seul débite à la fois",
+        "Chaque alternateur a sa barre, mais leurs phases sont gardées en accord",
+        "Les alternateurs partagent les barres, et chacun prend la moitié du total",
+        "Chaque alternateur a sa barre, et leurs fréquences peuvent un peu différer"
+      ],
+      "options_en": [
+        "The generators share the busbars, but only one delivers at a time",
+        "Each generator has its busbar, but their phases are kept matched",
+        "The generators share the busbars, and each takes half of the total",
+        "Each generator has its busbar, and their frequencies may differ slightly"
+      ],
+      "correct_answer": "Chaque alternateur a sa barre, et leurs fréquences peuvent un peu différer",
+      "explanation": "Dans un réseau séparé, le couplage est ouvert : les alternateurs ne se rencontrent jamais, et une petite différence de fréquence ou de phase est sans effet. Tenir les phases en accord et partager la charge à parts égales caractérise un réseau couplé, où tous débitent ensemble sur les barres réunies. Une source unique pour les deux barres est l’état d’un biréacteur après une panne, pas sa marche normale.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "In a split system the tie is open: the generators never meet, and a small difference in frequency or phase has no effect. Keeping the phases matched and sharing the load equally characterises a parallel system, where all of them deliver together onto the joined busbars. A single source for both busbars is the state of a twin-jet after a failure, not its normal operation.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.03.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.03.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C04",
+      "concept_title": "Le réseau alternatif : séparé ou couplé",
+      "level": 3,
+      "question": "L’annexe montre le réseau d’un biréacteur en vol, APU inutilisable. L’éolienne de secours (RAT) entraîne un alternateur. Dans l’état dessiné, quelles barres sont alimentées, et qu’est-ce qui limite cette alimentation ?\n\n![Annexe : réseau électrique d’un biréacteur, deux alternateurs en panne](/illustrations/quiz-pro-021-118-f3.svg)",
+      "question_en": "The appendix shows the network of a twin-jet in flight, APU unserviceable. The ram air turbine (RAT) drives a generator. In the state drawn, which busbars are supplied, and what limits this supply?\n\n![Appendix: electrical network of a twin-jet, two generators failed](/illustrations/en/quiz-pro-021-118-f3.svg)",
+      "options": [
+        "AC et DC essentielles, tant que la batterie reste chargée",
+        "AC 1, AC 2 et essentielle, tant que la vitesse de l’avion suffit",
+        "AC essentielle par la RAT ; DC essentielle, tant que la batterie tient",
+        "AC et DC essentielles, tant que la vitesse de l’avion suffit"
+      ],
+      "options_en": [
+        "AC and DC essential, as long as the battery stays charged",
+        "AC 1, AC 2 and essential, as long as the aeroplane speed is sufficient",
+        "AC essential by the RAT; DC essential, as long as the battery lasts",
+        "AC and DC essential, as long as the aeroplane speed is sufficient"
+      ],
+      "correct_answer": "AC et DC essentielles, tant que la vitesse de l’avion suffit",
+      "explanation": "Le contacteur de la RAT est fermé : elle nourrit la barre AC essentielle, qui alimente le TRU essentiel et donc la barre DC essentielle. La RAT tire son énergie du vent relatif : la limite est la vitesse. Le contacteur de la batterie est ouvert ; elle prendra le relais à basse vitesse. Le contacteur entre AC 2 et la barre essentielle est ouvert, et les deux alternateurs sont en panne : AC 1 et AC 2 sont mortes.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The RAT contactor is closed: it feeds the AC essential bus, which supplies the essential TRU and hence the DC essential bus. The RAT takes its energy from the relative airflow: the limit is speed. The battery contactor is open; the battery will take over at low speed. The contactor between AC 2 and the essential bus is open, and both generators have failed: AC 1 and AC 2 are dead.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.03.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.03.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C04",
+      "concept_title": "Le réseau alternatif : séparé ou couplé",
+      "level": 2,
+      "question": "Avant de coupler deux alternateurs triphasés sur un même réseau, quelles conditions doivent être remplies ?\n\n1. La même tension.\n2. La même puissance déjà fournie.\n3. La même fréquence, en phase.\n4. Le même régime des deux moteurs.\n\nLes conditions exactes sont :",
+      "question_en": "Before two three-phase generators are paralleled on the same network, which conditions must be met?\n\n1. The same voltage.\n2. The same power already delivered.\n3. The same frequency, in phase.\n4. The same rpm of both engines.\n\nThe correct conditions are:",
+      "options": [
+        "2 et 4",
+        "1 et 3",
+        "2 et 3",
+        "1 et 4"
+      ],
+      "options_en": [
+        "2 and 4",
+        "1 and 3",
+        "2 and 3",
+        "1 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "Au moment où le contacteur se ferme, les deux tensions doivent être superposables : même valeur, même fréquence, même phase et même ordre des phases. Sinon, un courant très fort circule d’une machine à l’autre. La puissance fournie avant n’importe pas : le partage se règle une fois le couplage fait. Les régimes des moteurs peuvent différer, car le CSD donne à chaque alternateur la bonne vitesse.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "At the moment the contactor closes, the two voltages must coincide: same value, same frequency, same phase and same phase sequence. Otherwise a very high current flows from one machine to the other. The power delivered beforehand does not matter: sharing is adjusted once they are paralleled. The engine rpm may differ, because the CSD gives each generator the right speed.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.03.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.03.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C04",
+      "concept_title": "Le réseau alternatif : séparé ou couplé",
+      "level": 2,
+      "question": "Une phase d’un alternateur débite 120 A sous 115 V. Son facteur de puissance, rapport de la puissance active à la puissance apparente, est de 0,8. Quelles sont sa puissance apparente et sa puissance active ?",
+      "question_en": "One phase of an AC generator delivers 120 A at 115 V. Its power factor, the ratio of active power to apparent power, is 0.8. What are its apparent power and its active power?",
+      "options": [
+        "11,0 kVA et 13,8 kW",
+        "17,3 kVA et 13,8 kW",
+        "13,8 kVA et 17,3 kW",
+        "13,8 kVA et 11,0 kW"
+      ],
+      "options_en": [
+        "11.0 kVA and 13.8 kW",
+        "17.3 kVA and 13.8 kW",
+        "13.8 kVA and 17.3 kW",
+        "13.8 kVA and 11.0 kW"
+      ],
+      "correct_answer": "13,8 kVA et 11,0 kW",
+      "explanation": "La puissance apparente est le produit tension × courant : 115 × 120 = 13 800 VA, soit 13,8 kVA. C’est elle qui dimensionne l’alternateur. La puissance active, qui travaille, en est une partie : 13,8 × 0,8 = 11,0 kW. Elle ne peut donc pas dépasser la première : diviser par 0,8 au lieu de multiplier donne 17,3. Attribuer le produit tension × courant aux watts revient à échanger les deux grandeurs.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Apparent power is the product voltage × current: 115 × 120 = 13,800 VA, that is 13.8 kVA. This is what sizes the generator. Active power, which does the work, is part of it: 13.8 × 0.8 = 11.0 kW. So it cannot exceed the first: dividing by 0.8 instead of multiplying gives 17.3. Assigning the product voltage × current to the watts amounts to swapping the two quantities.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.03.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.03.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "115*120/1000",
+        "value": 13.8,
+        "tol": 0.05
+      }
+    },
+    {
+      "concept_id": "ATPL_021_118_C05",
+      "concept_title": "GCU, contacteurs et protections",
+      "level": 2,
+      "question": "Sur un avion donné, l’interrupteur GEN 1 commande le contacteur d’excitation. En vol, moteur 1 en marche, le pilote le place sur OFF. Que devient l’alternateur 1 ?",
+      "question_en": "On a given aeroplane, the GEN 1 switch controls the exciter contactor. In flight, with engine 1 running, the pilot sets it to OFF. What happens to generator 1?",
+      "options": [
+        "Il tourne encore, mais ne produit plus de tension utile",
+        "Il tourne encore, et garde 115 V prêts pour sa barre",
+        "Il s’arrête de tourner, et le couplage reste verrouillé ouvert",
+        "Il s’arrête de tourner, et son CSD est débrayé du moteur"
+      ],
+      "options_en": [
+        "It still turns, but no longer produces a useful voltage",
+        "It still turns, and keeps 115 V ready for its busbar",
+        "It stops turning, and the bus tie stays locked open",
+        "It stops turning, and its CSD is disconnected from the engine"
+      ],
+      "correct_answer": "Il tourne encore, mais ne produit plus de tension utile",
+      "explanation": "Sans courant d’excitation, le rotor principal n’a plus de champ : la tension disparaît, même si l’arbre tourne. Garder 115 V hors de la barre serait le cas où l’on ouvre seulement le contacteur d’alternateur. Pour arrêter la rotation, il faut le débrayage de l’IDG ou du CSD, un autre interrupteur, sous cache, irréversible en vol. Le couplage, lui, reste libre de se fermer pour reprendre la barre.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Without field current, the main rotor no longer has a field: the voltage disappears, even though the shaft is turning. Keeping 115 V off the busbar would be the case in which only the generator contactor is opened. To stop the rotation, the IDG or CSD disconnect is needed, a different, guarded switch, irreversible in flight. The bus tie remains free to close and take over the busbar.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C05",
+      "concept_title": "GCU, contacteurs et protections",
+      "level": 2,
+      "question": "Sur une même phase, le boîtier de commande (GCU) mesure 180 A à la sortie de l’alternateur et 120 A à l’arrivée sur la barre. Que conclut-il, et que fait-il ?",
+      "question_en": "On the same phase, the generator control unit (GCU) measures 180 A at the generator output and 120 A at the busbar. What does it conclude, and what does it do?",
+      "options": [
+        "Une surcharge de la barre : il déleste les offices et garde l’alternateur en ligne",
+        "Une fuite de courant entre les deux : il ferme le couplage pour compléter le débit",
+        "Une surcharge de la barre : il débraye l’IDG et attend l’action de l’équipage",
+        "Une fuite de courant entre les deux : il isole l’alternateur et coupe son excitation"
+      ],
+      "options_en": [
+        "An overload of the busbar: it sheds the galleys and keeps the generator on line",
+        "A current leak between the two: it closes the bus tie to make up the current",
+        "An overload of the busbar: it disconnects the IDG and waits for crew action",
+        "A current leak between the two: it isolates the generator and cuts its field"
+      ],
+      "correct_answer": "Une fuite de courant entre les deux : il isole l’alternateur et coupe son excitation",
+      "explanation": "Le courant qui sort doit être égal à celui qui arrive. Les 60 A manquants s’échappent vers la structure : c’est un défaut différentiel, avec risque de feu. Il faut supprimer la source, donc ouvrir le contacteur et couper l’excitation. Ajouter du courant par le couplage nourrirait le défaut. Une surcharge donnerait deux mesures fortes mais égales. Le débrayage de l’IDG est une commande de l’équipage.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "The current that leaves must equal the current that arrives. The missing 60 A escapes to the structure: this is a differential fault, with a risk of fire. The source must be removed, so the contactor is opened and the field cut. Adding current through the bus tie would feed the fault. An overload would give two high but equal readings. The IDG disconnection is a crew control.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.04.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C05",
+      "concept_title": "GCU, contacteurs et protections",
+      "level": 3,
+      "question": "Un biréacteur a un réseau séparé. L’alternateur 1 affiche 115 V et 400 Hz ; l’alternateur 2 affiche 115 V et 445 Hz. La protection de fréquence déclenche. Quel organe est en cause, et que fait la protection ?",
+      "question_en": "A twin-jet has a split system. Generator 1 shows 115 V and 400 Hz, generator 2 shows 115 V and 445 Hz. The frequency protection trips. Which unit is at fault, and what does the protection do?",
+      "options": [
+        "Le régulateur de tension ; elle réduit l’excitation de l’alternateur 2",
+        "Le régulateur de tension ; elle sépare l’alternateur 2 de sa barre",
+        "L’entraînement (CSD) ; elle sépare l’alternateur 2 de sa barre",
+        "L’entraînement (CSD) ; elle réduit l’excitation de l’alternateur 2"
+      ],
+      "options_en": [
+        "The voltage regulator; it reduces the field current of generator 2",
+        "The voltage regulator; it separates generator 2 from its busbar",
+        "The drive (CSD); it separates generator 2 from its busbar",
+        "The drive (CSD); it reduces the field current of generator 2"
+      ],
+      "correct_answer": "L’entraînement (CSD) ; elle sépare l’alternateur 2 de sa barre",
+      "explanation": "La fréquence dépend de la vitesse du rotor : une fréquence trop haute désigne l’entraînement, qui tourne trop vite. La tension est juste, donc le régulateur travaille bien ; il a même réduit l’excitation pour compenser la vitesse. Réduire encore l’excitation ferait tomber la tension sans toucher aux 445 Hz. La protection ouvre donc le contacteur de l’alternateur 2, et une autre source reprend sa barre.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "Frequency depends on rotor speed: a frequency that is too high points to the drive, which is turning too fast. The voltage is correct, so the regulator is working well; it has even reduced the field current to compensate for the speed. Reducing the field further would bring the voltage down without touching the 445 Hz. So the protection opens the contactor of generator 2, and another source takes over its busbar.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.04.02",
+        "021.09.04.04.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.02, 021.09.04.04.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_021_118_C06",
+      "concept_title": "Surveiller la batterie",
+      "level": 2,
+      "question": "En croisière, tous les alternateurs fonctionnent. L’alarme de surchauffe de la batterie nickel-cadmium s’allume, et sa température monte encore. Quelle action vise la cause ?",
+      "question_en": "In the cruise, all generators are working. The nickel-cadmium battery overheat warning comes on, and its temperature is still rising. Which action deals with the cause?",
+      "options": [
+        "Augmenter la tension pour finir la charge plus vite",
+        "Délester les offices pour soulager la batterie",
+        "Isoler la batterie du réseau qui la charge",
+        "Couper les alternateurs pour décharger la batterie"
+      ],
+      "options_en": [
+        "Raise the voltage to finish the charge sooner",
+        "Shed the galleys to relieve the battery",
+        "Isolate the battery from the network that charges it",
+        "Switch off the generators to discharge the battery"
+      ],
+      "correct_answer": "Isoler la batterie du réseau qui la charge",
+      "explanation": "Alternateurs en marche, la batterie est en charge : c’est ce courant qui entretient l’échauffement. La couper de sa source de charge arrête l’apport d’énergie ; la CS-25 prévoit ce moyen pour les batteries nickel-cadmium. Les offices sont nourris par les alternateurs, pas par la batterie. Couper les alternateurs demanderait un fort courant à une batterie déjà chaude. Une tension plus forte aggraverait l’emballement.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "With the generators running, the battery is being charged: it is this current that keeps it heating. Cutting it off from its charging source stops the supply of energy; CS-25 provides for this means on nickel-cadmium batteries. The galleys are fed by the generators, not by the battery. Switching off the generators would demand a high current from a battery that is already hot. A higher voltage would make the runaway worse.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.04.03",
+        "021.09.04.04.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.03, 021.09.04.04.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-25-large-aeroplanes"
+      ],
+      "regulatory_reference": "CS 25.1353(c)(6)"
+    },
+    {
+      "concept_id": "ATPL_021_118_C06",
+      "concept_title": "Surveiller la batterie",
+      "level": 2,
+      "question": "Un ampèremètre à zéro central mesure le courant de la batterie : + en charge, − en décharge. Quelle suite de deux relevés traduit une panne de l’alternateur en croisière ?",
+      "question_en": "A centre-zero ammeter measures the battery current: + when charging, − when discharging. Which sequence of two readings shows an alternator failure in the cruise?",
+      "options": [
+        "+30 A, puis +2 A",
+        "+2 A, puis −18 A",
+        "−18 A, puis +30 A",
+        "+2 A, puis +45 A"
+      ],
+      "options_en": [
+        "+30 A, then +2 A",
+        "+2 A, then −18 A",
+        "−18 A, then +30 A",
+        "+2 A, then +45 A"
+      ],
+      "correct_answer": "+2 A, puis −18 A",
+      "explanation": "En croisière, batterie pleine, le courant de charge est faible. Si l’alternateur s’arrête, la batterie nourrit seule la barre et l’aiguille passe du côté négatif. Un fort courant positif qui retombe est la recharge normale après un démarrage. Passer du négatif à un fort positif, c’est un alternateur mis en service. Monter à +45 A en croisière évoque une surcharge : tension trop haute ou batterie en défaut.\n\n![Deux schémas côte à côte : une source en panne avec couplage fermé, une barre en défaut avec couplage ouvert](/illustrations/pro-021-118.svg)",
+      "explanation_en": "In the cruise, with the battery full, the charging current is small. If the alternator stops, the battery alone feeds the busbar and the needle moves to the negative side. A high positive current that falls back is the normal recharge after a start. Going from negative to a high positive is an alternator being brought on line. Rising to +45 A in the cruise suggests an overcharge: voltage too high or a faulty battery.\n\n![Two diagrams side by side: a failed source with the tie closed, a faulty busbar with the tie open](/illustrations/en/pro-021-118.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:021",
+        "exam-topic:09"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "021.09.04.04.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 021.09.04.04.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-021-118-f0.svg",
+      "alt": "Schéma du réseau électrique continu d’un avion monomoteur",
+      "alt_en": "Schematic of the DC electrical network of a single-engine aeroplane",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "ALT",
+            "type": "generator",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Alternateur 28 V",
+            "name_en": "28 V alternator"
+          },
+          {
+            "id": "BAT",
+            "type": "battery",
+            "at": [
+              2,
+              0
+            ],
+            "name": "Batterie 24 V",
+            "name_en": "24 V battery"
+          },
+          {
+            "id": "EXT",
+            "type": "external",
+            "at": [
+              4,
+              0
+            ],
+            "name": "Groupe de parc",
+            "name_en": "External power",
+            "state": "off"
+          },
+          {
+            "id": "DA",
+            "type": "breaker",
+            "at": [
+              0,
+              1
+            ],
+            "name": "Disjoncteur ALT",
+            "name_en": "ALT breaker",
+            "state": "closed"
+          },
+          {
+            "id": "KB",
+            "type": "contactor",
+            "at": [
+              2,
+              1
+            ],
+            "name": "Contacteur batterie",
+            "name_en": "Battery contactor",
+            "state": "closed"
+          },
+          {
+            "id": "KE",
+            "type": "contactor",
+            "at": [
+              4,
+              1
+            ],
+            "name": "Contacteur de parc",
+            "name_en": "External contactor",
+            "state": "open"
+          },
+          {
+            "id": "B",
+            "type": "bus",
+            "at": [
+              0,
+              2
+            ],
+            "name": "Barre principale 28 V",
+            "name_en": "28 V main busbar",
+            "end": [
+              4,
+              2
+            ]
+          },
+          {
+            "id": "U1",
+            "type": "user",
+            "at": [
+              0,
+              3
+            ],
+            "name": "Radios",
+            "name_en": "Radios"
+          },
+          {
+            "id": "U2",
+            "type": "user",
+            "at": [
+              1.5,
+              3
+            ],
+            "name": "Phares",
+            "name_en": "Landing lights"
+          },
+          {
+            "id": "U3",
+            "type": "user",
+            "at": [
+              2.5,
+              3
+            ],
+            "name": "Pompe électrique",
+            "name_en": "Electric pump"
+          },
+          {
+            "id": "U4",
+            "type": "user",
+            "at": [
+              4,
+              3
+            ],
+            "name": "Volets",
+            "name_en": "Flaps"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "ALT",
+              "DA",
+              "B"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "KB",
+              "B"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "EXT",
+              "KE",
+              "B"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "U1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "U2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "U3"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "B",
+              "U4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-118-f1.svg",
+      "alt": "Annexe : réseau continu d’un bimoteur léger, une barre en défaut",
+      "alt_en": "Appendix: DC network of a light twin, one busbar at fault",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "G1",
+            "type": "generator",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Alternateur 1",
+            "name_en": "Alternator 1"
+          },
+          {
+            "id": "BAT",
+            "type": "battery",
+            "at": [
+              1,
+              0
+            ],
+            "name": "Batterie",
+            "name_en": "Battery"
+          },
+          {
+            "id": "G2",
+            "type": "generator",
+            "at": [
+              4,
+              0
+            ],
+            "name": "Alternateur 2",
+            "name_en": "Alternator 2"
+          },
+          {
+            "id": "K1",
+            "type": "contactor",
+            "at": [
+              0,
+              1
+            ],
+            "state": "closed"
+          },
+          {
+            "id": "KB",
+            "type": "contactor",
+            "at": [
+              1,
+              1
+            ],
+            "state": "closed"
+          },
+          {
+            "id": "K2",
+            "type": "contactor",
+            "at": [
+              4,
+              1
+            ],
+            "state": "open"
+          },
+          {
+            "id": "BG",
+            "type": "bus",
+            "at": [
+              0,
+              2
+            ],
+            "name": "Barre gauche",
+            "name_en": "Left busbar",
+            "end": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "BD",
+            "type": "bus",
+            "at": [
+              4,
+              2
+            ],
+            "name": "Barre droite",
+            "name_en": "Right busbar",
+            "end": [
+              5,
+              2
+            ],
+            "failed": true
+          },
+          {
+            "id": "KT",
+            "type": "contactor",
+            "at": [
+              2.5,
+              2
+            ],
+            "name": "Couplage",
+            "name_en": "Bus tie",
+            "state": "open"
+          },
+          {
+            "id": "U1",
+            "type": "user",
+            "at": [
+              0,
+              3
+            ],
+            "name": "Radio 1",
+            "name_en": "Radio 1"
+          },
+          {
+            "id": "U2",
+            "type": "user",
+            "at": [
+              1,
+              3
+            ],
+            "name": "Pompe à carburant",
+            "name_en": "Fuel pump"
+          },
+          {
+            "id": "U3",
+            "type": "user",
+            "at": [
+              4,
+              3
+            ],
+            "name": "Radio 2",
+            "name_en": "Radio 2"
+          },
+          {
+            "id": "U4",
+            "type": "user",
+            "at": [
+              5,
+              3
+            ],
+            "name": "Dégivrage",
+            "name_en": "De-icing"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "G1",
+              "K1",
+              "BG"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "KB",
+              "BG"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "G2",
+              "K2",
+              "BD"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BG",
+              "KT",
+              "BD"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BG",
+              "U1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BG",
+              "U2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BD",
+              "U3"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BD",
+              "U4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-118-f2.svg",
+      "alt": "Annexe : réseau continu d’un avion de transport, un TRU en panne",
+      "alt_en": "Appendix: DC network of a transport aeroplane, one TRU failed",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "A1",
+            "type": "bus",
+            "at": [
+              0,
+              0
+            ],
+            "name": "AC 1",
+            "name_en": "AC 1"
+          },
+          {
+            "id": "A2",
+            "type": "bus",
+            "at": [
+              4,
+              0
+            ],
+            "name": "AC 2",
+            "name_en": "AC 2"
+          },
+          {
+            "id": "T1",
+            "type": "tru",
+            "at": [
+              0,
+              1
+            ],
+            "name": "TRU 1",
+            "name_en": "TRU 1"
+          },
+          {
+            "id": "T2",
+            "type": "tru",
+            "at": [
+              4,
+              1
+            ],
+            "name": "TRU 2",
+            "name_en": "TRU 2",
+            "failed": true
+          },
+          {
+            "id": "D1",
+            "type": "bus",
+            "at": [
+              0,
+              2
+            ],
+            "name": "DC 1",
+            "name_en": "DC 1",
+            "end": [
+              1,
+              2
+            ]
+          },
+          {
+            "id": "KT",
+            "type": "contactor",
+            "at": [
+              2.5,
+              2
+            ],
+            "name": "Couplage DC",
+            "name_en": "DC tie",
+            "state": "closed"
+          },
+          {
+            "id": "D2",
+            "type": "bus",
+            "at": [
+              4,
+              2
+            ],
+            "name": "DC 2",
+            "name_en": "DC 2"
+          },
+          {
+            "id": "KS",
+            "type": "contactor",
+            "at": [
+              0,
+              3
+            ],
+            "state": "closed"
+          },
+          {
+            "id": "E",
+            "type": "bus",
+            "at": [
+              0,
+              4
+            ],
+            "name": "DC essentielle",
+            "name_en": "DC essential",
+            "end": [
+              1,
+              4
+            ]
+          },
+          {
+            "id": "KB",
+            "type": "contactor",
+            "at": [
+              2.5,
+              4
+            ],
+            "name": "Contacteur batterie",
+            "name_en": "Battery contactor",
+            "state": "open"
+          },
+          {
+            "id": "BAT",
+            "type": "battery",
+            "at": [
+              4,
+              4
+            ],
+            "name": "Batterie",
+            "name_en": "Battery"
+          },
+          {
+            "id": "H",
+            "type": "bus",
+            "at": [
+              4,
+              3
+            ],
+            "name": "Barre directe",
+            "name_en": "Hot bus"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "A1",
+              "T1",
+              "D1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A2",
+              "T2",
+              "D2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "D1",
+              "KT",
+              "D2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "D1",
+              "KS",
+              "E"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "KB",
+              "E"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "H"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-021-118-f3.svg",
+      "alt": "Annexe : réseau électrique d’un biréacteur, deux alternateurs en panne",
+      "alt_en": "Appendix: electrical network of a twin-jet, two generators failed",
+      "kind": "system",
+      "params": {
+        "parts": [
+          {
+            "id": "G1",
+            "type": "generator",
+            "at": [
+              0,
+              0
+            ],
+            "name": "Alternateur 1",
+            "name_en": "Generator 1",
+            "failed": true
+          },
+          {
+            "id": "G2",
+            "type": "generator",
+            "at": [
+              2,
+              0
+            ],
+            "name": "Alternateur 2",
+            "name_en": "Generator 2",
+            "failed": true
+          },
+          {
+            "id": "R",
+            "type": "generator",
+            "at": [
+              5,
+              0
+            ],
+            "name": "Alternateur de la RAT",
+            "name_en": "RAT generator"
+          },
+          {
+            "id": "K1",
+            "type": "contactor",
+            "at": [
+              0,
+              1
+            ],
+            "state": "open"
+          },
+          {
+            "id": "K2",
+            "type": "contactor",
+            "at": [
+              2,
+              1
+            ],
+            "state": "open"
+          },
+          {
+            "id": "KR",
+            "type": "contactor",
+            "at": [
+              5,
+              1
+            ],
+            "state": "closed"
+          },
+          {
+            "id": "A1",
+            "type": "bus",
+            "at": [
+              0,
+              2
+            ],
+            "name": "AC 1",
+            "name_en": "AC 1"
+          },
+          {
+            "id": "A2",
+            "type": "bus",
+            "at": [
+              2,
+              2
+            ],
+            "name": "AC 2",
+            "name_en": "AC 2"
+          },
+          {
+            "id": "KX",
+            "type": "contactor",
+            "at": [
+              3.5,
+              2
+            ],
+            "name": "Transfert",
+            "name_en": "Transfer",
+            "state": "open"
+          },
+          {
+            "id": "AE",
+            "type": "bus",
+            "at": [
+              5,
+              2
+            ],
+            "name": "AC essentielle",
+            "name_en": "AC essential"
+          },
+          {
+            "id": "T1",
+            "type": "tru",
+            "at": [
+              0,
+              3
+            ],
+            "name": "TRU 1",
+            "name_en": "TRU 1",
+            "state": "off"
+          },
+          {
+            "id": "T2",
+            "type": "tru",
+            "at": [
+              2,
+              3
+            ],
+            "name": "TRU 2",
+            "name_en": "TRU 2",
+            "state": "off"
+          },
+          {
+            "id": "TE",
+            "type": "tru",
+            "at": [
+              5,
+              3
+            ],
+            "name": "TRU essentiel",
+            "name_en": "Essential TRU"
+          },
+          {
+            "id": "D1",
+            "type": "bus",
+            "at": [
+              0,
+              4
+            ],
+            "name": "DC 1",
+            "name_en": "DC 1"
+          },
+          {
+            "id": "D2",
+            "type": "bus",
+            "at": [
+              2,
+              4
+            ],
+            "name": "DC 2",
+            "name_en": "DC 2"
+          },
+          {
+            "id": "DE",
+            "type": "bus",
+            "at": [
+              5,
+              4
+            ],
+            "name": "DC essentielle",
+            "name_en": "DC essential"
+          },
+          {
+            "id": "KB",
+            "type": "contactor",
+            "at": [
+              5,
+              5
+            ],
+            "name": "Contacteur batterie",
+            "name_en": "Battery contactor",
+            "state": "open"
+          },
+          {
+            "id": "BAT",
+            "type": "battery",
+            "at": [
+              3,
+              5
+            ],
+            "name": "Batterie",
+            "name_en": "Battery"
+          }
+        ],
+        "links": [
+          {
+            "kind": "electrical",
+            "path": [
+              "G1",
+              "K1",
+              "A1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "G2",
+              "K2",
+              "A2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "R",
+              "KR",
+              "AE"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A2",
+              "KX",
+              "AE"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A1",
+              "T1",
+              "D1"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "A2",
+              "T2",
+              "D2"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "AE",
+              "TE",
+              "DE"
+            ]
+          },
+          {
+            "kind": "electrical",
+            "path": [
+              "BAT",
+              "KB",
+              "DE"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

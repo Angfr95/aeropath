@@ -1,0 +1,1079 @@
+{
+  "metadata": {
+    "module_id": "ATPL_061_102",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL"
+    ],
+    "subject": "navigation",
+    "chapter_title": "Directions : vrai, magnétique, compas, dérive et 1 pour 60",
+    "chapter_title_en": "Directions: true, magnetic, compass, drift and the 1 in 60 rule",
+    "learning_objective": "Passer d’une référence de nord à l’autre sans erreur de signe, corriger la dérive et calculer un nouveau cap après un recalage.",
+    "learning_objective_en": "Convert between north references without a sign error, correct for drift and calculate a new heading after a fix.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 60,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "061",
+    "teaching_order": 2,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 061",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 4 : cartes aéronautiques",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/CcuOn5AWypLl/icao_annex_4_aeronauticalcharts.pdf"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-061-102.svg",
+      "alt": "Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.",
+      "alt_en": "An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.",
+      "title": "Trois nords, un seul avion",
+      "title_en": "Three norths, one aircraft",
+      "subtitle": "Est : on retranche en allant vers le compas",
+      "subtitle_en": "East: subtract when going towards the compass"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_061_102_C01",
+      "title": "Nord vrai et mesure d’une route sur la carte",
+      "title_en": "True north and measuring a track on a chart",
+      "content": "![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)\n\nToute route tracée se mesure d’abord par rapport au nord vrai ; une erreur à cette étape se retrouve dans tous les caps du vol.\n\nLe **nord vrai** (TN, true north) d’un lieu est la direction du pôle Nord géographique, le long du méridien du lieu. Une **direction vraie** est l’angle compté à partir de ce nord, **dans le sens des aiguilles d’une montre**, de 000° à 360°.\n\n### Mesurer sur la carte\n1. Tracer la route et repérer le sens du vol.\n2. Poser le centre du rapporteur sur un **méridien**, son zéro vers le nord de la carte.\n3. Lire l’angle dans le sens du vol.\n4. Contrôler par le bon sens : vers l’est, entre 000° et 180° ; vers l’ouest, entre 180° et 360°. L’erreur la plus fréquente est de lire la **route inverse**, à 180° près.\n\n### Quel méridien ?\n- **Carte de Lambert** (la plupart des cartes de radionavigation et cartes à vue) : les méridiens **convergent** vers le pôle. Une droite les coupe sous un angle qui change peu à peu. On mesure au **méridien situé à mi-distance** : on obtient la route moyenne. Dans l’hémisphère nord, l’angle augmente quand on va vers l’est et diminue quand on va vers l’ouest ; c’est l’inverse dans l’hémisphère sud.\n- **Carte de Mercator** : les méridiens sont parallèles entre eux, tous donnent la même valeur.\n\n### Sans rapporteur\nSur une carte où un degré de longitude est dessiné plus court qu’un degré de latitude, comptez en milles, pas en carreaux. Exemple à 48° N : B est à 30′ au nord et 60′ de longitude à l’est de A. Vers l’est, la distance est de 60 × cos 48° = 40 NM. L’angle depuis le nord a pour tangente 40/30 : la route vraie est 053°. Compter 60/30 donnerait 063°, faux de 10°.\n\n**À retenir**\n\n- Nord vrai : direction du pôle géographique, le long du méridien.\n- Lambert : mesurer au méridien du milieu. Mercator : n’importe quel méridien.\n- Vérifier le sens du vol pour écarter la route inverse.",
+      "content_en": "![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)\n\nEvery plotted track is first measured from true north; an error at this stage is found again in every heading of the flight.\n\nThe **true north** (TN) of a place is the direction of the geographic North Pole, along the meridian of the place. A **true direction** is the angle counted from this north, **clockwise**, from 000° to 360°.\n\n### Measuring on the chart\n1. Draw the track and note the direction of flight.\n2. Place the centre of the protractor on a **meridian**, its zero towards the north of the chart.\n3. Read the angle in the direction of flight.\n4. Check with common sense: eastbound, between 000° and 180°; westbound, between 180° and 360°. The most common error is to read the **reciprocal track**, 180° out.\n\n### Which meridian?\n- **Lambert chart** (most en-route and visual charts): the meridians **converge** towards the pole. A straight line crosses them at an angle that changes gradually. Measure at the **meridian halfway along**: this gives the mean track. In the northern hemisphere the angle increases when going east and decreases when going west; it is the opposite in the southern hemisphere.\n- **Mercator chart**: the meridians are parallel to each other, so all give the same value.\n\n### Without a protractor\nOn a chart where one degree of longitude is drawn shorter than one degree of latitude, count in miles, not in squares. Example at 48° N: B is 30′ north and 60′ of longitude east of A. Eastwards the distance is 60 × cos 48° = 40 NM. The angle from north has a tangent of 40/30: the true track is 053°. Counting 60/30 would give 063°, wrong by 10°.\n\n**Key points**\n\n- True north: direction of the geographic pole, along the meridian.\n- Lambert: measure at the middle meridian. Mercator: any meridian.\n- Check the direction of flight to rule out the reciprocal track.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.01.01",
+        "061.01.03.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.01, 061.01.03.01.02"
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "title": "Nord magnétique et déclinaison",
+      "title_en": "Magnetic north and variation",
+      "content": "Pistes, radials et routes ATS sont magnétiques, le vent en altitude et la carte sont en vrai : on passe sans cesse de l’un à l’autre.\n\nLe **nord magnétique** (MN, magnetic north) est la direction qu’indique, dans le plan horizontal, une aiguille aimantée libre soumise au seul champ terrestre. Elle suit le **méridien magnétique** du lieu.\n\nLa **déclinaison** (en anglais variation) est l’angle entre le nord vrai et le nord magnétique. Elle est **est (E)** si le nord magnétique est à l’est du nord vrai, **ouest (W)** s’il est à l’ouest.\n\n### La règle de signe\n\n| Passage | Déclinaison E | Déclinaison W |\n|---|---|---|\n| Vrai → magnétique | retrancher | ajouter |\n| Magnétique → vrai | ajouter | retrancher |\n\nPour la retrouver : dessinez deux flèches de nord et l’avion. Si le nord magnétique est décalé vers l’est, il est plus près du nez dans le sens des aiguilles d’une montre, donc l’angle compté depuis lui est plus petit : « **est, magnétique plus petit ; ouest, magnétique plus grand** ». La règle est la **même dans les deux hémisphères**.\n\nExemple : route vraie 355°, déclinaison 10° W. Magnétique = 355 + 10 = 365, soit 005°.\n\n### Elle varie avec le lieu\nLes pôles magnétiques ne sont pas aux pôles géographiques, et les roches déforment le champ. Une **isogone** joint les points de même déclinaison ; l’isogone de valeur zéro est la **ligne agone**. Près des pôles, la déclinaison change vite et peut prendre toute valeur jusqu’à 180° : sur la ligne qui relie le pôle géographique et le pôle magnétique, entre les deux, le nord vrai est d’un côté et le nord magnétique de l’autre.\n\n### Elle varie avec le temps\n- **Variation annuelle** (dite séculaire) : les mouvements du métal liquide dans le noyau terrestre déplacent lentement les pôles magnétiques. La carte donne une date, une valeur et un changement par an.\n- Variations quotidiennes faibles, et **orages magnétiques** liés à l’activité du Soleil, passagers, plus sensibles aux hautes latitudes.\n\nExemple : 2°00′ W en 2020, variation annuelle 9′ E. En 2028 : 8 × 9′ = 72′ vers l’est, donc 2°00′ − 1°12′ = 0°48′ W. Si la correction dépasse la valeur de départ, la déclinaison change de nom.\n\n**À retenir**\n\n- E : magnétique = vrai − déclinaison. W : magnétique = vrai + déclinaison. Partout sur la Terre.\n- Isogone : même déclinaison. Ligne agone : déclinaison nulle.\n- Une déclinaison a une date.",
+      "content_en": "Runways, radials and ATS routes are magnetic, upper winds and the chart are true: one constantly changes from one to the other.\n\n**Magnetic north** (MN) is the direction shown, in the horizontal plane, by a freely suspended magnetic needle subject to the Earth’s field alone. It follows the **magnetic meridian** of the place.\n\n**Variation** is the angle between true north and magnetic north. It is **east (E)** if magnetic north is east of true north, **west (W)** if it is to the west.\n\n### The sign rule\n\n| Conversion | Variation E | Variation W |\n|---|---|---|\n| True → magnetic | subtract | add |\n| Magnetic → true | add | subtract |\n\nTo work it out: draw two north arrows and the aircraft. If magnetic north is displaced to the east, it is closer to the nose clockwise, so the angle counted from it is smaller: “**variation east, magnetic least; variation west, magnetic best**”. The rule is the **same in both hemispheres**.\n\nExample: true track 355°, variation 10° W. Magnetic = 355 + 10 = 365, that is 005°.\n\n### It varies with position\nThe magnetic poles are not at the geographic poles, and rocks distort the field. An **isogonal** joins points of equal variation; the isogonal of value zero is the **agonic line**. Near the poles variation changes quickly and can take any value up to 180°: on the line joining the geographic pole and the magnetic pole, between the two, true north is on one side and magnetic north on the other.\n\n### It varies with time\n- **Annual change** (called secular): movements of the liquid metal in the Earth’s core slowly displace the magnetic poles. The chart gives a date, a value and a change per year.\n- Small daily changes, and **magnetic storms** linked to solar activity, temporary, more noticeable at high latitudes.\n\nExample: 2°00′ W in 2020, annual change 9′ E. In 2028: 8 × 9′ = 72′ eastwards, so 2°00′ − 1°12′ = 0°48′ W. If the correction exceeds the starting value, the variation changes name.\n\n**Key points**\n\n- E: magnetic = true − variation. W: magnetic = true + variation. Everywhere on Earth.\n- Isogonal: same variation. Agonic line: zero variation.\n- A variation has a date.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.01.03",
+        "061.01.03.01.04",
+        "061.01.03.01.05"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.03, 061.01.03.01.04, 061.01.03.01.05"
+    },
+    {
+      "concept_id": "ATPL_061_102_C03",
+      "title": "Nord compas, déviation et nord grille",
+      "title_en": "Compass north, deviation and grid north",
+      "content": "Le compas de secours est le dernier recours quand les autres sources de cap sont perdues ; encore faut-il savoir le corriger.\n\n### Nord compas et déviation\nLe **nord compas** (CN, compass north) est la direction qu’indique le compas installé à bord. Il subit le champ terrestre **et** celui de l’avion : pièces en fer, moteurs, circuits électriques.\n\nLa **déviation** est l’angle entre le nord magnétique et le nord compas : **E** si le nord compas est à l’est du nord magnétique, **W** s’il est à l’ouest. Elle change avec le **cap** de l’avion, et se lit sur une carte de déviation affichée près du compas. Elle est propre à chaque avion ; la déclinaison, elle, dépend du lieu et de la date.\n\n### La chaîne complète\nLa règle est la même que pour la déclinaison : **est, on retranche en allant vers le compas**.\n\n| Sens du calcul | E | W |\n|---|---|---|\n| Vrai → magnétique → compas | retrancher | ajouter |\n| Compas → magnétique → vrai | ajouter | retrancher |\n\nMoyen sûr : E = +, W = −, puis **vrai = compas + déviation + déclinaison**. Exemple : cap compas 100°, déviation 2° E, déclinaison 6° W. Magnétique 102°, vrai 096°. Pour trouver une déviation : déviation = cap magnétique − cap compas ; un résultat négatif signifie W.\n\n### Nord grille et convergence\nPrès des pôles, les méridiens convergent si vite que la route vraie d’une ligne droite change sans cesse. On imprime alors une grille de lignes parallèles à un méridien de référence, souvent Greenwich. Leur direction est le **nord grille** (GN, grid north).\n\nLa **convergence de grille** est l’angle entre le nord grille et le nord vrai, nommé E si le nord vrai est à l’est du nord grille. Même règle encore : E, la direction vraie est la plus petite.\n\n| Grille alignée sur Greenwich | Longitude E | Longitude W |\n|---|---|---|\n| Carte polaire nord : grille = | vraie − longitude | vraie + longitude |\n| Carte polaire sud : grille = | vraie + longitude | vraie − longitude |\n\nPour la retrouver : dessinez le pôle au centre et la flèche vers le nord au point choisi. Au nord, cette flèche va vers le centre ; au sud, elle s’en éloigne. Contrairement à la déclinaison, **le signe dépend donc ici de l’hémisphère**.\n\n**À retenir**\n\n- Déviation : due à l’avion, change avec le cap. Déclinaison : due au lieu.\n- Vrai = compas + déviation + déclinaison, avec E positif et W négatif.\n- Le signe de la convergence s’inverse d’un hémisphère à l’autre ; celui de la déclinaison, non.",
+      "content_en": "The standby compass is the last resort when other heading sources are lost; one must still know how to correct it.\n\n### Compass north and deviation\n**Compass north** (CN) is the direction shown by the compass installed in the aircraft. It is subject to the Earth’s field **and** to that of the aircraft: iron parts, engines, electrical circuits.\n\n**Deviation** is the angle between magnetic north and compass north: **E** if compass north is east of magnetic north, **W** if it is to the west. It changes with the **heading** of the aircraft and is read from a deviation card placed near the compass. It is specific to each aircraft; variation depends on the place and the date.\n\n### The complete chain\nThe rule is the same as for variation: **east, subtract when going towards the compass**.\n\n| Direction of calculation | E | W |\n|---|---|---|\n| True → magnetic → compass | subtract | add |\n| Compass → magnetic → true | add | subtract |\n\nA safe method: E = +, W = −, then **true = compass + deviation + variation**. Example: compass heading 100°, deviation 2° E, variation 6° W. Magnetic 102°, true 096°. To find a deviation: deviation = magnetic heading − compass heading; a negative result means W.\n\n### Grid north and convergence\nNear the poles the meridians converge so quickly that the true track of a straight line changes all the time. A grid of lines parallel to a reference meridian, often Greenwich, is then printed. Their direction is **grid north** (GN).\n\n**Grid convergence** is the angle between grid north and true north, named E if true north is east of grid north. Same rule again: E, the true direction is the smaller one.\n\n| Grid aligned with Greenwich | Longitude E | Longitude W |\n|---|---|---|\n| North polar chart: grid = | true − longitude | true + longitude |\n| South polar chart: grid = | true + longitude | true − longitude |\n\nTo work it out: draw the pole in the centre and the arrow towards north at the chosen point. In the north this arrow points to the centre; in the south it points away from it. Unlike variation, **the sign therefore depends on the hemisphere here**.\n\n**Key points**\n\n- Deviation: caused by the aircraft, changes with heading. Variation: caused by the place.\n- True = compass + deviation + variation, with E positive and W negative.\n- The sign of convergence reverses from one hemisphere to the other; that of variation does not.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.01.06",
+        "061.01.03.01.07",
+        "061.01.03.01.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.06, 061.01.03.01.07, 061.01.03.01.04"
+    },
+    {
+      "concept_id": "ATPL_061_102_C04",
+      "title": "Vent traversier, dérive et correction de dérive",
+      "title_en": "Crosswind, drift and wind correction angle",
+      "content": "Le nez de l’avion ne pointe pas toujours où il va. Deux angles, de valeur souvent proche et de sens contraire, décrivent cet écart.\n\n### Dérive et WCA\n- **Dérive** : angle **du cap vers la route** au sol. Elle est à droite si l’avion est poussé à droite, donc si le vent vient de la gauche.\n- **Correction de dérive** (WCA, wind correction angle) : angle **de la route à suivre vers le cap**. On met le nez **dans le vent** : vent de gauche, WCA à gauche.\n\nSi la correction est exacte, WCA et dérive sont égales et de sens contraires. Exemple : route 150°, cap 144° : WCA 6° à gauche, dérive 6° à droite, vent de la gauche.\n\nDans la figure, 1 est le vecteur sol (la route), 2 le vecteur air (le cap), 3 le vent : la dérive est l’angle de 2 vers 1.\n\n### La composante traversière\nL’**angle au vent** est l’angle entre la route et la direction d’où vient le vent, les deux dans la même référence. La **composante traversière** (XWC, crosswind component) est la part du vent perpendiculaire à la route.\n\n**Par trigonométrie** : XWC = vitesse du vent × **sinus** de l’angle au vent. Exemple : route 300°, vent 250°/30 kt. Angle 50°, XWC = 30 × 0,77 = 23 kt, de la gauche.\n\n**De tête** (MDR, mental dead reckoning) : deux méthodes sont courantes, et l’énoncé d’examen dit qu’une méthode de tête est attendue.\n\n- **Règle de l’horloge** : 15° = un quart d’heure = un quart du vent.\n\n| Angle au vent | 15° | 30° | 45° | 60° et plus |\n|---|---|---|---|---|\n| Part du vent | 25 % | 50 % | 75 % | 100 % |\n\n- **Table des sinus arrondis** :\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° | 90° |\n|---|---|---|---|---|---|---|---|---|---|\n| Part du vent | 0,2 | 0,3 | 0,5 | 0,6 | 0,8 | 0,9 | 0,9 | 1 | 1 |\n\nLes deux méthodes ne donnent pas tout à fait le même résultat à 60° : suivez celle de l’énoncé.\n\n### Du vent traversier au cap\nExactement : sin WCA = XWC / TAS, la TAS étant la vitesse propre. De tête, par la règle du 1 pour 60 : **WCA = XWC × 60 / TAS**. À vent égal, un avion rapide dérive donc moins.\n\nExemple : route 090°, TAS 300 kt, vent 040°/40 kt. Angle 50°, XWC = 0,8 × 40 = 32 kt, WCA = 32 × 60 / 300 = 6° à gauche. Cap 084°.\n\n**À retenir**\n\n- Dérive : du cap vers la route. WCA : de la route vers le cap, dans le vent.\n- XWC avec le sinus ; règle de l’horloge ou table si l’énoncé le demande.\n- WCA = XWC × 60 / TAS.\n\n![Triangle des vitesses : 1 vecteur sol, 2 vecteur air, 3 vecteur vent](/illustrations/pro-061-102-f1.svg)",
+      "content_en": "The nose of the aircraft does not always point where it is going. Two angles, often close in value and opposite in direction, describe this difference.\n\n### Drift and WCA\n- **Drift**: the angle **from the heading to the track** over the ground. It is to the right (starboard) if the aircraft is pushed to the right, that is, if the wind comes from the left.\n- **Wind correction angle** (WCA): the angle **from the desired track to the heading**. The nose is put **into the wind**: wind from the left, WCA to the left.\n\nIf the correction is exact, WCA and drift are equal and opposite. Example: track 150°, heading 144°: WCA 6° left, drift 6° right, wind from the left.\n\nIn the figure, 1 is the ground vector (the track), 2 the air vector (the heading), 3 the wind: drift is the angle from 2 to 1.\n\n### The crosswind component\nThe **wind angle** is the angle between the track and the direction from which the wind blows, both in the same reference. The **crosswind component** (XWC) is the part of the wind perpendicular to the track.\n\n**By trigonometry**: XWC = wind speed × **sine** of the wind angle. Example: track 300°, wind 250°/30 kt. Angle 50°, XWC = 30 × 0.77 = 23 kt, from the left.\n\n**Mentally** (MDR, mental dead reckoning): two methods are common, and the examination question states that a mental method is expected.\n\n- **Clock code rule**: 15° = a quarter of an hour = a quarter of the wind.\n\n| Wind angle | 15° | 30° | 45° | 60° and more |\n|---|---|---|---|---|\n| Part of the wind | 25 % | 50 % | 75 % | 100 % |\n\n- **Table of rounded sines**:\n\n| Angle | 10° | 20° | 30° | 40° | 50° | 60° | 70° | 80° | 90° |\n|---|---|---|---|---|---|---|---|---|---|\n| Part of the wind | 0.2 | 0.3 | 0.5 | 0.6 | 0.8 | 0.9 | 0.9 | 1 | 1 |\n\nThe two methods do not give quite the same result at 60°: follow the one named in the question.\n\n### From crosswind to heading\nExactly: sin WCA = XWC / TAS, TAS being the true airspeed. Mentally, by the 1 in 60 rule: **WCA = XWC × 60 / TAS**. For the same wind, a fast aircraft therefore drifts less.\n\nExample: track 090°, TAS 300 kt, wind 040°/40 kt. Angle 50°, XWC = 0.8 × 40 = 32 kt, WCA = 32 × 60 / 300 = 6° left. Heading 084°.\n\n**Key points**\n\n- Drift: from heading to track. WCA: from track to heading, into the wind.\n- XWC with the sine; clock code or table if the question asks for it.\n- WCA = XWC × 60 / TAS.\n\n![Triangle of velocities: 1 ground vector, 2 air vector, 3 wind vector](/illustrations/en/pro-061-102-f1.svg)",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.02.01",
+        "061.01.03.02.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.01, 061.01.03.02.02"
+    },
+    {
+      "concept_id": "ATPL_061_102_C05",
+      "title": "Route réelle et erreur de route",
+      "title_en": "Actual track and track error",
+      "content": "Le vent réel n’est jamais tout à fait celui de la prévision : l’avion suit une route un peu différente de la route tracée.\n\n### La route réelle\n**Route réelle = cap + dérive à droite**, ou **cap − dérive à gauche**. Le cap et la route doivent être dans la même référence. Exemple : cap magnétique 045°, dérive 5° à droite, déclinaison 3° W. Route magnétique 050°, route vraie 050 − 3 = 047°.\n\nL’ordre des opérations est libre, mais chaque correction garde son propre signe : la dérive dépend du vent, la déclinaison du lieu.\n\n### L’erreur de route\nLa **route prévue** est celle qui est tracée. L’**erreur de route** (TKE, track angle error) est l’angle **de la route prévue vers la route réelle**. Elle est à droite si l’avion passe à droite de la route prévue.\n\nLe pilote a pris un cap décalé de la WCA ; le vent réel le fait dériver. On compte la droite en positif et la gauche en négatif :\n\n**TKE = WCA + dérive**\n\n- Correction parfaite : WCA 6° à gauche, dérive 6° à droite. TKE = −6 + 6 = 0.\n- Vent plus fort que prévu : WCA 6° à gauche, dérive 11° à droite. TKE = −6 + 11 = +5, soit 5° à droite.\n- Vent plus faible : WCA 6° à gauche, dérive 2° à droite. TKE = −6 + 2 = −4, soit 4° à gauche.\n\nContrôle par les directions. Dans le deuxième cas, avec une route prévue 100° : cap 094°, route réelle 105°, donc 5° à droite.\n\nPiège : additionner les deux valeurs sans leur signe donnerait 17° dans ce même cas.\n\n**À retenir**\n\n- Route réelle = cap ± dérive : + à droite, − à gauche.\n- TKE : de la route prévue vers la route réelle.\n- TKE = WCA + dérive, avec leurs signes.",
+      "content_en": "The actual wind is never quite that of the forecast: the aircraft follows a track slightly different from the one drawn.\n\n### Actual track\n**Actual track = heading + right drift**, or **heading − left drift**. Heading and track must be in the same reference. Example: magnetic heading 045°, drift 5° right, variation 3° W. Magnetic track 050°, true track 050 − 3 = 047°.\n\nThe order of the operations does not matter, but each correction keeps its own sign: drift depends on the wind, variation on the place.\n\n### Track error\nThe **planned track** is the one drawn. The **track angle error** (TKE) is the angle **from the planned track to the actual track**. It is to the right if the aircraft passes to the right of the planned track.\n\nThe pilot has taken a heading offset by the WCA; the actual wind makes the aircraft drift. Count right as positive and left as negative:\n\n**TKE = WCA + drift**\n\n- Perfect correction: WCA 6° left, drift 6° right. TKE = −6 + 6 = 0.\n- Wind stronger than forecast: WCA 6° left, drift 11° right. TKE = −6 + 11 = +5, that is 5° right.\n- Weaker wind: WCA 6° left, drift 2° right. TKE = −6 + 2 = −4, that is 4° left.\n\nCheck with directions. In the second case, with a planned track of 100°: heading 094°, actual track 105°, hence 5° right.\n\nTrap: adding the two values without their signs would give 17° in this same case.\n\n**Key points**\n\n- Actual track = heading ± drift: + right, − left.\n- TKE: from the planned track to the actual track.\n- TKE = WCA + drift, with their signs.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.02.03",
+        "061.01.03.02.04"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.03, 061.01.03.02.04"
+    },
+    {
+      "concept_id": "ATPL_061_102_C06",
+      "title": "La règle du 1 pour 60",
+      "title_en": "The 1 in 60 rule",
+      "content": "Un recalage montre l’avion à côté de sa route : il faut un nouveau cap en quelques secondes, sans tracer.\n\n### Le principe\nÀ 60 NM, un écart de 1 NM se voit sous un angle d’environ 1°. Pour les petits angles (jusqu’à 20° environ) :\n\n**angle en degrés = écart × 60 / distance**\n\n### Rejoindre le point suivant\nL’écart à la route est la distance latérale entre l’avion et la route prévue. Il donne deux angles :\n\n- **Erreur de route** : TKE = écart × 60 / distance **parcourue** depuis le dernier point.\n- **Angle de fermeture** (CA, closing angle) : CA = écart × 60 / distance **restante** jusqu’au prochain point.\n\nTourner de la TKE rend seulement l’avion parallèle à la route prévue. Il faut y ajouter l’angle de fermeture :\n\n**changement de cap = TKE + CA, vers la route prévue**\n\nExemple : cap 200°. Après 30 NM, l’avion est à 3 NM à gauche ; il reste 36 NM. TKE = 6°, CA = 5°. Changement de 11° vers la droite : cap 211°.\n\nAutre méthode : pour **rejoindre la route** au bout d’une distance égale à celle déjà parcourue, tourner de 2 × TKE ; une fois sur la route, revenir de la moitié.\n\n### Retrouver la dérive moyenne\nLe recalage dit aussi ce que le vent a réellement fait. Comme la dérive est l’angle du cap vers la route réelle :\n\n1. TKE = écart × 60 / distance parcourue ;\n2. route réelle = route prévue ± TKE ;\n3. **dérive moyenne = route réelle − cap** (positive à droite).\n\nExemple : route prévue 134°, cap 140°. Après 40 NM, l’avion est à 2 NM à gauche. TKE = 3° à gauche, route réelle 131°, dérive = 131 − 140 = −9, soit 9° à gauche. La prévision était de 6° à gauche.\n\nPiège : la TKE n’est **pas** la dérive. Elles ne sont égales que si le pilote volait au cap de la route prévue, sans correction.\n\n**À retenir**\n\n- TKE avec la distance parcourue, CA avec la distance restante.\n- Vers le point suivant : TKE + CA. Vers la route, à distance égale : 2 × TKE.\n- Dérive moyenne = route réelle − cap.",
+      "content_en": "A fix shows the aircraft off track: a new heading is needed within seconds, without plotting.\n\n### The principle\nAt 60 NM, an offset of 1 NM is seen at an angle of about 1°. For small angles (up to about 20°):\n\n**angle in degrees = offset × 60 / distance**\n\n### Reaching the next waypoint\nThe cross-track error is the lateral distance between the aircraft and the planned track. It gives two angles:\n\n- **Track angle error**: TKE = offset × 60 / distance **flown** since the last point.\n- **Closing angle** (CA): CA = offset × 60 / distance **remaining** to the next point.\n\nTurning through the TKE only makes the aircraft parallel to the planned track. The closing angle must be added:\n\n**heading change = TKE + CA, towards the planned track**\n\nExample: heading 200°. After 30 NM the aircraft is 3 NM left; 36 NM remain. TKE = 6°, CA = 5°. Change of 11° to the right: heading 211°.\n\nAnother method: to **regain track** in a distance equal to that already flown, turn through 2 × TKE; once on track, turn back by half.\n\n### Finding the average drift\nThe fix also tells what the wind has really done. As drift is the angle from the heading to the actual track:\n\n1. TKE = offset × 60 / distance flown;\n2. actual track = planned track ± TKE;\n3. **average drift = actual track − heading** (positive to the right).\n\nExample: planned track 134°, heading 140°. After 40 NM the aircraft is 2 NM left. TKE = 3° left, actual track 131°, drift = 131 − 140 = −9, that is 9° left. The forecast was 6° left.\n\nTrap: TKE is **not** drift. They are equal only if the pilot was flying the planned track as heading, without correction.\n\n**Key points**\n\n- TKE with distance flown, CA with distance remaining.\n- To the next waypoint: TKE + CA. To the track, in equal distance: 2 × TKE.\n- Average drift = actual track − heading.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "061.01.03.02.05",
+        "061.01.03.02.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.05, 061.01.03.02.06"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_061_102_C01",
+      "concept_title": "Nord vrai et mesure d’une route sur la carte",
+      "level": 1,
+      "question": "En un point donné, le nord vrai est la direction :",
+      "question_en": "At a given point, true north is the direction:",
+      "options": [
+        "des lignes verticales d’une grille imprimée sur la carte",
+        "du pôle Nord géographique, le long du méridien du lieu",
+        "du pôle Nord magnétique, le long du champ terrestre",
+        "du nord que montre le compas installé à bord de l’avion"
+      ],
+      "options_en": [
+        "of the vertical lines of a grid printed on the chart",
+        "of the geographic North Pole, along the meridian of the place",
+        "of the magnetic North Pole, along the Earth’s field",
+        "of the north shown by the compass installed in the aircraft"
+      ],
+      "correct_answer": "du pôle Nord géographique, le long du méridien du lieu",
+      "explanation": "Le nord vrai suit le méridien géographique, celui qui est tracé sur la carte. L’aiguille soumise au champ terrestre donne le nord magnétique, les lignes d’une grille donnent le nord grille, et le compas de bord, perturbé par l’avion, donne le nord compas.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "True north follows the geographic meridian, the one drawn on the chart. A needle subject to the Earth’s field gives magnetic north, the lines of a grid give grid north, and the aircraft compass, disturbed by the aircraft, gives compass north.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_102_C01",
+      "concept_title": "Nord vrai et mesure d’une route sur la carte",
+      "level": 2,
+      "question": "Sur une carte en projection de Lambert, une longue route est tracée d’ouest en est par une ligne droite. Où faut-il mesurer sa route vraie moyenne ?",
+      "question_en": "On a Lambert chart a long track is drawn from west to east as a straight line. Where should its mean true track be measured?",
+      "options": [
+        "Au méridien du point d’arrivée, car l’angle change d’un méridien à l’autre",
+        "Au méridien de référence de la carte, car l’angle est le même tout au long de la droite",
+        "Au méridien du point de départ, car l’angle est le même tout au long de la droite",
+        "Au méridien situé à mi-parcours, car l’angle change d’un méridien à l’autre"
+      ],
+      "options_en": [
+        "At the meridian of the arrival point, because the angle changes from one meridian to the next",
+        "At the reference meridian of the chart, because the angle is the same all along the line",
+        "At the meridian of the departure point, because the angle is the same all along the line",
+        "At the meridian halfway along, because the angle changes from one meridian to the next"
+      ],
+      "correct_answer": "Au méridien situé à mi-parcours, car l’angle change d’un méridien à l’autre",
+      "explanation": "Sur une carte de Lambert, les méridiens convergent vers le pôle : la droite les coupe sous des angles différents. Mesurer au milieu donne la moyenne ; mesurer à une extrémité donne la route de cette extrémité, trop faible ou trop forte. L’angle ne reste constant que sur une carte de Mercator, où les méridiens sont parallèles.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "On a Lambert chart the meridians converge towards the pole: the line crosses them at different angles. Measuring in the middle gives the mean; measuring at one end gives the track at that end, too small or too large. The angle stays constant only on a Mercator chart, where the meridians are parallel.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_102_C01",
+      "concept_title": "Nord vrai et mesure d’une route sur la carte",
+      "level": 2,
+      "question": "Sur l’extrait de carte en annexe, la route vraie de A vers B est proche de :\n\n![Annexe : extrait de carte avec deux points A et B](/illustrations/quiz-pro-061-102-f2.svg)",
+      "question_en": "On the chart extract in the appendix, the true track from A to B is close to:\n\n![Appendix: chart extract with two points A and B](/illustrations/en/quiz-pro-061-102-f2.svg)",
+      "options": [
+        "056°",
+        "236°",
+        "252°",
+        "214°"
+      ],
+      "options_en": [
+        "056°",
+        "236°",
+        "252°",
+        "214°"
+      ],
+      "correct_answer": "236°",
+      "explanation": "B est au sud-ouest de A. L’écart est de 25′ vers le sud, soit 25 NM, et de 75′ de longitude vers l’ouest, soit 75 × cos 60° = 37,5 NM. L’angle depuis le sud a pour tangente 37,5/25 : 56°, donc 180 + 56 = 236°. Lire la route de B vers A donne 056°. Compter les minutes de longitude comme des milles donne 252° ; mesurer l’angle depuis l’est-ouest donne 214°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "B is south-west of A. The offset is 25′ southwards, that is 25 NM, and 75′ of longitude westwards, that is 75 × cos 60° = 37.5 NM. The angle from south has a tangent of 37.5/25: 56°, hence 180 + 56 = 236°. Reading the track from B to A gives 056°. Counting minutes of longitude as miles gives 252°; measuring the angle from the east-west line gives 214°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "180+degrees(atan2(75*cos(radians(60)),25))",
+        "value": 236,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "concept_title": "Nord magnétique et déclinaison",
+      "level": 1,
+      "question": "La carte indique une déclinaison de 8° W. Cela signifie que :",
+      "question_en": "The chart shows a variation of 8° W. This means that:",
+      "options": [
+        "le nord magnétique est à 8° à l’ouest du nord vrai",
+        "le nord compas est à 8° à l’ouest du nord magnétique",
+        "le nord magnétique est à 8° à l’ouest du nord compas",
+        "le nord vrai est à 8° à l’ouest du nord magnétique"
+      ],
+      "options_en": [
+        "magnetic north is 8° west of true north",
+        "compass north is 8° west of magnetic north",
+        "magnetic north is 8° west of compass north",
+        "true north is 8° west of magnetic north"
+      ],
+      "correct_answer": "le nord magnétique est à 8° à l’ouest du nord vrai",
+      "explanation": "La déclinaison se compte à partir du nord vrai et dit de quel côté se trouve le nord magnétique : W, il est à l’ouest. Placer le nord vrai à l’ouest du nord magnétique décrit une déclinaison E. L’écart entre nord magnétique et nord compas est la déviation, qui dépend de l’avion et pas de la carte.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Variation is counted from true north and says on which side magnetic north lies: W, it is to the west. Putting true north west of magnetic north describes an E variation. The angle between magnetic north and compass north is deviation, which depends on the aircraft and not on the chart.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.03",
+        "061.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.03, 061.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "concept_title": "Nord magnétique et déclinaison",
+      "level": 2,
+      "question": "La route vraie d’une étape est 004° et la déclinaison est de 11° E. Quelle est la route magnétique ?",
+      "question_en": "The true track of a leg is 004° and the variation is 11° E. What is the magnetic track?",
+      "options": [
+        "349°",
+        "015°",
+        "007°",
+        "353°"
+      ],
+      "options_en": [
+        "349°",
+        "015°",
+        "007°",
+        "353°"
+      ],
+      "correct_answer": "353°",
+      "explanation": "Déclinaison est : la direction magnétique est la plus petite. 004 − 11 = −7, soit 360 − 7 = 353°. Ajouter la déclinaison donne 015°, la réponse pour 11° W. Garder 7 sans repasser par 360° donne 007° ; oublier les 4° de la route vraie donne 349°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Easterly variation: the magnetic direction is the smaller one. 004 − 11 = −7, that is 360 − 7 = 353°. Adding the variation gives 015°, the answer for 11° W. Keeping 7 without going through 360° gives 007°; forgetting the 4° of the true track gives 349°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(4-11)%360",
+        "value": 353,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "concept_title": "Nord magnétique et déclinaison",
+      "level": 2,
+      "question": "Dans l’hémisphère sud, la route magnétique d’une étape est 171° et la déclinaison est de 24° W. Quelle est sa route vraie ?",
+      "question_en": "In the southern hemisphere, the magnetic track of a leg is 171° and the variation is 24° W. What is its true track?",
+      "options": [
+        "195°",
+        "147°",
+        "156°",
+        "327°"
+      ],
+      "options_en": [
+        "195°",
+        "147°",
+        "156°",
+        "327°"
+      ],
+      "correct_answer": "147°",
+      "explanation": "La règle est la même dans les deux hémisphères : déclinaison ouest, la direction magnétique est la plus grande. Vrai = 171 − 24 = 147°. Inverser le signe parce que l’on est au sud donne 195°. La route inverse serait 327° ; 156° résulte de 180 − 24, sans partir de la route.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "The rule is the same in both hemispheres: westerly variation, the magnetic direction is the larger one. True = 171 − 24 = 147°. Reversing the sign because one is in the south gives 195°. The reciprocal would be 327°; 156° comes from 180 − 24, without starting from the track.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "171-24",
+        "value": 147,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "concept_title": "Nord magnétique et déclinaison",
+      "level": 2,
+      "question": "Une carte indique une déclinaison de 1°10′ E en 2018, avec une variation annuelle de 12′ W. Quelle déclinaison faut-il prendre en 2028 ?",
+      "question_en": "A chart shows a variation of 1°10′ E in 2018, with an annual change of 12′ W. Which variation should be used in 2028?",
+      "options": [
+        "3°10′ W",
+        "3°10′ E",
+        "0°50′ W",
+        "0°50′ E"
+      ],
+      "options_en": [
+        "3°10′ W",
+        "3°10′ E",
+        "0°50′ W",
+        "0°50′ E"
+      ],
+      "correct_answer": "0°50′ W",
+      "explanation": "En 10 ans, le changement est de 10 × 12′ = 120′ = 2°00′ vers l’ouest. En partant de 1°10′ E, on passe par zéro et il reste 0°50′ de l’autre côté : 0°50′ W. Garder le nom E malgré le passage par zéro donne 0°50′ E. Ajouter les deux valeurs revient à appliquer un changement vers l’est et donne 3°10′ E.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "In 10 years the change is 10 × 12′ = 120′ = 2°00′ westwards. Starting from 1°10′ E, one passes through zero and 0°50′ remains on the other side: 0°50′ W. Keeping the name E despite passing through zero gives 0°50′ E. Adding the two values amounts to applying an easterly change and gives 3°10′ E.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "10*12-70",
+        "value": 50,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C02",
+      "concept_title": "Nord magnétique et déclinaison",
+      "level": 2,
+      "question": "Dans laquelle de ces régions la déclinaison peut-elle atteindre 180° ?",
+      "question_en": "In which of these regions can variation reach 180°?",
+      "options": [
+        "Entre le pôle Nord géographique et le pôle Nord magnétique",
+        "Le long de l’équateur, à mi-chemin des deux pôles magnétiques",
+        "Le long de la ligne agone qui traverse les continents",
+        "Près de l’antiméridien de Greenwich, au milieu du Pacifique"
+      ],
+      "options_en": [
+        "Between the geographic North Pole and the magnetic North Pole",
+        "Along the equator, halfway between the two magnetic poles",
+        "Along the agonic line that crosses the continents",
+        "Near the antimeridian of Greenwich, in the middle of the Pacific"
+      ],
+      "correct_answer": "Entre le pôle Nord géographique et le pôle Nord magnétique",
+      "explanation": "Sur la ligne qui joint les deux pôles, un observateur placé entre eux a le pôle géographique d’un côté et le pôle magnétique de l’autre : les deux nords sont opposés. Loin des pôles, ils sont vus dans des directions voisines et l’écart reste modéré. Sur la ligne agone, la déclinaison est nulle.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "On the line joining the two poles, an observer placed between them has the geographic pole on one side and the magnetic pole on the other: the two norths are opposite. Far from the poles they are seen in similar directions and the angle remains moderate. On the agonic line the variation is zero.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_102_C03",
+      "concept_title": "Nord compas, déviation et nord grille",
+      "level": 1,
+      "question": "Le nord compas est la direction indiquée par une aiguille aimantée soumise :",
+      "question_en": "Compass north is the direction shown by a magnetic needle subject to:",
+      "options": [
+        "au champ terrestre, loin de toute masse métallique",
+        "au champ de l’avion, le champ terrestre étant compensé",
+        "au champ terrestre et au champ magnétique de l’avion",
+        "au champ terrestre, corrigé de la déclinaison du lieu"
+      ],
+      "options_en": [
+        "the Earth’s field, far from any metallic mass",
+        "the field of the aircraft, the Earth’s field being compensated",
+        "the Earth’s field and the field of the aircraft itself",
+        "the Earth’s field, corrected for the local variation"
+      ],
+      "correct_answer": "au champ terrestre et au champ magnétique de l’avion",
+      "explanation": "Le compas installé à bord réagit à la somme de deux champs : celui de la Terre et celui de l’avion. Avec le champ terrestre seul, on obtient le nord magnétique ; l’écart entre les deux est la déviation. Corriger de la déclinaison conduirait au nord vrai, ce qu’aucune aiguille ne fait d’elle-même.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "The compass installed in the aircraft responds to the sum of two fields: that of the Earth and that of the aircraft. With the Earth’s field alone one obtains magnetic north; the angle between the two is deviation. Correcting for variation would lead to true north, which no needle does by itself.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_061_102_C03",
+      "concept_title": "Nord compas, déviation et nord grille",
+      "level": 3,
+      "question": "Le cap compas se lit en annexe. À ce cap, la déviation est de 3° W ; la déclinaison est de 14° W. Quel est le cap vrai de l’avion ?\n\n![Annexe : indicateur de cap](/illustrations/quiz-pro-061-102-f3.svg)",
+      "question_en": "The compass heading is shown in the appendix. On this heading the deviation is 3° W; the variation is 14° W. What is the true heading of the aircraft?\n\n![Appendix: heading indicator](/illustrations/en/quiz-pro-061-102-f3.svg)",
+      "options": [
+        "228°",
+        "234°",
+        "256°",
+        "262°"
+      ],
+      "options_en": [
+        "228°",
+        "234°",
+        "256°",
+        "262°"
+      ],
+      "correct_answer": "228°",
+      "explanation": "Le compas indique 245°. En allant du compas vers le vrai, on retranche l’ouest : 245 − 3 = 242° magnétique, puis 242 − 14 = 228° vrai. Ajouter les deux corrections, comme pour aller du vrai vers le compas, donne 262°. Se tromper de signe sur la seule déviation donne 234°, sur la seule déclinaison 256°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "The compass shows 245°. Going from compass to true, west is subtracted: 245 − 3 = 242° magnetic, then 242 − 14 = 228° true. Adding both corrections, as when going from true to compass, gives 262°. A wrong sign on deviation alone gives 234°, on variation alone 256°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.04",
+        "061.01.03.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.04, 061.01.03.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "245-3-14",
+        "value": 228,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C03",
+      "concept_title": "Nord compas, déviation et nord grille",
+      "level": 2,
+      "question": "Un avion vole au cap vrai 318° dans une région où la déclinaison est de 6° E. Son compas indique 315°. Quelle est la déviation à ce cap ?",
+      "question_en": "An aircraft is flying a true heading of 318° where the variation is 6° E. Its compass shows 315°. What is the deviation on this heading?",
+      "options": [
+        "9° E",
+        "3° E",
+        "3° W",
+        "9° W"
+      ],
+      "options_en": [
+        "9° E",
+        "3° E",
+        "3° W",
+        "9° W"
+      ],
+      "correct_answer": "3° W",
+      "explanation": "Cap magnétique : 318 − 6 = 312°. Déviation = magnétique − compas = 312 − 315 = −3, donc 3° W : le compas indique plus que le cap magnétique. Comparer directement le cap vrai et le compas donne 3° E. Ajouter la déclinaison conduit à un cap magnétique de 324° et à 9° E.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Magnetic heading: 318 − 6 = 312°. Deviation = magnetic − compass = 312 − 315 = −3, hence 3° W: the compass reads more than the magnetic heading. Comparing true heading and compass directly gives 3° E. Adding the variation leads to a magnetic heading of 324° and to 9° E.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "315-(318-6)",
+        "value": 3,
+        "tol": 0.4
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C03",
+      "concept_title": "Nord compas, déviation et nord grille",
+      "level": 2,
+      "question": "Le cap vrai à prendre est 352°. La déclinaison est de 17° W et la déviation de 2° W. Quel cap compas faut-il afficher ?",
+      "question_en": "The true heading to steer is 352°. The variation is 17° W and the deviation is 2° W. Which compass heading must be flown?",
+      "options": [
+        "011°",
+        "007°",
+        "337°",
+        "333°"
+      ],
+      "options_en": [
+        "011°",
+        "007°",
+        "337°",
+        "333°"
+      ],
+      "correct_answer": "011°",
+      "explanation": "Du vrai vers le compas, on ajoute l’ouest : 352 + 17 = 369, soit 009° magnétique, puis 009 + 2 = 011° au compas. Retrancher la déviation donne 007°. Retrancher la déclinaison et ajouter la déviation donne 337° ; retrancher les deux, comme pour revenir au vrai, donne 333°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "From true to compass, west is added: 352 + 17 = 369, that is 009° magnetic, then 009 + 2 = 011° compass. Subtracting the deviation gives 007°. Subtracting the variation and adding the deviation gives 337°; subtracting both, as when returning to true, gives 333°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.01.04",
+        "061.01.03.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.01.04, 061.01.03.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "(352+17+2)%360",
+        "value": 11,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C04",
+      "concept_title": "Vent traversier, dérive et correction de dérive",
+      "level": 2,
+      "question": "Un avion suit la route vraie 250°. Le vent vrai vient du 285° pour 44 kt. Par trigonométrie, la composante traversière est proche de :",
+      "question_en": "An aircraft is following a true track of 250°. The true wind is from 285° at 44 kt. By trigonometry, the crosswind component is close to:",
+      "options": [
+        "36 kt",
+        "44 kt",
+        "25 kt",
+        "31 kt"
+      ],
+      "options_en": [
+        "36 kt",
+        "44 kt",
+        "25 kt",
+        "31 kt"
+      ],
+      "correct_answer": "25 kt",
+      "explanation": "L’angle au vent est 285 − 250 = 35°. La composante traversière prend le sinus : 44 × sin 35° = 25 kt, de la droite. Le cosinus donne 36 kt, qui est la composante de face ; la tangente donne 31 kt. Garder 44 kt suppose un vent perpendiculaire à la route.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "The wind angle is 285 − 250 = 35°. The crosswind component uses the sine: 44 × sin 35° = 25 kt, from the right. The cosine gives 36 kt, which is the headwind component; the tangent gives 31 kt. Keeping 44 kt assumes a wind perpendicular to the track.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "44*sin(radians(35))",
+        "value": 25,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C04",
+      "concept_title": "Vent traversier, dérive et correction de dérive",
+      "level": 2,
+      "question": "Un avion suit la route vraie 110° avec un vent vrai du 080° pour 36 kt. Par le calcul mental (MDR) avec la règle de l’horloge, où 15° valent un quart du vent, la composante traversière est de :",
+      "question_en": "An aircraft is following a true track of 110° with a true wind from 080° at 36 kt. Using mental dead reckoning (MDR) with the clock code rule, where 15° count for a quarter of the wind, the crosswind component is:",
+      "options": [
+        "36 kt",
+        "12 kt",
+        "31 kt",
+        "18 kt"
+      ],
+      "options_en": [
+        "36 kt",
+        "12 kt",
+        "31 kt",
+        "18 kt"
+      ],
+      "correct_answer": "18 kt",
+      "explanation": "L’angle au vent est 110 − 80 = 30°, soit une demi-heure sur l’horloge : la moitié du vent, 0,5 × 36 = 18 kt. Compter 30° comme un tiers de 90° donne 12 kt. Prendre le cosinus donne 31 kt, la composante de face. Entrer dans la règle avec 90 − 30 = 60° donne le vent entier, 36 kt : c’est la méthode de la composante de face, pas de la composante traversière.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "The wind angle is 110 − 80 = 30°, half an hour on the clock: half of the wind, 0.5 × 36 = 18 kt. Counting 30° as a third of 90° gives 12 kt. Using the cosine gives 31 kt, the headwind component. Entering the rule with 90 − 30 = 60° gives the full wind, 36 kt: this is the method for the headwind component, not for the crosswind component.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "36*(110-80)/60",
+        "value": 18,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C04",
+      "concept_title": "Vent traversier, dérive et correction de dérive",
+      "level": 2,
+      "question": "Un avion suit exactement la route vraie 080° en gardant le cap vrai 088°. Quelles sont sa dérive et l’origine du vent ?",
+      "question_en": "An aircraft is exactly following a true track of 080° while holding a true heading of 088°. What are its drift and the origin of the wind?",
+      "options": [
+        "8° à gauche, vent de la droite",
+        "8° à droite, vent de la droite",
+        "8° à droite, vent de la gauche",
+        "8° à gauche, vent de la gauche"
+      ],
+      "options_en": [
+        "8° left, wind from the right",
+        "8° right, wind from the right",
+        "8° right, wind from the left",
+        "8° left, wind from the left"
+      ],
+      "correct_answer": "8° à gauche, vent de la droite",
+      "explanation": "La dérive se compte du cap vers la route : de 088° à 080°, 8° à gauche. L’avion est poussé vers la gauche, donc le vent vient de la droite, et le nez est bien tourné dans le vent. Répondre 8° à droite donne la correction de dérive (WCA), comptée de la route vers le cap.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Drift is counted from the heading to the track: from 088° to 080°, 8° left. The aircraft is pushed to the left, so the wind comes from the right, and the nose is indeed turned into the wind. Answering 8° right gives the wind correction angle (WCA), counted from track to heading.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "88-80",
+        "value": 8,
+        "tol": 0.4
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C04",
+      "concept_title": "Vent traversier, dérive et correction de dérive",
+      "level": 3,
+      "question": "Un avion doit suivre la route vraie 205° à 420 kt de vitesse propre (TAS). Le vent vrai est du 275° pour 70 kt. Quel cap vrai faut-il prendre ?",
+      "question_en": "An aircraft must follow a true track of 205° at a true airspeed (TAS) of 420 kt. The true wind is from 275° at 70 kt. Which true heading must be flown?",
+      "options": [
+        "202°",
+        "214°",
+        "196°",
+        "208°"
+      ],
+      "options_en": [
+        "202°",
+        "214°",
+        "196°",
+        "208°"
+      ],
+      "correct_answer": "214°",
+      "explanation": "Angle au vent : 275 − 205 = 70°, vent de la droite. Composante traversière : 70 × sin 70° = 66 kt, et correction de dérive 66 × 60 / 420, environ 9°. On met le nez dans le vent, à droite : 205 + 9 = 214°. Corriger du mauvais côté donne 196°. Employer le cosinus réduit la correction à 3° et donne 208°, ou 202° avec le mauvais sens.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Wind angle: 275 − 205 = 70°, wind from the right. Crosswind component: 70 × sin 70° = 66 kt, and wind correction angle 66 × 60 / 420, about 9°. The nose is put into the wind, to the right: 205 + 9 = 214°. Correcting to the wrong side gives 196°. Using the cosine reduces the correction to 3° and gives 208°, or 202° in the wrong direction.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.01",
+        "061.01.03.02.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.01, 061.01.03.02.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "205+degrees(asin(70*sin(radians(70))/420))",
+        "value": 214,
+        "tol": 1
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C05",
+      "concept_title": "Route réelle et erreur de route",
+      "level": 2,
+      "question": "Un avion garde le cap magnétique 296° avec une dérive de 7° à gauche. La déclinaison est de 12° E. Quelle route vraie suit-il ?",
+      "question_en": "An aircraft is holding a magnetic heading of 296° with a drift of 7° left. The variation is 12° E. Which true track is it following?",
+      "options": [
+        "315°",
+        "291°",
+        "277°",
+        "301°"
+      ],
+      "options_en": [
+        "315°",
+        "291°",
+        "277°",
+        "301°"
+      ],
+      "correct_answer": "301°",
+      "explanation": "Dérive à gauche : route magnétique = 296 − 7 = 289°. Déclinaison est : vrai = 289 + 12 = 301°. Se tromper sur le sens de la dérive donne 315°, sur le signe de la déclinaison 277°, sur les deux 291°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Left drift: magnetic track = 296 − 7 = 289°. Easterly variation: true = 289 + 12 = 301°. A wrong direction for the drift gives 315°, a wrong sign for the variation 277°, both together 291°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.03",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "296-7+12",
+        "value": 301,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C05",
+      "concept_title": "Route réelle et erreur de route",
+      "level": 2,
+      "question": "Le pilote a pris une correction de dérive (WCA) de 9° à gauche. La dérive réelle est de 13° à droite. Quelle est l’erreur de route (TKE) ?",
+      "question_en": "The pilot has applied a wind correction angle (WCA) of 9° left. The actual drift is 13° right. What is the track angle error (TKE)?",
+      "options": [
+        "4° à gauche",
+        "4° à droite",
+        "22° à gauche",
+        "22° à droite"
+      ],
+      "options_en": [
+        "4° left",
+        "4° right",
+        "22° left",
+        "22° right"
+      ],
+      "correct_answer": "4° à droite",
+      "explanation": "Droite positive, gauche négative : TKE = WCA + dérive = −9 + 13 = +4, soit 4° à droite. Le vent a poussé l’avion vers la droite plus que la correction ne le compensait. Inverser les signes donne 4° à gauche. Additionner les valeurs sans leur signe donne 22°, comme si la correction aggravait la dérive.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Right positive, left negative: TKE = WCA + drift = −9 + 13 = +4, that is 4° right. The wind pushed the aircraft to the right more than the correction allowed for. Reversing the signs gives 4° left. Adding the values without their signs gives 22°, as if the correction made the drift worse.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "-9+13",
+        "value": 4,
+        "tol": 0.4
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C06",
+      "concept_title": "La règle du 1 pour 60",
+      "level": 3,
+      "question": "Un avion vole au cap 124°. Après 45 NM, un recalage le place à 3 NM à gauche de la route prévue ; il reste 20 NM jusqu’au point suivant. Avec la règle du 1 pour 60, quel cap le mène directement à ce point ?",
+      "question_en": "An aircraft is flying a heading of 124°. After 45 NM a fix places it 3 NM left of the planned track; 20 NM remain to the next waypoint. Using the 1 in 60 rule, which heading takes it directly to that waypoint?",
+      "options": [
+        "132°",
+        "128°",
+        "137°",
+        "111°"
+      ],
+      "options_en": [
+        "132°",
+        "128°",
+        "137°",
+        "111°"
+      ],
+      "correct_answer": "137°",
+      "explanation": "Erreur de route : 3 × 60 / 45 = 4°. Angle de fermeture : 3 × 60 / 20 = 9°. Il faut tourner de 4 + 9 = 13° vers la route, donc vers la droite : 124 + 13 = 137°. Corriger des seuls 4° (128°) rend l’avion parallèle à la route. Doubler l’erreur de route (132°) ramène sur la route après 45 NM, trop loin. Tourner à gauche donne 111°.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Track angle error: 3 × 60 / 45 = 4°. Closing angle: 3 × 60 / 20 = 9°. The turn is 4 + 9 = 13° towards the track, hence to the right: 124 + 13 = 137°. Correcting by 4° only (128°) makes the aircraft parallel to the track. Doubling the track error (132°) regains the track after 45 NM, too far. Turning left gives 111°.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.05",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "124+3*60/45+3*60/20",
+        "value": 137,
+        "tol": 0.5
+      }
+    },
+    {
+      "concept_id": "ATPL_061_102_C06",
+      "concept_title": "La règle du 1 pour 60",
+      "level": 3,
+      "question": "Un avion suit une route prévue 211° en gardant le cap 218°, dans la même référence. Après 40 NM, il se trouve à 4 NM à droite de la route prévue. Quelle a été sa dérive moyenne ?",
+      "question_en": "An aircraft with a planned track of 211° is holding a heading of 218°, in the same reference. After 40 NM it is 4 NM right of the planned track. What was its average drift?",
+      "options": [
+        "6° à droite",
+        "7° à gauche",
+        "13° à gauche",
+        "1° à gauche"
+      ],
+      "options_en": [
+        "6° right",
+        "7° left",
+        "13° left",
+        "1° left"
+      ],
+      "correct_answer": "1° à gauche",
+      "explanation": "Erreur de route : 4 × 60 / 40 = 6° à droite, donc route réelle 211 + 6 = 217°. La dérive va du cap vers la route réelle : 217 − 218 = −1, soit 1° à gauche. Répondre 6° à droite confond l’erreur de route et la dérive ; 7° à gauche est la dérive prévue. Placer l’avion à gauche de sa route conduit à 13° à gauche.\n\n![Un avion vu de dessus et trois flèches de nord : vrai, magnétique et compas, avec les angles de déclinaison et de déviation.](/illustrations/pro-061-102.svg)",
+      "explanation_en": "Track angle error: 4 × 60 / 40 = 6° right, hence actual track 211 + 6 = 217°. Drift goes from the heading to the actual track: 217 − 218 = −1, that is 1° left. Answering 6° right confuses track error with drift; 7° left is the forecast drift. Placing the aircraft left of its track leads to 13° left.\n\n![An aircraft seen from above and three north arrows: true, magnetic and compass, with the angles of variation and deviation.](/illustrations/en/pro-061-102.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:061",
+        "exam-topic:01"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "061.01.03.02.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 061.01.03.02.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "218-(211+4*60/40)",
+        "value": 1,
+        "tol": 0.4
+      }
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/pro-061-102-f1.svg",
+      "alt": "Triangle des vitesses : 1 vecteur sol, 2 vecteur air, 3 vecteur vent",
+      "alt_en": "Triangle of velocities: 1 ground vector, 2 air vector, 3 wind vector",
+      "kind": "triangle",
+      "params": {
+        "track": 90,
+        "heading": 75,
+        "wind_from": 20,
+        "tas": 120
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-102-f2.svg",
+      "alt": "Annexe : extrait de carte avec deux points A et B",
+      "alt_en": "Appendix: chart extract with two points A and B",
+      "kind": "grid",
+      "params": {
+        "lat": [
+          59.5,
+          60.5
+        ],
+        "lon": [
+          9,
+          11
+        ],
+        "points": {
+          "A": [
+            60.166666666666664,
+            10.583333333333334
+          ],
+          "B": [
+            59.75,
+            9.333333333333334
+          ]
+        }
+      }
+    },
+    {
+      "src": "/illustrations/quiz-pro-061-102-f3.svg",
+      "alt": "Annexe : indicateur de cap",
+      "alt_en": "Appendix: heading indicator",
+      "kind": "heading",
+      "params": {
+        "hdg": 245
+      }
+    }
+  ]
+}

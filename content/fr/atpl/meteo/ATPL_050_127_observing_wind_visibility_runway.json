@@ -1,0 +1,953 @@
+{
+  "metadata": {
+    "module_id": "ATPL_050_127",
+    "program": "ATPL",
+    "licences": [
+      "ATPL",
+      "CPL",
+      "IR"
+    ],
+    "subject": "meteo",
+    "chapter_title": "Observer le vent, la visibilité et la portée visuelle de piste",
+    "chapter_title_en": "Observing wind, visibility and runway visual range",
+    "learning_objective": "Savoir d’où viennent le vent, la visibilité et la RVR communiqués, sur quelle durée et pour quelle zone, afin de les comparer et de s’en servir.",
+    "learning_objective_en": "Know where the reported wind, visibility and RVR come from, over what period and for what area, in order to compare and use them.",
+    "difficulty": "advanced",
+    "prerequisites": [],
+    "tags": [
+      "ATPL",
+      "mcq-four-options"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "coverage_status": "partial",
+    "reference_checked_on": "2026-12-22",
+    "scope": "ATPL(A), France / EASA",
+    "quiz_format": "chapter_practice",
+    "exam_subject": "050",
+    "teaching_order": 27,
+    "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — Subject 050",
+    "sources": [
+      {
+        "title": "AESA — objectifs d’apprentissage ATPL, CPL et IR (annexe aux AMC et GM de la Part-FCL)",
+        "url": "https://www.easa.europa.eu/en/downloads/120771/en"
+      },
+      {
+        "title": "OACI — Annexe 3 : assistance météorologique",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      },
+      {
+        "title": "EASA — règles de l’air (SERA)",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      },
+      {
+        "title": "OACI — Doc 4444 : gestion du trafic aérien (publié par l’OFAC)",
+        "url": "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      },
+      {
+        "title": "SIA — AIP France",
+        "url": "https://www.sia.aviation-civile.gouv.fr/"
+      },
+      {
+        "title": "Météo-France — Guide aviation",
+        "url": "https://aviation.meteo.fr/documentation/guide_aviation.pdf"
+      },
+      {
+        "title": "EASA — ATM/ANS : services de la circulation et de l’information aéronautiques",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/pro-050-127.svg",
+      "alt": "Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste",
+      "alt_en": "Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway",
+      "title": "Trois mesures autour d’une piste",
+      "title_en": "Three measurements around a runway",
+      "subtitle": "Ce que représentent le vent, la visibilité dominante et la RVR",
+      "subtitle_en": "What the wind, the prevailing visibility and the RVR represent"
+    }
+  },
+  "concepts": [
+    {
+      "concept_id": "ATPL_050_127_C01",
+      "title": "Le vent mesuré et les rafales",
+      "title_en": "Measured wind and gusts",
+      "content": "![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)\n\nAu même instant, le METAR annonce 11 kt et la tour 16 kt. Les deux sont exacts : ils ne résument pas la même durée.\n\n### Deux vents pour deux usages\nLe **METAR** est le message d’observation régulière d’un aérodrome. La mesure est la même, à environ 10 m au-dessus du sol, mais le traitement change :\n\n| | METAR | Tour, pour décoller ou atterrir |\n|---|---|---|\n| Moyenne | 10 minutes | 2 minutes |\n| Direction | par rapport au nord vrai | par rapport au nord magnétique |\n| Zone représentée | l’ensemble des pistes | la piste utilisée |\n| Usage | préparer, calculer les performances | décider en courte finale ou à l’alignement |\n\nLe vent de la tour réagit donc plus vite. Il se compare directement à l’orientation magnétique de la piste ; celui du METAR demande d’abord une correction de la déclinaison.\n\n### Les rafales\nUne **rafale** est une hausse brève du vent au-dessus de sa moyenne. Dans un METAR, elle est indiquée quand le vent maximal des 10 dernières minutes dépasse le vent **moyen** d’au moins **10 kt** (5 m/s). Elle suit la lettre G : 24011G24KT veut dire 11 kt de moyenne et 24 kt au maximum.\n\nSans la lettre G, le vent n’est pas forcément régulier : un maximum de 20 kt pour une moyenne de 11 kt n’est pas signalé. En Europe, le seuil descend à 5 kt dans les messages locaux quand des procédures antibruit sont appliquées.\n\n### Exemple\nVent moyen de 10 minutes : 18 kt. Seuil d’indication : 18 + 10 = 28 kt. Un maximum de 26 kt n’apparaît pas ; un maximum de 30 kt donne 18G30.\n\n**À retenir**\n\n- METAR : 10 minutes, nord vrai. Tour : 2 minutes, nord magnétique.\n- Rafale au METAR : au moins 10 kt de plus que la moyenne.\n- Pas de G ne veut pas dire pas de variations.",
+      "content_en": "![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)\n\nAt the same moment, the METAR gives 11 kt and the tower 16 kt. Both are correct: they do not summarise the same period.\n\n### Two winds for two uses\nThe **METAR** is the routine observation report of an aerodrome. The measurement is the same, at about 10 m above the ground, but the processing differs:\n\n| | METAR | Tower, for take-off or landing |\n|---|---|---|\n| Average | 10 minutes | 2 minutes |\n| Direction | from true north | from magnetic north |\n| Area represented | all the runways | the runway in use |\n| Use | preparing, calculating performance | deciding on short final or at line-up |\n\nThe tower wind therefore reacts faster. It can be compared directly with the magnetic orientation of the runway; the METAR wind first needs a correction for variation.\n\n### Gusts\nA **gust** is a brief increase of the wind above its mean. In a METAR, it is reported when the maximum wind of the last 10 minutes exceeds the **mean** wind by at least **10 kt** (5 m/s). It follows the letter G: 24011G24KT means a mean of 11 kt and a maximum of 24 kt.\n\nWithout the letter G, the wind is not necessarily steady: a maximum of 20 kt for a mean of 11 kt is not reported. In Europe, the threshold comes down to 5 kt in local reports when noise abatement procedures are applied.\n\n### Example\n10-minute mean wind: 18 kt. Reporting threshold: 18 + 10 = 28 kt. A maximum of 26 kt does not appear; a maximum of 30 kt gives 18G30.\n\n**Key points**\n\n- METAR: 10 minutes, true north. Tower: 2 minutes, magnetic north.\n- Gust in the METAR: at least 10 kt above the mean.\n- No G does not mean no variations.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.01",
+        "050.10.01.01.02"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.01, 050.10.01.01.02"
+    },
+    {
+      "concept_id": "ATPL_050_127_C02",
+      "title": "La visibilité : définition, mesure, unités",
+      "title_en": "Visibility: definition, measurement, units",
+      "content": "« Visibilité 3 000 m » décrit l’air, pas ce que vous verrez à coup sûr. Il faut savoir quel objet a servi de référence.\n\n### La définition\nLa **visibilité** aéronautique est la **plus grande** des deux distances suivantes :\n\n- celle à laquelle un **objet noir** de dimensions appropriées, situé près du sol, est vu et **reconnu** sur un fond lumineux ;\n- celle à laquelle des **feux d’environ 1 000 candelas** sont vus et identifiés sur un fond non éclairé.\n\nLa seconde dépend de l’obscurité : de nuit, dans le même air, les feux portent plus loin que l’objet noir. Une valeur qui monte au crépuscule ne prouve donc pas que l’air s’est éclairci.\n\n### La mesure\n- **Observateur** : il cherche les repères de distance connue, bâtiments ou collines le jour, feux la nuit, et retient le plus éloigné qu’il reconnaît, secteur par secteur.\n- **Transmissomètre** : un émetteur envoie un faisceau vers un récepteur placé **en face**, à quelques dizaines de mètres. Moins il arrive de lumière, plus l’air est trouble.\n- **Diffusomètre** (forward-scatter meter) : le récepteur est placé **hors** du faisceau et reçoit la lumière **diffusée** par un petit volume d’air. Plus il en reçoit, plus l’air est trouble.\n\nCes instruments n’analysent que l’air qui les entoure, puis en déduisent une distance. Un banc de brouillard à 2 km peut leur échapper.\n\n### Les unités\nEn Europe, on emploie le **mètre**, puis le **kilomètre** à partir de 5 km. Aux États-Unis, on emploie le **mille terrestre** (statute mile, SM) : 1 SM ≈ 1 609 m, à ne pas confondre avec le mille marin de 1 852 m. Ainsi, 2 SM ≈ 3 200 m.\n\n**À retenir**\n\n- La plus grande de deux distances : objet noir ou feux de 1 000 candelas.\n- Transmissomètre : lumière transmise. Diffusomètre : lumière diffusée.\n- 1 SM ≈ 1 609 m.",
+      "content_en": "“Visibility 3,000 m” describes the air, not what you are sure to see. You need to know which object was used as the reference.\n\n### The definition\nAeronautical **visibility** is the **greater** of the following two distances:\n\n- the one at which a **black object** of suitable dimensions, situated near the ground, is seen and **recognised** against a bright background;\n- the one at which **lights of about 1,000 candelas** are seen and identified against an unlit background.\n\nThe second depends on darkness: at night, in the same air, the lights carry further than the black object. A value that rises at dusk therefore does not prove that the air has cleared.\n\n### The measurement\n- **Observer**: looks for landmarks at known distances, buildings or hills by day, lights by night, and keeps the farthest one recognised, sector by sector.\n- **Transmissometer**: an emitter sends a beam to a receiver placed **opposite**, a few tens of metres away. The less light arrives, the murkier the air.\n- **Forward-scatter meter**: the receiver is placed **outside** the beam and receives the light **scattered** by a small volume of air. The more it receives, the murkier the air.\n\nThese instruments analyse only the air around them, then derive a distance from it. A fog bank 2 km away can escape them.\n\n### The units\nIn Europe, the **metre** is used, then the **kilometre** from 5 km upwards. In the United States, the **statute mile** (SM) is used: 1 SM ≈ 1,609 m, not to be confused with the nautical mile of 1,852 m. Thus, 2 SM ≈ 3,200 m.\n\n**Key points**\n\n- The greater of two distances: black object or lights of 1,000 candelas.\n- Transmissometer: transmitted light. Forward-scatter meter: scattered light.\n- 1 SM ≈ 1,609 m.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.03",
+        "050.10.01.01.04",
+        "050.10.01.01.07"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.03, 050.10.01.01.04, 050.10.01.01.07"
+    },
+    {
+      "concept_id": "ATPL_050_127_C03",
+      "title": "Visibilité au sol et visibilité dominante",
+      "title_en": "Ground visibility and prevailing visibility",
+      "content": "Autour d’un aérodrome, la visibilité change d’un côté à l’autre. Un seul nombre ne peut pas tout dire : il faut savoir comment il a été choisi.\n\n### La visibilité au sol\nLa **visibilité au sol** est la visibilité sur un aérodrome, communiquée par un **observateur accrédité** ou par des **systèmes automatiques**. C’est elle qui compte, avec le plafond, pour décoller ou atterrir en VFR (vol à vue) dans une zone de contrôle. Une estimation faite par le pilote depuis son poste n’en est pas une.\n\n### La visibilité dominante\nLa **visibilité dominante** (prevailing visibility) est la **plus grande** valeur atteinte sur **au moins la moitié** du tour d’horizon, ou de la surface de l’aérodrome. Les secteurs qui forment cette moitié peuvent être séparés.\n\nC’est la valeur principale du METAR. La visibilité **minimale** s’y ajoute, avec sa direction, si elle est :\n\n- inférieure à 1 500 m ;\n- ou inférieure à la moitié de la dominante, et à 5 000 m.\n\n### Exemple\n\n| Secteur | Largeur | Visibilité |\n|---|---|---|\n| Nord | 60° | 9 000 m |\n| Est | 100° | 6 000 m |\n| Sud | 120° | 4 000 m |\n| Ouest | 80° | 1 000 m |\n\nOn cumule en partant de la meilleure valeur. À 9 000 m : 60°. À 6 000 m ou plus : 160°, moins de la moitié. À 4 000 m ou plus : 280°, plus de la moitié. La visibilité dominante est donc de **4 000 m**. Le METAR ajoute 1 000 m vers l’ouest.\n\nLe piège : ce n’est ni la moyenne, ni la plus faible, ni la plus forte. Votre axe d’approche peut se trouver dans la mauvaise moitié.\n\n**À retenir**\n\n- Au sol : sur l’aérodrome, par un observateur accrédité ou un système automatique.\n- Dominante : la meilleure valeur tenue sur au moins la moitié de l’horizon.\n- Jusqu’à la moitié de l’horizon peut être plus mauvaise.",
+      "content_en": "Around an aerodrome, visibility changes from one side to the other. A single number cannot say everything: you need to know how it was chosen.\n\n### Ground visibility\n**Ground visibility** is the visibility at an aerodrome, as reported by an **accredited observer** or by **automatic systems**. This is the one that counts, with the ceiling, for a VFR (visual flight rules) take-off or landing in a control zone. An estimate made by the pilot from the cockpit does not qualify.\n\n### Prevailing visibility\n**Prevailing visibility** is the **greatest** value reached over **at least half** of the horizon circle, or of the surface of the aerodrome. The sectors that make up this half may be separate.\n\nIt is the main value of the METAR. The **minimum** visibility is added, with its direction, if it is:\n\n- less than 1,500 m;\n- or less than half of the prevailing visibility, and less than 5,000 m.\n\n### Example\n\n| Sector | Width | Visibility |\n|---|---|---|\n| North | 60° | 9,000 m |\n| East | 100° | 6,000 m |\n| South | 120° | 4,000 m |\n| West | 80° | 1,000 m |\n\nAdd up from the best value. At 9,000 m: 60°. At 6,000 m or more: 160°, less than half. At 4,000 m or more: 280°, more than half. The prevailing visibility is therefore **4,000 m**. The METAR adds 1,000 m towards the west.\n\nThe trap: it is neither the average, nor the lowest, nor the highest. Your approach path may lie in the poor half.\n\n**Key points**\n\n- Ground: at the aerodrome, by an accredited observer or an automatic system.\n- Prevailing: the best value held over at least half of the horizon.\n- Up to half of the horizon may be worse.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.05",
+        "050.10.01.01.06"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.05, 050.10.01.01.06"
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "title_en": "RVR: what it represents and how it is measured",
+      "content": "Par temps de brouillard, une seule question compte à l’arrondi : combien de feux de piste verrai-je devant moi ?\n\n### La définition\nLa **portée visuelle de piste** (RVR, runway visual range) est la distance jusqu’à laquelle le pilote d’un aéronef placé **sur l’axe de la piste** peut voir les **marques** de la piste, ou les **feux** qui la délimitent ou balisent son axe.\n\n### Un calcul, pas une simple mesure\nPersonne ne se tient sur l’axe. Trois données entrent dans le calcul :\n\n- la **transparence de l’air**, donnée par un transmissomètre ou un diffusomètre ;\n- la **luminance de fond**, c’est-à-dire la clarté ambiante ;\n- l’**intensité des feux** de piste.\n\nDes feux intenses se voient de plus loin, surtout quand le fond est sombre : la RVR dépasse alors souvent la visibilité.\n\n### Où sont les capteurs\nIls sont **le long de la piste**, à environ 2,5 m de hauteur et, en France, à une distance de 120 à 170 m de l’axe : assez près pour la représenter, assez loin pour ne pas être un obstacle. Le premier est à environ 300 m du seuil, à hauteur de la **zone de toucher des roues**. Le deuxième est vers **mi-piste**, le troisième à environ 300 m de l’autre bout, vers l’**extrémité d’arrêt**. La catégorie I demande la première position, la catégorie II les deux premières, la catégorie III les trois.\n\n### Moyennes et unités\nLa RVR est communiquée dès que la visibilité ou la RVR passe sous **1 500 m**. Elle est moyennée sur **1 minute** pour la tour et sur **10 minutes** pour le METAR. Elle s’exprime en **mètres**, par paliers de 25 m sous 400 m, de 50 m de 400 à 800 m et de 100 m au-dessus. Le résultat est arrondi **au palier inférieur**. Certains États, comme les États-Unis, emploient le **pied** : 1 200 ft ≈ 370 m. La visibilité y est donnée en milles terrestres, de 1 609 m environ.\n\n**À retenir**\n\n- RVR : vue depuis l’axe, marques ou feux de piste.\n- Transparence de l’air, luminance de fond, intensité des feux.\n- 1 minute à la tour, 10 minutes au METAR, arrondi vers le bas.",
+      "content_en": "In fog, only one question matters at the flare: how many runway lights will I see ahead of me?\n\n### The definition\n**Runway visual range** (RVR) is the distance over which the pilot of an aircraft **on the centre line of the runway** can see the runway surface **markings**, or the **lights** delineating the runway or identifying its centre line.\n\n### A calculation, not a simple measurement\nNobody stands on the centre line. Three inputs enter the calculation:\n\n- the **transparency of the air**, given by a transmissometer or a forward-scatter meter;\n- the **background luminance**, that is, the ambient brightness;\n- the **intensity of the runway lights**.\n\nIntense lights can be seen from further away, especially against a dark background: the RVR is then often greater than the visibility.\n\n### Where the sensors are\nThey are **along the runway**, at a height of about 2.5 m and, in France, at a distance of 120 to 170 m from the centre line: close enough to represent it, far enough not to be an obstacle. The first is about 300 m from the threshold, abeam the **touchdown zone**. The second is near the **mid-point**, the third about 300 m from the other end, towards the **stop end**. Category I requires the first position, category II the first two, category III all three.\n\n### Averages and units\nRVR is reported as soon as the visibility or the RVR falls below **1,500 m**. It is averaged over **1 minute** for the tower and over **10 minutes** for the METAR. It is expressed in **metres**, in steps of 25 m below 400 m, of 50 m from 400 to 800 m and of 100 m above. The result is rounded **down to the lower step**. Some States, such as the United States, use the **foot**: 1,200 ft ≈ 370 m. Visibility is given there in statute miles, of about 1,609 m.\n\n**Key points**\n\n- RVR: seen from the centre line, runway markings or lights.\n- Transparency of the air, background luminance, intensity of the lights.\n- 1 minute at the tower, 10 minutes in the METAR, rounded down.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.07",
+        "050.10.01.01.08",
+        "050.10.01.01.09",
+        "050.10.01.01.10",
+        "050.10.01.01.11"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.07, 050.10.01.01.08, 050.10.01.01.09, 050.10.01.01.10, 050.10.01.01.11"
+    },
+    {
+      "concept_id": "ATPL_050_127_C05",
+      "title": "Recevoir la RVR et la comparer aux visibilités",
+      "title_en": "Receiving RVR and comparing it with the visibilities",
+      "content": "En finale, une RVR vieille de vingt minutes ne vaut plus grand-chose. Le moyen par lequel elle arrive indique son âge.\n\n### Les moyens de transmission\n- **Contrôleur** (approche ou tour), par radio : la valeur la plus **fraîche**, lue sur son affichage.\n- **ATIS** (service automatique d’information de région terminale) : message enregistré, diffusé sur une fréquence ou par liaison de données.\n- **METAR et SPECI** (observation spéciale) : RVR moyenne de 10 minutes, dans un groupe qui commence par R.\n- **VOLMET** : METAR lus à la radio pour les avions en route, ou envoyés par liaison de données.\n\nQuand le contrôleur donne trois valeurs sans préciser les positions, l’ordre est fixe : **toucher des roues, mi-piste, extrémité d’arrêt**.\n\n### La comparaison\n\n| | Visibilité au sol | Visibilité dominante | RVR |\n|---|---|---|---|\n| Où | sur l’aérodrome | au moins la moitié de l’horizon | le long de la piste |\n| Vue par | observateur ou système automatique | observateur ou système automatique | calculée pour un pilote sur l’axe |\n| Repère | objet noir ou feux de 1 000 candelas | les mêmes | marques ou feux de la piste |\n| Intensité des feux de piste | sans effet | sans effet | prise en compte |\n\nLes écarts s’expliquent :\n\n- **RVR supérieure** à la visibilité : feux de piste intenses, surtout de nuit ;\n- **RVR inférieure** : banc de brouillard sur la piste, alors que le reste de l’aérodrome est dégagé.\n\n### Ce que la RVR ne dit pas\nElle décrit la vue **horizontale**, au niveau de la piste. En approche, le regard est oblique et traverse une couche souvent plus dense en altitude : à la hauteur de décision, on peut voir bien moins que la RVR annoncée.\n\n**À retenir**\n\n- Pour décider en finale : la RVR donnée par le contrôleur.\n- Trois valeurs : toucher, mi-piste, arrêt.\n- RVR et visibilité peuvent différer dans les deux sens.",
+      "content_en": "On final, a twenty-minute-old RVR is not worth much any more. The means by which it arrives tells you its age.\n\n### The means of transmission\n- **Controller** (approach or tower), by radio: the **freshest** value, read on the display.\n- **ATIS** (automatic terminal information service): recorded message, broadcast on a frequency or sent by data link.\n- **METAR and SPECI** (special observation): 10-minute mean RVR, in a group beginning with R.\n- **VOLMET**: METARs read over the radio for aircraft en route, or sent by data link.\n\nWhen the controller gives three values without stating the positions, the order is fixed: **touchdown, mid-point, stop end**.\n\n### The comparison\n\n| | Ground visibility | Prevailing visibility | RVR |\n|---|---|---|---|\n| Where | at the aerodrome | at least half of the horizon | along the runway |\n| Seen by | observer or automatic system | observer or automatic system | calculated for a pilot on the centre line |\n| Reference | black object or lights of 1,000 candelas | the same | runway markings or lights |\n| Intensity of the runway lights | no effect | no effect | taken into account |\n\nThe differences can be explained:\n\n- **RVR greater** than the visibility: intense runway lights, especially at night;\n- **RVR smaller**: fog bank on the runway, while the rest of the aerodrome is clear.\n\n### What the RVR does not say\nIt describes the **horizontal** view, at runway level. On approach, the line of sight is slanted and crosses a layer that is often denser higher up: at decision height, you may see much less than the reported RVR.\n\n**Key points**\n\n- To decide on final: the RVR given by the controller.\n- Three values: touchdown, mid-point, stop end.\n- RVR and visibility can differ in both directions.",
+      "difficulty": "advanced",
+      "tags": [
+        "ATPL"
+      ],
+      "objectives": [
+        "050.10.01.01.12",
+        "050.10.01.01.13"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.12, 050.10.01.01.13"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "ATPL_050_127_C01",
+      "concept_title": "Le vent mesuré et les rafales",
+      "level": 3,
+      "question": "Le graphique en annexe montre la vitesse du vent pendant les 10 minutes avant une observation. La direction reste constante. Quel vent figure dans le METAR ?\n\n![Annexe : vitesse du vent, minute par minute, pendant les 10 minutes avant l’observation](/illustrations/quiz-pro-050-127-f1.svg)",
+      "question_en": "The graph in the appendix shows the wind speed during the 10 minutes before an observation. The direction remains constant. Which wind appears in the METAR?\n\n![Appendix: wind speed, minute by minute, during the 10 minutes before the observation](/illustrations/en/quiz-pro-050-127-f1.svg)",
+      "options": [
+        "Environ 14 kt, sans rafales",
+        "Environ 20 kt, sans rafales",
+        "Environ 14 kt, avec rafales à 27 kt",
+        "Environ 20 kt, avec rafales à 27 kt"
+      ],
+      "options_en": [
+        "About 14 kt, without gusts",
+        "About 20 kt, without gusts",
+        "About 14 kt, with gusts of 27 kt",
+        "About 20 kt, with gusts of 27 kt"
+      ],
+      "correct_answer": "Environ 14 kt, avec rafales à 27 kt",
+      "explanation": "Le METAR prend la moyenne sur 10 minutes : 8 minutes vers 12,5 kt et 2 minutes vers 20 kt donnent environ 14 kt. Le maximum de 27 kt dépasse cette moyenne de 13 kt, donc de plus de 10 kt : les rafales sont indiquées. La valeur de 20 kt est la moyenne des 2 dernières minutes, celle que la tour communique ; comparé à elle, le maximum ne dépasserait que de 7 kt.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The METAR takes the 10-minute mean: 8 minutes at about 12.5 kt and 2 minutes at about 20 kt give about 14 kt. The maximum of 27 kt exceeds this mean by 13 kt, thus by more than 10 kt: gusts are reported. The value of 20 kt is the mean of the last 2 minutes, the one passed by the tower; compared with it, the maximum would exceed by only 7 kt.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.01",
+        "050.10.01.01.02"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.01, 050.10.01.01.02",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, MET.TR.205 et MET.TR.210",
+      "check": {
+        "expr": "(8*12.5+2*20)/10",
+        "value": 14,
+        "tol": 0.6
+      }
+    },
+    {
+      "concept_id": "ATPL_050_127_C01",
+      "concept_title": "Le vent mesuré et les rafales",
+      "level": 2,
+      "question": "Un METAR européen donne un vent de 24016KT, sans rafales. Quel vent maximal a pu être mesuré, au plus, pendant les 10 minutes de l’observation ?",
+      "question_en": "A European METAR gives a wind of 24016KT, without gusts. What maximum wind may have been measured, at most, during the 10 minutes of the observation?",
+      "options": [
+        "25 kt",
+        "16 kt",
+        "20 kt",
+        "31 kt"
+      ],
+      "options_en": [
+        "25 kt",
+        "16 kt",
+        "20 kt",
+        "31 kt"
+      ],
+      "correct_answer": "25 kt",
+      "explanation": "Les rafales sont indiquées quand le maximum dépasse la moyenne d’au moins 10 kt, donc à partir de 26 kt pour une moyenne de 16 kt. Un maximum de 25 kt reste donc caché. La valeur de 16 kt est la moyenne, pas une limite. La valeur de 20 kt suppose un seuil de 5 kt, réservé aux messages locaux quand des procédures antibruit sont appliquées ; 31 kt suppose un seuil de 16 kt, soit le double de la moyenne.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "Gusts are reported when the maximum exceeds the mean by at least 10 kt, thus from 26 kt for a mean of 16 kt. A maximum of 25 kt therefore remains hidden. The value of 16 kt is the mean, not a limit. The value of 20 kt assumes a threshold of 5 kt, reserved for local reports when noise abatement procedures are applied; 31 kt assumes a threshold of 16 kt, that is double the mean.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.01"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.01",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, MET.TR.205",
+      "check": {
+        "expr": "16+10-1",
+        "value": 25,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_127_C02",
+      "concept_title": "La visibilité : définition, mesure, unités",
+      "level": 1,
+      "question": "En météorologie aéronautique, quelle distance définit la visibilité de jour ?",
+      "question_en": "In aeronautical meteorology, which distance defines visibility by day?",
+      "options": [
+        "La plus grande à laquelle un objet noir, près du sol, est reconnu sur un fond lumineux",
+        "La plus grande à laquelle les marques de piste sont vues depuis l’axe de la piste",
+        "La plus petite à laquelle un objet noir, près du sol, cesse d’être vu en détail",
+        "La plus grande à laquelle un objet clair, près du sol, est aperçu sur un fond sombre"
+      ],
+      "options_en": [
+        "The greatest at which a black object, near the ground, is recognised against a bright background",
+        "The greatest at which the runway markings are seen from the centre line of the runway",
+        "The smallest at which a black object, near the ground, is no longer seen in detail",
+        "The greatest at which a light object, near the ground, is glimpsed against a dark background"
+      ],
+      "correct_answer": "La plus grande à laquelle un objet noir, près du sol, est reconnu sur un fond lumineux",
+      "explanation": "La définition retient la plus grande distance à laquelle un objet noir de dimensions appropriées est vu et reconnu sur un fond lumineux ; de nuit, elle s’appuie sur des feux d’environ 1 000 candelas. Le contraste est donc sombre sur clair, et l’objet doit être reconnu, pas seulement aperçu. La vue des marques depuis l’axe définit la portée visuelle de piste.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The definition uses the greatest distance at which a black object of suitable dimensions is seen and recognised against a bright background; at night, it relies on lights of about 1,000 candelas. The contrast is therefore dark on bright, and the object must be recognised, not merely glimpsed. The view of the markings from the centre line defines runway visual range.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.03"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.03",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_050_127_C02",
+      "concept_title": "La visibilité : définition, mesure, unités",
+      "level": 1,
+      "question": "Un transmissomètre et un diffusomètre surveillent la même piste. À partir de quoi le transmissomètre évalue-t-il la transparence de l’air ?",
+      "question_en": "A transmissometer and a forward-scatter meter monitor the same runway. From what does the transmissometer assess the transparency of the air?",
+      "options": [
+        "De la lumière qui atteint un récepteur placé en face de l’émetteur",
+        "De la lumière déviée vers un récepteur placé hors du faisceau",
+        "Du contraste d’une image de la piste prise par une caméra",
+        "Du temps que met une impulsion lumineuse à revenir du nuage"
+      ],
+      "options_en": [
+        "From the light that reaches a receiver placed opposite the emitter",
+        "From the light deflected towards a receiver placed outside the beam",
+        "From the contrast of an image of the runway taken by a camera",
+        "From the time a light pulse takes to return from the cloud"
+      ],
+      "correct_answer": "De la lumière qui atteint un récepteur placé en face de l’émetteur",
+      "explanation": "Le transmissomètre envoie un faisceau à travers une longueur d’air connue : la part qui arrive en face indique la transparence. La lumière déviée, reçue hors du faisceau, est le principe du diffusomètre. Le temps de retour d’une impulsion sert au télémètre de nuages, qui mesure la hauteur de la base.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The transmissometer sends a beam through a known length of air: the share that arrives opposite indicates the transparency. Deflected light, received outside the beam, is the principle of the forward-scatter meter. The return time of a pulse is used by the ceilometer, which measures the height of the cloud base.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_127_C02",
+      "concept_title": "La visibilité : définition, mesure, unités",
+      "level": 2,
+      "question": "Un message entièrement automatique annonce 10 km de visibilité, mais un pilote voit un épais banc de brouillard à 2 km de la piste. L’unique capteur est près de la piste et fonctionne bien. Comment l’expliquer ?",
+      "question_en": "A fully automatic report gives a visibility of 10 km, but a pilot sees a thick fog bank 2 km from the runway. The single sensor is near the runway and works properly. How can this be explained?",
+      "options": [
+        "Il réagit aux gouttes de pluie, mais les gouttelettes lui échappent",
+        "Il analyse un petit volume d’air voisin et en déduit une distance",
+        "Il mesure vers le haut et ne détecte que les couches qui le recouvrent",
+        "Il vise un repère éloigné, situé dans une autre direction que le banc"
+      ],
+      "options_en": [
+        "It reacts to raindrops, but fog droplets escape it",
+        "It analyses a small volume of nearby air and derives a distance from it",
+        "It measures upwards and detects only the layers that lie above it",
+        "It aims at a distant landmark, located in another direction than the bank"
+      ],
+      "correct_answer": "Il analyse un petit volume d’air voisin et en déduit une distance",
+      "explanation": "Le capteur mesure la transparence de l’air dans son voisinage immédiat, puis la convertit en une distance, comme si l’air était partout le même. Un banc situé à 2 km n’entre pas dans la mesure. Viser des repères éloignés est la méthode de l’observateur. La mesure verticale est celle du télémètre de nuages, et les gouttelettes de brouillard sont justement ce que le capteur détecte bien.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The sensor measures the transparency of the air in its immediate vicinity, then converts it into a distance, as if the air were the same everywhere. A bank 2 km away is not part of the measurement. Aiming at distant landmarks is the observer’s method. The vertical measurement is that of the ceilometer, and fog droplets are precisely what the sensor detects well.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.04"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.04",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_127_C03",
+      "concept_title": "Visibilité au sol et visibilité dominante",
+      "level": 2,
+      "question": "Autour d’un aérodrome, un observateur relève 8 000 m au nord (secteur de 90°), 5 000 m à l’ouest (90°), 3 000 m à l’est (100°) et 1 200 m au sud (80°). Quelle est la visibilité dominante ?",
+      "question_en": "Around an aerodrome, an observer notes 8,000 m to the north (90° sector), 5,000 m to the west (90°), 3,000 m to the east (100°) and 1,200 m to the south (80°). What is the prevailing visibility?",
+      "options": [
+        "1 200 m",
+        "4 350 m",
+        "5 000 m",
+        "3 000 m"
+      ],
+      "options_en": [
+        "1,200 m",
+        "4,350 m",
+        "5,000 m",
+        "3,000 m"
+      ],
+      "correct_answer": "5 000 m",
+      "explanation": "La visibilité dominante est la plus grande valeur atteinte sur au moins la moitié de l’horizon, soit 180°. Le nord seul ne couvre que 90° ; avec l’ouest, 5 000 m sont atteints ou dépassés sur 180°, exactement la moitié : cela suffit. Retenir 3 000 m revient à choisir le secteur le plus large, ou à cumuler depuis la plus mauvaise valeur. La valeur de 4 350 m est la moyenne pondérée des secteurs, et 1 200 m est la visibilité minimale, que le METAR donne à part.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "Prevailing visibility is the greatest value reached over at least half of the horizon, that is 180°. The north alone covers only 90°; with the west, 5,000 m is reached or exceeded over 180°, exactly half: that is enough. Choosing 3,000 m means taking the widest sector, or adding up from the worst value. The value of 4,350 m is the weighted mean of the sectors, and 1,200 m is the minimum visibility, which the METAR gives separately.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.05"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.05",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_050_127_C03",
+      "concept_title": "Visibilité au sol et visibilité dominante",
+      "level": 1,
+      "question": "Au sens des règles de l’air européennes, qu’est-ce que la visibilité au sol ?",
+      "question_en": "Within the meaning of the European rules of the air, what is ground visibility?",
+      "options": [
+        "Celle du sol, mesurée à la verticale par un avion qui survole l’aérodrome",
+        "Celle d’un aérodrome, estimée par un pilote depuis le poste de son avion au roulage",
+        "Celle d’une piste, calculée pour un pilote sur l’axe d’après l’intensité des feux",
+        "Celle d’un aérodrome, communiquée par un observateur accrédité ou un système automatique"
+      ],
+      "options_en": [
+        "That of the ground, measured vertically by an aeroplane overflying the aerodrome",
+        "That of an aerodrome, estimated by a pilot from the cockpit while taxiing",
+        "That of a runway, calculated for a pilot on the centre line from the intensity of the lights",
+        "That of an aerodrome, reported by an accredited observer or an automatic system"
+      ],
+      "correct_answer": "Celle d’un aérodrome, communiquée par un observateur accrédité ou un système automatique",
+      "explanation": "La visibilité au sol vaut pour un aérodrome et vient d’une source reconnue : observateur accrédité ou système automatique. L’estimation d’un pilote ne remplit pas cette condition. La valeur calculée pour un pilote sur l’axe est la portée visuelle de piste, et la vue vers le bas est une visibilité verticale.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "Ground visibility applies to an aerodrome and comes from a recognised source: accredited observer or automatic system. A pilot’s estimate does not meet this condition. The value calculated for a pilot on the centre line is the runway visual range, and the downward view is a vertical visibility.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.06"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.06",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air"
+      ],
+      "regulatory_reference": "SERA, article 2, point 82"
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "concept_title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "level": 1,
+      "question": "Jusqu’à quelle limite s’étend la portée visuelle de piste (RVR) ? C’est la distance sur laquelle :",
+      "question_en": "How far does runway visual range (RVR) extend? It is the distance over which:",
+      "options": [
+        "un observateur près du seuil voit un objet noir sur un fond lumineux",
+        "un pilote sur l’axe voit les marques de la piste, ou les feux qui la balisent",
+        "un contrôleur à la tour voit les feux de bord, ou un avion sur la piste",
+        "un pilote en finale voit les feux d’approche, ou les marques du seuil"
+      ],
+      "options_en": [
+        "an observer near the threshold sees a black object against a bright background",
+        "a pilot on the centre line sees the runway markings, or the lights identifying it",
+        "a controller in the tower sees the edge lights, or an aeroplane on the runway",
+        "a pilot on final sees the approach lights, or the threshold markings"
+      ],
+      "correct_answer": "un pilote sur l’axe voit les marques de la piste, ou les feux qui la balisent",
+      "explanation": "La RVR est définie depuis l’axe de la piste : distance jusqu’à laquelle on y voit les marques, ou les feux qui délimitent la piste ou balisent son axe. Ce n’est pas la vue oblique d’un pilote en finale. L’objet noir sur fond lumineux appartient à la définition de la visibilité, et la vue depuis la tour n’entre dans aucune de ces définitions.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "RVR is defined from the centre line of the runway: the distance over which the markings can be seen there, or the lights delineating the runway or identifying its centre line. It is not the slant view of a pilot on final. The black object against a bright background belongs to the definition of visibility, and the view from the tower is part of neither definition.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.08"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.08",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "concept_title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "level": 2,
+      "question": "Le soir, dans un brouillard dont la densité ne change pas, la nuit tombe. Les feux de piste gardent la même intensité. Comment évolue la RVR ?",
+      "question_en": "In the evening, in a fog whose density does not change, night falls. The runway lights keep the same intensity. How does the RVR change?",
+      "options": [
+        "Elle augmente, car le capteur reçoit moins de lumière du soleil",
+        "Elle augmente, car les feux ressortent mieux sur un fond plus sombre",
+        "Elle diminue, car les marques de la piste ne sont plus éclairées",
+        "Elle reste la même, car elle ne dépend que de la densité du brouillard"
+      ],
+      "options_en": [
+        "It increases, because the sensor receives less sunlight",
+        "It increases, because the lights stand out better against a darker background",
+        "It decreases, because the runway markings are no longer lit",
+        "It stays the same, because it depends only on the density of the fog"
+      ],
+      "correct_answer": "Elle augmente, car les feux ressortent mieux sur un fond plus sombre",
+      "explanation": "La RVR se calcule avec la transparence de l’air, la luminance de fond et l’intensité des feux. Ici, seule la luminance de fond change : elle baisse, le contraste des feux augmente et ils se voient de plus loin. Le capteur mesure toujours la même transparence. Dans le brouillard, ce sont les feux, et non les marques, qui donnent la plus grande distance.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "RVR is calculated from the transparency of the air, the background luminance and the intensity of the lights. Here only the background luminance changes: it falls, the contrast of the lights increases and they are seen from further away. The sensor still measures the same transparency. In fog, it is the lights, not the markings, that give the greater distance.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.09",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP France, GEN 3.5"
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "concept_title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "level": 3,
+      "question": "Au toucher des roues, les dix dernières RVR d’une minute baissent sans saut brusque. Elles valent, en mètres : 680, 670, 650, 630, 610, 590, 560, 520, 480 et 430. Les paliers sont de 50 m. Quelles RVR donnent alors le METAR et la tour ?",
+      "question_en": "At touchdown, the last ten one-minute RVR values fall without any abrupt jump. They are, in metres: 680, 670, 650, 630, 610, 590, 560, 520, 480 and 430. The steps are 50 m. Which RVR do the METAR and the tower then give?",
+      "options": [
+        "650 m au METAR et 450 m à la tour",
+        "400 m au METAR et 550 m à la tour",
+        "550 m au METAR et 400 m à la tour",
+        "600 m au METAR et 450 m à la tour"
+      ],
+      "options_en": [
+        "650 m in the METAR and 450 m at the tower",
+        "400 m in the METAR and 550 m at the tower",
+        "550 m in the METAR and 400 m at the tower",
+        "600 m in the METAR and 450 m at the tower"
+      ],
+      "correct_answer": "550 m au METAR et 400 m à la tour",
+      "explanation": "Le METAR donne la moyenne de 10 minutes : 5 820 ÷ 10 = 582 m, arrondis au palier inférieur, soit 550 m. La tour donne la dernière minute : 430 m, soit 400 m. Un arrondi au palier le plus proche ou supérieur donnerait 600 m et 450 m, donc une valeur trop optimiste. Quand le brouillard s’épaissit, la tour annonce donc moins que le METAR.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The METAR gives the 10-minute mean: 5,820 ÷ 10 = 582 m, rounded down to the lower step, that is 550 m. The tower gives the last minute: 430 m, that is 400 m. Rounding to the nearest or higher step would give 600 m and 450 m, a value that is too optimistic. When the fog thickens, the tower therefore gives less than the METAR.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.09"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.09",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-traffic-managementair-navigation-services"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, MET.TR.210 et MET.TR.205",
+      "check": {
+        "expr": "(680+670+650+630+610+590+560+520+480+430)/10-32",
+        "value": 550,
+        "tol": 0.1
+      }
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "concept_title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "level": 1,
+      "question": "Où se trouve le capteur qui fournit la RVR de la zone de toucher des roues ?",
+      "question_en": "Where is the sensor that provides the RVR of the touchdown zone?",
+      "options": [
+        "Dans l’axe de la piste, à environ 300 m avant le seuil",
+        "À côté de la piste, à environ 300 m avant le seuil",
+        "Au parc météorologique, sur le mât qui mesure le vent",
+        "À côté de la piste, à environ 300 m après le seuil"
+      ],
+      "options_en": [
+        "On the runway centre line, about 300 m before the threshold",
+        "Beside the runway, about 300 m before the threshold",
+        "In the meteorological enclosure, on the mast that measures the wind",
+        "Beside the runway, about 300 m beyond the threshold"
+      ],
+      "correct_answer": "À côté de la piste, à environ 300 m après le seuil",
+      "explanation": "Le capteur est placé à côté de la piste, sur une ligne parallèle à son axe, à environ 300 m en aval du seuil : là où les roues touchent. Avant le seuil, il décrirait l’air de l’approche, et sur l’axe il serait un obstacle. Le mât du parc météorologique mesure le vent à environ 10 m, loin de la hauteur des yeux d’un pilote sur la piste.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The sensor is placed beside the runway, on a line parallel to its centre line, about 300 m beyond the threshold: where the wheels touch. Before the threshold, it would describe the air of the approach, and on the centre line it would be an obstacle. The mast of the meteorological enclosure measures the wind at about 10 m, far from the eye height of a pilot on the runway.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.10"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.10",
+      "source_references": [
+        "https://www.sia.aviation-civile.gouv.fr/"
+      ],
+      "regulatory_reference": "AIP France, GEN 3.5"
+    },
+    {
+      "concept_id": "ATPL_050_127_C05",
+      "concept_title": "Recevoir la RVR et la comparer aux visibilités",
+      "level": 2,
+      "question": "En finale, la tour annonce : « RVR piste 26, 550 mètres, 400 mètres, 300 mètres », sans préciser les positions. Où la vue sera-t-elle la plus réduite ?",
+      "question_en": "On final, the tower reports: “RVR runway 26, 550 metres, 400 metres, 300 metres”, without stating the positions. Where will the view be most restricted?",
+      "options": [
+        "En courte finale, juste avant de passer le seuil",
+        "Au milieu de la piste, pendant le freinage",
+        "En fin de roulement, vers l’extrémité d’arrêt",
+        "Au toucher, à quelques centaines de mètres du seuil"
+      ],
+      "options_en": [
+        "On short final, just before crossing the threshold",
+        "In the middle of the runway, during braking",
+        "At the end of the roll, towards the stop end",
+        "At touchdown, a few hundred metres from the threshold"
+      ],
+      "correct_answer": "En fin de roulement, vers l’extrémité d’arrêt",
+      "explanation": "Sans indication de position, les valeurs suivent un ordre fixe : zone de toucher des roues, point médian, extrémité d’arrêt. La plus faible, 300 m, concerne donc la fin du roulement ; on touche avec 550 m et on trouve 400 m à mi-piste. La RVR ne décrit jamais la vue oblique de la finale.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "Without a stated position, the values follow a fixed order: touchdown zone, mid-point, stop end. The lowest, 300 m, therefore concerns the end of the roll; touchdown takes place with 550 m and 400 m is found at the mid-point. RVR never describes the slant view on final.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.12",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Règlement (UE) 2017/373, MET.TR.205 c) ; Doc 4444, 12.3.1.8"
+    },
+    {
+      "concept_id": "ATPL_050_127_C05",
+      "concept_title": "Recevoir la RVR et la comparer aux visibilités",
+      "level": 1,
+      "question": "Une approche commence dans un brouillard qui évolue vite. Par quel moyen l’équipage reçoit-il la RVR la plus récente ?",
+      "question_en": "An approach begins in a rapidly changing fog. By what means does the crew receive the most recent RVR?",
+      "options": [
+        "Par l’ATIS, qui diffuse un message enregistré",
+        "Par le VOLMET, qui diffuse les METAR de la région",
+        "Par le TAF, qui couvre l’heure de l’atterrissage",
+        "Par radio, du contrôleur qui la lit sur son affichage"
+      ],
+      "options_en": [
+        "By the ATIS, which broadcasts a recorded message",
+        "By the VOLMET, broadcasting the METARs of the region",
+        "By the TAF, which covers the time of landing",
+        "By radio, from the controller who reads it on a display"
+      ],
+      "correct_answer": "Par radio, du contrôleur qui la lit sur son affichage",
+      "explanation": "Le contrôleur dispose d’un affichage tenu à jour en permanence, avec une RVR moyennée sur 1 minute. L’ATIS et le VOLMET peuvent aussi contenir la RVR, mais dans un message déjà enregistré ou dans un METAR moyenné sur 10 minutes. Le TAF est une prévision : il ne contient pas de RVR observée.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "The controller has a display that is constantly updated, with an RVR averaged over 1 minute. The ATIS and the VOLMET may also contain the RVR, but in a message already recorded or in a METAR averaged over 10 minutes. The TAF is a forecast: it contains no observed RVR.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.12"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.12",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/jMIWMg9YgaoW/4444_cons_fr.pdf"
+      ]
+    },
+    {
+      "concept_id": "ATPL_050_127_C04",
+      "concept_title": "La RVR : ce qu’elle représente et comment on la mesure",
+      "level": 2,
+      "question": "Un bulletin américain annonce une visibilité de 1,5 SM (mille terrestre) et une RVR de 1 800 ft. Que valent-elles environ en mètres ?",
+      "question_en": "An American report gives a visibility of 1.5 SM (statute miles) and an RVR of 1,800 ft. What are they worth approximately in metres?",
+      "options": [
+        "2 400 m et 600 m",
+        "2 400 m et 550 m",
+        "2 800 m et 550 m",
+        "2 800 m et 600 m"
+      ],
+      "options_en": [
+        "2,400 m and 600 m",
+        "2,400 m and 550 m",
+        "2,800 m and 550 m",
+        "2,800 m and 600 m"
+      ],
+      "correct_answer": "2 400 m et 550 m",
+      "explanation": "Un mille terrestre vaut environ 1 609 m : 1,5 × 1 609 ≈ 2 400 m. Un pied vaut 0,3048 m : 1 800 × 0,3048 ≈ 550 m. La valeur de 2 800 m vient du mille marin, de 1 852 m, et 600 m vient d’une division par 3, trop grossière près d’un minimum opérationnel.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "A statute mile is about 1,609 m: 1.5 × 1,609 ≈ 2,400 m. A foot is 0.3048 m: 1,800 × 0.3048 ≈ 550 m. The value of 2,800 m comes from the nautical mile, of 1,852 m, and 600 m comes from dividing by 3, too coarse close to an operating minimum.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.11",
+        "050.10.01.01.07"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.11, 050.10.01.01.07",
+      "source_references": [
+        "https://www.easa.europa.eu/en/downloads/120771/en"
+      ],
+      "check": {
+        "expr": "1.5*1609",
+        "value": 2400,
+        "tol": 20
+      }
+    },
+    {
+      "concept_id": "ATPL_050_127_C05",
+      "concept_title": "Recevoir la RVR et la comparer aux visibilités",
+      "level": 3,
+      "question": "Un pilote compare la visibilité au sol, la visibilité dominante et la RVR. 1. De nuit, des feux de piste intenses peuvent donner une RVR supérieure à la visibilité au sol. 2. La visibilité dominante est la plus faible valeur relevée autour de l’aérodrome. 3. Un banc de brouillard sur la piste peut donner une RVR très inférieure à la visibilité dominante. 4. La RVR correspond à la vue oblique d’un pilote à la hauteur de décision. Quelles affirmations sont exactes ?",
+      "question_en": "A pilot compares ground visibility, prevailing visibility and RVR. 1. At night, intense runway lights can give an RVR greater than the ground visibility. 2. Prevailing visibility is the lowest value noted around the aerodrome. 3. A fog bank on the runway can give an RVR much lower than the prevailing visibility. 4. RVR corresponds to the slant view of a pilot at decision height. Which statements are correct?",
+      "options": [
+        "1 et 3",
+        "2 et 4",
+        "2 et 3",
+        "1 et 4"
+      ],
+      "options_en": [
+        "1 and 3",
+        "2 and 4",
+        "2 and 3",
+        "1 and 4"
+      ],
+      "correct_answer": "1 et 3",
+      "explanation": "La RVR tient compte de l’intensité des feux : de nuit, elle dépasse souvent la visibilité. Elle ne concerne que la piste : un banc posé dessus la réduit, même si plus de la moitié de l’aérodrome reste dégagée. La visibilité dominante est la plus grande valeur tenue sur au moins la moitié de l’horizon, pas la plus faible. La RVR est une vue horizontale depuis l’axe, au niveau de la piste.\n\n![Vue de dessus d’un aérodrome avec un tour d’horizon en secteurs, un mât à vent et trois capteurs le long de la piste](/illustrations/pro-050-127.svg)",
+      "explanation_en": "RVR takes the intensity of the lights into account: at night, it is often greater than the visibility. It concerns only the runway: a bank lying on it reduces the RVR, even if more than half of the aerodrome remains clear. Prevailing visibility is the greatest value held over at least half of the horizon, not the lowest. RVR is a horizontal view from the centre line, at runway level.\n\n![Top view of an aerodrome with a horizon circle in sectors, a wind mast and three sensors along the runway](/illustrations/en/pro-050-127.svg)",
+      "tags": [
+        "ATPL",
+        "exam-mcq",
+        "exam-subject:050",
+        "exam-topic:10"
+      ],
+      "practice_format": "mcq",
+      "objectives": [
+        "050.10.01.01.13"
+      ],
+      "licences": [
+        "ATPL",
+        "CPL",
+        "IR"
+      ],
+      "syllabus_reference": "AMC1 FCL.310; FCL.515(b); FCL.615(b) — 050.10.01.01.13",
+      "source_references": [
+        "https://www.bazl.admin.ch/dam/fr/sd-web/3MhPJDEszhIT/an03_cons_fr.pdf"
+      ],
+      "regulatory_reference": "Annexe 3, chapitre 1"
+    }
+  ],
+  "figures": [
+    {
+      "src": "/illustrations/quiz-pro-050-127-f1.svg",
+      "alt": "Annexe : vitesse du vent, minute par minute, pendant les 10 minutes avant l’observation",
+      "alt_en": "Appendix: wind speed, minute by minute, during the 10 minutes before the observation",
+      "kind": "xy",
+      "params": {
+        "x": {
+          "label": "Temps avant l’observation (min)",
+          "label_en": "Time before the observation (min)",
+          "min": -10,
+          "max": 0,
+          "step": 1
+        },
+        "y": {
+          "label": "Vitesse du vent (kt)",
+          "label_en": "Wind speed (kt)",
+          "min": 0,
+          "max": 30,
+          "step": 5
+        },
+        "curves": [
+          {
+            "pts": [
+              [
+                -10,
+                12
+              ],
+              [
+                -9.6,
+                13.5
+              ],
+              [
+                -9.2,
+                11.5
+              ],
+              [
+                -8.8,
+                12.5
+              ],
+              [
+                -8.4,
+                14
+              ],
+              [
+                -8,
+                12
+              ],
+              [
+                -7.6,
+                11
+              ],
+              [
+                -7.2,
+                13
+              ],
+              [
+                -6.8,
+                14
+              ],
+              [
+                -6.4,
+                12
+              ],
+              [
+                -6,
+                11.5
+              ],
+              [
+                -5.6,
+                13
+              ],
+              [
+                -5.2,
+                13.5
+              ],
+              [
+                -4.8,
+                12
+              ],
+              [
+                -4.4,
+                11
+              ],
+              [
+                -4,
+                12.5
+              ],
+              [
+                -3.6,
+                14
+              ],
+              [
+                -3.2,
+                12.5
+              ],
+              [
+                -2.8,
+                11.5
+              ],
+              [
+                -2.4,
+                13
+              ],
+              [
+                -2,
+                15
+              ],
+              [
+                -1.75,
+                19
+              ],
+              [
+                -1.5,
+                22
+              ],
+              [
+                -1.25,
+                27
+              ],
+              [
+                -1,
+                22
+              ],
+              [
+                -0.75,
+                19
+              ],
+              [
+                -0.5,
+                18
+              ],
+              [
+                -0.25,
+                19
+              ],
+              [
+                0,
+                18.5
+              ]
+            ]
+          }
+        ],
+        "points": {}
+      }
+    }
+  ]
+}

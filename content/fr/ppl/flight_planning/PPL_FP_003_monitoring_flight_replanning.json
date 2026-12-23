@@ -1,0 +1,743 @@
+{
+  "metadata": {
+    "module_id": "PPL_FP_003",
+    "program": "PPL",
+    "subject": "Flight Planning",
+    "chapter_title": "Suivre le vol et replanifier",
+    "chapter_title_en": "Monitoring the flight and replanning",
+    "learning_objective": "Contrôler le carburant en vol, situer le point équitemps et le point de non-retour, puis décider d’un déroutement et l’annoncer.",
+    "learning_objective_en": "Check fuel in flight, locate the point of equal time and the point of no return, then decide on a diversion and announce it.",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "tags": [
+      "flight_planning",
+      "PPL"
+    ],
+    "estimated_duration_minutes": 50,
+    "content_status": "draft",
+    "reference_checked_on": "2026-12-22",
+    "scope": "PPL(A), France / cadre européen",
+    "sources": [
+      {
+        "title": "EASA — Air Operations, Part-NCO",
+        "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      },
+      {
+        "title": "DGAC — SERA et compléments français, version du 17 janvier 2026",
+        "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 16 : navigation",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      },
+      {
+        "title": "FAA — PHAK, chapitre 11 : performances",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      },
+      {
+        "title": "UK CAA — Skyway Code",
+        "url": "https://www.caa.co.uk/publication/download/16110"
+      }
+    ],
+    "illustration": {
+      "src": "/illustrations/ppl-fp-003.svg",
+      "alt": "Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.",
+      "alt_en": "A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.",
+      "title": "Point équitemps et point de non-retour",
+      "title_en": "Point of equal time and point of no return",
+      "subtitle": "Route de 150 NM, Vp 100 kt, 20 kt de vent de face à l’aller. Autonomie disponible : 3 h.",
+      "subtitle_en": "150 NM route, TAS 100 kt, 20 kt of headwind outbound. Available endurance: 3 h."
+    },
+    "exam_subject": "flight_performance_planning",
+    "coverage_status": "partial",
+    "teaching_order": 4
+  },
+  "concepts": [
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "title": "Contrôler le carburant en vol",
+      "title_en": "Checking fuel in flight",
+      "content": "![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)\n\nLe vent et le débit ne sont jamais tout à fait ceux du bilan. Un contrôle régulier permet de décider pendant qu’il reste encore plusieurs solutions.\n\n### La méthode\n\nÀ chaque point tournant, et environ toutes les 30 min :\n\n- noter l’heure et le carburant utilisable restant ;\n- mesurer la **vitesse sol réelle** = distance parcourue × 60 / minutes, et corriger l’heure d’arrivée ;\n- calculer le **débit réel** depuis le décollage ;\n- en déduire le **carburant prévu à l’arrivée** = restant − temps restant × débit réel ;\n- le comparer à la réserve finale, augmentée du dégagement si un terrain de repli est prévu.\n\nExemple : à 1000 UTC il reste 60 L, le débit réel est de 28 L/h et l’arrivée est prévue à 1130. 60 − 1,5 × 28 = 18 L. La réserve finale de 30 min vaut 14 L : elle est préservée, avec 4 L de marge.\n\nExemple pour l’heure : 24 NM parcourus en 16 min donnent 24 × 60 / 16 = 90 kt, au lieu des 100 kt prévus. Les 45 NM restants prendront 45 / 90 × 60 = 30 min, au lieu de 27. C’est cette durée qui sert au calcul du carburant.\n\n### Lire la tendance\n\n| Heure UTC | Prévu | Restant, cas A | Restant, cas B |\n|---|---|---|---|\n| 0900 (décollage) | 90 L | 85 L | 90 L |\n| 0930 | 78 L | 73 L | 75 L |\n| 1000 | 66 L | 61 L | 60 L |\n\n- Cas A : l’écart reste de 5 L. L’avion est parti avec moins que prévu, mais il consomme normalement.\n- Cas B : l’écart grandit, de 0 à 3 puis 6 L. Le débit réel dépasse le débit prévu, ou il y a une fuite.\n\nL’écart qui grandit est le plus dangereux, car il continuera jusqu’à l’arrivée.\n\n### La vitesse sol limite\n\nLe carburant disponible fixe un temps de vol, donc une vitesse sol (Vs, GS) minimale. Exemple : 48 L restants, 24 L/h, réserve finale de 12 L. On peut consommer 36 L, soit voler 1 h 30. Pour 120 NM à parcourir, la Vs ne doit pas descendre sous 80 kt.\n\n**À retenir**\n\n- Comparer à la réserve finale le carburant prévu à l’atterrissage.\n- Calculer avec le débit réel, pas avec celui du manuel.\n- Vs réelle = distance × 60 / minutes : elle donne la nouvelle heure d’arrivée.\n- Écart constant : départ moins plein. Écart croissant : débit trop fort ou fuite.",
+      "content_en": "![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)\n\nWind and fuel flow are never quite those of the fuel plan. A regular check lets you decide while several solutions are still available.\n\n### The method\n\nAt each turning point, and about every 30 min:\n\n- note the time and the usable fuel remaining;\n- measure the **actual groundspeed** = distance flown × 60 / minutes, and correct the arrival time;\n- work out the **actual fuel flow** since take-off;\n- deduce the **expected fuel on arrival** = remaining − time to go × actual flow;\n- compare it with the final reserve, plus the alternate fuel if a fallback aerodrome is planned.\n\nExample: at 1000 UTC 60 L are left, the actual flow is 28 L/h and arrival is expected at 1130. 60 − 1.5 × 28 = 18 L. The 30 min final reserve is 14 L: it is preserved, with a 4 L margin.\n\nExample for the time: 24 NM flown in 16 min give 24 × 60 / 16 = 90 kt, instead of the 100 kt planned. The remaining 45 NM will take 45 / 90 × 60 = 30 min, instead of 27. This is the time to use in the fuel calculation.\n\n### Reading the trend\n\n| UTC time | Planned | Remaining, case A | Remaining, case B |\n|---|---|---|---|\n| 0900 (take-off) | 90 L | 85 L | 90 L |\n| 0930 | 78 L | 73 L | 75 L |\n| 1000 | 66 L | 61 L | 60 L |\n\n- Case A: the gap stays at 5 L. The aeroplane left with less than planned, but its consumption is normal.\n- Case B: the gap grows, from 0 to 3 and then 6 L. The actual flow is higher than planned, or there is a leak.\n\nThe growing gap is the more dangerous one, because it will go on growing until arrival.\n\n### The limiting groundspeed\n\nThe available fuel sets a flight time, and so a minimum groundspeed (GS). Example: 48 L left, 24 L/h, final reserve of 12 L. You can burn 36 L, that is fly for 1 h 30. With 120 NM to go, the GS must not drop below 80 kt.\n\n**Key points**\n\n- Compare the fuel expected at landing with the final reserve.\n- Calculate with the actual flow, not with the one in the manual.\n- Actual GS = distance × 60 / minutes: it gives the new arrival time.\n- Constant gap: less fuel at departure. Growing gap: flow too high, or a leak.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.13",
+        "FPP.16"
+      ],
+      "learning_objective": "Contrôler le carburant en vol",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan ; Suivi du vol et replanification : route, temps, carburant"
+    },
+    {
+      "concept_id": "PPL_FP_003_C02",
+      "title": "Le point équitemps (PET)",
+      "title_en": "The point of equal time (PET)",
+      "content": "Un passager se sent mal en route : faut-il continuer ou faire demi-tour ? Le point équitemps donne la réponse à l’avance.\n\n### Définition\n\nLe **point équitemps** (PET, point of equal time) est le point de la route d’où il faut autant de temps pour gagner la destination que pour revenir au départ. Avant lui, revenir est plus rapide. Après lui, continuer est plus rapide.\n\n### Calcul\n\nDistance du départ au PET = distance totale × Vs retour ÷ (Vs aller + Vs retour)\n\nExemple : route de 150 NM, vitesse propre (Vp, TAS) de 100 kt, 20 kt de vent de face à l’aller. La Vs est de 80 kt à l’aller et de 120 kt au retour. 150 × 120 ÷ 200 = 90 NM.\n\nVérification : il reste 60 NM à 80 kt, soit 45 min ; revenir demande 90 NM à 120 kt, soit 45 min aussi.\n\nL’erreur classique est de mettre la Vs aller au numérateur : on trouve alors 60 NM, qui est la distance du PET à la **destination**.\n\n### Effet du vent\n\n- Sans vent : le PET est au milieu de la route.\n- Vent de face à l’aller : il est plus près de la destination, car le retour est rapide.\n- Vent arrière à l’aller : il est plus près du départ, car le retour est lent.\n\nLe PET compare des **temps**, pas des distances. Entre le PET et le milieu de la route, l’aérodrome le plus proche n’est pas celui que l’on atteint le premier. Il ne dépend pas non plus du carburant à bord.\n\n**À retenir**\n\n- PET : même temps pour continuer et pour revenir.\n- La Vs retour va au numérateur.\n- Le vent déplace le PET vers le côté d’où il souffle.",
+      "content_en": "A passenger feels ill en route: should you continue or turn back? The equal time point gives the answer in advance.\n\n### Definition\n\nThe **point of equal time** (PET) is the point on the route from which it takes as long to reach the destination as to return to the departure aerodrome. Before it, returning is quicker. After it, continuing is quicker.\n\n### Calculation\n\nDistance from departure to the PET = total distance × return GS ÷ (outbound GS + return GS)\n\nExample: a route of 150 NM, a true airspeed (TAS) of 100 kt, 20 kt of headwind outbound. The GS is 80 kt outbound and 120 kt on the return. 150 × 120 ÷ 200 = 90 NM.\n\nCheck: 60 NM remain at 80 kt, which is 45 min; returning takes 90 NM at 120 kt, also 45 min.\n\nThe classic error is to put the outbound GS on top: this gives 60 NM, which is the distance from the PET to the **destination**.\n\n### Effect of the wind\n\n- No wind: the PET is halfway along the route.\n- Headwind outbound: it is closer to the destination, because the return is fast.\n- Tailwind outbound: it is closer to the departure aerodrome, because the return is slow.\n\nThe PET compares **times**, not distances. Between the PET and the halfway point, the nearest aerodrome is not the one reached first. Nor does it depend on the fuel on board.\n\n**Key points**\n\n- PET: the same time to continue and to return.\n- The return GS goes on top.\n- The wind moves the PET towards the side it blows from.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.16"
+      ],
+      "learning_objective": "Le point équitemps (PET)",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant"
+    },
+    {
+      "concept_id": "PPL_FP_003_C03",
+      "title": "Le point de non-retour (PNR)",
+      "title_en": "The point of no return (PNR)",
+      "content": "Vers une île ou un aérodrome isolé, il faut savoir jusqu’où l’on peut aller en gardant la possibilité de revenir.\n\n### Définition\n\nLe **point de non-retour** (PNR, point of no return) est le point le plus éloigné d’où l’avion peut encore revenir au départ avec sa réserve finale intacte. La décision de continuer se prend avant de l’atteindre, avec une météo de destination à jour.\n\n### Calcul\n\n- **Autonomie disponible** = (utilisable − réserve finale) ÷ débit.\n- Temps jusqu’au PNR = autonomie disponible × Vs retour ÷ (Vs aller + Vs retour).\n- Distance = ce temps × Vs aller.\n\nExemple : 90 L utilisables, 15 L de réserve finale, 25 L/h. Autonomie disponible : 75 ÷ 25 = 3 h. Avec une Vs de 80 kt à l’aller et de 120 kt au retour : 3 × 120 ÷ 200 = 1,8 h, soit 1 h 48. Distance : 144 NM.\n\nOublier de retirer la réserve finale place le point trop loin.\n\n### Effet du vent et du carburant\n\nSans vent, l’aller prend la moitié de l’autonomie disponible, ici 1 h 30 pour 150 NM. Un vent dans l’axe de la route, de face **ou** arrière, rapproche le PNR du départ : 144 NM ici. Le trajet contre le vent fait perdre plus de temps que l’autre n’en fait gagner.\n\n| Point | Question posée | Dépend du carburant ? |\n|---|---|---|\n| PET | où arrive-t-on le plus vite ? | non |\n| PNR | peut-on encore revenir ? | oui |\n\nAjouter du carburant éloigne donc le PNR sans déplacer le PET. Un débit réel plus fort que prévu rapproche le PNR : il faut le recalculer.\n\n**À retenir**\n\n- PNR : dernier point d’où l’on revient, réserve finale intacte.\n- Retirer la réserve finale avant de calculer l’autonomie disponible.\n- C’est par vent nul que le PNR est le plus éloigné.",
+      "content_en": "Towards an island or an isolated aerodrome, you need to know how far you can go while still being able to come back.\n\n### Definition\n\nThe **point of no return** (PNR) is the furthest point from which the aeroplane can still return to the departure aerodrome with its final reserve intact. The decision to continue is made before reaching it, with up-to-date weather for the destination.\n\n### Calculation\n\n- **Available endurance** = (usable fuel − final reserve) ÷ fuel flow.\n- Time to the PNR = available endurance × return GS ÷ (outbound GS + return GS).\n- Distance = this time × outbound GS.\n\nExample: 90 L usable, 15 L of final reserve, 25 L/h. Available endurance: 75 ÷ 25 = 3 h. With a GS of 80 kt outbound and 120 kt on the return: 3 × 120 ÷ 200 = 1.8 h, that is 1 h 48. Distance: 144 NM.\n\nForgetting to remove the final reserve puts the point too far away.\n\n### Effect of wind and fuel\n\nWith no wind, the outbound leg takes half the available endurance, here 1 h 30 for 150 NM. A wind along the route, headwind **or** tailwind, brings the PNR closer to the departure aerodrome: 144 NM here. The leg against the wind loses more time than the other one saves.\n\n| Point | Question asked | Depends on fuel? |\n|---|---|---|\n| PET | where do we arrive sooner? | no |\n| PNR | can we still return? | yes |\n\nAdding fuel therefore moves the PNR further away without moving the PET. An actual flow higher than planned brings the PNR closer: it must be recalculated.\n\n**Key points**\n\n- PNR: last point from which you can return with the final reserve intact.\n- Remove the final reserve before working out the available endurance.\n- The PNR is furthest away in still air.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.16",
+        "FPP.13"
+      ],
+      "learning_objective": "Le point de non-retour (PNR)",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant ; Carburant : calcul pré-vol, réserves, bilan"
+    },
+    {
+      "concept_id": "PPL_FP_003_C04",
+      "title": "Décider de se dérouter",
+      "title_en": "Deciding to divert",
+      "content": "Un déroutement décidé tôt laisse du carburant, du jour et le choix du terrain.\n\n### Le carburant minimal au point de décision\n\nOn le calcule avant le départ : trajet restant + dégagement + réserve finale.\n\nExemple à 24 L/h : 50 min jusqu’à la destination, 25 min jusqu’au dégagement, 30 min de réserve finale. Total : 105 min, soit 42 L. Avec moins de 42 L au point de décision, on rejoint directement le terrain de repli, tant qu’il est proche.\n\n### La météo et la nuit\n\nLa Part-NCO ne permet de **poursuivre** un vol VFR que si les dernières informations annoncent, sur la route et à destination, à l’heure où l’on y sera, des conditions au moins égales aux minimums VFR. Or cette heure recule quand la vitesse sol baisse.\n\nExemple : à 1700 UTC, il reste 100 NM. À 100 kt, l’arrivée est à 1800 ; à 80 kt, elle passe à 1815. Si la nuit aéronautique commence à 1805, un pilote sans qualification de vol de nuit se déroute.\n\n### Accélérer n’économise pas\n\nEn croisière, augmenter la puissance fait monter le débit plus vite que la vitesse. On arrive plus tôt, mais avec moins de carburant. Réduire vers le régime de distance maximale du manuel de vol en économise, au prix d’un vol plus long. Si le compte n’y est toujours pas, la solution est un aérodrome plus proche.\n\n### Préparer la nouvelle route\n\n- Choisir un aérodrome ouvert, avec une piste suffisante et une météo favorable.\n- Tracer la route, vérifier le relief et les espaces.\n- Calculer le temps avec la Vs mesurée et le carburant avec le débit réel.\n\n**À retenir**\n\n- Carburant minimal au point de décision = trajet + dégagement + réserve finale.\n- Une Vs plus faible change l’heure d’arrivée, donc la météo et la nuit à considérer.",
+      "content_en": "A diversion decided early leaves fuel, daylight and a choice of aerodromes.\n\n### Minimum fuel at the decision point\n\nIt is worked out before departure: remaining trip + alternate + final reserve.\n\nExample at 24 L/h: 50 min to the destination, 25 min to the alternate, 30 min of final reserve. Total: 105 min, which is 42 L. With less than 42 L at the decision point, go straight to the fallback aerodrome while it is close.\n\n### Weather and night\n\nPart-NCO allows a VFR flight to be **continued** only if the latest information indicates, along the route and at the destination, at the time you will be there, conditions at or above the VFR minima. That time gets later when the groundspeed drops.\n\nExample: at 1700 UTC, 100 NM remain. At 100 kt, arrival is at 1800; at 80 kt, it moves to 1815. If aeronautical night begins at 1805, a pilot with no night rating diverts.\n\n### Speeding up does not save fuel\n\nIn cruise, adding power raises the fuel flow faster than the speed. You arrive sooner, but with less fuel. Reducing towards the maximum range setting in the flight manual saves fuel, at the cost of a longer flight. If the figures still do not add up, the solution is a closer aerodrome.\n\n### Preparing the new route\n\n- Choose an aerodrome that is open, with a sufficient runway and favourable weather.\n- Draw the route, check terrain and airspace.\n- Work out the time with the measured GS and the fuel with the actual flow.\n\n**Key points**\n\n- Minimum fuel at the decision point = trip + alternate + final reserve.\n- A lower GS changes the arrival time, and so the weather and the night to consider.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.16",
+        "FPP.13"
+      ],
+      "learning_objective": "Décider de se dérouter",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant ; Carburant : calcul pré-vol, réserves, bilan"
+    },
+    {
+      "concept_id": "PPL_FP_003_C05",
+      "title": "Communiquer et mettre à jour",
+      "title_en": "Communicating and updating",
+      "content": "Un changement de route que personne ne connaît envoie les secours au mauvais endroit.\n\n### Ce que peut donner le SIV\n\nLe service d’information de vol transmet, à la demande, la météo observée ou prévue à destination et au dégagement, les SIGMET, le trafic connu et les changements d’état des aérodromes : piste fermée, neige, balisage en panne. C’est un moyen d’obtenir en vol un NOTAM paru après le départ. Il ne donne ni clairance ni séparation.\n\n### Annoncer un déroutement\n\nLe message contient l’indicatif, la position et l’altitude, puis les deux éléments qui déplacent l’alerte : la **nouvelle destination** et la **nouvelle heure d’arrivée**. L’autonomie et le nombre de personnes à bord complètent le message si le service les demande.\n\nAvec un plan de vol, la clôture se fait depuis l’aérodrome où l’on s’est réellement posé.\n\n### En vol contrôlé\n\n- Changer de route, de niveau ou de destination demande une nouvelle clairance.\n- Si l’heure estimée au prochain point de compte rendu ou à destination change de **plus de 2 min** par rapport à celle transmise, prévenir le contrôle dès que possible.\n- Si la vitesse propre s’écarte de 10 kt ou plus de celle du plan de vol, le signaler aussi.\n\n### À bord\n\nNoter l’heure et le lieu du changement, le nouveau cap et la nouvelle estimée. Demander le QNH de la région survolée ou de l’aérodrome choisi, préparer les fréquences, puis mettre à jour le GNSS.\n\n**À retenir**\n\n- SIV : des informations, pas une clairance ni une séparation.\n- Déroutement : annoncer la nouvelle destination et la nouvelle heure d’arrivée.\n- Vol contrôlé : signaler un écart de plus de 2 min sur l’estimée.",
+      "content_en": "A change of route that nobody knows about sends the rescuers to the wrong place.\n\n### What the SIV can provide\n\nOn request, the flight information service gives the observed or forecast weather at the destination and the alternate, SIGMETs, known traffic and changes in the state of aerodromes: runway closed, snow, lighting out of order. This is one way to obtain in flight a NOTAM issued after departure. It gives neither a clearance nor separation.\n\n### Announcing a diversion\n\nThe message contains the call sign, the position and altitude, then the two items that move the alert: the **new destination** and the **new arrival time**. Endurance and the number of persons on board complete the message if the service asks for them.\n\nWith a flight plan, closing is done from the aerodrome where you actually landed.\n\n### On a controlled flight\n\n- Changing route, level or destination requires a new clearance.\n- If the estimated time at the next reporting point or at the destination changes by **more than 2 min** from the one transmitted, inform the controller as soon as possible.\n- If the true airspeed differs by 10 kt or more from that of the flight plan, report this too.\n\n### On board\n\nNote the time and place of the change, the new heading and the new estimate. Ask for the QNH of the region overflown or of the chosen aerodrome, prepare the frequencies, then update the GNSS.\n\n**Key points**\n\n- SIV: information, not a clearance or separation.\n- Diversion: announce the new destination and the new arrival time.\n- Controlled flight: report a change of more than 2 min in the estimate.",
+      "difficulty": "intermediate",
+      "tags": [
+        "flight_planning",
+        "PPL"
+      ],
+      "syllabus_items": [
+        "FPP.16"
+      ],
+      "learning_objective": "Communiquer et mettre à jour",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant"
+    }
+  ],
+  "questions": [
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "concept_title": "Contrôler le carburant en vol",
+      "level": 2,
+      "question": "À 1040 UTC, un avion a encore 46 L utilisables. Le débit prévu était de 24 L/h, le débit réel est de 28 L/h. L’arrivée est estimée à 1155 UTC. Quel carburant utilisable restera-t-il à l’arrivée ?",
+      "question_en": "At 1040 UTC, an aeroplane still has 46 L of usable fuel. The planned flow was 24 L/h, the actual flow is 28 L/h. Arrival is estimated at 1155 UTC. How much usable fuel will be left on arrival?",
+      "options": [
+        "16 L",
+        "14 L",
+        "35 L",
+        "11 L"
+      ],
+      "options_en": [
+        "16 L",
+        "14 L",
+        "35 L",
+        "11 L"
+      ],
+      "correct_answer": "11 L",
+      "explanation": "Il reste 1 h 15 de vol, soit 1,25 h : 1,25 × 28 = 35 L à consommer, et 46 − 35 = 11 L à l’arrivée. Garder le débit prévu de 24 L/h donne 16 L, un résultat rassurant mais faux. Lire 1 h 15 comme 1,15 h conduit à 14 L. Les 35 L sont le carburant consommé, pas celui qui reste.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "There is 1 h 15 of flight left, or 1.25 h: 1.25 × 28 = 35 L to burn, and 46 − 35 = 11 L on arrival. Keeping the planned flow of 24 L/h gives 16 L, a reassuring but wrong result. Reading 1 h 15 as 1.15 h leads to 14 L. The 35 L is the fuel burnt, not the fuel left.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.OP.185(a)",
+      "check": {
+        "expr": "46-28*75/60",
+        "value": 11,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "concept_title": "Contrôler le carburant en vol",
+      "level": 2,
+      "question": "Le tableau compare le carburant prévu et le carburant restant mesuré en vol. Quelle explication s’accorde avec ces relevés ?\n\n| Heure UTC | Prévu | Restant |\n|---|---|---|\n| 0900 (décollage) | 100 L | 94 L |\n| 0930 | 88 L | 82 L |\n| 1000 | 76 L | 70 L |\n| 1030 | 64 L | 58 L |",
+      "question_en": "The table compares the planned fuel with the remaining fuel measured in flight. Which explanation fits these readings?\n\n| UTC time | Planned | Remaining |\n|---|---|---|\n| 0900 (take-off) | 100 L | 94 L |\n| 0930 | 88 L | 82 L |\n| 1000 | 76 L | 70 L |\n| 1030 | 64 L | 58 L |",
+      "options": [
+        "6 L manquaient déjà au départ, et le débit réel est trop fort",
+        "le plein était celui prévu, mais le débit réel dépasse de 6 L/h",
+        "le plein était celui prévu, mais une fuite fait perdre 6 L/h",
+        "6 L manquaient déjà au départ, et le débit réel est celui prévu"
+      ],
+      "options_en": [
+        "6 L were already missing at departure, and the actual flow is too high",
+        "the fuel load was as planned, but the actual flow is 6 L/h too high",
+        "the fuel load was as planned, but a leak is losing 6 L/h",
+        "6 L were already missing at departure, and the actual flow is as planned"
+      ],
+      "correct_answer": "6 L manquaient déjà au départ, et le débit réel est celui prévu",
+      "explanation": "L’écart est de 6 L dès le décollage et il reste de 6 L à chaque relevé : l’avion consomme 12 L par demi-heure, comme prévu. Il est seulement parti avec moins de carburant. Un débit trop fort ou une fuite creuseraient l’écart à chaque contrôle. Il reste à vérifier que l’arrivée se fera avec la réserve finale.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The gap is 6 L from take-off and stays at 6 L at each reading: the aeroplane burns 12 L per half hour, as planned. It simply left with less fuel. Too high a flow or a leak would widen the gap at each check. It remains to be checked that arrival will be with the final reserve.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.caa.co.uk/publication/download/16110"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "concept_title": "Contrôler le carburant en vol",
+      "level": 1,
+      "question": "Lors d’un contrôle du carburant en croisière, quelle quantité compare-t-on à la réserve finale ?",
+      "question_en": "During a fuel check in cruise, which quantity is compared with the final reserve?",
+      "options": [
+        "Celle qui reste à bord au moment du contrôle, lue aux jauges",
+        "Celle consommée depuis le décollage, déduite des jauges",
+        "Celle prévue à l’atterrissage, calculée avec le débit réel",
+        "Celle prévue à l’atterrissage, calculée avec le débit du manuel"
+      ],
+      "options_en": [
+        "The fuel on board at the time of the check, read on the gauges",
+        "The fuel used since take-off, deduced from the gauges",
+        "The fuel expected at landing, worked out with the actual flow",
+        "The fuel expected at landing, worked out with the manual flow"
+      ],
+      "correct_answer": "Celle prévue à l’atterrissage, calculée avec le débit réel",
+      "explanation": "La réserve finale doit encore être à bord à l’atterrissage : c’est donc le carburant prévu à cet instant qu’il faut lui comparer, avec le débit mesuré ce jour-là. Le débit du manuel peut masquer une surconsommation. Le carburant présent au moment du contrôle paraît confortable, mais une partie sera brûlée avant l’arrivée.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The final reserve must still be on board at landing: so it is the fuel expected at that moment that must be compared with it, using the flow measured that day. The manual flow may hide excessive consumption. The fuel on board at the time of the check looks comfortable, but part of it will be burnt before arrival.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.OP.185(a)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "concept_title": "Contrôler le carburant en vol",
+      "level": 3,
+      "question": "Il reste 52 L utilisables et 108 NM à parcourir. Le débit réel est de 26 L/h et la réserve finale prévue est de 30 min. En dessous de quelle vitesse sol moyenne le pilote doit-il renoncer à cette destination ?",
+      "question_en": "There are 52 L of usable fuel left and 108 NM to go. The actual flow is 26 L/h and the planned final reserve is 30 min. Below what average groundspeed must the pilot give up this destination?",
+      "options": [
+        "72 kt",
+        "54 kt",
+        "43 kt",
+        "64 kt"
+      ],
+      "options_en": [
+        "72 kt",
+        "54 kt",
+        "43 kt",
+        "64 kt"
+      ],
+      "correct_answer": "72 kt",
+      "explanation": "La réserve finale vaut 13 L : il reste 52 − 13 = 39 L à consommer, soit 1,5 h de vol. 108 ÷ 1,5 = 72 kt. Oublier la réserve laisse croire à 2 h de vol, donc à 54 kt. Écrire 0,30 h pour 30 min donne 64 kt. Ajouter la réserve au lieu de la retirer conduit à 43 kt.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The final reserve is 13 L: 52 − 13 = 39 L can be burnt, which is 1.5 h of flight. 108 ÷ 1.5 = 72 kt. Forgetting the reserve suggests 2 h of flight, and so 54 kt. Writing 0.30 h for 30 min gives 64 kt. Adding the reserve instead of removing it leads to 43 kt.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.OP.185(a)",
+      "check": {
+        "expr": "108/((52-26*0.5)/26)",
+        "value": 72,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C02",
+      "concept_title": "Le point équitemps (PET)",
+      "level": 2,
+      "question": "Entre deux aérodromes distants de 180 NM, la vitesse sol est de 90 kt à l’aller et serait de 120 kt au retour. À quelle distance du départ se trouve le point équitemps (PET) ?",
+      "question_en": "Between two aerodromes 180 NM apart, the groundspeed is 90 kt outbound and would be 120 kt on the return. How far from departure is the point of equal time (PET)?",
+      "options": [
+        "77 NM",
+        "90 NM",
+        "103 NM",
+        "135 NM"
+      ],
+      "options_en": [
+        "77 NM",
+        "90 NM",
+        "103 NM",
+        "135 NM"
+      ],
+      "correct_answer": "103 NM",
+      "explanation": "180 × 120 ÷ (90 + 120) = 103 NM. De là, il reste 77 NM à 90 kt, soit 51 min, et le retour demande 103 NM à 120 kt, soit 51 min. Mettre la vitesse aller au numérateur donne 77 NM, la distance à la destination. Le milieu, 90 NM, ne vaut que sans vent. Le rapport direct des vitesses, 90 ÷ 120, conduit à 135 NM.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "180 × 120 ÷ (90 + 120) = 103 NM. From there, 77 NM remain at 90 kt, or 51 min, and the return takes 103 NM at 120 kt, or 51 min. Putting the outbound speed on top gives 77 NM, the distance to the destination. The halfway point, 90 NM, is right only in still air. The direct ratio of the speeds, 90 ÷ 120, leads to 135 NM.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "180*120/(90+120)",
+        "value": 103,
+        "tol": 0.6
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C02",
+      "concept_title": "Le point équitemps (PET)",
+      "level": 2,
+      "question": "Un avion vole de A vers B avec un vent arrière. Où se trouve le point équitemps (PET) ?",
+      "question_en": "An aeroplane flies from A to B with a tailwind. Where is the point of equal time (PET)?",
+      "options": [
+        "Plus près de A que de B, car le retour serait plus lent que l’aller",
+        "Plus près de A que de B, car le carburant du retour limite la distance",
+        "Plus près de B que de A, car l’avion avance plus vite vers B",
+        "À égale distance de A et de B, car le vent agit sur les deux trajets"
+      ],
+      "options_en": [
+        "Closer to A than to B, because the return would be slower than the outbound leg",
+        "Closer to A than to B, because the fuel for the return limits the distance",
+        "Closer to B than to A, because the aeroplane is moving faster towards B",
+        "At equal distance from A and B, because the wind acts on both legs"
+      ],
+      "correct_answer": "Plus près de A que de B, car le retour serait plus lent que l’aller",
+      "explanation": "Le vent arrière devient un vent de face si l’on fait demi-tour. Revenir est lent, continuer est rapide : l’égalité des temps est atteinte tôt, avant le milieu de la route. Le PET est donc plus près de A. Le carburant n’intervient pas dans ce calcul : il fixe le point de non-retour. Un PET plus proche de B est l’effet d’un vent de face à l’aller.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The tailwind becomes a headwind if you turn back. Returning is slow, continuing is fast: the times become equal early, before the halfway point. The PET is therefore closer to A. Fuel plays no part in this calculation: it sets the point of no return. A PET closer to B is the effect of a headwind on the outbound leg.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C02",
+      "concept_title": "Le point équitemps (PET)",
+      "level": 2,
+      "question": "Sur une route de 200 NM, un vent arrière place le point équitemps (PET) à 80 NM du départ. À 90 NM du départ, un passager fait un malaise. Les deux aérodromes offrent les mêmes secours. Vers lequel aller pour se poser au plus tôt ?",
+      "question_en": "On a 200 NM route, a tailwind places the point of equal time (PET) 80 NM from departure. At 90 NM from departure, a passenger is taken ill. Both aerodromes offer the same medical help. Which one should be chosen to land as early as possible?",
+      "options": [
+        "La destination, car le retour n’est plus possible après le PET",
+        "Le départ, plus proche et donc atteint en moins de temps",
+        "La destination, plus éloignée mais atteinte en moins de temps",
+        "Le départ, car la moitié de la route n’est pas encore parcourue"
+      ],
+      "options_en": [
+        "The destination, because returning is no longer possible after the PET",
+        "The departure aerodrome, closer and so reached in less time",
+        "The destination, further away but reached in less time",
+        "The departure aerodrome, because half of the route has not yet been flown"
+      ],
+      "correct_answer": "La destination, plus éloignée mais atteinte en moins de temps",
+      "explanation": "Le PET est dépassé : continuer prend moins de temps que revenir, même si la destination est à 110 NM et le départ à 90 NM. Le demi-tour se ferait contre le vent. Se fier à la distance ou au milieu de la route n’est juste que sans vent. Le retour reste possible après le PET ; c’est le point de non-retour qui marque cette limite.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The PET has been passed: continuing takes less time than returning, even though the destination is 110 NM away and the departure aerodrome 90 NM. Turning back would mean flying into the wind. Relying on distance or on the halfway point is right only in still air. Returning is still possible after the PET; the point of no return marks that limit.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C03",
+      "concept_title": "Le point de non-retour (PNR)",
+      "level": 3,
+      "question": "Un avion décolle à 0900 UTC avec 100 L utilisables, dont 12 L de réserve finale. Le débit est de 22 L/h. La vitesse sol est de 105 kt à l’aller et serait de 75 kt au retour. À quelle heure UTC atteint-il son point de non-retour ?",
+      "question_en": "An aeroplane takes off at 0900 UTC with 100 L of usable fuel, including a 12 L final reserve. The fuel flow is 22 L/h. The groundspeed is 105 kt outbound and would be 75 kt on the return. At what UTC time does it reach its point of no return?",
+      "options": [
+        "10 h 40",
+        "11 h 20",
+        "11 h 00",
+        "10 h 54"
+      ],
+      "options_en": [
+        "10:40",
+        "11:20",
+        "11:00",
+        "10:54"
+      ],
+      "correct_answer": "10 h 40",
+      "explanation": "Autonomie disponible : (100 − 12) ÷ 22 = 4 h. Temps jusqu’au point : 4 × 75 ÷ (105 + 75) = 1,67 h, soit 1 h 40 : 10 h 40. Prendre la moitié des 4 h donne 11 h 00, juste seulement sans vent. Garder la réserve finale dans le calcul repousse le point à 10 h 54, trop tard pour revenir sans l’entamer. Inverser les vitesses conduit à 11 h 20.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "Available endurance: (100 − 12) ÷ 22 = 4 h. Time to the point: 4 × 75 ÷ (105 + 75) = 1.67 h, that is 1 h 40: 10:40. Taking half of the 4 h gives 11:00, right only in still air. Leaving the final reserve in the calculation pushes the point to 10:54, too late to return without using it. Swapping the speeds leads to 11:20.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "((100-12)/22*75/(105+75)-1)*60",
+        "value": 40,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C03",
+      "concept_title": "Le point de non-retour (PNR)",
+      "level": 2,
+      "question": "Par vent nul, le point de non-retour d’un vol est à 150 NM du départ. Avec le même carburant, un vent de 20 kt se lève dans l’axe de la route. Le point de non-retour est alors :",
+      "question_en": "In still air, the point of no return of a flight is 150 NM from departure. With the same fuel, a 20 kt wind gets up along the route. The point of no return is then:",
+      "options": [
+        "à la même distance, le gain d’un trajet compensant l’autre",
+        "plus proche du départ, que le vent aide l’aller ou le retour",
+        "plus éloigné si le vent freine l’aller, plus proche s’il l’aide",
+        "plus proche si le vent freine l’aller, plus éloigné s’il l’aide"
+      ],
+      "options_en": [
+        "at the same distance, the gain on one leg making up for the other",
+        "closer to departure, whether the wind helps the outbound leg or the return",
+        "further away if the wind slows the outbound leg, closer if it helps it",
+        "closer if the wind slows the outbound leg, further away if it helps it"
+      ],
+      "correct_answer": "plus proche du départ, que le vent aide l’aller ou le retour",
+      "explanation": "L’avion passe plus de temps sur le trajet contre le vent qu’il n’en gagne sur l’autre. L’aller-retour coûte donc plus cher à distance égale, et le point se rapproche dans les deux cas. Ne regarder que l’aller fait croire à un gain par vent arrière, mais il faut revenir face au vent. La compensation serait juste si les deux trajets duraient autant.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The aeroplane spends more time on the leg against the wind than it saves on the other. The round trip therefore costs more for the same distance, and the point moves closer in both cases. Looking only at the outbound leg suggests a gain with a tailwind, but the return is flown into the wind. The two would balance only if both legs lasted equally long.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C03",
+      "concept_title": "Le point de non-retour (PNR)",
+      "level": 1,
+      "question": "Avant le départ, un pilote ajoute 20 L de carburant. Vent, débit et vitesses restent les mêmes. Quel est l’effet sur le point équitemps (PET) et sur le point de non-retour (PNR) ?",
+      "question_en": "Before departure, a pilot adds 20 L of fuel. Wind, fuel flow and speeds stay the same. What is the effect on the point of equal time (PET) and on the point of no return (PNR)?",
+      "options": [
+        "Le PET et le PNR ne bougent ni l’un ni l’autre",
+        "Le PET ne bouge pas et le PNR s’éloigne du départ",
+        "Le PET s’éloigne du départ et le PNR ne bouge pas",
+        "Le PET et le PNR s’éloignent tous deux du départ"
+      ],
+      "options_en": [
+        "Neither the PET nor the PNR moves",
+        "The PET does not move and the PNR moves away from departure",
+        "The PET moves away from departure and the PNR does not move",
+        "The PET and the PNR both move away from departure"
+      ],
+      "correct_answer": "Le PET ne bouge pas et le PNR s’éloigne du départ",
+      "explanation": "Le PET compare deux temps de vol : il dépend de la distance et des vitesses sol, pas du carburant. Le PNR est la limite de carburant pour revenir avec la réserve finale : 20 L de plus allongent l’autonomie disponible et le repoussent. Déplacer les deux points revient à les confondre.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The PET compares two flight times: it depends on distance and groundspeeds, not on fuel. The PNR is the fuel limit for returning with the final reserve: 20 L more lengthen the available endurance and push it further away. Moving both points means confusing one with the other.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C04",
+      "concept_title": "Décider de se dérouter",
+      "level": 2,
+      "question": "Au point de décision, il reste 45 min de vol jusqu’à la destination, puis 20 min jusqu’au terrain de dégagement. Le débit réel est de 36 L/h. En VFR de jour, avec 30 min de réserve finale, quel carburant utilisable minimal faut-il à ce point pour poursuivre en gardant ce dégagement ?",
+      "question_en": "At the decision point, 45 min of flight remain to the destination, then 20 min to the alternate aerodrome. The actual flow is 36 L/h. Under VFR by day, with a 30 min final reserve, what is the minimum usable fuel at this point to continue while keeping this alternate available?",
+      "options": [
+        "66 L",
+        "45 L",
+        "57 L",
+        "39 L"
+      ],
+      "options_en": [
+        "66 L",
+        "45 L",
+        "57 L",
+        "39 L"
+      ],
+      "correct_answer": "57 L",
+      "explanation": "45 + 20 + 30 = 95 min ; à 36 L/h, soit 0,6 L par minute, il faut 57 L. Oublier le dégagement donne 45 L : la destination serait alors la seule issue. Oublier la réserve finale donne 39 L. Les 66 L correspondent à une réserve de 45 min, celle du VFR de nuit.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "45 + 20 + 30 = 95 min; at 36 L/h, or 0.6 L per minute, 57 L is needed. Leaving out the alternate gives 45 L: the destination would then be the only way out. Leaving out the final reserve gives 39 L. The 66 L matches a 45 min reserve, the one for VFR at night.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.13",
+      "source_references": [
+        "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?erules-id=ERULES-1963177438-13596"
+      ],
+      "regulatory_reference": "NCO.OP.125(c)",
+      "check": {
+        "expr": "(45+20+30)/60*36",
+        "value": 57,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Carburant : calcul pré-vol, réserves, bilan",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C04",
+      "concept_title": "Décider de se dérouter",
+      "level": 2,
+      "question": "En croisière à 75 % de puissance, par vent nul, le pilote d’un avion léger prévoit d’arriver avec trop peu de carburant. Il songe à augmenter la puissance pour arriver plus tôt. Quel serait l’effet sur le carburant restant à l’arrivée ?",
+      "question_en": "Cruising at 75% power in still air, the pilot of a light aeroplane expects to arrive with too little fuel. The pilot thinks of increasing power to arrive sooner. What would be the effect on the fuel left on arrival?",
+      "options": [
+        "Il en resterait plus : le moteur tournerait moins longtemps",
+        "Il en resterait moins : le débit monterait plus vite que la vitesse",
+        "Il en resterait plus : le moteur rendrait mieux à forte puissance",
+        "Il en resterait autant : le temps gagné compenserait le débit accru"
+      ],
+      "options_en": [
+        "More would be left: the engine would run for a shorter time",
+        "Less would be left: the fuel flow would rise faster than the speed",
+        "More would be left: the engine would be more efficient at high power",
+        "The same would be left: the time saved would offset the extra fuel flow"
+      ],
+      "correct_answer": "Il en resterait moins : le débit monterait plus vite que la vitesse",
+      "explanation": "En croisière rapide, la traînée augmente avec la vitesse : le débit monte plus vite que la vitesse sol. À forte puissance, le moteur n’est pas plus économe : il tourne moins longtemps, mais ce temps gagné ne compense pas la surconsommation. Pour économiser du carburant, on réduit la puissance vers le régime de distance maximale, ou on choisit un aérodrome plus proche.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "In fast cruise, drag increases with speed: the fuel flow rises faster than the groundspeed. At high power the engine is not more economical: it runs for a shorter time, but the time saved does not make up for the extra consumption. To save fuel, reduce power towards the maximum range setting, or choose a closer aerodrome.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-11-aircraft-performance"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C04",
+      "concept_title": "Décider de se dérouter",
+      "level": 3,
+      "question": "À 1740 UTC, un pilote sans qualification de vol de nuit est à 90 NM de sa destination. La vitesse sol, prévue à 100 kt, n’est que de 75 kt. La nuit aéronautique commence à 1840 UTC à destination. Quelle décision convient ?",
+      "question_en": "At 1740 UTC, a pilot with no night rating is 90 NM from the destination. The groundspeed, planned at 100 kt, is only 75 kt. Aeronautical night begins at 1840 UTC at the destination. Which decision is appropriate?",
+      "options": [
+        "Se dérouter : l’arrivée passe à 18 h 52, après le début de la nuit",
+        "Se dérouter : l’arrivée reste prévue à 18 h 34, trop près de la nuit",
+        "Continuer : l’arrivée reste prévue à 18 h 34, avant le début de la nuit",
+        "Continuer : l’arrivée passe à 18 h 52, dans les 30 min de tolérance"
+      ],
+      "options_en": [
+        "Divert: arrival moves to 18:52, after the beginning of night",
+        "Divert: arrival is still planned at 18:34, too close to night",
+        "Continue: arrival is still planned at 18:34, before the beginning of night",
+        "Continue: arrival moves to 18:52, within the 30 min tolerance"
+      ],
+      "correct_answer": "Se dérouter : l’arrivée passe à 18 h 52, après le début de la nuit",
+      "explanation": "90 ÷ 75 = 1,2 h, soit 1 h 12 : l’arrivée passe à 18 h 52, 12 min après le début de la nuit. L’heure de 18 h 34 suppose encore 100 kt. Les 30 min après le coucher du soleil sont déjà comprises dans le début de la nuit ; elles ne s’ajoutent pas une seconde fois. La marge a disparu : il faut se poser ailleurs avant 1840 UTC.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "90 ÷ 75 = 1.2 h, or 1 h 12: arrival moves to 18:52, 12 min after the beginning of night. The time of 18:34 still assumes 100 kt. The 30 min after sunset are already included in the beginning of night; they are not added a second time. The margin is gone: the landing must be made elsewhere before 1840 UTC.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "check": {
+        "expr": "40+90/75*60-60",
+        "value": 52,
+        "tol": 0.5
+      },
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C05",
+      "concept_title": "Communiquer et mettre à jour",
+      "level": 1,
+      "question": "Lors d’un vol VFR contrôlé, l’heure estimée au prochain point de compte rendu change. À partir de quel écart avec l’heure déjà transmise le pilote doit-il prévenir le contrôle ?",
+      "question_en": "On a controlled VFR flight, the estimated time at the next reporting point changes. From what difference with the time already transmitted must the pilot inform the controller?",
+      "options": [
+        "Plus de 15 min",
+        "Plus de 2 min",
+        "Plus de 10 min",
+        "Plus de 30 min"
+      ],
+      "options_en": [
+        "More than 15 min",
+        "More than 2 min",
+        "More than 10 min",
+        "More than 30 min"
+      ],
+      "correct_answer": "Plus de 2 min",
+      "explanation": "Le contrôleur organise le trafic d’après cette heure : un écart de plus de 2 min se signale dès que possible. Les 30 min concernent un retard au départ, avant de modifier le plan de vol d’un vol contrôlé. Les 10 min sont le préavis d’un plan de vol transmis en vol, et les 15 min le seuil de retard des vols IFR.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The controller organises traffic from this time: a difference of more than 2 min is reported as soon as possible. The 30 min concerns a delay at departure, before amending the flight plan of a controlled flight. The 10 min is the notice for a flight plan sent in flight, and the 15 min the delay threshold for IFR flights.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.8020 b) 4)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C05",
+      "concept_title": "Communiquer et mettre à jour",
+      "level": 1,
+      "question": "En classe G, un vol VFR avec plan de vol est en contact avec le SIV. Le pilote choisit un autre aérodrome d’arrivée. Quelles informations permettent à l’alerte, si elle est nécessaire, de se déclencher au bon endroit et au bon moment ?",
+      "question_en": "In class G, a VFR flight with a flight plan is in contact with the SIV. The pilot chooses another arrival aerodrome. Which information allows an alert, if needed, to be raised in the right place and at the right time?",
+      "options": [
+        "La nouvelle destination et la vitesse sol mesurée",
+        "Le motif du déroutement et la position actuelle",
+        "Le motif du déroutement et l’heure d’arrivée révisée",
+        "La nouvelle destination et l’heure d’arrivée révisée"
+      ],
+      "options_en": [
+        "The new destination and the measured groundspeed",
+        "The reason for the diversion and the present position",
+        "The reason for the diversion and the revised arrival time",
+        "The new destination and the revised arrival time"
+      ],
+      "correct_answer": "La nouvelle destination et l’heure d’arrivée révisée",
+      "explanation": "Le service d’alerte s’inquiète d’un avion attendu quelque part à une heure donnée : il lui faut la nouvelle destination et la nouvelle heure d’arrivée. Sans elles, les recherches partiraient de l’ancienne destination. La vitesse sol, la position et le motif sont utiles, mais aucun des trois ne dit où et quand l’avion est attendu.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "The alerting service becomes concerned about an aeroplane expected somewhere at a given time: it needs the new destination and the new arrival time. Without them, the search would start from the old destination. Groundspeed, position and reason are useful, but none of the three says where and when the aeroplane is expected.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/sera_complet_version17012026.pdf"
+      ],
+      "regulatory_reference": "SERA.4015 a) ; SERA.8020 c) 2)",
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    },
+    {
+      "concept_id": "PPL_FP_003_C01",
+      "concept_title": "Contrôler le carburant en vol",
+      "level": 2,
+      "question": "Un avion passe le repère A à 0920 UTC, puis le repère B, 27 NM plus loin, à 0938 UTC. La vitesse sol prévue était de 100 kt. La destination est à 60 NM de B, sur la même route et avec le même vent. À quelle heure UTC y arrivera-t-il ?",
+      "question_en": "An aeroplane passes waypoint A at 0920 UTC, then waypoint B, 27 NM further on, at 0938 UTC. The planned groundspeed was 100 kt. The destination is 60 NM from B, on the same track and with the same wind. At what time UTC will it arrive?",
+      "options": [
+        "1014",
+        "1000",
+        "0956",
+        "1018"
+      ],
+      "options_en": [
+        "1014",
+        "1000",
+        "0956",
+        "1018"
+      ],
+      "correct_answer": "1018",
+      "explanation": "Vitesse sol réelle : 27 NM en 18 min, soit 27 × 60 / 18 = 90 kt. Les 60 NM restants prennent 60 / 90 × 60 = 40 min, à compter depuis B : 0938 + 40 min = 1018. Garder les 100 kt prévus donne 36 min, donc 1014. Compter ces durées depuis A donne 1000 ou 0956.\n\n![Une route de A à B longue de 150 NM. Le milieu est à 75 NM, le point équitemps à 90 NM de A, le point de non-retour à 144 NM de A.](/illustrations/ppl-fp-003.svg)",
+      "explanation_en": "Actual groundspeed: 27 NM in 18 min, that is 27 × 60 / 18 = 90 kt. The remaining 60 NM take 60 / 90 × 60 = 40 min, counted from B: 0938 + 40 min = 1018. Keeping the 100 kt planned gives 36 min, therefore 1014. Counting these times from A gives 1000 or 0956.\n\n![A 150 NM route from A to B. The halfway point is at 75 NM, the point of equal time at 90 NM from A, the point of no return at 144 NM from A.](/illustrations/en/ppl-fp-003.svg)",
+      "tags": [
+        "flight_planning",
+        "PPL",
+        "exam-mcq",
+        "exam-subject:flight_performance_planning"
+      ],
+      "syllabus_item": "FPP.16",
+      "source_references": [
+        "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-16-navigation"
+      ],
+      "exam_subject": "flight_performance_planning",
+      "syllabus_reference": "AMC1 FCL.210; FCL.215 — Suivi du vol et replanification : route, temps, carburant",
+      "practice_format": "mcq"
+    }
+  ]
+}
